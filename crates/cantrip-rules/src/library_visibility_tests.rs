@@ -282,6 +282,130 @@ fn goto_undoes_and_redoes_a_library_land_play_and_its_visibility_without_replayi
     assert!(game.state == after && game.log == after_log);
 }
 
+// The same printed rule on Field of Dreams, Lantern of Insight and Wizened Snitches.
+static FIELD: CardDef = CardDef {
+    name: "Visibility Test Field", types: TypeSet::of(&[CardType::Enchantment]),
+    play_rules: &[PlayRule::PlayersRevealLibraryTop], ..CardDef::BLANK
+};
+const THIRD: PlayerId = PlayerId(2);
+
+/// `game()` with the players' rule beside the others: [your library's three], THEM's top, THIRD's top.
+fn players_game() -> (Game, [ObjectId; 3], ObjectId, ObjectId) {
+    let cards = Box::leak(Box::new(CardTable::new([&SISKO, &FIELD, &A, &B, &C])));
+    let mut game = Game::new(cards, &Setup { decks: vec![vec![cards.id_of(&A); 7]; 3], ..Setup::default() });
+    let ids = [&A, &B, &C].map(|def| put(&mut game, def, Zone::library(YOU)));
+    let theirs = put(&mut game, &C, Zone::library(THEM));
+    put(&mut game, &A, Zone::library(THEM));
+    let third = put(&mut game, &B, Zone::library(THIRD));
+    (game, ids, theirs, third)
+}
+
+/// A permanent `controller` owns and controls.
+fn source_of(game: &mut Game, def: &'static CardDef, controller: PlayerId) -> ObjectId {
+    let id = game.state.push_obj(Obj::new(game.cards.id_of(def), controller, Zone::BATTLEFIELD));
+    game.state.zone_push(Zone::BATTLEFIELD, id);
+    game.state.see_statics();
+    visibility::sync(&mut cx(game));
+    id
+}
+
+fn sorted(mut ids: Vec<ObjectId>) -> Vec<ObjectId> {
+    ids.sort();
+    ids
+}
+
+#[test]
+fn a_players_rule_reveals_every_library_whoever_controls_it_and_ends_with_its_source() {
+    let (mut game, [a, _, _], theirs, third) = players_game();
+    let field = source_of(&mut game, &FIELD, THEM);
+    // YOU and THIRD control nothing; every library's top is public, to every player.
+    assert_eq!(sorted(game.revealed_in_hidden_zones()), sorted(vec![a, theirs, third]));
+    for top in [a, theirs, third] {
+        assert!(ops::seen_by_all(&cx(&mut game), top, false));
+        assert!(game.log.iter().any(|r| matches!(r.event, Event::Revealed { card, .. } if card == top)
+            && r.cause == cantrip_api::history::Cause::Rules));
+    }
+    let from = game.log.len();
+    ops::sacrifice(&mut cx(&mut game), THEM, &[field]);
+    assert!(game.revealed_in_hidden_zones().is_empty(), "the reveal stops the moment its source leaves");
+    for (player, old) in [(YOU, a), (THEM, theirs), (THIRD, third)] {
+        let renewed = game.state.zone(Zone::library(player))[0];
+        assert_ne!(renewed, old, "CR 401.6: each concealed top becomes a new object");
+        assert_eq!(game.state.obj(old).zone, Zone::GONE);
+        assert_eq!(game.state.player(player).revealed_library_top, None);
+    }
+    assert!(!game.log[from..].iter().any(|r| matches!(r.event, Event::Revealed { .. })));
+}
+
+#[test]
+fn two_players_rules_and_a_players_own_rule_reveal_each_top_once() {
+    let (mut game, [a, _, _], theirs, third) = players_game();
+    let sisko = source_of(&mut game, &SISKO, YOU);
+    let first = source_of(&mut game, &FIELD, YOU);
+    let second = source_of(&mut game, &FIELD, THEM);
+    assert_eq!(sorted(game.revealed_in_hidden_zones()), sorted(vec![a, theirs, third]));
+    let revealed = |game: &Game, top| game.log.iter().filter(|r| matches!(r.event, Event::Revealed { card, .. } if card == top)).count();
+    assert_eq!([revealed(&game, a), revealed(&game, theirs), revealed(&game, third)], [1, 1, 1], "revealing a revealed top again is no new reveal");
+    ops::sacrifice(&mut cx(&mut game), THEM, &[second]);
+    ops::sacrifice(&mut cx(&mut game), YOU, &[first]);
+    // Sisko alone still reveals its controller's: that top is never interrupted and keeps its identity (CR 401.6).
+    assert_eq!(game.revealed_in_hidden_zones(), [a]);
+    assert_ne!(game.state.zone(Zone::library(THEM))[0], theirs);
+    ops::sacrifice(&mut cx(&mut game), YOU, &[sisko]);
+    assert!(game.revealed_in_hidden_zones().is_empty());
+}
+
+#[test]
+fn each_card_another_player_draws_is_revealed_before_it_is_drawn() {
+    let (mut game, _, theirs, _) = players_game();
+    source_of(&mut game, &FIELD, YOU);
+    let next = game.state.zone(Zone::library(THEM))[1];
+    let from = game.log.len();
+    cantrip_api::Game::draw(&mut cx(&mut game), THEM, 2);
+    assert!(game.state.zone(Zone::library(THEM)).is_empty());
+    assert_eq!(game.visible_library_top(THEM), None);
+    for (top, position) in [(theirs, 0), (next, 1)] {
+        let reveal = game.log.iter().find(|r| matches!(r.event, Event::Revealed { card, .. } if card == top)).expect("each top revealed");
+        let draw = game.log[from..].iter().filter(|r| matches!(r.event, Event::Drew { .. })).nth(position).expect("two draws");
+        assert!(reveal.serial < draw.serial, "each new top is revealed before its draw");
+    }
+}
+
+#[test]
+fn an_announcement_holds_the_other_players_unchanged_top_and_hides_their_new_one() {
+    let (mut game, [a, _, _], theirs, third) = players_game();
+    source_of(&mut game, &FIELD, YOU);
+    let next = game.state.zone(Zone::library(THEM))[1];
+    game.state.frame_push(Frame::new(FrameKind::Act { player: YOU }));
+    let frame = game.state.agenda.len()-1;
+    let mut cx = cx(&mut game);
+    cx.frame = frame;
+    visibility::hold(&mut cx);
+    assert!(cx.g.revealed_in_hidden_zones().contains(&theirs), "an unchanged top stays visible while announcing");
+    ops::draw(&mut cx, THEM);
+    assert_eq!(cx.g.visible_library_top(THEM), None, "CR 401.5: their new top waits for the announcement to finish");
+    assert_eq!(sorted(cx.g.revealed_in_hidden_zones()), sorted(vec![a, third]));
+    assert!(!cx.g.log.iter().any(|r| matches!(r.event, Event::Revealed { card, .. } if card == next)));
+    visibility::release(&mut cx);
+    assert_eq!(sorted(cx.g.revealed_in_hidden_zones()), sorted(vec![a, next, third]));
+}
+
+#[test]
+fn a_player_who_leaves_the_game_takes_their_rule_and_their_library_with_them() {
+    let (mut game, [a, _, _], theirs, _) = players_game();
+    source_of(&mut game, &FIELD, THIRD);
+    ops::leave_game(&mut cx(&mut game), THEM);
+    visibility::sync(&mut cx(&mut game));
+    assert!(!game.state.in_game(THEM) || game.state.zone(Zone::library(THEM)).is_empty());
+    assert!(!game.revealed_in_hidden_zones().contains(&theirs));
+    assert_eq!(game.state.player(THEM).revealed_library_top, None);
+    // CR 800.4a: the permanent with the rule leaves with its owner, and the remaining tops are concealed.
+    ops::leave_game(&mut cx(&mut game), THIRD);
+    visibility::sync(&mut cx(&mut game));
+    assert!(game.revealed_in_hidden_zones().is_empty());
+    assert_ne!(game.state.zone(Zone::library(YOU))[0], a);
+}
+
 // A test-only mana ability that gains life. Under CR 605.1a replacement effects
 // do not affect its classification: a Lich-type replacement can draw cards as it
 // resolves. Its own text neither moves a library card nor asks for a target.

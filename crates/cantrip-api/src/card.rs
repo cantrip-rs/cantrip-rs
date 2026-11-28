@@ -3912,6 +3912,10 @@ pub enum PlayRule {
     /// Benjamin Sisko, Besieged and Garruk's Horde. Every player sees the current top,
     /// subject to the announcement barrier of CR 401.5. This grants no play permission.
     RevealLibraryTop,
+    /// "Players play with the top card of their libraries revealed" (CR 401.5, 401.6, 701.20a): Field of Dreams, Lantern of
+    /// Insight, Wizened Snitches. `RevealLibraryTop` for every player in the game, whoever controls the permanent - a player
+    /// who controls nothing too. Two such rules, or one beside a player's own `RevealLibraryTop`, reveal the one top once.
+    PlayersRevealLibraryTop,
     /// The selected players play with their hands revealed: Enduring Renewal, Revelation, Zur's Weirding.
     /// The predicate is asked with the rule's source/controller and the player whose hand it opens.
     HandRevealed(fn(&dyn Query, &Asker, PlayerId) -> bool),

@@ -209,8 +209,8 @@ fn seen_by_all_in(g: &crate::Game, id: ObjectId, revealed_by_move: bool) -> bool
             revealed_by_move
                 || effect_reveals(g).contains(&id)
                 || (o.zone.is(ZoneKind::Library)
-                    && crate::library_visibility::reveals(g, o.owner)
-                    && crate::library_visibility::top(g, o.owner) == Some(id))
+                    && crate::library_visibility::top(g, o.owner) == Some(id)
+                    && crate::library_visibility::reveals(g, o.owner))
                 || (o.zone.is(ZoneKind::Hand) && crate::hand_visibility::revealed(g, g.cards, id))
                 || s.stack.iter().any(|i| match i.kind {
                     // The cards its cost or announcement revealed are among the objects its cost chose (`StackItem::members`):

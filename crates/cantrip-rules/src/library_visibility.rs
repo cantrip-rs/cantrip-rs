@@ -1,16 +1,44 @@
 //! Continuous library-top visibility (CR 401.5, 401.6, 701.20a, 701.20d).
-//! Benjamin Sisko, Besieged and Garruk's Horde share the reveal capability.
-//! The API rule grants visibility; the core owns its timing and object identity.
+//! Benjamin Sisko, Besieged and Garruk's Horde share the reveal capability for their controller's library
+//! (`PlayRule::RevealLibraryTop`); Field of Dreams, Lantern of Insight and Wizened Snitches for every player's
+//! (`PlayRule::PlayersRevealLibraryTop`). The API rule grants visibility; the core owns its timing and object identity.
 
 use cantrip_api::*;
 use crate::{actions, layers::live, ops, Cx, Game};
 
-pub(crate) fn reveals(game: &Game, player: PlayerId) -> bool {
-    let mut revealed = false;
-    actions::each_play_rule(game, game.cards, player, false, |_, rule| {
-        revealed |= matches!(rule, PlayRule::RevealLibraryTop);
+/// What `controller`'s play rules reveal: (their own library's top, every player's).
+fn rules_of(game: &Game, controller: PlayerId) -> (bool, bool) {
+    let (mut own, mut all) = (false, false);
+    actions::each_play_rule(game, game.cards, controller, false, |_, rule| match rule {
+        PlayRule::RevealLibraryTop => own = true,
+        PlayRule::PlayersRevealLibraryTop => all = true,
+        _ => {}
     });
-    revealed
+    (own, all)
+}
+
+/// Whether `player` plays with the top card of their library revealed: by a rule of their own (`RevealLibraryTop`), or
+/// by a "players play with the top card of their libraries revealed" any player controls (`PlayersRevealLibraryTop`),
+/// which reveals the top of a player still in the game who controls nothing as well (CR 401.5). Every rule revealing
+/// the one top reveals it once. A player who has left the game controls nothing and is no player of "players" (CR 800.4a).
+pub(crate) fn reveals(game: &Game, player: PlayerId) -> bool {
+    let s = &game.state;
+    let (own, mut all) = rules_of(game, player);
+    if own || all {
+        return own || s.in_game(player);
+    }
+    if !s.in_game(player) {
+        return false;
+    }
+    for controller in s.apnap() {
+        if controller != player {
+            (_, all) = rules_of(game, controller);
+            if all {
+                return true;
+            }
+        }
+    }
+    false
 }
 
 /// CR 401.5: an unchanged top remains visible while announcing; a new top waits.
@@ -55,7 +83,7 @@ pub(crate) fn sync(cx: &mut Cx) {
     // Guard on the objects and effects in this game, never on the full card registry.
     fn has_reveal(rules: &[PlayRule]) -> bool {
         rules.iter().any(|r| match r {
-            PlayRule::RevealLibraryTop => true,
+            PlayRule::RevealLibraryTop | PlayRule::PlayersRevealLibraryTop => true,
             PlayRule::While(_, inner) => has_reveal(inner),
             _ => false,
         })
@@ -67,10 +95,13 @@ pub(crate) fn sync(cx: &mut Cx) {
     {
         return;
     }
-    let players: Vec<_> = cx.s().seats().collect();
-    for player in players {
+    // Each seat's play rules walked once, not once for every library they might reveal (`reveals`).
+    let rules: Vec<_> = cx.s().seats().map(|p| rules_of(cx.g, p)).collect();
+    let all = rules.iter().any(|&(_, all)| all);
+    for (player, (own, _)) in cx.s().seats().zip(rules) {
         let old = cx.s().player(player).revealed_library_top;
-        let new = if reveals(cx.g, player) { top(cx.g, player) } else { None };
+        let revealed = own || (all && cx.s().in_game(player));
+        let new = if revealed { top(cx.g, player) } else { None };
         if old == new {
             continue;
         }

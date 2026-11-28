@@ -1010,7 +1010,9 @@ instruction moving it is the one that reveals it ("reveal it and put it into you
 later draw in the same effect moves a hidden card), a replacement reveals it as it moves, a cost or announcement of a
 spell or ability still on the stack revealed it (`StackItem::members`: behold, splice),
 or its reveal triggered an ability not yet off the stack (miracle). Continuous library-top reveal is
-`PlayRule::RevealLibraryTop` (Benjamin Sisko, Besieged; Garruk's Horde). `library_visibility` owns the CR 401.5
+`PlayRule::RevealLibraryTop` (Benjamin Sisko, Besieged; Garruk's Horde) for its controller's library, and
+`PlayRule::PlayersRevealLibraryTop` (Field of Dreams, Lantern of Insight, Wizened Snitches) for every player's still in
+the game, whoever controls it; any number of either reveal a top once. `library_visibility` owns the CR 401.5
 announcement barrier and CR 401.6 identity renewal. A mana activation releases only its own barrier before
 its immediate resolution (605.3b); a surrounding spell or ability announcement retains its barrier. Insertion and
 final library ordering are one instruction;
