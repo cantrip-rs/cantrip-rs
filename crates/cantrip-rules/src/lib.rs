@@ -280,6 +280,8 @@ mod unsuspect_tests;
 #[cfg(test)]
 mod cant_become_suspected_tests;
 #[cfg(test)]
+mod colorless_damage_source_tests;
+#[cfg(test)]
 mod damage_expansion_tests;
 #[cfg(test)]
 mod entry_order_tests;
@@ -2264,6 +2266,10 @@ impl Query for Game {
         static_rules::goaders(self, self.cards, creature)
     }
 
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        static_rules::colorless_as_damage_source(self, self.cards, source, colors)
+    }
+
     fn has_granted_way(&self, card: ObjectId) -> bool {
         actions::has_granted_way(self, self.cards, card)
     }
@@ -2358,6 +2364,10 @@ impl Query for Cx<'_> {
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         static_rules::goaders(self, self.cards(), creature)
+    }
+
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        static_rules::colorless_as_damage_source(self, self.cards(), source, colors)
     }
 
     fn has_granted_way(&self, card: ObjectId) -> bool {

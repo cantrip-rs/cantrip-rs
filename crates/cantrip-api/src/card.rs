@@ -3563,6 +3563,13 @@ pub type WinRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 /// that player now. Phyrexian Unlife.
 pub type InfectDamageRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 
+/// A static ability under which a source is colorless as a source of damage, without being colorless (CR 604.1, 609.7,
+/// 702.16e): true for a source whose own colors are `colors` and which is, or last was, in the zone `zone` -
+/// `ZoneKind::Battlefield` for a permanent (one phased out included, as it last existed phased in, CR 702.26b),
+/// `ZoneKind::Stack` for a spell. Ghostly Flame's "Black and/or red permanents and spells are colorless sources of damage".
+/// What it changes is asked through `Query::damage_source_chars` and `Query::damage_colors`, never of the object's colors.
+pub type ColorlessDamageSourceRule = fn(&dyn Query, &Asker, ColorSet, ZoneKind) -> bool;
+
 /// A static ability that says a permanent can't have counters of a kind put on it (CR 122.6, 101.2): true for `object` as
 /// it would have them - `controller` its controller then, which for a permanent entering with counters is the player it
 /// enters under - and `kind`. Melira, Sylvok Outcast; Solemnity.
@@ -4408,6 +4415,10 @@ pub struct CardDef {
     /// Its static abilities that make damage dealt to a player be dealt as though its source had infect (CR 702.90b, 120.3b),
     /// while it is on the battlefield with its abilities: Phyrexian Unlife's "as long as you have 0 or less life".
     pub infect_damage_to: &'static [InfectDamageRule],
+    /// Its static abilities that make sources colorless as sources of damage (CR 609.7, 702.16e), while it is on the
+    /// battlefield with its abilities: Ghostly Flame's "Black and/or red permanents and spells are colorless sources of
+    /// damage". The objects keep their colors (the rulings); what looks at a source of damage sees none.
+    pub colorless_damage_sources: &'static [ColorlessDamageSourceRule],
     /// Its static abilities that keep counters from being put on permanents (CR 122.6, 101.2), while it is on the battlefield
     /// with its abilities: Melira, Sylvok Outcast's "creatures you control can't have -1/-1 counters put on them", Solemnity's
     /// "artifacts, creatures, enchantments, and lands can't have counters put on them". It entering with counters is
@@ -4707,6 +4718,7 @@ impl CardDef {
         loss_rules: &[],
         win_rules: &[],
         infect_damage_to: &[],
+        colorless_damage_sources: &[],
         counter_bans: &[],
         counter_ceilings: &[],
         enter_rules: &[],

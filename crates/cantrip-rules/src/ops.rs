@@ -4917,7 +4917,13 @@ pub(crate) fn protection_prevents(cx: &Cx, source: ObjectId, target: Target, com
                 return None;
             }
             let target_chars = layers::chars(cx.cards(), cx.s(), &cx.g.log, id);
-            let source_chars = layers::source_chars(cx.cards(), cx.s(), &cx.g.log, source);
+            if !target_chars.has_protection() {
+                return None;
+            }
+            // Protection prevents damage from a source with the quality (CR 702.16e): the source as a source of damage,
+            // colorless where a static ability makes it a colorless source of damage (Ghostly Flame), while targeting,
+            // blocking and attaching ask the object's own colors (CR 702.16b-d, f).
+            let source_chars = cx.damage_source_chars(source);
             if !target_chars.protected_from_by(&source_chars, || cantrip_api::mana_value_of(&|card| cx.card(card), cx.s(), source, &source_chars), cx.controller(source)) {
                 return None;
             }

@@ -322,6 +322,10 @@ impl Query for AsText<'_> {
         self.q.goaders(creature)
     }
 
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        self.q.colorless_as_damage_source(source, colors)
+    }
+
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
     }

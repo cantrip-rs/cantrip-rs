@@ -1179,6 +1179,23 @@ pub fn damage_as_though_infect(q: &dyn Query, cards: &'static CardTable, player:
     any_static(q, cards, |d| d.infect_damage_to, |rule, asker| rule(q, asker, player))
 }
 
+/// Whether `source`, whose own colors are `colors`, is colorless as a source of damage now (CR 609.7, 702.16e,
+/// `CardDef::colorless_damage_sources`): Ghostly Flame's "Black and/or red permanents and spells are colorless sources of
+/// damage", of a permanent with its abilities (CR 613.1f). The rule is told where the source is, or last was: a permanent
+/// phased out is one as it last existed phased in (CR 702.26b, 608.2h), and an object that has left keeps the zone it left
+/// (CR 113.7a). A colorless source has nothing to lose, so nothing is looked for; otherwise the battlefield is, only when
+/// something asks about a source of damage's color.
+pub fn colorless_as_damage_source(q: &dyn Query, cards: &CardTable, source: ObjectId, colors: ColorSet) -> bool {
+    if colors.is_empty() {
+        return false;
+    }
+    let zone = match q.state().obj(source).zone.kind() {
+        ZoneKind::PhasedOut => ZoneKind::Battlefield,
+        zone => zone,
+    };
+    any_static(q, cards, |d| d.colorless_damage_sources, |rule, asker| rule(q, asker, colors, zone))
+}
+
 /// Whether `object`, controlled by `controller` (as it enters, the player it enters under), can't have `kind` counters put on
 /// it (CR 122.6, 101.2): Melira, Sylvok Outcast's "creatures you control can't have -1/-1 counters put on them"
 /// (`CardDef::counter_bans`).

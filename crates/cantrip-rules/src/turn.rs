@@ -1398,7 +1398,7 @@ const BAND: Part = cantrip_api::select::part(&(crate::banding::selection as Sele
 /// horsemanship (CR 702.31b), fear (CR 702.36b), intimidate (CR 702.13b), skulk (CR 702.118b), landwalk (CR 702.14c),
 /// protection (CR 702.16f). Menace (CR 702.111b) is about the
 /// whole declaration, not a pair.
-fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sources: &[ObjectId]) -> bool {
+pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sources: &[ObjectId]) -> bool {
     let a = cx.chars(attacker);
     let b = cx.chars(blocker);
     if a.has(Keyword::CantBeBlocked) || b.has(Keyword::CantBlock) || b.has(Keyword::Decayed) || (b.has(Keyword::CanBlockOnlyCreaturesWithFlying) && !a.has(Keyword::Flying)) {

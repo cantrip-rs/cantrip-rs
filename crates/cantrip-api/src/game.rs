@@ -398,6 +398,32 @@ pub trait Query {
     /// existed phased in (CR 608.2h, 702.15c); projected current characteristics are separate from source information.
     fn chars(&self, id: ObjectId) -> Chars;
 
+    /// Whether `source`, whose own colors are `colors`, is colorless as a source of damage now (CR 609.7, 702.16e): a static
+    /// ability of a permanent with its abilities says so of it (`CardDef::colorless_damage_sources`, Ghostly Flame). The one
+    /// place that decides it; `damage_source_chars` and `damage_colors` are what readers ask.
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool;
+
+    /// `source` as a source of damage (CR 120.1, 609.7): its characteristics (`chars`), colorless where a static ability
+    /// makes it a colorless source of damage (Ghostly Flame). Whatever asks about the source of damage asks this -
+    /// protection's prevention (CR 702.16e), "a red source" of a prevention or replacement effect, as a source is chosen and
+    /// as the effect rechecks it (CR 609.7a-b); whatever asks about the object - targeting, blocking, attaching (CR
+    /// 702.16b-d, f), "a red creature or spell" - asks `chars`: the object keeps its colors (Ghostly Flame's rulings).
+    fn damage_source_chars(&self, source: ObjectId) -> Chars {
+        let mut chars = self.chars(source);
+        if self.colorless_as_damage_source(source, chars.colors) {
+            chars.colors = ColorSet::NONE;
+        }
+        chars
+    }
+
+    /// The colors damage `source` dealt has as looked at now, from the source's own colors as it dealt it (`own`, its
+    /// `Event::Damage`'s `DamageKind::own_colors`): none while a static ability makes such a source colorless as a source of
+    /// damage. The rules keep the color; it can't be determined while the effect applies, and is seen again once it ends
+    /// (Ghostly Flame's rulings) - "red sources you controlled dealt damage this turn" (Temple of Power) asks this.
+    fn damage_colors(&self, source: ObjectId, own: ColorSet) -> ColorSet {
+        if self.colorless_as_damage_source(source, own) { ColorSet::NONE } else { own }
+    }
+
     /// Token characteristics at creation, including copy exceptions (CR 614.12, 707.2). Used by token-creation
     /// replacements.
     fn token_chars(&self, card: CardId, copy: Option<Copiable>) -> Chars;

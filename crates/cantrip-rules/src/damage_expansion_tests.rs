@@ -1252,7 +1252,7 @@ static QUANTITY_PROBE: CardDef = CardDef {
 fn filtered_damage(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
     match *event {
         Event::Damage { target: Target::Player(THEM), amount, kind, controller: YOU, .. }
-            if amount > 0 && kind.is_combat() && kind.colors().has(Color::Red) => Fired::about(Target::Player(THEM)),
+            if amount > 0 && kind.is_combat() && kind.own_colors().has(Color::Red) => Fired::about(Target::Player(THEM)),
         _ => None,
     }
 }

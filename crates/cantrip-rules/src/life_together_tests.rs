@@ -294,7 +294,7 @@ static RESULT_HISTORY_WATCHER: CardDef = CardDef {
 
 fn red_source_damage(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     if let Event::Damage { source, target, kind, controller, .. } = *event
-        && controller == me.controller && kind.colors().has(Color::Red)
+        && controller == me.controller && q.damage_colors(source, kind.own_colors()).has(Color::Red)
     {
         assert!(q.state().players.iter().all(|p| p.life == 20), "one-or-more damage triggers before results too");
         Some(Fired { subject: target, data: [0, source.0] })

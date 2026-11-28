@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// (CR 614.1a, 120.3): a source its controller controls and that is red as it would deal the damage (a spell, an ability's
 /// source, a permanent), noncombat damage to an opponent - a player, not a permanent they control - and an amount, after
 /// what has already applied, below Ojer Axonil's power as the damage would be dealt (the ruling: compared once, then).
-/// Damage prevented to nothing is no damage to raise (CR 615.6).
+/// Damage prevented to nothing is no damage to raise (CR 615.6). Red as a source of damage (`damage_source_chars`).
 fn noncombat_damage_below_power(q: &dyn Query, asker: &Asker, p: &Proposal) -> bool {
     let Proposal::Damage(d) = p else { return false };
     let Target::Player(player) = d.target else { return false };
@@ -16,7 +16,7 @@ fn noncombat_damage_below_power(q: &dyn Query, asker: &Asker, p: &Proposal) -> b
         && !d.combat
         && i64::from(d.amount) < i64::from(power)
         && q.controller(d.source) == asker.controller
-        && q.chars(d.source).colors.has(q.words(asker.source).color(Color::Red))
+        && q.damage_source_chars(d.source).colors.has(q.words(asker.source).color(Color::Red))
         && q.state().opponents(asker.controller).any(|opponent| opponent == player)
 }
 
@@ -29,7 +29,8 @@ fn equal_to_power(q: &dyn Query, asker: &Asker, p: &mut Proposal) {
 
 /// "Activate only if red sources you controlled dealt 4 or more noncombat damage this turn": this turn's damage events,
 /// each with the source's controller and colors as it dealt the damage (the ruling: a source that has since died or
-/// changed control still counts), to any player or permanent, added up across sources.
+/// changed control still counts), to any player or permanent, added up across sources. Red as a source of damage, looked at
+/// now (`damage_colors`: Ghostly Flame's ruling).
 fn red_sources_dealt_four_noncombat_damage(q: &dyn Query, asker: &Asker) -> bool {
     let red = q.words(asker.source).color(Color::Red);
     let dealt: i64 = q
@@ -37,7 +38,9 @@ fn red_sources_dealt_four_noncombat_damage(q: &dyn Query, asker: &Asker) -> bool
         .this_turn()
         .iter()
         .filter_map(|r| match r.event {
-            Event::Damage { amount, kind, controller, .. } if !kind.is_combat() && controller == asker.controller && kind.colors().has(red) => {
+            Event::Damage { source, amount, kind, controller, .. }
+                if !kind.is_combat() && controller == asker.controller && q.damage_colors(source, kind.own_colors()).has(red) =>
+            {
                 Some(i64::from(amount))
             }
             _ => None,

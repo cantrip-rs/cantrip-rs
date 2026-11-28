@@ -57,7 +57,10 @@ impl DamageKind {
         self.0 & (1 << 6) != 0
     }
 
-    pub const fn colors(self) -> ColorSet {
+    /// The source's own colors as it dealt the damage, which the rules keep whatever makes it colorless as a source of
+    /// damage for a while (Ghostly Flame's ruling: "the color was not removed from the damage"). What "a red source" asks
+    /// of past damage is `Query::damage_colors` over these.
+    pub const fn own_colors(self) -> ColorSet {
         ColorSet(self.0 & 0b1_1111)
     }
 }
@@ -196,9 +199,10 @@ pub enum Event {
         /// `ObjectId::NONE`: a card Kalitas, Traitor of Ghet exiles in place of a death was exiled by Kalitas, not by
         /// whatever destroyed the creature (the record's `cause`).
         sent_by: ObjectId },
-    /// Damage was dealt. `controller` and `kind.colors()` are the source's as it dealt it (CR 120.3, 609.7): "damage red sources
-    /// you controlled dealt this turn" counts a source that has since changed controller or color, or left (Temple of
-    /// Power's ruling), and a spell's or an ability's source by what it was on the stack or the battlefield then.
+    /// Damage was dealt. `controller` and `kind.own_colors()` are the source's as it dealt it (CR 120.3, 609.7): "damage red
+    /// sources you controlled dealt this turn" counts a source that has since changed controller or color, or left (Temple of
+    /// Power's ruling), and a spell's or an ability's source by what it was on the stack or the battlefield then - its colors
+    /// as a source of damage read through `Query::damage_colors`.
     Damage {
         source: ObjectId, target: Target, amount: u32, kind: DamageKind, controller: PlayerId,
         /// Total excess damage this recipient was dealt by ALL sources in this simultaneous damage event (CR 120.10).
@@ -1053,7 +1057,7 @@ mod tests {
             for combat in [false, true] {
                 let kind = DamageKind::new(combat, ColorSet(bits));
                 assert_eq!(kind.is_combat(), combat);
-                assert_eq!(kind.colors(), ColorSet(bits));
+                assert_eq!(kind.own_colors(), ColorSet(bits));
             }
         }
         assert_eq!(std::mem::size_of::<DamageKind>(), 1);

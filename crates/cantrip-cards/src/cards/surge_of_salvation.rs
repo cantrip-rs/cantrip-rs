@@ -4,12 +4,14 @@ use cantrip_oracle as oracle;
 
 /// "Prevent all damage that black and/or red sources would deal to creatures you control this turn" (CR 615.1, 609.7): the
 /// damage is dealt to a creature its controller controls, as the damage is dealt - so a creature that came under their control
-/// later in the turn, or became a creature, is covered (the ruling) - by a source that is black, red or both (CR 105.2).
+/// later in the turn, or became a creature, is covered (the ruling) - by a source that is black, red or both (CR 105.2) as a
+/// source of damage (`damage_source_chars`: none under Ghostly Flame), in the words of the spell's text (CR 612).
 fn black_or_red_to_your_creatures(q: &dyn Query, asker: &Asker, _: ObjectId, d: &DamageEvent) -> bool {
     let Target::Object(creature) = d.target else { return false };
+    let words = q.words(asker.source);
     q.chars(creature).is(CardType::Creature)
         && q.controller(creature) == asker.controller
-        && q.chars(d.source).colors.intersects(ColorSet::of(Color::Black).with(Color::Red))
+        && q.damage_source_chars(d.source).colors.intersects(ColorSet::of(words.color(Color::Black)).with(words.color(Color::Red)))
 }
 
 const BLACK_OR_RED: GrantedPreventionDef = GrantedPreventionDef {

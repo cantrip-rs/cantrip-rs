@@ -269,6 +269,10 @@ impl Query for AsSpell<'_> {
         self.q.goaders(creature)
     }
 
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        self.q.colorless_as_damage_source(source, colors)
+    }
+
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
     }
@@ -415,6 +419,10 @@ impl Query for WithWords<'_> {
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
+    }
+
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        self.q.colorless_as_damage_source(source, colors)
     }
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
@@ -4711,6 +4719,10 @@ impl Query for Announcing<'_> {
         self.q.goaders(creature)
     }
 
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        self.q.colorless_as_damage_source(source, colors)
+    }
+
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
     }
@@ -4852,6 +4864,11 @@ impl Query for Watch<'_> {
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.w.told.set(true);
         self.q.goaders(creature)
+    }
+
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        self.note(source);
+        self.q.colorless_as_damage_source(source, colors)
     }
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
@@ -5664,6 +5681,10 @@ impl Query for AsFace<'_> {
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.cx.goaders(creature)
+    }
+
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        self.cx.colorless_as_damage_source(source, colors)
     }
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
@@ -9961,6 +9982,10 @@ impl Query for QueryAsFace<'_> {
         self.q.goaders(creature)
     }
 
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        self.q.colorless_as_damage_source(source, colors)
+    }
+
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
     }
@@ -10174,6 +10199,10 @@ impl Query for WithX<'_> {
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         self.q.goaders(creature)
+    }
+
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        self.q.colorless_as_damage_source(source, colors)
     }
 
     fn has_granted_way(&self, card: ObjectId) -> bool {

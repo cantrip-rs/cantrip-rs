@@ -299,6 +299,10 @@ impl Query for Given<'_> {
         self.q.goaders(creature)
     }
 
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        self.q.colorless_as_damage_source(source, colors)
+    }
+
     fn has_granted_way(&self, card: ObjectId) -> bool {
         self.q.has_granted_way(card)
     }
@@ -446,6 +450,10 @@ impl Query for Reader<'_> {
 
     fn goaders(&self, creature: ObjectId) -> Vec<PlayerId> {
         crate::static_rules::goaders(self, self.cards, creature)
+    }
+
+    fn colorless_as_damage_source(&self, source: ObjectId, colors: ColorSet) -> bool {
+        crate::static_rules::colorless_as_damage_source(self, self.cards, source, colors)
     }
 
     fn has_granted_way(&self, card: ObjectId) -> bool {
