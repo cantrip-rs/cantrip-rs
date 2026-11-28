@@ -1414,8 +1414,12 @@ public sealed partial class MainPage
             "GainControl" => "gains control of this artifact",
             "GainControlOf" => $"gains control of {subject}",
             "SeparatePiles" => $"separates the {(prompt.Amount == 1 ? "revealed card" : $"{prompt.Amount} revealed cards")} into two piles",
-            // An ability that leaves a target to an opponent of the controller's choosing (CR 115.1): the one chosen picks it.
-            "choose targets" => $"chooses targets for the ability of {source}",
+            // A spell or ability that leaves a target to an opponent of the controller's choosing, with more than one opponent to
+            // leave it to (CR 601.7a, 602.3a): the one chosen picks it. A spell being cast is on the stack (CR 601.2a); an
+            // activated ability's source is where it is activated from.
+            "chooses its targets" => client.Object(prompt.Source)?.Zone == ZoneKindView.Stack
+                ? $"chooses targets for {source}"
+                : $"chooses targets for the ability of {source}",
             "PutOnBottomOfYourLibrary" => $"chooses which of the revealed cards go on the bottom of your library, one at a time (up to {prompt.Amount})",
             _ => prompt.Verb,
         };

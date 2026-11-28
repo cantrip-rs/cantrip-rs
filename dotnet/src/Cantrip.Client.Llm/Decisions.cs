@@ -1727,8 +1727,12 @@ public sealed class Decisions
 
         int pick = One(new Question
         {
+            // A verb the rules word is what the player chosen does ("chooses its targets", CR 601.7a; "makes the choice", CR 800.4g);
+            // a card's names an action ("Draw").
             Heading = $"{GameText.Named(client, prompt.Source)}: choose a player"
-                + (prompt.Verb.Length > 0
+                + (prompt.Verb.Length > 0 && char.IsLower(prompt.Verb[0])
+                    ? $", who {prompt.Verb}"
+                    : prompt.Verb.Length > 0
                     ? $" to {prompt.Verb.ToLowerInvariant()}"
                         + (prompt.Amount > 0 ? " " + prompt.Amount.ToString(CultureInfo.InvariantCulture) : string.Empty)
                     : string.Empty)

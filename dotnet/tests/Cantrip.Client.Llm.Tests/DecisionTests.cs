@@ -653,6 +653,21 @@ public sealed class DecisionTests
     }
 
     [Fact]
+    public void Asks_who_chooses_a_target_of_an_opponents_choice_in_the_rules_words()
+    {
+        // Cuombajj Witches with more than one player to leave its target to (CR 601.7a, 602.3a): the engine's verb says what
+        // the player chosen does.
+        var chooser = new ScriptedChooser([1]);
+
+        AnswerPayload answer = new Decisions(chooser).Answer(
+            Seated(Creature(1, "Cuombajj Witches", 1, 3)),
+            new ChoosePlayerPromptMessage { Player = Me, Source = Handle(1), Candidates = [Me, Them], Verb = "chooses its targets" });
+
+        Assert.Equal(Them, Assert.IsType<PlayerChosenAnswer>(answer).Player);
+        Assert.EndsWith(": choose a player, who chooses its targets.", chooser.Asked[0].Heading, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Asks_a_counter_payments_x_as_counters_up_to_those_on_the_source()
     {
         // Tetravus: "you may remove any number of +1/+1 counters from this creature" (CR 118.3). X is counters removed, up to

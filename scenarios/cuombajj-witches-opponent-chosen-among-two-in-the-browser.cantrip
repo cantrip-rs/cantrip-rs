@@ -1,7 +1,7 @@
 # Browser
 # Cuombajj Witches in a game of three: its "any target of an opponent's choice" has two opponents to leave it to, so
 # Bot1's page is first asked which one chooses, and says what that player will do - choose targets for the ability, not
-# "choose targets" as a sentence of its own (CR 115.1, 608.2d). Bot1 picks Bot2, who then chooses Bot3 for the second target.
+# the engine's bare "chooses its targets" (CR 115.1, 601.7a, 602.3a). Bot1 picks Bot2, who then chooses Bot3 for the second target.
 [Bot1 Deck]
 Cuombajj Witches
 Mox Jet
