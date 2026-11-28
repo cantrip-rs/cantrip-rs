@@ -2890,7 +2890,9 @@ us - within the noise.
 
 "Spend mana as though it were mana of any color" (CR 609.4b) is a `CardDef::spend_any_mana` rule, which answers `AnyMana` - none, color or type (Vizier of the Menagerie's "mana of any type can be spent to cast creature spells"), the widest of the rules that apply winning - asked of a payment
 (`Spending`: the player, what it is for, and whether it is casting that spell, activating an ability of it or another
-payment, `SpendingFor`): Agatha's Soul Cauldron's for its controller's creatures' abilities, Oath of Nissa's for its
+payment, `SpendingFor`; an activation carries its source as the activation began, `ManaPayment::Ability`, as restricted
+mana judges it, so a creature sacrificed while its ability is paid for is still the creature it was, CR 602.2a, 113.7a):
+Agatha's Soul Cauldron's for its controller's creatures' abilities, Oath of Nissa's for its
 controller's planeswalker spells, Mycosynth Lattice's for every player and payment. Where one says yes, the cost is paid
 as `ManaCost::paid_with_any_color` (`AnyMana::view`) has it - each colored and hybrid symbol by any mana, colorless included, a {C} symbol by
 colorless only - by the payment itself (`pay_mana_used`) and by the advice (`Available::covers_for`, which asks once per

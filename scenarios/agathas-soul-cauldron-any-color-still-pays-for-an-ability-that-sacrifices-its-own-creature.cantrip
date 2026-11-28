@@ -1,0 +1,52 @@
+# Agatha's Soul Cauldron: "You may spend mana as though it were mana of any color to activate abilities of creatures you
+# control" (CR 609.4b). Turn 3, with Mox Ruby tapped for the Cauldron, Reckless Lackey's "{2}{R}, Sacrifice this creature:
+# Draw a card and create a Treasure token" is activated with {U}{U}{W} floating, no red among it: the ability is an ability
+# of a creature Bot1 controlled, judged by the Lackey as it was when the activation began (CR 602.2a, 113.7a; owner's ruling
+# 2026-11-28), so a {U} pays the {R} whichever of the sacrifice and the mana is paid first (CR 601.2h), and Bot1 draws and
+# makes a Treasure. (A unit paid after the source sacrificed itself is the engine's spend_any_mana_timing_tests.)
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Reckless Lackey
+Agatha's Soul Cauldron
+Island x14
+
+[Bot2 Deck]
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless Lackey.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Agatha's Soul Cauldron.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Reckless Lackey.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Reckless Lackey
+Bot1.Hand = Island; Island
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Mana =

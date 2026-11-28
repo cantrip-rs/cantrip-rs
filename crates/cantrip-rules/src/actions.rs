@@ -4293,8 +4293,8 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
             };
             if def.cost.mana.x == 0 && judged != Judged::Nested && (cost.mana != ManaCost::ZERO || ways().any(|m| m != ManaCost::ZERO)) {
                 let a = available_without(cx, player, def.cost.tap.then_some(id), ManaWindow::Payment);
-                let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating);
                 let payer = ability_payment(cx, id, chars.types, chars.subtypes, false);
+                let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating(payer));
                 let covers = |way: ManaCost| change_any(cx, &changers, player, costed, def.cost.mana.plus(&way), None, &[], None, &mut |cost, least| {
                     let cost = at_least(cost, least);
                     let cost = any.view(&cost);
@@ -4406,11 +4406,12 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
             if cost.mana.x == 0 && cost.mana != ManaCost::ZERO && judged != Judged::Nested {
                 let available = available_without(cx, player, None, ManaWindow::Payment);
                 let chars = cx.chars(id);
-                let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating);
+                let payer = ability_payment(cx, id, chars.types, chars.subtypes, false);
+                let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating(payer));
                 if !change_any(cx, &changers, player, costed, a.cost.mana, None, &[], None, &mut |cost, least| {
                     let cost = at_least(cost, least);
                     let cost = any.view(&cost);
-                    available.covers_for(&cost, &ability_payment(cx, id, chars.types, chars.subtypes, false))
+                    available.covers_for(&cost, &payer)
                 }) {
                     continue;
                 }
@@ -8883,7 +8884,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 // touch it; what changes its own cost is already in `owed` (`special_action_cost`), which `special_action`
                 // pays. A cost of nothing is judged too: an increase still applies to it (CR 118.9d, 601.2f).
                 // Mana of any color or type pays for it (CR 609.4b): every symbol it may pay is paid as generic mana.
-                let any = static_rules::spend_any_mana_for(cx, player, id, if def.special_action { SpendingFor::Other } else { SpendingFor::Activating });
+                let any = static_rules::spend_any_mana_for(cx, player, id, if def.special_action { SpendingFor::Other } else { SpendingFor::Activating(payment) });
                 // Its Phyrexian symbols paid with life where the life total allows, beside the life the cost pays
                 // (CR 107.4f, 601.2b by way of 602.2b, 116.2b), as the activation announces them (`announce_life`).
                 let judge = |cost: ManaCost, life: u32| {
@@ -17390,11 +17391,12 @@ fn payment_for(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying) -> 
 }
 
 /// What paying for `source` is, as a "spend mana as though it were mana of any color" rule asks (CR 609.4b), as `payment_for`
-/// judges it: casting a spell only while it is a spell on the stack being cast.
+/// judges it: casting a spell only while it is a spell on the stack being cast; activating an ability with its source as it
+/// was when the activation began, however its costs have moved it since (CR 602.2a, 113.7a).
 fn spending_for(cx: &Cx, source: ObjectId, purpose: Paying) -> SpendingFor {
     match purpose {
         Paying::Casting if cx.s().obj(source).zone.is(ZoneKind::Stack) => SpendingFor::Casting,
-        Paying::Activating(_) => SpendingFor::Activating,
+        Paying::Activating(payment) => SpendingFor::Activating(payment),
         _ => SpendingFor::Other,
     }
 }

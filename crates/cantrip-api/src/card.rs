@@ -3815,8 +3815,11 @@ pub enum SpendingFor {
     /// judged with `source` the card read as the spell it would be, the face it would be cast as (CR 712.11c, 709.3a,
     /// 715.4).
     Casting,
-    /// An activation cost of an ability of `source` (CR 602.2b).
-    Activating,
+    /// An activation cost of an ability of `source` (CR 602.2b), with its source as it was when the activation began (CR
+    /// 602.2a, 113.7a), as restricted mana judges it (`ManaPayment::Ability`, or `ManaPayment::PlayerAbility`): an ability
+    /// on the stack is still an ability of what its source was once a cost or a mana ability activated while paying has
+    /// sacrificed it (CR 601.2g-h). Before an activation, what it would be.
+    Activating(ManaPayment),
     /// Anything else: a special action's cost (CR 116.2), an "unless pays" (CR 118.12), a cost to attack (CR 508.1h).
     Other,
 }

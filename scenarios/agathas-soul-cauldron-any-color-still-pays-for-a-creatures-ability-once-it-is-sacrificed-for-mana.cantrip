@@ -1,0 +1,54 @@
+# Agatha's Soul Cauldron: "You may spend mana as though it were mana of any color to activate abilities of creatures you
+# control" (CR 609.4b). Turn 3, with Mox Sapphire tapped for the Cauldron, Spectral Sailor's "{3}{U}: Draw a card" is
+# activated, and in its mana abilities' window (CR 601.2g) Sailor is sacrificed to Ashnod's Altar: the ability, on the
+# stack, is still an ability of a creature Bot1 controlled, judged by the Sailor as it was when the activation began (CR
+# 602.2a, 113.7a; owner's ruling 2026-11-28), so the Altar's {C}{C} with Mountain's and Mox Ruby's {R}{R}, no blue among
+# them, pay it and Bot1 draws.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Spectral Sailor
+Ashnod's Altar
+Agatha's Soul Cauldron
+Mountain x14
+
+[Bot2 Deck]
+Island x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Agatha's Soul Cauldron.Cast
+Bot1.Pass
+Bot1.Battlefield.Spectral Sailor.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Spectral Sailor)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Spectral Sailor
+Bot1.Hand = Mountain; Mountain
+Bot1.Mana =

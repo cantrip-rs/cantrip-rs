@@ -1,0 +1,59 @@
+# Agatha's Soul Cauldron's "you may spend mana as though it were mana of any color to activate abilities of creatures you
+# control" is read as the mana is spent (CR 609.4b, 611.3a): the activation's source is judged as it was when the
+# activation began, but the Cauldron itself must still be there. Turn 3, Spectral Sailor's "{3}{U}: Draw a card" is
+# activated and, in its mana window, Mountain and Mox Ruby make {R}{R} and Krark-Clan Ironworks sacrifices the Cauldron for
+# {C}{C}: with the Cauldron gone, nothing in the pool pays the {U}, so the window stays open (with the Cauldron still applying
+# it would have closed by itself, the pool covering the cost, and the {U} would be made after the payment) and Mox
+# Sapphire's {U} joins the pool for it.
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Black Lotus
+Spectral Sailor
+Agatha's Soul Cauldron
+Krark-Clan Ironworks
+Mountain x14
+
+[Bot2 Deck]
+Island x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Agatha's Soul Cauldron.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Krark-Clan Ironworks.Cast
+Bot1.Pass
+Bot1.Battlefield.Spectral Sailor.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Agatha's Soul Cauldron)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Stack.Count = 1
+? Bot1.Mana = {U}{R}{R}{C}{C}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Agatha's Soul Cauldron = (absent)
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Hand = Mountain
