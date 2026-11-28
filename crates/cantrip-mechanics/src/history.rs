@@ -197,6 +197,17 @@ pub fn spells_cast_this_turn(q: &dyn Query) -> usize {
     q.history().casts().count()
 }
 
+/// The spells cast during the previous turn (CR 500.1), by every player, in order, whether or not the asking permanent was on the
+/// battlefield for any of it: the Werewolves' "if no spells were cast last turn" and "if a player cast two or more spells last
+/// turn" (Kessig Forgemaster, Hanweir Watchkeep). A copy of a spell was not cast (CR 707.10), so it is none of them.
+pub fn casts_last_turn(q: &dyn Query) -> impl Iterator<Item = &Cast> + '_ {
+    let last_turn = q.state().turn.number.saturating_sub(1);
+    q.history().all().iter().filter(move |r| r.turn == last_turn).filter_map(|r| match &r.event {
+        Event::Cast(c) => Some(c),
+        _ => None,
+    })
+}
+
 /// "You've cast N or more instant and sorcery spells this turn" (CR 601.2i): how many instant and sorcery spells `player` has cast this
 /// turn, counted as they were cast, countered ones too. Arclight Phoenix and Case of the Ransacked Lab print it.
 pub fn instants_and_sorceries_cast_this_turn(q: &dyn Query, player: PlayerId) -> usize {
