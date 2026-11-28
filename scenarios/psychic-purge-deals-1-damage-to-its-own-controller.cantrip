@@ -1,0 +1,21 @@
+# Any target includes its caster (CR 115.4): Bot1 aims Psychic Purge at itself and loses exactly 1 life; its own discard clause
+# is no part of this.
+
+[Bot1 Deck]
+Psychic Purge
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Psychic Purge.Cast(Bot1)
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20

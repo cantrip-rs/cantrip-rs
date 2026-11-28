@@ -1,0 +1,24 @@
+# "Psychic Purge deals 1 damage to any target" (CR 120.3): exactly 1 to an opponent, and an artifact (Bot1's own Mox Sapphire) is
+# not an any-target (CR 115.4), so casting it there is refused while the player is accepted.
+
+[Bot1 Deck]
+Psychic Purge
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Psychic Purge.Cast(Mox Sapphire)
+Bot1.Hand.Psychic Purge.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Graveyard = Psychic Purge

@@ -1,0 +1,20 @@
+# Discarding down to the maximum hand size is the rules' own action, not one a spell or ability causes (CR 514.1): Bot1 discards
+# its Psychic Purge at the cleanup step of turn 3 and Bot2 loses nothing.
+
+[Bot1 Deck]
+Psychic Purge
+Island x20
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Discard(Psychic Purge)
+
+[Expect]
+Bot1.Graveyard = Psychic Purge
+Bot2.Life = 20
+Bot1.Life = 20

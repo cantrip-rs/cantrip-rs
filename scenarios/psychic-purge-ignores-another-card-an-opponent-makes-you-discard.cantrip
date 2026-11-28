@@ -1,0 +1,27 @@
+# Only "this card" being discarded triggers it: Bot2's Duress takes Bot1's Faithless Looting instead, while Psychic Purge
+# stays in Bot1's hand - one of the zones its discard trigger functions in (CR 113.6k) - and Bot2 loses no life.
+
+[Bot1 Deck]
+Psychic Purge
+Faithless Looting
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Duress
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Choose(Faithless Looting)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Faithless Looting
+Bot2.Life = 20
+Bot1.Life = 20

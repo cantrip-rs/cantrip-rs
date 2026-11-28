@@ -1,0 +1,24 @@
+# Only a spell or ability an opponent controls causes the loss: Bot1's own Faithless Looting makes it discard its Psychic Purge
+# (an effect, but of Bot1's own spell), and no one loses life (the card's text, CR 701.9a).
+
+[Bot1 Deck]
+Psychic Purge
+Mountain
+Faithless Looting
+Mountain x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Psychic Purge; Mountain)
+
+[Expect]
+Bot1.Graveyard = Faithless Looting; Mountain; Psychic Purge
+Bot1.Life = 20
+Bot2.Life = 20

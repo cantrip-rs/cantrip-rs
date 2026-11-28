@@ -1,0 +1,27 @@
+# "When a spell or ability an opponent controls causes you to discard this card, that player loses 5 life." Bot2's Duress (a
+# spell, no life payment) takes Bot1's Psychic Purge on turn 2: the trigger works from the graveyard (CR 113.6k, 701.9a) and
+# the life loss is exactly 5, on the controller of that spell, not damage (the rulings).
+
+[Bot1 Deck]
+Psychic Purge
+Island x19
+
+[Bot2 Deck]
+Mox Jet
+Duress
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Choose(Psychic Purge)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Psychic Purge
+Bot2.Life = 15
+Bot1.Life = 20
