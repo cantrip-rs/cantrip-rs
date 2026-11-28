@@ -1,0 +1,33 @@
+# Field of Dreams is a world enchantment: a later world permanent (Revelation) puts it into its owner's graveyard
+# (CR 704.5k) and the revealed tops are hidden again, while Revelation stays.
+[Bot1 Deck]
+Mox Sapphire
+Field of Dreams
+Plains x5
+Swamp
+Forest x13
+[Bot2 Deck]
+Mox Emerald
+Revelation
+Plains x5
+Mountain
+Island
+Forest x13
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Field of Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Swamp
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Revelation.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard = Field of Dreams
+Bot2.Battlefield = Mox Emerald; Revelation
+Bot2.Sees.Bot1.LibraryTop = (hidden)

@@ -1,0 +1,45 @@
+# Field of Dreams reveals every player's top card - the controller's and an opponent's who controls nothing - to
+# everyone (CR 401.5); when an opponent destroys it the tops are hidden again (CR 401.5).
+[Bot1 Deck]
+Mox Sapphire
+Field of Dreams
+Plains x5
+Swamp
+Forest x13
+
+[Bot2 Deck]
+Mox Pearl
+Disenchant
+Plains x5
+Mountain
+Island
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+? Bot1.Sees.Bot2.LibraryTop = (hidden)
+Bot1.Hand.Field of Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Swamp
+? Bot2.Sees.Bot1.LibraryTop = Swamp
+? Bot1.Sees.Bot2.LibraryTop = Mountain
+? Bot2.Sees.Bot2.LibraryTop = Mountain
+[T2 Bot2.Main1]
+? Bot1.Sees.Bot2.LibraryTop = Island
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Field of Dreams)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Sees.Bot1.LibraryTop = (hidden)
+? Bot2.Sees.Bot2.LibraryTop = (hidden)
+? Bot1.Sees.Bot2.LibraryTop = (hidden)
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+
+[Expect]
+Bot1.Graveyard = Field of Dreams

@@ -1,0 +1,6 @@
+{
+  "name": "Field of Dreams",
+  "manaCost": "{U}",
+  "type": "World Enchantment",
+  "oracleText": "Players play with the top card of their libraries revealed."
+}
