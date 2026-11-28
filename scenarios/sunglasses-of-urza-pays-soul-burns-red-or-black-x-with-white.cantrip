@@ -1,0 +1,43 @@
+# Soul Burn's "Spend only black and/or red mana on X" (CR 107.3, 601.2h) is a way the cost may be paid, which Sunglasses of
+# Urza's white as though red reaches (CR 609.4b): X=2 is paid with two {W} as though they were red, the {B} with Mox Jet's
+# {B} and the {2} with two more {W}. 2 damage is dealt, and the life gained is no more than the {B} spent on X - none, the
+# mana spent on X being white - so Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sunglasses of Urza
+Mox Jet
+Mox Pearl
+Soul Burn
+Island
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{W}{W}{W}{B}
+Bot1.Hand.Soul Burn.Cast(Bot2; X: 2; Spend: W as R, W as R, B, W, W)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Graveyard = Soul Burn; Black Lotus; Black Lotus

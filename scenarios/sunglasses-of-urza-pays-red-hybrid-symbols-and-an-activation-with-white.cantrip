@@ -1,0 +1,49 @@
+# Sunglasses of Urza's white as though red pays every symbol red mana could (CR 609.4b, 107.4e): Blazing Rootwalla's {R}
+# from Mox Pearl's {W}, Boggart Ram-Gang's {R/G}{R/G}{R/G} from three {W}, and the {R} of Rootwalla's activated ability
+# ("{R}: +2/+0", CR 602.2b) from a fourth - so the 1/1 Rootwalla is a 3/1 this turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Sunglasses of Urza
+Blazing Rootwalla
+Boggart Ram-Gang
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+Bot1.Hand.Blazing Rootwalla.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blazing Rootwalla.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}
+Bot1.Hand.Boggart Ram-Gang.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Blazing Rootwalla.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}{W}
+? Bot1.Battlefield.Blazing Rootwalla.Power = 3
+
+[Expect]
+Bot1.Battlefield = Blazing Rootwalla; Boggart Ram-Gang; Mox Pearl; Sunglasses of Urza

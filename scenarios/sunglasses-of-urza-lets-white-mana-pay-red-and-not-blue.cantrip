@@ -1,0 +1,43 @@
+# Sunglasses of Urza: "You may spend white mana as though it were red mana" (CR 609.4b). Before it is cast, Mox Pearl's {W}
+# can't pay Lightning Bolt's {R} (the cast is refused); with it on the battlefield the same white mana pays it and Bolt
+# deals 3. Only white mana: then an Island's {U} alone still can't pay the second Bolt's {R}.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Sunglasses of Urza
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+? Bot1.Mana = {W}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Hand = Island; Lightning Bolt

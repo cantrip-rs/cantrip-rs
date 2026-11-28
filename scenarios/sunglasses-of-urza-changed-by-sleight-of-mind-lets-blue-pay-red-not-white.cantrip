@@ -1,0 +1,47 @@
+# "White" in Sunglasses of Urza's "You may spend white mana as though it were red mana" is a word of its text (CR 612.1):
+# Sleight of Mind changes it to blue. Then Mox Pearl's {W} no longer pays Lightning Bolt's {R} (the cast is refused), and
+# on turn 3 Mox Sapphire's {U} does, as though it were red.
+
+[Bot1 Deck]
+Black Lotus
+Sunglasses of Urza
+Mox Sapphire
+Sleight of Mind
+Mox Pearl
+Lightning Bolt
+Island
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Sunglasses of Urza)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Mox Pearl.Tapped = false

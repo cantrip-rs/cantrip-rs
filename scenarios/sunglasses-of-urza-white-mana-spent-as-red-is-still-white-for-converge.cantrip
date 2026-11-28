@@ -1,0 +1,45 @@
+# Sunglasses of Urza changes only how the cost may be paid, not what mana was spent (CR 609.4b): Archaic's Agony ({4}{R},
+# converge, CR 207.2c) is paid with three {W} - one as though it were red, for the {R}, with no red source on the
+# battlefield - and two {C}. One color was spent, white, so it deals 1 damage and the 0/2 Ornithopter lives with 1 damage
+# marked; the white spent as though red counted as red would make two colors, 2 damage, and the Ornithopter would die.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sunglasses of Urza
+Ornithopter
+Archaic's Agony
+Mox Pearl
+Sol Ring
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{C}{C}
+Bot1.Hand.Archaic's Agony.Cast(Ornithopter; Spend: W as R, W, W, C, C)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Graveyard = Archaic's Agony; Black Lotus; Black Lotus

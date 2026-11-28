@@ -1,0 +1,53 @@
+# Sunglasses of Urza's white as though red reaches a cost paid as a spell or ability resolves (CR 609.4b, 118.12): Bot2, who
+# controls the Sunglasses, casts Fanatical Firebrand ({R}) with Mox Pearl's {W}, and when Bot1's Heroism asks it to pay
+# {2}{R} for the attacking red Firebrand it pays with three {W}, one as though it were red: the damage is not prevented and
+# Bot1 takes 1.
+
+[Bot1 Deck]
+Heroism
+Black Lotus
+Mox Pearl
+Suntail Hawk
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Sunglasses of Urza
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Fanatical Firebrand
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Heroism.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Sunglasses of Urza.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fanatical Firebrand.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fanatical Firebrand > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Heroism.Activate(Sacrifice: Suntail Hawk)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.PayCost
+? Bot2.Mana =
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

@@ -1,0 +1,53 @@
+# Sunglasses of Urza lets white MANA be spent as though it were red (CR 609.4b); convoke is not mana - a creature tapped for
+# it pays {1} or one mana of its own color (CR 702.51a). With three Ornithopters and the white Mother of Runes, Winter, Team
+# Player's {4}{R} is not castable on turn 3: the creatures pay the {4}, and the white Mother can't pay the {R}. On turn 5,
+# with Mox Pearl's {W} too, it is: the creatures convoke the {4} and the {W} pays the {R} as though it were red.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sunglasses of Urza
+Mother of Runes
+Ornithopter
+Ornithopter
+Ornithopter
+Winter, Team Player
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Mana =
+! Bot1.Hand.Winter, Team Player.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Winter, Team Player.Cast(Convoke: Ornithopter, Ornithopter, Ornithopter, Mother of Runes)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Winter, Team Player.Power = 3
+Bot1.Battlefield.Mother of Runes.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = true

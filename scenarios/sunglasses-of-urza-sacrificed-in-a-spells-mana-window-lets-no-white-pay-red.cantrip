@@ -1,0 +1,53 @@
+# Sunglasses of Urza's white as though red applies only while it is on the battlefield, read as the mana is spent (CR
+# 609.4b, 611.3a, 601.2g-h). Bot1 casts Lightning Bolt with an empty pool and, in the cast's mana window, has Krark-Clan
+# Ironworks sacrifice the Sunglasses for {C}{C}, then taps Mox Pearl: with the Sunglasses gone the {W} can't pay the {R}, so
+# the window stays open - with them it would have closed by itself, the {W} covering the cost. Mox Ruby's {R} pays it, and
+# the {W}{C}{C} is left in the pool.
+# Turn 1: Island, the Moxen, and a Black Lotus for the Sunglasses. Turn 3: a Lotus and the Island for the Ironworks.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Pearl
+Black Lotus
+Black Lotus
+Sunglasses of Urza
+Krark-Clan Ironworks
+Lightning Bolt
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Krark-Clan Ironworks.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Sunglasses of Urza)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{C}{C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Sunglasses of Urza = (absent)
+Bot1.Battlefield.Mox Ruby.Tapped = true

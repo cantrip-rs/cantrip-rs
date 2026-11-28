@@ -1,0 +1,53 @@
+# Sunglasses of Urza lets its controller spend white mana as though it were red - "may": a choice, not a must (CR 609.4b,
+# 601.2h). With {W} and {R} in the pool, Lightning Bolt's {R} could be paid either way, so the payer is asked: Bot1 spends
+# the {W} as though red and keeps the {R}, which pays a second Bolt. It is "you": Bot2, with Bot1's Sunglasses on the
+# battlefield and only white mana, can't cast its own Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Sunglasses of Urza
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Lightning Bolt
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Spend: W as R)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot2.Life = 17
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+? Bot2.Mana = {W}
+! Bot2.Hand.Lightning Bolt.Cast(Bot1; Mana: short)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14

@@ -1,0 +1,6 @@
+{
+  "name": "Sunglasses of Urza",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "You may spend white mana as though it were red mana."
+}
