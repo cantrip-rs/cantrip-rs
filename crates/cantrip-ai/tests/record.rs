@@ -20,12 +20,17 @@ const MODES: [InfoMode; 3] = [InfoMode::Full, InfoMode::Decklist, InfoMode::Hidd
 /// Answers the recorder skips, by "kind/why": a step with more options than a position's 128 tokens hold, where the
 /// encoder cuts the options past the cap (`cantrip_obs::encode`) and the one chosen is among those cut, makes no sample
 /// (`docs/known-issues.md`, KI-141). A creature type chosen from all of them (some 300): 166 answers of the whole
-/// corpus's 28,887 scenarios, at present. Cards chosen from hundreds: the permanents Ulamog, the Defiler's annihilator
-/// sacrifices past 255 (`ulamog-the-defiler-annihilates-past-255-counters-and-permanents`), every pick of the answer
-/// that falls past the first options of its step.
-const EXPECTED: [&str; 2] = [
+/// corpus's 28,895 scenarios, at present. Cards chosen from hundreds: the permanents Ulamog, the Defiler's annihilator
+/// sacrifices past 255 (`ulamog-the-defiler-annihilates-past-255-counters-and-permanents`), the cards discarded to hand
+/// size from a hand of 267, the targets of an "any number" slot among 730 creatures and a craft's materials among as many
+/// (the past-255 scenarios `scenarios_that_once_failed_record` lists): every pick of the answer that falls past the first
+/// options of its step.
+const EXPECTED: [&str; 5] = [
     "ChooseSubtype/chosen option cut by the cap",
     "ChooseCards/chosen option cut by the cap",
+    "DiscardToHandSize/chosen option cut by the cap",
+    "ChooseTarget/chosen option cut by the cap",
+    "Craft/chosen option cut by the cap",
 ];
 
 fn root() -> PathBuf {
@@ -187,6 +192,11 @@ fn scenarios_that_once_failed_record() {
             // already made keeps room for a token per place (`cantrip_obs::encode`).
             "ulamog-the-defiler-annihilates-past-255-counters-and-permanents",
             "rhys-the-evermore-removes-every-counter-past-255",
+            // The same for a discard to hand size, an "any number of targets" slot and a craft's materials, each more than
+            // 255 in one answer: 260 cards discarded, 300 Goblins targeted, 300 creatures exiled to craft.
+            "discard-to-hand-size-discards-every-card-past-255-over-the-maximum",
+            "rabid-attack-targets-past-255-of-any-number-of-creatures",
+            "altar-of-the-wretched-crafts-with-past-255-creatures",
         ]
         .iter()
         .map(|n| {

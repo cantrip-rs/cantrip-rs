@@ -450,15 +450,16 @@ fn picks(
 fn picks_to_minimum(
     p: &mut Picker,
     cards: &[Ref],
-    values: &[i32],
+    values: &[i64],
     minimum: u32,
     one: bool,
 ) -> Flow<Vec<Ref>> {
+    let minimum = i64::from(minimum);
     let mut chosen: Vec<Ref> = Vec::new();
-    let mut sum = 0i32;
+    let mut sum = 0i64;
     let value = |i: usize| values.get(i).copied().unwrap_or(0);
-    let most: i32 = (0..cards.len()).map(|i| value(i).max(0)).sum();
-    if !one && most < minimum as i32 && p.offers_cancel() {
+    let most: i64 = (0..cards.len()).map(|i| value(i).max(0)).sum();
+    if !one && most < minimum && p.offers_cancel() {
         let mut step = Step::default();
         for &c in cards {
             step.push(Token::on(Tok::Pick, c), false);
@@ -471,7 +472,7 @@ fn picks_to_minimum(
         // A card is offered only while the minimum stays within reach: a negative value (a creature with negative power,
         // CR 107.1b) takes from the total, and the cards left might no longer make it up. Every legal answer's picks pass
         // this in any order, since its other cards are among those left.
-        let left: i32 = (0..cards.len())
+        let left: i64 = (0..cards.len())
             .filter(|&i| !chosen.contains(&cards[i]))
             .map(|i| value(i).max(0))
             .sum();
@@ -480,10 +481,10 @@ fn picks_to_minimum(
             let reach = sum + left - value(i).max(0) + value(i);
             step.push(
                 Token::on(Tok::Pick, c),
-                !chosen.contains(&c) && (one || reach >= minimum as i32),
+                !chosen.contains(&c) && (one || reach >= minimum),
             );
         }
-        step.push(Token::new(Tok::Done), one || sum >= minimum as i32);
+        step.push(Token::new(Tok::Done), one || sum >= minimum);
         let t = p.pick(step.or_done())?;
         if t.kind == Tok::Done {
             break;
@@ -873,7 +874,7 @@ fn program(ask: &Ask, names: &[String], p: &mut Picker) -> Flow<FactoredAnswer> 
             powers,
             minimum,
         } => {
-            let values: Vec<i32> = powers.iter().map(|&v| i32::from(v)).collect();
+            let values: Vec<i64> = powers.iter().map(|&v| i64::from(v)).collect();
             Ok(F::Refs(picks_to_minimum(
                 p,
                 cards,
@@ -887,12 +888,12 @@ fn program(ask: &Ask, names: &[String], p: &mut Picker) -> Flow<FactoredAnswer> 
             values,
             minimum,
         } => {
-            let values: Vec<i32> = values.iter().map(|&v| i32::from(v)).collect();
+            let values: Vec<i64> = values.iter().map(|&v| i64::from(v)).collect();
             Ok(F::Refs(picks_to_minimum(
                 p,
                 cards,
                 &values,
-                u32::from(*minimum),
+                *minimum,
                 false,
             )?))
         }
@@ -1063,7 +1064,7 @@ fn program(ask: &Ask, names: &[String], p: &mut Picker) -> Flow<FactoredAnswer> 
             // is room the attackers share, so there the best of each is only a bound: no legal declaration is ever
             // masked, and one the caps leave short of the most is the validator's to refuse (a global refusal). Where
             // the choices so far leave nothing that can make up the most, staying home is offered, for the validator.
-            let cap = |i: usize| max_attackers.get(i).copied().unwrap_or(u8::MAX);
+            let cap = |i: usize| max_attackers.get(i).copied().unwrap_or(u32::MAX);
             let gain = |c: Ref, d: Ref| {
                 requirements
                     .iter()
@@ -1077,7 +1078,7 @@ fn program(ask: &Ask, names: &[String], p: &mut Picker) -> Flow<FactoredAnswer> 
             let mut obeyed = 0u32;
             let mut attacking = vec![0usize; defenders.len()];
             let mut attacks: Vec<(Ref, Ref)> = Vec::new();
-            let room = |attacking: &[usize], i: usize| cap(i) == u8::MAX || attacking[i] < usize::from(cap(i));
+            let room = |attacking: &[usize], i: usize| attacking[i] < cap(i) as usize;
             // CR 508.1j, 118.3: an attack whose permanents to sacrifice the declaration with it can't spare is never
             // offered - exactly, as nothing added later pays for it, and staying home costs nothing.
             let payable = |attacks: &[(Ref, Ref)], more: (Ref, Ref)| {
@@ -1148,8 +1149,8 @@ fn program(ask: &Ask, names: &[String], p: &mut Picker) -> Flow<FactoredAnswer> 
             // the creatures still to come can make a declaration that obeys them all.
             let to = |blocks: &[(Ref, Ref)], blocked: &[usize], c: Ref, i: usize| {
                 let a = attackers[i];
-                let most = max_blockers.get(i).copied().unwrap_or(u8::MAX);
-                let room = most == u8::MAX || blocked[i] < usize::from(most);
+                let most = max_blockers.get(i).copied().unwrap_or(u32::MAX);
+                let room = blocked[i] < most as usize;
                 (room && allowed.contains(&(c, a)) && !blocks.contains(&(c, a))).then_some(a)
             };
             let mended = |blocks: &[(Ref, Ref)], blocked: &[usize], later: &[Ref]| {
@@ -1433,7 +1434,7 @@ pub fn decompose(
             for &t in targets {
                 push(Token::on(Tok::Target, t));
             }
-            if (targets.len() as u8) < o.targets_required {
+            if targets.len() < o.targets_required as usize {
                 push(Token::new(Tok::Done));
             }
             if color_step(o).is_some() {
@@ -1766,7 +1767,7 @@ mod tests {
         let a = ask(AskKind::DeclareBlockers {
             eligible: vec![o(1)], attackers: vec![o(2), o(3)],
             allowed: vec![(o(1), o(2)), (o(1), o(3))], required: vec![], most: 0,
-            min_blockers: vec![1, 1], max_blockers: vec![255, 255], capacities: vec![(o(1), 2)], groups: vec![],
+            min_blockers: vec![1, 1], max_blockers: vec![u32::MAX; 2], capacities: vec![(o(1), 2)], groups: vec![],
         });
         round_trip(&a, &FactoredAnswer::Block(vec![]));
         round_trip(&a, &FactoredAnswer::Block(vec![(o(1), o(2))]));
@@ -1778,7 +1779,7 @@ mod tests {
         let ordinary = ask(AskKind::DeclareBlockers {
             eligible: vec![o(1)], attackers: vec![o(2), o(3)],
             allowed: vec![(o(1), o(2)), (o(1), o(3))], required: vec![], most: 0,
-            min_blockers: vec![1, 1], max_blockers: vec![255, 255], capacities: vec![], groups: vec![],
+            min_blockers: vec![1, 1], max_blockers: vec![u32::MAX; 2], capacities: vec![], groups: vec![],
         });
         round_trip(&ordinary, &FactoredAnswer::Block(vec![(o(1), o(2))]));
         assert!(decompose(&ordinary, &[], &FactoredAnswer::Block(vec![(o(1), o(2)), (o(1), o(3))])).is_err());
@@ -1794,7 +1795,7 @@ mod tests {
             required: vec![(o(2), o(4))],
             most: 1,
             min_blockers: vec![2, 1],
-            max_blockers: vec![255, 1],
+            max_blockers: vec![u32::MAX, 1],
             capacities: vec![], groups: vec![],
         });
         let mut m = Machine::new(&a, &[]);
@@ -1831,7 +1832,7 @@ mod tests {
             required: vec![],
             most: 0,
             min_blockers: vec![1, 1, 1],
-            max_blockers: vec![255, 255, 255],
+            max_blockers: vec![u32::MAX; 3],
             capacities: vec![(o(1), u32::MAX), (o(2), 2)], groups: vec![],
         });
         let mut m = Machine::new(&a, &[]);
@@ -1949,7 +1950,7 @@ mod tests {
             most: 1,
             costs: vec![],
             can_pay: 0,
-            max_attackers: vec![u8::MAX, u8::MAX],
+            max_attackers: vec![u32::MAX, u32::MAX],
             barred: vec![],
             sacrifices: vec![],
             groups: vec![],
@@ -1975,7 +1976,7 @@ mod tests {
             most: 1,
             costs: vec![],
             can_pay: 0,
-            max_attackers: vec![u8::MAX, u8::MAX],
+            max_attackers: vec![u32::MAX, u32::MAX],
             barred: vec![(o(1), Ref::Player(1))],
             sacrifices: vec![],
             groups: vec![],
@@ -2023,7 +2024,7 @@ mod tests {
             most: 1,
             costs: vec![],
             can_pay: 0,
-            max_attackers: vec![u8::MAX, 1],
+            max_attackers: vec![u32::MAX, 1],
             barred: vec![],
             sacrifices: vec![],
             groups: vec![],
@@ -2038,7 +2039,7 @@ mod tests {
             most: 0,
             costs: vec![(o(3), Ref::Player(1), 2)],
             can_pay: 0,
-            max_attackers: vec![u8::MAX],
+            max_attackers: vec![u32::MAX],
             barred: vec![],
             sacrifices: vec![],
             groups: vec![],
@@ -2062,7 +2063,7 @@ mod tests {
             most: 2,
             costs: vec![],
             can_pay: 0,
-            max_attackers: vec![u8::MAX; 3],
+            max_attackers: vec![u32::MAX; 3],
             barred: vec![],
             sacrifices: vec![],
             groups: vec![],
@@ -2079,7 +2080,7 @@ mod tests {
             most: 0,
             costs: vec![],
             can_pay: 0,
-            max_attackers: vec![u8::MAX],
+            max_attackers: vec![u32::MAX],
             barred: vec![],
             sacrifices: vec![],
             groups: vec![],
@@ -2097,7 +2098,7 @@ mod tests {
             most: 2,
             costs: vec![(o(2), o(9), 3)],
             can_pay: 3,
-            max_attackers: vec![u8::MAX; 2],
+            max_attackers: vec![u32::MAX; 2],
             barred: vec![],
             sacrifices: vec![],
             groups: vec![],
@@ -2119,7 +2120,7 @@ mod tests {
             most: 0,
             costs: vec![],
             can_pay: 0,
-            max_attackers: vec![u8::MAX, 1],
+            max_attackers: vec![u32::MAX, 1],
             barred: vec![(o(3), Ref::Player(1))],
             sacrifices: vec![],
             groups: vec![lone(o(1), &[o(1), o(2), o(3)]), lone(o(2), &[o(1), o(2), o(3)])],
@@ -2147,7 +2148,7 @@ mod tests {
             most: 0,
             costs: vec![],
             can_pay: 0,
-            max_attackers: vec![u8::MAX],
+            max_attackers: vec![u32::MAX],
             barred: vec![],
             sacrifices: vec![],
             groups: vec![lone(o(1), &[o(1)])],
@@ -2169,7 +2170,7 @@ mod tests {
             most: 0,
             costs: vec![(o(1), Ref::Player(1), 0), (o(2), Ref::Player(1), 0)],
             can_pay: 0,
-            max_attackers: vec![u8::MAX],
+            max_attackers: vec![u32::MAX],
             barred: vec![],
             sacrifices: vec![land(o(1)), land(o(2))],
             groups: vec![],
@@ -2190,7 +2191,7 @@ mod tests {
             most: 0,
             costs: vec![(o(1), Ref::Player(1), 0)],
             can_pay: 0,
-            max_attackers: vec![u8::MAX],
+            max_attackers: vec![u32::MAX],
             barred: vec![],
             sacrifices: vec![crate::AttackSacrificeObs { attacker: o(1), defender: Ref::Player(1), count: 1, candidates: vec![] }],
             groups: vec![lone(o(3), &[o(3), o(1)])],

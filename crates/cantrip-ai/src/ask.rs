@@ -47,7 +47,7 @@ pub(crate) fn option_obs(o: &ActionOption, refs: &HashMap<ObjectId, u32>) -> Opt
             .source
             .map_or(Ref::None, |s| target_ref(Target::Object(s), refs)),
         index: o.index,
-        targets_required: u8::try_from(o.targets_required).unwrap_or(u8::MAX),
+        targets_required: o.targets_required,
         targets_optional: o.targets_optional,
         target_candidates,
         color_choices: o.color_choices.0,
@@ -500,7 +500,7 @@ pub(crate) fn ask_of(
                 subject: r(*subject),
                 total: cost_obs(total),
                 remaining: cost_obs(remaining),
-                life: u8::try_from(*life).unwrap_or(u8::MAX),
+                life: *life,
                 life_payable: *life_payable,
                 verb: question.verb.to_string(),
                 options: options(os, refs, &mut perms),
@@ -545,8 +545,8 @@ pub(crate) fn ask_of(
                 purpose: purpose_name(purpose),
                 candidates,
                 optional: *optional,
-                least: u8::try_from(*least).unwrap_or(u8::MAX),
-                count: u8::try_from(*count).unwrap_or(u8::MAX),
+                least: *least,
+                count: *count,
                 any_number: *any_number,
                 slot_player: slot_player.map(|p| p.0),
                 total,
@@ -685,14 +685,11 @@ pub(crate) fn ask_of(
             ..
         } => {
             source = r(*s);
-            // The observation keeps its byte-wide features, as `Craft`'s do (a bot's input, not a rule: the request keeps the whole number).
-            let narrow = |v: u32| u8::try_from(v).unwrap_or(u8::MAX);
-            let values: Vec<u8> = values.iter().map(|&v| narrow(v)).collect();
-            let (cards, values) = sorted_with(cards.iter().map(|&id| r(id)).collect(), &values);
+            let (cards, values) = sorted_with(cards.iter().map(|&id| r(id)).collect(), values);
             AskKind::CollectEvidence {
                 cards,
                 values,
-                minimum: narrow(*minimum),
+                minimum: *minimum,
             }
         }
         RequestKind::Craft {
@@ -705,8 +702,8 @@ pub(crate) fn ask_of(
             source = r(*s);
             AskKind::Craft {
                 cards: rs(cards),
-                minimum: u8::try_from(*minimum).unwrap_or(u8::MAX),
-                maximum: u8::try_from(*maximum).unwrap_or(u8::MAX),
+                minimum: *minimum,
+                maximum: *maximum,
             }
         }
         RequestKind::RemoveCounters {
@@ -745,7 +742,7 @@ pub(crate) fn ask_of(
             AskKind::ChooseDividedTargets {
                 candidates,
                 total: *total,
-                max_targets: u8::try_from(*max_targets).unwrap_or(u8::MAX),
+                max_targets: *max_targets,
                 optional: *optional,
             }
         }
@@ -758,24 +755,17 @@ pub(crate) fn ask_of(
             costs,
             can_pay,
         } => {
-            // The most creatures that may attack each defender (CR 508.1c), as `AttackRules::limits` has them: u8::MAX where
-            // nothing caps it. A cap of 255 or more reads as u8::MAX, "no cap", for the AI's mask only; the validator still
-            // judges the declaration against the real cap.
-            let cap = |at: Target| {
-                requirements
-                    .limits
-                    .iter()
-                    .find(|l| l.0 == at)
-                    .map_or(u8::MAX, |l| u8::try_from(l.1).unwrap_or(u8::MAX))
-            };
-            let mut capped: Vec<(Ref, u8)> = players
+            // The most creatures that may attack each defender (CR 508.1c), as `AttackRules::limits` has them: u32::MAX where
+            // nothing caps it.
+            let cap = |at: Target| requirements.limits.iter().find(|l| l.0 == at).map_or(u32::MAX, |l| l.1);
+            let mut capped: Vec<(Ref, u32)> = players
                 .iter()
                 .map(|&p| (Ref::Player(p.0), cap(Target::Player(p))))
                 .chain(planeswalkers.iter().chain(battles).map(|&id| (r(id), cap(Target::Object(id)))))
                 .collect();
             capped.sort();
             let defenders: Vec<Ref> = capped.iter().map(|d| d.0).collect();
-            let max_attackers: Vec<u8> = capped.iter().map(|d| d.1).collect();
+            let max_attackers: Vec<u32> = capped.iter().map(|d| d.1).collect();
             // What each attack obeys of the requirements (CR 508.1d), by the engine's own count.
             let targets: Vec<Target> = players
                 .iter()
@@ -857,11 +847,11 @@ pub(crate) fn ask_of(
             requirements,
         } => {
             // The fewest and most creatures that may block each attacker (CR 702.111b, 509.1b), as the host's prompt reads them.
-            let mut limits: Vec<(Ref, u8, u8)> = attackers
+            let mut limits: Vec<(Ref, u32, u32)> = attackers
                 .iter()
                 .map(|&a| {
                     let (least, most) = requirements.limits_of(a);
-                    (r(a), u8::try_from(least).unwrap_or(u8::MAX), u8::try_from(most).unwrap_or(u8::MAX))
+                    (r(a), least, most)
                 })
                 .collect();
             limits.sort();
@@ -889,7 +879,7 @@ pub(crate) fn ask_of(
                 attackers,
                 allowed: pairs(allowed),
                 required: pairs(&required),
-                most: u8::try_from(requirements.most).unwrap_or(u8::MAX),
+                most: requirements.most,
                 min_blockers,
                 max_blockers,
                 capacities,
@@ -897,7 +887,7 @@ pub(crate) fn ask_of(
             }
         }
         RequestKind::DiscardToHandSize { count, hand } => AskKind::DiscardToHandSize {
-            count: u8::try_from(*count).unwrap_or(u8::MAX),
+            count: *count,
             hand: rs(hand),
         },
         RequestKind::Mulligan { mulligans } => AskKind::Mulligan {

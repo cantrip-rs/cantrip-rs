@@ -1,0 +1,39 @@
+# Discarding to maximum hand size (CR 514.1) discards every card over the maximum, however many: no fewer are asked for
+# than the hand holds past it. Turn 1: Black Lotuses, Mox Jet and a Swamp pay for Peer into the Abyss on Bot1 itself, which
+# draws half its library of 530 cards, 265 (CR 121.1), and loses half its life (10). At the cleanup step Bot1 holds 267
+# cards with a maximum of seven, and discards 260 of them, not 255.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Swamp
+Peer into the Abyss
+Island
+Island
+Island x530
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Peer into the Abyss.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 267
+? Bot1.Library.Count = 265
+? Bot1.Life = 10
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 7
+Bot1.Library.Count = 265
+Bot1.Graveyard.Count = 263

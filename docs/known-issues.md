@@ -971,11 +971,13 @@ control-of-a-player lines. A fix gives each line its own tooltip text (or none),
 **Notes.** The engine is right; only what the network sees is short. `cantrip_obs::encode` holds a position in at most
 128 tokens and cuts a step's options past what fits (after the game, the players and a token for each place's objects);
 when the option chosen is one of those cut, the network cannot be shown the answer, and the recorder
-(`cantrip_ai::record`) skips that step with "chosen option cut by the cap". Two kinds reach it, both listed in the
+(`cantrip_ai::record`) skips that step with "chosen option cut by the cap". Five kinds reach it, all listed in the
 test's `EXPECTED`. A "choose a creature type" question (Arcane Adaptation, Conspiracy, Artificial Evolution and the
-like) offers every creature type, some 300 options: 166 answers of the whole corpus's 28,887 scenarios. A choice of
-cards among hundreds (Ulamog, the Defiler's annihilator sacrificing past 255 permanents) offers a card a step: each pick
-that falls past the first options of its step. Generation 0's decks ask no such question. In play nothing breaks: the
+like) offers every creature type, some 300 options: 166 answers of the whole corpus's 28,895 scenarios. A choice of
+cards among hundreds (Ulamog, the Defiler's annihilator sacrificing past 255 permanents), a discard to hand size from a
+hand of hundreds, an "any number of targets" slot among hundreds of candidates (Rabid Attack) and a craft's materials
+among hundreds (Altar of the Wretched) each offer a card a step: each pick that falls past the first options of its
+step. Generation 0's decks ask no such question. In play nothing breaks: the
 network rates only the options it is shown, so its walk picks among those (a cut option gets no policy weight), and the
 search keeps every legal option of the step, the cut ones with no prior; the answer is legal either way, only the
 choice is narrower. A fix splits a long list into steps (a first letter, then the name) in `cantrip_obs::factor`, or
@@ -983,7 +985,10 @@ ranks the options by the game before cutting.
 
 **Scenarios.** the corpus's creature-type choices whose type falls past the cut, which the recorder's ignored
 whole-corpus run counts (`cargo test --profile checked -p cantrip-ai --test record -- --ignored`), and
-`ulamog-the-defiler-annihilates-past-255-counters-and-permanents`, which `scenarios_that_once_failed_record` checks.
+`ulamog-the-defiler-annihilates-past-255-counters-and-permanents`,
+`discard-to-hand-size-discards-every-card-past-255-over-the-maximum`,
+`rabid-attack-targets-past-255-of-any-number-of-creatures` and `altar-of-the-wretched-crafts-with-past-255-creatures`,
+which `scenarios_that_once_failed_record` checks.
 
 ### KI-142: The AI encoder cannot tell apart options that differ only by their grant, or a companion from exiling to pay
 

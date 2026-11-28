@@ -1,0 +1,63 @@
+# "Any number of target creatures you control" (CR 115.1d, 601.2c) takes as many as are chosen, however many: Rabid
+# Attack gives +1/+0 to each of 300 Goblins, not 255. Turn 1: Black Lotuses pay for Doubling Season and Krenko, Mob Boss.
+# Krenko doubles into 3, 9, 27, 81, 243 and 729 Goblins on turns 3 to 13 (each X doubled again). Turn 13: a Mountain and
+# a Swamp pay for Rabid Attack, which targets the first 300 Goblin tokens; the 301st and Krenko are left as they were.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x4
+Doubling Season
+Krenko, Mob Boss
+Swamp
+Rabid Attack
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Doubling Season.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Krenko, Mob Boss.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T9 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T11 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T11 Bot1.Main2]
+? Bot1.Battlefield.Count = 246
+[T13 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Battlefield.Count = 732
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rabid Attack.Cast
+Bot1.Target(Goblin Token#1; Goblin Token#2; Goblin Token#3; Goblin Token#4; Goblin Token#5; Goblin Token#6; Goblin Token#7; Goblin Token#8; Goblin Token#9; Goblin Token#10; Goblin Token#11; Goblin Token#12; Goblin Token#13; Goblin Token#14; Goblin Token#15; Goblin Token#16; Goblin Token#17; Goblin Token#18; Goblin Token#19; Goblin Token#20; Goblin Token#21; Goblin Token#22; Goblin Token#23; Goblin Token#24; Goblin Token#25; Goblin Token#26; Goblin Token#27; Goblin Token#28; Goblin Token#29; Goblin Token#30; Goblin Token#31; Goblin Token#32; Goblin Token#33; Goblin Token#34; Goblin Token#35; Goblin Token#36; Goblin Token#37; Goblin Token#38; Goblin Token#39; Goblin Token#40; Goblin Token#41; Goblin Token#42; Goblin Token#43; Goblin Token#44; Goblin Token#45; Goblin Token#46; Goblin Token#47; Goblin Token#48; Goblin Token#49; Goblin Token#50; Goblin Token#51; Goblin Token#52; Goblin Token#53; Goblin Token#54; Goblin Token#55; Goblin Token#56; Goblin Token#57; Goblin Token#58; Goblin Token#59; Goblin Token#60; Goblin Token#61; Goblin Token#62; Goblin Token#63; Goblin Token#64; Goblin Token#65; Goblin Token#66; Goblin Token#67; Goblin Token#68; Goblin Token#69; Goblin Token#70; Goblin Token#71; Goblin Token#72; Goblin Token#73; Goblin Token#74; Goblin Token#75; Goblin Token#76; Goblin Token#77; Goblin Token#78; Goblin Token#79; Goblin Token#80; Goblin Token#81; Goblin Token#82; Goblin Token#83; Goblin Token#84; Goblin Token#85; Goblin Token#86; Goblin Token#87; Goblin Token#88; Goblin Token#89; Goblin Token#90; Goblin Token#91; Goblin Token#92; Goblin Token#93; Goblin Token#94; Goblin Token#95; Goblin Token#96; Goblin Token#97; Goblin Token#98; Goblin Token#99; Goblin Token#100; Goblin Token#101; Goblin Token#102; Goblin Token#103; Goblin Token#104; Goblin Token#105; Goblin Token#106; Goblin Token#107; Goblin Token#108; Goblin Token#109; Goblin Token#110; Goblin Token#111; Goblin Token#112; Goblin Token#113; Goblin Token#114; Goblin Token#115; Goblin Token#116; Goblin Token#117; Goblin Token#118; Goblin Token#119; Goblin Token#120; Goblin Token#121; Goblin Token#122; Goblin Token#123; Goblin Token#124; Goblin Token#125; Goblin Token#126; Goblin Token#127; Goblin Token#128; Goblin Token#129; Goblin Token#130; Goblin Token#131; Goblin Token#132; Goblin Token#133; Goblin Token#134; Goblin Token#135; Goblin Token#136; Goblin Token#137; Goblin Token#138; Goblin Token#139; Goblin Token#140; Goblin Token#141; Goblin Token#142; Goblin Token#143; Goblin Token#144; Goblin Token#145; Goblin Token#146; Goblin Token#147; Goblin Token#148; Goblin Token#149; Goblin Token#150; Goblin Token#151; Goblin Token#152; Goblin Token#153; Goblin Token#154; Goblin Token#155; Goblin Token#156; Goblin Token#157; Goblin Token#158; Goblin Token#159; Goblin Token#160; Goblin Token#161; Goblin Token#162; Goblin Token#163; Goblin Token#164; Goblin Token#165; Goblin Token#166; Goblin Token#167; Goblin Token#168; Goblin Token#169; Goblin Token#170; Goblin Token#171; Goblin Token#172; Goblin Token#173; Goblin Token#174; Goblin Token#175; Goblin Token#176; Goblin Token#177; Goblin Token#178; Goblin Token#179; Goblin Token#180; Goblin Token#181; Goblin Token#182; Goblin Token#183; Goblin Token#184; Goblin Token#185; Goblin Token#186; Goblin Token#187; Goblin Token#188; Goblin Token#189; Goblin Token#190; Goblin Token#191; Goblin Token#192; Goblin Token#193; Goblin Token#194; Goblin Token#195; Goblin Token#196; Goblin Token#197; Goblin Token#198; Goblin Token#199; Goblin Token#200; Goblin Token#201; Goblin Token#202; Goblin Token#203; Goblin Token#204; Goblin Token#205; Goblin Token#206; Goblin Token#207; Goblin Token#208; Goblin Token#209; Goblin Token#210; Goblin Token#211; Goblin Token#212; Goblin Token#213; Goblin Token#214; Goblin Token#215; Goblin Token#216; Goblin Token#217; Goblin Token#218; Goblin Token#219; Goblin Token#220; Goblin Token#221; Goblin Token#222; Goblin Token#223; Goblin Token#224; Goblin Token#225; Goblin Token#226; Goblin Token#227; Goblin Token#228; Goblin Token#229; Goblin Token#230; Goblin Token#231; Goblin Token#232; Goblin Token#233; Goblin Token#234; Goblin Token#235; Goblin Token#236; Goblin Token#237; Goblin Token#238; Goblin Token#239; Goblin Token#240; Goblin Token#241; Goblin Token#242; Goblin Token#243; Goblin Token#244; Goblin Token#245; Goblin Token#246; Goblin Token#247; Goblin Token#248; Goblin Token#249; Goblin Token#250; Goblin Token#251; Goblin Token#252; Goblin Token#253; Goblin Token#254; Goblin Token#255; Goblin Token#256; Goblin Token#257; Goblin Token#258; Goblin Token#259; Goblin Token#260; Goblin Token#261; Goblin Token#262; Goblin Token#263; Goblin Token#264; Goblin Token#265; Goblin Token#266; Goblin Token#267; Goblin Token#268; Goblin Token#269; Goblin Token#270; Goblin Token#271; Goblin Token#272; Goblin Token#273; Goblin Token#274; Goblin Token#275; Goblin Token#276; Goblin Token#277; Goblin Token#278; Goblin Token#279; Goblin Token#280; Goblin Token#281; Goblin Token#282; Goblin Token#283; Goblin Token#284; Goblin Token#285; Goblin Token#286; Goblin Token#287; Goblin Token#288; Goblin Token#289; Goblin Token#290; Goblin Token#291; Goblin Token#292; Goblin Token#293; Goblin Token#294; Goblin Token#295; Goblin Token#296; Goblin Token#297; Goblin Token#298; Goblin Token#299; Goblin Token#300)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main2]
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Count = 732
+Bot1.Battlefield.Goblin Token#1.Power = 2
+Bot1.Battlefield.Goblin Token#256.Power = 2
+Bot1.Battlefield.Goblin Token#300.Power = 2
+Bot1.Battlefield.Goblin Token#301.Power = 1
+Bot1.Battlefield.Krenko, Mob Boss.Power = 3
+Bot1.Graveyard.Count = 5
