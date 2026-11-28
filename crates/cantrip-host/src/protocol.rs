@@ -815,6 +815,12 @@ pub struct ActionOptionMessage {
     pub target_candidates: Vec<TargetMessage>,
     /// For a mana ability: the mana it would add.
     pub produces: Vec<ManaTypeView>,
+    /// That the engine could not rule out paying for the action: true on every action offered, since the engine offers only
+    /// those (`cantrip_rules` judges a cost against an upper bound of what the payer could do, `ManaFeed`). Not exhaustive
+    /// and never a guarantee: an action no line of play can pay for may be offered - an escape with too few other cards
+    /// beside a painland, whose mana ability's own effect is not worked out ahead of the payment - and is taken back as it
+    /// is paid (CR 601.2h, 733.1), the seat asked the same priority again with nothing told (`docs/host-protocol.md`). An
+    /// action that can be paid is always offered.
     pub affordable: bool,
     pub produces_of_any_one_color: i32,
     pub has_x: bool,

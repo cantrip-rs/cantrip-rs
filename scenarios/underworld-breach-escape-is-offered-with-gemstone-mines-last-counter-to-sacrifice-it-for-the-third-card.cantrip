@@ -1,0 +1,54 @@
+# Underworld Breach gives each nonland card in Bot1's graveyard escape: its mana cost plus exiling three other cards. On turn 5
+# the graveyard holds three Lightning Bolts, so a Bolt has only two others, and Gemstone Mine stands untapped with its last mining
+# counter. Mana abilities are activated before the costs are paid (CR 601.2g-h), and the Mine's own effect sacrifices it once its
+# last counter is removed to pay for it (CR 605.3a): it is in the graveyard by the time three other cards are exiled. So the
+# escape is offered, the Mine's mana pays the {R}, and the Mine is one of the three cards exiled.
+
+[Bot1 Deck]
+Gemstone Mine
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Underworld Breach
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gemstone Mine.Play
+Bot1.Battlefield.Gemstone Mine.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gemstone Mine.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Underworld Breach.Cast
+Bot1.Pass
+? Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Lightning Bolt
+? Bot1.Battlefield.Gemstone Mine.Counters.Mining = 1
+? Bot1.Battlefield.Gemstone Mine.Tapped = false
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2; Ability: Escape)
+Bot1.Battlefield.Gemstone Mine.Activate(Color: Red)
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 8
+Exile.Count = 3
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield = Mox Ruby; Mountain; Mountain; Underworld Breach

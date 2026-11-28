@@ -340,17 +340,16 @@ public static class AutoPlay
                     continue;
                 }
 
-                // Like a spell: an ability the server says cannot be paid for would be announced, given up on, and
-                // announced again for ever.
-                if (kind == ActionKindView.ActivateAbility && !mana && !option.Affordable)
+                // An action may be announced without the means to pay for it and taken back (CR 733.1), and a bot that
+                // announced it again would never get anywhere. The server offers only what it cannot rule out paying for,
+                // and that is not a guarantee: one taken back here, with nothing told since, is not taken again until
+                // something is (TakenBack). Affordable is the server's word that it could not rule the payment out.
+                if (!option.Affordable && !mana && kind is ActionKindView.CastSpell or ActionKindView.ActivateAbility)
                 {
                     continue;
                 }
 
-                // A spell may be announced without the mana and taken back, but a bot that did would announce the
-                // same spell again on its next turn to act and never get anywhere. The server says which it could pay
-                // for; those are the only ones it tries.
-                if (option.Kind == ActionKindView.CastSpell && !option.Affordable)
+                if (TakenBack.Refused(client, option))
                 {
                     continue;
                 }
@@ -379,6 +378,7 @@ public static class AutoPlay
                     continue;
                 }
 
+                TakenBack.Taking(client, option);
                 client.Answer(new TakeActionAnswer
                 {
                     Kind = option.Kind,

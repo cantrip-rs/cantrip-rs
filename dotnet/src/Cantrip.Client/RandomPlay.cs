@@ -113,6 +113,13 @@ public sealed class RandomPlay : IAutoPlayer
     /// </summary>
     private int? _xMost;
 
+    /// <summary>
+    /// Whether an action offered at priority is one this seat took at the same position and had taken back, nothing having
+    /// been told since (<see cref="TakenBack"/>). Read from the client before each answer, so <see cref="Decide"/> stays free
+    /// of it.
+    /// </summary>
+    private Func<ActionOptionMessage, bool> _takenBack = _ => false;
+
     /// <summary>The spell whose optional cost was last decided, so one decision covers the whole payment.</summary>
     private ViewHandle _unless;
 
@@ -148,7 +155,9 @@ public sealed class RandomPlay : IAutoPlayer
         }
 
         _xMost = XCosts.Most(client);
+        _takenBack = option => TakenBack.Refused(client, option);
         AnswerPayload answer = _draws >= Draws ? asked.Prompt.Default() : Decide(asked.Prompt);
+        _takenBack = _ => false;
 
         // Costs to attack (CR 508.1h-j): a payment given up is remembered, and the declarations of the rest of that turn
         // cost nothing, so a seat that cannot pay does not declare the same attack for ever. So is a payment for an X given
@@ -161,6 +170,12 @@ public sealed class RandomPlay : IAutoPlayer
                 break;
             case (DeclareAttackersPromptMessage attackers, AttackersDeclaredAnswer declared):
                 declared.Attacks = AttackCosts.Within(attackers, declared.Attacks, AttackCosts.Mana(client, attackers));
+                break;
+
+            // An action taken at priority that comes straight back is not drawn again until something is told (TakenBack).
+            case (PriorityPromptMessage priority, TakeActionAnswer taking)
+                when priority.Options.Find(option => option.OptionId == taking.OptionId && option.Kind == taking.Kind && option.Source == taking.Source) is { } taken:
+                TakenBack.Taking(client, taken);
                 break;
         }
 
@@ -243,7 +258,7 @@ public sealed class RandomPlay : IAutoPlayer
     /// </summary>
     private AnswerPayload Priority(PriorityPromptMessage prompt)
     {
-        List<ActionOptionMessage> offered = [.. prompt.Options.Where(Takeable)];
+        List<ActionOptionMessage> offered = [.. prompt.Options.Where(option => Takeable(option) && !_takenBack(option))];
 
         int draw = _random.Next(offered.Count + 1);
         if (draw == offered.Count)
@@ -275,7 +290,9 @@ public sealed class RandomPlay : IAutoPlayer
     /// tapped for mana it had not been asked for would spend the turn on nothing — mana is made while paying a
     /// cost, which is where every prompt that needs it offers the same abilities. And an action the server says
     /// cannot be paid for is not taken, because announcing it, being unable to finish and giving it up (CR 733.1)
-    /// leaves the seat exactly where it was, with the same action offered again.
+    /// leaves the seat exactly where it was, with the same action offered again. The server offers only what it cannot
+    /// rule out paying for, which is no guarantee that it can be paid: one taken back all the same is left out until
+    /// something is told (<see cref="TakenBack"/>).
     /// </para>
     /// </summary>
     private static bool Takeable(ActionOptionMessage option) => option.Kind switch

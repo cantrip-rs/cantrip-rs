@@ -96,6 +96,13 @@ internal static class TacticsBoard
             _transport.Inbound.Enqueue(new PromptMessage { RequestId = requestId, Prompt = prompt });
             Client.Pump();
         }
+
+        /// <summary>Tells the client the log has come as far as <paramref name="sequence"/>, as a batch of events would.</summary>
+        internal void Tell(long sequence)
+        {
+            _transport.Inbound.Enqueue(new EventsMessage { Sequence = sequence });
+            Client.Pump();
+        }
     }
 
     internal static PlayerView View(List<ObjectView> objects, int myLife, int theirLife, int active, TurnStepView step, int turn)

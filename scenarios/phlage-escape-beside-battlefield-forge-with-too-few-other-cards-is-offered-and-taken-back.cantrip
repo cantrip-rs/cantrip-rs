@@ -1,0 +1,57 @@
+# Escape exiles five *other* cards from the graveyard (CR 702.138a), and on turn 5 Bot1's graveyard holds Phlage and only two
+# others, the Arid Mesas cracked on turns 1 and 3. Battlefield Forge stands untapped beside {R}{R}{W}{W} floating. Its mana
+# ability's own effect deals damage, which no graveyard grows by, but the engine does not work such an effect out ahead of a
+# payment: what the mana abilities could feed a cost is an upper bound (CR 601.2g-h), so the escape is offered (issue #3320).
+# Announced, it is taken back as it is paid (CR 601.2h, 733.1): nothing is exiled, the floating mana stays, the Forge is
+# untapped and dealt no damage, and Bot1 is back at the same priority with the escape offered again - the position a bot seat
+# must not announce it from again until something has happened (Cantrip.Client.TakenBack). The twin with untapped Treasures,
+# whose abilities add only their listed mana, is not offered at all:
+# phlage-cannot-escape-with-too-few-other-cards-beside-untapped-treasures.
+
+[Bot1 Deck]
+Arid Mesa
+Mox Ruby
+Mox Pearl
+Phlage, Titan of Fire's Fury
+Battlefield Forge
+Island
+Arid Mesa
+Plateau x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Arid Mesa.Play
+Bot1.Battlefield.Arid Mesa.Activate
+Bot1.Search(Plateau)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plateau.Activate(Ability: {R})
+Bot1.Hand.Phlage, Titan of Fire's Fury.Cast
+Bot1.Target(Bot2)
+[T3 Bot1.Main1]
+Bot1.Hand.Arid Mesa.Play
+Bot1.Battlefield.Arid Mesa.Activate
+Bot1.Search(Plateau)
+[T5 Bot1.Main1]
+Bot1.Hand.Battlefield Forge.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plateau#1.Activate(Ability: {R})
+Bot1.Battlefield.Plateau#2.Activate(Ability: {W})
+? Bot1.Graveyard = Arid Mesa; Phlage, Titan of Fire's Fury; Arid Mesa
+Bot1.Graveyard.Phlage, Titan of Fire's Fury.Cast(Ability: Escape)
+? Stack.Count = 0
+? Bot1.Mana = {W}{W}{R}{R}
+? Bot1.Battlefield.Battlefield Forge.Tapped = false
+
+[Expect]
+Bot1.Graveyard = Arid Mesa; Phlage, Titan of Fire's Fury; Arid Mesa
+Exile.Count = 0
+Bot1.Life = 21
+Bot2.Life = 17

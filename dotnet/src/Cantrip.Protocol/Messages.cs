@@ -2424,9 +2424,14 @@ public sealed class ActionOptionMessage
     public List<ManaTypeView> Produces { get; set; } = [];
 
     /// <summary>
-    /// For a cast: whether the pool plus the player's untapped mana sources could pay for it. Advice only — the spell
-    /// may be announced regardless and taken back if it cannot be paid for — so a client that would rather not try,
-    /// such as a bot, knows not to.
+    /// That the server could not rule out paying for the action: advice, and not exhaustive. The native host sends it
+    /// true on every action it offers, since it offers only those it could not rule out paying for (CR 601.2a, 602.2),
+    /// and that judgment is an upper bound, never a guarantee: what some mana abilities' own effects could do while a
+    /// cost is paid is not worked out ahead of the payment (a painland's or Ancient Tomb's damage, Gemstone Mine's
+    /// sacrifice), so an action that no line of play can pay for may be offered, and is taken back as it is paid
+    /// (CR 601.2h, 733.1). A seat that announces actions by itself must not read it as "this can be paid": one taken back
+    /// is asked again at the same priority with nothing told, and must not be taken again until something is
+    /// (<c>Cantrip.Client.TakenBack</c>, <c>docs/host-protocol.md</c>). An action that can be paid is always offered.
     /// </summary>
     [Key(6)]
     public bool Affordable { get; set; }

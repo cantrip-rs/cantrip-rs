@@ -198,7 +198,7 @@ public sealed class Decisions
         }
 
         List<ActionOptionMessage> offered =
-            [.. prompt.Options.Where(option => Takeable(option) && !_abandoned.Contains(option.Source))];
+            [.. prompt.Options.Where(option => Takeable(option) && !_abandoned.Contains(option.Source) && !TakenBack.Refused(client, option))];
 
         if (offered.Count == 0)
         {
@@ -240,6 +240,7 @@ public sealed class Decisions
 
         ActionOptionMessage option = offered[pick];
         _tappedAfterMana = AutoPlay.ReturnsTappedAfterMana(option);
+        TakenBack.Taking(client, option);
 
         // The X this spell will be cast for, chosen here where the server has said how large it could be, and paid up
         // to over the prompts that follow.
@@ -269,7 +270,9 @@ public sealed class Decisions
     /// had not been asked for would spend the turn on nothing — mana is made while paying a cost, where every prompt
     /// that needs it offers the same abilities. And an action the server says cannot be paid for is not offered,
     /// because announcing it, failing to pay and giving it up (CR 733.1) puts the seat back exactly where it was with
-    /// the same action on the menu — a loop a model would pay for once per lap.
+    /// the same action on the menu — a loop a model would pay for once per lap. The server offers only what it cannot
+    /// rule out paying for, which is no guarantee that it can be paid: one taken back all the same is left off the menu
+    /// until something is told (<see cref="TakenBack"/>).
     /// </para>
     /// </summary>
     private static bool Takeable(ActionOptionMessage option) => option.Kind switch

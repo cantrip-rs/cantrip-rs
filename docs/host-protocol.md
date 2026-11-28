@@ -84,6 +84,19 @@ source or index, is refused with `IllegalAnswer`; an answer without one (0) is t
 source and index, and refused where several do. The rows themselves say what tells them apart (`Description`: "Pay {E} rather
 than its mana cost (Lurrus of the Dream-Den)", "Mystic Forge"). The C# protocol is version 194 for this.
 
+**What a priority offers is not a promise it can be paid.** The engine offers every action it cannot rule out paying for,
+and leaves out only those it can (CR 601.2a, 602.2): an action that can be paid is always offered. The judgment is an upper
+bound, not exhaustive: what a mana ability could feed the rest of a cost before it is paid (CR 601.2g-h) is counted from what
+its cost sacrifices, discards or returns, but where its own effect does more than add its mana (a painland's or a Talisman's
+damage, Ancient Tomb's, Gemstone Mine's sacrifice of itself) that effect is not worked out ahead of the payment, and the cost
+is taken as one it might feed - working it out would mean playing the activation, costs and all, on a copy of the game for
+every answer it could be given, at every priority. So an escape with too few other cards in the graveyard, beside an untapped
+Battlefield Forge, is offered (issue #3320). Announced, it is taken back as it is paid (CR 601.2h, 733.1), and the seat is
+asked the same priority again, with the same action on it and no events (a run given up is told to nobody). An option's
+`Affordable` is true on every action offered and says no more than that. A seat that announces actions by itself must not
+take one again at the same position: the client's bots remember an action taken back with nothing told since and leave it
+alone until an event arrives (`Cantrip.Client.TakenBack`).
+
 A pay-costs prompt that `AnnouncesXOrKicks` (CR 601.2b) is answered with an `AnnounceAnswer` whose `Value` is the X, or the
 times kicked, from the prompt's `LeastAnnounced` to its `MostAnnounced` - one answer however high it goes, so a page steps the
 value itself and sends nothing until it is chosen. A value past `MostAnnounced` is refused with `IllegalAnswer`. Its `IncreaseX` and

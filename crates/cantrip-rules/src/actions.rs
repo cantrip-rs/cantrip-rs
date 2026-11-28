@@ -1981,6 +1981,13 @@ fn tappable_for_mana(cx: &Cx, player: PlayerId) -> Vec<ObjectId> {
 /// Eye Diamond, activated only as an instant, so never while a cost is paid); `opaque` where an ability's own effect does more than its listing says, which may be anything (Gemstone
 /// Mine sacrifices itself, The Great Henge gains life). Each is an upper bound: a cost judged against it is offered where it
 /// could become payable, and the payment, after the mana abilities, refuses it if it did not.
+///
+/// So the offer is not exhaustive, and never a guarantee: an `opaque` effect is not worked out ahead of the payment, and a
+/// painland's, a Talisman's or Ancient Tomb's damage makes an escape with too few other cards look as payable as Gemstone
+/// Mine's last-counter sacrifice truly makes one (issue #3320; `docs/host-protocol.md`). Working one out would mean playing
+/// the activation, its costs and every answer it could be given, on a copy of the game at every priority that reaches here;
+/// the effect alone (`effect_productions`) is run without its cost, and would read a Mine with one counter as feeding
+/// nothing. Never less than the payment could reach: an action that can be paid is always offered.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 struct ManaFeed {
     graveyard: u32,
