@@ -1,0 +1,50 @@
+# "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature" (CR 603.4, 701.27;
+# ruling 2016-04-08: a single player must have cast two), in a game of three. Forgemaster transforms at Bot3's turn-3 upkeep
+# (turn 2 had no spells). On turn 3 Bot1 and Bot2 each cast one Lightning Bolt and Bot3 casts nothing: no one player cast two,
+# so it stays Flameheart Werewolf at Bot1's turn-4 upkeep (counting every player but one would see two). On turn 4 Bot1 casts
+# two Moxen, and it transforms back at Bot2's turn-5 upkeep - not only in its controller's upkeep ("each upkeep").
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Kessig Forgemaster
+Lightning Bolt
+Mox Pearl
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kessig Forgemaster.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Kessig Forgemaster.Power = 2
+Bot2.Hand.Mountain.Play
+[T3 Bot3.Main1]
+? Bot1.Battlefield.Flameheart Werewolf.Power = 3
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Flameheart Werewolf.Power = 3
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T5 Bot2.Main1]
+
+[Expect]
+Bot3.Life = 14
+Bot1.Battlefield.Kessig Forgemaster.Power = 2
+Bot1.Battlefield.Flameheart Werewolf = (absent)

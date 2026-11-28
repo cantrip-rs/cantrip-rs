@@ -1,0 +1,45 @@
+# "At the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature" (CR 603.4, 701.27;
+# ruling 2016-04-08: a single player must have cast two). Forgemaster transforms at turn 3 (turn 2 had no spells). On turn 3
+# Bot1 casts Mox Emerald and Bot2 answers with Lightning Bolt: two spells, one each, so it stays Flameheart Werewolf at the
+# turn-4 upkeep. On turn 4 Bot2 casts two spells (Mox Ruby, Mox Jet), exactly the limit, and it transforms back at Bot1's
+# turn-5 upkeep - another player's spells, in the turn before.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Kessig Forgemaster
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mox Ruby
+Mox Jet
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kessig Forgemaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Flameheart Werewolf.Power = 3
+Bot1.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Flameheart Werewolf.Power = 3
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Kessig Forgemaster.Power = 2
+Bot1.Battlefield.Flameheart Werewolf = (absent)
+Bot1.Life = 17

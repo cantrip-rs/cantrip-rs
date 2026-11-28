@@ -1,0 +1,28 @@
+# "At the beginning of each upkeep, if no spells were cast last turn, transform this creature" (CR 603.4, 701.27): Kessig
+# Forgemaster is cast on turn 1 (three spells that turn). Bot2's upkeep on turn 2 sees those spells and does not transform
+# it; Bot2 casts nothing on turn 2, so Bot1's upkeep on turn 3 transforms it into Flameheart Werewolf (3/2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Kessig Forgemaster
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kessig Forgemaster.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Kessig Forgemaster.Power = 2
+? Bot1.Battlefield.Kessig Forgemaster.Toughness = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Flameheart Werewolf.Power = 3
+Bot1.Battlefield.Flameheart Werewolf.Toughness = 2
+Bot1.Battlefield.Kessig Forgemaster = (absent)

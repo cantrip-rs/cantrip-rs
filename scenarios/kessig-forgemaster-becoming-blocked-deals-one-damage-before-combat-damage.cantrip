@@ -1,0 +1,40 @@
+# "Whenever this creature blocks or becomes blocked by a creature, this creature deals 1 damage to that creature" (CR 509.3b,
+# 603.2): Kessig Forgemaster, cast on turn 1, attacks on turn 3 after Bot2 cast Mox Emerald and Ageless Guardian on turn 2 (so it
+# did not transform at that upkeep, CR 603.4). Ageless Guardian (1/4) block; the trigger deals exactly 1 damage, so with the 2 combat damage the Guardian ends with 3 (a
+# trigger of 0 would leave 2, of 2 would kill it).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Kessig Forgemaster
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Ageless Guardian
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kessig Forgemaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Battlefield.Plains.Activate
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kessig Forgemaster > Bot2)
+Bot2.Block(Ageless Guardian > Kessig Forgemaster)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ageless Guardian.Damage = 3
+Bot1.Graveyard = Kessig Forgemaster
