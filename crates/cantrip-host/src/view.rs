@@ -681,7 +681,7 @@ impl<'a> Projector<'a> {
             } else {
                 PlayerStatusView::Active
             },
-            poison_counters: i32::from(player.poison()),
+            poison_counters: crate::prompt::wire(player.poison()),
             hand_count: s.zone(Zone::hand(p)).len() as i32,
             library_count: s.zone(Zone::library(p)).len() as i32,
             lands_played_this_turn: crate::prompt::wire(player.lands_played),
@@ -690,7 +690,7 @@ impl<'a> Projector<'a> {
             has_citys_blessing: player.citys_blessing,
             has_enduring_story: player.enduring_story,
             speed: player.speed.map(i32::from),
-            energy: i32::from(player.energy()),
+            energy: crate::prompt::wire(player.energy()),
             // Asked of the history: every completion is recorded (CR 309.7).
             dungeons_completed: crate::prompt::wire(count_u32(game.history().select(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(p)).count())),
             ..Default::default()

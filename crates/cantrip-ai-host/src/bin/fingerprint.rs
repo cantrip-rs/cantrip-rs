@@ -504,7 +504,7 @@ struct Snapshot {
     turn: u32,
     probe_card: ObjectId,
     life: [i32; 2],
-    poison: [u8; 2],
+    poison: [u32; 2],
     hands: [HashSet<ObjectId>; 2],
     sizes: [[usize; 3]; 2],
     battlefield: HashSet<ObjectId>,
@@ -602,7 +602,7 @@ fn features(game: &Game, snap: &Snapshot, capped: bool) -> Vec<f32> {
             now[0] as f32 - snap.sizes[i][0] as f32,
             now[1] as f32 - snap.sizes[i][1] as f32,
             now[2] as f32 - snap.sizes[i][2] as f32,
-            f32::from(s.player(p).poison()) - f32::from(snap.poison[i]),
+            s.player(p).poison() as f32 - snap.poison[i] as f32,
         ]);
     }
     for t in &snap.tracked {

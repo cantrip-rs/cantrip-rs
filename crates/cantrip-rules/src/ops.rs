@@ -4841,7 +4841,7 @@ fn apply_damage_with(cx: &mut Cx, event: DamageEvent, view: Option<DamageView>, 
                     None => batch.life.push((p, -i64::from(amount))),
                 }
             }
-            let poison = (if infect { amount } else { 0 } + u32::from(toxic)).min(u32::from(u16::MAX)) as u16;
+            let poison = if infect { amount } else { 0 } + u32::from(toxic);
             if poison > 0 {
                 // "That source's controller" (CR 120.3b) and "that creature's controller" (CR 702.164c) gives them, at once
                 // as results of the one damage, so "if you would put one or more counters" is theirs.
@@ -5556,11 +5556,10 @@ pub fn add_lore_counters(cx: &mut Cx) {
 /// A player gets energy counters, put by `by` (CR 107.14, 122.6), or pays them with a negative `delta` (CR 122.1).
 pub fn change_energy(cx: &mut Cx, player: PlayerId, delta: i32, by: PlayerId) {
     if delta > 0 {
-        counters::put_on_player(cx, player, counters::PlayerCounts { energy: delta.min(u16::MAX as i32) as u16, ..Default::default() }, by);
+        counters::put_on_player(cx, player, counters::PlayerCounts { energy: delta.unsigned_abs(), ..Default::default() }, by);
         return;
     }
-    let pay = (-delta).clamp(0, 255) as u8;
-    cx.st().update_player(player, |p| p.pay_energy(pay));
+    cx.st().update_player(player, |p| p.pay_energy(delta.unsigned_abs()));
 }
 
 /// Proliferate (CR 701.34a): the permanents on the battlefield and the players in the game that have a counter are
@@ -5597,7 +5596,7 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
     let Answer::Targets(chosen) = cx.ask_core(player, ask, false)? else { return Ok(()) };
     // Read every recipient before any replacement runs. All kinds on one recipient are one placement, whether
     // that recipient is a permanent or a player (CR 701.34a); no sequential per-kind player applications.
-    let one = |n: u8| u16::from(n > 0);
+    let one = |n: u32| u32::from(n > 0);
     let mut placements = Vec::new();
     let mut players = Vec::new();
     for target in chosen {
@@ -6579,7 +6578,7 @@ fn face_down_to_reveal(cx: &Cx, which: impl Fn(&Obj) -> bool) -> Vec<(PlayerId, 
 /// A player gets poison counters (CR 122.1f), put on them by `by` (CR 122.6a); ten lose the game as a state-based action
 /// (CR 704.5c).
 pub fn give_poison(cx: &mut Cx, player: PlayerId, amount: u32, by: PlayerId) {
-    counters::put_on_player(cx, player, counters::PlayerCounts { poison: amount.min(u16::MAX as u32) as u16, ..Default::default() }, by);
+    counters::put_on_player(cx, player, counters::PlayerCounts { poison: amount, ..Default::default() }, by);
 }
 
 /// The way `player` loses the game to the next state-based action check (CR 704.5a-c, 704.6c), if they do: 0 or less life,

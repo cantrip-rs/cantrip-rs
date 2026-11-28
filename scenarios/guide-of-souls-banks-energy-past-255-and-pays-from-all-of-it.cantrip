@@ -1,0 +1,57 @@
+# A player's energy counters have no upper limit (CR 107.14, 122.1): Guide of Souls banks one {E} for every other
+# creature entering, 729 in all, and paying {E}{E}{E} leaves 726, not a count stopped at 255. Turn 1: three Black Lotuses
+# and a Mountain pay for the Guide, Krenko, Mob Boss and Doubling Season; Krenko entering banks 1. Krenko then triples
+# the Goblins on turns 3 to 13 (each X doubled): 2, 6, 18, 54, 162 and 486 tokens, each banking one. Turn 13: a Goblin
+# attacks alone and the Guide's attack trigger is paid, the Goblin its only target.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x3
+Guide of Souls
+Krenko, Mob Boss
+Doubling Season
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Guide of Souls.Cast
+Bot1.Hand.Krenko, Mob Boss.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+[Bot1.Main2]
+? Bot1.Energy = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T9 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T11 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T11 Bot1.Main2]
+? Bot1.Energy = 243
+[T13 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T13 Bot1.BeginCombat]
+? Bot1.Energy = 729
+Bot1.Attack(Goblin Token)
+Bot1.Accept
+[T13 Bot1.Main2]
+? Bot1.Energy = 726
+
+[Expect]
+Turn = 13
+Bot1.Energy = 726
+Bot1.Life = 749
+Stack.Count = 0

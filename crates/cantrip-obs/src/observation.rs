@@ -56,8 +56,8 @@ pub struct TurnObs {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PlayerObs {
     pub life: i32,
-    pub poison: u8,
-    pub energy: u8,
+    pub poison: u32,
+    pub energy: u32,
     pub lost: bool,
     pub lands_played: u32,
     pub mulligans: u8,

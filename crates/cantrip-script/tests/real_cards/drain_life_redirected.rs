@@ -78,7 +78,7 @@ fn table() -> &'static CardTable {
 
 /// Bot1 casts `hand` in order (Drain Life last, with X = 2, at `target` when it is a name of a permanent on the battlefield, else
 /// at Bot2), with Bot2 on `bot2_life`. Bot1's life, Bot2's life and Bot2's poison counters once everything has resolved.
-fn play(hand: &[&str], target_name: Option<&str>, bot2_life: i32) -> (i32, i32, u8) {
+fn play(hand: &[&str], target_name: Option<&str>, bot2_life: i32) -> (i32, i32, u32) {
     let names = |list: &[&str]| -> Vec<CardId> { list.iter().map(|n| table().find(n).unwrap_or_else(|| panic!("no card {n}"))).collect() };
     let deck = |hand: &[&str]| {
         let mut deck = names(hand);

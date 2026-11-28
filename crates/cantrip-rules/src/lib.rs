@@ -3306,7 +3306,7 @@ impl cantrip_api::Game for Cx<'_> {
         // Counters the effect's controller puts on the player (CR 122.6, 608.2), a replacement of counters being put
         // applying (Vorinclex's "on a permanent or player").
         let by = self.doer();
-        counters::put_on_player(self, player, counters::PlayerCounts { experience: amount.min(u16::MAX as u32) as u16, ..Default::default() }, by);
+        counters::put_on_player(self, player, counters::PlayerCounts { experience: amount, ..Default::default() }, by);
     }
 
     fn give_poison(&mut self, player: PlayerId, amount: u32) {

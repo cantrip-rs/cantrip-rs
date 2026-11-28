@@ -453,9 +453,9 @@ pub(crate) fn hypothetical(o: &mut Obj, counts: &[i32; CounterKind::COUNT]) {
 /// Counters of a player's kinds (CR 122.1): poison, energy, experience.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct PlayerCounts {
-    pub poison: u16,
-    pub energy: u16,
-    pub experience: u16,
+    pub poison: u32,
+    pub energy: u32,
+    pub experience: u32,
 }
 
 /// One occurrence of counters given to a player, kept separate from other sources' occurrences (CR 120.3b, 120.3g).
@@ -491,7 +491,7 @@ pub(crate) fn retain_players_allowed(cx: &Cx, placements: &mut [PlayerPlacement]
             placement.counts = PlayerCounts::default();
             continue;
         }
-        let banned = |n: u16, kind| n > 0 && crate::static_rules::player_counters_banned(cx, cx.cards(), player, kind);
+        let banned = |n: u32, kind| n > 0 && crate::static_rules::player_counters_banned(cx, cx.cards(), player, kind);
         let counts = &mut placement.counts;
         if banned(counts.poison, PlayerCounter::Poison) {
             counts.poison = 0;

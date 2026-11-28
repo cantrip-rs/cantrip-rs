@@ -1198,7 +1198,7 @@ fn proliferate_from_engine_and_combat_trigger_uses_complete_mixed_batches() {
             let current = 1 + 4 * round;
             let request = g.pending().cloned().unwrap();
             assert!(matches!(request.kind, RequestKind::ChooseTarget { .. }));
-            assert_eq!(g.state.player(ACTIVE).poison(), current);
+            assert_eq!(g.state.player(ACTIVE).poison(), u32::from(current));
             assert_eq!(g.state.obj(creature).counters(CounterKind::PlusOne), i32::from(current));
             g.answer(request.id, ACTIVE, Answer::Targets(vec![Target::Object(creature), Target::Player(ACTIVE)])).unwrap();
             g.run();
@@ -1206,12 +1206,12 @@ fn proliferate_from_engine_and_combat_trigger_uses_complete_mixed_batches() {
                 let request = g.pending().cloned().unwrap();
                 assert_eq!(request.player, player);
                 assert!(matches!(request.kind, RequestKind::ChooseReplacement { .. }));
-                assert_eq!(g.state.player(ACTIVE).poison(), current);
+                assert_eq!(g.state.player(ACTIVE).poison(), u32::from(current));
                 assert_eq!(g.state.obj(creature).counters(CounterKind::PlusOne), i32::from(current));
                 g.answer(request.id, player, Answer::Index(0)).unwrap();
                 g.run();
             }
-            assert_eq!(g.state.player(ACTIVE).poison(), current + 4);
+            assert_eq!(g.state.player(ACTIVE).poison(), u32::from(current + 4));
             assert_eq!(g.state.obj(creature).counters(CounterKind::PlusOne), i32::from(current + 4));
         }
         assert_eq!(g.state.player(FIRST).life, if combat { 19 } else { 20 });

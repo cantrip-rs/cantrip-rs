@@ -2898,12 +2898,13 @@ pub struct Player {
     /// The number of the turn this player's most recent turn was.
     pub turn_began: u32,
     /// Poison counters (CR 122.1f): ten lose the game (CR 704.5c). Private, as an object's counters are (`Obj::counters`):
-    /// read through `poison`, put on only by the put path.
-    poison: u8,
+    /// read through `poison`, put on only by the put path. Each of a player's counts is 32-bit: a token army entering under
+    /// Guide of Souls banks hundreds of energy at once.
+    poison: u32,
     /// Energy counters (CR 107.14, 122.1): a player's own store, gained and paid (`pay_energy`).
-    energy: u8,
+    energy: u32,
     /// Experience counters (CR 122.1): a player's own store, only ever gained.
-    experience: u8,
+    experience: u32,
     /// The city's blessing (CR 702.131): had for the rest of the game once gained.
     pub citys_blessing: bool,
     /// An enduring story (CR 702.195b): had for the rest of the game once gained.
@@ -3713,22 +3714,22 @@ impl Player {
     }
 
     /// Poison counters (CR 122.1f).
-    pub fn poison(&self) -> u8 {
+    pub fn poison(&self) -> u32 {
         self.poison
     }
 
     /// Energy counters (CR 107.14).
-    pub fn energy(&self) -> u8 {
+    pub fn energy(&self) -> u32 {
         self.energy
     }
 
     /// Experience counters (CR 122.1).
-    pub fn experience(&self) -> u8 {
+    pub fn experience(&self) -> u32 {
         self.experience
     }
 
     /// Pays `n` energy (CR 107.14): energy counters taken off, never below none. Not putting counters.
-    pub fn pay_energy(&mut self, n: u8) {
+    pub fn pay_energy(&mut self, n: u32) {
         self.energy = self.energy.saturating_sub(n);
     }
 
@@ -3738,13 +3739,12 @@ impl Player {
     }
 
     /// The write of the put path for a player's counters: only `cantrip_rules::counters` calls this (see
-    /// `Obj::put_path_add`). Each kind stops at 255.
+    /// `Obj::put_path_add`).
     #[doc(hidden)]
-    pub fn put_path_add(&mut self, poison: u16, energy: u16, experience: u16) {
-        let add = |n: u8, more: u16| (n as u32 + more as u32).min(255) as u8;
-        self.poison = add(self.poison, poison);
-        self.energy = add(self.energy, energy);
-        self.experience = add(self.experience, experience);
+    pub fn put_path_add(&mut self, poison: u32, energy: u32, experience: u32) {
+        self.poison += poison;
+        self.energy += energy;
+        self.experience += experience;
     }
 
     /// Spends `n` mana of one kind from the pool, the ordinary mana of that kind before the mana that lasts.

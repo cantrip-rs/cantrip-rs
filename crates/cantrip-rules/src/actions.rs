@@ -911,9 +911,9 @@ fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Co
     }
     // A cost of separate parts keeps each part's life and energy with it.
     let (required, energy) = if cost.components.is_empty() {
-        (cost.life, cost.energy)
+        (cost.life, u32::from(cost.energy))
     } else {
-        parts_of(cost).fold((0, 0), |(l, e), p| (l + p.life, e + p.energy))
+        parts_of(cost).fold((0, 0), |(l, e), p| (l + p.life, e + u32::from(p.energy)))
     };
     let mut phyrexian: u64 = cost.mana.phyrexian.iter().map(|&n| u64::from(n)).sum();
     let mut mana_owed = !cost.mana.is_zero();
@@ -1048,7 +1048,7 @@ fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &
     }
     // Energy is paid from the payer's counters (CR 107.14, 118.3): payable only with at least that many. Both are judged
     // again once the mana is paid (`rest_payable`).
-    if !life_paid && (cx.s().player(controller).energy() < cost.energy || !can_pay_life_for(cx, controller, cost.life, paid)) && !fed().opaque {
+    if !life_paid && (cx.s().player(controller).energy() < u32::from(cost.energy) || !can_pay_life_for(cx, controller, cost.life, paid)) && !fed().opaque {
         return false;
     }
     // CR 101.2, 701.21a: a permanent a static ability says can't be sacrificed for this cost can't pay "sacrifice this".
@@ -2295,7 +2295,7 @@ fn pay_discards(cx: &mut Cx, chosen: &Discarding) {
 /// mana abilities activated while paying it (CR 601.2g) may have spent energy or life the rest of the cost needs. `paid` is
 /// what the cost is paid for (`payable_life_for`).
 fn rest_payable(cx: &Cx, player: PlayerId, energy: u32, life: u32, paid: Option<CostFor>) -> bool {
-    u32::from(cx.s().player(player).energy()) >= energy && can_pay_life_for(cx, player, life, paid)
+    cx.s().player(player).energy() >= energy && can_pay_life_for(cx, player, life, paid)
 }
 
 /// Pays the life and counters parts of a cost.
@@ -3206,7 +3206,7 @@ fn order_matters(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: PaymentS
         let mark = cx.s().mark();
         cx.st().update_player(player, |p| {
             p.life -= life as i32;
-            p.pay_energy(energy.min(u32::from(u8::MAX)) as u8);
+            p.pay_energy(energy);
         });
         let changed = seen(cx) != before;
         cx.st().revert(mark);
@@ -3601,7 +3601,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
             let asker = Asker { instance: None, source: asked_as, controller: player, by, spell: matches!(scope, PaymentScope::Spell) && asked_as == spell };
             match step {
             SpellPayment::Life { amount, .. } => can_pay_life_for(cx, player, *amount, scope.paid_for()).then_some(i),
-            SpellPayment::Energy { amount, .. } => (u32::from(cx.s().player(player).energy()) >= *amount).then_some(i),
+            SpellPayment::Energy { amount, .. } => (cx.s().player(player).energy() >= *amount).then_some(i),
             SpellPayment::CountersAmong { cost, .. } => {
                 let among = cost.remove_counters_among?;
                 let available = counter_pools(cx, spell, player, among, scope.by()).iter().map(|p| p.count).sum::<u32>();

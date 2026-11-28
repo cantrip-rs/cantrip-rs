@@ -57,9 +57,9 @@ pub fn double_counters_apply(proposal: &mut Proposal) {
             }
         }
         Proposal::PlayerCounters(c) => {
-            c.poison = c.poison.saturating_mul(2);
-            c.energy = c.energy.saturating_mul(2);
-            c.experience = c.experience.saturating_mul(2);
+            c.poison *= 2;
+            c.energy *= 2;
+            c.experience *= 2;
         }
         _ => {}
     }

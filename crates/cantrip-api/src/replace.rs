@@ -163,9 +163,9 @@ pub struct PlayerCounters {
     /// The player who puts them, always one, as for `CounterPlacement::putter`: the controller of a source whose damage
     /// gives poison counters (CR 120.3b, 702.90b), or of the spell or ability whose effect does.
     pub putter: PlayerId,
-    pub poison: u16,
-    pub energy: u16,
-    pub experience: u16,
+    pub poison: u32,
+    pub energy: u32,
+    pub experience: u32,
 }
 
 /// An instruction to draw cards, before any of the individual draws (CR 121.2a).
