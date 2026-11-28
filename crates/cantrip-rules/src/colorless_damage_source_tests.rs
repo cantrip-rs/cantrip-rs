@@ -257,6 +257,33 @@ fn a_source_that_has_left_is_judged_as_the_permanent_it_last_was() {
     assert_eq!(cx.damage(rakdos, Target::Object(firewalker), 2), 2);
 }
 
+/// "The next time a red source of your choice would deal damage to you" (CR 609.7a-b): under the effect, a black-and-red
+/// creature is no red source to choose, and a shield made for it before the effect began rechecks it as it would deal damage
+/// and prevents nothing - so it is not used up (CR 609.7b) - and prevents its damage again once the effect has ended.
+#[test]
+fn a_red_source_shield_sees_a_colorless_source_both_as_chosen_and_as_rechecked() {
+    let mut g = game();
+    let circle = on_battlefield(&mut g, &CIRCLE, THEM);
+    let rakdos = on_battlefield(&mut g, &RAKDOS, YOU);
+    let candidates = [rakdos];
+    let choice = select::Choice { chooser: THEM, source: circle, candidates: &candidates, selected: &[] };
+    assert_eq!(prevention::source_of_colors::<RED_SET>(&context(&mut g, rakdos), &choice, 0).addable_cards(&choice), [rakdos], "a red source to choose");
+    let flame = on_battlefield(&mut g, &FLAME, YOU);
+    assert!(prevention::source_of_colors::<RED_SET>(&context(&mut g, rakdos), &choice, 0).addable_cards(&choice).is_empty(), "no red source of damage to choose");
+
+    let card = g.state.obj(circle).card;
+    let mut cx = context(&mut g, rakdos);
+    cx.add_effect(circle, rakdos, EffectKind::Prevention { card, index: 0, to: Target::Player(THEM), shield: Shield::NextTime }, Duration::EndOfTurn);
+    cx.end_sentence();
+    assert_eq!(cx.damage(rakdos, Target::Player(THEM), 2), 2, "the shield rechecks the source and doesn't apply");
+    assert!(cx.s().effects.iter().any(|e| e.affected == rakdos), "it prevented nothing and is not used up");
+    drop(cx);
+    remove(&mut g, flame);
+    let mut cx = context(&mut g, rakdos);
+    assert_eq!(cx.damage(rakdos, Target::Player(THEM), 2), 0, "red again, the shield prevents it");
+    assert!(!cx.s().effects.iter().any(|e| e.affected == rakdos), "and is used up");
+}
+
 /// "It does not change the color of the source, so that things that trigger on a red spell doing damage will still trigger":
 /// Justice's "whenever a red creature or spell deals damage" triggers on the black-and-red creature's damage under the effect.
 /// That damage keeps its color (`DamageKind::own_colors`); looked at while the effect applies it has none, and once the effect

@@ -363,9 +363,11 @@ pub fn next_time_source_of_colors_would_damage_you<const COLORS: u8>(g: &mut dyn
     next_time_source_would_damage_you(g, item, 0, rule)
 }
 
-/// Whether `id` is one of the colors `COLORS` (a `ColorSet`'s bits) as the text of `source` words them (CR 612).
+/// Whether `id` is one of the colors `COLORS` (a `ColorSet`'s bits) as the text of `source` words them (CR 612), as a source
+/// of damage (`Query::damage_source_chars`): colorless while a static ability makes it a colorless source of damage (Ghostly
+/// Flame), both as it is chosen (CR 609.7a) and as the shield rechecks it (CR 609.7b).
 fn is_of_colors<const COLORS: u8>(q: &dyn Query, source: ObjectId, id: ObjectId) -> bool {
-    let colors = q.chars(id).colors;
+    let colors = q.damage_source_chars(id).colors;
     Color::ALL.into_iter().any(|c| ColorSet(COLORS).has(c) && colors.has(q.words(source).color(c)))
 }
 
@@ -382,8 +384,9 @@ pub fn from_chosen_source_of_colors<const COLORS: u8>(q: &dyn Query, asker: &Ask
 
 /// A `PreventionDef::applies` for "prevent all damage that would be dealt to enchanted creature by sources of the chosen color"
 /// (CR 615.1, 303.4m): damage dealt to the creature the Aura is attached to by a source of the color the Aura's controller
-/// chose as it entered (`Entering::chosen_color`). Prismatic Ward and Chromatic Armor print it.
+/// chose as it entered (`Entering::chosen_color`), the source's color as a source of damage (`Query::damage_source_chars`).
+/// Prismatic Ward and Chromatic Armor print it.
 pub fn enchanted_creature_from_sources_of_chosen_color(q: &dyn Query, asker: &Asker, e: &DamageEvent) -> bool {
-    q.state().chosen_color(q.linked_to(asker)).is_some_and(|chosen| q.chars(e.source).colors.has(chosen))
+    q.state().chosen_color(q.linked_to(asker)).is_some_and(|chosen| q.damage_source_chars(e.source).colors.has(chosen))
         && matches!(e.target, Target::Object(o) if q.attached_to(asker.source) == Some(o))
 }
