@@ -3043,11 +3043,20 @@ enum Control {
 /// (`Marks::control_base`). A source whose controller has left the game gives them nothing (CR 800.4a), and none applies to
 /// its own source.
 pub fn control_order(cards: &CardTable, state: &GameState, log: &[Record]) -> Vec<(ObjectId, PlayerId, bool)> {
+    control_order_holding(cards, state, log, &[])
+}
+
+/// `control_order` with the permanents of `held` kept by the player beside each, whom no effect moves them from (CR 101.2: a
+/// change of control that can't happen, `ops::control_settled`): each is controlled by that player from the start, no
+/// effect applies to it, and what reads its controller - an effect whose source it is - reads that player. Each is reported
+/// as it stands, with the mark of an effect's control it has now.
+pub fn control_order_holding(cards: &CardTable, state: &GameState, log: &[Record], held: &[(ObjectId, PlayerId)]) -> Vec<(ObjectId, PlayerId, bool)> {
     let objects: Vec<ObjectId> =
         state.battlefield().iter().chain(state.zone(Zone::PHASED_OUT)).copied().filter(|&id| live(state, id)).collect();
+    let holder = |id: ObjectId| held.iter().find(|&&(of, _)| of == id).map(|&(_, by)| by);
     let base = |id: ObjectId| {
         let o = state.obj(id);
-        o.marks.control_base.unwrap_or(o.controller)
+        holder(id).unwrap_or(o.marks.control_base.unwrap_or(o.controller))
     };
     let mut entries: Vec<(u32, u8, Control)> = Vec::new();
     if state.statics_seen {
@@ -3078,6 +3087,7 @@ pub fn control_order(cards: &CardTable, state: &GameState, log: &[Record]) -> Ve
     // What an effect does with the controllers as they stand: each object it applies to, and who gets it.
     let reach = |c: &Control, controllers: &std::collections::HashMap<ObjectId, PlayerId, Quick>| -> Vec<(ObjectId, PlayerId)> {
         match *c {
+            Control::Effect { affected, .. } if holder(affected).is_some() => Vec::new(),
             Control::Effect { affected, to } => vec![(affected, to)],
             Control::Static { source, st, by } => {
                 let who = controllers.get(&source).copied().unwrap_or(state.obj(source).controller);
@@ -3092,6 +3102,7 @@ pub fn control_order(cards: &CardTable, state: &GameState, log: &[Record]) -> Ve
                     // reaches it; it keeps its controller and the resolved effects on it.
                     .filter(|&id| {
                         id != source
+                            && holder(id).is_none()
                             && state.obj(id).zone.is(ZoneKind::Battlefield)
                             && firsts.get(&id).is_some_and(|first| (st.affects)(&view, source, id, first))
                     })
@@ -3140,7 +3151,13 @@ pub fn control_order(cards: &CardTable, state: &GameState, log: &[Record]) -> Ve
         }
         remaining.remove(next);
     }
-    objects.iter().map(|&id| (id, controllers[&id], affected.contains(&id))).collect()
+    objects
+        .iter()
+        .map(|&id| match holder(id) {
+            Some(by) => (id, by, state.obj(id).marks.control_base.is_some()),
+            None => (id, controllers[&id], affected.contains(&id)),
+        })
+        .collect()
 }
 
 /// The layer a resolved effect of this kind applies in (CR 613.1), as `apply_effect` applies it; none for an effect that

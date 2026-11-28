@@ -3543,6 +3543,15 @@ pub type ManaLostBecomesRule = fn(&dyn Query, &Asker, PlayerId) -> Option<Mana>;
 /// Lynx), "Your opponents can't gain life" (Knight of Dusk's Shadow). `cantrip_mechanics::statics` has both.
 pub type LifeGainRule = fn(&dyn Query, &Asker, PlayerId) -> bool;
 
+/// A static ability that says a player can't gain control of a permanent (CR 101.2, 613.1b): true when `player` can't
+/// gain control of the permanent `permanent`. Asked only as layer 2 would change that permanent's controller from the player
+/// who controls it now to `player`, of the game as it is before the change - who controls the permanent and the source now
+/// (`Query::controller`), whether the source is tapped - so a rule about "artifacts you control" protects its controller's
+/// current artifacts, whoever that is. See `cantrip_rules::static_rules::cant_gain_control` for what a refused change
+/// does. "As long as this creature is untapped, ... other players can't gain control of [noncreature artifacts you
+/// control]" (Guardian Beast, the one printed card).
+pub type ControlBan = fn(&dyn Query, &Asker, ObjectId, PlayerId) -> bool;
+
 /// A static ability that limits the cards a player can draw (CR 121.2b, 121.3, 614.17): true when `player` can't draw `n` more
 /// cards right now, the card about to be drawn being the first of them. "Each player can't draw more than one card each
 /// turn" (Spirit of the Labyrinth), "each opponent can't draw more than one card each turn" (Narset, Parter of Veils;
@@ -4405,6 +4414,9 @@ pub struct CardDef {
     /// Its static abilities that stop players from gaining life (CR 119.7), while it is on the battlefield: the gain, the
     /// part of an exchange or a new life total that would raise the total, does not happen (CR 119.5).
     pub cant_gain_life: &'static [LifeGainRule],
+    /// Its static abilities that stop players from gaining control of permanents (CR 101.2, 613.1b), while it is on the
+    /// battlefield with its abilities and its controller is in the game. See `ControlBan`.
+    pub control_bans: &'static [ControlBan],
     /// Its static abilities that stop players from losing life (CR 119.8), while it is on the battlefield with its abilities:
     /// the loss - damage's, a payment's, an effect's, a new life total's that would lower the total - does not happen, and a
     /// cost that pays more than 0 life can't be paid.
@@ -4722,6 +4734,7 @@ impl CardDef {
         mana_kept: &[],
         mana_lost_becomes: &[],
         cant_gain_life: &[],
+        control_bans: &[],
         cant_lose_life: &[],
         cant_draw: &[],
         coin_flip_rules: &[],

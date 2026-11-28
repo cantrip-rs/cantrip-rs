@@ -6044,7 +6044,7 @@ fn enter_attacking_by_choice(cx: &mut Cx, entered: &[ObjectId]) {
 /// Settles one phased-out permanent from layer 2's order (`layers::control_order`): settled only where the rules ask who
 /// controls it though it is treated as not existing (CR 800.4a, 702.26n: a player leaving).
 fn settle_controller(cx: &mut Cx, id: ObjectId) -> bool {
-    let order = layers::control_order(cx.cards(), cx.s(), &cx.g.log);
+    let (order, _) = control_settled(cx);
     match order.into_iter().find(|&(of, _, _)| of == id) {
         Some((_, controller, by_effect)) => write_controller(cx, id, controller, by_effect),
         None => false,
@@ -6396,7 +6396,34 @@ pub fn end_lapsed_conditions(cx: &mut Cx) -> bool {
     true
 }
 
-/// Settles the controller of every permanent (CR 613.1b, layer 2) as layer 2's order says (`layers::control_order`): the
+/// What layer 2 makes of every permanent's controller (`layers::control_order`), with the changes no player may make held
+/// (CR 101.2): a permanent on the battlefield whose controller layer 2 would change to a player who can't gain control of
+/// it (`static_rules::cant_gain_control`, judged on the game as it is, before any change) keeps the controller it has, and
+/// the order is made again with it kept there, as what reads its controller reads the player who still controls it; again
+/// while that holds another. "Can't gain control" forbids the change, the moment control would pass, and nothing else: a
+/// permanent another player already controls is not "theirs" to protect, and control coming back to the protecting player
+/// is theirs to gain. Whether any change was held. Free while no controller would change.
+pub(crate) fn control_settled(cx: &Cx) -> (Vec<(ObjectId, PlayerId, bool)>, bool) {
+    let mut held: Vec<(ObjectId, PlayerId)> = Vec::new();
+    loop {
+        let order = layers::control_order_holding(cx.cards(), cx.s(), &cx.g.log, &held);
+        let s = cx.s();
+        let refused: Vec<(ObjectId, PlayerId)> = order
+            .iter()
+            .filter(|&&(id, to, _)| {
+                let o = s.obj(id);
+                o.zone.is(ZoneKind::Battlefield) && o.controller != to && crate::static_rules::cant_gain_control(cx, cx.cards(), id, to)
+            })
+            .map(|&(id, _, _)| (id, s.obj(id).controller))
+            .collect();
+        if refused.is_empty() {
+            return (order, !held.is_empty());
+        }
+        held.extend(refused);
+    }
+}
+
+/// Settles the controller of every permanent (CR 613.1b, layer 2) as layer 2's order says (`control_settled`): the
 /// control-changing effects in timestamp order unless one depends on another (CR 613.8) - one permanent's controller can
 /// decide whom another's effect gives control to (an Aura's controller), and that is a dependency, not a repetition. Whether
 /// any controller changed. Free while no control-changing effect applies and no permanent's control was ever changed.
@@ -6404,15 +6431,28 @@ pub fn settle_control(cx: &mut Cx) -> bool {
     if !control_may_change(cx) {
         return false;
     }
-    let order = layers::control_order(cx.cards(), cx.s(), &cx.g.log);
     let start = cx.g.log.len();
-    // The board just before the changes, which an ability that triggers on losing control looks back on (CR 603.10d).
-    let moving = order.iter().any(|&(id, controller, _)| cx.s().obj(id).zone.is(ZoneKind::Battlefield) && cx.s().obj(id).controller != controller);
-    let before = moving.then(|| (cx.s().battlefield().to_vec(), crate::settle::Then::now(cx)));
+    let mut before = None;
     let mut changed = false;
-    for (id, controller, by_effect) in order {
-        if cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
-            changed |= write_controller(cx, id, controller, by_effect);
+    // A change of control a "can't gain control" held can be let go by the changes made with it - the permanent that
+    // forbade it changing hands - so control is settled again while a held change is among changes made; each round but
+    // the last changes a controller and holds one, and no more can be held than there are permanents.
+    for _ in 0..=cx.s().battlefield().len() {
+        let (order, held) = control_settled(cx);
+        // The board just before the changes, which an ability that triggers on losing control looks back on (CR 603.10d).
+        let moving = order.iter().any(|&(id, controller, _)| cx.s().obj(id).zone.is(ZoneKind::Battlefield) && cx.s().obj(id).controller != controller);
+        if moving && before.is_none() {
+            before = Some((cx.s().battlefield().to_vec(), crate::settle::Then::now(cx)));
+        }
+        let mut round = false;
+        for (id, controller, by_effect) in order {
+            if cx.s().obj(id).zone.is(ZoneKind::Battlefield) {
+                round |= write_controller(cx, id, controller, by_effect);
+            }
+        }
+        changed |= round;
+        if !(round && held) {
+            break;
         }
     }
     if changed {

@@ -486,6 +486,21 @@ pub fn cant_gain_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId
     })
 }
 
+/// Whether `player` can't gain control of the permanent `permanent` now (CR 101.2: the "can't" wins over an effect that
+/// gives control, CR 613.1b): a static ability of a permanent with its abilities says so (`CardDef::control_bans`: Guardian
+/// Beast's "other players can't gain control of them"), judged on the game as it is, before the change. A source whose
+/// controller has left the game protects nothing: that player's control effects end and what they still control leaves
+/// (CR 800.4a), "you" being no one in the game.
+///
+/// What a refused change does is layer 2's (`ops::control_settled`): the change doesn't happen, and the permanent stays
+/// with the player who controls it; the control-changing effect that would have made it - a static ability, or a resolved
+/// effect, which began - is not ended, and applies as soon as nothing forbids it. That a resolved effect begins and waits,
+/// rather than never beginning, is the reading the owner is asked about (Guardian Beast, #3075): the rules do not say.
+/// Asked only as a permanent's controller would change, so the battlefield is searched then.
+pub fn cant_gain_control(q: &dyn Query, cards: &'static CardTable, permanent: ObjectId, player: PlayerId) -> bool {
+    any_static(q, cards, |d| d.control_bans, |rule, asker| q.state().in_game(asker.controller) && rule(q, asker, permanent, player))
+}
+
 /// Whether `player` can't lose life (CR 119.8): a static ability of a permanent with its abilities, or of an emblem, says so
 /// (`CardDef::cant_lose_life`: Platinum Emperion's "your life total can't change"). Asked only when a player would lose or
 /// pay life.

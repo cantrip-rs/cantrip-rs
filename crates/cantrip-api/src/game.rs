@@ -2105,23 +2105,28 @@ pub trait Game: Query {
     /// An effect about `controller` and not an object (`EffectKind::outlives_affected`), for the player who controls the
     /// resolving ability or spell (CR 109.5: "you") even if its source has since changed hands or left.
     fn add_player_effect(&mut self, controller: PlayerId, source: ObjectId, kind: EffectKind, duration: Duration);
+    /// Whether `player` can't gain control of the permanent `permanent` now (CR 101.2, 613.1b): a static ability says so
+    /// (`CardDef::control_bans`: Guardian Beast's "other players can't gain control of them").
+    fn cant_gain_control(&self, player: PlayerId, permanent: ObjectId) -> bool;
     /// `player` gains control of a permanent (CR 108.4, 613.1b) for `duration`, by `source`'s spell or ability. Whether they
-    /// control it now ("if they do", CR 608.2c): not if it has left the battlefield (CR 400.7) or they have left the game
-    /// (CR 800.4b).
+    /// control it now ("if they do", CR 608.2c): not if it has left the battlefield (CR 400.7), they have left the game
+    /// (CR 800.4b), or they can't gain control of it (`cant_gain_control`, CR 101.2).
     fn gain_control(&mut self, source: ObjectId, permanent: ObjectId, player: PlayerId, duration: Duration) -> bool {
         self.add_effect(source, permanent, EffectKind::Control(player), duration);
         self.obj(permanent).became.is_none() && self.is_on_battlefield(permanent) && self.controller(permanent) == player
     }
     /// The controllers of two permanents exchange control of them (CR 701.12a), with no end. The exchange is all or nothing:
-    /// if either is not on the battlefield, or both are controlled by one player (CR 701.12b), nothing changes hands. Whether
-    /// it happened.
+    /// if either is not on the battlefield, both are controlled by one player (CR 701.12b), or either player can't gain
+    /// control of the other's permanent (`cant_gain_control`, CR 101.2), nothing changes hands. Whether it happened.
     fn exchange_control(&mut self, source: ObjectId, first: ObjectId, second: ObjectId) -> bool {
         let on_battlefield = |g: &Self, id: ObjectId| g.obj(id).became.is_none() && g.is_on_battlefield(id);
         if !on_battlefield(self, first) || !on_battlefield(self, second) {
             return false;
         }
         let (a, b) = (self.controller(first), self.controller(second));
-        if a == b {
+        // "If the entire exchange can't be completed, no part of the exchange occurs" (CR 701.12a): both halves are judged
+        // before either is made.
+        if a == b || self.cant_gain_control(b, first) || self.cant_gain_control(a, second) {
             return false;
         }
         // One exchange (CR 701.12a): nothing is settled between its halves, and the state triggers judge it once it is done,

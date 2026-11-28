@@ -133,6 +133,8 @@ mod surge_freerunning_tests;
 #[cfg(test)]
 mod control_at_once_tests;
 #[cfg(test)]
+mod control_ban_tests;
+#[cfg(test)]
 mod can_gain_life_tests;
 #[cfg(test)]
 mod life_together_tests;
@@ -3012,6 +3014,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn cant_draw(&self, player: PlayerId, n: u32) -> bool {
         static_rules::cant_draw(self, self.cards(), player, n)
+    }
+
+    fn cant_gain_control(&self, player: PlayerId, permanent: ObjectId) -> bool {
+        static_rules::cant_gain_control(self, self.cards(), permanent, player)
     }
 
     fn entering_chars(&mut self, entering: &Entering) -> Chars {
