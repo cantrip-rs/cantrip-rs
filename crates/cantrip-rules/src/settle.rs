@@ -1585,8 +1585,8 @@ impl Query for BoardThen<'_> {
         self.q.can_attach_to(attachment, host)
     }
 
-    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId) -> bool {
-        self.q.enchanting_forbidden(host, aura)
+    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId, attaching: bool) -> bool {
+        self.q.enchanting_forbidden(host, aura, attaching)
     }
 
     fn ability_giver(&self, asker: &Asker) -> Option<ObjectId> {

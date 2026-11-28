@@ -306,8 +306,8 @@ impl Query for AsText<'_> {
         crate::attach::host_allows(self, attachment, host, true)
     }
 
-    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId) -> bool {
-        self.q.enchanting_forbidden(host, aura)
+    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId, attaching: bool) -> bool {
+        self.q.enchanting_forbidden(host, aura, attaching)
     }
 
     fn ability_giver(&self, asker: &Asker) -> Option<ObjectId> {

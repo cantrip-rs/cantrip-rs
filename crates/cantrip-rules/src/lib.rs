@@ -165,6 +165,8 @@ mod aura_sparing_protection_tests;
 #[cfg(test)]
 mod no_other_auras_tests;
 #[cfg(test)]
+mod no_new_auras_tests;
+#[cfg(test)]
 mod mode_counts_tests;
 #[cfg(test)]
 mod pawprint_tests;
@@ -2250,8 +2252,8 @@ impl Query for Game {
         crate::attach::host_allows(self, attachment, host, true)
     }
 
-    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId) -> bool {
-        layers::enchanting_forbidden(self.cards, &self.state, &self.log, host, aura)
+    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId, attaching: bool) -> bool {
+        layers::enchanting_forbidden(self.cards, &self.state, &self.log, host, aura, attaching)
     }
 
     fn ability_giver(&self, asker: &Asker) -> Option<ObjectId> {
@@ -2345,8 +2347,8 @@ impl Query for Cx<'_> {
         crate::attach::host_allows(self, attachment, host, true)
     }
 
-    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId) -> bool {
-        layers::enchanting_forbidden(self.g.cards, &self.g.state, &self.g.log, host, aura)
+    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId, attaching: bool) -> bool {
+        layers::enchanting_forbidden(self.g.cards, &self.g.state, &self.g.log, host, aura, attaching)
     }
 
     fn ability_giver(&self, asker: &Asker) -> Option<ObjectId> {

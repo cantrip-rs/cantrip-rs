@@ -3351,6 +3351,16 @@ pub enum TargetingRuleKind {
     /// one object leave no Aura it may have, and the two remove each other. Consecrate Land and Anti-Magic Aura print it
     /// (`cantrip_mechanics::attach::ENCHANTED_NO_OTHER_AURAS`).
     NoOtherAuras,
+    /// "[They] can't be enchanted. This effect doesn't remove Auras already attached to [them]" (CR 303.4: "Other effects can
+    /// limit what a permanent can be enchanted by"; the wording of CR 702.16n): the objects it names can't become enchanted -
+    /// by any Aura, the rule's source included - and nothing more. An Aura entering attached to one, an Aura spell resolving
+    /// included, does not enter (CR 303.4f, 303.4i), and one on the battlefield does not move onto it (CR 303.4j, 701.3b); as
+    /// with `NoOtherAuras`, an Aura spell may still target it (CR 303.4a, 115.1b, 702.5a). An Aura already attached stays,
+    /// however and whenever it became attached - while the rule did not name the object, or before the rule's source
+    /// arrived - and is not put into its owner's graveyard (CR 303.4c, 704.5m do not apply). "Attaching" an Aura to the object
+    /// it is already attached to does nothing (CR 701.3b), so nothing here is asked of it. Guardian Beast prints it, for its
+    /// controller's noncreature artifacts while it is untapped.
+    NoNewAuras,
 }
 
 /// The rule of a `TargetingRuleKind::Forbid`: asked of the static ability's source, the spell or ability that would
@@ -3360,7 +3370,7 @@ pub enum TargetingRuleKind {
 /// ability's source (CR 612.1, `LayerQuery::words`).
 pub type TargetingForbid = fn(&dyn LayerQuery, ObjectId, &Asker, &Chars) -> bool;
 
-/// A static ability that changes targeting rules - or, for an Aura, what may enchant (`TargetingRuleKind::NoOtherAuras`) - for
+/// A static ability that changes targeting rules - or what may enchant (`TargetingRuleKind::NoOtherAuras`, `NoNewAuras`) - for
 /// the objects it names (CR 604, 609.4), while its source is on the battlefield: `applies` is asked of the source and of an
 /// object that is or would be a target or a host, and sees the layers as they are before the abilities layer. "Creatures your opponents control can be the targets of spells and abilities as though they
 /// didn't have hexproof. Ward abilities of those creatures don't trigger" (Nowhere to Run).

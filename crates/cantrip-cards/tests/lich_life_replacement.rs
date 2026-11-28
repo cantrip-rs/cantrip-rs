@@ -5,7 +5,7 @@ use cantrip_api::*;
 struct UnusedQuery;
 impl Query for UnusedQuery {
     fn can_attach_to(&self, _: ObjectId, _: ObjectId) -> bool { unreachable!() }
-    fn enchanting_forbidden(&self, _: ObjectId, _: ObjectId) -> bool { unreachable!() }
+    fn enchanting_forbidden(&self, _: ObjectId, _: ObjectId, _: bool) -> bool { unreachable!() }
         fn ability_giver(&self, _: &Asker) -> Option<ObjectId> { unreachable!() }
         fn can_untap(&self, _: ObjectId) -> bool { unreachable!() }
         fn goaders(&self, _: ObjectId) -> Vec<PlayerId> { unreachable!() }

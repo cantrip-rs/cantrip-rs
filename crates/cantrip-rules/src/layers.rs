@@ -3621,12 +3621,6 @@ fn targeting_forbidden(cards: &CardTable, state: &GameState, log: &[Record], for
     })
 }
 
-/// Whether a static ability of a permanent on the battlefield says `host` can't be enchanted by the Aura `aura`
-/// (`TargetingRuleKind::NoOtherAuras`, CR 303.4): "Enchanted land can't be enchanted by other Auras" names `host` and its
-/// source is not `aura`. What an Aura entering (CR 303.4f, 303.4i: an Aura spell resolving included), moving (CR 303.4j) or
-/// attached (CR 303.4c, 704.5m) is judged by. Not what an Aura spell may target: that is its enchant ability's alone
-/// (CR 303.4a, 115.1b, 702.5a), so another Aura spell may target the permanent, and is put into its owner's graveyard as it
-/// resolves (CR 303.4i). Nothing when no permanent has a targeting rule.
 /// Whether a static ability of the permanent `source` applies to any of `others` (CR 604.1, 613): what taking `source` away
 /// could change about them. Judged on each as it is now; a permanent that has lost all its abilities has none.
 pub fn statics_reach(cards: &CardTable, state: &GameState, log: &[Record], source: ObjectId, others: &[ObjectId]) -> bool {
@@ -3658,7 +3652,15 @@ fn statics_apply(cards: &CardTable, state: &GameState, log: &[Record], source: O
     })
 }
 
-pub fn enchanting_forbidden(cards: &CardTable, state: &GameState, log: &[Record], host: ObjectId, aura: ObjectId) -> bool {
+/// Whether a static ability of a permanent on the battlefield says `host` can't be enchanted by the Aura `aura` (CR 303.4),
+/// as it would become attached (`attaching`: entering, CR 303.4f, 303.4i, an Aura spell resolving included; moving, CR
+/// 303.4j) or as it is attached (CR 303.4c, 704.5m): "Enchanted land can't be enchanted by other Auras"
+/// (`TargetingRuleKind::NoOtherAuras`) names `host` and its source is not `aura`, either way; "can't be enchanted. This
+/// effect doesn't remove Auras already attached" (`TargetingRuleKind::NoNewAuras`) names `host`, only as it would become
+/// attached. Not what an Aura spell may target: that is its enchant ability's alone (CR 303.4a, 115.1b, 702.5a), so the Aura
+/// spell may target the permanent, and is put into its owner's graveyard as it resolves (CR 303.4i). Nothing when no
+/// permanent has a targeting rule.
+pub fn enchanting_forbidden(cards: &CardTable, state: &GameState, log: &[Record], host: ObjectId, aura: ObjectId, attaching: bool) -> bool {
     let sources: Vec<ObjectId> = {
         let found = static_sources(cards, state);
         if found.targeting.is_empty() {
@@ -3668,11 +3670,14 @@ pub fn enchanting_forbidden(cards: &CardTable, state: &GameState, log: &[Record]
     };
     let view = View::new(cards, state, log, Layer::Ability);
     sources.into_iter().any(|source| {
-        source != aura
-            && cards
-                .texts(state, state.obj(source))
-                .flat_map(|c| cards.get(c).targeting_rules)
-                .any(|r| matches!(r.kind, TargetingRuleKind::NoOtherAuras) && (r.applies)(&view, source, host))
+        cards.texts(state, state.obj(source)).flat_map(|c| cards.get(c).targeting_rules).any(|r| {
+            let forbids = match r.kind {
+                TargetingRuleKind::NoOtherAuras => source != aura,
+                TargetingRuleKind::NoNewAuras => attaching,
+                TargetingRuleKind::IgnoreHexproof | TargetingRuleKind::SuppressWard | TargetingRuleKind::Forbid(_) => false,
+            };
+            forbids && (r.applies)(&view, source, host)
+        })
             // A permanent that has lost all its abilities has no static abilities (CR 613.1f).
             && !lost_all_abilities(cards, state, log, source)
     })

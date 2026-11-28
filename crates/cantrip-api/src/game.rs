@@ -1040,8 +1040,10 @@ pub trait Query {
     fn can_attach_to(&self, attachment: ObjectId, host: ObjectId) -> bool;
 
     /// Whether a static ability of a permanent says `host` can't be enchanted by the Aura `aura` (CR 303.4: "can't be
-    /// enchanted by other Auras"), as the layers leave that permanent's abilities.
-    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId) -> bool;
+    /// enchanted by other Auras", "can't be enchanted"), as the layers leave that permanent's abilities: as the Aura would
+    /// become attached to it (`attaching`), or as it is attached, which a rule that "doesn't remove Auras already attached"
+    /// does not forbid (`TargetingRuleKind::NoNewAuras`).
+    fn enchanting_forbidden(&self, host: ObjectId, aura: ObjectId, attaching: bool) -> bool;
 
     /// The object whose effect gave `asker`'s source the ability `asker` asks as (CR 113.2c, 613.1f, 607.5; `Asker::by`), as
     /// the layers have it now: the Equipment or Aura whose static ability gives it, or the source of the resolved spell or
