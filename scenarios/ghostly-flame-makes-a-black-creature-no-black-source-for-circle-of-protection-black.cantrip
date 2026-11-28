@@ -1,0 +1,58 @@
+# Black counts as well as red: under Ghostly Flame (Bot2's) the black Black Knight is a colorless source of damage, so
+# Circle of Protection: Black has no black source to choose (CR 609.7a) - it resolves choosing nothing, the Flame itself being
+# black and red - and the Knight's combat damage is not prevented.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Circle of Protection: Black
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Ruby
+Ghostly Flame
+Black Knight
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Circle of Protection: Black.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ghostly Flame.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Jet#3.Activate
+Bot2.Hand.Black Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Circle of Protection: Black.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Black Knight > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18

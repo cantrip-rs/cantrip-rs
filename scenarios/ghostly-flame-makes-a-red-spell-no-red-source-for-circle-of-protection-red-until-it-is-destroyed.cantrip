@@ -1,0 +1,78 @@
+# Under Ghostly Flame a red spell on the stack is a colorless source of damage, so Circle of Protection: Red has no red
+# source to choose (CR 609.7a) and Shock's 2 damage is dealt: the activation resolves choosing nothing. Once Bot1
+# destroys Ghostly Flame, the second Shock is a red source again: the Circle chooses it and its damage is prevented.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Circle of Protection: Red
+Plains
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Ruby
+Ghostly Flame
+Shock
+Shock
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Circle of Protection: Red.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Ghostly Flame.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Circle of Protection: Red.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[T2 Bot2.Main2]
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Ghostly Flame)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ghostly Flame = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Circle of Protection: Red.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stack.Shock)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18

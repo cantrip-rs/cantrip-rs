@@ -1,0 +1,81 @@
+# A source with at least one of the colors is wholly colorless as a source of damage, the other colors forgotten (ruling):
+# under Ghostly Flame (Bot2's: every player's sources), Lightning Helix, white and red, is not a white source, so Circle of
+# Protection: White cannot choose it and its 3 damage is dealt (CR 609.7a). A green source is unaffected: Circle of
+# Protection: Green still chooses Dryad Arbor (the Circles themselves are the white sources it can choose) and prevents its combat damage on turn 4 (the shield is used the turn it is made).
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Circle of Protection: White
+Circle of Protection: Green
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Ghostly Flame
+Lightning Helix
+Dryad Arbor
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Circle of Protection: White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Circle of Protection: Green.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Ghostly Flame.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Helix.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Circle of Protection: White.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Stack.Lightning Helix)
+Bot1.Choose(Circle of Protection: White)
+[T2 Bot2.Main2]
+? Bot1.Life = 17
+[T4 Bot2.BeginCombat]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Circle of Protection: Green.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dryad Arbor)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dryad Arbor > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 23

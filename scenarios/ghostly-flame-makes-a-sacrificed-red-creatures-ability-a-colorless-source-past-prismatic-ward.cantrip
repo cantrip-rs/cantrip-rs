@@ -1,0 +1,53 @@
+# Ghostly Flame colors permanents as sources of damage, and an ability's source is the permanent it came from, as it last
+# existed on the battlefield once it has left (CR 113.7a, 609.7): Bot2 sacrifices its red Fanatical Firebrand to deal 1
+# to Bot1's Ornithopter, enchanted by Prismatic Ward choosing red. The Firebrand was a red permanent under Ghostly Flame,
+# so its ability's damage is from a colorless source and the Ward prevents none of it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Ghostly Flame
+Prismatic Ward
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Fanatical Firebrand
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ghostly Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prismatic Ward.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fanatical Firebrand.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Fanatical Firebrand.Activate(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot2.Graveyard = Fanatical Firebrand

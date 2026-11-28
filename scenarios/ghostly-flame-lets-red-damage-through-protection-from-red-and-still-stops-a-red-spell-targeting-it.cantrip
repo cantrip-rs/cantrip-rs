@@ -1,0 +1,78 @@
+# Ghostly Flame makes a red spell a colorless source of damage, so Pyroclasm's damage is no longer prevented by protection
+# from red (CR 702.16e, 609.7); the spell keeps its color, so Lightning Bolt still can't target the Kor Firewalker (CR 702.16b).
+# With Ghostly Flame destroyed, the second Firewalker prevents the next Pyroclasm's damage again (the effect is continuous).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Ruby
+Ghostly Flame
+Pyroclasm
+Pyroclasm
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Mox Pearl
+Black Lotus
+Kor Firewalker
+Kor Firewalker
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ghostly Flame.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Kor Firewalker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Kor Firewalker)
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Kor Firewalker = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Hand.Kor Firewalker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Ghostly Flame)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ghostly Flame = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kor Firewalker.Damage = 0
+Bot1.Graveyard = Pyroclasm; Ghostly Flame; Pyroclasm

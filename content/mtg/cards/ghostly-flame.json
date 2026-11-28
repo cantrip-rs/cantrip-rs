@@ -1,0 +1,6 @@
+{
+  "name": "Ghostly Flame",
+  "manaCost": "{B}{R}",
+  "type": "Enchantment",
+  "oracleText": "Black and/or red permanents and spells are colorless sources of damage."
+}

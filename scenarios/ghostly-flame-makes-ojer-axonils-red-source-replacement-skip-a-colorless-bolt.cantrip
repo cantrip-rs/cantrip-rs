@@ -1,0 +1,46 @@
+# "If a red source you control would deal an amount of noncombat damage less than Ojer Axonil's power to an opponent, that
+# source deals damage equal to Ojer Axonil's power instead": with Ghostly Flame out, Bot1's red Lightning Bolt is a colorless
+# source of damage, so it is not that replacement's red source and deals its own 3, not Ojer Axonil's 4 (CR 609.7, 614.1a).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ghostly Flame
+Ojer Axonil, Deepest Might
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ghostly Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ojer Axonil, Deepest Might.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ojer Axonil, Deepest Might.Power = 4

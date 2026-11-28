@@ -1,0 +1,51 @@
+# Surge of Salvation prevents "damage that black and/or red sources would deal to creatures you control": with Ghostly
+# Flame out, Bot2's red Pyroclasm is a colorless source of damage, so nothing is prevented and Bot1's Ornithopter dies.
+# Pyroclasm has no target, so Surge's hexproof does not matter (a Bolt would fizzle instead).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ghostly Flame
+Surge of Salvation
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Pyroclasm
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ghostly Flame.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Surge of Salvation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Ornithopter; Surge of Salvation

@@ -1,0 +1,57 @@
+# Ghostly Flame colors only permanents and spells as sources of damage: Magmakin Artillerist's cycling trigger is dealt by
+# the red card in the graveyard, which is neither, so it is still a red source. Circle of Protection: Red chooses it while
+# the trigger is on the stack and prevents its 1 damage (CR 609.7a), though Ghostly Flame is out.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ghostly Flame
+Circle of Protection: Red
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Magmakin Artillerist
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ghostly Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Circle of Protection: Red.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Magmakin Artillerist.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Circle of Protection: Red.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Magmakin Artillerist)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Prevented = 1 Magmakin Artillerist > Bot1 by Circle of Protection: Red
