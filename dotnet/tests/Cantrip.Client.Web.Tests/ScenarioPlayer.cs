@@ -1196,7 +1196,11 @@ public sealed class ScenarioPlayer
         // A card in a graveyard is drawn twice while the graveyards are open (the pile, and the list a player reads it in) and only
         // as the pile's top card while they are shut: a click on the pile opens or shuts the list and acts on nothing, so the card
         // is clicked in the list, which is opened as a person opens it.
-        CardState? card = state.Cards.Where(c => c.Visible && c.Handle == handle).MaxBy(c => c.W);
+        // A card the question's choice window offers is clicked there, as a person picks it: the same card can be drawn elsewhere
+        // too, bigger - one exiled with a permanent is tucked under it on the battlefield (Baron Helmut Zemo's boast exiles its
+        // cards with it, and then offers them in the window) - where a click picks nothing.
+        CardState? card = state.Cards.Where(c => c.Visible && c.Handle == handle && c.Place == "choice").MaxBy(c => c.W)
+            ?? state.Cards.Where(c => c.Visible && c.Handle == handle).MaxBy(c => c.W);
         if (card is { Place: "" or "graveyard" or "opponent-graveyard", Row: "" } && !state.GraveyardsOpen)
         {
             card = null;
