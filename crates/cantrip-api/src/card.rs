@@ -874,7 +874,7 @@ impl TargetSpec {
     /// The slot as it is chosen for a spell or source whose optional additional cost was paid `paid` times (a kicker's
     /// times kicked, or 1 for a bargain): with the bounds `if_paid` gives when it was (CR 702.33a, 702.166a, 601.2c),
     /// otherwise as printed.
-    pub const fn when_paid(self, paid: u8) -> TargetSpec {
+    pub const fn when_paid(self, paid: u32) -> TargetSpec {
         match self.if_paid {
             Some((min, max)) if paid > 0 => TargetSpec { min, max, if_paid: None, ..self },
             _ => self,

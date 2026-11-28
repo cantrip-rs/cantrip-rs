@@ -1134,7 +1134,7 @@ fn entered_squadded(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fi
 /// Create a token that's a copy of it for each time its squad cost was paid, all at once, from its copiable values
 /// as the ability resolves.
 fn squad_copies(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let times = g.obj(item.object).kicked as u32;
+    let times = g.obj(item.object).kicked;
     if times > 0 {
         g.create_token_copies(item.object, item.controller, times)?;
     }

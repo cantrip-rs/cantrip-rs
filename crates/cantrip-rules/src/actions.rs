@@ -5149,7 +5149,7 @@ fn some_announcement<K: PartialEq>(
     asker: &Asker,
     prefix: &[Target],
     segments: &[Vec<TargetSpec>],
-    (counted, paid, gift): (u32, u8, bool),
+    (counted, paid, gift): (u32, u32, bool),
     budget: &mut u32,
     named: &[ObjectId],
     key: &dyn Fn(&[Target], &Watching) -> K,
@@ -5342,10 +5342,10 @@ fn some_cast(
             for x in crate::x_rules::values(cx, asker, def.x_rule, prefix.unwrap_or(&[]), x_least, x_most) {
                 // A kicker with {X} announces X and is kicked when it is not 0 (CR 702.33a, 107.3).
                 let (x, kicked) = match def.kicker {
-                    Some(k) if k.cost.x > 0 => (kicks, u8::from(kicks > 0)),
-                    _ => (x, kicks.min(255) as u8),
+                    Some(k) if k.cost.x > 0 => (kicks, u32::from(kicks > 0)),
+                    _ => (x, kicks),
                 };
-                let counted = if x > 0 { x } else { u32::from(kicked) };
+                let counted = if x > 0 { x } else { kicked };
                 let mut obj = *cx.s().obj(card);
                 (obj.x, obj.kicked, obj.paid) = (x, kicked, u32::from(paid));
                 // A kicker that is not mana is kicked by paying it (CR 702.33a).
@@ -5393,7 +5393,7 @@ fn some_cast(
                                 asker,
                                 prefix.unwrap_or(&[]),
                                 &segments,
-                                (counted, kicked.max(u8::from(paid)), gift.is_some()),
+                                (counted, kicked.max(u32::from(paid)), gift.is_some()),
                                 budget,
                                 &named,
                                 &key,
@@ -6061,7 +6061,7 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
     if spell {
         announced.x = n;
         if paid.kicker.is_some() {
-            announced.kicked = u8::from(n > 0);
+            announced.kicked = u32::from(n > 0);
         }
     }
     let earlier = spell.then_some(&announced);
@@ -6121,7 +6121,7 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
         }
         (deltas_watched(cx, &a.changers, player, costed, None, targets, earlier, Some(watching)), of_targets.map(|_| targets.to_vec()))
     };
-    let counted = if n > 0 { n } else { u32::from(announced.kicked) };
+    let counted = if n > 0 { n } else { announced.kicked };
     let mut budget = ANNOUNCEMENT_BUDGET;
     for mask in masks {
         let cost = match (mask, modal) {
@@ -6149,7 +6149,7 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
             },
             (None, None) => own.to_vec(),
         };
-        let found = some_announcement(&view, cx, &asker, &[], &[specs], (counted, announced.kicked.max(u8::from(announced.paid > 0)), false), &mut budget, &named, &key, &mut |t| covered(cost, t));
+        let found = some_announcement(&view, cx, &asker, &[], &[specs], (counted, announced.kicked.max(u32::from(announced.paid > 0)), false), &mut budget, &named, &key, &mut |t| covered(cost, t));
         if found == Found::Yes {
             return true;
         }
@@ -12261,9 +12261,6 @@ fn cast(
                 None => most,
             }
         };
-        // A multikicker's count is the spell's `kicked`, which holds 255 (RX-5): it is announced no more times than that. A
-        // cost paid any number of times otherwise keeps its own count (`announce_repeated`).
-        let cap = if def.kicker.is_some_and(|k| k.multi && k.cost.x == 0) { cap.min(u32::from(u8::MAX)) } else { cap };
         // An X its text bounds (CR 107.3a: "X can't be greater than ...", Winter's Chill) is announced no higher.
         let x_asker = Asker { instance: None, source: spell, controller: player, by: None, spell: true };
         let cap = cap.min(crate::x_rules::upper(cx, &x_asker, def.x_rule, targets));
@@ -12300,10 +12297,10 @@ fn cast(
             if k.cost.x > 0 {
                 // Kicker {X} (CR 702.33a, 107.3): X is the number announced, and kicked when it is not 0.
                 cost.mana = paid.as_ref().map_or_else(|| kicker_total(cost.mana, k, n), |c| x_total(c, n));
-                item.kicked = (n > 0) as u8;
+                item.kicked = u32::from(n > 0);
                 item.x = n;
                 cx.st().update_obj(spell, |o| {
-                    o.kicked = (n > 0) as u8;
+                    o.kicked = u32::from(n > 0);
                     o.x = n;
                 });
             } else {
@@ -12311,12 +12308,13 @@ fn cast(
                 // What the kicker's cost is beside mana, once for each time it is kicked (Squad--Exile four cards, CR 702.157a),
                 // chosen and paid with the rest of the additional costs.
                 if let Some(more) = k.extra {
+                    // No more times than `Cost::most_times`, which bounds this announcement: it fits `Cost::times`'s count.
                     let kicked = more.times(n as u8);
                     for i in 0..usize::try_from(n).map_err(|_| Stop::Cancel)? { extra_parts.push((CostOrigin::Kicker(i), more)); }
                     extra = add_extra_totals(extra, kicked);
                 }
-                item.kicked = n as u8;
-                cx.st().update_obj(spell, |o| o.kicked = n as u8);
+                item.kicked = n;
+                cx.st().update_obj(spell, |o| o.kicked = n);
             }
         } else if less_each > 0 {
             // "Sacrifice any number of permanents" (Rottenmouth Viper) announces how many, which is no X: the spell's mana
@@ -12403,7 +12401,7 @@ fn cast(
     }
     // CR 601.2c: targets slot by slot, where they were not announced with the action; a slot counted by X or by the
     // times it was kicked is judged by what was announced.
-    item.counted = if item.x > 0 { item.x } else { u32::from(item.kicked) };
+    item.counted = if item.x > 0 { item.x } else { item.kicked };
     let counted = u32::from(item.counted);
     item.since = cx.g.log.len() as u32;
     item.tapped_since = item.since;
@@ -12525,7 +12523,7 @@ fn cast(
     // it may come to (Trinisphere), after every increase and reduction, before the total is locked in and paid.
     cost.mana = at_least(cost.mana, least);
     // CR 701.67b: the tapping pays only the generic mana of the waterbend cost, whatever else the total has.
-    let waterbend = def.kicker.filter(|k| k.waterbend).map_or(0, |k| k.cost.generic * u32::from(item.kicked))
+    let waterbend = def.kicker.filter(|k| k.waterbend).map_or(0, |k| k.cost.generic * item.kicked)
         + extra.waterbend.generic
         + extra.waterbend.x as u32 * u32::from(item.x);
     let life_owed = cost.life + extra.life + life + u32::from(x_life);
@@ -12540,7 +12538,7 @@ fn cast(
     }
     // Each waterbend cost paid is one waterbend (CR 701.67c): the additional costs', a waterbend kicker's each time, and the alternative
     // cost a permission names as a waterbend (Hama, the Bloodbender's) apart from them, its {0} included (CR 118.5).
-    let waterbends = u32::from(extra.waterbend.generic > bent_generic || extra.waterbend.x > 0) + u32::from(bent) + if def.kicker.is_some_and(|k| k.waterbend) { u32::from(item.kicked) } else { 0 };
+    let waterbends = u32::from(extra.waterbend.generic > bent_generic || extra.waterbend.x > 0) + u32::from(bent) + if def.kicker.is_some_and(|k| k.waterbend) { item.kicked } else { 0 };
     // What the caster's rules for paying mana costs let be spent on the mana cost's share, asked of the spell as it is paid
     // for (CR 609.4b, 601.2h).
     let mana_cost_any = if any_type_part(&mana_cost_share) {
@@ -13521,8 +13519,8 @@ pub(crate) fn enough_together(q: &dyn Query, asker: &Asker, together: &Option<Pa
 
 /// How many times the optional additional cost of a spell as announced was paid, as `TargetSpec::when_paid` reads it: the
 /// times kicked (CR 702.33a), or 1 if its `optional_cost` was paid (bargained, CR 702.166a).
-fn optional_cost_paid(item: &StackItem) -> u8 {
-    item.kicked.max(u8::from(item.paid > 0))
+fn optional_cost_paid(item: &StackItem) -> u32 {
+    item.kicked.max(u32::from(item.paid > 0))
 }
 
 /// Each target slot's targets, asked in slot order (CR 601.2c), each a target of the slot's own (a player may be
@@ -13531,13 +13529,13 @@ fn optional_cost_paid(item: &StackItem) -> u8 {
 /// with the index of the spec it was chosen for (`StackItem::spec_of`), so a slot of several targets may stand anywhere.
 /// `x` is the X announced for the spell or ability (`resolve::announced_x`), which its filters read.
 #[allow(clippy::too_many_arguments)]
-fn choose_slots(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, specs: &[TargetSpec], counted: u32, paid: u8, x: Option<u32>, by: Option<Linked>) -> R<(Vec<Target>, Vec<u8>)> {
+fn choose_slots(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, specs: &[TargetSpec], counted: u32, paid: u32, x: Option<u32>, by: Option<Linked>) -> R<(Vec<Target>, Vec<u8>)> {
     choose_slots_after(cx, player, source, spell, specs, counted, paid, x, by, &[], 0)
 }
 
 /// Announce slots after a divided slot, preserving the earlier targets for filters that read them.
 #[allow(clippy::too_many_arguments)]
-fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, specs: &[TargetSpec], counted: u32, paid: u8, x: Option<u32>, by: Option<Linked>, earlier: &[Target], first_spec: u8) -> R<(Vec<Target>, Vec<u8>)> {
+fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, specs: &[TargetSpec], counted: u32, paid: u32, x: Option<u32>, by: Option<Linked>, earlier: &[Target], first_spec: u8) -> R<(Vec<Target>, Vec<u8>)> {
     let asker = Asker { instance: None, source, controller: player, by, spell };
     let slots = crate::resolve::expand_specs(cx.s(), player, specs);
     let mut targets = earlier.to_vec();

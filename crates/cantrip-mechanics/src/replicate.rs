@@ -17,7 +17,7 @@ use cantrip_api::*;
 fn replicated(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::SpellCast { spell, .. } if *spell == source && q.obj(source).kicked > 0 => {
-            Some(Fired { subject: Target::None, data: [q.obj(source).kicked as u32, 0] })
+            Some(Fired { subject: Target::None, data: [q.obj(source).kicked, 0] })
         }
         _ => None,
     }

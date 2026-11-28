@@ -145,10 +145,10 @@ static MULTIKICKED: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
-/// A multikicker's count is the spell's `kicked`, which holds 255 (RX-5): it is announced up to 255 times however much
-/// mana there is, never a 256th time that `kicked` would wrap to none, and 255 kicks are all counted.
+/// A multikicker is paid any number of times (CR 702.33c): with 300 mana it is announced 300 times, past what a byte holds,
+/// and all 300 kicks are counted.
 #[test]
-fn a_multikicker_is_announced_no_more_times_than_its_count_holds() {
+fn a_multikicker_is_announced_as_many_times_as_the_mana_pays() {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &MULTIKICKED])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -170,9 +170,8 @@ fn a_multikicker_is_announced_no_more_times_than_its_count_holds() {
     g.answer(r.id, r.player, Answer::Act(Action::of(o))).expect("the cast");
     let r = next(&mut g);
     let RequestKind::PayCosts { announcing: true, most, .. } = r.kind else { panic!("the kicks are announced, got {:?}", r.kind) };
-    assert_eq!(most, 255, "300 mana could pay more, but the count holds 255");
-    assert!(g.answer(r.id, r.player, Answer::Announce(256)).is_err(), "a 256th kick is not offered");
-    g.answer(r.id, r.player, Answer::Announce(255)).expect("255 kicks");
+    assert!(most >= 300, "300 mana pays 300 kicks, offered {most}");
+    g.answer(r.id, r.player, Answer::Announce(300)).expect("300 kicks");
     loop {
         let r = next(&mut g);
         match &r.kind {
@@ -190,6 +189,6 @@ fn a_multikicker_is_announced_no_more_times_than_its_count_holds() {
             other => panic!("unexpected {other:?}"),
         }
     }
-    assert_eq!(g.state.stack.last().expect("the spell is cast").kicked, 255);
-    assert_eq!(g.state.player(YOU).pool.get(Mana::C), 45);
+    assert_eq!(g.state.stack.last().expect("the spell is cast").kicked, 300);
+    assert_eq!(g.state.player(YOU).pool.get(Mana::C), 0);
 }

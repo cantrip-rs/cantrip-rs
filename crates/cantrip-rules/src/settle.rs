@@ -729,7 +729,7 @@ fn trigger_counted(cx: &Cx, trigger: &PendingTrigger) -> u32 {
         return count(cx, &Asker { instance: Some(AbilityInstance::triggered(trigger.ability)), source: trigger.source, controller: trigger.controller, by, spell: false });
     }
     let source = cx.s().obj(trigger.source);
-    trigger.count.unwrap_or(if source.x > 0 { u32::from(source.x) } else { u32::from(source.kicked) })
+    trigger.count.unwrap_or(if source.x > 0 { source.x } else { source.kicked })
 }
 
 fn put_trigger(cx: &mut Cx, trigger: PendingTrigger) -> R<()> {

@@ -61,8 +61,9 @@ pub struct Obj {
     /// If it would leave the battlefield, it is exiled instead (unearth, CR 702.84a; and the like).
     pub exile_on_leave: bool,
     /// How many times its kicker (or squad, or multikicker) cost was paid as it was cast (CR 702.33d), carried from
-    /// the spell to the permanent it becomes.
-    pub kicked: u8,
+    /// the spell to the permanent it becomes. 32-bit: a multikicker or replicate paid off one Gaea's Cradle under a token army is
+    /// paid hundreds of times.
+    pub kicked: u32,
     /// How many times its `optional_cost` (an additional cost that is not kicker: bargain, teamwork, behold, blight,
     /// CR 601.2b) was paid as it was cast, carried from the spell to the permanent it becomes. Kept apart from `kicked`
     /// so a card with kicker and another optional cost is not ambiguous.
@@ -1503,7 +1504,7 @@ pub struct StackItem {
     /// (CR 603.12, `PendingTrigger::count`).
     pub x: u32,
     /// How many times it was kicked (CR 702.33).
-    pub kicked: u8,
+    pub kicked: u32,
     /// What its target slots' `TargetSpec::COUNTED` read as they were chosen (CR 601.2c, 603.3d): a spell's X, or else the
     /// times it was kicked; an activated ability's X; a triggered ability's count it was given (`PendingTrigger::count`), or
     /// else its source's X or times kicked. Read again as its targets are judged together anew (`TargetSpec::together`, CR
