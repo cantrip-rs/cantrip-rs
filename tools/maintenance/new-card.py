@@ -462,6 +462,12 @@ def write_scenario(card, what):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if args and " // " in args[0] and find_card(args[0]) is None:
+        # A double-faced card's content file is named for its front face: "Front // Back" means that card.
+        front = args[0].split(" // ")[0]
+        printed = scryfall.card(args[0])
+        if find_card(front) is not None or (printed and printed.get("layout") in ("transform", "modal_dfc")):
+            args[0] = front
     if "--scenario" in sys.argv:
         found = find_card(args[0]) if args else None
         if found is None:
