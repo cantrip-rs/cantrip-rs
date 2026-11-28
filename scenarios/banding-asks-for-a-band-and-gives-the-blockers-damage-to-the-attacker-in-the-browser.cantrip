@@ -36,7 +36,7 @@ Bot2.Battlefield.Forest.Activate
 Bot2.Hand.Ulvenwald Oddity.Cast
 [T3 Bot1.Main1]
 Bot1.Attack(Benalish Hero > Bot2; Guerrilla Gorilla > Bot2)
-? Client.Bot1.Prompt.Title = Benalish Hero has banding: choose attacking creatures to band with it, or none
+? Client.Bot1.Prompt.Title = Benalish Hero: choose attacking creatures to band with it, or none
 Bot1.Choose(Guerrilla Gorilla)
 ? Client.Bot1.Confirm = Band with it
 ? Client.Bot1.Battlefield.Benalish Hero.Status = BAND 1
