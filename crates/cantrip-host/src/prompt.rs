@@ -171,6 +171,11 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
     if o.kind == ActionKind::AssignMana && (o.snow || o.pay_snow) && let Some(mana) = o.mana {
         m.description = format!("Pay {} with snow {{{}}}", if o.pay_snow { "{S}" } else { "an ordinary symbol" }, mana.symbol());
     }
+    // Mana spent as though it were another type (CR 609.4b): the unit is still its own.
+    if o.kind == ActionKind::AssignMana && let (Some(mana), Some(spent_as)) = (o.mana, o.spend_as) {
+        let word = match spent_as { Mana::W => "white", Mana::U => "blue", Mana::B => "black", Mana::R => "red", Mana::G => "green", Mana::C => "colorless" };
+        m.description = format!("Spend {{{}}} as though it were {word} mana", mana.symbol());
+    }
     if m.kind == ActionKindView::UnlockDoor {
         m.description = format!("Unlock {} {}", m.spell_name, m.cost_text);
     }

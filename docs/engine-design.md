@@ -2905,6 +2905,19 @@ A cast carries which of them it was made by as `AnyMana`, into `Helpers::any` an
 pays instead of mana still pays only its own share: delve and improvise the generic mana, convoke a symbol of its
 creature's color.
 
+One type of mana as though it were another ("You may spend white mana as though it were red mana": Sunglasses of Urza) is a
+`CardDef::spend_as_though` rule (`SpendAsThoughRule`: whether a player may spend a unit of one type as though it were
+another, for every payment), kept apart from `AnyMana` and the costs: a permanent with one is found with the other spenders
+(`static_rules::any_mana_spenders`), and only then is it asked (`static_rules::spend_as_though`: for each type, the others it
+may be spent as, chained by CR 609.4a), so a game without one runs as before. While one is in force for the payer, the
+advice widens each unit of mana it judges to the types it may be spent as (`Available::as_though`: the flow of `covers_with`,
+the activations of `Search::staged`, no pruning in `Search::might`), and the payment pays its pool as a flow, as it does snow
+mana (`ManaGroup::as_though`): each unit the payer may so spend is offered a second time, as though it were the other type,
+wherever that pays what it would not as its own (`ActionOption::spend_as`, `Spend: W as R` in a scenario, captioned "Spend
+{W} as though it were red mana"). Spent so, the unit pays as that type and stays its own - in the pool's history, on X
+(`Event::SpentOnX`), for converge and "if {R} was spent"; whether a rule for one spell was needed counts it as able to pay
+either (`credit_reading`). It is read as each unit is spent, as `AnyMana` is (`spend_any_now`).
+
 A rule may reach only a spell's mana cost, its additional costs and cost increases still paid normally (CR 601.2f keeps
 them apart in the total): "for one spell this turn, you may spend mana as though it were mana of any type to pay that
 spell's mana cost" (North Star). A resolved ability gives one, for one spell, as `EffectKind::ManaCostRuleForOneSpell`

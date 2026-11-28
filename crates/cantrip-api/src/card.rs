@@ -3863,6 +3863,13 @@ impl AnyMana {
 /// (`AnyMana::view`).
 pub type SpendAnyManaRule = fn(&dyn Query, &Asker, &Spending) -> AnyMana;
 
+/// Whether a static ability lets `player` spend a unit of the first type of mana as though it were the second, for every
+/// payment they make (CR 609.4b), given the rule's own asker: "You may spend white mana as though it were red mana" (Sunglasses
+/// of Urza) answers for its controller, white and red. It changes only how a cost may be paid: the cost is not changed, nor
+/// what mana was spent (the unit stays white for converge, "if {R} was spent" and the history). The payer chooses, unit by
+/// unit, to spend such mana as though it were the other type (`ActionOption::spend_as`).
+pub type SpendAsThoughRule = fn(&dyn Query, &Asker, PlayerId, Mana, Mana) -> bool;
+
 /// A rule a resolved spell or ability gives a player for paying one spell's mana cost this turn (CR 609.4b, 611.2a,
 /// `Game::mana_cost_rule_for_one_spell_this_turn`): "for one spell this turn, you may spend mana as though it were mana of
 /// any type to pay that spell's mana cost" (North Star). `lets` is asked as a `SpendAnyManaRule` is, of the payment for a
@@ -4535,6 +4542,11 @@ pub struct CardDef {
     /// mana of any color": Mycosynth Lattice. "You can spend mana of any type to cast creature spells" (`AnyMana::Type`, {C}
     /// too): Vizier of the Menagerie. One rule, answering none, color or type, for a payment (`SpendAnyManaRule`).
     pub spend_any_mana: &'static [SpendAnyManaRule],
+    /// "You may spend white mana as though it were red mana" (CR 609.4b): Sunglasses of Urza; "You may spend white mana as
+    /// though it were mana of any color" is the same kind (Celestial Dawn's first sentence). For every payment its player
+    /// makes, one type of mana as though it were another (`SpendAsThoughRule`). Consulted only while a permanent with one is
+    /// on the battlefield (`static_rules::spend_as_though`).
+    pub spend_as_though: &'static [SpendAsThoughRule],
     /// "You may activate each of those abilities only once each turn" (CR 602.5b): how many of a permanent's instances of
     /// an activated ability are ones its static ability gave it with that limit (Locus of Enlightenment's of the exiled
     /// cards used to craft it, Mairsil, the Pretender's of the caged cards), asked of the permanent of this card as the
@@ -4770,6 +4782,7 @@ impl CardDef {
         zero_loyalty_stays: &[],
         legend_rule_exempt: &[],
         spend_any_mana: &[],
+        spend_as_though: &[],
         granted_once_each_turn: None,
         extra_power_up_activations: 0,
         exhaust_as_though_unactivated: false,

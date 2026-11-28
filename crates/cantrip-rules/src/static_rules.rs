@@ -710,9 +710,42 @@ pub fn spend_any_mana_always(cx: &Cx, spenders: &[(ObjectId, PlayerId, &'static 
 }
 
 /// The permanents whose static abilities may let a player spend mana as though it were mana of another kind (CR 609.4b): found
-/// from the battlefield, and empty (so unallocated) in nearly every game. Asked once, then `lets_spend_any_mana` per payment.
+/// from the battlefield, and empty (so unallocated) in nearly every game. Asked once, then `lets_spend_any_mana` per payment,
+/// and `spend_as_though` where it is not empty.
 pub fn any_mana_spenders(cx: &Cx) -> Vec<(ObjectId, PlayerId, &'static CardDef, Option<Linked>)> {
-    sources(cx, |d| !d.spend_any_mana.is_empty()).collect()
+    sources(cx, |d| !d.spend_any_mana.is_empty() || !d.spend_as_though.is_empty()).collect()
+}
+
+/// For each type of mana (as `Mana` orders them), the other types the `spenders` (from `any_mana_spenders`) let `player`
+/// spend a unit of it as though it were, for every payment (CR 609.4b, `CardDef::spend_as_though`: Sunglasses of Urza's white
+/// as though red), a bit for each `Mana`. One that satisfies another applies with it (CR 609.4a): white as though red, and
+/// red as though green, let white be spent as though green. All zero where no such rule applies - and never asked then.
+pub fn spend_as_though(q: &dyn Query, spenders: &[(ObjectId, PlayerId, &'static CardDef, Option<Linked>)], player: PlayerId) -> [u8; 6] {
+    let mut extra = [0u8; 6];
+    for &(id, controller, def, by) in spenders {
+        let asker = Asker { instance: None, source: id, controller, by, spell: false };
+        for rule in def.spend_as_though {
+            for mana in Mana::ALL {
+                for other in Mana::ALL.into_iter().filter(|&t| t != mana) {
+                    if rule(q, &asker, player, mana, other) {
+                        extra[mana as usize] |= 1 << other as u8;
+                    }
+                }
+            }
+        }
+    }
+    // Spent as though it were a type that may in turn be spent as though it were another (CR 609.4a).
+    loop {
+        let before = extra;
+        for m in 0..6 {
+            for t in (0..6).filter(|&t| before[m] & (1 << t) != 0) {
+                extra[m] |= before[t] & !(1 << m);
+            }
+        }
+        if extra == before {
+            return extra;
+        }
+    }
 }
 
 /// What the `spenders` (from `any_mana_spenders`) let the payment `spending` be made with, as though the mana spent were of

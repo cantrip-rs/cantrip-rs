@@ -261,6 +261,9 @@ pub struct ActionOption {
     /// For a mana ability offered while a cost is paid: the mana it adds is restricted so that none of it may pay this
     /// cost (CR 106.6). Activating it is still a choice the player has (CR 601.2g, 605.3a); it only fills the pool.
     pub pays_nothing: bool,
+    /// For `AssignMana`: the type of mana the unit of `mana` is spent as though it were, where a static ability lets the
+    /// payer (CR 609.4b: Sunglasses of Urza's white as though red). The unit spent is still `mana`. None for every other.
+    pub spend_as: Option<Mana>,
 }
 
 impl ActionOption {
@@ -282,6 +285,7 @@ impl ActionOption {
             pay_snow: false,
             rider: 0,
             pays_nothing: false,
+            spend_as: None,
         }
     }
 
@@ -308,6 +312,8 @@ pub struct Action {
     pub pay_snow: bool,
     /// For AssignMana, the delayed ability the mana carries (`ActionOption::rider`).
     pub rider: u32,
+    /// For AssignMana, the type the unit is spent as though it were (`ActionOption::spend_as`).
+    pub spend_as: Option<Mana>,
 }
 
 impl Action {
@@ -325,6 +331,7 @@ impl Action {
             snow: option.snow,
             pay_snow: option.pay_snow,
             rider: option.rider,
+            spend_as: option.spend_as,
         }
     }
 }

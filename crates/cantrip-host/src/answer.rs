@@ -141,6 +141,7 @@ pub fn translate(
                 snow: a.snow,
                 pay_snow: a.pay_snow,
                 rider: 0,
+                spend_as: None,
             };
             if let Some(s) = a.sacrifice {
                 action.targets.push(Target::Object(object(handles, game, s)?));
@@ -192,7 +193,7 @@ pub fn translate(
                 } else {
                     let mut matching = options.iter().filter(alike);
                     match (matching.next(), matching.next()) {
-                        (Some(first), Some(second)) if (first.granted_by, first.paid_by, first.rider) != (second.granted_by, second.paid_by, second.rider) => {
+                        (Some(first), Some(second)) if (first.granted_by, first.paid_by, first.rider, first.spend_as) != (second.granted_by, second.paid_by, second.rider, second.spend_as) => {
                             return Err(Untranslatable::Illegal("several options are alike: say which with its OptionId".into()));
                         }
                         (Some(first), _) => first,
@@ -201,8 +202,10 @@ pub fn translate(
                 };
                 action.granted_by = taken.granted_by;
                 action.paid_by = taken.paid_by;
-                // So is the delayed ability riding the mana it assigns (CR 603.7a), which the wire does not name.
+                // So is the delayed ability riding the mana it assigns (CR 603.7a), which the wire does not name, and the type a
+                // unit is spent as though it were (CR 609.4b), which the option's description says.
                 action.rider = taken.rider;
+                action.spend_as = taken.spend_as;
             }
             Answer::Act(action)
         }
@@ -348,7 +351,7 @@ pub fn payload_of(answer: &Answer, request: &Request, handles: &mut HandleSpace,
                         && o.index == action.index
                         && o.granted_by == action.granted_by
                         && o.paid_by == action.paid_by
-                        && (action.kind != ActionKind::AssignMana || (o.mana, o.restriction, o.snow, o.pay_snow, o.rider) == (action.mana, action.restriction, action.snow, action.pay_snow, action.rider))
+                        && (action.kind != ActionKind::AssignMana || (o.mana, o.restriction, o.snow, o.pay_snow, o.rider, o.spend_as) == (action.mana, action.restriction, action.snow, action.pay_snow, action.rider, action.spend_as))
                 })
             {
                 a.option_id = i as i32 + 1;

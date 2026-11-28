@@ -3232,7 +3232,8 @@ fn colors_of(step: &ActionStep) -> R<Option<Vec<Color>>> {
 
 /// `Spend:` names pool mana by its symbol, and for mana that carries a restriction its name after it: `R`, `R GainsHaste`;
 /// mana told apart by its source names the source after `from`: `W from Barracks of the Thousand`, and `Riding` or
-/// `NonRiding` says whether a "when that mana is spent" ability rides it (`W Riding from Path of Ancestry`). A restriction's name
+/// `NonRiding` says whether a "when that mana is spent" ability rides it (`W Riding from Path of Ancestry`), and `as` a type it is
+/// spent as though it were (`W as R`, CR 609.4b: Sunglasses of Urza). A restriction's name
 /// has a comma in it (`LegendarySpells, CantBeCountered`), so pieces are split where a symbol begins.
 fn spend_of(step: &ActionStep) -> R<VecDeque<Spend>> {
     let mut out = VecDeque::new();
@@ -3270,6 +3271,12 @@ fn spend_of(step: &ActionStep) -> R<VecDeque<Spend>> {
                 else if word.eq_ignore_ascii_case("NonRiding") { riding = Some(false); false }
                 else { true }
             });
+            // `W as R`: spent as though it were another type (CR 609.4b).
+            let mut spend_as = None;
+            if let Some(at) = rest.iter().position(|word| word.eq_ignore_ascii_case("as")) {
+                spend_as = match rest.get(at + 1).copied().and_then(mana_symbol) { Some(m) => Some(m), None => return fail(format!("line {}: Spend: {piece} must say as what type", step.line)) };
+                rest.drain(at..at + 2);
+            }
             let mut pay_snow = None;
             if let Some(at) = rest.iter().position(|word| word.eq_ignore_ascii_case("for")) {
                 pay_snow = match rest.get(at + 1).copied() { Some("{S}") => Some(true), Some("mana") => Some(false), _ => return fail(format!("line {}: Spend: {piece} must say for {{S}} or for mana", step.line)) };
@@ -3283,7 +3290,7 @@ fn spend_of(step: &ActionStep) -> R<VecDeque<Spend>> {
                     None => return fail(format!("line {}: Spend: {piece} names something that is not a mana restriction", step.line)),
                 }
             };
-            out.push_back((mana, restriction, from, snow, pay_snow, riding));
+            out.push_back((mana, restriction, from, snow, pay_snow, riding, spend_as));
         }
     }
     Ok(out)
