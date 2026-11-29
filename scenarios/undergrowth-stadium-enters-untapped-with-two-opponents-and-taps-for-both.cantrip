@@ -1,0 +1,47 @@
+# Undergrowth Stadium: "This land enters tapped unless you have two or more opponents" (CR 614.1d). With two opponents
+# it enters untapped on turn 1. On turn 4 it taps for {B} to cast Muck Rats (the pool empties exactly); on turn 7 it
+# taps for {G} to cast Willow Elf (the pool empties exactly). It is Bot1's only land, so each color is its own; tapping
+# it for mana leaves it tapped ({T} is its cost).
+
+[Bot1 Deck]
+Undergrowth Stadium
+Muck Rats
+Willow Elf
+Island x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Undergrowth Stadium.Play
+? Bot1.Battlefield.Undergrowth Stadium.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Undergrowth Stadium.Activate(Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Undergrowth Stadium.Tapped = true
+Bot1.Hand.Muck Rats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Undergrowth Stadium.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Hand.Willow Elf.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Muck Rats.Power = 1
+Bot1.Battlefield.Willow Elf.Power = 1
+Bot1.Battlefield.Count = 3

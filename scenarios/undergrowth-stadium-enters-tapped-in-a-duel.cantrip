@@ -1,0 +1,15 @@
+# Undergrowth Stadium: with one opponent it enters tapped (CR 614.1d) - one is just past "two or more".
+
+[Bot1 Deck]
+Undergrowth Stadium
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Undergrowth Stadium.Play
+? Bot1.Battlefield.Undergrowth Stadium.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Undergrowth Stadium.Tapped = true
