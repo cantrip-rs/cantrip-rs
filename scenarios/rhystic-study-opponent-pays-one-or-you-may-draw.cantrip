@@ -1,0 +1,68 @@
+# Rhystic Study: each spell an opponent casts, a creature spell too, asks its caster first whether to pay {1} - with
+# nothing to pay with they decline and Bot1 may draw (yes, then no), and with exactly one mana they pay it and Bot1 is not
+# asked - while Bot1's own spell does not trigger it (CR 603.2, 118.12a, 121.3; the rulings: the payer decides first).
+[Bot1 Deck]
+Rhystic Study
+Island
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Mox Pearl
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rhystic Study.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Accept
+? Bot1.Hand.Count = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot1.Accept
+? Bot1.Hand.Count = 3
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot1.Decline
+? Bot1.Hand.Count = 3
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost
+? Bot2.Mana =
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Rhystic Study.Types = Enchantment
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Mox Pearl.Types = Artifact
