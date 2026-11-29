@@ -16,7 +16,9 @@
     python tools/maintenance/worktrees.py hook          (Claude Code's hooks: the event's JSON on stdin)
 
 tools\\worktree.cmd runs it. The pool is .claude/worktrees/pool-<n>, each slot on its own branch pool-<n> with its own
-warm target/ (a shared or copied target/ compiles another tree's files: never one). Nobody reaches a slot but through
+warm target/ (a shared or copied target/ compiles another tree's files: never one). On a machine whose repository is
+on a slow volume, one line in `.git/cantrip-pool-target-root` names a directory on a fast one: `create` then makes each
+new slot's target/ a junction to `<that directory>/pool-<n>`, still one per slot. Nobody reaches a slot but through
 this tool:
 
     - `acquire` takes a clean slot on today's origin/main for one piece of new work - a lease. Its holder (the
@@ -255,6 +257,31 @@ class Pool:
         path = self.path(slot)
         git(path, "checkout", "--quiet", "-B", slot, "origin/main")
 
+    def target_root(self):
+        """Where this machine keeps the slots' build output, or None for each slot's own directory: the one line of
+        `.git/cantrip-pool-target-root`, a local file like the pool's state. Every slot's builds write gigabytes, so on
+        a machine whose repository is on a slow volume the output goes to a fast one - still one directory per slot."""
+        try:
+            with open(os.path.join(self.common, "cantrip-pool-target-root"), encoding="utf-8") as f:
+                return f.read().strip() or None
+        except FileNotFoundError:
+            return None
+
+    def link_target(self, slot):
+        """Makes the slot's `target` a junction into the target root, when the machine has one and the slot has no
+        `target` yet. A junction, not CARGO_TARGET_DIR: cargo and its fingerprints go on seeing `<slot>/target`."""
+        root, link = self.target_root(), os.path.join(self.path(slot), "target")
+        if not root or os.path.lexists(link):
+            return
+        real = os.path.join(root, slot)
+        os.makedirs(real, exist_ok=True)
+        if os.name == "nt":
+            done = subprocess.run(["cmd", "/c", "mklink", "/J", link, real], capture_output=True, text=True)
+            if done.returncode != 0:
+                raise Refused(f"could not link {link} to {real}: {(done.stderr or done.stdout).strip()}")
+        else:
+            os.symlink(real, link, target_is_directory=True)
+
     def _cargo_warm(self, path):
         print(f"Warming {path}: {' '.join(WARM)}", flush=True)
         if subprocess.run(WARM, cwd=path).returncode != 0:
@@ -276,6 +303,7 @@ class Pool:
             path = self.path(slot)
             try:
                 git(self.root, "worktree", "add", "--quiet", "-B", slot, path, "origin/main")
+                self.link_target(slot)
                 self.warm(path)
             except Refused:
                 with self.locked() as state:
