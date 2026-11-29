@@ -1,0 +1,5 @@
+{
+  "name": "Reflecting Pool",
+  "type": "Land",
+  "oracleText": "{T}: Add one mana of any type that a land you control could produce."
+}

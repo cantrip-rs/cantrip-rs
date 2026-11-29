@@ -1,0 +1,32 @@
+# Reflecting Pool adds one mana of any type a land its controller controls could produce (CR 106.7): Cavern of Souls
+# could produce {C} and mana of any color, so the Pool asks among all six types - colorless is a type (CR 106.1b, the
+# rulings). Its mana carries none of the Cavern's restriction (the first ruling): the black it adds pays for Dark Ritual,
+# a noncreature spell the Cavern's colored mana could never cast.
+[Bot1 Deck]
+Cavern of Souls
+Reflecting Pool
+Dark Ritual
+Island x25
+[Bot2 Deck]
+Island x25
+[Actions]
+Bot1.Hand.Cavern of Souls.Play
+Bot1.Modes(Human)
+[T3 Bot1.Main1]
+Bot1.Hand.Reflecting Pool.Play
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(C)
+? Bot1.Mana = {C}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(B)
+? Bot1.Mana = {B}
+Bot1.Hand.Dark Ritual.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}{B}
+[Expect]
+Bot1.Graveyard = Dark Ritual
+Bot1.Battlefield.Reflecting Pool.Tapped = true
+Bot1.Battlefield.Cavern of Souls.Tapped = false

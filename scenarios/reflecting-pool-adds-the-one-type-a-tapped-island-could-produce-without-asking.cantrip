@@ -1,0 +1,30 @@
+# With one type among the lands its controller controls, Reflecting Pool adds that one mana and asks nothing (CR 106.7).
+# The Island it reads is already tapped: what a land could produce ignores whether its ability can be activated (the
+# rulings). Neither the opponent's Forest ("a land you control") nor its controller's own Mox Emerald (not a land)
+# counts: were either read, green would be a second type and the Pool would ask. Its {T} is its cost: tapped, it can't
+# be activated again.
+[Bot1 Deck]
+Island
+Reflecting Pool
+Mox Emerald
+Island x25
+[Bot2 Deck]
+Forest
+Island x25
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Reflecting Pool.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+Bot1.Battlefield.Reflecting Pool.Activate
+! Bot1.Modes
+? Bot1.Mana = {U}{U}
+? Stack.Count = 0
+! Bot1.Battlefield.Reflecting Pool.Activate
+[Expect]
+Bot1.Battlefield.Reflecting Pool.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = false

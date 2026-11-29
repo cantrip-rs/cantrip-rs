@@ -1,0 +1,22 @@
+# Two Reflecting Pools don't help each other produce mana (the ruling): with no other land of its controller's, a Pool
+# can still be tapped for mana and adds nothing (CR 106.5, 106.7). The opponent's Mountain gives it nothing either: "a
+# land you control" (were it counted, the Pool would add {R}).
+[Bot1 Deck]
+Reflecting Pool
+Reflecting Pool
+Island x25
+[Bot2 Deck]
+Mountain
+Island x25
+[Actions]
+Bot1.Hand.Reflecting Pool.Play
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Reflecting Pool.Play
+Bot1.Battlefield.Reflecting Pool#1.Activate
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.Reflecting Pool#1.Tapped = true
+? Bot1.Battlefield.Reflecting Pool#2.Tapped = false
+[Expect]
+Bot2.Battlefield = Mountain
