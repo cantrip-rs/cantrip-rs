@@ -1,0 +1,65 @@
+# The 2023-09-01 ruling: each creature with lifelink dealing combat damage is a separate life-gaining event, so two
+# lifelinkers dealing combat damage at once trigger Sanguine Bond twice, each for its own amount, and each trigger may
+# target a different opponent (CR 510.2, 702.15b, 603.2, 603.3d). A three-player game: Bot1 casts Child of Night (2/1
+# lifelink) and Trained Caracal (1/1 lifelink) in turn 1, then the Bond in turn 4 (Black Lotus, Mox Sapphire and a
+# Swamp), and attacks Bot2 with both. Bot1 gains 2 and 1 (20 -> 23); the trigger for 2 targets Bot3 (20 -> 18), the
+# one for 1 targets Bot2 (20 - 3 combat damage - 1 = 16). A single trigger for 3 would leave a total of 3 on one
+# player. Bot1 itself is not a legal target for a trigger: "target opponent" (CR 601.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Swamp
+Child of Night
+Trained Caracal
+Sanguine Bond
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trained Caracal.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Child of Night.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sanguine Bond.Cast
+Bot1.Pass
+Bot1.Attack(Child of Night > Bot2; Trained Caracal > Bot2)
+[T4 Bot1.CombatDamage]
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+? Bot1.Life = 23
+? Bot2.Life = 17
+? Bot3.Life = 20
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 16
+Bot3.Life = 18

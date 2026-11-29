@@ -1,0 +1,6 @@
+{
+  "name": "Sanguine Bond",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you gain life, target opponent loses that much life."
+}

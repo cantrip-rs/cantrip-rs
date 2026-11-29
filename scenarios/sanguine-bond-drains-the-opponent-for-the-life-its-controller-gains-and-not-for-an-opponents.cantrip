@@ -1,0 +1,76 @@
+# "Whenever you gain life, target opponent loses that much life." Bot1 casts Sanguine Bond in turn 1 off Black Lotus
+# (BBB), Mox Sapphire and Mox Ruby - exactly {3}{B}{B}, the pool empty after the cast. Turn 2: Bot2's own Healing
+# Salve gains Bot2 3 (20 -> 23), a life gain that is not Bot1's, and the Bond does not trigger: Bot1 stays at 20.
+# Turn 3: two Healing Salves, one after the other, each gain Bot1 3: the Bond triggers for each life-gaining event,
+# not only the turn's first, and Bot2 loses that much each time (23 -> 20 -> 17; CR 119.3, 603.2).
+
+[Bot1 Deck]
+Sanguine Bond
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Healing Salve x2
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sanguine Bond.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Stack.Count = 0
+? Bot2.Life = 23
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 20
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 17
