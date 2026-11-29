@@ -742,7 +742,12 @@ fn put_trigger(cx: &mut Cx, trigger: PendingTrigger) -> R<()> {
 fn put_trigger_as(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>) -> R<()> {
     let placed = announce_trigger(cx, trigger, by)?;
     if let Some(targets) = &placed {
-        ops::became_targets(cx, targets.iter().copied(), trigger.source, trigger.controller, true);
+        // `announce_trigger` put it on top of the stack.
+        if !targets.is_empty()
+            && let Some(&item) = cx.s().stack.last()
+        {
+            ops::became_targets(cx, targets.iter().copied(), &item);
+        }
         // Actual placement on the stack commits a crime (CR 603.3a, 700.13). A capability query does neither.
         ops::commit_crime(cx, trigger.controller, trigger.source, targets);
     }

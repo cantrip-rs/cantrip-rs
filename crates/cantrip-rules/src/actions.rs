@@ -12772,7 +12772,12 @@ fn cast(
         cx.record(Event::PaidRepeatedly { spell, place, times });
     }
     cx.emit(Event::SpellCast { spell, player, nth, options });
-    ops::became_targets(cx, targets.iter().copied(), spell, player, false);
+    // Each target becomes the target of this spell's own stack item (CR 601.2c, 115.10).
+    if !targets.is_empty()
+        && let Some(&item) = cx.s().stack.iter().rfind(|i| i.kind == StackKind::Spell && i.object == spell)
+    {
+        ops::became_targets(cx, targets.iter().copied(), &item);
+    }
     ops::commit_crime(cx, player, spell, targets);
     Ok(())
 }
@@ -14922,7 +14927,7 @@ fn activate(
         cx.record(Event::ActivatedAs { instance: item.instance });
     }
 
-    ops::became_targets(cx, targets.iter().copied(), source, player, true);
+    ops::became_targets(cx, targets.iter().copied(), &with);
     ops::commit_crime(cx, player, source, &targets);
     Ok(())
 }

@@ -444,25 +444,50 @@ pub const COUNTERED_UNLESS_PAID: Question =
     Question::new("Countered", "pay {cost}, or {subject} is countered?", "", "Pay {cost}", "Let it be countered");
 
 /// Ward's trigger event (CR 702.21a): this permanent became the target of a spell or ability an opponent controls. Its
-/// subject is what targeted it, and its data who controls that and where it is on the stack.
+/// subject is "that spell or ability", the very one that targeted it: a spell by its object, an ability by its stack serial
+/// (`Target::Ability`), never by its source - a source can have several abilities on the stack, and one whose target was
+/// changed to this permanent (CR 115.7) need not be the top one. Its data is who controls that spell or ability, and the
+/// spell or the ability's source, which the payment is asked about (`ward_targeted_by`).
 pub fn ward_matches(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::BecameTarget { target: Target::Object(t), by, controller, .. } if *t == source && *controller != q.controller(source) => {
-            // What targeted it, who controls that, and where it is on the stack (it is the top item as it is announced).
+        Event::BecameTarget { target: Target::Object(t), by, controller, ability, serial } if *t == source && *controller != q.controller(source) => {
             Some(Fired {
-                subject: Target::Object(*by),
-                data: [controller.0 as u32, q.state().stack.len().saturating_sub(1) as u32],
+                subject: if *ability { Target::Ability(*serial) } else { Target::Object(*by) },
+                data: [controller.0 as u32, by.0],
             })
         }
         _ => None,
     }
 }
 
+/// The spell, or the source of the ability, that a ward ability (`ward_matches`) triggered on: what its "unless that player
+/// pays" is asked about.
+pub fn ward_targeted_by(item: &StackItem) -> ObjectId {
+    ObjectId(item.data[1])
+}
+
+/// Ward's "counter that spell or ability" (CR 702.21a, 701.6): the very spell or ability its trigger names (`ward_matches`),
+/// wherever it now is on the stack. One that has left the stack is not there to counter - a spell that returns to it is a
+/// new object (CR 400.7), an ability that left has ceased to exist (CR 608.2n, 701.6a) - and nothing is countered in its
+/// place. The payment is still offered: "unless that player pays" is "that player may pay; if they don't, counter it" (CR
+/// 118.12a), whatever there is left to counter.
+pub fn ward_counter(g: &mut dyn Game, item: &StackItem) {
+    match item.subject {
+        Target::Object(spell) => g.counter(spell),
+        Target::Ability(serial) => {
+            if let Some(at) = g.state().stack.iter().position(|i| i.kind != StackKind::Spell && i.serial == serial) {
+                let object = g.state().stack[at].object;
+                g.counter_item(object, at);
+            }
+        }
+        _ => {}
+    }
+}
+
 fn ward_effect<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(by) = item.subject else { return Ok(()) };
     let payer = PlayerId(item.data[0] as u8);
-    if !g.may_pay(payer, item.object, by, Cost { mana: generic(N as u32), ..Cost::NONE }, &COUNTERED_UNLESS_PAID)? {
-        g.counter_item(by, item.data[1] as usize);
+    if !g.may_pay(payer, item.object, ward_targeted_by(item), Cost { mana: generic(N as u32), ..Cost::NONE }, &COUNTERED_UNLESS_PAID)? {
+        ward_counter(g, item);
     }
     Ok(())
 }

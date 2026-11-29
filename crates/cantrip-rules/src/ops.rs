@@ -38,8 +38,10 @@ pub(crate) fn commit_crime(cx: &mut Cx, player: PlayerId, by: ObjectId, targets:
 /// instances of the word "target" (CR 115.3) becomes the target of that spell or ability once, not once per instance, so a
 /// ward or "whenever this becomes the target" ability triggers once for it. Called as a spell is cast, an ability activated
 /// or put on the stack, a copy put on the stack (CR 707.10) and targets changed or chosen anew (CR 115.7), with that
-/// procedure's targets; an empty slot (`Target::None`) is no target.
-pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Target>, by: ObjectId, controller: PlayerId, ability: bool) {
+/// procedure's targets; an empty slot (`Target::None`) is no target. `item` is the spell or ability on the stack: each event
+/// names it by its stack serial as well as its object, so "that spell or ability" is that very item (CR 702.21a).
+pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Target>, item: &StackItem) {
+    let (by, controller, ability, serial) = (item.object, item.controller, item.kind != StackKind::Spell, item.serial);
     // The first few in place, any past them in a list made only when there are that many.
     let mut seen = [Target::None; cantrip_state::INLINE_TARGETS];
     let mut more: Vec<Target> = Vec::new();
@@ -54,7 +56,7 @@ pub(crate) fn became_targets(cx: &mut Cx, targets: impl IntoIterator<Item = Targ
         } else {
             more.push(target);
         }
-        cx.emit(Event::BecameTarget { target, by, controller, ability });
+        cx.emit(Event::BecameTarget { target, by, controller, ability, serial });
     }
 }
 
@@ -3678,7 +3680,7 @@ pub fn copy_spell_as(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets
     cx.st().stack_push(item);
     let item = *cx.s().stack.last().expect("the copy was just put on the stack");
     let targets = cx.s().targets(&item).to_vec();
-    became_targets(cx, targets, copy, copier, false);
+    became_targets(cx, targets, &item);
     cx.emit(Event::Copied { copy, original: spell, player: copier });
     Ok(Some(copy))
 }
@@ -3731,7 +3733,7 @@ pub fn copy_ability(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets:
     let item = *cx.s().stack.last().expect("the ability copy was just put on the stack");
     // Each object or player it targets becomes a target once, however many of its slots name it (CR 115.2).
     let targets = cx.s().targets(&item).to_vec();
-    became_targets(cx, targets, item.object, copier, true);
+    became_targets(cx, targets, &item);
     Ok(Some(item.serial))
 }
 
@@ -3834,7 +3836,7 @@ pub fn choose_new_targets(cx: &mut Cx, spell: ObjectId, chooser: PlayerId) -> R<
     let after = retarget(cx, cx.s().stack[at], spell, chooser)?;
     cx.st().stack_set(at, after);
     let new: Vec<Target> = cx.s().targets(&after).iter().copied().filter(|t| !before.contains(t)).collect();
-    became_targets(cx, new, spell, after.controller, false);
+    became_targets(cx, new, &after);
     Ok(())
 }
 
@@ -3907,7 +3909,7 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: Option<fn(
     let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
     cx.st().set_item_targets(&mut item, &changed, &of, &shares);
     cx.st().stack_set(at, item);
-    became_targets(cx, changed, item.object, item.controller, item.kind != StackKind::Spell);
+    became_targets(cx, changed, &item);
     Ok(())
 }
 
@@ -4002,7 +4004,7 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
     };
     cx.st().set_item_target(&mut item, slot, new);
     cx.st().stack_set(at, item);
-    became_targets(cx, [new], item.object, item.controller, item.kind != StackKind::Spell);
+    became_targets(cx, [new], &item);
     Ok(())
 }
 

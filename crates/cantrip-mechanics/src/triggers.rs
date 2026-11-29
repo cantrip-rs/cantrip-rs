@@ -1145,7 +1145,7 @@ fn squad_copies(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// additional cost is the card's `kicker`.
 pub const SQUAD: AbilityDef = triggered(when(EventMask::ZONE_CHANGE, entered_squadded), squad_copies, "Squad: When this creature enters, if its squad cost was paid, create a token that's a copy of it for each time its squad cost was paid.");
 
-use cantrip_api::intrinsic::ward_matches;
+use cantrip_api::intrinsic::{ward_counter, ward_matches, ward_targeted_by};
 
 /// Ward {N} (CR 702.21a): "Whenever this becomes the target of a spell or ability an opponent controls, counter it
 /// unless that player pays {N}." A creature granted ward (Lavaspur Boots) has it from the granting card's delayed
@@ -1157,12 +1157,11 @@ pub use cantrip_api::intrinsic::ward;
 /// when they have that much life (CR 119.4), in one payment, and the spell or ability that targeted is countered unless
 /// they do.
 fn ward_pay_mana_and_life(g: &mut dyn Game, item: &StackItem, mana: u32, life: u32) -> Result<(), Suspend> {
-    let Target::Object(by) = item.subject else { return Ok(()) };
     let payer = PlayerId(item.data[0] as u8);
     let paid = g.state().player(payer).life >= life as i32
-        && g.may_pay(payer, item.object, by, Cost { mana: generic(mana), life, ..Cost::NONE }, &crate::COUNTERED_UNLESS_PAID)?;
+        && g.may_pay(payer, item.object, ward_targeted_by(item), Cost { mana: generic(mana), life, ..Cost::NONE }, &crate::COUNTERED_UNLESS_PAID)?;
     if !paid {
-        g.counter_item(by, item.data[1] as usize);
+        ward_counter(g, item);
     }
     Ok(())
 }
@@ -1221,12 +1220,11 @@ const WARD_COLLECT_EVIDENCE: Question = Question::new(
 .no_default();
 
 fn ward_collect_evidence_effect<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(by) = item.subject else { return Ok(()) };
     let payer = PlayerId(item.data[0] as u8);
     // The payer chooses the cards as they pay (CR 701.59a); one with too few cards to reach N can't choose to (CR 701.59b),
     // is not asked, and the spell or ability is countered.
-    if !g.may_pay(payer, item.object, by, Cost { collect_evidence: N, ..Cost::NONE }, &WARD_COLLECT_EVIDENCE)? {
-        g.counter_item(by, item.data[1] as usize);
+    if !g.may_pay(payer, item.object, ward_targeted_by(item), Cost { collect_evidence: N, ..Cost::NONE }, &WARD_COLLECT_EVIDENCE)? {
+        ward_counter(g, item);
     }
     Ok(())
 }
@@ -1239,11 +1237,10 @@ pub const fn ward_collect_evidence<const N: u32>(text: &'static str) -> AbilityD
 }
 
 fn ward_waterbend_effect<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(by) = item.subject else { return Ok(()) };
     let payer = PlayerId(item.data[0] as u8);
     // The payer pays {N} and may tap their untapped artifacts and creatures, each for one generic mana of it (CR 701.67a-b).
-    if !g.may_pay(payer, item.object, by, Cost::waterbend(u32::from(N), 0), &crate::COUNTERED_UNLESS_PAID)? {
-        g.counter_item(by, item.data[1] as usize);
+    if !g.may_pay(payer, item.object, ward_targeted_by(item), Cost::waterbend(u32::from(N), 0), &crate::COUNTERED_UNLESS_PAID)? {
+        ward_counter(g, item);
     }
     Ok(())
 }
@@ -1279,9 +1276,8 @@ fn ward_discard_paid(g: &mut dyn Game, item: &StackItem, by: ObjectId, at_random
 }
 
 fn ward_discard_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(by) = item.subject else { return Ok(()) };
-    if !ward_discard_paid(g, item, by, false)? {
-        g.counter_item(by, item.data[1] as usize);
+    if !ward_discard_paid(g, item, ward_targeted_by(item), false)? {
+        ward_counter(g, item);
     }
     Ok(())
 }
@@ -1294,9 +1290,8 @@ pub const fn ward_discard(text: &'static str) -> AbilityDef {
 }
 
 fn ward_discard_at_random_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(by) = item.subject else { return Ok(()) };
-    if !ward_discard_paid(g, item, by, true)? {
-        g.counter_item(by, item.data[1] as usize);
+    if !ward_discard_paid(g, item, ward_targeted_by(item), true)? {
+        ward_counter(g, item);
     }
     Ok(())
 }
@@ -1319,13 +1314,13 @@ const WARD_PAY_OR_DISCARD: Question = Question::new(
 );
 
 fn ward_discard_or_pay_effect<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(by) = item.subject else { return Ok(()) };
+    let by = ward_targeted_by(item);
     let payer = PlayerId(item.data[0] as u8);
     // The cost is either one: the payer is asked about the mana first, and about the discard if they decline or can't pay.
     if g.may_pay(payer, item.object, by, Cost { mana: generic(N as u32), ..Cost::NONE }, &WARD_PAY_OR_DISCARD)? || ward_discard_paid(g, item, by, false)? {
         return Ok(());
     }
-    g.counter_item(by, item.data[1] as usize);
+    ward_counter(g, item);
     Ok(())
 }
 
@@ -1351,17 +1346,16 @@ fn ward_poison_question(n: u8) -> &'static Question {
 }
 
 fn ward_poison_effect<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(by) = item.subject else { return Ok(()) };
     let payer = PlayerId(item.data[0] as u8);
     // A cost of getting counters can be paid by one who can get them (CR 118.3, 122.1, 101.2; Melira, Sylvok Outcast's "you
     // can't get poison counters"); they are asked, and the counters are given by the ward ability like any a player gets.
     if g.can_get_counters(payer, PlayerCounter::Poison)
-        && matches!(g.ask(payer, RequestKind::May { source: by, purpose: Purpose::Ask(ward_poison_question(N)) })?, Answer::Yes)
+        && matches!(g.ask(payer, RequestKind::May { source: ward_targeted_by(item), purpose: Purpose::Ask(ward_poison_question(N)) })?, Answer::Yes)
     {
         g.give_poison(payer, u32::from(N));
         return Ok(());
     }
-    g.counter_item(by, item.data[1] as usize);
+    ward_counter(g, item);
     Ok(())
 }
 
@@ -1441,18 +1435,17 @@ fn ward_sacrifice_among(
     kind: fn(&dyn Query, &Asker, ObjectId) -> bool,
     question: &'static Question,
 ) -> Result<(), Suspend> {
-    let Target::Object(by) = item.subject else { return Ok(()) };
     let payer = PlayerId(item.data[0] as u8);
     let asker = g.item_asker(item, payer);
     // Only what the payer can sacrifice pays (CR 118.3, `Game::can_sacrifice`): a permanent that can't be sacrificed, or any
     // at all when the ward's controller can't cause them to sacrifice (CR 101.2), is no resource for it.
     let eligible: Vec<ObjectId> = g.permanents_of(payer).into_iter().filter(|&id| kind(&*g, &asker, id) && g.can_sacrifice(payer, id)).collect();
     if eligible.len() >= n as usize
-        && g.ask(payer, RequestKind::May { source: by, purpose: Purpose::Ask(question) })? == Answer::Yes
+        && g.ask(payer, RequestKind::May { source: ward_targeted_by(item), purpose: Purpose::Ask(question) })? == Answer::Yes
     {
         return crate::sacrifice_one_of(g, payer, item.object, u32::from(n), eligible).map(drop);
     }
-    g.counter_item(by, item.data[1] as usize);
+    ward_counter(g, item);
     Ok(())
 }
 

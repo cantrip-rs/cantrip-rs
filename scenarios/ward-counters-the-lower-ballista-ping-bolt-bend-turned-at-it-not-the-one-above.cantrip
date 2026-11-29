@@ -1,0 +1,61 @@
+# Ward counters "that spell or ability" (CR 702.21a): the very ability whose target became the warded creature, here by a
+# change of target (CR 115.7a), not the topmost ability of the same source. Bot1's Walking Ballista (X = 2) pings Bot2
+# twice, two abilities of one source on the stack. Bot1 casts Bolt Bend on the lower ping (`Stack.Walking Ballista#2`) and
+# turns it at Bot2's Armored Armadillo (ward {1}); its other choice is Bot1, the Ballista having died as a 0/0. Bot1's four
+# Moxen paid for Bolt Bend, so it cannot pay the ward's {1}: the lower ping is countered, and the upper one still hits Bot2
+# (19). The Armadillo takes no damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Walking Ballista
+Bolt Bend
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Armored Armadillo
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Armored Armadillo.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Walking Ballista.Activate(Bot2; Ability: Remove)
+Bot1.Battlefield.Walking Ballista.Activate(Bot2; Ability: Remove)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Stack.Count = 2
+Bot1.Hand.Bolt Bend.Cast(Stack.Walking Ballista#2)
+Bot1.Target(Bot2.Battlefield.Armored Armadillo)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Battlefield.Armored Armadillo.Damage = 0
+Bot1.Graveyard.Count = 2

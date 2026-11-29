@@ -1228,7 +1228,11 @@ turning up cannot suspend. Bubble Smuggler ("four +1/+1 counters") prints it; `c
 Becoming a target is `Event::BecameTarget { target, by, controller }`, emitted by `ops::became_targets` as a spell is cast,
 an ability activated or put on the stack, a copy put on the stack (CR 707.10) and targets changed or chosen anew (CR 115.7):
 once per distinct object or player, since one chosen for several instances of "target" (CR 115.3) becomes the target of that
-spell or ability once (CR 601.2c) - ward, Bonecrusher Giant and Pawpatch Recruit trigger once for it.
+spell or ability once (CR 601.2c) - ward, Bonecrusher Giant and Pawpatch Recruit trigger once for it. The event also carries
+`serial`, the stack serial of that spell or ability: "that spell or ability" is the very stack item, so ward
+(`intrinsic::ward_matches`, CR 702.21a) names an ability as `Target::Ability(serial)` and a spell by its object, never an
+ability by its source - a source can have several abilities on the stack, and one whose target was changed (CR 115.7) need
+not be the top one. `intrinsic::ward_counter` counters that item wherever it is, and nothing once it has left the stack.
 
 A card put onto the battlefield transformed (CR 712.14a) enters with its back face up as one entry, `ops::put_onto_battlefield_as`: the counters the instruction gives it ("with a finality counter on it", CR 122.6, 614.1c) are on its `Entering` record with those the face it enters with gives it (a Saga back face's lore counter, CR 714.3a; a planeswalker's loyalty), so the replacements of counters put on a permanent apply to all of them at once and they are announced as it enters - chapter I triggers, and two lore counters from Innkeeper's Talent trigger I and II. `Game::put_onto_battlefield_transformed_with_counters` is Esper Origins's (and would be Ojer Pakpatiq, Deepest Epoch's, tapped with three time counters). A finality counter is the rules' replacement (CR 122.1h) in `ops::move_together`. The benchmark measured 6.75 and 6.88 us per decision before and 6.91 and 7.64 us after on a busy machine (2026-10-16): the path is only reached by the cards that put a card onto the battlefield transformed.
 

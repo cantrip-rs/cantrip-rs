@@ -288,6 +288,130 @@ fn target_availability_tries_another_first_choice_when_the_first_one_has_no_part
     assert!(has_targets(&mut g, &[target(creature), target(other_creature_with_same_controller)]));
 }
 
+// Ward counters "that spell or ability" (CR 702.21a): the very stack item whose target became the warded permanent,
+// announced with it or changed to it later (CR 115.7), not whatever else of the same source is on the stack.
+static PINGER: CardDef = CardDef {
+    name: "Retarget pinger",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(Cost::NONE, nothing, "Ping target creature").targets(&[target(creature)])],
+    ..CardDef::BLANK
+};
+static WARDED: CardDef = CardDef { name: "Retarget warded creature", abilities: &[intrinsic::ward::<1>("Ward {1}")], ..CREATURE };
+fn never(_: &dyn Query, _: ObjectId, _: &Event) -> Option<Fired> {
+    None
+}
+static SPELL_WITH_TRIGGER: CardDef = CardDef {
+    name: "Retarget spell with a cast trigger",
+    abilities: &[triggered(when(EventMask::SPELL_CAST, never), nothing, "When you cast this spell, nothing happens.").functions_in(ZoneKinds::of(&[ZoneKind::Stack]))],
+    ..SPELL
+};
+fn ward_game() -> Game {
+    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &PINGER, &WARDED, &SPELL, &SPELL_WITH_TRIGGER])));
+    let mut g = Game::new(table, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+    g.state.frame_push(Frame::new(FrameKind::Resolve { serial: 1 }));
+    g
+}
+fn ping_on_stack(g: &mut Game, source: ObjectId, target: ObjectId) -> u32 {
+    g.state.stack_push(stack_item(StackKind::Activated, source, AbilityRef { card: g.cards.id_of(&PINGER), index: 0 }, YOU, &[Target::Object(target)]));
+    g.state.stack.last().unwrap().serial
+}
+/// The ward trigger `warded` has waiting, as the item it is on the stack, resolved as its controller's opponent declines to pay.
+fn ward_declined(c: &mut Cx, warded: ObjectId) {
+    let t = *c.s().triggers.iter().find(|t| t.source == warded).expect("ward triggers");
+    let mut item = stack_item(StackKind::Triggered, t.source, t.ability, t.controller, &[]);
+    (item.subject, item.data) = (t.subject, t.data);
+    intrinsic::ward_counter(c, &item);
+}
+fn serials(g: &Game) -> Vec<u32> {
+    g.state.stack.iter().map(|i| i.serial).collect()
+}
+
+#[test]
+fn ward_counters_the_lower_ability_whose_target_was_changed_to_it() {
+    let mut g = ward_game();
+    let source = put(&mut g, &PINGER, YOU, Zone::BATTLEFIELD);
+    let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let warded = put(&mut g, &WARDED, THEM, Zone::BATTLEFIELD);
+    // Two pings of one source, both at `first`; the lower one's target is changed to `warded`, its only other choice.
+    let lower = ping_on_stack(&mut g, source, first);
+    let upper = ping_on_stack(&mut g, source, first);
+    let mut c = cx(&mut g);
+    ops::change_target(&mut c, Target::Ability(lower), YOU, None).unwrap();
+    assert_eq!(c.s().targets(&c.s().stack[0]), &[Target::Object(warded)]);
+    let t = *c.s().triggers.iter().find(|t| t.source == warded).expect("ward triggers on the changed target");
+    assert_eq!(t.subject, Target::Ability(lower), "ward names that ability by its serial, not by its source");
+    ward_declined(&mut c, warded);
+    assert_eq!(serials(&g), vec![upper], "the ability that targeted the warded creature is countered, the other stays");
+}
+
+#[test]
+fn ward_counters_nothing_once_the_ability_that_targeted_it_has_left_the_stack() {
+    let mut g = ward_game();
+    let source = put(&mut g, &PINGER, YOU, Zone::BATTLEFIELD);
+    let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let warded = put(&mut g, &WARDED, THEM, Zone::BATTLEFIELD);
+    let lower = ping_on_stack(&mut g, source, first);
+    let upper = ping_on_stack(&mut g, source, first);
+    let mut c = cx(&mut g);
+    ops::change_target(&mut c, Target::Ability(lower), YOU, None).unwrap();
+    // The changed ability leaves the stack before ward resolves; another of its source's abilities is no stand-in for it.
+    c.st().stack_remove(0);
+    let item = stack_item(StackKind::Activated, source, AbilityRef { card: c.cards().id_of(&PINGER), index: 0 }, YOU, &[Target::Object(first)]);
+    c.st().stack_push(item);
+    let newest = c.s().stack.last().unwrap().serial;
+    ward_declined(&mut c, warded);
+    assert_eq!(serials(&g), vec![upper, newest], "nothing is countered in its place");
+}
+
+#[test]
+fn ward_counters_the_spell_whose_target_was_changed_to_it_and_not_its_own_ability_above_it() {
+    let mut g = ward_game();
+    let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let warded = put(&mut g, &WARDED, THEM, Zone::BATTLEFIELD);
+    let spell = on_stack(&mut g, &SPELL_WITH_TRIGGER, YOU, first);
+    // Its "when you cast this spell" ability, its source the spell itself, waits above it.
+    g.state.stack_push(stack_item(StackKind::Triggered, spell, AbilityRef { card: g.cards.id_of(&SPELL_WITH_TRIGGER), index: 0 }, YOU, &[]));
+    let trigger = g.state.stack[1].serial;
+    let mut c = cx(&mut g);
+    ops::change_target(&mut c, Target::Object(spell), YOU, None).unwrap();
+    assert_eq!(c.s().triggers.iter().find(|t| t.source == warded).map(|t| t.subject), Some(Target::Object(spell)));
+    ward_declined(&mut c, warded);
+    assert_eq!(serials(&g), vec![trigger], "the spell is countered, its ability stays");
+}
+
+#[test]
+fn ward_counters_the_lower_ability_whose_target_a_spellskite_changed_to_it() {
+    // "Change the target of target spell or ability to [this]" (Spellskite, given ward by Lavaspur Boots): the warded
+    // permanent becomes a target of the lower of two abilities of one source (CR 115.7, 115.10).
+    let mut g = ward_game();
+    let source = put(&mut g, &PINGER, YOU, Zone::BATTLEFIELD);
+    let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let warded = put(&mut g, &WARDED, THEM, Zone::BATTLEFIELD);
+    let lower = ping_on_stack(&mut g, source, first);
+    let upper = ping_on_stack(&mut g, source, first);
+    let mut c = cx(&mut g);
+    ops::change_a_target_to(&mut c, Target::Ability(lower), warded, THEM).unwrap();
+    assert_eq!(c.s().targets(&c.s().stack[0]), &[Target::Object(warded)]);
+    ward_declined(&mut c, warded);
+    assert_eq!(serials(&g), vec![upper], "the ability changed to target it is countered, the other stays");
+}
+
+#[test]
+fn ward_counters_the_copy_of_an_ability_that_targets_it_and_not_the_original() {
+    // A copy put on the stack makes what it targets a target of the copy (CR 707.10, 115.10): ward names the copy, another
+    // ability of the same source, and the original it was copied from is not "that ability".
+    let mut g = ward_game();
+    let source = put(&mut g, &PINGER, YOU, Zone::BATTLEFIELD);
+    let warded = put(&mut g, &WARDED, THEM, Zone::BATTLEFIELD);
+    let original = ping_on_stack(&mut g, source, warded);
+    let mut c = cx(&mut g);
+    let copy = ops::copy_ability(&mut c, Target::Ability(original), YOU, false).unwrap().expect("the ability is copied");
+    let named: Vec<Target> = c.s().triggers.iter().filter(|t| t.source == warded).map(|t| t.subject).collect();
+    assert_eq!(named, vec![Target::Ability(copy)], "ward triggers for the copy, naming it");
+    ward_declined(&mut c, warded);
+    assert_eq!(serials(&g), vec![original], "the copy is countered, the original stays");
+}
+
 fn after_empty_slot(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     q.chosen_targets() == [Target::None] && creature(q, asker, t)
 }

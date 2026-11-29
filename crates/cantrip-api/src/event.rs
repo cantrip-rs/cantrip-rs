@@ -174,7 +174,10 @@ pub enum Event {
     SpellCast { spell: ObjectId, player: PlayerId, nth: u32, options: u32 },
     /// An object or player became the target of a spell or ability (CR 115.10). `by` is the spell, or the source of the ability;
     /// `ability` says which it was, since an ability's source can itself be a spell on the stack ("when you cast this spell").
-    BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool },
+    /// `serial` is that spell's or ability's own stack item (`StackItem::serial`), what `Target::Ability` names an ability by:
+    /// "that spell or ability" (ward, CR 702.21a) is that very item, whatever else of the same source is on the stack and
+    /// wherever it is - one whose target was changed (CR 115.7) is often not the top one.
+    BecameTarget { target: Target, by: ObjectId, controller: PlayerId, ability: bool, serial: u32 },
     /// An object moved between zones. A token's creation comes from no zone (`Zone::GONE`).
     ///
     /// `part`: `new` is one of the merged permanent `old`'s components other than its topmost, put into `to` as `old` left the
