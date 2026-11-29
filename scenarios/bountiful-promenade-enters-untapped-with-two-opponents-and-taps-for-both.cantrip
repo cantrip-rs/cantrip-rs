@@ -1,0 +1,46 @@
+# Bountiful Promenade: "This land enters tapped unless you have two or more opponents" (CR 614.1d). With exactly two
+# opponents it enters untapped, so on turn 1 it taps at once for {G} to cast Llanowar Elves (the pool empties exactly);
+# it offers no other color.
+# On turn 4 it taps for {W} to cast Savannah Lions (the pool empties exactly).
+
+[Bot1 Deck]
+Bountiful Promenade
+Llanowar Elves
+Savannah Lions
+Island x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bountiful Promenade.Play
+? Bot1.Battlefield.Bountiful Promenade.Tapped = false
+! Bot1.Battlefield.Bountiful Promenade.Activate(Color: Blue)
+! Bot1.Battlefield.Bountiful Promenade.Activate(Color: Black)
+! Bot1.Battlefield.Bountiful Promenade.Activate(Color: Red)
+! Bot1.Battlefield.Bountiful Promenade.Activate(Color: Colorless)
+Bot1.Battlefield.Bountiful Promenade.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Bountiful Promenade.Activate(Color: White)
+? Bot1.Mana = {W}
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Bountiful Promenade.Tapped = true

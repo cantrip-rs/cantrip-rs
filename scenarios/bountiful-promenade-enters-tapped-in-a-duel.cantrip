@@ -1,0 +1,16 @@
+# Bountiful Promenade: "This land enters tapped unless you have two or more opponents" (CR 614.1d). In a duel its
+# controller has one opponent, one just short of "two or more", so it enters tapped.
+
+[Bot1 Deck]
+Bountiful Promenade
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bountiful Promenade.Play
+? Bot1.Battlefield.Bountiful Promenade.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Bountiful Promenade.Tapped = true
