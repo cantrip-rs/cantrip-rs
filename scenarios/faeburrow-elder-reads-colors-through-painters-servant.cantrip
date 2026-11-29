@@ -1,0 +1,55 @@
+# Faeburrow Elder reads the colors its controller's permanents have through the layers (CR 105.3, 613.1e): Painter's Servant,
+# a colorless artifact creature, makes every permanent red in addition to its other colors once red is chosen for it. The Elder,
+# green and white, is then also red - three colors, so 3/3 - and on turn 3 it taps for {W}{R}{G}. Before the Servant, it is 2/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Faeburrow Elder
+Painter's Servant
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faeburrow Elder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faeburrow Elder.Power = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Battlefield.Faeburrow Elder.Colors = Green; Red; White
+? Bot1.Battlefield.Faeburrow Elder.Power = 3
+? Bot1.Battlefield.Faeburrow Elder.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Faeburrow Elder.Activate
+? Bot1.Mana = {W}{R}{G}
+
+[Expect]
+Bot1.Battlefield.Painter's Servant.ChosenColor = Red

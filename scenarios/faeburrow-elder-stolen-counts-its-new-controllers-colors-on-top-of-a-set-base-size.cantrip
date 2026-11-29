@@ -1,0 +1,83 @@
+# Faeburrow Elder's "you" is its controller, and its +1/+1 for each color modifies power and toughness in layer 7c, after an
+# effect that sets its base power and toughness (CR 613.4b, 613.4c). Bot1's Elder is 2/2. On turn 4 Bot2 steals it with Act of
+# Treason: the permanents Bot2 controls are now the Elder, green and white, and the blue-black-red Kederekt Creeper, five colors, so
+# the Elder is 5/5 - counted by its owner's permanents, the colorless Moxen, it would be a 0/0. Perfected Theory then gives it base
+# power and toughness 1/1, and the five colors still add on top: 6/6, where a +1/+1 applied with the setting effects of layer 7b
+# would be overwritten to 1/1 by the later Theory. The Elder, untapped and hasty, then taps for {W}{U}{B}{R}{G} into Bot2's pool.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Faeburrow Elder
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Kederekt Creeper
+Act of Treason
+Perfected Theory
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faeburrow Elder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faeburrow Elder.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Kederekt Creeper.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Faeburrow Elder.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Faeburrow Elder)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Faeburrow Elder.Power = 5
+? Bot2.Battlefield.Faeburrow Elder.Toughness = 5
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Perfected Theory.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2.Battlefield.Faeburrow Elder)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Faeburrow Elder.Power = 6
+? Bot2.Battlefield.Faeburrow Elder.Toughness = 6
+Bot2.Battlefield.Faeburrow Elder.Activate
+? Bot2.Mana = {W}{U}{B}{R}{G}
+
+[Expect]
+Bot2.Battlefield.Faeburrow Elder.Power = 6
+Bot2.Battlefield.Faeburrow Elder.Toughness = 6

@@ -1,0 +1,78 @@
+# Faeburrow Elder counts colors, not permanents, and reads them again whenever they change (CR 105.2, 611.3a, 613.4c). On turn 3
+# Bot1's blue-black-red Kederekt Creeper arrives: one permanent of three colors makes five colors with the Elder's green and white,
+# so the Elder is 5/5 at once and taps for {W}{U}{B}{R}{G} - the most it can be, by its ruling. On turn 4 Bot2's Lightning Bolt
+# destroys the Creeper and the Elder is 2/2 again right away; on turn 5 it taps for {G}{W} only, the colors counted as the mana
+# ability resolves (CR 106.4, 605.3).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Faeburrow Elder
+Kederekt Creeper
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faeburrow Elder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faeburrow Elder.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kederekt Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faeburrow Elder.Power = 5
+? Bot1.Battlefield.Faeburrow Elder.Toughness = 5
+Bot1.Battlefield.Faeburrow Elder.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kederekt Creeper)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 1
+? Bot1.Battlefield.Faeburrow Elder.Power = 2
+? Bot1.Battlefield.Faeburrow Elder.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Faeburrow Elder.Activate
+? Bot1.Mana = {W}{G}
+
+[Expect]
+Bot1.Battlefield.Kederekt Creeper = (absent)
+Bot1.Battlefield.Faeburrow Elder.Power = 2

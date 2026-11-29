@@ -1,0 +1,80 @@
+# Faeburrow Elder: "Vigilance. This creature gets +1/+1 for each color among permanents you control. {T}: For each color among
+# permanents you control, add one mana of that color." With only itself colored among Bot1's permanents (the Moxen and lands are
+# colorless, CR 105.2c) it is a 0/0 that gets +2/+2 for green and white (its ruling), and on turn 3 it taps for {G}{W} and
+# nothing else. Bot2's blue-black-red Kederekt Creeper is not a permanent Bot1 controls, so it adds neither size nor mana. The
+# Elder attacks without tapping (vigilance, CR 702.20b) and then taps for mana in the second main phase, which casts a green-white
+# Watchwolf: a second permanent of colors already counted adds nothing, as a color counts once however many permanents have it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Faeburrow Elder
+Watchwolf
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Kederekt Creeper
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Faeburrow Elder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faeburrow Elder.Power = 2
+? Bot1.Battlefield.Faeburrow Elder.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Kederekt Creeper.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Kederekt Creeper.Colors = Black; Blue; Red
+? Bot1.Battlefield.Faeburrow Elder.Power = 2
+? Bot1.Battlefield.Faeburrow Elder.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Attack(Faeburrow Elder > Bot2)
+? Bot1.Battlefield.Faeburrow Elder.Tapped = false
+[T3 Bot1.Main2]
+Bot1.Battlefield.Faeburrow Elder.Activate
+? Bot1.Mana = {W}{G}
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faeburrow Elder.Power = 2
+? Bot1.Battlefield.Faeburrow Elder.Toughness = 2
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Faeburrow Elder.Tapped = true
+Bot1.Battlefield.Watchwolf.Colors = Green; White

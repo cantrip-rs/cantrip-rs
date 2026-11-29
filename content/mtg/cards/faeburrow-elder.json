@@ -1,0 +1,11 @@
+{
+  "name": "Faeburrow Elder",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Treefolk Druid",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Vigilance\nThis creature gets +1/+1 for each color among permanents you control.\n{T}: For each color among permanents you control, add one mana of that color.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
