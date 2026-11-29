@@ -1,0 +1,81 @@
+# Dredge 6 needs "at least N cards in your library" (CR 702.52b), and a token there is no card (CR 108.2b). A token copy of
+# Gandalf, Wandering Wizard (Rite of Replication; the legend rule keeps the token) shuffles itself into Bot1's library of
+# five Islands and Bot1 draws three, Golgari Grave-Troll in the graveyard (Bot1's own Thoughtseize). The token stays in the
+# library until the state-based actions (CR 111.7), six objects with the Islands, but only five cards: dredge is not
+# offered for any of the draws, and Bot1 draws three Islands. With six Islands it is
+# (dredge-is-offered-with-n-cards-beside-a-token-in-the-library).
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Gandalf, Wandering Wizard
+Sol Ring
+Thoughtseize
+Golgari Grave-Troll
+Rite of Replication
+Mox Emerald
+Island x5
+
+[Bot2 Deck]
+Plains x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Gandalf, Wandering Wizard.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Rite of Replication.Cast(Bot1.Battlefield.Gandalf, Wandering Wizard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gandalf, Wandering Wizard#2)
+? Bot1.Battlefield.Gandalf, Wandering Wizard.Token = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Choose(Golgari Grave-Troll)
+? Bot1.Graveyard = Thoughtseize; Golgari Grave-Troll; Gandalf, Wandering Wizard; Rite of Replication
+? Bot1.Library.Count = 5
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Gandalf, Wandering Wizard.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+
+[Expect]
+Bot1.Shuffles = 1
+Bot1.Hand = Island; Island; Island; Mox Emerald
+Bot1.Library = Island; Island
+Bot1.Graveyard = Thoughtseize; Golgari Grave-Troll; Gandalf, Wandering Wizard; Rite of Replication

@@ -9472,7 +9472,7 @@ fn land_plays(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOption>) {
             options.push(ActionOption { granted_by: by, ..ActionOption::on(ActionKind::PlayLand, id, WAY_BACK_FACE) });
         }
     };
-    if let Some(&top) = cx.s().zone(Zone::library(player)).first() {
+    if let Some(top) = cx.s().library_top(player) {
         for &by in &top_lands {
             offer(top, Some(by), options);
         }
@@ -11052,7 +11052,7 @@ fn library_top_castable(cx: &Cx, player: PlayerId, barred: ZoneKinds) -> Option<
     if !(cx.cards().any_play_rules || cx.cards().any_granted_play_rules) || barred.contains(ZoneKind::Library) {
         return None;
     }
-    cx.s().zone(Zone::library(player)).first().copied()
+    cx.s().library_top(player)
 }
 
 /// What a cast is made by, as `act` reads it back from the action's `Grant` (`ActionOption::granted_by`): a permission's
@@ -15216,7 +15216,7 @@ pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -
     if cards.any_play_rules && s.turn.active == player && s.turn.step().is_main() && s.stack.is_empty() {
         let mut plots = false;
         each_play_rule(q, cards, player, false, |_, rule| plots |= matches!(rule, PlayRule::LibraryTopPlot));
-        if plots && let Some(&top) = s.zone(Zone::library(player)).first() && !q.chars(top).is(CardType::Land) {
+        if plots && let Some(top) = s.library_top(player) && !q.chars(top).is(CardType::Land) {
             // A card with no mana cost has no plot cost equal to it: a cost based on a mana cost there is not can't be paid
             // (CR 118.6), so the rule's action is not offered for it (Lotus Bloom).
             let def = cards.get(q.state().obj(top).card);

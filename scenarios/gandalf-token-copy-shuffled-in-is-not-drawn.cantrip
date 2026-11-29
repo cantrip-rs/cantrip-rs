@@ -1,0 +1,72 @@
+# A token copy of Gandalf, Wandering Wizard (Rite of Replication; the legend rule keeps the token, the card goes to the
+# graveyard) activates "{6}: Gandalf's owner shuffles him into
+# their library and draws three cards". The token is put into Bot1's library and stays there until the state-based
+# actions (CR 111.7), but it is no card (CR 108.2b): the draws take the cards under it. With the shuffle reversed the
+# token is at the bottom, under Memnite and Ornithopter, so the first two draws take those and the third finds no
+# card - Bot1 drew from a library with no cards in it and loses (CR 121.4, 704.5b). An engine that draws the token
+# puts it into the hand and keeps Bot1 in the game.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Gandalf, Wandering Wizard
+Sol Ring
+Rite of Replication
+Mox Emerald
+Memnite
+Ornithopter
+
+[Bot2 Deck]
+Plains x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Gandalf, Wandering Wizard.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Rite of Replication.Cast(Bot1.Battlefield.Gandalf, Wandering Wizard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gandalf, Wandering Wizard#2)
+? Bot1.Battlefield.Gandalf, Wandering Wizard.Token = true
+[T5 Bot1.Main1]
+? Bot1.Library = Memnite; Ornithopter
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Gandalf, Wandering Wizard.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Shuffles = 1
+Bot1.Hand = Memnite; Mox Emerald; Ornithopter
+Bot1.LostTo = EmptyLibrary

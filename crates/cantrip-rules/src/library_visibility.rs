@@ -41,9 +41,10 @@ pub(crate) fn reveals(game: &Game, player: PlayerId) -> bool {
     false
 }
 
-/// CR 401.5: an unchanged top remains visible while announcing; a new top waits.
+/// CR 401.5: an unchanged top remains visible while announcing; a new top waits. The top card: a token put there is
+/// none (CR 108.2b).
 pub(crate) fn top(game: &Game, player: PlayerId) -> Option<ObjectId> {
-    let top = game.state.zone(Zone::library(player)).first().copied()?;
+    let top = game.state.library_top(player)?;
     for frame in &game.state.agenda {
         if let Some(tops) = &frame.library_tops {
             if tops.get(player.index()).copied().flatten() != Some(top) {
@@ -57,7 +58,7 @@ pub(crate) fn top(game: &Game, player: PlayerId) -> Option<ObjectId> {
 pub(crate) fn hold(cx: &mut Cx) -> bool {
     // Outside a frame there is no announcement that can suspend.
     if cx.s().agenda.get(cx.frame).is_some_and(|f| f.library_tops.is_none()) {
-        let tops: Box<[_]> = cx.s().seats().map(|p| cx.s().zone(Zone::library(p)).first().copied()).collect();
+        let tops: Box<[_]> = cx.s().seats().map(|p| cx.s().library_top(p)).collect();
         let frame = cx.frame;
         cx.st().update_frame(frame, |f| f.library_tops = Some(tops));
         return true;

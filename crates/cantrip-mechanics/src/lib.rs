@@ -1144,9 +1144,10 @@ pub fn search_library(
 /// existing cards; new cards use `select::ANY_NUMBER`.
 pub const ANY_NUMBER: u32 = u32::MAX;
 
-/// The top `count` cards of a player's library, top first.
+/// The top `count` cards of a player's library, top first: a token put there is no card (CR 108.2b,
+/// `GameState::library_cards`).
 pub fn top_of_library(g: &dyn Query, player: PlayerId, count: usize) -> Vec<ObjectId> {
-    g.state().zone(Zone::library(player)).iter().take(count).copied().collect()
+    g.state().library_cards(player).take(count).collect()
 }
 
 /// "Half their library, rounded up" (CR 107.1a): the number of cards, counted as the ability or spell resolves. Ulamog, the Defiler

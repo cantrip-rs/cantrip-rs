@@ -614,6 +614,19 @@ impl GameState {
         self.zone(Zone::BATTLEFIELD)
     }
 
+    /// The cards in `player`'s library, top first: every object there but a token, which is no card (CR 108.2b) - one put
+    /// there stays until the state-based actions end it (CR 111.7, 111.8). "The top card" of a library is the first of
+    /// these and "the top N cards" the first N; a library with none of them has no cards in it (CR 121.4). What a draw, a
+    /// mill, a look at or a reveal from the top reads, never the zone's own list.
+    pub fn library_cards(&self, player: PlayerId) -> impl Iterator<Item = ObjectId> + '_ {
+        self.zone(Zone::library(player)).iter().copied().filter(move |&id| !self.obj(id).token)
+    }
+
+    /// The top card of `player`'s library (`library_cards`), if it has any card in it.
+    pub fn library_top(&self, player: PlayerId) -> Option<ObjectId> {
+        self.library_cards(player).next()
+    }
+
     /// Whether a resolved spell or ability's effect has taken all of `id`'s abilities (CR 611.2, 613.1f). Only half of
     /// the answer: a static ability may take them too, which only the layers know, so every rule asks
     /// `Query::lost_all_abilities` (`layers::lost_all_abilities`), never this. Free while no effect is lasting.

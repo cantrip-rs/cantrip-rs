@@ -456,11 +456,11 @@ fn graveyard_replaces_draws(cx: &Cx, player: PlayerId) -> bool {
 }
 
 /// Whether every draw `player` has left would only repeat the attempt from an empty library already made (CR 121.4): the
-/// library is empty and was drawn from (or no draw can happen, CR 121.2b), and no effect would replace a draw of this
+/// library has no cards in it (CR 108.2b: a token there is none) and was drawn from (or no draw can happen, CR 121.2b), and no effect would replace a draw of this
 /// player's (CR 121.6): an unrelated replacement effect in the game does not defeat the stop, only one that applies to
 /// this draw does (Hullbreacher).
 pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: PlayerId) -> bool {
-    cx.s().zone(Zone::library(player)).is_empty()
+    cx.s().library_top(player).is_none()
         && (cx.s().player(player).drew_from_empty || crate::static_rules::cant_draw(cx, cx.cards(), player, 1))
         && !graveyard_replaces_draws(cx, player)
         && (!possible(cx, None) || candidates(cx, &Proposal::Draw(CardDraw { player, replaced: false }), &[], None, [None; 8]).is_empty())

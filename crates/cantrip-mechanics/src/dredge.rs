@@ -8,10 +8,10 @@ use cantrip_api::*;
 use crate::replacements::instead_of_drawing;
 
 /// "As long as you have at least N cards in your library, if you would draw a card" (CR 702.52a-b): one draw of the card's
-/// owner, judged as it is about to be made (CR 121.2), with N or more cards to mill. One draw is replaced by one dredge
+/// owner, judged as it is about to be made (CR 121.2), with N or more cards to mill - a token there being none (CR 108.2b). One draw is replaced by one dredge
 /// ability at most, the draw being gone once one has (CR 614.6).
 fn applies<const N: u8>(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
-    matches!(proposal, Proposal::Draw(d) if d.player == asker.controller && q.state().zone(Zone::library(d.player)).len() >= N as usize)
+    matches!(proposal, Proposal::Draw(d) if d.player == asker.controller && q.state().library_cards(d.player).nth(N as usize - 1).is_some())
 }
 
 /// "... mill N cards and return this card from your graveyard to your hand": the mill first, then the card; a card a

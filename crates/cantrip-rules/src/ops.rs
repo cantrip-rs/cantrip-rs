@@ -4052,7 +4052,9 @@ fn draw_with_receipt(cx: &mut Cx, player: PlayerId) -> Option<ObjectId> {
     if replace::draw_replaced(cx, player) {
         return None;
     }
-    let Some(&top) = cx.s().zone(Zone::library(player)).first() else {
+    // The top card: a token put into the library is no card (CR 108.2b), and a library holding only tokens has no cards
+    // in it to draw (CR 121.4).
+    let Some(top) = cx.s().library_top(player) else {
         cx.st().update_player(player, |p| p.drew_from_empty = true);
         return None;
     };
@@ -4273,8 +4275,8 @@ pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
 fn mill_counted(cx: &mut Cx, counts: &[(PlayerId, u32)]) -> Vec<ObjectId> {
     let mut moves: Vec<Moving> = Vec::new();
     for &(player, count) in counts {
-        let top = cx.s().zone(Zone::library(player)).iter().take(count as usize).copied();
-        moves.extend(top.map(|c| Moving::to(c, Zone::graveyard(player))));
+        // The top cards, a token there being none (CR 108.2b).
+        moves.extend(cx.s().library_cards(player).take(count as usize).map(|c| Moving::to(c, Zone::graveyard(player))));
     }
     move_together(cx, &moves, ZoneReason::Mill)
         .into_iter()

@@ -1,0 +1,78 @@
+# The control of dredge-counts-no-token-among-the-cards-in-the-library: the same token copy of Gandalf, Wandering Wizard
+# shuffles itself into a library of six Islands, so the library holds six cards beside the token and dredge 6 is offered
+# for the first of the three draws (CR 702.52a-b). Bot1 dredges: the six Islands are milled - the token, no card, is not
+# (CR 108.2b, 701.17a) - and Golgari Grave-Troll returns to Bot1's hand. The two draws left are from a library with no cards
+# in it, so Bot1 loses (CR 121.4, 704.5b).
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Gandalf, Wandering Wizard
+Sol Ring
+Thoughtseize
+Golgari Grave-Troll
+Rite of Replication
+Mox Emerald
+Island x6
+
+[Bot2 Deck]
+Plains x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Gandalf, Wandering Wizard.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Rite of Replication.Cast(Bot1.Battlefield.Gandalf, Wandering Wizard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gandalf, Wandering Wizard#2)
+? Bot1.Battlefield.Gandalf, Wandering Wizard.Token = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Choose(Golgari Grave-Troll)
+? Bot1.Library.Count = 6
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Gandalf, Wandering Wizard.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Shuffles = 1
+Bot1.Hand = Golgari Grave-Troll; Mox Emerald
+Bot1.Graveyard.Count = 9
+Bot1.LostTo = EmptyLibrary
