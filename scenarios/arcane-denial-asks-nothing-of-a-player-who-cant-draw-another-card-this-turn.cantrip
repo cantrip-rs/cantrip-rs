@@ -1,0 +1,48 @@
+# Bot1 counters its own Mox Pearl with Arcane Denial under its own Spirit of the Labyrinth (each player can't draw more than
+# one card each turn). At turn 2's upkeep Bot1 orders its two delayed abilities so that "you draw a card" resolves first: that
+# is Bot1's one card this turn, so when "its controller may draw up to two cards" resolves Bot1 can't choose to draw any and
+# is asked nothing (CR 121.3, 121.2b). Bot1 ends with the one card drawn.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Spirit of the Labyrinth
+Mox Pearl
+Arcane Denial
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arcane Denial.Cast(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Arcane Denial; Mox Pearl; Black Lotus
+? Bot1.Hand.Count = 1
+[T2 Bot2.Upkeep]
+Bot1.Triggers(may draw up to two; You draw a card)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+Bot2.Pass
+Bot1.Pass
+! Bot1.Number
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Hand.Count = 2

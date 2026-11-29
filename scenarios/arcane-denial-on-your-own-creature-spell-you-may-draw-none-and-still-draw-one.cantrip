@@ -1,0 +1,40 @@
+# Bot1 counters its own Grizzly Bears (a creature spell) with Arcane Denial on turn 1, so Bot1 is "its controller" too. The
+# next turn is Bot2's: at turn 2's upkeep both delayed abilities are Bot1's (CR 603.7d). Bot1 may draw up to two - three is
+# refused - and chooses none (the "may"), then draws the one card the second ability gives. CR 701.6, 603.7.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Arcane Denial
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arcane Denial.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T2 Bot2.Upkeep]
+! Bot1.Number(3)
+Bot1.Number(0)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Arcane Denial; Grizzly Bears; Black Lotus
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 8

@@ -1,0 +1,58 @@
+# Arcane Denial at Bot2's Abrupt Decay ("This spell can't be countered."): the target is legal, so Arcane Denial resolves
+# and both delayed abilities are made though nothing was countered; Abrupt Decay then destroys Bot1's Mox Sapphire. Bot1's
+# Spirit of the Labyrinth says each player can't draw more than one card each turn, so at turn 3's upkeep Bot2 may not
+# choose to draw two (CR 121.2b) - two is refused, one is taken. Bot1 draws its one card in that upkeep, so its draw step
+# draws nothing. CR 701.6, 608.2b, 121.2b.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Spirit of the Labyrinth
+Arcane Denial
+Island x15
+
+[Bot2 Deck]
+Swamp
+Mox Emerald
+Abrupt Decay
+Swamp x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Abrupt Decay.Cast(Mox Sapphire)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arcane Denial.Cast(Abrupt Decay)
+Bot1.Pass
+Bot2.Pass
+? Stack = Abrupt Decay
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mox Sapphire = (absent)
+? Bot2.Hand.Count = 5
+[T3 Bot1.Upkeep]
+! Bot2.Number(2)
+Bot2.Number(1)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Abrupt Decay
+Bot1.Graveyard = Mox Sapphire; Arcane Denial; Black Lotus
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 3
