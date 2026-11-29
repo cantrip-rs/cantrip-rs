@@ -3780,7 +3780,7 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
     let specs = crate::resolve::spell_specs(cx.cards(), cx.s(), &item);
     // The chooser decides; the spell or ability's controller supplies "you"
     // and determines whose hexproof is relevant (CR 115.7d).
-    let asker = cx.item_asker(&item, item.controller);
+    let asker = crate::resolve::item_targeting_asker(&*cx, &item);
     let original = cx.s().targets(&item).to_vec();
     let originally_legal: Vec<bool> = (0..original.len())
         .map(|at| crate::resolve::target_legal(cx.cards(), cx.s(), &cx.g.log, &item, at))
@@ -3907,7 +3907,7 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: Option<fn(
     let mut item = cx.s().stack[at];
     let count = item.target_count as usize;
     // Its targets are judged as the spell or ability it is (CR 607.5).
-    let asker = cx.item_asker(&item, item.controller);
+    let asker = crate::resolve::item_targeting_asker(&*cx, &item);
     let all = cx.s().targets(&item).to_vec();
     // Nobody is asked anything when some target has nowhere else to go, since then nothing changes at all.
     let mut options: Vec<Vec<Target>> = Vec::with_capacity(count);
@@ -3987,7 +3987,7 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
     let mut item = cx.s().stack[at];
     let count = item.target_count as usize;
     // Its targets are judged as the spell or ability it is (CR 607.5).
-    let asker = cx.item_asker(&item, item.controller);
+    let asker = crate::resolve::item_targeting_asker(&*cx, &item);
     let new = Target::Object(to);
     let all = cx.s().targets(&item).to_vec();
     let spec_of = cx.s().spec_of(&item).to_vec();

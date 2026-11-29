@@ -2363,9 +2363,22 @@ last was (CR 608.2b). `layers::can_target` asks it of every object target, in an
 from a quality and protection, so it holds as targets are chosen (CR 601.2c, 602.2b, 603.3d) and as the spell or ability
 resolves (CR 608.2b). It is no hexproof ability: what ignores hexproof (CR 702.11e, Nowhere to Run) leaves it. The
 permanents with targeting rules are found once per state (`StaticSources::targeting`), so a board without one pays
-nothing; one that lost all its abilities applies none (CR 613.1f). Not built, as no card in content needs it: a resolved
-effect that says it (Vines of Vastwood, Autumn's Veil, Veilstone Amulet) and Wall of Shadows' "spells that can target
-only Walls", which reads the targeting spell's requirement rather than its characteristics.
+nothing; one that lost all its abilities applies none (CR 613.1f). The rule is read off the texts the permanent has - its
+card's, a copy effect's (CR 707.2), a merged permanent's components' - while it is on the battlefield; a card's rule that
+functions in another zone would add that zone to `StaticSources::targeting`.
+
+The function is told which spell or ability is targeting, not only its source: `Asker::targeting` is the face of the card
+the spell is on the stack as (`CardTable::current`: a half or an Adventure cast, the card a copy of a spell copies), or
+the ability itself (`Asker::instance`), named by its card and its place in that card's list wherever it is - printed,
+on a copy, given to another object (Koh, the Face Stealer; Necrotic Ooze), on the stack after its source left, or a copy
+of it. Every asker the engine judges targets with names it: the priority menu's offer, the announcement (`choose_slots`,
+`ask_divided`, `choose_modes`), a triggered ability put on the stack, new targets for a copy or a change of targets
+(`resolve::item_targeting_asker`), and the check as it resolves (`resolve::target_legal`). A card names a particular spell
+or ability of another card with `Targeter` (`Targeter::spell(&super::tunnel::CARD)`, `Targeter::ability(&super::ali_baba::CARD,
+"{R}: Tap target Wall.")`): the ability is found by its text as the naming static is compiled, so a text that names no
+ability, or two, stops the build. Wall of Shadows' "spells that can target only Walls or abilities that can target only
+Walls" is its list of them (RX-10). Not built, as no card in content needs it: a resolved effect that says it (Vines of
+Vastwood, Autumn's Veil, Veilstone Amulet).
 
 "Enchanted land can't be enchanted by other Auras" (Consecrate Land, Anti-Magic Aura; CR 303.4: "Other effects can limit
 what a permanent can be enchanted by") is kept with the targeting rules, `TargetingRuleKind::NoOtherAuras`

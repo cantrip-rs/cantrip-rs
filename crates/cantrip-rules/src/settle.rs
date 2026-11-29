@@ -839,7 +839,7 @@ pub(crate) fn announce_trigger(cx: &mut Cx, trigger: PendingTrigger, by: Option<
         if left_the_game(cx, trigger.controller) {
             return Ok(None);
         }
-        match crate::actions::ask_divided(cx, trigger.controller, trigger.source, false, spec, total, None, false, by, Some((trigger.ability, words)))? {
+        match crate::actions::ask_divided(cx, trigger.controller, trigger.source, Some(AbilityInstance::triggered(trigger.ability)), spec, total, None, false, by, Some((trigger.ability, words)))? {
             crate::actions::Divided::Chosen(chosen, given) => {
                 targets = chosen;
                 shares = given;

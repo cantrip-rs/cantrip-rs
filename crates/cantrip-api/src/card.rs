@@ -796,6 +796,18 @@ impl Asker {
     pub fn asked_ability(&self) -> Option<AbilityRef> {
         self.instance.map(|i| i.ability)
     }
+
+    /// Which spell or ability this is, as it targets (`TargetingForbid`, `Targeter`): a spell, the face of its card it is
+    /// on the stack as (`CardTable::current`: the half or Adventure cast, the card a copy of a spell copies, CR 707.10,
+    /// 709.3, 715.3) as `AbilityRef::spell`; an ability, the ability itself (`instance`), whatever object has it or had it.
+    /// The engine names it on every asker it judges targets with; `None` for an ability asked without it (a card's own
+    /// question of what its source could target).
+    pub fn targeting(&self, cards: &CardTable, state: &GameState) -> Option<AbilityRef> {
+        if self.spell {
+            return Some(AbilityRef::spell(cards.current(state.obj(self.source))));
+        }
+        self.instance.map(|i| i.ability)
+    }
 }
 
 /// One target slot (CR 115.1).
@@ -3384,7 +3396,125 @@ pub enum TargetingRuleKind {
 /// itself, or the ability's source as it is now or as it last existed (CR 608.2b, 113.7a) - read as the targets are chosen
 /// and again as it resolves. True when it can't target. A color word it reads is read through the words of the static
 /// ability's source (CR 612.1, `LayerQuery::words`).
+///
+/// Which spell or ability it is - not only what its source is - is `Asker::targeting`: the face of the card the spell is, or
+/// the very ability (its card and its place in that card's list), wherever the targets are judged - chosen as it is cast,
+/// activated or put on the stack triggered, changed or chosen anew for a copy (CR 115.7, 707.10c), and again as it resolves
+/// (CR 608.2b), its source gone or not. A rule that refuses particular spells and abilities by name names them with
+/// [`Targeter`]: "This creature can't be the target of spells that can target only Walls or of abilities that can target
+/// only Walls" (Wall of Shadows) lists the ones that can. The function reads the game too (`LayerQuery`), so a category no
+/// keyword has - a quality of the spell's mana value, its modes, its controller's history - is the card's to write here.
 pub type TargetingForbid = fn(&dyn LayerQuery, ObjectId, &Asker, &Chars) -> bool;
+
+/// One spell or one ability of a card, as another card's targeting rule names it (`TargetingForbid`, `Asker::targeting`):
+/// the spell a card - or the face, split half or Adventure it is cast as (CR 709.3, 715.3, 712.8) - is, or one ability its
+/// card prints, named by that card's definition and the ability's own text. Named through the definition (`&super::tunnel::CARD`)
+/// and the text, never a bare index: the ability is found in the card's `abilities` (or `delayed`) as the static that holds
+/// the name is compiled, and a text that names no ability of that card, or more than one, fails the build - so an ability
+/// reordered, reworded or removed in its card's file is never silently another one.
+///
+/// It is the ability wherever it is: printed on its card, on a copy of the card (CR 707.2), given to another object by an
+/// effect that grants that card's abilities (CR 613.1f: Koh, the Face Stealer, Necrotic Ooze), or on the stack after its
+/// source has left (CR 113.7a), and a copy of the spell or ability (CR 707.10). A spell is the face it is cast as - on the
+/// stack, a copy of it too - so a card's whole spell is named by its definition and each half by its half's.
+///
+/// ```
+/// use cantrip_api::*;
+/// fn nothing(_: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> { Ok(()) }
+/// static TEAM: CardDef = CardDef { abilities: &[ability(TAP, nothing, "{T}: Destroy target Wall.")], ..CardDef::BLANK };
+/// static NAMED: Targeter = Targeter::ability(&TEAM, "{T}: Destroy target Wall.");
+/// ```
+///
+/// A text the card has no ability with does not build:
+///
+/// ```compile_fail
+/// use cantrip_api::*;
+/// fn nothing(_: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> { Ok(()) }
+/// static TEAM: CardDef = CardDef { abilities: &[ability(TAP, nothing, "{T}: Destroy target Wall.")], ..CardDef::BLANK };
+/// static NAMED: Targeter = Targeter::ability(&TEAM, "{T}: Destroy target Walls.");
+/// ```
+#[derive(Clone, Copy)]
+pub struct Targeter {
+    card: &'static CardDef,
+    /// The ability as `AbilityRef::index` numbers it: its place in `abilities`, or `DELAYED` past it in `delayed`; for the
+    /// spell, `AbilityRef::SPELL`.
+    index: u8,
+}
+
+impl Targeter {
+    /// The spell `card` is - a card, or the face, half or Adventure of one it is cast as.
+    pub const fn spell(card: &'static CardDef) -> Targeter {
+        Targeter { card, index: AbilityRef::SPELL }
+    }
+
+    /// The ability of `card` whose text is `text`, exactly as its card's file writes it ("{T}: Destroy target Wall."): one of
+    /// its printed abilities, or one of the abilities its effects create (`CardDef::delayed`, a reflexive or delayed
+    /// triggered ability). Evaluated as a constant: a text that matches no ability of the card, or several, stops the build.
+    pub const fn ability(card: &'static CardDef, text: &'static str) -> Targeter {
+        let mut found: Option<u8> = None;
+        let mut i = 0;
+        while i < card.abilities.len() {
+            if const_str_eq(ability_text(&card.abilities[i]), text) {
+                assert!(found.is_none(), "Targeter::ability: two abilities of the card have this text");
+                found = Some(i as u8);
+            }
+            i += 1;
+        }
+        let mut k = 0;
+        while k < card.delayed.len() {
+            if const_str_eq(ability_text(&card.delayed[k]), text) {
+                assert!(found.is_none(), "Targeter::ability: two abilities of the card have this text");
+                found = Some(AbilityRef::DELAYED + k as u8);
+            }
+            k += 1;
+        }
+        match found {
+            Some(index) => Targeter { card, index },
+            None => panic!("Targeter::ability: no ability of the card has this text"),
+        }
+    }
+
+    /// Whether `asker`, a spell or ability about to target or targeting (`TargetingForbid`), is this one.
+    pub fn is(&self, q: &dyn LayerQuery, asker: &Asker) -> bool {
+        asker.targeting(q.cards(), q.state()).is_some_and(|r| r.index == self.index && std::ptr::eq(q.cards().get(r.card), self.card))
+    }
+
+    /// Whether `asker` is any of `list`.
+    pub fn any(list: &[Targeter], q: &dyn LayerQuery, asker: &Asker) -> bool {
+        let Some(r) = asker.targeting(q.cards(), q.state()) else { return false };
+        let card = q.cards().get(r.card);
+        list.iter().any(|t| t.index == r.index && std::ptr::eq(card, t.card))
+    }
+}
+
+/// An ability's text (`AbilityDef::text`), as a constant.
+const fn ability_text(def: &AbilityDef) -> &'static str {
+    match def {
+        AbilityDef::Activated(a) => a.text,
+        AbilityDef::Triggered(t) => t.text,
+        AbilityDef::Static(s) => s.text,
+        AbilityDef::PlayRule(p) => p.text,
+        AbilityDef::RegenerationBan(ban) => ban.text,
+        AbilityDef::BlockAllowance(allowance) => allowance.text,
+        AbilityDef::BandsWithOthers(bands) => bands.text,
+        AbilityDef::TriggersAgain(again) => again.text,
+    }
+}
+
+const fn const_str_eq(a: &str, b: &str) -> bool {
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    if a.len() != b.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < a.len() {
+        if a[i] != b[i] {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
 
 /// A static ability that changes targeting rules - or what may enchant (`TargetingRuleKind::NoOtherAuras`, `NoNewAuras`) - for
 /// the objects it names (CR 604, 609.4), while its source is on the battlefield: `applies` is asked of the source and of an

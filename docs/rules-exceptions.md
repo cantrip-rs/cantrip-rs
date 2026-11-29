@@ -226,3 +226,26 @@ payment: Force of Will and the other pitch spells, discard and hand-exile costs 
 ninjutsu and every ability activated from a hand or a library (with RX-7), behold, a card put into a library as a cost, A
 Killer Among Us's revealed creature type, Ashiok, Wicked Manipulator's replaced life, and special actions' costs (a morph
 cost that discards, Putrid Raptor).
+
+### RX-10: "Spells and abilities that can target only Walls" is a hand-kept list of named spells and abilities
+
+| Rule | Category | Decided by | Date |
+| --- | --- | --- | --- |
+| CR 115.1, 612.1-2; Wall of Shadows' text and its ruling (2004-10-04) | niche and complex (archaic targeting-category templating) | jschibel (repository owner) | 2026-11-29 |
+
+**What the rules say.** Wall of Shadows "can't be the target of spells that can target only Walls or of abilities that
+can target only Walls": a property of the targeting spell's or ability's own text over all its targets, modes and parts
+(the ruling: a modal spell that can target a non-Wall in one of its modes can target it). The word "Walls" in Wall of
+Shadows' text is a word a text-changing effect can change (CR 612.1-2: Artificial Evolution making it "Elves", so that it
+refuses the spells and abilities that can target only Elves), and "can target only Walls" is to be judged from each
+spell's and ability's text as it is.
+
+**What the engine does instead, and why.** The card lists, by name, the spells and abilities that can target only Walls
+(`Targeter`, in its `TargetingRuleKind::Forbid` rule), and refuses exactly those; the engine does not read the
+requirement off target filters. The list does not follow a text-changing effect on "Walls", and a spell or ability is
+judged by the list, not by its text: a card implemented later whose text targets only Walls is refused only once it is
+added to the list. The owner's reason: this templating is archaic and no longer printed, so an explicit list is right, and
+it keeps such cards from adding markup to every target slot of every card.
+
+**Cards and cases it covers.** Wall of Shadows, and any later card with the same archaic "spells (or abilities) that can
+target only [type]" templating.

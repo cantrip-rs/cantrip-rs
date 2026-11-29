@@ -521,7 +521,10 @@ asked at sorcery speed (it may be paid anyway) and owed without asking when the 
   **"Can't be the target of [quality] spells or abilities ..."** on a permanent (Thrun, Breaker of Silence) is a
   `TargetingRule { kind: TargetingRuleKind::Forbid(f), applies }` in `CardDef::targeting_rules`: `applies` names the
   objects, `f` reads the `Asker` (`spell` or ability, its controller) and its source's characteristics, a color word
-  through the words of the card's text (engine-design.md, "Can't be the target of" restrictions).
+  through the words of the card's text (engine-design.md, "Can't be the target of" restrictions). Which spell or ability
+  it is is `Asker::targeting`; one refused by name is listed with `Targeter` (`Targeter::spell(&super::tunnel::CARD)`,
+  `Targeter::ability(&super::dwarven_demolition_team::CARD, "{T}: Destroy target Wall.")`, `Targeter::any(&LIST, q,
+  asker)`), the ability named by its exact text in that card's file, which the build checks.
 - **Names and players**: `RequestKind::ChooseName` (a card name, answered `Answer::Name`; its `kind` is what the name must
   be the name of, CR 201.4a, and the core refuses any other: card types the card has, card types it has none of, and
   "other than a basic land card name" - `NameKind::ANY`, `NONLAND`, `LAND`, `OTHER_THAN_BASIC_LAND`, or a `NameKind { .. }`

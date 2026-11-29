@@ -9338,6 +9338,13 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 continue;
             }
             let mut option = ActionOption { granted_by: granted_by(cx, id, Some(&chars), index, ability, &givers), ..ActionOption::on(ActionKind::ActivateAbility, id, index as u8) };
+            // Its targets are judged as the very ability it is (`Asker::targeting`): which instance, worked out only for one
+            // that targets.
+            let asker = if def.modal.is_some() || !def.targets.is_empty() {
+                Asker { instance: Some(AbilityInstance { ability, acquisition: instance_nth(cx, id, &chars, index) }), ..asker }
+            } else {
+                asker
+            };
             let possible = match def.modal {
                 Some(modal) => modes_possible(cx, &asker, modal),
                 None if def.late_targets => slots_satisfiable(cx, &asker, def.targets),
@@ -12779,14 +12786,14 @@ fn cast(
     let mut targets: Vec<Target> = targets.to_vec();
     let mut of: Vec<u8> = Vec::new();
     if let Some(modal) = def.modal {
-        (targets, of) = choose_slots(cx, player, spell, true, &mode_specs(modal, mask), counted, optional_cost_paid(&item), announced_x(&item), None)?;
+        (targets, of) = choose_slots(cx, player, spell, None, &mode_specs(modal, mask), counted, optional_cost_paid(&item), announced_x(&item), None)?;
         set_item_targets(cx, &targets, &of);
     } else if let Some(divide) = def.divide
         && !specs.is_empty()
     {
         (targets, of) = announce_divided(cx, player, spell, true, divide, specs, &item, counted, None)?;
     } else if (resolving || !targets_with_cast(cx.cards(), def)) && !specs.is_empty() {
-        (targets, of) = choose_slots(cx, player, spell, true, specs, counted, optional_cost_paid(&item), announced_x(&item), None)?;
+        (targets, of) = choose_slots(cx, player, spell, None, specs, counted, optional_cost_paid(&item), announced_x(&item), None)?;
         set_item_targets(cx, &targets, &of);
     }
 
@@ -12802,7 +12809,7 @@ fn cast(
         for spliced in spliced {
             let specs = cx.card(spliced).spell.map_or(&[][..], |s| s.targets);
             if !specs.is_empty() {
-                let (chosen, chosen_of) = choose_slots(cx, player, spell, true, specs, counted, optional_cost_paid(&item), announced_x(&item), None)?;
+                let (chosen, chosen_of) = choose_slots(cx, player, spell, None, specs, counted, optional_cost_paid(&item), announced_x(&item), None)?;
                 of.extend(chosen_of.iter().map(|&s| next + s));
                 all.extend(chosen);
             }
@@ -13919,16 +13926,18 @@ fn optional_cost_paid(item: &StackItem) -> u32 {
 /// chosen for two slots). A slot that chose nothing ("up to") keeps its place with `Target::None` among the slots, so
 /// every target stays at the index of its slot (CR 601.2c, 115.1), as far as the last one that chose. Each target comes
 /// with the index of the spec it was chosen for (`StackItem::spec_of`), so a slot of several targets may stand anywhere.
-/// `x` is the X announced for the spell or ability (`resolve::announced_x`), which its filters read.
+/// `x` is the X announced for the spell or ability (`resolve::announced_x`), which its filters read. `ability` is the ability
+/// being announced, none for the spell `source` (`Asker::targeting`).
 #[allow(clippy::too_many_arguments)]
-fn choose_slots(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, specs: &[TargetSpec], counted: u32, paid: u32, x: Option<u32>, by: Option<Linked>) -> R<(Vec<Target>, Vec<u8>)> {
-    choose_slots_after(cx, player, source, spell, specs, counted, paid, x, by, &[], 0)
+fn choose_slots(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Option<AbilityInstance>, specs: &[TargetSpec], counted: u32, paid: u32, x: Option<u32>, by: Option<Linked>) -> R<(Vec<Target>, Vec<u8>)> {
+    choose_slots_after(cx, player, source, ability, specs, counted, paid, x, by, &[], 0)
 }
 
 /// Announce slots after a divided slot, preserving the earlier targets for filters that read them.
 #[allow(clippy::too_many_arguments)]
-fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, specs: &[TargetSpec], counted: u32, paid: u32, x: Option<u32>, by: Option<Linked>, earlier: &[Target], first_spec: u8) -> R<(Vec<Target>, Vec<u8>)> {
-    let asker = Asker { instance: None, source, controller: player, by, spell };
+fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Option<AbilityInstance>, specs: &[TargetSpec], counted: u32, paid: u32, x: Option<u32>, by: Option<Linked>, earlier: &[Target], first_spec: u8) -> R<(Vec<Target>, Vec<u8>)> {
+    let spell = ability.is_none();
+    let asker = Asker { instance: ability, source, controller: player, by, spell };
     let slots = crate::resolve::expand_specs(cx.s(), player, specs);
     let mut targets = earlier.to_vec();
     let start = targets.len();
@@ -14047,9 +14056,10 @@ pub(crate) enum Divided {
 #[allow(clippy::too_many_arguments)]
 fn announce_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, divide: Divide, specs: &[TargetSpec], item: &StackItem, counted: u32, by: Option<Linked>) -> R<(Vec<Target>, Vec<u8>)> {
     let x = announced_x(item);
-    let total = divide.total_for(&*cx, &Asker { instance: (!spell).then_some(AbilityInstance { ability: item.ability, acquisition: item.instance }), source, controller: player, by, spell }, item.x);
+    let ability = (!spell).then_some(AbilityInstance { ability: item.ability, acquisition: item.instance });
+    let total = divide.total_for(&*cx, &Asker { instance: ability, source, controller: player, by, spell }, item.x);
     let mut targets = Vec::new();
-    match ask_divided(cx, player, source, spell, &specs[0], total, x, true, by, None)? {
+    match ask_divided(cx, player, source, ability, &specs[0], total, x, true, by, None)? {
         Divided::Chosen(chosen, shares) => {
             targets = chosen;
             set_item_targets(cx, &targets, &[]);
@@ -14060,7 +14070,7 @@ fn announce_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool
         Divided::Impossible => return Err(Stop::Cancel),
     }
     let mut of = vec![0; targets.len()];
-    let (later, later_of) = choose_slots_after(cx, player, source, spell, &specs[1..], counted, optional_cost_paid(item), x, by, &targets, 1)?;
+    let (later, later_of) = choose_slots_after(cx, player, source, ability, &specs[1..], counted, optional_cost_paid(item), x, by, &targets, 1)?;
     targets.extend(later);
     of.extend(later_of);
     set_item_targets(cx, &targets, &of);
@@ -14102,12 +14112,14 @@ fn divided_activation_possible(cx: &Cx, asker: &Asker, def: &ActivatedDef, divid
 /// Asks for the targets of a slot that divides a total among them, and each target's share (CR 601.2d), in one
 /// question, as the C# engine does: a total of nothing is not asked, and is no legal announcement of a slot that requires
 /// a target, each of which must receive at least one; with no candidate an optional slot takes no target. `may_cancel` is
-/// for a spell or ability still being announced; `x` is the X announced for it (`resolve::announced_x`).
-pub(crate) fn ask_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, spec: &TargetSpec, total: u32, x: Option<u32>, may_cancel: bool, by: Option<Linked>, trigger: Option<(AbilityRef, Words)>) -> R<Divided> {
+/// for a spell or ability still being announced; `x` is the X announced for it (`resolve::announced_x`); `ability` the
+/// ability it is, none for the spell `source` (`Asker::targeting`).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn ask_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Option<AbilityInstance>, spec: &TargetSpec, total: u32, x: Option<u32>, may_cancel: bool, by: Option<Linked>, trigger: Option<(AbilityRef, Words)>) -> R<Divided> {
     if total == 0 {
         return Ok(if spec.required() { Divided::Impossible } else { Divided::Skipped });
     }
-    let asker = Asker { instance: None, source, controller: player, by, spell };
+    let asker = Asker { instance: ability, source, controller: player, by, spell: ability.is_none() };
     let candidates = target_candidates_given(cx, &asker, spec, &[], Target::None, None, x);
     if candidates.is_empty() {
         return Ok(if spec.min == 0 { Divided::Skipped } else { Divided::Impossible });
@@ -14216,7 +14228,7 @@ fn cast_modes(
     extra: &mut Cost,
     any: AnyMana,
 ) -> R<u32> {
-    let mask = choose_modes(cx, player, spell, true, item.ability, modal, range, cost.mana, None, any)?;
+    let mask = choose_modes(cx, player, spell, None, item.ability, modal, range, cost.mana, None, any)?;
     cost.mana = modal_cost(modal, mask, cost.mana);
     item.modes = mask;
     // CR 702.120a: the rest of the escalate cost (a discard) is an additional cost, chosen and paid with the others.
@@ -14229,10 +14241,11 @@ fn cast_modes(
 /// Asks for a modal spell's or ability's modes (CR 601.2b, 602.2b, 700.2), as the C# engine's `ChooseModesPrompt`:
 /// `range` (at least, at most) of the eligible modes, with the ones whose own cost could be paid beside `base` as advice.
 /// Returns the chosen modes as a bit for each. `any`: what mana may pay the cost (CR 609.4b), which what could be paid reads.
+/// `acquisition` is how `source` has the ability `ability` being announced, none for the spell `source` (`Asker::targeting`).
 #[allow(clippy::too_many_arguments)]
-fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, ability: AbilityRef, modal: &ModalDef, range: (u8, u8), base: ManaCost, by: Option<Linked>, any: AnyMana) -> R<u32> {
+fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, acquisition: Option<AbilityAcquisition>, ability: AbilityRef, modal: &ModalDef, range: (u8, u8), base: ManaCost, by: Option<Linked>, any: AnyMana) -> R<u32> {
     let (least, max) = range;
-    let asker = Asker { instance: None, source, controller: player, by, spell };
+    let asker = Asker { instance: acquisition.map(|acquisition| AbilityInstance { ability, acquisition }), source, controller: player, by, spell: acquisition.is_none() };
     let eligible = eligible_modes(cx, &asker, modal);
     let costed = modal.modes.iter().any(|m| m.cost.mana_value() > 0);
     let affordable: Vec<u8> = if costed {
@@ -15143,7 +15156,7 @@ fn activate(
     // CR 602.2b, 601.2b: a modal ability's modes first, then X, then the Phyrexian symbols paid with life.
     let mut mask = 0u32;
     if let Some(modal) = def.modal {
-        mask = choose_modes(cx, player, source, false, ability, modal, (modal.min, modal.max), mana, by, AnyMana::No)?;
+        mask = choose_modes(cx, player, source, Some(item.instance), ability, modal, (modal.min, modal.max), mana, by, AnyMana::No)?;
         item.modes = mask;
     }
     // CR 601.2b by way of 602.2b: the way of paying a cost that names a choice is chosen before X and the targets - none
@@ -15244,7 +15257,7 @@ fn activate(
     let mut targets: Vec<Target> = targets.to_vec();
     if let Some(modal) = def.modal {
         let of;
-        (targets, of) = choose_slots(cx, player, source, false, &mode_specs(modal, mask), u32::from(item.x), 0, announced_x(&item), by)?;
+        (targets, of) = choose_slots(cx, player, source, Some(AbilityInstance { ability, acquisition: item.instance }), &mode_specs(modal, mask), u32::from(item.x), 0, announced_x(&item), by)?;
         set_item_targets(cx, &targets, &of);
     } else if let Some(divide) = def.divide
         && !def.targets.is_empty()
@@ -15255,7 +15268,7 @@ fn activate(
         // CR 601.2c by way of 602.2b: slots that are not announced with the action are chosen now, after X (a slot
         // counted by X, as Candelabra of Tawnos's "untap X target lands", reads the X just announced).
         let of;
-        (targets, of) = choose_slots(cx, player, source, false, def.targets, u32::from(item.x), 0, announced_x(&item), by)?;
+        (targets, of) = choose_slots(cx, player, source, Some(AbilityInstance { ability, acquisition: item.instance }), def.targets, u32::from(item.x), 0, announced_x(&item), by)?;
         set_item_targets(cx, &targets, &of);
     }
     // CR 107.3c, 601.2f by way of 602.2b: an X the text defines ("X is twice the mana value of that spell") is read as the
@@ -16582,13 +16595,13 @@ fn effect_productions(cx: &Cx, id: ObjectId, player: PlayerId, definition: &Abil
                                 }
                                 run.st().stack_push(item);
                                 if let Some(modal) = def.modal {
-                                    let (targets, of) = choose_slots(run, player, id, false, &mode_specs(modal, item.modes),
+                                    let (targets, of) = choose_slots(run, player, id, Some(AbilityInstance { ability, acquisition: item.instance }), &mode_specs(modal, item.modes),
                                         x, 0, announced_x(&item), by)?;
                                     set_item_targets(run, &targets, &of);
                                 } else if let Some(divide) = def.divide.filter(|_| !def.targets.is_empty()) {
                                     announce_divided(run, player, id, false, divide, def.targets, &item, x, by)?;
                                 } else {
-                                    let (targets, of) = choose_slots(run, player, id, false, def.targets, x, 0, announced_x(&item), by)?;
+                                    let (targets, of) = choose_slots(run, player, id, Some(AbilityInstance { ability, acquisition: item.instance }), def.targets, x, 0, announced_x(&item), by)?;
                                     set_item_targets(run, &targets, &of);
                                 }
                             } else {

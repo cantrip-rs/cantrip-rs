@@ -198,6 +198,17 @@ fn run_fused(cx: &mut Cx, item: &StackItem, left: &'static CardDef, right: &'sta
     Ok(())
 }
 
+/// The ability `item` is, as its targets are judged (`Asker::targeting`): none for a spell, which is its own object.
+pub(crate) fn item_instance(item: &StackItem) -> Option<AbilityInstance> {
+    (item.kind != StackKind::Spell).then_some(AbilityInstance { ability: item.ability, acquisition: item.instance })
+}
+
+/// The asker `item`'s targets are changed or chosen anew with (CR 115.7, 707.10c): `Query::item_asker`, naming the ability
+/// it is (`item_instance`).
+pub(crate) fn item_targeting_asker(q: &dyn Query, item: &StackItem) -> Asker {
+    Asker { instance: item_instance(item), ..q.item_asker(item, item.controller) }
+}
+
 /// Whether target `slot` of an item is still legal (CR 608.2b): the target is still what it was, the slot's filter
 /// still takes it, nothing forbids the source to target it, and for a slot whose targets together are judged
 /// (`TargetSpec::together`), the rule still allows the slot's targets together - each read as it is, or as it last was if
@@ -213,7 +224,14 @@ pub fn target_legal(cards: &'static CardTable, state: &GameState, events: &[Reco
     };
     // Asked as the spell or ability it is (CR 607.5): one an effect gave its source reads only its own links.
     let by = Linked { object: item.object, text: cards.linked_card(item.ability.card), acquired: item.acquired };
-    let asker = Asker { instance: None, source: item.object, controller: item.controller, by: Some(by).filter(|&by| by != cards.linked_to(state, item.object)), spell: item.kind == StackKind::Spell };
+    // Asked as the very ability it is (`Asker::targeting`), whatever has become of its source (CR 113.7a).
+    let asker = Asker {
+        instance: item_instance(item),
+        source: item.object,
+        controller: item.controller,
+        by: Some(by).filter(|&by| by != cards.linked_to(state, item.object)),
+        spell: item.kind == StackKind::Spell,
+    };
     if let Target::Object(id) = target
         && !live(state, id)
     {
