@@ -1,0 +1,31 @@
+# Spectator Seating: "This land enters tapped unless you have two or more opponents" (CR 614.1d). With two opponents -
+# exactly at the limit - it enters untapped on turn 1 and taps at once for {W}: the {W} pool check pins the color, and
+# Savannah Lions' {W} spends exactly it.
+
+[Bot1 Deck]
+Spectator Seating
+Savannah Lions
+Island x5
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Spectator Seating.Play
+? Bot1.Battlefield.Spectator Seating.Tapped = false
+Bot1.Battlefield.Spectator Seating.Activate(Color: White)
+? Bot1.Mana = {W}
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Spectator Seating.Tapped = true
