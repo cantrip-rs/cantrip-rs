@@ -1,5 +1,6 @@
 //! "The greatest power among creatures you control" (CR 208.1): Ghalta the Unstoppable, Go Ninja Go, Repulsive Mutation,
-//! Tyvar, the Pummeler, The Great Henge and Rise of the Deathbringer ask it.
+//! Tyvar, the Pummeler, The Great Henge and Rise of the Deathbringer ask it; Triumphant Chomp and Return of the Wildspeaker
+//! ask it of the creatures a filter keeps.
 
 use cantrip_api::*;
 
@@ -7,10 +8,18 @@ use cantrip_api::*;
 /// power, so a creature whose power is not a number is not one to count; with no creature, or none above 0, the amount is
 /// 0, since a negative power used as an amount counts as 0 (CR 107.1b).
 pub fn among_creatures_you_control(q: &dyn Query, player: PlayerId) -> u32 {
+    among_creatures_you_control_where(q, player, |_| true)
+}
+
+/// The greatest power among the creatures `player` controls that `keep` keeps, read from their characteristics as they are
+/// now (CR 208.1), as `among_creatures_you_control` counts them: only a creature has a power (CR 208.3), one whose power is
+/// not a number is not counted, and with none kept, or none above 0, the amount is 0 (CR 107.1b). Triumphant Chomp (its
+/// Dinosaurs) and Return of the Wildspeaker (its non-Human creatures) ask it.
+pub fn among_creatures_you_control_where(q: &dyn Query, player: PlayerId, keep: impl Fn(&Chars) -> bool) -> u32 {
     q.permanents_of(player)
         .into_iter()
         .map(|id| q.chars(id))
-        .filter(|c| c.is(CardType::Creature))
+        .filter(|c| c.is(CardType::Creature) && keep(c))
         .filter_map(|c| c.power)
         .max()
         .unwrap_or(0)
