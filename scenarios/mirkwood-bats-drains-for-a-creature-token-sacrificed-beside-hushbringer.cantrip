@@ -1,0 +1,63 @@
+# Mirkwood Bats: "Whenever you create or sacrifice a token, each opponent loses 1 life." The trigger event is the sacrifice,
+# not the dying it causes (CR 701.21a), so Hushbringer's "creatures ... dying don't cause abilities to trigger" leaves it
+# alone (Hushbringer's ruling: "an ability that triggers 'whenever you sacrifice a creature' still triggers").
+# Bot1's Dragon Fodder makes two Goblins before Hushbringer arrives (Bot2 to 18). With Bot2's Hushbringer out, Bot1
+# sacrifices a Goblin token to Ashnod's Altar: the Goblin dies, and the Bats still drains, Bot2 to 17.
+
+[Bot1 Deck]
+Mirkwood Bats
+Black Lotus
+Mox Jet
+Mox Ruby
+Swamp
+Dragon Fodder
+Ashnod's Altar
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Hushbringer
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mirkwood Bats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dragon Fodder.Cast
+
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hushbringer.Cast
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Goblin Token)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mirkwood Bats; Mox Jet; Mox Ruby; Swamp; Goblin Token; Ashnod's Altar
+Bot2.Battlefield = Plains; Mox Pearl; Hushbringer
+Bot2.Life = 17

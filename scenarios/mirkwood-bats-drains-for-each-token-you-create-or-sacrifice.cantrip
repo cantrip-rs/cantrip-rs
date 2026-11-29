@@ -1,0 +1,91 @@
+# Mirkwood Bats: "Whenever you create or sacrifice a token, each opponent loses 1 life."
+# The Bats is cast off black mana alone, so a cost of another colour could not be paid and one mana less would be left over.
+# Bot2's Dragon Fodder makes two tokens Bot2 created, not Bot1: nothing (CR 111.2). Bot1's Dragon Fodder creates two at
+# once: two triggers (CR 603.2c), Bot2 to 18, Bot1 untouched. Bot2's Lightning Bolt kills one of Bot1's Goblin tokens: a
+# token put into the graveyard but not sacrificed, nothing. Abyssal Gorestalker then has each player sacrifice two creatures
+# together: Bot1 sacrifices the Bats and its other Goblin token, Bot2 its two Goblin tokens. The Bats looks back at the
+# sacrifice it left in (CR 603.10a) and sees Bot1's token, but not itself (no token), nor Bot2's tokens (not Bot1's
+# sacrifice) - one trigger, Bot2 to 17. A Black Lotus sacrificed for mana is no token either.
+# Mirkwood Bats {3}{B}: Creature - Bat
+#   Flying
+#   Whenever you create or sacrifice a token, each opponent loses 1 life.
+
+[Bot1 Deck]
+Mirkwood Bats
+Black Lotus
+Mox Jet
+Mox Ruby
+Swamp
+Dragon Fodder
+Black Lotus
+Abyssal Gorestalker
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Dragon Fodder
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mirkwood Bats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirkwood Bats.Keywords = Flying
+Bot1.Hand.Mox Ruby.Cast
+
+# Bot2 creates two tokens: Bot1's Bats does not trigger.
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Upkeep]
+? Bot2.Battlefield.Count = 4
+? Bot2.Life = 20
+
+# Bot1 creates two tokens at once: two triggers.
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 20
+
+# One of Bot1's Goblin tokens dies without being sacrificed.
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Token)
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Count = 6
+? Bot2.Life = 18
+
+# The Bats and the other Goblin token sacrificed together, Bot2's two Goblin tokens with them.
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Abyssal Gorestalker.Cast
+Bot1.Pass
+Bot1.Choose(Mirkwood Bats; Goblin Token)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Graveyard = Mirkwood Bats; Black Lotus; Dragon Fodder; Black Lotus
+Bot1.Battlefield = Abyssal Gorestalker; Mox Jet; Mox Ruby; Swamp
+Bot2.Battlefield.Goblin Token = (absent)
