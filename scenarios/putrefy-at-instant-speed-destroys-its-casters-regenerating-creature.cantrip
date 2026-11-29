@@ -1,0 +1,47 @@
+# Putrefy {1}{B}{G}: "Destroy target artifact or creature. It can't be regenerated." (CR 115.1, 701.8, 701.19c). An
+# instant, cast here on Bot2's turn, at Bot1's own Drudge Skeletons (a creature, not an artifact; "target" reads every
+# player's permanents). Bot1 answers its own spell by spending the {B} left of Black Lotus on "{B}: Regenerate this
+# creature." - the shield resolves first and stands ready (the Skeletons untapped on the battlefield as Putrefy
+# resolves). The destruction can't be regenerated: the Skeletons are in Bot1's graveyard, not tapped on the battlefield.
+
+[Bot1 Deck]
+Putrefy
+Drudge Skeletons
+Mox Jet
+Mox Pearl
+Mox Emerald
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drudge Skeletons.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Putrefy.Cast(Bot1.Battlefield.Drudge Skeletons)
+Bot1.Battlefield.Drudge Skeletons.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drudge Skeletons.Tapped = false
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Putrefy; Drudge Skeletons; Black Lotus
+Bot1.Battlefield.Drudge Skeletons = (absent)

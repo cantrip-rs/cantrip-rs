@@ -1,0 +1,67 @@
+# Putrefy {1}{B}{G}: "Destroy target artifact or creature. It can't be regenerated." (CR 115.1, 701.8, 701.19c). Bot2
+# has an Island, Exploration (an enchantment), Welding Jar and Mox Sapphire, a noncreature artifact. Putrefy can't target
+# the land or the enchantment, and does target the Mox. Bot1 pays the {1} with Sol Ring's colorless mana: {C} is left of
+# {B}{G}{C}{C} after the cast. Bot2 sacrifices Welding Jar in response to give the Mox a regeneration shield, which
+# resolves first (the Mox still untapped on the battlefield as Putrefy resolves); the destruction can't be regenerated,
+# so the Mox goes to Bot2's graveyard instead of tapping.
+
+[Bot1 Deck]
+Putrefy
+Mox Jet
+Mox Emerald
+Mox Pearl
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island
+Welding Jar
+Mox Sapphire
+Mox Emerald
+Exploration
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Exploration.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Putrefy.Cast(Bot2.Battlefield.Island)
+! Bot1.Hand.Putrefy.Cast(Bot2.Battlefield.Exploration)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Putrefy.Cast(Bot2.Battlefield.Mox Sapphire)
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Mox Sapphire)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mox Sapphire.Tapped = false
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Mox Sapphire; Welding Jar
+Bot2.Battlefield = Exploration; Island; Mox Emerald
+Bot1.Graveyard = Putrefy

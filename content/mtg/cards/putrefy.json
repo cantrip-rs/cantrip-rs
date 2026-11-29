@@ -1,0 +1,6 @@
+{
+  "name": "Putrefy",
+  "manaCost": "{1}{B}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or creature. It can't be regenerated."
+}
