@@ -1,0 +1,41 @@
+# Rejuvenating Springs: "This land enters tapped unless you have two or more opponents" (CR 614.1d). With exactly two
+# opponents it enters untapped, so on turn 1 it taps at once for {G} to cast Llanowar Elves (the pool empties exactly).
+# On turn 4 it taps for {U} to cast Delver of Secrets (the pool empties exactly).
+
+[Bot1 Deck]
+Rejuvenating Springs
+Llanowar Elves
+Delver of Secrets
+Island x4
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rejuvenating Springs.Play
+? Bot1.Battlefield.Rejuvenating Springs.Tapped = false
+Bot1.Battlefield.Rejuvenating Springs.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Rejuvenating Springs.Activate(Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Hand.Delver of Secrets.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Delver of Secrets.Power = 1
+Bot1.Battlefield.Rejuvenating Springs.Tapped = true

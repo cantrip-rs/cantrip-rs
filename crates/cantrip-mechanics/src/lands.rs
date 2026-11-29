@@ -216,7 +216,7 @@ pub fn enters_tapped_unless_a_player_has_life_at_most<const N: i32>(g: &mut dyn 
 
 /// "This land enters tapped unless you have two or more opponents" (CR 614.1d): judged as the land enters, so in a duel it
 /// is tapped and in a multiplayer game it is not; a player eliminated before it enters is no longer an opponent. Morphic
-/// Pool, Sea of Clouds, Training Center and Vault of Champions print it.
+/// Pool, Rejuvenating Springs, Sea of Clouds, Training Center and Vault of Champions print it.
 pub fn enters_tapped_unless_two_or_more_opponents(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     if g.state().opponents(entering.controller).count() < 2 {
         entering.tapped = true;
