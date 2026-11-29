@@ -378,6 +378,38 @@ public sealed class WordingTests
     }
 
     [Fact]
+    public void New_targets_name_the_ability_on_the_stack_by_its_own_tag_and_choosing_none_keeps_the_target()
+    {
+        // Two activations of one creature's ability on the stack (CR 115.7d): the one being retargeted is named by its own tag,
+        // not by its source's, and the answer of no new target keeps the one it has.
+        var chooser = new ScriptedChooser([1]);
+        ObjectView source = Creature(3, "Prodigal Pyromancer", 1, 1);
+        ObjectView lower = In(Card(11, "Prodigal Pyromancer"), ZoneKindView.Stack, 0);
+        lower.Kind = ObjectKindView.AbilityOnStack;
+        ObjectView upper = In(Card(12, "Prodigal Pyromancer"), ZoneKindView.Stack, 0);
+        upper.Kind = ObjectKindView.AbilityOnStack;
+        ObjectView ornithopter = Creature(4, "Ornithopter", 0, 2, Them);
+
+        AnswerPayload answer = new Decisions(chooser).Answer(
+            Seated(source, lower, upper, ornithopter),
+            new ChooseTargetPromptMessage
+            {
+                Player = Me,
+                Source = Handle(3),
+                Ability = Handle(11),
+                Candidates = [new() { Object = Handle(4) }],
+                Optional = true,
+                Count = 1,
+                KeepOriginal = true,
+                Text = "Target 1 (Bot 2). Choose a new target or none to keep the current one.",
+            });
+
+        Assert.Contains("New targets for Prodigal Pyromancer #11", chooser.Asked[0].Heading, StringComparison.Ordinal);
+        Assert.Equal("Keep its current target.", chooser.Asked[0].Choices[^1]);
+        Assert.Empty(Assert.IsType<TargetsChosenAnswer>(answer).Targets);
+    }
+
+    [Fact]
     public void A_choice_of_faces_is_asked_as_faces_with_the_costs_the_engine_lists()
     {
         var chooser = new ScriptedChooser([1]);

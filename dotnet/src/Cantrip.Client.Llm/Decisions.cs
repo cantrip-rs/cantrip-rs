@@ -1163,12 +1163,23 @@ public sealed class Decisions
                 + string.Join(", ", prompt.Candidates.Select((target, i) => $"{GameText.Aimed(client, target)} {prompt.ManaValues.ElementAtOrDefault(i)}")) + "."
             : string.Empty;
 
-        List<TargetMessage> chosen = Aim(
-            client,
-            prompt.Candidates,
-            prompt.Count,
-            least: prompt.Optional ? 0 : prompt.Minimum > 0 ? prompt.Minimum : prompt.Count,
-            what: $"{GameText.Named(client, prompt.Ability)} {what}" + (prompt.Text.Length > 0 ? $": {Slot(client, prompt)}." : ".") + total);
+        // New targets for a spell or an ability on the stack (CR 115.7d): the one asked about, by its own tag - an ability apart
+        // from another of its source's beside it, and from a source that has left (CR 113.7a) - and choosing nothing keeps the
+        // target it has. For a copy being made (CR 707.10c) the slot's own words say the targets are the copy's.
+        List<TargetMessage> chosen = prompt.KeepOriginal
+            ? Aim(
+                client,
+                prompt.Candidates,
+                prompt.Count,
+                least: 0,
+                what: $"New targets for {GameText.Named(client, prompt.Ability)}: {Slot(client, prompt)}",
+                none: "Keep its current target.")
+            : Aim(
+                client,
+                prompt.Candidates,
+                prompt.Count,
+                least: prompt.Optional ? 0 : prompt.Minimum > 0 ? prompt.Minimum : prompt.Count,
+                what: $"{GameText.Named(client, prompt.Ability)} {what}" + (prompt.Text.Length > 0 ? $": {Slot(client, prompt)}." : ".") + total);
 
         if (prompt.MaximumTotalManaValue is { } most)
         {
@@ -2079,7 +2090,8 @@ public sealed class Decisions
     /// <para>
     /// One question per target rather than one over every combination, and declining is offered only once as many as
     /// are required have been chosen — so "up to one target" (CR 601.2c) can be aimed at nothing and "two target
-    /// creatures" cannot.
+    /// creatures" cannot. <paramref name="none"/> is what choosing nothing does, where it is not aiming at nothing: keeping the
+    /// current target, when new targets are chosen (CR 115.7d).
     /// </para>
     /// </summary>
     private List<TargetMessage> Aim(
@@ -2087,7 +2099,8 @@ public sealed class Decisions
         IReadOnlyList<TargetMessage> candidates,
         int count,
         int least,
-        string what)
+        string what,
+        string none = "Aim it at nothing.")
     {
         List<TargetMessage> chosen = [];
 
@@ -2105,7 +2118,7 @@ public sealed class Decisions
 
             if (mayStop)
             {
-                choices.Add(chosen.Count == 0 ? "Aim it at nothing." : "That is enough targets.");
+                choices.Add(chosen.Count == 0 ? none : "That is enough targets.");
             }
 
             int pick = One(new Question

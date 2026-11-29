@@ -1011,18 +1011,6 @@ public sealed partial class MainPage
                 : fromBottom < fromTop ? $"{Ordinal(fromBottom + 1)} from bottom"
                 : $"{Ordinal(fromTop + 1)} from top";
         }
-
-        static string Ordinal(int n) => (n % 100) switch
-        {
-            11 or 12 or 13 => $"{n}th",
-            _ => (n % 10) switch
-            {
-                1 => $"{n}st",
-                2 => $"{n}nd",
-                3 => $"{n}rd",
-                _ => $"{n}th",
-            },
-        };
     }
 
     /// <summary>A card with no handle of its own, as one known in a library, drawn under a stand-in handle.</summary>

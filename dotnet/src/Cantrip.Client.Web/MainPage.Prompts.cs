@@ -857,6 +857,48 @@ public sealed partial class MainPage
         return $"{prompt.Text.Replace("{player}", opponent, StringComparison.Ordinal)}  ·  ";
     }
 
+    /// <summary>
+    /// The ability on the stack a target prompt is about, when the prompt names one apart from its source: choosing new targets
+    /// for it, or changing its target (CR 115.7). Null for a spell, and for an ability's copy whose targets are chosen as it is
+    /// made (CR 707.10c), which is on no stack yet and which the prompt's text calls the copy.
+    /// </summary>
+    private static ObjectView? AskedAbility(GameClient client, ChooseTargetPromptMessage prompt) =>
+        prompt.Ability != prompt.Source && client.Object(prompt.Ability) is { Kind: ObjectKindView.AbilityOnStack, Zone: ZoneKindView.Stack } ability
+            ? ability
+            : null;
+
+    /// <summary>
+    /// An ability on the stack as a prompt names it: "the activated ability of Goblin Bombardment", and, when another ability
+    /// of that name is there too, which of them it is counted from the top of the stack - "(2nd of 2 from the top of the
+    /// stack)" - so that the words alone say which it is.
+    /// </summary>
+    private string AbilityPhrase(GameClient client, ObjectView ability)
+    {
+        string kind = AbilityKind(ability).ToLowerInvariant();
+        string phrase = ability.Name.Length > 0 ? $"the {kind} of {ability.Name}" : $"the {kind}";
+
+        // Top first, as a player counts down the stack.
+        List<ViewHandle> alike = [.. client.Zone(ZoneKindView.Stack, 0)
+            .Where(each => each.Kind == ObjectKindView.AbilityOnStack && each.Name == ability.Name)
+            .Select(each => each.Handle)
+            .Reverse()];
+        int at = alike.IndexOf(ability.Handle);
+        return alike.Count < 2 || at < 0 ? phrase : $"{phrase} ({Ordinal(at + 1)} of {alike.Count} from the top of the stack)";
+    }
+
+    /// <summary>"1st", "2nd", "11th", "23rd".</summary>
+    private static string Ordinal(int n) => (n % 100) switch
+    {
+        11 or 12 or 13 => $"{n}th",
+        _ => (n % 10) switch
+        {
+            1 => $"{n}st",
+            2 => $"{n}nd",
+            3 => $"{n}rd",
+            _ => $"{n}th",
+        },
+    };
+
     /// <summary>Choosing a triggered ability's target as it goes on the stack (CR 603.3d).</summary>
     private void FillChooseTarget(GameClient client, ChooseTargetPromptMessage prompt)
     {
@@ -866,7 +908,10 @@ public sealed partial class MainPage
             PeekAtTargets(client, prompt.Candidates);
         }
 
-        string source = client.Object(prompt.Source)?.Name ?? client.Object(prompt.Ability)?.Name ?? "An ability";
+        // The ability on the stack whose targets are being changed is named for itself, not for its source: two of a source's
+        // abilities may be there, and its source may have left (CR 115.7, 113.7a).
+        string source = AskedAbility(client, prompt) is { } asked ? AbilityPhrase(client, asked)
+            : client.Object(prompt.Source)?.Name ?? client.Object(prompt.Ability)?.Name ?? "An ability";
         int count = prompt.Candidates.Count;
 
         // Choosing is not targeting (CR 608.2d).

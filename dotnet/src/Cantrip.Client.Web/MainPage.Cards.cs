@@ -282,6 +282,13 @@ public sealed partial class MainPage
         // Aiming comes first: while something is being aimed, nothing else on the board is a control.
         if (AimCandidates(client) is not null)
         {
+            // The ability on the stack whose targets are being changed (CR 115.7) is no candidate of its own (CR 115.5): it stands
+            // out undimmed among the dimmed and says so, told apart from another of its source's abilities beside it.
+            if (_targeting is null && client.Prompt?.Prompt is ChooseTargetPromptMessage asked && AskedAbility(client, asked)?.Handle == card.Handle)
+            {
+                return new CardLook(Annotation: "Its new target is being chosen");
+            }
+
             // A slot that judges its targets together ("with total mana value X or less", "each with a different mana
             // value"): a candidate that would break its rule beside the targets chosen is no choice now.
             bool aimable = _targetableObjects.TryGetValue(handle, out TargetMessage? target) && FitsTogether(client, target!);
