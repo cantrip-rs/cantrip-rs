@@ -1,0 +1,6 @@
+{
+  "name": "Blasphemous Act",
+  "manaCost": "{8}{R}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {1} less to cast for each creature on the battlefield.\nBlasphemous Act deals 13 damage to each creature."
+}

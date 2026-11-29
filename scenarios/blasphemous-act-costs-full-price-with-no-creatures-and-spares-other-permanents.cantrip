@@ -1,0 +1,69 @@
+# Blasphemous Act with no creature on the battlefield costs its full {8}{R} (CR 601.2f): Bot1's Black Lotus, five Moxen
+# and Mountain pay exactly nine mana (the pool is empty right after the cast), although Bot1 controls six
+# noncreature permanents and Bot2 a planeswalker - none of them is a creature, so none reduces it. "Each creature"
+# leaves Bot2's Liliana of the Veil at its starting loyalty and both players at 20 life (CR 120.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mountain
+Blasphemous Act
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blasphemous Act.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 2

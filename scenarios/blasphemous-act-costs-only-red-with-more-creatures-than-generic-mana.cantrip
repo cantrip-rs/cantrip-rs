@@ -1,0 +1,85 @@
+# Blasphemous Act: thirteen creatures (six of Bot1's, seven of Bot2's) are more than the {8} of generic mana it can
+# lose, so it costs {R} and no less (CR 601.2f, 118.7a - a reduction never takes away coloured mana): a lone Mox Ruby
+# pays it and the pool is empty right after the cast, so nothing was left over from a cost of nothing. The 13 damage
+# then kills every creature of both players.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Ornithopter
+Phyrexian Walker
+Crimson Kobolds
+Crookshank Kobolds
+Kobolds of Kher Keep
+Blasphemous Act
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Crimson Kobolds
+Crookshank Kobolds
+Kobolds of Kher Keep
+Rograkh, Son of Rohgahh
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Crookshank Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kobolds of Kher Keep.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Crookshank Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Rograkh, Son of Rohgahh.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 7
+? Bot2.Battlefield.Count = 7
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blasphemous Act.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 1
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard.Count = 7
+Bot2.Graveyard.Count = 7
