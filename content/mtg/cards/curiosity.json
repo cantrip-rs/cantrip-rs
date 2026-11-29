@@ -1,0 +1,6 @@
+{
+  "name": "Curiosity",
+  "manaCost": "{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhenever enchanted creature deals damage to an opponent, you may draw a card."
+}

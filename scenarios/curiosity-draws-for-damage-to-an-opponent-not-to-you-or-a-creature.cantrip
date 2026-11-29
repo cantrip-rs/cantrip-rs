@@ -1,0 +1,81 @@
+# Curiosity on its controller's own Brothers of Fire. The Aura enchants only a creature (the Mox is no legal choice) and
+# costs {U} (refused off {R} alone, the pool's {R} left over after the cast). The Brothers' ping at Bot2 also deals 1 to
+# Bot1: one trigger, for the opponent only, accepted - a draw (Memnite). Its ping at itself deals damage to a creature and
+# to Bot1, no opponent: no trigger. On turn 3 Bot1's Shock at Bot2 is damage from another source: no trigger. Then the
+# Brothers and Memnite deal Bot2 combat damage: one trigger, the Brothers' (any damage counts, combat or not, but only
+# the enchanted creature's), and the draw is declined. "Whenever enchanted creature deals damage to an opponent, you may
+# draw a card." (CR 603.2, 120.2, 303.4.)
+# Curiosity {U}: Enchantment — Aura
+#   Enchant creature
+#   Whenever enchanted creature deals damage to an opponent, you may draw a card.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x3
+Mox Sapphire
+Brothers of Fire
+Curiosity
+Memnite
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brothers of Fire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Curiosity.Cast(Bot1.Battlefield.Brothers of Fire; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+! Bot1.Hand.Curiosity.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curiosity.Cast(Bot1.Battlefield.Brothers of Fire)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Brothers of Fire.Activate(Bot2)
+Bot1.Pass
+Bot1.Accept
+? Bot1.Hand = Black Lotus; Memnite
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Brothers of Fire.Activate(Bot1.Battlefield.Brothers of Fire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Life = 18
+? Bot1.Hand.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot2.Life = 17
+Bot1.Attack(Brothers of Fire > Bot2; Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Life = 18
+Bot2.Life = 14
+Bot1.Battlefield.Curiosity.AttachedTo = Brothers of Fire
