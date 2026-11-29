@@ -142,6 +142,9 @@ author. Every check and every break in the loop below goes through it:
   wrong card (a break of meaning, in the card's file or its content JSON), runs its scenarios, records which went red
   - or that it SURVIVED - and restores the file. Never edit a file by hand to break it: a hand-made break is recorded
   nowhere and the next agent makes it again.
+- `card-check.py rebreak "Card Name"` makes the DIRTY breaks again as recorded, three a call, after an edit to the
+  card or a scenario - never retype them. One whose text is no longer in the file is dropped and named: make it afresh
+  if the code still decides that. Text with quotes in it (a JSON cost) goes through `--old-file`/`--new-file`.
 - `card-check.py note "Card Name" "<text>"` records something settled by reading (a mutant that survived because it
   means the same, and why).
 - `card-check.py status "Card Name"` shows every entry as CLEAN, DIRTY or MISSING. Each is tied by hash to the files

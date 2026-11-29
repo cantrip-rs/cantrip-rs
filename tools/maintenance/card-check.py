@@ -240,29 +240,60 @@ def cmd_break(args):
             raise SystemExit(f"give --{which} or --{which}-file")
     if text.count(args.old) != 1:
         raise SystemExit(f"--old must be in {args.file} exactly once; it is there {text.count(args.old)} times")
-    before = inputs(args.card)
+    return make_break(args.card, path, args.old, args.new, args.what)
+
+
+def make_break(card, path, old, new, what):
+    """Makes one break, runs the card's scenarios on it, records the outcome and restores the file."""
+    original = open(path, "rb").read()
+    before = inputs(card)
     try:
         with open(path, "wb") as f:
-            f.write(text.replace(args.old, args.new).encode("utf-8"))
-        result, out = play_few(args.card)
+            f.write(original.decode("utf-8").replace(old, new).encode("utf-8"))
+        result, out = play_few(card)
     finally:
         with open(path, "wb") as f:
             f.write(original)
     if result is None:
         print("the break did not build - not recorded (a break has to be a card that compiles and is wrong):\n"
-              + out[-1500:])
+              + out[-1500:], flush=True)
         return 1
     passed, failed, red, line = result
     verdict = "caught" if failed else "SURVIVED"
-    entry = {"what": args.what, "file": os.path.relpath(path, ROOT).replace("\\", "/"), "old": args.old,
-             "new": args.new, "result": verdict, "red": red, "line": line, "at": now(), "inputs": before}
-    ledger = load(args.card)
+    entry = {"what": what, "file": os.path.relpath(path, ROOT).replace("\\", "/"), "old": old,
+             "new": new, "result": verdict, "red": red, "line": line, "at": now(), "inputs": before}
+    ledger = load(card)
     ledger["breaks"] = [b for b in ledger["breaks"] if (b["file"], b["old"], b["new"]) !=
                         (entry["file"], entry["old"], entry["new"])] + [entry]
-    save(args.card, ledger)
-    print(f"{verdict}: {args.what}\n  {line}" + "".join(f"\n  FAIL {r}" for r in red))
-    print(f"{entry['file']} is restored; the built runner still holds the break until the next `cargo run`.")
+    save(card, ledger)
+    print(f"{verdict}: {what}\n  {line}" + "".join(f"\n  FAIL {r}" for r in red), flush=True)
     return 0 if failed else 2
+
+
+def cmd_rebreak(args):
+    """Makes every DIRTY break again, as recorded, after an edit to the card or its scenarios. A break whose text is no
+    longer in its file exactly once cannot be made as recorded: it is dropped from the ledger and named, for its
+    author to make afresh on the code as it is now (or to leave out, if the decision it broke is gone)."""
+    ledger, current, worst = load(args.card), inputs(args.card), 0
+    dirty = [b for b in ledger["breaks"] if stale(b, current, BREAK_DEPS)]
+    if not dirty:
+        print("no break is DIRTY")
+        return 0
+    for b in dirty[: args.max] if args.max else dirty:
+        path = os.path.join(ROOT, b["file"])
+        if not os.path.exists(path) or open(path, encoding="utf-8").read().count(b["old"]) != 1:
+            ledger = load(args.card)
+            ledger["breaks"] = [x for x in ledger["breaks"] if x is not b and
+                                (x["file"], x["old"], x["new"]) != (b["file"], b["old"], b["new"])]
+            save(args.card, ledger)
+            print(f"DROPPED: {b['what']} - {b['old']!r} is no longer in {b['file']} exactly once; make it afresh if "
+                  "the code still decides this", flush=True)
+            continue
+        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"]))
+    left = len(dirty) - (args.max or len(dirty))
+    if left > 0:
+        print(f"{left} more DIRTY: run it again")
+    return worst
 
 
 def cmd_note(args):
@@ -315,11 +346,16 @@ def main():
     p.add_argument("--old-file", help="a file holding the --old text (text with quotes, which a shell mangles)")
     p.add_argument("--new-file", help="a file holding the --new text")
     p.add_argument("--what", required=True, help="the decision this breaks, e.g. \"target widened to any permanent\"")
+    p = sub.add_parser("rebreak", help="make every DIRTY break again as recorded; drop those that no longer apply")
+    p.add_argument("card")
+    p.add_argument("--max", type=int, default=3, help="how many to make in this call (each is a build and a run; "
+                   "a call that runs past three minutes is moved to the background). 0 for all")
     p = sub.add_parser("note", help="record something checked by reading")
     p.add_argument("card")
     p.add_argument("text")
     args = parser.parse_args()
-    return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "note": cmd_note}[args.command](args)
+    return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "rebreak": cmd_rebreak,
+            "note": cmd_note}[args.command](args)
 
 
 if __name__ == "__main__":
