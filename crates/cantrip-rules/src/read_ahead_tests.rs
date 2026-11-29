@@ -146,8 +146,27 @@ static HUMBLER: CardDef = CardDef {
 
 /// Your precombat main phase of turn 3 with priority and an empty stack, every answer round-tripped through the game-log
 /// tree (`Game::verify`).
+fn saga_spell(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if q.state().stack.iter().any(|i| i.kind == StackKind::Spell && i.object == id) && q.chars(id).has_subtype(Subtype::Saga))
+}
+
+/// "Target Saga spell gains read ahead": what a resolved effect gives a permanent spell, which the permanent it becomes keeps
+/// (CR 400.7a).
+fn spell_gains_read_ahead(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(spell) = g.state().target(item, 0).object()
+        && g.target_legal(item, 0)
+    {
+        g.add_effect(item.object, spell, EffectKind::AddKeywords(Keywords::of(&[Keyword::ReadAhead])), Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
+/// "Target Saga spell gains read ahead." An instant for {0}.
+static SPELL_GIVER: CardDef = CardDef { name: "Read Ahead Test Spell Giver", spell: spell(&[target(saga_spell)], spell_gains_read_ahead), ..TWO_LORE };
+
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
+        &SPELL_GIVER,
         &FILLER,
         &SAGA,
         &PLAIN_SAGA,
@@ -532,4 +551,30 @@ fn the_choice_is_undone_and_redone_through_the_game_tree() {
     g.goto(after);
     assert_eq!(life(&g), 120);
     assert_eq!(on_battlefield(&g, saga), None);
+}
+
+/// CR 400.7a, 614.12: read ahead a resolved effect gave a Saga spell on the stack is the permanent's as it enters - a Saga
+/// without read ahead of its own chooses its number, and enters with that many lore counters (CR 702.155b). The Saga is
+/// cast, and the Spell Giver on it, holding priority; the Giver resolves, then the Saga. (Which chapters then trigger is
+/// #3356: the effect reaches the permanent only after it entered.)
+#[test]
+fn read_ahead_a_saga_spell_gained_on_the_stack_counts_as_it_enters() {
+    let mut g = game();
+    let saga = put(&mut g, &PLAIN_SAGA, Zone::hand(YOU));
+    let giver = put(&mut g, &SPELL_GIVER, Zone::hand(YOU));
+    cast(&mut g, saga);
+    let r = next(&mut g);
+    let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+    let option = options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(giver)).expect("it may be cast").clone();
+    g.answer(r.id, r.player, Answer::Act(Action { targets: option.target_candidates.clone(), ..Action::of(&option) })).expect("a legal answer");
+    loop {
+        let r = next(&mut g);
+        let RequestKind::PayCosts { options, .. } = &r.kind else { break };
+        let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("it costs nothing").clone();
+        g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+    }
+    assert_eq!(resolve(&mut g, &[2]), vec![(YOU, 1, 3)], "read ahead's choice, as it enters");
+    let saga = on_battlefield(&g, saga).expect("it stays");
+    assert_eq!(lore(&g, saga), 2);
+    assert!(g.chars(saga).has(Keyword::ReadAhead), "the effect carried");
 }

@@ -101,23 +101,29 @@ pub fn current_words(state: &GameState, id: ObjectId) -> Words {
     words
 }
 
-/// Text changes on a permanent spell carry to the permanent it becomes
-/// (CR 400.7a), as every effect that changes its characteristics does
-/// (`ops::carry_effects`). Other old-zone text changes do not affect the new
-/// object. The words it enters with (`words_for_entry`, CR 614.12).
-pub fn text_change_carries(from: Zone, kind: EffectKind) -> bool {
-    from.is(ZoneKind::Stack) && matches!(kind, EffectKind::ChangeText { .. })
+/// Whether `obj`, about to enter the battlefield, is a permanent spell becoming the permanent it becomes (CR 608.3), whose
+/// effects on it are those that permanent keeps (CR 400.7a): a card's spell on the stack, or the token a copy of a permanent
+/// spell becomes (CR 608.3f), not yet in any zone, which the copy's effects were carried to as it was made
+/// (`ops::create_tokens_entering`) - no other effect can name an object not yet made (CR 611.2c). Anything else that enters
+/// is a new object that no effect where it was follows (CR 400.7). The one answer for whatever judges an entering object
+/// (`ops::as_it_would_exist`, `words_for_entry`).
+pub fn enters_as_spell(obj: &Obj) -> bool {
+    obj.zone.is(ZoneKind::Stack) || (obj.token && obj.zone.is(ZoneKind::Gone))
 }
 
-/// The words of the permanent as it would enter: its prospective copy values,
-/// then the spell's applicable text changes, never its old copy's words twice.
+/// The words of the permanent as it would enter: its prospective copy values, then the text changes it carries as a
+/// permanent spell (CR 400.7a, `enters_as_spell`), as every effect that changes its characteristics carries
+/// (`ops::carry_effects`), never its old copy's words twice. Other old-zone text changes do not affect the new object.
 pub fn words_for_entry(state: &GameState, entering: &crate::Entering) -> Words {
     let obj = state.obj(entering.object);
     let mut words = if obj.face_down_values().is_some() { Words::NONE }
         else { entering.copy.or(obj.copy).map_or(Words::NONE, |c| c.words) };
+    if state.effects.is_empty() || !enters_as_spell(obj) {
+        return words;
+    }
     for effect in &state.effects {
-        if effect.affected == entering.object && text_change_carries(obj.zone, effect.kind)
-            && let EffectKind::ChangeText { from, to } = effect.kind
+        if let EffectKind::ChangeText { from, to } = effect.kind
+            && effect.affected == entering.object
         {
             words = words.changed(from, to);
         }

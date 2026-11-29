@@ -1631,18 +1631,17 @@ pub fn prepare_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // Most positions have no static ability that could take an entering permanent's abilities: then it has its own. Its
     // own static abilities count among them (a "loses all abilities" or land-type-setting ability it would have there).
     let own = cx.cards().get(cx.cards().face(cx.s().obj(entering.object).card, entering.transformed));
-    // So do the effects a resolved spell or ability had on it as a permanent spell, which the permanent it becomes keeps
-    // (CR 400.7a): one that took its abilities, or set its land subtypes (CR 305.7).
-    let changed = spell_changed(cx, entering, |_| true);
     let may_lose = layers::abilities_may_be_lost(cx.cards(), cx.s())
         || own.statics.iter().any(|s| s.loses_all || s.sets_land_subtypes)
         || entering.copy.is_some_and(|c| cx.card(c.card).statics.iter().any(|s| s.loses_all || s.sets_land_subtypes))
-        || entering.becomes.is_some_and(|b| b.what.loses_other_abilities)
-        || changed && spell_changed(cx, entering, |k| matches!(k, EffectKind::LoseAllAbilities | EffectKind::SetLandType(_)));
-    let lost = |cx: &mut Cx, entering: &Entering| may_lose && as_it_would_exist(cx, entering).lost;
-    // Its daybound and its read ahead are its card's, but where it could lose them, or such an effect could give or take them
-    // (or make it a Saga or not one).
-    let may_differ = may_lose || changed;
+        || entering.becomes.is_some_and(|b| b.what.loses_other_abilities);
+    // So do the effects a resolved spell or ability had on it as a permanent spell, which the permanent it becomes keeps
+    // (CR 400.7a): one that took its abilities, or set its land subtypes (CR 305.7) - looked for only where it has a
+    // replacement of its own to lose.
+    let lost = |cx: &mut Cx, entering: &Entering| {
+        (may_lose || spell_changed(cx, entering, |k| matches!(k, EffectKind::LoseAllAbilities | EffectKind::SetLandType(_))))
+            && as_it_would_exist(cx, entering).lost
+    };
     // A token made as a copy, its copy values over its card (a copy of a Clone, of Glasspool Mimic copying a creature):
     // what it enters as is that copy's, not its card's. (A bestowed Aura spell's copy values are its own card's Aura face.)
     let copied = cx.s().obj(entering.object).token && copy_over(cx, entering);
@@ -1660,7 +1659,7 @@ pub fn prepare_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // CR 616.1d, 702.145b: then, at night, daybound has a permanent represented by a double-faced card enter transformed -
     // judged on the copy it now enters as, if any. Daybound only ever turns it over: a face an instruction or CR 707.8a gave
     // it stays.
-    if !entering.transformed && enters_by_daybound(cx, entering, may_differ) {
+    if !entering.transformed && enters_by_daybound(cx, entering, may_lose) {
         entering.transformed = true;
     }
     // Judged again on what those made of it (CR 614.17d: a Clone entering as a copy of Dryad Arbor under Worms of the Earth).
@@ -1705,12 +1704,12 @@ pub fn prepare_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // CR 702.145b: the daybound of a permanent that its own replacement made a copy (a Clone-like double-faced card) is the
     // copy's - the example under CR 712.13a: a double-faced card entering at night as a copy of a daybound creature enters
     // transformed. Only ever turned over, never back.
-    if !copied && !entering.transformed && copy_over(cx, entering) && enters_by_daybound(cx, entering, may_differ) {
+    if !copied && !entering.transformed && copy_over(cx, entering) && enters_by_daybound(cx, entering, may_lose) {
         entering.transformed = true;
     }
     // Read ahead's choice is judged on what it now enters as: its face, or the copy it enters as. Riot's is not made here:
     // its replacement is ordered with the others that modify how it enters (`entry_replacements`, `apply_riot`).
-    choose_read_ahead(cx, entering, may_differ)
+    choose_read_ahead(cx, entering, may_lose)
 }
 
 /// A Saga's final chapter number (CR 714.2d): the greatest among the chapter abilities in `abilities`, 0 with none.
@@ -1731,17 +1730,22 @@ pub(crate) fn final_chapter<'a>(abilities: impl Iterator<Item = &'a AbilityDef>)
 /// there (Barbara Wright's "Sagas you control have read ahead"), and not one that would have lost its abilities there. Its
 /// final chapter number is that of the chapter abilities it would have (CR 714.2d); one with none has no number to choose.
 /// The number chosen is the lore counters it enters with (`counters::intrinsic`), in place of a Saga's one (CR 714.3a).
-/// `may_differ`: it could lose abilities there, or a resolved effect changed it as a permanent spell (`prepare_entry`).
-fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_differ: bool) -> R<()> {
+/// `may_lose`: a static ability could take its abilities there (`prepare_entry`); a resolved effect that changed it as a
+/// permanent spell (CR 400.7a) is looked for here, once it has chapters.
+fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<()> {
     // Its chapter abilities are its text's - its face's, or the copy's it enters as (no printed card gives a permanent a
     // chapter ability): with none it has no final chapter, and nothing to choose.
     let def = cx.cards().get(entering_card(cx, entering));
     if final_chapter(def.abilities.iter()) == 0 {
         return Ok(());
     }
-    // Where no static ability could give it abilities or take them, and no copy effect or "it's a ..." could make it other
-    // than its card, it is on the battlefield what its card says.
-    let judged = may_differ || entering.copy.is_some() || entering.becomes.is_some() || layers::ability_grants_present(cx.cards(), cx.s());
+    // Where no static ability or effect on the spell could give it abilities or take them (or make it a Saga or not one),
+    // and no copy effect or "it's a ..." could make it other than its card, it is on the battlefield what its card says.
+    let judged = may_lose
+        || entering.copy.is_some()
+        || entering.becomes.is_some()
+        || layers::ability_grants_present(cx.cards(), cx.s())
+        || spell_changed(cx, entering, |_| true);
     let last = if judged {
         let would = as_it_would_exist(cx, entering);
         if would.lost || !would.chars.has(Keyword::ReadAhead) || !would.chars.has_subtype(Subtype::Saga) {
@@ -2006,12 +2010,13 @@ pub(crate) fn entering_card(cx: &Cx, entering: &Entering) -> CardId {
 /// CR 702.145b: whether, it being night, the permanent `entering` would be has daybound and is represented by a double-faced
 /// card or token, so that it enters transformed: judged on it front face up as it would exist (CR 614.12) - its card's
 /// daybound, or a copy effect's over it (the example under CR 712.13a), which a "loses all abilities" effect takes - as an
-/// effect it had as a permanent spell may give or take it (CR 400.7a; `may_differ`, `prepare_entry`).
-fn enters_by_daybound(cx: &mut Cx, entering: &Entering, may_differ: bool) -> bool {
+/// effect it had as a permanent spell may give or take it (CR 400.7a, `spell_changed`). `may_lose`: a static ability could
+/// take its abilities there (`prepare_entry`).
+fn enters_by_daybound(cx: &mut Cx, entering: &Entering, may_lose: bool) -> bool {
     if !crate::day_night::night_and_double_faced(cx, entering.object) {
         return false;
     }
-    if entering.copy.is_none() && !may_differ {
+    if entering.copy.is_none() && !may_lose && !spell_changed(cx, entering, |_| true) {
         return crate::day_night::enters_transformed(cx, entering.object);
     }
     let face_up = Entering { transformed: false, ..*entering };
@@ -2046,9 +2051,12 @@ pub(crate) struct WouldExist {
 pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist {
     let id = entering.object;
     let mark = cx.s().mark();
-    let from = cx.s().obj(id).zone;
-    // Whether the effects on it where it is are a permanent spell's, which the permanent it becomes keeps (CR 400.7a).
-    let spell = enters_as_spell(cx, id);
+    // Where it is, and whether the effects on it there are a permanent spell's, which the permanent it becomes keeps
+    // (CR 400.7a): read before it is moved.
+    let (from, spell) = {
+        let obj = cx.s().obj(id);
+        (obj.zone, cantrip_api::enters_as_spell(obj))
+    };
     // The permanents leaving the battlefield in the same move (CR 101.4: Goblin Welder's sacrifice) are gone as it arrives.
     let leaving = cx.s().leaving_together.borrow().clone();
     let retained_statics = layers::departing_statics(cx.cards(), cx.s(), &cx.g.log, &leaving);
@@ -3141,20 +3149,15 @@ fn changes_spell_for_permanent(kind: EffectKind) -> bool {
 
 /// Whether `entering` is a permanent spell that a resolved spell or ability changed on the stack in a way the permanent it
 /// becomes keeps (CR 400.7a, `changes_spell_for_permanent`) and `of` says - so that, as it enters, it is not what its card or
-/// copy effect alone would make it (CR 614.12). Nearly every entry has none: only an effect on it is looked at.
+/// copy effect alone would make it (CR 614.12; whose effects those are: `cantrip_api::enters_as_spell`). Asked only where an
+/// answer depends on it, and nearly every entry has none: with no effect in the game at all it is answered at once, and
+/// otherwise only an effect on it is looked at.
 fn spell_changed(cx: &Cx, entering: &Entering, of: impl Fn(EffectKind) -> bool) -> bool {
     let id = entering.object;
-    enters_as_spell(cx, id) && cx.s().effects.iter().any(|e| e.affected == id && changes_spell_for_permanent(e.kind) && of(e.kind))
-}
-
-/// Whether `id`, about to enter the battlefield, is a permanent spell becoming the permanent it becomes (CR 608.3), whose
-/// effects on it are those the permanent keeps (CR 400.7a): a card's spell on the stack, or the token a copy of a permanent
-/// spell becomes (CR 608.3f), not yet anywhere, which the copy's were carried to as it was made (`create_tokens_entering`) -
-/// no other effect can name an object not yet made (CR 611.2c). Anything else that enters is a new object that no effect
-/// where it was follows (CR 400.7).
-fn enters_as_spell(cx: &Cx, id: ObjectId) -> bool {
-    let obj = cx.s().obj(id);
-    obj.zone.is(ZoneKind::Stack) || (obj.token && obj.zone.is(ZoneKind::Gone))
+    let effects = &cx.s().effects;
+    !effects.is_empty()
+        && cantrip_api::enters_as_spell(cx.s().obj(id))
+        && effects.iter().any(|e| e.affected == id && changes_spell_for_permanent(e.kind) && of(e.kind))
 }
 
 /// Creates tokens (CR 111.2): each a new object on the battlefield, from no zone.

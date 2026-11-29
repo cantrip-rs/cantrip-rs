@@ -546,6 +546,48 @@ fn the_token_a_copy_of_a_permanent_spell_becomes_is_judged_with_what_resolved_ef
     assert!(!game.state.obj(token).tapped, "an artifact copy is no creature");
 }
 
+thread_local! {
+    /// The words the Word Reader read of itself as it entered (`Query::words_as_enters`).
+    static READ_WORDS: std::cell::Cell<Option<Words>> = const { std::cell::Cell::new(None) };
+}
+
+/// "As this creature enters, ..." reading its own text as it would enter (CR 614.12, 612): what an entry caption reads
+/// (`choose::option_as_enters`).
+fn read_words(g: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let words = g.words_as_enters(entering);
+    READ_WORDS.with(|w| w.set(Some(words)));
+    Ok(())
+}
+
+static WORD_READER: CardDef = CardDef {
+    name: "Judged Word Reader",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    text: "As this creature enters, it reads its words.",
+    enters: Some(read_words),
+    ..CardDef::BLANK
+};
+
+/// The words a permanent reads of itself as it enters are those it would have there (CR 614.12): a text change made to it as
+/// a permanent spell carries to the permanent it becomes (CR 400.7a) - a card's spell's, and the copy's whose token it is
+/// (CR 608.3f) - and one made to a card in a hand does not (CR 400.7).
+#[test]
+fn the_words_an_entering_permanent_reads_are_those_its_spell_carries() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&WORD_READER])));
+    let change = EffectKind::ChangeText { from: Word::Subtype(Subtype::Forest), to: Word::Subtype(Subtype::Island) };
+    let changed = Words::NONE.changed(Word::Subtype(Subtype::Forest), Word::Subtype(Subtype::Island));
+    let read = || READ_WORDS.with(|w| w.take()).expect("it read its words as it entered");
+    copy_enters_changed(table, &[], &WORD_READER, Some(change));
+    assert!(read() == changed, "the copy's text change, as its token enters");
+    copy_enters_changed(table, &[], &WORD_READER, None);
+    assert!(read() == Words::NONE, "a copy nothing changed");
+    enter_changed(table, &[], &WORD_READER, Zone::STACK, change);
+    assert!(read() == changed, "the card's spell's text change");
+    enter_changed(table, &[], &WORD_READER, Zone::hand(P0), change);
+    assert!(read() == Words::NONE, "not a change made to a card in a hand");
+}
+
 /// A permanent spell cast with X = 3 is judged as it enters with the mana value it would have on the battlefield, where X is
 /// 0 (CR 614.12, 202.3e): 1, not the 4 it has on the stack - with nothing else about it that would differ there, and with a
 /// static ability on the battlefield that has it worked out as it would exist.
