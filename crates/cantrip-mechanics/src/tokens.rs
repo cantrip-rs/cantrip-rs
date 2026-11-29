@@ -1631,6 +1631,18 @@ pub static BIRD: CardDef = CardDef {
     ..token!(Bird)
 };
 
+/// The 2/2 blue Bird creature token with flying. Swan Song, Strix Serenade, Radagast, Wizard of Wilds and Song of Eärendil
+/// make it. It shares its name with the 1/1 white [`BIRD`].
+pub static BLUE_BIRD: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Bird)
+};
+
 /// The 1/1 white and black Inkling creature token with flying. Emeritus of Truce, Eager Glyphmage, Informed Inkwright and
 /// Harsh Annotation make it.
 pub static INKLING: CardDef = CardDef {
