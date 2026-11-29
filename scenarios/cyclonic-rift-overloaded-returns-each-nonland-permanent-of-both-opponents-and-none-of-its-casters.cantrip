@@ -1,0 +1,78 @@
+# Overload (CR 702.96a-b): Cyclonic Rift cast for {6}{U} has no target and returns each nonland permanent its caster doesn't
+# control to its owner's hand, together. A three-player game, so "you don't control" is both opponents' permanents: Bot2's
+# Ornithopter, its three Mox Sapphires and its True-Name Nemesis - protection from Bot1 does not stop a spell that doesn't
+# target (the ruling) - and Bot3's Mox Pearl all go back; Bot2's and Bot3's Islands are lands and stay, and so do Bot1's own
+# Moxen and Sol Ring, which pay for it. On turn four Bot1 has seven mana, none of it blue (four Moxen, Sol Ring, a Mountain),
+# and the overload is not offered (its {U}); with the Mox Sapphire cast and tapped beside the four Moxen and Sol Ring -
+# exactly {6}{U}, the Mountain left untapped - it is, and the pool is empty right after the cast.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Sol Ring
+Mox Sapphire
+Cyclonic Rift
+Mountain
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+True-Name Nemesis
+Ornithopter
+Island
+Island x10
+
+[Bot3 Deck]
+Mox Pearl
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Hand.True-Name Nemesis.Cast
+Bot2.ChoosePlayer(Bot1)
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Pearl.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Cyclonic Rift.Cast(Ability: Overload; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Cyclonic Rift.Cast(Ability: Overload)
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Cyclonic Rift
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sol Ring
+Bot1.Battlefield.Mountain.Tapped = false
+Bot2.Battlefield = Island
+Bot2.Hand = Island; Island; Mox Sapphire; Mox Sapphire; Mox Sapphire; Ornithopter; True-Name Nemesis
+Bot3.Battlefield = Island
+Bot3.Hand = Island; Island; Island; Island; Island; Island; Mox Pearl

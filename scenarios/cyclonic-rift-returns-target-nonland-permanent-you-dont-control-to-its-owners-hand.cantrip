@@ -1,0 +1,48 @@
+# Cyclonic Rift cast for {1}{U}: "return target nonland permanent you don't control to its owner's hand" (CR 115.1, 109.5,
+# 400.3). On turn three, before its Island is played, Bot1 has two Moxen untapped but no blue source, and the Rift is not
+# offered (its {U}). With the Island and Mox Jet tapped - exactly {1}{U} - Bot1's own Ornithopter (a nonland permanent it
+# controls) and Bot2's Island (a land Bot1 doesn't control) are refused as its target, and Bot2's Sol Ring is taken: it goes
+# back to Bot2's hand, the pool is empty right after the cast (a cost of {U} alone would leave {B}), and Bot2's Ornithopter
+# beside it stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Ornithopter
+Cyclonic Rift
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Sol Ring
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Cyclonic Rift.Cast(Bot2.Battlefield.Sol Ring; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Cyclonic Rift.Cast(Bot1.Battlefield.Ornithopter)
+! Bot1.Hand.Cyclonic Rift.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Cyclonic Rift.Cast(Bot2.Battlefield.Sol Ring)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Cyclonic Rift
+Bot1.Battlefield = Island; Mox Jet; Mox Pearl; Ornithopter
+Bot2.Battlefield = Island; Ornithopter
+Bot2.Hand = Island; Island; Island; Island; Island; Sol Ring
