@@ -21,6 +21,7 @@ fn reselect_what_it_attacks(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
         let candidates = g.enter_attacking_targets(g.obj(creature).controller);
         let ask = RequestKind::ChooseTarget {
             replacing: None,
+            ability: None,
             label: "Reselect which player or permanent that creature is attacking (choose none to leave it attacking what it was).",
             slot_player: None,
             together: None,

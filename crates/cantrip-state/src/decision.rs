@@ -588,6 +588,14 @@ pub enum RequestKind {
         /// The original target occurrence; an empty answer keeps it, even if illegal (CR 115.7d).
         /// It is display context, not a candidate or a newly chosen target.
         replacing: Option<(u32, Target)>,
+        /// The activated or triggered ability on the stack whose targets are being changed, by its serial (`Target::Ability`),
+        /// when the question is about one (CR 115.7: "choose new targets for target spell or ability", "change the target of
+        /// target spell or ability"): `source` is only its source, which two abilities on the stack may share and which may
+        /// have left (CR 113.7a), so a player is told which ability it is by this. None for a spell (`source` is the spell),
+        /// for a question whose `source` is what does the changing (Spellskite's "to this creature", CR 115.7b), and for any
+        /// question not about something on the stack - nor for a copy whose targets are chosen as it is made (CR 707.10c),
+        /// which is on no stack yet: the question's `label` says the targets are the copy's.
+        ability: Option<u32>,
     },
     /// One or more of these labelled options (a pile, a mode), by index.
     /// `count` to `at_most` of them when `at_most` is more than `count` (zero `count` is "up to"). `affordable` is

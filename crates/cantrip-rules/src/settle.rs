@@ -673,7 +673,7 @@ fn choose_trigger_targets_after(
             if left_the_game(cx, trigger.controller) {
                 return Ok(false);
             }
-            let ask = RequestKind::ChooseTarget { replacing: None, label: spec.label, slot_player: *slot_player,
+            let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: spec.label, slot_player: *slot_player,
                 source: trigger.source,
                 purpose: Purpose::Targets,
                 candidates,

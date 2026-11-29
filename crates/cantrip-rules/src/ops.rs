@@ -3773,8 +3773,9 @@ pub fn copy_ability(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets:
 /// "You may choose new targets" (CR 115.7d-e, 707.10c): for each target occurrence, either keep its original
 /// identity or choose a different target. The completed set, not an intermediate set, must be legal; an original
 /// target that was already illegal may remain unchanged. `asked_about` names the original object in the prompt (a spell, or
-/// an ability's source). Copies are not put on the stack until this returns; an existing spell or ability is updated only
-/// after it returns.
+/// an ability's source); an ability on the stack is named by its serial too (`RequestKind::ChooseTarget::ability`), and an
+/// ability copy being made is asked about as the copy. Copies are not put on the stack until this returns; an existing
+/// spell or ability is updated only after it returns.
 fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: PlayerId) -> R<StackItem> {
     let specs = crate::resolve::spell_specs(cx.cards(), cx.s(), &item);
     // The chooser decides; the spell or ability's controller supplies "you"
@@ -3785,6 +3786,12 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
         .map(|at| crate::resolve::target_legal(cx.cards(), cx.s(), &cx.g.log, &item, at))
         .collect();
     let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
+    // Which ability the question is about, when it is one on the stack (CR 115.7d): its source alone does not say, since two
+    // of its abilities may be there and it may have left (CR 113.7a). An ability copy whose targets are chosen as it is made
+    // is on no stack yet (CR 707.10c), and is not the ability it copies: its question says the targets are the copy's.
+    let ability = (item.kind != StackKind::Spell && cx.s().stack.iter().any(|i| i.kind != StackKind::Spell && i.serial == item.serial))
+        .then_some(item.serial);
+    let copy = item.kind != StackKind::Spell && ability.is_none();
     // Each empty answer retains that occurrence, including an illegal or gone
     // object. Never put such an object into a target-candidate UI (CR 115.7d).
     let mut retry = false;
@@ -3805,14 +3812,15 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
                     let mut candidates = crate::actions::item_target_candidates(cx, &asker, &spec, earlier, &item, slot_player);
                     candidates.retain(|candidate| *candidate != current && !targets[run.start..index].contains(candidate));
                     if candidates.is_empty() { continue; }
-                    let label = if retry {
-                        "Those targets can't be chosen together. Choose a new target or none to keep the current one."
-                    } else {
-                        "Choose a new target or none to keep the current one."
+                    let label = match (retry, copy) {
+                        (true, false) => "Those targets can't be chosen together. Choose a new target or none to keep the current one.",
+                        (false, false) => "Choose a new target or none to keep the current one.",
+                        (true, true) => "Those targets can't be chosen together. Choose a new target for the copy, or none to keep the one it copied.",
+                        (false, true) => "Choose a new target for the copy, or none to keep the one it copied.",
                     };
                     let ask = RequestKind::ChooseTarget { replacing: Some((index as u32, current)), label, slot_player, source: asked_about,
                         purpose: Purpose::Targets, candidates, optional: true, least: 0, count: 1,
-                        any_number: false, together: None };
+                        any_number: false, together: None, ability };
                     if let Answer::Targets(chosen) = cx.ask_core(chooser, ask, false)?
                         && let Some(&target) = chosen.first()
                     {
@@ -3933,8 +3941,10 @@ pub fn change_target(cx: &mut Cx, of: Target, chooser: PlayerId, new: Option<fn(
         let new = if others.len() == 1 {
             others[0]
         } else {
+            // Which ability it is, when it is one, as `retarget` names it (CR 115.7a).
             let ask = RequestKind::ChooseTarget { replacing: None, label: "", slot_player: None, together: None,
                 source: item.object,
+                ability: (item.kind != StackKind::Spell).then_some(item.serial),
                 purpose: Purpose::Targets,
                 candidates: others.clone(),
                 optional: false,
@@ -4027,7 +4037,7 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
             }
         }
         _ => {
-            let ask = RequestKind::ChooseTarget { replacing: None,
+            let ask = RequestKind::ChooseTarget { replacing: None, ability: None,
                 label: "The target to change to this creature",
                 slot_player: None,
                 together: None,
@@ -5672,7 +5682,7 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
     if candidates.is_empty() {
         return Ok(());
     }
-    let ask = RequestKind::ChooseTarget { replacing: None, label: "", slot_player: None, together: None,
+    let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: "", slot_player: None, together: None,
         source,
         purpose: Purpose::Targets,
         count: cantrip_state::count_u32(candidates.len()),
@@ -6081,7 +6091,7 @@ fn choose_entering_defender(cx: &mut Cx, id: ObjectId, controller: PlayerId, can
         [only] => Some(only),
         _ => {
             let first = candidates[0];
-            let ask = RequestKind::ChooseTarget { replacing: None,
+            let ask = RequestKind::ChooseTarget { replacing: None, ability: None,
                 label: "Choose what it attacks as it enters attacking: a player, a planeswalker or a battle.",
                 slot_player: None,
                 together: None,

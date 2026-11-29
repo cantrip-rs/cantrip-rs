@@ -1658,7 +1658,12 @@ public sealed class ChooseTargetPromptMessage : PromptPayload, ISelectionPrompt
     [Key(0)]
     public int Player { get; set; }
 
-    /// <summary>The ability, already on the stack; or the modal spell being cast, still in hand.</summary>
+    /// <summary>
+    /// The ability, already on the stack; or the modal spell being cast, still in hand. When new targets are chosen for an
+    /// ability on the stack, or its target is changed (CR 115.7), it is that ability's own handle, the one its stack entry has,
+    /// apart from <see cref="Source"/>; for a spell, and for an ability's copy whose targets are chosen as it is made (CR
+    /// 707.10c), it is <see cref="Source"/>.
+    /// </summary>
     [Key(1)]
     public ViewHandle Ability { get; set; }
 

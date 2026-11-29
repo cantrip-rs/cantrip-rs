@@ -352,9 +352,9 @@ pub(crate) fn narrow(g: &Game, frame: usize, player: PlayerId, kind: RequestKind
     let shape = kind.clone();
     let is_dead = |a: Answer| canonical(&shape, &a).is_some_and(|a| dead.contains(&&a));
     let narrowed = match kind {
-        RequestKind::ChooseTarget { replacing, label, slot_player, source, purpose, mut candidates, optional, least, count, any_number, together } if count == 1 => {
+        RequestKind::ChooseTarget { replacing, label, slot_player, source, purpose, mut candidates, optional, least, count, any_number, together, ability } if count == 1 => {
             candidates.retain(|&t| !is_dead(Answer::Targets(vec![t])));
-            RequestKind::ChooseTarget { replacing, label, slot_player, source, purpose, candidates, optional, least, count, any_number, together }
+            RequestKind::ChooseTarget { replacing, label, slot_player, source, purpose, candidates, optional, least, count, any_number, together, ability }
         }
         RequestKind::ChooseModes { source, modes, mut eligible, count, at_most, affordable, additional_cost, repeat, pawprints } if count == 1 && at_most == 0 => {
             eligible.retain(|&m| !is_dead(Answer::Modes(vec![m])));

@@ -149,7 +149,7 @@ pub fn choose_copy_of_one_of(
     let chosen = if candidates.len() == 1 {
         candidates[0]
     } else {
-        let ask = RequestKind::ChooseTarget { replacing: None, label: "", slot_player: None, together: None,
+        let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: "", slot_player: None, together: None,
             source: entering,
             purpose: Purpose::CopyWhich,
             candidates: candidates.iter().map(|&id| Target::Object(id)).collect(),

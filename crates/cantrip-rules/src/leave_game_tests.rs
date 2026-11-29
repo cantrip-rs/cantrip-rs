@@ -356,12 +356,12 @@ fn a_question_listed_before_a_concession_offers_nothing_that_left() {
     assert_eq!(cantrip_state::without_departed(s, cards(vec![theirs], Selection::new(Count::Exactly(1))), false).err(), Some(Answer::Cards(Vec::new())));
     // A target slot that needs more than is left is given up where it may be (CR 601.2c), and takes what there is where not.
     let target = |least| RequestKind::ChooseTarget { source, purpose: Purpose::Targets, candidates: vec![Target::Object(mine), Target::Object(theirs), Target::Player(P3)],
-        optional: false, least, count: 3, any_number: false, label: "", slot_player: None, together: None, replacing: None };
+        optional: false, least, count: 3, any_number: false, label: "", slot_player: None, together: None, replacing: None, ability: None };
     assert_eq!(cantrip_state::without_departed(s, target(2), true).err(), Some(Answer::Cancel));
     let Ok(RequestKind::ChooseTarget { candidates, least, count, .. }) = cantrip_state::without_departed(s, target(2), false) else { panic!() };
     assert_eq!((candidates, least, count), (vec![Target::Object(mine)], 1, 1));
     let none = RequestKind::ChooseTarget { source, purpose: Purpose::Choose, candidates: vec![Target::Object(theirs), Target::Player(P3)],
-        optional: false, least: 1, count: 1, any_number: false, label: "", slot_player: None, together: None, replacing: None };
+        optional: false, least: 1, count: 1, any_number: false, label: "", slot_player: None, together: None, replacing: None, ability: None };
     assert_eq!(cantrip_state::without_departed(s, none, false).err(), Some(Answer::Targets(Vec::new())));
     // A player who left is no player to choose.
     let player = RequestKind::ChoosePlayer { source, candidates: vec![P2, P3], verb: "", amount: 0, subject: None };

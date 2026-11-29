@@ -49,7 +49,7 @@ fn roll(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
                 .map(Target::Object)
                 .collect();
             candidates.extend(g.state().apnap().map(Target::Player));
-            let ask = RequestKind::ChooseTarget { replacing: None, label: "", slot_player: None, together: None, source: comet, purpose: Purpose::Targets, candidates, optional: false, least: 1, count: 1, any_number: false };
+            let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: "", slot_player: None, together: None, source: comet, purpose: Purpose::Targets, candidates, optional: false, least: 1, count: 1, any_number: false };
             if let Answer::Targets(chosen) = g.ask(you, ask)?
                 && let Some(&hit) = chosen.first()
             {

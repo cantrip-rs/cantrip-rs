@@ -1251,8 +1251,11 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 ..Default::default()
             })
         }
-        RequestKind::ChooseTarget { source, purpose, candidates, optional, least, count, any_number, label, slot_player, together, replacing } => {
+        RequestKind::ChooseTarget { source, purpose, candidates, optional, least, count, any_number, label, slot_player, together, replacing, ability } => {
             let source_handle = source_handle(game, handles, *source);
+            // The ability on the stack whose targets are being changed, by the handle its stack entry has (CR 115.7): its source
+            // alone does not say which of its abilities it is, and may have left (CR 113.7a). Otherwise the source.
+            let ability_handle = ability.map_or(source_handle, |serial| handles.handle(ability_key(serial)));
             // A rule of the slot's targets together that keeps a running total of mana value (CR 202.3): its most, and each
             // candidate's mana value, read where it is (an {X} in a graveyard is 0, CR 202.3e).
             let tally = together.as_slice().iter().find(|p| p.tally == cantrip_engine::select::Tally::ManaValueAtMost).map(|p| p.n);
@@ -1267,7 +1270,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             let verdict = if together.is_none() { None } else { Some(verdict_view(game, request, handles)) };
             PromptPayload::ChooseTargetPromptMessage(ChooseTargetPrompt {
                 player,
-                ability: source_handle,
+                ability: ability_handle,
                 source: source_handle,
                 text: match replacing {
                     Some((index, target)) => {
@@ -2103,7 +2106,7 @@ mod tests {
                 source: hand[0], purpose: Purpose::Targets,
                 candidates: vec![Target::Object(hand[1])], optional: true, least: 0, count: 1,
                 any_number: false, label: "Choose a new target or none to keep the current one.",
-                slot_player: None, together: None,
+                slot_player: None, together: None, ability: None,
             },
             may_cancel: false,
         };
@@ -2113,6 +2116,35 @@ mod tests {
         assert!(p.optional && p.keep_original);
         assert_eq!(p.candidates.len(), 1);
         assert_eq!(p.candidates[0].object, handles.handle(hand[1]));
+        // A spell is what it is about: no ability is named apart from it.
+        assert_eq!(p.ability, p.source);
+    }
+
+    /// New targets for an ability on the stack (CR 115.7d) name that ability by its stack entry's handle - the one the view's
+    /// stack and a "target spell or ability" candidate give it - and its source apart, so a client tells two abilities of one
+    /// source apart, and names one whose source has left (CR 113.7a).
+    #[test]
+    fn retarget_prompt_for_an_ability_names_the_ability_on_the_stack_apart_from_its_source() {
+        let (game, hand) = game_with(&["Llanowar Elves", "Ornithopter"]);
+        let seat = game.state.seats().next().expect("a seat");
+        let request = Request {
+            id: 1,
+            player: seat,
+            kind: RequestKind::ChooseTarget {
+                replacing: Some((0, Target::Object(hand[1]))),
+                source: hand[0], purpose: Purpose::Targets,
+                candidates: vec![Target::Player(seat)], optional: true, least: 0, count: 1,
+                any_number: false, label: "Choose a new target or none to keep the current one.",
+                slot_player: None, together: None, ability: Some(7),
+            },
+            may_cancel: false,
+        };
+        let mut handles = HandleSpace::new();
+        let PromptPayload::ChooseTargetPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("targets") };
+        assert_eq!(p.ability, handles.handle(ability_key(7)));
+        assert_eq!(handles.handle(ability_key(7)), target_message(&mut handles, Target::Ability(7)).expect("an ability").object);
+        assert_ne!(p.ability, p.source);
+        assert!(p.keep_original);
     }
 
     /// A choice of cards reaches the client as its rule says it: the count and how it counts, the words its parts add to the
@@ -2189,7 +2221,7 @@ mod tests {
             let request = Request {
                 id: 1,
                 player: seat,
-                kind: RequestKind::ChooseTarget { replacing: None,
+                kind: RequestKind::ChooseTarget { replacing: None, ability: None,
                     source: hand[0],
                     purpose: Purpose::Targets,
                     candidates: hand[..3].iter().map(|&c| Target::Object(c)).collect(),
@@ -2232,7 +2264,7 @@ mod tests {
         let request = Request {
             id: 1,
             player: seat,
-            kind: RequestKind::ChooseTarget { replacing: None,
+            kind: RequestKind::ChooseTarget { replacing: None, ability: None,
                 source: hand[0],
                 purpose: Purpose::Targets,
                 candidates: hand[..3].iter().map(|&c| Target::Object(c)).collect(),

@@ -13621,7 +13621,7 @@ fn choose_slots_after(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bo
             }
             // No more than there are candidates to choose (CR 601.2c: each target is a different object or player).
             let count = most.min(cantrip_state::count_u32(candidates.len()));
-            let ask = RequestKind::ChooseTarget { replacing: None, label: spec.label, slot_player,
+            let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: spec.label, slot_player,
                 source,
                 purpose: Purpose::Targets,
                 candidates,

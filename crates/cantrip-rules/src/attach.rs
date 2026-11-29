@@ -232,7 +232,7 @@ pub(crate) fn choose_among_hosts(cx: &mut Cx, aura: ObjectId, controller: Player
         0 => HostChoice::None,
         1 => HostChoice::Host(hosts[0]),
         _ => {
-            let ask = RequestKind::ChooseTarget { replacing: None, label: "", slot_player: None, together: None,
+            let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: "", slot_player: None, together: None,
                 source: aura,
                 purpose: Purpose::Attach,
                 candidates: hosts,

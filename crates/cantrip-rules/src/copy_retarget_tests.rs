@@ -83,9 +83,12 @@ fn choosing_player_does_not_replace_the_spells_controller_for_target_legality() 
     let original = on_stack(&mut g, &YOUR_SPELL, YOU, current);
     let _ = ops::choose_new_targets(&mut cx(&mut g), Target::Object(original), THEM);
     let request = g.state.agenda[0].pending.as_ref().expect("the chooser has a choice");
-    let RequestKind::ChooseTarget { candidates, .. } = &request.kind else { panic!("unexpected prompt") };
+    let RequestKind::ChooseTarget { candidates, ability, source, label, .. } = &request.kind else { panic!("unexpected prompt") };
     assert!(candidates.contains(&Target::Object(own)));
     assert!(!candidates.contains(&Target::Object(theirs)));
+    // A spell is named by its own object; no ability is named apart from it.
+    assert_eq!((*ability, *source), (None, original));
+    assert_eq!(*label, "Choose a new target or none to keep the current one.");
 }
 
 #[test]
@@ -102,9 +105,13 @@ fn ability_copy_is_not_on_stack_or_an_option_while_targets_are_chosen() {
     let original_serial = g.state.stack[1].serial;
     let _ = ops::copy_ability(&mut cx(&mut g), Target::Ability(original_serial), YOU, true);
     let request = g.state.agenda[0].pending.as_ref().expect("other abilities offer a choice");
-    let RequestKind::ChooseTarget { candidates, .. } = &request.kind else { panic!("unexpected prompt") };
+    let RequestKind::ChooseTarget { candidates, ability, source: named, label, .. } = &request.kind else { panic!("unexpected prompt") };
     assert!(candidates.contains(&Target::Ability(original_serial)));
     assert_eq!(g.state.stack.len(), 2, "a copy is put on the stack after its targets are chosen");
+    // The copy is not the ability it copies (CR 707.10c): the question names no ability on the stack, and says the targets
+    // are the copy's.
+    assert_eq!((*ability, *named), (None, source));
+    assert_eq!(*label, "Choose a new target for the copy, or none to keep the one it copied.");
 }
 
 #[test]
@@ -313,10 +320,12 @@ fn an_activated_abilitys_target_may_be_changed_judged_as_its_own_controllers() {
     assert!(ops::choose_new_targets(&mut cx(&mut g), Target::Ability(serial), THEM).is_err(), "the chooser is asked");
     let request = g.state.agenda[0].pending.as_ref().expect("the chooser has a choice");
     assert_eq!(request.player, THEM);
-    let RequestKind::ChooseTarget { candidates, replacing, optional, least, source: named, .. } = &request.kind else { panic!("unexpected prompt {:?}", request.kind) };
+    let RequestKind::ChooseTarget { candidates, replacing, optional, least, source: named, ability, label, .. } = &request.kind else { panic!("unexpected prompt {:?}", request.kind) };
     assert_eq!(*replacing, Some((0, Target::Object(current))));
     assert!(*optional && *least == 0, "the current target may be kept");
     assert_eq!(*named, source, "the prompt names the ability's source");
+    assert_eq!(*ability, Some(serial), "and the ability itself, apart from any other of its source's");
+    assert_eq!(*label, "Choose a new target or none to keep the current one.");
     assert!(candidates.contains(&Target::Object(own)) && !candidates.contains(&Target::Object(theirs)));
     assert!(!candidates.contains(&Target::Object(current)));
 
@@ -411,6 +420,27 @@ fn the_ability_named_is_changed_and_not_another_of_its_sources() {
     let targets_of = |serial: u32| g.state.targets(g.state.stack.iter().find(|i| i.serial == serial).unwrap()).to_vec();
     assert_eq!(targets_of(lower), vec![Target::Object(new)]);
     assert_eq!(targets_of(upper), vec![Target::Object(second)]);
+}
+
+#[test]
+fn the_question_names_the_ability_asked_about_not_another_of_its_source_and_not_only_a_source_gone() {
+    // Two abilities of one source on the stack, both targeting the same creature: the question about the lower one names
+    // it, so whoever chooses is told which it is (CR 115.7d); and so does the question about an ability whose source has
+    // left the battlefield (CR 113.7a), which names a source no longer there.
+    for upper_asked in [false, true] {
+        let mut g = retarget_game();
+        let source = put(&mut g, &ABILITY_PINGER, YOU, Zone::BATTLEFIELD);
+        let current = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+        put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+        let lower = ability_on_stack(&mut g, source, &ABILITY_PINGER, StackKind::Activated, &[Target::Object(current)], &[]);
+        let upper = ability_on_stack(&mut g, source, &ABILITY_PINGER, StackKind::Activated, &[Target::Object(current)], &[]);
+        ops::move_to(&mut cx(&mut g), source, Zone::graveyard(YOU));
+        let asked = if upper_asked { upper } else { lower };
+        assert!(ops::choose_new_targets(&mut cx(&mut g), Target::Ability(asked), YOU).is_err(), "the chooser is asked");
+        let request = g.state.agenda[0].pending.as_ref().expect("the chooser has a choice");
+        let RequestKind::ChooseTarget { ability, .. } = &request.kind else { panic!("unexpected prompt {:?}", request.kind) };
+        assert_eq!(*ability, Some(asked));
+    }
 }
 
 #[test]
