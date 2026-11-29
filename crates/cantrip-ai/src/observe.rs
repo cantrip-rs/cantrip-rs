@@ -364,7 +364,8 @@ impl View<'_> {
     }
 
     /// The latest public events. What only some player was shown (`Looked`, `Shown`) and where a card went at random
-    /// are not among them.
+    /// are not among them, nor is the record of which creatures could attack (`CouldAttack`), which is no happening
+    /// but the history's note of the state at a declaration of attackers.
     ///
     /// An event names an object only where the seat could have followed it from the event to now. An object keeps its
     /// id only while it stays in one zone, so in a zone the seat looks into it could; in a hidden one (another player's
@@ -390,7 +391,7 @@ impl View<'_> {
             .log
             .iter()
             .rev()
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ActivatedAs { .. }))
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ActivatedAs { .. } | Event::CouldAttack { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;
