@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(
         cost("{2}, {T}").and(sacrifice(1, targets::filters::land)),
-        effects::draw_cards_and_create_a_treasure::<1>,
+        effects::draw_cards_and_create_treasures::<1, 1>,
         "{2}, {T}, Sacrifice a land: Draw a card and create a Treasure token.",
     )],
     ..oracle::REDROCK_SENTINEL

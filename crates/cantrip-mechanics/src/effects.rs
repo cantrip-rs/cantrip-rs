@@ -1071,12 +1071,15 @@ pub fn draw_a_card_and_gain_life<const N: i32>(g: &mut dyn Game, item: &StackIte
     gain_life(g, item, N)
 }
 
-/// "Draw N cards and create a Treasure token" (CR 121.1, 111.10a, 608.2c): one sentence, so the draw is finished before the token is
-/// made. Deadly Dispute and Seize the Spoils (two cards) and The Sackville-Bagginses and Redrock Sentinel (one) print it.
-pub fn draw_cards_and_create_a_treasure<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    draw(g, item, N)?;
+/// "Draw CARDS cards and create TREASURES Treasure tokens" (CR 121.1, 111.10a, 608.2c): the draw is finished before the tokens are
+/// made, and the Treasures, made by one instruction, are created together as one event (so "whenever one or more tokens enter"
+/// triggers once, CR 603.2c). Deadly Dispute and Seize the Spoils (two cards, a Treasure), The Sackville-Bagginses and Redrock
+/// Sentinel (a card, a Treasure), and Big Score and Unexpected Windfall (two cards, two Treasures) print it.
+pub fn draw_cards_and_create_treasures<const CARDS: u32, const TREASURES: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    draw(g, item, CARDS)?;
     g.end_sentence();
-    crate::tokens::create_treasure(g, item.controller)
+    crate::tokens::create_by_rule(g, item.controller, &crate::tokens::TREASURE, TREASURES, false)?;
+    Ok(())
 }
 
 /// "You draw a card and lose 1 life" (CR 121.1, 119.3): the controller draws, then loses the life. Plumb the Forbidden,
