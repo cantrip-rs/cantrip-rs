@@ -113,6 +113,10 @@ sweeping seeds (CLAUDE.md).
     automatically reads the untouched pool while it asks which mana to spend, so a wrong cost still "fails" there and
     a right one would too. Pin a cost with a refusal on a pool that cannot pay it (the wrong colours, or one mana
     short: `Mana: short`) beside a cast that pays it exactly, with the pool checked after.
+  - *A `Mana: short` refusal with a source still untapped.* A cast is offered whenever its cost could be paid during
+    payment, by mana in the pool or by any untapped source the player controls. A refusal for want of mana is real
+    only when every other source is tapped or still in hand: an untapped land or Mox the script forgot makes the
+    engine offer the cast and the refusal fail for a reason that has nothing to do with the cost.
   - *A check that runs before the thing resolved.* After a spell or ability that must have resolved, both players
     pass (`Bot1.Pass`, `Bot2.Pass`) before a `?` line or a refusal about its result.
   - Whatever a refusal is there for, break the card that way once and see that line go red.
