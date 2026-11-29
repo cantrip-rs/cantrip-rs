@@ -1,0 +1,71 @@
+# Each card an opponent draws triggers Tithe once (CR 603.2c, 121.2): Bot2's draw step with nothing to pay with makes a
+# Treasure; Ancestral Recall's three draws make three triggers, all drawn before the first resolves (the 2023-09-01
+# ruling). The choice to pay is made as each resolves (CR 603.5, 118.12): Bot2 declines the first with Sol Ring and a Mox
+# up (Treasure); pays the second with Sol Ring's {C}{C} alone - generic {2}, nothing left over (no Treasure); and cannot
+# pay the third with one Mox's mana (CR 118.3; Treasure). The Treasures are Bot1's ("you create", CR 111.2, 111.10a), and
+# Bot1's own draw on turn 3 triggers nothing ("an opponent").
+[Bot1 Deck]
+Smothering Tithe
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Sol Ring
+Mox Jet
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Smothering Tithe.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 3
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+? Bot2.Hand.Count = 6
+Bot1.Pass
+Bot2.Decline
+? Bot1.Battlefield.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.PayCost
+? Bot2.Mana =
+? Bot1.Battlefield.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+! Bot2.PayCost
+Bot2.Decline
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Treasure Token#3.Types = Artifact
+Bot1.Battlefield.Treasure Token#3.Subtypes = Treasure
+Bot2.Battlefield.Count = 4
+Bot2.Battlefield.Treasure Token = (absent)

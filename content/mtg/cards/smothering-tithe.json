@@ -1,0 +1,6 @@
+{
+  "name": "Smothering Tithe",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent draws a card, that player may pay {2}. If the player doesn't, you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
