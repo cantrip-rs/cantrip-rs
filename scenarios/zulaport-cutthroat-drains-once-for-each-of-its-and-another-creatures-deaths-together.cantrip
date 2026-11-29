@@ -1,0 +1,58 @@
+# Zulaport Cutthroat: Bot2's Pyroclasm kills Bot1's Zulaport Cutthroat and Memnite and Bot2's own Ornithopter at once.
+# The Cutthroat sees its own death and Memnite's, dying in the same event (CR 603.10a, 700.4; its 2021-03-19 ruling),
+# so it triggers twice - "this creature or another creature you control" - and not for the Ornithopter, which Bot2
+# controls: each trigger drains exactly 1 (CR 119.3), Bot2 20 -> 18, Bot1 20 -> 22. The cost {1}{B} is paid exactly by
+# Mox Jet and Mox Pearl.
+
+[Bot1 Deck]
+Zulaport Cutthroat
+Mox Jet
+Mox Pearl
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Ornithopter
+Pyroclasm
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zulaport Cutthroat.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Bot2.Life = 20
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard.Zulaport Cutthroat.Power = 1
+Bot1.Graveyard.Zulaport Cutthroat.Toughness = 1
+Bot1.Graveyard.Zulaport Cutthroat.Subtypes = Ally; Human; Rogue
+Bot2.Graveyard = Ornithopter; Pyroclasm
+Bot1.Life = 22
+Bot2.Life = 18

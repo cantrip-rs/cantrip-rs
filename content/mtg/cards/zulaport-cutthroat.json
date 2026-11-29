@@ -1,0 +1,8 @@
+{
+  "name": "Zulaport Cutthroat",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Rogue Ally",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life."
+}
