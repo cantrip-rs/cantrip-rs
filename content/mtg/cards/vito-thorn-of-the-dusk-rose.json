@@ -1,0 +1,8 @@
+{
+  "name": "Vito, Thorn of the Dusk Rose",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Vampire Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever you gain life, target opponent loses that much life.\n{3}{B}{B}: Creatures you control gain lifelink until end of turn."
+}
