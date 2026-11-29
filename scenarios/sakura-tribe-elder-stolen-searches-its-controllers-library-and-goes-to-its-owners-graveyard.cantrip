@@ -1,0 +1,58 @@
+# Sakura-Tribe Elder taken with Act of Treason: "your library" is the library of the ability's controller (CR 109.5),
+# Bot1, who sacrifices Bot2's Elder (CR 701.21a: only its controller can). Bot1 searches Bot1's library and the Forest
+# found enters tapped under Bot1's control; the Elder goes to its owner's graveyard, Bot2's (CR 400.3); and Bot2's
+# library, which holds basic lands of its own, is neither searched nor shuffled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Act of Treason
+Island x3
+Island
+Forest
+Island x8
+
+[Bot2 Deck]
+Sakura-Tribe Elder
+Mox Emerald
+Mox Jet
+Island x4
+Plains
+Swamp
+Mountain
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sakura-Tribe Elder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Sakura-Tribe Elder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sakura-Tribe Elder.Activate
+Bot1.Pass
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Act of Treason
+Bot2.Graveyard = Sakura-Tribe Elder
+Bot2.Battlefield = Mox Emerald; Mox Jet
+Bot2.Library = Swamp; Mountain; Island; Island; Island; Island; Island; Island; Island; Island

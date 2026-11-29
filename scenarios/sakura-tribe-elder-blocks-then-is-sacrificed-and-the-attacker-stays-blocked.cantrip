@@ -1,0 +1,51 @@
+# Sakura-Tribe Elder blocks Bot2's Grizzly Bears, and Bot1 sacrifices it in the declare blockers step, on Bot2's turn:
+# the ability has no timing restriction (CR 117.1b), the Plains it finds enters tapped, and the Bears stays blocked, so
+# with no trample it deals no combat damage (CR 509.1h, 510.1c): Bot1 is still at 20 and the Bears still on the
+# battlefield.
+
+[Bot1 Deck]
+Sakura-Tribe Elder
+Mox Emerald
+Mox Jet
+Island x4
+Island
+Plains
+Island x8
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x4
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sakura-Tribe Elder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Sakura-Tribe Elder > Grizzly Bears)
+Bot1.Battlefield.Sakura-Tribe Elder.Activate
+? Bot1.Graveyard = Sakura-Tribe Elder
+Bot1.Pass
+Bot1.Search(Plains)
+? Bot1.Battlefield.Plains.Tapped = true
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Sakura-Tribe Elder
+Bot1.Battlefield = Mox Emerald; Mox Jet; Plains
+Bot2.Battlefield = Forest; Grizzly Bears; Mox Emerald

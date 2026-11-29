@@ -1,0 +1,51 @@
+# Sakura-Tribe Elder: "Sacrifice this creature: Search your library for a basic land card, put that card onto the
+# battlefield tapped, then shuffle." Bot1 casts it off Sol Ring's colourless mana and Mox Emerald, so one {C} is left
+# (the generic half paid by colourless), and sacrifices it at once: the cost has no {T}, so the turn it came under
+# Bot1's control does not matter (CR 302.6, 701.21a). The search refuses Dryad Arbor, a Forest land card that is not
+# basic (CR 205.4c), and finds the Forest, which enters tapped; the Elder is in the graveyard; Bot2's library, with a
+# basic land of its own, is untouched; and Bot1's library, of cards that differ, is shuffled (CR 701.23, 701.24).
+
+[Bot1 Deck]
+Sakura-Tribe Elder
+Mox Jet
+Sol Ring
+Mox Emerald
+Island x3
+Dryad Arbor
+Forest
+Plains
+Swamp
+Mountain
+Island x6
+
+[Bot2 Deck]
+Island x7
+Forest
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sakura-Tribe Elder.Cast
+Bot1.Pass
+? Bot1.Mana = {C}
+Bot1.Battlefield.Sakura-Tribe Elder.Activate
+? Bot1.Graveyard = Sakura-Tribe Elder
+Bot1.Pass
+! Bot1.Search(Dryad Arbor)
+Bot1.Search(Forest)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Sol Ring
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Sakura-Tribe Elder
+Bot2.Library.Count = 9
+Bot1.Library != Dryad Arbor; Plains; Swamp; Mountain; Island; Island; Island; Island; Island; Island
