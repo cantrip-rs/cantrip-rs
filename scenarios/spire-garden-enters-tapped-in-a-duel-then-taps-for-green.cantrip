@@ -1,0 +1,30 @@
+# Spire Garden: with one opponent - just past "two or more" - it enters tapped on turn 1 (CR 614.1d), and has untapped
+# by turn 3. There it taps for {G}: the {G} pool check pins the color, and Llanowar Elves' {G} spends exactly it.
+
+[Bot1 Deck]
+Spire Garden
+Llanowar Elves
+Island x5
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Spire Garden.Play
+? Bot1.Battlefield.Spire Garden.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Spire Garden.Tapped = false
+Bot1.Battlefield.Spire Garden.Activate(Color: Green)
+? Bot1.Mana = {G}
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Spire Garden.Tapped = true
