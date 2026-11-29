@@ -1,0 +1,63 @@
+# Big Score: "As an additional cost to cast this spell, discard a card. Draw two cards and create two Treasure tokens."
+# The discard is a cost paid as the spell is cast (CR 601.2b, 601.2h, 118.8): right after the cast, with Big Score still on
+# the stack, the Memnite Bot1 chose is in its graveyard and the pool that paid {3}{R} - three colorless and one red - is
+# empty. Before the Mox Ruby is cast, four mana of the wrong colors (Sol Ring, Wastes, Mox Jet) can't cast it. On
+# resolution Bot1 draws exactly two cards (the Forest and the Plains, not the Island under them) and creates two untapped
+# Treasure tokens (CR 111.10a) together, as one event: Kambal, Profiteering Mayor's "whenever one or more tokens you control
+# enter" triggers once (CR 603.2c), so Bot2 loses 1 life and Bot1 gains 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Wastes
+Kambal, Profiteering Mayor
+Sol Ring
+Big Score
+Memnite
+Mox Ruby
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Kambal, Profiteering Mayor.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+? Bot1.Hand = Big Score; Memnite; Mox Ruby
+! Bot1.Hand.Big Score.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Big Score.Cast
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+? Bot1.Graveyard = Memnite
+? Bot1.Hand.Count = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Plains
+Bot1.Graveyard = Big Score; Memnite
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Treasure Token#1.Token = true
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot2.Battlefield.Treasure Token = (absent)
+Bot1.Life = 21
+Bot2.Life = 19

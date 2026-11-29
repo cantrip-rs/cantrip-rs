@@ -1,0 +1,53 @@
+# Big Score's discard is a cost (CR 601.2h, 118.8), so it is paid as the spell is cast and stays paid when the spell is
+# countered: Bot2 counters Big Score, Bot1 draws nothing and creates no Treasure, and the card it discarded is gone all the
+# same. The cost is a real discard (CR 701.9a), so Basking Rootwalla's madness (CR 702.35a) exiles it as it is discarded
+# and its trigger lets Bot1 cast it for {0}: it ends on the battlefield, not in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Big Score
+Basking Rootwalla
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Big Score.Cast
+Bot1.Choose(Basking Rootwalla)
+? Bot1.Hand = Island; Ornithopter
+? Exile = Basking Rootwalla
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Big Score)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Hand = Island; Ornithopter
+Bot1.Graveyard = Big Score
+Bot1.Battlefield.Basking Rootwalla.Tapped = false
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Graveyard = Counterspell
+Exile.Count = 0

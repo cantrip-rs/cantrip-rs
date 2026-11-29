@@ -1,0 +1,45 @@
+# Big Score's additional cost, "discard a card" (CR 601.2b, 118.8), can't be paid with Big Score itself, which has left
+# the hand as it is cast (CR 601.2a), and a cost that can't be paid can't be begun (CR 601.2h). On turn 1 Bot1 empties its
+# hand but for Big Score, so it is refused though four untapped Moxen are there to pay {3}{R}; on turn 3 it draws an Island,
+# and with that card to discard the same Moxen cast it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Big Score
+Memnite
+Ornithopter
+Island
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+? Bot1.Hand = Big Score
+! Bot1.Hand.Big Score.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Big Score.Cast
+Bot1.Choose(Island)
+? Bot1.Graveyard = Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Plains
+Bot1.Graveyard = Big Score; Island
