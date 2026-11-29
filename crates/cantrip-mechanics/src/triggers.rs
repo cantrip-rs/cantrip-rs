@@ -283,6 +283,34 @@ pub fn cards_leave_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> O
 /// "Whenever a card leaves your graveyard": add `.once_per_batch()` only for "one or more".
 pub const CARDS_LEAVE_YOUR_GRAVEYARD: Trigger = when_asked(EventMask::ZONE_CHANGE, cards_leave_your_graveyard);
 
+/// "Whenever [one or more] [type] cards are put into your graveyard from anywhere" (CR 603.2c): each object that
+/// arrives in the ability's controller's graveyard, from any zone, that is a card of that type there - a card, so not a
+/// token (CR 111.1), even one that was a land or a creature a moment before. "From anywhere" is never a
+/// leaves-the-battlefield ability (CR 603.6c): the source has to be there after the event. "One or more" adds
+/// `.once_per_batch()`: one trigger for the cards that arrive together (The Gitrog Monster's ruling).
+fn type_cards_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event, card_type: CardType) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. }
+            if *to == Zone::graveyard(me.controller) && !q.obj(*new).token && q.chars(*new).is(card_type) =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever one or more land cards are put into your graveyard from anywhere": The Gitrog Monster, Titania, Voice of Gaea
+/// and Turntimber Sower print it.
+pub fn land_cards_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    type_cards_put_into_your_graveyard(q, me, event, CardType::Land)
+}
+
+/// "Whenever one or more creature cards are put into your graveyard from anywhere": Robot Domination, Sefris of the Hidden
+/// Ways and Voracious Brood print it.
+pub fn creature_cards_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    type_cards_put_into_your_graveyard(q, me, event, CardType::Creature)
+}
+
 /// "Whenever a creature card leaves your graveyard" (CR 603.10a): `cards_leave_your_graveyard`, narrowed to cards that
 /// were creatures in that graveyard, not what they become. Along the Crooked Way prints it; Desecrated Tomb prints the
 /// "one or more" form with `.once_per_batch()`.
