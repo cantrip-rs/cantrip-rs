@@ -81,6 +81,7 @@ def main():
 
 
 CARD_ONLY = ("content/", "crates/cantrip-cards/src/cards/", "scenarios/")
+INERT = ("tools/", ".claude/", "docs/", "decks/", "leagues/")  # nothing a build or a scenario reads
 
 
 def gate(args, slot, wide):
@@ -127,13 +128,14 @@ def land(args, slot, base, commits):
         try:
             git("fetch", "-q")
             now = git("rev-parse", "origin/main")
-            if now == base or not args.workspace:
+            moved = [f for f in git("diff", "--name-only", base, now).splitlines() if not f.startswith(INERT)]
+            if not moved or not args.workspace:
                 return merge_and_push(args, commits)
         finally:
             os.remove(lock)
         # origin/main moved under a landing that changes shared code. If only cards landed, the one thing that can
         # have broken is a new card against the change: rebase, build the runner, run the cards again.
-        wide = any(not f.startswith(CARD_ONLY) for f in git("diff", "--name-only", base, now).splitlines())
+        wide = any(not f.startswith(CARD_ONLY) for f in moved)
         again = "shared code among it: the whole gate again" if wide else "cards only: the runner and the cards again"
         print(f"origin/main moved during the gate ({base[:9]} -> {now[:9]}, {again})", flush=True)
         synced = pool("sync", args.lease)
