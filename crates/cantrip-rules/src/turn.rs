@@ -1,7 +1,7 @@
 //! The turn (CR 500-514): steps and their turn-based actions, combat, cleanup, and the priority round of each step.
 
 use cantrip_api::*;
-use cantrip_state::{Frame, FrameKind, Turn};
+use cantrip_state::{FixedShuffle, Frame, FrameKind, Turn};
 
 use crate::layers::{self, live, summoning_sick};
 use crate::{Cx, Flow, Game, R, Stop, actions, ops};
@@ -22,10 +22,10 @@ const BEGIN_ON_BATTLEFIELD: Question = Question::new(
 /// Shuffles a zone with the state's own generator (Fisher-Yates).
 pub fn shuffle(state: &mut GameState, zone: Zone) {
     let mut cards: Vec<ObjectId> = state.zone(zone).to_vec();
-    if state.take_forced_reversal() {
-        cards.reverse();
-    } else {
-        permute(state, &mut cards);
+    match state.take_fixed_shuffle() {
+        Some(FixedShuffle::Reverse) => cards.reverse(),
+        Some(FixedShuffle::Keep) => {}
+        None => permute(state, &mut cards),
     }
     for &id in &cards {
         state.zone_remove(zone, id);

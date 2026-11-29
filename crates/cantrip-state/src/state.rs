@@ -1855,21 +1855,29 @@ impl GameState {
         self.rng.forced_len = faces.len().min(10) as u8;
     }
 
-    /// Fixes the next `count` shuffles to reverse the order of what they shuffle (`Rng::forced_reversals`), for a scenario
-    /// that must say a shuffle came after a move.
-    pub fn force_shuffle_reversals(&mut self, count: u8) {
-        self.rng.forced_reversals = count;
+    /// Fixes the next shuffles, in order, to do what `shuffles` says instead of drawing a random order
+    /// (`Rng::fixed_shuffles`, at most `FixedShuffle::MAX`), for a scenario that must say a shuffle came after a move or
+    /// where a card shuffled in ends.
+    pub fn fix_shuffles(&mut self, shuffles: &[FixedShuffle]) {
+        let mut bits = 0u32;
+        for (i, &s) in shuffles.iter().take(FixedShuffle::MAX).enumerate() {
+            bits |= u32::from(s == FixedShuffle::Keep) << i;
+        }
+        self.rng.fixed_shuffles = bits;
+        self.rng.fixed_shuffles_len = shuffles.len().min(FixedShuffle::MAX) as u8;
     }
 
-    /// Whether the shuffle about to be made is one a script fixed as a reversal, using it up.
-    pub fn take_forced_reversal(&mut self) -> bool {
-        if self.rng.forced_reversals == 0 {
-            return false;
+    /// The shuffle about to be made, if a script fixed it, using it up.
+    pub fn take_fixed_shuffle(&mut self) -> Option<FixedShuffle> {
+        if self.rng.fixed_shuffles_len == 0 {
+            return None;
         }
         let old = self.rng;
-        self.rng.forced_reversals -= 1;
+        let keep = self.rng.fixed_shuffles & 1 != 0;
+        self.rng.fixed_shuffles >>= 1;
+        self.rng.fixed_shuffles_len -= 1;
         self.log(Undo::Rng(Box::new(old)));
-        true
+        Some(if keep { FixedShuffle::Keep } else { FixedShuffle::Reverse })
     }
 
     pub fn timestamp(&mut self) -> u32 {
@@ -1934,7 +1942,13 @@ impl GameState {
     /// draw what the game it was copied from will (a search's fork). The journal's generator entries are rewritten too,
     /// so that rolling back past a draw does not bring back the old generator.
     pub fn reseed(&mut self, seed: u64) {
-        let rng = Rng { forced: self.rng.forced, forced_len: self.rng.forced_len, forced_reversals: self.rng.forced_reversals, ..Rng::new(seed) };
+        let rng = Rng {
+            forced: self.rng.forced,
+            forced_len: self.rng.forced_len,
+            fixed_shuffles: self.rng.fixed_shuffles,
+            fixed_shuffles_len: self.rng.fixed_shuffles_len,
+            ..Rng::new(seed)
+        };
         self.rng = rng;
         for entry in &mut self.journal.entries {
             if let Undo::Rng(old) = entry {

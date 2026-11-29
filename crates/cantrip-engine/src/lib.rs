@@ -32,7 +32,7 @@ pub fn greedy_distribution(cards: &[ObjectId], destinations: &[Destination]) -> 
     }
     placements
 }
-pub use cantrip_state::{Frame, FrameKind, Mark, Rng};
+pub use cantrip_state::{FixedShuffle, Frame, FrameKind, Mark, Rng};
 
 /// Every card, sorted by name.
 pub fn cards() -> &'static CardTable {

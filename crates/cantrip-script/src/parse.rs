@@ -43,10 +43,10 @@ pub struct GameScript {
     pub chooser: i32,
     /// The faces the dice show, in the order they are rolled (a `[Dice]` section: `6; 1; 4`).
     pub dice: Vec<u8>,
-    /// How many of the game's first shuffles reverse the order of what they shuffle instead of drawing a random one (a
-    /// `[Shuffles]` section, one `Reverse` line each): where a scenario must say a shuffle came after a move, by where the
-    /// reversal puts the cards.
-    pub shuffle_reversals: u8,
+    /// What the game's first shuffles do instead of drawing a random order, in order (a `[Shuffles]` section, one `Reverse`
+    /// or `Keep` line each): where a scenario must say a shuffle came after a move, or where a card shuffled in ends, by
+    /// where the fixed shuffle puts the cards.
+    pub shuffles: Vec<cantrip_engine::FixedShuffle>,
     /// Life totals the players begin with when not 20 (a `[Life]` section: `Bot1: 3`), as (seat index, life).
     pub life: Vec<(usize, i32)>,
     /// What a variant sets of each seat's start (a `[Variant]` section: `Bot1: life 30; hand 5; maximum 9; emblem <name>`),
@@ -773,10 +773,22 @@ impl GameScript {
                             }
                         }
                     }
-                    Section::Shuffles => match line.trim() {
-                        l if l.eq_ignore_ascii_case("reverse") && script.shuffle_reversals < u8::MAX => script.shuffle_reversals += 1,
-                        _ => return Err(ParseError("a [Shuffles] section lists one Reverse line for each shuffle that reverses what it shuffles".into())),
-                    },
+                    Section::Shuffles => {
+                        use cantrip_engine::FixedShuffle;
+                        let shuffle = match line.trim() {
+                            l if l.eq_ignore_ascii_case("reverse") => FixedShuffle::Reverse,
+                            l if l.eq_ignore_ascii_case("keep") => FixedShuffle::Keep,
+                            _ => {
+                                return Err(ParseError(
+                                    "a [Shuffles] section lists one line for each shuffle it fixes: Reverse (reverses what it shuffles) or Keep (leaves its order as it is)".into(),
+                                ));
+                            }
+                        };
+                        if script.shuffles.len() == FixedShuffle::MAX {
+                            return Err(ParseError(format!("a [Shuffles] section fixes at most {} shuffles", FixedShuffle::MAX)));
+                        }
+                        script.shuffles.push(shuffle);
+                    }
                     Section::None => return Err(ParseError("expected a section header such as [Bot1 Deck] first".into())),
                 }
                 Ok(())
@@ -905,10 +917,13 @@ mod tests {
     }
 
     #[test]
-    fn a_shuffles_section_counts_the_reversed_shuffles() {
-        let script = GameScript::parse("[Shuffles]\nReverse\nreverse\n[Bot1 Deck]\nIsland x7\n[Bot2 Deck]\nIsland x7\n", "x").unwrap();
-        assert_eq!(script.shuffle_reversals, 2);
+    fn a_shuffles_section_lists_the_fixed_shuffles_in_order() {
+        use cantrip_engine::FixedShuffle::{Keep, Reverse};
+        let script = GameScript::parse("[Shuffles]\nReverse\nkeep\nreverse\n[Bot1 Deck]\nIsland x7\n[Bot2 Deck]\nIsland x7\n", "x").unwrap();
+        assert_eq!(script.shuffles, vec![Reverse, Keep, Reverse]);
         assert!(GameScript::parse("[Shuffles]\nRandom\n[Bot1 Deck]\nIsland\n", "x").is_err());
+        let too_many = format!("[Shuffles]\n{}[Bot1 Deck]\nIsland\n", "Keep\n".repeat(cantrip_engine::FixedShuffle::MAX + 1));
+        assert!(GameScript::parse(&too_many, "x").is_err());
     }
 
     #[test]

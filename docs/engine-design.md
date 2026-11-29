@@ -3719,7 +3719,7 @@ own instruction - which keep their end (CR 701.24g: Darksteel Colossus shuffled 
 above, the question naming only them. The library is randomized once, in seat order among libraries, however many effects
 shuffle it, but each effect's shuffle is its own event: two Colossi shuffled in together are two `Shuffled` records, and
 what triggers on a shuffle triggers twice (CR 701.24f). A scenario shows what a shuffle did with `[Shuffles] Reverse`
-(`Rng::forced_reversals`), never by where a random shuffle happened to put a card.
+or `Keep` (`Rng::fixed_shuffles`), never by where a random shuffle happened to put a card.
 
 ### Cards outside the game
 

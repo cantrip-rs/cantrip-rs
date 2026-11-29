@@ -192,9 +192,10 @@ a graveyard, the first opponent in turn order). Every roll, flip and random choi
 
 A shuffle's result is random, so a scenario never asserts where one put a card. Where it must show that a shuffle came after
 a move or left a card where the move put it (CR 701.24g: Darksteel Colossus shuffled in under the cards Library of Leng put on top in the same discard), a
-`[Shuffles]` section of `Reverse` lines fixes that many of the game's first shuffles, in order, to reverse the order of
-what they shuffle instead: the cards on top before it end at the bottom, which the draws or the library then show. Once
-they are used up shuffles are random again.
+`[Shuffles]` section fixes the game's first shuffles, one line each, in order (at most 32): `Reverse` reverses the order of
+what it shuffles instead - the cards on top before it end at the bottom - and `Keep` leaves that order as it is, so a card
+put on top as it is shuffled in stays on top (a token Chaos Warp shuffles into a library, over the card it reveals). The
+draws or the library then show where the cards are. Once they are used up shuffles are random again.
 
 ## Starting life: `[Life]`
 

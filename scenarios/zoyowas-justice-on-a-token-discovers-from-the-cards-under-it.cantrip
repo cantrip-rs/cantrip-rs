@@ -1,0 +1,69 @@
+# Zoyowa's Justice at a token copy of Grizzly Bears (Rite of Replication), the token left on top of the library it is
+# shuffled into (the one shuffle kept in order). The token stays in Bot1's library until the state-based actions end it
+# (CR 111.7), and can't move from there (CR 111.8), but it is no card (CR 108.2b): discover 2 exiles cards from the top
+# down from the highest card under it - the Island, then Memnite, a nonland card with mana value 2 or less, which Bot1
+# declines to cast and puts into their hand (CR 701.57a). A walk that took the top object would find the token there for
+# ever.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Grizzly Bears
+Rite of Replication
+Zoyowa's Justice
+Island
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rite of Replication.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#2.Token = true
+? Bot1.Library = Island; Memnite; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zoyowa's Justice.Cast(Bot1.Battlefield.Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Hand = Memnite
+Bot1.Shuffles = 1
+Bot1.Library.Count = 11
+Exile.Count = 0
