@@ -1,0 +1,81 @@
+# Lotho, Corrupt Shirriff: "Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure
+# token." Each player's spells are counted apart, any player's second triggers it, and "you" is always Lotho's controller.
+# Turn 2: Bot2's Mox Ruby (its first spell) does nothing; its Mox Sapphire (its second) makes Bot1 - not Bot2 - lose 1 life
+# and create the Treasure (CR 109.5); its second Mox Ruby (its third) does nothing.
+# Turn 3: Bot1's Dark Ritual is its first spell. Bot2 Forks it: Fork is Bot2's first spell that turn though the turn's
+# second, so nothing happens, and the copy Fork makes is not cast (CR 707.10) - counted as cast it would be Bot2's second.
+# (The copy resolved: Bot2 has its {B}{B}{B}.)
+# Bot1's Mox Jet, its own second spell, triggers; its Mox Emerald, third, does not; then Bot2's Opt, its second, does.
+# Life is checked after each spell, so a trigger on the wrong spell cannot be made up by a missing one later.
+
+[Bot1 Deck]
+Scrubland
+Mox Pearl
+Lotho, Corrupt Shirriff
+Dark Ritual
+Mox Jet
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Ruby
+Fork
+Opt
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Scrubland.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Scrubland.Activate(Ability: {B})
+Bot1.Hand.Lotho, Corrupt Shirriff.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+? Bot1.Life = 20
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot2.Life = 20
+? Bot1.Battlefield = Lotho, Corrupt Shirriff; Mox Pearl; Scrubland; Treasure Token
+? Bot2.Battlefield = Mox Ruby
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scrubland.Activate(Ability: {B})
+Bot1.Hand.Dark Ritual.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fork.Cast(Stack.Dark Ritual)
+Bot1.Hand.Mox Jet.Cast
+? Bot1.Life = 19
+? Bot2.Mana = {B}{B}{B}
+Bot1.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main2]
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Battlefield = Lotho, Corrupt Shirriff; Mox Emerald; Mox Jet; Mox Pearl; Scrubland; Treasure Token; Treasure Token; Treasure Token
+Bot2.Battlefield = Mox Ruby; Mox Ruby; Mox Sapphire

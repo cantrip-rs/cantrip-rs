@@ -1,0 +1,8 @@
+{
+  "name": "Lotho, Corrupt Shirriff",
+  "manaCost": "{W}{B}",
+  "type": "Legendary Creature — Halfling Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

@@ -1,0 +1,56 @@
+# Lotho, Corrupt Shirriff: "Whenever a player casts their second spell each turn, you lose 1 life and create a Treasure
+# token." The ruling: spells cast before Lotho count. Turn 1 Bot1 casts Mox Pearl (its first spell) and Lotho (its second,
+# but Lotho is not on the battlefield as it is cast, CR 113.6), then Mox Jet (third) and Mox Ruby (fourth): neither is a
+# second spell, so nothing happens - a count started as Lotho entered would make Mox Ruby the second. Turn 3 the count
+# starts again ("each turn"): Healing Salve, the first, puts a shield against the next 3 damage on Bot1 and does nothing
+# else, and Mox Emerald, the second, still makes Bot1 lose exactly 1 life and create one Treasure, checked as it resolves:
+# the life is lost, not dealt as damage, so no prevention shield stops it (CR 119.3, 120.3a, 615.1a, 111.10a).
+
+[Bot1 Deck]
+Scrubland
+Mox Pearl
+Lotho, Corrupt Shirriff
+Mox Jet
+Mox Ruby
+Healing Salve
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Scrubland.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Scrubland.Activate(Ability: {B})
+Bot1.Hand.Lotho, Corrupt Shirriff.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot1.Battlefield = Lotho, Corrupt Shirriff; Mox Jet; Mox Pearl; Mox Ruby; Scrubland
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Prevent the next 3 damage)
+Bot1.Target(Bot1)
+Bot1.Pass
+? Bot1.Life = 20
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot1.Life = 19
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield = Lotho, Corrupt Shirriff; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Scrubland; Treasure Token
+Bot1.Graveyard = Healing Salve
+Bot2.Battlefield.Count = 0
