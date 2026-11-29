@@ -146,6 +146,25 @@ def play(name):
     return (int(summary.group(1)), int(summary.group(2)), red, summary.group(0)), out
 
 
+def play_few(name):
+    """The card's own scenarios on a build of only the cards they play - card-mutate's fast build (its `mutate`
+    profile and CANTRIP_CARDS_ONLY): a break rebuilds a handful of cards, not the whole card crate, so it is seconds
+    where the full build is most of a minute. Falls back to the full build when the few-card build lacks a card."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("card_mutate", os.path.join(HERE, "card-mutate.py"))
+    mutate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mutate)
+    mutate.name_few_cards(name)
+    verdict, out = mutate.run_scenarios(name, few=True)
+    if verdict in ("cards missing", "no scenarios"):
+        return play(name)
+    summary = re.search(r"(\d+) pass, (\d+) fail[^\n]*", out)
+    if verdict == "no build" or not summary:
+        return None, out
+    red = sorted({r.rstrip(":") for r in re.findall(r"^\s*FAIL\s+(\S+)", out, re.M)})
+    return (int(summary.group(1)), int(summary.group(2)), red, summary.group(0)), out
+
+
 def run_check(name, check):
     if check == "scenarios":
         result, out = play(name)
@@ -207,7 +226,7 @@ def cmd_break(args):
     try:
         with open(path, "wb") as f:
             f.write(text.replace(args.old, args.new).encode("utf-8"))
-        result, out = play(args.card)
+        result, out = play_few(args.card)
     finally:
         with open(path, "wb") as f:
             f.write(original)
