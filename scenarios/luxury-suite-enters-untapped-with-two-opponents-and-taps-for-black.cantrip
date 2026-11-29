@@ -1,0 +1,31 @@
+# Luxury Suite: "This land enters tapped unless you have two or more opponents" (CR 614.1d). With two opponents -
+# exactly at the limit - it enters untapped on turn 1 and taps at once for {B}: the {B} pool check pins the color, and
+# Muck Rats' {B} spends exactly it.
+
+[Bot1 Deck]
+Luxury Suite
+Muck Rats
+Island x5
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Luxury Suite.Play
+? Bot1.Battlefield.Luxury Suite.Tapped = false
+Bot1.Battlefield.Luxury Suite.Activate(Color: Black)
+? Bot1.Mana = {B}
+Bot1.Hand.Muck Rats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Muck Rats.Power = 1
+Bot1.Battlefield.Luxury Suite.Tapped = true

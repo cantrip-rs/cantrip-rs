@@ -1,0 +1,30 @@
+# Luxury Suite: with one opponent - just past "two or more" - it enters tapped on turn 1 (CR 614.1d), and has untapped
+# by turn 3. There it taps for {R}: the {R} pool check pins the color, and Mons's Goblin Raiders' {R} spends exactly it.
+
+[Bot1 Deck]
+Luxury Suite
+Mons's Goblin Raiders
+Island x5
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Luxury Suite.Play
+? Bot1.Battlefield.Luxury Suite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Luxury Suite.Tapped = false
+Bot1.Battlefield.Luxury Suite.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Mons's Goblin Raiders.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+Bot1.Battlefield.Luxury Suite.Tapped = true
