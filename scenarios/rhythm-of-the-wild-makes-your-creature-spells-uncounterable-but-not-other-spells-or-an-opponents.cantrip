@@ -1,0 +1,85 @@
+# Rhythm of the Wild: "Creature spells you control can't be countered." (CR 101.2, 701.6a) Bot1 casts it on turn 1. On turn
+# 2 Bot1's Counterspell counters Bot2's Llanowar Elves ("you control": an opponent's creature spell is not protected). On turn 3
+# Bot2 counters Bot1's Elvish Mystic - the Counterspell resolves, the Mystic still enters, with riot, and takes the +1/+1
+# counter - and then Bot1's Lightning Bolt, a noncreature spell, which is countered (the positive control): Bot2 stays at 20.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Emerald
+Rhythm of the Wild
+Black Lotus
+Counterspell
+Elvish Mystic
+Lightning Bolt
+Forest x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Emerald
+Counterspell
+Counterspell
+Llanowar Elves
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rhythm of the Wild.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Counterspell.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Llanowar Elves
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+? Stack = Elvish Mystic
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Elvish Mystic)
+? Stack = Counterspell; Elvish Mystic
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(+1/+1 counter)
+? Bot1.Battlefield.Elvish Mystic.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Elvish Mystic; Forest; Mox Emerald; Mox Ruby; Rhythm of the Wild
+Bot1.Graveyard = Lightning Bolt; Counterspell; Black Lotus
+Bot2.Graveyard.Count = 3
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Life = 20

@@ -1,0 +1,71 @@
+# Rhythm of the Wild: "Nontoken creatures you control have riot." Bot1 casts it on turn 1, then Llanowar Elves, which has
+# riot as it would enter (CR 614.12, 614.12a, 702.136a) and chooses haste - it attacks that turn - and Elvish Mystic, which takes the
+# +1/+1 counter and cannot attack. A Mox is no creature and has no riot. On turn 2 Bot2's own Llanowar Elves enters with no
+# riot ("you control"). On turn 3 Dragon Fodder's two Goblin tokens enter with no riot ("nontoken"); no choice is asked of
+# either (one asked would take the runner's default, a counter).
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Ruby
+Rhythm of the Wild
+Black Lotus
+Llanowar Elves
+Elvish Mystic
+Dragon Fodder
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rhythm of the Wild.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Name(Haste)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack(Elvish Mystic > Bot2)
+Bot1.Attack(Llanowar Elves > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Llanowar Elves.Riot = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Elvish Mystic.Riot = 1
+Bot1.Battlefield.Elvish Mystic.Power = 2
+Bot1.Battlefield.Elvish Mystic.Keywords = (absent)
+Bot1.Battlefield.Mox Ruby.Riot = (absent)
+Bot2.Battlefield.Llanowar Elves.Riot = (absent)
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Goblin Token#1.Riot = (absent)
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#2.Riot = (absent)
+Bot1.Battlefield.Goblin Token#2.Keywords = (absent)

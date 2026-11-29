@@ -1,0 +1,6 @@
+{
+  "name": "Rhythm of the Wild",
+  "manaCost": "{1}{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creature spells you control can't be countered.\nNontoken creatures you control have riot. (They enter with your choice of a +1/+1 counter or haste.)"
+}

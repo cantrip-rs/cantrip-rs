@@ -1,0 +1,47 @@
+# Rhythm of the Wild under Opalescence: it would exist on the battlefield as a 3/3 nontoken enchantment creature, and its own
+# static ability ("Nontoken creatures you control have riot") would apply to it there, so it has riot as it enters (CR 614.12,
+# 702.136a). Bot1 chooses haste: a 3/3 with no counter that attacks the turn it enters.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Emerald
+Mox Jet
+Black Lotus
+Opalescence
+Rhythm of the Wild
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rhythm of the Wild.Cast
+Bot1.Pass
+Bot1.Name(Haste)
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Rhythm of the Wild > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Rhythm of the Wild.Riot = 1
+Bot1.Battlefield.Rhythm of the Wild.Keywords = Haste
+Bot1.Battlefield.Rhythm of the Wild.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Rhythm of the Wild.Power = 3
