@@ -1,0 +1,54 @@
+# Akroma's Will: "Choose one. If you control a commander as you cast this spell, you may choose both instead." Bot1's
+# commander Raging Goblin stays in the command zone, where nobody controls it, and Bot2's commander Raging Goblin is on
+# the battlefield under Bot2's control: Bot1 controls no commander (CR 903.3d), so choosing both is refused and Bot1
+# chooses the first mode alone (CR 700.2a). Its Memnite gains flying, vigilance and double strike and none of the second
+# mode's abilities; Bot2's Goblin gains nothing.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Pearl
+Memnite
+Black Lotus
+Akroma's Will
+Island
+Island
+Island
+Island x33
+[Bot2 Commander]
+Raging Goblin
+[Bot2 Deck]
+Mox Ruby
+Island x39
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Akroma's Will.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Command = Raging Goblin
+Bot1.Battlefield.Memnite.Keywords = DoubleStrike; Flying; Vigilance
+Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+Bot2.Battlefield.Raging Goblin.Keywords = Haste
+Bot2.Battlefield.Raging Goblin.ProtectionFrom = (absent)

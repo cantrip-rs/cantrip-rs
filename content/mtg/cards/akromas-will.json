@@ -1,0 +1,6 @@
+{
+  "name": "Akroma's Will",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Creatures you control gain flying, vigilance, and double strike until end of turn.\n• Creatures you control gain lifelink, indestructible, and protection from each color until end of turn."
+}

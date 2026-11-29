@@ -1,0 +1,58 @@
+# Akroma's Will: "If you control a commander as you cast this spell, you may choose both instead." Choosing both is a
+# choice: with its commander Raging Goblin on the battlefield, Bot1 chooses the second mode alone (CR 700.2). It is an
+# instant, cast in Bot2's turn-2 main phase once Bot2's Memnite has resolved (CR 304.1, 117.1a). Bot1's Raging Goblin
+# and Memnite gain lifelink, indestructible and protection from each color, and none of the first mode's flying,
+# vigilance or double strike. Bot2's Memnite gains nothing (CR 611.2c, "you control"), nor does Bot1's Mox Pearl, a
+# permanent that is no creature.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Memnite
+Black Lotus
+Akroma's Will
+Island
+Island
+Island x33
+[Bot2 Deck]
+Memnite
+Island x39
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Akroma's Will.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Keywords = Haste; Indestructible; Lifelink
+Bot1.Battlefield.Memnite.Keywords = Indestructible; Lifelink
+Bot1.Battlefield.Raging Goblin.ProtectionFrom = Black; Blue; Green; Red; White
+Bot1.Battlefield.Memnite.ProtectionFrom = Black; Blue; Green; Red; White
+Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+Bot1.Battlefield.Mox Pearl.ProtectionFrom = (absent)
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Memnite.ProtectionFrom = (absent)

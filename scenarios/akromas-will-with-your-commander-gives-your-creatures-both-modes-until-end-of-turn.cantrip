@@ -1,0 +1,72 @@
+# Akroma's Will ({3}{W}): "Choose one. If you control a commander as you cast this spell, you may choose both instead.
+# - Creatures you control gain flying, vigilance, and double strike until end of turn. - Creatures you control gain
+# lifelink, indestructible, and protection from each color until end of turn." Bot1 casts its commander Raging Goblin
+# and a Memnite on turn 1; Bot2 has its own Memnite. On turn 3 Bot1 casts Akroma's Will off Black Lotus's {W}{W}{W} and
+# Sol Ring's {C}{C}, so {W} is left: a cost one off leaves another amount. With its commander on the battlefield it
+# chooses both modes (CR 601.2b, 700.2a, 903.3d): both of Bot1's creatures gain all six abilities, protection from the
+# five colors and not from colorless (CR 702.16h, 105.2c), and Bot2's Memnite gains nothing. Both attack: double strike
+# deals 1 twice each (CR 702.4b), 4 to Bot2, lifelink gains Bot1 those 4 (CR 702.15b), and vigilance leaves them
+# untapped (CR 702.20b). On turn 4 everything granted is gone (CR 514.2); the Goblin keeps its printed haste.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sol Ring
+Memnite
+Black Lotus
+Akroma's Will
+Island
+Island x33
+[Bot2 Deck]
+Memnite
+Island x39
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Akroma's Will.Cast
+Bot1.Modes(1; 2)
+Bot1.Pass
+? Bot1.Mana = {W}
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Keywords = DoubleStrike; Flying; Haste; Indestructible; Lifelink; Vigilance
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike; Flying; Indestructible; Lifelink; Vigilance
+? Bot1.Battlefield.Raging Goblin.ProtectionFrom = Black; Blue; Green; Red; White
+? Bot1.Battlefield.Memnite.ProtectionFrom = Black; Blue; Green; Red; White
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Memnite.ProtectionFrom = (absent)
+Bot1.Attack(Raging Goblin > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 36
+? Bot1.Life = 44
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Raging Goblin.Keywords = Haste
+Bot1.Battlefield.Raging Goblin.ProtectionFrom = (absent)
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
