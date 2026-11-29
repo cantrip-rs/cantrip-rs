@@ -1,0 +1,6 @@
+{
+  "name": "Urza's Incubator",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "As this artifact enters, choose a creature type.\nCreature spells of the chosen type cost {2} less to cast."
+}

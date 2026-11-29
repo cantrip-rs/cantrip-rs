@@ -1,0 +1,38 @@
+# Urza's Incubator: "Multiple Incubators are cumulative" (the 2004-10-04 ruling; CR 601.2f). Two Incubators, each choosing
+# Beast as it enters, each take {2} off Axebane Beast {3}{G}: it is cast for {G} alone, the pool empty after.
+
+[Bot1 Deck]
+Urza's Incubator
+Urza's Incubator
+Black Lotus
+Black Lotus
+Mox Emerald
+Axebane Beast
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Urza's Incubator.Cast
+Bot1.Modes(Beast)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Urza's Incubator.Cast
+Bot1.Modes(Beast)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Axebane Beast.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Axebane Beast.Power = 3
+Bot1.Battlefield.Count = 4

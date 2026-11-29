@@ -1,0 +1,83 @@
+# Urza's Incubator: "Creature spells of the chosen type cost {2} less to cast" (CR 601.2f) - every player's, not
+# only its controller's. Beast is chosen as it enters. Bot1's Axebane Beast {3}{G} is paid with exactly {1}{G}, the pool empty
+# after; so is Bot2's on its own turn. Broodhunter Wurm {3}{G} is a Wurm and keeps its whole cost: three mana that would pay
+# {1}{G} cannot cast it, four can, the pool empty after. Firdoch Core is a Kindred Artifact with changeling - a Beast, but no
+# creature spell: two mana cannot cast it, three can, the pool empty after. Each refusal comes with no other mana source
+# untapped, since a cast is offered on mana its player could still make while paying.
+
+[Bot1 Deck]
+Urza's Incubator
+Black Lotus
+Island
+Mox Emerald
+Axebane Beast
+Mox Ruby
+Firdoch Core
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Axebane Beast
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Broodhunter Wurm
+Mox Emerald
+Island x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Urza's Incubator.Cast
+? Bot1.Mana =
+Bot1.Modes(Beast)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Axebane Beast.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Axebane Beast.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+! Bot2.Hand.Broodhunter Wurm.Cast(Mana: short)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Broodhunter Wurm.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Firdoch Core.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firdoch Core.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Axebane Beast.Power = 3
+Bot2.Battlefield.Axebane Beast.Power = 3
+Bot2.Battlefield.Broodhunter Wurm.Power = 4
+Bot1.Battlefield.Firdoch Core.Tapped = false
