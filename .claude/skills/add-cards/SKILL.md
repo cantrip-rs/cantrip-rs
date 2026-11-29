@@ -149,8 +149,10 @@ author. Every check and every break in the loop below goes through it:
 - **Shell traps.** Any `--old`/`--new` text with a double quote in it (a JSON key or cost, `cost("{1}")`) goes through
   `--old-file`/`--new-file`, the files written with the Write tool: PowerShell strips the quotes from a command line.
   Never pipe a run through `Select-Object` or `Out-String` (its output is held back until the end), and never write a
-  scenario with `Set-Content` (it adds a byte-order mark the parser refuses). Scratch files go in a temp folder, never
-  in the main checkout.
+  scenario with `Set-Content` (it adds a byte-order mark the parser refuses) or with `[IO.File]` and a relative path
+  (.NET resolves it against the process's folder, the main checkout, not the folder you `cd`'d into - three stray
+  files reached `main`'s `scenarios/` that way): files are changed with the Edit and Write tools. Scratch files go in
+  a temp folder, never in the main checkout.
 - `card-check.py note "Card Name" "<text>"` records something settled by reading (a mutant that survived because it
   means the same, and why).
 - `card-check.py status "Card Name"` shows every entry as CLEAN, DIRTY or MISSING. Each is tied by hash to the files
