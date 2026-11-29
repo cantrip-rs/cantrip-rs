@@ -1,0 +1,53 @@
+# "If you control a commander" (CR 903.3d): Bot1's commander is still in the command zone, where no one controls it, and
+# Bot2's commander Raging Goblin is on the battlefield under Bot2's control, beside Bot1's own Black Lotus and Mox. On
+# turn 2, against Bot2's Pyroclasm, the cast without paying is refused; Bot1 pays {2}{W} out of four white mana, leaving
+# one. "Creatures you control" (CR 611.2c) are none of Bot2's: its commander gains nothing and Pyroclasm's 2 damage
+# destroys it (CR 704.5g). Bot1 taps its mana only once Pyroclasm is on the stack.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Flawless Maneuver
+Plains x37
+[Bot2 Commander]
+Raging Goblin
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Pyroclasm
+Mountain x36
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Flawless Maneuver.Cast(Ability: Without)
+Bot1.Hand.Flawless Maneuver.Cast(Ability: #1)
+? Bot1.Mana = {W}
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Command = Kytheon, Hero of Akros
+Bot2.Battlefield.Raging Goblin = (absent)
+Bot1.Graveyard = Flawless Maneuver; Black Lotus

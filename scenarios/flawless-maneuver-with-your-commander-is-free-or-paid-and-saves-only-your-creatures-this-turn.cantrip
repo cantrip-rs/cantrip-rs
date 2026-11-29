@@ -1,0 +1,74 @@
+# "If you control a commander, you may cast this spell without paying its mana cost. Creatures you control gain
+# indestructible until end of turn." (CR 903.3d, 118.9, 601.2b, 702.12b, 611.2c): Bot1's commander Kytheon (2/1) is on
+# the battlefield from turn 1. On turn 2 Bot2 casts Raging Goblin, then Pyroclasm. In response Bot1 casts one Flawless
+# Maneuver for its mana cost anyway - the "may" declined - out of four white mana, leaving one, and the other without
+# paying, the {W} left in the pool untouched. Pyroclasm's 2 damage then destroys Bot2's Goblin, but not Kytheon (CR 702.12b,
+# 704.5g); Bot1's Mox Pearl, no creature, gains nothing. On turn 4 the effect has ended (CR 514.2), and a second
+# Pyroclasm destroys Kytheon, which Bot1 leaves in its graveyard (CR 903.9a).
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Flawless Maneuver
+Flawless Maneuver
+Plains x35
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Raging Goblin
+Pyroclasm
+Mountain
+Pyroclasm
+Mountain x33
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flawless Maneuver.Cast(Ability: #1)
+? Bot1.Mana = {W}
+Bot1.Hand.Flawless Maneuver.Cast(Ability: Without)
+? Bot1.Mana = {W}
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Kytheon, Hero of Akros.Damage = 2
+? Bot1.Battlefield.Kytheon, Hero of Akros.Keywords = Indestructible
+? Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+? Bot2.Battlefield.Raging Goblin = (absent)
+? Bot2.Graveyard = Raging Goblin; Pyroclasm
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Kytheon, Hero of Akros = (absent)
+Bot1.Graveyard = Kytheon, Hero of Akros; Flawless Maneuver; Flawless Maneuver; Black Lotus

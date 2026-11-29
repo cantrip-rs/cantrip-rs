@@ -1,0 +1,58 @@
+# "It doesn't matter whose commander you control. Any one will do." (the ruling; CR 903.3d): Bot1's own commander stays
+# in the command zone, and on turn 3 Bot1 takes Bot2's commander Raging Goblin with Control Magic. Bot1 casts Pyroclasm,
+# and with every mana source then tapped, Flawless Maneuver in response without paying its mana cost. The Goblin, a
+# creature Bot1 controls, gains indestructible (CR 611.2c, 702.12b) and survives Pyroclasm's 2 damage. The Island tapped
+# last leaves its {U} in the pool: nothing was paid.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Control Magic
+Pyroclasm
+Flawless Maneuver
+Island x32
+[Bot2 Commander]
+Raging Goblin
+[Bot2 Deck]
+Mountain x40
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Control Magic.Cast(Raging Goblin)
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flawless Maneuver.Cast(Ability: Without)
+? Bot1.Mana = {U}
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Command = Kytheon, Hero of Akros
+Bot1.Battlefield.Raging Goblin.Damage = 2
+Bot1.Graveyard = Pyroclasm; Flawless Maneuver; Black Lotus

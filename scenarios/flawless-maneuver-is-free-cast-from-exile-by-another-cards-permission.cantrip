@@ -1,0 +1,51 @@
+# "You may cast this spell without paying its mana cost" names no zone (CR 118.9, 601.3): it is open wherever a permission
+# lets the spell be cast from, not only from the hand. Bot1 casts its commander Kytheon (2/1) on turn 1, then Reckless
+# Impulse exiles Flawless Maneuver from the top of its library with permission to play it. On turn 2, with every land of
+# Bot1's tapped and no mana to pay with, Bot1 casts it from exile without paying its mana cost in response to Bot2's
+# Pyroclasm, and Kytheon survives the 2 damage (CR 702.12b).
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Plains
+Black Lotus
+Reckless Impulse
+Island x4
+Flawless Maneuver
+Island x32
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Pyroclasm
+Mountain x37
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Impulse.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Flawless Maneuver; Island
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot1.Exile.Flawless Maneuver.Cast(Ability: Without)
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Exile = Island
+Bot1.Battlefield.Kytheon, Hero of Akros.Damage = 2
+Bot1.Graveyard = Flawless Maneuver; Reckless Impulse; Black Lotus
+Bot2.Graveyard = Pyroclasm
