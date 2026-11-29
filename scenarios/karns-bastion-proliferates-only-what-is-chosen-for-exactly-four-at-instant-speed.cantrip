@@ -1,0 +1,62 @@
+# Karn's Bastion taps for {C} (with Mox Ruby, it pays Bot1's Everflowing Chalice kicked once). On turn 3 Bot1, with three
+# mana in its pool (two Moxen and the Chalice) and its other Moxen still in hand, can't activate "{4}, {T}: Proliferate"
+# (the Bastion's own tap is part of the cost, so it can't pay). On Bot2's turn 6, in its upkeep - the ability has no timing
+# restriction - four Moxen pay it and the activation leaves the pool empty.
+# Bot1 proliferates (CR 701.34a), choosing only its own Chalice: it gets a second charge counter, Bot2's stays at one.
+
+[Bot1 Deck]
+Karn's Bastion
+Mox Ruby
+Everflowing Chalice
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Everflowing Chalice
+Island x14
+
+[Actions]
+Bot1.Hand.Karn's Bastion.Play
+Bot1.Battlefield.Karn's Bastion.Activate(Ability: Add)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Karn's Bastion.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Everflowing Chalice.Activate
+! Bot1.Battlefield.Karn's Bastion.Activate(Ability: Proliferate; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T6 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Karn's Bastion.Activate(Ability: Proliferate)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+Turn = 6
+Step = Upkeep
+Bot1.Battlefield.Karn's Bastion.Tapped = true
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1

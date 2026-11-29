@@ -1,0 +1,5 @@
+{
+  "name": "Karn's Bastion",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{4}, {T}: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+}
