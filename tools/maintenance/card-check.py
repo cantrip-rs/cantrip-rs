@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -92,9 +93,25 @@ def digest(parts):
 def inputs(name):
     def of(files):
         return digest(x for f in files for x in (os.path.relpath(f, ROOT).replace("\\", "/"), open(f, "rb").read()))
-    trees = git("rev-parse", *[f"HEAD:{p}" for p in ENGINE], cwd=ROOT)
-    dirty = git("diff", "HEAD", "--", *ENGINE, cwd=ROOT)
-    return {"impl": of(impl_files(name)), "scen": of(scenario_files(name)), "engine": digest([trees, dirty])}
+    return {"impl": of(impl_files(name)), "scen": of(scenario_files(name)), "engine": engine_trees()}
+
+
+def engine_trees():
+    """The engine crates as they are on disk, committed or not: their tree ids from a throwaway index holding the
+    working files. Committing an edit therefore changes nothing here - only the files' contents do."""
+    index = os.path.join(COMMON, f"cantrip-card-check-index-{os.getpid()}")
+    env = dict(os.environ, GIT_INDEX_FILE=index)
+    def run(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace").stdout.strip()
+    try:
+        shutil.copyfile(os.path.join(ROOT, git("rev-parse", "--git-path", "index", cwd=ROOT)), index)
+        run("add", "-A", "--", *ENGINE)
+        tree = run("write-tree")
+        return digest([git("rev-parse", *[f"{tree}:{p}" for p in ENGINE], cwd=ROOT)])
+    finally:
+        if os.path.exists(index):
+            os.remove(index)
 
 
 def ledger_path(name):

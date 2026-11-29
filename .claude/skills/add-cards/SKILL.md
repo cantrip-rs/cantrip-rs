@@ -137,14 +137,20 @@ every worktree), so nothing is checked twice - not by the author after a break, 
 author. Every check and every break in the loop below goes through it:
 
 - `card-check.py run "Card Name" scenarios lint citations dupes coverage mutate` (or `all`) runs each tool and records
-  its result; one that is already CLEAN is skipped.
+  its result; one that is already CLEAN is skipped. Run it in two calls - `scenarios lint citations dupes`, then
+  `coverage mutate` - so neither passes the three minutes after which a command is moved to the background.
 - `card-check.py break "Card Name" --in <file> --old "<text>" --new "<text>" --what "<the decision broken>"` makes one
   wrong card (a break of meaning, in the card's file or its content JSON), runs its scenarios, records which went red
   - or that it SURVIVED - and restores the file. Never edit a file by hand to break it: a hand-made break is recorded
   nowhere and the next agent makes it again.
 - `card-check.py rebreak "Card Name"` makes the DIRTY breaks again as recorded, three a call, after an edit to the
   card or a scenario - never retype them. One whose text is no longer in the file is dropped and named: make it afresh
-  if the code still decides that. Text with quotes in it (a JSON cost) goes through `--old-file`/`--new-file`.
+  if the code still decides that.
+- **Shell traps.** Any `--old`/`--new` text with a double quote in it (a JSON key or cost, `cost("{1}")`) goes through
+  `--old-file`/`--new-file`, the files written with the Write tool: PowerShell strips the quotes from a command line.
+  Never pipe a run through `Select-Object` or `Out-String` (its output is held back until the end), and never write a
+  scenario with `Set-Content` (it adds a byte-order mark the parser refuses). Scratch files go in a temp folder, never
+  in the main checkout.
 - `card-check.py note "Card Name" "<text>"` records something settled by reading (a mutant that survived because it
   means the same, and why).
 - `card-check.py status "Card Name"` shows every entry as CLEAN, DIRTY or MISSING. Each is tied by hash to the files
