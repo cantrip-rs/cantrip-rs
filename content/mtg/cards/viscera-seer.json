@@ -1,0 +1,8 @@
+{
+  "name": "Viscera Seer",
+  "manaCost": "{B}",
+  "type": "Creature — Vampire Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice a creature: Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}

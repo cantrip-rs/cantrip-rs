@@ -1,0 +1,51 @@
+# Viscera Seer: "Sacrifice a creature: Scry 1." (CR 602.2b, 701.21a, 701.22a.) On turn 1 Bot1 has a Mox Pearl, which
+# cannot cast the Seer ({B}); the Swamp's {B} can, leaving the Pearl's {W} in the pool through both activations, which
+# cost no mana. The Pearl is no creature, so it is no sacrifice for the cost. Bot1 sacrifices an Ornithopter and looks
+# at exactly one card, Lightning Bolt, which goes to the bottom; then sacrifices the Seer itself (the ruling allows it)
+# and looks at Counterspell alone, keeping it on top. The library ends Counterspell, the Islands, the Bolt.
+
+[Bot1 Deck]
+Swamp
+Viscera Seer
+Ornithopter
+Mox Pearl
+Island
+Island
+Island
+Lightning Bolt
+Counterspell
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Viscera Seer.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Pass
+? Bot1.Mana = {W}
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Viscera Seer.Activate
+! Bot1.Choose(Mox Pearl)
+Bot1.Choose(Ornithopter)
+Bot1.Arrange(| Lightning Bolt)
+? Bot1.Mana = {W}
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Viscera Seer)
+Bot1.Arrange(Counterspell |)
+? Bot1.Mana = {W}
+Bot1.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Viscera Seer; Ornithopter
+Bot1.Battlefield = Mox Pearl; Swamp
+Bot1.Library.Count = 12
+Bot1.Library = Counterspell; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Lightning Bolt
