@@ -1,0 +1,56 @@
+# Void Rend: "This spell can't be countered. Destroy target nonland permanent." (CR 101.2, 701.8, 115.1). On turn 3 Bot1 holds
+# {W}{U}{R} (Mountain, Mox Pearl, Mox Sapphire): with no black the cast is refused. Mox Jet adds {B}; a land - Bot2's Forest or
+# Bot1's own Mountain - is still refused as a target, while Bot2's Llanowar Elves is accepted, and the cast leaves exactly the {R}.
+# Bot2 casts Counterspell at Void Rend off two Mox Sapphires: Counterspell resolves and does nothing (the ruling of 2024-04-12),
+# and Void Rend then destroys the Elves.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Void Rend
+Island x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Void Rend.Cast(Bot2.Battlefield.Llanowar Elves; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{U}{B}{R}
+! Bot1.Hand.Void Rend.Cast(Bot2.Battlefield.Forest)
+! Bot1.Hand.Void Rend.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Void Rend.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana = {R}
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Void Rend)
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Void Rend
+Bot2.Graveyard = Llanowar Elves; Counterspell
+Bot2.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Mountain.Tapped = true

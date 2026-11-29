@@ -1,0 +1,68 @@
+# Void Rend: "Destroy target nonland permanent." (CR 701.8, 115.1) Every kind of nonland permanent is a legal target, not
+# only creatures and artifacts: Bot2 casts Glorious Anthem, an enchantment, and Liliana of the Veil, a planeswalker, off its
+# Moxen, and Bot1 casts one Void Rend at each off six Moxen tapped at once. Each cast spends exactly {W}{U}{B}, and both
+# permanents go to Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Jet
+Void Rend
+Void Rend
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Liliana of the Veil
+Glorious Anthem
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Glorious Anthem.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Void Rend.Cast(Bot2.Battlefield.Glorious Anthem)
+? Bot1.Mana = {W}{U}{B}
+Bot1.Pass
+Bot1.Hand.Void Rend.Cast(Bot2.Battlefield.Liliana of the Veil)
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Void Rend; Void Rend
+Bot2.Graveyard = Liliana of the Veil; Glorious Anthem

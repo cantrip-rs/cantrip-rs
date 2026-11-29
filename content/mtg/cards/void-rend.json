@@ -1,0 +1,9 @@
+{
+  "name": "Void Rend",
+  "manaCost": "{W}{U}{B}",
+  "type": "Instant",
+  "oracleText": "This spell can't be countered.\nDestroy target nonland permanent.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
