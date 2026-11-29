@@ -2726,6 +2726,20 @@ pub fn may_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
+const PAY_OR_THEY_MAY_DRAW: Question = Question::new("Pay", "pay {cost}, or the ability's controller may draw a card?", "", "Pay {cost}", "Don't pay");
+
+/// "You may draw a card unless that player pays `cost`" (CR 118.12a, 608.2d, 121.3), for a trigger about a player
+/// (`StackItem::subject`, "that player"): that player chooses first whether to pay, and only if they don't is the ability's
+/// controller asked whether to draw (the rulings: "You don't have to decide whether or not to draw a card until after the
+/// player decides whether or not to pay"). Mystic Remora ({4}) and Rhystic Study ({1}) print it.
+pub fn may_draw_a_card_unless_that_player_pays(g: &mut dyn Game, item: &StackItem, cost: Cost) -> Result<(), Suspend> {
+    let Some(payer) = item.subject.player() else { return Ok(()) };
+    if !g.may_pay(payer, item.object, item.object, cost, &PAY_OR_THEY_MAY_DRAW)? {
+        may_draw_a_card(g, item)?;
+    }
+    Ok(())
+}
+
 const MAY_LOOT: Question = Question::new("Draw", "draw a card?", "If you do, discard a card", "Draw and discard", "Don't draw");
 
 /// "You may draw a card. If you do, discard a card" (CR 121.3, 608.2c): the choice is not offered a player who can't draw

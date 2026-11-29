@@ -12,15 +12,9 @@ fn opponent_casts_noncreature(q: &dyn Query, asker: &Asker, event: &Event) -> Op
     }
 }
 
-const PAY: Question = Question::new("Pay", "pay {cost}, or the ability's controller may draw a card?", "", "Pay {cost}", "Don't pay");
-
-/// The spell's caster may pay first; otherwise the trigger's controller may draw (CR 118.12a, 121.3).
+/// "You may draw a card unless that player pays {4}" (CR 118.12a, 121.3).
 fn draw_unless_paid(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(payer) = item.subject.player() else { return Ok(()) };
-    if !g.may_pay(payer, item.object, item.object, cost("{4}"), &PAY)? {
-        effects::may_draw_a_card(g, item)?;
-    }
-    Ok(())
+    effects::may_draw_a_card_unless_that_player_pays(g, item, cost("{4}"))
 }
 
 pub static CARD: CardDef = CardDef {
