@@ -1,0 +1,6 @@
+{
+  "name": "Jeska's Will",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Choose one. If you control a commander as you cast this spell, you may choose both instead.\n• Add {R} for each card in target opponent's hand.\n• Exile the top three cards of your library. You may play them this turn."
+}

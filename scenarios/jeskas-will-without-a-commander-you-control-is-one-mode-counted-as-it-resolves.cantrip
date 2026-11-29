@@ -1,0 +1,68 @@
+# Jeska's Will: "Choose one. If you control a commander as you cast this spell, you may choose both instead." Bot1's
+# commander stays in the command zone, where nobody controls it, and Bot2's commander Happy Hogan is on the
+# battlefield under Bot2's control: Bot1 controls no commander (CR 903.3d), so choosing both is refused and Bot1 adds
+# mana alone. In response Bot2 casts Lightning Bolt from its hand, leaving five cards there: the {R} are counted as the
+# mode resolves (CR 608.2h), five, not the six it held as Jeska's Will was cast, nor Bot1's own four. The library is not
+# touched.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sol Ring
+Jeska's Will
+Island
+Island
+Island
+Island x33
+[Bot2 Commander]
+Happy Hogan, Dauntless Driver
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Mountain x37
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Command.Happy Hogan, Dauntless Driver.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jeska's Will.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Target(Bot2)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 37
+Bot2.Hand.Count = 5
+Bot1.Hand.Count = 4
+Bot1.Command = Raging Goblin
+Bot2.Battlefield.Happy Hogan, Dauntless Driver.Power = 2
+Exile =
+Bot1.Library.Count = 32

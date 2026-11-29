@@ -1,0 +1,72 @@
+# Jeska's Will ({2}{R}): "Choose one. If you control a commander as you cast this spell, you may choose both instead.
+# - Add {R} for each card in target opponent's hand. - Exile the top three cards of your library. You may play them this
+# turn." Bot1 casts its commander Raging Goblin, then Jeska's Will off Sol Ring's {C}{C} and one {R} of Black Lotus's
+# three, so a cost with more red in it is refused. With its commander on the battlefield both modes are chosen (CR
+# 601.2b, 700.2a, 903.3d); Bot1 cannot target itself (CR 115.1). Holding priority, Bot1 kills its own commander with a
+# Lightning Bolt from its hand: the modes were fixed as the spell was cast, and both still happen (the ruling). Bot2
+# holds seven cards and Bot1 one, so the mana counts the opponent's hand: seven {R} (CR 106.4), beside the {R} left from
+# the Lotus. Exactly Mountain, Lightning Bolt and Monastery Swiftspear leave Bot1's library, and Bot2's is untouched;
+# Bot1 plays the Mountain from exile as its land for the turn (CR 305.1) and casts the exiled Bolt with the mana. The
+# Swiftspear is left, and on turn 3 it can no longer be cast: "this turn" has ended (CR 514.2).
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sol Ring
+Black Lotus
+Jeska's Will
+Lightning Bolt
+Island
+Mountain
+Lightning Bolt
+Monastery Swiftspear
+Island x31
+[Bot2 Deck]
+Island x40
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Jeska's Will.Cast
+Bot1.Modes(1; 2)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}{R}
+? Bot1.Library.Count = 31
+? Bot2.Library.Count = 33
+? Exile = Lightning Bolt; Monastery Swiftspear; Mountain
+Bot1.Exile.Mountain.Play
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}
+[T3 Bot1.Main1]
+! Bot1.Exile.Monastery Swiftspear.Cast
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 37
+Bot1.Battlefield.Mountain.Tapped = false
+Exile = Monastery Swiftspear

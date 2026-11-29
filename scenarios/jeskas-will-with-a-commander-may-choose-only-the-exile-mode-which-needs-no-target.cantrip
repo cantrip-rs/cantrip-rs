@@ -1,0 +1,56 @@
+# Jeska's Will: "Choose one. If you control a commander as you cast this spell, you may choose both instead." Bot1
+# controls its commander Raging Goblin, so it may choose both, but choosing both is still a choice: one mode alone stays
+# allowed. Bot2 has Leyline of Sanctity ("You have hexproof"), so the only target "target opponent" could name is
+# illegal: the mana mode, alone or with the other, can't be chosen (CR 700.2a), and the exile mode, which targets nothing,
+# is cast alone without a target (CR 601.2c, 700.2c). The top three cards of Bot1's library are exiled and no mana is
+# added.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sol Ring
+Jeska's Will
+Island
+Island
+Island
+Island
+Mountain
+Lightning Bolt
+Monastery Swiftspear
+Island x29
+[Bot2 Deck]
+Leyline of Sanctity
+Island x39
+[Actions]
+Bot2.Accept
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jeska's Will.Cast
+! Bot1.Modes(1; 2)
+! Bot1.Modes(1)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Exile = Lightning Bolt; Monastery Swiftspear; Mountain
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Library.Count = 29

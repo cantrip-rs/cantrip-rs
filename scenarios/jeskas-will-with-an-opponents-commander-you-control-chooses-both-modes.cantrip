@@ -1,0 +1,64 @@
+# Jeska's Will: "If you control a commander as you cast this spell, you may choose both instead." "The commander you
+# control doesn't have to be your commander" (the ruling; CR 903.3d): Bot1's own commander stays in the command zone,
+# and on turn 3 Bot1 takes Bot2's commander Raging Goblin with Control Magic, so Bot1 may choose both modes: Bot2's
+# seven cards make seven {R}, and the top three cards of Bot1's library are exiled.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Sol Ring
+Control Magic
+Jeska's Will
+Mountain
+Lightning Bolt
+Island x31
+[Bot2 Commander]
+Raging Goblin
+[Bot2 Deck]
+Mountain x40
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Control Magic.Cast(Raging Goblin)
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jeska's Will.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}{R}
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Command = Kytheon, Hero of Akros
+Bot1.Battlefield.Raging Goblin.Power = 1
+Exile = Island; Lightning Bolt; Mountain
+Bot1.Library.Count = 30
