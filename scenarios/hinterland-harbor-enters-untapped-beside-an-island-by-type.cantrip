@@ -1,0 +1,21 @@
+# "...unless you control a Forest or an Island": the Island branch, read by land type and not by name (CR 305.6,
+# 205.3i). Snow-Covered Island is an Island by type alone, with no other land type to stand in for it, and no Forest is
+# anywhere, so the Harbor enters untapped.
+
+[Bot1 Deck]
+Snow-Covered Island
+Hinterland Harbor
+Swamp x10
+
+[Bot2 Deck]
+Swamp x16
+
+[Actions]
+Bot1.Hand.Snow-Covered Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Hinterland Harbor.Play
+? Bot1.Battlefield.Hinterland Harbor.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Hinterland Harbor.Tapped = false

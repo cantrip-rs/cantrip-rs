@@ -1,0 +1,42 @@
+# Hinterland Harbor: "This land enters tapped unless you control a Forest or an Island." (CR 614.12, 614.1d: read on
+# the battlefield as it enters, the land itself never counted). Beside a Swamp only the first copy enters tapped (turn
+# 3); once a Forest is out the second enters untapped (turn 7), the positive control for the first and the Forest branch
+# (the Island branch is the other scenario). It also taps for {G} or {U}: white is refused beside the green it does add,
+# and the {G} activation is that positive control; the second copy then taps for {U}, the other half of the choice.
+# Bot2's Forest, out when the first copy enters, does not count: not "you control".
+
+[Bot1 Deck]
+Swamp
+Hinterland Harbor
+Forest
+Hinterland Harbor
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Island
+Swamp x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Hinterland Harbor.Play
+? Bot1.Battlefield.Hinterland Harbor.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Hinterland Harbor.Activate(Ability: {G} or {U}; Color: White)
+Bot1.Battlefield.Hinterland Harbor.Activate(Ability: {G} or {U}; Color: Green)
+? Bot1.Mana = {G}
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Hinterland Harbor.Play
+? Bot1.Battlefield.Hinterland Harbor#2.Tapped = false
+Bot1.Battlefield.Hinterland Harbor#2.Activate(Ability: {G} or {U}; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Hinterland Harbor#2.Tapped = true
