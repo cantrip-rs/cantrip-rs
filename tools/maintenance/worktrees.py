@@ -12,6 +12,7 @@
     python tools/maintenance/worktrees.py allow <lease-id> <path>
     python tools/maintenance/worktrees.py status [<lease-member-or-slot>]
     python tools/maintenance/worktrees.py reconcile [--fix]
+    python tools/maintenance/worktrees.py retarget
     python tools/maintenance/worktrees.py hooks install|uninstall|check
     python tools/maintenance/worktrees.py hook          (Claude Code's hooks: the event's JSON on stdin)
 
@@ -281,6 +282,36 @@ class Pool:
                 raise Refused(f"could not link {link} to {real}: {(done.stderr or done.stdout).strip()}")
         else:
             os.symlink(real, link, target_is_directory=True)
+
+    def retarget(self):
+        """Moves the pool onto the machine's target root: each slot nobody is a member of gets a fresh target/ there
+        behind a junction. The old target/ is not copied - a slot's grows past 100 GB of stale artifacts - but renamed
+        aside on its own volume (`.claude/worktrees/_old-targets`), for the owner to delete; the slot builds cold once.
+        A slot with a member in it is left alone and named: run this again when it has left."""
+        if not self.target_root():
+            raise Refused("this machine has no target root: put the directory on one line in "
+                          f"{os.path.join(self.common, 'cantrip-pool-target-root')}")
+        lines = []
+        with self.locked() as state:
+            busy = {state["leases"][m["lease"]]["slot"] for m in state["members"].values()
+                    if m.get("lease") in state["leases"]}
+            aside = os.path.join(self.root, POOL, "_old-targets")
+            for slot in sorted(state["slots"], key=slot_number):
+                link = os.path.join(self.path(slot), "target")
+                if not os.path.isdir(self.path(slot)):
+                    continue
+                if os.path.isjunction(link) or os.path.islink(link):
+                    lines.append(f"{slot}: already on the target root")
+                elif slot in busy:
+                    lines.append(f"{slot}: a member is in it - left alone")
+                else:
+                    if os.path.lexists(link):
+                        os.makedirs(aside, exist_ok=True)
+                        os.rename(link, os.path.join(aside, f"{slot}-{self.now():%Y%m%d-%H%M%S}"))
+                    self.link_target(slot)
+                    lines.append(f"{slot}: target -> {os.path.join(self.target_root(), slot)} (cold)")
+                    self.log(state, "retarget", slot=slot)
+        return "\n".join(lines)
 
     def _cargo_warm(self, path):
         print(f"Warming {path}: {' '.join(WARM)}", flush=True)
@@ -937,6 +968,7 @@ def main():
     p.add_argument("id", nargs="?")
     p = sub.add_parser("reconcile", help="compare the pool with git; find what is stale")
     p.add_argument("--fix", action="store_true", help="adopt pool directories, drop dead tokens (never a lease)")
+    sub.add_parser("retarget", help="give each slot nobody is in a fresh target/ on the machine's target root")
     sub.add_parser("hook", help="Claude Code's hooks, the event on stdin")
     p = sub.add_parser("hooks", help="opt in or out: the hooks in this machine's .claude/settings.local.json")
     p.add_argument("action", choices=["install", "uninstall", "check"])
@@ -974,6 +1006,7 @@ def main():
             "allow": lambda: pool.allow(args.lease_id, args.path),
             "status": lambda: pool.status(args.id),
             "reconcile": lambda: pool.reconcile(args.fix),
+            "retarget": lambda: pool.retarget(),
         }[args.command]()
     except Refused as e:
         print(f"REFUSED: {e}" if not str(e).startswith("NO WORKTREE") else str(e))
