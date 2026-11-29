@@ -127,7 +127,11 @@ def gate(args, slot, wide):
                            errors="replace")
         if p.returncode:
             raise SystemExit(f"GATE FAILED ({p.returncode}): {command}\n{(p.stdout + p.stderr)[-3000:]}")
-        step(f"{command}: {(p.stdout.strip().splitlines() or ['ok'])[-1][:120]}", t)
+        # A test run ends on its emptiest section (the doc-tests' "0 passed"): show the totals, not the last line.
+        tallies = re.findall(r"test result: \w+\. (\d+) passed; (\d+) failed", p.stdout)
+        shown = (f"{sum(int(a) for a, _ in tallies)} passed, {sum(int(b) for _, b in tallies)} failed in "
+                 f"{len(tallies)} test binaries" if tallies else (p.stdout.strip().splitlines() or ["ok"])[-1][:120])
+        step(f"{command}: {shown}", t)
 
 
 

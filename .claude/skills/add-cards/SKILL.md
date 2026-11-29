@@ -157,6 +157,8 @@ author. Every check and every break in the loop below goes through it:
 - `card-check.py rebreak "Card Name"` makes the DIRTY breaks again as recorded, three a call, after an edit to the
   card or a scenario - never retype them. One whose text is no longer in the file is dropped and named: make it afresh
   if the code still decides that.
+- **Searching the scenarios** is `git grep -l -i -F "<text>" -- scenarios` in a shell: the folder holds 29,000 files,
+  and the Grep and Glob tools time out on it.
 - **Shell traps.** Any `--old`/`--new` text with a double quote in it (a JSON key or cost, `cost("{1}")`) goes through
   `--old-file`/`--new-file`, the files written with the Write tool: PowerShell strips the quotes from a command line.
   Never pipe a run through `Select-Object` or `Out-String` (its output is held back until the end), and never write a
