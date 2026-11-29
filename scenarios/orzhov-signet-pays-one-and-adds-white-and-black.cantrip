@@ -1,0 +1,40 @@
+# Orzhov Signet: "{1}, {T}: Add {W}{B}." (CR 605.1a, a mana ability with mana in its own cost, CR 602.2b).
+# On turn 5 three Wastes are tapped for {C}{C}{C} and the Signet is cast for its {2}, leaving {C}: a Signet costing {1}
+# would leave {C}{C}, and colorless mana pays no colored symbol, so the costs are generic only. Once it resolves it is
+# tapped at once (an artifact, no summoning sickness): the {1} is paid from the pooled {C} and the pool is exactly
+# {W}{B}, so a free ability would leave {C}{W}{B} and one costing {2} could not be paid. Tithe Drinker ({W}{B}) is then
+# cast from that pool, proving both mana are the colors printed. Green is refused beside the white and black it does
+# add, and a tapped Signet is not offered a second time.
+
+[Bot1 Deck]
+Wastes x3
+Orzhov Signet
+Tithe Drinker
+Wastes x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Wastes.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes#1.Activate
+Bot1.Battlefield.Wastes#2.Activate
+Bot1.Battlefield.Wastes#3.Activate
+? Bot1.Mana = {C}{C}{C}
+Bot1.Hand.Orzhov Signet.Cast
+Bot1.Pass
+? Bot1.Mana = {C}
+! Bot1.Battlefield.Orzhov Signet.Activate(Color: Green)
+Bot1.Battlefield.Orzhov Signet.Activate
+? Bot1.Mana = {W}{B}
+! Bot1.Battlefield.Orzhov Signet.Activate
+Bot1.Hand.Tithe Drinker.Cast
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Orzhov Signet.Tapped = true
+Bot1.Battlefield.Tithe Drinker.Subtypes = Vampire
