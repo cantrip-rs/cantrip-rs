@@ -14,7 +14,16 @@ pub fn count(q: &dyn Query, player: PlayerId) -> u8 {
     colors(q, player).iter().count() as u8
 }
 
-/// "Vivid - This spell costs {1} less to cast for each color among permanents you control" (CR 601.2f, 700.4): judged once, as the
+/// `colors` asked inside the layers, where a static ability reads a `LayerQuery` and not a finished `Query`: the colors among the
+/// permanents `player` controls (CR 105.2), each as the layers before the one being applied make it - layer 5 settles colors, so
+/// a power and toughness effect (layer 7) sees every color-changing effect. Squawkroaster's power and Faeburrow Elder's +1/+1
+/// for each color read it.
+pub fn colors_in_layers(q: &dyn LayerQuery, player: PlayerId) -> ColorSet {
+    let state = q.state();
+    state.battlefield().iter().filter(|&&id| q.controller(id) == player).fold(ColorSet::NONE, |set, &id| ColorSet(set.0 | q.chars(id).colors.0))
+}
+
+/// "Vivid - This spell costs {1} less to cast for each color among permanents you control" (CR 601.2f): judged once, as the
 /// total cost is determined, for the player casting it; generic mana only (CR 118.7a), and colorless is no color. An
 /// `own_cost_changes` entry: Rime Chill and Wildvine Pummeler print it.
 pub fn cheaper_per_color(q: &dyn Query, _: ObjectId, caster: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
