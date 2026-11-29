@@ -160,7 +160,11 @@ author. Every check and every break in the loop below goes through it:
   files reached `main`'s `scenarios/` that way): files are changed with the Edit and Write tools. Scratch files go in
   a temp folder, never in the main checkout.
 - `card-check.py note "Card Name" "<text>"` records something settled by reading (a mutant that survived because it
-  means the same, and why).
+  means the same, and why). A note shows DIRTY once the files it was written on change: read it again, then
+  `note "Card Name" --replace "<what still holds>"` drops the DIRTY ones and records that (with no text, it only
+  drops them). The ledger file itself is never edited.
+- `break --in` takes any file of the tree, a shared mechanics file included: a decision the card leaves to a shared
+  function ("you control" inside a shared search) is broken there, and the card's scenarios must catch it.
 - `card-check.py status "Card Name"` shows every entry as CLEAN, DIRTY or MISSING. Each is tied by hash to the files
   it was made on: edit the card's file or JSON and everything goes DIRTY; edit a scenario and what reads scenarios does
   (lint and dupes stay clean). DIRTY entries are run again; CLEAN ones are left alone.
