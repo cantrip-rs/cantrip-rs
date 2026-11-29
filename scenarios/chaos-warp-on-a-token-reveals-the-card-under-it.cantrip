@@ -1,0 +1,60 @@
+# Chaos Warp at an opponent's token, the token left on top of the library it is shuffled into (the one shuffle kept in
+# order). The Beast from Beast Within is Bot2's (CR 111.2) and goes into Bot2's library, where it stays on top until the
+# state-based actions end it (CR 111.7) - but a token is no card (CR 108.2b), so the top card Bot2 reveals is the
+# highest card under it, Memnite, a permanent card Bot2 puts onto the battlefield. Bot2 ends with Memnite where the
+# Beast was, and the three Lightning Bolts under it left in the library. A spell that took the top object and stopped
+# at a token would reveal nothing.
+# Chaos Warp {2}{R}: Instant
+#   The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Beast Within
+Chaos Warp
+Mountain x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x7
+Memnite
+Lightning Bolt x3
+
+[Shuffles]
+Keep
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Beast Within.Cast(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Beast Token
+? Bot2.Library = Memnite; Lightning Bolt; Lightning Bolt; Lightning Bolt
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chaos Warp.Cast(Bot2.Battlefield.Beast Token)
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield = Memnite
+Bot2.Revealed = Memnite
+Bot2.Shuffles = 1
+Bot2.Library = Lightning Bolt; Lightning Bolt; Lightning Bolt
+Bot2.Graveyard = Mountain
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby

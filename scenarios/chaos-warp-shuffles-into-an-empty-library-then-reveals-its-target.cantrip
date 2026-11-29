@@ -1,0 +1,42 @@
+# Chaos Warp at its caster's own tapped Mountain, with Bot1's library empty (a seven-card deck on turn 1): the Mountain is
+# shuffled in first, so it is the top card Bot1 then reveals, and a land is a permanent card, so it comes back onto the
+# battlefield as a new object (CR 400.7), untapped. The shuffle comes before the reveal ("then", CR 608.2c): read the
+# other way round, the empty library would reveal nothing and the Mountain would stay in it. Every card in Bot1's deck
+# is known, so no shuffle decides anything.
+# Chaos Warp {2}{R}: Instant
+#   The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Chaos Warp
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Hand.Chaos Warp.Cast(Bot1.Battlefield.Mountain)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Library.Count = 0
+Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Graveyard = Chaos Warp
+Bot1.Revealed = Mountain

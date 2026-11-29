@@ -1,0 +1,43 @@
+# Chaos Warp shuffles its target in and reveals the top card of the library as it is after that shuffle (CR 701.24a,
+# 608.2c). The game's first shuffle is fixed to reverse the library (`[Shuffles]`): Bot1's library is Lightning Bolt
+# over Memnite, the Mountain goes in, and the reversed library has Memnite on top - a permanent card, which Bot1 puts
+# onto the battlefield - over the Bolt and the Mountain. Put on top without a shuffle the Mountain itself would come
+# back; put at the bottom, or the top card revealed before the shuffle, the Bolt would be revealed and stay.
+# Chaos Warp {2}{R}: Instant
+#   The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Chaos Warp
+Island
+Island
+Island
+Lightning Bolt
+Memnite
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chaos Warp.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl
+Bot1.Library = Lightning Bolt; Mountain
+Bot1.Revealed = Memnite

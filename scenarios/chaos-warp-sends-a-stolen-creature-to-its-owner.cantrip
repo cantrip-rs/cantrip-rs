@@ -1,0 +1,47 @@
+# Chaos Warp reads the target's owner, not its controller (CR 108.3): Bot1 takes Bot2's Memnite with Claim the Firstborn
+# and Chaos Warps it. It goes into Bot2's library (all Memnites, so no shuffle decides anything), Bot2 reveals the top
+# card, a Memnite, a permanent card, and puts it onto the battlefield under Bot2's own control (CR 110.2a). Bot1's library
+# is all Mountains: a Chaos Warp that read the caster's or controller's library, or put the card under the caster's
+# control, would leave Bot1 with a Memnite or a Mountain more.
+# Chaos Warp {2}{R}: Instant
+#   The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Claim the Firstborn
+Chaos Warp
+Mountain x16
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Claim the Firstborn.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot2.Library.Count = 12
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Chaos Warp.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield = Memnite
+Bot2.Library.Count = 12
+Bot2.Revealed = Memnite
+Bot1.Battlefield = Mox Ruby
+Bot1.Library.Count = 12
+Bot1.Graveyard = Chaos Warp; Black Lotus; Claim the Firstborn

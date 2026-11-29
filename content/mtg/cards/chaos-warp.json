@@ -1,0 +1,6 @@
+{
+  "name": "Chaos Warp",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "The owner of target permanent shuffles it into their library, then reveals the top card of their library. If it's a permanent card, they put it onto the battlefield."
+}
