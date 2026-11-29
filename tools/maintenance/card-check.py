@@ -237,7 +237,8 @@ def cmd_run(args):
             print(f"{check}: CLEAN since {entry['at']} - not run again ({entry['summary'].splitlines()[0]})", flush=True)
             continue
         ok, summary = run_check(args.card, check)
-        ledger["checks"][check] = {"ok": ok, "summary": summary, "at": now(), "inputs": inputs(args.card)}
+        # Hashed before the run: an edit made while it ran leaves the entry DIRTY, as it should be.
+        ledger["checks"][check] = {"ok": ok, "summary": summary, "at": now(), "inputs": current}
         save(args.card, ledger)
         failed |= not ok
         print(f"{check}: {'ok' if ok else 'NOT OK'}\n" + "\n".join("  " + l for l in summary.splitlines()), flush=True)
@@ -284,7 +285,7 @@ def make_break(card, path, old, new, what):
     ledger["breaks"] = [b for b in ledger["breaks"] if (b["file"], b["old"], b["new"]) !=
                         (entry["file"], entry["old"], entry["new"])] + [entry]
     save(card, ledger)
-    print(f"{verdict}: {what}\n  {line}" + "".join(f"\n  FAIL {r}" for r in red), flush=True)
+    print(f"{verdict}: {what}\n  the broken card built; {line}" +"".join(f"\n  FAIL {r}" for r in red), flush=True)
     return 0 if failed else 2
 
 
