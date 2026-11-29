@@ -1,0 +1,64 @@
+# Braids's controller animates Mutavault and sacrifices it at their end step: as it last was on the battlefield it was a land
+# creature, though the card in the graveyard is only a land (CR 608.2h, 205.2a). Bot2, holding a creature and an artifact, may
+# sacrifice the creature (Llanowar Elves) and not the Mox. Bot3 controls only an artifact, shares no type, is asked nothing and
+# doesn't (were it asked, the default would sacrifice the Mox); Bot4 controls an Island and declines. Both lose 2 life, at once,
+# and Braids's controller draws a card for each of them: two (CR 101.4, 119.3, 121.2).
+# Braids, Arisen Nightmare {1}{B}{B}: Legendary Creature — Nightmare
+#   At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.
+
+[Bot1 Deck]
+Braids, Arisen Nightmare
+Black Lotus
+Mutavault
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot3 Deck]
+Mox Sapphire
+Island x20
+
+[Bot4 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Mutavault.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot3.Hand.Mox Sapphire.Cast
+Bot4.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Braids, Arisen Nightmare.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+[T5 Bot1.End]
+? Bot1.Library.Count = 15
+? Bot1.Battlefield.Mutavault.Types = Land; Creature
+Bot1.Choose(Mutavault)
+! Bot2.Choose(Mox Emerald)
+Bot2.Choose(Llanowar Elves)
+Bot4.Choose()
+
+[Expect]
+Bot1.Graveyard = Mutavault; Black Lotus
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield = Mox Emerald
+Bot3.Battlefield = Mox Sapphire
+Bot4.Battlefield = Island
+Bot2.Life = 20
+Bot3.Life = 18
+Bot4.Life = 18
+Bot1.Library.Count = 13

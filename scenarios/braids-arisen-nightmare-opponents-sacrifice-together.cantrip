@@ -1,0 +1,54 @@
+# The opponents' sacrifices for Braids's ability happen together, after every opponent has chosen (CR 101.4, 701.21a): Bot2
+# sacrifices Blood Artist and Bot3 a Memnite, and Blood Artist, leaving in the same event, sees Memnite die (CR 603.10a) as well
+# as itself - and it saw Braids's controller's Ornithopter die before them. Three triggers: Bot3 loses 3 life and Bot2 gains 3.
+# Had Bot2's sacrifice come first, Blood Artist would have been gone when Memnite died. Every opponent sacrificed, so none loses
+# 2 life and Braids's controller draws nothing.
+# Braids, Arisen Nightmare {1}{B}{B}: Legendary Creature — Nightmare
+#   At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.
+
+[Bot1 Deck]
+Braids, Arisen Nightmare
+Black Lotus
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Blood Artist
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blood Artist.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Braids, Arisen Nightmare.Cast
+Bot1.Pass
+[T4 Bot1.End]
+Bot1.Choose(Ornithopter)
+Bot2.Choose(Blood Artist)
+Bot3.Choose(Memnite)
+Bot2.Target(Bot3)
+Bot2.Target(Bot3)
+Bot2.Target(Bot3)
+
+[Expect]
+Bot2.Graveyard = Blood Artist
+Bot3.Graveyard = Memnite
+Bot2.Life = 23
+Bot3.Life = 17
+Bot1.Life = 20
+Bot1.Library.Count = 14

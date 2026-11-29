@@ -1,0 +1,41 @@
+# Bot3 concedes while Bot2 is choosing whether to sacrifice for Braids's ability. A player who has left the game is no longer one
+# of "each opponent" (CR 800.4a, 104.3a): Bot3 is not asked, loses no life and is not counted among those who didn't, so
+# Braids's controller draws one card, for Bot2, who declines - not two.
+# Braids, Arisen Nightmare {1}{B}{B}: Legendary Creature — Nightmare
+#   At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.
+
+[Bot1 Deck]
+Braids, Arisen Nightmare
+Black Lotus
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Braids, Arisen Nightmare.Cast
+Bot1.Pass
+[T4 Bot1.End]
+? Bot1.Library.Count = 14
+Bot1.Choose(Ornithopter)
+Bot3.Concede
+Bot2.Choose()
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Life = 18
+Bot2.Battlefield = Memnite
+Bot1.Library.Count = 13

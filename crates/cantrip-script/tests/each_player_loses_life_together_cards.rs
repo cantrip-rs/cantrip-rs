@@ -85,6 +85,18 @@ fn probe(card: &str, text: &str) -> &'static CardDef {
 /// answering every question plainly: a "may" no, an optional discard none, a forced choice the first cards it may take,
 /// targets the opponents. `others` is each opponent's library. Played until everything has resolved and `done` holds.
 fn play(witness: &'static CardDef, card: &'static CardDef, activate: bool, others: Vec<&'static CardDef>, done: fn(&Game) -> bool) -> Game {
+    play_taking(witness, card, activate, others, done, None)
+}
+
+/// `play`, except that Bot1 answers an optional choice of cards with the one named `take`, where it may choose it.
+fn play_taking(
+    witness: &'static CardDef,
+    card: &'static CardDef,
+    activate: bool,
+    others: Vec<&'static CardDef>,
+    done: fn(&Game) -> bool,
+    take: Option<&str>,
+) -> Game {
     // Rottenmouth Viper's free copy names its choices by the real card's labels, which the table must hold.
     let cards: Vec<&'static CardDef> = vec![witness, card, &FILLER, &ROCK, real("Rottenmouth Viper")];
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new(cards)));
@@ -123,7 +135,12 @@ fn play(witness: &'static CardDef, card: &'static CardDef, activate: bool, other
             RequestKind::Priority { .. } => Answer::Pass,
             RequestKind::May { .. } => Answer::No,
             RequestKind::ChooseCards { cards, rule, .. } => match rule.count {
-                Count::UpTo(_) | Count::AnyNumber => Answer::Cards(Vec::new()),
+                Count::UpTo(_) | Count::AnyNumber => Answer::Cards(
+                    take.filter(|_| request.player == PlayerId(0))
+                        .and_then(|name| rule.among.as_ref().unwrap_or(cards).iter().copied().find(|&c| game.name(c) == name))
+                        .into_iter()
+                        .collect(),
+                ),
                 count => {
                     let choosable = rule.among.clone().unwrap_or_else(|| cards.clone());
                     Answer::Cards(choosable.into_iter().take(count.most().unwrap_or(0) as usize).collect())
@@ -177,6 +194,22 @@ fn pox_plague_each_player_loses_half_their_life_in_one_event() {
 fn kroxa_each_opponent_who_discarded_a_land_loses_3_in_one_event() {
     let game = play(&LIFE_WITNESS, free("Kroxa, Titan of Death's Hunger"), false, vec![&FILLER; 30], all_resolved);
     assert_eq!(lives(&game), [20 + 1, 17, 17]);
+}
+
+/// "At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do,
+/// each opponent may sacrifice a permanent of their choice that shares a card type with it. For each opponent who doesn't, that
+/// player loses 2 life and you draw a card." Bot1 sacrifices Braids herself; neither opponent has a permanent to sacrifice.
+#[test]
+fn braids_arisen_nightmare_each_opponent_who_doesnt_sacrifice_loses_2_in_one_event() {
+    let game = play_taking(
+        &LIFE_WITNESS,
+        free("Braids, Arisen Nightmare"),
+        false,
+        vec![&FILLER; 30],
+        |g| g.state.player(PlayerId(0)).life != 20,
+        Some("Braids, Arisen Nightmare"),
+    );
+    assert_eq!(lives(&game), [20 + 1, 18, 18]);
 }
 
 /// Every opponent discards their hand, then Entropic Battlecruiser's attack trigger's effect.

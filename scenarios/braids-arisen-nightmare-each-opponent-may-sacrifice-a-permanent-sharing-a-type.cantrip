@@ -1,0 +1,66 @@
+# Braids's controller sacrifices an artifact creature (Ornithopter) at their end step. Each opponent in turn may sacrifice a
+# permanent of theirs that shares a card type with it: Bot2 an artifact (Mox Sapphire, its Island not offered), Bot3 a creature
+# (Llanowar Elves, its Forest not offered) - either type of an artifact creature will do (the ruling) - and Bot4, holding two
+# eligible Memnites, may not sacrifice both and declines. Only Bot4 loses 2 life, and Braids's controller draws one card for that one opponent.
+# Four players, so that two who sacrifice and one who declines are seen in one resolution (CR 101.4, 205.2a, 701.21a, 119.3).
+# Braids, Arisen Nightmare {1}{B}{B}: Legendary Creature — Nightmare
+#   At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.
+
+[Bot1 Deck]
+Braids, Arisen Nightmare
+Black Lotus
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Island x20
+
+[Bot3 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Bot4 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot4.Hand.Memnite.Cast
+Bot4.Pass
+Bot4.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Braids, Arisen Nightmare.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T5 Bot1.End]
+? Bot1.Library.Count = 14
+Bot1.Choose(Ornithopter)
+! Bot2.Choose(Island)
+Bot2.Choose(Mox Sapphire)
+! Bot3.Choose(Forest)
+Bot3.Choose(Llanowar Elves)
+! Bot4.Choose(Memnite#1; Memnite#2)
+Bot4.Choose()
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Graveyard = Mox Sapphire
+Bot3.Graveyard = Llanowar Elves
+Bot4.Battlefield = Memnite; Memnite
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 20
+Bot4.Life = 18
+Bot1.Library.Count = 13

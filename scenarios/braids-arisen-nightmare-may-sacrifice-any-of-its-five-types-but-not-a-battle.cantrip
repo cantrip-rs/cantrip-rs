@@ -1,0 +1,74 @@
+# Braids's controller's sacrifice, end step by end step: on turn 1 they decline, and nothing more happens - the opponent, with
+# nothing to sacrifice, would otherwise lose life (CR 608.2c, "if you do"). Then they sacrifice an enchantment (Revelation; the
+# battle Invasion of Gobakhan beside it is not offered, nor two permanents at once), a planeswalker (Wrenn and Six), a lone artifact (Mox Pearl), a lone land
+# (Forest) and a lone creature (Braids itself), each of the five types alone. Bot2 controls nothing, is asked nothing, and loses
+# 2 life each time while Braids's controller draws a card (CR 205.2a, 701.21a).
+# Braids, Arisen Nightmare {1}{B}{B}: Legendary Creature — Nightmare
+#   At the beginning of your end step, you may sacrifice an artifact, creature, enchantment, land, or planeswalker. If you do, each opponent may sacrifice a permanent of their choice that shares a card type with it. For each opponent who doesn't, that player loses 2 life and you draw a card.
+
+[Bot1 Deck]
+Braids, Arisen Nightmare
+Black Lotus
+Mox Pearl
+Mox Emerald
+Forest
+Revelation
+Invasion of Gobakhan
+Wrenn and Six
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Braids, Arisen Nightmare.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T1 Bot1.End]
+Bot1.Choose()
+[T2 Bot2.Main1]
+? Bot2.Life = 20
+? Bot1.Library.Count = 22
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Revelation.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invasion of Gobakhan.Cast
+Bot1.Pass
+[T3 Bot1.End]
+! Bot1.Choose(Invasion of Gobakhan)
+! Bot1.Choose(Revelation; Mox Pearl)
+Bot1.Choose(Revelation)
+[T5 Bot1.Main1]
+? Bot2.Life = 18
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Pass
+[T5 Bot1.End]
+Bot1.Choose(Wrenn and Six)
+[T7 Bot1.End]
+? Bot2.Life = 16
+Bot1.Choose(Mox Pearl)
+[T9 Bot1.End]
+Bot1.Choose(Forest)
+[T11 Bot1.End]
+Bot1.Choose(Braids, Arisen Nightmare)
+
+[Expect]
+Bot1.Battlefield = Invasion of Gobakhan; Mox Emerald; Mox Ruby
+Bot2.Life = 10
+Bot1.Life = 20
+Bot1.Library.Count = 12
