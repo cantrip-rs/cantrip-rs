@@ -1,0 +1,47 @@
+# Generous Gift's destroy can be regenerated (CR 701.8a, 701.19a): Bot2 regenerates its Drudge Skeletons in response off
+# its Swamp, the shield replaces the destruction, so the Skeletons stay (tapped) and Bot2 still gets the Elephant, its
+# target having been legal (the ruling). A destroy that ignored regeneration would put the Skeletons in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Generous Gift
+Island x18
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Drudge Skeletons
+Swamp x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Generous Gift.Cast(Bot2.Battlefield.Drudge Skeletons)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Generous Gift; Black Lotus
+Bot2.Battlefield = Drudge Skeletons; Elephant Token; Swamp
+Bot2.Battlefield.Drudge Skeletons.Tapped = true
+Bot2.Battlefield.Elephant Token.Power = 3

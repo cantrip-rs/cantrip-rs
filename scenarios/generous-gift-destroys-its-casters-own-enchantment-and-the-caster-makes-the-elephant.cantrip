@@ -1,0 +1,50 @@
+# Generous Gift at its own caster's enchantment (CR 115.1: "target permanent", whoever controls it, of any kind - a
+# permanent neither artifact, creature nor land): Bot1's Bad Moon is destroyed and Bot1, its controller, creates the
+# 3/3 green Elephant (CR 701.7); Bot2 gets nothing. The cast is paid with exactly {2}{W} and leaves the pool empty.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Mox Ruby
+Bad Moon
+Generous Gift
+Island
+Island
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bad Moon.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Generous Gift.Cast(Bot1.Battlefield.Bad Moon)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Generous Gift; Bad Moon
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Elephant Token.Power = 3
+Bot1.Battlefield.Elephant Token.Toughness = 3
+Bot1.Battlefield.Elephant Token.Colors = Green
+Bot2.Battlefield.Count = 0

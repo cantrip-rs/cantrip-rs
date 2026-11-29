@@ -1,0 +1,38 @@
+# The ruling: if the target is legal but not destroyed (indestructible), its controller still creates the Elephant
+# (CR 702.12b, 608.2c). Bot2's Darksteel Citadel survives Generous Gift and Bot2 gets the 3/3 green Elephant.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Generous Gift
+Island x12
+
+[Bot2 Deck]
+Darksteel Citadel
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Generous Gift.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield = Darksteel Citadel; Elephant Token
+Bot2.Battlefield.Elephant Token.Power = 3
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Generous Gift

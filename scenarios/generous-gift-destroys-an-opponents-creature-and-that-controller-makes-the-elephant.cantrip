@@ -1,0 +1,52 @@
+# Generous Gift: "Destroy target permanent. Its controller creates a 3/3 green Elephant creature token." (CR 701.8a,
+# 111.2). Bot2's Memnite, a creature, is destroyed and Bot2, its controller, creates exactly one 3/3 green Elephant;
+# Bot1 gets none. A card in hand is not a permanent (CR 110.1), so the cast naming one is refused, and with three
+# nonwhite mana the cast is not offered: its {W} needs white (CR 601.2h).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Generous Gift
+Island x11
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Generous Gift.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Generous Gift.Cast(Bot1.Hand.Island)
+Bot1.Hand.Generous Gift.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Count = 1
+Bot2.Battlefield.Elephant Token.Power = 3
+Bot2.Battlefield.Elephant Token.Toughness = 3
+Bot2.Battlefield.Elephant Token.Colors = Green
+Bot2.Battlefield.Elephant Token.Token = true
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard = Generous Gift

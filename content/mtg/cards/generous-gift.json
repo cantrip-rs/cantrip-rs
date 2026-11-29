@@ -1,0 +1,6 @@
+{
+  "name": "Generous Gift",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target permanent. Its controller creates a 3/3 green Elephant creature token."
+}
