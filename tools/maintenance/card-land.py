@@ -104,7 +104,27 @@ def main():
             raise SystemExit(f"GATE FAILED ({p.returncode}): {command}\n{(p.stdout + p.stderr)[-3000:]}")
         step(f"{command}: {(p.stdout.strip().splitlines() or ['ok'])[-1][:120]}", t)
 
-    # The gate passed in the slot; main only merges and pushes.
+    # The gate passed in the slot; main only merges and pushes - one landing at a time.
+    lock = os.path.join(ROOT, ".git", "cantrip-land.lock")
+    waited = time.time()
+    while True:
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            break
+        except FileExistsError:
+            if time.time() - os.path.getmtime(lock) > 600:  # a landing that died holding it
+                os.remove(lock)
+            elif time.time() - waited > 900:
+                raise SystemExit("another landing has held main for fifteen minutes: nothing landed")
+            else:
+                time.sleep(2)
+    try:
+        return merge_and_push(args, base, commits)
+    finally:
+        os.remove(lock)
+
+
+def merge_and_push(args, base, commits):
     if git("status", "--porcelain", "--untracked-files=no"):
         raise SystemExit("the main checkout has uncommitted changes: nothing landed")
     if git("rev-parse", "--abbrev-ref", "HEAD") != "main":
