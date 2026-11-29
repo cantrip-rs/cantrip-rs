@@ -159,7 +159,7 @@ pub fn first_tokens_you_would_create_this_turn_while_attached(q: &dyn Query, me:
     }
     !q.history()
         .select(EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield).reason(ZoneReason::Created).this_turn())
-        .any(|r| matches!(r.event, Event::ZoneChange { new, .. } if q.obj(new).owner == me.controller))
+        .any(|r| crate::triggers::created_by(q, me.controller, &r.event).is_some())
 }
 
 /// "... you may instead create that many tokens that are copies of the permanent it is attached to": the same count, each a copy

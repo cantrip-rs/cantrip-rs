@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, tokens};
+use cantrip_mechanics::{effects, tokens, triggers};
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
@@ -7,14 +7,8 @@ use cantrip_oracle as oracle;
 /// became one as a copy of a permanent spell does not count (CR 111.13). "You create" is the creator, the token's owner.
 /// One counter for the tokens one creation made.
 fn you_create_creature_tokens(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { new, reason: ZoneReason::Created, .. }
-            if q.obj(*new).owner == q.controller(source) && q.chars(*new).is(CardType::Creature) =>
-        {
-            Fired::about(Target::Object(*new))
-        }
-        _ => None,
-    }
+    let created = triggers::created_by(q, q.controller(source), event)?;
+    if q.chars(created).is(CardType::Creature) { Fired::about(Target::Object(created)) } else { None }
 }
 
 fn story_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

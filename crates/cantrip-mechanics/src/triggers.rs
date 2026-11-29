@@ -697,6 +697,18 @@ pub fn sacrificed(event: &Event) -> Option<ObjectId> {
     }
 }
 
+/// "Whenever you create [a token]" (CR 701.7a, 111.2): the token `player` created, for the card to judge the quality it names.
+/// The player who creates a token is its owner (CR 111.2). A creation, not an entry: a copy of a permanent spell that becomes a
+/// token as it resolves was not created (CR 111.13). Each token created is its own event, however many are created together
+/// (CR 603.2c); with `.once_per_batch()` it is "one or more". Staff of the Storyteller (a creature token) and Mirkwood Bats (any
+/// token) print it.
+pub fn created_by(q: &dyn Query, player: PlayerId, event: &Event) -> Option<ObjectId> {
+    match event {
+        Event::ZoneChange { new, reason: ZoneReason::Created, .. } if q.obj(*new).owner == player => Some(*new),
+        _ => None,
+    }
+}
+
 /// "Whenever you sacrifice a [subtype]" (CR 701.21a, 205.3): a permanent of yours with the subtype that a sacrifice moved from the
 /// battlefield, as it last was there, the subtype a word of the text of the source (CR 612.2) and `SUBTYPE` a `Subtype` as `u16`
 /// (`lands::sub`). The ability is `.on_sacrifice()`; with `.once_per_batch()` it is "one or more". Camellia, the Seedmiser prints it
