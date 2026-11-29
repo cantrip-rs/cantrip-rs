@@ -1,0 +1,60 @@
+# "If you control a commander" (CR 903.3d): Bot1's commander Kytheon is still in the command zone, where no one controls
+# it, and Bot1 controls only Memnite, a creature but no commander. Bot2's commander Raging Goblin is on the battlefield
+# under Bot2's control. So on turn 2 the cast without paying is refused, and so is the cast for its mana cost: Bot1's
+# Island and three Moxen make four mana, none of it black (CR 202.1, 601.2g). On turn 3 Bot1 plays a Swamp and pays
+# {3}{B} out of exactly {B}{U}{U}{W}, leaving nothing, to exile its own Memnite - a creature of the caster's own is a
+# legal target too (CR 115.1, 701.13a). Bot1 taps its mana only once the Goblin has resolved: a mana ability between the
+# passes would give Bot2 priority again with the Goblin still on the stack (CR 117.4).
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Memnite
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Island
+Deadly Rollick
+Swamp x34
+[Bot2 Commander]
+Raging Goblin
+[Bot2 Deck]
+Mountain x40
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin.Power = 1
+! Bot1.Hand.Deadly Rollick.Cast(Bot1.Battlefield.Memnite; Ability: Without)
+! Bot1.Hand.Deadly Rollick.Cast(Bot1.Battlefield.Memnite; Ability: #1; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deadly Rollick.Cast(Bot1.Battlefield.Memnite; Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Memnite
+Bot1.Command = Kytheon, Hero of Akros
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot1.Graveyard = Deadly Rollick

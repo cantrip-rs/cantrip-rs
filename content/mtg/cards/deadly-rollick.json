@@ -1,0 +1,6 @@
+{
+  "name": "Deadly Rollick",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "If you control a commander, you may cast this spell without paying its mana cost.\nExile target creature."
+}

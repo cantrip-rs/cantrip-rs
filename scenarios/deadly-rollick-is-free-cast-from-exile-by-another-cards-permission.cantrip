@@ -1,0 +1,47 @@
+# "You may cast this spell without paying its mana cost" names no zone (CR 118.9, 601.3): it is open wherever a permission
+# lets the spell be cast from, not only from the hand. Bot1 casts its commander Kytheon on turn 1, then Reckless Impulse
+# exiles Deadly Rollick from the top of its library with permission to play it. On turn 2, with every land of Bot1's
+# tapped and no mana to pay with, Bot1 casts it from exile without paying its mana cost and exiles Bot2's Ornithopter
+# (CR 701.13a).
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Plains
+Black Lotus
+Reckless Impulse
+Island x4
+Deadly Rollick
+Island x32
+[Bot2 Deck]
+Mountain
+Ornithopter
+Mountain x38
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Impulse.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Deadly Rollick; Island
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Exile.Deadly Rollick.Cast(Ornithopter; Ability: Without)
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Exile = Island; Ornithopter
+Bot1.Battlefield.Kytheon, Hero of Akros.Power = 2
+Bot1.Graveyard = Deadly Rollick; Reckless Impulse; Black Lotus
+Bot2.Battlefield = Mountain

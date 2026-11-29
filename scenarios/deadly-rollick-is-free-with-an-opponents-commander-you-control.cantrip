@@ -1,0 +1,54 @@
+# "It doesn't matter whose commander you control. Any one will do." (the ruling; CR 903.3d): Bot1's own commander stays
+# in the command zone, and on turn 3 Bot1 takes Bot2's commander Raging Goblin with Control Magic - Bot2 still owns it.
+# With every other mana source then tapped, Bot1 taps its Swamp and casts Deadly Rollick without paying its mana cost,
+# exiling Bot2's Ornithopter (CR 701.13a); the {B} stays in the pool: nothing was paid.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Island
+Swamp
+Black Lotus
+Mox Sapphire
+Control Magic
+Deadly Rollick
+Island x34
+[Bot2 Commander]
+Raging Goblin
+[Bot2 Deck]
+Mountain
+Ornithopter
+Mountain x38
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Control Magic.Cast(Raging Goblin)
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Deadly Rollick.Cast(Ornithopter; Ability: Without)
+? Bot1.Mana = {B}
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Ornithopter
+Bot1.Command = Kytheon, Hero of Akros
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Graveyard = Deadly Rollick; Black Lotus

@@ -1,0 +1,63 @@
+# "If you control a commander, you may cast this spell without paying its mana cost" (CR 903.3d, 118.9, 601.2b): Bot1's
+# commander Kytheon is on the battlefield from turn 1. On turn 2 Bot2 has Ornithopter, Raging Goblin and Mox Ruby. Mox Ruby
+# is no creature and cannot be targeted (CR 115.1). Bot1 casts one Deadly Rollick for its mana cost anyway - the "may"
+# declined - out of {C}{C}{C}{C}{B} from two Mana Crypts and Mox Jet, leaving {C}, and the other without paying, leaving
+# that {C} untouched. Each exiles its creature (CR 701.13a): the artifact creature and the plain one alike.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Plains
+Mana Crypt
+Mana Crypt
+Mox Jet
+Deadly Rollick
+Deadly Rollick
+Swamp x34
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Ornithopter
+Raging Goblin
+Mountain x36
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin.Power = 1
+! Bot1.Hand.Deadly Rollick.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deadly Rollick.Cast(Ornithopter; Ability: #1)
+? Bot1.Mana = {C}
+Bot1.Hand.Deadly Rollick.Cast(Raging Goblin; Ability: Without)
+? Bot1.Mana = {C}
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Exile = Ornithopter; Raging Goblin
+Bot2.Battlefield = Mountain; Mox Ruby
+Bot1.Battlefield.Kytheon, Hero of Akros.Power = 2
+Bot1.Graveyard = Deadly Rollick; Deadly Rollick
