@@ -16,8 +16,9 @@ slot, while main stays free:
 
 On a pass the slot's commits are cherry-picked onto main, main is pushed, each `--issue` is logged `landed` and the
 lease is released (`--keep` leaves it). A card-only landing does not care that origin/main moved during its gate
-(another card landing changes none of its files); a `--workspace` landing is refused if it did - run it again, the
-build is incremental. Run from the main checkout, by whoever holds the lease, with no member in the slot.
+(another card landing changes none of its files). A `--workspace` landing does: if only cards landed meanwhile it
+rebases, builds the runner and runs its cards again (a new card is all that can have broken); if shared code landed,
+it runs the whole gate again. Run from the main checkout, by whoever holds the lease, with no member in the slot.
 """
 import argparse
 import os
@@ -75,7 +76,19 @@ def main():
     for line in git("log", "--format=  %h %s", f"{base}..HEAD", cwd=slot).splitlines():
         print(line)
 
+    gate(args, slot, wide=True)
+    return land(args, slot, base, commits)
+
+
+CARD_ONLY = ("content/", "crates/cantrip-cards/src/cards/", "scenarios/")
+
+
+def gate(args, slot, wide):
+    """The gate, in the slot. `wide` is the whole of it; without it only what a card landing on main since could
+    have broken is run again: the runner (which compiles every card against the change) and the cards' scenarios."""
     env = dict(os.environ, CANTRIP_VERIFY="1")
+    if not wide:
+        args = argparse.Namespace(**{**vars(args), "workspace": False, "dotnet": False, "also": []})
     if args.workspace:
         t = time.time()
         run(["cargo", "test", "--profile", "checked", "--workspace", "--no-run"], slot, env, check=True)
@@ -104,35 +117,60 @@ def main():
             raise SystemExit(f"GATE FAILED ({p.returncode}): {command}\n{(p.stdout + p.stderr)[-3000:]}")
         step(f"{command}: {(p.stdout.strip().splitlines() or ['ok'])[-1][:120]}", t)
 
-    # The gate passed in the slot; main only merges and pushes - one landing at a time.
+
+
+def land(args, slot, base, commits):
+    """The gate passed in the slot; main only merges and pushes - one landing at a time, under a lock that is never
+    held across a build."""
+    for _ in range(4):
+        lock = take_lock()
+        try:
+            git("fetch", "-q")
+            now = git("rev-parse", "origin/main")
+            if now == base or not args.workspace:
+                return merge_and_push(args, commits)
+        finally:
+            os.remove(lock)
+        # origin/main moved under a landing that changes shared code. If only cards landed, the one thing that can
+        # have broken is a new card against the change: rebase, build the runner, run the cards again.
+        wide = any(not f.startswith(CARD_ONLY) for f in git("diff", "--name-only", base, now).splitlines())
+        again = "shared code among it: the whole gate again" if wide else "cards only: the runner and the cards again"
+        print(f"origin/main moved during the gate ({base[:9]} -> {now[:9]}, {again})", flush=True)
+        synced = pool("sync", args.lease)
+        if "is rebased onto origin/main" not in synced.stdout:
+            raise SystemExit("could not rebase the slot again; nothing landed: " + synced.stdout + synced.stderr)
+        base = git("rev-parse", "origin/main")
+        commits = git("rev-list", "--reverse", f"{base}..HEAD", cwd=slot).split()
+        gate(args, slot, wide)
+    raise SystemExit("origin/main kept moving under the gate: nothing landed, run it again")
+
+
+def take_lock():
     lock = os.path.join(ROOT, ".git", "cantrip-land.lock")
     waited = time.time()
     while True:
         try:
             os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
-            break
+            return lock
         except FileExistsError:
-            if time.time() - os.path.getmtime(lock) > 600:  # a landing that died holding it
+            try:
+                dead = time.time() - os.path.getmtime(lock) > 600  # a landing that died holding it
+            except OSError:
+                continue
+            if dead:
                 os.remove(lock)
             elif time.time() - waited > 900:
                 raise SystemExit("another landing has held main for fifteen minutes: nothing landed")
             else:
                 time.sleep(2)
-    try:
-        return merge_and_push(args, base, commits)
-    finally:
-        os.remove(lock)
 
 
-def merge_and_push(args, base, commits):
+def merge_and_push(args, commits):
     if git("status", "--porcelain", "--untracked-files=no"):
         raise SystemExit("the main checkout has uncommitted changes: nothing landed")
     if git("rev-parse", "--abbrev-ref", "HEAD") != "main":
         raise SystemExit("the main checkout is not on main: nothing landed")
     git("fetch", "-q")
-    now = git("rev-parse", "origin/main")
-    if now != base and args.workspace:
-        raise SystemExit(f"origin/main moved during the gate ({base[:9]} -> {now[:9]}): run it again, nothing landed")
     if git("rev-list", "origin/main..main"):
         raise SystemExit("main holds commits that are not on origin/main (another landing in flight?): nothing landed")
     git("merge", "-q", "--ff-only", "origin/main")
