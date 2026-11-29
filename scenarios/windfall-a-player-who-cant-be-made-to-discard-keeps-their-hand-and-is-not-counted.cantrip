@@ -1,0 +1,55 @@
+# Windfall counts the cards each player discarded, not the cards in their hand. Tamiyo, Collector of Tales keeps her
+# controller from being made to discard by the caster's spell (CR 101.2), so the opponent's five cards stay in hand and
+# are no number "a player discarded this way": both players draw the caster's four, not five, and the opponent keeps
+# their hand under the four drawn (CR 701.9a, 121.2c).
+# Windfall {2}{U}: Sorcery
+#   Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way.
+
+[Bot1 Deck]
+Windfall
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Swamp x3
+Island x20
+
+[Bot2 Deck]
+Tamiyo, Collector of Tales
+Black Lotus
+Mox Emerald
+Forest x4
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tamiyo, Collector of Tales.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Windfall.Cast
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 5
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 15
+Bot2.Hand.Count = 9
+Bot2.Graveyard = Black Lotus
+Bot2.Library.Count = 15

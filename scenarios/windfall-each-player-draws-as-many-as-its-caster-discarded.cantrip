@@ -1,0 +1,67 @@
+# Windfall: the greatest number discarded can be the caster's own. The opponent empties most of their hand into Moxen and
+# a land on turn 2 and keeps two cards; on turn 3 the caster discards three, so both players draw three - not the
+# opponent's two, nor the five of both hands together. Paired with the scenario where an opponent's count is the
+# greater, this pins "the greatest number of cards a player discarded this way" (CR 701.9a, 121.2c). Before the Mox
+# Sapphire comes down, three mana with no blue in it can't pay {2}{U}.
+# Windfall {2}{U}: Sorcery
+#   Each player discards their hand, then draws cards equal to the greatest number of cards a player discarded this way.
+
+[Bot1 Deck]
+Windfall
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Swamp x2
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Plains x2
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Windfall.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Windfall.Cast
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 2
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 16
+Bot2.Hand.Count = 3
+Bot2.Hand = Island; Island; Island
+Bot2.Graveyard.Count = 2
+Bot2.Library.Count = 16
