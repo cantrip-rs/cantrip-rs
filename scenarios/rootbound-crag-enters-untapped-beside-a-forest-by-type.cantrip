@@ -1,0 +1,21 @@
+# "...unless you control a Mountain or a Forest": the Forest branch, read by land type and not by name (CR 305.6,
+# 205.3i). Snow-Covered Forest is a Forest by type alone, with no other land type to stand in for it, and no Mountain is
+# anywhere, so the Crag enters untapped.
+
+[Bot1 Deck]
+Snow-Covered Forest
+Rootbound Crag
+Island x10
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Snow-Covered Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Rootbound Crag.Play
+? Bot1.Battlefield.Rootbound Crag.Tapped = false
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Rootbound Crag.Tapped = false
