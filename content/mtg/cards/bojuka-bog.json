@@ -1,0 +1,5 @@
+{
+  "name": "Bojuka Bog",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhen this land enters, exile target player's graveyard.\n{T}: Add {B}."
+}
