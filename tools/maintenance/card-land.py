@@ -203,12 +203,12 @@ def merge_and_push(args, commits):
             run(["git", "cherry-pick", "--abort"], ROOT)
             git("reset", "-q", "--keep", "origin/main")
             raise SystemExit(f"{c[:9]} does not apply on origin/main as it is now: nothing landed, sync and run again")
+    head = git("rev-parse", "--short", "HEAD")  # the landing's own last commit, read before anything else can follow it
     pushed = run(["git", "push", "origin", "main"], ROOT)
     if pushed.returncode:
         git("reset", "-q", "--keep", "origin/main")
         raise SystemExit(f"the push was refused; nothing landed, run it again:\n{pushed.stderr[-600:]}")
-    head = git("rev-parse", "--short", "HEAD")
-    print(f"LANDED and pushed: main is at {head}", flush=True)
+    print(f"LANDED and pushed: {head}", flush=True)
     for issue in args.issue:
         logged = run([sys.executable, os.path.join(HERE, "card-issues.py"), "log", issue, "landed", "--commit", head],
                      ROOT)
