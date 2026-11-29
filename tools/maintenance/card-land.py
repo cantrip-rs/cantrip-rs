@@ -168,8 +168,15 @@ def take_lock():
 
 
 def merge_and_push(args, commits):
-    if git("status", "--porcelain", "--untracked-files=no"):
-        raise SystemExit("the main checkout has uncommitted changes: nothing landed")
+    # Edits under way in the main checkout (a tool being worked on) are left alone and do not hold a landing, unless
+    # they are to a file the landing changes.
+    dirty = {l[3:].strip().strip('"') for l in git("status", "--porcelain", "--untracked-files=no").splitlines()}
+    touched = set()
+    for c in commits:
+        touched |= set(git("show", "--name-only", "--format=", c).splitlines())
+    if dirty & touched:
+        raise SystemExit("the main checkout has uncommitted changes to files this landing changes "
+                         f"({', '.join(sorted(dirty & touched))}): nothing landed")
     if git("rev-parse", "--abbrev-ref", "HEAD") != "main":
         raise SystemExit("the main checkout is not on main: nothing landed")
     git("fetch", "-q")
@@ -179,11 +186,11 @@ def merge_and_push(args, commits):
     for c in commits:
         if run(["git", "cherry-pick", c], ROOT).returncode:
             run(["git", "cherry-pick", "--abort"], ROOT)
-            git("reset", "-q", "--hard", "origin/main")
+            git("reset", "-q", "--keep", "origin/main")
             raise SystemExit(f"{c[:9]} does not apply on origin/main as it is now: nothing landed, sync and run again")
     pushed = run(["git", "push", "origin", "main"], ROOT)
     if pushed.returncode:
-        git("reset", "-q", "--hard", "origin/main")
+        git("reset", "-q", "--keep", "origin/main")
         raise SystemExit(f"the push was refused; nothing landed, run it again:\n{pushed.stderr[-600:]}")
     head = git("rev-parse", "--short", "HEAD")
     print(f"LANDED and pushed: main is at {head}", flush=True)
