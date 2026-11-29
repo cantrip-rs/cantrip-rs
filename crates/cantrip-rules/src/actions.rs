@@ -17317,6 +17317,7 @@ fn quality_assign_options(groups: &[ManaGroup], owed: &ManaCost) -> Vec<ActionOp
         }
         // A unit the payer may spend as though it were another type (CR 609.4b) is offered so too, wherever that pays what it
         // would not as its own: which way it is spent is the payer's choice (CR 601.2h).
+        if g.as_though == 0 { continue; }
         for spent_as in Mana::ALL.into_iter().filter(|&t| g.as_though & (1 << t as u8) != 0 && pays_only_as(owed, g.mana, t)) {
             let mut option = ActionOption::simple(ActionKind::AssignMana);
             option.source = g.from.map(|(source, _)| source);

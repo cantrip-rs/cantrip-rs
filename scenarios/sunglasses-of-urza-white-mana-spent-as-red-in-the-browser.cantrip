@@ -1,0 +1,37 @@
+# Browser
+# What a player sees of Sunglasses of Urza's choice (CR 609.4b, 601.2h): with {W} and {R} in the pool and Canyon Wildcat's
+# {1}{R} owed, the {W} pays either the generic as white or the {R} as though it were red, so the {W} chip opens a menu of
+# both ways, each worded for what it does. Bot1 picks the red one and the {R} pays the generic.
+
+[Bot1 Deck]
+Black Lotus
+Sunglasses of Urza
+Mox Pearl
+Mox Ruby
+Canyon Wildcat
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{R}
+Bot1.Hand.Canyon Wildcat.Cast(Spend: W as R, R)
+Bot1.Pass
+? Client.Bot1.Menu = Spend {W} as white mana; Spend {W} as though it were red mana
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Sunglasses of Urza; Mox Pearl; Mox Ruby; Canyon Wildcat
+Bot1.Mana = 
