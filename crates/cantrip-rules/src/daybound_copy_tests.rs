@@ -216,6 +216,46 @@ fn a_daybound_permanent_with_a_sorcery_back_stays_front_face_up_at_night() {
     assert!(!cx.s().obj(wolf).transformed);
 }
 
+/// A permanent spell resolving at night, with an effect on it from a resolved spell or ability that the permanent it becomes
+/// keeps (CR 400.7a), is judged with it as it enters (CR 614.12): the Villager that lost daybound as a spell is not turned
+/// over by it (CR 702.145b), and the Shaper that lost all its abilities as a spell has neither its copy replacement nor
+/// daybound - it enters as itself, front face up (CR 613.1f). An effect that takes nothing leaves each its own: the Villager
+/// enters transformed, the Shaper as a copy of the Plain.
+#[test]
+fn a_permanent_spell_entering_at_night_is_judged_with_what_resolved_effects_made_of_it_on_the_stack() {
+    let no_daybound = EffectKind::LoseKeywords(Keywords::of(&[Keyword::Daybound]));
+    let nothing = EffectKind::Pump(0, 0);
+    for (def, kind, transformed, name) in [
+        (&VILLAGER, no_daybound, false, VILLAGER.name),
+        (&VILLAGER, nothing, true, HOWLER.name),
+        (&SHAPER, EffectKind::LoseAllAbilities, false, SHAPER.name),
+        (&SHAPER, nothing, false, PLAIN.name),
+    ] {
+        let (mut game, table) = game(DayNight::Night);
+        let spell = put(&mut game, table, def, Zone::STACK);
+        game.state.stack_push(stack_item(StackKind::Spell, spell, AbilityRef::spell(table.id_of(def)), YOU, &[]));
+        let timestamp = game.state.timestamp();
+        game.state.effect_push(cantrip_state::ContinuousEffect {
+            source: spell,
+            controller: YOU,
+            timestamp,
+            affected: spell,
+            kind,
+            duration: Duration::EndOfTurn,
+            words: Words::NONE,
+        });
+        let serial = game.state.stack.last().expect("the spell").serial;
+        game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::Resolve { serial }));
+        let frame = game.state.agenda.len() - 1;
+        let mut cx = Cx { g: &mut game, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        crate::resolve::resolve(&mut cx).expect("nothing is asked");
+        let new = cx.s().obj(spell).became.expect("it left the stack");
+        assert_eq!(cx.s().obj(new).zone, Zone::BATTLEFIELD, "{} with {kind:?}", def.name);
+        assert_eq!(cx.s().obj(new).transformed, transformed, "{} with {kind:?}", def.name);
+        assert_eq!(cx.chars(new).name, name, "{} with {kind:?}", def.name);
+    }
+}
+
 /// A double-faced permanent with its back face up that is a copy of a daybound creature (Glasspool Mimic entered at night
 /// as one, CR 702.145b) keeps daybound, but is not front face up: night does not turn it over (CR 702.145c), and day does
 /// not either, as it has no nightbound (CR 702.145f).

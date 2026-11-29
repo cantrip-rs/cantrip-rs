@@ -1629,11 +1629,18 @@ pub fn prepare_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // Most positions have no static ability that could take an entering permanent's abilities: then it has its own. Its
     // own static abilities count among them (a "loses all abilities" or land-type-setting ability it would have there).
     let own = cx.cards().get(cx.cards().face(cx.s().obj(entering.object).card, entering.transformed));
+    // So do the effects a resolved spell or ability had on it as a permanent spell, which the permanent it becomes keeps
+    // (CR 400.7a): one that took its abilities, or set its land subtypes (CR 305.7).
+    let changed = spell_changed(cx, entering, |_| true);
     let may_lose = layers::abilities_may_be_lost(cx.cards(), cx.s())
         || own.statics.iter().any(|s| s.loses_all || s.sets_land_subtypes)
         || entering.copy.is_some_and(|c| cx.card(c.card).statics.iter().any(|s| s.loses_all || s.sets_land_subtypes))
-        || entering.becomes.is_some_and(|b| b.what.loses_other_abilities);
+        || entering.becomes.is_some_and(|b| b.what.loses_other_abilities)
+        || changed && spell_changed(cx, entering, |k| matches!(k, EffectKind::LoseAllAbilities | EffectKind::SetLandType(_)));
     let lost = |cx: &mut Cx, entering: &Entering| may_lose && as_it_would_exist(cx, entering).lost;
+    // Its daybound and its read ahead are its card's, but where it could lose them, or such an effect could give or take them
+    // (or make it a Saga or not one).
+    let may_differ = may_lose || changed;
     // A token made as a copy, its copy values over its card (a copy of a Clone, of Glasspool Mimic copying a creature):
     // what it enters as is that copy's, not its card's. (A bestowed Aura spell's copy values are its own card's Aura face.)
     let copied = cx.s().obj(entering.object).token && copy_over(cx, entering);
@@ -1651,7 +1658,7 @@ pub fn prepare_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // CR 616.1d, 702.145b: then, at night, daybound has a permanent represented by a double-faced card enter transformed -
     // judged on the copy it now enters as, if any. Daybound only ever turns it over: a face an instruction or CR 707.8a gave
     // it stays.
-    if !entering.transformed && enters_by_daybound(cx, entering, may_lose) {
+    if !entering.transformed && enters_by_daybound(cx, entering, may_differ) {
         entering.transformed = true;
     }
     // Judged again on what those made of it (CR 614.17d: a Clone entering as a copy of Dryad Arbor under Worms of the Earth).
@@ -1696,12 +1703,12 @@ pub fn prepare_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
     // CR 702.145b: the daybound of a permanent that its own replacement made a copy (a Clone-like double-faced card) is the
     // copy's - the example under CR 712.13a: a double-faced card entering at night as a copy of a daybound creature enters
     // transformed. Only ever turned over, never back.
-    if !copied && !entering.transformed && copy_over(cx, entering) && enters_by_daybound(cx, entering, may_lose) {
+    if !copied && !entering.transformed && copy_over(cx, entering) && enters_by_daybound(cx, entering, may_differ) {
         entering.transformed = true;
     }
     // Read ahead's choice is judged on what it now enters as: its face, or the copy it enters as. Riot's is not made here:
     // its replacement is ordered with the others that modify how it enters (`entry_replacements`, `apply_riot`).
-    choose_read_ahead(cx, entering, may_lose)
+    choose_read_ahead(cx, entering, may_differ)
 }
 
 /// A Saga's final chapter number (CR 714.2d): the greatest among the chapter abilities in `abilities`, 0 with none.
@@ -1722,7 +1729,8 @@ pub(crate) fn final_chapter<'a>(abilities: impl Iterator<Item = &'a AbilityDef>)
 /// there (Barbara Wright's "Sagas you control have read ahead"), and not one that would have lost its abilities there. Its
 /// final chapter number is that of the chapter abilities it would have (CR 714.2d); one with none has no number to choose.
 /// The number chosen is the lore counters it enters with (`counters::intrinsic`), in place of a Saga's one (CR 714.3a).
-fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<()> {
+/// `may_differ`: it could lose abilities there, or a resolved effect changed it as a permanent spell (`prepare_entry`).
+fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_differ: bool) -> R<()> {
     // Its chapter abilities are its text's - its face's, or the copy's it enters as (no printed card gives a permanent a
     // chapter ability): with none it has no final chapter, and nothing to choose.
     let def = cx.cards().get(entering_card(cx, entering));
@@ -1731,7 +1739,7 @@ fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<
     }
     // Where no static ability could give it abilities or take them, and no copy effect or "it's a ..." could make it other
     // than its card, it is on the battlefield what its card says.
-    let judged = may_lose || entering.copy.is_some() || entering.becomes.is_some() || layers::ability_grants_present(cx.cards(), cx.s());
+    let judged = may_differ || entering.copy.is_some() || entering.becomes.is_some() || layers::ability_grants_present(cx.cards(), cx.s());
     let last = if judged {
         let would = as_it_would_exist(cx, entering);
         if would.lost || !would.chars.has(Keyword::ReadAhead) || !would.chars.has_subtype(Subtype::Saga) {
@@ -1767,27 +1775,32 @@ fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<
 /// (Spider-Punk's "Other Spiders you control have riot" to a Roaming Throne whose choice makes it a Spider), or one of its
 /// own text that would apply to it once it's there, characteristic-defining or not (CR 614.12: "continuous effects from the
 /// permanent's own static abilities": Rhythm of the Wild's "Nontoken creatures you control have riot" to itself, entering
-/// as a creature under Opalescence). The guard that keeps an entry with no riot free of the judging.
+/// as a creature under Opalescence) - or a resolved effect gave it some as a permanent spell, which the permanent it becomes
+/// keeps (CR 400.7a: Domri, Chaos Bringer's "If that mana is spent on a creature spell, it gains riot"). The guard that keeps
+/// an entry with no riot free of the judging.
 fn riot_may_apply(cx: &Cx, entering: &Entering) -> bool {
     let def = cx.cards().get(entering_card(cx, entering));
     def.riot
         || entering.becomes.is_some()
         || def.statics.iter().any(|s| s.layer == Layer::Ability)
         || layers::ability_grants_present(cx.cards(), cx.s())
+        || spell_changed(cx, entering, |k| layers::effect_layer(k) == Some(Layer::Ability))
 }
 
 /// How many instances of riot the permanent `entering` would have on the battlefield (CR 702.136b, 614.12, `Chars::riot`), as
 /// the replacements applied so far have made it: printed, by the text of a copy it enters as, or given by a static ability
-/// that would apply to it there - none it would have lost there (CR 613.1f, 305.7).
+/// that would apply to it there, or by an effect it had as a permanent spell (CR 400.7a) - none it would have lost there
+/// (CR 613.1f, 305.7).
 fn riot_instances(cx: &mut Cx, entering: &Entering) -> u16 {
     let def = cx.cards().get(entering_card(cx, entering));
-    // Where no static ability could give it abilities or take them, and no copy effect or "it's a ..." could make it other
-    // than its card, it has the riot its card prints.
+    // Where no static ability or effect on the spell could give it abilities or take them, and no copy effect or "it's a
+    // ..." could make it other than its card, it has the riot its card prints.
     let judged = entering.copy.is_some()
         || entering.becomes.is_some()
         || def.statics.iter().any(|s| s.layer == Layer::Ability || s.loses_all || s.sets_land_subtypes)
         || layers::abilities_may_be_lost(cx.cards(), cx.s())
-        || layers::ability_grants_present(cx.cards(), cx.s());
+        || layers::ability_grants_present(cx.cards(), cx.s())
+        || spell_changed(cx, entering, |_| true);
     if !judged {
         return u16::from(def.riot);
     }
@@ -1990,12 +2003,13 @@ pub(crate) fn entering_card(cx: &Cx, entering: &Entering) -> CardId {
 
 /// CR 702.145b: whether, it being night, the permanent `entering` would be has daybound and is represented by a double-faced
 /// card or token, so that it enters transformed: judged on it front face up as it would exist (CR 614.12) - its card's
-/// daybound, or a copy effect's over it (the example under CR 712.13a), which a "loses all abilities" effect takes.
-fn enters_by_daybound(cx: &mut Cx, entering: &Entering, may_lose: bool) -> bool {
+/// daybound, or a copy effect's over it (the example under CR 712.13a), which a "loses all abilities" effect takes - as an
+/// effect it had as a permanent spell may give or take it (CR 400.7a; `may_differ`, `prepare_entry`).
+fn enters_by_daybound(cx: &mut Cx, entering: &Entering, may_differ: bool) -> bool {
     if !crate::day_night::night_and_double_faced(cx, entering.object) {
         return false;
     }
-    if entering.copy.is_none() && !may_lose {
+    if entering.copy.is_none() && !may_differ {
         return crate::day_night::enters_transformed(cx, entering.object);
     }
     let face_up = Entering { transformed: false, ..*entering };
@@ -2025,7 +2039,8 @@ pub(crate) struct WouldExist {
 /// choices and the counters the replacements applied so far gave it, and the timestamp of a permanent entering now
 /// (CR 613.7d), the latest - and taking that back, so every layer judges it as it would be there, other objects' static
 /// abilities and its own alike. Objects entering with it are not there (CR 614.12, 101.4). No resolved effect can name it
-/// (CR 611.2c, 400.7), so only static abilities change it; callers ask only where one could change the answer.
+/// (CR 611.2c, 400.7) but one a permanent spell carries to the permanent it becomes (CR 400.7a, `spell_changed`), so only
+/// those and static abilities change it; callers ask only where one could change the answer.
 pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist {
     let id = entering.object;
     let mark = cx.s().mark();
@@ -2065,9 +2080,12 @@ pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist 
     });
     cx.st().zone_push(Zone::BATTLEFIELD, id);
     // It arrives as a new object (CR 400.7): of the effects on it where it is, only those a permanent spell carries to the
-    // permanent it becomes (CR 400.7a, `carry_effects`) would apply to it there.
+    // permanent it becomes (CR 400.7a, `carry_effects`) would apply to it there - every one that changes its characteristics
+    // or its controller: a creature spell that gained an ability on the stack enters with it (CR 614.12: "continuous effects
+    // that already exist and would apply to the permanent").
     if cx.s().effects.iter().any(|e| e.affected == id) {
-        let carried = |e: &cantrip_state::ContinuousEffect| cantrip_api::text_change_carries(from, e.kind);
+        let spell = from.is(ZoneKind::Stack);
+        let carried = |e: &cantrip_state::ContinuousEffect| spell && changes_spell_for_permanent(e.kind);
         let keep: Vec<bool> = cx.s().effects.iter().map(|e| e.affected != id || carried(e)).collect();
         // Taken back below with the rest: no point of the game, so nothing for the state triggers.
         cx.st().effects_keep(&keep);
@@ -3082,7 +3100,6 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
     }
 }
 
-/// Creates tokens (CR 111.2): each a new object on the battlefield, from no zone.
 /// The effects of spells and abilities that change a permanent spell's characteristics or controller go on applying to the
 /// permanent it becomes (CR 400.7a): a spell whose text was changed is a permanent with that text, and a creature spell cast
 /// with suspend that gained haste is a creature with haste (CR 702.62a). Each is an effect of a layer (`layers::effect_layer`)
@@ -3092,8 +3109,7 @@ pub fn carry_effects(cx: &mut Cx, spell: ObjectId, permanent: ObjectId) {
     let cards = cx.cards();
     let carries = |e: &cantrip_state::ContinuousEffect| {
         e.affected == spell
-            && (layers::effect_layer(e.kind).is_some()
-                || matches!(e.kind, EffectKind::Control(_))
+            && (changes_spell_for_permanent(e.kind)
                 || matches!(e.kind, EffectKind::Replacement { card, index, .. } if cards.get(card).granted_replacements[index as usize].becomes))
     };
     let carried: Vec<cantrip_state::ContinuousEffect> = cx.s().effects.iter().filter(|e| carries(e)).copied().collect();
@@ -3112,6 +3128,23 @@ pub fn carry_effects(cx: &mut Cx, spell: ObjectId, permanent: ObjectId) {
     }
 }
 
+/// Whether an effect of `kind` that a resolved spell or ability put on a permanent spell goes on applying to the permanent
+/// that spell becomes (CR 400.7a: one that changes its characteristics - an effect of a layer, `layers::effect_layer` - or
+/// its controller): what that permanent has once it is there (`carry_effects`) and what it is judged with as it enters
+/// (CR 614.12, `as_it_would_exist`).
+fn changes_spell_for_permanent(kind: EffectKind) -> bool {
+    layers::effect_layer(kind).is_some() || matches!(kind, EffectKind::Control(_))
+}
+
+/// Whether `entering` is a permanent spell that a resolved spell or ability changed on the stack in a way the permanent it
+/// becomes keeps (CR 400.7a, `changes_spell_for_permanent`) and `of` says - so that, as it enters, it is not what its card or
+/// copy effect alone would make it (CR 614.12). Nearly every entry has none: only an effect on it is looked at.
+fn spell_changed(cx: &Cx, entering: &Entering, of: impl Fn(EffectKind) -> bool) -> bool {
+    let id = entering.object;
+    cx.s().obj(id).zone.is(ZoneKind::Stack) && cx.s().effects.iter().any(|e| e.affected == id && changes_spell_for_permanent(e.kind) && of(e.kind))
+}
+
+/// Creates tokens (CR 111.2): each a new object on the battlefield, from no zone.
 pub fn create_tokens(cx: &mut Cx, card: CardId, controller: PlayerId, count: u32, tapped: bool) -> R<Vec<ObjectId>> {
     create_tokens_as(cx, card, controller, count, tapped, None, &[])
 }

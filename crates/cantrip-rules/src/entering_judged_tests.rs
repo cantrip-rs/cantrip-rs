@@ -443,6 +443,59 @@ static X_CREATURE: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Creatures enter tapped."
+fn a_creature_enters(q: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Battlefield) && q.chars(z.object).is(CardType::Creature))
+}
+
+static CHILL: CardDef = CardDef {
+    name: "Judged Chill",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::ZoneChange, a_creature_enters, enters_tapped, "")],
+    ..CardDef::BLANK
+};
+
+/// A permanent spell put onto the battlefield as it resolves, with `effect` on it from a resolved spell or ability, while
+/// it is on the stack (or, with `from` elsewhere, a card with the effect on it there): the permanent it became.
+fn enter_changed(table: &'static CardTable, others: &[&'static CardDef], def: &'static CardDef, from: Zone, effect: EffectKind) -> (Game, ObjectId) {
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    for &other in others {
+        put(&mut game, table, other, Zone::BATTLEFIELD, P0);
+    }
+    let spell = put(&mut game, table, def, from, P0);
+    let mut cx = cx(&mut game);
+    cantrip_api::Game::add_effect(&mut cx, spell, spell, effect, Duration::EndOfTurn);
+    let reason = if from == Zone::STACK { ZoneReason::Resolve } else { ZoneReason::Other };
+    // Its own entering replacements noted, as a resolving spell's are (`resolve`).
+    let mut e = entering(spell, P0, false);
+    ops::prepare_entry(&mut cx, &mut e).expect("nothing is asked");
+    let moves = [Moving { entering: Some(e), ..Moving::to(spell, Zone::BATTLEFIELD) }];
+    let new = ops::move_together(&mut cx, &moves, reason)[0];
+    assert!(game.state.obj(new).zone.is(ZoneKind::Battlefield));
+    (game, new)
+}
+
+/// What a resolved spell or ability did to a permanent spell goes on applying to the permanent it becomes (CR 400.7a), and
+/// is among the "continuous effects that already exist and would apply to the permanent" it is judged with as it enters
+/// (CR 614.12). A creature spell that lost all its abilities on the stack has none of its own "enters with two +1/+1
+/// counters" (CR 613.1f). An artifact spell that became a creature on the stack is a creature to "creatures enter tapped";
+/// the same effect on a card in a hand, which it does not carry from there (CR 400.7), makes nothing of the artifact. (Riot
+/// a creature spell gained, which asks its question as it enters: `entry_order_tests`.)
+#[test]
+fn a_permanent_spell_is_judged_as_it_enters_with_what_resolved_effects_made_of_it_on_the_stack() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHILL, &RELIC, &GROWN])));
+    let (game, new) = enter_changed(table, &[], &GROWN, Zone::STACK, EffectKind::LoseAllAbilities);
+    assert_eq!(game.state.obj(new).counters(CounterKind::PlusOne), 0, "it lost its \"enters with\" as a spell");
+    let (game, new) = enter_changed(table, &[], &GROWN, Zone::STACK, EffectKind::Pump(0, 0));
+    assert_eq!(game.state.obj(new).counters(CounterKind::PlusOne), 2, "an effect that takes nothing leaves it its own");
+
+    let creature = EffectKind::AddTypes(TypeSet::of(&[CardType::Creature]));
+    let (game, new) = enter_changed(table, &[&CHILL], &RELIC, Zone::STACK, creature);
+    assert!(game.state.obj(new).tapped, "it became a creature as a spell, and enters as one");
+    let (game, new) = enter_changed(table, &[&CHILL], &RELIC, Zone::hand(P0), creature);
+    assert!(!game.state.obj(new).tapped, "an effect on a card in a hand is not carried");
+}
+
 /// A permanent spell cast with X = 3 is judged as it enters with the mana value it would have on the battlefield, where X is
 /// 0 (CR 614.12, 202.3e): 1, not the 4 it has on the stack - with nothing else about it that would differ there, and with a
 /// static ability on the battlefield that has it worked out as it would exist.

@@ -48,8 +48,46 @@ static UNTAPPER: CardDef = CardDef {
 /// "This land enters tapped." and riot (CR 702.136a).
 static RIOT_TAPLAND: CardDef = CardDef { name: "Entry Order Riot Tapland", riot: true, ..TAPLAND };
 
+/// A creature with no cost to pay and nothing of its own about how it enters.
+static BEAR: CardDef = CardDef {
+    name: "Entry Order Bear",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..CardDef::BLANK
+};
+
+/// "... has riot" (CR 702.136a, layer 6): one more instance.
+fn has_riot(_: &dyn LayerQuery, _: ObjectId, c: &mut Chars) {
+    c.riot += 1;
+}
+
+fn creature_spell(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if q.state().stack.iter().any(|i| i.kind == StackKind::Spell && i.object == id) && q.chars(id).is(CardType::Creature))
+}
+
+/// "Target creature spell gains riot": what a resolved effect gives a creature spell, as Domri, Chaos Bringer's "If that
+/// mana is spent on a creature spell, it gains riot" does - "This creature has riot", granted from its `delayed` list.
+fn gains_riot(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(spell) = g.state().target(item, 0).object()
+        && g.target_legal(item, 0)
+    {
+        let ability = AbilityRef::delayed(g.state().obj(item.object).card, 0);
+        g.add_effect(item.object, spell, EffectKind::AddAbility(ability), Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
+static RIOT_GIVER: CardDef = CardDef {
+    name: "Entry Order Riot Giver",
+    types: TypeSet::of(&[CardType::Instant]),
+    spell: spell(&[target(creature_spell)], gains_riot),
+    delayed: &[granted_static(Layer::Ability, has_riot, "This creature has riot.")],
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &TAPLAND, &UNTAPPER, &RIOT_TAPLAND])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &TAPLAND, &UNTAPPER, &RIOT_TAPLAND, &BEAR, &RIOT_GIVER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -183,6 +221,67 @@ fn riot_is_ordered_with_its_own_replacement_and_either_may_apply_first() {
         assert!(g.state.obj(new).tapped, "its own applied too");
         assert_eq!(g.state.obj(new).counters(CounterKind::PlusOne), 1, "riot's counter");
     }
+}
+
+/// A creature spell that gained riot on the stack, from a resolved effect (Domri, Chaos Bringer's "it gains riot"), is a
+/// permanent with riot (CR 400.7a), judged so as it enters (CR 614.12: "continuous effects that already exist and would
+/// apply to the permanent"): riot applies, and its controller chooses its counter or haste (CR 702.136a) - with nothing
+/// else about that has or grants riot. Chosen haste, it has haste there; the effect carried, it has riot. The Bear is cast,
+/// and the Riot Giver on it, holding priority; the Giver resolves, then the Bear.
+#[test]
+fn a_creature_spell_that_gained_riot_on_the_stack_enters_with_riots_choice() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, YOU, Zone::hand(YOU));
+    let giver = put(&mut g, &RIOT_GIVER, YOU, Zone::hand(YOU));
+    // Casts `card` from your hand, on whatever it may target, and confirms paying its cost of nothing: the spell.
+    let cast = |g: &mut Game, card: ObjectId| {
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let option = match &r.kind {
+            RequestKind::Priority { options } => options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)).cloned(),
+            _ => None,
+        }
+        .expect("its cast is offered");
+        g.answer(r.id, r.player, Answer::Act(Action { targets: option.target_candidates.clone(), ..Action::of(&option) })).expect("a legal answer");
+        loop {
+            g.run();
+            let r = g.pending().cloned().expect("a question");
+            let RequestKind::PayCosts { options, .. } = &r.kind else { break };
+            let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("it costs nothing").clone();
+            g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+        }
+        let spell = g.state.obj(card).became.expect("it was cast");
+        assert!(g.state.stack.iter().any(|i| i.object == spell), "it is a spell on the stack");
+        spell
+    };
+    let spell = cast(&mut g, bear);
+    cast(&mut g, giver);
+    let mut asked = 0;
+    for _ in 0..20 {
+        g.run();
+        if g.state.obj(spell).became.is_some() {
+            break;
+        }
+        let r = g.pending().cloned().expect("a question");
+        let answer = match &r.kind {
+            RequestKind::Priority { .. } => Answer::Pass,
+            RequestKind::ChooseModes { source, .. } => {
+                assert_eq!((*source, r.player), (spell, YOU), "riot's choice, the Bear's controller's");
+                asked += 1;
+                Answer::Modes(vec![intrinsic::RIOT_HASTE])
+            }
+            other => panic!("unexpected question {other:?}"),
+        };
+        g.answer(r.id, r.player, answer).expect("a legal answer");
+    }
+    assert_eq!(asked, 1, "riot's choice is asked once");
+    let new = g.state.obj(spell).became.expect("the Bear entered");
+    assert!(g.state.obj(new).zone.is(ZoneKind::Battlefield));
+    assert_eq!(g.state.obj(new).counters(CounterKind::PlusOne), 0, "haste was chosen");
+    let c = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    let chars = c.chars(new);
+    assert!(chars.has(Keyword::Haste), "it gained haste by riot");
+    assert_eq!(chars.riot, 1, "the effect carried: it has riot");
 }
 
 /// "As this creature enters, an opponent of your choice gains control of it" written as `CardDef::enters`: a replacement that

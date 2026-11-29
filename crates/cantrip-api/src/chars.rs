@@ -102,8 +102,9 @@ pub fn current_words(state: &GameState, id: ObjectId) -> Words {
 }
 
 /// Text changes on a permanent spell carry to the permanent it becomes
-/// (CR 400.7a). Other old-zone text changes do not affect the new object.
-/// Shared with the native prospective-entry projection (CR 614.12).
+/// (CR 400.7a), as every effect that changes its characteristics does
+/// (`ops::carry_effects`). Other old-zone text changes do not affect the new
+/// object. The words it enters with (`words_for_entry`, CR 614.12).
 pub fn text_change_carries(from: Zone, kind: EffectKind) -> bool {
     from.is(ZoneKind::Stack) && matches!(kind, EffectKind::ChangeText { .. })
 }
