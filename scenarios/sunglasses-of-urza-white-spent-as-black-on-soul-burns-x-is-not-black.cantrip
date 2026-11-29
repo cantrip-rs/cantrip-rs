@@ -1,0 +1,53 @@
+# Mana spent as though it were another type is still the mana it is (CR 609.4b). Sleight of Mind changes Sunglasses of
+# Urza's "red" to black (CR 612.1): white may be spent as though it were black. Soul Burn's X=2 ("Spend only black and/or
+# red mana on X") and its {B} are paid with {W} as though black, the {2} with two more {W}. It deals 2, and the life gained
+# is no more than the {B} spent on X - none, the mana spent on X being white - so Bot1 stays at 20; counted as the black
+# it was spent as, Bot1 would gain 2.
+
+[Bot1 Deck]
+Black Lotus
+Sunglasses of Urza
+Mox Sapphire
+Sleight of Mind
+Black Lotus
+Mox Pearl
+Soul Burn
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Sunglasses of Urza)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Black)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{W}{W}{W}{W}
+Bot1.Hand.Soul Burn.Cast(Bot2; X: 2; Spend: W as B, W as B, W as B, W, W)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

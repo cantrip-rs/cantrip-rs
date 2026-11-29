@@ -1,0 +1,68 @@
+# North Star's effect is for one spell, used up by the spell whose payment needed it (CR 611.2a, 609.4b). With Sunglasses
+# of Urza on the battlefield, Mox Pearl's {W} pays Lightning Bolt's {R} as though it were red mana, so Bolt's payment needs
+# no North Star: the effect is still there for Trained Jackal, whose {G} Mox Sapphire's blue then pays. Both are cast in
+# the turn North Star was activated.
+# Turn 1: Mox Pearl for Sol Ring, Black Lotus and Mox Sapphire for North Star, Sol Ring and an Island for the Sunglasses.
+# Turn 7: Sol Ring and two Islands activate North Star.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Sol Ring
+Black Lotus
+Mox Sapphire
+North Star
+Sunglasses of Urza
+Island
+Lightning Bolt
+Trained Jackal
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.North Star.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.North Star.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}
+Bot1.Hand.Trained Jackal.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Trained Jackal.Tapped = false
