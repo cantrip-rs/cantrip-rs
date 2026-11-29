@@ -1,0 +1,57 @@
+# Kindred Discovery: "Whenever a creature you control of the chosen type enters ..., draw a card." Bot1 chooses Kithkin. On
+# turn 3 its Clachan Festival - a Kindred Enchantment, Kithkin but no creature - enters and draws nothing; its enters ability
+# makes two Kithkin creature tokens, which enter together but each is a creature of the chosen type entering, so the ability
+# triggers twice (CR 603.2c) and Bot1 draws two cards. Bot1's library: 10 after the turn-3 draw, 8 at the end.
+
+[Bot1 Deck]
+Kindred Discovery
+Black Lotus
+Mox Jet
+Mox Sapphire
+Clachan Festival
+Plains
+Plains
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kindred Discovery.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(Kithkin)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Library.Count = 10
+Bot1.Hand.Clachan Festival.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 10
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Battlefield.Clachan Festival.Types = Kindred; Enchantment

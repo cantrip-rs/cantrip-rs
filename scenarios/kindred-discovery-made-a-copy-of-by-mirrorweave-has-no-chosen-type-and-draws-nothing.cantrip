@@ -1,0 +1,94 @@
+# Kindred Discovery: "If you somehow control a Kindred Discovery with no chosen creature type, its last ability can't
+# trigger, even if a creature with no creature types enters the battlefield or attacks" (the 2017-08-25 ruling). Bot1's
+# Ornithopter is out first; its Kindred Discovery chooses Thopter as it enters (CR 614.12a), and Opalescence makes it a
+# creature. Mirrorweave targeting it makes the Ornithopter a copy of Kindred Discovery until end of turn: the copy's
+# abilities are linked only to each other (CR 607.5) and its "as enters" text chose nothing, so it has no chosen type. A
+# Memnite (a Construct) entering then triggers nothing - not the original, whose type is Thopter, and not the copy, which
+# has none. A second Ornithopter entering triggers the original alone: the copy never chose Thopter. Bot1's library: 10
+# after its sixteen-card opening hand, 9 at the end.
+
+[Variant]
+Bot1: hand 16
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Lotus Petal
+Sol Ring
+Mana Crypt
+Ornithopter
+Kindred Discovery
+Opalescence
+Mirrorweave
+Memnite
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kindred Discovery.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(Thopter)
+? Bot1.Library.Count = 10
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lotus Petal.Activate(Color: White)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Opalescence.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mirrorweave.Cast(Kindred Discovery)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Kindred Discovery; Kindred Discovery; Mana Crypt; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Opalescence; Sol Ring
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 10
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 9

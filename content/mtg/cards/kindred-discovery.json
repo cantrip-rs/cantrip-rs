@@ -1,0 +1,6 @@
+{
+  "name": "Kindred Discovery",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose a creature type.\nWhenever a creature you control of the chosen type enters or attacks, draw a card."
+}

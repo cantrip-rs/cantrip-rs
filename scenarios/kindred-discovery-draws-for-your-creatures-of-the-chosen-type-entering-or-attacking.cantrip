@@ -1,0 +1,75 @@
+# Kindred Discovery: "As this enchantment enters, choose a creature type. Whenever a creature you control of the chosen type
+# enters or attacks, draw a card." Bot1 chooses Thopter (CR 614.12a). Its Ornithopter (a Thopter) entering draws a card;
+# its Memnite (a Construct) entering draws nothing. Bot2's Ornithopter entering on turn 2 is not "you control" and draws
+# nothing. On turn 3 Bot1 attacks with both Ornithopter and Memnite: each attacker is its own event (CR 508.3a), and only the
+# Thopter's draws a card. On turn 4 Bot2's Ornithopter attacks Bot1: not Bot1's, no card. The draws are Bot1's library
+# count: 15 after the opening hand, then 14 (Ornithopter enters), 13 (the turn-3 draw), 12 (Ornithopter attacks).
+
+[Bot1 Deck]
+Kindred Discovery
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Memnite
+Island
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kindred Discovery.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(Thopter)
+? Bot1.Library.Count = 15
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 14
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 14
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Library.Count = 14
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 13
+Bot1.Attack(Ornithopter; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 12
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Library.Count = 12
+Bot2.Library.Count = 12
+Bot2.Life = 19

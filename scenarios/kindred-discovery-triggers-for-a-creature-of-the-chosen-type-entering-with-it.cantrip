@@ -1,0 +1,94 @@
+# Kindred Discovery: "if it is entering the battlefield at the same time as any creatures of the chosen type, its last
+# ability will trigger" (the 2022-06-10 ruling): the type is chosen before it enters (CR 614.12a), and every permanent on the
+# battlefield after the event, the newcomers included, is checked for enters abilities that match it (CR 603.6a). Bot1's
+# Kindred Discovery chooses Thopter, and its Ornithopter entering draws a card. Two Disenchants put both into the graveyard,
+# and Faith's Reward returns them together: Kindred Discovery chooses Thopter again as it enters, and the Ornithopter
+# entering beside it draws a card. Bot1's library: 10 after its fifteen-card opening hand, 9, then 8.
+
+[Variant]
+Bot1: hand 15
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Lotus Petal
+Sol Ring
+Mana Crypt
+Kindred Discovery
+Ornithopter
+Disenchant
+Disenchant
+Faith's Reward
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kindred Discovery.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(Thopter)
+? Bot1.Library.Count = 10
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 9
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Disenchant.Cast(Kindred Discovery)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: White)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Disenchant.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Faith's Reward.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Thopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Battlefield.Kindred Discovery.ChosenSubtype = Thopter
+Bot1.Graveyard = Faith's Reward; Disenchant; Disenchant
