@@ -33,12 +33,10 @@ fn tokens_under_your_control_while_solved(q: &dyn Query, me: &Asker, proposal: &
 }
 
 /// "... those tokens plus a Clue token are created instead" (CR 614.1a): one Clue more in the same event, however many kinds of token it
-/// makes (`TokenCreation::plus`).
-fn plus_a_clue(q: &dyn Query, me: &Asker, p: &mut Proposal) {
-    if let Proposal::TokenCreation(t) = p {
-        let clue = q.card_id(&tokens::CLUE);
-        t.plus = Some((clue, q.token_copy(clue, me.source)));
-    }
+/// makes (`Plus::one`).
+fn plus_a_clue(q: &dyn Query, me: &Asker, _: &TokenCreation) -> Vec<Plus> {
+    let clue = q.card_id(&tokens::CLUE);
+    vec![Plus::one(clue, q.token_copy(clue, me.source))]
 }
 
 pub static CARD: CardDef = CardDef {
@@ -50,8 +48,7 @@ pub static CARD: CardDef = CardDef {
         ),
         solved::to_solve(three_or_more_detectives, "To solve \u{2014} You control three or more Detectives. (If unsolved, solve at the beginning of your end step.)"),
     ],
-    replacements: &[replacement(
-        ReplacementKind::TokenCreation,
+    replacements: &[plus_tokens(
         tokens_under_your_control_while_solved,
         plus_a_clue,
         "creates those tokens plus a Clue token instead",

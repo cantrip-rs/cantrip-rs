@@ -1140,6 +1140,21 @@ change that source or classification. All components are recorded and announced 
 immediately after that event (CR 615.5), so Divine Deflection remains a separate damage event. Ordinary replacement
 `then` callbacks keep their instruction verification and do not implicitly acquire simultaneous damage semantics.
 
+A token creation grows the same way (CR 614.1a). Its tokens are one event per player, a group per definition and copy
+(`replace::token_batch`), and an effect that applies reshapes every group it applies to (`apply`: Doubling Season's count,
+Draconic Visitor's definition) and may add tokens to the event beside them: a static ability's query-only `plus` callback
+(`ReplacementDef::plus`, `plus_tokens`), asked of each group as the effect left it, returns `Plus` groups. One for the
+event (`PlusCount::OneForTheEvent`: "those tokens plus a Clue token", Quina, Case of the Pilfered Proof, Worldwalker Helm)
+is added once however many groups asked for it; one for the group (`PlusCount::ForTheGroup(n)`: "that many" Squirrels,
+the Food and Treasure of Academy Manufactor's "instead create one of each", whose `apply` has made the group the Clues) is
+added per group with its count. Every added group is a group of the event from then
+on (`replace::apply_to_each_part`): the effects not yet applied meet it (CR 616.1f) - Doubling Season after Manufactor
+doubles the Food and Treasure Manufactor added - and the effects already applied, the one that added it among them, do
+not (CR 614.5), so two Manufactors make three of each and stop. The tokens all enter together, one creation. A group added
+for a group stands for the tokens asked for that its group stands for (the host an instruction attaches a token to, the
+defender it enters attacking), dealt out in turn as Doubling Season's extra tokens are; one added for the event stands
+for none.
+
 A delayed triggered ability waits as a `Delayed` record in the state, on no object (CR 603.7): once at the next such step
 (`DelayedWhen::Step`), at each such step for the rest of the game (`EachStep`: paradigm, CR 702.192a, which goes on whatever
 happens to the card it came from; Cyclopean Tomb's "at the beginning of each of your upkeeps for the rest of the game",

@@ -17,7 +17,7 @@ use cantrip_state::*;
 use crate::card::*;
 use crate::event::EventMask;
 use crate::game::{Game, Suspend};
-use crate::replace::{GrantedApplies, GrantedApply, GrantedDamage, GrantedReplacementDef, GrantedThen, ReplacementApplies, ReplacementApply, ReplacementDamage, ReplacementDef, ReplacementKind, ReplacementThen};
+use crate::replace::{GrantedApplies, GrantedApply, GrantedDamage, GrantedReplacementDef, GrantedThen, ReplacementApplies, ReplacementApply, ReplacementDamage, ReplacementDef, ReplacementKind, ReplacementPlus, ReplacementThen};
 
 /// The tap symbol, {T} (CR 107.5).
 pub const TAP: Cost = Cost { tap: true, ..Cost::NONE };
@@ -1296,6 +1296,12 @@ impl StaticDef {
 /// reshapes it. `hint` is what it does in a few words.
 pub const fn replacement(kind: ReplacementKind, applies: ReplacementApplies, apply: ReplacementApply, hint: &'static str) -> ReplacementDef {
     ReplacementDef { hint, kind, applies, apply, ..ReplacementDef::BLANK }
+}
+
+/// A replacement effect of a static ability that adds tokens to a token creation it `applies` to and leaves the tokens asked
+/// for as they are (CR 614.1a): "those tokens plus a Clue token are created instead" (`ReplacementDef::plus`).
+pub const fn plus_tokens(applies: ReplacementApplies, plus: ReplacementPlus, hint: &'static str) -> ReplacementDef {
+    ReplacementDef { hint, kind: ReplacementKind::TokenCreation, applies, plus: Some(plus), ..ReplacementDef::BLANK }
 }
 
 /// One mana replacement choosing among source-dependent output types while retaining the amount.

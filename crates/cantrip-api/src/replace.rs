@@ -226,7 +226,8 @@ pub struct DamageEvent {
     pub shielded: Option<ObjectId>,
 }
 
-/// Tokens about to be created (CR 111.1, 614.1a): `count` of one definition under one player.
+/// Tokens about to be created (CR 111.1, 614.1a): `count` of one definition under one player, one group of the creation
+/// event. Tokens an effect adds to the event are its `ReplacementDef::plus`, not a change to the group.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TokenCreation {
     pub controller: PlayerId,
@@ -235,12 +236,45 @@ pub struct TokenCreation {
     /// Copy values used by token-creation replacements (CR 707.2). An effect that replaces the token with a definition
     /// of its own sets them to that token under its source's words (`Query::token_copy`, CR 612.4).
     pub copy: Option<Copiable>,
-    /// "Those tokens plus a [token] are created instead" (CR 614.1a): one more token of this definition, with these copy
-    /// values, created under the same player in the same event. An effect sets it on the groups it applies to; the event
-    /// gains a single such token however many of its groups the effect applied to, and the effects not yet applied meet
-    /// that token too (CR 616.1f). Its copy values are the token under the effect's source's words (`Query::token_copy`):
-    /// a text change on the source changes the token it adds (CR 612.4, 612.2a).
-    pub plus: Option<(CardId, Option<Copiable>)>,
+}
+
+/// Tokens a replacement effect adds to a token creation (CR 614.1a), created under the same player in the same event as
+/// the group it applied to (`ReplacementDef::plus`): "those tokens plus a Clue token are created instead", "instead create
+/// one of each". Each is a group of the event from then on: the effects that have not yet applied to the event meet it
+/// (CR 616.1f), and the one that added it, having had its opportunity at the event, does not (CR 614.5). Its copy values
+/// are the token under the effect's source's words (`Query::token_copy`): a text change on the source changes the token it
+/// adds (CR 612.4, 612.2a).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Plus {
+    pub token: CardId,
+    pub copy: Option<Copiable>,
+    pub count: PlusCount,
+}
+
+/// How many tokens a replacement effect adds (`Plus`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PlusCount {
+    /// "Those tokens plus a [token]" (Quina, Qu Gourmet; Case of the Pilfered Proof; Worldwalker Helm): one, for the whole
+    /// event, however many of its groups the effect applied to - the event gains the ones the effect names for the first
+    /// group it names any for, each of them once. It is made for none of the tokens asked for.
+    OneForTheEvent,
+    /// "That many" (Chatterfang, Squirrel General), the Food and Treasure of "instead create one of each" (Academy
+    /// Manufactor, whose `apply` makes the group the Clues): this many for the
+    /// group the effect applied to, made for its tokens in turn - so what the instruction says of a token asked for (the
+    /// player it enters attacking, the host it enters attached to) it says of the tokens made for it.
+    ForTheGroup(u32),
+}
+
+impl Plus {
+    /// "Those tokens plus a [token]": one token for the event (`PlusCount::OneForTheEvent`).
+    pub const fn one(token: CardId, copy: Option<Copiable>) -> Plus {
+        Plus { token, copy, count: PlusCount::OneForTheEvent }
+    }
+
+    /// `count` tokens for the group (`PlusCount::ForTheGroup`).
+    pub const fn that_many(token: CardId, copy: Option<Copiable>, count: u32) -> Plus {
+        Plus { token, copy, count: PlusCount::ForTheGroup(count) }
+    }
 }
 
 /// Life a player is about to gain or lose (CR 119.3, 614.1a): by an effect, as a cost (CR 119.4: paying life is losing
@@ -462,6 +496,10 @@ pub type ReplacementThen = fn(&mut dyn Game, &Asker, &Proposal, &Proposal);
 /// `then` that calls `Game::damage` instead deals a separate event.
 pub type ReplacementDamage = fn(&dyn Query, &Asker, &DamageEvent, &DamageEvent) -> Vec<DamageComponent>;
 
+/// The tokens an effect adds to a token creation (CR 614.1a), asked of each group of the event it applies to, as the effect
+/// has left that group (see [`Plus`]). Query-only, as `apply` is: what it returns is created with the event.
+pub type ReplacementPlus = fn(&dyn Query, &Asker, &TokenCreation) -> Vec<Plus>;
+
 /// A component introduced while replacing damage (CR 614.6, 614.9).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DamageComponent {
@@ -518,6 +556,8 @@ pub struct ReplacementDef {
     pub afterward: Option<ReplacementThen>,
     /// Additional components of a damage event; see [`ReplacementDamage`].
     pub damage: Option<ReplacementDamage>,
+    /// Tokens added to a token creation; see [`ReplacementPlus`].
+    pub plus: Option<ReplacementPlus>,
     /// "You may ... instead" (CR 614.1a): the effect's "you", its source's controller (CR 109.5), is asked this as the effect would apply, and declining it
     /// leaves the event as it was, for the other effects (CR 616.1). Dredge's and Abundance's.
     pub optional: Option<&'static Question>,
@@ -720,6 +760,7 @@ impl ReplacementDef {
         then: None,
         afterward: None,
         damage: None,
+        plus: None,
         optional: None,
         in_graveyard: false,
     };

@@ -396,6 +396,7 @@ static NO_REPLACEMENT: ReplacementDef = ReplacementDef {
     then: None,
     afterward: None,
     damage: None,
+    plus: None,
     optional: None,
     in_graveyard: false,
 };
@@ -1810,25 +1811,48 @@ fn used_up(cx: &mut Cx, timestamp: u32) {
 /// that apply to any of the groups and have not yet applied to the event; the affected player, the one whose tokens they
 /// are, chooses one where there are several (CR 616.1); its "you may" is asked once; and it applies to every group it
 /// applies to then, after which it has applied to the whole event and applies to none of it again (CR 614.5).
-fn apply_to_parts(cx: &mut Cx, parts: &mut Vec<Proposal>) {
-    cx.instruction(|cx| cx.own_text(false, |cx| apply_to_each_part(cx, parts)), |_| true);
+///
+/// The tokens an effect adds to the event (`ReplacementDef::plus`) are groups of it from then on, after the others in
+/// `parts`: the effects that have not yet applied to the event meet them (CR 616.1f), and those that have, the one that added
+/// them among them, do not (CR 614.5). Beside each group, `made_for` holds the token asked for that its tokens are made for
+/// (`token_batch`), which a group added for a group (`PlusCount::ForTheGroup`) takes from it; none for a token added for the
+/// whole event.
+fn apply_to_parts(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec<Option<usize>>) {
+    cx.instruction(|cx| cx.own_text(false, |cx| apply_to_each_part(cx, parts, made_for)), |_| true);
 }
 
-/// The token an effect that just applied added to the event ("those tokens plus a [token]", `TokenCreation::plus`), as a
-/// group of its own: one, however many of the event's groups set it, each mark cleared.
-fn take_plus(parts: &mut Vec<Proposal>) {
-    let mut added: Option<TokenCreation> = None;
-    for part in parts.iter_mut() {
-        if let Proposal::TokenCreation(t) = part
-            && let Some((token, copy)) = t.plus.take()
-        {
-            added.get_or_insert(TokenCreation { controller: t.controller, token, count: 1, copy, plus: None });
+/// What a printed effect that has just applied to a group of a token creation adds to the event (`ReplacementDef::plus`),
+/// asked of the group as the effect left it, with the "you" `apply` had: a group for each `PlusCount::ForTheGroup`, made
+/// for what this group is made for, into `added`; and the tokens for the event (`PlusCount::OneForTheEvent`) into `once`,
+/// taken from the first group the effect names any for - the event gains them once, however many of its groups the effect
+/// applied to.
+fn plus_of(
+    cx: &Cx,
+    source: ObjectId,
+    index: u8,
+    part: &Proposal,
+    made_for: Option<usize>,
+    added: &mut Vec<(TokenCreation, Option<usize>)>,
+    once: &mut Option<Vec<TokenCreation>>,
+) {
+    let def = printed_replacement(cx, source, index);
+    let (Some(plus), Proposal::TokenCreation(t)) = (def.plus, part) else { return };
+    let asker = Asker { instance: None, source, controller: printed_controller(cx, source, index, part), by: printed_link(cx, source, index), spell: false };
+    let mut for_the_event = Vec::new();
+    for p in plus(cx, &asker, t) {
+        let group = |count| TokenCreation { controller: t.controller, token: p.token, copy: p.copy, count };
+        match p.count {
+            PlusCount::OneForTheEvent => for_the_event.push(group(1)),
+            PlusCount::ForTheGroup(0) => {}
+            PlusCount::ForTheGroup(n) => added.push((group(n), made_for)),
         }
     }
-    parts.extend(added.map(Proposal::TokenCreation));
+    if once.is_none() && !for_the_event.is_empty() {
+        *once = Some(for_the_event);
+    }
 }
 
-fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>) {
+fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec<Option<usize>>) {
     let mut applied: Vec<Applied> = cx.lineage.clone();
     loop {
         let mut found: Vec<Vec<Candidate>> = parts.iter().map(|p| candidates(cx, p, &applied, None, [None; 8])).collect();
@@ -1857,12 +1881,18 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>) {
                 if !printed_taken(cx, source, index, &parts[at]) {
                     continue;
                 }
+                let (mut added, mut once) = (Vec::new(), None);
                 for j in (0..parts.len()).filter(|&j| meets(j)) {
-                    let mut added = Vec::new();
+                    let mut damage = Vec::new();
                     // Only a damage replacement adds damage (`ReplacementDef::with_damage`); these are no damage.
-                    apply_printed(cx, &mut parts[j], source, index, &applied, &mut added);
+                    apply_printed(cx, &mut parts[j], source, index, &applied, &mut damage);
+                    plus_of(cx, source, index, &parts[j], made_for[j], &mut added, &mut once);
                 }
-                take_plus(parts);
+                let added = added.into_iter().chain(once.into_iter().flatten().map(|t| (t, None)));
+                for (t, from) in added {
+                    parts.push(Proposal::TokenCreation(t));
+                    made_for.push(from);
+                }
             }
             Origin::Granted(timestamp) => {
                 let Some((&e, def)) = granted(cx, timestamp) else { continue };
@@ -1873,10 +1903,10 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>) {
                     let mut added = Vec::new();
                     took |= apply_granted(cx, &mut parts[j], source, e, def, &applied, false, &mut added);
                 }
+                // Only a static ability's effect adds tokens (`ReplacementDef::plus`).
                 if took && def.once {
                     used_up(cx, timestamp);
                 }
-                take_plus(parts);
             }
             // Only a printed or a lasting effect replaces anything but a zone change or damage.
             _ => {}
@@ -2353,8 +2383,9 @@ pub fn draw_replaced(cx: &mut Cx, player: PlayerId) -> bool {
 ///
 /// Beside each token made is the token asked for that it is one of "those tokens" for (CR 614.1a: an effect that changes how
 /// many or what kind of tokens are made still makes those tokens), as its place in `tokens`: a run's tokens are dealt out
-/// over the places of its run in turn, so under Doubling Season each place asked for has two. A token an effect added to
-/// the event ("those tokens plus a [token]") stands for none.
+/// over the places of its run in turn, so under Doubling Season each place asked for has two. A token an effect added for a
+/// group ("that many", "one of each": `PlusCount::ForTheGroup`) stands for the tokens asked for that the group stands for,
+/// dealt out over them in the same way; one added for the whole event ("those tokens plus a [token]") stands for none.
 pub fn token_batch(cx: &mut Cx, tokens: &[(CardId, Option<Copiable>, PlayerId)]) -> Option<(Vec<(CardId, Option<Copiable>, PlayerId)>, Vec<Option<usize>>)> {
     if !possible(cx, None) {
         return None;
@@ -2371,11 +2402,11 @@ pub fn token_batch(cx: &mut Cx, tokens: &[(CardId, Option<Copiable>, PlayerId)])
             count += 1;
             i += 1;
         }
-        groups.push(TokenCreation { controller, token, copy, count, plus: None });
+        groups.push(TokenCreation { controller, token, copy, count });
     }
     let mut after = groups.clone();
-    // The groups an effect added to the event ("those tokens plus a [token]").
-    let mut added: Vec<TokenCreation> = Vec::new();
+    // The groups an effect added to the event (`ReplacementDef::plus`), each with the run its tokens are made for, if any.
+    let mut added: Vec<(TokenCreation, Option<usize>)> = Vec::new();
     // Each player's, the affected player's (CR 616.1), in the order they first appear.
     let mut done: Vec<PlayerId> = Vec::new();
     for g in &groups {
@@ -2385,12 +2416,13 @@ pub fn token_batch(cx: &mut Cx, tokens: &[(CardId, Option<Copiable>, PlayerId)])
         done.push(g.controller);
         let theirs: Vec<usize> = (0..groups.len()).filter(|&j| groups[j].controller == g.controller).collect();
         let mut parts: Vec<Proposal> = theirs.iter().map(|&j| Proposal::TokenCreation(groups[j])).collect();
-        apply_to_parts(cx, &mut parts);
-        let mut parts = parts.into_iter().map(|part| match part {
-            Proposal::TokenCreation(t) => t,
+        let mut made_for: Vec<Option<usize>> = theirs.iter().map(|&j| Some(j)).collect();
+        apply_to_parts(cx, &mut parts, &mut made_for);
+        let mut parts = parts.into_iter().zip(made_for).map(|(part, run)| match part {
+            Proposal::TokenCreation(t) => (t, run),
             _ => unreachable!("an effect cannot change the kind of the event"),
         });
-        for (&j, t) in theirs.iter().zip(parts.by_ref()) {
+        for (&j, (t, _)) in theirs.iter().zip(parts.by_ref()) {
             after[j] = t;
         }
         added.extend(parts);
@@ -2406,9 +2438,9 @@ pub fn token_batch(cx: &mut Cx, tokens: &[(CardId, Option<Copiable>, PlayerId)])
         out.extend(std::iter::repeat((a.token, a.copy, b.controller)).take(a.count as usize));
         stands_for.extend((0..a.count as usize).map(|t| Some(start + t % b.count as usize)));
     }
-    for a in &added {
+    for &(a, run) in &added {
         out.extend(std::iter::repeat((a.token, a.copy, a.controller)).take(a.count as usize));
-        stands_for.extend(std::iter::repeat_n(None, a.count as usize));
+        stands_for.extend((0..a.count as usize).map(|t| run.map(|j| starts[j] + t % groups[j].count as usize)));
     }
     Some((out, stands_for))
 }

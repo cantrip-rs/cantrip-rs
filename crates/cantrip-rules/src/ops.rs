@@ -3279,8 +3279,8 @@ pub fn create_tokens_attached(cx: &mut Cx, tokens: &[(CardId, PlayerId, ObjectId
 
 /// `create_tokens_worded`, each token an effect says is created attached to a host entering so (CR 303.4): `hosts` are
 /// the hosts of the tokens asked for, by place in `tokens` (none when empty), and each token made enters attached to the
-/// host of the token asked for that it is one of "those tokens" for (`replace::token_batch`; a token an effect added to
-/// the event has none). An Aura only if it could legally enchant its host as it enters, and not created otherwise
+/// host of the token asked for that it is one of "those tokens" for, or that an effect added it for (`replace::token_batch`;
+/// a token an effect added for the whole event has none). An Aura only if it could legally enchant its host as it enters, and not created otherwise
 /// (CR 303.4i); an Equipment if it could equip it, and unattached otherwise (CR 301.5e); a Fortification follows the
 /// same rule for a land (CR 301.6); anything else enters unattached (CR 303.4h). The choice is the effect's, not a target
 /// (hexproof does not matter).
@@ -6041,11 +6041,12 @@ pub fn enter_attacking(cx: &mut Cx, entered: &[ObjectId], defender: Target) {
 }
 
 /// `enter_attacking` for tokens created together with an entry each (`create_tokens_attacking_each`, CR 508.4). `places[i]`
-/// is the entry `created[i]` is one of "those tokens" for (`replace::token_batch`), none for a token a replacement added of
-/// its own. The first token made for an entry attacks its defender, as the effect says. A further one a replacement made
-/// for it (Doubling Season) attacks the defender too when the effect names exactly one ("attacking that opponent"), and
-/// otherwise what its controller chooses among what the entry allows ("that player or a planeswalker they control"). One
-/// a replacement added (Quina's Frog) is made for no entry, so the effect specifies nothing it attacks: its controller
+/// is the entry `created[i]` is one of "those tokens" for, or that a replacement added it for (Chatterfang's "that many"
+/// Squirrels, `PlusCount::ForTheGroup`), through `replace::token_batch`; none for a token a replacement added for the
+/// whole event. The first token made for an entry attacks its defender, as the effect says. A further one a replacement made
+/// for it (Doubling Season, Chatterfang) attacks the defender too when the effect names exactly one ("attacking that
+/// opponent"), and otherwise what its controller chooses among what the entry allows ("that player or a planeswalker they
+/// control"). One a replacement added for the event (Quina's Frog) is made for no entry, so the effect specifies nothing it attacks: its controller
 /// chooses among everything it could (`enter_attacking_by_choice`). Each choice is made as the token enters, before its
 /// entry is matched (CR 603.6a).
 fn enter_attacking_each(cx: &mut Cx, created: &[ObjectId], places: &[Option<usize>], entries: &[EntersAttacking]) {
