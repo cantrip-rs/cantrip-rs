@@ -5560,9 +5560,10 @@ fn mana_activation_cost(cx: &Cx, changers: &[ObjectId], player: PlayerId, costed
 /// `apply_cost_changes_total` with the least the total may come to (`CostDelta::at_least`) not yet applied but returned, for
 /// a cast whose own reductions (harmonize, emerge, a sacrifice for each) are still to come: that least is applied once they
 /// are (CR 601.2f).
-/// `split`: the halves the payer chose of the hybrid symbols the reductions are by (CR 118.7e, `announce_reduction`).
-fn apply_cost_changes_before_least(cx: &Cx, player: PlayerId, costed: Costed, cost: ManaCost, targets: &[Target], split: &[bool]) -> (ManaCost, u32, u8) {
-    change_parts_split(cx, &cost_change_sources(cx), player, costed, cost, None, targets, split)
+/// `split`: the halves the payer chose of the hybrid symbols the reductions are by (CR 118.7e, `announce_reduction`); `lost`:
+/// the generic mana the order the payer chose applies them in takes off less than the cheapest (`announce_order`).
+fn apply_cost_changes_before_least(cx: &Cx, player: PlayerId, costed: Costed, cost: ManaCost, targets: &[Target], split: &[bool], lost: u32) -> (ManaCost, u32, u8) {
+    change_parts_split(cx, &cost_change_sources(cx), player, costed, cost, None, targets, split, lost)
 }
 
 /// The total cost brought up to the least mana an effect says it costs (CR 601.2f, `CostDelta::at_least`): generic mana
@@ -6288,10 +6289,11 @@ fn change_parts(
     face: Option<CardId>,
     targets: &[Target],
 ) -> (ManaCost, u32, u8) {
-    change_parts_split(cx, sources, player, costed, cost, face, targets, &[])
+    change_parts_split(cx, sources, player, costed, cost, face, targets, &[], 0)
 }
 
-/// `change_parts` with the reductions by hybrid mana split as `split` says (CR 118.7e, `split_reduction`).
+/// `change_parts` with the reductions by hybrid mana split as `split` says (CR 118.7e, `split_reduction`), applied in an
+/// order that takes `lost` less generic mana off than the cheapest (`order_losses`, CR 601.2f; 0 for the cheapest).
 #[allow(clippy::too_many_arguments)]
 fn change_parts_split(
     cx: &Cx,
@@ -6302,8 +6304,9 @@ fn change_parts_split(
     face: Option<CardId>,
     targets: &[Target],
     split: &[bool],
+    lost: u32,
 ) -> (ManaCost, u32, u8) {
-    change_parts_announced(cx, sources, player, costed, cost, face, targets, split, &ManaCost::ZERO)
+    change_parts_announced(cx, sources, player, costed, cost, face, targets, split, &ManaCost::ZERO, lost)
 }
 
 /// The symbols an ability's own cost change adds that are announced as it is proposed (`own_ways_of_paying`, CR 118.13a,
@@ -6329,18 +6332,24 @@ fn change_parts_announced(
     targets: &[Target],
     split: &[bool],
     announced: &ManaCost,
+    lost: u32,
 ) -> (ManaCost, u32, u8) {
     let d = deltas(cx, sources, player, costed, face, targets);
     let more = without_announced(d.more, announced);
     let less = split_reduction(&d.less, split);
     // An increase is not X's (Atalya's ruling): `plus` keeps its generic mana out of X's.
-    let cost = cost.plus(&more);
-    let mut first = cost;
-    any_announcement(&cost, &less, &d.colored, &mut |c| {
+    let first = first_announcement(&cost.plus(&more), &less, &d.colored);
+    (reduced_in_order(first, &less, &d.colored, lost, d.discount), d.life, d.least)
+}
+
+/// The first of `announcements`: a cost whose symbols the cast announced already (CR 601.2b) is itself.
+fn first_announcement(cost: &ManaCost, less: &ManaCost, colored: &[u32; 5]) -> ManaCost {
+    let mut first = *cost;
+    any_announcement(cost, less, colored, &mut |c| {
         first = c;
         true
     });
-    (reduced(first, &less, &d.colored, d.discount), d.life, d.least)
+    first
 }
 
 /// Whether `covered` holds for `change_parts` at some announcement of the hybrid symbols a reduction meets (CR 601.2b,
@@ -6377,12 +6386,20 @@ fn change_any_announced(
 ) -> bool {
     let d = deltas_as(cx, sources, player, costed, face, targets, announced);
     let cost = cost.plus(&without_announced(d.more, own));
+    // Each effect's reduction, where the order the player applies them in may change the total (CR 601.2f).
+    let effects = if d.ordered { reduction_effects(cx, sources, player, costed, face, targets, announced) } else { Vec::new() };
     // Each way the payer could split a reduction by hybrid mana (CR 118.7e).
     let n = reduction_choices(&d.less).min(8);
     (0u32..1 << n).any(|mask| {
         let split: Vec<bool> = (0..n).map(|i| mask & (1 << i) != 0).collect();
         let less = split_reduction(&d.less, &split);
-        any_announcement(&cost, &less, &d.colored, &mut |c| covered(reduced(c, &less, &d.colored, d.discount), d.least))
+        any_announcement(&cost, &less, &d.colored, &mut |c| {
+            if !d.ordered {
+                return covered(reduced(c, &less, &d.colored, d.discount), d.least);
+            }
+            // Each order the reductions could be applied in (CR 601.2f).
+            order_losses(&c, &effects, &split).into_iter().any(|lost| covered(reduced_in_order(c, &less, &d.colored, lost, d.discount), d.least))
+        })
     })
 }
 
@@ -6451,9 +6468,15 @@ fn any_announcement(cost: &ManaCost, less: &ManaCost, colored: &[u32; 5], f: &mu
 /// order, and only between those and a colored reduction that takes generic mana where the color is missing (CR 118.7c)
 /// does the order change the total. Applied first, they take off what they can before the other could take that color
 /// instead, which leaves the other more to take off the generic mana: of every order, the one that leaves the least to pay
-/// (the colored mana left is the same in every order, and the generic mana is least).
+/// (the colored mana left is the same in every order, and the generic mana is least). That is the default; the player may
+/// choose another as the spell is cast (`announce_order`, `reduced_in_order`).
 fn reduced(cost: ManaCost, less: &ManaCost, colored: &[u32; 5], discount: u32) -> ManaCost {
-    let mut cost = reduce(reduce_colored(cost, colored), less);
+    reduced_in_order(cost, less, colored, 0, discount)
+}
+
+/// `reduced` in an order the player chose that takes `lost` less generic mana off (`order_losses`, CR 601.2f).
+fn reduced_in_order(cost: ManaCost, less: &ManaCost, colored: &[u32; 5], lost: u32, discount: u32) -> ManaCost {
+    let mut cost = reduce_losing(reduce_colored(cost, colored), less, lost);
     // "Can't reduce the mana in that cost to less than one mana": applied to the cost the other changes left (CR 601.2f).
     if discount > 0 {
         let room = cost.mana_value().saturating_sub(1);
@@ -6493,6 +6516,31 @@ fn deltas_watched(
     targets: &[Target],
     announced: Option<&Obj>,
     watching: Option<&Watching>,
+) -> Deltas {
+    deltas_each(cx, sources, player, costed, face, targets, announced, watching, None)
+}
+
+/// Each cost change that applies (CR 601.2f), one `CostDelta` for each effect, in the order `deltas` adds them: for the
+/// orders the player could apply the reductions in (`order_losses`), asked only where that order could matter
+/// (`Deltas::ordered`).
+fn reduction_effects(cx: &Cx, sources: &[ObjectId], player: PlayerId, costed: Costed, face: Option<CardId>, targets: &[Target], announced: Option<&Obj>) -> Vec<CostDelta> {
+    let mut each = Vec::new();
+    deltas_each(cx, sources, player, costed, face, targets, announced, None, Some(&mut each));
+    each
+}
+
+/// `deltas_watched`, each effect's change also put in `each` where it is given.
+#[allow(clippy::too_many_arguments)]
+fn deltas_each(
+    cx: &Cx,
+    sources: &[ObjectId],
+    player: PlayerId,
+    costed: Costed,
+    face: Option<CardId>,
+    targets: &[Target],
+    announced: Option<&Obj>,
+    watching: Option<&Watching>,
+    mut each: Option<&mut Vec<CostDelta>>,
 ) -> Deltas {
     // The thing costed is its own source for the changes it carries itself (affinity; an ability's own, channel's).
     let (id, ability) = match costed {
@@ -6576,15 +6624,21 @@ fn deltas_watched(
     let mut life = 0u32;
     let mut least = 0u8;
     let mut discount = 0u32;
+    let (mut only, mut spilling) = (false, false);
     let mut add = |delta: CostDelta| {
         more = more.plus(&delta.more);
         less = less.plus(&delta.less);
         for (c, n) in colored.iter_mut().zip(delta.less_colored) {
             *c += n;
         }
+        only |= delta.less_colored != [0; 5];
+        spilling |= spills_colored(&delta.less);
         life += delta.life as u32;
         least = least.max(delta.at_least);
         discount += delta.less_to_one;
+        if let Some(each) = each.as_deref_mut() {
+            each.push(delta);
+        }
     };
     for change in own {
         add(change(q, id, player, costed, targets));
@@ -6629,13 +6683,23 @@ fn deltas_watched(
         }
     }
     // Increases, then reductions (CR 601.2f), applied by the caller. Reductions of generic and colored mana commute, so the
-    // order the player could apply them in changes nothing; one of colored mana only is applied before them (`reduced`).
-    Deltas { more, less, colored, life, least, discount }
+    // order the player could apply them in changes nothing - but for a reduction of colored mana only beside a colored one
+    // that takes generic mana where the color is missing (`ordered`, `order_losses`).
+    Deltas { more, less, colored, life, least, discount, ordered: only && spilling }
+}
+
+/// Whether a reduction `less` takes colored mana that, where the cost lacks it, comes off generic mana instead (CR 118.7c,
+/// 118.7e-f): a colored, hybrid with a colored half, monocolored hybrid or Phyrexian symbol.
+fn spills_colored(less: &ManaCost) -> bool {
+    less.symbols[..5].iter().chain(&less.phyrexian).chain(&less.twobrid).any(|&n| n > 0)
+        || less.hybrid.iter().flatten().any(|&(a, b)| a != Mana::C || b != Mana::C)
 }
 
 /// What the cost changes come to (CR 601.2f, `CostDelta`, summed): the mana they add, the mana they take off, the colored
 /// mana they take off that reduces only colored mana (`CostDelta::less_colored`), the life they add (CR 118.8), the least the
-/// total may come to (`CostDelta::at_least`), and the "less to one" reduction.
+/// total may come to (`CostDelta::at_least`), and the "less to one" reduction. `ordered`: whether a reduction of colored mana
+/// only and one that may take generic mana for a missing color both apply, so that the order the player applies them in
+/// (CR 601.2f) may change the total (`order_losses`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct Deltas {
     more: ManaCost,
@@ -6644,10 +6708,112 @@ struct Deltas {
     life: u32,
     least: u8,
     discount: u32,
+    ordered: bool,
 }
 
 impl Deltas {
-    const NONE: Deltas = Deltas { more: ManaCost::ZERO, less: ManaCost::ZERO, colored: [0; 5], life: 0, least: 0, discount: 0 };
+    const NONE: Deltas = Deltas { more: ManaCost::ZERO, less: ManaCost::ZERO, colored: [0; 5], life: 0, least: 0, discount: 0, ordered: false };
+}
+
+/// The generic mana each order the player could apply the cost reductions in (CR 601.2f: "If multiple cost reductions apply,
+/// the player may apply them in any order") takes off less than the order `reduced` applies, for `cost` (its increases added
+/// and its symbols announced, CR 601.2b) under the reductions `effects`, one for each effect (`reduction_effects`), their
+/// hybrid symbols split by `split` (CR 118.7e). Each distinct amount once, least first; `[0]` where the order changes nothing.
+///
+/// Only the order between a reduction of colored mana only (`CostDelta::less_colored`) and a colored one that takes generic
+/// mana where the color is missing (CR 118.7c) changes anything: every reduction takes off what it can of each color left,
+/// so the colored mana left after all of them, and what each kind takes in all, is the same in every order; generic-only
+/// reductions and the "less to one" are subtractions from the generic mana, which commute. What changes is how much of each
+/// color the colored-only ones take, `T`: each unit they take is one the spilling ones then miss and take off the generic mana
+/// instead. All of them first takes the most, which is `reduced`'s; every other order takes `T` less by some amount, which
+/// comes off the generic mana. The amounts an order can make are not only "colored-only first" and "spilling first": with
+/// Morophon's {W}{U}{B}{R}{G}, Eluge's {U} and Avatar Aang's {W}{U}{B}{R}{G} on {W}{U}, Eluge then Morophon then Aang takes
+/// one, between Morophon first's two and Aang first's none (`order_losses` test). So every order is found: as a set of
+/// reductions applied so far, each next one taking what it can of what that set leaves, whatever order the set was applied in.
+/// Identical reductions are one kind counted, and a kind is counted at most as many times as the cost has colored symbols:
+/// a reduction applied once they are gone takes nothing, wherever it is put.
+fn order_losses(cost: &ManaCost, effects: &[CostDelta], split: &[bool]) -> Vec<u32> {
+    let symbols: [u32; 5] = std::array::from_fn(|c| cost.symbols[Color::ALL[c].mana() as usize]);
+    let colored_symbols: u32 = symbols.iter().sum();
+    // Each effect's colored reduction, split as the summed reduction is (`split_reduction`): two-color hybrid symbols in the
+    // order the effects were added, then {2/C} symbols color by color, each color's in the order of the effects.
+    let hybrids: usize = effects.iter().map(|e| e.less.hybrid.iter().flatten().count()).sum();
+    let mut twobrid_at = [0usize; 5];
+    let mut start = hybrids;
+    for (c, at) in twobrid_at.iter_mut().enumerate() {
+        *at = start;
+        start += effects.iter().map(|e| e.less.twobrid[c] as usize).sum::<usize>();
+    }
+    let mut hybrid_at = 0usize;
+    // (colored only, the amount of each color it takes off at most), the amounts capped at the cost's symbols.
+    let mut kinds: Vec<(bool, [u32; 5], u32)> = Vec::new();
+    let mut put = |only: bool, amounts: [u32; 5]| {
+        let capped: [u32; 5] = std::array::from_fn(|c| amounts[c].min(symbols[c]));
+        if capped == [0; 5] {
+            return;
+        }
+        match kinds.iter_mut().find(|(o, a, _)| *o == only && *a == capped) {
+            Some((_, _, n)) => *n = (*n + 1).min(colored_symbols),
+            None => kinds.push((only, capped, 1)),
+        }
+    };
+    for e in effects {
+        let mut bits = Vec::new();
+        for _ in e.less.hybrid.iter().flatten() {
+            bits.push(split.get(hybrid_at).copied().unwrap_or(false));
+            hybrid_at += 1;
+        }
+        for c in 0..5 {
+            for _ in 0..e.less.twobrid[c] {
+                bits.push(split.get(twobrid_at[c]).copied().unwrap_or(false));
+                twobrid_at[c] += 1;
+            }
+        }
+        let less = split_reduction(&e.less, &bits);
+        put(false, std::array::from_fn(|c| reduction_of_type(&less, Color::ALL[c].mana())));
+        put(true, e.less_colored);
+    }
+    if !kinds.iter().any(|k| k.0) || !kinds.iter().any(|k| !k.0) {
+        return vec![0];
+    }
+    // Every count of each kind applied so far, as a mixed-radix index, with the amounts of `T` some order of them makes.
+    let radix: Vec<usize> = kinds.iter().map(|k| k.2 as usize + 1).collect();
+    let states: usize = radix.iter().product();
+    let mut reached: Vec<Vec<u32>> = vec![Vec::new(); states];
+    reached[0].push(0);
+    let mut used = vec![0u32; kinds.len()];
+    for state in 0..states {
+        let mut rest = state;
+        for (u, &r) in used.iter_mut().zip(&radix) {
+            *u = (rest % r) as u32;
+            rest /= r;
+        }
+        if reached[state].is_empty() {
+            continue;
+        }
+        let left: [u32; 5] = std::array::from_fn(|c| symbols[c].saturating_sub(kinds.iter().zip(&used).map(|(k, &u)| k.1[c] * u).sum()));
+        let mut step = 1usize;
+        for (k, (kind, &u)) in kinds.iter().zip(&used).enumerate() {
+            if u < kind.2 {
+                let took = if kind.0 { (0..5).map(|c| kind.1[c].min(left[c])).sum() } else { 0 };
+                let next = state + step;
+                let from = reached[state].clone();
+                let to = &mut reached[next];
+                for t in from {
+                    if !to.contains(&(t + took)) {
+                        to.push(t + took);
+                    }
+                }
+            }
+            step *= radix[k];
+        }
+    }
+    let taken = &reached[states - 1];
+    let most = taken.iter().copied().max().unwrap_or(0);
+    let mut losses: Vec<u32> = taken.iter().map(|&t| most - t).collect();
+    losses.sort_unstable();
+    losses.dedup();
+    losses
 }
 
 /// The two-color hybrid symbols of `cost` a reduction `less` meets: a symbol with a half of a type whose reduction the
@@ -6829,7 +6995,15 @@ fn announced_hybrids(cost: &ManaCost, less: &ManaCost) -> Vec<ManaCost> {
 /// takes off generic mana instead; a Phyrexian symbol takes off mana of its color (118.7f). Nothing goes below zero
 /// (CR 601.2f). A hybrid symbol of the cost is announced as one of its halves before the reductions (CR 601.2b): one a
 /// reduction meets is announced first (`announce_hybrids`, `announcements`), and one still a hybrid symbol here meets none.
-fn reduce(mut cost: ManaCost, by: &ManaCost) -> ManaCost {
+#[cfg(test)]
+fn reduce(cost: ManaCost, by: &ManaCost) -> ManaCost {
+    reduce_losing(cost, by, 0)
+}
+
+/// `reduce`, with `lost` less generic mana taken off: what a colored reduction takes off generic mana for a missing color is
+/// that much less where a reduction of colored mana only took the color first in an order the player chose (`order_losses`,
+/// which never makes `lost` more than that).
+fn reduce_losing(mut cost: ManaCost, by: &ManaCost, lost: u32) -> ManaCost {
     // A hybrid symbol in a reduction is split by the payer as the reduction is applied (CR 118.7e): the callers split it
     // (`split_reduction`); one that reaches here unsplit is taken at its first half.
     let by = &split_reduction(by, &[]);
@@ -6843,7 +7017,7 @@ fn reduce(mut cost: ManaCost, by: &ManaCost) -> ManaCost {
         cost.symbols[i] -= off;
         excess += n - off;
     }
-    cost.generic = cost.generic.saturating_sub(excess);
+    cost.generic = cost.generic.saturating_sub(excess.saturating_sub(lost));
     cost
 }
 
@@ -12570,7 +12744,7 @@ fn cast(
 
     // CR 601.2b, 107.4f: which Phyrexian symbols are paid with life is announced before any target.
     let before = cost.mana;
-    announce_twobrids(cx, player, spell, &mut cost.mana, any)?;
+    announce_twobrids_for(cx, player, spell, &mut cost.mana, any, None, Some(Costed::Spell(spell)))?;
     let life = announce_life(cx, player, spell, &mut cost.mana, any, Some(CostFor::Spell))?;
     if any_type_part(&mana_cost_share) {
         on_announced(&mut mana_cost_share, &before, &cost.mana, &[]);
@@ -12683,8 +12857,11 @@ fn cast(
         on_announced(&mut mana_cost_share, &before, &cost.mana, &halves);
     }
     let split = announce_reduction(cx, player, spell, Costed::Spell(spell), &cost.mana, &targets, any)?;
+    // The total in the cheapest order of the reductions; the player may choose another once every reduction is known
+    // (`announce_order`, below), and it is worked out again from `announced` then.
+    let announced = cost.mana;
     let (added_life, least);
-    (cost.mana, added_life, least) = apply_cost_changes_before_least(cx, player, Costed::Spell(spell), cost.mana, &targets, &split);
+    (cost.mana, added_life, least) = apply_cost_changes_before_least(cx, player, Costed::Spell(spell), cost.mana, &targets, &split, 0);
     if added_life > 0 {
         cost.life += added_life;
         let owed = i64::from(cost.life) + i64::from(extra.life) + i64::from(life) + i64::from(x_life);
@@ -12694,15 +12871,21 @@ fn cast(
     }
     // CR 702.180a, 601.2f: the total cost comes down by generic mana equal to the tapped creature's power, read as the total
     // cost is determined, after what raises it; colored mana never comes down.
+    // The generic mana the cast's own reductions take off after the cost changes', all of it known before the order is.
+    let mut off = 0u32;
     if let Some(creature) = reducer {
-        cost.mana.generic = cost.mana.generic.saturating_sub(reduction_of(cx, creature));
+        let reduction = reduction_of(cx, creature);
+        off += reduction;
+        cost.mana.generic = cost.mana.generic.saturating_sub(reduction);
     }
     // "This spell costs {1} less to cast for each permanent sacrificed this way" (CR 601.2f, 118.7a): a reduction by the
     // number announced, after what raises the cost.
     if less_each > 0 {
+        off += sacrificed_any_number * u32::from(less_each);
         cost.mana.generic = cost.mana.generic.saturating_sub(sacrificed_any_number * u32::from(less_each));
     }
     // "This spell costs {2} less to cast for each card exiled this way" (CR 601.2f, 118.7a): by the cards chosen, the same way.
+    off += hand_reduction;
     cost.mana.generic = cost.mana.generic.saturating_sub(hand_reduction);
     // Emerge's permanent is chosen while determining the cost: its mana value determines the reduction (CR 702.119a).
     // Other fixed-permanent choices are made as their payment operation is selected.
@@ -12712,7 +12895,16 @@ fn cast(
     // moved yet, so the permanents are still there to be read.
     if cost.emerge {
         let reduction: u32 = chosen.iter().map(|&id| cx.mana_value(id)).sum();
+        off += reduction;
         cost.mana.generic = cost.mana.generic.saturating_sub(reduction);
+    }
+    // CR 601.2f: the order the reductions apply in, the player's where the orders lock in different totals - asked now that
+    // every other reduction is known, so each option names the total it locks in. Generic reductions commute with every
+    // other, so the cost changes' total in the order chosen less `off` is that order's.
+    let lost = announce_order(cx, player, spell, Costed::Spell(spell), &announced, &targets, &split, any, off, late && cost.emerge)?;
+    if lost > 0 {
+        cost.mana = apply_cost_changes_before_least(cx, player, Costed::Spell(spell), announced, &targets, &split, lost).0;
+        cost.mana.generic = cost.mana.generic.saturating_sub(off);
     }
     // CR 601.2f: "once the total cost is determined, any effects that directly affect the total cost are applied" - the least
     // it may come to (Trinisphere), after every increase and reduction, before the total is locked in and paid.
@@ -14091,7 +14283,7 @@ fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, spell: bool, ab
 /// announced as {2} (CR 601.2f, 118.7a). They become that generic mana or their color's symbols in `cost`. The advice is
 /// the fewest paid with {2} that leave a cost the player could pay; `any`: what mana may pay it (CR 609.4b).
 fn announce_twobrids(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut ManaCost, any: AnyMana) -> R<()> {
-    announce_twobrids_for(cx, player, source, cost, any, None)
+    announce_twobrids_for(cx, player, source, cost, any, None, None)
 }
 
 // A resolving cost's purpose is explicit: neither the source's zone nor its type makes it an activation.
@@ -14105,7 +14297,10 @@ fn announcement_affordable(cx: &Cx, player: PlayerId, source: ObjectId, cost: &M
     }
 }
 
-fn announce_twobrids_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut ManaCost, any: AnyMana, purpose: Option<Paying>) -> R<()> {
+/// `costed`: what the cost is a cost of, where the cost changes in play apply to it (a spell being cast): the advice judges
+/// each announcement by the totals they could make of it (`change_any`, before any target is announced), so a {2/W} a
+/// generic reduction would take off as {2} is advised as {2}.
+fn announce_twobrids_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut ManaCost, any: AnyMana, purpose: Option<Paying>, costed: Option<Costed>) -> R<()> {
     let mut symbols: Vec<Color> = Vec::new();
     for (i, &n) in cost.twobrid.iter().enumerate() {
         for _ in 0..n {
@@ -14116,6 +14311,7 @@ fn announce_twobrids_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: 
         return Ok(());
     }
     let n = symbols.len();
+    let changers = if costed.is_some() { cost_change_sources(cx) } else { Vec::new() };
     let affordable: Vec<u8> = if n <= 8 {
         let mut masks: Vec<u32> = (0u32..1 << n).collect();
         masks.sort_by_key(|m| (m.count_ones(), *m));
@@ -14128,7 +14324,12 @@ fn announce_twobrids_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: 
                 for (i, k) in std::mem::take(&mut rest.phyrexian).into_iter().enumerate() {
                     rest.symbols[Color::ALL[i].mana() as usize] += k;
                 }
-                announcement_affordable(cx, player, source, &any.view(&rest), purpose)
+                match costed {
+                    Some(costed) => change_any(cx, &changers, player, costed, rest, None, &[], None, &mut |total, least| {
+                        announcement_affordable(cx, player, source, &any.view(&at_least(total, least)), purpose)
+                    }),
+                    None => announcement_affordable(cx, player, source, &any.view(&rest), purpose),
+                }
             })
             .map(|mask| (0..n as u8).filter(|&i| mask & (1 << i) != 0).collect())
             .unwrap_or_default()
@@ -14209,6 +14410,59 @@ fn announce_reduction(cx: &mut Cx, player: PlayerId, source: ObjectId, costed: C
         _ => return Err(Stop::Cancel),
     };
     Ok((0..n as u8).map(|i| chosen.contains(&i)).collect())
+}
+
+/// Asks the order the cost reductions are applied in, where the orders lock in different totals (CR 601.2f: "If multiple cost
+/// reductions apply, the player may apply them in any order"): only between a reduction of colored mana only and a colored
+/// one that takes generic mana for a missing color (`Deltas::ordered`, `order_losses`). Asked once every other choice the total
+/// depends on is made - the reductions' hybrid symbols split, the cast's own reductions known (harmonize, a sacrifice or an
+/// exile for each, emerge's sacrifice: `off`, the generic mana they take off) - so each option names the total it locks in:
+/// the cost changes' total in that order, less `off` (generic reductions commute with every other), with the least it may
+/// come to applied (`CostDelta::at_least`). The cheapest is first and the default (`Label::ReductionOrder`); a player may want
+/// a dearer one to spend more mana ("for each color of mana spent", converge). Where emerge's permanent is chosen only as the
+/// mana is paid (`pending_emerge`), each total is the one before it, and says so. `cost` is the total as announced, before the
+/// cost changes. The generic mana the order chosen takes off less than the cheapest; 0, asking nothing, where every order
+/// locks in the same total.
+#[allow(clippy::too_many_arguments)]
+fn announce_order(cx: &mut Cx, player: PlayerId, source: ObjectId, costed: Costed, cost: &ManaCost, targets: &[Target], split: &[bool], any: AnyMana, off: u32, pending_emerge: bool) -> R<u32> {
+    let sources = cost_change_sources(cx);
+    let d = deltas(cx, &sources, player, costed, None, targets);
+    if !d.ordered {
+        return Ok(0);
+    }
+    let effects = reduction_effects(cx, &sources, player, costed, None, targets, None);
+    let less = split_reduction(&d.less, split);
+    let first = first_announcement(&cost.plus(&d.more), &less, &d.colored);
+    // Each total once, by the order that takes the least off it.
+    let mut totals: Vec<(ManaCost, u32)> = Vec::new();
+    for lost in order_losses(&first, &effects, split) {
+        let mut total = reduced_in_order(first, &less, &d.colored, lost, d.discount);
+        total.generic = total.generic.saturating_sub(off);
+        let total = if pending_emerge { total } else { at_least(total, d.least) };
+        if !totals.iter().any(|(t, _)| *t == total) {
+            totals.push((total, lost));
+        }
+    }
+    if totals.len() < 2 {
+        return Ok(0);
+    }
+    // Advice: the cheapest the player could pay.
+    let affordable: Vec<u8> = totals.iter().position(|(t, _)| can_afford(cx, player, source, &any.view(t))).map(|i| vec![i as u8]).unwrap_or_default();
+    let ask = RequestKind::ChooseModes {
+        source,
+        modes: totals.iter().map(|&(t, _)| Label::ReductionOrder(t, pending_emerge)).collect(),
+        eligible: (0..totals.len() as u8).collect(),
+        count: 1,
+        at_most: 1,
+        affordable,
+        additional_cost: true,
+        repeat: false,
+        pawprints: Vec::new(),
+    };
+    match cx.ask_core(player, ask, true)? {
+        Answer::Modes(chosen) => Ok(chosen.first().and_then(|&i| totals.get(i as usize)).map_or(0, |&(_, lost)| lost)),
+        _ => Err(Stop::Cancel),
+    }
 }
 
 /// Announces the half each two-color hybrid symbol of a cost is paid with (CR 601.2b), where a reduction meets it
@@ -15027,7 +15281,7 @@ fn activate(
     let changers = cost_change_sources(cx);
     (mana, added_life) = {
         // The own change's symbols are in `mana` as announced above, so they are not added again (`change_parts_announced`).
-        let (cost, life, least) = change_parts_announced(cx, &changers, player, Costed::Ability(source, ability, by), mana, None, &targets, &split, &own_ways);
+        let (cost, life, least) = change_parts_announced(cx, &changers, player, Costed::Ability(source, ability, by), mana, None, &targets, &split, &own_ways, 0);
         (at_least(cost, least), life)
     };
     let life = life + added_life;
@@ -15270,7 +15524,7 @@ fn special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Abil
     let life = announce_life(cx, player, source, &mut printed, AnyMana::No, None)?;
     announce_hybrids(cx, player, source, costed, &mut printed, &[], AnyMana::No)?;
     let split = announce_reduction(cx, player, source, costed, &printed, &[], AnyMana::No)?;
-    let (mana, _, least) = change_parts_split(cx, &cost_change_sources(cx), player, costed, printed, None, &[], &split);
+    let (mana, _, least) = change_parts_split(cx, &cost_change_sources(cx), player, costed, printed, None, &[], &split, 0);
     let mana = at_least(mana, least);
     let counter = choose_counter_kind(cx, player, source, &whole)?;
     if mana != ManaCost::ZERO {
@@ -15613,7 +15867,7 @@ fn activate_mana_as(
     announce_hybrids(cx, player, source, costed, &mut mana, &[], AnyMana::No)?;
     let split = announce_reduction(cx, player, source, costed, &mana, &[], AnyMana::No)?;
     let changers = cost_change_sources(cx);
-    let (total, added_life, least) = change_parts_split(cx, &changers, player, costed, mana, None, &[], &split);
+    let (total, added_life, least) = change_parts_split(cx, &changers, player, costed, mana, None, &[], &split, 0);
     mana = at_least(total, least);
     let life = life + added_life;
     if !can_pay_life_for(cx, player, life + whole.life, paid) {
@@ -15906,7 +16160,7 @@ fn activate_player_mana_effect(cx: &mut Cx, player: PlayerId, source: ObjectId, 
     announce_hybrids(cx, player, source, costed, &mut mana, &[], AnyMana::No)?;
     let split = announce_reduction(cx, player, source, costed, &mana, &[], AnyMana::No)?;
     let changers = cost_change_sources(cx);
-    let (total, added_life, least) = change_parts_split(cx, &changers, player, costed, mana, None, &[], &split);
+    let (total, added_life, least) = change_parts_split(cx, &changers, player, costed, mana, None, &[], &split, 0);
     let mut total = total;
     if let Some(VariableCost::SacrificeAnyNumber { less_each, .. }) = def.cost.variable {
         // A reduction past the generic mana there is takes it all, never colored mana (CR 118.7a).
@@ -18277,7 +18531,7 @@ fn pay_mana_inner(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: Ma
     // A monocolored hybrid symbol not yet announced (a cost changed after the announcement) is announced now, as the cost
     // is paid (CR 118.13b).
     if total.twobrid != [0; 5] {
-        announce_twobrids_for(cx, player, source, &mut total, helpers.any, Some(helpers.purpose))?;
+        announce_twobrids_for(cx, player, source, &mut total, helpers.any, Some(helpers.purpose), None)?;
     }
     // CR 609.4b: a player who may spend mana as though it were mana of any color for this cost pays each colored symbol with
     // any mana, and one who may spend mana of any type on it every symbol; the cost is not changed, nor is what was spent.
@@ -18867,7 +19121,7 @@ fn pay_during_resolution_inner(
     let announced;
     let cost = if cost.mana.twobrid != [0; 5] && times.is_none() {
         let mut mana = cost.mana;
-        announce_twobrids_for(cx, payer, source, &mut mana, AnyMana::No, Some(purpose))?;
+        announce_twobrids_for(cx, payer, source, &mut mana, AnyMana::No, Some(purpose), None)?;
         announced = Cost { mana, ..*cost };
         &announced
     } else {
@@ -20001,6 +20255,39 @@ mod tests {
         assert_eq!(reduced(mana("{6}{W}"), &aang, &WUBRG, 0), mana("{1}"));
         assert_eq!(reduced(mana("{3}{W}{W}{U}"), &aang, &WUBRG, 0), ManaCost::ZERO);
         assert_eq!(reduced(mana("{W}{W}{W}"), &aang, &WUBRG, 0), mana("{W}"));
+    }
+
+    /// CR 601.2f: "If multiple cost reductions apply, the player may apply them in any order." The generic mana each order
+    /// takes off less than the cheapest (`order_losses`), and the totals those make.
+    #[test]
+    fn the_orders_of_a_colored_only_and_a_spilling_reduction() {
+        let morophon = CostDelta::less_colored_only(mana("{W}{U}{B}{R}{G}"));
+        let aang = CostDelta::less_mana(mana("{W}{U}{B}{R}{G}"));
+        let eluge = CostDelta::less_mana(mana("{U}"));
+        let edgewalker = CostDelta::less_colored_only(mana("{W}{B}"));
+        let generic = CostDelta::less(1);
+        // Two orders, two totals: {6}{W} is {1} with Morophon first, {2} with Aang first.
+        assert_eq!(order_losses(&mana("{6}{W}"), &[morophon, aang], &[]), [0, 1]);
+        assert_eq!(reduced_in_order(mana("{6}{W}"), &aang.less, &WUBRG, 1, 0), mana("{2}"));
+        // The order the effects were added in is no order of applying them.
+        assert_eq!(order_losses(&mana("{6}{W}"), &[aang, morophon], &[]), [0, 1]);
+        // Not only the two ends: on {W}{U}, Eluge then Morophon then Aang takes one between Morophon first's two and Aang
+        // first's none.
+        assert_eq!(order_losses(&mana("{5}{W}{U}"), &[morophon, eluge, aang], &[]), [0, 1, 2]);
+        // Two Edgewalkers and Aang on {W}{W}: both first, or one first, or Aang first (one either way).
+        assert_eq!(order_losses(&mana("{4}{W}{W}"), &[edgewalker, edgewalker, aang], &[]), [0, 1]);
+        // Ten Edgewalkers count as many as the cost has colored symbols: the rest take nothing wherever they are.
+        assert_eq!(order_losses(&mana("{4}{W}"), &[edgewalker; 10].iter().copied().chain([aang]).collect::<Vec<_>>(), &[]), [0, 1]);
+        // Nothing to order: no colored-only reduction, no spilling one, or none of the colors they share in the cost; a
+        // generic reduction commutes with every other.
+        assert_eq!(order_losses(&mana("{6}{W}"), &[aang, generic], &[]), [0]);
+        assert_eq!(order_losses(&mana("{6}{W}"), &[morophon, generic], &[]), [0]);
+        assert_eq!(order_losses(&mana("{6}{C}"), &[morophon, aang], &[]), [0]);
+        assert_eq!(order_losses(&mana("{6}{G}"), &[edgewalker, aang], &[]), [0]);
+        // A reduction by hybrid mana is split by the payer (CR 118.7e): {U/W} split as {W} meets Morophon on {W}.
+        let hybrid = CostDelta::less_mana(mana("{U/W}"));
+        assert_eq!(order_losses(&mana("{6}{W}"), &[morophon, hybrid], &[false]), [0]);
+        assert_eq!(order_losses(&mana("{6}{W}"), &[morophon, hybrid], &[true]), [0, 1]);
     }
 
     /// The totals a cost could come to under the reductions `less` and `colored`, each announcement reduced.

@@ -160,6 +160,9 @@ pub fn label_text_in(table: &'static CardTable, label: &Label) -> Cow<'static, s
         Label::WordedCard(card, _, words) | Label::WordedOption(card, _, words) => {
             Cow::Owned(text::changed_text(printed_label_text_in(table, label), table.get(card).name, words))
         }
+        // An order of the cost reductions, by what it leaves to pay (CR 601.2f).
+        Label::ReductionOrder(total, false) => Cow::Owned(format!("Apply the cost reductions so {total} is left to pay")),
+        Label::ReductionOrder(total, true) => Cow::Owned(format!("Apply the cost reductions so {total} is left to pay before emerge's sacrifice")),
         _ => Cow::Borrowed(printed_label_text_in(table, label)),
     }
 }
@@ -325,6 +328,8 @@ fn printed_label_text_in(table: &'static CardTable, label: &Label) -> &'static s
         Label::ReduceGeneric(Color::Red) => "Reduce by {2} for {2/R}",
         Label::ReduceGeneric(Color::Green) => "Reduce by {2} for {2/G}",
         Label::Counter(kind) => kind.name(),
+        // Worded with its total by `label_text_in`.
+        Label::ReductionOrder(..) => "Apply the cost reductions in this order",
         Label::ManaType(mana) => match mana {
             Mana::W => "{W}",
             Mana::U => "{U}",

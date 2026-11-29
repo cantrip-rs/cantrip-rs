@@ -41,7 +41,21 @@ static ALTERNATIVE: CardDef = CardDef { name: "{7} or {1}{W}{W}", cost: mana("{7
 static BIG: CardDef = CardDef { name: "{6}{W}", cost: mana("{6}{W}"), ..SORCERY };
 static TRIPLE: CardDef = CardDef { name: "{1}{W}{W}{W}", cost: mana("{1}{W}{W}{W}"), ..SORCERY };
 static PROCESSION: CardDef = CardDef { name: "{2/W}{2/W}{2/W}", cost: mana("{2/W}{2/W}{2/W}"), ..SORCERY };
-static SPELLS: [&CardDef; 12] = [&WHITE, &FIVE, &HYBRID, &TWOBRID, &PHYREXIAN, &X_RED, &ADDITIONAL, &ALTERNATIVE, &BIG, &TRIPLE, &PROCESSION, &SORCERY];
+fn nonland(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+    !q.chars(id).is(CardType::Land)
+}
+/// "As an additional cost to cast this spell, you may sacrifice any number of nonland permanents. This spell costs {1} less to
+/// cast for each permanent sacrificed this way." (Rottenmouth Viper's), on {5}{W}.
+static VIPER: CardDef = CardDef {
+    name: "{5}{W}, {1} less for each sacrificed",
+    cost: mana("{5}{W}"),
+    additional_cost: Some(Cost { variable: Some(VariableCost::SacrificeAnyNumber { filter: nonland, less_each: 1 }), ..Cost::NONE }),
+    ..SORCERY
+};
+/// The same on {8}{W}, where the orders still lock in different totals once a permanent is sacrificed.
+static BIG_VIPER: CardDef = CardDef { name: "{8}{W}, {1} less for each sacrificed", cost: mana("{8}{W}"), ..VIPER };
+static TRINKET: CardDef = CardDef { name: "Trinket", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
+static SPELLS: [&CardDef; 15] = [&WHITE, &FIVE, &HYBRID, &TWOBRID, &PHYREXIAN, &X_RED, &ADDITIONAL, &ALTERNATIVE, &BIG, &TRIPLE, &PROCESSION, &VIPER, &BIG_VIPER, &TRINKET, &SORCERY];
 
 fn runtime() -> Game {
     let mut defs: Vec<&'static CardDef> = vec![&LAND, &COLORED, &SPILLING, &GENERIC, &TAX];
@@ -89,6 +103,15 @@ fn cast(g: &mut Game, spell: ObjectId, index: u8, x: u32) {
 }
 /// `cast`, answering every announcement of a symbol's payment with `modes` chosen.
 fn cast_choosing(g: &mut Game, spell: ObjectId, index: u8, x: u32, modes: Vec<u8>) {
+    cast_with(g, spell, index, x, modes, None);
+}
+/// `cast`, answering the order of the cost reductions (CR 601.2f) with the `order`th total it offers, and asserting it is
+/// asked: the totals it offers, as their labels name them.
+fn cast_ordering(g: &mut Game, spell: ObjectId, order: u8) -> Vec<ManaCost> {
+    cast_with(g, spell, 0, 0, Vec::new(), Some(order)).expect("the order is asked")
+}
+fn cast_with(g: &mut Game, spell: ObjectId, index: u8, x: u32, modes: Vec<u8>, order: Option<u8>) -> Option<Vec<ManaCost>> {
+    let mut asked = None;
     let opts = options(g);
     let action = Action::of(opts.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(spell) && o.index == index).expect("offered"));
     let r = g.pending().unwrap().clone();
@@ -97,8 +120,14 @@ fn cast_choosing(g: &mut Game, spell: ObjectId, index: u8, x: u32, modes: Vec<u8
     loop {
         let Some(r) = g.pending().cloned() else { break };
         let answer = match &r.kind {
+            RequestKind::ChooseModes { modes: labels, .. } if matches!(labels.first(), Some(Label::ReductionOrder(..))) => {
+                asked = Some(labels.iter().filter_map(|l| match l { Label::ReductionOrder(t, _) => Some(*t), _ => None }).collect());
+                Answer::Modes(vec![order.expect("the order is not asked here")])
+            }
             RequestKind::ChooseModes { .. } => Answer::Modes(modes.clone()),
             RequestKind::PayCosts { announcing: true, .. } => Answer::Announce(x),
+            // A permanent to sacrifice for a cost: the first offered.
+            RequestKind::ChooseCards { purpose: Purpose::SacrificeCost, cards, .. } => Answer::Cards(cards[..1].to_vec()),
             RequestKind::ChooseCostPayment { choices, .. } => Answer::CostPayment(choices.iter().position(|c| c.kind == CostPaymentKind::Mana).unwrap_or(0)),
             RequestKind::PayCosts { mana_abilities: true, options, .. } => {
                 Answer::Act(Action::of(options.iter().find(|o| o.kind == ActionKind::ConfirmCasting).expect("confirm")))
@@ -110,6 +139,7 @@ fn cast_choosing(g: &mut Game, spell: ObjectId, index: u8, x: u32, modes: Vec<u8
     }
     // On the stack as a new object (CR 400.7), paid for.
     assert!(!g.state.zone(Zone::hand(YOU)).contains(&spell) && g.state.stack.len() == 1, "cast, pending {:?}", g.pending().map(|r| &r.kind));
+    asked
 }
 fn left(g: &Game) -> u32 {
     g.state.player(YOU).pool.total()
@@ -257,18 +287,25 @@ fn an_increase_is_reduced_too() {
 /// paid. Beside a generic reduction, {3}{W} under "{1} less" costs {2}.
 #[test]
 fn beside_other_reductions() {
-    for (mana, payable) in [(0, false), (1, true)] {
+    // The cheapest order is the default and the first offered; the other is the player's to choose (CR 601.2f), paid in full.
+    for (n, order) in [(0, None), (1, Some(0)), (2, Some(1)), (3, Some(1))] {
         let mut g = runtime();
         put(&mut g, &SPILLING, Zone::BATTLEFIELD);
         put(&mut g, &COLORED, Zone::BATTLEFIELD);
         let spell = put(&mut g, &BIG, Zone::hand(YOU));
-        pool(&mut g, Mana::C, mana);
-        assert_eq!(offered(&mut g, spell, 0), payable, "{mana} mana");
-        if payable {
-            cast(&mut g, spell, 0, 0);
-            assert_eq!(left(&g), 0);
+        pool(&mut g, Mana::C, n);
+        assert_eq!(offered(&mut g, spell, 0), order.is_some(), "{n} mana");
+        if let Some(order) = order {
+            assert_eq!(cast_ordering(&mut g, spell, order), [mana("{1}"), mana("{2}")]);
+            assert_eq!(left(&g), n - 1 - u32::from(order));
         }
     }
+    // Where every order comes to the same total, nothing is asked: {W}{U}{B}{R}{G} is free either way.
+    let mut g = runtime();
+    put(&mut g, &SPILLING, Zone::BATTLEFIELD);
+    put(&mut g, &COLORED, Zone::BATTLEFIELD);
+    let spell = put(&mut g, &FIVE, Zone::hand(YOU));
+    cast(&mut g, spell, 0, 0);
     for (mana, payable) in [(1, false), (2, true)] {
         let mut g = runtime();
         put(&mut g, &GENERIC, Zone::BATTLEFIELD);
@@ -281,6 +318,24 @@ fn beside_other_reductions() {
             assert_eq!(left(&g), 0);
         }
     }
+}
+
+/// The advice of how to announce {2/W} under "{1} less" with one colorless mana is {2} (CR 601.2b, 118.7a): judged by the total
+/// the reduction makes of each announcement, not by the cost before it, which only {W} or {2} would pay.
+#[test]
+fn the_advice_of_a_monocolored_hybrid_announcement_reads_the_reductions() {
+    let mut g = runtime();
+    put(&mut g, &GENERIC, Zone::BATTLEFIELD);
+    let spell = put(&mut g, &TWOBRID, Zone::hand(YOU));
+    pool(&mut g, Mana::C, 1);
+    let opts = options(&mut g);
+    let action = Action::of(opts.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(spell)).expect("offered"));
+    let r = g.pending().unwrap().clone();
+    g.answer(r.id, r.player, Answer::Act(action)).unwrap();
+    g.run();
+    let Some(RequestKind::ChooseModes { modes, affordable, .. }) = g.pending().map(|r| &r.kind) else { panic!("the {{2/W}} is announced") };
+    assert_eq!(modes, &[Label::PayGeneric(Color::White)]);
+    assert_eq!(affordable, &[0]);
 }
 
 /// CR 601.2b, 118.7a: a {2/W} announced as {2} is generic mana a generic reduction takes off, so {2/W} under "{1} less" is
@@ -301,4 +356,36 @@ fn a_monocolored_hybrid_symbol_announced_as_generic_is_reduced() {
     let spell = put(&mut g, &PROCESSION, Zone::hand(YOU));
     assert!(offered(&mut g, spell, 0));
     cast_choosing(&mut g, spell, 0, 0, vec![0, 1]);
+}
+
+/// The order (CR 601.2f) is asked once every other reduction the cast makes is known, so each option names the total it
+/// locks in. {5}{W} that costs {1} less for each permanent sacrificed, under a colored-only and a spilling {W}{U}{B}{R}{G}:
+/// sacrificing none, the colored-only first leaves {0} and the spilling first {1} - asked, both named truly; sacrificing one,
+/// that {1} comes off the {1} too, both orders lock in {0}, and nothing is asked.
+#[test]
+fn the_order_names_the_totals_it_locks_in() {
+    let mut g = runtime();
+    put(&mut g, &SPILLING, Zone::BATTLEFIELD);
+    put(&mut g, &COLORED, Zone::BATTLEFIELD);
+    put(&mut g, &TRINKET, Zone::BATTLEFIELD);
+    let spell = put(&mut g, &VIPER, Zone::hand(YOU));
+    pool(&mut g, Mana::C, 1);
+    assert_eq!(cast_with(&mut g, spell, 0, 0, Vec::new(), Some(1)), Some(vec![ManaCost::ZERO, mana("{1}")]));
+    assert_eq!(left(&g), 0);
+    let mut g = runtime();
+    put(&mut g, &SPILLING, Zone::BATTLEFIELD);
+    put(&mut g, &COLORED, Zone::BATTLEFIELD);
+    let trinket = put(&mut g, &TRINKET, Zone::BATTLEFIELD);
+    let spell = put(&mut g, &VIPER, Zone::hand(YOU));
+    assert_eq!(cast_with(&mut g, spell, 0, 1, Vec::new(), None), None);
+    assert!(!g.state.battlefield().contains(&trinket), "sacrificed");
+    // {8}{W} sacrificing one: {2} or {3}, and the dearer chosen is what is paid - three mana, none left.
+    let mut g = runtime();
+    put(&mut g, &SPILLING, Zone::BATTLEFIELD);
+    put(&mut g, &COLORED, Zone::BATTLEFIELD);
+    put(&mut g, &TRINKET, Zone::BATTLEFIELD);
+    let spell = put(&mut g, &BIG_VIPER, Zone::hand(YOU));
+    pool(&mut g, Mana::C, 3);
+    assert_eq!(cast_with(&mut g, spell, 0, 1, Vec::new(), Some(1)), Some(vec![mana("{2}"), mana("{3}")]));
+    assert_eq!(left(&g), 0);
 }

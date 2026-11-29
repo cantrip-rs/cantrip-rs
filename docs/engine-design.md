@@ -4023,8 +4023,10 @@ A reduction that "reduces only the amount of colored mana you pay" (Morophon, Ba
 Defilers: `CostDelta::less_colored`) takes up to its count of each color off that color's mana of the total cost and
 nothing else - never generic mana, so what the cost lacks of a color is lost - and meets a symbol announced as its color
 like any colored reduction. CR 601.2f lets the player order reductions; only against a colored reduction that spills into
-generic mana (Avatar Aang) does the order matter, and it is applied first, the order that leaves the least to pay
-(`reduced`).
+generic mana (Avatar Aang, Eluge) does the order matter. Where the orders lock in different totals the cast asks which
+(`announce_order`, `Label::ReductionOrder`; default the cheapest, the colored-only reductions first), once every other
+reduction the cast makes is known (harmonize, a sacrifice or an exile for each, emerge's sacrifice), so each option names
+the total it locks in; and the advice tries every order (`order_losses`: every interleaving, not only the two ends).
 
 Known gaps:
 

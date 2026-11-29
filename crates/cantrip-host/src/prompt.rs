@@ -1304,6 +1304,10 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             if matches!(modes.first(), Some(Label::TargetSlot(..))) {
                 detail = format!("That target becomes {}", game.name(*source));
             }
+            // The order of a cost's reductions (CR 601.2f), where the orders leave different amounts to pay.
+            if matches!(modes.first(), Some(Label::ReductionOrder(..))) {
+                detail = "The player applies cost reductions in any order; here the order changes what is left to pay".into();
+            }
             PromptPayload::ChooseModesPromptMessage(ChooseModesPrompt {
                 player,
                 source: source_handle(game, handles, *source),
@@ -1359,6 +1363,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                     "Choose how to pay its ability's cost".into()
                 } else if matches!(modes.first(), Some(Label::CastPermission { .. })) {
                     "Choose which permission you cast it by".into()
+                } else if matches!(modes.first(), Some(Label::ReductionOrder(..))) {
+                    "Choose the order its cost reductions apply in".into()
                 } else if matches!(modes.first(), Some(Label::Mutate { .. })) {
                     // CR 702.140c: the merged creature has the topmost card's characteristics and every card's abilities.
                     // The creature it merges with is the mutating spell's one target (CR 702.140a).

@@ -1879,6 +1879,10 @@ pub enum Label {
     PayHybridAs(Mana, Mana, Mana),
     /// "Reduce by {R} for {U/R}": a hybrid symbol {a/b} of a reduction taken as its half `as` (CR 118.7e).
     ReduceAs(Mana, Mana, Mana),
+    /// "Apply the cost reductions so {2} is left to pay": an order of applying a cost's reductions (CR 601.2f, "the player may
+    /// apply them in any order"), named by the total it locks in, where the orders lock in different totals
+    /// (`announce_order`); `true` where emerge's sacrifice, chosen as the mana is paid, is still to come off it.
+    ReductionOrder(ManaCost, bool),
     /// "Reduce by {2} for {2/W}": a {2/C} symbol of a reduction taken as two generic mana (CR 118.7e).
     ReduceGeneric(Color),
     /// A kind of counter, to remove one of as a cost (CR 118.3).
