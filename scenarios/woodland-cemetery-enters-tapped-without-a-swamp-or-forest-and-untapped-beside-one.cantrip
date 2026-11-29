@@ -1,0 +1,42 @@
+# Woodland Cemetery: "This land enters tapped unless you control a Swamp or a Forest." (CR 614.12, 614.1d: read on the
+# battlefield as it enters, the land itself never counted). Beside an Island only the first copy enters tapped (turn 3);
+# once a Swamp is out the second enters untapped (turn 7), the positive control for the first and the Swamp branch (the
+# Forest branch is the other scenario). It also taps for {B} or {G}: white is refused beside the green it does add, and
+# the {G} activation is that positive control; the second copy then taps for {B}, the other half of the choice. Bot2's
+# Swamp, out when the first copy enters, does not count: not "you control".
+
+[Bot1 Deck]
+Island
+Woodland Cemetery
+Swamp
+Woodland Cemetery
+Island x10
+
+[Bot2 Deck]
+Swamp
+Forest
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Woodland Cemetery.Play
+? Bot1.Battlefield.Woodland Cemetery.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Woodland Cemetery.Activate(Ability: {B} or {G}; Color: White)
+Bot1.Battlefield.Woodland Cemetery.Activate(Ability: {B} or {G}; Color: Green)
+? Bot1.Mana = {G}
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Woodland Cemetery.Play
+? Bot1.Battlefield.Woodland Cemetery#2.Tapped = false
+Bot1.Battlefield.Woodland Cemetery#2.Activate(Ability: {B} or {G}; Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Woodland Cemetery#2.Tapped = true

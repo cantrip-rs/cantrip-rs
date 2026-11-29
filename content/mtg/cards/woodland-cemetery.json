@@ -1,0 +1,5 @@
+{
+  "name": "Woodland Cemetery",
+  "type": "Land",
+  "oracleText": "This land enters tapped unless you control a Swamp or a Forest.\n{T}: Add {B} or {G}."
+}
