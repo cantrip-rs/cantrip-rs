@@ -1,0 +1,6 @@
+{
+  "name": "Boros Signet",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: Add {R}{W}."
+}
