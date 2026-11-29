@@ -1,0 +1,84 @@
+# Syr Konrad, the Grim's {1}{B} makes each player mill one card, and a creature card put into any player's graveyard from
+# anywhere but the battlefield triggers its first ability (CR 701.17a, 603.2): both players mill a Grizzly Bears, so two
+# triggers. A creature card leaving its controller's graveyard triggers it too, one leaving an opponent's graveyard and a
+# noncreature card leaving its controller's do not (CR 603.10a): Tormod's Crypt exiles Bot2's graveyard (Grizzly Bears, Black
+# Lotus) for nothing, then Bot1's (Grizzly Bears, two Crypts, Black Lotus) for one trigger. Bot2's Furnace of Rath doubles
+# damage, so each trigger takes 2 life: Syr Konrad deals damage, it doesn't make Bot2 lose life (CR 120.3).
+# The cost: on turn 3 Bot1 has only Mox Pearl and Mox Sapphire untapped, enough mana but no black, and is refused; a Swamp
+# and the Pearl then pay {1}{B} exactly, leaving the pool empty.
+# Syr Konrad, the Grim {3}{B}{B}: Legendary Creature — Human Knight
+#   Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad deals 1 damage to each opponent.
+#   {1}{B}: Each player mills a card. (They each put the top card of their library into their graveyard.)
+
+[Bot1 Deck]
+Syr Konrad, the Grim
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Tormod's Crypt
+Tormod's Crypt
+Swamp
+Swamp
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Furnace of Rath
+Island x4
+Island
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Syr Konrad, the Grim.Cast
+Bot1.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Furnace of Rath.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Syr Konrad, the Grim.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Syr Konrad, the Grim.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 20
+? Bot2.Library.Count = 20
+? Bot2.Life = 16
+Bot1.Battlefield.Tormod's Crypt#1.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard =
+? Bot2.Life = 16
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard =
+Bot2.Life = 14
+Bot1.Life = 20

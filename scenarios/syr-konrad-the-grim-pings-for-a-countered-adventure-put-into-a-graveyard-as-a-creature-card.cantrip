@@ -1,0 +1,56 @@
+# Syr Konrad, the Grim's "a creature card is put into a graveyard from anywhere other than the battlefield" reads the card
+# as it is in the graveyard it reached (CR 400.7, 715.4): Bot2's Stomp, an instant on the stack, is countered by Bot1's
+# Counterspell, and Bonecrusher Giant goes to Bot2's graveyard as a creature card, so Syr Konrad deals Bot2 1 damage.
+# Syr Konrad, the Grim {3}{B}{B}: Legendary Creature — Human Knight
+#   Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad deals 1 damage to each opponent.
+#   {1}{B}: Each player mills a card. (They each put the top card of their library into their graveyard.)
+
+[Bot1 Deck]
+Syr Konrad, the Grim
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Counterspell
+Island
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Bonecrusher Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Syr Konrad, the Grim.Cast
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bonecrusher Giant.Cast(Bot1; Ability: Stomp)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Stomp)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Bonecrusher Giant
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19

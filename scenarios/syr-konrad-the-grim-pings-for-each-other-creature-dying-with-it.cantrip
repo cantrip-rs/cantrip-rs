@@ -1,0 +1,69 @@
+# Syr Konrad, the Grim's first ability triggers once for each other creature that dies, whoever's it is and token or not,
+# and not for its own death, even when it dies with them (the 2019-10-04 ruling; CR 700.4, 603.10a looks back on the
+# battlefield): Bot2's Wrath of God destroys Syr Konrad, Bot1's Ornithopter, Bot2's Ornithopter and Bot2's two Goblin
+# tokens together, so four triggers deal Bot2 4 damage. Each opponent is dealt it, never Syr Konrad's controller. Dragon
+# Fodder going to Bot2's graveyard from the stack before that triggers nothing: it is no creature card.
+# Syr Konrad, the Grim {3}{B}{B}: Legendary Creature — Human Knight
+#   Whenever another creature dies, or a creature card is put into a graveyard from anywhere other than the battlefield, or a creature card leaves your graveyard, Syr Konrad deals 1 damage to each opponent.
+#   {1}{B}: Each player mills a card. (They each put the top card of their library into their graveyard.)
+
+[Bot1 Deck]
+Syr Konrad, the Grim
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Dragon Fodder
+Wrath of God
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Syr Konrad, the Grim.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot2.Pass
+? Bot2.Battlefield.Goblin Token#2.Power = 1
+? Bot2.Graveyard = Dragon Fodder
+? Bot2.Life = 20
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Syr Konrad, the Grim = (absent)
+Bot2.Battlefield.Goblin Token = (absent)
+Bot2.Life = 16
+Bot1.Life = 20
