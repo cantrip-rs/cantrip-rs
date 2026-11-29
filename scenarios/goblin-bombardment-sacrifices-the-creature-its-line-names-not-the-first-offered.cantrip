@@ -1,0 +1,37 @@
+# The harness: `Sacrifice:` on an activated ability that is not a mana ability answers its cost's sacrifice question (CR
+# 602.2b, 601.2h). Goblin Bombardment's cost may take Elvish Mystic or Ornithopter, Elvish Mystic offered first: the line names
+# Ornithopter, and Ornithopter is what is sacrificed, Elvish Mystic staying on the battlefield.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Emerald
+Goblin Bombardment
+Elvish Mystic
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Ornithopter)
+? Bot1.Graveyard = Ornithopter
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield = Elvish Mystic; Goblin Bombardment; Mountain; Mox Emerald; Mox Jet

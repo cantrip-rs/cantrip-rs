@@ -22,9 +22,8 @@ Bot2.Hand.Holy Strength.Cast(Memnite)
 [T3 Bot1.Main1]
 Bot1.Hand.Plains.Play
 Bot1.Battlefield.Plains.Activate
-! Bot1.Battlefield.Arenson's Aura.Activate(Bot2.Battlefield.Memnite; Sacrifice: Arenson's Aura)
+! Bot1.Battlefield.Arenson's Aura.Activate(Bot2.Battlefield.Memnite)
 Bot1.Battlefield.Arenson's Aura.Activate(Bot2.Battlefield.Holy Strength; Sacrifice: Arenson's Aura)
-Bot1.Choose(Arenson's Aura)
 ? Bot1.Mana =
 Bot1.Pass
 Bot2.Pass

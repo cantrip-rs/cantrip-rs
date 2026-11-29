@@ -75,7 +75,7 @@ Bot1.Pass
 Bot2.Pass
 ? Bot2.Life = 16
 ? Stack.Count = 0
-! Bot1.Battlefield.Locus of Enlightenment.Activate(Bot2; Sacrifice: Ornithopter; Ability: Sacrifice a creature)
+! Bot1.Battlefield.Locus of Enlightenment.Activate(Bot2; Ability: Sacrifice a creature)
 Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Mountain#1.Activate
 Bot1.Battlefield.Mountain#2.Activate

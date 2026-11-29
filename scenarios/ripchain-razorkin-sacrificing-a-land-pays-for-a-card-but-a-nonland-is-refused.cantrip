@@ -33,9 +33,9 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 ? Bot1.Hand.Count = 2
-! Bot1.Battlefield.Ripchain Razorkin.Activate(Sacrifice: Mox Sapphire)
-! Bot1.Battlefield.Ripchain Razorkin.Activate(Sacrifice: Ripchain Razorkin)
 Bot1.Battlefield.Ripchain Razorkin.Activate(Sacrifice: Mountain)
+! Bot1.Choose(Mox Sapphire)
+! Bot1.Choose(Ripchain Razorkin)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Graveyard = Mountain

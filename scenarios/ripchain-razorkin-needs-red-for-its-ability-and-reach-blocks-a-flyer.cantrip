@@ -1,13 +1,14 @@
-# Ripchain Razorkin: "Reach" and "{2}{R}, Sacrifice a land: Draw a card." In turn 3 Bot1 has only Mox Jet, Mox Pearl and Mox Sapphire
-# tapped for mana: three mana but none of it red, so {2}{R} cannot be paid and the ability is refused, the Mountain staying in play
-# (CR 601.2h, 602.2b). In turn 4 Bot2's Ornithopter (flying) attacks and the Razorkin, with reach (CR 702.17b), blocks and kills it.
+# Ripchain Razorkin: "Reach" and "{2}{R}, Sacrifice a land: Draw a card." Black Lotus's red casts it in turn 1 and is gone. In turn 3
+# Bot1 has only Mox Jet, Mox Pearl and Mox Sapphire tapped for mana and an Island to sacrifice: mana enough but none of it red, and
+# no source left that makes red, so {2}{R} cannot be paid and the ability is refused, the Island staying in play (CR 601.2h, 602.2b).
+# In turn 4 Bot2's Ornithopter (flying) attacks and the Razorkin, with reach (CR 702.17b), blocks and kills it.
 
 [Bot1 Deck]
-Mox Ruby
+Black Lotus
 Mox Jet
 Mox Pearl
 Mox Sapphire
-Mountain
+Island
 Ripchain Razorkin
 Island x14
 
@@ -17,14 +18,12 @@ Ornithopter
 Island x18
 
 [Actions]
-Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Mox Jet.Cast
 Bot1.Hand.Mox Pearl.Cast
 Bot1.Hand.Mox Sapphire.Cast
-Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
 Bot1.Battlefield.Mox Jet.Activate
-Bot1.Battlefield.Mox Pearl.Activate
-Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Hand.Ripchain Razorkin.Cast
 Bot1.Pass
 Bot2.Pass
@@ -34,12 +33,13 @@ Bot2.Hand.Ornithopter.Cast
 Bot2.Pass
 Bot1.Pass
 [T3 Bot1.Main1]
-Bot1.Hand.Mountain.Play
+Bot1.Hand.Island.Play
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Battlefield.Mox Sapphire.Activate
-! Bot1.Battlefield.Ripchain Razorkin.Activate(Sacrifice: Mountain)
-? Bot1.Graveyard = 
+! Bot1.Battlefield.Ripchain Razorkin.Activate(Mana: short)
+? Bot1.Graveyard = Black Lotus
+? Bot1.Battlefield = Island; Mox Jet; Mox Pearl; Mox Sapphire; Ripchain Razorkin
 [T4 Bot2.Main1]
 Bot2.Attack(Ornithopter > Bot1)
 Bot1.Block(Ripchain Razorkin > Ornithopter)

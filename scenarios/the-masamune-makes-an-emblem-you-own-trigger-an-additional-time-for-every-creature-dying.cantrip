@@ -56,7 +56,7 @@ Bot2.Pass
 [T5 Bot1.Main1]
 Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Ornithopter.Cast
-Bot1.Battlefield.Black Lotus.Activate(Sacrifice: X; Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
 Bot1.Hand.The Masamune.Cast
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Ruby.Activate

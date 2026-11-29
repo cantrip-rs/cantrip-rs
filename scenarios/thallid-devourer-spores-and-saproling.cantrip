@@ -36,8 +36,8 @@ Bot2.Pass
 ? Bot1.Battlefield.Saproling Token.Types = Creature
 ? Bot1.Battlefield.Saproling Token.Subtypes = Saproling
 ? Bot1.Battlefield.Count = 3
-! Bot1.Battlefield.Thallid Devourer.Activate(Ability: Sacrifice; Sacrifice: Ornithopter)
 Bot1.Battlefield.Thallid Devourer.Activate(Ability: Sacrifice; Sacrifice: Saproling Token)
+! Bot1.Choose(Ornithopter)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Battlefield.Thallid Devourer.Power = 3

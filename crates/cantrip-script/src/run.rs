@@ -60,16 +60,21 @@ fn fail<T>(message: impl Into<String>) -> R<T> {
 
 /// A cast or activation in progress, from the line that began it: what `Spend:` still has to say, and the rest of how
 /// the line pays (`cantrip_engine::pay::PayPlan`).
-struct Casting {
+struct Casting<'s> {
     player: PlayerId,
     plan: PayPlan,
     /// The line named `Delve:` cards to exile, which `! Bot1.PayCost(Delve: 1)` is asked of once they are.
     delving: bool,
+    /// The activation line of an ability that is not a mana ability, its source, and the permanents its `Sacrifice:` keys
+    /// name still to be sacrificed: its cost's sacrifice is asked as the cost is paid (CR 602.2b, 601.2h), and these answer
+    /// that source's questions, in the order written (`Run::carried_sacrifice`) - not those of a mana ability activated
+    /// while paying, whose go with its own activation (`Run::match_option`).
+    sacrifice: Option<(&'s ActionStep, Option<ObjectId>, VecDeque<&'s str>)>,
 }
 
-impl Casting {
-    fn new(player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>) -> Casting {
-        Casting { player, plan: PayPlan::new(x, spend), delving: false }
+impl Casting<'_> {
+    fn new(player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>) -> Self {
+        Casting { player, plan: PayPlan::new(x, spend), delving: false, sacrifice: None }
     }
 }
 
@@ -99,12 +104,12 @@ struct Run<'s> {
     game: Game,
     cursor: usize,
     since: u32,
-    casting: Option<Casting>,
+    casting: Option<Casting<'s>>,
     /// An implicit mana operation is being finished before a post-action check.
     implicit_cost_mana: bool,
     /// The payment of the player assisting with another's spell (CR 702.132a), from the `PayCost(X: n)` line that announced
     /// how much they pay: what its `Spend:` says.
-    assisting: Option<Casting>,
+    assisting: Option<Casting<'s>>,
     trace: Vec<String>,
     handed_over: bool,
     /// The colors an activation line named (`Colors: Red, Red, Green`) for the "any combination" question its mana
@@ -575,7 +580,9 @@ impl<'s> Run<'s> {
             // An explicitly scripted mana window keeps its intermediate checks and activations under script control.
             let completing_mana = self.game.pending().is_some_and(|r| self.completes_mana_window(r));
             let completing_cost_mana = self.game.pending().is_some_and(|r| self.completes_cost_mana(r));
-            if !completing_mana && !completing_cost_mana {
+            // So does the sacrifice an activation's `Sacrifice:` names (`carried_sacrifice`).
+            let completing_sacrifice = self.game.pending().is_some_and(|r| self.carries_sacrifice(r));
+            if !completing_mana && !completing_cost_mana && !completing_sacrifice {
                 if let Some(check) = self.run_checks(!driven.is_empty())? {
                     return Ok(Stop::Check(check));
                 }
@@ -1274,6 +1281,15 @@ impl<'s> Run<'s> {
             && matches!(request.kind, RequestKind::PayCosts { .. });
         if !paying {
             if matches!(request.kind, RequestKind::Priority { .. }) {
+                // The activation is over: a permanent its line named that its cost never took was not sacrificed.
+                if let Some(Casting { sacrifice: Some((step, _, names)), .. }) = &self.casting
+                    && let Some(name) = names.front()
+                {
+                    return fail(format!(
+                        "line {}: {} names Sacrifice: {name}, but its cost asked for no more permanents to sacrifice",
+                        step.line, step.text
+                    ));
+                }
                 self.casting = None;
                 self.assisting = None;
             }
@@ -1321,6 +1337,10 @@ impl<'s> Run<'s> {
             }
         }
 
+        if let Some(answer) = self.carried_sacrifice(request)? {
+            return Ok(Decision { intent: Intent::Answer(answer), line: None });
+        }
+
         if let Some(ScriptStep::Action(step)) = self.current()
             && request.player == player_of(step.bot)
             && let Some(answer) = self.matches(step, request)?
@@ -1329,6 +1349,62 @@ impl<'s> Run<'s> {
         }
 
         Ok(Decision { intent: Intent::Answer(self.default(request)?), line: None })
+    }
+
+    /// Whether `request` is the sacrifice question of the cost of the activation in progress, whose line named `Sacrifice:`.
+    fn carries_sacrifice(&self, request: &Request) -> bool {
+        let RequestKind::ChooseCards { purpose: Purpose::SacrificeCost, source: asker, .. } = &request.kind else { return false };
+        matches!(&self.casting, Some(Casting { player, sacrifice: Some((_, source, _)), .. })
+            if *player == request.player && source.is_none_or(|s| s == *asker))
+    }
+
+    /// The answer to a cost's sacrifice question (CR 601.2h, 602.2b) that the activation in progress named with `Sacrifice:`:
+    /// each name the first permanent of that name the question may still take, as many as it takes. A name it cannot take
+    /// fails the line, unless the question is answered already and the name is left for the next one; a question the names
+    /// have run out for fails it too. Called once per question: it uses the names up.
+    fn carried_sacrifice(&mut self, request: &Request) -> R<Option<Answer>> {
+        if !self.carries_sacrifice(request) {
+            return Ok(None);
+        }
+        let Some(Casting { sacrifice: Some((step, _, names)), .. }) = &self.casting else { return Ok(None) };
+        let (step, mut names) = (*step, names.clone());
+        let mut chosen: Vec<ObjectId> = Vec::new();
+        let complete = loop {
+            let Some((cards, verdict)) = selection_verdict(&self.game, request, &chosen) else {
+                return fail(format!("line {}: not a choice of cards", step.line));
+            };
+            let addable: Vec<ObjectId> = verdict.addable.ones().map(|i| cards[i]).collect();
+            let Some(&name) = names.front() else { break verdict.complete };
+            if addable.is_empty() {
+                break verdict.complete;
+            }
+            match self.objects(step, name, &addable)?.first() {
+                Some(&id) => {
+                    chosen.push(id);
+                    names.pop_front();
+                }
+                None if verdict.complete => break true,
+                None => {
+                    let offered: Vec<String> = first_choices(&self.game, request).iter().map(|&id| self.game.known_name(id).to_string()).collect();
+                    return fail(format!(
+                        "line {}: {} cannot sacrifice {name}: its cost may sacrifice {}",
+                        step.line,
+                        step.text,
+                        offered.join(", ")
+                    ));
+                }
+            }
+        };
+        if !complete {
+            return fail(format!(
+                "line {}: {} sacrifices more permanents than it names; add Sacrifice: (a card name) for each",
+                step.line, step.text
+            ));
+        }
+        if let Some(Casting { sacrifice: Some((_, _, left)), .. }) = &mut self.casting {
+            *left = names;
+        }
+        Ok(Some(Answer::Cards(chosen)))
     }
 
     /// Gives the answer `intend` decided on, and moves the cursor past its line.
@@ -1351,6 +1427,16 @@ impl<'s> Run<'s> {
         if self.watch.before_line == Some(step.line) && self.before_line.is_none() {
             self.before_line = Some(StateDump::of(&self.game));
         }
+        // An activation of an ability that is not a mana ability, judged before it is answered: its cost's sacrifice is
+        // asked as the cost is paid, not with the activation as a mana ability's is (`match_option`).
+        let asks_sacrifice = match (&request.kind, &answer) {
+            (RequestKind::Priority { options }, Answer::Act(a)) if a.kind == ActionKind::ActivateAbility => options
+                .iter()
+                .find(|o| o.kind == a.kind && o.source == a.source && o.index == a.index)
+                .filter(|o| !self.is_mana_ability(o))
+                .map(|o| o.source),
+            _ => None,
+        };
         self.next();
         self.deliver(request, answer.clone(), Some(step))?;
         // Refused as it had to be: the question waits for the next line.
@@ -1375,6 +1461,14 @@ impl<'s> Run<'s> {
                     },
                 };
                 casting.delving = casting.plan.delve > 0;
+                // `Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Elvish Mystic)`: the permanents its cost
+                // sacrifices, one key each (`Sacrifice: A; Sacrifice: B`), for the questions its payment asks.
+                if let Some(source) = asks_sacrifice {
+                    let names: VecDeque<&str> = step.arguments.iter().filter(|a| a.key.as_deref().is_some_and(|k| k.eq_ignore_ascii_case("Sacrifice"))).map(|a| a.value.as_str()).collect();
+                    if !names.is_empty() {
+                        casting.sacrifice = Some((step, source, names));
+                    }
+                }
                 self.casting = Some(casting);
             }
             // `Bot1.Accept(X: 5)`: a cast the "may" makes as it resolves announces that X (CR 107.3a), as a miracle cost that
@@ -1437,7 +1531,7 @@ impl<'s> Run<'s> {
             RequestKind::PayCosts { assist: AssistStep::HelperPays, source, remaining, .. } => {
                 let mut plan = self.assisting.take().filter(|a| a.player == request.player).map_or_else(PayPlan::default, |a| a.plan);
                 let answer = cantrip_engine::pay::auto_pay(&self.game, request, &mut plan).map_err(Fail)?;
-                self.assisting = Some(Casting { player: request.player, plan, delving: false });
+                self.assisting = Some(Casting { player: request.player, plan, delving: false, sacrifice: None });
                 return match answer {
                     Some(answer) => Ok(answer),
                     None => fail(format!("{} is assisting with {} with {remaining} still owed, and their pool does not pay it", bot(request.player), self.game.known_name(*source))),
@@ -2896,6 +2990,14 @@ impl<'s> Run<'s> {
     /// action, and with targets or `Sacrifice:` named only the options that could be announced or paid with them.
     fn refused_offered(&self, action: &ActionStep, line: usize, text: &str, options: &[ActionOption]) -> R<Vec<ActionOption>> {
         let mut offered = self.offered(action, options, true)?;
+        // A refused activation with `Sacrifice:` judges a mana ability's sacrifice, which comes with the activation. Any other
+        // ability's is asked only as its cost is paid, past where a refusal of the action looks: it is refused at that question.
+        if action.named("Sacrifice").is_some() && offered.iter().any(|o| o.kind == ActionKind::ActivateAbility && !self.is_mana_ability(o)) {
+            return fail(format!(
+                "line {line}: {text}: Sacrifice: on a refusal judges only a mana ability's sacrifice; refuse another ability's at its cost's question, with `! {}.Choose(..)` after the line that activates it",
+                bot(player_of(action.bot))
+            ));
+        }
         // A refusal that names targets - in its arguments or as `Target:` - refuses the action only as it would be announced
         // with them (`! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Emrakul)`), so an activation whose target slot cannot
         // take them is refused while the ability itself stays offered (CR 601.2c, 602.2b): `! Bot1.Battlefield.Spot, Felis
@@ -3065,7 +3167,12 @@ impl<'s> Run<'s> {
             ));
         }
         let option = on_source[0];
-        // A mana ability's sacrifice comes with the activation: `Sacrifice:` names it, a lone candidate is taken.
+        // A mana ability whose cost chooses no permanent (Black Lotus sacrifices itself) has nothing for `Sacrifice:` to name.
+        if option.kind == ActionKind::ActivateAbility && option.targets_required == 0 && self.is_mana_ability(option) && step.named("Sacrifice").is_some() {
+            return fail(format!("line {}: {} chooses no permanent to sacrifice; drop Sacrifice:", step.line, step.text));
+        }
+        // A mana ability's sacrifice comes with the activation: `Sacrifice:` names it, a lone candidate is taken. Any other
+        // ability's is asked as its cost is paid, and its `Sacrifice:` answers that question (`carried_sacrifice`).
         if option.kind == ActionKind::ActivateAbility && option.targets_required > 0 && self.is_mana_ability(option) {
             // A cost of several permanents (Supportive Parents' two creatures) repeats the key: `Tap: A; Tap: B`, each name
             // taking a candidate not already named.

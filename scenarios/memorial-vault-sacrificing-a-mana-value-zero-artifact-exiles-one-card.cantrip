@@ -27,8 +27,8 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Red)
 Bot1.Hand.Memorial Vault.Cast
 Bot1.Pass
 Bot2.Pass
-! Bot1.Battlefield.Memorial Vault.Activate(Sacrifice: Memorial Vault)
 Bot1.Battlefield.Memorial Vault.Activate
+! Bot1.Choose(Memorial Vault)
 Bot1.Choose(Mox Ruby)
 Bot1.Pass
 Bot2.Pass

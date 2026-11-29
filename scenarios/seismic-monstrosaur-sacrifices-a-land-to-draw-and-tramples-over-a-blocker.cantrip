@@ -40,9 +40,9 @@ Bot1.Battlefield.Mountain.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 ? Bot1.Hand.Count = 2
-! Bot1.Battlefield.Seismic Monstrosaur.Activate(Sacrifice: Mox Sapphire)
-! Bot1.Battlefield.Seismic Monstrosaur.Activate(Sacrifice: Seismic Monstrosaur)
 Bot1.Battlefield.Seismic Monstrosaur.Activate(Sacrifice: Mountain)
+! Bot1.Choose(Mox Sapphire)
+! Bot1.Choose(Seismic Monstrosaur)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Mana = 

@@ -297,7 +297,7 @@ default declines, so a scenario that does not care about such a card need say no
 | `Bot1.Battlefield.Black Lotus.Activate(Color: Blue)` | mana of any one color |
 | `Bot1.Battlefield.Urza, Lord High Artificer.Activate(Ability: Add; Tap: Sol Ring)` | choose the untapped permanent paying a mana ability's tap cost; a cost of several (Supportive Parents' two creatures) repeats the key: `Tap: Supportive Parents; Tap: Ornithopter` |
 | `Bot1.Channel.Activate` | a mana ability the player has of their own (CR 611.2a), or an action an effect lets them take at a later time (CR 116.2c: `Bot1.Guardian Angel.Activate`, paying {1}), named by the card that gave it and no zone: it has no source, so it is offered wherever that card has gone |
-| `Bot1.Battlefield.Squandered Resources.Activate(Sacrifice: Strip Mine; Color: C)` | a cost that sacrifices one of several permanents names which; `Color: C` (or `Colorless`) answers colorless where the ability's type can be it (CR 106.7) |
+| `Bot1.Battlefield.Squandered Resources.Activate(Sacrifice: Strip Mine; Color: C)` | a cost that sacrifices one of several permanents names which; `Color: C` (or `Colorless`) answers colorless where the ability's type can be it (CR 106.7). A mana ability's sacrifice comes with the activation, a lone candidate taken unnamed; one whose cost chooses no permanent (Black Lotus sacrificing itself) fails the line with `Sacrifice:`. Any other ability's is asked as its cost is paid (CR 601.2h, 602.2b), and `Sacrifice:` answers that question for it: `Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Ornithopter)` sacrifices Ornithopter, not the first creature offered, with no `Choose(..)` line, and a check written after the line sees it sacrificed. A cost of several repeats the key, `Sacrifice: A; Sacrifice: B`, in the order the cost asks. The line fails where a name is not among the permanents the cost may take, where the cost asks for more than it names, and where it names one the cost never asks for. It answers only that ability's questions, not those of a mana ability activated while it is paid for |
 | `Bot3.Concede` | the player concedes the game (CR 104.3a: at any time) the moment the cursor reaches the line, whoever is asked; the question outstanding is asked again of the players left. Fails if the player has already left. Place it after the passes that bring the game to the question it is to interrupt |
 | `! Bot3.Choose(Gone.Forest)` | `Gone.` names an object that is no longer the object it was (CR 400.7): one that left the game with a player who left (CR 800.4a). In a refusal it shows the question does not offer it |
 | `Bot1.Pass` · `Bot1.PayCost` · `Bot1.Decline` · `Bot1.Undo` · `Bot1.Cancel` | priority, unless-costs, mana undo, cancel a spell or ability at any question before it is on the stack |
@@ -419,7 +419,10 @@ with `Color:` (`! Bot1.Battlefield.Chrome Mox.Activate(Color: Green)`) is offere
 ability may add: the colors it lets the player choose from, or the fixed mana it adds (`! Bot1.Battlefield.Llanowar Elves.Activate(Color: Blue)`);
 `Color: Colorless` (or `C`) likewise asks whether it may add colorless mana. One with `Sacrifice:`
 (`! Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Hithlain Rope)`) refuses only a mana ability whose sacrifice
-that permanent could pay.
+that permanent could pay. Any other ability's sacrifice is asked only as its cost is paid, past where a refused action is
+judged, so `Sacrifice:` on a refused activation of an ability offered that is not a mana ability fails the line: refuse the
+permanent at the cost's question instead, after the line that activates it -
+`Bot1.Battlefield.Metalhead.Activate(Sacrifice: Mox Jet)` then `! Bot1.Choose(Metalhead)`.
 
 A refused question to a player who has lost the game (`! Bot2.Accept`) holds once the stack is empty and they were asked
 nothing: a player who has left the game is given no priority and no choice (CR 800.4a).

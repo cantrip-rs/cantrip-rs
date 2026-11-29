@@ -49,7 +49,6 @@ Bot1.Pass
 Bot1.Battlefield.Diamond Valley.Activate(Sacrifice: Force of Savagery)
 Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Captain Jean-Luc Picard)
 Bot1.Choose(Captain Jean-Luc Picard)
-Bot1.Choose(Force of Savagery)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Life = 20

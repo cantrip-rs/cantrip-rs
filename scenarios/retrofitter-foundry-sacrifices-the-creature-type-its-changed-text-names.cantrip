@@ -38,7 +38,7 @@ Bot2.Pass
 ? Bot1.Battlefield.Goblin Token.Subtypes = Goblin
 [T3 Bot1.Main1]
 Bot1.Battlefield.Mox Jet.Activate
-Bot1.Battlefield.Retrofitter Foundry.Activate(Ability: Thopter artifact creature token with flying; Sacrifice: Goblin)
+Bot1.Battlefield.Retrofitter Foundry.Activate(Ability: Thopter artifact creature token with flying; Sacrifice: Goblin Token)
 Bot1.Pass
 Bot2.Pass
 

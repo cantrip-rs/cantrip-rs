@@ -42,7 +42,6 @@ Bot2.Pass
 Bot1.Battlefield.Life Chisel.Activate(Sacrifice: Bot1.Battlefield.Ornithopter)
 ! Bot1.Choose(Bot2.Battlefield.Ornithopter)
 ! Bot1.Choose(Bot1.Battlefield.Mox Pearl)
-Bot1.Choose(Bot1.Battlefield.Ornithopter)
 ? Bot1.Graveyard = Ornithopter; Giant Growth; Black Lotus
 ? Bot1.Life = 20
 Bot1.Pass

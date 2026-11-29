@@ -30,9 +30,9 @@ Bot2.Hand.Ornithopter.Cast
 Bot1.Hand.Mox Pearl.Cast
 Bot1.Hand.Mox Sapphire.Cast
 Bot1.Hand.Mox Emerald.Cast
-! Bot1.Battlefield.Technodrome.Activate(Sacrifice: Technodrome)
 ? Bot1.Hand.Count = 1
 Bot1.Battlefield.Technodrome.Activate(Sacrifice: Mox Pearl)
+! Bot1.Choose(Technodrome)
 Bot2.Pass
 Bot1.Pass
 ? Bot1.Hand.Count = 2

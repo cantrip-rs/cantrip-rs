@@ -38,11 +38,11 @@ Bot1.Battlefield.Snow-Covered Forest.Activate
 Bot1.Hand.Prismatic Omen.Cast
 Bot1.Pass
 Bot2.Pass
-! Bot1.Battlefield.Glacial Crevasses.Activate(Sacrifice: Mountain)
 Bot1.Attack(Memnite > Bot2)
 Bot2.Block(Grizzly Bears > Memnite)
 [T5 Bot1.Blockers]
 Bot1.Battlefield.Glacial Crevasses.Activate(Sacrifice: Snow-Covered Forest)
+! Bot1.Choose(Mountain)
 Bot1.Pass
 Bot2.Pass
 Bot1.Battlefield.Mountain.Activate(Ability: {R})

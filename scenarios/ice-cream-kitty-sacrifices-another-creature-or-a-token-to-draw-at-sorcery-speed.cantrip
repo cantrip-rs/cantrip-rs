@@ -49,12 +49,12 @@ Bot2.Pass
 [T3 Bot1.Main1]
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Pearl.Activate
-! Bot1.Battlefield.Ice Cream Kitty.Activate(Ability: Draw; Sacrifice: Mox Emerald)
-! Bot1.Battlefield.Ice Cream Kitty.Activate(Ability: Draw; Sacrifice: Ice Cream Kitty)
 Bot1.Battlefield.Ice Cream Kitty.Activate(Ability: Draw; Sacrifice: Treasure Token)
+! Bot1.Choose(Mox Emerald)
+! Bot1.Choose(Ice Cream Kitty)
 Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Battlefield.Mox Jet.Activate
-! Bot1.Battlefield.Ice Cream Kitty.Activate(Ability: Draw; Sacrifice: Dori, Bearer of Friends)
+! Bot1.Battlefield.Ice Cream Kitty.Activate(Ability: Draw)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Hand = Island; Island
