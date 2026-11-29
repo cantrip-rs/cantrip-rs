@@ -453,7 +453,7 @@ def main():
     p = sub.add_parser("breaks", help="make several breaks in one call, from a JSON file")
     p.add_argument("card")
     p.add_argument("file", help='a JSON list of {"in": file, "old": text, "new": text, "what": text}')
-    p.add_argument("--seconds", type=int, default=140, help="start no new break after this long")
+    p.add_argument("--seconds", type=int, default=95, help="start no new break after this long (a break is up to a minute)")
     p = sub.add_parser("wait", help="wait in the foreground for a run that was moved to the background")
     p.add_argument("card")
     p.add_argument("checks", nargs="*", help="the checks the run was asked for (default: all)")
