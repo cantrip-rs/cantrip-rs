@@ -1,0 +1,62 @@
+# Black Market Connections does its chosen modes in the order printed (CR 608.2c): with Buy Information and Hire a
+# Mercenary chosen, the card is drawn before the 3/2 Shapeshifter enters. Human Torch, Johnny Storm ("Whenever you draw a
+# card, if you control another Hero, ...") sees that order: at the draw Bot1 controls no other Hero, so it does not trigger
+# (CR 603.4) and Bot2 stays at 20 - had the Shapeshifter come first, its changeling would have made it a Hero (CR 702.73a)
+# and Bot2 would take 1. Turn 5's draw step shows the Shapeshifter is that Hero: Human Torch triggers and Bot2 goes to 19.
+# Black Market Connections {2}{B}: Enchantment
+#   At the beginning of your first main phase, choose one or more -
+#   * Sell Contraband - Create a Treasure token. You lose 1 life.
+#   * Buy Information - Draw a card. You lose 2 life.
+#   * Hire a Mercenary - Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life. (It is every creature type.)
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Jet
+Human Torch, Johnny Storm
+Black Lotus
+Black Market Connections
+Swamp
+Swamp
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Human Torch, Johnny Storm.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Black Market Connections.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Modes(Buy Information; Hire a Mercenary)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Life = 15
+? Bot1.Hand = Mox Emerald; Swamp; Swamp
+? Bot1.Battlefield.Shapeshifter Token.Power = 3
+[T5 Bot1.Upkeep]
+? Bot2.Life = 20
+Bot1.Modes(Sell Contraband)
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 19

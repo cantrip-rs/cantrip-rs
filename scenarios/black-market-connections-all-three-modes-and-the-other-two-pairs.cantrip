@@ -1,0 +1,66 @@
+# Black Market Connections with all three modes chosen makes a Treasure, draws a card and makes a 3/2 Shapeshifter, and its
+# controller alone loses 1 + 2 + 3 = 6 life; on later turns the two pairs the other scenario leaves out lose their own sums,
+# Sell Contraband and Buy Information 3, Buy Information and Hire a Mercenary 5. The opponent's life stays 20: "you" is the
+# ability's controller (CR 700.2b, 111.10a, 121.1, 119.3, 702.73a). Turn 3 draws a Swamp; the cards Buy Information
+# draws are a Mox Emerald (turn 3) and a Mox Ruby (turn 5), each seen by name, and a Mox Jet (turn 7), seen in the count.
+# Black Market Connections {2}{B}: Enchantment
+#   At the beginning of your first main phase, choose one or more -
+#   * Sell Contraband - Create a Treasure token. You lose 1 life.
+#   * Buy Information - Draw a card. You lose 2 life.
+#   * Hire a Mercenary - Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life. (It is every creature type.)
+
+[Bot1 Deck]
+Black Market Connections
+Black Lotus
+Swamp x5
+Swamp
+Mox Emerald
+Swamp
+Mox Ruby
+Swamp
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Black Market Connections.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Life = 20
+Bot1.Modes(Sell Contraband; Buy Information; Hire a Mercenary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+? Bot2.Life = 20
+? Bot1.Battlefield = Black Market Connections; Shapeshifter Token; Treasure Token
+? Bot1.Battlefield.Shapeshifter Token.Power = 3
+? Bot1.Battlefield.Shapeshifter Token.Toughness = 2
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+? Bot1.Hand = Mox Emerald; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
+[T5 Bot1.Upkeep]
+? Bot1.Life = 14
+Bot1.Modes(Sell Contraband; Buy Information)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 11
+? Bot1.Battlefield = Black Market Connections; Shapeshifter Token; Treasure Token; Treasure Token
+? Bot1.Hand = Mox Emerald; Mox Ruby; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
+[T7 Bot1.Upkeep]
+? Bot1.Life = 11
+Bot1.Modes(Buy Information; Hire a Mercenary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 6
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 6
+Bot2.Life = 20
+Bot1.Battlefield = Black Market Connections; Shapeshifter Token; Shapeshifter Token; Treasure Token; Treasure Token
+Bot1.Hand.Count = 9

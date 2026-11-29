@@ -1,0 +1,100 @@
+# Black Market Connections asks for one or more modes at the beginning of its controller's first main phase only - not on
+# the opponent's turn, not in the second main phase - and each mode does exactly what it says: Sell Contraband a Treasure
+# and 1 life, Buy Information a card and 2 life, Hire a Mercenary a 3/2 colorless Shapeshifter with changeling and 3 life.
+# Choosing no mode is refused (CR 700.2b). Turn 3 takes the first mode alone, turn 5 the second, turn 7 the third, turn 9
+# the first and third together; each value is checked right after its trigger resolves, and the life at each upkeep shows
+# the opponent's turn and the second main phase between did nothing (CR 505.1a, 505.1b, 700.2, 111.10a, 121.1, 119.3,
+# 702.73a). On turn 3 Shield of the Ages prevents the next 1 damage to Bot1 while the trigger waits: the life is lost all the
+# same, since losing life is not damage (CR 119.3, 120.1). The card Buy Information draws is the Mox Emerald.
+# Black Market Connections {2}{B}: Enchantment
+#   At the beginning of your first main phase, choose one or more -
+#   * Sell Contraband - Create a Treasure token. You lose 1 life.
+#   * Buy Information - Draw a card. You lose 2 life.
+#   * Hire a Mercenary - Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life. (It is every creature type.)
+
+[Bot1 Deck]
+Black Market Connections
+Black Lotus
+Shield of the Ages
+Mox Jet
+Mox Pearl
+Swamp x2
+Swamp
+Swamp
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Black Market Connections.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shield of the Ages.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Life = 20
+! Bot1.Modes(Count: 0)
+Bot1.Modes(Sell Contraband)
+? Step = Main1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shield of the Ages.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot1.Battlefield = Black Market Connections; Mox Jet; Mox Pearl; Shield of the Ages; Treasure Token
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+? Bot1.Hand.Count = 3
+[T5 Bot1.Upkeep]
+? Bot1.Life = 19
+Bot1.Modes(Buy Information)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot1.Hand = Mox Emerald; Swamp; Swamp; Swamp; Swamp
+? Bot1.Battlefield.Count = 5
+[T7 Bot1.Upkeep]
+? Bot1.Life = 17
+Bot1.Modes(Hire a Mercenary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+? Bot1.Battlefield = Black Market Connections; Mox Jet; Mox Pearl; Shapeshifter Token; Shield of the Ages; Treasure Token
+? Bot1.Battlefield.Shapeshifter Token.Power = 3
+? Bot1.Battlefield.Shapeshifter Token.Toughness = 2
+? Bot1.Battlefield.Shapeshifter Token.Colors = (absent)
+? Bot1.Battlefield.Shapeshifter Token.Types = Creature
+? Bot1.Battlefield.Shapeshifter Token.Subtypes = (every creature type)
+? Bot1.Battlefield.Shapeshifter Token.Keywords = Changeling
+? Bot1.Battlefield.Shapeshifter Token.Token = true
+? Bot1.Hand.Count = 6
+[T9 Bot1.Upkeep]
+? Bot1.Life = 14
+Bot1.Modes(Sell Contraband; Hire a Mercenary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 10
+? Bot1.Hand.Count = 7
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 20
+Bot1.Hand.Count = 7
+Bot1.Battlefield = Black Market Connections; Mox Jet; Mox Pearl; Shapeshifter Token; Shapeshifter Token; Shield of the Ages; Treasure Token; Treasure Token
+Bot1.Battlefield.Shapeshifter Token#2.Power = 3
+Bot1.Battlefield.Shapeshifter Token#2.Toughness = 2
+Bot1.Battlefield.Treasure Token#2.Subtypes = Treasure
