@@ -103,6 +103,25 @@ sweeping seeds (CLAUDE.md).
   already happened shows in the trace as "the game ended before line N".
 - **Targets gate matching.** A cast waits until every named target is a legal candidate. A spell with no legal
   target is not offered at all, so a line like `Counterspell.Cast(Bot2)` never matches and fails after 4 turns.
+- **A refusal can pass for the wrong reason** (each of these cost card agents and reviewers a round):
+  - *Too few targets.* For a slot that takes two or more targets, `! BotN.Target(X)` naming one object passes even
+    when X is a legal candidate: it is read as "too few". A list mixing a legal name with an illegal one fails on the
+    legal one. To show near-misses are not candidates, name only near-misses in one refusal, as many as the slot takes.
+  - *A modal spell's target is not part of its cast.* `! ...Cast(Bot2; Mana: short)` on a modal spell matches nothing
+    and so refuses nothing; write `! ...Cast(Mana: short)`.
+  - *A pool check that stops at the payment prompt.* `? BotN.Mana = ...` right after a cast the engine cannot pay
+    automatically reads the untouched pool while it asks which mana to spend, so a wrong cost still "fails" there and
+    a right one would too. Pin a cost with a refusal on a pool that cannot pay it (the wrong colours, or one mana
+    short: `Mana: short`) beside a cast that pays it exactly, with the pool checked after.
+  - *A check that runs before the thing resolved.* After a spell or ability that must have resolved, both players
+    pass (`Bot1.Pass`, `Bot2.Pass`) before a `?` line or a refusal about its result.
+  - Whatever a refusal is there for, break the card that way once and see that line go red.
+- **How the dump writes things.** A pool is `{C}{W}{U}{B}{R}{G}` symbols in that order (`{W}{R}`, never `R W` or
+  `{R}{W}`); an empty zone is `Exile =` (not `(absent)`, which is for a key that is not there); colour and subtype
+  lists are sorted alphabetically and joined with `; ` (`Black; Blue; Red`, `Human; Soldier`); several objects with
+  one name in a zone list are written by repeating the name (`Treasure Token; Treasure Token`), and `#n` picks one of
+  them only in a key or an action. Cards in exile and in hands have few keys (`.Colors`; no `.ManaValue`, `.Owner`,
+  `.Types`): `--dump` shows what there is.
 - **Paying.**
   - Tap before casting, or follow the cast with `Activate` lines, which answer the payment prompt - for Bot2's casts
     as much as Bot1's.

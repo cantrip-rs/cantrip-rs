@@ -138,6 +138,13 @@ def gh(*args, body=None):
             print(f"rate limited; waiting {wait}s", file=sys.stderr)
             time.sleep(wait)
             continue
+        # GitHub answers a 502, 503 or 504 now and then (the closed-issues listing above all): the call is safe to
+        # make again after a short wait, and an agent that fails on it stops to retry by hand.
+        if re.search(r"HTTP 50[234]\b|\b50[234] (?:Bad Gateway|Service Unavailable|Gateway Time-?out)", run.stderr):
+            wait = 5 * (attempt + 1)
+            print(f"GitHub is unavailable; trying again in {wait}s", file=sys.stderr)
+            time.sleep(wait)
+            continue
         sys.exit(f"gh {' '.join(args)}: {run.stderr.strip()}")
     sys.exit("gh: still rate limited")
 
