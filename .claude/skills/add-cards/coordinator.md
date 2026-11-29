@@ -74,9 +74,19 @@ core-feature agents and review agents run on Opus. Agents read only what their w
    commits, if any, are pushed to a branch first) and the next card takes a new one meanwhile. The agent logs its
    points on the card's issue (`claims.md`, "The progress log": `committed`, `fixes-committed`, `blocked`); a fresh
    agent finishing a card that waited logs `unblocked`.
-3. **Gaps.** For a reported gap the coordinator `acquire`s a lease and starts a core-feature agent (Opus) with its token: the core open to it,
+3. **Engine bugs found along the way** (owner, 2026-11-29). One the change itself causes is fixed in line, in that
+   change, before it lands. One that was already there - found by a card agent or a reviewer, not caused by the work
+   in hand - is filed (`gh issue create --label bug`: the rule, the game that shows it, the file and line) and the
+   card moves on without it; the coordinator puts the issue at the top of the queue and assigns it an agent ahead of
+   the next cards, in its own lease, landing on its own. It is never folded into a card's batch, and a card waits
+   for it only when the card cannot be exact without it (a gap, below).
+
+   **Gaps.** For a reported gap the coordinator `acquire`s a lease and starts a core-feature agent (Opus) with its token: the core open to it,
    the feature built to its rule for every card the rule describes, the benchmark run, its own commits
-   (`Engine: ...`), no card work. Gaps several waiting cards share go to one feature agent; feature agents work on
+   (`Engine: ...`), no card work. Its tests are the impact surface of the change and no wider: the unit tests of the
+   crates it changed, and the scenarios of the cards and categories the changed procedure serves (`corpus -- --card`,
+   `--scenario <word>`), named in its report so the reviewer and the landing run the same set - never the whole corpus
+   or `test.cmd`. Gaps several waiting cards share go to one feature agent; feature agents work on
    separate rules areas. As soon as the feature passes its review, a fresh card agent, given the gap report, finishes
    the waiting card in a new lease, cherry-picking the reviewed core commits rather than waiting for them to land. Other
    running agents are told what landed so they rebase. A pri-0/1 fix in progress pauses nothing else: card agents and
@@ -100,16 +110,29 @@ core-feature agents and review agents run on Opus. Agents read only what their w
    way, with a fresh token, and fixes any test-only remainder itself. **The reviewer's verdict is final:** the
    coordinator lands on it and does not review the card a second time - it reads the report for what it must act on
    (a code finding to dispatch, a core gap, a question only the user can answer) and checks only what landing needs.
-5. **Land** each reviewed card or core change on `main` (cherry-pick its commits; a conflict stops for a look), then
-   one test run for everything ready to land together: `tools\test.cmd /engine` (the Rust workspace, about a minute and
-   a half: the corpus with 0 fail - known bugs reported beside it - and the verify tests) when the batch touches only
-   cards, content, mechanics and scenarios; the whole `tools\test.cmd` when it touches the core (`cantrip-state`,
-   `cantrip-rules`, `cantrip-api`), the host, the protocol, the client or anything under `dotnet/`, and otherwise at a
-   much lower cadence (the last landing of a session, or every ten or so). `git fetch` and `git rebase origin/main`
-   right before every push. If more commits arrive while the run goes, rebase, build, and run only the scenarios of
-   the cards and mechanics this landing touches before pushing. Push, then `card-issues.py log <N> landed --commit
-   <sha>` for each card (and `review-passed` first where the coordinator verified review fixes itself); end the card's
-   agents, then `worktree.cmd release <lease>`; the next card takes a new lease (1).
+5. **Land as a pipeline does: merge to head, build, push.** A reviewed card or core change lands the moment its review
+   passes - never held for a batch, never behind a serial run of the whole suite (owner, 2026-11-29: a night of
+   landings each blocked on `test.cmd` cost 145 minutes a card).
+   - **Merge:** cherry-pick its commits onto `main` (a conflict stops for a look).
+   - **Build, tests included:** `cargo test --profile checked --workspace --no-run` (two reviewed changes that meet on
+     `main` break at compile time, most often in a test file - the build has to see the tests), and `dotnet build` of
+     the solution only when the landing touches `dotnet/`. Read the result before pushing; a build that failed is
+     never pushed.
+   - **Focused run on the merged head:** only what the landing touches - `corpus -- --card "<Name>"` for each card
+     landed and each card whose file or shared mechanic changed; for a core change, the unit tests of the crates it
+     changed and the scenario and test categories of its impact surface, the same ones its author and reviewer ran
+     (the report names them). Nothing wider.
+   - **Push:** `git fetch` and `git rebase origin/main` right before every push. Then `card-issues.py log <N> landed
+     --commit <sha>` for each card (and `review-passed` first where the coordinator verified review fixes itself); end
+     the card's agents, then `worktree.cmd release <lease>`; the next card takes a new lease (1).
+   - **The whole suite runs per chunk or nightly, not per landing:** `tools\test.cmd` once when a chunk (or a
+     session's work) is done, and at most once a night, on a quiet machine - no agent building beside it. A failure
+     there is bisected over the landings since the last green run and fixed at once; it does not turn back into a
+     gate on every commit.
+   - **Builds share one disk.** Every slot's `target/` and the main checkout's are on the same volume; concurrent
+     builds queue on it long before the CPUs are busy (low CPU, a test binary sitting in a kernel wait, disk time far
+     over 100%). Count builds, not agents: when landings or builds crawl at low CPU, stop starting agents rather than
+     wait on them.
 6. **Report** what landed, what waited on which core gap and how it was built, the corpus line, and
    `card-issues.py times` for the cards of the run.
 7. **Improve the process, always.** After each card, read the agent's report and the review for friction - a search by

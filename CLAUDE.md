@@ -4,10 +4,13 @@ A Magic-like rules engine, server and web client. The rules engine is Rust: the 
 (`Cargo.toml`, `crates/`). The server, Discord bot and web client are C#, under `dotnet/`, and reach the engine through
 `IRulesHost`. `tools\test.cmd` builds everything and runs the fast tests - every test that does not run on the wall
 clock, the Rust workspace included (`cargo test --profile checked --workspace` with `CANTRIP_VERIFY=1`: the cards
-profile with the debug assertions on); run it before
-finishing a change. A change that touches only cards, content, mechanics or scenarios runs `tools\test.cmd
-/engine`, the Rust workspace alone: nothing on the .NET side can tell a card apart. A core, host or client change
-runs the whole suite. Wall-clock tests - the browser tests, and those marked `[Trait("Category", "WallClock")]` (real
+profile with the debug assertions on). **It is the per-chunk and nightly run, not a gate on every commit:** a change
+runs the tests of what it touches - a card its own scenarios (`corpus -- --card "Name"`), an engine change the unit
+tests of its crates and the scenario and test categories of its impact surface, a client change the tests that cover
+what it changed - and lands by merge to head and a build that compiles the tests (`cargo test --profile checked
+--workspace --no-run`, and `dotnet build` when `dotnet/` changed). The whole suite (`tools\test.cmd`; `/engine` is the
+Rust workspace alone) runs when a chunk of work is done and at most nightly, on a machine with no other build
+running; what it finds is fixed at once. Wall-clock tests - the browser tests, and those marked `[Trait("Category", "WallClock")]` (real
 sockets, the engine host's whole games, the Discord bot's tables, whole events played by bots) - run only when the work
 touches what they cover: `test.cmd /filter "..."` for those, `/noweb` for all but the browser's, `/all` for everything.
 Never run them as a habit or to time the suite; a new test that waits on time takes a fake `TimeProvider` instead,

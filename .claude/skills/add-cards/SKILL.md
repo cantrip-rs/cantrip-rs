@@ -225,7 +225,8 @@ Every card worked on is a GitHub issue, claimed before any work on it (`claims.m
    Working for a coordinator: run the scenarios of your card and of every card whose file or shared
    mechanic you changed (`corpus -- --card "Name"` each) and the unit tests of a crate you changed - nothing wider -
    and the build shows no warning from your files;
-   the coordinator's full run at landing is the gate. Working alone: `cargo run --profile cards -p cantrip-script
+   the coordinator then merges, builds and runs the same focused set on the merged head (`coordinator.md` step 5);
+   the whole suite runs per chunk or nightly, not per card. Working alone: `cargo run --profile cards -p cantrip-script
    --bin corpus` shows `0 fail`, `tools\test.cmd /engine` is green, `tools\test.cmd` if the core, host, protocol or
    client changed, and the benchmark if the core did.
 10. **Review, then commit.** `review.md` - by someone who did not write it. Then `Card: <Name>` - the content JSON, the
