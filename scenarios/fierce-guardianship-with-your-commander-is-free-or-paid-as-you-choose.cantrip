@@ -1,0 +1,55 @@
+# "If you control a commander, you may cast this spell without paying its mana cost" (CR 903.3d, 118.9, 601.2b): Bot1's
+# commander Kytheon is on the battlefield from turn 1. On turn 2 Bot2 casts Lightning Bolt and Shock at Bot1. Bot1 casts
+# one Fierce Guardianship for its mana cost anyway - the "may" declined - out of four blue mana, leaving one, and the
+# other without paying, with nothing left to pay with. Each counters its noncreature spell (CR 701.6a), and Bot1 takes no
+# damage.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Sapphire
+Fierce Guardianship
+Fierce Guardianship
+Island x35
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Shock
+Mountain x36
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fierce Guardianship.Cast(Stack.Shock; Ability: #1)
+? Bot1.Mana = {U}
+Bot1.Hand.Fierce Guardianship.Cast(Stack.Lightning Bolt; Ability: Without)
+? Bot1.Mana = {U}
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 40
+Bot1.Battlefield.Kytheon, Hero of Akros.Power = 2
+Bot1.Graveyard = Fierce Guardianship; Fierce Guardianship; Black Lotus
+Bot2.Graveyard = Shock; Lightning Bolt

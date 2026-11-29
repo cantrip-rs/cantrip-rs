@@ -1,0 +1,55 @@
+# "If you control a commander" (CR 903.3d): Bot1's commander is still in the command zone, where no one controls it, and
+# Bot2's commander Raging Goblin is on the battlefield under Bot2's control, beside Bot1's own Black Lotus and Mox. On
+# turn 2, against Bot2's Lightning Bolt, the cast without paying is refused; Bot1 pays {2}{U} out of four blue mana,
+# leaving one, and counters the Bolt (CR 701.6a). The commander Bot2 casts is a creature spell, which Fierce
+# Guardianship cannot target ("noncreature spell", CR 115.1). Bot1 taps its mana only once the Goblin has resolved: a
+# mana ability between the passes would give Bot2 priority again with the Goblin still on the stack (CR 117.4).
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Fierce Guardianship
+Island x37
+[Bot2 Commander]
+Raging Goblin
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Mountain x37
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Command.Raging Goblin.Cast
+! Bot1.Hand.Fierce Guardianship.Cast(Stack.Raging Goblin)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+? Bot2.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Fierce Guardianship.Cast(Stack.Lightning Bolt; Ability: Without)
+Bot1.Hand.Fierce Guardianship.Cast(Stack.Lightning Bolt; Ability: #1)
+? Bot1.Mana = {U}
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 40
+Bot1.Command = Kytheon, Hero of Akros
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot1.Graveyard = Fierce Guardianship; Black Lotus
+Bot2.Graveyard = Lightning Bolt

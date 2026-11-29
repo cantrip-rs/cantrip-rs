@@ -1,0 +1,6 @@
+{
+  "name": "Fierce Guardianship",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "If you control a commander, you may cast this spell without paying its mana cost.\nCounter target noncreature spell."
+}
