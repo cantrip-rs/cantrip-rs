@@ -1,0 +1,69 @@
+# Temur Ascendancy: "Creatures you control have haste" and "Whenever a creature you control with power 4 or greater enters,
+# you may draw a card" (CR 702.10, 603.2). On turn 1 Bot1 casts the Ascendancy off three Moxen, then Alpine Grizzly (4/2,
+# exactly at the limit), whose trigger is accepted and draws Kalonian Tusker; the Tusker (3/3, just under it) triggers
+# nothing. Both attack the turn they were cast. On turn 2 Bot2's own Alpine Grizzly enters: Bot1's Ascendancy neither
+# triggers for it (the stack stays empty and Bot1 draws nothing) nor gives it haste (no keyword: with no creature able to
+# attack, Bot2's turn 2 offers no attack declaration to refuse).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Temur Ascendancy
+Black Lotus
+Black Lotus
+Alpine Grizzly
+Kalonian Tusker
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Alpine Grizzly
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temur Ascendancy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 2
+? Bot1.Library.Count = 10
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Kalonian Tusker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Alpine Grizzly > Bot2; Kalonian Tusker > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Alpine Grizzly.Keywords = (absent)
+
+[Expect]
+Bot2.Life = 13
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 10
+Bot1.Battlefield.Alpine Grizzly.Keywords = Haste
+Bot1.Battlefield.Kalonian Tusker.Keywords = Haste
+Bot2.Battlefield.Alpine Grizzly.Keywords = (absent)

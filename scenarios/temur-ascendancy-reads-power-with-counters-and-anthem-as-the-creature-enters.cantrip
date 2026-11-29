@@ -1,0 +1,52 @@
+# Temur Ascendancy reads the entering creature's power as it is on the battlefield: "consider static abilities to determine
+# whether its power is 4 or greater" (2021-03-19 ruling), and the +1/+1 counters it enters with count (CR 603.6a, 614.1c).
+# On turn 1 Bot1 casts the Ascendancy and Glorious Anthem; on turn 3 Walking Ballista (printed 0/0) is cast with X = 3 and
+# enters with three counters under the Anthem: a 4/4 as it enters, so the trigger goes on the stack and the draw is
+# accepted. Library: 18 - 7 = 11, the turn 3 draw 10, the Ascendancy's 9; the hand is that last card.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Temur Ascendancy
+Black Lotus
+Glorious Anthem
+Black Lotus
+Walking Ballista
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temur Ascendancy.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Power = 4
+? Stack.Count = 1
+Bot1.Accept
+
+[Expect]
+Bot1.Library.Count = 9
+Bot1.Hand = Island
+Bot1.Battlefield.Walking Ballista.Power = 4

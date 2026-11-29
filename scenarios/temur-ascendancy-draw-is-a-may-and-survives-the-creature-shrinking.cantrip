@@ -1,0 +1,64 @@
+# Temur Ascendancy: the draw is "may" (CR 603.5), and the power is read only as the creature enters - "Once the last ability
+# of Temur Ascendancy has triggered, lowering the power of the creature won't stop you from drawing a card" (2021-03-19
+# ruling; no intervening "if", CR 603.4). On turn 1 Alpine Grizzly (4/2) enters and the draw is declined: the library stays
+# at 11. On turn 3 Leatherback Baloth (4/5) enters, and with its trigger on the stack Bot2 Stabs it down to 2/3; the trigger
+# still resolves, is accepted, and Bot1 draws.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Temur Ascendancy
+Black Lotus
+Black Lotus
+Alpine Grizzly
+Leatherback Baloth
+Island x10
+
+[Bot2 Deck]
+Swamp
+Stab
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temur Ascendancy.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot1.Decline
+? Bot1.Library.Count = 11
+? Bot1.Hand.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Leatherback Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Stab.Cast(Bot1.Battlefield.Leatherback Baloth)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Leatherback Baloth.Power = 2
+? Stack.Count = 1
+Bot1.Accept
+? Bot1.Library.Count = 9
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Library.Count = 9
+Bot1.Battlefield.Leatherback Baloth.Power = 2

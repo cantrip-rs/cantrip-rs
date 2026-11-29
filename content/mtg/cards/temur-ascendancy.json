@@ -1,0 +1,6 @@
+{
+  "name": "Temur Ascendancy",
+  "manaCost": "{G}{U}{R}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have haste.\nWhenever a creature you control with power 4 or greater enters, you may draw a card."
+}
