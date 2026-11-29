@@ -126,6 +126,9 @@ core-feature agents and review agents run on Opus. Agents read only what their w
        its author and reviewer ran and named in their reports - the cards that call the mechanic, the unit tests of
        the crates changed, the categories of a core change's impact surface. Nothing wider.
      Read the result before pushing; a build or run that failed is never pushed.
+   - **The checklist is the card's state** (`card-check.py status "<Name>"`, `SKILL.md`): read it before dispatching
+     a review and before landing - a reviewed card shows every check CLEAN - and never ask an agent to repeat what it
+     shows CLEAN.
    - **Push:** `git fetch` and `git rebase origin/main` right before every push. Then `card-issues.py log <N> landed
      --commit <sha>` for each card (and `review-passed` first where the coordinator verified review fixes itself); end
      the card's agents, then `worktree.cmd release <lease>`; the next card takes a new lease (1).

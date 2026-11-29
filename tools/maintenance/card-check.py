@@ -1,0 +1,287 @@
+"""A card's checklist: what has been checked, on which files, and what an edit since has made stale.
+
+    python tools/maintenance/card-check.py status "Card Name"
+    python tools/maintenance/card-check.py run "Card Name" scenarios lint citations dupes coverage mutate   (or: all)
+    python tools/maintenance/card-check.py break "Card Name" --in <file> --old "<text>" --new "<text>" --what "<the decision broken>"
+    python tools/maintenance/card-check.py note "Card Name" "<what was checked by reading, and the answer>"
+
+The ledger is `.git/cantrip-card-checks/<card>.json` - local, shared by every worktree, never committed - so it outlives
+the agent that wrote it: the author fills it, the reviewer starts from it, the coordinator reads it at landing. Nothing
+in it is a claim: `run` runs the tool and records its result, `break` makes the edit itself, runs the card's scenarios,
+records which went red (or that the break SURVIVED) and restores the file.
+
+Every entry is tied to the files it was made on - the card's implementation (its content JSON and card file), its
+scenarios, and for results that play the game the engine's crates - by hash. Edit the implementation and every entry
+goes DIRTY; edit a scenario and the ones that read scenarios do (lint and dupes stay clean). `status` shows each entry
+as CLEAN, DIRTY (and what changed) or MISSING. A CLEAN entry is not done again by anyone; a DIRTY one is run again.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+sys.dont_write_bytecode = True
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def git(*args, cwd=None):
+    return subprocess.run(["git", *args], cwd=cwd or HERE, capture_output=True, text=True, encoding="utf-8",
+                          errors="replace").stdout.strip()
+
+
+ROOT = os.path.normpath(git("rev-parse", "--show-toplevel"))
+COMMON = os.path.normpath(os.path.join(ROOT, git("rev-parse", "--git-common-dir", cwd=ROOT)))
+ENGINE = ["crates/cantrip-state", "crates/cantrip-rules", "crates/cantrip-api", "crates/cantrip-mechanics",
+          "crates/cantrip-script"]
+# What each check reads. `impl` is the card's content JSON and card file, `scen` its scenarios, `engine` the crates.
+DEPS = {
+    "lint": ("impl",),
+    "dupes": ("impl",),
+    "citations": ("impl", "scen"),
+    "scenarios": ("impl", "scen", "engine"),
+    "coverage": ("impl", "scen", "engine"),
+    "mutate": ("impl", "scen"),
+}
+BREAK_DEPS = ("impl", "scen")
+ORDER = ["scenarios", "lint", "citations", "dupes", "coverage", "mutate"]
+
+
+def stem(name):
+    return re.sub(r"[^a-z0-9]+", "_", name.replace("'", "").lower()).strip("_")
+
+
+def impl_files(name):
+    files = []
+    rs = os.path.join(ROOT, "crates", "cantrip-cards", "src", "cards", stem(name) + ".rs")
+    if os.path.exists(rs):
+        files.append(rs)
+    content = os.path.join(ROOT, "content")
+    slug = stem(name).replace("_", "-") + ".json"
+    for dataset in sorted(os.listdir(content)) if os.path.isdir(content) else []:
+        path = os.path.join(content, dataset, "cards", slug)
+        if os.path.exists(path):
+            files.append(path)
+    return files
+
+
+def scenario_files(name):
+    found = git("grep", "-l", "-i", "-F", "--untracked", "-e", name, "--", "scenarios/*.cantrip", cwd=ROOT)
+    deck_line = re.compile(r"^\s*(?:\d+\s+)?" + re.escape(name) + r"(?:\s+x\d+)?\s*$", re.M | re.I)
+    files = []
+    for rel in sorted(found.splitlines()):
+        path = os.path.join(ROOT, rel)
+        if deck_line.search(open(path, encoding="utf-8-sig").read()):
+            files.append(path)
+    return files
+
+
+def digest(parts):
+    h = hashlib.sha256()
+    for part in parts:
+        h.update(part if isinstance(part, bytes) else part.encode("utf-8"))
+        h.update(b"\0")
+    return h.hexdigest()[:16]
+
+
+def inputs(name):
+    def of(files):
+        return digest(x for f in files for x in (os.path.relpath(f, ROOT).replace("\\", "/"), open(f, "rb").read()))
+    trees = git("rev-parse", *[f"HEAD:{p}" for p in ENGINE], cwd=ROOT)
+    dirty = git("diff", "HEAD", "--", *ENGINE, cwd=ROOT)
+    return {"impl": of(impl_files(name)), "scen": of(scenario_files(name)), "engine": digest([trees, dirty])}
+
+
+def ledger_path(name):
+    return os.path.join(COMMON, "cantrip-card-checks", stem(name) + ".json")
+
+
+def load(name):
+    try:
+        with open(ledger_path(name), encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"card": name, "checks": {}, "breaks": [], "notes": []}
+
+
+def save(name, ledger):
+    os.makedirs(os.path.dirname(ledger_path(name)), exist_ok=True)
+    tmp = ledger_path(name) + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(ledger, f, indent=1)
+    os.replace(tmp, ledger_path(name))
+
+
+def now():
+    return datetime.datetime.now().isoformat(timespec="seconds")
+
+
+def stale(entry, current, deps):
+    """The names of the inputs an entry was made on that have changed since."""
+    return [d for d in deps if entry["inputs"].get(d) != current[d]]
+
+
+WORDS = {"impl": "the card's file or JSON changed", "scen": "its scenarios changed", "engine": "the engine changed"}
+
+
+def run_tool(command):
+    done = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                          env={**os.environ, "CANTRIP_VERIFY": "1"})
+    return done.returncode, (done.stdout or "") + (done.stderr or "")
+
+
+def play(name):
+    """The card's own scenarios: (passes, fails, the failing names, the summary line), or None when it did not build."""
+    code, out = run_tool(["cargo", "run", "--profile", "cards", "-q", "-p", "cantrip-script", "--bin", "corpus", "--",
+                          "--card", name, "--brief"])
+    summary = re.search(r"(\d+) pass, (\d+) fail[^\n]*", out)
+    if not summary:
+        return None, out
+    red = sorted({r.rstrip(":") for r in re.findall(r"^\s*FAIL\s+(\S+)", out, re.M)})
+    return (int(summary.group(1)), int(summary.group(2)), red, summary.group(0)), out
+
+
+def run_check(name, check):
+    if check == "scenarios":
+        result, out = play(name)
+        if result is None:
+            return False, "did not build:\n" + out[-1500:]
+        passed, failed, red, line = result
+        return failed == 0 and passed > 0, line + ("".join(f"\n  FAIL {r}" for r in red))
+    if check == "lint":
+        code, out = run_tool([sys.executable, os.path.join(HERE, "card-lint.py"), name])
+        return code == 0, out.strip()[-1500:]
+    if check == "dupes":
+        code, out = run_tool([sys.executable, os.path.join(HERE, "card-dupes.py"), name])
+        return code == 0, out.strip()[-1500:]
+    if check == "citations":
+        files = [f for f in impl_files(name) if f.endswith(".rs")] + scenario_files(name)
+        code, out = run_tool([sys.executable, os.path.join(HERE, "cr.py"), "check", *files])
+        return code == 0, out.strip()[-1500:] or "every cited rule exists"
+    if check == "coverage":
+        code, out = run_tool([sys.executable, os.path.join(HERE, "card-coverage.py"), name])
+        return code == 0, "\n".join(out.strip().splitlines()[-4:])
+    if check == "mutate":
+        code, out = run_tool([sys.executable, os.path.join(HERE, "card-mutate.py"), name])
+        tally = re.search(r"(\d+) caught, (\d+) survived[^\n]*", out)
+        survivors = "\n".join(l for l in out.splitlines() if l.startswith("SURVIVED") or l.startswith("    "))
+        if not tally:
+            return code == 0, "\n".join(out.strip().splitlines()[-3:])
+        return int(tally.group(2)) == 0, tally.group(0) + ("\n" + survivors if int(tally.group(2)) else "")
+    raise SystemExit(f"no check named {check}: {', '.join(ORDER)}")
+
+
+def cmd_run(args):
+    checks = ORDER if args.checks == ["all"] else args.checks
+    ledger, failed = load(args.card), False
+    for check in checks:
+        if check not in DEPS:
+            raise SystemExit(f"no check named {check}: {', '.join(ORDER)}")
+        current = inputs(args.card)
+        entry = ledger["checks"].get(check)
+        if entry and entry["ok"] and not stale(entry, current, DEPS[check]) and not args.again:
+            print(f"{check}: CLEAN since {entry['at']} - not run again ({entry['summary'].splitlines()[0]})")
+            continue
+        ok, summary = run_check(args.card, check)
+        ledger["checks"][check] = {"ok": ok, "summary": summary, "at": now(), "inputs": inputs(args.card)}
+        save(args.card, ledger)
+        failed |= not ok
+        print(f"{check}: {'ok' if ok else 'NOT OK'}\n" + "\n".join("  " + l for l in summary.splitlines()))
+    return 1 if failed else 0
+
+
+def cmd_break(args):
+    path = os.path.normpath(os.path.join(os.getcwd(), args.file))
+    if os.path.commonpath([path, ROOT]) != ROOT:
+        raise SystemExit(f"{path} is not in {ROOT}")
+    original = open(path, "rb").read()
+    text = original.decode("utf-8")
+    if text.count(args.old) != 1:
+        raise SystemExit(f"--old must be in {args.file} exactly once; it is there {text.count(args.old)} times")
+    before = inputs(args.card)
+    try:
+        with open(path, "wb") as f:
+            f.write(text.replace(args.old, args.new).encode("utf-8"))
+        result, out = play(args.card)
+    finally:
+        with open(path, "wb") as f:
+            f.write(original)
+    if result is None:
+        print("the break did not build - not recorded (a break has to be a card that compiles and is wrong):\n"
+              + out[-1500:])
+        return 1
+    passed, failed, red, line = result
+    verdict = "caught" if failed else "SURVIVED"
+    entry = {"what": args.what, "file": os.path.relpath(path, ROOT).replace("\\", "/"), "old": args.old,
+             "new": args.new, "result": verdict, "red": red, "line": line, "at": now(), "inputs": before}
+    ledger = load(args.card)
+    ledger["breaks"] = [b for b in ledger["breaks"] if (b["file"], b["old"], b["new"]) !=
+                        (entry["file"], entry["old"], entry["new"])] + [entry]
+    save(args.card, ledger)
+    print(f"{verdict}: {args.what}\n  {line}" + "".join(f"\n  FAIL {r}" for r in red))
+    print(f"{entry['file']} is restored; the built runner still holds the break until the next `cargo run`.")
+    return 0 if failed else 2
+
+
+def cmd_note(args):
+    ledger = load(args.card)
+    ledger["notes"].append({"text": args.text, "at": now(), "inputs": inputs(args.card)})
+    save(args.card, ledger)
+    print("noted")
+    return 0
+
+
+def cmd_status(args):
+    ledger, current = load(args.card), inputs(args.card)
+    print(f"{args.card}: {len(impl_files(args.card))} implementation file(s), {len(scenario_files(args.card))} scenario(s)")
+    for check in ORDER:
+        entry = ledger["checks"].get(check)
+        if not entry:
+            print(f"  MISSING  {check}")
+            continue
+        changed = stale(entry, current, DEPS[check])
+        state = "DIRTY  " if changed else ("CLEAN  " if entry["ok"] else "NOT OK ")
+        why = f" - {'; '.join(WORDS[c] for c in changed)} since {entry['at']}" if changed else f" ({entry['at']})"
+        print(f"  {state}  {check}: {entry['summary'].splitlines()[0] if entry['summary'] else ''}{why}")
+    print(f"  breaks made: {len(ledger['breaks'])}")
+    for b in ledger["breaks"]:
+        changed = stale(b, current, BREAK_DEPS)
+        state = "DIRTY  " if changed else ("CLEAN  " if b["result"] == "caught" else "SURVIVED")
+        red = f" -> {', '.join(b['red'][:3])}" if b["red"] else ""
+        why = f" - {'; '.join(WORDS[c] for c in changed)}" if changed else ""
+        print(f"    {state}  {b['what']}  [{b['file']}: {b['old']!r} -> {b['new']!r}]{red}{why}")
+    for n in ledger["notes"]:
+        changed = stale(n, current, ("impl", "scen"))
+        print(f"  note{' (DIRTY)' if changed else ''}: {n['text']}")
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("status", help="what is clean, dirty and missing")
+    p.add_argument("card")
+    p = sub.add_parser("run", help="run checks that are missing or dirty, and record them")
+    p.add_argument("card")
+    p.add_argument("checks", nargs="+", help=f"{', '.join(ORDER)}, or all")
+    p.add_argument("--again", action="store_true", help="run a clean check again anyway")
+    p = sub.add_parser("break", help="make one wrong card, run its scenarios, record what went red, restore the file")
+    p.add_argument("card")
+    p.add_argument("--in", dest="file", required=True, help="the file to break (the card's file or its content JSON)")
+    p.add_argument("--old", required=True, help="text that is in the file exactly once")
+    p.add_argument("--new", required=True, help="what to put in its place")
+    p.add_argument("--what", required=True, help="the decision this breaks, e.g. \"target widened to any permanent\"")
+    p = sub.add_parser("note", help="record something checked by reading")
+    p.add_argument("card")
+    p.add_argument("text")
+    args = parser.parse_args()
+    return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "note": cmd_note}[args.command](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -130,6 +130,27 @@ Every card worked on is a GitHub issue, claimed before any work on it (`claims.m
   implemented with a comment and take the next card. A doubt about its rules is reported to the coordinator to be
   checked and fixed, not filed away; only code that is missing or plainly wrong sends it through the loop below.
 
+## The checklist: what has been checked, kept outside anyone's head
+
+`python tools/maintenance/card-check.py` keeps one ledger per card (`.git/cantrip-card-checks/`, local and shared by
+every worktree), so nothing is checked twice - not by the author after a break, and not by the reviewer after the
+author. Every check and every break in the loop below goes through it:
+
+- `card-check.py run "Card Name" scenarios lint citations dupes coverage mutate` (or `all`) runs each tool and records
+  its result; one that is already CLEAN is skipped.
+- `card-check.py break "Card Name" --in <file> --old "<text>" --new "<text>" --what "<the decision broken>"` makes one
+  wrong card (a break of meaning, in the card's file or its content JSON), runs its scenarios, records which went red
+  - or that it SURVIVED - and restores the file. Never edit a file by hand to break it: a hand-made break is recorded
+  nowhere and the next agent makes it again.
+- `card-check.py note "Card Name" "<text>"` records something settled by reading (a mutant that survived because it
+  means the same, and why).
+- `card-check.py status "Card Name"` shows every entry as CLEAN, DIRTY or MISSING. Each is tied by hash to the files
+  it was made on: edit the card's file or JSON and everything goes DIRTY; edit a scenario and what reads scenarios does
+  (lint and dupes stay clean). DIRTY entries are run again; CLEAN ones are left alone.
+
+A card is ready for review when `status` shows every check CLEAN and a caught break for each test point and each thing
+its own code decides. The report gives that `status` output in place of a retelling of it.
+
 ## The loop for one card
 
 1. **`python tools\maintenance\new-card.py "Card Name"` first.** For a card new to content it writes the content JSON
