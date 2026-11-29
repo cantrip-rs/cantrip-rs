@@ -1,0 +1,53 @@
+# The Gitrog Monster's upkeep (CR 118.12, 701.21a, 111.1): on turn 3 Bot1 keeps it by sacrificing the Everywhere land token
+# Overlord of the Hauntwoods made - any land pays, but a token is not a land card, so nothing is drawn. On turn 5 Bot1
+# declines with a Forest still on the battlefield, and The Gitrog Monster is sacrificed; it is no land card either, so
+# again no draw. Library 22: the opening 7 and the draws of turns 3 and 5 leave 13.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+The Gitrog Monster
+Black Lotus
+Overlord of the Hauntwoods
+Forest
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Gitrog Monster.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Overlord of the Hauntwoods.Cast(Ability: Impending)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Upkeep]
+Bot1.PayCost
+Bot1.Choose(Everywhere)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Everywhere = (absent)
+? Bot1.Battlefield.The Gitrog Monster.Tapped = false
+? Bot1.Library.Count = 14
+[T5 Bot1.Upkeep]
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.The Gitrog Monster = (absent)
+Bot1.Graveyard = The Gitrog Monster; Black Lotus; Black Lotus
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Library.Count = 13

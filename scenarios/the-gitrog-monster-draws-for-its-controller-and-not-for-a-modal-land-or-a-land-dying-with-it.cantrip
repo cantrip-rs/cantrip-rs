@@ -1,0 +1,74 @@
+# The Gitrog Monster's last ability (CR 109.5, 603.6c, 712.8a). On turn 2 Bot2 takes the Gitrog with Act of Treason and
+# mills two of its own Islands with Thought Scour: "your graveyard" is its controller's, Bot2's, so Bot2 draws once for them
+# besides the Scour's own draw (library 20: 7, the turn 2 draw, 2 milled and 2 drawn leave 8), and Bot1, its owner, draws
+# nothing. In Bot1's turn 3 upkeep the Gitrog is kept by sacrificing Agadeem, the Undercrypt, the back of a modal
+# double-faced card - in the graveyard it has only its front face, the sorcery Agadeem's Awakening, so no land card was put
+# there and nothing is drawn. Then Wrath of God destroys the Gitrog and Dryad Arbor together: a land card goes to Bot1's
+# graveyard, but "from anywhere" is never a leaves-the-battlefield ability, so the Gitrog, gone with that event, doesn't
+# look back and nothing is drawn. Bot1's library 20: the opening 7 and the turn 3 draw (Wrath of God) leave 12.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+The Gitrog Monster
+Agadeem's Awakening
+Dryad Arbor
+Black Lotus
+Wrath of God
+Mox Pearl
+Island x11
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Thought Scour
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Gitrog Monster.Cast
+Bot1.Pass
+Bot1.Hand.Agadeem's Awakening.Play(Ability: back face)
+Bot1.Decline
+Bot1.Hand.Dryad Arbor.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.The Gitrog Monster)
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Thought Scour.Cast(Bot2)
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot2.Library.Count = 8
+? Bot1.Library.Count = 13
+[T3 Bot1.Upkeep]
+Bot1.PayCost
+Bot1.Choose(Agadeem, the Undercrypt)
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Agadeem's Awakening; Black Lotus
+? Bot1.Library.Count = 12
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Dryad Arbor.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.The Gitrog Monster = (absent)
+Bot1.Battlefield.Dryad Arbor = (absent)
+Bot1.Library.Count = 12
