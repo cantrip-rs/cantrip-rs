@@ -1,0 +1,49 @@
+# Kodama's Reach is a Sorcery - Arcane (CR 205.3k), so Through the Breach may be spliced onto it (CR 702.47a), paying
+# {2}{G} plus {2}{R}{R} from seven mana. Bot1 finds nothing (up to two, so none is allowed: the ruling), no land arrives and
+# the library is still shuffled; then the spliced text puts Ornithopter onto the battlefield with haste. Through the
+# Breach was only revealed, so it stays in the hand.
+
+[Bot1 Deck]
+Kodama's Reach
+Through the Breach
+Ornithopter
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Mox Jet
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Kodama's Reach.Cast
+Bot1.Choose(Through the Breach)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Search()
+Bot1.Choose(Ornithopter)
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 5
+Bot1.Hand = Through the Breach
+Bot1.Library.Count = 14
+Bot1.Graveyard = Kodama's Reach; Black Lotus

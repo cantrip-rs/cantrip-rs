@@ -1,0 +1,40 @@
+# Kodama's Reach's 2004-12-01 ruling: "You can get just one basic land card if you wish (or even none at all). If you get
+# only one land card, you put it onto the battlefield tapped." Bot1 finds just a Plains though a Forest is there too, so the
+# Plains is put onto the battlefield tapped, with no choice asked, and nothing goes into the hand (CR 701.23b, 608.2c).
+
+[Bot1 Deck]
+Kodama's Reach
+Mox Emerald
+Mox Sapphire
+Forest
+Forest
+Forest
+Forest
+Plains
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kodama's Reach.Cast
+Bot1.Search(Plains)
+! Bot1.Choose
+Bot1.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Hand = Forest; Forest; Forest
+Bot1.Library.Count = 13
+Bot1.Graveyard = Kodama's Reach
+Bot1.Revealed = Plains
