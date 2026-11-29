@@ -1,0 +1,8 @@
+{
+  "name": "Seedborn Muse",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Untap all permanents you control during each other player's untap step."
+}

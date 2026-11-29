@@ -1,0 +1,75 @@
+# Seedborn Muse under an opponent's control: "you" is its controller (CR 109.5, 611.3a), and "permanents you control" are
+# the ones that player controls, whoever owns them. Bot1 casts the Muse off Black Lotus, Mox Emerald and a Forest. On turn 2
+# Bot2 casts Smuggler's Copter off Mox Jet and Mox Ruby, takes the Muse with Control Magic (Black Lotus and an Island), and
+# crews the Copter with it: the Muse, owned by Bot1, is tapped under Bot2's control. In Bot1's turn-3 untap step it untaps
+# with Bot2's Island and Mox Jet. Bot1 taps its Forest, which stays tapped in Bot2's turn-4 untap step: the Muse is no
+# longer its owner's to untap with.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Seedborn Muse
+Forest x16
+
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Jet
+Mox Ruby
+Smuggler's Copter
+Control Magic
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Seedborn Muse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Smuggler's Copter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Seedborn Muse)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot2.Choose(Seedborn Muse)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Seedborn Muse.Tapped = true
+? Bot2.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Mox Jet.Tapped = true
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Seedborn Muse.Tapped = false
+? Bot2.Battlefield.Island.Tapped = false
+? Bot2.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Forest.Activate
+? Bot1.Battlefield.Forest.Tapped = true
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Seedborn Muse.Power = 2
+Bot1.Battlefield.Forest.Tapped = true
