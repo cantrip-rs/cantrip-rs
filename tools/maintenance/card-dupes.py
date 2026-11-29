@@ -23,6 +23,7 @@ _spec.loader.exec_module(new_card)
 
 KINDS = r"\b(?:CounterKind|Subtype|Color|CardType|Supertype|Keyword|Mana|ZoneKind|Step|Phase)::\w+"
 MIN_STATEMENTS = 2
+BRACE = re.compile(r"[{}]")
 
 
 def functions(path):
@@ -31,10 +32,12 @@ def functions(path):
     text = re.sub(r"//[^\n]*", "", text)
     out = []
     for m in re.finditer(r"\bfn\s+(\w+)[^{;]*\{", text):
-        depth, i = 1, m.end()
-        while i < len(text) and depth:
-            depth += {"{": 1, "}": -1}.get(text[i], 0)
-            i += 1
+        depth, i = 1, len(text) + 1
+        for brace in BRACE.finditer(text, m.end()):  # brace to brace, not character by character: 8,000 files
+            depth += 1 if brace.group() == "{" else -1
+            if not depth:
+                i = brace.end()
+                break
         body = text[m.end():i - 1]
         norm = re.sub(r"\s+", " ", re.sub(r"\b\d+\b", "N", re.sub(KINDS, "KIND", body))).strip()
         statements = norm.count(";") + norm.count("=>") + 1
@@ -47,6 +50,10 @@ def main():
     if not names:
         sys.exit(__doc__)
     index = {}
+    asked = [os.path.join(CARDS, new_card.file_stem(n) + ".rs") for n in names]
+    if not any(s >= MIN_STATEMENTS for p in asked if os.path.exists(p) for _, _, s in functions(p)):
+        print("no function body is shared with another card file")  # declarations alone: nothing to compare
+        return 0
     for file in sorted(os.listdir(CARDS)):
         if file.endswith(".rs") and file != "mod.rs":
             for fname, norm, statements in functions(os.path.join(CARDS, file)):
