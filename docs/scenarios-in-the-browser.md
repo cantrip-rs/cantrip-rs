@@ -86,7 +86,8 @@ fails is the page's.
 - Only Bot1 is a page; the other seats are the script's. Checks of what another seat's page shows, hidden information
   above all (that Bot2's page never shows Bot1's hand), want Bot2 driven too.
 - Things a player does that are not answers to a question - a concession, Pass Turn, a stop toggled - have no lines yet.
-- The driver clicks its way to priority actions (a card menu's row by the colour it adds or by `Ability:` text), payments, may,
+- The driver clicks its way to priority actions (a card menu's row by the colour it adds or by `Ability:` text), payments
+  (a pool chip's menu row by its option, where the chip's mana may be spent as its own type or as though it were another), may,
   card choices, library searches, modes, a choice of player (the button named for them), targets (and "No target"), attacks
   and blocks, and types a card name into the name
   box; other prompts fail as not driven yet.

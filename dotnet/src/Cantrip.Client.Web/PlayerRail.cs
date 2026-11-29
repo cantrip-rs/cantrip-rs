@@ -17,10 +17,11 @@ public sealed class PlayerRail : Border
     /// <summary>
     /// A chip in the mana row: mana in the pool, or with <paramref name="Ability"/> a mana ability the player has of
     /// their own (CR 611.2a) — no card offers it — which reads as its caption alone and activates on a click.
-    /// <paramref name="Assign"/> is the server's option a click on pool mana answers with; <paramref name="Own"/> the
-    /// player's own ability a click on an ability chip takes.
+    /// <paramref name="Assign"/> are the server's options a click on pool mana answers with: one is sent at once, more open
+    /// a menu of them (its own type, or as though it were another, CR 609.4b); <paramref name="Own"/> the player's own
+    /// ability a click on an ability chip takes.
     /// </summary>
-    public sealed record ManaChipSpec(ManaTypeView Type, int Count, string? Caption, string? Tooltip, Action? Click, bool Ability = false, ActionOptionMessage? Assign = null, ActionOptionMessage? Own = null);
+    public sealed record ManaChipSpec(ManaTypeView Type, int Count, string? Caption, string? Tooltip, Action? Click, bool Ability = false, IReadOnlyList<ActionOptionMessage>? Assign = null, ActionOptionMessage? Own = null);
 
     /// <summary>
     /// A pile at the rail's foot: how many cards, the one drawn on top if any is known, what a click on it does, whether

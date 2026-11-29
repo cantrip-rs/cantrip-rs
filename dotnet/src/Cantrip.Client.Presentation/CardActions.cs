@@ -195,7 +195,12 @@ public sealed class CardActions
 
         if (option.Kind == ActionKindView.AssignMana)
         {
-            return option.Description.Length > 0 ? option.Description : option.PaySnow ? "Pay {S} with snow mana" : "Spend this pool mana";
+            // Pool mana spent as its own type says so, beside a row spending it as though it were another (CR 609.4b), which the
+            // server describes: "Spend {W} as white mana", "Spend {W} as though it were red mana".
+            return option.Description.Length > 0 ? option.Description
+                : option.PaySnow ? "Pay {S} with snow mana"
+                : option.Produces is [ManaTypeView type] ? $"Spend {{{Symbol(type)}}} as {type.ToString().ToLowerInvariant()} mana"
+                : "Spend this pool mana";
         }
 
         string name = option.GrantedBy.Length > 0 ? option.GrantedBy : client.Object(option.Source)?.Name ?? "this";

@@ -485,8 +485,11 @@ public sealed partial class MainPage
                             json.WriteNumber("ability", own.AbilityIndex);
                         }
 
-                        if (spec.Assign is { } assign)
+                        // The kind of mana a click answers for, the same in each of its options, and how many there are: more
+                        // than one opens a menu of them (its own type, or as though it were another, CR 609.4b).
+                        if (spec.Assign is [ActionOptionMessage assign, ..])
                         {
+                            json.WriteNumber("assignments", spec.Assign.Count);
                             json.WriteString("filter", assign.Filter.ToString());
                             json.WriteString("effect", assign.Effect.ToString());
                             json.WriteString("spendSubtypes", string.Join(",", assign.SpendSubtypes));

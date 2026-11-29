@@ -832,6 +832,16 @@ public sealed class ScenarioPlayer
                         $"No {action.Mana} of {action.Filter}/{action.Effect} from {action.Source} in the pool to click: "
                         + string.Join(", ", me.Mana.Select(c => $"{c.Count} {c.Type}{(c.Caption.Length > 0 ? $" ({c.Caption})" : string.Empty)}")));
                 await _page.TapAsync(chip.X, chip.Y);
+
+                // A chip answering with more than one option - its mana spent as its own type, or as though it were another
+                // (CR 609.4b) - opens a menu of them: the row the answer is, by its option.
+                if (chip.Assignments > 1)
+                {
+                    _lastMenu = string.Empty;
+                    TableState menu = await _page.SettledAsync(s => s.Controls.Any(c => c.Kind == "item"));
+                    await ChooseRowAsync(action, menu, line);
+                }
+
                 return;
             }
 

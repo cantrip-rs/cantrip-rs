@@ -722,7 +722,7 @@ public sealed partial class MainPage
                 if (assignments.Count == 1) { Send(client, AnswerFor(assignments[0])); }
                 else { Choose(client, assignments); }
                 RedrawNow();
-            }, Assign: assignments.Count == 1 ? assignments[0] : null);
+            }, Assign: assignments);
         }
     }
 
