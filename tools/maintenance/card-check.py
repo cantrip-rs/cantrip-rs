@@ -199,6 +199,8 @@ def run_check(name, check):
         if result is None:
             return False, "did not build:\n" + out[-1500:]
         passed, failed, red, line = result
+        if failed:  # the runner's own report of why, so nobody runs the scenarios a second time to read it
+            print(out[-6000:], flush=True)
         return failed == 0 and passed > 0, line + ("".join(f"\n  FAIL {r}" for r in red))
     if check == "lint":
         code, out = run_tool([sys.executable, os.path.join(HERE, "card-lint.py"), name])

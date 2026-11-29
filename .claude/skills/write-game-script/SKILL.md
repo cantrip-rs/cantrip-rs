@@ -119,6 +119,16 @@ sweeping seeds (CLAUDE.md).
     engine offer the cast and the refusal fail for a reason that has nothing to do with the cost.
   - *A check that runs before the thing resolved.* After a spell or ability that must have resolved, both players
     pass (`Bot1.Pass`, `Bot2.Pass`) before a `?` line or a refusal about its result.
+  - *A trigger that is not on the stack yet.* A spell or ability that resolves, or damage that is dealt, only makes a
+    trigger wait; it goes on the stack the next time a player would get priority, and a `? Stack.Count` or a
+    refusal (`! Bot1.Accept`) written straight after reads the moment before that (the trigger-order question, or
+    the next copy's target question). It needs its own `Bot1.Pass`/`Bot2.Pass` pair first.
+  - *An attack refused on a turn with no attackers.* The engine does not ask for attackers when the player has no
+    creature that can attack, so `! Bot2.Attack(X > Bot1)` on the turn X entered waits for the next turn it does
+    ask - where X can attack. Show summoning sickness by its keywords or by a later, positive attack.
+  - *A pool that pays the wrong cost too.* Two Moxen of different colours pay `{1}{R}` and `{1}{B}` alike: a cost's
+    colour is pinned by a pool of one colour, and by a second scenario or refusal for the other symbol.
+  - *An "unless" cost* is answered with `BotN.PayCost` or `BotN.Decline` (`scenarios/README.md`).
   - Whatever a refusal is there for, break the card that way once and see that line go red.
 - **How the dump writes things.** A pool is `{C}{W}{U}{B}{R}{G}` symbols in that order (`{W}{R}`, never `R W` or
   `{R}{W}`); an empty zone is `Exile =` (not `(absent)`, which is for a key that is not there); colour and subtype
