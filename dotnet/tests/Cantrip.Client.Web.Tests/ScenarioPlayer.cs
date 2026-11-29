@@ -1587,8 +1587,18 @@ public sealed class ScenarioPlayer
     private async Task ClickModeAsync(string label)
     {
         TableState state = await _page.SettledAsync();
-        ControlState button = state.Controls.FirstOrDefault(c => c.Kind == "button"
-                && (c.Label == label || (c.Label.StartsWith('×') && c.Label.EndsWith("  " + label, StringComparison.Ordinal))))
+        bool Named(ControlState c) => c.Kind == "button"
+            && (c.Label == label || (c.Label.StartsWith('×') && c.Label.EndsWith("  " + label, StringComparison.Ordinal)));
+        // A long list (every creature type) shows a box to type in and buttons for the best matches only: the option is typed,
+        // as a person finds it, and then its button pressed.
+        if (!state.Controls.Any(Named) && state.Controls.FirstOrDefault(c => c.Kind == "textbox") is { } box)
+        {
+            await _page.TapAsync(box.X, box.Y);
+            await _page.Page.Keyboard.TypeAsync(label);
+            state = await _page.SettledAsync();
+        }
+
+        ControlState button = state.Controls.FirstOrDefault(Named)
             ?? throw new Xunit.Sdk.XunitException($"No button for the mode '{label}'. There are: {string.Join(", ", state.Controls.Where(c => c.Kind == "button").Select(c => c.Label))}");
         await _page.TapAsync(button.X, button.Y);
     }
