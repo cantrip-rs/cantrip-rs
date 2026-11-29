@@ -1,0 +1,39 @@
+# Harrow: "As an additional cost to cast this spell, sacrifice a land" (CR 601.2b, 118.8). With only Moxen on the battlefield
+# (mana, but not lands) and their {G}{B}{R} in the pool, Harrow can't be cast (the refusal). After Bot1 plays a Forest it can
+# (the positive control), sacrificing that Forest. "Up to two" basic land cards: Bot1 finds none, though the library holds a
+# Forest and an Island, and the Forest is gone all the same.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Forest
+Harrow
+Plains
+Plains
+Forest
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Harrow.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Harrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby
+Bot1.Graveyard = Harrow; Forest
+Bot1.Library.Count = 12

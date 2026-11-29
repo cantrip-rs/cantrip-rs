@@ -1,0 +1,50 @@
+# Harrow {2}{G}: "As an additional cost to cast this spell, sacrifice a land. Search your library for up to two basic land
+# cards, put them onto the battlefield, then shuffle." On turn 3 Bot1 taps its Tropical Island (a nonbasic land, so any land
+# pays the cost) and two Moxen for the {2}{G}, sacrificing the Tropical Island as it casts. The search may find only basic
+# lands (not the Tropical Island in the library) and no more than two; the Forest and the Island it finds enter untapped, so
+# Bot1 taps them at once for {U}{G}. They were not played (ruling), so Bot1 still plays its Plains for the turn.
+
+[Bot1 Deck]
+Tropical Island
+Mox Jet
+Mox Ruby
+Harrow
+Plains
+Plains
+Plains
+Plains
+Tropical Island
+Forest
+Island
+Forest
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tropical Island.Activate(Ability: {G})
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Harrow.Cast
+Bot1.Choose(Tropical Island)
+? Bot1.Mana =
+? Bot1.Graveyard = Tropical Island
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+! Bot1.Search(Forest#1; Forest#2; Island)
+Bot1.Search(Forest#1; Island)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{G}
+Bot1.Hand.Plains.Play
+
+[Expect]
+Bot1.Battlefield = Forest; Island; Mox Jet; Mox Ruby; Plains
+Bot1.Graveyard = Harrow; Tropical Island
+Bot1.Library.Count = 10
