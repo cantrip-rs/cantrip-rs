@@ -2699,6 +2699,16 @@ pub fn may_draw(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u32, qu
     Ok(true)
 }
 
+/// "[Player] may draw up to `n` cards" (CR 121.2b, 121.3): `player` chooses how many, from none to `n`, as the
+/// effect resolves, before any card is drawn (Arcane Denial's ruling). A number they can't draw is not offered ("can't draw
+/// more than one card each turn" leaves a choice of one at most, CR 121.2b), and nothing is asked of a player who can't
+/// draw at all (CR 121.3). Only the choice: the caller draws, so "each player may draw up to two" asks every player before
+/// anyone draws (CR 101.4, 121.2c). Arcane Denial, Truce, Temporary Truce and Indentured Djinn print it.
+pub fn how_many_to_draw_up_to(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u32) -> Result<u32, Suspend> {
+    let Some(most) = (1..=n).rev().find(|&k| !g.cant_draw(player, k)) else { return Ok(0) };
+    crate::choose::number(g, player, source, 0, most, "How many cards to draw")
+}
+
 const MAY_DRAW_A_CARD: Question = Question::new("Draw", "draw a card?", "", "Draw", "Don't draw");
 
 const MAY_DRAW_THAT_MANY_ONCE: Question = Question::new("Draw", "draw that many cards?", "One for each +1/+1 counter put  ·  only once each turn", "Draw", "Don't draw");
