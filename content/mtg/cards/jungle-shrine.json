@@ -1,0 +1,5 @@
+{
+  "name": "Jungle Shrine",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {R}, {G}, or {W}."
+}
