@@ -302,13 +302,18 @@ def make_break(card, path, old, new, what):
     """Makes one break, runs the card's scenarios on it, records the outcome and restores the file."""
     original = open(path, "rb").read()
     before = inputs(card)
+    marker = ledger_path(card) + ".breaking"  # what `wait "Card" break` watches
+    os.makedirs(os.path.dirname(marker), exist_ok=True)
     try:
+        open(marker, "w").close()
         with open(path, "wb") as f:
             f.write(original.decode("utf-8").replace(old, new).encode("utf-8"))
         result, out = play_few(card)
     finally:
         with open(path, "wb") as f:
             f.write(original)
+        if os.path.exists(marker):
+            os.remove(marker)
     if result is None:
         print("the break did not build - not recorded (a break has to be a card that compiles and is wrong):\n"
               + out[-1500:], flush=True)
@@ -321,7 +326,10 @@ def make_break(card, path, old, new, what):
     ledger["breaks"] = [b for b in ledger["breaks"] if (b["file"], b["old"], b["new"]) !=
                         (entry["file"], entry["old"], entry["new"])] + [entry]
     save(card, ledger)
-    print(f"{verdict}: {what}\n  the broken card built; {line}" +"".join(f"\n  FAIL {r}" for r in red), flush=True)
+    # Each failing scenario with the runner's reason (the line that did not hold), so the break need not be made
+    # again by hand to see where it was caught.
+    why = [l.strip()[:300] for l in out.splitlines() if re.match(r"\s*FAIL\s+\S", l)]
+    print(f"{verdict}: {what}\n  the broken card built; {line}" + "".join(f"\n  {w}" for w in why), flush=True)
     return 0 if failed else 2
 
 
@@ -397,8 +405,20 @@ def cmd_wait(args):
     minutes): returns as soon as every named check has a result made on the files as they are, or after `--max`
     seconds with exit 3 - call it again. Never end a turn to wait: ending the turn gives the worktree up."""
     checks = ORDER if args.checks in ([], ["all"]) else args.checks
+    breaking = any(c in ("break", "breaks", "rebreak") for c in checks)  # a break under way, not a check's result
+    checks = [c for c in checks if c not in ("break", "breaks", "rebreak")]
+    for c in checks:
+        if c not in DEPS:
+            raise SystemExit(f"no check named {c}: {', '.join(ORDER)}, or `break` for a break under way")
+    marker = ledger_path(args.card) + ".breaking"
     deadline = time.time() + args.max
     while True:
+        if breaking and os.path.exists(marker) and time.time() - os.path.getmtime(marker) < 1800:
+            if time.time() >= deadline:
+                print(f"a break is still running after {args.max} s - run `wait` again", flush=True)
+                return 3
+            time.sleep(3)
+            continue
         ledger, current = load(args.card), inputs(args.card)
         pending = [c for c in checks if c not in ledger["checks"] or stale(ledger["checks"][c], current, DEPS[c])]
         if not pending:
