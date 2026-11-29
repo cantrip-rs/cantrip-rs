@@ -1,0 +1,45 @@
+# "Its controller" is the countered spell's controller, read while it is on the stack, not the owner of the card that goes
+# to the graveyard: Bot1 exiles Bot2's Lightning Bolt with Cruelclaw's Heist (gift promised), casts it at Bot2, and
+# Swan Songs it. The Bolt goes to Bot2's graveyard, its owner's (CR 701.6a), and the Bird to Bot1, who controlled it
+# (CR 111.2). Before it is cast, the Bolt in exile is an instant card but no spell, and is refused as a target; with the
+# Bolt on the stack, the resolved Heist in Bot1's graveyard is a sorcery card but no spell, and is refused too (CR 115.1).
+# Swan Song {U}: Instant
+#   Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Cruelclaw's Heist
+Mox Sapphire
+Swan Song
+Island x14
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cruelclaw's Heist.Cast
+Bot1.Accept
+Bot1.Choose(Lightning Bolt)
+[T1 Bot1.Main1]
+! Bot1.Hand.Swan Song.Cast(Exile.Lightning Bolt)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+! Bot1.Hand.Swan Song.Cast(Bot1.Graveyard.Cruelclaw's Heist)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Swan Song.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Bird Token.Power = 2
+Bot2.Battlefield.Bird Token = (absent)

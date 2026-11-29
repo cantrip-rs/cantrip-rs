@@ -1,0 +1,40 @@
+# Swan Song counters its own caster's Lightning Bolt: a spell you control is a legal target, the Bolt deals no damage, and
+# the Bird - a 2/2 blue flier - goes to the Bolt's controller, here Swan Song's own. Mox Pearl is tapped beside Mox Sapphire
+# so the pool after the cast shows Swan Song cost exactly {U} (CR 701.6a, 111.2).
+# Swan Song {U}: Instant
+#   Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.
+
+[Bot1 Deck]
+Swan Song
+Lightning Bolt
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swan Song.Cast(Stack.Lightning Bolt)
+? Bot1.Mana = {W}
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Swan Song; Lightning Bolt
+Bot1.Battlefield.Bird Token.Power = 2
+Bot1.Battlefield.Bird Token.Toughness = 2
+Bot1.Battlefield.Bird Token.Colors = Blue
+Bot1.Battlefield.Bird Token.Keywords = Flying
+Bot2.Battlefield.Bird Token = (absent)

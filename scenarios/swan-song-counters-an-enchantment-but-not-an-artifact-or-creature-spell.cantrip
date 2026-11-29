@@ -1,0 +1,39 @@
+# Swan Song's target: an opponent's enchantment spell is accepted, and its controller - Bot2, not Swan Song's caster - gets
+# the Bird; an artifact spell (Black Lotus) and a creature spell (Llanowar Elves) are refused, each while it sits on the stack
+# with Bot1's Island untapped. Glorious Anthem countered never pumps the Bird, so it stays 2/2 (CR 115.1, 701.6a, 111.2).
+# Swan Song {U}: Instant
+#   Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.
+
+[Bot1 Deck]
+Swan Song
+Island x20
+
+[Bot2 Deck]
+Glorious Anthem
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+! Bot1.Hand.Swan Song.Cast(Stack.Black Lotus)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+! Bot1.Hand.Swan Song.Cast(Stack.Llanowar Elves)
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Swan Song.Cast(Stack.Glorious Anthem)
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Glorious Anthem; Black Lotus
+Bot2.Battlefield.Bird Token.Power = 2
+Bot2.Battlefield.Bird Token.Toughness = 2
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Bird Token = (absent)

@@ -1,0 +1,43 @@
+# Swan Song targets Supreme Verdict, which can't be countered: per the card's ruling the Verdict stays on the stack and its
+# controller still gets the Bird. The check after Swan Song resolves sees the Bird on Bot2's side under the Verdict; the
+# Verdict then resolves and destroys every creature, the Bird and Bot1's Ornithopter with it - so it was not countered
+# (CR 701.6a, 111.2).
+# Swan Song {U}: Instant
+#   Counter target enchantment, instant, or sorcery spell. Its controller creates a 2/2 blue Bird creature token with flying.
+
+[Bot1 Deck]
+Swan Song
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Supreme Verdict
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Supreme Verdict.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Swan Song.Cast(Stack.Supreme Verdict)
+Bot1.Pass
+Bot2.Pass
+? Stack = Supreme Verdict
+? Bot2.Battlefield.Bird Token.Power = 2
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Supreme Verdict; Black Lotus
+Bot1.Graveyard = Ornithopter; Swan Song
+Bot2.Battlefield.Bird Token = (absent)
+Bot1.Battlefield.Bird Token = (absent)
