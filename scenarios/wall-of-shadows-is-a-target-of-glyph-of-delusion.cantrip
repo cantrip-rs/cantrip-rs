@@ -1,0 +1,42 @@
+# Glyph of Delusion targets a Wall and "target creature that target Wall blocked this turn": a spell that can target a
+# non-Wall, so not one "that can target only Walls" (ruling 2004-10-04), and Wall of Shadows may be its Wall. Wall of
+# Shadows blocks Grizzly Bears, Glyph of Delusion names it and the Bears, and the Bears get two glyph counters.
+[Bot1 Deck]
+Black Lotus
+Wall of Shadows
+Glyph of Delusion
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wall of Shadows.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Wall of Shadows > Grizzly Bears)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glyph of Delusion.Cast
+Bot1.Target(Wall of Shadows)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Counters.Glyph = 2
+[T4 Bot2.Main2]
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Counters.Glyph = 2
+Bot1.Battlefield.Wall of Shadows.Damage = 0
+Bot1.Graveyard = Glyph of Delusion; Black Lotus

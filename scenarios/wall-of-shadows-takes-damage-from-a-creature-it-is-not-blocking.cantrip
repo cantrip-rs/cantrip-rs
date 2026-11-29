@@ -1,0 +1,43 @@
+# Wall of Shadows blocks Memnite while Prodigal Sorcerer, attacking unblocked, is untapped by Quirion Ranger and pings the
+# Wall: Sorcerer is not a creature it is blocking, so that damage is not prevented and the 0/1 Wall dies (CR 615.1).
+[Bot1 Deck]
+Black Lotus
+Wall of Shadows
+Swamp x24
+
+[Bot2 Deck]
+Forest
+Quirion Ranger
+Prodigal Sorcerer
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wall of Shadows.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Quirion Ranger.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Prodigal Sorcerer > Bot1; Memnite > Bot1)
+Bot1.Block(Wall of Shadows > Memnite)
+Bot2.Battlefield.Quirion Ranger.Activate(Bot2.Battlefield.Prodigal Sorcerer)
+Bot2.Choose(Forest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Wall of Shadows)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Wall of Shadows = (absent)
+Bot1.Graveyard = Wall of Shadows; Black Lotus

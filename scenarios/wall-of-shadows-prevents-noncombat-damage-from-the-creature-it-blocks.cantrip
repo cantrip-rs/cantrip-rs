@@ -1,0 +1,41 @@
+# Prodigal Sorcerer attacks and is blocked by Wall of Shadows; Quirion Ranger untaps it and it pings the Wall. The ping is
+# damage by a creature the Wall is blocking, so it is prevented (CR 615.1) and the 0/1 Wall survives.
+[Bot1 Deck]
+Black Lotus
+Wall of Shadows
+Swamp x24
+
+[Bot2 Deck]
+Forest
+Quirion Ranger
+Prodigal Sorcerer
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wall of Shadows.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Quirion Ranger.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Prodigal Sorcerer > Bot1)
+Bot1.Block(Wall of Shadows > Prodigal Sorcerer)
+Bot2.Battlefield.Quirion Ranger.Activate(Bot2.Battlefield.Prodigal Sorcerer)
+Bot2.Choose(Forest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Wall of Shadows)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wall of Shadows.Damage = 0
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Wall of Shadows.Damage = 0

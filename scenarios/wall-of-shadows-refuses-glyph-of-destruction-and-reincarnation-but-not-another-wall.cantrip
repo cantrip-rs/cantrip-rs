@@ -1,0 +1,57 @@
+# Bot2 attacks with Memnite and Kobolds of Kher Keep; Wall of Shadows blocks Memnite, Steel Wall blocks Kobolds of Kher Keep. Glyph of
+# Destruction ("Target blocking Wall you control ...") and, after combat, Glyph of Reincarnation ("... target Wall this turn")
+# can target only Walls: refused with Wall of Shadows as the target (RX-10), allowed on Steel Wall (+10/+0: Kobolds of Kher Keep dies).
+# Wall of Shadows takes none of Memnite's combat damage (it is blocking Memnite).
+[Bot1 Deck]
+Black Lotus
+Wall of Shadows
+Steel Wall
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Glyph of Destruction
+Glyph of Reincarnation
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Kobolds of Kher Keep
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wall of Shadows.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Kobolds of Kher Keep.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1; Kobolds of Kher Keep > Bot1)
+Bot1.Block(Wall of Shadows > Memnite; Steel Wall > Kobolds of Kher Keep)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Glyph of Destruction.Cast(Bot1.Battlefield.Wall of Shadows)
+Bot1.Hand.Glyph of Destruction.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Glyph of Reincarnation.Cast(Bot1.Battlefield.Wall of Shadows)
+Bot1.Hand.Glyph of Reincarnation.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Wall of Shadows.Damage = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Kobolds of Kher Keep = (absent)
+Bot2.Graveyard = Kobolds of Kher Keep

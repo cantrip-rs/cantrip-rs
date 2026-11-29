@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Shadows",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Defender (This creature can't attack.)\nPrevent all damage that would be dealt to this creature by creatures it's blocking.\nThis creature can't be the target of spells that can target only Walls or of abilities that can target only Walls.",
+  "keywords": [
+    "Defender"
+  ]
+}

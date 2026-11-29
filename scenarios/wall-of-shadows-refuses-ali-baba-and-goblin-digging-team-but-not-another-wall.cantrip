@@ -1,0 +1,54 @@
+# Ali Baba ("{R}: Tap target Wall.") and Goblin Digging Team ("{T}, Sacrifice this creature: Destroy target Wall.") are
+# abilities that can target only Walls: refused with Wall of Shadows as the target (RX-10), allowed on Steel Wall, which the
+# first taps and the second destroys. Turn 3, so that the Team is no longer summoning sick.
+[Bot1 Deck]
+Black Lotus
+Wall of Shadows
+Steel Wall
+Mox Ruby
+Mox Jet
+Goblin Digging Team
+Ali Baba
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wall of Shadows.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Digging Team.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ali Baba.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ali Baba.Activate(Bot1.Battlefield.Wall of Shadows)
+Bot1.Battlefield.Ali Baba.Activate(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steel Wall.Tapped = true
+! Bot1.Battlefield.Goblin Digging Team.Activate(Bot1.Battlefield.Wall of Shadows)
+Bot1.Battlefield.Goblin Digging Team.Activate(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Steel Wall = (absent)
+Bot1.Battlefield.Goblin Digging Team = (absent)
+Bot1.Battlefield.Wall of Shadows.Tapped = false

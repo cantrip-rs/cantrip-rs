@@ -1,0 +1,54 @@
+# Glyph of Doom and Glyph of Life ("Choose target Wall creature.") can target only Walls, so Wall of Shadows is refused as
+# their target (RX-10); each targets the other Wall, Steel Wall. Unsummon, which can target any creature, targets Wall of
+# Shadows on turn 5 and returns it to hand.
+[Bot1 Deck]
+Black Lotus
+Wall of Shadows
+Steel Wall
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Glyph of Doom
+Glyph of Life
+Unsummon
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wall of Shadows.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Glyph of Doom.Cast(Bot1.Battlefield.Wall of Shadows)
+Bot1.Hand.Glyph of Doom.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Glyph of Life.Cast(Bot1.Battlefield.Wall of Shadows)
+Bot1.Hand.Glyph of Life.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Wall of Shadows)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Wall of Shadows = (absent)
+Bot1.Hand.Wall of Shadows.Power = 0
+Bot1.Graveyard = Unsummon; Glyph of Life; Glyph of Doom; Black Lotus
