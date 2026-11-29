@@ -264,6 +264,40 @@ def cmd_break(args):
     return make_break(args.card, path, args.old, args.new, args.what)
 
 
+def cmd_breaks(args):
+    """Several breaks in one call, from a JSON file: a list of {"in": file, "old": text, "new": text, "what": text}
+    (`in` relative to the repository's top). Each is one build and one run, a quarter of a minute; made one call
+    apiece they cost an agent a turn each. Those already recorded as made on these files are passed over, so the
+    same file is run again until it says nothing is left: a call stops after `--seconds`, short of the three minutes
+    at which the harness moves it to the background."""
+    todo = json.load(open(args.file, encoding="utf-8"))
+    started, worst, left = time.time(), 0, 0
+    for i, b in enumerate(todo, 1):
+        for key in ("in", "old", "new", "what"):
+            if not isinstance(b.get(key), str):
+                raise SystemExit(f"break {i} has no \"{key}\": each is {{\"in\", \"old\", \"new\", \"what\"}}")
+        path = os.path.normpath(os.path.join(ROOT, b["in"]))
+        if os.path.commonpath([path, ROOT]) != ROOT or not os.path.exists(path):
+            raise SystemExit(f"break {i}: no file {b['in']} in {ROOT}")
+        rel = os.path.relpath(path, ROOT).replace("\\", "/")
+        ledger, current = load(args.card), inputs(args.card)
+        if any((x["file"], x["old"], x["new"]) == (rel, b["old"], b["new"]) and not stale(x, current, BREAK_DEPS)
+               for x in ledger["breaks"]):
+            continue
+        if time.time() - started > args.seconds:
+            left += 1
+            continue
+        count = open(path, encoding="utf-8").read().count(b["old"])
+        if count != 1:
+            print(f"NOT MADE: {b['what']} - \"old\" must be in {rel} exactly once; it is there {count} times",
+                  flush=True)
+            worst = max(worst, 1)
+            continue
+        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"]))
+    print(f"{left} more to make: run the same command again" if left else "every break in the file is made", flush=True)
+    return 3 if left else worst
+
+
 def make_break(card, path, old, new, what):
     """Makes one break, runs the card's scenarios on it, records the outcome and restores the file."""
     original = open(path, "rb").read()
@@ -396,6 +430,10 @@ def main():
     p.add_argument("card")
     p.add_argument("--max", type=int, default=3, help="how many to make in this call (each is a build and a run; "
                    "a call that runs past three minutes is moved to the background). 0 for all")
+    p = sub.add_parser("breaks", help="make several breaks in one call, from a JSON file")
+    p.add_argument("card")
+    p.add_argument("file", help='a JSON list of {"in": file, "old": text, "new": text, "what": text}')
+    p.add_argument("--seconds", type=int, default=140, help="start no new break after this long")
     p = sub.add_parser("wait", help="wait in the foreground for a run that was moved to the background")
     p.add_argument("card")
     p.add_argument("checks", nargs="*", help="the checks the run was asked for (default: all)")
@@ -406,7 +444,8 @@ def main():
     p.add_argument("--replace", action="store_true", help="drop the DIRTY notes (written before an edit); the text, "
                    "if given, is what still holds of them")
     args = parser.parse_args()
-    return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "rebreak": cmd_rebreak, "wait": cmd_wait,
+    return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "breaks": cmd_breaks, "rebreak": cmd_rebreak,
+            "wait": cmd_wait,
             "note": cmd_note}[args.command](args)
 
 
