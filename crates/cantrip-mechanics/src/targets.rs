@@ -1226,6 +1226,12 @@ pub const PERMANENT_AN_OPPONENT_CONTROLS: TargetSpec = target(permanent_an_oppon
 /// "Target nonland permanent an opponent controls". Conclave Tribunal and Sheltered by Ghosts print it.
 pub const NONLAND_PERMANENT_AN_OPPONENT_CONTROLS: TargetSpec =
     target(nonland_permanent_an_opponent_controls_filter);
+/// "Target nonland permanent you don't control" (CR 115.1, 109.5): any other player's nonland permanent. Cyclonic Rift,
+/// Gust of Wind, Ugin's Binding and Buried in the Garden print it.
+pub const NONLAND_PERMANENT_YOU_DONT_CONTROL: TargetSpec = target(nonland_permanent_you_dont_control_filter);
+fn nonland_permanent_you_dont_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    nonland_permanent_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) != asker.controller)
+}
 /// "Target nonland permanent an opponent controls with mana value 2 or less" (CR 115.1, 202.3: X on the battlefield is
 /// 0). Portable Hole and Seam Rip print it.
 pub const NONLAND_PERMANENT_AN_OPPONENT_CONTROLS_WITH_MANA_VALUE_2_OR_LESS: TargetSpec =

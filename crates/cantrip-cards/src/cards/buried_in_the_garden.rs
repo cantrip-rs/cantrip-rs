@@ -24,7 +24,7 @@ pub static CARD: CardDef = CardDef {
             exile_target_until_leaves_effect,
             "When this Aura enters, exile target nonland permanent you don't control until this Aura leaves the battlefield.",
         )
-        .targets(&[targets::NONLAND_PERMANENT_AN_OPPONENT_CONTROLS]),
+        .targets(&[targets::NONLAND_PERMANENT_YOU_DONT_CONTROL]),
         triggered(
             when(EventMask::TAPPED, enchanted_permanent_tapped_for_mana),
             enchanted_lands_controller_adds_one_mana_of_any_color,
