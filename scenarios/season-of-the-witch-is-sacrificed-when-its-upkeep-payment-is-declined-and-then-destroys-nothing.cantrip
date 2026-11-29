@@ -1,0 +1,32 @@
+# At Bot1's turn-3 upkeep the 2 life is declined (CR 118.12a, 701.21a): Season of the Witch is sacrificed, life stays 20, and with
+# it gone its end-step ability never triggers, so the untapped Memnite that could attack lives.
+[Bot1 Deck]
+Black Lotus
+Season of the Witch
+Memnite
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Season of the Witch.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Season of the Witch = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Life = 20
+Bot1.Graveyard = Season of the Witch; Black Lotus

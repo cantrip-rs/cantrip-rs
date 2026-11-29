@@ -1,0 +1,53 @@
+# Mox Jet, made a 5/5 creature by Ensoul Artifact on turn 1, could attack on turn 3 and doesn't; in the second main phase
+# Bot1 Disenchants the Ensoul Artifact, so at the end step Mox Jet is an untapped artifact but no creature. Season of the
+# Witch destroys only creatures, read as the ability resolves (CR 608.2h, 701.8a), so Mox Jet stays.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Ensoul Artifact
+Season of the Witch
+Disenchant
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ensoul Artifact.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Season of the Witch.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mox Jet.Power = 5
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Ensoul Artifact)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Bot1.Graveyard = Disenchant; Ensoul Artifact; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Graveyard = Disenchant; Ensoul Artifact; Black Lotus
+Bot1.Life = 18

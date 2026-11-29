@@ -1,0 +1,57 @@
+# Bot2's Propaganda: at the declaration of attackers on turn 3 Bot1's Memnite could attack only by paying {2}, so by the
+# owner's ruling of 2026-11-29 it couldn't attack, though Bot1 has two Moxen untapped that would pay for it. Bot1 does not
+# attack, and in the second main phase Disenchants the Propaganda; only the state at the declaration matters, so at the end
+# step Memnite is still spared (CR 508.1, 508.1h).
+[Bot1 Deck]
+Black Lotus
+Season of the Witch
+Memnite
+Mox Jet
+Mox Pearl
+Disenchant
+Swamp x15
+
+[Bot2 Deck]
+Black Lotus
+Propaganda
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Season of the Witch.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Propaganda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Propaganda)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Bot2.Battlefield.Propaganda = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Propaganda; Black Lotus

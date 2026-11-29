@@ -1,0 +1,29 @@
+# Bot1 starts at 1 life: the 2 life of Season of the Witch's upkeep can't be paid (CR 119.4), so it is not offered, and the
+# Season is sacrificed.
+[Bot1 Deck]
+Black Lotus
+Season of the Witch
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Season of the Witch.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Season of the Witch = (absent)
+
+[Expect]
+Bot1.Battlefield.Season of the Witch = (absent)
+Bot1.Life = 1
+Bot1.Graveyard = Season of the Witch; Black Lotus

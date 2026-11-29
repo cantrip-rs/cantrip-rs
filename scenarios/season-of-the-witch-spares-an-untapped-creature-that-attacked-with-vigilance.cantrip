@@ -1,0 +1,41 @@
+# Segovian Angel (vigilance) attacks on turn 3 and so is untapped at the end step, yet it did attack this turn (CR 508.1,
+# 702.20b): Season of the Witch spares it, while Memnite, untapped and able to attack but kept home, is destroyed.
+[Bot1 Deck]
+Black Lotus
+Season of the Witch
+Mox Pearl
+Segovian Angel
+Memnite
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Segovian Angel.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Season of the Witch.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T3 Bot1.Main1]
+Bot1.Attack(Segovian Angel > Bot2)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Segovian Angel.Tapped = false
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Life = 19

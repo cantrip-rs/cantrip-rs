@@ -1,0 +1,68 @@
+# Season of the Witch (Bot1, turn 1 off a Black Lotus) and the end step of every turn: a creature that was summoning sick when
+# attackers were declared couldn't attack, so it is spared (Memnite on turn 1, Ornithopter on turn 3, Bot2's Memnite on turn 2);
+# the non-active player's creatures were never declarable, so Bot1's Memnite lives through Bot2's turn 2 end step; on turn 3 (its
+# controller's turn) Bot1's Memnite could attack, didn't, and is destroyed - Bot2's Memnite beside it, not Bot1's turn, is not;
+# on turn 4 the trigger at the opponent's end step destroys Bot2's Memnite, and spares Bot1's Ornithopter. The upkeep payment of
+# 2 life is made on Bot1's upkeep only (turn 3: 18, still 18 after Bot2's turns). CR 508.1, 603.2, 701.8a, 119.4.
+
+[Bot1 Deck]
+Black Lotus
+Season of the Witch
+Memnite
+Swamp x4
+Ornithopter
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Season of the Witch.Cast
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Life = 20
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Season of the Witch.Tapped = false
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Graveyard = Memnite
+Bot1.Life = 18

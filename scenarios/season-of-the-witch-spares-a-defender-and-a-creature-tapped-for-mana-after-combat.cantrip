@@ -1,0 +1,53 @@
+# On turn 3 (Bot1's, Season of the Witch cast on turn 1) the end step destroys only the untapped creature that could have
+# attacked and didn't: Memnite. Monoist Sentry has defender, so it couldn't attack (CR 702.3b); Llanowar Elves could have
+# attacked but is tapped for mana in the second main phase, so it is not untapped as the ability resolves (CR 608.2h). The
+# turn-1 end step spares everything (all summoning sick, CR 302.6).
+
+[Bot1 Deck]
+Black Lotus
+Season of the Witch
+Mox Jet
+Monoist Sentry
+Mox Emerald
+Llanowar Elves
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Monoist Sentry.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Season of the Witch.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T3 Bot1.Main2]
+Bot1.Battlefield.Llanowar Elves.Activate
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Monoist Sentry.Power = 4
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Life = 18
