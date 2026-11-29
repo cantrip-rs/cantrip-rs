@@ -1,0 +1,68 @@
+# Browser
+# CR 601.2f: "If multiple cost reductions apply, the player may apply them in any order." Bot1 controls Morophon, the
+# Boundless naming Elemental ("Spells of the chosen type you cast cost {W}{U}{B}{R}{G} less to cast. This effect reduces only
+# the amount of colored mana you pay") and Eluge, the Shoreless Sea with one flooded land ("The first instant or sorcery spell
+# you cast each turn costs {U} (or {1}) less to cast for each land you control with a flood counter on it"), and casts
+# Ashling's Command ({3}{U}{R}, a Kindred Instant - Elemental). Morophon's first takes {U}{R}, and Eluge's {U}, finding no
+# blue, takes {1}: {2}. Eluge's first takes the {U}, and Morophon's then only the {R}: {3}. In the browser Bot1 is asked the
+# order under a title and a detail that say what it is, each option named by the total it locks in, and chooses the dearer:
+# the three mana in its pool (an Island's, Mox Sapphire's, Mox Pearl's) all go. Morophon is cast on turn 1 off two Black
+# Lotuses and Mox Pearl; Eluge ({1}{U}{U}{U}, an Elemental Fish, so {1}{U}{U}) on turn 3, flooding the Island.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Morophon, the Boundless
+Eluge, the Shoreless Sea
+Ashling's Command
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Morophon, the Boundless.Cast
+Bot1.Pass
+Bot1.Modes(Elemental)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eluge, the Shoreless Sea.Cast
+Bot1.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashling's Command.Cast
+Bot1.Modes(2; 4)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Client.Bot1.Prompt.Title = Choose the order its cost reductions apply in
+? Client.Bot1.Prompt.Detail = The player applies cost reductions in any order; here the order changes what is left to pay
+? Client.Bot1.Prompt.Modes = Apply the cost reductions so {2} is left to pay; Apply the cost reductions so {3} is left to pay
+Bot1.Modes(so {3} is left)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Ashling's Command; Black Lotus; Black Lotus
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Eluge, the Shoreless Sea.Power = 2

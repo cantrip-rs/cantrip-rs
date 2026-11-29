@@ -1,0 +1,132 @@
+# CR 601.2f: "If multiple cost reductions apply, the player may apply them in any order." Bot1 controls Aang, Master of
+# Elements ("Spells you cast cost {W}{U}{B}{R}{G} less to cast. (This can reduce generic costs.)", CR 118.7c), Wildgrowth
+# Archaic and Morophon, the Boundless naming Angel ("... reduces only the amount of colored mana you pay"), and casts Atraxa,
+# Grand Unifier ({3}{G}{W}{U}{B}, a Phyrexian Angel). Morophon's first takes {G}{W}{U}{B} and Aang's then takes all five
+# off the generic {3}: free. Aang's first takes {G}{W}{U}{B} and its {R} off the generic, leaving {2}, which Morophon's
+# then cannot touch. Bot1 is asked the order (the totals named) and chooses the dearer, so that Wildgrowth Archaic's
+# "that creature enters with X additional +1/+1 counters on it, where X is the number of colors of mana spent to cast it"
+# counts the red and the white it pays {2} with: Atraxa enters with two counters and Morophon's +1/+1, a 10/10.
+# The way to Aang, Master of Elements is Avatar Aang's: all four bendings on turn 7 (as in
+# aang-master-of-elements-may-be-left-transformed-at-an-upkeep-and-its-spells-cost-wubrg-less), the upkeep transformations
+# declined after. Wildgrowth Archaic is cast on turn 9 ({2/G}{2/G} announced {G}{G}, Aang's {G} off and the rest off no
+# generic: one {G}, so a 1/1), Morophon on turn 11 ({7}, Aang's five off: {2}), Atraxa on turn 13.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Avatar Aang
+Forest
+Flexible Waterbender
+Badgermole Cub
+Airbending Lesson
+Wildgrowth Archaic
+Morophon, the Boundless
+Atraxa, Grand Unifier
+Plains x30
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Avatar Aang.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flexible Waterbender.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Badgermole Cub.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Airbending Lesson.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flexible Waterbender.Activate(Convoke: Mox Ruby, Mox Pearl, Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+Bot1.Attack(Avatar Aang)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aang, Master of Elements.Power = 6
+[T7 Bot1.Main2]
+[T8 Bot2.Upkeep]
+Bot1.Decline
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wildgrowth Archaic.Cast
+Bot1.Pass
+# The earthbent Forest is a creature tapped for mana: Badgermole Cub adds a {G} more, left over.
+? Bot1.Mana = {G}
+Bot2.Pass
+? Bot1.Battlefield.Wildgrowth Archaic.Power = 1
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Morophon, the Boundless.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Atraxa, Grand Unifier.Cast
+Bot1.Modes(so {2} is left)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Atraxa, Grand Unifier.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Atraxa, Grand Unifier.Power = 10
+Bot1.Battlefield.Atraxa, Grand Unifier.Toughness = 10

@@ -1,0 +1,72 @@
+# Morophon, the Boundless names Goblin (CR 614.12a). "Spells of the chosen type you cast": Bot2's Goblin Piker ({1}{R}) is
+# Bot2's spell, so it is not reduced - not offered off one Mountain on turn 2, cast on turn 4 with two Mountains and the pool
+# empty after - and Bot2's Piker, not Bot1's creature, stays a 2/1 ("you control").
+# Boggart Ram-Gang ({R/G}{R/G}{R/G}, a Goblin) is not offered with only Mox Jet's black: one {R} and one {G} come off at most
+# (CR 601.2b: each hybrid symbol is announced as a half, Morophon's ruling), so {R/G} is left; on turn 3 one Mountain pays
+# it, the pool empty after, and it is a 4/4. Nameless Inversion ({1}{B}, a Kindred Instant with changeling, CR 702.73a) is a
+# Goblin spell too: its {B} comes off and Mox Jet's black pays the {1}, the pool empty after; it kills Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Morophon, the Boundless
+Boggart Ram-Gang
+Nameless Inversion
+Mox Jet
+Mountain
+Island x12
+
+[Bot2 Deck]
+Memnite
+Goblin Piker
+Mountain
+Mountain
+Island x16
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Morophon, the Boundless.Cast
+Bot1.Pass
+Bot1.Modes(Goblin)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Boggart Ram-Gang.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Goblin Piker.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Boggart Ram-Gang.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nameless Inversion.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+? Bot2.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Boggart Ram-Gang.Power = 4
+Bot1.Battlefield.Boggart Ram-Gang.Toughness = 4
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Goblin Piker.Power = 2
+Bot2.Battlefield.Goblin Piker.Toughness = 1

@@ -1,0 +1,59 @@
+# Morophon, the Boundless ({7}) is cast with two Black Lotuses and Mox Pearl, exactly, and Goblin is chosen as it enters
+# (CR 614.12a). It is a Goblin itself (changeling, CR 702.73a) yet stays a 6/6: "other creatures" (CR 613.4c).
+# "Spells of the chosen type you cast cost {W}{U}{B}{R}{G} less ... reduces only the amount of colored mana you pay" (CR
+# 601.2f, 118.7; CostDelta::less_colored): Goblin Piker ({1}{R}) is not offered with no mana at all - the {U}{B}{G} its cost
+# lacks take nothing off its generic {1} - and on turn 3 is paid with one Mountain's red, the pool empty after. Tarfire, a
+# Kindred Instant - Goblin ({R}), is a spell of the chosen type that is no creature, and its whole cost comes off: cast with
+# nothing at all before the land is played. Grizzly Bears ({1}{G}), no Goblin, is not reduced: not offered off the Mountain.
+# The Piker, another Goblin, is a 3/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Morophon, the Boundless
+Goblin Piker
+Tarfire
+Grizzly Bears
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Morophon, the Boundless.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Morophon, the Boundless.ChosenSubtype = Goblin
+! Bot1.Hand.Goblin Piker.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Tarfire.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Piker.Cast
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Goblin Piker.Power = 3
+Bot1.Battlefield.Goblin Piker.Toughness = 2
+Bot1.Battlefield.Morophon, the Boundless.Keywords = Changeling
+Bot1.Battlefield.Morophon, the Boundless.Subtypes = (every creature type)
+Bot1.Battlefield.Morophon, the Boundless.Power = 6
+Bot1.Battlefield.Morophon, the Boundless.Toughness = 6

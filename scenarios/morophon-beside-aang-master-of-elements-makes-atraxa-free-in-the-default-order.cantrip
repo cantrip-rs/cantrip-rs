@@ -1,0 +1,126 @@
+# CR 601.2f: the player applies cost reductions in any order. The position of
+# morophon-beside-aang-master-of-elements-lets-atraxa-be-cast-in-the-dearer-order-for-two-more-wildgrowth-counters: Bot1 casts
+# Atraxa, Grand Unifier ({3}{G}{W}{U}{B}) under Morophon, the Boundless naming Angel (colored mana only) and Aang, Master of
+# Elements ({W}{U}{B}{R}{G} less, which can reduce generic costs). The question of the order is answered by default here,
+# which is the cheapest order: Morophon's first takes {G}{W}{U}{B}, then Aang's five come off the generic {3}, so Atraxa is
+# free - cast with every mana source left untapped - and with no color of mana spent, Wildgrowth Archaic gives it no
+# counter: a 7/7 with Morophon's +1/+1, an 8/8.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Avatar Aang
+Forest
+Flexible Waterbender
+Badgermole Cub
+Airbending Lesson
+Wildgrowth Archaic
+Morophon, the Boundless
+Atraxa, Grand Unifier
+Plains x30
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Avatar Aang.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flexible Waterbender.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Badgermole Cub.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Airbending Lesson.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flexible Waterbender.Activate(Convoke: Mox Ruby, Mox Pearl, Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+Bot1.Attack(Avatar Aang)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aang, Master of Elements.Power = 6
+[T7 Bot1.Main2]
+[T8 Bot2.Upkeep]
+Bot1.Decline
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wildgrowth Archaic.Cast
+Bot1.Pass
+# The earthbent Forest is a creature tapped for mana: Badgermole Cub adds a {G} more, left over.
+? Bot1.Mana = {G}
+Bot2.Pass
+? Bot1.Battlefield.Wildgrowth Archaic.Power = 1
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Morophon, the Boundless.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+[T13 Bot1.Main1]
+Bot1.Hand.Atraxa, Grand Unifier.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Atraxa, Grand Unifier.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Atraxa, Grand Unifier.Power = 8
+Bot1.Battlefield.Atraxa, Grand Unifier.Toughness = 8
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
