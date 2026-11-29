@@ -570,6 +570,34 @@ impl AttackRules {
         let free = self.most == 0 && !self.capped(targets) && self.sacrifices.is_empty();
         AttackVerdict { complete, addable, issue: found, cost: AttackCost::total(costs, attacks), nonmana: self.nonmana_words(attacks), free }
     }
+
+    /// The creatures of `eligible` that some legal declaration of attackers costing nothing contains (CR 508.1a-d), in
+    /// `eligible`'s order: what "creatures that couldn't attack" leaves out (Season of the Witch; the owner's ruling of
+    /// 2026-11-29). A creature could attack if it could have been declared attacking some player, planeswalker or battle
+    /// with no cost to attack paid, its own or another attacker's: an attack that costs something (CR 508.1d, 508.1h:
+    /// Propaganda, Ghostly Prison, Flooded Woodlands' sacrifice) counts for nothing, whether or not it could have been paid,
+    /// so a creature able to attack only by paying, or only beside one that pays ("can't attack alone"), couldn't. Every
+    /// restriction holds (CR 508.1c: caps, groups, attacks barred) and so does the most requirements a declaration must obey
+    /// (CR 508.1d), which counts only attacks that cost nothing already (`solve`): a creature whose attack would leave a
+    /// required one without room couldn't attack either. Optional costs (CR 508.1g) are never required, and cost nothing here.
+    pub fn free_attackers(&self, eligible: &[ObjectId], targets: &[Target], costs: &[AttackCost]) -> Vec<ObjectId> {
+        // Every attack that costs something forbidden, and nothing then costs anything: a declaration legal under these
+        // rules is one legal under the real ones that pays nothing. `most` is unchanged, being of free attacks already.
+        let addable = if costs.is_empty() && self.sacrifices.is_empty() {
+            self.judge(eligible, targets, &[], &[], true).addable
+        } else {
+            let mut free = self.clone();
+            free.sacrifices.clear();
+            for c in costs {
+                if !free.barred.contains(&(c.attacker, c.target)) {
+                    free.barred.push((c.attacker, c.target));
+                }
+            }
+            free.judge(eligible, targets, &[], &[], true).addable
+        };
+        let could: std::collections::HashSet<ObjectId> = addable.into_iter().map(|(a, _)| a).collect();
+        eligible.iter().copied().filter(|a| could.contains(a)).collect()
+    }
 }
 
 /// The best a creature can obey from its row of what each attack obeys: the most any one attack among `targets` obeys (and
@@ -1267,6 +1295,82 @@ mod tests {
         assert_eq!(r.most, 5);
         assert!(r.judge(&creatures, &targets, &[], &[], true).addable.contains(&(Y, W)));
         check_every_declaration(&creatures, &targets, &menu, &[&[(c, 1), (W, 1)]], &[&[]], &[&[], &[U], &[Y]], &[&[]], &[Vec::new(), vec![(Y, W)], vec![(V, b)]]);
+    }
+
+    /// The creatures that could attack (`free_attackers`, the owner's ruling of 2026-11-29) are those of some legal
+    /// declaration that pays nothing, checked against every declaration there is: three creatures under every mix of
+    /// requirements, caps, a restriction, "can't attack alone", and costs on one attack (U at Player C), on every attack of
+    /// one creature (V: Propaganda on every defender) and on every attack on Player B.
+    #[test]
+    fn creatures_that_could_attack_match_every_free_legal_declaration() {
+        const Y: ObjectId = ObjectId(8);
+        let creatures = [U, V, Y];
+        let (b, c) = (Target::Player(P2), Target::Player(P3));
+        let targets = [b, c, W];
+        let tax = |attacker, target| AttackCost { attacker, target, cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20) };
+        let menu: [&[AttackAim]; 5] = [&[], &[AttackAim::Anything], &[AttackAim::At(b)], &[AttackAim::At(W), AttackAim::At(W)], &[AttackAim::Anything, AttackAim::PlayerOtherThan(P2)]];
+        let caps: &[&[(Target, u32)]] = &[&[], &[(W, 1)], &[(b, 1), (W, 0)], &[(b, 1), (c, 1), (W, 1)]];
+        let bars: &[&[(ObjectId, Target)]] = &[&[], &[(U, b), (Y, W)]];
+        let alone: &[&[ObjectId]] = &[&[], &[U], &[U, Y]];
+        let costs: [Vec<AttackCost>; 4] =
+            [Vec::new(), vec![tax(U, c)], targets.iter().map(|&t| tax(V, t)).collect(), creatures.iter().map(|&a| tax(a, b)).collect()];
+        let declarations = every_declaration(&creatures, &targets);
+        let mut checked = 0;
+        for costs in &costs {
+            for (&limits, &barred, &alone) in caps.iter().flat_map(|c| bars.iter().flat_map(move |b| alone.iter().map(move |l| (c, b, l)))) {
+                for x in 0..menu.len().pow(3) {
+                    let picks: Vec<usize> = (0..3).map(|i| x / menu.len().pow(count_u32(i)) % menu.len()).collect();
+                    let required = creatures.iter().zip(&picks).flat_map(|(&attacker, &p)| menu[p].iter().map(move |&aim| RequiredAttack { attacker, aim })).collect();
+                    let mut r = AttackRules { required, limits: limits.to_vec(), barred: barred.to_vec(), groups: alone.iter().map(|&a| lone(&[a], &creatures)).collect(), ..Default::default() };
+                    (r.most, r.suggested) = r.solve(&creatures, &targets, costs);
+                    let within = |d: &[(ObjectId, Target)]| {
+                        limits.iter().all(|&(t, n)| count_u32(d.iter().filter(|x| x.1 == t).count()) <= n)
+                            && !d.iter().any(|x| barred.contains(x))
+                            && !matches!(d, [(a, _)] if alone.contains(a))
+                    };
+                    let free = |d: &[(ObjectId, Target)]| d.iter().all(|&(a, t)| AttackCost::free(costs, a, t));
+                    let want: Vec<ObjectId> = creatures
+                        .iter()
+                        .copied()
+                        .filter(|&a| declarations.iter().any(|d| within(d) && free(d) && r.obeyed(d) >= r.most && d.iter().any(|x| x.0 == a)))
+                        .collect();
+                    assert_eq!(r.free_attackers(&creatures, &targets, costs), want, "{costs:?} {limits:?} {barred:?} {alone:?} {picks:?}");
+                    checked += 1;
+                }
+            }
+        }
+        assert_eq!(checked, 4 * 4 * 2 * 3 * 125);
+    }
+
+    /// Ghostly Prison on the only opponent: every attack costs something, so no creature could attack, though each may attack
+    /// and pay (CR 508.1d, 508.1h). A second opponent with nothing taxing them leaves every creature able to.
+    #[test]
+    fn a_creature_that_could_attack_only_by_paying_could_not_attack() {
+        let (b, c) = (Target::Player(P2), Target::Player(P3));
+        let tax = |attacker| AttackCost { attacker, target: b, cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20) };
+        let r = AttackRules::default();
+        assert!(r.judge(&[U, V], &[b], &[tax(U), tax(V)], &[], true).addable.len() == 2, "each may attack, paying");
+        assert_eq!(r.free_attackers(&[U, V], &[b], &[tax(U), tax(V)]), Vec::<ObjectId>::new());
+        assert_eq!(r.free_attackers(&[U, V], &[b, c], &[tax(U), tax(V)]), vec![U, V]);
+        // A sacrifice to attack is a cost too, whatever the permanents to give.
+        let sac = AttackRules {
+            sacrifices: vec![AttackSacrifice { attacker: U, target: b, source: ObjectId(20), count: 1, candidates: vec![ObjectId(30)], one: "a land", many: "lands" }],
+            ..Default::default()
+        };
+        let costs = [AttackCost { attacker: U, target: b, cost: ManaCost::ZERO, source: ObjectId(20) }];
+        assert_eq!(sac.free_attackers(&[U, V], &[b], &costs), vec![V]);
+    }
+
+    /// A creature that can't attack alone beside one that may attack only by paying: in a legal declaration it pays nothing
+    /// only alone, which it can't, so it couldn't attack (CR 508.1c-d).
+    #[test]
+    fn a_creature_that_cannot_attack_alone_beside_only_a_paying_one_could_not_attack() {
+        let b = Target::Player(P2);
+        let r = AttackRules { groups: vec![lone(&[U], &[U, V])], ..Default::default() };
+        let costs = [AttackCost { attacker: V, target: b, cost: ManaCost { generic: 1, ..ManaCost::ZERO }, source: ObjectId(20) }];
+        assert_eq!(r.judge(&[U, V], &[b], &costs, &[], true).addable, vec![(U, b), (V, b)]);
+        assert!(r.free_attackers(&[U, V], &[b], &costs).is_empty());
+        assert_eq!(r.free_attackers(&[U, V], &[b], &[]), vec![U, V]);
     }
 
     /// A placing written out: each creature's best open attack (what it obeys), what it obeys at each capped target, where

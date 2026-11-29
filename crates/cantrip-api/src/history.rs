@@ -778,6 +778,15 @@ impl<'a> History<'a> {
         self.this_turn().iter().any(|r| matches!(r.event, Event::Attacks { attacker, .. } if attacker == creature))
     }
 
+    /// Whether `creature` could have been declared as an attacker at a declaration of attackers this turn, in any combat of
+    /// it (`Event::CouldAttack`, recorded as each declaration is asked): with no cost to attack and every restriction,
+    /// requirement and condition as they were then (the owner's ruling of 2026-11-29). False for a creature that wasn't
+    /// that object then (CR 400.7: one that has changed zones since, or entered after), and for every creature in a turn
+    /// with no declaration of attackers. Season of the Witch's "except for creatures that couldn't attack".
+    pub fn could_attack_this_turn(&self, creature: ObjectId) -> bool {
+        self.select(EventQuery::kind(EventMask::COULD_ATTACK).this_turn()).any(|r| matches!(r.event, Event::CouldAttack { creature: c } if c == creature))
+    }
+
     /// Whether `permanent` entered the battlefield this turn (CR 400.7: it is the object that move made): read ahead's "the
     /// turn it entered the battlefield" (CR 702.155a), and `cantrip_mechanics::history::entered_this_turn`'s.
     pub fn entered_this_turn(&self, permanent: ObjectId) -> bool {

@@ -3230,6 +3230,20 @@ benchmark measured 5.73 us per decision before and 5.76-5.85 us after (2026-10-1
 (`attack_limits` and the assignment) 10.29 and 10.29 us against 10.25 and 10.41 us on main, alternating (2026-10-25); with `addable` from one best
 assignment and the AI's attack masks, 10.60 and 10.79 us against 10.78 and 10.85 us on main (2026-10-25).
 
+Which creatures could attack (Season of the Witch's "except for creatures that couldn't attack") is a fact of the moment
+attackers are declared, which nothing at the end step can rebuild (a Moat gone since leaves no trace), so the declaration
+records it: once the question is built and before it is asked, `turn::declare_attackers` records an `Event::CouldAttack`
+(history-only, `EventMask::COULD_ATTACK`) for each creature `AttackRules::free_attackers` finds - those some legal
+declaration that pays no cost to attack contains, per the owner's ruling of 2026-11-29: an attack that costs something
+(Propaganda, Ghostly Prison, a sacrifice) counts for nothing whether or not it could be paid, so no payability is judged;
+it is per defender (a creature free to attack one opponent could attack); every restriction, cap, group and the most
+requirements a declaration must obey hold as they were then. It is `judge`'s own `addable` from the empty declaration
+under the rules with every costed attack barred, which keeps `most` (already of free attacks) and makes a legal
+declaration exactly a legal one that pays nothing. It is recorded whatever is then declared, before a declaration taken
+back so it is not recorded twice; a combat with no creature able to attack records nothing, and so does a turn with no
+declaration. A card asks `History::could_attack_this_turn(creature)`: any combat of the turn, the object as it was (CR
+400.7). The benchmark: 29.28 us per decision before, 29.30 us after (2026-11-29).
+
 Optional costs to attack (CR 508.1g) are a static ability of the attacker and the "when you do" ability linked to it (CR
 607.2h), kept as one triggered ability (`paid_as_it_attacks`, `TriggeredDef::attack_option`: `AttackOption::Enlist`, CR
 702.154; `AttackOption::Exert`, CR 701.43d), so each instance has its own cost and its own trigger (CR 702.154d). Once the

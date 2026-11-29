@@ -1150,6 +1150,13 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
     // CR 508.1d: the requirements, one for each ability, effect and player they come from, and the most of them a
     // declaration can obey without paying a cost to attack - a cost is never a requirement.
     let requirements = attack_rules(cx, &eligible, &targets, barred, &costs);
+    // CR 508.1: the creatures that could attack, as the game is now - some legal declaration that pays nothing has them
+    // (`AttackRules::free_attackers`) - recorded before anything is declared, so that taking a declaration back keeps them,
+    // and kept in the history for "creatures that couldn't attack" (Season of the Witch).
+    let could: Vec<Event> = requirements.free_attackers(&eligible, &targets, &costs).into_iter().map(|creature| Event::CouldAttack { creature }).collect();
+    if !could.is_empty() {
+        cx.record_batch(&could);
+    }
     let can_pay = if costs.is_empty() { 0 } else { actions::available(cx, active).most_unrestricted() };
     let mut kind = RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, can_pay };
     // A declaration taken back is asked again saying so (`AttackRules::taken_back`).

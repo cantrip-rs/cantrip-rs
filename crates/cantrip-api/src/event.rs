@@ -344,6 +344,13 @@ pub enum Event {
     /// Creatures were declared as attackers (CR 508.1): "whenever you attack" (CR 508.1m). Not for creatures put onto
     /// the battlefield attacking (CR 508.4).
     AttackersDeclared { player: PlayerId, count: u32 },
+    /// A creature the active player could have declared as an attacker, recorded as attackers are about to be declared (CR
+    /// 508.1), before anything is chosen: one of some legal declaration that pays no cost to attack (CR 508.1c-d, 508.1h;
+    /// `AttackRules::free_attackers`, the owner's ruling of 2026-11-29) - an attack that costs something, whether or not it
+    /// could have been paid, counts for nothing. Recorded whatever is then declared, attackers or none, and not at all for a
+    /// combat with no declaration (a skipped combat, no creature able). The object as it was (CR 400.7): what Season of the
+    /// Witch's "creatures that couldn't attack" reads (`History::could_attack_this_turn`). Recorded only, for the history.
+    CouldAttack { creature: ObjectId },
     /// A creature blocks an attacker (CR 509.1, 509.1g): one event for each blocker and each attacker it blocks, so an
     /// attacker blocked by two sees both, and a creature blocking several attackers (CR 509.1a) has one for each. `declared`
     /// marks one event of each new blocker: the first attacker it was declared or caused to block. The other members of that attacker's
@@ -727,7 +734,7 @@ impl Event {
             Event::AbilityCostObjectPaid { object: paid, .. } => paid == object,
             Event::ResolutionPaymentBegan { source, .. } => source == object,
             Event::ResolutionCostObjectPaid { source, object: paid, .. } => source == object || paid == object,
-            Event::CombatFirstStrike { creature } => creature == object,
+            Event::CombatFirstStrike { creature } | Event::CouldAttack { creature } => creature == object,
             Event::EffectRevealScope { .. } | Event::TokenCreatedByAbility { .. } | Event::AbilityCopied { .. } | Event::ActivatedAs { .. } => false,
             Event::CombatPaymentBegan { .. } => false,
             Event::CombatCostObjectPaid { source, attacker, object: paid, .. } => source == object || attacker == object || paid == object,
@@ -911,6 +918,8 @@ impl EventMask {
     pub const COLLECTED_EVIDENCE: EventMask = EventMask(1 << 71);
     /// A card became plotted (CR 702.170a).
     pub const PLOTTED: EventMask = EventMask(1 << 72);
+    /// A creature could have been declared as an attacker (CR 508.1, `Event::CouldAttack`): recorded only, for the history.
+    pub const COULD_ATTACK: EventMask = EventMask(1 << 78);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
 
@@ -944,6 +953,7 @@ impl EventMask {
             Event::Randomized { .. } => EventMask::RANDOMIZED,
             Event::PhasedOut { .. } => EventMask::PHASED_OUT,
             Event::PlayerControlled { .. } => EventMask::PLAYER_CONTROLLED,
+            Event::CouldAttack { .. } => EventMask::COULD_ATTACK,
             other => EventMask::of(other),
         }
     }
