@@ -1,0 +1,23 @@
+# "Return a land you control to its owner's hand": with no other land of Bot1's the Rot Farm must return itself (the
+# trigger is not optional; the 2013-04-15 ruling), and Bot2's Forest is not a candidate, so no question is asked
+# (`! Bot1.Choose`). Bot2 plays its Forest first; the Rot Farm, played on turn three, ends back in Bot1's hand.
+
+[Bot1 Deck]
+Golgari Rot Farm
+Swamp x14
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Golgari Rot Farm.Play
+! Bot1.Choose
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Forest
+Bot1.LandsPlayed = 1

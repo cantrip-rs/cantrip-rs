@@ -1,0 +1,30 @@
+# Golgari Rot Farm enters tapped (CR 614.1d) and, when it enters, returns a land its controller chooses to its
+# owner's hand (CR 603.6a): Bot1 sends the Swamp back and keeps the Rot Farm. On turn 3 the Rot Farm's mana ability is
+# refused, since it entered tapped; on Bot1's next turn the untapped Rot Farm taps for {B}{G}.
+
+[Bot1 Deck]
+Swamp
+Golgari Rot Farm
+Swamp x5
+Swamp x10
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Golgari Rot Farm.Play
+Bot1.Choose(Swamp)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Golgari Rot Farm.Activate
+? Bot1.Battlefield.Golgari Rot Farm.Tapped = true
+? Bot1.Battlefield = Golgari Rot Farm
+[T5 Bot1.Main1]
+Bot1.Battlefield.Golgari Rot Farm.Activate
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Golgari Rot Farm
+Bot1.Battlefield.Golgari Rot Farm.Tapped = true
+Bot1.Mana = {B}{G}
