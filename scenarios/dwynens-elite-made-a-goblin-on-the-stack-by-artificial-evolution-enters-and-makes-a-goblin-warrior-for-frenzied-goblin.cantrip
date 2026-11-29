@@ -1,0 +1,44 @@
+# The effects of spells that changed a permanent spell on the stack apply to the permanent it becomes from the instant it
+# is one (CR 400.7a): what triggers on its entering, and the trigger's intervening "if", see it with them (CR 603.4,
+# 603.6a). Bot1 controls Frenzied Goblin and casts Dwynen's Elite; Artificial Evolution changes the spell's Elf to Goblin
+# (its type line and its text, the rulings). The Elite enters a Goblin Warrior whose "When this creature enters, if you
+# control another Goblin, create a 1/1 green Goblin Warrior creature token" triggers for Frenzied Goblin, and resolves.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Frenzied Goblin
+Dwynen's Elite
+Artificial Evolution
+Island x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frenzied Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dwynen's Elite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Dwynen's Elite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+? Stack.Dwynen's Elite.Subtypes = Goblin; Warrior
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Dwynen's Elite.Subtypes = Goblin; Warrior
+Bot1.Battlefield = Dwynen's Elite; Frenzied Goblin; Goblin Warrior Token; Mox Ruby; Mox Sapphire

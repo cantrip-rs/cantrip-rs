@@ -458,14 +458,28 @@ static CHILL: CardDef = CardDef {
 /// A permanent spell put onto the battlefield as it resolves, with `effect` on it from a resolved spell or ability, while
 /// it is on the stack (or, with `from` elsewhere, a card with the effect on it there): the permanent it became.
 fn enter_changed(table: &'static CardTable, others: &[&'static CardDef], def: &'static CardDef, from: Zone, effect: EffectKind) -> (Game, ObjectId) {
+    enter_changed_as(table, others, def, from, effect, from == Zone::STACK)
+}
+
+/// `enter_changed`, the spell on the stack put onto the battlefield as it resolves (`resolving`: its own resolution under
+/// way, CR 608.3) or by another effect, as Desertion's "if that spell is an artifact or creature spell, put it onto the
+/// battlefield under your control instead of into its owner's graveyard" does (CR 400.7).
+fn enter_changed_as(table: &'static CardTable, others: &[&'static CardDef], def: &'static CardDef, from: Zone, effect: EffectKind, resolving: bool) -> (Game, ObjectId) {
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     for &other in others {
         put(&mut game, table, other, Zone::BATTLEFIELD, P0);
     }
     let spell = put(&mut game, table, def, from, P0);
+    if from == Zone::STACK {
+        game.state.stack_push(crate::actions::stack_item(StackKind::Spell, spell, AbilityRef::spell(table.id_of(def)), P0, &[]));
+        if resolving {
+            let serial = game.state.stack.last().expect("the spell").serial;
+            game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::Resolve { serial }));
+        }
+    }
     let mut cx = cx(&mut game);
     cantrip_api::Game::add_effect(&mut cx, spell, spell, effect, Duration::EndOfTurn);
-    let reason = if from == Zone::STACK { ZoneReason::Resolve } else { ZoneReason::Other };
+    let reason = if resolving { ZoneReason::Resolve } else { ZoneReason::Other };
     // Its own entering replacements noted, as a resolving spell's are (`resolve`).
     let mut e = entering(spell, P0, false);
     ops::prepare_entry(&mut cx, &mut e).expect("nothing is asked");
@@ -586,6 +600,27 @@ fn the_words_an_entering_permanent_reads_are_those_its_spell_carries() {
     assert!(read() == changed, "the card's spell's text change");
     enter_changed(table, &[], &WORD_READER, Zone::hand(P0), change);
     assert!(read() == Words::NONE, "not a change made to a card in a hand");
+}
+
+/// A spell another effect puts onto the battlefield from the stack (Desertion's) is a new object (CR 400.7), not the permanent
+/// it becomes as it resolves (CR 400.7a, 608.3): judged and arriving with none of what resolved effects did to it on the
+/// stack. One that lost all its abilities there keeps its own "enters with two +1/+1 counters"; one made a creature is no
+/// creature to "creatures enter tapped"; one whose text was changed reads its printed words. Each as it resolving is not.
+#[test]
+fn a_spell_an_effect_puts_onto_the_battlefield_is_judged_and_arrives_as_its_card() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHILL, &RELIC, &GROWN, &WORD_READER])));
+    for resolving in [false, true] {
+        let (game, new) = enter_changed_as(table, &[], &GROWN, Zone::STACK, EffectKind::LoseAllAbilities, resolving);
+        assert_eq!(game.state.obj(new).counters(CounterKind::PlusOne), if resolving { 0 } else { 2 }, "resolving: {resolving}");
+        let creature = EffectKind::AddTypes(TypeSet::of(&[CardType::Creature]));
+        let (mut game, new) = enter_changed_as(table, &[&CHILL], &RELIC, Zone::STACK, creature, resolving);
+        assert_eq!(game.state.obj(new).tapped, resolving, "resolving: {resolving}");
+        assert_eq!(cx(&mut game).chars(new).is(CardType::Creature), resolving, "carried only as it resolves: {resolving}");
+        let change = EffectKind::ChangeText { from: Word::Subtype(Subtype::Forest), to: Word::Subtype(Subtype::Island) };
+        enter_changed_as(table, &[], &WORD_READER, Zone::STACK, change, resolving);
+        let read = READ_WORDS.with(|w| w.take()).expect("it read its words as it entered");
+        assert!(read == if resolving { Words::NONE.changed(Word::Subtype(Subtype::Forest), Word::Subtype(Subtype::Island)) } else { Words::NONE }, "resolving: {resolving}");
+    }
 }
 
 /// A permanent spell cast with X = 3 is judged as it enters with the mana value it would have on the battlefield, where X is

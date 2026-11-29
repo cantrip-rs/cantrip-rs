@@ -758,6 +758,9 @@ fn move_together_entering_moves(
     } else { Vec::new() };
     for Plan { m, reason, old, from, to, requested_to, change, madness, entering, mut new, counts, counts_by, last_known, components, .. } in plans {
         let m = &m;
+        // A permanent spell resolving into the permanent it becomes (CR 608.3), not one an effect puts onto the battlefield
+        // from the stack (CR 400.7): asked while it is still where it was.
+        let carries = entering && from.is(ZoneKind::Stack) && !cx.s().effects.is_empty() && cantrip_api::enters_as_spell(cx.s(), m.id);
         let row = cx.st().last_known_push(last_known);
         cx.st().zone_remove(from, m.id);
         // A basic land of a Limited event's supply (`GameState::outside_supply`) that leaves the sideboard, however it is
@@ -777,6 +780,14 @@ fn move_together_entering_moves(
         new.timestamp = cx.st().timestamp();
         let new_token = new.token;
         let new_id = cx.st().push_obj(new);
+        // A permanent spell becoming a permanent as it resolves (CR 608.3) has, from the instant it is one, the effects of
+        // spells and abilities that changed it on the stack (CR 400.7a), each keeping its own timestamp (CR 613.7b): before
+        // its counters are put on it, before anything sees it arrive (CR 603.6a) and its triggers' conditions are checked
+        // (CR 603.4) - as it was judged with them as it entered (`cantrip_api::enters_as_spell`; the token a copy of one
+        // becomes has them as it is made, `create_tokens_entering`).
+        if carries {
+            carry_effects(cx, m.id, new_id);
+        }
         // Its meld counterpart arrives with it, the one permanent (CR 712.14c): part of it from here on.
         let melded = m.entering.and_then(|e| e.melded).filter(|_| entering).map(|card| crate::merge::meld_with(cx, new_id, card));
         // What the effect putting it there says it is, it is as it arrives (CR 614.12), before anything sees it arrive.
@@ -2052,11 +2063,9 @@ pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist 
     let id = entering.object;
     let mark = cx.s().mark();
     // Where it is, and whether the effects on it there are a permanent spell's, which the permanent it becomes keeps
-    // (CR 400.7a): read before it is moved.
-    let (from, spell) = {
-        let obj = cx.s().obj(id);
-        (obj.zone, cantrip_api::enters_as_spell(obj))
-    };
+    // (CR 400.7a): read before it is moved, and only where any is on it.
+    let from = cx.s().obj(id).zone;
+    let spell = cx.s().effects.iter().any(|e| e.affected == id) && cantrip_api::enters_as_spell(cx.s(), id);
     // The permanents leaving the battlefield in the same move (CR 101.4: Goblin Welder's sacrifice) are gone as it arrives.
     let leaving = cx.s().leaving_together.borrow().clone();
     let retained_statics = layers::departing_statics(cx.cards(), cx.s(), &cx.g.log, &leaving);
@@ -3112,11 +3121,15 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
 }
 
 /// The effects of spells and abilities that change a permanent spell's characteristics or controller go on applying to the
-/// permanent it becomes (CR 400.7a): a spell whose text was changed is a permanent with that text, and a creature spell cast
+/// permanent it becomes (CR 400.7a), moved onto it as it arrives (`move_together`, a card's spell) or is made (`create_tokens_entering`,
+/// a copy's token): a spell whose text was changed is a permanent with that text, and a creature spell cast
 /// with suspend that gained haste is a creature with haste (CR 702.62a). Each is an effect of a layer (`layers::effect_layer`)
 /// or a change of control; it keeps its timestamp and duration. So does a replacement effect made about the spell for the
 /// permanent it becomes (`GrantedReplacementDef::becomes`, CR 608.3: Illusionary Mask's).
 pub fn carry_effects(cx: &mut Cx, spell: ObjectId, permanent: ObjectId) {
+    if cx.s().effects.is_empty() {
+        return;
+    }
     let cards = cx.cards();
     let carries = |e: &cantrip_state::ContinuousEffect| {
         e.affected == spell
@@ -3151,13 +3164,13 @@ fn changes_spell_for_permanent(kind: EffectKind) -> bool {
 /// becomes keeps (CR 400.7a, `changes_spell_for_permanent`) and `of` says - so that, as it enters, it is not what its card or
 /// copy effect alone would make it (CR 614.12; whose effects those are: `cantrip_api::enters_as_spell`). Asked only where an
 /// answer depends on it, and nearly every entry has none: with no effect in the game at all it is answered at once, and
-/// otherwise only an effect on it is looked at.
+/// otherwise only an effect on it is looked at, and whose it is only where there is one.
 fn spell_changed(cx: &Cx, entering: &Entering, of: impl Fn(EffectKind) -> bool) -> bool {
     let id = entering.object;
     let effects = &cx.s().effects;
     !effects.is_empty()
-        && cantrip_api::enters_as_spell(cx.s().obj(id))
         && effects.iter().any(|e| e.affected == id && changes_spell_for_permanent(e.kind) && of(e.kind))
+        && cantrip_api::enters_as_spell(cx.s(), id)
 }
 
 /// Creates tokens (CR 111.2): each a new object on the battlefield, from no zone.

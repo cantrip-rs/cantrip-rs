@@ -373,9 +373,15 @@ fn entry(id: ObjectId, copy: Option<Copiable>) -> Entering {
     }
 }
 
+/// The words of a permanent spell judged as it resolves into its permanent (CR 608.3): its prospective copy values, then
+/// the text changes it carries (CR 400.7a) - asked while its entry choice waits, its resolution under way.
 #[test]
 fn prospective_copy_replaces_old_copy_words_and_stack_effects_apply_once() {
-    let (mut g, id) = game(&COPY, Zone::STACK);
+    let (mut g, card) = game(&COPY, Zone::hand(YOU));
+    start(&mut g, card, ActionKind::CastSpell);
+    offered(&mut g);
+    let id = g.state.obj(card).became.expect("cast");
+    assert!(g.state.obj(id).zone.is(ZoneKind::Stack), "resolving, its entry asked");
     let mut old = Copiable::of(table().id_of(&CLAY));
     old.words = Words::NONE.changed(Word::Subtype(Subtype::Wall), Word::Subtype(Subtype::Goblin));
     g.state.update_obj(id, |o| o.copy = Some(old));

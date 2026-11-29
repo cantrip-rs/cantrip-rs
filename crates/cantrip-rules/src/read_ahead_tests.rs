@@ -555,8 +555,9 @@ fn the_choice_is_undone_and_redone_through_the_game_tree() {
 
 /// CR 400.7a, 614.12: read ahead a resolved effect gave a Saga spell on the stack is the permanent's as it enters - a Saga
 /// without read ahead of its own chooses its number, and enters with that many lore counters (CR 702.155b). The Saga is
-/// cast, and the Spell Giver on it, holding priority; the Giver resolves, then the Saga. (Which chapters then trigger is
-/// #3356: the effect reaches the permanent only after it entered.)
+/// cast, and the Spell Giver on it, holding priority; the Giver resolves, then the Saga. The permanent has the read ahead
+/// from the instant it is one (CR 400.7a), so as its lore counters arrive only the chapter it has exactly that many for
+/// triggers (CR 702.155a): II, not I.
 #[test]
 fn read_ahead_a_saga_spell_gained_on_the_stack_counts_as_it_enters() {
     let mut g = game();
@@ -577,4 +578,5 @@ fn read_ahead_a_saga_spell_gained_on_the_stack_counts_as_it_enters() {
     let saga = on_battlefield(&g, saga).expect("it stays");
     assert_eq!(lore(&g, saga), 2);
     assert!(g.chars(saga).has(Keyword::ReadAhead), "the effect carried");
+    assert_eq!(life(&g), 30, "chapter II alone: chapter I, skipped, does not trigger");
 }

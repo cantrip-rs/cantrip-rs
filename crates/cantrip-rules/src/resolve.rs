@@ -837,7 +837,6 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
                 if let Some(new) = cx.s().obj(item.object).became
                     && cx.s().obj(new).zone.is(ZoneKind::Battlefield)
                 {
-                    ops::carry_effects(cx, item.object, new);
                     if attacking {
                         ops::enter_attacking(cx, &[new], item.subject);
                     }
