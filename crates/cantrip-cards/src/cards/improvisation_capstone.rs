@@ -12,7 +12,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let mut exiled: Vec<ObjectId> = Vec::new();
     let mut total = 0;
     while total < 4 {
-        let Some(&top) = g.state().zone(Zone::library(you)).first() else { break };
+        let Some(top) = g.state().library_top(you) else { break };
         let card = g.exile(top);
         // No printed card replaces "would be exiled" today; a card sent elsewhere is not counted, as cascade does.
         if g.obj(card).zone.is(ZoneKind::Exile) {

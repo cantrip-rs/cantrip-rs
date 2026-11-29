@@ -12,7 +12,7 @@ fn exile_and_cast_free(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     for opponent in opponents {
         let mut total = 0;
         while total < 5 {
-            let Some(&top) = g.state().zone(Zone::library(opponent)).first() else { break };
+            let Some(top) = g.state().library_top(opponent) else { break };
             let moved = g.exile(top);
             if g.obj(moved).zone.is(ZoneKind::Exile) {
                 total += g.mana_value(moved);

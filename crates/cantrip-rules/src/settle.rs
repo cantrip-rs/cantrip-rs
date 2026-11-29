@@ -193,7 +193,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
         .iter()
         .flatten()
         .copied()
-        .filter(|&id| cx.s().obj(id).token && !cx.s().obj(id).zone.is(ZoneKind::Battlefield) && !cx.s().obj(id).zone.is(ZoneKind::PhasedOut))
+        .filter(|&id| cx.s().obj(id).left_battlefield_token())
         .map(|id| (cx.s().obj(id).zone, id))
         .collect();
     if !gone.is_empty() {

@@ -201,6 +201,8 @@ mod stale_move_tests;
 #[cfg(test)]
 mod library_cards_tests;
 #[cfg(test)]
+mod left_token_tests;
+#[cfg(test)]
 mod suspend_haste_tests;
 #[cfg(test)]
 mod suspend_last_counter_tests;

@@ -1571,7 +1571,8 @@ pub fn exile_until(
     qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool,
 ) -> (Vec<ObjectId>, Option<ObjectId>) {
     let mut exiled = Vec::new();
-    while let Some(&top) = g.state().zone(Zone::library(player)).first() {
+    // The top card: a token put into the library is none (CR 108.2b), and stays there (CR 111.8).
+    while let Some(top) = g.state().library_top(player) {
         let moved = match by {
             Some(by) => g.exile_with(&[top], by, false).first().copied().unwrap_or(top),
             None => g.exile(top),

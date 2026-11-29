@@ -396,9 +396,11 @@ fn move_together_entering_moves(
     // artifact and target creature" at an artifact creature, CR 115.3) is destroyed once (CR 400.7). The first move kept.
     // And an object that has changed zones or ceased to exist since it was named is not moved at all: it became a new
     // object with no memory of the old one, and an instruction to move the old one does nothing (CR 400.7) - every verb
-    // that moves objects comes here, so none can make a second copy of a card from a stale id.
+    // that moves objects comes here, so none can make a second copy of a card from a stale id. Nor does a token that has
+    // left the battlefield: it can't move to another zone or come back onto the battlefield, and stays where it is
+    // instead (CR 111.8) - no zone change, so no event, until the state-based actions end it (CR 704.5d).
     let distinct;
-    let kept = |i: usize, m: &Moving| live(cx.s(), m.id) && !moves[..i].iter().any(|n| n.id == m.id);
+    let kept = |i: usize, m: &Moving| live(cx.s(), m.id) && !cx.s().obj(m.id).left_battlefield_token() && !moves[..i].iter().any(|n| n.id == m.id);
     let moves = if moves.iter().enumerate().any(|(i, m)| !kept(i, m)) {
         distinct = moves.iter().enumerate().filter(|&(i, m)| kept(i, m)).map(|(_, m)| *m).collect::<Vec<_>>();
         &distinct[..]
@@ -1612,8 +1614,10 @@ pub fn move_to_for(cx: &mut Cx, id: ObjectId, to: Zone, reason: ZoneReason) -> O
 /// under Blood Moon, Blood Moon's ruling) has none of its own "enters tapped", "enters with" and "as this enters"
 /// replacements, nor daybound's "enters transformed" - a Walking Ballista enters with no counters, a Clone copies nothing.
 pub fn prepare_entry(cx: &mut Cx, entering: &mut Entering) -> R<()> {
+    // CR 111.8: a token that has left the battlefield can't come back onto it, so nothing of an entering is asked or applied
+    // (the move that would follow keeps it where it is, `move_together`).
     // CR 708.3: a face-down permanent has no abilities, so none of its card's "enters" replacements apply.
-    if cx.s().obj(entering.object).copy.is_some_and(|c| cx.card(c.card).face_down) {
+    if cx.s().obj(entering.object).left_battlefield_token() || cx.s().obj(entering.object).copy.is_some_and(|c| cx.card(c.card).face_down) {
         return Ok(());
     }
     // CR 614.17c-d: a permanent a static ability keeps from entering, as it would exist so far, can't: no replacement effect
@@ -2366,8 +2370,9 @@ fn prepare_entries(
     let bans = crate::static_rules::enter_bans(cx);
     for &(id, controller, tapped) in objects {
         // A card that has changed zones since it was chosen is a new object, not the one to put onto the battlefield
-        // (CR 400.7), as for the other moves of a chosen object.
-        if !live(cx.s(), id) {
+        // (CR 400.7), as for the other moves of a chosen object. A token that has left the battlefield can't come back to
+        // it (CR 111.8): no entering, so nothing of one - an Aura's host among it - is asked.
+        if !live(cx.s(), id) || cx.s().obj(id).left_battlefield_token() {
             continue;
         }
         // A card a static ability keeps from entering stays where it is (CR 101.2, 101.3): nothing of its entering is asked

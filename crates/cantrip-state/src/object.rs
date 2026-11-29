@@ -783,6 +783,14 @@ impl Obj {
             || choices.maker().is_some()
     }
 
+    /// A token that has left the battlefield (CR 111.8): in another zone until the state-based actions next end it there
+    /// (CR 111.7, 704.5d). It can't move to another zone or come back onto the battlefield - if it would, it stays where it
+    /// is. A phased-out token is still on the battlefield (CR 702.26d); one ceased to exist, or still being created, is in
+    /// no zone.
+    pub fn left_battlefield_token(&self) -> bool {
+        self.token && !matches!(self.zone.kind(), ZoneKind::Battlefield | ZoneKind::PhasedOut | ZoneKind::Gone)
+    }
+
     /// A fresh object in `zone`, with nothing about it set: the rules' own source for an ability no card has (the
     /// monarch's, a dungeon room's), which is in no zone's list.
     pub fn new(card: CardId, owner: PlayerId, zone: Zone) -> Obj {
