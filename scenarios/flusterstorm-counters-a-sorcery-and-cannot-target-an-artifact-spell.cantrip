@@ -1,0 +1,36 @@
+# Flusterstorm targets only an instant or sorcery spell (CR 115.1). With Bot2's Mox Jet, a noncreature artifact spell,
+# alone on the stack, Bot1 cannot cast Flusterstorm though its Island is untapped. Bot2 then casts Boltwave, a sorcery,
+# off its land; Flusterstorm (the third spell this turn, so two storm copies that keep their target) counters it, Bot2
+# not paying {1}. Bot1 takes no damage.
+
+[Bot1 Deck]
+Island
+Flusterstorm
+Island x5
+Island x13
+
+[Bot2 Deck]
+Mountain
+Mox Jet
+Boltwave
+Island x4
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+! Bot1.Hand.Flusterstorm.Cast(Stack.Mox Jet)
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Boltwave.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flusterstorm.Cast(Stack.Boltwave)
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Boltwave
+Bot1.Graveyard = Flusterstorm

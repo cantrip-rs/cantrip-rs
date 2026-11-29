@@ -1,0 +1,56 @@
+# Flusterstorm: "Counter target instant or sorcery spell unless its controller pays {1}. Storm" (CR 701.6, 118.12a, 702.40a).
+# On Bot2's turn 2 Bot2 casts Mox Ruby, Mox Jet and Lightning Bolt; Bot1's Flusterstorm is the fourth spell, so storm
+# makes three copies (the stack holds five objects). The first copy is given a new target, Bot1's own Flusterstorm
+# (CR 707.10c); the other two keep Bolt (no new target chosen). Each counter asks the targeted spell's controller: Bot2 pays {1} with a Mox for
+# each of the two copies aimed at Bolt, Bot1 pays {1} with Mox Sapphire to keep its Flusterstorm, and the original then
+# counters Bolt, whose controller has no mana left. Bot1 takes no damage.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Flusterstorm
+Island x4
+Island x13
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Island x3
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flusterstorm.Cast(Stack.Lightning Bolt)
+Bot1.Target(Bot1.Stack.Flusterstorm)
+Bot2.Pass
+? Stack.Count = 5
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.PayCost
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Flusterstorm
+Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot2.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true

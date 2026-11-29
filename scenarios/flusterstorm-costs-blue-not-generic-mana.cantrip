@@ -1,0 +1,31 @@
+# Flusterstorm costs {U}. Bot1's only mana is red - Mox Ruby and a Mountain, two mana - so it cannot cast Flusterstorm at
+# Bot2's Boltwave, which a cost of {1} (or {1}{1}) would allow; Boltwave resolves and Bot1 loses 3 life.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Flusterstorm
+Island x4
+Island x13
+
+[Bot2 Deck]
+Mountain
+Boltwave
+Island x5
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Boltwave.Cast
+! Bot1.Hand.Flusterstorm.Cast(Stack.Boltwave; Mana: short)
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Hand.Count = 5
