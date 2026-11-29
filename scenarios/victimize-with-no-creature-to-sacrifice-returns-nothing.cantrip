@@ -1,0 +1,53 @@
+# Victimize with no creature to sacrifice: the sacrifice is done as it resolves, not as a cost (CR 701.21a, 608.2d), so Bot1 casts it
+# controlling no creature at all. Nothing is sacrificed, so "if you do" is false (CR 608.2c) and neither chosen card returns: Grizzly
+# Bears and Hill Giant stay in Bot1's graveyard. Thought Scour mills those two and Entomb puts Memnite there, so three creature cards
+# are candidates and all three at once are refused: the spell takes exactly two targets (CR 601.2c). The cost is exactly {2}{B}:
+# Black Lotus and Mox Jet make four black, one is left.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Black Lotus
+Thought Scour
+Entomb
+Victimize
+Grizzly Bears
+Hill Giant
+Swamp
+Memnite
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Victimize.Cast
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant; Bot1.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Swamp
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Hill Giant = (absent)

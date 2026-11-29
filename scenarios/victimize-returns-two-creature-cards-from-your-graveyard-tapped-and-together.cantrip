@@ -1,0 +1,80 @@
+# Victimize: "Choose two target creature cards in your graveyard. Sacrifice a creature. If you do, return the chosen cards to the
+# battlefield tapped." Bot1 Entombs a Rampaging Ferocidon on turn 1 and Bot2 Entombs Grizzly Bears into its own graveyard on turn 2.
+# On turn 3, with one creature card in its graveyard, Bot1 can't cast Victimize at all: it needs two different targets (CR 115.3,
+# 601.2c; the ruling "You must choose two targets") - though Bot2's Grizzly Bears, Entomb and Ornithopter are there, and any of
+# them taken for a target would make a second one. Bot1 Entombs the second Ferocidon and casts it: none of Bot2's Grizzly Bears
+# (another player's graveyard), Entomb (a noncreature card) and Ornithopter (a creature, but on the battlefield, where the creature
+# to be sacrificed is) is a candidate, and the same Ferocidon twice or one Ferocidon alone is refused; the two Ferocidons are
+# chosen. As it resolves Ornithopter, Bot1's only creature, is sacrificed (CR 701.21a, not a cost) and the two Ferocidons enter
+# tapped and in one event: each sees the other enter (CR 603.6a), so Bot1 is dealt 2 damage - one at a time, only the first would
+# see the second. Bot2's Grizzly Bears stays put. (Entomb shuffles Bot1's library, so the turn-3 draw is not relied on.)
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Ornithopter
+Entomb
+Entomb
+Victimize
+Rampaging Ferocidon
+Rampaging Ferocidon
+Rampaging Ferocidon
+Swamp x10
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Rampaging Ferocidon)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+! Bot1.Hand.Victimize.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Rampaging Ferocidon)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Victimize.Cast
+! Bot1.Target(Bot2.Graveyard.Grizzly Bears; Bot1.Graveyard.Entomb; Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Graveyard.Rampaging Ferocidon#1; Bot1.Graveyard.Rampaging Ferocidon#1)
+! Bot1.Target(Bot1.Graveyard.Rampaging Ferocidon#2)
+Bot1.Target(Bot1.Graveyard.Rampaging Ferocidon#1; Bot1.Graveyard.Rampaging Ferocidon#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+? Bot1.Graveyard = Victimize; Ornithopter; Black Lotus; Entomb; Entomb
+? Bot1.Battlefield.Rampaging Ferocidon#1.Tapped = true
+? Bot1.Battlefield.Rampaging Ferocidon#2.Tapped = true
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot1.Battlefield.Rampaging Ferocidon#1.Tapped = true
+Bot1.Battlefield.Rampaging Ferocidon#2.Tapped = true
+Bot1.Graveyard = Victimize; Ornithopter; Black Lotus; Entomb; Entomb
+Bot2.Graveyard = Entomb; Grizzly Bears
+Bot2.Life = 20
