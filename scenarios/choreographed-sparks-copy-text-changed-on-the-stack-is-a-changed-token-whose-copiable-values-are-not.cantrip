@@ -1,0 +1,66 @@
+# A text change made to a copy of a permanent spell on the stack goes on applying to the token it becomes (CR 400.7a,
+# 608.3f), but it is no copiable value of the token (CR 707.2). Bot1 casts Lord of Atlantis, Choreographed Sparks copies the
+# spell, and Artificial Evolution changes the copy's Merfolk to Elf: the token is an Elf whose lord ability names Elves, and
+# the Lord card a Merfolk lord. Bot1's Clone then copies the token: it is a Lord of Atlantis as printed, a Merfolk whose
+# "Other Merfolk get +1/+1" pumps the Lord card to 3/3, as the Lord card pumps it - and neither pumps the token, an Elf: 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lord of Atlantis
+Choreographed Sparks
+Artificial Evolution
+Clone
+Island x13
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Lord of Atlantis.Cast
+Bot1.Hand.Choreographed Sparks.Cast
+Bot1.Modes(2)
+Bot1.Target(Stack.Lord of Atlantis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Stack.Lord of Atlantis#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Merfolk)
+Bot1.Modes(Elf)
+? Stack.Lord of Atlantis#1.Subtypes = Elf
+? Stack.Lord of Atlantis#2.Subtypes = Merfolk
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Atlantis#1.Token = true
+? Bot1.Battlefield.Lord of Atlantis#1.Subtypes = Elf
+? Bot1.Battlefield.Lord of Atlantis#2.Subtypes = Merfolk
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Lord of Atlantis#1)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Lord of Atlantis; Lord of Atlantis; Lord of Atlantis
+Bot1.Battlefield.Lord of Atlantis#1.Token = true
+Bot1.Battlefield.Lord of Atlantis#1.Subtypes = Elf
+Bot1.Battlefield.Lord of Atlantis#1.Power = 2
+Bot1.Battlefield.Lord of Atlantis#2.Token = (absent)
+Bot1.Battlefield.Lord of Atlantis#2.Subtypes = Merfolk
+Bot1.Battlefield.Lord of Atlantis#2.Power = 3
+Bot1.Battlefield.Lord of Atlantis#3.Token = (absent)
+Bot1.Battlefield.Lord of Atlantis#3.Subtypes = Merfolk
+Bot1.Battlefield.Lord of Atlantis#3.Power = 3

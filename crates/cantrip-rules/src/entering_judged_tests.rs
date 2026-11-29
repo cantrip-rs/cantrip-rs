@@ -496,6 +496,56 @@ fn a_permanent_spell_is_judged_as_it_enters_with_what_resolved_effects_made_of_i
     assert!(!game.state.obj(new).tapped, "an effect on a card in a hand is not carried");
 }
 
+/// A copy of a `def` spell on the stack, with `effect` on the copy from a resolved spell or ability (none with `None`),
+/// resolved as the token it becomes (CR 608.3f, 707.10f): the token, and whether that effect is on it, once.
+fn copy_enters_changed(table: &'static CardTable, others: &[&'static CardDef], def: &'static CardDef, effect: Option<EffectKind>) -> (Game, ObjectId) {
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    for &other in others {
+        put(&mut game, table, other, Zone::BATTLEFIELD, P0);
+    }
+    let spell = put(&mut game, table, def, Zone::STACK, P0);
+    game.state.stack_push(crate::actions::stack_item(StackKind::Spell, spell, AbilityRef { card: table.id_of(def), index: 0 }, P0, &[]));
+    game.state.update_turn(|t| {
+        t.active = P0;
+        t.priority = P0;
+        t.set_step(Step::PrecombatMain);
+    });
+    let mut cx = cx(&mut game);
+    let copy = ops::copy_spell(&mut cx, spell, P0, false).ok().flatten().expect("the spell is copied");
+    if let Some(effect) = effect {
+        cantrip_api::Game::add_effect(&mut cx, copy, copy, effect, Duration::EndOfTurn);
+    }
+    let at = cx.s().stack.iter().position(|i| i.object == copy).expect("the copy is on the stack");
+    let item = cx.s().stack[at];
+    ops::resolve_copy_as_token(&mut cx, &item, at).expect("nothing is asked");
+    let token = cx.s().obj(copy).became.expect("the copy became a token");
+    assert!(game.state.obj(token).token && game.state.obj(token).zone.is(ZoneKind::Battlefield));
+    if let Some(effect) = effect {
+        assert_eq!(game.state.effects.iter().filter(|e| e.affected == token && e.kind == effect).count(), 1, "carried once");
+        assert!(!game.state.effects.iter().any(|e| e.affected == copy && e.kind == effect), "and no longer the copy's");
+    }
+    (game, token)
+}
+
+/// The token a copy of a permanent spell becomes is "the permanent that spell becomes" (CR 608.3f, 400.7a): it is judged as it
+/// enters with what resolved effects made of the copy on the stack (CR 614.12), as a card's spell is. A copy that lost all
+/// its abilities on the stack has none of its own "enters with two +1/+1 counters"; a copy of an artifact spell that became a
+/// creature on the stack is a creature to "creatures enter tapped". A copy nothing changed is what its spell is.
+#[test]
+fn the_token_a_copy_of_a_permanent_spell_becomes_is_judged_with_what_resolved_effects_made_of_the_copy() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHILL, &RELIC, &GROWN])));
+    let (game, token) = copy_enters_changed(table, &[], &GROWN, Some(EffectKind::LoseAllAbilities));
+    assert_eq!(game.state.obj(token).counters(CounterKind::PlusOne), 0, "the copy lost its \"enters with\" as a spell");
+    let (game, token) = copy_enters_changed(table, &[], &GROWN, None);
+    assert_eq!(game.state.obj(token).counters(CounterKind::PlusOne), 2, "a copy nothing changed has its own");
+
+    let creature = EffectKind::AddTypes(TypeSet::of(&[CardType::Creature]));
+    let (game, token) = copy_enters_changed(table, &[&CHILL], &RELIC, Some(creature));
+    assert!(game.state.obj(token).tapped, "the copy became a creature as a spell, and its token enters as one");
+    let (game, token) = copy_enters_changed(table, &[&CHILL], &RELIC, None);
+    assert!(!game.state.obj(token).tapped, "an artifact copy is no creature");
+}
+
 /// A permanent spell cast with X = 3 is judged as it enters with the mana value it would have on the battlefield, where X is
 /// 0 (CR 614.12, 202.3e): 1, not the 4 it has on the stack - with nothing else about it that would differ there, and with a
 /// static ability on the battlefield that has it worked out as it would exist.

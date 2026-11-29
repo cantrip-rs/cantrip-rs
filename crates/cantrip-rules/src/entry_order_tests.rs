@@ -86,8 +86,25 @@ static RIOT_GIVER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Copy target creature spell" (CR 707.10, Spider-Verse's kind): the copy becomes a token as it resolves (CR 608.3f).
+fn copy_it(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(spell) = g.state().target(item, 0).object()
+        && g.target_legal(item, 0)
+    {
+        g.copy_spell(spell, item.controller, false)?;
+    }
+    Ok(())
+}
+
+static COPIER: CardDef = CardDef {
+    name: "Entry Order Copier",
+    types: TypeSet::of(&[CardType::Instant]),
+    spell: spell(&[target(creature_spell)], copy_it),
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &TAPLAND, &UNTAPPER, &RIOT_TAPLAND, &BEAR, &RIOT_GIVER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &TAPLAND, &UNTAPPER, &RIOT_TAPLAND, &BEAR, &RIOT_GIVER, &COPIER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -223,6 +240,52 @@ fn riot_is_ordered_with_its_own_replacement_and_either_may_apply_first() {
     }
 }
 
+/// Casts `card` from your hand, on `target` or else on whatever it may target, and confirms paying its cost of nothing: the
+/// spell.
+fn cast_free(g: &mut Game, card: ObjectId, target: Option<ObjectId>) -> ObjectId {
+    g.run();
+    let r = g.pending().cloned().expect("a question");
+    let option = match &r.kind {
+        RequestKind::Priority { options } => options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)).cloned(),
+        _ => None,
+    }
+    .expect("its cast is offered");
+    let targets = target.map_or_else(|| option.target_candidates.clone(), |t| vec![Target::Object(t)]);
+    g.answer(r.id, r.player, Answer::Act(Action { targets, ..Action::of(&option) })).expect("a legal answer");
+    loop {
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let RequestKind::PayCosts { options, .. } = &r.kind else { break };
+        let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("it costs nothing").clone();
+        g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+    }
+    let spell = g.state.obj(card).became.expect("it was cast");
+    assert!(g.state.stack.iter().any(|i| i.object == spell), "it is a spell on the stack");
+    spell
+}
+
+/// Passes priority until `spell` has become a permanent, answering each other question with `answer` (and failing on one it
+/// does not answer): how many it answered.
+fn resolve_until(g: &mut Game, spell: ObjectId, answer: impl Fn(&Request) -> Option<Answer>) -> usize {
+    let mut asked = 0;
+    for _ in 0..40 {
+        g.run();
+        if g.state.obj(spell).became.is_some() {
+            return asked;
+        }
+        let r = g.pending().cloned().expect("a question");
+        let reply = match &r.kind {
+            RequestKind::Priority { .. } => Answer::Pass,
+            other => {
+                asked += 1;
+                answer(&r).unwrap_or_else(|| panic!("unexpected question {other:?}"))
+            }
+        };
+        g.answer(r.id, r.player, reply).expect("a legal answer");
+    }
+    panic!("it never resolved");
+}
+
 /// A creature spell that gained riot on the stack, from a resolved effect (Domri, Chaos Bringer's "it gains riot"), is a
 /// permanent with riot (CR 400.7a), judged so as it enters (CR 614.12: "continuous effects that already exist and would
 /// apply to the permanent"): riot applies, and its controller chooses its counter or haste (CR 702.136a) - with nothing
@@ -233,47 +296,15 @@ fn a_creature_spell_that_gained_riot_on_the_stack_enters_with_riots_choice() {
     let mut g = game();
     let bear = put(&mut g, &BEAR, YOU, Zone::hand(YOU));
     let giver = put(&mut g, &RIOT_GIVER, YOU, Zone::hand(YOU));
-    // Casts `card` from your hand, on whatever it may target, and confirms paying its cost of nothing: the spell.
-    let cast = |g: &mut Game, card: ObjectId| {
-        g.run();
-        let r = g.pending().cloned().expect("a question");
-        let option = match &r.kind {
-            RequestKind::Priority { options } => options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)).cloned(),
-            _ => None,
+    let spell = cast_free(&mut g, bear, None);
+    cast_free(&mut g, giver, None);
+    let asked = resolve_until(&mut g, spell, |r| match &r.kind {
+        RequestKind::ChooseModes { source, .. } => {
+            assert_eq!((*source, r.player), (spell, YOU), "riot's choice, the Bear's controller's");
+            Some(Answer::Modes(vec![intrinsic::RIOT_HASTE]))
         }
-        .expect("its cast is offered");
-        g.answer(r.id, r.player, Answer::Act(Action { targets: option.target_candidates.clone(), ..Action::of(&option) })).expect("a legal answer");
-        loop {
-            g.run();
-            let r = g.pending().cloned().expect("a question");
-            let RequestKind::PayCosts { options, .. } = &r.kind else { break };
-            let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("it costs nothing").clone();
-            g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
-        }
-        let spell = g.state.obj(card).became.expect("it was cast");
-        assert!(g.state.stack.iter().any(|i| i.object == spell), "it is a spell on the stack");
-        spell
-    };
-    let spell = cast(&mut g, bear);
-    cast(&mut g, giver);
-    let mut asked = 0;
-    for _ in 0..20 {
-        g.run();
-        if g.state.obj(spell).became.is_some() {
-            break;
-        }
-        let r = g.pending().cloned().expect("a question");
-        let answer = match &r.kind {
-            RequestKind::Priority { .. } => Answer::Pass,
-            RequestKind::ChooseModes { source, .. } => {
-                assert_eq!((*source, r.player), (spell, YOU), "riot's choice, the Bear's controller's");
-                asked += 1;
-                Answer::Modes(vec![intrinsic::RIOT_HASTE])
-            }
-            other => panic!("unexpected question {other:?}"),
-        };
-        g.answer(r.id, r.player, answer).expect("a legal answer");
-    }
+        _ => None,
+    });
     assert_eq!(asked, 1, "riot's choice is asked once");
     let new = g.state.obj(spell).became.expect("the Bear entered");
     assert!(g.state.obj(new).zone.is(ZoneKind::Battlefield));
@@ -282,6 +313,59 @@ fn a_creature_spell_that_gained_riot_on_the_stack_enters_with_riots_choice() {
     let chars = c.chars(new);
     assert!(chars.has(Keyword::Haste), "it gained haste by riot");
     assert_eq!(chars.riot, 1, "the effect carried: it has riot");
+}
+
+/// A copy of a permanent spell becomes a token as it resolves (CR 608.3f, 707.10f), "the permanent that spell becomes": what
+/// resolved effects did to the copy on the stack goes on applying to the token (CR 400.7a) and it is judged with that as it
+/// enters (CR 614.12), as a card's spell is. The Bear is cast and copied, and the copy - not the Bear - gains riot (a copy
+/// of a spell copies no effect on the original, CR 707.2): the token asks riot's choice once, and has riot and the haste
+/// chosen, the riot effect carried to it once; the Bear, after, asks nothing.
+#[test]
+fn the_token_a_copy_of_a_creature_spell_becomes_enters_with_the_riot_the_copy_gained() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, YOU, Zone::hand(YOU));
+    let copier = put(&mut g, &COPIER, YOU, Zone::hand(YOU));
+    let giver = put(&mut g, &RIOT_GIVER, YOU, Zone::hand(YOU));
+    let spell = cast_free(&mut g, bear, None);
+    cast_free(&mut g, copier, Some(spell));
+    // Passed until the Copier has resolved and you have priority with the copy on the stack.
+    let copy = (0..20)
+        .find_map(|_| {
+            g.run();
+            let r = g.pending().cloned().expect("a question");
+            let copy = g.state.stack.iter().map(|i| i.object).find(|&o| g.state.obj(o).card_copy);
+            if let (Some(copy), RequestKind::Priority { .. }, YOU) = (copy, &r.kind, r.player) {
+                return Some(copy);
+            }
+            g.answer(r.id, r.player, Answer::Pass).expect("a legal answer");
+            None
+        })
+        .expect("the Bear is copied");
+    cast_free(&mut g, giver, Some(copy));
+    let asked_for = std::cell::Cell::new(None);
+    let asked = resolve_until(&mut g, copy, |r| match &r.kind {
+        RequestKind::ChooseModes { source, .. } => {
+            assert_eq!(r.player, YOU, "riot's choice, the copy's controller's");
+            asked_for.set(Some(*source));
+            Some(Answer::Modes(vec![intrinsic::RIOT_HASTE]))
+        }
+        _ => None,
+    });
+    assert_eq!(asked, 1, "riot's choice is asked once, as the copy resolves");
+    let token = g.state.obj(copy).became.expect("the copy became a token");
+    assert_eq!(asked_for.get(), Some(token), "asked for the token it becomes");
+    assert!(g.state.obj(token).token && g.state.obj(token).zone.is(ZoneKind::Battlefield));
+    assert_eq!(g.state.obj(token).counters(CounterKind::PlusOne), 0, "haste was chosen");
+    let gains_riot = |e: &cantrip_state::ContinuousEffect| matches!(e.kind, EffectKind::AddAbility(a) if a.card == g.cards.id_of(&RIOT_GIVER));
+    assert_eq!(g.state.effects.iter().filter(|e| e.affected == token && gains_riot(e)).count(), 1, "the riot effect is carried once");
+    assert!(!g.state.effects.iter().any(|e| e.affected == copy && gains_riot(e)), "and is the copy's no more");
+    {
+        let c = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+        let chars = c.chars(token);
+        assert!(chars.has(Keyword::Haste), "it gained haste by riot");
+        assert_eq!(chars.riot, 1, "it has the riot the copy gained");
+    }
+    assert_eq!(resolve_until(&mut g, spell, |_| None), 0, "the Bear gained nothing, and asks nothing");
 }
 
 /// "As this creature enters, an opponent of your choice gains control of it" written as `CardDef::enters`: a replacement that

@@ -2047,6 +2047,8 @@ pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist 
     let id = entering.object;
     let mark = cx.s().mark();
     let from = cx.s().obj(id).zone;
+    // Whether the effects on it where it is are a permanent spell's, which the permanent it becomes keeps (CR 400.7a).
+    let spell = enters_as_spell(cx, id);
     // The permanents leaving the battlefield in the same move (CR 101.4: Goblin Welder's sacrifice) are gone as it arrives.
     let leaving = cx.s().leaving_together.borrow().clone();
     let retained_statics = layers::departing_statics(cx.cards(), cx.s(), &cx.g.log, &leaving);
@@ -2086,7 +2088,6 @@ pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist 
     // or its controller: a creature spell that gained an ability on the stack enters with it (CR 614.12: "continuous effects
     // that already exist and would apply to the permanent").
     if cx.s().effects.iter().any(|e| e.affected == id) {
-        let spell = from.is(ZoneKind::Stack);
         let carried = |e: &cantrip_state::ContinuousEffect| spell && changes_spell_for_permanent(e.kind);
         let keep: Vec<bool> = cx.s().effects.iter().map(|e| e.affected != id || carried(e)).collect();
         // Taken back below with the rest: no point of the game, so nothing for the state triggers.
@@ -3143,7 +3144,17 @@ fn changes_spell_for_permanent(kind: EffectKind) -> bool {
 /// copy effect alone would make it (CR 614.12). Nearly every entry has none: only an effect on it is looked at.
 fn spell_changed(cx: &Cx, entering: &Entering, of: impl Fn(EffectKind) -> bool) -> bool {
     let id = entering.object;
-    cx.s().obj(id).zone.is(ZoneKind::Stack) && cx.s().effects.iter().any(|e| e.affected == id && changes_spell_for_permanent(e.kind) && of(e.kind))
+    enters_as_spell(cx, id) && cx.s().effects.iter().any(|e| e.affected == id && changes_spell_for_permanent(e.kind) && of(e.kind))
+}
+
+/// Whether `id`, about to enter the battlefield, is a permanent spell becoming the permanent it becomes (CR 608.3), whose
+/// effects on it are those the permanent keeps (CR 400.7a): a card's spell on the stack, or the token a copy of a permanent
+/// spell becomes (CR 608.3f), not yet anywhere, which the copy's were carried to as it was made (`create_tokens_entering`) -
+/// no other effect can name an object not yet made (CR 611.2c). Anything else that enters is a new object that no effect
+/// where it was follows (CR 400.7).
+fn enters_as_spell(cx: &Cx, id: ObjectId) -> bool {
+    let obj = cx.s().obj(id);
+    obj.zone.is(ZoneKind::Stack) || (obj.token && obj.zone.is(ZoneKind::Gone))
 }
 
 /// Creates tokens (CR 111.2): each a new object on the battlefield, from no zone.
@@ -3330,6 +3341,12 @@ fn create_tokens_entering(
         // The token a copy of a permanent spell becomes was promised the gift the spell was (CR 707.10, ruling 2024-07-26).
         token.gift = spell.and_then(|s| s.gift);
         let id = cx.st().push_obj(token);
+        // The token a copy of a permanent spell becomes is "the permanent that spell becomes" (CR 608.3f, 707.10f): the
+        // effects of spells and abilities that changed the copy on the stack go on applying to it (CR 400.7a), and it is
+        // judged with them as it enters (CR 614.12), as a card's spell is - carried to it now, before its entry is worked out.
+        if let Some(spell) = spell {
+            carry_effects(cx, spell.object, id);
+        }
         let aura = spell.filter(|_| cx.card(card).enchant.is_some());
         let mut entering = Entering { object: id, controller, tapped, counters: entry_counters(with), copy, prepared: false, chosen_color: None, chosen_subtype: None, chosen_subtype_pair: None, chosen_player: None, chosen_card: None, chosen_option: None, chosen_number: None, chosen_object: None, emblem: None, attach: aura.and_then(|i| i.target(0).object()), attach_player: aura.and_then(|i| i.target(0).player()), x: 0 , transformed: back_up, protector: None, read_ahead: None, riot_haste: false, instead: None, becomes: None, own: None, melded: None, counters_if: None };
         prepare_entry(cx, &mut entering)?;
@@ -4055,7 +4072,9 @@ pub fn resolve_copy_as_token(cx: &mut Cx, item: &StackItem, at: usize) -> R<()> 
         Some(copy) => copy,
         None => Copiable::of(spell.card),
     };
-    let words = if values.has_exceptions() { Words::NONE } else { cantrip_api::words(cx.s(), item.object) };
+    // Its words are its copiable values' (CR 707.2); a text change an effect made to the spell is one of the effects the token
+    // keeps (CR 400.7a, `create_tokens_entering`), applied once, on top.
+    let words = if values.has_exceptions() { Words::NONE } else { values.words };
     let copy = if values.has_exceptions() { Some(values) } else { None };
     // A copy keeps the alternative cost paid for the original (CR 707.10): a copy of a spell cast for sneak becomes a token
     // that enters tapped and attacking what the original's returned creature attacked (CR 702.190b), unless the rules keep
@@ -4063,12 +4082,11 @@ pub fn resolve_copy_as_token(cx: &mut Cx, item: &StackItem, at: usize) -> R<()> 
     let attacking = item.attacking;
     let tokens = create_tokens_worded(cx, &[(values.card, item.controller)], attacking, copy, &[], words, Some(item), attacking.then_some(item.subject))?;
     // The spell became that token (CR 707.10f), as a card's spell becomes its permanent: what the copy was cast for, which a
-    // copy copies, is found through the copy's `Copied` event (`sneak::was_cast_for_sneak`).
+    // copy copies, is found through the copy's `Copied` event (`sneak::was_cast_for_sneak`). What spells and abilities did to
+    // the permanent spell (Spider-Verse's haste for the copy it makes) went on to the token as it was made, to judge it with
+    // as it entered (CR 400.7a, 614.12, `create_tokens_entering`).
     if let Some(&token) = tokens.first() {
         cx.st().update_obj(item.object, |o| o.became = Some(token));
-        // What spells and abilities did to the permanent spell goes on applying to the token it becomes (CR 400.7a): Spider-Verse's
-        // haste for the copy it makes.
-        carry_effects(cx, item.object, token);
     }
     for token in tokens.into_iter().filter(|_| door != 0) {
         unlock_door(cx, token, door, item.controller);
