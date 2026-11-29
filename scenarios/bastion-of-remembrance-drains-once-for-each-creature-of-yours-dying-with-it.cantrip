@@ -1,0 +1,77 @@
+# Bastion of Remembrance: "When this enchantment enters, create a 1/1 white Human Soldier creature token. Whenever a creature
+# you control dies, each opponent loses 1 life and you gain 1 life." Turn 1: three mana without black ({U}{R}{G}) cannot cast
+# it; that pool pays for Nevinyrral's Disk with Mox Jet, and Black Lotus's {B}{B}{B} casts the Bastion with nothing left. The
+# token arrives, 1/1 white. Turn 3: the Disk destroys Bot1's token and Memnite, Bot2's Ornithopter and the Bastion itself all
+# at once. The Bastion looks back in time (CR 603.10a, and its ruling): it triggers for each of Bot1's two creatures (one
+# Human Soldier token, one Memnite) though it left with them, and not for Bot2's Ornithopter. Bot1 22, Bot2 18: once per
+# creature, 1 each, opponents' creatures not counted.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Black Lotus
+Bastion of Remembrance
+Nevinyrral's Disk
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Bastion of Remembrance.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nevinyrral's Disk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bastion of Remembrance.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Soldier Token.Power = 1
+? Bot1.Battlefield.Human Soldier Token.Toughness = 1
+? Bot1.Battlefield.Human Soldier Token.Colors = White
+? Bot1.Battlefield.Human Soldier Token.Subtypes = Human; Soldier
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot2.Life = 20
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nevinyrral's Disk.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Bastion of Remembrance = (absent)
+Bot2.Battlefield.Ornithopter = (absent)

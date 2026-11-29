@@ -1,0 +1,63 @@
+# Bastion of Remembrance: "Whenever a creature you control dies, each opponent loses 1 life and you gain 1 life." Not
+# "another": under Opalescence the Bastion is a 3/3 Enchantment Creature (its mana value), so its own death is a creature
+# Bot1 controls dying, and it looks back in time to trigger for itself (CR 603.10a). Turn 1: Opalescence. Turn 3: the
+# Bastion and its Human Soldier token; Lightning Bolt kills the Bastion alone. Bot1 21, Bot2 19: the Bastion drained once,
+# for its own death.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Sol Ring
+Opalescence
+Bastion of Remembrance
+Lightning Bolt
+Mox Ruby
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bastion of Remembrance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bastion of Remembrance.Types = Enchantment; Creature
+? Bot1.Battlefield.Bastion of Remembrance.Toughness = 3
+? Bot1.Battlefield.Human Soldier Token.Power = 1
+? Bot1.Life = 20
+? Bot2.Life = 20
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bastion of Remembrance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Bastion of Remembrance = (absent)
+Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Life = 21
+Bot2.Life = 19

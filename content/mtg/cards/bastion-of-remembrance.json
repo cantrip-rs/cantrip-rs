@@ -1,0 +1,6 @@
+{
+  "name": "Bastion of Remembrance",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create a 1/1 white Human Soldier creature token.\nWhenever a creature you control dies, each opponent loses 1 life and you gain 1 life."
+}
