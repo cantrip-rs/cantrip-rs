@@ -8033,7 +8033,7 @@ impl Available {
         // A type the player may spend as though it were a named one is asked for too (CR 609.4b).
         let as_though = self.as_though != [0; 6];
         if as_though {
-            named |= (0..6).filter(|&m| self.as_though[m] & named != 0).fold(0u8, |t, m| t | 1 << m);
+            named |= named_as_though(&self.as_though, named);
         }
         // Each source's choices: the ability, and the type of its chosen mana; `None` for leaving it unactivated.
         let choices: Vec<Vec<Option<(Alternative, Option<usize>)>>> = self
@@ -8614,11 +8614,22 @@ impl Demand {
 
 /// Each unit of mana of `supply` widened to the types the player may spend it as though it were (CR 609.4b, `as_though` by
 /// type, `static_rules::spend_as_though`): a unit that may be one of some types may be spent as though it were any type one
-/// of them may. Only mana is supplied here - what pays instead of mana (a creature convoking) is never widened.
+/// of them may. Only mana is supplied here - what pays instead of mana (a creature convoking) is never widened. Off the
+/// ordinary path: asked only while such an ability is in force.
+#[cold]
+#[inline(never)]
 fn spend_as_though(supply: &mut [Supply], as_though: &[u8; 6]) {
     for s in supply {
         s.types = spent_as(as_though, s.types);
     }
+}
+
+/// The types that may be spent as though they were one of the `named` types (`as_though` by type, CR 609.4b): off the ordinary
+/// path, asked only while such an ability is in force.
+#[cold]
+#[inline(never)]
+fn named_as_though(as_though: &[u8; 6], named: u8) -> u8 {
+    (0..6).filter(|&m| as_though[m] & named != 0).fold(0u8, |t, m| t | 1 << m)
 }
 
 /// `types`, and every type a unit of one of them may be spent as though it were (`spend_as_though`).
