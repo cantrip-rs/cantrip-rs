@@ -1,0 +1,64 @@
+# Pitiless Plunderer under a Wrath of God: Bot1 controls the Plunderer and two Ornithopters, Bot2 one Ornithopter, and
+# all four die at once. The Plunderer looks back in time (CR 603.10a) and sees its two other creatures die beside it (the
+# ruling of 2018-01-19), so Bot1 gets two Treasures: not three ("another" - the Plunderer itself does not count), not one
+# (each death is its own trigger), and none for Bot2's Ornithopter ("you control"). Bot2 gets no Treasure either.
+# Pitiless Plunderer {3}{B}: Creature - Human Pirate
+#   Whenever another creature you control dies, create a Treasure token.
+
+[Bot1 Deck]
+Pitiless Plunderer
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Mox Pearl
+Wrath of God
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pitiless Plunderer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pitiless Plunderer = (absent)
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Treasure Token#1.Types = Artifact
+Bot1.Battlefield.Treasure Token#2.Types = Artifact
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot2.Battlefield.Treasure Token = (absent)

@@ -1,0 +1,8 @@
+{
+  "name": "Pitiless Plunderer",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Pirate",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Whenever another creature you control dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
