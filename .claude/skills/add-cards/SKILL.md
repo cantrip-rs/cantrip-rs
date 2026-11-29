@@ -138,7 +138,13 @@ author. Every check and every break in the loop below goes through it:
 
 - `card-check.py run "Card Name" scenarios lint citations dupes coverage mutate` (or `all`) runs each tool and records
   its result; one that is already CLEAN is skipped. Run it in two calls - `scenarios lint citations dupes`, then
-  `coverage mutate` - so neither passes the three minutes after which a command is moved to the background.
+  `coverage mutate` - so neither passes the three minutes after which a command is moved to the background. The
+  scenarios are run this way too (`run "Card Name" scenarios`), not by a bare `cargo run`, so the run is recorded and
+  can be waited for.
+- `card-check.py wait "Card Name" <the checks asked for>` is how a run that was moved to the background is waited
+  for: it returns the moment those checks have results, or after 165 seconds (exit 3 - call it again). The harness
+  moves every command at three minutes and nothing changes that; never end your turn to wait (it gives the worktree
+  up), and never improvise a polling loop.
 - `card-check.py break "Card Name" --in <file> --old "<text>" --new "<text>" --what "<the decision broken>"` makes one
   wrong card (a break of meaning, in the card's file or its content JSON), runs its scenarios, records which went red
   - or that it SURVIVED - and restores the file. Never edit a file by hand to break it: a hand-made break is recorded

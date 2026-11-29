@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.dont_write_bytecode = True
@@ -346,6 +347,23 @@ def cmd_status(args):
     return 0
 
 
+def cmd_wait(args):
+    """Waits, in the foreground, for a `run` the harness moved to the background (it moves any command at three
+    minutes): returns as soon as every named check has a result made on the files as they are, or after `--max`
+    seconds with exit 3 - call it again. Never end a turn to wait: ending the turn gives the worktree up."""
+    checks = ORDER if args.checks in ([], ["all"]) else args.checks
+    deadline = time.time() + args.max
+    while True:
+        ledger, current = load(args.card), inputs(args.card)
+        pending = [c for c in checks if c not in ledger["checks"] or stale(ledger["checks"][c], current, DEPS[c])]
+        if not pending:
+            return cmd_status(args)
+        if time.time() >= deadline:
+            print(f"still running after {args.max} s: {', '.join(pending)} - run `wait` again", flush=True)
+            return 3
+        time.sleep(5)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -367,11 +385,15 @@ def main():
     p.add_argument("card")
     p.add_argument("--max", type=int, default=3, help="how many to make in this call (each is a build and a run; "
                    "a call that runs past three minutes is moved to the background). 0 for all")
+    p = sub.add_parser("wait", help="wait in the foreground for a run that was moved to the background")
+    p.add_argument("card")
+    p.add_argument("checks", nargs="*", help="the checks the run was asked for (default: all)")
+    p.add_argument("--max", type=int, default=165, help="seconds to wait in this call (under the three minutes)")
     p = sub.add_parser("note", help="record something checked by reading")
     p.add_argument("card")
     p.add_argument("text")
     args = parser.parse_args()
-    return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "rebreak": cmd_rebreak,
+    return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "rebreak": cmd_rebreak, "wait": cmd_wait,
             "note": cmd_note}[args.command](args)
 
 
