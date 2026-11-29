@@ -1,0 +1,59 @@
+# Guardian Beast: other players can't gain control of noncreature artifacts its controller controls while it is untapped
+# (CR 101.2). T2, Beast untapped: Bot2's kicked Thieving Skydiver resolves its trigger, but Bot1 keeps Sol Ring. The control
+# effect exists (CR 611.2): when the Beast taps (attacking, T3) Sol Ring is Bot2's at once, and it stays Bot2's when the
+# Beast untaps on T5 (it is no longer an artifact Bot1 controls).
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Guardian Beast
+Mox Pearl
+Sol Ring
+Island
+Island
+Island x10
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thieving Skydiver
+Island x4
+Island x10
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Guardian Beast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Hand.Thieving Skydiver.Cast(Kicked: 1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Sol Ring)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+? Bot2.Battlefield.Sol Ring = (absent)
+Bot1.Attack(Guardian Beast > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Sol Ring = (absent)
+? Bot2.Battlefield.Sol Ring.Tapped = false
+[T5 Bot1.Main1]
+[Expect]
+Bot1.Battlefield.Guardian Beast.Tapped = false
+Bot1.Battlefield.Sol Ring = (absent)
+Bot2.Battlefield.Sol Ring.Tapped = false

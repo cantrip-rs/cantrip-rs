@@ -1,0 +1,71 @@
+# Guardian Beast covers noncreature artifacts only. Bot1's Ornithopter is an artifact creature and its Sol Ring one too, by
+# its Animate Artifact (put on before the Beast came, T3). On T4, Beast untapped, Bot2's Steal Artifact enchants and takes the
+# animated Sol Ring and Shatter destroys the Ornithopter: neither is protected. (The noncreature Moxen are, in the
+# other scenarios.)
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Sol Ring
+Animate Artifact
+Ornithopter
+Guardian Beast
+Island x10
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Steal Artifact
+Shatter
+Island x10
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Animate Artifact.Cast(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Guardian Beast.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Battlefield.Mox Sapphire#4.Activate
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Sol Ring)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Guardian Beast.Tapped = false
+Bot1.Battlefield = Animate Artifact; Guardian Beast; Mox Jet; Mox Pearl; Mox Sapphire
+Bot2.Battlefield.Sol Ring.Types = Artifact; Creature
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Graveyard = Shatter

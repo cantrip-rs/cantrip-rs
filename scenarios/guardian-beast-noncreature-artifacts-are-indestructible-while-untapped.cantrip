@@ -1,0 +1,59 @@
+# Guardian Beast: noncreature artifacts its controller controls have indestructible while it is untapped (CR 702.12a). T2,
+# Beast untapped: Bot2's Shatter on Bot1's Mox Pearl does nothing. T3 the Beast attacks and taps; T4 the same Shatter
+# destroys the Pearl. T5 the Beast is untapped again, and Bot1's Shatter on Bot2's Mox Sapphire destroys it: "you control" is
+# Bot1's artifacts alone, Bot2's Moxen are not protected by Bot1's Beast.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Guardian Beast
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Island
+Island
+Shatter
+Island x10
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Shatter
+Shatter
+Island x3
+Island x10
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Guardian Beast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Black Lotus
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Attack(Guardian Beast > Bot2)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard = Shatter; Mox Pearl; Black Lotus
+Bot2.Graveyard = Mox Sapphire; Shatter; Shatter

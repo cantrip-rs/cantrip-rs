@@ -1,0 +1,8 @@
+{
+  "name": "Guardian Beast",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Beast",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "As long as this creature is untapped, noncreature artifacts you control can't be enchanted, they have indestructible, and other players can't gain control of them. This effect doesn't remove Auras already attached to those artifacts."
+}

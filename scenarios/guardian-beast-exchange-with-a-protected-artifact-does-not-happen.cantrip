@@ -1,0 +1,53 @@
+# Guardian Beast: an exchange of control one half of which can't happen does not happen at all (CR 701.12a). Bot1 has the
+# Beast untapped on T5 and activates Gauntlets of Chaos naming its own Mox Jet and Bot2's Mox Ruby: Bot2 can't gain control
+# of the Jet, so the Ruby does not come to Bot1 either. Gauntlets is sacrificed as the cost and nothing changed hands.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Guardian Beast
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Sol Ring
+Gauntlets of Chaos
+Island x10
+[Bot2 Deck]
+Mox Ruby
+Island x10
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Guardian Beast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Gauntlets of Chaos.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Gauntlets of Chaos.Activate
+Bot1.Target(Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Guardian Beast; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sol Ring
+Bot2.Battlefield = Mox Ruby
+Bot1.Graveyard = Gauntlets of Chaos; Black Lotus

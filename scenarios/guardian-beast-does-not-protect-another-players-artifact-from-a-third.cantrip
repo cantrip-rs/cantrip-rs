@@ -1,0 +1,58 @@
+# Guardian Beast protects only noncreature artifacts its controller controls ("you control"): in a game of three, an
+# artifact of another player is not protected from a third. Bot1's Beast is untapped on T3 when Bot3's kicked Thieving
+# Skydiver takes Bot2's Sol Ring: Bot3 gains control of it (CR 101.2 forbids only what the Beast's ability says). In a duel
+# the player gaining control is always the Beast's controller or its artifact's, so only a third player shows this.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Guardian Beast
+Island x10
+[Bot2 Deck]
+Mox Pearl
+Sol Ring
+Island x10
+[Bot3 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thieving Skydiver
+Island x10
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Guardian Beast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Sapphire#1.Activate
+Bot3.Battlefield.Mox Sapphire#2.Activate
+Bot3.Battlefield.Mox Sapphire#3.Activate
+Bot3.Hand.Thieving Skydiver.Cast(Kicked: 1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Target(Bot2.Battlefield.Sol Ring)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot3.Main2]
+[Expect]
+Bot1.Battlefield.Guardian Beast.Tapped = false
+Bot2.Battlefield.Sol Ring = (absent)
+Bot3.Battlefield.Sol Ring.Tapped = false

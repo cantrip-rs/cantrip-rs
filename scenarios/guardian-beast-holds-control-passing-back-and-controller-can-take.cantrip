@@ -1,0 +1,58 @@
+# Guardian Beast: "other players" can't gain control, its controller can (CR 101.2). T3 Bot1 puts Steal Artifact on Bot2's
+# Mox Emerald: Bot1, the Beast's controller, gains control. T4 Bot2 destroys the Aura with Disenchant; control would pass
+# back to Bot2, but the Emerald is now an artifact Bot1 controls and the Beast is untapped, so it stays with Bot1 (the Aura
+# gone). T5 the Beast taps to attack and the Emerald goes back to Bot2.
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Guardian Beast
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Steal Artifact
+Island x10
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Disenchant
+Island x3
+Island x10
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Guardian Beast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Steal Artifact.Cast(Bot2.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Steal Artifact)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Steal Artifact; Black Lotus
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Attack(Guardian Beast > Bot2)
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Mox Emerald = (absent)
+Bot2.Battlefield.Mox Emerald.Tapped = false
