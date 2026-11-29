@@ -12,7 +12,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         return Ok(());
     }
     g.change_controller(spell, item.controller);
-    g.choose_new_targets(spell, item.controller)
+    g.choose_new_targets(Target::Object(spell), item.controller)
 }
 
 pub static CARD: CardDef = CardDef {

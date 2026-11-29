@@ -16,7 +16,7 @@ fn a_player_casts_a_spell_that_targets_this(q: &dyn Query, me: &Asker, event: &E
 /// may retarget the spell, whoever cast it, if it is still on the stack; each slot offers its current target among the others.
 fn pump_and_retarget(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     cantrip_mechanics::pump(g, item.object, item.object, 2, 2);
-    item.subject.object().map_or(Ok(()), |spell| g.choose_new_targets(spell, item.controller))
+    item.subject.object().map_or(Ok(()), |spell| g.choose_new_targets(Target::Object(spell), item.controller))
 }
 
 pub static CARD: CardDef = CardDef {

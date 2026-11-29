@@ -81,7 +81,7 @@ fn choosing_player_does_not_replace_the_spells_controller_for_target_legality() 
     let own = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
     let theirs = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
     let original = on_stack(&mut g, &YOUR_SPELL, YOU, current);
-    let _ = ops::choose_new_targets(&mut cx(&mut g), original, THEM);
+    let _ = ops::choose_new_targets(&mut cx(&mut g), Target::Object(original), THEM);
     let request = g.state.agenda[0].pending.as_ref().expect("the chooser has a choice");
     let RequestKind::ChooseTarget { candidates, .. } = &request.kind else { panic!("unexpected prompt") };
     assert!(candidates.contains(&Target::Object(own)));
@@ -255,6 +255,198 @@ fn a_later_target_is_offered_using_the_new_earlier_target() {
     assert_eq!(g.state.targets(copied), &[Target::Object(their_first), Target::Object(their_second)]);
 }
 
+
+// "You may choose new targets for target spell or ability" (Deflecting Swat) on an activated or a triggered ability
+// (CR 115.7d-f).
+static ABILITY_PINGER: CardDef = CardDef {
+    name: "Retarget activated ability",
+    abilities: &[ability(Cost::NONE, nothing, "Target creature you control.").targets(&[target(your_creature)])],
+    ..CREATURE
+};
+fn whenever_anything_happens(_: &dyn Query, _: ObjectId, _: &Event) -> Option<Fired> { None }
+static TRIGGER_TWO: CardDef = CardDef {
+    name: "Retarget triggered ability",
+    abilities: &[triggered(cantrip_api::when(EventMask::ZONE_CHANGE, whenever_anything_happens), nothing, "Target creature and another target creature.")
+        .targets(&[target(creature), target(another_creature)])],
+    ..CREATURE
+};
+static TRIGGER_NONE: CardDef = CardDef {
+    name: "Retarget untargeted trigger",
+    abilities: &[triggered(cantrip_api::when(EventMask::ZONE_CHANGE, whenever_anything_happens), nothing, "Do nothing.")],
+    ..CREATURE
+};
+fn retarget_game() -> Game {
+    let table = Box::leak(Box::new(CardTable::new([&CREATURE, &HEXPROOF, &ABILITY_PINGER, &TRIGGER_TWO, &TRIGGER_NONE])));
+    let mut g = Game::new(table, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+    g.state.frame_push(Frame::new(FrameKind::Resolve { serial: 1 }));
+    g
+}
+/// `card`'s first ability on the stack as `kind`, controlled by its controller, with `targets` (one per slot, each its
+/// own instance of "target") and each one's share of a divided total, if any; its serial.
+fn ability_on_stack(g: &mut Game, source: ObjectId, card: &'static CardDef, kind: StackKind, targets: &[Target], shares: &[u32]) -> u32 {
+    ability_on_stack_for(g, source, card, kind, YOU, targets, shares)
+}
+/// `ability_on_stack`, controlled by `controller`.
+fn ability_on_stack_for(g: &mut Game, source: ObjectId, card: &'static CardDef, kind: StackKind, controller: PlayerId, targets: &[Target], shares: &[u32]) -> u32 {
+    let mut item = stack_item(kind, source, AbilityRef { card: g.cards.id_of(card), index: 0 }, controller, targets);
+    let of: Vec<u8> = (0..targets.len() as u8).collect();
+    g.state.set_item_targets(&mut item, targets, &of, shares);
+    g.state.stack_push(item);
+    g.state.stack.last().unwrap().serial
+}
+fn became_target(g: &Game, target: ObjectId) -> Vec<(ObjectId, PlayerId, bool)> {
+    g.log.iter().filter_map(|r| match r.event {
+        Event::BecameTarget { target: t, by, controller, ability, .. } if t == Target::Object(target) => Some((by, controller, ability)),
+        _ => None,
+    }).collect()
+}
+
+#[test]
+fn an_activated_abilitys_target_may_be_changed_judged_as_its_own_controllers() {
+    let mut g = retarget_game();
+    let source = put(&mut g, &ABILITY_PINGER, YOU, Zone::BATTLEFIELD);
+    let current = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let own = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let theirs = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let serial = ability_on_stack(&mut g, source, &ABILITY_PINGER, StackKind::Activated, &[Target::Object(current)], &[]);
+    // The opponent chooses; "creature you control" is still the ability's controller's (CR 115.7d).
+    assert!(ops::choose_new_targets(&mut cx(&mut g), Target::Ability(serial), THEM).is_err(), "the chooser is asked");
+    let request = g.state.agenda[0].pending.as_ref().expect("the chooser has a choice");
+    assert_eq!(request.player, THEM);
+    let RequestKind::ChooseTarget { candidates, replacing, optional, least, source: named, .. } = &request.kind else { panic!("unexpected prompt {:?}", request.kind) };
+    assert_eq!(*replacing, Some((0, Target::Object(current))));
+    assert!(*optional && *least == 0, "the current target may be kept");
+    assert_eq!(*named, source, "the prompt names the ability's source");
+    assert!(candidates.contains(&Target::Object(own)) && !candidates.contains(&Target::Object(theirs)));
+    assert!(!candidates.contains(&Target::Object(current)));
+
+    let mut g = retarget_game();
+    let source = put(&mut g, &ABILITY_PINGER, YOU, Zone::BATTLEFIELD);
+    let current = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let own = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let serial = ability_on_stack(&mut g, source, &ABILITY_PINGER, StackKind::Activated, &[Target::Object(current)], &[]);
+    g.state.update_frame(0, |f| f.answers.push((Some(THEM), Answer::Targets(vec![Target::Object(own)]))));
+    ops::choose_new_targets(&mut cx(&mut g), Target::Ability(serial), THEM).unwrap();
+    let item = g.state.stack.iter().find(|i| i.serial == serial).unwrap();
+    assert_eq!(g.state.targets(item), &[Target::Object(own)]);
+    assert_eq!(g.state.stack.len(), 1, "the ability itself is changed, not copied");
+    // The new target becomes a target of the ability, its controller's (CR 602.2b); the old one does not again.
+    assert_eq!(became_target(&g, own), vec![(source, YOU, true)]);
+    assert!(became_target(&g, current).is_empty());
+}
+
+#[test]
+fn a_triggered_abilitys_two_targets_may_swap_only_the_final_set_being_judged() {
+    // CR 115.7e's Arc Trail example, on a triggered ability: changing the first target to the second makes an intermediate
+    // set that "another target creature" forbids, but only the completed swap is judged.
+    let mut g = retarget_game();
+    let source = put(&mut g, &TRIGGER_TWO, YOU, Zone::BATTLEFIELD);
+    let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let second = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let serial = ability_on_stack(&mut g, source, &TRIGGER_TWO, StackKind::Triggered, &[Target::Object(first), Target::Object(second)], &[1, 2]);
+    g.state.update_frame(0, |f| {
+        f.answers.push((Some(YOU), Answer::Targets(vec![Target::Object(second)])));
+        f.answers.push((Some(YOU), Answer::Targets(vec![Target::Object(first)])));
+    });
+    ops::choose_new_targets(&mut cx(&mut g), Target::Ability(serial), YOU).unwrap();
+    let item = g.state.stack.iter().find(|i| i.serial == serial).unwrap();
+    assert_eq!(g.state.targets(item), &[Target::Object(second), Target::Object(first)]);
+    assert_eq!(g.state.shares(item), &[1, 2], "the division stays as it was (CR 115.7f)");
+    // Both were its targets already: neither becomes one again.
+    assert!(became_target(&g, first).is_empty() && became_target(&g, second).is_empty());
+}
+
+#[test]
+fn a_triggered_abilitys_illegal_target_may_stay_while_its_other_changes() {
+    let mut g = retarget_game();
+    let source = put(&mut g, &TRIGGER_TWO, YOU, Zone::BATTLEFIELD);
+    // Their hexproof creature is no legal target of your ability now (CR 702.11b), and may still be kept (CR 115.7d).
+    let hexproof = put(&mut g, &HEXPROOF, THEM, Zone::BATTLEFIELD);
+    let second = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let third = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let serial = ability_on_stack(&mut g, source, &TRIGGER_TWO, StackKind::Triggered, &[Target::Object(hexproof), Target::Object(second)], &[]);
+    g.state.update_frame(0, |f| {
+        f.answers.push((Some(YOU), Answer::Targets(vec![])));
+        f.answers.push((Some(YOU), Answer::Targets(vec![Target::Object(third)])));
+    });
+    ops::choose_new_targets(&mut cx(&mut g), Target::Ability(serial), YOU).unwrap();
+    let item = *g.state.stack.iter().find(|i| i.serial == serial).unwrap();
+    assert_eq!(g.state.targets(&item), &[Target::Object(hexproof), Target::Object(third)]);
+    assert!(!crate::resolve::target_legal(g.cards, &g.state, &g.log, &item, 0));
+    assert_eq!(became_target(&g, third), vec![(source, YOU, true)]);
+    assert!(became_target(&g, hexproof).is_empty());
+}
+
+#[test]
+fn an_ability_without_targets_or_named_by_its_sources_object_is_left_alone() {
+    let mut g = retarget_game();
+    let source = put(&mut g, &TRIGGER_NONE, YOU, Zone::BATTLEFIELD);
+    put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let serial = ability_on_stack(&mut g, source, &TRIGGER_NONE, StackKind::Triggered, &[], &[]);
+    let before = g.state.stack.clone();
+    ops::choose_new_targets(&mut cx(&mut g), Target::Ability(serial), YOU).unwrap();
+    assert!(g.state.agenda[0].pending.is_none(), "nothing is asked");
+    assert_eq!(g.state.stack, before);
+    // The ability is not its source: naming the source object finds no spell.
+    let pinger = put(&mut g, &ABILITY_PINGER, YOU, Zone::BATTLEFIELD);
+    let current = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    ability_on_stack(&mut g, pinger, &ABILITY_PINGER, StackKind::Activated, &[Target::Object(current)], &[]);
+    ops::choose_new_targets(&mut cx(&mut g), Target::Object(pinger), YOU).unwrap();
+    assert!(g.state.agenda[0].pending.is_none(), "nothing is asked");
+}
+
+#[test]
+fn the_ability_named_is_changed_and_not_another_of_its_sources() {
+    // Two activations of one permanent's ability on the stack (Walking Ballista's, twice): each is its own ability, and
+    // only the one named gets new targets.
+    let mut g = retarget_game();
+    let source = put(&mut g, &ABILITY_PINGER, YOU, Zone::BATTLEFIELD);
+    let first = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let second = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let new = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let lower = ability_on_stack(&mut g, source, &ABILITY_PINGER, StackKind::Activated, &[Target::Object(first)], &[]);
+    let upper = ability_on_stack(&mut g, source, &ABILITY_PINGER, StackKind::Activated, &[Target::Object(second)], &[]);
+    g.state.update_frame(0, |f| f.answers.push((Some(YOU), Answer::Targets(vec![Target::Object(new)]))));
+    ops::choose_new_targets(&mut cx(&mut g), Target::Ability(lower), YOU).unwrap();
+    let targets_of = |serial: u32| g.state.targets(g.state.stack.iter().find(|i| i.serial == serial).unwrap()).to_vec();
+    assert_eq!(targets_of(lower), vec![Target::Object(new)]);
+    assert_eq!(targets_of(upper), vec![Target::Object(second)]);
+}
+
+#[test]
+fn an_ability_controlled_by_another_than_its_sources_controller_is_judged_as_its_own() {
+    // Its controller activated it, then lost the permanent (CR 113.8, 602.2): "you" in "target creature you control" is
+    // still the ability's controller, not its source's, whoever chooses (CR 115.7d).
+    let mut g = retarget_game();
+    let source = put(&mut g, &ABILITY_PINGER, YOU, Zone::BATTLEFIELD);
+    let current = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let theirs = put(&mut g, &CREATURE, THEM, Zone::BATTLEFIELD);
+    let own = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let serial = ability_on_stack_for(&mut g, source, &ABILITY_PINGER, StackKind::Activated, THEM, &[Target::Object(current)], &[]);
+    assert!(ops::choose_new_targets(&mut cx(&mut g), Target::Ability(serial), YOU).is_err(), "the chooser is asked");
+    let request = g.state.agenda[0].pending.as_ref().expect("the chooser has a choice");
+    assert_eq!(request.player, YOU);
+    let RequestKind::ChooseTarget { candidates, .. } = &request.kind else { panic!("unexpected prompt {:?}", request.kind) };
+    assert!(candidates.contains(&Target::Object(theirs)) && !candidates.contains(&Target::Object(own)));
+}
+
+#[test]
+fn an_ability_whose_source_has_left_the_battlefield_may_still_get_new_targets() {
+    // "When this dies, ..." on the stack, or an ability whose source was destroyed in response: the ability exists apart
+    // from its source (CR 113.7a), and the new target becomes a target of it, by its source as it last was.
+    let mut g = retarget_game();
+    let source = put(&mut g, &ABILITY_PINGER, YOU, Zone::BATTLEFIELD);
+    let current = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let own = put(&mut g, &CREATURE, YOU, Zone::BATTLEFIELD);
+    let serial = ability_on_stack(&mut g, source, &ABILITY_PINGER, StackKind::Activated, &[Target::Object(current)], &[]);
+    ops::move_to(&mut cx(&mut g), source, Zone::graveyard(YOU));
+    assert!(g.state.obj(source).became.is_some(), "the source is a new object in the graveyard (CR 400.7)");
+    g.state.update_frame(0, |f| f.answers.push((Some(YOU), Answer::Targets(vec![Target::Object(own)]))));
+    ops::choose_new_targets(&mut cx(&mut g), Target::Ability(serial), YOU).unwrap();
+    let item = g.state.stack.iter().find(|i| i.serial == serial).unwrap();
+    assert_eq!(g.state.targets(item), &[Target::Object(own)]);
+    assert_eq!(became_target(&g, own), vec![(source, YOU, true)]);
+}
 
 // Glyph of Delusion and Goblin Welder need the same ordered target-availability check as retargeting.
 fn has_targets(g: &mut Game, specs: &[TargetSpec]) -> bool {

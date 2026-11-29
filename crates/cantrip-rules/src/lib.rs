@@ -3711,8 +3711,8 @@ impl cantrip_api::Game for Cx<'_> {
         ops::change_a_target_to(self, of, to, chooser).map_err(|_| Suspend)
     }
 
-    fn choose_new_targets(&mut self, spell: ObjectId, chooser: PlayerId) -> Result<(), Suspend> {
-        ops::choose_new_targets(self, spell, chooser).map_err(|_| Suspend)
+    fn choose_new_targets(&mut self, of: Target, chooser: PlayerId) -> Result<(), Suspend> {
+        ops::choose_new_targets(self, of, chooser).map_err(|_| Suspend)
     }
 
     fn remove_spell(&mut self, spell: ObjectId, to: CounterTo) {

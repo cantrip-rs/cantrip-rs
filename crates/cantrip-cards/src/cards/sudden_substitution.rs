@@ -30,7 +30,7 @@ fn exchange(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.end_sentence();
     // Still on the stack, even when the exchange did not happen: its controller may retarget it.
     if let Some(controller) = spell_controller(g, spell) {
-        g.choose_new_targets(spell, controller)?;
+        g.choose_new_targets(Target::Object(spell), controller)?;
     }
     Ok(())
 }

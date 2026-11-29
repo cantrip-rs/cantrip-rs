@@ -185,7 +185,7 @@ static SOZIN: CardDef = CardDef {
 
 /// "Choose new targets for target spell" (CR 115.7d), its controller choosing.
 fn new_targets(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(Target::Object(spell)) = g.state().targets(item).first().copied() {
+    if let Some(spell @ Target::Object(_)) = g.state().targets(item).first().copied() {
         g.choose_new_targets(spell, item.controller)?;
     }
     Ok(())

@@ -2170,9 +2170,13 @@ pub trait Game: Query {
     /// that has it so applies as the spell resolves (CR 608.2n), set after the cast - a spell that is countered still goes to
     /// the graveyard, as it does not resolve (CR 701.6a). A spell no longer on the stack is left alone.
     fn exile_spell_instead(&mut self, spell: ObjectId, instead: ExileInstead);
-    /// `chooser` may choose new targets for a spell on the stack (CR 115.7d): each slot is offered every legal target it
-    /// has now, its current one among them; a slot with no other choice is not asked.
-    fn choose_new_targets(&mut self, spell: ObjectId, chooser: PlayerId) -> Result<(), Suspend>;
+    /// "You may choose new targets for target spell or ability" (CR 115.7d-f): `chooser` may choose new targets for the spell
+    /// (a `Target::Object`) or the activated or triggered ability (a `Target::Ability`) on the stack. Each target may be
+    /// kept, even an illegal one, or changed to another legal one; only the completed set is judged (CR 115.7e), and a
+    /// divided total keeps its division (CR 115.7f). A target with no other choice is not asked about; nothing happens to
+    /// what is not on the stack or has no targets. Each new target becomes a target of it. A card's "target spell or
+    /// ability" is its target as it is (`item.target(n)`); a spell it knows only by its object is `Target::Object(spell)`.
+    fn choose_new_targets(&mut self, of: Target, chooser: PlayerId) -> Result<(), Suspend>;
     /// "Change the target of target spell or ability" (CR 115.7a): the spell or ability (a `Target::Object` spell or a
     /// `Target::Ability`) on the stack has each of its targets changed to another legal one, `chooser` choosing; if any has no
     /// other legal target, none changes. A target with one other choice is not asked.

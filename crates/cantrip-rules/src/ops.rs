@@ -3772,8 +3772,9 @@ pub fn copy_ability(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets:
 
 /// "You may choose new targets" (CR 115.7d-e, 707.10c): for each target occurrence, either keep its original
 /// identity or choose a different target. The completed set, not an intermediate set, must be legal; an original
-/// target that was already illegal may remain unchanged. `asked_about` names the original object in the prompt.
-/// Copies are not put on the stack until this returns; an existing spell is updated only after it returns.
+/// target that was already illegal may remain unchanged. `asked_about` names the original object in the prompt (a spell, or
+/// an ability's source). Copies are not put on the stack until this returns; an existing spell or ability is updated only
+/// after it returns.
 fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: PlayerId) -> R<StackItem> {
     let specs = crate::resolve::spell_specs(cx.cards(), cx.s(), &item);
     // The chooser decides; the spell or ability's controller supplies "you"
@@ -3859,14 +3860,23 @@ fn fits_together(cx: &Cx, item: &StackItem, targets: &[Target], slot: usize, spe
     select::targets_together(&crate::resolve::as_item(cx, item), spec.together_at(u32::from(item.counted)).as_slice(), item.controller, item.object, &set)
 }
 
-/// `chooser` may choose new targets for a spell on the stack (CR 115.7d): Sudden Substitution's "then the spell's controller
-/// may choose new targets for it". Nothing for anything but a spell on the stack. Each new target becomes a target.
-pub fn choose_new_targets(cx: &mut Cx, spell: ObjectId, chooser: PlayerId) -> R<()> {
-    let Some(at) = cx.s().stack.iter().position(|i| i.kind == StackKind::Spell && i.object == spell) else {
-        return Ok(());
+/// `chooser` may choose new targets for the spell or ability on the stack that `of` names (CR 115.7d-f): a `Target::Object`
+/// spell (Sudden Substitution's "then the spell's controller may choose new targets for it", Invert Polarity, Speedball) or a
+/// `Target::Ability` activated or triggered ability (Deflecting Swat's "target spell or ability"). Any number of its targets
+/// may be left as they are, even illegal ones; each new one must be legal and leave the unchanged legal ones legal, judged
+/// only as the completed set (CR 115.7e); a divided total keeps its division (CR 115.7f). Its targets are judged as the
+/// spell's or ability's own (its source and controller), whoever chooses. Nothing for anything not on the stack, or with no
+/// targets (a mana ability never is there, CR 605.3b). Each new target becomes a target of it (CR 601.2c, 602.2b, 603.3d).
+pub fn choose_new_targets(cx: &mut Cx, of: Target, chooser: PlayerId) -> R<()> {
+    let at = match of {
+        Target::Object(o) => cx.s().stack.iter().position(|i| i.kind == StackKind::Spell && i.object == o),
+        Target::Ability(serial) => cx.s().stack.iter().position(|i| i.kind != StackKind::Spell && i.serial == serial),
+        _ => None,
     };
-    let before = cx.s().targets(&cx.s().stack[at]).to_vec();
-    let after = retarget(cx, cx.s().stack[at], spell, chooser)?;
+    let Some(at) = at else { return Ok(()) };
+    let item = cx.s().stack[at];
+    let before = cx.s().targets(&item).to_vec();
+    let after = retarget(cx, item, item.object, chooser)?;
     cx.st().stack_set(at, after);
     let new: Vec<Target> = cx.s().targets(&after).iter().copied().filter(|t| !before.contains(t)).collect();
     became_targets(cx, new, &after);
