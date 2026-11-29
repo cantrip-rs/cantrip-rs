@@ -114,14 +114,18 @@ core-feature agents and review agents run on Opus. Agents read only what their w
    passes - never held for a batch, never behind a serial run of the whole suite (owner, 2026-11-29: a night of
    landings each blocked on `test.cmd` cost 145 minutes a card).
    - **Merge:** cherry-pick its commits onto `main` (a conflict stops for a look).
-   - **Build, tests included:** `cargo test --profile checked --workspace --no-run` (two reviewed changes that meet on
-     `main` break at compile time, most often in a test file - the build has to see the tests), and `dotnet build` of
-     the solution only when the landing touches `dotnet/`. Read the result before pushing; a build that failed is
-     never pushed.
-   - **Focused run on the merged head:** only what the landing touches - `corpus -- --card "<Name>"` for each card
-     landed and each card whose file or shared mechanic changed; for a core change, the unit tests of the crates it
-     changed and the scenario and test categories of its impact surface, the same ones its author and reviewer ran
-     (the report names them). Nothing wider.
+   - **Build what the landing can break, and run what it touches - each test must be able to say something about
+     this change:**
+     - *A card alone* (its content JSON, its card file, its scenarios - nothing else): build the scenario runner
+       (`cargo build --profile cards -p cantrip-script --bin corpus`, which compiles every card) and run that card's
+       own scenarios, `corpus -- --card "<Name>"`. No other card's scenarios and no test build: a new card file cannot
+       break another crate's tests.
+     - *A shared mechanic, the harness, the core, the host or the client:* also build the tests,
+       `cargo test --profile checked --workspace --no-run` (two reviewed changes that meet on `main` break at compile
+       time, most often in a test file), `dotnet build` of the solution when `dotnet/` is touched, and run the set
+       its author and reviewer ran and named in their reports - the cards that call the mechanic, the unit tests of
+       the crates changed, the categories of a core change's impact surface. Nothing wider.
+     Read the result before pushing; a build or run that failed is never pushed.
    - **Push:** `git fetch` and `git rebase origin/main` right before every push. Then `card-issues.py log <N> landed
      --commit <sha>` for each card (and `review-passed` first where the coordinator verified review fixes itself); end
      the card's agents, then `worktree.cmd release <lease>`; the next card takes a new lease (1).

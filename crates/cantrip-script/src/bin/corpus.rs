@@ -71,7 +71,22 @@ fn main() {
     let mut blocked = 0;
     for path in &files {
         let name = path.file_stem().unwrap().to_string_lossy().to_string();
-        let bug = std::fs::read_to_string(path).ok().and_then(|t| known_bug(&t));
+        // A run for one scenario or one card touches only its files: a name that does not match is never opened, and
+        // a file whose text does not mention the card is never parsed (a deck names its cards as written, so this
+        // keeps every file the exact test below would). The corpus is some 29,000 files; reading and parsing them
+        // all took a minute or two of every focused run.
+        if let Some(part) = &scenario_only
+            && !name.to_ascii_lowercase().contains(&part.to_ascii_lowercase())
+        {
+            continue;
+        }
+        let text = std::fs::read_to_string(path).ok();
+        if let (Some(only), Some(text)) = (&card_only, &text)
+            && !text.to_ascii_lowercase().contains(&only.to_ascii_lowercase())
+        {
+            continue;
+        }
+        let bug = text.and_then(|t| known_bug(&t));
         let script = match GameScript::load(path) {
             Ok(s) => s,
             Err(e) => {

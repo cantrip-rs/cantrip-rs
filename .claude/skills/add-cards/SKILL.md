@@ -222,11 +222,13 @@ Every card worked on is a GitHub issue, claimed before any work on it (`claims.m
    state the client never had makes the client change in the same work and proves it in the browser: `client.md`.
 9. **Verify.** (Working for a coordinator, the core - `cantrip-state`, `cantrip-rules`, `cantrip-api` - is closed to
    you: a card that needs a change there is a gap, `blocked --rule <CR>` and a report, never a change you make.)
-   Working for a coordinator: run the scenarios of your card and of every card whose file or shared
-   mechanic you changed (`corpus -- --card "Name"` each) and the unit tests of a crate you changed - nothing wider -
-   and the build shows no warning from your files;
-   the coordinator then merges, builds and runs the same focused set on the merged head (`coordinator.md` step 5);
-   the whole suite runs per chunk or nightly, not per card. Working alone: `cargo run --profile cards -p cantrip-script
+   Working for a coordinator, **a card is tested in its own silo**: run your card's scenarios (`corpus -- --card
+   "Name"`: for a new card those are the ones you wrote) and nothing else - no other card's scenarios, no crate's
+   tests, no wider run - and the build shows no warning from your files. Only a change outside the card's own files
+   widens it, and only to what that change can reach: a shared mechanic you changed, the scenarios of the cards that
+   call it (`--card` each) and that crate's unit tests; a harness change, the harness's own tests. Say in the report
+   exactly what you ran. The coordinator lands on the same set (`coordinator.md` step 5); the whole suite is the
+   per-chunk and nightly run, never a step in writing a card. Working alone: `cargo run --profile cards -p cantrip-script
    --bin corpus` shows `0 fail`, `tools\test.cmd /engine` is green, `tools\test.cmd` if the core, host, protocol or
    client changed, and the benchmark if the core did.
 10. **Review, then commit.** `review.md` - by someone who did not write it. Then `Card: <Name>` - the content JSON, the
@@ -237,9 +239,9 @@ Every card worked on is a GitHub issue, claimed before any work on it (`claims.m
    review in its description, saying `Closes #N`.
 
    **Before every call for review** - the first one, and again after each round of fixes - run your card's scenarios
-   on the commit as it stands (`cargo run --profile cards -p cantrip-script --bin corpus -- --card "Card Name"`, plus
-   `--card` for each card whose file or shared mechanic you changed) and see them all pass. Run only those, never the
-   whole corpus. Put the result line (`N pass, 0 fail`) in your report; a report without it is not ready for review.
+   on the commit as it stands (`cargo run --profile cards -p cantrip-script --bin corpus -- --card "Card Name"`; and,
+   only if you changed something shared, `--card` for each card that calls it) and see them all pass. Run only those,
+   never another card's and never the whole corpus. Put the result line (`N pass, 0 fail`) in your report; a report without it is not ready for review.
 
 ## Scenarios: what a card owes
 
