@@ -412,6 +412,10 @@ def write_scenario(card, what):
     """A scenario to start from: the card cast (or played) on turn 1 off free mana, or on its controller's turn off lands,
     and the pool checked empty right after; the rest is the author's (the write-game-script skill)."""
     name, stem = card["name"], file_stem(card["name"]).replace("_", "-")
+    # The card's name goes in front once: a name given with it already there is not doubled (two agents in one day
+    # got `pitiless-plunderer-pitiless-plunderer-...` and renamed the file by hand).
+    if what and what.startswith(stem + "-"):
+        what = what[len(stem) + 1:]
     slug = f"{stem}-{what}" if what else f"{stem}-todo"
     path = os.path.join(SCRIPTS, slug + ".cantrip")
     if os.path.exists(path):
