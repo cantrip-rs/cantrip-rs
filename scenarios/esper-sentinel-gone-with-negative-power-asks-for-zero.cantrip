@@ -1,0 +1,49 @@
+# Esper Sentinel gone, its last power negative: Bot2's Mox Ruby triggers it, and Bot1 answers with Stab on its own Sentinel,
+# which dies as a -1/-1. The ability still resolves, X is the power the Sentinel last had on the battlefield (CR 608.2h),
+# and a negative X is {0} (the rulings), which Bot2 - with no mana at all - still has to choose to pay (CR 118.5): it pays,
+# and Bot1 does not draw.
+[Bot1 Deck]
+Plains
+Esper Sentinel
+Mox Jet
+Stab
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Esper Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stab.Cast(Bot1.Battlefield.Esper Sentinel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Esper Sentinel; Stab
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Library.Count = 20
+Bot1.Graveyard = Esper Sentinel; Stab
+Bot2.Battlefield.Mox Ruby.Types = Artifact

@@ -1,0 +1,67 @@
+# Esper Sentinel asks whether the spell is the first noncreature spell of the player who cast it this turn, on any turn
+# (CR 603.2). Turn 3, Bot1's own: Bot2's Lightning Bolt, cast before the Sentinel entered, is its first noncreature spell
+# that turn, so its second Bolt, cast once the Sentinel is on the battlefield, does not trigger it (the rulings). Turn 5,
+# Bot1's again: Bot1's own Mox Pearl, a noncreature spell cast first that turn, does not trigger it and is no part of Bot2's
+# count, so Bot2's Lightning Bolt, its first noncreature spell that turn, does; Bot2 declines and Bot1 draws (CR 118.12a).
+[Bot1 Deck]
+Plains
+Esper Sentinel
+Plains
+Mox Pearl
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Esper Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 14
+? Bot1.Library.Count = 19
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 18
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Life = 11
+Bot1.Library.Count = 17

@@ -1,0 +1,46 @@
+# Esper Sentinel enchanted by Swift Reconfiguration is a Vehicle artifact and no creature, so it has no power (CR 208.3)
+# but keeps its ability. Bot2's Mox Ruby, its first noncreature spell, triggers it, X is 0, and Bot2 - with no mana at
+# all - pays the {0} (CR 118.5): Bot1 does not draw.
+[Bot1 Deck]
+Plains
+Esper Sentinel
+Mox Pearl
+Swift Reconfiguration
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Esper Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Esper Sentinel)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Esper Sentinel.Types = Artifact
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Library.Count = 20
+Bot2.Battlefield.Mox Ruby.Types = Artifact

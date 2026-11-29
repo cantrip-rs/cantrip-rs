@@ -1,0 +1,8 @@
+{
+  "name": "Esper Sentinel",
+  "manaCost": "{W}",
+  "type": "Artifact Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever an opponent casts their first noncreature spell each turn, draw a card unless that player pays {X}, where X is this creature's power."
+}

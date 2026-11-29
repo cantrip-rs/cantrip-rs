@@ -1,0 +1,66 @@
+# Esper Sentinel (cast on turn 1): Bot1's own Mox Jet, a noncreature spell, does not trigger it (an opponent's spell only).
+# On turn 2 Bot2's Ornithopter, a creature spell, does not trigger it; its Mox Ruby, its first noncreature spell, does, and
+# with nothing to pay {1} with Bot2 declines and Bot1 draws - not asked, the draw is not a "may"; its Lightning Bolt, its
+# second noncreature spell that turn, does not trigger it. On turn 4 the count starts over: Bot2's Lightning Bolt triggers
+# it again, and Bot2, able to pay with its Mox Ruby, chooses not to, so Bot1 draws (CR 603.2, 118.12a).
+[Bot1 Deck]
+Plains
+Esper Sentinel
+Mox Jet
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Esper Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+? Bot1.Library.Count = 20
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+! Bot1.Accept
+? Bot1.Library.Count = 19
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Library.Count = 19
+[T4 Bot2.Main1]
+? Bot1.Library.Count = 18
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Life = 14
+Bot1.Library.Count = 17
+Bot1.Hand.Count = 7
+Bot2.Battlefield.Mox Ruby.Tapped = false

@@ -1,0 +1,71 @@
+# Esper Sentinel's {X} is its power as the ability resolves (the rulings; CR 608.2h). Turn 2: Bot2's Mox Ruby triggers it
+# at power 1, and Bot2 pays exactly {1} with its Mountain - the pool is empty after, and Bot1 does not draw. Turn 6: Bot2's
+# Mox Jet, its first noncreature spell that turn, triggers it again; Bot1 answers with Sure Strike (+3/+0) on the Sentinel,
+# so X is its power of 4 as it resolves - not the 1 it was as it triggered, nor its toughness of 1: Bot2 pays exactly {4}
+# with three Mountains and its Mox Ruby, the pool is empty after, and Bot1 still does not draw (CR 118.12a).
+[Bot1 Deck]
+Plains
+Esper Sentinel
+Mox Ruby
+Sure Strike
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Esper Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.PayCost
+? Bot2.Mana =
+? Bot1.Library.Count = 20
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Bot1.Library.Count = 18
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sure Strike.Cast(Bot1.Battlefield.Esper Sentinel)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.PayCost
+? Bot2.Mana =
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+[Expect]
+Bot1.Library.Count = 18
+Bot1.Battlefield.Esper Sentinel.Power = 4
+Bot1.Battlefield.Esper Sentinel.Toughness = 1
+Bot2.Battlefield.Mox Jet.Types = Artifact
