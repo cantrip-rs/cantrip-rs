@@ -1,0 +1,81 @@
+# A Dragon with flying triggers both of Dragon Tempest's abilities (the third ruling). Bot1's Dragon Engine enters first and
+# deals 1 damage to Bot2 (one Dragon). Bot2's own Dragon Engine entering while Bot1 controls a Dragon triggers nothing: no
+# damage is dealt. Boulderborn Dragon, a flying Dragon without haste, then enters: it deals X = 2 damage to Bot2 (itself and
+# Bot1's Engine, counted as the ability resolves; Bot2's Engine is not Bot1's) and gains haste, so it attacks the turn it
+# entered for 3 more (CR 603.6a, 120.3, 302.6, 702.10).
+# Dragon Tempest {1}{R}: Enchantment
+#   Whenever a creature you control with flying enters, it gains haste until end of turn.
+#   Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Dragon Tempest
+Dragon Engine
+Boulderborn Dragon
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Engine
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dragon Tempest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Dragon Engine.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Bot2.Life = 19
+? Bot1.Battlefield.Dragon Engine.Damage = 0
+? Bot2.Battlefield.Dragon Engine.Damage = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Boulderborn Dragon.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Attack(Boulderborn Dragon > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 20

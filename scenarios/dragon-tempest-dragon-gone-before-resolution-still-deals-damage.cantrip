@@ -1,0 +1,72 @@
+# The Dragon that entered deals the damage even if it has left the battlefield before the ability resolves, as it last existed
+# there, and X counts the Dragons its controller controls as the ability resolves (both 2017-11-17 rulings). Bot1's Dragon
+# Engine is already out (it dealt Bot2 1). Adult Gold Dragon enters and its trigger targets Bot2; Bot2 Lightning Bolts the
+# Gold Dragon in response. The ability still resolves: X is 1 (the Engine alone, the Gold Dragon gone), and the damage is
+# the Gold Dragon's, so its lifelink gains Bot1 1 life - from Dragon Tempest it would gain nothing
+# (CR 608.2h, 113.7a, 120.3, 702.15b).
+# Dragon Tempest {1}{R}: Enchantment
+#   Whenever a creature you control with flying enters, it gains haste until end of turn.
+#   Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Dragon Tempest
+Dragon Engine
+Adult Gold Dragon
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Tempest.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Adult Gold Dragon.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Adult Gold Dragon)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Adult Gold Dragon
+? Bot2.Life = 19
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 21
+Bot1.Battlefield.Count = 7
