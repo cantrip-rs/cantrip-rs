@@ -1,0 +1,8 @@
+{
+  "name": "Beast Whisperer",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a creature spell, draw a card."
+}

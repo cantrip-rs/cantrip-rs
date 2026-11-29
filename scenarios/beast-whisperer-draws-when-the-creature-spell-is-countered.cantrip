@@ -1,0 +1,50 @@
+# Beast Whisperer's draw is its own ability on the stack, independent of the spell that triggered it (CR 601.2i,
+# 603.3; the ruling: "It resolves even if that spell is countered."). On turn 3 Bot1 casts Memnite, the trigger goes
+# above it, and Bot2 answers with Counterspell on Memnite: Memnite is countered, and Bot1 still draws.
+# Bot1 draws Plains for its turn and Swamp for the trigger.
+# Beast Whisperer {2}{G}{G}: Creature — Elf Druid
+#   Whenever you cast a creature spell, draw a card.
+
+[Bot1 Deck]
+Beast Whisperer
+Black Lotus
+Mox Pearl
+Memnite
+Forest x3
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Counterspell
+Mox Sapphire x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Beast Whisperer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Memnite)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Plains; Swamp
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Graveyard = Counterspell
