@@ -1759,14 +1759,16 @@ fn choose_read_ahead(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<
 
 /// Whether riot could apply to the permanent `entering` would be (CR 702.136a, 614.12), now or once the other replacements
 /// that modify how it enters have applied (CR 616.1f): its text prints riot (its face's, or the copy's it enters as), an
-/// "it's a ..." or a static ability of its own could give it some, or a static ability on the battlefield could grant it
-/// (Spider-Punk's "Other Spiders you control have riot" to a Roaming Throne whose choice makes it a Spider). The guard that
-/// keeps an entry with no riot free of the judging.
+/// "it's a ..." could give it some, or a layer 6 static ability could grant it - one already on the battlefield
+/// (Spider-Punk's "Other Spiders you control have riot" to a Roaming Throne whose choice makes it a Spider), or one of its
+/// own text that would apply to it once it's there, characteristic-defining or not (CR 614.12: "continuous effects from the
+/// permanent's own static abilities": Rhythm of the Wild's "Nontoken creatures you control have riot" to itself, entering
+/// as a creature under Opalescence). The guard that keeps an entry with no riot free of the judging.
 fn riot_may_apply(cx: &Cx, entering: &Entering) -> bool {
     let def = cx.cards().get(entering_card(cx, entering));
     def.riot
         || entering.becomes.is_some()
-        || def.statics.iter().any(|s| s.own && s.layer == Layer::Ability)
+        || def.statics.iter().any(|s| s.layer == Layer::Ability)
         || layers::ability_grants_present(cx.cards(), cx.s())
 }
 
