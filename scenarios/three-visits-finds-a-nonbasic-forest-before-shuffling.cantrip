@@ -1,0 +1,41 @@
+# Three Visits, paid with exactly {1}{G}, finds a Forest by its land type - Stomping Ground, not a card named Forest - in
+# its caster's library alone (the opponent's Forest stays in their library), only one of the two Forests there, and puts it
+# onto the battlefield untapped before the library is shuffled: Stomping Ground's 2 life is asked while no shuffle has
+# happened yet (CR 701.23, 701.24; the 2009-10-01 ruling).
+[Bot1 Deck]
+Three Visits
+Mox Emerald
+Mox Sapphire
+Plains x4
+Stomping Ground
+Forest
+Island x12
+[Bot2 Deck]
+Island x7
+Forest
+Island x12
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Three Visits.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Forest; Stomping Ground)
+Bot1.Search(Stomping Ground)
+? Bot1.Shuffles = 0
+Bot1.PayCost
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Stomping Ground.Tapped = false
+Bot1.Battlefield.Forest = (absent)
+Bot1.Library.Forest.Colors =
+Bot1.Life = 18
+Bot1.Shuffles = 1
+Bot2.Library.Forest.Colors =
+Bot2.Shuffles = 0
