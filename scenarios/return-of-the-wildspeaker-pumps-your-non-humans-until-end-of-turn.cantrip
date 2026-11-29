@@ -1,0 +1,55 @@
+# Return of the Wildspeaker, second mode: "Non-Human creatures you control get +3/+3 until end of turn." On turn 3 Bot1's
+# Grizzly Bears (2/2) becomes a 5/5; Bot1's Order of the Sacred Bell (a 4/3 Human Monk) and Bot2's Grizzly Bears stay as
+# they were (CR 611.2c). The bonus ends with the turn (CR 514.2): on turn 4 Bot1's Bears is a 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Order of the Sacred Bell
+Grizzly Bears
+Return of the Wildspeaker
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x30
+
+[Actions]
+[Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Order of the Sacred Bell.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Return of the Wildspeaker.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+? Bot1.Battlefield.Order of the Sacred Bell.Power = 4
+? Bot1.Battlefield.Order of the Sacred Bell.Toughness = 3
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Library.Count = 29
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2

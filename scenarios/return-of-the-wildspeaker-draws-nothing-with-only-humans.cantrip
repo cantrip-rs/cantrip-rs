@@ -1,0 +1,46 @@
+# Return of the Wildspeaker, first mode, when every creature Bot1 controls is a Human: Order of the Sacred Bell (a 4/3
+# Human Monk) is not counted and there is no non-Human creature of Bot1's, so the greatest power is 0 and Bot1 draws
+# nothing (CR 208.1, 107.1b) - not 4 for the Human, and not 2 for Bot2's Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Order of the Sacred Bell
+Return of the Wildspeaker
+Island
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x30
+
+[Actions]
+[Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Order of the Sacred Bell.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 29
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Return of the Wildspeaker.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 29
+Bot1.Graveyard.Return of the Wildspeaker.Colors = Green

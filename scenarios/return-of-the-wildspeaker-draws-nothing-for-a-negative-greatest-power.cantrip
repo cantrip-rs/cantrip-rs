@@ -1,0 +1,47 @@
+# Return of the Wildspeaker, first mode, when the greatest power among Bot1's non-Human creatures is below 0: Marsh Gas
+# makes Memnite (1/1) a -1/1 and Order of the Sacred Bell (a 4/3 Human Monk) a 2/3. The greatest non-Human power is -1,
+# and a negative number of cards is no cards (CR 107.1b): Bot1 draws nothing, not 2 for the Human.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Order of the Sacred Bell
+Memnite
+Return of the Wildspeaker
+Marsh Gas
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Order of the Sacred Bell.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 30
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Marsh Gas.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = -1
+? Bot1.Battlefield.Order of the Sacred Bell.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Return of the Wildspeaker.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 30
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = -1

@@ -1,0 +1,55 @@
+# Return of the Wildspeaker {4}{G}, first mode: "Draw cards equal to the greatest power among non-Human creatures you
+# control." Bot1 controls Order of the Sacred Bell (a 4/3 Human Monk) and Grizzly Bears (2/2); Bot2 controls Colossapede
+# (5/5). Only the Bears count - the Human is left out and the opponent's creature is not Bot1's - so Bot1 draws 2, not 4
+# or 5 (CR 208.1, 608.2h). Cast off two Black Lotuses ({G}{G}{G}{G}{G}{G}), it leaves exactly {G} in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Order of the Sacred Bell
+Grizzly Bears
+Return of the Wildspeaker
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Colossapede
+Island x30
+
+[Actions]
+[Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Order of the Sacred Bell.Cast
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Colossapede.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 29
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Return of the Wildspeaker.Cast
+Bot1.Modes(1)
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Pass
+? Bot1.Library.Count = 27
+
+[Expect]
+Bot1.Library.Count = 27
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Order of the Sacred Bell.Power = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
