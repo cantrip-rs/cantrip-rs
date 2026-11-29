@@ -433,7 +433,8 @@ shapes have an example:
   action, so it needs no `Costed` check), and an ability's own `.cost_change(f)` ("this ability costs ... less",
   channel, power-up). Each
   returns a `CostDelta`: `more(n)` generic, `less(n)` generic, `less_mana(cost)` for an amount that may be colored,
-  whose colored part comes off that color and any excess off generic (CR 118.7), or `at_least(n)` for the least the total
+  whose colored part comes off that color and any excess off generic (CR 118.7), `less_colored_only(cost)` for one that
+  "reduces only the amount of colored mana you pay" (never generic), or `at_least(n)` for the least the total
   comes to once every increase and reduction is applied (Trinisphere, CR 601.2f). Each is also handed the targets announced for the
   spell or ability (CR 601.2c): the total cost is determined after them (CR 601.2f), so "equip abilities you activate
   that target this creature cost {2} less" (`attach::equip_targeting_this_costs_less::<2>`, Dwarven Mauler) and "costs

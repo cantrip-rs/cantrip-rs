@@ -4016,7 +4016,15 @@ the plain symbols take) asks how that symbol is announced (CR 601.2b, `announce_
 color the reduction takes, it comes off; as its other half, it is paid and the reduction takes generic mana. Asked once
 the targets are, since a reduction may read them; the advice tries every announcement (`announcements`,
 `change_any`). {2/C} and Phyrexian symbols are announced before the cost changes (`announce_twobrids`,
-`announce_life`).
+`announce_life`); the advice tries the announcements of them a reduction meets too (as {2}, generic mana a reduction
+takes off; as the color, colored mana).
+
+A reduction that "reduces only the amount of colored mana you pay" (Morophon, Bard Class, Edgewalker, Ragemonger, the
+Defilers: `CostDelta::less_colored`) takes up to its count of each color off that color's mana of the total cost and
+nothing else - never generic mana, so what the cost lacks of a color is lost - and meets a symbol announced as its color
+like any colored reduction. CR 601.2f lets the player order reductions; only against a colored reduction that spills into
+generic mana (Avatar Aang) does the order matter, and it is applied first, the order that leaves the least to pay
+(`reduced`).
 
 Known gaps:
 

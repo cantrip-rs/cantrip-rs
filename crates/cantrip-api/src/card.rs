@@ -496,6 +496,15 @@ pub struct CostDelta {
     /// applied (118.7e: `Label::ReduceAs`), after any hybrid symbol of the cost it could meet is announced (601.2b:
     /// `Label::PayHybridAs`).
     pub less: ManaCost,
+    /// Colored mana taken off that "reduces only the amount of colored mana you pay" (Morophon, the Boundless; Bard Class,
+    /// Edgewalker, Ragemonger; "reduces only the amount of blue mana you pay", the Defiler cycle), by color, W U B R G: up to
+    /// that many of each color's mana of the total cost, and never generic mana - the wording sets aside CR 118.7b-c, so
+    /// what the cost has too little of that color for is not taken off anything (Bard Class's ruling: {2}{G} costs {2}).
+    /// A symbol of the cost the player announces as that color (CR 601.2b: a hybrid {W/U} as {W}, a {2/W} as {W}, a {W/P}
+    /// paid with mana) is that color's mana in the total cost and is taken off (Morophon's ruling: {2}{W/U}{W/U} announced as
+    /// {2}{W}{U} costs {2}). Applied with the other reductions, after every increase (CR 601.2f), and before the reductions
+    /// that may take generic mana instead, the order of reductions that leaves the player the least to pay.
+    pub less_colored: [u32; 5],
     /// The least mana the total cost comes to (CR 601.2f: "once the total cost is determined, any effects that directly
     /// affect the total cost are applied"): "each spell that would cost less than three mana to cast costs three mana to
     /// cast" (Trinisphere). Applied after every increase and every reduction, by generic mana making up the difference, the
@@ -510,7 +519,7 @@ pub struct CostDelta {
 
 impl CostDelta {
     /// No change.
-    pub const NONE: CostDelta = CostDelta { more: ManaCost::ZERO, less: ManaCost::ZERO, life: 0, at_least: 0, less_to_one: 0 };
+    pub const NONE: CostDelta = CostDelta { more: ManaCost::ZERO, less: ManaCost::ZERO, less_colored: [0; 5], life: 0, at_least: 0, less_to_one: 0 };
 
     /// "Costs {n} more": `n` generic mana added.
     pub const fn more(n: u32) -> CostDelta {
@@ -535,6 +544,13 @@ impl CostDelta {
     /// "Costs {W}{W} less", or "reduced by its mana cost": an amount of mana that may be colored (CR 118.7b-d, f).
     pub const fn less_mana(mana: ManaCost) -> CostDelta {
         CostDelta { less: mana, ..CostDelta::NONE }
+    }
+
+    /// "Costs {W}{U}{B}{R}{G} less to cast. This effect reduces only the amount of colored mana you pay" (`less_colored`):
+    /// the colored symbols of `mana`, W U B R G; anything else in it is not read.
+    pub const fn less_colored_only(mana: ManaCost) -> CostDelta {
+        let s = mana.symbols;
+        CostDelta { less_colored: [s[0], s[1], s[2], s[3], s[4]], ..CostDelta::NONE }
     }
 
     /// "Costs {n} less ... can't reduce the mana in that cost to less than one mana" (`less_to_one`).

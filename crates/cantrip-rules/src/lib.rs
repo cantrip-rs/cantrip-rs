@@ -4157,6 +4157,9 @@ mod tests {
 mod snow_cost_tests;
 
 #[cfg(test)]
+mod colored_reduction_tests;
+
+#[cfg(test)]
 mod shared_exile_helpers_tests;
 
 #[cfg(test)]
