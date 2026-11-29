@@ -1,0 +1,8 @@
+{
+  "name": "Tireless Provisioner",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Scout",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Landfall — Whenever a land you control enters, create a Food token or a Treasure token. (Food is an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\" Treasure is an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

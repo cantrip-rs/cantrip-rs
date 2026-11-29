@@ -1,0 +1,50 @@
+# Tireless Provisioner: "Landfall - Whenever a land you control enters, create a Food token or a Treasure token." Its
+# controller chooses as the trigger resolves (CR 608.2d, 111.10a, 111.10b): a Food for the Forest played on turn 3, a
+# Treasure for the one played on turn 5. The opponent plays a Plains on turns 2 and 4, which is not a land Bot1
+# controls, so nothing triggers and nobody gets a token for them; the Forest played before the Provisioner was cast does
+# not trigger it either. A card that triggered on any land would leave Bot1 extra tokens (the default answer is the
+# Food), and one that gave the token to anyone else would leave it on Bot2's side.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Tireless Provisioner
+Forest x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tireless Provisioner.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Forest; Mox Jet; Mox Pearl; Tireless Provisioner
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot1.Modes(Food token)
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Food Token; Forest; Forest; Mox Jet; Mox Pearl; Tireless Provisioner
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot1.Modes(Treasure token)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Food Token; Forest; Forest; Forest; Mox Jet; Mox Pearl; Tireless Provisioner; Treasure Token
+Bot2.Battlefield = Plains; Plains
