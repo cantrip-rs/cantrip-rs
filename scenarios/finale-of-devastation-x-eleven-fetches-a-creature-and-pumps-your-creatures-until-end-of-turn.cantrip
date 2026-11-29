@@ -1,0 +1,67 @@
+# Finale of Devastation with X = 11 (thirteen mana from four Black Lotuses and Mox Emerald, all of it spent), searching the library.
+# Impervious Greatwurm (mana value 10) is found in Bot1's library, which is then shuffled (CR 701.23, 701.24). X is 11, so the
+# creatures Bot1 controls as it resolves - Llanowar Elves and the Greatwurm just put onto the battlefield (the ruling) - get
+# +11/+11 and haste (CR 611.2c), and Bot2's Savannah Lions do not. On Bot2's turn the bonus has ended.
+
+[Bot1 Deck]
+Black Lotus x4
+Mox Emerald
+Llanowar Elves
+Finale of Devastation
+Forest
+Impervious Greatwurm
+Island x10
+
+[Bot2 Deck]
+Savannah Lions
+Plains x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Finale of Devastation.Cast(X: 11)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Accept
+Bot1.Search(Impervious Greatwurm)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Impervious Greatwurm.Power = 27
+? Bot1.Battlefield.Impervious Greatwurm.Toughness = 27
+? Bot1.Battlefield.Impervious Greatwurm.Keywords = Haste; Indestructible
+? Bot1.Battlefield.Llanowar Elves.Power = 12
+? Bot1.Battlefield.Llanowar Elves.Toughness = 12
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+? Bot2.Battlefield.Savannah Lions.Power = 2
+? Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+? Bot1.Shuffles = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Impervious Greatwurm.Power = 16
+Bot1.Battlefield.Impervious Greatwurm.Keywords = Indestructible
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = (absent)

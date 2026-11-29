@@ -1,0 +1,51 @@
+# Finale of Devastation with X = 9, one under the 10 the bonus needs: twelve mana (three Black Lotuses and three Moxen), so one
+# mana is left after paying {9}{G}{G} (the {B} and {R} go to the generic part, as the engine prefers colours the cost does not name). Bot1 searches the library: Krosan Colossus (mana value 9, exactly X) is found and Impervious
+# Greatwurm (10) is past X. X is under 10, so the Colossus enters a plain 9/9 with no haste.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Emerald
+Mox Jet
+Mox Ruby
+Finale of Devastation
+Krosan Colossus
+Impervious Greatwurm
+Island x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Finale of Devastation.Cast(X: 9)
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot1.Accept
+! Bot1.Search(Impervious Greatwurm)
+Bot1.Search(Krosan Colossus)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Krosan Colossus.Power = 9
+Bot1.Battlefield.Krosan Colossus.Toughness = 9
+Bot1.Battlefield.Krosan Colossus.Keywords = Morph
+Bot1.Shuffles = 1

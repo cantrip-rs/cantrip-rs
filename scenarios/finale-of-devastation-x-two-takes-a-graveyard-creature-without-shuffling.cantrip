@@ -1,0 +1,64 @@
+# Finale of Devastation with X = 2, searching only the graveyard. Wheel of Fortune puts Bronze Sable (2), Ornithopter (0) and
+# Darksteel Myr (3) in Bot1's graveyard and Alpha Myr (2) in Bot2's. Bot1 declines to search the library, so it is not shuffled
+# (CR 701.23a, 701.24: no library search, no shuffle). Darksteel Myr is past X, Alpha Myr is in the other player's graveyard and
+# the spent Black Lotus (0) is no creature card, so none is on offer; Ornithopter (0) is, and Bronze Sable, exactly at X, is the
+# one taken. X is under 10, so it stays a 2/1 with no haste. Before the Forest is played Bot1 has one green source (Mox Emerald)
+# beside Mox Sapphire and Mox Jet, so even X = 0 is out of reach: the cost asks for {G}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Wheel of Fortune
+Bronze Sable
+Ornithopter
+Darksteel Myr
+Finale of Devastation
+Mox Emerald
+Forest
+Plains x4
+Island
+Swamp
+Mountain
+Sol Ring
+
+[Bot2 Deck]
+Alpha Myr
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Hand.Finale of Devastation.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Finale of Devastation.Cast(X: 2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Decline
+! Bot1.Choose(Darksteel Myr)
+! Bot1.Choose(Alpha Myr)
+! Bot1.Choose(Black Lotus)
+Bot1.Choose(Bronze Sable)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bronze Sable.Power = 2
+Bot1.Battlefield.Bronze Sable.Toughness = 1
+Bot1.Battlefield.Bronze Sable.Keywords = (absent)
+Bot1.Graveyard = Finale of Devastation; Wheel of Fortune; Darksteel Myr; Ornithopter; Black Lotus
+Bot2.Graveyard = Plains; Plains; Plains; Plains; Plains; Plains; Alpha Myr
+Bot1.Shuffles = 0
