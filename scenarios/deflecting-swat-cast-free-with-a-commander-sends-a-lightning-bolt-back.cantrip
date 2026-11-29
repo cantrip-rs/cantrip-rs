@@ -1,0 +1,44 @@
+# Deflecting Swat ({2}{R}): "If you control a commander, you may cast this spell without paying its mana cost. You may
+# choose new targets for target spell or ability." Bot1 controls its commander, Raging Goblin, when Bot2 aims Lightning
+# Bolt at it, so Bot1 casts Deflecting Swat for nothing (CR 118.9, 903.3d) - the Mox Ruby's mana tapped first stays in the
+# pool - aimed at the Bolt, an opponent's noncreature spell, and gives the Bolt a new target, Bot2 (CR 115.7d). The
+# Goblin lives and Bot2 takes the 3 (from the 40 a Commander game starts at).
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Deflecting Swat
+Mountain x37
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x38
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Raging Goblin)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deflecting Swat.Cast(Stack.Lightning Bolt; Ability: Without paying)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot1.Target(Bot2)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Damage = 0
+Bot1.Life = 40
+Bot2.Life = 37
+Bot1.Graveyard = Deflecting Swat
+Bot2.Graveyard = Lightning Bolt

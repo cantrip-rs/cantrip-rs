@@ -1,0 +1,63 @@
+# Browser
+# Deflecting Swat: "You may choose new targets for target spell or ability." Bot2 sacrifices both Ornithopters to Goblin
+# Bombardment, both activations aimed at Bot1, and Bot1 answers with Deflecting Swat aimed at the lower of the two. As it
+# resolves Bot1 chooses a new target for that ability alone (CR 115.7d) - the two have one source and one target, so the
+# page must say which it is: the prompt names it as the activated ability of Goblin Bombardment second of the two from the
+# top of the stack, and that one stack card, not the other, says its new target is being chosen. Bot1 sends it at Bot2:
+# the upper one still deals 1 to Bot1, the lower 1 to Bot2.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Deflecting Swat
+Mountain x6
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Ornithopter
+Ornithopter
+Goblin Bombardment
+Mountain x6
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Bombardment.Cast
+Bot2.Pass
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1)
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deflecting Swat.Cast(Stack.Goblin Bombardment#2)
+Bot1.Pass
+? Client.Bot1.Prompt.Title = Choose a new target for the activated ability of Goblin Bombardment (2nd of 2 from the top of the stack)
+? Client.Bot1.Stack.Goblin Bombardment#1.Annotation = Its new target is being chosen
+? Client.Bot1.Stack.Goblin Bombardment#2.Annotation =
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+# The upper one, left alone, resolves first and hits Bot1.
+? Bot1.Life = 19
+? Bot2.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Graveyard = Deflecting Swat

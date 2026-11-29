@@ -1,0 +1,58 @@
+# Deflecting Swat's "If you control a commander" is any commander permanent the caster controls, whoever's it is (the
+# 2020-04-17 ruling, CR 903.3d): Bot1 has no commander of its own, and takes Bot2's, Raging Goblin, with Act of Treason.
+# Controlling it, Bot1 casts Deflecting Swat without paying its mana cost (CR 118.9) - the Mox Ruby's mana tapped first
+# stays in the pool - aimed at its own Lightning Bolt, and keeps the Bolt's target (CR 115.7d).
+
+[Format]
+Commander
+[Bot2 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Act of Treason
+Lightning Bolt
+Deflecting Swat
+Mountain x32
+[Bot2 Deck]
+Mountain x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Deflecting Swat.Cast(Stack.Lightning Bolt; Ability: Without paying)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot1.Target(Bot2)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 40
+Bot2.Life = 37
+Bot1.Graveyard = Lightning Bolt; Deflecting Swat; Act of Treason

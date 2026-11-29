@@ -1,0 +1,46 @@
+# Browser
+# Deflecting Swat on an ability whose source has left the battlefield (CR 113.7a): Bot2's Fanatical Firebrand is sacrificed
+# to pay for its own ability, aimed at Bot1, and Bot1 answers with Deflecting Swat aimed at that ability. As it resolves
+# Bot1 chooses a new target for it (CR 115.7d): the prompt names the ability itself, the activated ability of Fanatical
+# Firebrand, though the Firebrand is in a graveyard, and the ability on the stack says its new target is being chosen.
+# Bot1 sends it at Bot2.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Deflecting Swat
+Mountain x6
+
+[Bot2 Deck]
+Mountain
+Fanatical Firebrand
+Mountain x8
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fanatical Firebrand.Cast
+Bot2.Pass
+Bot2.Battlefield.Fanatical Firebrand.Activate(Bot1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deflecting Swat.Cast(Stack.Fanatical Firebrand)
+Bot1.Pass
+? Client.Bot1.Prompt.Title = Choose a new target for the activated ability of Fanatical Firebrand
+? Client.Bot1.Stack.Fanatical Firebrand.Annotation = Its new target is being chosen
+Bot1.Target(Bot2)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Graveyard = Fanatical Firebrand
+Bot1.Graveyard = Deflecting Swat

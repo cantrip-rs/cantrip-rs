@@ -1,0 +1,6 @@
+{
+  "name": "Deflecting Swat",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "If you control a commander, you may cast this spell without paying its mana cost.\nYou may choose new targets for target spell or ability."
+}
