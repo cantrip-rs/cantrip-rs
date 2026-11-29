@@ -26,6 +26,23 @@ use std::path::Path;
 use cantrip_engine::card;
 use cantrip_script::{GameScript, Watch, known_bug, run_watched};
 
+/// The scenario files whose text names a card, asked of git's index (`git grep`, untracked files included): a fifth
+/// of a second where opening all 29,000 files to look took two minutes on a busy machine - every focused run and
+/// every break paid that. `None` (no git, not a repository) falls back to opening them; the exact test of a file's
+/// decks still follows either way, so this only ever leaves out files that could not match.
+fn files_naming(dir: &Path, card: &str) -> Option<Vec<std::path::PathBuf>> {
+    let out = std::process::Command::new("git")
+        .current_dir(dir)
+        .args(["grep", "-l", "-i", "-F", "--untracked", "-e", card, "--", "*.cantrip"])
+        .output()
+        .ok()?;
+    // git grep exits 1 when nothing matches, with nothing on stderr; anything else on failure is no answer.
+    if !(out.status.success() || (out.status.code() == Some(1) && out.stderr.is_empty())) {
+        return None;
+    }
+    Some(String::from_utf8_lossy(&out.stdout).lines().filter(|l| !l.is_empty()).map(|l| dir.join(l)).collect())
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let show_failing = args.iter().any(|a| a == "--failing");
@@ -52,9 +69,10 @@ fn main() {
         .unwrap_or(25);
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scenarios");
 
-    let mut files: Vec<_> = match &file {
-        Some(path) => vec![Path::new(path).to_path_buf()],
-        None => std::fs::read_dir(&dir)
+    let mut files: Vec<_> = match (&file, card_only.as_deref().and_then(|card| files_naming(&dir, card))) {
+        (Some(path), _) => vec![Path::new(path).to_path_buf()],
+        (None, Some(naming)) => naming,
+        (None, None) => std::fs::read_dir(&dir)
             .expect("scripts")
             .filter_map(|e| e.ok())
             .map(|e| e.path())
