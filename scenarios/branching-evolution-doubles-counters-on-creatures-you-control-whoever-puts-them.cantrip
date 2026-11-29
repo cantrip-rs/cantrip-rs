@@ -1,0 +1,84 @@
+# Branching Evolution: "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters
+# are put on that creature instead" (CR 614.1a, 122.6). Sol Ring and a Forest pay its {2}{G} exactly. Bot1's Walking Ballista
+# cast for X = 2 enters with twice its two counters: 4 (the ruling: a creature entering with counters). Bot2's Sunshower Druid
+# puts one counter on Bot1's Ballista: Bot1 controls it, so whoever puts it, it is two (6). Bot2's own Ballista for X = 2 is no
+# creature Bot1 controls and keeps its two, and Bot1's Sunshower Druid, putting one on that Ballista, puts just the one (3).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Sol Ring
+Branching Evolution
+Mox Emerald
+Black Lotus
+Walking Ballista
+Sunshower Druid
+Forest x10
+
+[Bot2 Deck]
+Forest
+Sol Ring
+Mox Jet
+Mox Pearl
+Mox Emerald
+Walking Ballista
+Sunshower Druid
+Forest x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Branching Evolution.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sunshower Druid.Cast
+Bot2.Pass
+Bot2.Target(Bot1.Battlefield.Walking Ballista)
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 6
+? Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sunshower Druid.Cast
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Walking Ballista)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 6
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 3

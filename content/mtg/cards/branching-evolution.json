@@ -1,0 +1,6 @@
+{
+  "name": "Branching Evolution",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "If one or more +1/+1 counters would be put on a creature you control, twice that many +1/+1 counters are put on that creature instead."
+}

@@ -1,0 +1,64 @@
+# Branching Evolution doubles +1/+1 counters put on "a creature you control"; Ozolith, the Shattered Spire adds one to those
+# put on "an artifact or creature you control" (CR 614.1a, 122.6). Ozolith's ability puts one counter on Bot1's Sol Ring, an
+# artifact that is no creature: neither Branching Evolution applies, and Ozolith makes it 2. Two turns later it puts one on
+# Ornithopter, an artifact creature: all three apply, each once (CR 614.5), in the order Bot1 chooses (CR 616.1, the ruling
+# "no matter who controls the sources"). A Branching Evolution first makes 2, Ozolith then 3, the other Branching Evolution
+# 6 - where both doublers first would make 5 and Ozolith first 8 (the ruling: two of them make four times as many).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Black Lotus
+Ozolith, the Shattered Spire
+Branching Evolution
+Sol Ring
+Branching Evolution
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Branching Evolution.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ozolith, the Shattered Spire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Branching Evolution.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ozolith, the Shattered Spire.Activate(Sol Ring; Ability: Put a +1/+1)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Sol Ring.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ozolith, the Shattered Spire.Activate(Ornithopter; Ability: Put a +1/+1)
+Bot1.Replace(Branching Evolution)
+Bot1.Replace(Ozolith, the Shattered Spire)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 6
