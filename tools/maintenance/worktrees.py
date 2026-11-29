@@ -13,6 +13,7 @@
     python tools/maintenance/worktrees.py status [<lease-member-or-slot>]
     python tools/maintenance/worktrees.py reconcile [--fix]
     python tools/maintenance/worktrees.py retarget
+    python tools/maintenance/worktrees.py warm
     python tools/maintenance/worktrees.py hooks install|uninstall|check
     python tools/maintenance/worktrees.py hook          (Claude Code's hooks: the event's JSON on stdin)
 
@@ -312,6 +313,27 @@ class Pool:
                     lines.append(f"{slot}: target -> {os.path.join(self.target_root(), slot)} (cold)")
                     self.log(state, "retarget", slot=slot)
         return "\n".join(lines)
+
+    def warm_free(self):
+        """Builds every free slot on today's origin/main, so the next lease starts warm: a slot given a fresh target/
+        (`retarget`) or left idle while the engine moved pays a build of minutes on its first run otherwise, and the
+        agent in it waits on that. One slot at a time - builds share the machine."""
+        self.fetch()
+        with self.locked() as state:
+            free = [s for s in sorted(state["slots"], key=slot_number) if state["slots"][s]["state"] == "free"]
+        lines = []
+        for slot in free:
+            with self.locked() as state:
+                if state["slots"][slot]["state"] != "free" or self.problems(slot):
+                    lines.append(f"{slot}: skipped (taken or not clean)")
+                    continue
+                self.reset(slot)
+            try:
+                self.warm(self.path(slot))
+                lines.append(f"{slot}: warm on origin/main")
+            except Refused as e:
+                lines.append(f"{slot}: {e}")
+        return "\n".join(lines) or "no free slot"
 
     def _cargo_warm(self, path):
         print(f"Warming {path}: {' '.join(WARM)}", flush=True)
@@ -969,6 +991,7 @@ def main():
     p = sub.add_parser("reconcile", help="compare the pool with git; find what is stale")
     p.add_argument("--fix", action="store_true", help="adopt pool directories, drop dead tokens (never a lease)")
     sub.add_parser("retarget", help="give each slot nobody is in a fresh target/ on the machine's target root")
+    sub.add_parser("warm", help="build every free slot on today's origin/main, so the next lease starts warm")
     sub.add_parser("hook", help="Claude Code's hooks, the event on stdin")
     p = sub.add_parser("hooks", help="opt in or out: the hooks in this machine's .claude/settings.local.json")
     p.add_argument("action", choices=["install", "uninstall", "check"])
@@ -1007,6 +1030,7 @@ def main():
             "status": lambda: pool.status(args.id),
             "reconcile": lambda: pool.reconcile(args.fix),
             "retarget": lambda: pool.retarget(),
+            "warm": lambda: pool.warm_free(),
         }[args.command]()
     except Refused as e:
         print(f"REFUSED: {e}" if not str(e).startswith("NO WORKTREE") else str(e))
