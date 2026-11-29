@@ -113,7 +113,12 @@ core-feature agents and review agents run on Opus. Agents read only what their w
 5. **Land as a pipeline does: merge to head, build, push.** A reviewed card or core change lands the moment its review
    passes - never held for a batch, never behind a serial run of the whole suite (owner, 2026-11-29: a night of
    landings each blocked on `test.cmd` cost 145 minutes a card).
-   - **Merge:** cherry-pick its commits onto `main` (a conflict stops for a look).
+   - **The gate runs in the lease's own slot, never on `main`:** `python tools/maintenance/card-land.py <lease> --card
+     "<Name>" --issue <N>` (in the background) rebases the slot onto origin/main, runs the gate below there - the
+     build is warm, and several leases gate at once, each in its slot - then cherry-picks onto `main`, pushes, logs
+     `landed` and releases. `--workspace`, `--dotnet` and `--also "<command>"` add the wider steps. A gate built on
+     `main` holds every other landing behind it: one core gate of twenty minutes queued three reviewed cards.
+   - **Merge:** by hand only when the tool cannot: cherry-pick its commits onto `main` (a conflict stops for a look).
    - **Build what the landing can break, and run what it touches - each test must be able to say something about
      this change:**
      - *A card alone* (its content JSON, its card file, its scenarios - nothing else): build the scenario runner

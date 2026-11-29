@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Lands a reviewed lease: its gate runs in the lease's own pool slot, and the main checkout only merges and pushes.
+
+    python tools/maintenance/card-land.py <lease> --card "Name" [--card "Other"] [--issue N]
+                                          [--workspace] [--dotnet] [--also "<command>"] [--keep]
+
+The slot is rebased onto origin/main (`worktree.cmd sync`), so it holds exactly what main will hold. The gate then
+runs there - where the change was built, so the build is warm - and several leases can be gated at once, each in its
+slot, while main stays free:
+
+- always: the scenario runner is built and each `--card`'s scenarios are run (`CANTRIP_VERIFY=1`), every one passing;
+- `--workspace` (shared mechanics, the harness, the core, the host): `cargo test --profile checked --workspace
+  --no-run` first, so everything that compiles against the change still compiles;
+- `--dotnet` (anything under `dotnet/`): `dotnet build dotnet/Cantrip.sln`;
+- `--also "<command>"`: any further focused run the author or reviewer named, run in the slot; it must exit 0.
+
+On a pass the slot's commits are cherry-picked onto main, main is pushed, each `--issue` is logged `landed` and the
+lease is released (`--keep` leaves it). A card-only landing does not care that origin/main moved during its gate
+(another card landing changes none of its files); a `--workspace` landing is refused if it did - run it again, the
+build is incremental. Run from the main checkout, by whoever holds the lease, with no member in the slot.
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
+
+
+def run(args, cwd, env=None, check=False):
+    p = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if check and p.returncode:
+        raise SystemExit(f"FAILED ({p.returncode}): {' '.join(args)}\n{(p.stdout + p.stderr)[-3000:]}")
+    return p
+
+
+def git(*args, cwd=ROOT, check=True):
+    return run(["git", *args], cwd, check=check).stdout.strip()
+
+
+def pool(*args):
+    return run([sys.executable, os.path.join(HERE, "worktrees.py"), *args], ROOT)
+
+
+def step(label, started):
+    print(f"  {label} ({time.time() - started:.0f} s)", flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("lease")
+    ap.add_argument("--card", action="append", default=[], help="a card whose scenarios are the gate (repeat)")
+    ap.add_argument("--issue", action="append", default=[], help="an issue to log `landed` on (repeat)")
+    ap.add_argument("--workspace", action="store_true", help="also compile every test in the workspace")
+    ap.add_argument("--dotnet", action="store_true", help="also build the .NET solution")
+    ap.add_argument("--also", action="append", default=[], help="a further command to run in the slot (repeat)")
+    ap.add_argument("--keep", action="store_true", help="do not release the lease")
+    args = ap.parse_args()
+    if not args.card and not args.also:
+        raise SystemExit("name at least one --card (or an --also run): a landing with no gate is not one")
+
+    synced = pool("sync", args.lease)
+    m = re.search(r"(pool-\d+) is rebased onto origin/main", synced.stdout)
+    if not m:
+        raise SystemExit(f"could not sync the lease's slot:\n{synced.stdout}{synced.stderr}")
+    slot = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
+    base = git("rev-parse", "origin/main")
+    commits = git("rev-list", "--reverse", f"{base}..HEAD", cwd=slot).split()
+    if not commits:
+        raise SystemExit(f"{m.group(1)} holds no commit that is not on origin/main")
+    print(f"{m.group(1)}: {len(commits)} commit(s) on {base[:9]}", flush=True)
+    for line in git("log", "--format=  %h %s", f"{base}..HEAD", cwd=slot).splitlines():
+        print(line)
+
+    env = dict(os.environ, CANTRIP_VERIFY="1")
+    if args.workspace:
+        t = time.time()
+        run(["cargo", "test", "--profile", "checked", "--workspace", "--no-run"], slot, env, check=True)
+        step("the workspace's tests compile", t)
+    if args.dotnet:
+        t = time.time()
+        run(["dotnet", "build", os.path.join("dotnet", "Cantrip.sln"), "-v", "q", "--nologo"], slot, check=True)
+        step("the .NET solution builds", t)
+    if args.card:
+        t = time.time()
+        run(["cargo", "build", "--profile", "cards", "-p", "cantrip-script", "--bin", "corpus"], slot, env, check=True)
+        step("the scenario runner builds", t)
+        corpus = os.path.join(slot, "target", "cards", "corpus.exe" if os.name == "nt" else "corpus")
+        for card in args.card:
+            out = run([corpus, "--card", card, "--brief"], slot, env)
+            last = (out.stdout.strip().splitlines() or [""])[-1]
+            ran = re.search(r"(\d+) pass, (\d+) fail", last)
+            if out.returncode or not ran or int(ran.group(1)) == 0 or int(ran.group(2)):
+                raise SystemExit(f"GATE FAILED: {card}: {last}\n{(out.stdout + out.stderr)[-3000:]}")
+            print(f"  {card}: {last}", flush=True)
+    for command in args.also:
+        t = time.time()
+        p = subprocess.run(command, cwd=slot, env=env, shell=True, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
+        if p.returncode:
+            raise SystemExit(f"GATE FAILED ({p.returncode}): {command}\n{(p.stdout + p.stderr)[-3000:]}")
+        step(f"{command}: {(p.stdout.strip().splitlines() or ['ok'])[-1][:120]}", t)
+
+    # The gate passed in the slot; main only merges and pushes.
+    if git("status", "--porcelain", "--untracked-files=no"):
+        raise SystemExit("the main checkout has uncommitted changes: nothing landed")
+    if git("rev-parse", "--abbrev-ref", "HEAD") != "main":
+        raise SystemExit("the main checkout is not on main: nothing landed")
+    git("fetch", "-q")
+    now = git("rev-parse", "origin/main")
+    if now != base and args.workspace:
+        raise SystemExit(f"origin/main moved during the gate ({base[:9]} -> {now[:9]}): run it again, nothing landed")
+    if git("rev-list", "origin/main..main"):
+        raise SystemExit("main holds commits that are not on origin/main (another landing in flight?): nothing landed")
+    git("merge", "-q", "--ff-only", "origin/main")
+    for c in commits:
+        if run(["git", "cherry-pick", c], ROOT).returncode:
+            run(["git", "cherry-pick", "--abort"], ROOT)
+            git("reset", "-q", "--hard", "origin/main")
+            raise SystemExit(f"{c[:9]} does not apply on origin/main as it is now: nothing landed, sync and run again")
+    pushed = run(["git", "push", "origin", "main"], ROOT)
+    if pushed.returncode:
+        git("reset", "-q", "--hard", "origin/main")
+        raise SystemExit(f"the push was refused; nothing landed, run it again:\n{pushed.stderr[-600:]}")
+    head = git("rev-parse", "--short", "HEAD")
+    print(f"LANDED and pushed: main is at {head}", flush=True)
+    for issue in args.issue:
+        logged = run([sys.executable, os.path.join(HERE, "card-issues.py"), "log", issue, "landed", "--commit", head],
+                     ROOT)
+        print("  " + (logged.stdout.strip().splitlines() or [logged.stderr.strip()])[-1])
+    if not args.keep:
+        released = pool("release", args.lease)
+        if released.returncode or "Released" not in released.stdout:
+            released = pool("release", args.lease, "--discard", "--reason", f"landed-as-{head}")
+        print("  " + (released.stdout.strip().splitlines() or [released.stderr.strip()])[-1])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
