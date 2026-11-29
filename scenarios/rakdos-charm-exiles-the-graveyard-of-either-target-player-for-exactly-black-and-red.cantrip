@@ -1,0 +1,68 @@
+# Rakdos Charm, first mode: "Exile target player's graveyard." (CR 406.2, 701.13). Bot2 has put Black Lotus and Dark Ritual into
+# its graveyard on turn 2. On turn 3 Bot1's first Charm targets Bot2: Bot2's whole graveyard is exiled and Bot1's own (its Black
+# Lotus, then the first Charm) is untouched. The second Charm targets Bot1 itself, and exiles Bot1's graveyard, the first Charm
+# with it; the second Charm then goes to the graveyard as it finishes resolving (CR 608.2n).
+# The cost is exactly {B}{R}: with only two red mana floating the Charm is not castable, each cast takes one black and one red
+# from a pool of both, and with two black left it is not castable again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Mox Jet
+Rakdos Charm
+Rakdos Charm
+Rakdos Charm
+Swamp x13
+
+[Bot2 Deck]
+Black Lotus
+Dark Ritual
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+? Bot1.Mana = {R}{R}
+! Bot1.Hand.Rakdos Charm.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}{B}{B}{B}{R}{R}
+Bot1.Hand.Rakdos Charm.Cast
+Bot1.Modes(Exile target player's graveyard)
+Bot1.Target(Bot2)
+Bot1.Pass
+? Bot1.Mana = {B}{B}{B}{R}
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+? Bot1.Graveyard = Rakdos Charm; Black Lotus
+Bot1.Hand.Rakdos Charm.Cast
+Bot1.Modes(Exile target player's graveyard)
+Bot1.Target(Bot1)
+Bot1.Pass
+? Bot1.Mana = {B}{B}
+Bot2.Pass
+! Bot1.Hand.Rakdos Charm.Cast(Mana: short)
+
+[Expect]
+Bot1.Graveyard = Rakdos Charm
+Bot2.Graveyard.Count = 0
+Exile.Count = 4

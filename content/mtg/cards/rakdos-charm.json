@@ -1,0 +1,6 @@
+{
+  "name": "Rakdos Charm",
+  "manaCost": "{B}{R}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Exile target player's graveyard.\n• Destroy target artifact.\n• Each creature deals 1 damage to its controller."
+}

@@ -1,0 +1,77 @@
+# Rakdos Charm, third mode: "Each creature deals 1 damage to its controller." Bot1 controls Memnite, Banehound (lifelink) and,
+# through Act of Treason, one of Bot2's three Memnites; Bot2 controls the two others and Ornithopter (power 0), and has enchanted
+# itself with Grievous Wound. Each creature is the source of its own 1 damage - not its power - dealt to whoever controls it
+# (CR 110.2), not its owner: Bot1 is dealt 3 and gains 1 from Banehound's lifelink (CR 702.15b), so 18; Bot2 is dealt 3, so 17.
+# The damage is one simultaneous event (CR 120.4), so Grievous Wound triggers once (CR 603.2c) and Bot2 loses half of
+# 17 rounded up, ending at 8 (one trigger for each creature would leave it at 2). No creature is dealt damage.
+
+[Bot1 Deck]
+Swamp
+Banehound
+Memnite
+Mox Ruby
+Black Lotus
+Act of Treason
+Rakdos Charm
+Mountain x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Grievous Wound
+Ornithopter
+Memnite
+Memnite
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Banehound.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grievous Wound.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Charm.Cast
+Bot1.Modes(Each creature deals 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 8
+Bot1.Battlefield.Banehound.Damage = 0
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 6

@@ -1,0 +1,53 @@
+# Rakdos Charm, second mode: "Destroy target artifact." (CR 701.8). Bot2 has Memnite (an artifact creature) and Elvish Mystic (a
+# creature, not an artifact). Bot1's first Charm may not target the Mystic, and destroys the Memnite; its second destroys Bot1's own
+# Mox Pearl, a noncreature artifact. The Mystic is untouched.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Jet
+Mox Ruby
+Mox Pearl
+Rakdos Charm
+Rakdos Charm
+Swamp x13
+
+[Bot2 Deck]
+Mox Emerald
+Elvish Mystic
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Rakdos Charm.Cast
+Bot1.Modes(Destroy target artifact)
+! Bot1.Target(Bot2.Battlefield.Elvish Mystic)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Rakdos Charm.Cast
+Bot1.Modes(Destroy target artifact)
+Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Rakdos Charm; Mox Pearl; Rakdos Charm
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Elvish Mystic.Damage = 0
