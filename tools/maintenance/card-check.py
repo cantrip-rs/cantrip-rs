@@ -165,7 +165,17 @@ def play_few(name):
     return (int(summary.group(1)), int(summary.group(2)), red, summary.group(0)), out
 
 
+def has_code(name):
+    """Whether the card's file has any function body: a file of declarations alone (a land of a cycle, a Signet) has no
+    line for coverage to measure and nothing card-mutate can change, and each costs minutes to find that out."""
+    return any(re.search(r"^\s*(?:pub\s+)?fn\s", open(f, encoding="utf-8").read(), re.M)
+               for f in impl_files(name) if f.endswith(".rs"))
+
+
 def run_check(name, check):
+    if check in ("coverage", "mutate") and not has_code(name):
+        return True, ("not run: the card's file is declarations alone - no line to measure and nothing to mutate; "
+                      "every decision it makes is a break made with `break`")
     if check == "scenarios":
         result, out = play(name)
         if result is None:
@@ -191,7 +201,9 @@ def run_check(name, check):
         survivors = "\n".join(l for l in out.splitlines() if l.startswith("SURVIVED") or l.startswith("    "))
         if not tally:
             return code == 0, "\n".join(out.strip().splitlines()[-3:])
-        return int(tally.group(2)) == 0, tally.group(0) + ("\n" + survivors if int(tally.group(2)) else "")
+        # Each mutant it made is listed, so nobody makes the same break again by hand.
+        made = "\n".join(l for l in out.splitlines() if re.match(r"\[\d+/\d+\] ", l))
+        return int(tally.group(2)) == 0, "\n".join(x for x in (tally.group(0), made, survivors) if x)
     raise SystemExit(f"no check named {check}: {', '.join(ORDER)}")
 
 
@@ -204,13 +216,13 @@ def cmd_run(args):
         current = inputs(args.card)
         entry = ledger["checks"].get(check)
         if entry and entry["ok"] and not stale(entry, current, DEPS[check]) and not args.again:
-            print(f"{check}: CLEAN since {entry['at']} - not run again ({entry['summary'].splitlines()[0]})")
+            print(f"{check}: CLEAN since {entry['at']} - not run again ({entry['summary'].splitlines()[0]})", flush=True)
             continue
         ok, summary = run_check(args.card, check)
         ledger["checks"][check] = {"ok": ok, "summary": summary, "at": now(), "inputs": inputs(args.card)}
         save(args.card, ledger)
         failed |= not ok
-        print(f"{check}: {'ok' if ok else 'NOT OK'}\n" + "\n".join("  " + l for l in summary.splitlines()))
+        print(f"{check}: {'ok' if ok else 'NOT OK'}\n" + "\n".join("  " + l for l in summary.splitlines()), flush=True)
     return 1 if failed else 0
 
 
@@ -220,6 +232,12 @@ def cmd_break(args):
         raise SystemExit(f"{path} is not in {ROOT}")
     original = open(path, "rb").read()
     text = original.decode("utf-8")
+    for which in ("old", "new"):  # text with quotes in it comes from a file: a shell mangles it on the command line
+        from_file = getattr(args, which + "_file")
+        if from_file:
+            setattr(args, which, open(from_file, encoding="utf-8").read().rstrip("\r\n"))
+        if getattr(args, which) is None:
+            raise SystemExit(f"give --{which} or --{which}-file")
     if text.count(args.old) != 1:
         raise SystemExit(f"--old must be in {args.file} exactly once; it is there {text.count(args.old)} times")
     before = inputs(args.card)
@@ -292,8 +310,10 @@ def main():
     p = sub.add_parser("break", help="make one wrong card, run its scenarios, record what went red, restore the file")
     p.add_argument("card")
     p.add_argument("--in", dest="file", required=True, help="the file to break (the card's file or its content JSON)")
-    p.add_argument("--old", required=True, help="text that is in the file exactly once")
-    p.add_argument("--new", required=True, help="what to put in its place")
+    p.add_argument("--old", help="text that is in the file exactly once")
+    p.add_argument("--new", help="what to put in its place")
+    p.add_argument("--old-file", help="a file holding the --old text (text with quotes, which a shell mangles)")
+    p.add_argument("--new-file", help="a file holding the --new text")
     p.add_argument("--what", required=True, help="the decision this breaks, e.g. \"target widened to any permanent\"")
     p = sub.add_parser("note", help="record something checked by reading")
     p.add_argument("card")
