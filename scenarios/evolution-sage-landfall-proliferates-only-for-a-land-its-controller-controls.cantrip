@@ -1,0 +1,61 @@
+# Evolution Sage: "Whenever a land you control enters, proliferate." Each player has an Everflowing Chalice kicked once (one charge
+# counter). Sage's own entering is not a land entering, so nothing is asked then; Bot2's Island entering under Bot2's control does
+# not trigger Bot1's Sage ("a land you control"); Bot1's Forest does, and Bot1 proliferates choosing only its own Chalice
+# (CR 701.34a: any number of the permanents with a counter), which gets a second charge counter while Bot2's keeps one.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Everflowing Chalice
+Evolution Sage
+Forest
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Everflowing Chalice
+Island x4
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Evolution Sage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Evolution Sage.Power = 3
+Bot1.Battlefield.Evolution Sage.Toughness = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
