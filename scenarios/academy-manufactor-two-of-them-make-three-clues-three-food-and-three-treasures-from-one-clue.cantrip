@@ -1,0 +1,48 @@
+# Two Academy Manufactors and one Clue (the ruling: "three times that many Clue tokens, three times that many Food tokens,
+# and three times that many Treasure tokens"). The first to apply makes the Clue one of each: a Clue, a Food and a Treasure.
+# The second applies to each of the three in the event (CR 616.1f), and each of them becomes one of each in turn. Neither
+# meets the event again once it has applied (CR 614.5), so the creation ends: three of each.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Academy Manufactor
+Academy Manufactor
+Thraben Inspector
+Island x12
+
+[Bot2 Deck]
+Plains x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Academy Manufactor.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Academy Manufactor.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Academy Manufactor; Academy Manufactor; Clue Token; Clue Token; Clue Token; Food Token; Food Token; Food Token; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Thraben Inspector; Treasure Token; Treasure Token; Treasure Token

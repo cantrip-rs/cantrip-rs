@@ -1,0 +1,63 @@
+# Academy Manufactor and Doubling Season both replace Bot1's investigation; Bot1 chooses which applies first (CR 616.1), and
+# by the rules the order changes nothing. Turn 3, Doubling Season first: two Clues, then Manufactor makes each of them one of
+# each - two Clues, two Food and two Treasures. Turn 5, Manufactor first: a Clue, a Food and a Treasure, all part of the
+# event, so Doubling Season, not yet applied, doubles each of them (CR 616.1f): two of each again, four of each in all.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Doubling Season
+Academy Manufactor
+Thraben Inspector
+Thraben Inspector
+Plains x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Academy Manufactor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Doubling Season)
+? Bot1.Battlefield = Academy Manufactor; Clue Token; Clue Token; Doubling Season; Food Token; Food Token; Mox Emerald; Mox Jet; Mox Ruby; Plains; Thraben Inspector; Treasure Token; Treasure Token
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Academy Manufactor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Academy Manufactor; Clue Token; Clue Token; Clue Token; Clue Token; Doubling Season; Food Token; Food Token; Food Token; Food Token; Mox Emerald; Mox Jet; Mox Ruby; Plains; Thraben Inspector; Thraben Inspector; Treasure Token; Treasure Token; Treasure Token; Treasure Token

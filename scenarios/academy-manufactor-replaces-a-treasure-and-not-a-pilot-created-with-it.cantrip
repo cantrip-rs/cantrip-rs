@@ -1,0 +1,54 @@
+# Academy Manufactor in a creation of two kinds of token: Reckoner Bankbuster's last charge counter creates a Treasure and a
+# Pilot together (turn 5). Manufactor applies to the Treasure: a Clue, a Food and a Treasure are created instead, in the same
+# event (CR 614.1a, 614.6); the Pilot is no Clue, Food or Treasure and is created as it is - one each of Clue, Food, Pilot
+# and Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Reckoner Bankbuster
+Academy Manufactor
+Island x14
+
+[Bot2 Deck]
+Plains x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reckoner Bankbuster.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Reckoner Bankbuster.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Academy Manufactor.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Reckoner Bankbuster.Activate(Ability: Draw a card)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Reckoner Bankbuster.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Academy Manufactor; Clue Token; Food Token; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Pilot Token; Reckoner Bankbuster; Treasure Token

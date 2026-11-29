@@ -1,0 +1,71 @@
+# Academy Manufactor: "If you would create a Clue, Food, or Treasure token, instead create one of each" (CR 614.1a). On turn 5
+# Bot1's Thraben Inspector investigates: instead of the one Clue, one Clue, one Food and one Treasure are created - not a
+# second Clue, and not two of anything. The three enter in the one creation event (CR 614.6), so Mister Fantastic's
+# "whenever one or more tokens you control enter" triggers once (CR 603.2c): one trigger on the stack, one card drawn. Bot2's
+# own Thraben Inspector, on turn 4, makes its Clue alone: Manufactor replaces only what Bot1 would create.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mister Fantastic, Reed Richards
+Academy Manufactor
+Thraben Inspector
+Island x12
+
+[Bot2 Deck]
+Plains
+Thraben Inspector
+Plains x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mister Fantastic, Reed Richards.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Academy Manufactor.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Clue Token; Plains; Thraben Inspector
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Academy Manufactor; Clue Token; Food Token; Mister Fantastic, Reed Richards; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Thraben Inspector; Treasure Token
+Bot1.Hand.Count = 1
+Bot2.Battlefield = Clue Token; Plains; Thraben Inspector

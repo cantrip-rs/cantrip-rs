@@ -1,0 +1,56 @@
+# Academy Manufactor replaces the token asked for: "instead create one of each" (CR 614.1a) means that token is never
+# created (CR 614.6), and a Clue, a Food and a Treasure - the predefined tokens (CR 111.10f, 111.10b, 111.10a) - are
+# created in its place. Turn 3: Saheeli, the Sun's Brilliance's {U}{R}, {T} ability would create a token copy of Candy Trail, an
+# Artifact - Food Clue. It is one token, so one of each: a Clue Token, a Food Token and a Treasure Token, and no token copy
+# of Candy Trail (nor its scry trigger) and no second Clue or Food for its being two of the kinds. What else Saheeli's
+# instruction says of the token still applies to the tokens created instead: each "gains haste" and is sacrificed at the
+# beginning of the next end step, so on turn 4 none of the three is left.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Saheeli, the Sun's Brilliance
+Candy Trail
+Academy Manufactor
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Saheeli, the Sun's Brilliance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Candy Trail.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Academy Manufactor | Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Academy Manufactor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Saheeli, the Sun's Brilliance.Activate(Bot1.Battlefield.Candy Trail)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Academy Manufactor; Candy Trail; Clue Token; Food Token; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Saheeli, the Sun's Brilliance; Treasure Token
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Academy Manufactor; Candy Trail; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Saheeli, the Sun's Brilliance

@@ -1,0 +1,8 @@
+{
+  "name": "Academy Manufactor",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Assembly-Worker",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "If you would create a Clue, Food, or Treasure token, instead create one of each."
+}
