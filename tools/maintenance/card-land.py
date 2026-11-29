@@ -63,6 +63,17 @@ def main():
     if not args.card and not args.also:
         raise SystemExit("name at least one --card (or an --also run): a landing with no gate is not one")
 
+    # Landings that change shared code gate one at a time: two gating side by side each compile the workspace, and
+    # whichever lands second finds shared code moved under it and gates all over again.
+    wide = take_lock("cantrip-land-wide.lock", stale=3600, patience=7200) if args.workspace else None
+    try:
+        return gate_and_land(args)
+    finally:
+        if wide:
+            os.remove(wide)
+
+
+def gate_and_land(args):
     synced = pool("sync", args.lease)
     m = re.search(r"(pool-\d+) is rebased onto origin/main", synced.stdout)
     if not m:
@@ -147,8 +158,8 @@ def land(args, slot, base, commits):
     raise SystemExit("origin/main kept moving under the gate: nothing landed, run it again")
 
 
-def take_lock():
-    lock = os.path.join(ROOT, ".git", "cantrip-land.lock")
+def take_lock(name="cantrip-land.lock", stale=600, patience=900):
+    lock = os.path.join(ROOT, ".git", name)
     waited = time.time()
     while True:
         try:
@@ -156,13 +167,13 @@ def take_lock():
             return lock
         except FileExistsError:
             try:
-                dead = time.time() - os.path.getmtime(lock) > 600  # a landing that died holding it
+                dead = time.time() - os.path.getmtime(lock) > stale  # a landing that died holding it
             except OSError:
                 continue
             if dead:
                 os.remove(lock)
-            elif time.time() - waited > 900:
-                raise SystemExit("another landing has held main for fifteen minutes: nothing landed")
+            elif time.time() - waited > patience:
+                raise SystemExit(f"another landing has held {name} for {patience // 60} minutes: nothing landed")
             else:
                 time.sleep(2)
 
