@@ -1,0 +1,12 @@
+{
+  "name": "Fell the Profane",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature or planeswalker.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Fell Mire",
+    "type": "Land",
+    "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {B}."
+  }
+}

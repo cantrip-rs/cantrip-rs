@@ -1,0 +1,46 @@
+# Fell the Profane, {2}{B}{B}: "Destroy target creature or planeswalker." Bot2's Wrenn and Six (cast on turn 2 off two Moxen) is a
+# legal target. On turn 3 Bot1's four sources (Mox Jet, Mox Ruby, Mox Emerald, Island) hold only one black: the cast is refused as
+# short of mana. With the Swamp played, Jet, Swamp, Ruby and Emerald pay {B}{B}{R}{G} into the pool and the cast spends all of it
+# (CR 601.2f-h), the Island untouched; the planeswalker is destroyed (CR 701.8a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Swamp
+Fell the Profane
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Fell the Profane.Cast(Bot2.Battlefield.Wrenn and Six; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fell the Profane.Cast(Bot2.Battlefield.Wrenn and Six)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Wrenn and Six
+Bot1.Graveyard = Fell the Profane
+Bot1.Battlefield.Island.Tapped = false

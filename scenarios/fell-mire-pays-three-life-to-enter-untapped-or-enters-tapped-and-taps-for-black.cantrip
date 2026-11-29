@@ -1,0 +1,30 @@
+# Fell the Profane played as its back face, Fell Mire: "As this land enters, you may pay 3 life. If you don't, it enters tapped.
+# {T}: Add {B}." (CR 614.12a, 712.12). Turn 1 the life is paid: 17 life, the land untapped, and tapping it adds exactly {B}.
+# Turn 3 the second copy is declined: still 17 life, it enters tapped and offers no mana. It is a land on the battlefield.
+
+[Bot1 Deck]
+Fell the Profane
+Fell the Profane
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Fell the Profane.Play(Ability: back face)
+Bot1.Accept
+? Bot1.Life = 17
+Bot1.Battlefield.Fell Mire.Activate
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+Bot1.Hand.Fell the Profane.Play(Ability: back face)
+Bot1.Decline
+? Bot1.Life = 17
+! Bot1.Battlefield.Fell Mire#2.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Fell Mire#1.Tapped = false
+Bot1.Battlefield.Fell Mire#2.Tapped = true
+Bot1.Battlefield.Fell Mire#1.Types = Land
