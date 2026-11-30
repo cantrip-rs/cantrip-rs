@@ -1,0 +1,28 @@
+# Tainted Isle: "{T}: Add {C}." always; "{T}: Add {U} or {B}. Activate only if you control a Swamp." Alone it makes only
+# {C} (blue and black refused); with a Swamp it makes {U} and no third color. ({B}: the opponent's-Swamp scenario.)
+
+[Bot1 Deck]
+Tainted Isle
+Swamp
+Plains x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Tainted Isle.Play
+! Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Blue)
+! Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Black)
+Bot1.Battlefield.Tainted Isle.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: White)
+! Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Red)
+! Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Green)
+Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Tainted Isle.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = false

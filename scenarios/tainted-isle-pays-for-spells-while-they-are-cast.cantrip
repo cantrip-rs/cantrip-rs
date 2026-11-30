@@ -1,0 +1,31 @@
+# Both of Tainted Isle's abilities are mana abilities (CR 605.1a), activated while a cost is paid (CR 601.2g): its {C}
+# pays for Sol Ring on turn 1, and once Bot1 controls a Swamp its {U} pays for Brainstorm, which the Swamp cannot.
+
+[Bot1 Deck]
+Tainted Isle
+Sol Ring
+Swamp
+Brainstorm
+Plains x16
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Tainted Isle.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Tainted Isle.Activate(Ability: Add {C})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Brainstorm.Cast
+Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Blue)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tainted Isle.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Graveyard = Brainstorm

@@ -1,0 +1,21 @@
+# "A Swamp" is the land type (CR 205.3i), not the name: Underground Sea, an Island Swamp named otherwise, enables
+# Tainted Isle's {U} or {B} with no basic Swamp anywhere.
+
+[Bot1 Deck]
+Underground Sea
+Tainted Isle
+Plains x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Underground Sea.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Tainted Isle.Play
+Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Tainted Isle.Tapped = true
+Bot1.Battlefield.Underground Sea.Tapped = false

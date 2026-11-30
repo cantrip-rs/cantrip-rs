@@ -1,0 +1,26 @@
+# Bot2's Urborg, Tomb of Yawgmoth makes every land a Swamp (layer 4, CR 613.1d), Tainted Isle included: then Bot1
+# controls a Swamp - Tainted Isle itself - and its {U} or {B} is open with no other land on Bot1's side. Urborg is
+# Bot2's, so it is Tainted Isle's own type that counts (CR 205.3i, 602.5). Refused on turn 1, before Urborg. Blue is
+# the color made, which the Swamp's intrinsic {T}: Add {B} (CR 305.6) cannot stand in for.
+
+[Bot1 Deck]
+Tainted Isle
+Plains x19
+
+[Bot2 Deck]
+Urborg, Tomb of Yawgmoth
+Plains x19
+
+[Actions]
+Bot1.Hand.Tainted Isle.Play
+! Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Urborg, Tomb of Yawgmoth.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Tainted Isle.Tapped = true
+Bot1.Battlefield.Tainted Isle.Subtypes = Swamp

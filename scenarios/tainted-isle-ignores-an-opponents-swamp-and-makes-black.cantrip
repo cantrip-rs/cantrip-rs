@@ -1,0 +1,24 @@
+# "You control": Bot2's Swamp (turn 2) does not enable Bot1's {U} or {B}; Bot1's own Swamp does, and it makes {B}.
+
+[Bot1 Deck]
+Tainted Isle
+Swamp
+Plains x18
+
+[Bot2 Deck]
+Swamp
+Plains x19
+
+[Actions]
+Bot1.Hand.Tainted Isle.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Blue)
+! Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Black)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Tainted Isle.Activate(Ability: {U} or {B}; Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Tainted Isle.Tapped = true
