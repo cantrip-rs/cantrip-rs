@@ -249,6 +249,8 @@ its own code decides. The report gives that `status` output in place of a retell
    lists the ones that SURVIVED; the breaks of meaning it cannot make (another filter, the other player's objects, an
    earlier turn) are still yours. A break no scenario catches is a missing expectation, or a change that means the
    same (say which). The report lists each test point with the scenario line that catches it, and what you broke.
+   A card that adds or grants a static ability also runs the layer contract check:
+   `cargo test --profile checked -p cantrip-script --test layer_pass_cases`.
 
    **The breaks of meaning are made by hand and run, every one.** card-mutate's list is not the work: a card that is
    only data (a static `CardDef`, a cost, a filter, an equip) gives it nothing to mutate and still owes every break
