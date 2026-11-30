@@ -33,9 +33,7 @@ fn take_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     // One action (CR 611.2c): the same effect takes every creature the ability chose, all at once (CR 603.2c).
     g.gain_control_of_all(item.object, &creatures, item.controller, Duration::EndOfTurn);
     g.end_sentence();
-    for &creature in &creatures {
-        g.untap(creature);
-    }
+    g.untap_together(&creatures);
     g.end_sentence();
     become_warriors_with_haste(g, item, &creatures);
     Ok(())
