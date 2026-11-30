@@ -1,12 +1,7 @@
 use cantrip_api::*;
+use cantrip_mechanics::effects;
 use cantrip_mechanics::targets::filters;
 use cantrip_oracle as oracle;
-
-/// Put a storage counter on the source (CR 122.1).
-fn put_storage_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.add_counters(item.object, CounterKind::Storage, 1);
-    Ok(())
-}
 
 /// Add colorless mana for the storage counters on this land (CR 106.3).
 fn add_per_storage_counter(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
@@ -21,7 +16,8 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
             TAP.and(exile_permanents(1, filters::creature)),
-            put_storage_counter,
+            // Put a storage counter on the source (CR 122.1).
+            effects::counters_on_self::<{ CounterKind::Storage as usize }, 1>,
             "{T}, Exile a creature you control: Put a storage counter on this land.",
         ),
         mana_ability(
