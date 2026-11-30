@@ -1,0 +1,48 @@
+# Thrummingbird with double strike (Raking Claws) deals combat damage to Bot2 in the first-strike combat damage step and again in
+# the regular one (CR 702.4b), and each time is a separate trigger (CR 603.2): Bot1 proliferates its Everflowing Chalice once after
+# the first (one charge counter -> two), checked before the second damage, and once more after the second (-> three).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thrummingbird
+Mox Jet
+Mox Ruby
+Everflowing Chalice
+Raking Claws
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thrummingbird.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Raking Claws.Cast(Thrummingbird)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Thrummingbird > Bot2)
+Bot1.Target(Everflowing Chalice)
+? Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+? Bot2.Life = 19
+Bot1.Target(Everflowing Chalice)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 3

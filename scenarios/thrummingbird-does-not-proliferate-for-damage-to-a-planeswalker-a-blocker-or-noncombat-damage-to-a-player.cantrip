@@ -1,0 +1,87 @@
+# Thrummingbird triggers only on combat damage to a player (CR 510.2, 603.2). Bot1's Everflowing Chalice and Bot2's Liliana of the
+# Veil each have a counter throughout, so any proliferate would ask Bot1 to choose. Turn 3: Thrummingbird attacks Liliana (3 -> 2):
+# damage to a planeswalker is not damage to a player, nothing is asked. Then Pain for All, entering on it, makes Thrummingbird
+# deal 1 damage to Bot2 (20 -> 19): damage to a player, but not combat damage, nothing is asked. Turn 5: Bot2's Ornithopter blocks
+# it: damage to a creature, nothing is asked. Turn 7 it connects (19 -> 18) and is asked; "any number" includes none
+# (CR 701.34a), so Bot1 chooses nothing and every counter stays as it was.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thrummingbird
+Mox Jet
+Mox Ruby
+Everflowing Chalice
+Pain for All
+Mountain
+Island x12
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Liliana of the Veil
+Ornithopter
+Swamp x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thrummingbird.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Thrummingbird > Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot1.Pass
+Bot1.Pass
+! Bot1.Target
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pain for All.Cast(Thrummingbird)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Attack(Thrummingbird > Bot2)
+Bot2.Block(Ornithopter > Thrummingbird)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+! Bot1.Target
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+[T7 Bot1.Main1]
+Bot1.Attack(Thrummingbird > Bot2)
+Bot1.Target()
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1

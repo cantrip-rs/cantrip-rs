@@ -1,0 +1,64 @@
+# Thrummingbird: "Whenever this creature deals combat damage to a player, proliferate." Turn 3 Thrummingbird and Glistener Elf
+# attack Bot2 together: the Elf's infect gives Bot2 a poison counter in the same combat damage (CR 510.2), so as the trigger
+# resolves Bot2, Bot2's Everflowing Chalice and Bot1's own Chalice each have a counter. Bot1 - the trigger's controller - chooses
+# the opponent and the opponent's Chalice and leaves its own Chalice out (CR 701.34a: any number of permanents and/or players that
+# have a counter, an opponent's included): Bot2 has two poison counters, its Chalice two charge counters - one more of the kind it
+# had, not two - and Bot1's Chalice still one. The Elf's damage to Bot2 is not Thrummingbird's: there is no second trigger. Thrummingbird's {1}{U} is paid by Island and Mox Sapphire, the pool checked empty
+# after; it is a 1/1 Phyrexian Bird Horror with flying.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thrummingbird
+Mox Emerald
+Glistener Elf
+Mox Jet
+Everflowing Chalice
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Everflowing Chalice
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thrummingbird.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Attack(Thrummingbird > Bot2; Glistener Elf > Bot2)
+Bot1.Target(Bot2; Bot2.Battlefield.Everflowing Chalice)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 2
+Bot2.Life = 19
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot1.Battlefield.Thrummingbird.Keywords = Flying
+Bot1.Battlefield.Thrummingbird.Power = 1
+Bot1.Battlefield.Thrummingbird.Toughness = 1
+Bot1.Battlefield.Thrummingbird.Subtypes = Bird; Horror; Phyrexian
