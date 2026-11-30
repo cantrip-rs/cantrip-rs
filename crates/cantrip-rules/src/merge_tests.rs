@@ -723,7 +723,8 @@ fn a_card_on_top_of_a_face_down_permanent_is_face_up_and_the_face_down_card_give
 }
 
 /// CR 730.2i: a merged permanent is no double-faced permanent, but transforming it turns its double-faced component: under
-/// the Beast, the Pup becomes the Wolf, and the permanent has the Wolf's values and the Beast's abilities.
+/// the Beast, the Pup becomes the Wolf, and the permanent has the Wolf's values and the Beast's abilities. Only a
+/// double-faced permanent that transforms has a new timestamp (CR 613.7g): the merged permanent keeps its own.
 #[test]
 fn transforming_a_merged_permanent_turns_its_double_faced_component() {
     let mut g = game();
@@ -733,7 +734,9 @@ fn transforming_a_merged_permanent_turns_its_double_faced_component() {
     cast_mutating(&mut g, beast, pup);
     resolve_all(&mut g, false);
     assert_eq!(g.chars(pup).name, "Mutate Test Pup");
+    let timestamp = g.state.obj(pup).timestamp;
     cantrip_api::Game::transform(&mut cx(&mut g), pup).expect("nothing is asked");
+    assert_eq!(g.state.obj(pup).timestamp, timestamp, "a merged permanent is no double-faced permanent (CR 730.2i)");
     let c = g.chars(pup);
     assert_eq!(c.name, "Mutate Test Wolf");
     assert_eq!((c.power, c.toughness), (Some(4), Some(4)));

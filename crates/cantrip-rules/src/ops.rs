@@ -1219,11 +1219,8 @@ pub fn attach(cx: &mut Cx, attachment: ObjectId, host: ObjectId) -> bool {
     {
         cx.emit(Event::Unattached { attachment, from: old });
     }
-    let timestamp = cx.st().timestamp();
-    cx.st().update_obj(attachment, |o| {
-        o.attached_to = Some(host);
-        o.timestamp = timestamp;
-    });
+    cx.st().update_obj(attachment, |o| o.attached_to = Some(host));
+    cx.st().give_new_timestamp(attachment);
     cx.emit(Event::Attached { attachment, to: Target::Object(host) });
     true
 }
@@ -1427,11 +1424,13 @@ pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: b
         return;
     }
     // Turned up it is its own card under whatever copy effects are on it (CR 708.8, 613.2b): the face-down values of layer
-    // 1b no longer apply over them.
+    // 1b no longer apply over them. It has a new timestamp (CR 613.7f), and so do the effects of its static abilities (CR
+    // 613.7a): later than every effect already on it, which still applies (CR 708.8).
     cx.st().update_obj(id, |o| {
         o.face_down = false;
         o.marks.face_down_as = None;
     });
+    cx.st().give_new_timestamp(id);
     note_statics(cx, id);
     // CR 708.11: "As this permanent is turned face up" abilities it would have face up are applied while it is turned up. Read
     // from the permanent as it is now (the card it is, or what a copy effect makes it, CR 708.8), unless it has lost all its
@@ -2776,7 +2775,8 @@ pub fn could_enter_attached(cx: &mut Cx, object: ObjectId, controller: PlayerId,
         .is_some_and(|entering| attached_entry(cx, &entering, &[object]) == AttachedEntry::Attached)
 }
 
-/// Transforms a permanent (CR 701.27a): its other face is up. The same object, so nothing about it is new (CR 712.18).
+/// Transforms a permanent (CR 701.27a): its other face is up. The same object, so nothing about it is new (CR 712.18)
+/// but its timestamp (CR 613.7g, `turn_over`).
 /// Only a double-faced card on the battlefield transforms; a copy of one does not (CR 701.27c).
 ///
 /// A permanent with daybound or nightbound "can't transform except due to its daybound (nightbound) ability"
@@ -2847,6 +2847,10 @@ pub fn turn_over(cx: &mut Cx, id: ObjectId) -> R<bool> {
             return Ok(false);
         }
         cx.st().update_obj(id, |o| o.transformed = !o.transformed);
+        // A double-faced permanent that transforms or converts has a new timestamp, and so do the effects of its static
+        // abilities (CR 613.7g, 613.7a). A merged permanent is no double-faced permanent (CR 730.2i): turning its
+        // components over gives it none.
+        cx.st().give_new_timestamp(id);
     }
     note_statics(cx, id);
     // The face now up, or what a copy effect makes it (CR 707.2), and a merged permanent's other components' faces (CR

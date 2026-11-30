@@ -1733,6 +1733,26 @@ impl GameState {
         self.log(Undo::CounterStampsSet(old));
     }
 
+    /// Gives a permanent already on the battlefield a new timestamp, as the rules give one to an Aura, Equipment or
+    /// Fortification that becomes attached (CR 613.7e), a permanent that turns face up or face down (CR 613.7f) and a
+    /// double-faced permanent that transforms or converts (CR 613.7g). The continuous effects of its static abilities read
+    /// it, the later of it and their givers' where they were given (CR 613.7a, the layers' `collect_entries`). Its counters
+    /// keep theirs (CR 613.7c): keyword counters it entered with, which read the permanent's own timestamp
+    /// (`counter_stamp`), are given that one as their own first. Journalled, and a layer input.
+    pub fn give_new_timestamp(&mut self, id: ObjectId) {
+        let obj = self.objects[id.index()];
+        let entered_with = |kind: CounterKind| obj.counters(kind) > 0 && !self.counter_stamps.iter().any(|s| s.object == id && s.kind == kind);
+        if CounterKind::KEYWORDS.into_iter().any(entered_with) {
+            let kept: Vec<CounterStamp> =
+                CounterKind::KEYWORDS.into_iter().filter(|&kind| entered_with(kind)).map(|kind| CounterStamp { object: id, kind, timestamp: obj.timestamp }).collect();
+            let old = self.counter_stamps.clone();
+            self.counter_stamps.extend(kept);
+            self.log(Undo::CounterStampsSet(old));
+        }
+        let timestamp = self.timestamp();
+        self.update_obj(id, |o| o.timestamp = timestamp);
+    }
+
     pub fn see_statics(&mut self) {
         if !self.statics_seen {
             self.statics_seen = true;

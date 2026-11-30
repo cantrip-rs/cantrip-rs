@@ -1,0 +1,79 @@
+# Avacyn, Angel of Hope: "Other permanents you control have indestructible." leaves her out, and her grant has her
+# timestamp (CR 613.7a), which turning her face up renews (CR 613.7f). Turn 1 Bot1's Reality Shift on its own Ornithopter
+# manifests Avacyn from the top of its library. Turn 4 Bot2's Shadowspear makes all of Bot1's permanents lose indestructible
+# until end of turn (CR 611.2c); Bot1 then turns Avacyn face up for {5}{W}{W}{W} (CR 701.40b), an effect that still applies
+# to her (CR 708.8): her printed indestructible stays lost, and her grant, now later than Shadowspear's effect, gives the
+# Moxen indestructible again but not her. Murder destroys her.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Ornithopter
+Reality Shift
+Black Lotus
+Mox Pearl
+Mox Jet
+Avacyn, Angel of Hope
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Shadowspear
+Murder
+Island
+Island
+Swamp
+Swamp x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reality Shift.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Avacyn, Angel of Hope
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shadowspear.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Shadowspear.Activate(Ability: lose hexproof)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Avacyn, Angel of Hope.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Mox Pearl.Keywords = Indestructible
+Bot1.Pass
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Avacyn, Angel of Hope)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Avacyn, Angel of Hope; Black Lotus; Reality Shift
+Bot1.Battlefield = Island; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire

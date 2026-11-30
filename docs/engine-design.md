@@ -508,6 +508,14 @@ searches only the values those players have. An activated ability's defined X is
   order takes them) - to it alone, with it as their source, or to what they affect (`granted_static_ability`, The Irencrag's
   "Equipped creature gets +3/+3") - each at the later of its object's timestamp and its giver's. One of an earlier layer is
   refused at table construction: it would come into being after its layer was done.
+- **New timestamps (613.7d-g).** An object's timestamp (`Obj::timestamp`) is given as it enters a zone, and given anew,
+  on the battlefield, by `GameState::give_new_timestamp` alone, from each event the rules name: an Aura, Equipment or
+  Fortification becoming attached (`ops::attach`, 613.7e), a permanent turned face up (`ops::turn_face_up_as`, 613.7f)
+  and a double-faced permanent transformed or converted (`ops::turn_over`, 613.7g; not a merged permanent, 730.2i, nor
+  one phasing in, which the rules give none). Every effect of its static abilities reads it (613.7a, the later of it and
+  a giver's), so they all move with it; keyword counters it entered with, which read it, keep the old one as their own
+  (613.7c).
+  No permanent is turned face down on the battlefield yet; the instruction that does it will give one too (613.7f).
 - **Play rules given to objects (613.1f)** are `granted_play_rule` entries (`AbilityDef::PlayRule`) of a card's `delayed`
   list: one rule of the kind a card prints in `play_rules` ("You may play lands from your graveyard"), given with
   `EffectKind::AddAbility` (Nog, Ambitious Cadet) or by a static ability that gives abilities (Glowcap Lantern's "Equipped

@@ -1,0 +1,62 @@
+# A double-faced permanent that transforms has a new timestamp (CR 613.7g), and so do the effects of its static abilities
+# (CR 613.7a). Turn 1 Bot1 casts Ulvenwald Oddity and an Ornithopter. Turn 3 Bot2's Turn to Frog makes the Ornithopter
+# lose all its abilities until end of turn (layer 6); then Bot1 transforms the Oddity. Ulvenwald Behemoth's "Other
+# creatures you control get +1/+1 and have trample and haste" is now later than Turn to Frog's effect, so the Frog has
+# trample and haste - and still not the flying Turn to Frog took (CR 712.18). With the Behemoth's grant at the Oddity's
+# first timestamp the Frog would have no keyword.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Ulvenwald Oddity
+Ornithopter
+Black Lotus
+Forest x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Turn to Frog
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ulvenwald Oddity.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = (absent)
+? Bot1.Battlefield.Ulvenwald Oddity.Keywords = Haste; Trample
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ulvenwald Oddity.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Haste; Trample
+
+[Expect]
+Bot1.Battlefield.Ulvenwald Behemoth.Power = 8
+Bot1.Battlefield.Ornithopter.Keywords = Haste; Trample
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2

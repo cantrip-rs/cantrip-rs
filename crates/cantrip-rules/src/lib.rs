@@ -117,6 +117,8 @@ mod sideboard_tests;
 #[cfg(test)]
 mod morph_tests;
 #[cfg(test)]
+mod new_timestamp_tests;
+#[cfg(test)]
 mod face_down_reveal_tests;
 #[cfg(test)]
 mod prototype_tests;
