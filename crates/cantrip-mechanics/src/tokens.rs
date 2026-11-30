@@ -1992,6 +1992,15 @@ pub static ELEMENTAL_4_4_BLUE_RED: CardDef = CardDef {
     ..token!(Elemental)
 };
 
+/// The 5/5 red and green Elemental creature token. Omnath, Locus of Rage and Elemental Spectacle make it.
+pub static ELEMENTAL_5_5_RED_GREEN: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::Green).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(5),
+    toughness: Some(5),
+    ..token!(Elemental)
+};
+
 /// "Create a 1/1 green and white Kithkin creature token" as an ability's whole effect (CR 111.1, 701.7a): one, under its
 /// controller. Clachan Festival's {4}{W} ability and Goldmeadow Nomad print it.
 pub fn create_a_kithkin(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
