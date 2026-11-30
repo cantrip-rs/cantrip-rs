@@ -143,7 +143,8 @@ def land(args, slot, base, commits):
         try:
             git("fetch", "-q")
             now = git("rev-parse", "origin/main")
-            moved = [f for f in git("diff", "--name-only", base, now).splitlines() if not f.startswith(INERT)]
+            moved = [f for f in git("diff", "--name-only", base, now).splitlines()
+                     if not f.startswith(INERT) and not only_comments(base, now, f)]
             if not moved or not args.workspace:
                 return merge_and_push(args, commits)
         finally:
@@ -160,6 +161,16 @@ def land(args, slot, base, commits):
         commits = git("rev-list", "--reverse", f"{base}..HEAD", cwd=slot).split()
         gate(args, slot, wide)
     raise SystemExit("origin/main kept moving under the gate: nothing landed, run it again")
+
+
+def only_comments(base, now, path):
+    """Whether a Rust file's change between two commits touched nothing but comment lines and blank lines: a doc
+    comment naming one more card that prints a shared function is no reason to gate a shared-code landing again."""
+    if not path.endswith(".rs"):
+        return False
+    changed = [l[1:].strip() for l in git("diff", "-U0", base, now, "--", path).splitlines()
+               if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+    return bool(changed) and all(not l or l.startswith("//") for l in changed)
 
 
 def take_lock(name="cantrip-land.lock", stale=600, patience=900):
