@@ -1,0 +1,65 @@
+# Bloodchief Ascension: "At the beginning of each end step, if an opponent lost 2 or more life this turn, you may put a quest
+# counter" (CR 603.4, 119.3). Turn 1: Lava Dart costs Bot2 1 life, so the end step of Bot1's own turn gives no counter (an
+# object just under the limit). Turn 2 is Bot2's end step ("each end step"): Shock on Bot2 costs exactly 2, which qualifies, and
+# Bot1 accepts: one counter. Turn 3: Lightning Bolt costs 3, past the limit, the end step asks and Bot1 declines ("may"): still one. The
+# losses of the earlier turns never count again ("this turn"): Bot2 loses nothing on turn 4, and its end step asks nothing. The cast
+# of the enchantment is paid by the Jet alone, {B}, the pool checked right after.
+
+[Bot1 Deck]
+Bloodchief Ascension
+Mox Jet
+Mox Ruby
+Mox Ruby
+Lava Dart
+Shock
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodchief Ascension.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Bloodchief Ascension.Counters.Quest = (absent)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Bloodchief Ascension.Counters.Quest = 1
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Decline
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bloodchief Ascension.Counters.Quest = 1
+Bot2.Life = 14

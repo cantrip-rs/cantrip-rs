@@ -1,0 +1,116 @@
+# Bloodchief Ascension: "Whenever a card is put into an opponent's graveyard from anywhere, if this enchantment has three or more
+# quest counters on it, you may have that player lose 2 life. If you do, you gain 2 life" (CR 603.4, 119.3). Bot1 burns Bot2
+# on turns 1, 2 and 3 (Bolt, Shock on Bot2's own turn, Bolt) and takes the counter at each end step: 3 counters after turn 3.
+# Turn 2: Bot2's Lava Dart lands in Bot2's graveyard with one counter: nothing. Turn 4, with exactly three: Bot2's Shock
+# lands there and Bot1 accepts (Bot2 -2, Bot1 +2); Bot2's Lightning Bolt lands there and Bot1 declines (no change). Turn 5: Bot1's
+# own Bolt lands in Bot1's graveyard, no trigger ("an opponent's"): the life totals stay as the burn left them.
+# Turn 3, with two: Bot2's Shock lands in its graveyard and nothing triggers (a count just under three).
+# Life: Bot2 20-3-2-3 = 12, -2 drained = 10, -3 from the turn-5 Bolt = 7. Bot1 20-1 (Dart) -2 (Shock) = 17, -2 (Shock) +2 drained = 17, -3 (Bolt) = 14.
+
+[Bot1 Deck]
+Bloodchief Ascension
+Mox Jet
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Shock
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lava Dart
+Shock
+Shock
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodchief Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Bloodchief Ascension.Counters.Quest = 1
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lava Dart.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Bot2.Life = 17
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Bloodchief Ascension.Counters.Quest = 2
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Life = 17
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Bloodchief Ascension.Counters.Quest = 3
+? Bot2.Life = 12
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot2.Life = 10
+? Bot1.Life = 17
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot2.Life = 10
+? Bot1.Life = 14
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 7
+Bot2.Graveyard = Lightning Bolt; Shock; Shock; Lava Dart
+Bot1.Battlefield.Bloodchief Ascension.Counters.Quest = 3
