@@ -499,16 +499,38 @@ pub fn you_put_plus_one_counters_on_this(_: &dyn Query, me: &Asker, event: &Even
     }
 }
 
+/// "Whenever one or more +1/+1 counters are put on a creature you control" (CR 122.6, 603.2c, 603.10): put by anyone - this
+/// ability's controller, an opponent's spell, a permanent entering with them (CR 122.6, the rulings of Simic Ascendancy and
+/// Wildwood Scourge) - on a permanent that was a creature immediately after they were put (CR 603.10): the event's `types`,
+/// which a card in another zone has none of (CR 109.2), never the object as it is later - Haunted Screen puts its counters on
+/// a noncreature artifact and only then becomes a creature. The creature is under this ability's controller's control. The
+/// number put, as many as the replacement effects left (CR 614.1), is `data[0]` and the creature's id `data[1]`. The core
+/// announces the +1/+1 counters one player puts on one creature at once as one event; `.sums_per_subject()` makes it one
+/// trigger per creature per batch whoever put them, the numbers added up (CR 603.2c: counters put on two creatures at once
+/// trigger it twice). The `listens` mask is `EventMask::COUNTERS`. Simic Ascendancy, Shalai and Hallar and Moss-Pit Skeleton
+/// print it; Wildwood Scourge narrows it to another non-Hydra creature.
+pub fn plus_one_counters_put_on_a_creature_you_control(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::CountersPut { object, kind: CounterKind::PlusOne, amount, types, .. }
+            if *amount > 0 && types.has(CardType::Creature) && q.controller(*object) == me.controller =>
+        {
+            Some(Fired { subject: Target::Object(*object), data: [*amount as u32, object.0] })
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever you put one or more +1/+1 counters on a creature" (CR 122.6, 603.2c): the player who put them is the event's, so
 /// counters an opponent's spell or ability puts on a creature do not trigger it, while ones its controller puts on any creature
-/// (theirs or another player's, one entering with them included) do. The creature is the subject, the number put is `data[0]`
-/// and the creature's id `data[1]`, so `.once_per_batch().batch_by_data()` triggers once per creature however its counters were
-/// put. The `listens` mask is `EventMask::COUNTERS`. Earth Kingdom General prints it, and
-/// `you_put_plus_one_counters_on_a_creature_you_control` narrows it to creatures its controller controls.
-pub fn you_put_plus_one_counters_on_a_creature(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+/// (theirs or another player's, one entering with them included) do - a creature immediately after they were put, as
+/// `plus_one_counters_put_on_a_creature_you_control` reads it (CR 603.10). The creature is the subject, the number put is
+/// `data[0]` and the creature's id `data[1]`; one player's counters on one creature at once are one event, so it triggers
+/// once per creature however its counters were put. The `listens` mask is `EventMask::COUNTERS`. Earth Kingdom General prints
+/// it, and `you_put_plus_one_counters_on_a_creature_you_control` narrows it to creatures its controller controls.
+pub fn you_put_plus_one_counters_on_a_creature(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::CountersPut { object, kind: CounterKind::PlusOne, amount, by, .. }
-            if *amount > 0 && *by == me.controller && q.chars(*object).is(CardType::Creature) =>
+        Event::CountersPut { object, kind: CounterKind::PlusOne, amount, by, types, .. }
+            if *amount > 0 && *by == me.controller && types.has(CardType::Creature) =>
         {
             Some(Fired { subject: Target::Object(*object), data: [*amount as u32, object.0] })
         }
