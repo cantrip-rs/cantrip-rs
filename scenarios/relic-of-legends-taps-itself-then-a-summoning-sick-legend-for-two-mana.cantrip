@@ -1,0 +1,28 @@
+# Relic of Legends' two mana abilities, one after the other: "{T}: Add one mana of any color" taps the Relic for {R}, and with
+# the Relic already tapped "Tap an untapped legendary creature you control: Add one mana of any color" taps Rograkh, cast this
+# very turn, for {G} - tapping it is the Relic's cost, not Rograkh's own {T} (CR 302.6, the card's ruling). The pool is checked
+# after each activation: one mana each, of the color chosen.
+
+[Bot1 Deck]
+Black Lotus
+Relic of Legends
+Rograkh, Son of Rohgahh
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Relic of Legends.Cast
+Bot1.Battlefield.Relic of Legends.Activate(Ability: {T}; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Battlefield.Relic of Legends.Activate(Ability: Tap an untapped; Tap: Rograkh, Son of Rohgahh; Color: Green)
+? Bot1.Mana = {R}{G}
+
+[Expect]
+Bot1.Battlefield.Relic of Legends.Tapped = true
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Tapped = true
+Bot1.Battlefield.Rograkh, Son of Rohgahh.SummoningSick = true

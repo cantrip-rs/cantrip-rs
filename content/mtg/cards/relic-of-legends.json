@@ -1,0 +1,6 @@
+{
+  "name": "Relic of Legends",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add one mana of any color.\nTap an untapped legendary creature you control: Add one mana of any color."
+}

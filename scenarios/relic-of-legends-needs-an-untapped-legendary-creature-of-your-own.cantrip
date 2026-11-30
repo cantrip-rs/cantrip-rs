@@ -1,0 +1,38 @@
+# Relic of Legends' "Tap an untapped legendary creature you control" cost: with the Relic tapped for its own {T} ability, it is not
+# offered while Bot1 has only an untapped nonlegendary creature (Ornithopter), an untapped legendary noncreature (Mox Jasper) and
+# the opponent's untapped legendary creature (Bot2's Rograkh). Once Bot1 casts its own Rograkh, the ability taps it (the positive
+# control), and with that legend tapped it is refused again.
+
+[Bot1 Deck]
+Black Lotus
+Relic of Legends
+Ornithopter
+Mox Jasper
+Rograkh, Son of Rohgahh
+Island x14
+
+[Bot2 Deck]
+Rograkh, Son of Rohgahh
+Island x19
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Rograkh, Son of Rohgahh.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jasper.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Relic of Legends.Cast
+Bot1.Battlefield.Relic of Legends.Activate(Ability: {T}; Color: Blue)
+! Bot1.Battlefield.Relic of Legends.Activate
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Relic of Legends.Activate(Ability: Tap an untapped; Tap: Rograkh, Son of Rohgahh; Color: Black)
+? Bot1.Mana = {U}{B}
+! Bot1.Battlefield.Relic of Legends.Activate
+
+[Expect]
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Mox Jasper.Tapped = false
+Bot2.Battlefield.Rograkh, Son of Rohgahh.Tapped = false
