@@ -1,0 +1,85 @@
+# Simic Ascendancy: "At the beginning of your upkeep, if this enchantment has twenty or more growth counters on it, you win the
+# game" (CR 603.4, 104.2b). On turn 1 Bot1 casts Goldvein Hydra with X = 20 (Channel's life paying most of it): it enters
+# with twenty +1/+1 counters, and the Ascendancy gets twenty growth counters. Bot2's upkeep on turn 2 is not Bot1's: the game
+# goes on. At Bot1's upkeep on turn 3 the ability triggers, and Bot2 destroys the Ascendancy with Disenchant in response: it
+# had twenty growth counters as it last existed on the battlefield, so Bot1 still wins (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Channel
+Simic Ascendancy
+Goldvein Hydra
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Channel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Simic Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goldvein Hydra.Cast(X: 20)
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 1
+? Bot1.Battlefield.Goldvein Hydra.Counters.PlusOnePlusOne = 20
+? Bot1.Battlefield.Simic Ascendancy.Counters.Growth = 20
+[T2 Bot2.Main1]
+? Result = InProgress
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Simic Ascendancy)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Simic Ascendancy = (absent)
+? Result = InProgress
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Turn = 3
+Step = Upkeep

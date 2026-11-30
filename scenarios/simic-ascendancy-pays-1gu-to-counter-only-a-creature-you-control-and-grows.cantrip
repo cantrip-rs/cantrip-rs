@@ -1,0 +1,63 @@
+# Simic Ascendancy: "{1}{G}{U}: Put a +1/+1 counter on target creature you control" (CR 602.2, 122.1a), and the counter it puts
+# triggers its second ability - one growth counter for the one +1/+1 counter (CR 122.6). Cast for {G}{U} on turn 1 off two
+# Moxen (the pool checked empty after). On turn 1, with Forest, Mox Jet and Mox Ruby untapped (three mana, no blue), the
+# ability is not offered; on turn 3 the green sources are tapped in the upkeep, and in the draw step Mox Sapphire, Mox Jet and
+# Mox Ruby (three mana, no green) cannot pay it either. In the main phase Bot2's Ornithopter is no target, and the ability is
+# paid with exactly {U}{B}{G} from the pool, putting the counter on Bot1's own Ornithopter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ornithopter
+Simic Ascendancy
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Plains x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Simic Ascendancy.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Simic Ascendancy.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+[T3 Bot1.Draw]
+! Bot1.Battlefield.Simic Ascendancy.Activate(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Simic Ascendancy.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Simic Ascendancy.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Simic Ascendancy.Colors = Blue; Green
+Bot1.Battlefield.Simic Ascendancy.Types = Enchantment
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Simic Ascendancy.Counters.Growth = 1
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)

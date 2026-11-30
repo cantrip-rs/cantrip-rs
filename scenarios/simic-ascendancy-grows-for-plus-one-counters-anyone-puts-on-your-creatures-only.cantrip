@@ -1,0 +1,86 @@
+# Simic Ascendancy: "Whenever one or more +1/+1 counters are put on a creature you control, put that many growth counters on
+# this enchantment" (CR 122.6, 603.2). On turn 3 Bot1's Dwarven Armorer puts a +1/+0 counter on itself, a creature Bot1
+# controls: not a +1/+1 counter, so no growth counter. On turn 4 Bot2 casts Fleeting Flight on the Armorer - an opponent's
+# spell, still a +1/+1 counter put on a creature Bot1 controls: one growth counter - then another on Bot2's own Ornithopter
+# (none: not Bot1's creature), then Lightning Bolts the Armorer, whose counters The Ozolith takes: a +1/+1 counter put on a
+# noncreature artifact Bot1 controls adds none. The Ascendancy ends with the one growth counter.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Island
+Simic Ascendancy
+The Ozolith
+Dwarven Armorer
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Plains
+Ornithopter
+Fleeting Flight
+Fleeting Flight
+Lightning Bolt
+Plains x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Ozolith.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dwarven Armorer.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Simic Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Dwarven Armorer.Activate(Bot1.Battlefield.Dwarven Armorer)
+Bot1.Choose(Island)
+Bot1.Modes(+1/+0 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dwarven Armorer.Counters.Plus1Plus0 = 1
+? Stack.Count = 0
+? Bot1.Battlefield.Simic Ascendancy.Counters.Growth = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Fleeting Flight.Cast(Bot1.Battlefield.Dwarven Armorer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dwarven Armorer.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Simic Ascendancy.Counters.Growth = 1
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fleeting Flight.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dwarven Armorer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Simic Ascendancy.Counters.Growth = 1
+Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.The Ozolith.Counters.Plus1Plus0 = 1
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Dwarven Armorer; Island

@@ -1,0 +1,101 @@
+# Simic Ascendancy: "At the beginning of your upkeep, if this enchantment has twenty or more growth counters on it, you win the
+# game" - the intervening "if" is checked as the upkeep begins and again as the ability resolves (CR 603.4). On turn 1 Goldvein
+# Hydra enters with X = 19 +1/+1 counters: nineteen growth counters. At Bot1's upkeep on turn 3 the ability does not trigger;
+# Bot1 then activates the Ascendancy in that upkeep for the twentieth, too late for this upkeep (the ruling). Bot2's upkeep on
+# turn 4 is not Bot1's. At Bot1's upkeep on turn 5 the ability triggers, and Bot2 sacrifices Vampire Hexmage in response to
+# remove every counter from the Ascendancy: the condition no longer holds as it resolves, and Bot1 does not win (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Channel
+Simic Ascendancy
+Goldvein Hydra
+Island x10
+
+[Bot2 Deck]
+Swamp
+Vampire Hexmage
+Swamp
+Swamp x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Channel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Simic Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goldvein Hydra.Cast(X: 19)
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 2
+? Bot1.Battlefield.Simic Ascendancy.Counters.Growth = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Simic Ascendancy.Activate(Bot1.Battlefield.Goldvein Hydra)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+? Bot1.Battlefield.Simic Ascendancy.Counters.Growth = 20
+[T3 Bot1.Main1]
+? Result = InProgress
+[T4 Bot2.Main1]
+? Result = InProgress
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Vampire Hexmage.Cast
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Simic Ascendancy)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Simic Ascendancy.Counters.Growth = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Turn = 5
+Bot1.Battlefield.Simic Ascendancy.Counters.Growth = (absent)
+Bot1.Battlefield.Goldvein Hydra.Counters.PlusOnePlusOne = 20
+Stack.Count = 0

@@ -1,0 +1,68 @@
+# Simic Ascendancy: "put that many growth counters" is the number of +1/+1 counters actually put (CR 122.6, 614.1): Bot1's
+# Branching Evolution doubles them. On turn 3 Goldvein Hydra is cast with X = 2 and enters with twice that, four +1/+1
+# counters - counters it is given as it enters are counters put on it (CR 122.6, the ruling) - so four growth counters. On
+# turn 5 Test of Conviction puts a +1/+1 counter on each creature Bot1 controls, two each after doubling: one event for two
+# creatures, but the ability triggers once for each (CR 603.2c), two abilities of two growth counters each. Eight in all.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Branching Evolution
+Simic Ascendancy
+Goldvein Hydra
+Ornithopter
+Test of Conviction
+Island x10
+
+[Bot2 Deck]
+Plains x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Branching Evolution.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Simic Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Simic Ascendancy.Counters.Growth = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goldvein Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goldvein Hydra.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Simic Ascendancy.Counters.Growth = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Test of Conviction.Cast
+Bot1.Modes(Battle Stations)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Simic Ascendancy; Simic Ascendancy)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goldvein Hydra.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Simic Ascendancy.Counters.Growth = 8
