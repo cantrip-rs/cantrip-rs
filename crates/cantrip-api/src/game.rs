@@ -1825,6 +1825,11 @@ pub trait Game: Query {
     /// tap their own (Hylda of the Icy Crown, ruling 2023-09-01). Power Sink's "they tap all lands with mana abilities they
     /// control", Raiding Party's "each player may tap any number of untapped white creatures they control".
     fn tap_together_by_controllers(&mut self, permanents: &[ObjectId]);
+    /// `tap_together` for an effect that instructs a named player to tap permanents (CR 701.26a): `by` taps them,
+    /// whoever controls them and whoever controls the effect, so "whenever you tap an untapped creature an opponent controls"
+    /// sees `by` tap (Hylda of the Icy Crown, ruling 2023-09-01). Charismatic Conqueror's "they may tap that permanent",
+    /// where "they" is the opponent who controlled it as it entered, though control may have changed since.
+    fn tap_together_by(&mut self, by: PlayerId, permanents: &[ObjectId]);
     /// Untaps a permanent (CR 701.26b). One with a stun counter on it has one removed instead (CR 122.1d).
     fn untap(&mut self, permanent: ObjectId);
     /// Untaps permanents simultaneously (CR 701.26b, 603.2c). Prohibitions and stun replacements are determined before

@@ -62,6 +62,8 @@ mod history_event_kind_tests;
 #[cfg(test)]
 mod untap_together_tests;
 #[cfg(test)]
+mod tap_by_tests;
+#[cfg(test)]
 mod attacking_tokens_tests;
 mod attach;
 #[cfg(test)]
@@ -3494,6 +3496,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn tap_together_by_controllers(&mut self, permanents: &[ObjectId]) {
         ops::tap_together_by_controllers(self, permanents);
+    }
+
+    fn tap_together_by(&mut self, by: PlayerId, permanents: &[ObjectId]) {
+        ops::tap_together(self, permanents, by);
     }
 
     fn untap(&mut self, permanent: ObjectId) {
