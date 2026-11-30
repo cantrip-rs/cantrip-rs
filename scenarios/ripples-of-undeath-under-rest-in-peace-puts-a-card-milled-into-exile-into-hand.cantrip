@@ -1,0 +1,51 @@
+# Ripples of Undeath: "mill three cards. Then you may pay {1} and 3 life. If you do, put a card from among those cards into
+# your hand." Under Bot1's Rest in Peace, Ornithopter, Grizzly Bears and Memnite are milled into exile instead of the
+# graveyard (CR 614.1a). Exile is a public zone, so "those cards" are found there (CR 701.17c): Bot1 pays and puts Memnite
+# from exile into its hand, and the other two stay exiled (Bot2's Mountain, discarded at its turn-2 cleanup, is exiled too).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Rest in Peace
+Ripples of Undeath
+Island
+Swamp
+Ornithopter
+Grizzly Bears
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ripples of Undeath.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears; Memnite; Mountain; Ornithopter
+Bot1.PayCost
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand = Island; Memnite; Swamp
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 10
+Exile = Grizzly Bears; Mountain; Ornithopter

@@ -1,0 +1,61 @@
+# Ripples of Undeath: "At the beginning of your first main phase, mill three cards. Then you may pay {1} and 3 life. If you
+# do, put a card from among those cards into your hand." Cast on turn 1 (past that turn's first main phase), it triggers in
+# Bot1's turn-3 first main phase and not in Bot2's turn 2 (the library count). Bot1 mills Ornithopter, Grizzly Bears and
+# Memnite (CR 701.17a), seen milled before the payment is asked (608.2c "then"), pays {1} and 3 life from a pool of {W}{W} -
+# one {W} left, so the cost is neither {2} nor nothing, and no {B} (CR 118.12, 119.4) - then must choose one of the three
+# milled cards: none at all is refused, and so are Dark Ritual, in Bot1's graveyard since turn 1, and Bot2's Lightning Bolt,
+# discarded at its turn-2 cleanup; Memnite, the last milled, goes to Bot1's hand (CR 701.17c), the other two stay.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Dark Ritual
+Ripples of Undeath
+Island
+Island
+Swamp
+Ornithopter
+Grizzly Bears
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mountain x7
+Lightning Bolt
+Mountain x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ripples of Undeath.Cast
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+? Bot1.Life = 20
+Bot1.PayCost
+! Bot1.Choose()
+! Bot1.Choose(Dark Ritual)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Memnite)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand = Island; Island; Memnite; Swamp
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard.Ornithopter.Power = 0
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Library.Count = 10
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,52 @@
+# Ripples of Undeath: "Then you may pay {1} and 3 life. If you do, put a card from among those cards into your hand." Bot1
+# mills Ornithopter, Grizzly Bears and Memnite, then makes the {1} while asked with Molt Tender's mana ability ("{T}, Exile a
+# card from your graveyard: Add one mana of any color", CR 605.3a), exiling the milled Memnite. The Memnite in exile is a new
+# object (CR 400.7), no longer one of the milled cards found where they went (CR 701.17c): it is not offered, and Grizzly
+# Bears, one of the two still milled, is put into the hand.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Ripples of Undeath
+Molt Tender
+Island
+Island
+Swamp
+Ornithopter
+Grizzly Bears
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Molt Tender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ripples of Undeath.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Molt Tender.Activate(Ability: Exile a card; Color: Green)
+Bot1.Choose(Memnite)
+? Exile = Memnite
+Bot1.PayCost
+! Bot1.Choose(Memnite)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand = Grizzly Bears; Island; Island; Swamp
+Exile = Memnite
+Bot1.Graveyard.Count = 1
+Bot1.Graveyard.Ornithopter.Power = 0
