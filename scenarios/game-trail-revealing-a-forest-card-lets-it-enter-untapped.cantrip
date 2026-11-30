@@ -1,0 +1,24 @@
+# Game Trail: "you may reveal a Mountain or Forest card from your hand" (CR 701.20a, 614.1d) - the second subtype
+# qualifies as the first does. Bot1's hand holds a Forest and no Mountain, and revealing the Forest leaves Game Trail
+# untapped and able to tap for mana at once, so a filter that took only Mountains fails here.
+
+[Bot1 Deck]
+Game Trail
+Forest
+Island x18
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Game Trail.Play
+Bot1.Accept
+Bot1.Choose(Forest)
+? Bot1.Revealed = Forest
+Bot1.Battlefield.Game Trail.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Game Trail.Tapped = true
+Bot1.Hand.Count = 6

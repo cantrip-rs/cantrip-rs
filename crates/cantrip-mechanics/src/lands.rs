@@ -238,8 +238,8 @@ pub fn enters_tapped_unless_you_control_either<const A: u16, const B: u16>(g: &m
 
 /// "As this land enters, you may reveal a [land type] or [land type] card from your hand. If you don't, this land enters
 /// tapped" (CR 614.1d, 701.20a): the player is asked whether to reveal, then which matching card, each type read through the
-/// land's words (CR 612.2). Foreboding Ruins, Fortified Village, Port Town and the Snarl cycle (Shineshadow, Frostboil,
-/// Furycalm, Vineglimmer) print it.
+/// land's words (CR 612.2). Choked Estuary, Foreboding Ruins, Fortified Village, Game Trail, Port Town and the Snarl cycle
+/// (Shineshadow, Frostboil, Furycalm, Vineglimmer) print it.
 pub fn enters_tapped_unless_you_reveal<const A: u16, const B: u16>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     let (a, b) = (word(g, entering.object, A), word(g, entering.object, B));
     let controller = entering.controller;

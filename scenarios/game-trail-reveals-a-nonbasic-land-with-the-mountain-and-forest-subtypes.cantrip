@@ -1,0 +1,23 @@
+# "You may reveal any land card with either or both of the appropriate subtypes. It doesn't have to be a basic land"
+# (ruling, CR 205.3i, 701.20a): Bot1 reveals Stomping Ground, whose type line is "Land - Mountain Forest", so Game
+# Trail enters untapped; the revealed card stays in Bot1's hand.
+
+[Bot1 Deck]
+Game Trail
+Stomping Ground
+Island x18
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Game Trail.Play
+Bot1.Accept
+Bot1.Choose(Stomping Ground)
+? Bot1.Revealed = Stomping Ground
+? Bot1.Battlefield.Game Trail.Tapped = false
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Game Trail.Tapped = false
+Bot1.Hand.Count = 6

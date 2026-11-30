@@ -1,0 +1,32 @@
+# Game Trail: "As this land enters, you may reveal a Mountain or Forest card from your hand. If you don't, this land
+# enters tapped. {T}: Add {R} or {G}" (CR 614.1d, 701.20a, 605.1a). Bot1's hand holds a Mountain and no Forest, and
+# revealing the Mountain leaves Game Trail untapped; on turns 3 and 5 it taps for {R} and for {G}, each the single mana
+# the {T} buys, and it offers no white.
+
+[Bot1 Deck]
+Game Trail
+Mountain
+Island x18
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Game Trail.Play
+Bot1.Accept
+Bot1.Choose(Mountain)
+? Bot1.Revealed = Mountain
+? Bot2.Revealed = (absent)
+? Bot1.Battlefield.Game Trail.Tapped = false
+? Bot1.Hand.Count = 6
+[T3 Bot1.Main1]
+Bot1.Battlefield.Game Trail.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Game Trail.Activate(Color: White)
+Bot1.Battlefield.Game Trail.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Game Trail.Tapped = true

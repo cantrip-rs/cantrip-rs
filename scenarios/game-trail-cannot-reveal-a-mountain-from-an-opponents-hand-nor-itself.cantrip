@@ -1,0 +1,27 @@
+# "a Mountain or Forest card from your hand" (CR 701.20a, 205.3i): Bot2's hand holds Mountains and Forests but Bot1's
+# holds none - an Island or a Plains is no Mountain or Forest, and the other Game Trail in Bot1's hand cannot be revealed
+# either, because a land is not a Mountain or a Forest just because it can make the corresponding mana (ruling). So
+# Bot1 reveals nothing, Bot2's hand stays where it is, and this one enters tapped.
+
+[Bot1 Deck]
+Game Trail
+Game Trail
+Island
+Plains x17
+
+[Bot2 Deck]
+Mountain
+Forest x19
+
+[Actions]
+Bot1.Hand.Game Trail.Play
+Bot1.Accept
+? Bot1.Revealed = (absent)
+? Bot2.Revealed = (absent)
+? Bot1.Battlefield.Game Trail.Tapped = true
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Game Trail.Tapped = true
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7

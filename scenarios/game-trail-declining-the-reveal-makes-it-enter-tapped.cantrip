@@ -1,0 +1,22 @@
+# "you may reveal ... If you don't, this land enters tapped" (CR 614.1d): Bot1 holds a Mountain and a Forest but declines
+# the reveal, so Game Trail enters the battlefield tapped and cannot be tapped for mana that turn.
+
+[Bot1 Deck]
+Game Trail
+Mountain
+Forest
+Island x17
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Game Trail.Play
+Bot1.Decline
+? Bot1.Revealed = (absent)
+? Bot1.Battlefield.Game Trail.Tapped = true
+! Bot1.Battlefield.Game Trail.Activate(Color: Red)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Game Trail.Tapped = true
