@@ -1,0 +1,89 @@
+# Spore Frog, sacrificed on the opponent's turn after blockers are declared (CR 117.1b), prevents all combat damage that
+# turn (CR 615.1): Bot2's Memnites attacking Bot1 and Bot1's Wrenn and Six deal none, and neither does the blocked one nor
+# Bot1's blocking Grizzly Bears, so both survive. It is combat damage alone: Bot2's Lightning Bolt after combat still deals
+# 3 to Bot1. The Frog dies (CR 701.21a, 700.4), so Blood Artist's trigger sees it. The Frog costs {G}: a Mox Jet alone
+# cannot cast it, a Forest's {G} exactly does.
+[Bot1 Deck]
+Mox Jet
+Spore Frog
+Forest
+Black Lotus
+Grizzly Bears
+Blood Artist
+Wrenn and Six
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Spore Frog.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Spore Frog.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Wrenn and Six; Memnite#3 > Bot1)
+Bot1.Block(Grizzly Bears > Memnite#3)
+[T4 Bot2.Blockers]
+Bot1.Battlefield.Spore Frog.Activate
+Bot1.Target(Bot2)
+? Bot1.Graveyard = Spore Frog; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.End]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 19
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 3
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield.Count = 4
+Bot1.Graveyard = Spore Frog; Black Lotus

@@ -1,0 +1,8 @@
+{
+  "name": "Spore Frog",
+  "manaCost": "{G}",
+  "type": "Creature — Frog",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Prevent all combat damage that would be dealt this turn."
+}

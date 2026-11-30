@@ -1,0 +1,45 @@
+# Spore Frog's cost is the sacrifice alone, so the Frog pays it tapped as an attacker (no {T}, CR 302.6), in the declare
+# attackers step on its controller's own turn, before blockers (CR 117.1b). The prevention covers combat damage dealt to and
+# by creatures declared as blockers afterwards: Bot2's Memnite blocks Bot1's and neither dies (CR 615.1). It lasts this turn
+# only (CR 514.2): two turns later the same Memnite, unblocked, deals Bot2 1 damage.
+[Bot1 Deck]
+Forest
+Spore Frog
+Memnite
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Spore Frog.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Bot1.Battlefield.Spore Frog.Power = 1
+? Bot1.Battlefield.Spore Frog.Toughness = 1
+? Bot1.Battlefield.Spore Frog.Types = Creature
+? Bot1.Battlefield.Spore Frog.Subtypes = Frog
+? Bot1.Battlefield.Spore Frog.Colors = Green
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spore Frog; Memnite > Bot2)
+? Step = Attackers
+? Bot1.Battlefield.Spore Frog.Tapped = true
+Bot1.Battlefield.Spore Frog.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Bot2.Battlefield.Memnite > Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield.Memnite.Damage = 0
+? Bot2.Battlefield.Memnite.Damage = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Spore Frog
