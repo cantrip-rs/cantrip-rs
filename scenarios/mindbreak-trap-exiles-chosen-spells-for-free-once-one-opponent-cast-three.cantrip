@@ -1,0 +1,55 @@
+# Mindbreak Trap's {0} way needs ONE opponent to have cast three or more spells this turn (CR 118.9, 601.2i). Bot1 casts three
+# spells of its own on turn 1 and still cannot pay {0} (own casts do not count); on turn 2 Bot2 has cast two spells and Bot1
+# still cannot, then a third (each earlier one resolved as the next was cast, being sorcery speed): Bot1 casts Bolt and then Mindbreak Trap for {0} (pool checked right after), aiming at Bot2's
+# Ornithopter and Bot1's own Bolt (not Bot2's Zuran Orb ability on the stack, which is no spell) - "any number of target spells"; the exiled
+# spells are not countered, they just leave the stack (CR 701.13, 400.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mindbreak Trap
+Lightning Bolt
+Island x2
+Island x13
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Ornithopter
+Zuran Orb
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+! Bot1.Hand.Mindbreak Trap.Cast(Mana: short)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+! Bot1.Hand.Mindbreak Trap.Cast(Mana: short)
+Bot2.Hand.Zuran Orb.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Zuran Orb.Activate
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mindbreak Trap.Cast(Ability: Pay {0})
+! Bot1.Target(Stack.Zuran Orb)
+Bot1.Target(Bot2.Stack.Ornithopter; Bot1.Stack.Lightning Bolt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Exile = Lightning Bolt; Ornithopter
+Bot1.Graveyard = Mindbreak Trap
+Bot1.Hand.Count = 2
+Bot2.Life = 22
+Bot2.Battlefield = Memnite; Phyrexian Walker; Zuran Orb
+Bot2.Graveyard = Island
+Stack.Count = 0

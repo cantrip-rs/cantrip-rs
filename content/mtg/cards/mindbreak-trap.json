@@ -1,0 +1,6 @@
+{
+  "name": "Mindbreak Trap",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant — Trap",
+  "oracleText": "If an opponent cast three or more spells this turn, you may pay {0} rather than pay this spell's mana cost.\nExile any number of target spells."
+}

@@ -1,0 +1,49 @@
+# Mindbreak Trap's {0} way asks about spells cast THIS turn (CR 601.2i). Bot2 casts three spells on turn 2 and Bot1 holds the
+# Trap; on turn 3 those casts are an earlier turn's, so Bot1 (with only Moxen, unable to pay {2}{U}{U}) cannot cast it.
+# Beside it, on turn 4 Bot2 casts three spells again and the Trap is cast for {0}, with no target at all ("any number" takes
+# none): the Trap goes to the graveyard and the last spell is not exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mindbreak Trap
+Island x16
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Ornithopter
+Memnite
+Phyrexian Walker
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Mindbreak Trap.Cast(Mana: short)
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Hand.Mindbreak Trap.Cast(Ability: Pay {0})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Mindbreak Trap
+Exile =
+Bot2.Battlefield.Count = 6
+Stack.Count = 0

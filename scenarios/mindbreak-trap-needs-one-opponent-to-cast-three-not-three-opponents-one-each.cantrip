@@ -1,0 +1,57 @@
+# Mindbreak Trap's {0} way needs a SINGLE opponent to have cast three or more spells this turn (the 2025-09-19 ruling: "three
+# opponents each casting a single spell won't work"). In a four-player game, on Bot4's turn Bot4 casts Memnite, Bot2 Opt and
+# Bot3 Lightning Bolt: three spells by opponents, one each, and Bot1 (with only Moxen, unable to pay {2}{U}{U}) still cannot
+# cast the Trap. Then Bot4 casts Ornithopter and Phyrexian Walker, its third spell, and Bot1 casts the Trap for {0} - any
+# opponent counts, not only the next in turn order - exiling the Walker.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mindbreak Trap
+Island x16
+
+[Bot2 Deck]
+Island
+Opt
+Island x18
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Bot4 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot3.Hand.Mountain.Play
+[T4 Bot4.Main1]
+Bot4.Hand.Memnite.Cast
+Bot2.Hand.Opt.Cast
+Bot2.Battlefield.Island.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Battlefield.Mountain.Activate
+! Bot1.Hand.Mindbreak Trap.Cast(Mana: short)
+Bot4.Hand.Ornithopter.Cast
+Bot4.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mindbreak Trap.Cast(Ability: Pay {0})
+Bot1.Target(Bot4.Stack.Phyrexian Walker)
+? Bot1.Mana =
+[T4 Bot4.Main2]
+
+[Expect]
+Exile = Phyrexian Walker
+Bot1.Graveyard = Mindbreak Trap
+Bot1.Life = 17
+Bot2.Graveyard = Opt
+Bot3.Graveyard = Lightning Bolt
+Bot4.Battlefield = Memnite; Ornithopter
+Stack.Count = 0
