@@ -1,0 +1,72 @@
+# Tekuthal, Inquiry Dominus: "If you would proliferate, proliferate twice instead." (CR 701.34a, 614.1a). Bot1's Ripples of
+# Potential proliferates once; under Tekuthal that is two proliferates, one after the other, each a whole proliferate with its
+# own choice (CR 614.6). In the first Bot1 chooses its Everflowing Chalice and Bot2's Selfless Police Captain; between the two
+# the first has already put its counters (the Chalice has two, the Walking Ballista still one). In the second it chooses its
+# Ballista and the Captain again: the Captain, chosen in both, gets two counters (three in all). There is no third proliferate
+# (the one replaced does not happen, and Tekuthal does not apply to the two it made, CR 614.5). Both proliferates are the
+# spell's, so the permanents that had a counter put on them "this way" are those of either: Bot1 phases out the Chalice (from
+# the first) and the Ballista (from the second). Tekuthal has flying.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Tekuthal, Inquiry Dominus
+Everflowing Chalice
+Walking Ballista
+Ripples of Potential
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Selfless Police Captain
+Plains x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tekuthal, Inquiry Dominus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Selfless Police Captain.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ripples of Potential.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice; Bot2.Battlefield.Selfless Police Captain)
+? Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Selfless Police Captain.Counters.PlusOnePlusOne = 2
+Bot1.Target(Bot1.Battlefield.Walking Ballista; Bot2.Battlefield.Selfless Police Captain)
+! Bot1.Target
+Bot1.Choose(Everflowing Chalice; Walking Ballista)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.PhasedOut = Everflowing Chalice; Walking Ballista
+Bot1.PhasedOut.Everflowing Chalice.Counters.Charge = 2
+Bot1.PhasedOut.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Selfless Police Captain.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Tekuthal, Inquiry Dominus.Keywords = Flying

@@ -1,0 +1,115 @@
+# Tekuthal, Inquiry Dominus: "{1}{U/P}{U/P}, Remove three counters from among other artifacts, creatures, and planeswalkers
+# you control: Put an indestructible counter on Tekuthal." (CR 118.3, 107.4f, 122.1b, 602.2b)
+# Bot1 has Gemstone Mine (a land, with mining counters) and a Selfless Police Captain (a creature, one +1/+1 counter); on turn 3
+# an Everflowing Chalice (an artifact, one charge counter). With two counters among its other artifacts and creatures, and
+# the Mine's left out, the ability can't be activated, though Bot1 has the mana and life for its cost. On turn 5 Kiora,
+# Behemoth Beckoner (a planeswalker, seven loyalty) arrives: Bot1 pays {1} with Mox Sapphire and each {U/P} with 2 life, may
+# not take a counter off the Mine, and takes one each off the Chalice, the Captain and Kiora. On Bot2's turn 8, in its upkeep
+# (an activated ability with no timing restriction), Bot1 pays {1}{U}{U} with an Island, Mox Sapphire and Mox Pearl, leaving
+# its pool empty, may not take a counter off Tekuthal (not "other") nor off Bot2's Walking Ballista (not its own), and takes
+# three off Kiora. With two indestructible counters Tekuthal survives Bot2's Murder (CR 702.12b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Tekuthal, Inquiry Dominus
+Mox Pearl
+Selfless Police Captain
+Gemstone Mine
+Everflowing Chalice
+Mox Emerald
+Kiora, Behemoth Beckoner
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Walking Ballista
+Mox Jet
+Murder
+Swamp x15
+
+[Actions]
+Bot1.Hand.Gemstone Mine.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tekuthal, Inquiry Dominus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gemstone Mine.Activate(Color: White)
+Bot1.Hand.Selfless Police Captain.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gemstone Mine.Counters.Mining = 2
+! Bot1.Battlefield.Tekuthal, Inquiry Dominus.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gemstone Mine.Activate(Color: Blue)
+Bot1.Hand.Kiora, Behemoth Beckoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Tekuthal, Inquiry Dominus.Activate
+Bot1.Modes(1; 2)
+! Bot1.RemoveCounters(Gemstone Mine: 1; Everflowing Chalice: 1; Selfless Police Captain: 1)
+Bot1.RemoveCounters(Everflowing Chalice: 1; Selfless Police Captain: 1; Kiora, Behemoth Beckoner: 1)
+? Bot1.Life = 16
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tekuthal, Inquiry Dominus.Counters.Indestructible = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Upkeep]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tekuthal, Inquiry Dominus.Activate
+! Bot1.RemoveCounters(Tekuthal, Inquiry Dominus: 1; Kiora, Behemoth Beckoner: 2)
+! Bot1.RemoveCounters(Walking Ballista: 1; Kiora, Behemoth Beckoner: 2)
+Bot1.RemoveCounters(Kiora, Behemoth Beckoner: 3)
+? Bot1.Mana =
+? Turn = 8
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Tekuthal, Inquiry Dominus)
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Tekuthal, Inquiry Dominus.Counters.Indestructible = 2
+Bot1.Battlefield.Tekuthal, Inquiry Dominus.Keywords = Flying; Indestructible
+Bot1.Battlefield.Kiora, Behemoth Beckoner.Counters.Loyalty = 3
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = (absent)
+Bot1.Battlefield.Selfless Police Captain.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Gemstone Mine.Counters.Mining = 1
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Murder

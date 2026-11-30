@@ -1,0 +1,50 @@
+# Tekuthal, Inquiry Dominus: "If you would proliferate" - only its controller's proliferates are replaced (CR 614.1a, 109.5).
+# Bot1 has Tekuthal and an Everflowing Chalice with one charge counter. On turn 2 Bot2 casts Tezzeret's Gambit (Black Lotus's
+# {B}{B}{B} and Mox Sapphire's {U}) and proliferates once, choosing Bot1's Chalice: one question, no second proliferate, and
+# the Chalice has two counters, not three.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Tekuthal, Inquiry Dominus
+Everflowing Chalice
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Tezzeret's Gambit
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tekuthal, Inquiry Dominus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tezzeret's Gambit.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Everflowing Chalice)
+! Bot2.Target
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot2.Graveyard = Tezzeret's Gambit; Black Lotus
