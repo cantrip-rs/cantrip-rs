@@ -1,8 +1,9 @@
-# Planetarium of Wan Shi Tong: "You may cast that card" - a land is never cast (CR 305.9, 601.2), so with a land on top
-# of the library the trigger looks at it and asks nothing. Bot1 puts the Planetarium out on turn 1 with Sol Ring, Black
-# Lotus and Mox Jet, activates it with Mox Pearl and scries 2, keeping Island on top and putting Counterspell on the
-# bottom. The trigger looks at the Island (`Bot1.Looked`) and no "may cast" is asked (`! Bot1.Accept`; the scenarios in
-# which a nonland card is on top are asked). The Island stays on top.
+# Planetarium of Wan Shi Tong: "You may cast that card" - a land is never cast (CR 305.9, 601.2), but the question is
+# asked all the same: the library is a hidden zone (CR 400.2), and asking only of a castable card would tell Bot2 when
+# the top card is a land. Bot1 puts the Planetarium out on turn 1 with Sol Ring, Black Lotus and Mox Jet, activates it
+# with Mox Pearl and scries 2, keeping Island on top and putting Counterspell on the bottom. The trigger looks at the
+# Island (`Bot1.Looked`), Bot1 says yes (`Bot1.Accept`, a line that fails if nothing is asked), and nothing is cast: the
+# Island stays on top.
 
 [Bot1 Deck]
 Mox Sapphire
@@ -42,7 +43,7 @@ Bot1.Pass
 Bot1.Arrange(Island | Counterspell)
 ? Stack.Count = 1
 Bot1.Pass
-! Bot1.Accept
+Bot1.Accept
 
 [Expect]
 Turn = 1

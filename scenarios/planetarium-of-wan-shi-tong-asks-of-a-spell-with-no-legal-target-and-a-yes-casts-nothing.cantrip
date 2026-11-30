@@ -1,7 +1,9 @@
 # Planetarium of Wan Shi Tong: a spell with no legal target can't be cast (CR 601.2c), so with Swords to Plowshares on top
-# and no creature on the battlefield the trigger looks at it and asks nothing (`! Bot1.Accept`). Bot1 puts the Planetarium
-# out on turn 1 (Sol Ring, Black Lotus, Mox Jet), activates it with Mox Pearl and scries 2, keeping Swords to Plowshares
-# on top. The scenarios with a castable card on top are asked. Swords stays on top.
+# and no creature on the battlefield nothing can be cast - but the question is asked all the same: the library is a
+# hidden zone (CR 400.2), and asking only of a castable card would tell Bot2 something of the top card. Bot1 puts the
+# Planetarium out on turn 1 (Sol Ring, Black Lotus, Mox Jet), activates it with Mox Pearl and scries 2, keeping Swords to
+# Plowshares on top. Bot1 says yes (`Bot1.Accept`, a line that fails if nothing is asked), nothing is cast, and Swords
+# stays on top.
 
 [Bot1 Deck]
 Mox Sapphire
@@ -41,7 +43,7 @@ Bot1.Pass
 Bot1.Arrange(Swords to Plowshares | Counterspell)
 ? Stack.Count = 1
 Bot1.Pass
-! Bot1.Accept
+Bot1.Accept
 
 [Expect]
 Turn = 1

@@ -25,14 +25,13 @@ fn you_scry_or_surveil_not_yet_cast(q: &dyn Query, me: &Asker, event: &Event) ->
 /// resolves or not at all (CR 608.2g, the ruling), its targets chosen and its mandatory additional costs paid as for any
 /// cast, X being 0 (CR 118.9, 107.3b); a land can't be cast. "Only once each turn" limits the triggering alone (CR
 /// 603.2h): a trigger already on the stack when a card is cast with another still offers its cast. Its source having
-/// left the battlefield changes nothing (CR 113.7a).
+/// left the battlefield changes nothing (CR 113.7a). The question is asked whatever the card is: the library is a hidden
+/// zone (CR 400.2), and asking only when the card can be cast would tell the other players when it is a land. A yes to a
+/// card that can't be cast casts nothing, as a no does.
 fn look_and_cast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let Some(&top) = top_of_library(g, you, 1).first() else { return Ok(()) };
     g.look_at(you, &[top]);
-    if !g.could_cast_during_resolution(top) {
-        return Ok(());
-    }
     if ask_may(g, you, top, Purpose::CastFree)? && g.cast_during_resolution(top, Some(ManaCost::ZERO))? {
         g.note_done(item.object, item.ability, you);
     }

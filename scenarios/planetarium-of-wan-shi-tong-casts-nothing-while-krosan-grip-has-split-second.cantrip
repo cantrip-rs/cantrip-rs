@@ -3,8 +3,10 @@
 # with split second is on the stack"). Triggered abilities still trigger (CR 702.61b). Turn 5: Bot1 casts Krosan Grip at
 # Bot2's Mox Pearl; Dragon's Rage Channeler's "whenever you cast a noncreature spell, surveil 1" goes above it, keeps
 # Ornithopter on top, and the surveil triggers Planetarium of Wan Shi Tong above the Grip. It looks at the Ornithopter but
-# may not cast it: Bot1 is asked nothing. Once the Grip has resolved (the control), the Planetarium's own scry triggers it
-# again - nothing was cast with it this turn - and Bot1 casts the Ornithopter without paying its mana cost.
+# may not cast it. Bot1 is asked all the same (the library is a hidden zone, CR 400.2: whether a question comes must not
+# depend on the card) and says yes, and nothing is cast (`? Stack = Krosan Grip`). Once the Grip has resolved (the
+# control), the Planetarium's own scry triggers it again - nothing was cast with it this turn - and Bot1 casts the
+# Ornithopter without paying its mana cost.
 
 [Bot1 Deck]
 Forest
@@ -51,7 +53,7 @@ Bot2.Pass
 Bot1.Arrange(Ornithopter |)
 ? Stack.Count = 2
 Bot1.Pass
-! Bot1.Accept
+Bot1.Accept
 ? Stack = Krosan Grip
 Bot1.Pass
 Bot2.Pass
