@@ -1,0 +1,37 @@
+# X counts the enchantments as the ability resolves, through the layers (CR 605.1a, 613.1d), and may be zero. Bot2's Swift
+# Reconfiguration makes Bot1's Sanctum Weaver a Vehicle artifact that loses its other card types but keeps its ability: Bot1 then
+# controls no enchantment (the Aura is Bot2's), so tapping the Weaver adds no mana - not one for the Weaver's printed type, and not
+# one for Bot2's Aura.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Sanctum Weaver
+Island x17
+
+[Bot2 Deck]
+Mox Pearl
+Swift Reconfiguration
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanctum Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Sanctum Weaver)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sanctum Weaver.Types = Artifact
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sanctum Weaver.Activate(Color: Green)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Sanctum Weaver.Tapped = true
