@@ -1,9 +1,11 @@
-# "you may reveal ... If you don't, this land enters tapped" (CR 614.1d): Bot1 declines the reveal, so Shineshadow
-# Snarl enters the battlefield tapped and cannot be tapped for mana that turn.
+# "you may reveal ... If you don't, this land enters tapped" (CR 614.1d): Bot1 holds a Plains and a Swamp but declines
+# the reveal, so Shineshadow Snarl enters the battlefield tapped and cannot be tapped for mana that turn.
 
 [Bot1 Deck]
 Shineshadow Snarl
-Island x19
+Plains
+Swamp
+Island x17
 
 [Bot2 Deck]
 Island x20

@@ -1,0 +1,32 @@
+# Necroblossom Snarl: "you may reveal a Swamp or Forest card from your hand" (CR 701.20a, 205.3i) - the Forest subtype
+# qualifies as the Swamp one does, and only the subtype counts: Karplusan Forest (a land with no subtypes) and Forest Bear
+# (a creature) carry the word only in their names, and Foggy Bottom Swamp (no subtypes) only makes black mana, so none of
+# them may be revealed. Bot1 reveals the Forest, and the Snarl enters untapped and taps for {G} at once.
+
+[Bot1 Deck]
+Necroblossom Snarl
+Forest
+Karplusan Forest
+Forest Bear
+Foggy Bottom Swamp
+Island x15
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Necroblossom Snarl.Play
+Bot1.Accept
+! Bot1.Choose(Karplusan Forest)
+! Bot1.Choose(Forest Bear)
+! Bot1.Choose(Foggy Bottom Swamp)
+Bot1.Choose(Forest)
+? Bot1.Revealed = Forest
+? Bot1.Battlefield.Necroblossom Snarl.Tapped = false
+Bot1.Battlefield.Necroblossom Snarl.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Necroblossom Snarl.Tapped = true
+Bot1.Hand.Count = 6

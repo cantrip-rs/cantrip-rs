@@ -1,0 +1,24 @@
+# "you may reveal ... If you don't, this land enters tapped" (CR 614.1c, 701.20a): Bot1 holds a Swamp and a Forest but
+# declines the reveal, so Necroblossom Snarl enters the battlefield tapped, nothing is revealed, and it cannot be tapped
+# for mana that turn.
+
+[Bot1 Deck]
+Necroblossom Snarl
+Swamp
+Forest
+Island x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Necroblossom Snarl.Play
+Bot1.Decline
+? Bot1.Revealed = (absent)
+? Bot1.Battlefield.Necroblossom Snarl.Tapped = true
+! Bot1.Battlefield.Necroblossom Snarl.Activate(Color: Black)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Necroblossom Snarl.Tapped = true
+Bot1.Hand.Count = 6

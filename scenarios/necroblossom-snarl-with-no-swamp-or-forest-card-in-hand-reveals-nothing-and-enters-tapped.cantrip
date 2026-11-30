@@ -1,0 +1,30 @@
+# "a Swamp or Forest card from your hand" (CR 701.20a, 614.1c): Bot2's hand holds Swamps and Forests but Bot1's holds
+# none - the other Necroblossom Snarl has no land subtypes (ruling), and Karplusan Forest, Forest Bear and Foggy Bottom
+# Swamp carry the words only in their names. Bot1 is still asked (whether it is asked tells no one what its hand holds,
+# CR 400.2) and accepts, but there is nothing to reveal: nothing is revealed, Bot2's hand stays where it is, and the
+# Snarl enters tapped.
+
+[Bot1 Deck]
+Necroblossom Snarl
+Necroblossom Snarl
+Karplusan Forest
+Forest Bear
+Foggy Bottom Swamp
+Island x15
+
+[Bot2 Deck]
+Swamp
+Forest x19
+
+[Actions]
+Bot1.Hand.Necroblossom Snarl.Play
+Bot1.Accept
+? Bot1.Revealed = (absent)
+? Bot2.Revealed = (absent)
+? Bot1.Battlefield.Necroblossom Snarl.Tapped = true
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Necroblossom Snarl.Tapped = true
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7

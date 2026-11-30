@@ -1,0 +1,29 @@
+# Necroblossom Snarl: "As this land enters, you may reveal a Swamp or Forest card from your hand. If you don't, this land
+# enters tapped. {T}: Add {B} or {G}" (CR 614.1c, 701.20a, 605.1a). Bot1's hand holds a Swamp and no Forest, and
+# revealing the Swamp leaves the Snarl untapped; the Swamp stays in Bot1's hand (a reveal moves nothing). It then taps
+# for {B}, the single mana its {T} buys, and offers no red.
+
+[Bot1 Deck]
+Necroblossom Snarl
+Swamp
+Island x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Necroblossom Snarl.Play
+Bot1.Accept
+Bot1.Choose(Swamp)
+? Bot1.Revealed = Swamp
+? Bot2.Revealed = (absent)
+? Bot1.Battlefield.Necroblossom Snarl.Tapped = false
+? Bot1.Hand = Island; Island; Island; Island; Island; Swamp
+! Bot1.Battlefield.Necroblossom Snarl.Activate(Color: Red)
+Bot1.Battlefield.Necroblossom Snarl.Activate(Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Necroblossom Snarl.Tapped = true
+Bot1.Hand.Count = 6

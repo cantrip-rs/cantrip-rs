@@ -1,0 +1,23 @@
+# "You may reveal any land card with either or both of the appropriate subtypes. It doesn't have to be a basic land card"
+# (ruling, CR 205.3i, 701.20a): Bot1's only Swamp or Forest card is Bayou, whose type line is "Land - Swamp Forest", so
+# revealing it lets Necroblossom Snarl enter untapped; Bayou stays in Bot1's hand.
+
+[Bot1 Deck]
+Necroblossom Snarl
+Bayou
+Island x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Necroblossom Snarl.Play
+Bot1.Accept
+Bot1.Choose(Bayou)
+? Bot1.Revealed = Bayou
+? Bot1.Battlefield.Necroblossom Snarl.Tapped = false
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Necroblossom Snarl.Tapped = false
+Bot1.Hand = Bayou; Island; Island; Island; Island; Island
