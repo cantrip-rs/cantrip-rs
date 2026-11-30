@@ -1,0 +1,6 @@
+{
+  "name": "Thran Dynamo",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C}{C}{C}."
+}

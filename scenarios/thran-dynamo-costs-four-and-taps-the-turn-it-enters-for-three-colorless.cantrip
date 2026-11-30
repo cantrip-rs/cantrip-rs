@@ -1,0 +1,36 @@
+# Thran Dynamo ({4}, "{T}: Add {C}{C}{C}."). Turn 1: one Mana Crypt's {C}{C} is short, with no other source on the
+# battlefield (the second Crypt still in hand), so the cast is refused; once the second Crypt is out, {C}{C}{C}{C}
+# pays it exactly and the pool is left empty (a cost of {3} would leave a mana, {5} could not be paid; CR 601.2h). The
+# pool is colorless alone, so a colored symbol in the cost could not be paid. It is an artifact, not a creature, so
+# it taps for mana the turn it enters (summoning sickness, CR 302.6, is a creature's); the pool is then exactly
+# {C}{C}{C}, colorless (CR 106.1b), the Dynamo is tapped, and a second activation is refused: a tapped permanent
+# can't be tapped again to pay {T} (CR 107.5).
+[Bot1 Deck]
+Mana Crypt
+Mana Crypt
+Thran Dynamo
+Island x14
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+? Bot1.Mana = {C}{C}
+! Bot1.Hand.Thran Dynamo.Cast(Mana: short)
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Thran Dynamo.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Thran Dynamo.Activate
+? Bot1.Mana = {C}{C}{C}
+? Bot1.Battlefield.Thran Dynamo.Tapped = true
+! Bot1.Battlefield.Thran Dynamo.Activate
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Thran Dynamo.Tapped = true
