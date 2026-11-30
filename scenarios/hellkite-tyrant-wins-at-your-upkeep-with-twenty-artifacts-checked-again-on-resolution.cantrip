@@ -1,0 +1,88 @@
+# Hellkite Tyrant: "At the beginning of your upkeep, if you control twenty or more artifacts, you win the game" (CR 603.4,
+# 104.2b). Bot2 makes eleven artifacts on turn 2 (five Moxen, Black Lotus, Ravenous Robots and four Robot tokens) and the
+# Tyrant takes them all on turn 3; Bot1, now controlling the Robots, casts Ornithopter and Memnite for two Robot tokens
+# more: nineteen artifacts, as Bot2 casts a Memnite of its own. At the upkeep of turn 5 Bot1 controls nineteen (twenty
+# with Bot2's): the ability doesn't even trigger. Seat of the Synod makes twenty, and Bot2's upkeep on turn 6 is not Bot1's: nothing. At turn 7's
+# upkeep the ability triggers, and Bot1 sacrifices the Black Lotus in response: nineteen as it resolves, so it does
+# nothing (the ruling of 2013-01-24). Darksteel Citadel makes twenty again, and Bot1 wins at the upkeep of turn 9.
+
+[Bot1 Deck]
+Hellkite Tyrant
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Memnite
+Ornithopter
+Seat of the Synod
+Darksteel Citadel
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Ravenous Robots
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Island
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hellkite Tyrant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ravenous Robots.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Count = 12
+Bot1.Attack(Hellkite Tyrant > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Battlefield = Island
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Result = InProgress
+? Bot1.Battlefield.Count = 20
+Bot1.Hand.Seat of the Synod.Play
+[T6 Bot2.Main1]
+? Result = InProgress
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Result = InProgress
+Bot1.Hand.Darksteel Citadel.Play
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Turn = 9
+Bot2.Battlefield = Island; Memnite
