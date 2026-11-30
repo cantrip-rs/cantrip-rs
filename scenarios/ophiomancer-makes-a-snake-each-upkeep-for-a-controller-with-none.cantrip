@@ -1,0 +1,71 @@
+# Ophiomancer: "At the beginning of each upkeep, if you control no Snakes, create a 1/1 black Snake creature token with
+# deathtouch." (CR 503.1a, 603.4). Bot1's Ophiomancer triggers in Bot2's upkeep (each upkeep), not in its own once Bot1 has a
+# Snake. Bot2 casts its own Ophiomancer on turn 2: in Bot1's upkeep (turn 3) only Bot2's triggers, because Bot1 controls a Snake
+# and Bot2 controls none - Bot1's Snake does not count for Bot2 ("you control") and Bot2's creates its own, a 1/1 black Snake
+# with deathtouch. In turn 4 each has one, so nothing triggers.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ophiomancer
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ophiomancer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ophiomancer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snake Token = (absent)
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Snake Token.Keywords = Deathtouch
+? Bot1.Battlefield.Snake Token.Colors = Black
+? Bot1.Battlefield.Snake Token.Power = 1
+? Bot1.Battlefield.Snake Token.Toughness = 1
+? Bot1.Battlefield.Snake Token.Subtypes = Snake
+? Bot2.Battlefield.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ophiomancer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 5
+Bot2.Battlefield.Snake Token.Keywords = Deathtouch
+Bot2.Battlefield.Snake Token.Colors = Black

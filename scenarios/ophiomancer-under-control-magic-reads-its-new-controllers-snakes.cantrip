@@ -1,0 +1,60 @@
+# "You" is the Ophiomancer's controller (CR 109.5): Bot1's Ophiomancer makes Bot1 a Snake in turn 2's upkeep; Bot2 then takes
+# the Ophiomancer with Control Magic. In turn 3's upkeep Bot2 controls it and no Snake, and Bot1's Snake (owned and
+# controlled by Bot1, who owns the Ophiomancer) does not count: the trigger is Bot2's and Bot2 gets the Snake. Bot1 keeps its own.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ophiomancer
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ophiomancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Ophiomancer)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot2.Battlefield.Ophiomancer.Subtypes = Human; Shaman
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Snake Token.Keywords = Deathtouch
+Bot2.Battlefield.Snake Token.Keywords = Deathtouch

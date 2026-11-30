@@ -1,0 +1,47 @@
+# Two Ophiomancers both trigger in the same upkeep (no Snake yet, CR 603.4 checked as it triggers); the first to resolve makes
+# the Snake, and the second finds one as it resolves and does nothing (the intervening "if" is checked again, CR 603.4), so
+# one Snake, not two. Black Lotus pays the first Ophiomancer, three Moxen the second.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Ophiomancer
+Ophiomancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ophiomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ophiomancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Snake Token.Keywords = Deathtouch
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 6
