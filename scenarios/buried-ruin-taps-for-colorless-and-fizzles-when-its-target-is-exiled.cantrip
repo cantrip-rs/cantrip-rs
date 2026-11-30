@@ -1,0 +1,48 @@
+# Buried Ruin taps for {C}, and once tapped its return ability cannot be activated: {T} is part of that cost. Untapped
+# on Bot1's next turn, it is activated for Ornithopter off Black Lotus's green (the {2} is generic; the other scenario
+# pays it in red); Bot2 exiles the Ornithopter with Cling to Dust in response, so
+# on resolution the ability's only target is illegal and it does nothing (CR 608.2b), while the land stays sacrificed:
+# a cost is paid when the ability is activated (CR 605.1a, 602.2b, 601.2h, 701.21a).
+[Bot1 Deck]
+Buried Ruin
+Mox Ruby
+Ornithopter
+Shock
+Black Lotus
+Island x15
+[Bot2 Deck]
+Mox Jet
+Cling to Dust
+Island x20
+[Actions]
+Bot1.Hand.Buried Ruin.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot1.Battlefield.Buried Ruin.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Buried Ruin.Tapped = true
+! Bot1.Battlefield.Buried Ruin.Activate(Bot1.Graveyard.Ornithopter; Ability: Return)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Buried Ruin.Activate(Bot1.Graveyard.Ornithopter; Ability: Return)
+? Bot1.Mana = {G}
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Cling to Dust.Cast(Bot1.Graveyard.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Exile = Ornithopter
+Bot1.Hand.Ornithopter = (absent)
+Bot1.Battlefield.Buried Ruin = (absent)
+Bot1.Graveyard = Buried Ruin; Black Lotus; Shock

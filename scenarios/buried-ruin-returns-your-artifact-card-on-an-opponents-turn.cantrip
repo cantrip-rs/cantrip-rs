@@ -1,0 +1,64 @@
+# Buried Ruin's {2}, {T}, sacrifice ability has no timing restriction: Bot1 activates it in Bot2's upkeep off Black
+# Lotus's three red, which pays exactly {2} and leaves {R}. Its target is an artifact card in its controller's own
+# graveyard: Bot2's Ornithopter, Bot1's Savannah Lions (a nonartifact permanent card) and Pyroclasm are refused. The
+# Ornithopter goes to Bot1's hand, Bot2's stays in its graveyard, and the land is sacrificed (CR 117.1b, 601.2c,
+# 701.21a).
+[Bot1 Deck]
+Buried Ruin
+Mox Ruby
+Mox Pearl
+Mox Jet
+Savannah Lions
+Ornithopter
+Pyroclasm
+Black Lotus
+Island x10
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Shock
+Island x20
+[Actions]
+Bot1.Hand.Buried Ruin.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Buried Ruin.Activate(Bot2.Graveyard.Ornithopter; Ability: Return)
+! Bot1.Battlefield.Buried Ruin.Activate(Bot1.Graveyard.Savannah Lions; Ability: Return)
+! Bot1.Battlefield.Buried Ruin.Activate(Bot1.Graveyard.Pyroclasm; Ability: Return)
+Bot1.Battlefield.Buried Ruin.Activate(Bot1.Graveyard.Ornithopter; Ability: Return)
+? Bot1.Mana = {R}
+? Turn = 4
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Ornithopter
+Bot1.Battlefield.Buried Ruin = (absent)
+Bot1.Graveyard = Buried Ruin; Black Lotus; Savannah Lions; Pyroclasm
+Bot2.Graveyard = Ornithopter; Shock
