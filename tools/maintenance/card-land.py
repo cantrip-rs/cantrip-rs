@@ -186,6 +186,7 @@ def sweep(slot):
 
 
 CARD_ONLY = ("content/", "crates/cantrip-cards/src/cards/", "scenarios/")
+MECHANICS = ("crates/cantrip-mechanics/",)
 INERT = ("tools/", ".claude/", "docs/", "decks/", "leagues/")  # nothing a build or a scenario reads
 
 
@@ -193,7 +194,9 @@ def gate(args, slot, wide):
     """The gate, in the slot. `wide` is the whole of it; without it only what a card landing on main since could
     have broken is run again: the runner (which compiles every card against the change) and the cards' scenarios."""
     env = dict(os.environ, CANTRIP_VERIFY="1")
-    if not wide:
+    if wide == "check":  # shared functions were added on main: the type-check says whether the two still fit
+        args = argparse.Namespace(**{**vars(args), "dotnet": False, "also": []})
+    elif not wide:
         args = argparse.Namespace(**{**vars(args), "workspace": False, "dotnet": False, "also": []})
     if args.workspace:
         t = time.time()
@@ -262,8 +265,14 @@ def land_gated(args, slot, base, commits):
             os.remove(lock)
         # origin/main moved under a landing that changes shared code. If only cards landed, the one thing that can
         # have broken is a new card against the change: rebase, build the runner, run the cards again.
-        wide = any(not f.startswith(CARD_ONLY) for f in moved)
-        again = "shared code among it: the whole gate again" if wide else "cards only: the runner and the cards again"
+        # Another machine lands a card with its new shared function every few minutes: a landing here that ran its
+        # whole gate again each time (ten minutes, with the crates' tests) never caught up - three rounds in a row.
+        # What moved in `cantrip-mechanics` alone was gated where it landed; here it only has to fit this change:
+        # the type-check, the runner and the cards. Anything deeper (the core, the harness, the host) is the whole gate.
+        beyond = [f for f in moved if not f.startswith(CARD_ONLY)]
+        wide = (True if any(not f.startswith(MECHANICS) for f in beyond) else "check") if beyond else False
+        again = {True: "shared code among it: the whole gate again", "check": "shared mechanics among it: the "
+                 "type-check, the runner and the cards again", False: "cards only: the runner and the cards again"}[wide]
         print(f"origin/main moved during the gate ({base[:9]} -> {now[:9]}, {again})", flush=True)
         synced = pool("sync", args.lease)
         if "is rebased onto origin/main" not in synced.stdout:
