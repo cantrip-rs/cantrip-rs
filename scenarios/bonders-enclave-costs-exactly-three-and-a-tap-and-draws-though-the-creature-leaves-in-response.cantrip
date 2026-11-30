@@ -1,0 +1,58 @@
+# Bonders' Enclave's "{3}, {T}: Draw a card": on turn 1, with Gore Swine (4/1) out and two Mox Sapphires untapped (every
+# other source tapped), the ability is refused one mana short. On turn 3 the four Sapphires' {U}{U}{U}{U} are floated
+# (Mox Ruby is tapped in the upkeep, out of the way) and the ability leaves exactly {U} and the Enclave tapped. Bot2
+# Unsummons the Swine in response: the restriction was an activation instruction, checked as the ability was activated
+# and never again (CR 602.1b, 602.5; the card's rulings), so it still resolves and Bot1 draws exactly one card, the Plains.
+
+[Bot1 Deck]
+Bonders' Enclave
+Mox Ruby
+Mox Sapphire x4
+Gore Swine
+Island
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x12
+
+[Actions]
+Bot1.Hand.Bonders' Enclave.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gore Swine.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gore Swine.Power = 4
+! Bot1.Battlefield.Bonders' Enclave.Activate(Ability: Draw; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{U}{U}{U}
+Bot1.Battlefield.Bonders' Enclave.Activate(Ability: Draw)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Gore Swine)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Bonders' Enclave.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Gore Swine; Island; Plains
+Bot1.Battlefield.Gore Swine = (absent)

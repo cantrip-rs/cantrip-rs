@@ -1,0 +1,42 @@
+# Bonders' Enclave is a land whose "{T}: Add {C}." needs no creature, and whose "Activate only if you control a creature
+# with power 4 or greater" (CR 602.5) reads only Bot1's own creatures: Bot2's Ferocious Zheng (4/4) does not let Bot1
+# activate the draw ability, though three Mox Jets could pay it. Bot1 controls no creature, and the Enclave still taps for
+# exactly {C}.
+
+[Bot1 Deck]
+Bonders' Enclave
+Mox Jet x3
+Swamp x12
+
+[Bot2 Deck]
+Mox Emerald x4
+Ferocious Zheng
+Forest x10
+
+[Actions]
+Bot1.Hand.Bonders' Enclave.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ferocious Zheng.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Ferocious Zheng.Power = 4
+! Bot1.Battlefield.Bonders' Enclave.Activate(Ability: Draw)
+Bot1.Battlefield.Bonders' Enclave.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Bonders' Enclave.Types = Land
+Bot1.Battlefield.Bonders' Enclave.Tapped = true
+Bot1.Battlefield.Count = 4

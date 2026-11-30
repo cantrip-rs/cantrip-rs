@@ -1,0 +1,55 @@
+# Bonders' Enclave's "{3}, {T}: Draw a card. Activate only if you control a creature with power 4 or greater"
+# (CR 602.1b, 602.5): with Centaur Courser (3/3) and Balduvian Bears (2/2) Bot1's greatest power is 3, one short, and the
+# ability is refused though three Moxen could pay it. Mutagenic Growth makes the Bears exactly 4/4 - power read through
+# the layers (CR 613.4c), at the printed boundary - and the ability is then activated and draws exactly one card
+# (Bot1's hand holds only the Island it drew). Black Lotus pays for the Bears and Growth on turn 3, the three Moxen the
+# ability.
+
+[Bot1 Deck]
+Bonders' Enclave
+Mox Emerald x3
+Black Lotus
+Centaur Courser
+Mutagenic Growth
+Balduvian Bears
+Island x12
+
+[Bot2 Deck]
+Plains x14
+
+[Actions]
+Bot1.Hand.Bonders' Enclave.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balduvian Bears.Power = 2
+! Bot1.Battlefield.Bonders' Enclave.Activate(Ability: Draw)
+Bot1.Hand.Mutagenic Growth.Cast(Balduvian Bears)
+Bot1.Modes()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balduvian Bears.Power = 4
+? Bot1.Hand =
+Bot1.Battlefield.Bonders' Enclave.Activate(Ability: Draw)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Battlefield.Bonders' Enclave.Tapped = true
+Bot1.Life = 20
