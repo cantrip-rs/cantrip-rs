@@ -1,0 +1,54 @@
+# Sarkhan, Soul Aflame triggers only on a Dragon, and its "you may have Sarkhan become a copy of it" asks nothing once Sarkhan
+# has left the battlefield: the Sarkhan in the graveyard is a new object (CR 400.7), so there is nothing to become a copy and no
+# choice to make. Turn 3: Ornithopter, a non-Dragon creature, enters and asks nothing (CR 603.2). Then Bot1's Dragon Engine
+# enters, and with the trigger on the stack Bot1 destroys Sarkhan with Infernal Grasp; the ability resolves without a
+# question, and Dragon Engine is untouched.
+[Bot1 Deck]
+Sarkhan, Soul Aflame
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Dragon Engine
+Infernal Grasp
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sarkhan, Soul Aflame.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot1.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Sarkhan, Soul Aflame)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Graveyard = Infernal Grasp; Sarkhan, Soul Aflame; Black Lotus
+Bot1.Battlefield.Dragon Engine.Power = 1

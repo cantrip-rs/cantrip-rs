@@ -1,0 +1,77 @@
+# Sarkhan, Soul Aflame: Dragon spells its controller casts cost {1} less, and a Dragon of theirs entering lets Sarkhan become a
+# copy of it until end of turn, keeping its name and legendary (CR 601.2f, 118.7, 707.2, 707.9b, 611.2a).
+# Turn 2: Bot2's Dragon Engine costs Bot2 its full {3} off a Black Lotus, and Bot2's Dragon entering asks Bot1 nothing ("you
+# cast", "you control"). Turn 3: Bot1's Dragon Engine costs {2} - one {B} of the Lotus's three is left - and Bot1 has Sarkhan
+# become a copy: a 1/3 artifact Dragon Construct named Sarkhan, Soul Aflame and legendary. As a copy it has only Dragon
+# Engine's text, so in the second main phase the next Dragon Engine costs the full {3} and its entering asks nothing. On
+# turn 4 the copy effect has ended in the cleanup step (CR 514.2): Sarkhan is a 2/4 Human Shaman again.
+[Bot1 Deck]
+Sarkhan, Soul Aflame
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Black Lotus
+Dragon Engine
+Dragon Engine
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Engine
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sarkhan, Soul Aflame.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dragon Engine.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dragon Engine.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Sarkhan, Soul Aflame.Power = 1
+? Bot1.Battlefield.Sarkhan, Soul Aflame.Toughness = 3
+? Bot1.Battlefield.Sarkhan, Soul Aflame.Types = Artifact; Creature
+? Bot1.Battlefield.Sarkhan, Soul Aflame.Subtypes = Construct; Dragon
+? Bot1.Battlefield.Sarkhan, Soul Aflame.Supertypes = Legendary
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dragon Engine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sarkhan, Soul Aflame.Power = 2
+Bot1.Battlefield.Sarkhan, Soul Aflame.Toughness = 4
+Bot1.Battlefield.Sarkhan, Soul Aflame.Types = Creature
+Bot1.Battlefield.Sarkhan, Soul Aflame.Subtypes = Human; Shaman
+Bot1.Battlefield.Sarkhan, Soul Aflame.Supertypes = Legendary

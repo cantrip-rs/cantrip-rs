@@ -1,0 +1,59 @@
+# Sarkhan, Soul Aflame's "you may", both ways in one turn, and a legendary Dragon copied (CR 603.5, 707.9b, 704.5j; the 2023-05-12
+# ruling). Turn 3: Bot1 declines for its Dragon Engine and Sarkhan stays a 2/4 Human Shaman, its abilities intact, so in the
+# second main phase Smaug the Magnificent costs {1}{R}{R} (a Lotus's three {R}, none left) and its entering asks again.
+# Accepted, Sarkhan becomes a 4/3 legendary Dragon with flying and haste named Sarkhan, Soul Aflame: the two legends have
+# different names, so the legend rule keeps both on the battlefield.
+[Bot1 Deck]
+Sarkhan, Soul Aflame
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Black Lotus
+Dragon Engine
+Smaug the Magnificent
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sarkhan, Soul Aflame.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot1.Decline
+? Bot1.Battlefield.Sarkhan, Soul Aflame.Power = 2
+? Bot1.Battlefield.Sarkhan, Soul Aflame.Subtypes = Human; Shaman
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Smaug the Magnificent.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sarkhan, Soul Aflame.Power = 4
+Bot1.Battlefield.Sarkhan, Soul Aflame.Toughness = 3
+Bot1.Battlefield.Sarkhan, Soul Aflame.Keywords = Flying; Haste
+Bot1.Battlefield.Sarkhan, Soul Aflame.Subtypes = Dragon
+Bot1.Battlefield.Sarkhan, Soul Aflame.Supertypes = Legendary
+Bot1.Battlefield.Smaug the Magnificent.Power = 4

@@ -1,0 +1,8 @@
+{
+  "name": "Sarkhan, Soul Aflame",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Shaman",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Dragon spells you cast cost {1} less to cast.\nWhenever a Dragon you control enters, you may have Sarkhan become a copy of it until end of turn, except its name is Sarkhan, Soul Aflame and it's legendary in addition to its other types."
+}

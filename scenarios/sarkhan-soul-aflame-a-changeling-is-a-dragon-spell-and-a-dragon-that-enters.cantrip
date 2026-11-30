@@ -1,0 +1,43 @@
+# Sarkhan, Soul Aflame and a changeling: Woodland Changeling is every creature type in every zone (CR 702.73a, 205.3m), so
+# as a spell it is a Dragon spell that costs {1} less (CR 601.2f), and as it enters it is a Dragon you control that triggers
+# Sarkhan. Turn 3: a Lotus's three {G} pay {G} for it, two left. Accepted, Sarkhan becomes a 2/2 copy with changeling, named
+# Sarkhan, Soul Aflame and legendary (CR 707.2, 707.9b).
+[Bot1 Deck]
+Sarkhan, Soul Aflame
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Woodland Changeling
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sarkhan, Soul Aflame.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Woodland Changeling.Cast
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Sarkhan, Soul Aflame.Power = 2
+Bot1.Battlefield.Sarkhan, Soul Aflame.Toughness = 2
+Bot1.Battlefield.Sarkhan, Soul Aflame.Keywords = Changeling
+Bot1.Battlefield.Sarkhan, Soul Aflame.Supertypes = Legendary

@@ -1,0 +1,60 @@
+# Sarkhan, Soul Aflame triggers on a Dragon token entering, and copies it even though the token is destroyed before the
+# ability resolves: it uses the token's last known copiable values (CR 608.2h, 707.2; the 2023-05-12 rulings: a token's are
+# what the effect that created it stated). Turn 3: Dragon Trainer is no Dragon spell, so it costs its full {3}{R}{R} (the
+# pool is empty after it). Its token, a 4/4 red Dragon with flying, enters; with Sarkhan's trigger on the stack Bot1 destroys
+# the token with Infernal Grasp, then has Sarkhan become a copy: a 4/4 red flying Dragon named Sarkhan, Soul Aflame.
+[Bot1 Deck]
+Sarkhan, Soul Aflame
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Dragon Trainer
+Infernal Grasp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sarkhan, Soul Aflame.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Trainer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Dragon Token)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Token = (absent)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sarkhan, Soul Aflame.Power = 4
+Bot1.Battlefield.Sarkhan, Soul Aflame.Toughness = 4
+Bot1.Battlefield.Sarkhan, Soul Aflame.Colors = Red
+Bot1.Battlefield.Sarkhan, Soul Aflame.Keywords = Flying
+Bot1.Battlefield.Sarkhan, Soul Aflame.Subtypes = Dragon
+Bot1.Battlefield.Sarkhan, Soul Aflame.Supertypes = Legendary
