@@ -1,0 +1,47 @@
+# Azusa, Lost but Seeking: "You may play two additional lands on each of your turns." (CR 305.2). Cast on turn 1 off
+# Black Lotus ({2}{G} leaves the pool empty), Bot1 plays three lands and a fourth is refused (CR 305.2b); on its next
+# turn it plays three again, so the extra lands are on each of its turns. The opponent, Bot2, still plays only one land
+# on its own turn: the ability is its controller's alone.
+
+[Bot1 Deck]
+Azusa, Lost but Seeking
+Black Lotus
+Forest
+Forest
+Forest
+Forest
+Plains
+Forest
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Azusa, Lost but Seeking.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forest.Play
+? Bot1.LandsPlayed = 3
+! Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.LandsPlayed = 1
+! Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Plains.Play
+Bot1.Hand.Forest.Play
+? Bot1.LandsPlayed = 3
+
+[Expect]
+Turn = 3
+Bot1.LandsPlayed = 3
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield.Count = 1

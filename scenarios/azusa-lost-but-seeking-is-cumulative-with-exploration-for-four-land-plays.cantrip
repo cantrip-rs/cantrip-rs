@@ -1,0 +1,46 @@
+# Azusa, Lost but Seeking: "You may play two additional lands on each of your turns." The ruling (2020-06-23): it is
+# cumulative with other effects that let you play additional lands. With Exploration beside it Bot1 may play four lands
+# a turn (CR 305.2: the number is the sum of everything that increases it), and a fifth is refused. Bot1 casts both on
+# turn 1 and plays no land until turn 5, so its hand holds five.
+
+[Bot1 Deck]
+Azusa, Lost but Seeking
+Exploration
+Black Lotus
+Mox Emerald
+Forest
+Forest
+Forest
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Azusa, Lost but Seeking.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forest.Play
+Bot1.Hand.Plains.Play
+? Bot1.LandsPlayed = 4
+! Bot1.Hand.Plains.Play
+[Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.LandsPlayed = 4
+Bot1.Hand = Plains

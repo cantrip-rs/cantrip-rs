@@ -1,0 +1,43 @@
+# Azusa, Lost but Seeking: "You may play two additional lands on each of your turns." Lands played this turn count
+# against the number a player can play whenever they were played (CR 305.2a, 305.2b). Bot1 plays a Forest, then casts
+# Azusa and plays a second Forest: two of its three plays are made, and it declines the third. Then Azusa leaves (Bot1's
+# own Unsummon): the number falls back to one, the two plays already made count against it, and the last Forest is
+# refused.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Azusa, Lost but Seeking
+Mox Sapphire
+Unsummon
+Forest
+Forest
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+? Bot1.LandsPlayed = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Azusa, Lost but Seeking.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+? Bot1.LandsPlayed = 2
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Azusa, Lost but Seeking)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Forest.Play
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.LandsPlayed = 2
+Bot1.Hand = Azusa, Lost but Seeking; Forest

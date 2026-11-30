@@ -1,0 +1,8 @@
+{
+  "name": "Azusa, Lost but Seeking",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Human Monk",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "You may play two additional lands on each of your turns."
+}
