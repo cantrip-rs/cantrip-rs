@@ -17134,10 +17134,14 @@ fn activation_triggers(cx: &mut Cx, since: u32) -> R<()> {
                 // How it acquired the ability (CR 607.5): what the ability is linked by, and asked as.
                 let acquired = acquired_nth(cx, id, nth);
                 let by = layers::given_link(cx.cards(), cx.s(), id, ability, acquired);
-                if let Some(fired) = t.fires(&*cx, &Asker { instance: Some(AbilityInstance::triggered(ability)), source: id, controller, by, spell: false }, &event) {
+                let asker = Asker { instance: Some(AbilityInstance::triggered(ability)), source: id, controller, by, spell: false };
+                if let Some(fired) = t.fires(&*cx, &asker, &event) {
                     // Static abilities that stop it triggering or make it trigger again apply to it as to any triggered ability
-                    // (CR 603.2, 603.2d): each triggering resolves at once.
-                    let triggering = Triggering { source: id, controller, def: t, permanent: true, looks_back: false };
+                    // (CR 603.2, 603.2d): each triggering resolves at once. Its condition is asked again as it was here
+                    // (`Triggering::on_sacrifice`).
+                    let q: &Cx = cx;
+                    let condition = |e: &Event| t.fires(q, &asker, e).is_some();
+                    let triggering = Triggering { source: id, controller, def: t, permanent: true, looks_back: false, condition: Some(&condition) };
                     if statics.stop(cx, &event, &triggering) {
                         continue;
                     }
@@ -17201,7 +17205,14 @@ fn delayed_mana_abilities(cx: &mut Cx, event: &Event, statics: &mut crate::settl
         if statics.stop(
                 cx,
                 event,
-                &Triggering { source: d.source, controller: d.controller, def: t, permanent: false, looks_back: cx.cards().looks_back(d.ability, event, false) },
+                &Triggering {
+                    source: d.source,
+                    controller: d.controller,
+                    def: t,
+                    permanent: false,
+                    looks_back: cx.cards().looks_back(d.ability, event, false),
+                    condition: Some(&|e: &Event| crate::settle::delayed_fires(&*cx, &d, t, &asker, e).is_some()),
+                },
             )
         {
             continue;

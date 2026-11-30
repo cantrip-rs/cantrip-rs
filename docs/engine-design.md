@@ -1064,8 +1064,11 @@ are asked follows CR 603.10: those on the battlefield after the event for an abi
 entering with the permanent applies), those before it for a look-back ability (so one dying with the creature applies).
 The rule judges the event through `Query` - an entering permanent as it is on the battlefield, copy and other effects
 applied; a dead one by its last-known characteristics. Replacement effects and "as [this] enters" are not triggers and
-are never asked about, and neither is the end of an "until" exile (CR 610.3, a one-shot effect). A trigger whose event is a sacrifice rather than the zone change it makes is
-`TriggeredDef::on_sacrifice` (Hushbringer's ruling). The sources are found from the board, once per batch and only once
+are never asked about, and neither is the end of an "until" exile (CR 610.3, a one-shot effect). Whether a trigger's event is a sacrifice rather than the zone change it makes
+(Hushbringer's ruling: "whenever you sacrifice a creature" still triggers) is derived, never stated by a card:
+`Triggering::on_sacrifice` asks the trigger condition again of the same move made for no reason (`ZoneReason::Other`),
+with the query and asker it matched with (`Triggering::condition`), and a condition that no longer matches named the
+sacrifice. It is asked only when a rule needs it. The sources are found from the board, once per batch and only once
 something has matched.
 
 Objects that move together (`ops::move_together`, and the tokens of one `create_tokens_worded`) are planned before any of

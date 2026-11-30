@@ -1041,7 +1041,11 @@ fn consider(
                 continue;
             }
             let looks_back = cx.cards().looks_back(ability, event, seen);
-            let triggering = Triggering { source, controller, def: t, permanent, looks_back };
+            // Its condition asked again as it was asked here, for a rule that asks what the condition names
+            // (`Triggering::on_sacrifice`); one whose event the core matches (a chapter, a paid cost) names no sacrifice.
+            let condition = |e: &Event| t.fires(own, &Asker { instance: Some(AbilityInstance::triggered(ability)), source, controller, by: by(), spell: false }, e).is_some();
+            let by_condition = t.chapter == 0 && t.attack_option.is_none() && t.cast_option.is_none();
+            let triggering = Triggering { source, controller, def: t, permanent, looks_back, condition: by_condition.then_some(&condition as &dyn Fn(&Event) -> bool) };
             if statics.stop(cx, event, &triggering) {
                 continue;
             }
@@ -1090,7 +1094,7 @@ fn inherent(cx: &mut Cx, index: u8, controller: PlayerId, subject: Target, event
     }
     // Its source, in no zone: what stops abilities triggering asks about it (CR 603.2d), and is given it back if it does.
     let source = cx.st().push_obj(Obj::new(card, controller, Zone::GONE));
-    let triggering = Triggering { source, controller, def: t, permanent: false, looks_back: cx.cards().looks_back(ability, event, seen) };
+    let triggering = Triggering { source, controller, def: t, permanent: false, looks_back: cx.cards().looks_back(ability, event, seen), condition: None };
     if statics.stop(cx, event, &triggering) {
         cx.st().pop_obj(source);
         return;
@@ -1955,6 +1959,8 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                                     def: t,
                                     permanent: false,
                                     looks_back,
+                                    // "When any of them leaves" is the rules' own event; any other is its condition's.
+                                    condition: (!group_leaves).then_some(&|e: &Event| delayed_fires(own, &d, t, &asker, e).is_some()),
                                 },
                             ))
                     {
@@ -2084,7 +2090,19 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                             continue;
                         }
                         let looks_back = cx.cards().looks_back(ability, event, seen);
-                        let triggering = Triggering { source: id, controller, def: t, permanent: false, looks_back };
+                        // Its condition asked again as it was asked here (`Triggering::on_sacrifice`); a paid cost is the core's.
+                        let condition = |e: &Event| {
+                            let asker = Asker { instance: Some(AbilityInstance::triggered(ability)), source: id, controller: cx.s().obj(id).controller, by: by(), spell: false };
+                            t.fires(own, &asker, e).is_some()
+                        };
+                        let triggering = Triggering {
+                            source: id,
+                            controller,
+                            def: t,
+                            permanent: false,
+                            looks_back,
+                            condition: t.cast_option.is_none().then_some(&condition as &dyn Fn(&Event) -> bool),
+                        };
                         if statics.stop(cx, event, &triggering) {
                             continue;
                         }

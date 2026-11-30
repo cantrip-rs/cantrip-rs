@@ -3566,6 +3566,12 @@ pub struct Triggering<'a> {
     /// It looks back in time on the event it triggers on (CR 603.10, `CardTable::looks_back`): what stops it triggering or
     /// makes it trigger again is what was on the battlefield just before the event.
     pub looks_back: bool,
+    /// Its trigger condition asked of another event exactly as it was asked of the event it matched - the same game (the
+    /// board then, for one that looks back), the same asker and text: what tells which part of the event the condition
+    /// names (`on_sacrifice`). Asked only when a rule needs it, so a triggering nothing asks about pays nothing. None for an
+    /// ability whose event the rules fix - a player's inherent ability, a delayed "when any of them leaves the battlefield" -
+    /// which names no sacrifice.
+    pub condition: Option<&'a dyn Fn(&Event) -> bool>,
 }
 
 impl Triggering<'_> {
@@ -3573,6 +3579,22 @@ impl Triggering<'_> {
     /// last existed for an ability that looks back.
     pub fn of_a_permanent_controlled_by(&self, player: PlayerId) -> bool {
         self.permanent && self.controller == player
+    }
+
+    /// Whether its trigger event is the sacrifice (CR 701.21a) that `event` is, rather than the zone change the sacrifice
+    /// made: its condition matched this sacrifice and would not have matched the same move for any other reason. "Whenever
+    /// you sacrifice a creature" and "when you sacrifice this" name the sacrifice; "whenever a creature dies", "whenever an
+    /// artifact is put into a graveyard from the battlefield" and "when this leaves the battlefield" name the move, whatever
+    /// made it (the rulings of Hushbringer, Teysa Karlov and Drivnod, Carnage Dominus: "an ability that triggers on an event
+    /// that causes a creature to die" is not triggered by the dying). The rules decide it from what the condition names, so
+    /// the engine derives it from the condition itself and no card states it.
+    pub fn on_sacrifice(&self, event: &Event) -> bool {
+        let Event::ZoneChange { reason: ZoneReason::Sacrifice, .. } = *event else { return false };
+        let mut moved = *event;
+        if let Event::ZoneChange { reason, .. } = &mut moved {
+            *reason = ZoneReason::Other;
+        }
+        self.condition.is_some_and(|matches| !matches(&moved))
     }
 }
 
