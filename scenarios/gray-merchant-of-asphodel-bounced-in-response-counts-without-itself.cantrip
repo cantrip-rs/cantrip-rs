@@ -1,0 +1,57 @@
+# X is Bot1's devotion to black as the trigger resolves, not as it triggered (the 2020-01-24 ruling, CR 608.2h): Bot2
+# returns the Merchant to its owner's hand with Unsummon in response, so only Dune Beetle's {B} is left - X is 1, not 3.
+# Bot2 loses 1 and Bot1 gains 1.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Emerald
+Dune Beetle
+Gray Merchant of Asphodel
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dune Beetle.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gray Merchant of Asphodel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Gray Merchant of Asphodel)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Gray Merchant of Asphodel.Colors = Black
+Bot1.Life = 21
+Bot2.Life = 19

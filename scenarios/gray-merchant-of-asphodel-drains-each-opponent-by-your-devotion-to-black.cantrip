@@ -1,0 +1,60 @@
+# Gray Merchant of Asphodel in a game of three: "each opponent loses X life, where X is your devotion to black. You gain life
+# equal to the life lost this way" (CR 700.5, 119.3). Bot1 controls Dune Beetle ({1}{B}: one), three Moxen (no symbols) and
+# the Merchant itself ({3}{B}{B}: two, the generic {3} not counted) = 3; Bot2's Muck Rats ({B}) is Bot2's devotion, not
+# Bot1's. Bot2 and Bot3 each lose 3 and Bot1 gains the 6 lost; Bot1 itself loses nothing.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Emerald
+Dune Beetle
+Gray Merchant of Asphodel
+Swamp
+Island x10
+
+[Bot2 Deck]
+Swamp
+Muck Rats
+Island x15
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dune Beetle.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gray Merchant of Asphodel.Cast
+? Bot1.Mana =
+Bot1.Pass
+? Bot2.Life = 20
+Bot1.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Battlefield.Gray Merchant of Asphodel.Power = 2
+Bot1.Battlefield.Gray Merchant of Asphodel.Toughness = 4
