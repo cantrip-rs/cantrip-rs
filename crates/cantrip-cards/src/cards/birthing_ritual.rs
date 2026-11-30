@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, library, top_of_library, triggers};
+use cantrip_mechanics::{choose, effects, library, select, top_of_library, triggers};
 use cantrip_oracle as oracle;
 
 const SACRIFICE: Question = Question::new("SacrificeCreature", "sacrifice a creature?", "If you do, you may put a creature card with mana value X or less from among the cards looked at onto the battlefield", "Sacrifice a creature", "Don't sacrifice");
@@ -21,7 +21,7 @@ fn ritual(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures = g.permanents_of(you).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && g.can_sacrifice(you, id)).collect::<Vec<_>>();
     if !creatures.is_empty()
         && effects::ask_may(g, you, item.object, Purpose::Ask(&SACRIFICE))?
-        && let Some(creature) = choose::card(g, you, item.object, Purpose::Sacrifice, creatures)?
+        && let Some(creature) = choose::select(g, you, item.object, Purpose::Sacrifice, creatures, select::cards(select::exactly(1)))?.first().copied()
     {
         let mana_value = g.mana_value(creature);
         let sacrificed = g.sacrifice(you, &[creature]);
@@ -30,8 +30,10 @@ fn ritual(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         }
     }
     if let Some(maximum) = maximum {
-        let eligible = looked.iter().copied().filter(|&card| g.chars(card).is(CardType::Creature) && g.mana_value(card) <= maximum).collect();
-        if let Some(card) = choose::card_from(g, you, item.object, Purpose::PutOntoBattlefield, looked.clone(), eligible)? {
+        // "You may put a creature card": up to one, chosen in view of every card looked at, so it is asked whether or not
+        // one qualifies (the library is a hidden zone, CR 400.2) and may be declined.
+        let rule = select::creature_cards(select::up_to(1)).with(select::mana_value_at_most(maximum));
+        if let Some(&card) = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, looked.clone(), rule)?.first() {
             g.put_all_onto_battlefield(&[(card, you)])?;
         }
     }

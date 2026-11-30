@@ -1,4 +1,7 @@
-# Birthing Ritual still sacrifices its creature when none of the seven looked-at cards is a creature.
+# Birthing Ritual still sacrifices its creature when none of the seven looked-at cards is a creature, and Bot1 is still
+# asked to choose among them: the library is a hidden zone (CR 400.2), and asking only when a creature card qualifies
+# would tell Bot2 that one is there. No Island may be chosen (`! Bot1.Choose(Island)`), Bot1 chooses none
+# (`Bot1.Choose()`, a line that fails if nothing is asked), and nothing enters.
 
 [Bot1 Deck]
 Forest
@@ -27,8 +30,11 @@ Bot1.Pass
 [T5 Bot1.End]
 Bot1.Accept
 Bot1.Choose(Ornithopter)
+! Bot1.Choose(Island)
+Bot1.Choose()
 [T7 Bot1.Main2]
 
 [Expect]
 Bot1.Graveyard = Ornithopter
 Bot1.Battlefield.Birthing Ritual.Types = Enchantment
+Bot1.Battlefield.Count = 4

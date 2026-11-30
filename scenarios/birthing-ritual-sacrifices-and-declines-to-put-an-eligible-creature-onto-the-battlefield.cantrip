@@ -1,0 +1,42 @@
+# Birthing Ritual: "If you do, you MAY put a creature card with mana value X or less from among those cards onto the
+# battlefield" (CR 608.2d: an optional choice). Bot1 sacrifices Ornithopter (mana value 0, so X = 1) with Llanowar Elves
+# (mana value 1, eligible) and Grizzly Bears (mana value 2, one past X: `! Bot1.Choose(Grizzly Bears)`) among the seven
+# cards looked at, and chooses none (`Bot1.Choose()`, an answer a mandatory choice would refuse). Nothing enters; all
+# seven go to the bottom of the library, which keeps its twelve cards.
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Forest
+Forest
+Birthing Ritual
+Island x4
+Llanowar Elves
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+[T1 Bot1.Main2]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main2]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Birthing Ritual.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+[T5 Bot1.End]
+Bot1.Accept
+Bot1.Choose(Ornithopter)
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose()
+? Bot1.Library.Count = 12
+? Bot1.Battlefield = Forest; Forest; Forest; Birthing Ritual
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield = Forest; Forest; Forest; Birthing Ritual
