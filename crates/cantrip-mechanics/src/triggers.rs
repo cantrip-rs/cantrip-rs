@@ -812,6 +812,20 @@ pub fn this_deals_damage_to_opponent(q: &dyn Query, asker: &Asker, event: &Event
     None
 }
 
+/// "Whenever enchanted creature deals damage to an opponent" (CR 603.2, 120.2, 303.4): damage, combat or not, dealt by the creature
+/// the Aura `asker.source` is attached to, to a player who is an opponent of the Aura's controller - not of the creature's
+/// (the rulings, CR 109.5). Each such event is one trigger, however much damage; zero damage is no event (CR 120.8, the core).
+/// The player is the subject. Curiosity and Ophidian Eye print it (Keen Sense too).
+pub fn enchanted_creature_deals_damage_to_an_opponent(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    if let Event::Damage { source, target: Target::Player(player), .. } = event
+        && q.attached_to(asker.source) == Some(*source)
+        && q.state().opponents(asker.controller).any(|p| p == *player)
+    {
+        return Fired::about(Target::Player(*player));
+    }
+    None
+}
+
 /// "Whenever this creature blocks or becomes blocked by a creature" (CR 603.2, 509.3b): the other creature in the block is the
 /// subject (`other_creature_in_block_with_this`). Aisling Leprechaun and Lim-Dul's Cohort print it as it stands.
 pub fn blocks_or_becomes_blocked(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
