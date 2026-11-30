@@ -1,0 +1,114 @@
+# Y'shtola, Night's Blessed: "At the beginning of each end step, if a player lost 4 or more life this turn, you draw a card"
+# (CR 603.4, 119.3). Turn 1: nobody lost life, no draw. Turn 2 (an opponent's end step, "each end step"): Bot2 loses exactly 4
+# (two Shocks on itself): Bot1 draws. Turn 3: Bot1 loses exactly 4 itself (a player includes you), then gains 2 back from
+# Y'shtola's own trigger (Secure the Wastes, X=2): the life lost is not offset by the life gained, so it still draws. Turn 4:
+# Bot2 loses 3 (a Lightning Bolt, just under) and Bot1 2: five between them, and Turn 3's loss never counts again: no draw.
+# The hand counts are read at the upkeeps, between the draws of the turns.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Ruby
+Y'shtola, Night's Blessed
+Shock
+Shock
+Secure the Wastes
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Shock
+Shock
+Shock
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Y'shtola, Night's Blessed.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 1
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot2.Life = 14
+? Bot1.Hand.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Bot1.Hand.Count = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 11
+? Bot1.Life = 16
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 1
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Life = 16
+Bot2.Life = 11

@@ -1,0 +1,113 @@
+# Y'shtola, Night's Blessed: "Whenever you cast a noncreature spell with mana value 3 or greater, Y'shtola deals 2 damage to each
+# opponent and you gain 2 life" (CR 603.2, 202.3e). Secure the Wastes' mana value is the X chosen: X=2 on turn 4 is exactly 3 and
+# drains both opponents (three players) and gains 2, and the trigger resolves before the spell (still on the stack). On turn 7
+# X=1 (mana value 2, just under) and a creature spell of mana value 3 drain nothing. On turn 10 X=3 (mana value 4) drains again.
+# Bot2's own Secure the Wastes (turn 2, X=2) is no spell "you cast": Bot1 loses nothing and Bot3 neither. Turn 1: Y'shtola is
+# cast with all four Moxen, her own cast too early to trigger (she is not on the battlefield).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Y'shtola, Night's Blessed
+Secure the Wastes
+Secure the Wastes
+Island
+Blind Phantasm
+Secure the Wastes
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Secure the Wastes
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Y'shtola, Night's Blessed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Secure the Wastes.Cast(X: 2)
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Bot1.Life = 20
+? Bot3.Life = 20
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+? Bot1.Life = 22
+? Bot2.Life = 18
+? Bot3.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blind Phantasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 22
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T10 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16
+Bot3.Life = 16
