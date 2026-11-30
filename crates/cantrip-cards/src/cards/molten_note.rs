@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{damage_target, flashback, targets};
+use cantrip_mechanics::{damage_target, effects, flashback, targets};
 use cantrip_oracle as oracle;
 
 /// "Molten Note deals damage to target creature equal to the amount of mana spent to cast this spell. Untap all creatures you
@@ -8,12 +8,7 @@ use cantrip_oracle as oracle;
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let spent = g.obj(item.object).spent.total();
     damage_target(g, item, 0, spent as u32);
-    for creature in g.permanents_of(item.controller) {
-        if g.chars(creature).is(CardType::Creature) {
-            g.untap(creature);
-        }
-    }
-    Ok(())
+    effects::untap_all_creatures_you_control(g, item)
 }
 
 pub static CARD: CardDef = CardDef {
