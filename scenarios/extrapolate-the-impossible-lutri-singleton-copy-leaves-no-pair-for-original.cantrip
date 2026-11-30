@@ -1,5 +1,6 @@
-# Lutri's copy takes one of two outside cards (CR 707.10); the resolving original then has only one and asks neither
-# player again (CR 608.2d).
+# Lutri's copy takes one of two outside cards (CR 707.10); the resolving original then has only one, which makes no pair
+# (CR 608.2d). Bot1 is still asked to choose, since cards outside the game are hidden from the other players (CR 400.2),
+# but the Lightning Bolt may not be chosen, Bot1 chooses none, and Bot2 is not asked again.
 
 [Bot1 Deck]
 Extrapolate the Impossible
@@ -29,7 +30,8 @@ Bot1.Choose(Lightning Bolt)
 Bot1.Choose(Counterspell)
 Bot2.Choose(Counterspell)
 Bot1.Pass
-! Bot1.Choose
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose()
 ! Bot2.Choose
 [T1 Bot1.Main2]
 

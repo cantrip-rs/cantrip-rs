@@ -1,4 +1,7 @@
-# One outside card cannot make a pair: resolving Extrapolate asks neither Bot1 to reveal nor Bot2 to choose (CR 608.2d).
+# One outside card cannot make a pair, but Bot1 is still asked to choose: cards outside the game are hidden from the other
+# players (CR 400.2), and whether a question comes must not tell Bot2 what Bot1 has there. The Lightning Bolt may not be
+# chosen (`! Bot1.Choose(Lightning Bolt)`: it has no differently named partner), Bot1 chooses none (`Bot1.Choose()`, a
+# line that fails if nothing is asked), nothing is revealed and Bot2 is asked nothing (CR 608.2d).
 
 [Bot1 Deck]
 Extrapolate the Impossible
@@ -20,7 +23,8 @@ Bot1.Hand.Extrapolate the Impossible.Cast
 Bot1.Battlefield.Swamp#1.Activate
 Bot1.Battlefield.Swamp#2.Activate
 Bot1.Pass
-! Bot1.Choose
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose()
 ! Bot2.Choose
 [T3 Bot1.Main2]
 

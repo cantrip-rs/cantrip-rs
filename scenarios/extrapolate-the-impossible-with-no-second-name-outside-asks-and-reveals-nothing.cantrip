@@ -1,7 +1,9 @@
 # Extrapolate the Impossible wants two cards with different names from outside the game, and Bot1 owns only two Lightning
-# Bolts there: one name twice over is no pair, so there is no reveal to make and nothing is asked - Bot1 is not asked to
-# choose, and neither is Bot2 (CR 608.2d). The positive control is
-# extrapolate-the-impossible-reveals-two-and-puts-the-opponents-pick-into-hand, where a second name makes the question.
+# Bolts there: one name twice over is no pair. Bot1 is still asked to choose - cards outside the game are hidden from the
+# other players (CR 400.2), and asking only when a pair exists would tell Bot2 that one does - but neither Bolt may be
+# chosen (`! Bot1.Choose(Lightning Bolt)`), Bot1 chooses none (`Bot1.Choose()`, a line that fails if nothing is asked),
+# and nothing is revealed (CR 608.2d). The positive control is
+# extrapolate-the-impossible-reveals-two-and-puts-the-opponents-pick-into-hand, where a second name makes a pair.
 
 [Bot1 Deck]
 Extrapolate the Impossible
@@ -28,7 +30,8 @@ Bot1.Hand.Extrapolate the Impossible.Cast
 Bot1.Battlefield.Swamp#1.Activate
 Bot1.Battlefield.Swamp#2.Activate
 Bot1.Pass
-! Bot1.Choose
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose()
 [T3 Bot1.Main2]
 
 [Expect]
