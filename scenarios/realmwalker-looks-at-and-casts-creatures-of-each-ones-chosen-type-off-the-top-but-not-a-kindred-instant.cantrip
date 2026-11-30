@@ -1,0 +1,71 @@
+# Realmwalker: "Changeling. As this creature enters, choose a creature type. You may look at the top card of your library any
+# time. You may cast creature spells of the chosen type from the top of your library" (CR 702.73a, 614.12a, 401.5, 601.3).
+# Bot1 does not see its top card before Realmwalker is out; after, it sees it and Bot2 does not (the look is its own, no
+# reveal). Realmwalker chooses Goblin: Bot1 casts Goblin Chirurgeon off the top for its {R}, then the second Realmwalker now
+# on top - a changeling creature card is a Goblin too - which chooses Elf: each reads its own choice, so the Llanowar Elves
+# now on top is cast through the second one. Tarfire, next, is a Goblin but no creature spell: with {R} open it may not be
+# cast from there. On turn 2 Bot2, with a Goblin Chirurgeon of its own on top and no Realmwalker, may not cast it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Realmwalker
+Forest
+Goblin Chirurgeon
+Realmwalker
+Llanowar Elves
+Tarfire
+Forest x15
+
+[Bot2 Deck]
+Island x8
+Goblin Chirurgeon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+? Bot1.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Realmwalker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(Goblin)
+? Bot1.Sees.Bot1.LibraryTop = Goblin Chirurgeon
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Goblin Chirurgeon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Realmwalker
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Library.Realmwalker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Modes(Elf)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Library.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Tarfire
+! Bot1.Library.Tarfire.Cast(Bot2)
+[T2 Bot2.Main1]
+! Bot2.Library.Goblin Chirurgeon.Cast
+
+[Expect]
+Bot1.Battlefield = Goblin Chirurgeon; Llanowar Elves; Mox Emerald; Mox Ruby; Mox Ruby; Realmwalker; Realmwalker
+Bot1.Library = Tarfire; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest
+Bot2.Library.Count = 21

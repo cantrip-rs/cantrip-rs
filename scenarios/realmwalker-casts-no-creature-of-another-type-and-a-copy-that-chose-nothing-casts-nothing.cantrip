@@ -1,0 +1,72 @@
+# Realmwalker: "You may cast creature spells of the chosen type from the top of your library" (CR 601.3). Bot1's Realmwalker
+# chooses Goblin (CR 614.12a): with {G} open, the Llanowar Elves on top (an Elf) may not be cast from there. Mirrorweave then
+# makes Bot1's Ornithopter a copy of Realmwalker until end of turn; the copy never entered, so it chose nothing, and "you won't
+# be able to cast any creature spells from the top of your library" through it (the 2021-02-05 ruling, CR 607.5): the Elves
+# are still refused. On turn 3 Bot1 draws the Elves; in its draw step, with Mox Ruby's {R} open, it may not cast the Goblin
+# Chirurgeon now on top - Realmwalker does not change when creature spells may be cast (the 2021-02-05 ruling, CR 302.1) -
+# and in its main phase it does: the permission is there for a Goblin. It may not play the Forest under it: lands are not
+# played this way (CR 305.1).
+
+[Variant]
+Bot1: hand 8
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Realmwalker
+Ornithopter
+Mirrorweave
+Llanowar Elves
+Goblin Chirurgeon
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Realmwalker.Cast
+Bot1.Pass
+Bot1.Modes(Goblin)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Llanowar Elves
+! Bot1.Library.Llanowar Elves.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mirrorweave.Cast(Realmwalker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; Mox Emerald; Mox Ruby; Realmwalker; Realmwalker
+! Bot1.Library.Llanowar Elves.Cast
+[T3 Bot1.Draw]
+? Bot1.Sees.Bot1.LibraryTop = Goblin Chirurgeon
+! Bot1.Library.Goblin Chirurgeon.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand = Llanowar Elves
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Goblin Chirurgeon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Forest
+! Bot1.Library.Forest.Play
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Goblin Chirurgeon; Mox Emerald; Mox Ruby; Ornithopter; Realmwalker
+Bot1.Library.Count = 13
