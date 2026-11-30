@@ -126,6 +126,10 @@ def gate_and_land(args):
     room(slot, 80 if args.workspace else 20)
     for lease in args.train:
         couple(args, slot, lease)
+    if len(args.joined) < len(args.train):
+        # Its cards are still named for the gate, and would fail it as cards with no scenarios - after the type-check.
+        raise SystemExit("a lease was left out (above): nothing landed. Run this again without it, and without its "
+                         "--card, --issue and --also; it lands on its own once it applies.")
     commits = git("rev-list", "--reverse", f"{base}..HEAD", cwd=slot).split()
     if not commits:
         raise SystemExit(f"{m.group(1)} holds no commit that is not on origin/main")
