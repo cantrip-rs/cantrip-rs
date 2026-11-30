@@ -1,0 +1,82 @@
+# Vault of the Archangel: "{T}: Add {C}. {2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of
+# turn." Turn 1: with four untapped Moxen and no white one (Ruby, Emerald, Sapphire, Jet) the second ability is refused, it
+# needs {W}; Bot1 casts Mox Pearl and Memnite and taps Mox Jet, and in the second main phase, the Jet's {B} gone with the
+# first main phase (CR 500.5), four untapped Moxen and no black one refuse it again, it needs {B}. The Vault then taps for
+# exactly {C}. Turn 3: the Sapphire is tapped in the upkeep, so only the four Moxen tapped in the main phase pay: a pool of
+# exactly {W}{B}{R}{G} pays {2}{W}{B}, empties, and the Vault is tapped (CR 602.2b, 601.2g-h). The ability uses the
+# stack - it is no mana ability (CR 605.1a, 605.3b). As it resolves Bot1's Memnite gains deathtouch and lifelink; Bot2's
+# Memnite ("you control") and Bot1's Mox Pearl ("creatures") do not, and the Ornithopter Bot1 casts after it resolved does
+# not either (CR 611.2c, the 2011-01-22 ruling). Memnite hits Bot2 for 1 and Bot1 gains 1 (CR 702.15b). On Bot2's turn 4
+# the keywords are gone (CR 514.2).
+
+[Bot1 Deck]
+Vault of the Archangel
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Memnite
+Ornithopter
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Vault of the Archangel.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vault of the Archangel.Activate(Ability: {2}{W}{B}; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+[T1 Bot1.Main2]
+! Bot1.Battlefield.Vault of the Archangel.Activate(Ability: {2}{W}{B}; Mana: short)
+Bot1.Battlefield.Vault of the Archangel.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Vault of the Archangel.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Vault of the Archangel.Activate(Ability: {2}{W}{B})
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Battlefield.Vault of the Archangel.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch; Lifelink
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 21
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Life = 21
+Bot2.Life = 19

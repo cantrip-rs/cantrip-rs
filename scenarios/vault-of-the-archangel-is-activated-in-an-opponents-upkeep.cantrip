@@ -1,0 +1,45 @@
+# Vault of the Archangel's "{2}{W}{B}, {T}: Creatures you control gain deathtouch and lifelink until end of turn." has no
+# timing restriction: a player may activate it any time they have priority (CR 117.1b). Bot1 activates it in Bot2's upkeep
+# on turn 2 - not Bot1's turn and not a main phase, where "activate only as a sorcery" (CR 602.5d) or "only during your
+# turn" would refuse it - with the four Moxen it cast on turn 1, and as it resolves Bot1's Memnite gains both keywords.
+
+[Bot1 Deck]
+Vault of the Archangel
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Vault of the Archangel.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? ActivePlayer = Bot2
+? Step = Upkeep
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Vault of the Archangel.Activate(Ability: {2}{W}{B})
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Deathtouch; Lifelink
