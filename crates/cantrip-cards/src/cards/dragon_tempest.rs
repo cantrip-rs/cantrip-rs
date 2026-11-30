@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::{self, DRAGON_YOU_CONTROL_ENTERS};
-use cantrip_mechanics::{haste_until_end_of_turn, permanents_with_subtype_you_control, targets};
+use cantrip_mechanics::{effects, haste_until_end_of_turn, targets};
 use cantrip_oracle as oracle;
 
 /// "Whenever a creature you control with flying enters" (CR 603.6a, 702.9): a creature under your control as it entered, this
@@ -19,18 +19,6 @@ fn hasten(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "It deals X damage to any target, where X is the number of Dragons you control." (CR 120.3, 608.2h): the Dragon that
-/// entered is the source of the damage, even if it has left the battlefield by now, as it last existed there (the 2017-11-17
-/// ruling); X counts the Dragons you control as the ability resolves (ruling), so a Dragon that has left is not counted,
-/// Dragon read through Dragon Tempest's words (CR 612).
-fn dragon_breathes(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(dragon) = item.subject else { return Ok(()) };
-    let subtype = g.words(item.object).subtype(Subtype::Dragon);
-    let dragons = permanents_with_subtype_you_control(g, item.controller, subtype) as u32;
-    g.damage(dragon, item.target(0), dragons);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -40,7 +28,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             DRAGON_YOU_CONTROL_ENTERS,
-            dragon_breathes,
+            effects::subject_deals_damage_equal_to_dragons_you_control_to_target,
             "Whenever a Dragon you control enters, it deals X damage to any target, where X is the number of Dragons you control.",
         )
         .targets(&[targets::ANY.labelled("Any target for the Dragon to deal damage to")]),

@@ -1754,6 +1754,20 @@ pub fn subject_deals_damage_equal_to_its_power_to_each_opponent(g: &mut dyn Game
     Ok(())
 }
 
+/// "It deals X damage to any target, where X is the number of Dragons you control." (CR 120.3, 608.2h): the Dragon the trigger is
+/// about (`StackItem::subject`) is the source of the damage, not the ability's source - its lifelink, deathtouch and colours count -
+/// and it is so even if it has left the battlefield by now, as it last existed there (the 2017-11-17 ruling on Scourge of Valkas);
+/// X counts the Dragons the ability's controller controls as it resolves (the same rulings), so a Dragon that has left is not
+/// counted. Dragon is read through the words of the ability's source (CR 612). The target is slot 0. Dragon Tempest and Scourge of
+/// Valkas print it; in one place so that whose damage it is, and when X is counted, are decided once.
+pub fn subject_deals_damage_equal_to_dragons_you_control_to_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(dragon) = item.subject else { return Ok(()) };
+    let subtype = g.words(item.object).subtype(Subtype::Dragon);
+    let dragons = crate::permanents_with_subtype_you_control(g, item.controller, subtype) as u32;
+    g.damage(dragon, item.target(0), dragons);
+    Ok(())
+}
+
 /// "[This source] deals `N` damage to each opponent" as the whole effect of an ability or spell (CR 120.3, 102.2):
 /// `damage_each_opponent` with the amount printed. Black Waltz No. 3, Boltwave, Quark's Bar, Sabotender and Spitfire Lagac print it.
 pub fn damage_each_opponent_n<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
