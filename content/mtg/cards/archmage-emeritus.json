@@ -1,0 +1,8 @@
+{
+  "name": "Archmage Emeritus",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Magecraft — Whenever you cast or copy an instant or sorcery spell, draw a card."
+}

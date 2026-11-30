@@ -1,0 +1,68 @@
+# Archmage Emeritus's "you cast or copy" (CR 603.2, 707.10): only its controller's casts and copies. On turn 2 Bot2
+# casts Lightning Bolt (no draw for Bot1) and Bot1 Forks it: one draw for casting Fork, one for the copy of Bot2's
+# spell that Bot1 made. On turn 3 Bot1 casts Lightning Bolt (one draw) and Bot2 Forks it: neither Bot2's cast nor
+# Bot2's copy of Bot1's spell draws Bot1 a card. Library: 27 - 7 = 20, 18 after turn 2, 17 after the turn 3 draw,
+# then 16.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Jet
+Mox Ruby
+Archmage Emeritus
+Fork
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Fork
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Archmage Emeritus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+[T2 Bot2.Main2]
+? Bot1.Library.Count = 18
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 16
+Bot1.Life = 14
+Bot2.Life = 14
