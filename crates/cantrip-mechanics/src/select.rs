@@ -98,6 +98,10 @@ fn another_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     Verdict::each(choice, |id| id != choice.source && q.chars(id).is(CardType::Creature))
 }
 
+fn another_permanent(_: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    Verdict::each(choice, |id| id != choice.source)
+}
+
 fn instant_or_sorcery(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     Verdict::each(choice, |card| crate::library::instant_or_sorcery_card(q, card))
 }
@@ -324,6 +328,10 @@ pub const ANOTHER_CREATURE_OR_ENCHANTMENT: Part = part(&(another_creature_or_enc
 /// "Another creature": a creature permanent other than the object whose text asks (`Choice::source`). Bolg of the North and
 /// Sephiroth, Fabled SOLDIER sacrifice one.
 pub const ANOTHER_CREATURE: Part = part(&(another_creature as SelectFn), 0, "");
+
+/// "Another permanent": any permanent other than the object whose text asks (`Choice::source`), among the permanents the caller
+/// lists; a new object that object became is another (CR 400.7). Korvold, Fae-Cursed King and Oath of Lim-Dûl sacrifice one.
+pub const ANOTHER_PERMANENT: Part = part(&(another_permanent as SelectFn), 0, "");
 
 /// Whether a permanent is "an artifact, enchantment, or token" (CR 111.1, 205.2a): an artifact or enchantment as its layers make it, or a
 /// token of any kind. Bargain's cost, Lich-Knights' Conquest and Malevolent Witchkite ask it.
@@ -708,6 +716,13 @@ pub const fn artifact_or_creature_permanents(count: Count) -> Selection {
 /// "you may sacrifice" is `up_to(1)`.
 pub const fn another_creature_permanents(count: Count) -> Selection {
     Selection::of(count, &[ANOTHER_CREATURE]).called("other creature")
+}
+
+/// `count` of "another permanent" (CR 701.21a), chosen as an effect resolves: Korvold, Fae-Cursed King's "sacrifice another
+/// permanent" is `as_many_as_can(1)`, Oath of Lim-Dûl's "sacrifice a permanent other than this enchantment" for each life lost
+/// `as_many_as_can` that many.
+pub const fn another_permanents(count: Count) -> Selection {
+    Selection::of(count, &[ANOTHER_PERMANENT]).called("other permanent")
 }
 
 /// `count` of "a creature you control" (CR 608.2d), chosen as an effect resolves from the creatures their controller has: the

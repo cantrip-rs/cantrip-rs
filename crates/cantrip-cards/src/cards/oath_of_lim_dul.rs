@@ -2,10 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, effects, select, triggers};
 use cantrip_oracle as oracle;
 
-fn other_permanent(_: &dyn Query, choice: &Choice, _: u32) -> Verdict {
-    Verdict::each(choice, |id| id != choice.source)
-}
-
 static DISCARD: Question = Question::new(
     "DiscardOrSacrifice", "discard a card?",
     "For each life lost, sacrifice another permanent unless you discard a card",
@@ -27,11 +23,8 @@ fn life_lost(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let chosen = if eligible.len() <= remaining as usize {
         eligible
     } else {
-        let rule = Selection::new(select::as_many_as_can(remaining))
-            .with(select::part(&(other_permanent as SelectFn), 0, ""))
-            .called("other permanent");
         let permanents = g.permanents_of(you);
-        choose::select(g, you, item.object, Purpose::Sacrifice, permanents, rule)?
+        choose::select(g, you, item.object, Purpose::Sacrifice, permanents, select::another_permanents(select::as_many_as_can(remaining)))?
     };
     g.sacrifice(you, &chosen);
     Ok(())
