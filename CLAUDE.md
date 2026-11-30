@@ -7,10 +7,12 @@ clock, the Rust workspace included (`cargo test --profile checked --workspace` w
 profile with the debug assertions on). **It is the per-chunk and nightly run, not a gate on every commit:** a change
 runs the tests of what it touches - a card its own scenarios (`corpus -- --card "Name"`), an engine change the unit
 tests of its crates and the scenario and test categories of its impact surface, a client change the tests that cover
-what it changed - and lands by merge to head and a build that compiles the tests (`cargo test --profile checked
---workspace --no-run`, and `dotnet build` when `dotnet/` changed). The whole suite (`tools\test.cmd`; `/engine` is the
-Rust workspace alone) runs when a chunk of work is done and at most nightly, on a machine with no other build
-running; what it finds is fixed at once. Wall-clock tests - the browser tests, and those marked `[Trait("Category", "WallClock")]` (real
+what it changed - and lands by merge to head and, when it changed more than a card, a type-check of every crate and
+test (`cargo check --profile checked --workspace --tests`, and `dotnet build` when `dotnet/` changed). **Building and
+running every engine test is a once-per-chunk job, never a landing's:** the whole suite (`tools\test.cmd`; `/engine`
+is the Rust workspace alone - `cargo test --profile checked --workspace`, built and run) runs when a chunk of work is
+done - every hundred cards - and at most nightly, on a machine with no other build running; what it finds is fixed at
+once. Wall-clock tests - the browser tests, and those marked `[Trait("Category", "WallClock")]` (real
 sockets, the engine host's whole games, the Discord bot's tables, whole events played by bots) - run only when the work
 touches what they cover: `test.cmd /filter "..."` for those, `/noweb` for all but the browser's, `/all` for everything.
 Never run them as a habit or to time the suite; a new test that waits on time takes a fake `TimeProvider` instead,

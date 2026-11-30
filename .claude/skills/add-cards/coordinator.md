@@ -130,9 +130,10 @@ core-feature agents and review agents run on Opus. Agents read only what their w
        (`cargo build --profile cards -p cantrip-script --bin corpus`, which compiles every card) and run that card's
        own scenarios, `corpus -- --card "<Name>"`. No other card's scenarios and no test build: a new card file cannot
        break another crate's tests.
-     - *A shared mechanic, the harness, the core, the host or the client:* also build the tests,
-       `cargo test --profile checked --workspace --no-run` (two reviewed changes that meet on `main` break at compile
-       time, most often in a test file), `dotnet build` of the solution when `dotnet/` is touched, and run the set
+     - *A shared mechanic, the harness, the core, the host or the client:* also type-check every crate and test,
+       `cargo check --profile checked --workspace --tests` (two reviewed changes that meet on `main` break at compile
+       time, most often in a test file; the full test build and run is the once-per-chunk `tools\test.cmd`, every
+       hundred cards - owner, 2026-11-30), `dotnet build` of the solution when `dotnet/` is touched, and run the set
        its author and reviewer ran and named in their reports - the cards that call the mechanic, the unit tests of
        the crates changed, the categories of a core change's impact surface. Nothing wider.
      Read the result before pushing; a build or run that failed is never pushed.

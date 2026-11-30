@@ -9,8 +9,10 @@ runs there - where the change was built, so the build is warm - and several leas
 slot, while main stays free:
 
 - always: the scenario runner is built and each `--card`'s scenarios are run (`CANTRIP_VERIFY=1`), every one passing;
-- `--workspace` (shared mechanics, the harness, the core, the host): `cargo test --profile checked --workspace
-  --no-run` first, so everything that compiles against the change still compiles;
+- `--workspace` (shared mechanics, the harness, the core, the host): `cargo check --profile checked --workspace
+  --tests` first, so everything that compiles against the change still type-checks. Building and running every test
+  is the once-per-chunk run's (`tools/test.cmd`), not a landing's: the full test build took four to thirteen minutes
+  a landing and sixty gigabytes a slot (owner, 2026-11-30);
 - `--dotnet` (anything under `dotnet/`): `dotnet build dotnet/Cantrip.sln`;
 - `--also "<command>"`: any further focused run the author or reviewer named, run in the slot; it must exit 0.
 
@@ -140,8 +142,8 @@ def gate(args, slot, wide):
         args = argparse.Namespace(**{**vars(args), "workspace": False, "dotnet": False, "also": []})
     if args.workspace:
         t = time.time()
-        run(["cargo", "test", "--profile", "checked", "--workspace", "--no-run"], slot, env, check=True)
-        step("the workspace's tests compile", t)
+        run(["cargo", "check", "--profile", "checked", "--workspace", "--tests"], slot, env, check=True)
+        step("the workspace and its tests type-check", t)
     if args.dotnet:
         t = time.time()
         run(["dotnet", "build", os.path.join("dotnet", "Cantrip.sln"), "-v", "q", "--nologo"], slot, check=True)
