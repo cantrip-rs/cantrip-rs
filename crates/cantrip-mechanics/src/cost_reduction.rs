@@ -127,7 +127,20 @@ pub fn colored_spells_you_cast_cost_one_less<const COLOR: u8>(q: &dyn Query, sou
     if player == q.controller(source) && q.chars(spell).colors.has(q.words(source).color(Color::ALL[COLOR as usize])) { CostDelta::less(1) } else { CostDelta::NONE }
 }
 
-/// The const argument of `colored_spells_you_cast_cost_one_less`.
+/// "[Color] spells and [color] spells you cast cost {1} less to cast" (CR 601.2f, 118.7a): a spell of the source's controller that is
+/// either color, or both, costs {1} less once (the Familiars' ruling of 2022-12-08: a blue and red spell costs {1} less, not {2});
+/// the colors are read through the words of the source's text (CR 612). Nightscape Familiar (blue and red), Sunscape Familiar (green
+/// and blue), Stormscape Familiar (white and black), Thornscape Familiar (red and white) and Thunderscape Familiar (black and green)
+/// print it.
+pub fn either_color_spells_you_cast_cost_one_less<const A: u8, const B: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {
+    let first = colored_spells_you_cast_cost_one_less::<A>(q, source, player, costed, targets);
+    if first != CostDelta::NONE {
+        return first;
+    }
+    colored_spells_you_cast_cost_one_less::<B>(q, source, player, costed, targets)
+}
+
+/// The const argument of `colored_spells_you_cast_cost_one_less` and `either_color_spells_you_cast_cost_one_less`.
 pub const fn color(color: Color) -> u8 {
     color as u8
 }
