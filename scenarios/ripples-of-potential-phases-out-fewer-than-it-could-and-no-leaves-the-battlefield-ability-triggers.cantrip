@@ -1,0 +1,55 @@
+# Ripples of Potential: "any number" may be fewer than every permanent that got a counter, and phasing out is no zone change,
+# so no leaves-the-battlefield ability triggers (CR 702.26d; the ruling "Phasing out doesn't cause any 'leaves the
+# battlefield' abilities to trigger").
+# Bot1 has Selfless Police Captain ("enters with a +1/+1 counter"; "when this creature leaves the battlefield, put its +1/+1
+# counters on target creature you control") and Walking Ballista with one +1/+1 counter. It proliferates both (two
+# counters each) and chooses only the Captain: it phases out with its two counters, and the Ballista - the only creature
+# its trigger could target - keeps two, not four. In Bot1's turn 3 untap step the Captain phases in, not entering, so it
+# gets no counter from "enters with" and still has two (CR 702.26d).
+
+[Bot1 Deck]
+Selfless Police Captain
+Walking Ballista
+Ripples of Potential
+Black Lotus
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Selfless Police Captain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ripples of Potential.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Selfless Police Captain; Walking Ballista)
+Bot1.Choose(Selfless Police Captain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Selfless Police Captain
+? Bot1.PhasedOut.Selfless Police Captain.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Selfless Police Captain.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2

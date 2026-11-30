@@ -1,0 +1,78 @@
+# Ripples of Potential ({1}{U} instant) proliferates, then its controller chooses any number of the permanents they control
+# that had a counter put on them this way, and those phase out (CR 701.34a, 608.2d, 702.26b).
+# Bot1 has Everflowing Chalice (one charge counter) and Walking Ballista (one +1/+1 counter); Bot2 has Selfless Police
+# Captain (one +1/+1 counter). On turn 3, with {C}{R}{G} in its pool and no other source, Bot1 can't cast Ripples (no blue).
+# In Bot2's turn 4 upkeep - an instant, outside its controller's main phase - an Island and Mox Sapphire pay {1}{U}
+# exactly, leaving the pool empty. Bot1 proliferates its Chalice and Bot2's Captain, leaving its Ballista out. The
+# Ballista (counters, but none put on it this way) and Bot2's Captain (a counter put on it, but not Bot1's) can't be chosen;
+# the Chalice is, and phases out still tapped from turn 3, with its two counters. It phases in during Bot1's turn 5 untap
+# step, before Bot1 untaps, so it is back untapped with both counters (CR 502.1, 702.26d).
+
+[Bot1 Deck]
+Everflowing Chalice
+Mox Ruby
+Mox Emerald
+Black Lotus
+Walking Ballista
+Ripples of Potential
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Selfless Police Captain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Selfless Police Captain.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Everflowing Chalice.Activate
+! Bot1.Hand.Ripples of Potential.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ripples of Potential.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice; Bot2.Battlefield.Selfless Police Captain)
+! Bot1.Choose(Walking Ballista)
+! Bot1.Choose(Selfless Police Captain)
+Bot1.Choose(Everflowing Chalice)
+? Turn = 4
+? Step = Upkeep
+? Bot1.PhasedOut = Everflowing Chalice
+? Bot1.PhasedOut.Everflowing Chalice.Counters.Charge = 2
+? Bot1.PhasedOut.Everflowing Chalice.Tapped = true
+? Bot2.PhasedOut.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.PhasedOut.Count = 0
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot1.Battlefield.Everflowing Chalice.Tapped = false
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Selfless Police Captain.Counters.PlusOnePlusOne = 2
