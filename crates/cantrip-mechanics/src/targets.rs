@@ -804,14 +804,11 @@ pub fn spell_targets_permanent_controlled_by(q: &dyn Query, item: &StackItem, pl
 }
 
 /// "[This permanent]'s power" read by an ability of it: the power it has now, or the power it last had on the battlefield
-/// once it has left (CR 608.2h, 113.7a); zero for one with none. Ouroboroid's "where X is Ouroboroid's power" and Loki
-/// Laufeyson's "less than or equal to Loki's power" read it.
+/// once it is no longer there (CR 608.2h, 113.7a) - left it, or phased out, which treats it as though it doesn't exist
+/// (CR 702.26b); zero for one with none. Read through `Query::chars`, the engine's one answer for all three. Ouroboroid's
+/// "where X is Ouroboroid's power" and Loki Laufeyson's "less than or equal to Loki's power" read it.
 pub fn power_or_last_known(q: &dyn Query, id: ObjectId) -> i32 {
-    if permanent(q, id) {
-        q.chars(id).power.unwrap_or(0)
-    } else {
-        q.state().last_known(id).and_then(|k| k.power).unwrap_or(0)
-    }
+    q.chars(id).power.unwrap_or(0)
 }
 
 fn nonartifact_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {

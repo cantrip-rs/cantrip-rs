@@ -1,0 +1,69 @@
+# Madame Null when the entering creature phases out in response: a phased-out permanent is treated as though it does not exist
+# (CR 702.26b), so "pay life equal to its power" reads the power it last had phased in (CR 608.2h), as it would had it died.
+# Bot1 casts Madame Null on turn 1 (Black Lotus); Bot2 casts four Moxen on turn 2. On turn 3 Bot1 casts Hill Giant (3/3) off four
+# Moxen, and with Madame Null's trigger on the stack Bot2 puts Talon Gates of Madara onto the battlefield from its hand for {4}; its
+# trigger phases the Giant out (Madame Null is the other legal target, so the target is asked). Bot1 pays 3 life (20 - 3 = 17), and
+# the phased-out Giant, which can't be affected (CR 702.26b), gets no counters.
+
+[Bot1 Deck]
+Black Lotus
+Madame Null, Power Broker
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Hill Giant
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Talon Gates of Madara
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Madame Null, Power Broker.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Talon Gates of Madara.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.PhasedOut.Count = 1
+Bot1.PhasedOut.Hill Giant.Counters.PlusOnePlusOne = (absent)
+Bot1.PhasedOut.Hill Giant.Power = 3
+Bot2.Battlefield.Talon Gates of Madara.Tapped = false

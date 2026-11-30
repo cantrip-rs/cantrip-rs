@@ -1,0 +1,57 @@
+# Evolve when the entering creature phases out in response: a phased-out permanent is treated as though it does not exist
+# (CR 702.26b), so evolve's comparison as it resolves uses the creature's last known power and toughness (CR 608.2h; the evolve
+# ruling for a creature that has left), as it would had the creature died.
+# Bot1 casts Cloudfin Raptor (0/1) on turn 1 off Mox Sapphire; Bot2 casts four Moxen on turn 2. On turn 3 Bot1 casts Memnite (1/1):
+# its power is greater, so evolve triggers. With the trigger on the stack Bot2 puts Talon Gates of Madara onto the battlefield from
+# its hand for {4}; its trigger phases Memnite out (the Raptor is the other legal target, so the target is asked). Evolve compares
+# Memnite as it last existed phased in, a 1/1, and the Raptor gets its counter.
+
+[Bot1 Deck]
+Mox Sapphire
+Cloudfin Raptor
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Talon Gates of Madara
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloudfin Raptor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Talon Gates of Madara.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.PhasedOut.Count = 1
+Bot1.PhasedOut.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Cloudfin Raptor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Cloudfin Raptor.Power = 1
+Bot1.Battlefield.Cloudfin Raptor.Toughness = 2

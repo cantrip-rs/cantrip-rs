@@ -14,7 +14,8 @@
 use cantrip_api::*;
 
 /// What evolve compares of a creature: whether it is one, and its power and toughness. Those it has now while it is on the
-/// battlefield, and as it last existed there once it has left (CR 608.2h, 113.7a).
+/// battlefield, and as it last existed there once it is no longer there - left it, or phased out (CR 608.2h, 113.7a,
+/// 702.26b): `Query::chars`, the engine's one answer for all three.
 struct Stats {
     creature: bool,
     power: Option<i32>,
@@ -22,13 +23,8 @@ struct Stats {
 }
 
 fn stats(q: &dyn Query, id: ObjectId) -> Stats {
-    if crate::targets::permanent(q, id) {
-        let c = q.chars(id);
-        Stats { creature: c.is(CardType::Creature), power: c.power, toughness: c.toughness }
-    } else {
-        let none = Stats { creature: false, power: None, toughness: None };
-        q.state().last_known(id).map_or(none, |k| Stats { creature: k.types.has(CardType::Creature), power: k.power, toughness: k.toughness })
-    }
+    let c = q.chars(id);
+    Stats { creature: c.is(CardType::Creature), power: c.power, toughness: c.toughness }
 }
 
 /// "That creature's power is greater than this creature's power and/or that creature's toughness is greater than this

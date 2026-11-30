@@ -1,0 +1,60 @@
+# Ouroboroid phased out in response: a phased-out permanent is treated as though it does not exist (CR 702.26b), so an effect
+# that needs its power uses its last known information (CR 608.2h, 113.7a), as it would had the Ouroboroid died.
+# Bot1 casts Ornithopter and, in the second main phase of turn 1, Ouroboroid (a 1/3, off Black Lotus and a Forest). Bot2 casts
+# four Moxen on turn 2. At the beginning of combat on turn 3 Ouroboroid's trigger goes on the stack, and Bot2 puts Talon Gates of
+# Madara onto the battlefield from its hand for {4}; its trigger phases the Ouroboroid out (the Ornithopter is the other legal
+# target, so the target is asked). X is the power Ouroboroid last had phased in, 1: the Ornithopter gets one counter, and the
+# phased-out Ouroboroid, which can't be affected (CR 702.26b), none.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Ouroboroid
+Ornithopter
+Forest x3
+Forest x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Talon Gates of Madara
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ouroboroid.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot2.Hand.Talon Gates of Madara.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Target(Bot1.Battlefield.Ouroboroid)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.PhasedOut.Count = 1
+Bot1.PhasedOut.Ouroboroid.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Talon Gates of Madara.Tapped = false
