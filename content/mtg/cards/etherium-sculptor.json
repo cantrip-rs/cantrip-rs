@@ -1,0 +1,8 @@
+{
+  "name": "Etherium Sculptor",
+  "manaCost": "{1}{U}",
+  "type": "Artifact Creature — Vedalken Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Artifact spells you cast cost {1} less to cast."
+}

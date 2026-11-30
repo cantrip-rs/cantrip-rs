@@ -1,0 +1,70 @@
+# Etherium Sculptor: "Artifact spells you cast cost {1} less to cast." (CR 601.2f, 118.7a) On turn 1 Bot1 casts it off the {U}
+# of Mox Sapphire and the {W} of Mox Pearl: it costs its full {1}{U} (it is on the stack, not the battlefield, while its own cost is
+# worked out), and nothing is left in the pool. In Bot2's turn 2 Bot2's own Smuggler's Copter is not "you cast" and still costs
+# {2}: refused with a single Mox's mana. On turn 3 Bot1's Smuggler's Copter ({2}) costs {1}: the Sapphire's {U} pays it and the
+# pool is empty. A Grizzly Bears is no artifact and still costs {1}{G}: with only the Pearl's {W} it is refused (the Emerald is
+# still in hand). Swooping Lookout ({W}) has no generic part to take off (CR 118.7a): it takes the {W} and leaves the Emerald's {G}.
+# The Bears is then cast off the {G} and the Mox Ruby's {R}, leaving nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Etherium Sculptor
+Smuggler's Copter
+Grizzly Bears
+Swooping Lookout
+Mox Emerald
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Smuggler's Copter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Etherium Sculptor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Etherium Sculptor.Types = Artifact; Creature
+? Bot1.Battlefield.Etherium Sculptor.Subtypes = Artificer; Vedalken
+? Bot1.Battlefield.Etherium Sculptor.Power = 1
+? Bot1.Battlefield.Etherium Sculptor.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+! Bot2.Hand.Smuggler's Copter.Cast(Mana: short)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Swooping Lookout.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Etherium Sculptor; Grizzly Bears; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Smuggler's Copter; Swooping Lookout
+Bot1.Hand =
+Bot2.Battlefield = Mox Jet
+Bot2.Hand.Count = 7

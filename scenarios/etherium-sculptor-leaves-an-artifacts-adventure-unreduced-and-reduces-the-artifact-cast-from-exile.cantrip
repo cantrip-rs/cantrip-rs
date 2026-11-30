@@ -1,0 +1,48 @@
+# Etherium Sculptor: "Artifact spells you cast cost {1} less to cast." A spell is judged by the characteristics it has on the
+# stack (CR 601.2f, 715.3b): Glamdring, Foe-hammer's Adventure, Gleam of Death ({3}{U}), is a sorcery spell, not an artifact
+# spell. On turn 1 the Sculptor is cast off Mox Sapphire and Mox Pearl; then the Adventure takes Black Lotus's {U}{U}{U} and the
+# Island's {U} and leaves nothing in the pool (taken down to {2}{U}, it would leave {U}). On turn 3 Glamdring, cast from exile, is
+# an artifact spell: its {2} costs {1}, the Sapphire's {U} alone, and the pool is empty.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Etherium Sculptor
+Glamdring, Foe-hammer
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Etherium Sculptor.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Glamdring, Foe-hammer.Cast(Ability: Adventure)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Glamdring, Foe-hammer
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Exile.Glamdring, Foe-hammer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Etherium Sculptor; Glamdring, Foe-hammer; Island; Mox Pearl; Mox Sapphire
+Exile.Count = 0

@@ -1,0 +1,59 @@
+# Etherium Sculptor: "Artifact spells you cast cost {1} less to cast." (CR 601.2f, 118.7a, and the 2008 ruling: the total cost
+# is reduced, additional costs included.) Black Lotus's {U}{U}{U} casts the first Sculptor for {1}{U}, leaving {U}; the second,
+# an artifact creature spell, costs {U} under the first and the pool is empty. On turn 1 again, with both on the battlefield, a
+# Walking Ballista with X chosen as 2 costs {X}{X} = {4} first, then {2} less for the two Sculptors: the two Moxes pay it, the
+# pool is empty, and it enters with two +1/+1 counters. On turn 3 the Ballista's "{4}: Put a +1/+1 counter" is an ability, not a
+# spell, and still costs {4}: with the two Moxes it is refused. Then an Everflowing Chalice ({0}) kicked twice has a total cost of
+# {4} with its multikicker (CR 601.2f): the Sculptors take {2} off that, so the two Moxes pay it and it has two charge counters.
+
+[Bot1 Deck]
+Black Lotus
+Etherium Sculptor
+Etherium Sculptor
+Mox Pearl
+Mox Jet
+Walking Ballista
+Everflowing Chalice
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Etherium Sculptor.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Etherium Sculptor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 2
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Walking Ballista.Activate(Ability: {4}; Mana: short)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Stack.Count = 0
