@@ -1,0 +1,74 @@
+# Marionette Apprentice: "another creature or artifact you control". Bot1 Shatters Bot2's Mox Sapphire (an artifact it does not control: no drain),
+# then its own Mox Pearl (a noncreature artifact: Bot2 loses 1), then Stone Rains its own Swamp (a land, neither creature nor artifact: no drain).
+
+[Bot1 Deck]
+Marionette Apprentice
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Shatter
+Shatter
+Swamp
+Stone Rain
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Marionette Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Mox Sapphire
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Shatter; Mox Pearl; Shatter
+? Bot2.Life = 19
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stone Rain.Cast(Bot1.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Swamp = (absent)
+Bot2.Life = 19

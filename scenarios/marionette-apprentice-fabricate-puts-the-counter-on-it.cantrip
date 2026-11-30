@@ -1,0 +1,35 @@
+# Marionette Apprentice, Fabricate 1 (CR 702.123a): the controller accepts, so the +1/+1 counter goes on the Apprentice (1/2 -> 2/3) and no
+# Servo is created. The counter is put by the ability once it resolves (it enters as a 1/2, ruling 2024-06-07).
+
+[Bot1 Deck]
+Marionette Apprentice
+Mox Jet
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Marionette Apprentice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Marionette Apprentice.Power = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Marionette Apprentice.Power = 2
+
+[Expect]
+Bot1.Battlefield.Marionette Apprentice.Power = 2
+Bot1.Battlefield.Marionette Apprentice.Toughness = 3
+Bot1.Battlefield.Marionette Apprentice.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Servo Token = (absent)
+Bot1.Battlefield.Count = 3

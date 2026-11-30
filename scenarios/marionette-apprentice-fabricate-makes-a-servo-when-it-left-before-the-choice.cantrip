@@ -1,0 +1,40 @@
+# Marionette Apprentice, Fabricate 1 (CR 702.123a): in response to the trigger Bot1 exiles the Apprentice with Swords to Plowshares. It can no
+# longer get the counter, so nothing is asked (no Accept/Decline) and the Servo is created anyway (ruling 2024-06-07).
+
+[Bot1 Deck]
+Marionette Apprentice
+Mox Jet
+Mox Pearl
+Mox Emerald
+Swords to Plowshares
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Marionette Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Marionette Apprentice)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Marionette Apprentice = (absent)
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Count = 4
+Bot1.Life = 21
+Bot2.Life = 20

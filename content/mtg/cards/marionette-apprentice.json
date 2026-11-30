@@ -1,0 +1,8 @@
+{
+  "name": "Marionette Apprentice",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Artificer",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)\nWhenever another creature or artifact you control is put into a graveyard from the battlefield, each opponent loses 1 life."
+}

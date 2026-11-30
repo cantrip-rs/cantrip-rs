@@ -1,0 +1,36 @@
+# Marionette Apprentice, Fabricate 1 under Solemnity: counters can't be put on it, so the controller is not asked (ruling 2024-06-07: "if you
+# can't put a +1/+1 counter on the creature for any reason as fabricate resolves, you just create a Servo token").
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Solemnity
+Marionette Apprentice
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Marionette Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Marionette Apprentice.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield = Marionette Apprentice; Mox Jet; Mox Pearl; Servo Token; Solemnity
