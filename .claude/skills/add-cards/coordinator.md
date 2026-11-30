@@ -123,6 +123,12 @@ core-feature agents and review agents run on Opus. Agents read only what their w
      build is warm, and several leases gate at once, each in its slot - then cherry-picks onto `main`, pushes, logs
      `landed` and releases. `--workspace`, `--dotnet` and `--also "<command>"` add the wider steps. A gate built on
      `main` holds every other landing behind it: one core gate of twenty minutes queued three reviewed cards.
+   - **Shared-code landings that are ready together land together:** `--workspace` landings take turns, one
+     type-check each. When a second one passes review while another is still waiting to start (or two pass at once),
+     start one landing with `--with <other lease>` (repeatable) and every lease's `--card`, `--issue` and `--also`:
+     the others' commits are picked onto its slot, the gate runs once, all land in one push and every lease is
+     released. A lease that does not apply over the ones before it is left out by name and lands on its own after.
+     Never hold a reviewed change back to wait for company.
    - **Merge:** by hand only when the tool cannot: cherry-pick its commits onto `main` (a conflict stops for a look).
    - **Build what the landing can break, and run what it touches - each test must be able to say something about
      this change:**

@@ -62,7 +62,11 @@ def main():
     ap.add_argument("--dotnet", action="store_true", help="also build the .NET solution")
     ap.add_argument("--also", action="append", default=[], help="a further command to run in the slot (repeat)")
     ap.add_argument("--keep", action="store_true", help="do not release the lease")
+    ap.add_argument("--with", dest="train", action="append", default=[], metavar="LEASE",
+                    help="another reviewed lease landed in the same turn: its commits are picked onto this slot, the "
+                         "gate (name every lease's cards and runs) is run once over all of them (repeat)")
     args = ap.parse_args()
+    args.joined = []
     if not args.card and not args.also:
         raise SystemExit("name at least one --card (or an --also run): a landing with no gate is not one")
 
@@ -120,6 +124,8 @@ def gate_and_land(args):
     slot = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
     base = git("rev-parse", "origin/main")
     room(slot, 80 if args.workspace else 20)
+    for lease in args.train:
+        couple(args, slot, lease)
     commits = git("rev-list", "--reverse", f"{base}..HEAD", cwd=slot).split()
     if not commits:
         raise SystemExit(f"{m.group(1)} holds no commit that is not on origin/main")
@@ -129,6 +135,32 @@ def gate_and_land(args):
 
     gate(args, slot, wide=True)
     return land(args, slot, base, commits)
+
+
+def couple(args, slot, lease):
+    """Picks another lease's commits onto the landing's slot, so several reviewed changes to shared code gate once and
+    land together: five of them in line each took a type-check of the workspace, one after another, with every agent's
+    slot held meanwhile. A lease whose commits do not apply over those before it is left out, by name, and lands on
+    its own afterwards; the rest go on."""
+    synced = pool("sync", lease)
+    m = re.search(r"(pool-\d+) is rebased onto origin/main", synced.stdout)
+    if not m:
+        print(f"left out of this landing: {lease}: {conflict(synced) or (synced.stdout + synced.stderr).strip()}",
+              flush=True)
+        return
+    other = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
+    before = git("rev-parse", "HEAD", cwd=slot)
+    picked = git("rev-list", "--reverse", "origin/main..HEAD", cwd=other).split()
+    for c in picked:
+        if run(["git", "cherry-pick", c], slot).returncode:
+            run(["git", "cherry-pick", "--abort"], slot)
+            git("reset", "-q", "--hard", before, cwd=slot)
+            print(f"left out of this landing: {lease} ({m.group(1)}): {c[:9]} does not apply over the changes before "
+                  "it; land it on its own afterwards", flush=True)
+            return
+    if picked:
+        args.joined.append(lease)
+        print(f"with {m.group(1)}: {len(picked)} commit(s)", flush=True)
 
 
 def room(slot, gigabytes):
@@ -340,10 +372,10 @@ def merge_and_push(args, commits):
         logged = run([sys.executable, os.path.join(HERE, "card-issues.py"), "log", issue, "landed", "--commit", head],
                      ROOT)
         print("  " + (logged.stdout.strip().splitlines() or [logged.stderr.strip()])[-1])
-    if not args.keep:
-        released = pool("release", args.lease)
+    for lease in ([] if args.keep else [args.lease]) + args.joined:
+        released = pool("release", lease)
         if released.returncode or "Released" not in released.stdout:
-            released = pool("release", args.lease, "--discard", "--reason", f"landed-as-{head}")
+            released = pool("release", lease, "--discard", "--reason", f"landed-as-{head}")
         print("  " + (released.stdout.strip().splitlines() or [released.stderr.strip()])[-1])
     return 0
 
