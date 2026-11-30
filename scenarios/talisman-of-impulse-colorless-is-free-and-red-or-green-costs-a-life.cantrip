@@ -1,0 +1,52 @@
+# Talisman of Impulse prints two mana abilities (CR 605.1a): "{T}: Add {C}." costs nothing, while "{T}: Add {R} or {G}.
+# This artifact deals 1 damage to you." deals the damage as it resolves (a mana ability has no stack, CR 605.3b), whichever
+# color is chosen. Cast for {2} on turn 1 off Sol Ring's {C}{C} (the pool left empty pins the cost: {1} would leave {C}, a
+# colored cost could not be paid), it is tapped for {C} that same turn - an artifact has no summoning sickness (CR 302.6
+# is for creatures) - and Bot1 stays at 20; for {R} on turn 3 and for {G} on turn 5, one damage each. The colored ability
+# refuses white, blue, black and colorless (the {R} and {G} activations are the positive controls), and the colorless
+# ability takes no color at all.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Talisman of Impulse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Talisman of Impulse.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Talisman of Impulse.Activate(Ability: {C}; Color: Red)
+Bot1.Battlefield.Talisman of Impulse.Activate(Ability: {C})
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Talisman of Impulse.Tapped = true
+? Bot1.Life = 20
+? Turn = 1
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Talisman of Impulse.Activate(Ability: {R} or {G}; Color: White)
+! Bot1.Battlefield.Talisman of Impulse.Activate(Ability: {R} or {G}; Color: Blue)
+! Bot1.Battlefield.Talisman of Impulse.Activate(Ability: {R} or {G}; Color: Black)
+! Bot1.Battlefield.Talisman of Impulse.Activate(Ability: {R} or {G}; Color: Colorless)
+Bot1.Battlefield.Talisman of Impulse.Activate(Ability: {R} or {G}; Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Talisman of Impulse.Activate(Ability: {R} or {G}; Color: Green)
+? Bot1.Mana = {G}
+? Bot1.Life = 18
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Talisman of Impulse.Tapped = true
+Bot1.Life = 18
+Bot2.Life = 20
