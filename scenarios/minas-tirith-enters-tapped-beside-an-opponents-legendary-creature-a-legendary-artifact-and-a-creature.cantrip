@@ -1,0 +1,32 @@
+# Minas Tirith: "Minas Tirith enters tapped unless you control a legendary creature." Bot1 controls Memnite (a creature, not
+# legendary) and Mox Amber (legendary, not a creature), and Bot2 controls Rograkh, Son of Rohgahh (a legendary creature, but
+# not Bot1's): none of them is a legendary creature Bot1 controls, so Minas Tirith, played on turn 3, enters tapped
+# (CR 614.1d, 614.12).
+
+[Bot1 Deck]
+Memnite
+Mox Amber
+Minas Tirith
+Island x14
+
+[Bot2 Deck]
+Rograkh, Son of Rohgahh
+Island x16
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Amber.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Rograkh, Son of Rohgahh.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Minas Tirith.Play
+? Bot1.Battlefield.Minas Tirith.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Minas Tirith.Tapped = true
+Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Battlefield.Mox Amber.Supertypes = Legendary
+Bot2.Battlefield.Rograkh, Son of Rohgahh.Supertypes = Legendary

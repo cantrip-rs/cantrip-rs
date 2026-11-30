@@ -1,0 +1,29 @@
+# Minas Tirith: with Rograkh, Son of Rohgahh (a legendary creature) on Bot1's battlefield, "Minas Tirith enters tapped unless
+# you control a legendary creature" leaves it untapped (CR 614.1d), and "{T}: Add {W}." adds one white mana (a mana ability, CR 605.1a). It is a
+# Legendary Land: a second Minas Tirith played on turn 3 puts one of the two into the graveyard (the legend rule, CR 704.5j).
+
+[Bot1 Deck]
+Rograkh, Son of Rohgahh
+Minas Tirith
+Minas Tirith
+Island x14
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot1.Hand.Minas Tirith.Play
+? Bot1.Battlefield.Minas Tirith.Tapped = false
+Bot1.Battlefield.Minas Tirith.Activate
+? Bot1.Mana = {W}
+[T3 Bot1.Main1]
+Bot1.Hand.Minas Tirith.Play
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Minas Tirith.Types = Land
+Bot1.Battlefield.Minas Tirith.Supertypes = Legendary
+Bot1.Graveyard = Minas Tirith

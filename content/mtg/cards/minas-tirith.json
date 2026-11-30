@@ -1,0 +1,5 @@
+{
+  "name": "Minas Tirith",
+  "type": "Legendary Land",
+  "oracleText": "Minas Tirith enters tapped unless you control a legendary creature.\n{T}: Add {W}.\n{1}{W}, {T}: Draw a card. Activate only if you attacked with two or more creatures this turn."
+}

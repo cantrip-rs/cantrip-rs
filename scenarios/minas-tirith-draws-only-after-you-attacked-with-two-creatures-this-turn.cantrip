@@ -1,0 +1,69 @@
+# Minas Tirith: "{1}{W}, {T}: Draw a card. Activate only if you attacked with two or more creatures this turn." (CR 602.1b,
+# 508.1). Turn 3: Bot1 attacks with Memnite alone - one creature - and it is refused with mana ready. Turn 4: Bot2 attacks
+# with two creatures, but Bot1 did not, so it is refused. Turn 5: Bot1 attacks with two, but its Plains was tapped in the
+# first main phase, so only Mox Sapphire and Mox Ruby are left - no {W} - and it is refused for want of mana. Turn 7: before
+# any attack it is refused (turn 5's attack was another turn), Mox Ruby having been tapped away; after Bot1 attacks with two
+# it is activated, paid exactly by Plains and Mox Sapphire with Minas Tirith tapped, and draws Mox Jet.
+
+[Bot1 Deck]
+Minas Tirith
+Memnite
+Crimson Kobolds
+Mox Sapphire
+Mox Ruby
+Plains
+Island
+Island
+Island
+Island
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Island x16
+
+[Actions]
+Bot1.Hand.Minas Tirith.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Minas Tirith.Activate(Ability: Draw)
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1; Phyrexian Walker > Bot1)
+[T4 Bot2.Main2]
+! Bot1.Battlefield.Minas Tirith.Activate(Ability: Draw)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Attack(Memnite > Bot2; Crimson Kobolds > Bot2)
+[T5 Bot1.Main2]
+! Bot1.Battlefield.Minas Tirith.Activate(Ability: Draw; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Minas Tirith.Activate(Ability: Draw)
+Bot1.Attack(Memnite > Bot2; Crimson Kobolds > Bot2)
+[T7 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Minas Tirith.Activate(Ability: Draw)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Mox Jet
+Bot1.Battlefield.Minas Tirith.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
