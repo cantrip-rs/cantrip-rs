@@ -1,0 +1,39 @@
+# Snap {1}{U}: "Return target creature to its owner's hand. Untap up to two lands." On turn 3 Bot1 taps both Islands for it and
+# returns Bot2's Ornithopter (a creature Bot1 does not control; the pool is empty after paying exactly {1}{U}). It untaps
+# only one Island - fewer than the two allowed - and leaves the other tapped. A land is no creature to target.
+
+[Bot1 Deck]
+Island
+Island
+Snap
+Island x4
+Island x10
+
+[Bot2 Deck]
+Ornithopter x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Snap.Cast(Bot1.Battlefield.Island#1)
+Bot1.Hand.Snap.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Choose(Bot1.Battlefield.Island#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield =
+Bot2.Hand.Count = 8
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = true
+Bot1.Graveyard = Snap
