@@ -638,6 +638,10 @@ pub struct ObjectView {
     pub solved: bool,
     /// A suspected permanent (CR 701.60b): it has menace and "This creature can't block" while it is.
     pub suspected: bool,
+    /// A Ring-bearer (CR 701.54b): its controller's, the creature the Ring last tempted them to choose. Their Ring's
+    /// abilities (CR 701.54c) are about it.
+    #[serde(default)]
+    pub ring_bearer: bool,
     /// A phased-out permanent (CR 702.26b): still a permanent, known to the players, but treated as though it does not exist
     /// until it phases in.
     pub phased_out: bool,

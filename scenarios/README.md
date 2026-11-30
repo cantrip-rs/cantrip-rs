@@ -652,6 +652,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   first, the last made the one that works wherever their windows overlap (CR 723.1a), `+extra` on one that gives an extra turn after it, `+combat` on one for only their next combat phase; absent when none
 - `BotN.Speed` (`1` to `4`), once the player has a speed (CR 702.179) and absent while they have none (CR 702.179b)
 - `BotN.Dungeon` (`Undercity: Forge`) while in a dungeon, and `BotN.DungeonsCompleted` once one is completed (CR 309.7)
+- `BotN.RingTempted` (`2`), how many times the Ring has tempted the player (CR 701.54d) - how many abilities their Ring
+  emblem has (CR 701.54c; the emblem itself is `The Ring` in `BotN.Emblems`) - absent until it first has
 - `BotN.MayLookAtLibraryTop` (`true`) while the player may look at the top card of their library any time (CR 401.2; Bolas's
   Citadel, Gwenom, Remorseless), absent while nothing lets them
 - `BotN.Looked`, the cards the player has looked at, in the order they looked (a look at one card of a hand, Urza's Bauble),
@@ -716,6 +718,7 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Battlefield.<Name>.Monstrous`, `true` for a monstrous permanent (CR 701.37b) and absent otherwise
 - `BotN.Battlefield.<Name>.Solved`, `true` for a solved permanent (a Case, CR 719.3b) and absent otherwise
 - `BotN.Battlefield.<Name>.Suspected`, `true` for a suspected permanent (CR 701.60b) and absent otherwise
+- `BotN.Battlefield.<Name>.RingBearer`, `true` for its controller's Ring-bearer (CR 701.54b) and absent otherwise
 - `BotN.Battlefield.<Name>.Saddled`, `true` for a permanent saddled this turn (CR 702.171b) and absent otherwise
 - `BotN.Battlefield.<Name>.Prepared`, `true` for a prepared permanent (CR 722.3a) and absent otherwise; while it is
   set, that permanent's preparation card is the copy in `Exile`

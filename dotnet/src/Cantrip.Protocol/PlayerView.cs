@@ -22,7 +22,7 @@ namespace Cantrip.Protocol;
 public sealed class PlayerView
 {
     /// <summary>Protocol version, checked at the handshake so mismatched builds fail loudly.</summary>
-    public const int ProtocolVersion = 247;
+    public const int ProtocolVersion = 248;
 
     [Key(0)]
     public int Version { get; set; } = ProtocolVersion;
@@ -647,6 +647,14 @@ public sealed class ObjectView
     /// </summary>
     [Key(56)]
     public bool Suspected { get; set; }
+
+    /// <summary>
+    /// Whether this permanent is its controller's Ring-bearer (CR 701.54b): the creature the Ring last tempted them to choose,
+    /// which their Ring emblem's abilities (CR 701.54c) are about. A designation, kept until another creature becomes their
+    /// Ring-bearer, another player gains control of it, or it leaves the battlefield.
+    /// </summary>
+    [Key(69)]
+    public bool RingBearer { get; set; }
 
     /// <summary>
     /// Whether this permanent is phased out (CR 702.26b): it is shown with the battlefield, but the game treats it as though

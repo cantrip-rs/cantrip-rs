@@ -3811,6 +3811,27 @@ longer suspected"): no card in content says so.
 
 "You may look at the top card of your library any time" (CR 401.2) is `PlayRule::LookAtLibraryTop` (Bolas's Citadel, Mystic
 Forge, a solved Case of the Locked Hothouse): the host shows that card to its player (`Game::may_look_at_library_top`).
+### The Ring tempts you
+
+"The Ring tempts you" (CR 701.54) is a keyword action, `cantrip_mechanics::the_ring` (`the_ring_tempts_you`, `tempts`): the
+player gets an emblem named The Ring if they have none (CR 701.54c, `the_ring::THE_RING`, registered once in every table
+`cantrip_cards::all` makes), chooses a creature they control with the shared choice of cards (`choose::select`, asked even when there is one
+and not when there is none), and the core's `Game::the_ring_tempts` (`designations::ring_tempts`) does the rest. Ring-bearer
+is a designation (CR 701.54b), `Marks::ring_bearer`: no ability and no copiable value, so a copy of a Ring-bearer is not
+one; it ends as another creature becomes that player's Ring-bearer (a phased-out one included), as another player gains
+control of it (layer 2's write of the controller clears it, for good), or as it leaves the battlefield (CR 400.7). So a
+permanent that has it is always its controller's: `Query::is_ring_bearer`, and "your Ring-bearer" (CR 701.54e) is
+`Query::ring_bearer(player)`. Two events are recorded: `Event::RingBearerChosen` (even for the creature that already was) and
+then `Event::RingTempted` (with the creature chosen, or none - the Ring tempts a player who controls no creature too, CR
+701.54d); `the_ring::RING_TEMPTS_YOU` and `YOU_CHOOSE_A_RING_BEARER` trigger on them. How many times the Ring has tempted a
+player is the history's count of the second (`History::times_ring_tempted`), never a counter: the Ring's abilities past the
+first are triggered abilities that ask it as their event happens (the Ring has them only from that many temptations on, and the
+count never falls), Frodo's "two or more times this game" asks it, and the host greys the lines of the Ring's text it has not
+gained. The Ring's first ability is a layer-4 static ability ("legendary") and a blocking rule (`CardDef::block_rules`), which
+are asked of emblems in the command zone as of permanents (CR 114.4, `turn::blocking_rule_sources`). The host says
+RING-BEARER on the creature (`ObjectView::ring_bearer`); the dump writes `BotN.Battlefield.<Name>.RingBearer` and
+`BotN.RingTempted`.
+
 ### Preparation
 
 Prepared (CR 722.1) is a designation, `Obj::prepared`, given and removed by core procedures (`Game::become_prepared` /

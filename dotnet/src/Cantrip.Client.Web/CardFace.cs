@@ -1257,6 +1257,11 @@ public static partial class CardFace
             parts.Add("SUSPECTED");
         }
 
+        if (card.RingBearer)
+        {
+            parts.Add("RING-BEARER");
+        }
+
         if (card.PhasedOut)
         {
             parts.Add("PHASED OUT");

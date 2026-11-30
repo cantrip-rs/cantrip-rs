@@ -1716,6 +1716,7 @@ impl<'a> Projector<'a> {
             monstrous: obj.marks.monstrous,
             solved: on_battlefield && obj.marks.solved,
             suspected: on_battlefield && effect(EffectKind::Suspected),
+            ring_bearer: game.is_ring_bearer(id),
             phased_out,
             station_pt: cantrip_oracle::station_pt(def.name).unwrap_or_default().to_string(),
             printed_power: printed_pt.map(|(p, _)| p),
@@ -1832,6 +1833,14 @@ impl<'a> Projector<'a> {
                 if idle {
                     view.spent_lines.push(i as i32);
                 }
+            }
+        }
+        // The Ring (CR 701.54c): one line for each of its abilities in the order it gains them, one each time the Ring tempts
+        // its owner; the lines it has not gained yet are greyed.
+        if zone.is(ZoneKind::Command) && std::ptr::eq(def, &cantrip_mechanics::the_ring::THE_RING) {
+            let gained = game.history().times_ring_tempted(obj.owner);
+            for i in gained..view.oracle_text.split('\n').count() {
+                view.spent_lines.push(i as i32);
             }
         }
         for permission in s.permissions.iter().filter(|p| s.permission_covers(p, id)) {
@@ -2801,5 +2810,39 @@ mod tests {
     fn stangg_twin_shows_no_mana_cost() {
         let twin = cantrip_engine::cards().get(cantrip_engine::card("Stangg Twin").unwrap());
         assert_eq!(cost_text(twin), "");
+    }
+
+    /// The Ring-bearer is shown as one (CR 701.54b), to every viewer, and its owner's Ring greys the abilities it has not gained
+    /// yet: one for each time the Ring has tempted them (CR 701.54c).
+    #[test]
+    fn the_ring_bearer_and_the_abilities_the_ring_has_gained_are_shown() {
+        static BEAR: CardDef =
+            CardDef { name: "Ring view bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..CardDef::BLANK };
+        let ring_def = &cantrip_mechanics::the_ring::THE_RING;
+        let cards = Box::leak(Box::new(CardTable::new([&BEAR, ring_def])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let owner = PlayerId(0);
+        let bear = game.state.push_obj(Obj::new(cards.id_of(&BEAR), owner, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, bear);
+        let ring = game.state.push_obj(Obj::new(cards.id_of(ring_def), owner, Zone::COMMAND));
+        game.state.zone_push(Zone::COMMAND, ring);
+        game.state.update_obj(bear, |o| o.marks.ring_bearer = true);
+        for _ in 0..2 {
+            let serial = game.log.len() as u32;
+            game.log.push(Record { serial, turn: 1, step: Step::PrecombatMain, active: owner, cause: Cause::Rules,
+                event: Event::RingTempted { player: owner, bearer: Some(bear) } });
+        }
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        for viewer in [owner, PlayerId(1), PUBLIC] {
+            let projector = Projector { game: &game, viewer, names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let handle = handles.handle(bear);
+            assert!(projector.describe(bear, handle, None, &mut handles).ring_bearer);
+            let handle = handles.handle(ring);
+            let shown = projector.describe(ring, handle, None, &mut handles);
+            assert_eq!(shown.oracle_text.split('\n').count(), 4);
+            assert_eq!(shown.spent_lines, vec![2, 3], "two temptations, two abilities");
+        }
     }
 }

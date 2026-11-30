@@ -630,6 +630,11 @@ public static class GameText
             parts.Add("suspected");
         }
 
+        if (card.RingBearer)
+        {
+            parts.Add("Ring-bearer");
+        }
+
         if (card.PhasedOut)
         {
             parts.Add("phased out: treated as though it doesn't exist until it phases in");

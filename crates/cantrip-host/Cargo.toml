@@ -26,6 +26,8 @@ ai-record = ["dep:cantrip-ai", "dep:cantrip-obs"]
 [dependencies]
 cantrip-ai = { workspace = true, optional = true }
 cantrip-engine.workspace = true
+# The Ring emblem (`the_ring::THE_RING`), whose gained abilities the view tells apart; already built for the engine's cards.
+cantrip-mechanics.workspace = true
 cantrip-oracle.workspace = true
 cantrip-obs = { workspace = true, optional = true }
 cantrip-script.workspace = true
@@ -35,6 +37,4 @@ serde_json = "1"
 [dev-dependencies]
 # The rules a test card's effect is written against (`cantrip_api::Game`), which `cantrip_engine` names `Game` for the engine's.
 cantrip-api.workspace = true
-# `THIS_ENTERS`, the trigger of a test card whose division is asked as it is put on the stack.
-cantrip-mechanics.workspace = true
 cantrip-state.workspace = true
