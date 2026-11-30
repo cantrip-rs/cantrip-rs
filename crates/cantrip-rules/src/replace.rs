@@ -473,10 +473,10 @@ fn graveyard_replaces_draws(cx: &Cx, player: PlayerId) -> bool {
 /// can't win the game" - which still replaces the draw, the ruling): it applies to every one of those draws in turn until
 /// it has replaced it, so none is ever attempted. K "draw two cards instead" make one draw 2^K (CR 614.5); from an empty
 /// library all but the first attempt are these, and Mathemagics's 2^X draws from one under Platinum Angel all but the first.
-/// Only where those effects are one, or copies of one (`identical_printed`): not making a draw skips the questions that
-/// would order them at it (CR 616.1), which the owner's ruling lets go unasked between identical effects alone - with
-/// different ones (a doubler and the skip) the draws are made and every order asked. Once the game has ended no draw is
-/// made at all (CR 104.1, `ops::draw_cards`).
+/// Only where those effects are one, or one set of identical effects (`identical_sets`, RX-12): not making a draw skips the
+/// questions that would order them at it (CR 616.1), which the owner's ruling lets go unasked between identical effects
+/// alone - with different ones (a doubler and the skip) the draws are made and every order asked. Once the game has ended no
+/// draw is made at all (CR 104.1, `ops::draw_cards`).
 pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: PlayerId) -> bool {
     if cx.s().library_top(player).is_some() {
         return false;
@@ -490,13 +490,11 @@ pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: Playe
     let draw = Proposal::Draw(CardDraw { player, replaced: false });
     let found = candidates(cx, &draw, &cx.lineage, None, [None; 8]);
     // Not making the draws left skips the questions that order the effects at each of them (CR 616.1). The owner's ruling
-    // (2026-11-29): identical replacement effects with no choice in them may be ordered without asking. Different effects
-    // - Thought Reflection's and Alhammarret's Archive's, a doubler and Living Conundrum's skip - are the player's to order
-    // at each draw, so the draws are made and the questions asked. When identical effects are offered as one option in the
-    // question itself (#3448), this is that mechanism's judgment of the same thing.
-    if let [first, rest @ ..] = &found[..]
-        && !rest.iter().all(|c| identical_printed(cx, first, c, &draw))
-    {
+    // (2026-11-29, RX-12): identical replacement effects with no choice in them are ordered without asking - the question's
+    // own judgment (`identical_sets`), so a draw it would ask nothing at is the only one left unmade. Different effects -
+    // Thought Reflection's and Alhammarret's Archive's, a doubler and Living Conundrum's skip - are the player's to order at
+    // each draw, so the draws are made and the questions asked.
+    if found.len() > 1 && identical_sets(cx, std::slice::from_ref(&draw), &found, &|_, _, _| true).len() > 1 {
         return false;
     }
     let mut skips = false;
@@ -507,22 +505,6 @@ pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: Playe
         }
     }
     attempted || skips
-}
-
-/// Whether two effects that would replace `proposal` are identical, so that the order they apply in is no choice (the owner's
-/// ruling, 2026-11-29): the same printed effect of the same card (copies of one card, Extravagant Replication's of Thought
-/// Reflection), read through the same words (no text change on one alone), on no merged permanent's other component, with
-/// the same controller and no choice in it. Kept narrow: the same text printed on two different cards is not judged here.
-fn identical_printed(cx: &Cx, a: &Candidate, b: &Candidate, proposal: &Proposal) -> bool {
-    a.origin == Origin::Printed
-        && b.origin == Origin::Printed
-        && a.index == b.index
-        && source_card(cx, a.source) == source_card(cx, b.source)
-        && printed_link(cx, a.source, a.index).is_none()
-        && printed_link(cx, b.source, b.index).is_none()
-        && Query::words(cx, a.source) == Query::words(cx, b.source)
-        && printed_replacement(cx, a.source, a.index).optional.is_none()
-        && printed_controller(cx, a.source, a.index, proposal) == printed_controller(cx, b.source, b.index, proposal)
 }
 
 /// What an effect that would replace `draw` makes of it, where that is only draws of the same player's: `Some(true)` where
@@ -1007,12 +989,115 @@ fn prevents_all(cx: &Cx, c: &Candidate) -> bool {
     }
 }
 
+/// What a printed replacement effect would make of the event, as `apply_printed` and `apply_each` would leave it, where it is
+/// one that may be stacked with copies of itself without asking (`identical_sets`, RX-12): the effect of a static ability
+/// of a permanent on the battlefield that does nothing but reshape the event and what its definition says it does as it
+/// applies - no "you may" (`optional`), no choice of mana (`mana_types`), no card code run on the game as it applies or
+/// after (`then`, `afterward`), no damage or tokens added beside the event (`damage`, `plus`), not functioning from a
+/// graveyard - and whose source is not what the event is about (nor the permanent entering), so the effect cannot be
+/// telling itself from its copies by the event. Its controller's draws ("draw two cards instead", `draws`) and win ("you win
+/// the game instead", `wins`), made as it applies, depend on nothing but its definition and that controller, which the
+/// effects of one set share (`same_effect`). `None` for any other.
+fn stackable_probe(cx: &Cx, parts: &[Proposal], c: Candidate) -> Option<Vec<Proposal>> {
+    if c.origin != Origin::Printed
+        || !cx.s().obj(c.source).zone.is(ZoneKind::Battlefield)
+        || cx.entering.is_some_and(|w| w.object == c.source)
+        || parts.iter().any(|p| subject_of(p) == Some(c.source))
+    {
+        return None;
+    }
+    let def = printed_replacement(cx, c.source, c.index);
+    if def.optional.is_some() || def.mana_types.is_some() || def.then.is_some() || def.afterward.is_some()
+        || def.damage.is_some() || def.plus.is_some() || def.in_graveyard
+    {
+        return None;
+    }
+    let asker = Asker { instance: None, source: c.source, controller: printed_controller(cx, c.source, c.index, &parts[0]), by: printed_link(cx, c.source, c.index), spell: false };
+    let mut out = Vec::with_capacity(parts.len());
+    for &before in parts {
+        let mut after = before;
+        def.reshape(cx, &asker, &mut after);
+        normalize(&mut after);
+        // A redirection that can't be (CR 614.9) is the effect doing nothing: not one to stack unasked.
+        if !valid_redirection(cx, &before, |p| *p = after) {
+            return None;
+        }
+        note_counters_by(&before, &mut after, asker.controller);
+        note_put_by(&before, &mut after, asker.controller);
+        unlink_if_sent_elsewhere(&before, &mut after);
+        note_sent_by(&before, &mut after, c.source);
+        out.push(after);
+    }
+    Some(out)
+}
+
+/// Whether two printed replacement effects that may each be stacked unasked (`stackable_probe`) are the same effect, told
+/// apart by nothing that effect can read (RX-12): the same ability (the same index through the same texts, so the same
+/// definition, and asked with the same link, CR 607.1), with the same "you" (CR 109.5), of sources alike in every
+/// characteristic (CR 613), in the words their text has (CR 612) and in everything else the permanents carry - counters,
+/// choices made as they entered, the X and costs they were cast with, damage, tapped, attachments, designations - but what
+/// only tells two objects apart: which object it is, its timestamp, whether it is a card or a token and what it copies
+/// (its characteristics and its text are compared instead), when it came under its controller's control (summoning
+/// sickness, CR 302.6) and the mana spent to cast it. Nor is anything of the sources kept outside their rows compared:
+/// whether they are attacking or blocking, what is attached to them or exiled with them, the history of them. No
+/// replacement effect `stackable_probe` lets through reads any of those of its own source; one that comes to must be told
+/// apart here.
+fn same_effect(cx: &Cx, parts: &[Proposal], a: Candidate, b: Candidate) -> bool {
+    if a.index != b.index
+        || !source_text_ids(cx, a.source).eq(source_text_ids(cx, b.source))
+        || printed_link(cx, a.source, a.index) != printed_link(cx, b.source, b.index)
+        || printed_controller(cx, a.source, a.index, &parts[0]) != printed_controller(cx, b.source, b.index, &parts[0])
+    {
+        return false;
+    }
+    let (x, mut y) = (*cx.s().obj(a.source), *cx.s().obj(b.source));
+    y.card = x.card;
+    y.copy = x.copy;
+    y.token = x.token;
+    y.timestamp = x.timestamp;
+    y.controlled_since = x.controlled_since;
+    y.spent = x.spent;
+    x == y && cx.chars(a.source) == cx.chars(b.source) && cx.words(a.source) == cx.words(b.source)
+}
+
+/// The applicable effects as the affected player chooses among them (CR 616.1), each set of identical ones one choice
+/// (RX-12, the owner's ruling of 2026-11-29, #3448): effects that are the same effect (`same_effect`), stack unasked
+/// (`stackable_probe`), and make the same of the event as it now is - with whatever else the caller's event needs them to
+/// share (`alike`): the same parts of it to apply to. Swapping any two of a set, in any order with anything else, changes
+/// nothing any player can see, so which of them applies first is not asked; once one has applied the rest are judged again
+/// (CR 616.1f). Each set as its first member's index in `found` and how many it holds, in `found`'s order. Asked only of
+/// two or more effects.
+fn identical_sets(cx: &Cx, parts: &[Proposal], found: &[Candidate], alike: &dyn Fn(&Cx, Candidate, Candidate) -> bool) -> Vec<(usize, usize)> {
+    let mut sets: Vec<(usize, usize, Option<Vec<Proposal>>)> = Vec::new();
+    for (i, &c) in found.iter().enumerate() {
+        let probe = stackable_probe(cx, parts, c);
+        if probe.is_some()
+            && let Some(set) = sets.iter_mut().find(|(first, _, made)| *made == probe && alike(cx, found[*first], c) && same_effect(cx, parts, found[*first], c))
+        {
+            set.1 += 1;
+            continue;
+        }
+        sets.push((i, 1, probe));
+    }
+    sets.into_iter().map(|(first, n, _)| (first, n)).collect()
+}
+
 /// Asks the affected player which of several effects applies first (CR 616.1). When the question has no answer yet
 /// the run is abandoned and replayed with it (see `Cx::ask_core`), so the first is taken to carry on to the end.
 fn choose(cx: &mut Cx, proposal: &Proposal, found: &[Candidate]) -> Option<usize> {
+    choose_among(cx, proposal, found, std::slice::from_ref(proposal), &|_, _, _| true)
+}
+
+/// `choose`, of effects judged on the event's `parts` (`identical_sets`): a set of identical effects is one choice, shown
+/// once with how many it holds, and where every effect is in one set nothing is asked (RX-12).
+fn choose_among(cx: &mut Cx, proposal: &Proposal, found: &[Candidate], parts: &[Proposal], alike: &dyn Fn(&Cx, Candidate, Candidate) -> bool) -> Option<usize> {
     // A concession at this question may remove its candidates (CR 104.3a, 611.3b); rebuild before asking.
     if cx.concessions_here() {
         return None;
+    }
+    let sets = identical_sets(cx, parts, found, alike);
+    if let [(only, _)] = sets[..] {
+        return Some(only);
     }
     let ask = RequestKind::ChooseReplacement {
         subject: subject_of(proposal),
@@ -1020,14 +1105,18 @@ fn choose(cx: &mut Cx, proposal: &Proposal, found: &[Candidate]) -> Option<usize
             Proposal::LifeChange(l) => Some(l.amount),
             _ => None,
         },
-        sources: found.iter().map(|c| c.source).collect(),
-        hints: found.iter().map(|c| {
+        sources: sets.iter().map(|&(i, _)| found[i].source).collect(),
+        hints: sets.iter().map(|&(i, n)| {
+            let c = &found[i];
             let hint = hint_of(cx, proposal, c);
             if let Origin::Granted(timestamp) = c.origin
                 && let Some((effect, def)) = granted(cx, timestamp)
                 && def.show_captured_value
             {
                 return format!("{hint} (value: {})", effect.kind.replacement_value()).into();
+            }
+            if n > 1 {
+                return format!("{hint} ({n} identical effects)").into();
             }
             hint.into()
         }).collect(),
@@ -1044,7 +1133,7 @@ fn choose(cx: &mut Cx, proposal: &Proposal, found: &[Candidate]) -> Option<usize
         mana: false,
     };
     match cx.ask_core(affected(cx, proposal), ask, false) {
-        Ok(Answer::Index(i)) if (i as usize) < found.len() => Some(i as usize),
+        Ok(Answer::Index(i)) if (i as usize) < sets.len() => Some(sets[i as usize].0),
         _ => Some(0),
     }
 }
@@ -1562,7 +1651,8 @@ struct MixedOccurrence {
 }
 
 fn mixed_has_choice(cx: &Cx, proposal: &Proposal, found: &[Candidate]) -> bool {
-    found.len() > 1 || found.iter().any(|c| match c.origin {
+    // A set of identical effects is one choice (RX-12): several of one alone are applied as one mandatory effect is.
+    (found.len() > 1 && identical_sets(cx, std::slice::from_ref(proposal), found, &|_, _, _| true).len() > 1) || found.iter().any(|c| match c.origin {
         Origin::Printed => printed_replacement(cx, c.source, c.index).optional.is_some(),
         Origin::Commander => true,
         _ => false,
@@ -1964,7 +2054,9 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec
         all.dedup();
         let Some(&first) = all.first() else { return };
         let chosen = if all.len() > 1 && !all.iter().all(|c| prevents_all(cx, c)) {
-            let Some(pick) = choose(cx, &parts[0], &all) else { continue };
+            // Identical effects apply to the same groups of the event (RX-12).
+            let alike = |_: &Cx, a: Candidate, b: Candidate| found.iter().all(|f| f.contains(&a) == f.contains(&b));
+            let Some(pick) = choose_among(cx, &parts[0], &all, parts, &alike) else { continue };
             all[pick]
         } else { first };
         if candidate_optional(cx, chosen)
@@ -3020,8 +3112,11 @@ fn damage_event_inner(
                 }
                 let proposal = Proposal::Damage(events[at]);
                 let pick = if found.len() > 1 && !found.iter().all(|c| prevents_all(cx, c)) {
+                    // Identical effects have had their opportunity at the same parts of the damage (CR 614.5, RX-12).
+                    let eligible = |cx: &Cx, c: Candidate| eligibility(cx, &parts, group, (c.source, c.index, c.origin));
+                    let alike = |cx: &Cx, a: Candidate, b: Candidate| eligible(cx, a) == eligible(cx, b);
                     cx.instruction(
-                        |cx| cx.own_text(false, |cx| choose(cx, &proposal, &found)),
+                        |cx| cx.own_text(false, |cx| choose_among(cx, &proposal, &found, std::slice::from_ref(&proposal), &alike)),
                         |_| true,
                     )
                 } else {

@@ -52,7 +52,6 @@ Bot1.Battlefield.Larval Scoutlander.Activate(Ability: Station)
 Bot1.Choose(Grizzly Bears)
 Bot1.Pass
 Bot2.Pass
-Bot1.Replace(Loading Zone)
 ? Bot1.Battlefield.Larval Scoutlander.Counters.Charge = 8
 ? Bot1.Battlefield.Larval Scoutlander.Types = Artifact; Creature
 

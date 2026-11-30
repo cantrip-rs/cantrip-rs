@@ -1,10 +1,11 @@
 # CR 616.1 and 616.1f on an instruction to draw (CR 121.2a), with two Quantum Riddler cards rather than a card and a
 # token copy of it. The second Riddler's "When this creature enters, draw a card" resolves with Bot1's hand empty and
-# both Riddlers on the battlefield: both "you draw that many cards plus one instead" apply, Bot1 — the player who
-# would draw — is asked which applies first, the other applies after it, and one card becomes three.
+# both Riddlers on the battlefield: both "you draw that many cards plus one instead" apply, one after the other, and one
+# card becomes three. They are one effect twice, so Bot1 - the player who would draw - is not asked which applies first
+# (RX-12).
 #
 # The first Riddler's own trigger is the control: one Riddler, one effect, nothing to order and nobody asked — the
-# instruction for one card draws two, and the `Replace` line would be taken there if a question were put.
+# instruction for one card draws two.
 #
 # All on turn 1 so the hand is small enough for the condition ("one or fewer cards in hand"): an Island, three Black
 # Lotuses and a Mox leave the two Riddlers; the first is cast with one card left in hand and draws the two Moxen,
@@ -56,7 +57,6 @@ Bot2.Pass
 ? Bot1.Hand.Count = 0
 Bot1.Pass
 Bot2.Pass
-Bot1.Replace(Quantum Riddler)
 
 [Expect]
 Turn = 1

@@ -530,6 +530,14 @@ pub struct FixedManaReplacement {
 }
 
 /// A replacement effect of a static ability (CR 614.1, 604).
+///
+/// Several of one such effect that only reshape the event, besides its `draws` and `wins` (no `then`, `afterward`,
+/// `optional`, `mana_types`, `damage` or `plus`), are stacked without asking the player which applies first when they are
+/// told apart by nothing they read (RX-12, `cantrip_rules::replace::same_effect`): `applies` and `apply` may read anything of
+/// the source the permanent's row and characteristics hold, but not its timestamp, whether it is a token, its copy row, when
+/// it came under its controller's control or the mana spent to cast it, nor anything of it kept outside its row (whether it
+/// is attacking or blocking, what is attached to it or exiled with it, the history of it) - an effect that needs one of
+/// those must be told apart there first.
 #[derive(Clone, Copy)]
 pub struct ReplacementDef {
     /// What it does, in a few words: shown beside its source when a player orders several (CR 616.1), and what a

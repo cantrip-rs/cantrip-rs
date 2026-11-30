@@ -378,6 +378,8 @@ mod cumulative_mana_tests;
 #[cfg(test)]
 mod counter_ceiling_tests;
 #[cfg(test)]
+mod identical_replacement_tests;
+#[cfg(test)]
 mod counter_maximum_tests;
 #[cfg(test)]
 mod wide_number_tests;

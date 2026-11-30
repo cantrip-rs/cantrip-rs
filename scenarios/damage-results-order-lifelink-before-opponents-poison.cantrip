@@ -1,14 +1,16 @@
-# CR 510.2, 120.4b-d, 616.1: the infect attacker is listed first, but its poison-result replacements must wait for
-# the active player's lifelink-result replacements. Two Angels of Vitality make Nighthawk's gain 4; two level-three
-# Innkeeper's Talents make Glistener Elf's poison 4. Every original result is still unapplied at both questions.
-# The Talents' beginning-of-combat counters go to the first Angel (the first creature cast), not either attacker.
+# CR 510.2, 120.4b-d, 616.1: the infect attacker is listed first, and its poison result and the active player's
+# lifelink result are results of one damage event. Angel of Vitality and Leyline of Hope - different cards, so different
+# effects, though each adds one - make Nighthawk's gain 4, and Bot1 chooses which applies first; every original result is
+# still unapplied at that question. Two level-three Innkeeper's Talents make Glistener Elf's poison 4: they are one effect
+# twice, so Bot2 is not asked which applies first (RX-12). The Talents' beginning-of-combat counters go to the Angel (the
+# first creature cast), not either attacker.
 
 [Bot1 Deck]
 Gleemox x5
 Innkeeper's Talent
 Innkeeper's Talent
 Angel of Vitality
-Angel of Vitality
+Leyline of Hope
 Glistener Elf
 Vampire Nighthawk
 Plains x18
@@ -59,7 +61,8 @@ Bot1.Hand.Glistener Elf.Cast
 Bot1.Battlefield.Gleemox#1.Activate(Color: White)
 Bot1.Battlefield.Gleemox#2.Activate(Color: White)
 Bot1.Battlefield.Gleemox#3.Activate(Color: White)
-Bot1.Hand.Angel of Vitality.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Leyline of Hope.Cast
 [T11 Bot1.Main1]
 Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
 Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
@@ -72,10 +75,6 @@ Bot1.Attack(Glistener Elf > Bot2; Vampire Nighthawk > Bot2)
 ? Bot2.Life = 20
 ? Bot2.Poison = 0
 Bot1.Replace(Angel of Vitality)
-? Bot1.Life = 20
-? Bot2.Life = 20
-? Bot2.Poison = 0
-Bot2.Replace(Innkeeper's Talent)
 [T13 Bot1.Main2]
 
 [Expect]

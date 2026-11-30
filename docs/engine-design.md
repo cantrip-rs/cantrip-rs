@@ -1111,6 +1111,13 @@ triggers while the condition holds unless it has already triggered and not left 
 on the stack (`state_trigger_waiting`) - so it triggers again once it has resolved or been countered, if the state still
 holds; an object that changed zones is a new one with a new ability (CR 400.7).
 
+Where the affected player chooses which of several applicable effects applies first (CR 616.1, `replace::choose`), a set of
+identical effects is one choice (RX-12, the owner's ruling): printed effects that only reshape the event, besides their own
+`draws` and `wins` (no "you may", `then`, `afterward`, mana choice, added damage or tokens), the same ability with the same "you" and link, of sources alike
+in everything but identity (`replace::same_effect`), that make the same of the event as it now is (`stackable_probe`). A
+set is shown once with how many it holds; where every effect is in one set nothing is asked. Each still applies one at a
+time through the same path. Lasting effects of spells and abilities and prevention effects are always asked.
+
 Replacement and prevention bookkeeping belongs to the core action it modifies (CR 614.6, 615.7, 616.1): exhausting a
 shield, consuming a one-use replacement and doing its `then` must not count as independent instructions of the spell
 that caused the event. A simultaneous zone change, damage event or counter placement keeps one core instruction over
@@ -1397,11 +1404,10 @@ and the player has attempted to draw from it (CR 121.4, 704.5b), a draw left of 
 replace - effects that make nothing of a draw but more draws of the same player, or none (Living Conundrum's skip, which leaves
 no attempt at all) - is more of the same attempt: it draws nothing, triggers nothing, is in no count of cards drawn, and is
 not made (`replace::draws_only_repeat_an_attempt_from_an_empty_library`, judged between the draws of each instruction,
-nested ones included, against the effects not yet applied, `Cx::lineage`) - where those effects are one, or copies of one
-(`replace::identical_printed`: the same printed effect of the same card, same words and controller, no choice in it), whose
-order the owner's ruling (2026-11-29) lets go unasked. Different effects (Thought Reflection's and Alhammarret's Archive's, a
-doubler and the skip) are the player's to order at each draw (CR 616.1), so those draws are made and asked; this becomes the
-general mechanism's judgment when identical effects are offered as one option (#3448). An effect that does anything else with a draw
+nested ones included, against the effects not yet applied, `Cx::lineage`) - where those effects are one, or one set of
+identical effects (`replace::identical_sets`, the same judgment that offers them as one option, RX-12), whose order the
+owner's ruling (2026-11-29) lets go unasked. Different effects (Thought Reflection's and Alhammarret's Archive's, a doubler
+and the skip) are the player's to order at each draw (CR 616.1), so those draws are made and asked. An effect that does anything else with a draw
 (Hullbreacher's Treasure, Laboratory Maniac's win while it can happen, a "you may") keeps every draw made, as do a `then` and
 a lasting effect (dredge, which needs cards in the library to mill, CR 702.52b, never applies to a draw from an empty one).
 "You win the game instead" says so in `ReplacementDef::wins` (`.wins()`), so a win that can't happen (`ops::can_win`: Platinum

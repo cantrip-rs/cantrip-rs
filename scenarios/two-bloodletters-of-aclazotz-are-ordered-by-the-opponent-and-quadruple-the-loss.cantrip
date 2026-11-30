@@ -1,6 +1,7 @@
-# Two Bloodletters of Aclazotz under Bot1 both apply to one loss of life by Bot2. Bot2, the player whose life it is, chooses
-# which applies first (CR 616.1); the second still applies to the event the first has doubled (CR 616.1f), and neither
-# applies twice (CR 614.5). Lightning Bolt on Bot1's turn 5: 3 becomes 6 becomes 12 (20 -> 8).
+# Two Bloodletters of Aclazotz under Bot1 both apply to one loss of life by Bot2. Bot2, the player whose life it is, would
+# choose which applies first (CR 616.1), but the two are one effect twice, so the engine orders them unasked (RX-12); the
+# second still applies to the event the first has doubled (CR 616.1f), and neither applies twice (CR 614.5). Lightning Bolt
+# on Bot1's turn 5: 3 becomes 6 becomes 12 (20 -> 8).
 
 [Bot1 Deck]
 Swamp
@@ -41,7 +42,6 @@ Bot1.Battlefield.Mountain.Activate
 Bot1.Hand.Lightning Bolt.Cast(Bot2)
 Bot1.Pass
 Bot2.Pass
-Bot2.Replace(Bloodletter of Aclazotz)
 
 [Expect]
 Turn = 5

@@ -1,4 +1,5 @@
-# Two Kismets ask which replacement to apply as the found land enters; the shuffle has not occurred at that question (CR 616.1).
+# Two Kismets both apply as the found land enters (CR 614.5); they are one effect twice, so nobody is asked which applies
+# first (RX-12). The land enters tapped and the library is shuffled once, after it.
 [Bot1 Deck]
 Untamed Wilds
 Mox Emerald
@@ -43,8 +44,6 @@ Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Hand.Untamed Wilds.Cast
 ? Bot1.Mana =
 Bot1.Search(Forest)
-? Bot1.Shuffles = 0
-Bot1.Replace(Kismet)
 ? Bot1.Shuffles = 1
 [Expect]
 Bot1.Battlefield.Forest.Tapped = true

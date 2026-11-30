@@ -28,7 +28,6 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Lightning Helix.Cast(Bot2)
 Bot1.Pass
 Bot2.Pass
-Bot1.Replace(Leyline of Hope)
 [T1 Bot1.Main1]
 ? Stack.Count = 0
 

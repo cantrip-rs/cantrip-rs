@@ -1,6 +1,6 @@
 # CR 701.34a, 616.1, 101.4: proliferating a player and a permanent is one simultaneous instruction. Two level-three
-# Talents modify counters Bot1 puts on both recipients. Bot1's poison replacement choice precedes Bot2's Ballista
-# counter replacement choice, even when the permanent is selected first. Neither recipient changes at either question.
+# Talents modify counters Bot1 puts on both recipients, each Talent once on each (CR 614.5). The two are one effect twice,
+# so nobody is asked which of them applies first (RX-12).
 # Bot2's infect damage supplied the original poison, and Ballista entered for X=1 before the Talents reached level three.
 
 [Bot1 Deck]
@@ -68,12 +68,6 @@ Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
 Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
 Bot1.Hand.Tezzeret's Gambit.Cast
 Bot1.Target(Bot2.Battlefield.Walking Ballista; Bot1)
-? Bot1.Poison = 1
-? Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
-Bot1.Replace(Innkeeper's Talent)
-? Bot1.Poison = 1
-? Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
-Bot2.Replace(Innkeeper's Talent)
 
 [Expect]
 Turn = 7

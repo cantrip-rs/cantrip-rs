@@ -291,3 +291,59 @@ is one constant and the rule one function (`MOST_TOKENS_A_PLAYER_CONTROLS` and `
 **Cards and cases it covers.** Every token creation, and every effect that multiplies one: Doubling Season, Parallel
 Lives, Anointed Procession, Primal Vigor, Ojer Taq, Chatterfang and the other "plus" effects, and copies of them. Below
 the limit every count is exact.
+
+### RX-12: Identical replacement effects with no choice in them are ordered by the engine, not asked
+
+| Rule | Category | Decided by | Date |
+| --- | --- | --- | --- |
+| CR 616.1, 616.1e-f | owner's ruling on CR 616.1: the engine orders identical effects without asking (issue #3448; not a scale limit) | jschibel (repository owner) | 2026-11-29 |
+
+**What the rules say.** When two or more replacement and/or prevention effects would modify an event, the affected player
+(or the affected object's controller) chooses one to apply, then the process repeats with those that still apply
+(CR 616.1, 616.1e-f). The rules make no exception for copies of one effect: with N Doubling Seasons the player chooses
+N-1 times for one creation of tokens.
+
+**What the engine does instead, and why.** The owner's ruling: "identical replacement effects can be ordered
+automatically. any set of identical effects that have no player choice can be automatically stacked." Where the player is
+to choose, the applicable effects are grouped into sets of identical ones (`replace::identical_sets`), and a set is one
+choice: shown once, with how many it holds ("twice that many tokens are created (3 identical effects)"); where every
+applicable effect is in one set, nothing is asked. The player still chooses among distinct effects every time the rules
+ask (three Doubling Seasons and a Parallel Lives: Parallel Lives may go between any two of them). Each effect is still
+applied one at a time through the same path (CR 614.5, 616.1f): only the question is saved. Reported game: 2,059
+Doubling Seasons after Extravagant Replication's fourth upkeep asked 2,058 questions for one creation, each answer
+replaying the resolution - hours, and a game that could not go on.
+
+Two effects are identical only if all of these hold; when in doubt they are not, and the player is asked as before:
+
+- Both are a static ability's replacement effect printed on a permanent on the battlefield (`Origin::Printed`), whose
+  source is not what the event is about and not the permanent entering. Effects of resolved spells and abilities
+  (lasting, "the next time"), prevention effects (each records the source that prevented the damage, CR 615.6:
+  observable), and the rules' own (madness, regeneration, shield counters, an entering permanent's own) are always asked.
+- The effect does nothing but reshape the event and what its definition says it does as it applies: no "you may"
+  (`optional`), no choice of mana (`mana_types`), no card code run on the game as it applies or afterwards (`then`,
+  `afterward`), no damage or tokens added beside the event (`damage`, `plus`), not functioning from a graveyard. Its
+  controller's draws ("draw two cards instead", `draws`) and win ("you win the game instead", `wins`) depend on nothing
+  but the definition and the controller, which identical effects share: K Thought Reflections are ordered unasked.
+- The same ability: the same index through the same card texts (so one definition - two Doubling Seasons, or a Doubling
+  Season and a token copy of it; never Doubling Season and Parallel Lives, which are different effects even where they do
+  the same), asked with the same linked-ability text (CR 607.1), with the same "you" (CR 109.5). The same text and the
+  same printed or copied card mean the same 616.1a-d class.
+- Sources alike in every characteristic (CR 613), in their text's words (CR 612), and in everything else the permanent
+  carries - counters, choices made as it entered, the X and kicker it was cast with, damage, tapped, attachments,
+  designations - except what only tells two objects apart: which object it is, its timestamp, whether it is a card or a
+  token and its copy row (compared through its characteristics and text instead), when it came under its controller's
+  control, and the mana spent to cast it. Nor is anything of the source kept outside its row compared: whether it is
+  attacking or blocking, what is attached to it or exiled with it, the history of it. No printed replacement effect that
+  can be stacked reads any of those of its own source (checked over every card file when this was decided); one that
+  comes to must be told apart in `replace::same_effect`.
+- Each makes exactly the same event of the event as it now is, and of every part of it (a token creation's groups), with
+  what the engine records of who applied it (`sent_by`, an exile link): an effect that writes its own source into the
+  event is never identical to another. In a damage event, they have had their opportunity at the same parts of it.
+
+**Cards and cases it covers.** Every printed replacement effect that meets the conditions above more than once on a
+battlefield - several Doubling Seasons, Parallel Lives or Hardened Scales, and their copies (Extravagant Replication's
+token copies, Spark Double), Thought Reflections and their copies, two Laboratory Maniacs. The same judgment ends the
+draws left from an empty library (`replace::draws_only_repeat_an_attempt_from_an_empty_library`): not making a draw
+skips the questions that would order the effects at it, which is allowed only where they are one set of identical
+effects. The same question for triggered abilities that trigger at once (CR 603.3b) is not covered: it is one question
+already, a whole order at once.

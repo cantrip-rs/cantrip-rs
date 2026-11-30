@@ -175,8 +175,8 @@ fn game_with(doublers: usize, others: &[&'static CardDef], library: usize, their
 }
 
 /// Has the first player draw one card: the cards they drew (the history's count, CR 121.1), and how many questions
-/// ordering the effects were asked (CR 616.1) - one at each draw met by two or more, which is how many of the draws the
-/// doublers make are made.
+/// ordering the effects were asked (CR 616.1) - one at each draw met by two or more effects that are not one set of
+/// identical effects (RX-12: the doublers, copies of one card, are one option, and alone are not asked about).
 fn draw_one(game: &mut Game) -> (usize, usize) {
     let frame = game.state.agenda.len() - 1;
     let mut cx = Cx { g: game, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
@@ -186,52 +186,51 @@ fn draw_one(game: &mut Game) -> (usize, usize) {
     (game.history().drawn(ME), asked)
 }
 
-/// CR 614.5, 121.2: eight doublers make one draw 256 draws, each its own: 256 cards drawn, every one recorded as drawn, and
-/// each of the 127 draws met by more than one doubler asks their order.
+/// CR 614.5, 121.2: eight doublers make one draw 256 draws, each its own: 256 cards drawn, every one recorded as drawn. The
+/// doublers are copies of one effect, so none of the 127 draws met by more than one of them asks their order (RX-12).
 #[test]
 fn eight_doublers_draw_two_hundred_fifty_six_cards() {
     let mut g = game(8, &[], 300);
-    assert_eq!(draw_one(&mut g), (256, 127));
+    assert_eq!(draw_one(&mut g), (256, 0));
     assert_eq!(g.state.zone(Zone::hand(ME)).len(), 7 + 256);
     assert!(!g.state.player(ME).drew_from_empty);
 }
 
 /// CR 121.4, 104.3c: 64 draws from a library of ten draw its ten cards and attempt the eleventh, and the player will lose
 /// (CR 704.5b). The draws left after that attempt, which only the doublers would replace, attempt it again and are not
-/// made: of the draws met by two or more doublers only those on the way to the eleven made are (1 + 1 + 1 + 2 + 3), not
-/// all 31.
+/// made. Nothing is asked: the doublers are copies of one effect (RX-12).
 #[test]
 fn draws_past_the_library_draw_its_cards_and_attempt_once() {
     let mut g = game(6, &[], 10);
-    assert_eq!(draw_one(&mut g), (10, 8));
+    assert_eq!(draw_one(&mut g), (10, 0));
     assert_eq!(g.state.zone(Zone::hand(ME)).len(), 7 + 10);
     assert!(g.state.player(ME).drew_from_empty);
 }
 
 /// Thirty doublers (Extravagant Replication's copies of Thought Reflection) make one draw over a billion: from a library of
-/// 250 they draw its 250 cards and attempt once more, each draw on the way made and the rest not.
+/// 250 they draw its 250 cards and attempt once more, each draw on the way made and the rest not, and nothing asked.
 #[test]
 fn thirty_doublers_draw_the_library_and_attempt_once() {
     let mut g = game(30, &[], 250);
-    assert_eq!(draw_one(&mut g), (250, 148));
+    assert_eq!(draw_one(&mut g), (250, 0));
     assert_eq!(g.state.zone(Zone::library(ME)).len(), 0);
     assert!(g.state.player(ME).drew_from_empty);
 }
 
-/// From an empty library, sixteen doublers apply once each on the way to the first attempt (fifteen questions), and the
-/// 65,519 other draws they would make are not made.
+/// From an empty library, sixteen doublers apply once each on the way to the first attempt (unasked: copies of one effect,
+/// RX-12), and the 65,519 other draws they would make are not made.
 #[test]
 fn doublers_from_an_empty_library_attempt_once() {
     let mut g = game(16, &[], 0);
-    assert_eq!(draw_one(&mut g), (0, 15));
+    assert_eq!(draw_one(&mut g), (0, 0));
     assert!(g.state.player(ME).drew_from_empty);
 }
 
 /// CR 121.6a, 614.6: an effect that skips a draw from an empty library applies to each draw the doublers make of it until
 /// it has replaced it, so no draw is ever attempted, and the player doesn't lose. The skip and a doubler are different
-/// effects, so the player orders them at every draw met by both (CR 616.1; identical effects alone may be ordered without
-/// asking, the owner's ruling): with each doubler chosen first, the seven draws met by two or more ask, and the eight the
-/// doublers end in are skipped.
+/// effects, so the player orders them at every draw met by both (CR 616.1; identical effects alone are ordered without
+/// asking, RX-12, and the doublers left are one option): with the doublers chosen first, the seven draws met by the skip and
+/// a doubler ask, and the eight the doublers end in are skipped.
 #[test]
 fn a_skip_of_each_draw_from_an_empty_library_leaves_no_attempt() {
     let mut g = game(3, &[&SKIPPER], 0);
@@ -239,12 +238,13 @@ fn a_skip_of_each_draw_from_an_empty_library_leaves_no_attempt() {
     assert!(!g.state.player(ME).drew_from_empty);
 }
 
-/// The same with the skip chosen first: it replaces the draw (one question), nothing is attempted and no doubler applies.
+/// The same with the skip chosen first (the second option: the three doublers are one): it replaces the draw (one
+/// question), nothing is attempted and no doubler applies.
 #[test]
 fn choosing_the_skip_first_ends_the_draw_with_no_attempt() {
     let mut g = game(3, &[&SKIPPER], 0);
     let at = g.state.agenda.len() - 1;
-    g.state.update_frame(at, |f| f.answers = vec![(None, Answer::Index(3))]);
+    g.state.update_frame(at, |f| f.answers = vec![(None, Answer::Index(1))]);
     assert_eq!(draw_one(&mut g), (0, 1));
     assert!(!g.state.player(ME).drew_from_empty);
 }
@@ -259,18 +259,19 @@ static OTHER_DOUBLER: CardDef = CardDef {
 };
 
 /// From an empty library, once the player has attempted to draw from it: copies of one doubler alone are identical, so the
-/// draws left that only they would replace are not made, and their order is not asked - two doublers' draw asks on the
-/// way to the attempt (two questions) and none after it.
+/// draws left that only they would replace are not made, and their order is never asked (RX-12) - the first draw of each
+/// doubler's two is made on the way to the attempt, unasked, and the second is not.
 #[test]
 fn identical_doublers_after_an_attempt_end_the_draws() {
     let mut g = game(3, &[], 0);
     g.state.update_player(ME, |p| p.drew_from_empty = true);
-    assert_eq!(draw_one(&mut g), (0, 2));
+    assert_eq!(draw_one(&mut g), (0, 0));
 }
 
 /// Two copies of one doubler and another card's: after the attempt, a draw left that the first copy's draws meet is met by
 /// the second copy and the other card's, different effects whose order is the player's (CR 616.1), so it is made and asked
-/// (three questions, not two); the draws met by copies of one effect alone, or by one effect, still end.
+/// (three questions: the first draw, met by the copies as one option and the other card's, and the first copy's two); the
+/// draws met by copies of one effect alone, or by one effect, still end.
 #[test]
 fn different_doublers_after_an_attempt_are_ordered_at_each_draw() {
     let mut g = game(2, &[&OTHER_DOUBLER], 0);
@@ -318,11 +319,11 @@ fn a_skip_the_player_may_decline_is_asked_at_every_draw() {
 }
 
 /// CR 702.52b: dredge needs cards in the library to mill, so a dredge card in the graveyard replaces no draw from an empty
-/// one: sixteen doublers still apply once each on the way to the first attempt (fifteen questions), not 65,535 times.
+/// one: sixteen doublers still apply once each on the way to the first attempt (unasked, RX-12), not 65,535 times.
 #[test]
 fn a_dredge_card_in_the_graveyard_does_not_keep_the_draws_from_an_empty_library() {
     let mut g = game_dredging(16, 0);
-    assert_eq!(draw_one(&mut g), (0, 15));
+    assert_eq!(draw_one(&mut g), (0, 0));
     assert!(g.state.player(ME).drew_from_empty);
 }
 
@@ -484,8 +485,13 @@ static OTHER_WINNER: CardDef = CardDef {
 /// The first player is instructed to draw `count` cards, every question answered with the first: how many questions
 /// ordering the effects were asked.
 fn questions_drawing(game: &mut Game, count: u32) -> usize {
+    questions_answering(game, count, 0)
+}
+
+/// `questions_drawing`, every question answered with option `answer`.
+fn questions_answering(game: &mut Game, count: u32, answer: u8) -> usize {
     let frame = game.state.agenda.len() - 1;
-    game.state.update_frame(frame, |f| f.answers = vec![(None, Answer::Index(0)); count as usize]);
+    game.state.update_frame(frame, |f| f.answers = vec![(None, Answer::Index(answer)); count as usize]);
     let mut cx = Cx { g: game, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     crate::ops::draw_cards(&mut cx, ME, count);
     assert!(cx.s().agenda[frame].pending.is_none(), "every question was answered");
@@ -493,14 +499,14 @@ fn questions_drawing(game: &mut Game, count: u32) -> usize {
 }
 
 /// Under "your opponents can't win the game", two copies of one card's "you win the game instead" (two Laboratory
-/// Maniacs) are identical effects: their order is asked at the first of four draws from the empty library (one question),
-/// and the draws left, which they would only replace with a win that can't happen, are not made (the owner's ruling).
+/// Maniacs) are identical effects: their order is not asked at the first of four draws from the empty library (RX-12), and
+/// the draws left, which they would only replace with a win that can't happen, are not made (the owner's ruling).
 /// Laboratory Maniac's and Jace, Wielder of Mysteries' are different effects, whose order the player chooses at each draw
 /// (CR 616.1): four questions, each draw replaced by the win chosen, which doesn't happen. Neither attempts a draw.
 #[test]
 fn wins_that_cant_happen_of_one_card_end_the_draws_and_of_two_cards_are_ordered_at_each() {
     let mut copies = game_with(0, &[&WINNER, &WINNER], 0, &[&ANGEL], 0);
-    assert_eq!(questions_drawing(&mut copies, 4), 1);
+    assert_eq!(questions_drawing(&mut copies, 4), 0);
     let mut two_cards = game_with(0, &[&WINNER, &OTHER_WINNER], 0, &[&ANGEL], 0);
     assert_eq!(questions_drawing(&mut two_cards, 4), 4);
     for g in [&copies, &two_cards] {
@@ -510,14 +516,14 @@ fn wins_that_cant_happen_of_one_card_end_the_draws_and_of_two_cards_are_ordered_
 }
 
 /// The same with three doublers: the win that can't happen and a doubler are different effects, whose order the player
-/// chooses at each draw (CR 616.1). With the win chosen first at each of eight draws, each is replaced by it, one question
-/// each: nothing is attempted, no doubler applies, and the game goes on.
+/// chooses at each draw (CR 616.1), the three doublers one option (RX-12). With the win chosen first (the second option) at
+/// each of eight draws, each is replaced by it, one question each: nothing is attempted, no doubler applies, and the game
+/// goes on.
 #[test]
 fn a_win_that_cant_happen_and_doublers_are_ordered_at_each_draw() {
     let mut g = game_with(3, &[&WINNER], 0, &[&ANGEL], 0);
-    let at = g.state.agenda.len() - 1;
-    g.state.update_frame(at, |f| f.answers = vec![(None, Answer::Index(3)); 8]);
-    assert_eq!(draw_many(&mut g, 8), 8);
+    assert_eq!(questions_answering(&mut g, 8, 1), 8);
+    assert_eq!(g.history().drawn(ME), 0);
     assert!(!g.state.is_over());
     assert!(!g.state.player(ME).drew_from_empty);
 }

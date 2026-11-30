@@ -1,7 +1,7 @@
 # CR 120.4b, 603.10, 611.3a: Earthquake's damage has been dealt when damage triggers are checked and before the
-# life-result replacements are chosen. Wordsmith therefore already has flying and haste from the opponent's damage
-# at Bot2's Bloodletter ordering question. Life and damage marks are results and remain unchanged at that question.
-# Wordsmith had no flying when Earthquake's recipients were determined, so it still takes the one damage.
+# life-result replacements apply. The two Bloodletters are one effect twice, so Bot2 is not asked which applies first
+# (RX-12); both apply to Bot2's loss. Wordsmith had no flying when Earthquake's recipients were determined, so it still
+# takes the one damage, and it has flying and haste from the opponent's damage.
 
 [Bot1 Deck]
 Gleemox x5
@@ -45,11 +45,6 @@ Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
 Bot1.Hand.Earthquake.Cast(X: 1)
 Bot1.Pass
 Bot2.Pass
-? Bot1.Battlefield.Whiplash Wordsmith.Keywords = Flying; Haste
-? Bot1.Battlefield.Whiplash Wordsmith.Damage = 0
-? Bot1.Life = 20
-? Bot2.Life = 20
-Bot2.Replace(Bloodletter of Aclazotz)
 
 [Expect]
 Turn = 7

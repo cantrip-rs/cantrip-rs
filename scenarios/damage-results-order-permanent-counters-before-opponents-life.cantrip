@@ -1,6 +1,6 @@
 # CR 510.2, 120.4b-d, 616.1: one combat damage event has a counter result for the active player and a life-loss
-# result for the opponent. Bot1 orders its two Doubling Seasons before Bot2 orders its two Bloodletters.
-# Neither marks, counters nor life totals change at either question. Nighthawk's and Hawk's lifelink still gain 3;
+# result for the opponent. The two Doubling Seasons are one effect twice, as are the two Bloodletters, so neither
+# player is asked which of a pair applies first (RX-12); both of each apply. Nighthawk's and Hawk's lifelink still gain 3;
 # Plague Stinger puts four -1/-1 counters on Nighthawk, and Hawk's 1 damage causes one loss of 4 for Bot2.
 
 [Bot1 Deck]
@@ -69,17 +69,6 @@ Bot1.Hand.Healer's Hawk.Cast
 [T11 Bot1.DeclareAttackers]
 Bot1.Attack(Vampire Nighthawk > Bot2; Healer's Hawk > Bot2)
 Bot2.Block(Plague Stinger > Vampire Nighthawk)
-[T11 Bot1.CombatDamage]
-? Bot1.Life = 20
-? Bot2.Life = 20
-? Bot1.Battlefield.Vampire Nighthawk.Counters.MinusOneMinusOne = (absent)
-? Bot2.Battlefield.Plague Stinger.Damage = 0
-Bot1.Replace(Doubling Season)
-? Bot1.Life = 20
-? Bot2.Life = 20
-? Bot1.Battlefield.Vampire Nighthawk.Counters.MinusOneMinusOne = (absent)
-? Bot2.Battlefield.Plague Stinger.Damage = 0
-Bot2.Replace(Bloodletter of Aclazotz)
 [T11 Bot1.Main2]
 
 [Expect]

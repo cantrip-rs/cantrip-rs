@@ -1,11 +1,10 @@
 # CR 616.1, on an instruction to draw (CR 121.2a). Bot1 controls Quantum Riddler and a token copy of it, with an empty
 # hand, and the token's "When this creature enters, draw a card" resolves. Both Riddlers' "if you would draw one or
-# more cards, you draw that many cards plus one instead" apply to that one instruction, so the affected player — the
-# one who would draw — chooses which applies first. The other still applies afterwards (CR 616.1f: no card has been
-# drawn yet, so the hand is still empty), and the instruction for one card draws three.
-#
-# The question used to be addressed to nobody: the instruction to draw was the one event the pipeline could not name
-# an affected player for, and a server refuses to send a prompt to seat 0.
+# more cards, you draw that many cards plus one instead" apply to that one instruction. The affected player - the one
+# who would draw - would choose which applies first, but a card and its token copy are one effect twice, so the engine
+# orders them unasked (RX-12). The other still applies afterwards (CR 616.1f: no card has been drawn yet, so the hand
+# is still empty), and the instruction for one card draws three. The position with that question outstanding, which
+# the engine still asks of a Riddler and a copy it can tell apart, is two-quantum-riddlers-hand-over-which-adds-its-card-first.
 #
 # Everything happens on turn 1 so that the hand is empty when the draw is made: an Island, three Black Lotuses and a
 # Mox leave the Riddler and Three Steps Ahead, the Riddler is cast, and the copy is made in response to its enters
@@ -52,7 +51,6 @@ Bot2.Pass
 ? Bot1.Hand.Count = 0
 Bot1.Pass
 Bot2.Pass
-Bot1.Replace(Quantum Riddler)
 ? Bot1.Hand = Mountain; Forest; Swamp
 ? Stack.Count = 1
 

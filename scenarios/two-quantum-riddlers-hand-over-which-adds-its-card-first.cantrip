@@ -1,6 +1,11 @@
-# The position of two-quantum-riddlers-ask-their-controller-which-adds-its-card-first, handed to Bot1 with the
-# question outstanding: Quantum Riddler and a token copy of it, an empty hand, the token's "draw a card" resolving,
-# and both "you draw that many cards plus one instead" applying to that one instruction (CR 121.2a, 616.1).
+# A position handed to Bot1 with a question of which replacement effect applies first outstanding on an instruction to
+# draw (CR 121.2a, 616.1): Quantum Riddler, cast for its warp cost, and a token copy of it, an empty hand, the token's
+# "draw a card" resolving, and both "you draw that many cards plus one instead" applying to that one instruction.
+#
+# The engine orders identical effects without asking (RX-12), and a Riddler card and its copy are identical
+# (two-quantum-riddlers-a-card-and-its-copy-stack-unasked-and-one-draw-draws-three). This Riddler was cast for its warp
+# cost, which its token copy was not, and the engine tells two effects apart by how their sources were cast, so here
+# the player who would draw is still asked.
 #
 # A served position is where this question used to fail: it was addressed to no player, and a server has no seat 0
 # to send it to. Nothing is drawn yet, and the original's own trigger is still on the stack under the one resolving.
@@ -29,8 +34,8 @@ Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Mox Sapphire.Cast
 Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
-Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
-Bot1.Hand.Quantum Riddler.Cast
+Bot1.Hand.Quantum Riddler.Cast(Ability: Warp)
+? Bot1.Mana = {U}
 Bot1.Pass
 Bot2.Pass
 Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
@@ -49,4 +54,4 @@ Turn = 1
 Step = Main1
 Bot1.Hand.Count = 0
 Bot1.Library.Count = 14
-Bot1.Battlefield = Island; Mox Sapphire; Quantum Riddler; Quantum Riddler
+Bot1.Battlefield = Island; Black Lotus; Mox Sapphire; Quantum Riddler; Quantum Riddler

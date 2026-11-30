@@ -1,4 +1,5 @@
-# Two Doubling Seasons apply one at a time to the two Klingons; Bot1 chooses each replacement, producing eight tokens.
+# Two Doubling Seasons apply one at a time to the two Klingons, producing eight tokens. They are one effect twice, so the
+# engine orders them and Bot1 is not asked (RX-12), here or for Gemstone Mine's counters.
 [Bot1 Deck]
 Forest
 Black Lotus x3
@@ -34,14 +35,12 @@ Bot1.Hand.Swamp.Play
 Bot1.Hand.Mountain.Play
 [T11 Bot1.Main1]
 Bot1.Hand.Gemstone Mine.Play
-Bot1.Replace(Doubling Season#1)
 Bot1.Battlefield.Swamp.Activate
 Bot1.Battlefield.Gemstone Mine.Activate(Color: Black)
 Bot1.Battlefield.Forest.Activate
 Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Mountain.Activate
 Bot1.Hand.The Destruction of Praxis.Cast
-Bot1.Replace(Doubling Season#1)
 [Expect]
 Stack.Count = 0
 Bot1.Battlefield.Klingon Warrior Token#1.Power = 2
