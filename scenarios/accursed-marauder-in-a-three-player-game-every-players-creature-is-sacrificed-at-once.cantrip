@@ -1,0 +1,64 @@
+# Accursed Marauder in a three-player game: each player chooses in turn order and every chosen creature is sacrificed at once
+# (CR 101.4, 701.21a). Bot1 chooses its Mayhem Devil over Memnite and the Marauder; Bot2's Ornithopter and Bot3's Memnite, each
+# its only nontoken creature, go with it. The Devil leaves together with the others, so it looks back (CR 603.10a) and triggers
+# for all three sacrifices - one at a time, it would have seen only its own - and all three hit Bot2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mayhem Devil
+Swamp
+Memnite
+Accursed Marauder
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mayhem Devil.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Accursed Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Mayhem Devil)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Accursed Marauder.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Mayhem Devil
+Bot2.Graveyard = Ornithopter
+Bot3.Graveyard = Memnite
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 20

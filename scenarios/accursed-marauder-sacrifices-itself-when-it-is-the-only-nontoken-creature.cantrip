@@ -1,0 +1,51 @@
+# Accursed Marauder: Bot1's only nontoken creature is the Marauder itself (beside a Wizard token), so it must sacrifice it (CR 701.21a,
+# the ruling: "if it is the only creature you control when that ability resolves, you must sacrifice it"); Bot2's lone Ornithopter
+# goes too, with no choice asked. The token stays, being no nontoken creature.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Cornered by Black Mages
+Accursed Marauder
+Swamp x21
+
+[Bot2 Deck]
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cornered by Black Mages.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Accursed Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+! Bot2.Choose
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Wizard Token.Power = 0
+Bot1.Graveyard = Accursed Marauder; Cornered by Black Mages
+Bot2.Battlefield = Island
+Bot2.Graveyard = Ornithopter

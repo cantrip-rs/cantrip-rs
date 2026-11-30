@@ -1,0 +1,59 @@
+# Accursed Marauder: "When this creature enters, each player sacrifices a nontoken creature of their choice." (CR 701.21a, 101.4).
+# Bot1 controls a Wizard token, a Memnite and the Marauder (a nontoken creature too, so a real choice); Bot2 controls an
+# Ornithopter and a Memnite. Bot1 may not choose the token and chooses Memnite; Bot2 chooses Ornithopter. The token and the
+# Marauder stay, and Bot2's other creature stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Memnite
+Cornered by Black Mages
+Accursed Marauder
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cornered by Black Mages.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Accursed Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Wizard Token; Mox Jet; Swamp)
+Bot1.Choose(Memnite)
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Accursed Marauder.Power = 2
+Bot1.Battlefield.Wizard Token.Power = 0
+Bot1.Graveyard = Memnite; Cornered by Black Mages
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Graveyard = Ornithopter

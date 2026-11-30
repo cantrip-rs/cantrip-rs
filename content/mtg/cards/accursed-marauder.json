@@ -1,0 +1,8 @@
+{
+  "name": "Accursed Marauder",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, each player sacrifices a nontoken creature of their choice."
+}
