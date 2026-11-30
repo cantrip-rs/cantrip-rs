@@ -1,5 +1,5 @@
 # Buster Sword: the draw happens and, with only lands in hand (a land is not a spell, CR 305.1) and Wrath of God too dear, Bot1 is
-# still asked to choose a spell - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - Wrath of God can't be chosen and Bot1 casts nothing.
+# still asked to choose a spell - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - neither Wrath of God nor the Plains can be chosen and Bot1 casts nothing.
 # Wrath of God (the turn's draw) and the Plains the trigger drew both stay in hand.
 
 [Bot1 Deck]
@@ -36,6 +36,7 @@ Bot1.Attack(Ornithopter > Bot2)
 [T3 Bot1.CombatDamage]
 Bot1.Pass
 ! Bot1.Choose(Wrath of God)
+! Bot1.Choose(Plains)
 Bot1.Choose()
 [Bot1.Main2]
 
