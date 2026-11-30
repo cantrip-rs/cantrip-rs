@@ -23,8 +23,18 @@ fn instead(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     }
 }
 
-fn win(g: &mut dyn cantrip_api::Game, asker: &Asker, _: &Proposal, _: &Proposal) {
-    g.win_game(asker.controller);
+thread_local! {
+    /// How many times the Winner's effect has been applied to a draw, or judged as it would apply (`ReplacementDef::reshape`).
+    static WINNER_APPLIED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+fn instead_counted(q: &dyn Query, asker: &Asker, proposal: &mut Proposal) {
+    WINNER_APPLIED.with(|n| n.set(n.get() + 1));
+    instead(q, asker, proposal);
+}
+
+fn your_opponents_cant_win(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
+    player != asker.controller
 }
 
 fn gain_one(g: &mut dyn cantrip_api::Game, asker: &Asker, _: &Proposal, _: &Proposal) {
@@ -50,7 +60,14 @@ static SKIPPER: CardDef = CardDef {
 static WINNER: CardDef = CardDef {
     name: "Winner",
     types: TypeSet::of(&[CardType::Creature]),
-    replacements: &[replacement(ReplacementKind::Draw, you_would_draw_from_nothing, instead, "wins the game instead").then(win)],
+    replacements: &[replacement(ReplacementKind::Draw, you_would_draw_from_nothing, instead_counted, "wins the game instead").wins()],
+    ..CardDef::BLANK
+};
+/// "Your opponents can't win the game." (Platinum Angel)
+static ANGEL: CardDef = CardDef {
+    name: "Angel",
+    types: TypeSet::of(&[CardType::Artifact]),
+    win_rules: &[your_opponents_cant_win],
     ..CardDef::BLANK
 };
 /// "If you would draw a card, you gain 1 life instead."
@@ -134,7 +151,7 @@ fn game_dredging(doublers: usize, library: usize) -> Game {
 /// The board of `game_with`, with no frame on the agenda.
 fn board(doublers: usize, others: &[&'static CardDef], library: usize, theirs: &[&'static CardDef], their_library: usize) -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&FILLER, &DOUBLER, &SKIPPER, &WINNER, &GAINER, &THIEF, &MAY_SKIPPER, &DREDGER, &DRAW_TWO])));
+        Box::leak(Box::new(CardTable::new([&FILLER, &DOUBLER, &SKIPPER, &WINNER, &GAINER, &THIEF, &MAY_SKIPPER, &DREDGER, &DRAW_TWO, &ANGEL])));
     let deck: Vec<CardId> = std::iter::repeat_n(table.id_of(&FILLER), 7 + library).collect();
     let their_deck: Vec<CardId> = std::iter::repeat_n(table.id_of(&FILLER), their_library).collect();
     let mut game = Game::new(table, &Setup { decks: vec![deck, their_deck], ..Default::default() });
@@ -143,6 +160,7 @@ fn board(doublers: usize, others: &[&'static CardDef], library: usize, theirs: &
         let id = game.state.push_obj(Obj::new(table.id_of(def), controller, Zone::BATTLEFIELD));
         game.state.zone_push(Zone::BATTLEFIELD, id);
     }
+    game.state.see_statics();
     game
 }
 
@@ -375,4 +393,51 @@ fn the_questions_and_the_game_after_each_answer_are_those_of_a_run_given_every_a
     assert!(asked.state == given.state, "the same game");
     let events = |g: &Game| g.log.iter().map(|r| r.event).collect::<Vec<_>>();
     assert_eq!(events(&asked), events(&given));
+}
+
+/// The first player is instructed to draw `count` cards (Mathemagics's 2^X, CR 121.2), every question answered with the
+/// first: how many times the Winner's effect was applied or judged.
+fn draw_many(game: &mut Game, count: u32) -> usize {
+    WINNER_APPLIED.with(|n| n.set(0));
+    let frame = game.state.agenda.len() - 1;
+    let mut cx = Cx { g: game, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    crate::ops::draw_cards(&mut cx, ME, count);
+    assert!(cx.s().agenda[frame].pending.is_none(), "nothing was asked");
+    WINNER_APPLIED.with(|n| n.get())
+}
+
+/// #3452, CR 104.1, 104.2b: an instruction to draw 2^20 cards from an empty library with "you win the game instead of
+/// drawing from an empty library": the first draw is replaced and the player wins; the game has ended at once, and none
+/// of the other 1,048,575 draws is made - the effect meets one draw, not all of them.
+#[test]
+fn a_win_instead_of_the_first_of_many_draws_ends_them() {
+    let mut g = game(0, &[&WINNER], 0);
+    assert_eq!(draw_many(&mut g, 1 << 20), 1);
+    assert_eq!(g.state.outcome, Outcome::Won(ME));
+    assert!(!g.state.player(ME).drew_from_empty);
+}
+
+/// #3452, CR 614.11, 104.2b and Laboratory Maniac's ruling: under "your opponents can't win the game" each draw from the
+/// empty library is still replaced by the win, which doesn't happen, so no draw is attempted (no loss, CR 704.5b) and the
+/// game goes on. The draws left are replaced in the same way and change nothing: the effect applies to the first, is
+/// judged once more as the second would be made, and the 1,048,574 others are not made.
+#[test]
+fn a_win_that_cant_happen_instead_of_each_of_many_draws_ends_them_after_the_first() {
+    let mut g = game_with(0, &[&WINNER], 0, &[&ANGEL], 0);
+    assert_eq!(draw_many(&mut g, 1 << 20), 2);
+    assert!(!g.state.is_over());
+    assert!(!g.state.player(ME).drew_from_empty);
+    assert!(!g.state.player(ME).lost);
+}
+
+/// The same with three doublers, each chosen first while one is left (three questions, CR 616.1): the Winner replaces the
+/// first draw that only it meets, and then is judged once at each of the four instructions on the way back out (the
+/// doublers' three and the 2^20), each of whose draws left it would replace in the same way, or a doubler with more of
+/// the same: no draw is attempted, and none of the others is made.
+#[test]
+fn a_win_that_cant_happen_and_doublers_leave_no_attempt() {
+    let mut g = game_with(3, &[&WINNER], 0, &[&ANGEL], 0);
+    assert_eq!(draw_many(&mut g, 1 << 20), 1 + 4);
+    assert!(!g.state.is_over());
+    assert!(!g.state.player(ME).drew_from_empty);
 }

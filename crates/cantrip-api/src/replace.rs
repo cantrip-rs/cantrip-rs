@@ -554,6 +554,12 @@ pub struct ReplacementDef {
     /// make nothing but more attempts to draw from it (CR 121.4; `cantrip_rules::replace::draws_only_repeat_an_attempt_from_an_empty_library`).
     /// Thought Reflection's, Alhammarret's Archive's.
     pub draws: u32,
+    /// "You win the game instead" (CR 104.2b, 614.1a): the effect's controller wins the game as the effect applies, as a
+    /// `then` would have them win - unless a player can't win it or an opponent can't lose it (Platinum Angel), when the
+    /// effect does nothing but replace the event. All such an effect does is said here, so the engine knows that a draw it
+    /// replaces while the win can't happen changes nothing (`cantrip_rules::replace::draws_only_repeat_an_attempt_from_an_empty_library`).
+    /// Laboratory Maniac's, Jace, Wielder of Mysteries'.
+    pub wins: bool,
     /// Game operations of the modified event that follow the event itself (CR 614.6): "that player instead puts that land onto
     /// the battlefield then sacrifices a land" (Land Equilibrium). The event goes on as the effects leave it, and once it has
     /// happened and been announced - the object where it went, with everything else that moved with it (CR 101.4) - this is
@@ -766,6 +772,7 @@ impl ReplacementDef {
         mana_types: None,
         then: None,
         draws: 0,
+        wins: false,
         afterward: None,
         damage: None,
         plus: None,

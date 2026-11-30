@@ -1337,6 +1337,12 @@ impl ReplacementDef {
         ReplacementDef { draws: count, ..self }
     }
 
+    /// "... you win the game instead" (CR 104.2b, 614.1a): the effect's controller wins the game in place of the event it
+    /// replaces, if they can (`ReplacementDef::wins`).
+    pub const fn wins(self) -> ReplacementDef {
+        ReplacementDef { wins: true, ..self }
+    }
+
     /// What the modified event does once the event itself has happened (CR 614.6): "instead puts that land onto the
     /// battlefield then sacrifices a land" (`ReplacementDef::afterward`).
     pub const fn afterward(self, afterward: ReplacementThen) -> ReplacementDef {

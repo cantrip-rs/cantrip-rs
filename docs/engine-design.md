@@ -1398,9 +1398,13 @@ replace - effects that make nothing of a draw but more draws of the same player,
 no attempt at all) - is more of the same attempt: it draws nothing, triggers nothing, is in no count of cards drawn, and is
 not made (`replace::draws_only_repeat_an_attempt_from_an_empty_library`, judged between the draws of each instruction,
 nested ones included, against the effects not yet applied, `Cx::lineage`). An effect that does anything else with a draw
-(Hullbreacher's Treasure, Laboratory Maniac's win, a "you may") keeps every draw made, as do a `then` and a lasting effect
-(dredge, which needs cards in the library to mill, CR 702.52b, never applies to a draw from an empty one);
-once the game has ended (CR 104.1), the draws an effect makes in place of a draw are not made either. A "you may ... instead" (`ReplacementDef::optional`, dredge, Abundance) asks its question as it would apply, and
+(Hullbreacher's Treasure, Laboratory Maniac's win while it can happen, a "you may") keeps every draw made, as do a `then` and
+a lasting effect (dredge, which needs cards in the library to mill, CR 702.52b, never applies to a draw from an empty one).
+"You win the game instead" says so in `ReplacementDef::wins` (`.wins()`), so a win that can't happen (`ops::can_win`: Platinum
+Angel's "your opponents can't win the game") is known to do nothing but replace the draw, as a skip does: Mathemagics's 2^X
+draws from an empty library under it end after the first (#3452). Once the game has ended (CR 104.1) no draw is made at all,
+an instruction's own included (`ops::draw_cards`): Laboratory Maniac's win instead of the first of 2^X ends them; the rest of
+the run under way goes on as before, making nothing more of a game that is over. A "you may ... instead" (`ReplacementDef::optional`, dredge, Abundance) asks its question as it would apply, and
 declined leaves the event to the others. Dredge functions in its owner's graveyard (`ReplacementDef::in_graveyard`), the one
 kind of replacement a card there has. A resolved "the next time you would draw a card" is a granted replacement that is used
 up as it applies (`GrantedReplacementDef::once`). A question a `then` asks (which card to discard) suspends a run that cannot

@@ -1,7 +1,9 @@
 # Chains of Mephistopheles and Laboratory Maniac, as in the scenario beside this one, but Bot1 has Chains apply first to
 # Ancestral Recall's first draw from its empty library (CR 616.1): it discards the Forest instead, and so draws a card - a
 # draw that Chains does not replace again (CR 614.5) but Laboratory Maniac does, the library still being empty, so Bot1 wins
-# the game then (CR 104.2b), with the Forest in its graveyard.
+# the game then (CR 104.2b), with the Forest in its graveyard. The game ends at once (CR 104.1), so Recall's other two draws
+# are not made and nobody is asked to order the effects again; the engine finishes the run under way without making
+# anything more of it, so Recall ends its resolution in the graveyard.
 
 [Bot1 Deck]
 Island
@@ -39,4 +41,4 @@ Bot1.Choose(Forest)
 Result = Bot1 won
 Bot2.Status = Lost
 Bot1.Hand = Plains
-Bot1.Graveyard = Forest; Black Lotus
+Bot1.Graveyard = Ancestral Recall; Forest; Black Lotus

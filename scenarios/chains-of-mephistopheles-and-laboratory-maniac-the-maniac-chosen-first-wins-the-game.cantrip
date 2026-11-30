@@ -2,7 +2,9 @@
 # of its draw step, and Bot1 chooses which applies first (CR 616.1). Its library's last card is drawn in its turn 3 draw step
 # (the step's first card: Chains leaves it alone, and the library still had it, so Laboratory Maniac does too). Ancestral
 # Recall's first draw then finds the library empty: Bot1 applies Laboratory Maniac, and wins the game instead of drawing
-# (CR 104.2b) - it discards nothing, as Chains never applied.
+# (CR 104.2b) - it discards nothing, as Chains never applied. The game ends at once (CR 104.1), so Recall's other two draws
+# are not made and nobody is asked to order the effects again; the engine finishes the run under way without making
+# anything more of it, so Recall ends its resolution in the graveyard.
 
 [Bot1 Deck]
 Island
@@ -39,4 +41,4 @@ Bot1.Replace(Laboratory Maniac)
 Result = Bot1 won
 Bot2.Status = Lost
 Bot1.Hand = Forest; Plains
-Bot1.Graveyard = Black Lotus
+Bot1.Graveyard = Ancestral Recall; Black Lotus

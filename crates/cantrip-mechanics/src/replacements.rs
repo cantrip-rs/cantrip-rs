@@ -426,17 +426,13 @@ fn you_would_draw_except_first_in_draw_step(q: &dyn Query, asker: &Asker, propos
 pub const DRAW_TWO_INSTEAD_EXCEPT_THE_FIRST_IN_YOUR_DRAW_STEP: ReplacementDef =
     replacement(ReplacementKind::Draw, you_would_draw_except_first_in_draw_step, instead_of_drawing, "draws two cards instead").draws(2);
 
-/// "You win the game instead": unless a player can't win or an opponent can't lose (Platinum Angel), when it does nothing
-/// and the draw is still replaced, so nobody loses for it either (CR 104.2b, Laboratory Maniac's ruling).
-fn win_instead(g: &mut dyn Game, asker: &Asker, _: &Proposal, _: &Proposal) {
-    g.win_game(asker.controller);
-}
-
 /// "If you would draw a card while your library has no cards in it, you win the game instead" (CR 614.1a, 121.6). Each draw
-/// of an instruction to draw several is asked about on its own. Laboratory Maniac and Jace, Wielder of Mysteries print it.
+/// of an instruction to draw several is asked about on its own. The win (`ReplacementDef::wins`) does nothing where a player
+/// can't win or an opponent can't lose (Platinum Angel), and the draw is still replaced, so nobody loses for it either (CR
+/// 104.2b, Laboratory Maniac's ruling). Laboratory Maniac and Jace, Wielder of Mysteries print it.
 pub const WIN_INSTEAD_OF_DRAWING_FROM_AN_EMPTY_LIBRARY: ReplacementDef =
     replacement(ReplacementKind::Draw, you_would_draw_from_nothing, instead_of_drawing, "wins the game instead of drawing from an empty library")
-        .then(win_instead);
+        .wins();
 
 /// "If you would gain life, you gain twice that much life instead." Each applies once to each gain, so two make four
 /// times as much (Boon Reflection's ruling); a life total set higher is a gain of the difference (CR 119.5), doubled.

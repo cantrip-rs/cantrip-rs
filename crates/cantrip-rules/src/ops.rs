@@ -4282,8 +4282,10 @@ pub fn draw_cards_with_receipt(cx: &mut Cx, player: PlayerId, count: u32) -> Vec
 
 fn draw_cards_receipted<const RECEIPT: bool>(cx: &mut Cx, player: PlayerId, count: u32) -> Vec<ObjectId> {
     // A run going on past a question it could not stop at is thrown away from that question (`Cx::past_its_question`): it
-    // makes no draws, which are the 2^K K "draw two cards instead" make of one, each asking (#3451).
-    if cx.past_its_question() {
+    // makes no draws, which are the 2^K K "draw two cards instead" make of one, each asking (#3451). Nor is any made once
+    // the game has ended, which it does at once (CR 104.1): Laboratory Maniac's win instead of the first of Mathemagics's
+    // 2^X draws ends them.
+    if cx.s().is_over() || cx.past_its_question() {
         return Vec::new();
     }
     let (count, replaced) = if RECEIPT {
@@ -4293,7 +4295,7 @@ fn draw_cards_receipted<const RECEIPT: bool>(cx: &mut Cx, player: PlayerId, coun
     };
     let mut cards = Vec::new();
     for n in 0..count {
-        if cx.past_its_question() {
+        if cx.s().is_over() || cx.past_its_question() {
             break;
         }
         // Cards are drawn one at a time (CR 121.2): what a draw changed with no event (a replacement effect used up) is a
@@ -6779,15 +6781,10 @@ pub fn loses_to_state_based_actions_given(cx: &Cx, player: PlayerId, commander_b
 /// ruling). A player who can't win the game (Platinum Angel's "your opponents can't win the game") does not, and nor does
 /// one with an opponent who can't lose it: winning is every opponent losing (CR 104.2b, 104.3e).
 pub fn win_game(cx: &mut Cx, player: PlayerId) {
-    if cx.s().player(player).lost || cx.s().is_over() {
+    if !can_win(cx, player) {
         return;
     }
     let opponents: Vec<PlayerId> = cx.s().opponents(player).collect();
-    if crate::static_rules::cant_win(&*cx, cx.cards(), player)
-        || opponents.iter().any(|&o| crate::static_rules::doesnt_lose(&*cx, cx.cards(), o, LossReason::Effect))
-    {
-        return;
-    }
     for &o in &opponents {
         cx.st().update_player(o, |pl| pl.lost = true);
     }
@@ -6798,6 +6795,15 @@ pub fn win_game(cx: &mut Cx, player: PlayerId) {
         cx.record(Event::GameLost { player: o, reason: LossReason::Effect });
     }
     end_game(cx, Outcome::Won(player));
+}
+
+/// Whether an effect that states that `player` wins the game would have them win it now (`win_game`): they are still in
+/// a game that goes on, they can win it, and no opponent of theirs can't lose it (CR 104.2b, 104.3e).
+pub(crate) fn can_win(cx: &Cx, player: PlayerId) -> bool {
+    !cx.s().player(player).lost
+        && !cx.s().is_over()
+        && !crate::static_rules::cant_win(cx, cx.cards(), player)
+        && !cx.s().opponents(player).any(|o| crate::static_rules::doesnt_lose(cx, cx.cards(), o, LossReason::Effect))
 }
 
 /// Records each player whose controller is no longer the one in `before`, which holds each player's (CR 723.1): what a

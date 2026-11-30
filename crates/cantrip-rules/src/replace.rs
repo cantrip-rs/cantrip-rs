@@ -395,6 +395,7 @@ static NO_REPLACEMENT: ReplacementDef = ReplacementDef {
     apply: nothing_done,
     then: None,
     draws: 0,
+    wins: false,
     afterward: None,
     damage: None,
     plus: None,
@@ -468,19 +469,14 @@ fn graveyard_replaces_draws(cx: &Cx, player: PlayerId) -> bool {
 /// is drawn: "whenever you draw a card" and the history's count of cards drawn see none, CR 614.6) and changes nothing
 /// once an attempt has been made: the player has attempted to draw from it (CR 704.5b) - or no draw can happen at all
 /// (CR 121.2b, 614.17c). Nor does any if one of the effects replaces the draw with nothing (Living Conundrum's "skip that
-/// draw"): it applies to every one of those draws in turn until it has replaced it, so none is ever attempted. K "draw two
-/// cards instead" make one draw 2^K (CR 614.5); from an empty library all but the first attempt are these.
-///
-/// Nor does a draw an effect makes in place of a draw (`Cx::lineage`) once the game has ended (CR 104.1): Laboratory
-/// Maniac's "you win the game instead" of the first attempt among a doubler's 2^K. The draws of the instruction itself
-/// go on as before after the game has ended, as the rest of the resolution does; the first of them that asks which effect
-/// applies first leaves the run there, the game over (`Game::run`).
+/// draw", or Laboratory Maniac's "you win the game instead" while the win can't happen - Platinum Angel's "your opponents
+/// can't win the game" - which still replaces the draw, the ruling): it applies to every one of those draws in turn until
+/// it has replaced it, so none is ever attempted. K "draw two cards instead" make one draw 2^K (CR 614.5); from an empty
+/// library all but the first attempt are these, and Mathemagics's 2^X draws from one under Platinum Angel all but the first.
+/// Once the game has ended no draw is made at all (CR 104.1, `ops::draw_cards`).
 pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: PlayerId) -> bool {
     if cx.s().library_top(player).is_some() {
         return false;
-    }
-    if cx.s().is_over() && !cx.lineage.is_empty() {
-        return true;
     }
     let attempted = cx.s().player(player).drew_from_empty || crate::static_rules::cant_draw(cx, cx.cards(), player, 1);
     // A card in the graveyard whose ability replaces draws (dredge) is judged with the rest, by `candidates`: dredge needs
@@ -500,10 +496,11 @@ pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: Playe
 }
 
 /// What an effect that would replace `draw` makes of it, where that is only draws of the same player's: `Some(true)` where
-/// it replaces the draw with none (Living Conundrum's), `Some(false)` where with draws of that player's (Thought
-/// Reflection's `ReplacementDef::draws`); `None` where it does anything else or may (a "you may", a `then`, a lasting
-/// effect a spell or ability made, any of the rules' own). A printed effect does nothing to the game but reshape the event
-/// (a query) and what its `then` and `draws` say.
+/// it replaces the draw with none (Living Conundrum's, and Laboratory Maniac's `ReplacementDef::wins` while its controller
+/// can't win, `ops::can_win`), `Some(false)` where with draws of that player's (Thought Reflection's `ReplacementDef::draws`);
+/// `None` where it does anything else or may (a "you may", a `then`, a win that can happen, a lasting effect a spell or
+/// ability made, any of the rules' own). A printed effect does nothing to the game but reshape the event (a query) and what
+/// its `then`, `draws` and `wins` say.
 fn only_redraws(cx: &Cx, c: &Candidate, draw: &Proposal) -> Option<bool> {
     let Proposal::Draw(CardDraw { player, .. }) = *draw else { return None };
     let _others = cx.others_text();
@@ -512,6 +509,11 @@ fn only_redraws(cx: &Cx, c: &Candidate, draw: &Proposal) -> Option<bool> {
     }
     let def = printed_replacement(cx, c.source, c.index);
     if def.then.is_some() || def.afterward.is_some() || def.optional.is_some() || printed_controller(cx, c.source, c.index, draw) != player {
+        return None;
+    }
+    // A win that would happen ends the game; one that can't does nothing (`ops::win_game`), and nothing the draws left do
+    // changes whether it can.
+    if def.wins && crate::ops::can_win(cx, player) {
         return None;
     }
     let asker = Asker { instance: None, source: c.source, controller: player, by: printed_link(cx, c.source, c.index), spell: false };
@@ -1779,6 +1781,10 @@ fn apply_printed(cx: &mut Cx, proposal: &mut Proposal, source: ObjectId, index: 
     // "Draw two cards instead" (CR 121.6): the effect's controller's draws, made as it applies, as a `then`'s are.
     if def.draws > 0 {
         run_then(cx, applied, source, controller, |cx| crate::ops::draw_cards(cx, controller, def.draws));
+    }
+    // "You win the game instead" (CR 104.2b): the effect's controller wins, if they can, as a `then` would have them win.
+    if def.wins {
+        run_then(cx, applied, source, controller, |cx| crate::ops::win_game(cx, controller));
     }
     // The rest of the modified event, once the event has happened (CR 614.6): kept until the move or creation is announced.
     if let Some(afterward) = def.afterward {

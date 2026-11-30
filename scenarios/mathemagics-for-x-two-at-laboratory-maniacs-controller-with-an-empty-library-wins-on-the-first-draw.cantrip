@@ -1,0 +1,55 @@
+# Mathemagics for X of 2 has Bot2 draw 4 cards (CR 121.2), each draw on its own. Bot2's library is empty - its turn 2 draw
+# took its last card - and it controls Laboratory Maniac, so the first draw is replaced and Bot2 wins the game instead (CR
+# 614.11, 104.2b). The game ends at once (CR 104.1): none of the other three draws is made, and none is attempted, so Bot2
+# neither loses for one (CR 704.5b) nor draws a card: its hand is the six Islands it kept. The engine finishes the run under
+# way after a game ends without making anything more of it, so Mathemagics ends its resolution in Bot1's graveyard and the
+# stack is empty.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mathemagics
+Island
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Laboratory Maniac
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+[T2 Bot2.Main1]
+? Bot2.Library.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Laboratory Maniac.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mathemagics.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot2 won
+Bot1.Status = Lost
+Bot2.Status = (absent)
+Bot2.Hand.Count = 6
+Bot2.Library.Count = 0
+Bot1.Graveyard = Mathemagics; Black Lotus
+Stack.Count = 0
