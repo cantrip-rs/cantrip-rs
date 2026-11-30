@@ -1,0 +1,51 @@
+# Oko, Thief of Crowns' +1 on Maskwood Nexus itself. "Loses all abilities and becomes a green Elk creature with base
+# power and toughness 3/3" is one effect (CR 613.6); in layer 4 it makes the Nexus a creature and an Elk. The Nexus's own
+# "creatures you control are every creature type" depends on it (CR 613.8a: applying it changes what that effect applies
+# to), so it waits until all of Oko's effect has applied (CR 613.8b) and makes the Nexus, now a creature Bot1 controls,
+# every creature type. The ability is lost only in layer 6 (CR 613.1f), after layer 4 is done, which leaves what it did
+# there. Applied between Oko's parts, it would be undone by "loses its creature types and becomes an Elk": an Elk alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Maskwood Nexus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Oko, Thief of Crowns
+Island x15
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Maskwood Nexus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Oko, Thief of Crowns.Cast
+Bot1.Pass
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Maskwood Nexus; Ability: Elk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Maskwood Nexus.Types = Creature
+Bot1.Battlefield.Maskwood Nexus.Subtypes = (every creature type)
+Bot1.Battlefield.Maskwood Nexus.Colors = Green
+Bot1.Battlefield.Maskwood Nexus.Power = 3

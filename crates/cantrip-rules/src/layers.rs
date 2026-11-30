@@ -1730,11 +1730,130 @@ enum GKind {
     /// A static ability `holder` was given that affects other objects (CR 613.1f, 613.7a). `ability` is the ability, where
     /// it was given in this very layer (layer 6): it applies only once `holder` has it.
     Given { holder: ObjectId, st: &'static StaticDef, ability: Option<AbilityRef>, by: Linked },
-    /// A resolved spell's or ability's (CR 611.2), which names the object; a keyword counter's (CR 122.1b, 613.7c).
-    Effect(ContinuousEffect),
+    /// A resolved spell's or ability's (CR 611.2), which names the object; a keyword counter's (CR 122.1b, 613.7c). The
+    /// effect's parts in this layer on that object (`Parts`: one instruction's changes, `Game::effect_scope`), the first
+    /// made of which it is.
+    Effect(ContinuousEffect, Parts),
     /// A static ability `holder` was granted that applies to it alone (CR 613.7a), with it as its source; `ability` as for
     /// `Given`.
     Granted { holder: ObjectId, st: &'static StaticDef, ability: Option<AbilityRef>, by: Linked },
+}
+
+/// Where the parts of one resolved effect in a layer are among the game's effects (`GameState::effects`): from index `at`
+/// on, the `n` effects with its timestamp, source and object that apply in the layer (CR 613.6, 613.7b: the changes one
+/// instruction makes, `Game::effect_scope`). One part, the effect itself, for an effect made alone and for a keyword
+/// counter's. `guarded`: a part does something only to an object that has something (`part_applies`); `off`: a part is given
+/// a card in exile or a graveyard (`given_off_the_battlefield`).
+#[derive(Clone, Copy)]
+struct Parts {
+    at: u32,
+    n: u32,
+    guarded: bool,
+    off: bool,
+}
+
+impl Parts {
+    const ONE: Parts = Parts { at: 0, n: 1, guarded: false, off: false };
+}
+
+/// Whether `b` is a part of the effect `a` is a part of: made with its timestamp (CR 613.7b), by the same source, on the
+/// same object. Two effects made apart never share a timestamp.
+fn one_effect(a: &ContinuousEffect, b: &ContinuousEffect) -> bool {
+    a.timestamp == b.timestamp && a.source == b.source && a.affected == b.affected
+}
+
+/// Whether a resolved effect's change of `kind` does something to an object with `chars`: a text change only where its word
+/// is (CR 612.1, 612.2), "all creature types" and a set creature type only on a creature or a Kindred (CR 205.3d), a set land
+/// type only on a land (CR 305.7). Every other change does what it says to whatever it is applied to.
+fn part_applies(kind: &EffectKind, chars: &Chars) -> bool {
+    match *kind {
+        EffectKind::ChangeText { from: Word::Subtype(from), .. } => {
+            (chars.subtypes.has(from) && !(from.is_creature_type() && chars.keywords.has(Keyword::Changeling)))
+                || Keyword::landwalk(from).is_some_and(|walk| chars.keywords.matches(walk))
+        }
+        EffectKind::ChangeText { from: Word::Color(from), .. } => chars.hexproof_from.colors().has(from) || chars.protection.has(from),
+        EffectKind::AddAllCreatureTypes | EffectKind::SetCreatureType(_) => chars.is(CardType::Creature) || chars.is(CardType::Kindred),
+        EffectKind::SetLandType(_) => chars.is(CardType::Land),
+        _ => true,
+    }
+}
+
+/// Whether what a change of `kind` does depends on the object it is applied to (`part_applies`).
+fn guarded(kind: &EffectKind) -> bool {
+    matches!(
+        kind,
+        EffectKind::ChangeText { .. } | EffectKind::AddAllCreatureTypes | EffectKind::SetCreatureType(_) | EffectKind::SetLandType(_)
+    )
+}
+
+/// Where a change comes among the parts of one effect in its layer (CR 613.6). One effect's parts are simultaneous: "becomes
+/// a green Elk creature" makes the object a creature and an Elk at once, not in the order the card's code wrote them. So
+/// they apply by what each does, not by the order made: first what sets the card types (dropping the subtypes of the types
+/// lost, CR 205.1a); then what takes away (supertypes, subtypes, abilities, keywords) or sets the colors; then what adds card
+/// types or supertypes; then what sets a family of subtypes, judged on the types the effect made (CR 205.3d: an Elk only if
+/// it is now a creature); last what adds. The parts of one rank are in the order made, and commute in everything a printed
+/// effect does (two adds; two removals; a creature type and a land type set): only two settings of one characteristic in
+/// one effect - which no effect prints - or the order of two abilities granted together would tell the order apart.
+fn part_rank(kind: &EffectKind) -> u8 {
+    match kind {
+        EffectKind::SetTypes(_) => 0,
+        EffectKind::LoseSupertypes(_)
+        | EffectKind::LoseAllCreatureTypes
+        | EffectKind::LoseSubtypesOf(_)
+        | EffectKind::LoseAllAbilities
+        | EffectKind::LoseKeywords(_)
+        | EffectKind::LoseBandsWithOthers
+        | EffectKind::LoseEnchant(_)
+        | EffectKind::SetColors(_) => 1,
+        EffectKind::AddTypes(_) | EffectKind::AddSupertypes(_) => 2,
+        EffectKind::SetCreatureType(_) | EffectKind::SetLandType(_) => 3,
+        _ => 4,
+    }
+}
+const PART_RANKS: u8 = 5;
+
+/// The parts of the effect `e` is the first of (`Parts`) in `layer`, from the game's effects, in the order made.
+fn parts_of<'s>(state: &'s GameState, e: ContinuousEffect, parts: Parts, layer: Layer) -> impl Iterator<Item = &'s ContinuousEffect> + 's {
+    let from = state.effects.get(parts.at as usize..).unwrap_or(&[]);
+    from.iter().filter(move |p| one_effect(&e, p) && effect_layer(p.kind) == Some(layer)).take(parts.n as usize)
+}
+
+/// Whether a part of one effect does something to an object in its zone (`given_off_the_battlefield`) with `chars`, as the
+/// parts before it left it (`part_applies`).
+fn part_applies_to(o: &ObjCtx, part: &ContinuousEffect, chars: &Chars) -> bool {
+    (o.on_battlefield || o.spell || given_off_the_battlefield(&part.kind)) && part_applies(&part.kind, chars)
+}
+
+/// Applies the parts of one effect in `layer` to an object (CR 613.6), by rank (`part_rank`): each part that does something
+/// to it as the parts before it left it (`part_applies_to`).
+fn apply_parts(cards: &CardTable, state: &GameState, o: &ObjCtx, e: ContinuousEffect, parts: Parts, layer: Layer, chars: &mut Chars) {
+    for rank in 0..PART_RANKS {
+        for part in parts_of(state, e, parts, layer).filter(|p| part_rank(&p.kind) == rank) {
+            if part_applies_to(o, part, chars) {
+                apply_effect(cards, part, layer, chars);
+            }
+        }
+    }
+}
+
+/// Whether one effect's parts in `layer` apply differently to an object as it is (`here`) and as another effect would leave
+/// it (`there`): the dependency system's question of an effect of several parts (CR 613.8a: applying the other changes what
+/// a part applies to), each part judged where it comes in the effect, on the object as the effect's parts before it left it.
+fn parts_apply_differently(cards: &CardTable, state: &GameState, o: &ObjCtx, e: ContinuousEffect, parts: Parts, layer: Layer, here: &Chars, there: &Chars) -> bool {
+    let (mut here, mut there) = (*here, *there);
+    for rank in 0..PART_RANKS {
+        for part in parts_of(state, e, parts, layer).filter(|p| part_rank(&p.kind) == rank) {
+            let (on_here, on_there) = (part_applies_to(o, part, &here), part_applies_to(o, part, &there));
+            if on_here != on_there {
+                return true;
+            }
+            if on_here {
+                apply_effect(cards, part, layer, &mut here);
+                apply_effect(cards, part, layer, &mut there);
+            }
+        }
+    }
+    false
 }
 
 impl GEntry {
@@ -1742,7 +1861,7 @@ impl GEntry {
     fn text(&self) -> &'static str {
         match self.kind {
             GKind::Static { st, .. } | GKind::Given { st, .. } | GKind::Granted { st, .. } | GKind::Retained { st, .. } => st.text,
-            GKind::Effect(_) => "a resolved effect",
+            GKind::Effect(..) => "a resolved effect",
         }
     }
 
@@ -1767,7 +1886,7 @@ impl GEntry {
                 Giver { activation, static_grant: true, ..Giver::entry(source, by) }
             }
             GKind::Given { holder, st, .. } | GKind::Granted { holder, st, .. } => Giver { static_grant: true, ..Giver::entry(holder, grant(part_of(holder, st))) },
-            GKind::Effect(e) => Giver::entry(e.source, grant(0)),
+            GKind::Effect(e, _) => Giver::entry(e.source, grant(0)),
         }
     }
 
@@ -1777,12 +1896,13 @@ impl GEntry {
     /// only where its word is (CR 612.1); "all creature types" and a creature type set, only to a creature or Kindred (CR
     /// 205.3d). Every other resolved effect names the objects it applies to (CR 611.2c) and does the same to each whatever
     /// was done before it. Every static ability is judged - a later part of an effect too, which applies to the set its first
-    /// part did (CR 613.6) but may do what other objects decide, and an ability granted an object, to it alone.
+    /// part did (CR 613.6) but may do what other objects decide, and an ability granted an object, to it alone. A resolved
+    /// effect of several parts in the layer is judged if any part is (`Parts::guarded`).
     fn dependent(&self) -> bool {
         match self.kind {
             // A later part applies to the set its first part did (CR 613.6), but what it does may still depend on others.
             GKind::Static { .. } | GKind::Given { .. } | GKind::Granted { .. } | GKind::Retained { .. } => true,
-            GKind::Effect(e) => matches!(e.kind, EffectKind::ChangeText { .. } | EffectKind::AddAllCreatureTypes | EffectKind::SetCreatureType(_)),
+            GKind::Effect(e, parts) => if parts.n > 1 { parts.guarded } else { guarded(&e.kind) },
         }
     }
 }
@@ -1905,8 +2025,32 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
             }
         }
     }
-    for e in state.effects.iter().filter(|e| effect_layer(e.kind) == Some(layer)) {
-        entries.push(GEntry { kind: GKind::Effect(*e), timestamp: e.timestamp, seq: 2 });
+    // The parts of one effect in this layer on one object are one entry (CR 613.6, 613.8b: an effect that depends on it
+    // waits for all of it): the effects made with one timestamp by one source (`one_effect`, `Game::effect_scope`), which
+    // are among the entries
+    // this loop has pushed under that timestamp.
+    let resolved = entries.len();
+    for (i, e) in state.effects.iter().enumerate().filter(|(_, e)| effect_layer(e.kind) == Some(layer)) {
+        let part_of = entries[resolved..]
+            .iter_mut()
+            .rev()
+            .take_while(|entry| entry.timestamp == e.timestamp)
+            .find_map(|entry| match &mut entry.kind {
+                GKind::Effect(first, parts) if one_effect(first, e) => Some(parts),
+                _ => None,
+            });
+        match part_of {
+            Some(parts) => {
+                parts.n += 1;
+                parts.guarded |= guarded(&e.kind);
+                parts.off |= given_off_the_battlefield(&e.kind);
+            }
+            None => {
+                let at = u32::try_from(i).unwrap_or(u32::MAX);
+                let parts = Parts { at, n: 1, guarded: guarded(&e.kind), off: given_off_the_battlefield(&e.kind) };
+                entries.push(GEntry { kind: GKind::Effect(*e, parts), timestamp: e.timestamp, seq: 2 });
+            }
+        }
     }
     for e in &state.effects {
         if let Some((st, first, binding)) = retained_static(cards, e)
@@ -1926,7 +2070,7 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
                     let mut fx = Vec::new();
                     keyword_counters(state, id, obj, &mut fx);
                     for e in fx {
-                        entries.push(GEntry { kind: GKind::Effect(e), timestamp: e.timestamp, seq: 2 });
+                        entries.push(GEntry { kind: GKind::Effect(e, Parts::ONE), timestamp: e.timestamp, seq: 2 });
                     }
                 }
             }
@@ -2025,24 +2169,15 @@ fn applies(view: &View, o: &ObjCtx, entry: &GEntry, snap: &Snap) -> bool {
                 && ability.is_none_or(|a| view.chars(holder).abilities.contains(&Some(a)))
                 && (st.affects)(&View { asking: Some(by), ..*view }, holder, id, &snap.chars)
         }
-        GKind::Effect(e) => {
+        // One part alone: where its zone and the object admit it (`part_applies`).
+        GKind::Effect(e, parts) if parts.n <= 1 => {
             e.affected == id
                 && (o.on_battlefield || o.spell || (o.in_exile_or_graveyard && given_off_the_battlefield(&e.kind)))
-                && match e.kind {
-                    EffectKind::ChangeText { from: Word::Subtype(from), .. } => {
-                        let chars = &snap.chars;
-                        (chars.subtypes.has(from) && !(from.is_creature_type() && chars.keywords.has(Keyword::Changeling)))
-                            || Keyword::landwalk(from).is_some_and(|walk| chars.keywords.matches(walk))
-                    }
-                    EffectKind::ChangeText { from: Word::Color(from), .. } => {
-                        snap.chars.hexproof_from.colors().has(from) || snap.chars.protection.has(from)
-                    }
-                    EffectKind::AddAllCreatureTypes | EffectKind::SetCreatureType(_) => {
-                        snap.chars.is(CardType::Creature) || snap.chars.is(CardType::Kindred)
-                    }
-                    _ => true,
-                }
+                && part_applies(&e.kind, &snap.chars)
         }
+        // Several: to its object, where its zone admits any part; each part is judged where it comes in the effect
+        // (`apply_parts`), and the dependency system asks of every part (`parts_apply_differently`).
+        GKind::Effect(e, parts) => e.affected == id && (o.on_battlefield || o.spell || (o.in_exile_or_graveyard && parts.off)),
         GKind::Granted { holder, ability, .. } => holder == id && ability.is_none_or(|a| snap.chars.abilities.contains(&Some(a))),
     }
 }
@@ -2083,12 +2218,15 @@ fn strippers_present(cards: &CardTable, state: &GameState) -> bool {
 }
 
 /// What `entry` does to the object, which it applies to.
-fn apply_raw(view: &View, layer: Layer, id: ObjectId, entry: &GEntry, chars: &mut Chars) {
+fn apply_raw(view: &View, layer: Layer, o: &ObjCtx, entry: &GEntry, chars: &mut Chars) {
+    let id = o.id;
     match entry.kind {
         GKind::Retained { effect, st, binding, .. } => apply_static(st, &view.as_text(binding.by), effect.source, id, chars),
         GKind::Static { source, st, by, .. } => apply_static(st, &view.as_text(by), source, id, chars),
         GKind::Given { holder, st, by, .. } => apply_static(st, &View { asking: Some(by), ..*view }, holder, id, chars),
-        GKind::Effect(e) => apply_effect(view.cards, &e, layer, chars),
+        GKind::Effect(e, parts) if parts.n <= 1 => apply_effect(view.cards, &e, layer, chars),
+        // Every part of one effect in this layer, together (CR 613.6).
+        GKind::Effect(e, parts) => apply_parts(view.cards, view.state, o, e, parts, layer, chars),
         GKind::Granted { st, by, .. } => (st.apply)(&View { asking: Some(by), ..*view }, id, chars),
     }
 }
@@ -2103,9 +2241,9 @@ fn apply_entry(cx: &Ctx, o: &ObjCtx, entry: &GEntry, stage: &Stage, snap: &mut S
     let layer = LAYERS[stage.li];
     let text_lost = snap.chars.text_lost;
     if watch {
-        watching_givers(cx.cards, o.id, entry.giver(cx.cards, cx.state), &mut snap.chars, |chars| apply_raw(&view, layer, o.id, entry, chars));
+        watching_givers(cx.cards, o.id, entry.giver(cx.cards, cx.state), &mut snap.chars, |chars| apply_raw(&view, layer, o, entry, chars));
     } else {
-        apply_raw(&view, layer, o.id, entry, &mut snap.chars);
+        apply_raw(&view, layer, o, entry, &mut snap.chars);
     }
     // A land whose own ability sets its own land subtypes ("this land is the chosen type": Multiversal Passage) keeps that
     // ability applying, and loses no rules text to it: it is another's effect that takes a land's text (CR 305.7).
@@ -2142,7 +2280,7 @@ fn candidates(cx: &Ctx, entry: &GEntry) -> Vec<ObjectId> {
             })
             .collect(),
         GKind::Static { .. } | GKind::Given { .. } | GKind::Retained { .. } => state.battlefield().to_vec(),
-        GKind::Effect(e) => vec![e.affected],
+        GKind::Effect(e, _) => vec![e.affected],
         GKind::Granted { holder, .. } => vec![holder],
     }
 }
@@ -2377,7 +2515,7 @@ impl<'a> Judge<'a> {
             let applies = applies(&view, o, entry, &here);
             let mut did = here.chars;
             if applies {
-                apply_raw(&view, LAYERS[self.li], o.id, entry, &mut did);
+                apply_raw(&view, LAYERS[self.li], o, entry, &mut did);
             }
             (applies, did)
         };
@@ -2519,15 +2657,24 @@ impl<'a> Judge<'a> {
                 return true;
             }
             if is {
+                // An effect of several parts: whether each part applies, judged where it comes in the effect, is what it
+                // applies to (CR 613.8a), part by part.
+                if let GKind::Effect(e, parts) = entry.kind
+                    && parts.n > 1
+                    && parts.guarded
+                    && parts_apply_differently(self.cx.cards, self.cx.state, &o, e, parts, layer, &v.here.chars, &there.chars)
+                {
+                    return true;
+                }
                 let mut does = v.here.chars;
-                apply_raw(&view_b, layer, v.id, entry, &mut does);
+                apply_raw(&view_b, layer, &o, entry, &mut does);
                 // The contract of a static ability's `apply` (`StaticApply`): it reads no value from the object it is given
                 // except to guard, so what it does is judged on the object as it stands. Checked on a scratch copy, never
                 // kept: applied to the object as `b` left it too, each field must come out the same, or change the same
                 // way, or be untouched.
                 if verifying() && on_it && there.chars != v.here.chars {
                     let mut after = there.chars;
-                    apply_raw(&view_b, layer, v.id, entry, &mut after);
+                    apply_raw(&view_b, layer, &o, entry, &mut after);
                     if let Some(field) = takes_from_its_object(&v.here.chars, &does, &there.chars, &after, false) {
                         panic!(
                             "an effect of layer {:?} ({}) read its object's {field} through its `chars` and not `view.chars(id)`",
@@ -4331,6 +4478,110 @@ mod tests {
             let woods = chars(&cards, &state, &[], ids[2]);
             assert!(!woods.is(CardType::Creature) && !woods.has_subtype(Subtype::Saproling), "{names:?}");
         }
+    }
+
+    // --- One effect of several parts in a layer (CR 613.6, 613.8b): `Parts`, `apply_parts`, `parts_apply_differently`.
+
+    fn add_merfolk(_: &dyn LayerQuery, _: ObjectId, c: &mut Chars) {
+        c.subtypes = c.subtypes.with(Subtype::Merfolk);
+    }
+
+    /// Arcane Adaptation's shape, naming Merfolk: "creatures are Merfolk in addition to their other types".
+    static ADAPTER: CardDef = CardDef {
+        name: "Adapter",
+        types: TypeSet::of(&[CardType::Enchantment]),
+        statics: &[static_ability(Layer::Type, creature, add_merfolk, "")],
+        ..CardDef::BLANK
+    };
+
+    /// `object`'s characteristics once one resolved effect of `parts` (one timestamp, one source, made in that order) applies
+    /// to it, on a battlefield of `names` (in that timestamp order) at a timestamp after theirs, with `later` resolved effects
+    /// made after it, each an effect of its own.
+    fn after_one_effect(cards: &CardTable, names: &[&str], object: usize, parts: &[EffectKind], later: &[EffectKind]) -> Chars {
+        let (mut state, ids) = battlefield(cards, names);
+        let one = |timestamp, kind| ContinuousEffect { affected: ids[object], timestamp, ..effect(0, kind) };
+        for &kind in parts {
+            state.effect_push(one(100, kind));
+        }
+        for (k, &kind) in later.iter().enumerate() {
+            state.effect_push(one(200 + k as u32, kind));
+        }
+        chars(cards, &state, &[], ids[object])
+    }
+
+    /// Every order of `kinds`.
+    fn orders(kinds: &[EffectKind]) -> Vec<Vec<EffectKind>> {
+        if kinds.len() <= 1 {
+            return vec![kinds.to_vec()];
+        }
+        let mut all = Vec::new();
+        for (k, &first) in kinds.iter().enumerate() {
+            let rest: Vec<EffectKind> = kinds.iter().enumerate().filter(|&(j, _)| j != k).map(|(_, &kind)| kind).collect();
+            for mut tail in orders(&rest) {
+                tail.insert(0, first);
+                all.push(tail);
+            }
+        }
+        all
+    }
+
+    /// CR 613.6, 613.8a-b: Oko, Thief of Crowns' "becomes a green Elk creature" on a noncreature artifact is one effect,
+    /// which an earlier "creatures are Merfolk" depends on and waits for, whole: the Relic is a creature and an Elk Merfolk,
+    /// no longer an artifact. Its parts are simultaneous, so the order its code made them in changes nothing - neither in
+    /// the parts that set the card type, take the creature types and add Elk, nor in the parts that set the card type and
+    /// set the creature type (Elk only on a creature: judged on the type the effect itself makes).
+    #[test]
+    fn the_parts_of_one_effect_apply_alike_in_every_order_they_were_made() {
+        let cards = CardTable::new([&ADAPTER, &RELIC]);
+        let elk = Subtype::Elk;
+        let made = [
+            vec![EffectKind::SetTypes(types(&[CardType::Creature])), EffectKind::LoseAllCreatureTypes, EffectKind::AddSubtype(elk)],
+            vec![EffectKind::SetCreatureType(elk), EffectKind::SetTypes(types(&[CardType::Creature]))],
+        ];
+        for kinds in made {
+            for order in orders(&kinds) {
+                let relic = after_one_effect(&cards, &["Adapter", "Relic"], 1, &order, &[]);
+                assert_eq!(relic.types, types(&[CardType::Creature]), "{order:?}");
+                assert_eq!(relic.subtypes, SubtypeSet::of(&[Subtype::Elk, Subtype::Merfolk]), "{order:?}");
+            }
+        }
+    }
+
+    /// CR 613.8a-b: one effect whose part "its creature type becomes Elk" does something only to a creature depends on a
+    /// later effect that makes the object one, though another part, made first, does not: it waits for it, and the Relic is a
+    /// legendary Elk.
+    #[test]
+    fn one_effect_waits_for_a_later_effect_that_changes_what_one_of_its_parts_applies_to() {
+        let cards = CardTable::new([&RELIC]);
+        let legendary = Supertypes { basic: false, legendary: true, snow: false, world: false };
+        for parts in orders(&[EffectKind::AddSupertypes(legendary), EffectKind::SetCreatureType(Subtype::Elk)]) {
+            let relic = after_one_effect(&cards, &["Relic"], 0, &parts, &[EffectKind::AddTypes(types(&[CardType::Creature]))]);
+            assert!(relic.supertypes.legendary, "{parts:?}");
+            assert_eq!(relic.subtypes, SubtypeSet::of(&[Subtype::Elk]), "{parts:?}");
+        }
+    }
+
+    /// CR 613.8b: one effect of several parts in a dependency loop applies in timestamp order with the other member. On a
+    /// Forest land, "it loses its land types and its creature type becomes Elk" and Limb ("Forests and Saprolings are
+    /// Saproling creatures and Forest lands") depend on each other: Limb makes it a creature, which the Elk part applies to,
+    /// and the effect takes the Forest type Limb applies to. Limb, the earlier, applies first, and the land is an Elk
+    /// creature; made before Limb, the effect applies first, and Limb then does not apply to a land that is no Forest.
+    #[test]
+    fn one_effect_in_a_dependency_loop_applies_in_timestamp_order() {
+        let cards = CardTable::new([&LIMB, &WOODS]);
+        let parts = [EffectKind::LoseSubtypesOf(CardType::Land), EffectKind::SetCreatureType(Subtype::Elk)];
+        let woods = after_one_effect(&cards, &["Limb", "Woods"], 1, &parts, &[]);
+        assert_eq!(woods.types, types(&[CardType::Creature, CardType::Land]));
+        assert_eq!(woods.subtypes, SubtypeSet::of(&[Subtype::Elk]));
+        // The effect earlier than Limb: its timestamp before Limb's.
+        let (mut state, ids) = battlefield(&cards, &["Woods", "Limb"]);
+        state.update_obj(ids[1], |o| o.timestamp = 300);
+        for kind in parts {
+            state.effect_push(ContinuousEffect { affected: ids[0], timestamp: 100, ..effect(0, kind) });
+        }
+        let woods = chars(&cards, &state, &[], ids[0]);
+        assert_eq!(woods.types, types(&[CardType::Land]));
+        assert_eq!(woods.subtypes, SubtypeSet::NONE);
     }
 
     // --- The contract of `apply` (what it does is judged on the object as it stands), and its check.

@@ -747,7 +747,15 @@ order is the same whichever object is asked about.
 
 **Entries and what each declares.** An *entry* is one part of one effect, in one layer or sublayer:
 - a static ability's part (its own, or one granted to an object; 613.7a);
-- a resolved effect's part;
+- a resolved effect's part - all its parts in the layer on one object where it has several ("becomes a green Elk creature"
+  sets the card type and the creature type). The changes of layers one instruction makes from one source are one effect
+  (`Game::effect_scope`: the outermost `Cx::instruction` open, until an `end_sentence`), made at one timestamp (613.7b).
+  Its parts are simultaneous, so they apply by what each does and not in the order the code made them
+  (`layers::part_rank`: card types set, then what takes away, then card types added, then a family of subtypes set -
+  judged on the types the effect made - then what adds); a part that does something only to some objects (a creature
+  type set, only to a creature) is judged where it comes, and the dependency system asks of each part
+  (`parts_apply_differently`). An effect that depends on it waits for all of it (613.8b) and never applies between two
+  of its parts;
 - the continued part of an effect begun in an earlier layer (613.6);
 - a keyword counter (613.7c).
 

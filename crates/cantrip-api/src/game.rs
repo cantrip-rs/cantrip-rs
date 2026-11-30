@@ -2117,6 +2117,13 @@ pub trait Game: Query {
     /// out - whoever controls `source` by then: The One Ring's "you gain protection from everything" is its caster's though
     /// another player has taken the Ring before the trigger resolves (CR 603.7d's reasoning), and a goad stays the goader's
     /// (CR 701.15b).
+    ///
+    /// The changes of layers (CR 613.1) one instruction makes from one source (`one_instruction`, `instruction`; an
+    /// `add_effect` outside one is an instruction of its own) are one continuous effect (CR 611.2a, 613.6): "loses all
+    /// abilities and becomes a green Elk creature with base power and toughness 3/3", "gets +2/+2 and gains flying". They
+    /// take one timestamp (CR 613.7b), and in each layer its parts on an object apply as one: an effect that depends on it
+    /// (CR 613.8a: Arcane Adaptation on what the Elk effect makes a creature) waits for all of it (CR 613.8b). An instruction
+    /// that ends (`end_sentence`) ends the effect: the next sentence's is another, at a later timestamp.
     fn add_effect(&mut self, source: ObjectId, affected: ObjectId, kind: EffectKind, duration: Duration);
     /// An effect about `controller` and not an object (`EffectKind::outlives_affected`), for the player who controls the
     /// resolving ability or spell (CR 109.5: "you") even if its source has since changed hands or left.
@@ -2168,9 +2175,13 @@ pub trait Game: Query {
     /// A resolution that changes the game with no event more than once says, between each two such changes, either this or
     /// [`Game::end_sentence`]: which calls are one instruction only the card's text knows, and under `CANTRIP_VERIFY` a
     /// resolution that says neither is refused, so the scenarios find a card that has not said it.
+    ///
+    /// The continuous effects it begins from one source are one effect (`add_effect`, CR 613.6): one timestamp, and one
+    /// application in each layer. Two sentences are two instructions, never one.
     fn one_instruction(&mut self, f: &mut dyn FnMut(&mut dyn Game) -> Result<(), Suspend>) -> Result<(), Suspend>;
     /// An instruction of the card's text ends here - a sentence, or a "then" (CR 608.2c: the instructions are followed in
-    /// order): what it changed with no event is judged by the state triggers now (CR 603.8), before the next one. See
+    /// order): what it changed with no event is judged by the state triggers now (CR 603.8), before the next one, and a
+    /// continuous effect begun after it is another effect than one begun before (`add_effect`, CR 613.6). See
     /// [`Game::one_instruction`] for when a card says it.
     fn end_sentence(&mut self);
     /// Counters a spell (CR 701.5): it leaves the stack for its owner's graveyard, or exile if it was flashed back.

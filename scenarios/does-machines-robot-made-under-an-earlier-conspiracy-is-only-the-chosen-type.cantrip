@@ -1,0 +1,71 @@
+# Does Machines at level 3: "put three +1/+1 counters on target artifact you control. If it isn't a creature, it becomes a
+# 0/0 Robot creature in addition to its other types" - one effect (CR 613.6), which in layer 4 makes the Mox Jet a creature
+# and a Robot together. Conspiracy, earlier, applies to creatures Bot1 controls, so it depends on that effect (CR 613.8a)
+# and waits until all of it has applied (CR 613.8b): it sets the creature type last, and the Mox is a Merfolk and no Robot.
+# Still an artifact, and 3/3 with its counters.
+
+[Bot1 Deck]
+Does Machines
+Conspiracy
+Sol Ring
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Does Machines.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Choose(Island; Island)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Conspiracy.Cast
+Bot1.Pass
+Bot1.Modes(Merfolk)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Does Machines.Activate(Ability: Level 2)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Does Machines.Activate(Ability: Level 3)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Types = Artifact; Creature
+Bot1.Battlefield.Mox Jet.Subtypes = Merfolk
+Bot1.Battlefield.Mox Jet.Power = 3
+Bot1.Battlefield.Mox Jet.Toughness = 3

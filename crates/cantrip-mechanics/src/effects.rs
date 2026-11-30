@@ -3720,11 +3720,13 @@ pub fn loses_all_abilities_and_becomes(g: &mut dyn Game, item: &StackItem, slot:
 
 /// "[Target creature or artifact] loses all abilities and becomes a [color] [creature type] creature with base power and
 /// toughness [P]/[T]", for good (CR 611.2a, the rulings: the effect doesn't end at end of turn), for the target in `slot`:
-/// continuous effects from a resolved ability (CR 611.2), all at its timestamp (CR 613.7a) - layer 4, its card types replaced
-/// by creature (the types it had and the subtypes of those going with them, CR 205.1a) and its creature types replaced by the
-/// one named, so an artifact becomes only a creature of that type and a creature is that type alone; layer 5, that color and
-/// no other (CR 105.3); layer 6, every ability it has by then lost, and one gained later kept; layer 7b, the base power and
-/// toughness. The color and the creature type are words of the ability's text (CR 612), read through its words. With the
+/// one continuous effect from a resolved ability (CR 611.2, 613.6) - one instruction, so one effect at one timestamp (CR
+/// 613.7b) - layer 4, its card types replaced by creature (the types it had and the subtypes of those going with them, CR
+/// 205.1a; its supertypes kept, the ruling) and its creature types replaced by the one named, so an artifact becomes only a
+/// creature of that type and a creature is that type alone; layer 5, that color and no other (CR 105.3); layer 6, every
+/// ability it has by then lost, and one gained later kept; layer 7b, the base power and toughness. An effect that depends on
+/// it in layer 4 - Arcane Adaptation's, on what it makes a creature (CR 613.8a) - applies after all of it (CR 613.8b), and
+/// the creature type it gives is kept. The color and the creature type are words of the ability's text (CR 612), read through its words. With the
 /// target gone or no longer a legal target, nothing happens (CR 608.2b). Oko, Thief of Crowns (a green Elk, 3/3) and Lizard,
 /// Connors's Curse (a green Lizard, 4/4) print it.
 pub fn loses_all_abilities_and_becomes_a_creature_for_good(

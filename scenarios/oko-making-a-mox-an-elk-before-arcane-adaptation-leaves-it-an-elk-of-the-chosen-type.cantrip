@@ -1,0 +1,48 @@
+# The reverse order of oko-making-a-mox-an-elk-after-arcane-adaptation-...: Oko, Thief of Crowns' +1 makes the Mox Ruby a
+# green Elk creature first (one effect, CR 613.6), and Arcane Adaptation, cast after, has the later timestamp (CR 613.7):
+# it applies after Oko's effect in layer 4 by timestamp, depending on nothing, and the Elk is a Merfolk as well. Oko's
+# effect does not depend on it (CR 613.8a: Arcane Adaptation changes neither what Oko's effect applies to nor what it does).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Forest
+Mox Emerald
+Oko, Thief of Crowns
+Mox Ruby
+Arcane Adaptation
+Island x15
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Oko, Thief of Crowns.Cast
+Bot1.Pass
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Mox Ruby; Ability: Elk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Subtypes = Elk
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot1.Modes(Merfolk)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Types = Creature
+Bot1.Battlefield.Mox Ruby.Subtypes = Elk; Merfolk
+Bot1.Battlefield.Mox Ruby.Colors = Green

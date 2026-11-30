@@ -2548,9 +2548,10 @@ pub fn meld(cx: &mut Cx, first: ObjectId, second: ObjectId, controller: PlayerId
 }
 
 /// The continuous effects an effect putting `id` onto the battlefield gives it as it enters (`EntersAs`, CR 614.12, 613.1d,
-/// 613.1f): its types (layer 4), then the abilities it loses and gains (layer 6), each at a timestamp of its own in that
-/// order (CR 613.7a), for as long as it is this object (CR 611.2a, 400.7). Its source is the permanent itself, under its
-/// controller: none of these reads either.
+/// 613.1f): its types (layer 4), then the abilities it loses and gains (layer 6), for as long as it is this object (CR
+/// 611.2a, 400.7). They are the parts of one effect, at one timestamp (CR 613.7b), applied together in each layer
+/// (`layers::apply_parts`): an effect that depends on its being an Aura or a creature waits for all of it (CR 613.8b). Its source is
+/// the permanent itself, under its controller: none of these reads either.
 fn enter_as(cx: &mut Cx, id: ObjectId, b: Becomes) {
     let controller = cx.s().obj(id).controller;
     let mut kinds = Vec::new();
@@ -2590,8 +2591,11 @@ fn enter_as(cx: &mut Cx, id: ObjectId, b: Becomes) {
     if let Some((power, toughness)) = b.what.power_toughness {
         kinds.push(EffectKind::SetPt(power, toughness));
     }
+    if kinds.is_empty() {
+        return;
+    }
+    let timestamp = cx.st().timestamp();
     for kind in kinds {
-        let timestamp = cx.st().timestamp();
         // An ability it gains is the text's that puts it onto the battlefield so (CR 611.2c, 612.1).
         let words = if matches!(kind, EffectKind::AddAbility(_)) { b.words } else { Words::NONE };
         cx.st().effect_push(cantrip_state::ContinuousEffect {

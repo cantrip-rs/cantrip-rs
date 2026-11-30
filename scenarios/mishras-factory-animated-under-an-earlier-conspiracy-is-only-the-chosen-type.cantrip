@@ -1,0 +1,43 @@
+# Mishra's Factory's "{1}: This land becomes a 2/2 Assembly-Worker artifact creature until end of turn. It's still a land"
+# is one effect (CR 613.6, `animate`): in layer 4 it makes the Factory an artifact creature and an Assembly-Worker together.
+# Conspiracy, earlier, applies to creatures Bot1 controls, so it depends on the Factory's effect (CR 613.8a) and waits
+# until all of it has applied (CR 613.8b): it sets the creature type last, and the Factory is a Merfolk and no
+# Assembly-Worker (Conspiracy's ruling: "Affected ... creatures lose all of their other creature types"). Still a land and
+# an artifact, and 2/2.
+
+[Bot1 Deck]
+Mishra's Factory
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Conspiracy
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Conspiracy.Cast
+Bot1.Pass
+Bot1.Modes(Merfolk)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Mishra's Factory.Types = Land; Artifact; Creature
+Bot1.Battlefield.Mishra's Factory.Subtypes = Merfolk
+Bot1.Battlefield.Mishra's Factory.Power = 2
+Bot1.Battlefield.Mishra's Factory.Toughness = 2

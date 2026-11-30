@@ -19,8 +19,8 @@ const ASK: Question = Question::new(
 /// equip {3} and 'Equipped creature gets +3/+3' and loses all other abilities." With no duration, for as long as it stays
 /// on the battlefield (the ruling, CR 611.2a). The name is set by a text-changing effect (CR 612.8, layer 3), so it has no
 /// other name; "becomes a legendary Equipment artifact" sets its card types to artifact alone and its artifact types to
-/// Equipment alone (CR 205.1a, layer 4; it is legendary already); and in layer 6 it loses its abilities and then gains the two, which come later
-/// (CR 613.7). "The Irencrag" is this object (CR 201.5): one that has left the battlefield is a new object and is not
+/// Equipment alone (CR 205.1a, layer 4; it is legendary already); and the second sentence is one effect (CR 613.6): in layer
+/// 6 it loses its abilities and then gains the two, its later parts. "The Irencrag" is this object (CR 201.5): one that has left the battlefield is a new object and is not
 /// changed (CR 400.7).
 fn become_everflame(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {

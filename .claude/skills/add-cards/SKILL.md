@@ -243,7 +243,10 @@ its own code decides. The report gives that `status` output in place of a retell
    Where a resolution makes more than one change with no event (effects beginning, copy effects, control), say between
    each two whether they are one instruction (`instruction(g, |g| ..)`: "gets +2/+2 and gains trample", "each creature
    you control ...") or an instruction ends there (`g.end_sentence()`, at a sentence's end or a "then"; CR 608.2c,
-   603.8): `CANTRIP_VERIFY` refuses a resolution that says neither. If
+   603.8): `CANTRIP_VERIFY` refuses a resolution that says neither. The boundary is the rules' too: the effects one
+   instruction begins from one source are one continuous effect, at one timestamp, that an effect depending on it
+   waits for whole (CR 613.6, 613.8b) - so one sentence is one instruction ("loses all abilities and becomes a green
+   Elk creature"), and two sentences are never one. If
    the engine cannot express the text as the rules have it, and the code would need a stand-in that only behaves
    alike (a value faked to get an effect), stop: that is a core gap -
    keep the claim, log `blocked --rule <CR>` and report the gap, as the non-negotiables say.

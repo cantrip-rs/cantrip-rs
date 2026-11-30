@@ -20,9 +20,9 @@ const FOR_EACH_OPPONENT: TargetSpec =
     target(other_artifact_or_creature_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT).labelled("Artifact or creature {player} controls");
 
 /// "For as long as this creature remains on the battlefield, the chosen permanents become Treasure artifacts with '{T}, Sacrifice this
-/// artifact: Add one mana of any color' and lose all other abilities" (CR 611.2a, 613.1d, 613.1f, 613.7, 205.1a): a Treasure artifact has
-/// artifact as its only card type (so a creature's types go with its creature type, CR 205.3d) and Treasure as its only artifact type; it
-/// loses its abilities in the layer before the mana ability comes (CR 613.7). If the Larcenist has left the battlefield by the time this
+/// artifact: Add one mana of any color' and lose all other abilities" (CR 611.2a, 613.1d, 613.1f, 613.6, 205.1a): one effect, by which a
+/// Treasure artifact has artifact as its only card type (so a creature's types go with its creature type, CR 205.3d) and Treasure as its
+/// only artifact type; in layer 6 it loses its abilities before the mana ability, its later part, comes. If the Larcenist has left the battlefield by the time this
 /// resolves, the duration has already ended and nothing happens (ruling, CR 611.2b).
 fn become_treasures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !g.is_on_battlefield(item.object) {
@@ -31,15 +31,14 @@ fn become_treasures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let objects = targets::legal_objects(g, item);
     let card = g.card_id(&CARD);
     let until = Duration::WhileSourceOnBattlefield;
+    // "Become Treasure artifacts with '...' and lose all other card types and abilities": one sentence, one instruction, and so
+    // one effect, in layers 4 and 6 (CR 613.6).
     instruction(g, |g| {
         for &o in &objects {
             g.add_effect(item.object, o, EffectKind::SetTypes(TypeSet::of(&[CardType::Artifact])), until);
             g.add_effect(item.object, o, EffectKind::LoseSubtypesOf(CardType::Artifact), until);
             g.add_effect(item.object, o, EffectKind::AddSubtype(Subtype::Treasure), until);
         }
-    });
-    g.end_sentence();
-    instruction(g, |g| {
         for &o in &objects {
             g.add_effect(item.object, o, EffectKind::LoseAllAbilities, until);
             g.add_effect(item.object, o, EffectKind::AddAbility(AbilityRef::delayed(card, 0)), until);

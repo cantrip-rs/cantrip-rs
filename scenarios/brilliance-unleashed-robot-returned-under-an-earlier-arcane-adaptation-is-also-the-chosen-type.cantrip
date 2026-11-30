@@ -1,0 +1,54 @@
+# Brilliance Unleashed returns Bot1's Black Lotus, a noncreature artifact card, "and it's a 3/3 Robot artifact creature
+# with flying": an effect it enters with (CR 614.12, `EntersAs`), one effect (CR 613.6) that in layer 4 makes it a creature,
+# takes its other creature types and makes it a Robot. Arcane Adaptation, earlier, applies to creatures Bot1 controls, so
+# it depends on that effect (CR 613.8a) and waits until all of it has applied (CR 613.8b): the Robot is a Merfolk as well,
+# not stripped of the type between the effect's parts.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Arcane Adaptation
+Island
+Brilliance Unleashed
+Island x11
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot1.Modes(Merfolk)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Brilliance Unleashed.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Black Lotus.Types = Artifact; Creature
+Bot1.Battlefield.Black Lotus.Subtypes = Merfolk; Robot
+Bot1.Battlefield.Black Lotus.Power = 3
+Bot1.Battlefield.Black Lotus.Keywords = Flying

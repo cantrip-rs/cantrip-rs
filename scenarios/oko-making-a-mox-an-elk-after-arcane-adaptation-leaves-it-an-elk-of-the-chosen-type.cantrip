@@ -1,0 +1,48 @@
+# Oko, Thief of Crowns' +1 is one effect, in layer 4 too (CR 613.6): it makes the Mox Ruby a creature and an Elk
+# together. Arcane Adaptation, earlier, applies to creatures, so it depends on that effect (CR 613.8a) and waits until all
+# of it has applied (CR 613.8b): the Elk is a Merfolk as well. The Mox loses its artifact type (the ruling: "it loses any
+# other card types it has").
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Arcane Adaptation
+Forest
+Mox Emerald
+Oko, Thief of Crowns
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot1.Modes(Merfolk)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Oko, Thief of Crowns.Cast
+Bot1.Pass
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Mox Ruby; Ability: Elk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Types = Creature
+Bot1.Battlefield.Mox Ruby.Subtypes = Elk; Merfolk
+Bot1.Battlefield.Mox Ruby.Power = 3
+Bot1.Battlefield.Mox Ruby.Colors = Green

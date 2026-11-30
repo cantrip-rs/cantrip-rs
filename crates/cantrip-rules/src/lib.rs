@@ -68,6 +68,8 @@ mod attach;
 mod aura_identity_tests;
 mod counters;
 #[cfg(test)]
+mod effect_scope_tests;
+#[cfg(test)]
 mod combat_assignment_tests;
 mod day_night;
 mod designations;
@@ -464,6 +466,14 @@ pub struct Game {
     /// What the run under way has done with mana abilities, for taking an action back without reversing the ones that may
     /// not be (`takeback`, CR 733.1). Bookkeeping of a run, not of the game.
     pub(crate) takeback: takeback::Takeback,
+    /// The continuous effect the instruction under way is making (`Cx::instruction`, CR 611.2a, 613.6): `Some` while an
+    /// instruction is open, holding the timestamp of the effect once its first change of a layer has begun (CR 613.7b);
+    /// every other change of a layer the instruction makes takes it too, whatever object it names as its source (a loop
+    /// over objects that are each their own source), and the layers make one effect of the changes from one source on one
+    /// object (`layers::collect_entries`). A sentence's end (`end_sentence`), a replacement's own instructions and a mana
+    /// ability activated or resolving within the instruction (`Cx::with_mana_interval`) begin another. None outside an
+    /// instruction. Bookkeeping of a call.
+    pub(crate) effect_scope: Option<Option<u32>>,
 }
 
 /// An immediate mana ability's own declaration, final {T} cost and resolution boundaries (CR 605.3, 611.2b).
@@ -551,6 +561,7 @@ impl Clone for Game {
             spells_as_cast: Default::default(),
             own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None,
             takeback: Default::default(),
+            effect_scope: None,
         }
     }
 }
@@ -573,6 +584,7 @@ impl Game {
             own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None,
             effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None,
             takeback: Default::default(),
+            effect_scope: None,
         }
     }
 }
@@ -751,7 +763,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default() };
+        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -863,6 +875,8 @@ impl Game {
             let objects_mark = self.state.objects.len();
 
             let kind = self.state.agenda[at].kind;
+            // No instruction is open as a frame begins, even after a host caught a panic in one (`effect_scope`).
+            self.effect_scope = None;
             let (flow, asked_at) = {
                 let mut cx = Cx { g: self, frame: at, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
                 let flow = match kind {
@@ -1239,7 +1253,7 @@ impl Game {
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
         let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default() }
+        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll
@@ -1917,7 +1931,20 @@ impl<'a> Cx<'a> {
             other => other,
         };
         let controller = self.effect_controller().unwrap_or(self.g.state.obj(source).controller);
-        let timestamp = self.g.state.timestamp();
+        // The changes of layers one instruction makes are made at one time, the timestamp its first took (CR 613.7b,
+        // `effect_scope`); the layers apply those from one source on one object as one effect (CR 613.6,
+        // `layers::collect_entries`). A replacement or prevention effect, found by its timestamp, has one of its own, as
+        // does what a mana ability activated within the instruction makes (`with_mana_interval` begins its own scope).
+        let layered = layers::effect_layer(kind).is_some();
+        let timestamp = match self.g.effect_scope {
+            Some(Some(shared)) if layered => shared,
+            Some(None) if layered => {
+                let first = self.g.state.timestamp();
+                self.g.effect_scope = Some(Some(first));
+                first
+            }
+            _ => self.g.state.timestamp(),
+        };
         let words = self.granting_words(source, kind);
         let effect = ContinuousEffect { source, controller, timestamp, affected, kind, duration, words };
         // A duration already over as the effect would begin never starts, and the effect does nothing (CR 611.2b).
@@ -1957,9 +1984,18 @@ impl<'a> Cx<'a> {
 
     /// Carries out `f` as one instruction (`StateCheck`): what it changes with no event is judged once it is done, and, within
     /// a resolution, is one change however many it makes.
+    /// The outermost one open is the unit of one continuous effect too (`effect_scope`, CR 613.6): every change of a layer
+    /// it makes from one source is a part of that effect, until a sentence ends inside it (`end_sentence`).
     pub(crate) fn instruction<T>(&mut self, f: impl FnOnce(&mut Self) -> T, done: impl FnOnce(&T) -> bool) -> T {
+        let outermost = self.g.effect_scope.is_none();
+        if outermost {
+            self.g.effect_scope = Some(None);
+        }
         self.g.check.depth = self.g.check.depth.saturating_add(1);
         let result = f(self);
+        if outermost {
+            self.g.effect_scope = None;
+        }
         let check = &mut self.g.check;
         check.depth = check.depth.saturating_sub(1);
         if check.resolving.is_some() && check.depth == 1 && std::mem::take(&mut check.open) {
@@ -2182,7 +2218,11 @@ impl<'a> Cx<'a> {
         let outer_interval = self.g.mana_interval.replace(ManaInterval { source, since: head, tapped_since: head, resolution: head, cost_objects: Vec::new(), nested: Vec::new(), found: Vec::new() });
         let outer_x = self.g.mana_activation_x.take();
         let outer_rider = std::mem::take(&mut self.g.mana_rider);
+        // A mana ability activated or resolving within an instruction (paying a cost the resolving ability asks for) is
+        // another ability's: the continuous effects it makes are never parts of the instruction's (CR 613.6, `effect_scope`).
+        let outer_effect = self.g.effect_scope.take();
         let done = f(self);
+        self.g.effect_scope = outer_effect;
         self.g.mana_rider = outer_rider;
         self.g.mana_activation_x = outer_x;
         self.g.mana_interval = outer_interval;
@@ -3963,6 +4003,10 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn end_sentence(&mut self) {
+        // The next sentence's continuous effect is another (CR 613.6), even within an instruction the engine holds open.
+        if self.g.effect_scope.is_some() {
+            self.g.effect_scope = Some(None);
+        }
         self.judge_if_due();
     }
 

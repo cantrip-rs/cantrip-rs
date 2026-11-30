@@ -3,9 +3,10 @@ use cantrip_mechanics::{mana, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever Ultima attacks, put a blight counter on target land. For as long as that land has a blight counter on it, it
-/// loses all land types and abilities and has '{T}: Add {C}.'" (CR 122.1, 611.2b, 305.7, 613.1d, 613.1f, 613.7): the land
-/// type is lost in layer 4 (and with it the mana ability a basic land type gives, CR 305.6) and its other card types and
-/// supertypes stay (the ruling); its abilities are lost in layer 6 before the mana ability is added, by timestamp.
+/// loses all land types and abilities and has '{T}: Add {C}.'" (CR 122.1, 611.2b, 305.7, 613.1d, 613.1f, 613.6): one
+/// effect, whose land type is lost in layer 4 (and with it the mana ability a basic land type gives, CR 305.6) and its other
+/// card types and supertypes stay (the ruling); its abilities are lost in layer 6 before the mana ability, its later part,
+/// is added.
 /// It lasts as long as the counter does, Ultima gone or not, and never begins if no counter is on the land once the
 /// counter is put (a replacement that keeps it off, CR 614.1a). Nothing happens if the land is no longer a legal target
 /// (CR 608.2b).

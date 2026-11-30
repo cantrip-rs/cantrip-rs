@@ -1173,7 +1173,11 @@ fn run_then(cx: &mut Cx, applied: &[Applied], source: ObjectId, controller: Play
 fn callback_instructions(cx: &mut Cx, source: ObjectId, callback: impl FnOnce(&mut Cx)) {
     let outer = cx.g.check;
     cx.g.check = crate::StateCheck { depth: 1, resolving: Some(source), due: outer.due, open: false, done: outer.done, judged: false, replacement_callback: true };
+    // Its instructions make continuous effects of their own, never parts of the one the event's instruction is making (CR
+    // 613.6, `Game::effect_scope`).
+    let outer_effect = cx.g.effect_scope.take();
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| callback(cx)));
+    cx.g.effect_scope = outer_effect;
     let checked = std::mem::replace(&mut cx.g.check, outer);
     if let Err(panic) = result { std::panic::resume_unwind(panic); }
     // A callback may judge the caller's pending change, then make another. Its
