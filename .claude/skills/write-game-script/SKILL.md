@@ -133,6 +133,10 @@ sweeping seeds (CLAUDE.md).
     colour is pinned by a pool of one colour, and by a second scenario or refusal for the other symbol. A source
     that would pay the symbol under test is taken out of the way by tapping it earlier - in the first main phase, or
     in the upkeep - so its mana is gone from the pool by the step the cost is paid in.
+  - *An untapped source whose yield is not stated makes every cost look payable.* A mana ability that adds an amount
+    or a colour worked out as it resolves (Cabal Coffers, Everflowing Chalice, Rofellos, a filter land) is counted
+    by the offer check as able to pay anything (KI-108), so a `! ...Cast(Mana: short)` refusal with one untapped on
+    the battlefield is not refused. Tap it first, or keep it out of the scenario.
   - *A lone legal target is taken without a question.* A `Target(...)` line for a spell or trigger with one legal
     target never matches (the run times out turns later), and a refusal `! BotN.Target(X)` has nothing to be checked
     against. Put a second legal target on the battlefield whenever the choice, or a refusal, is what the line shows.
