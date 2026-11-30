@@ -1,0 +1,46 @@
+# Diabolic Tutor: "Search your library for a card, put that card into your hand, then shuffle." "A card" is a quantity, not a
+# quality, so with cards in the library exactly one must be found (CR 701.23d): finding nothing and finding two are both
+# refused. Bot1 takes a Forest - a land, so any card at all may be found - and it goes to Bot1's own hand, unrevealed (CR
+# 701.23e: Bot1 has revealed nothing and Bot2 sees none of the hand), out of Bot1's own library (Bot2's library and hand are
+# untouched), and Bot1's library is shuffled once (CR 701.24a). Black Lotus and two Mox Jets make {B}{B}{B}{B}{B}: {2}{B}{B}
+# leaves exactly {B}, which is checked before the spell resolves.
+
+[Bot1 Deck]
+Diabolic Tutor
+Black Lotus
+Mox Jet
+Mox Jet
+Island x3
+Island x4
+Forest
+Island x4
+
+[Bot2 Deck]
+Island x7
+Forest
+Island x8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Diabolic Tutor.Cast
+Bot1.Pass
+? Bot1.Mana = {B}
+! Bot1.Search()
+! Bot1.Search(Forest; Island)
+Bot1.Search(Forest)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Island; Island
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
+Bot2.Sees.Bot1.Hand =
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 9
+Bot2.Shuffles = 0

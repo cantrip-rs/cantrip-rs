@@ -1,0 +1,27 @@
+# Diabolic Tutor with nothing in Bot1's library: Bot1's whole deck is its opening hand, so the search has no card to find
+# (CR 701.23d, "as many as possible") and the hand is unchanged, yet the library is still shuffled (CR 701.24e: a library of
+# zero cards is still shuffled, its shuffle triggers still triggering). Black Lotus and a Mox Jet pay {2}{B}{B}.
+
+[Bot1 Deck]
+Diabolic Tutor
+Black Lotus
+Mox Jet
+Island x4
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diabolic Tutor.Cast
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 0
+Bot1.Graveyard = Diabolic Tutor; Black Lotus
+Bot1.Shuffles = 1

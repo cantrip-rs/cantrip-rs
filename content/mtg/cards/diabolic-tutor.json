@@ -1,0 +1,6 @@
+{
+  "name": "Diabolic Tutor",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a card, put that card into your hand, then shuffle."
+}
