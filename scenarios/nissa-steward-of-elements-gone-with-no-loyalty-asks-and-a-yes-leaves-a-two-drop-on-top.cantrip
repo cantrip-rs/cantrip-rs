@@ -1,4 +1,7 @@
-# If Nissa leaves with zero loyalty while her ability is on the stack, the top two-mana creature cannot enter (CR 113.7a).
+# If Nissa leaves with zero loyalty while her ability is on the stack, the top two-mana creature cannot enter (CR 113.7a:
+# her last known loyalty, 0, is used). Bot1 is still asked, since the library is a hidden zone (CR 400.2) and asking only
+# when the card qualifies would tell Bot2 what it is; Bot1 says yes (`Bot1.Accept`, a line that fails if nothing is
+# asked), and Grizzly Bears stays on top of the library.
 [Bot1 Deck]
 Black Lotus
 Mox Sapphire
@@ -34,7 +37,8 @@ Bot2.Pass
 Bot1.Pass
 Bot1.Pass
 Bot2.Pass
-! Bot1.Accept
+Bot1.Accept
 [Expect]
 Bot1.Battlefield.Nissa, Steward of Elements = (absent)
+Bot1.Library.Top = Grizzly Bears
 Bot1.Library.Grizzly Bears.Power = 2

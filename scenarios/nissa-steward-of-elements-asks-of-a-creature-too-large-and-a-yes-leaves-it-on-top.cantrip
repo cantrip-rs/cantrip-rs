@@ -1,4 +1,7 @@
-# A creature whose mana value exceeds Nissa’s loyalty stays on the library (CR 608.2c).
+# Nissa's 0 with Hill Giant on top, a creature whose mana value (3) exceeds her loyalty (2): Bot1 is still asked whether
+# to put the card onto the battlefield, since the library is a hidden zone (CR 400.2) and asking only when the card
+# qualifies would tell Bot2 what it is. Bot1 says yes (`Bot1.Accept`, a line that fails if nothing is asked), and the
+# Giant stays on top of the library all the same (CR 608.2c).
 [Bot1 Deck]
 Black Lotus
 Mox Sapphire
@@ -24,8 +27,9 @@ Bot2.Pass
 Bot1.Battlefield.Nissa, Steward of Elements.Activate(Ability: #2)
 Bot1.Pass
 Bot2.Pass
-! Bot1.Accept
+Bot1.Accept
 [Expect]
 Bot1.Battlefield.Nissa, Steward of Elements.Counters.Loyalty = 2
+Bot1.Library.Top = Hill Giant
 Bot1.Library.Hill Giant.Power = 3
 Bot2.Library.Count = 13

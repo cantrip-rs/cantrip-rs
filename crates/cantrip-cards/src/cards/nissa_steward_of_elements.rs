@@ -5,13 +5,15 @@ use cantrip_oracle as oracle;
 const PUT_ONTO_THE_BATTLEFIELD: Question = Question::new(
     "PutTopCardOntoBattlefield",
     "put the top card of your library onto the battlefield?",
-    "It is a land card or a creature card with mana value no greater than the loyalty counters on Nissa",
+    "Only a land card, or a creature card with mana value no greater than the number of loyalty counters on Nissa, is put onto the battlefield; any other card stays on top",
     "Put it onto the battlefield",
     "Leave it on top",
 );
 
 /// "0: Look at the top card of your library. If it's a land card or a creature card with mana value less than or equal to the
-/// number of loyalty counters on Nissa, you may put that card onto the battlefield." (CR 608.2c, 122.1, 202.3).
+/// number of loyalty counters on Nissa, you may put that card onto the battlefield." (CR 608.2c, 122.1, 202.3). The question
+/// is asked whatever the card is: the library is a hidden zone (CR 400.2), and asking only when the card qualifies would
+/// tell the other players what it is. A yes to any other card leaves it on top, as a no does.
 fn look_top_card_library_if(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let top = top_of_library(g, item.controller, 1);
     g.look_at(item.controller, &top);
@@ -19,7 +21,7 @@ fn look_top_card_library_if(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     let Some(&card) = top.first() else { return Ok(()) };
     let loyalty = g.obj(item.object).counters(CounterKind::Loyalty);
     let eligible = g.chars(card).is(CardType::Land) || g.chars(card).is(CardType::Creature) && i32::from(loyalty) >= g.mana_value(card) as i32;
-    if eligible && effects::ask_may(g, item.controller, item.object, Purpose::Ask(&PUT_ONTO_THE_BATTLEFIELD))? {
+    if effects::ask_may(g, item.controller, item.object, Purpose::Ask(&PUT_ONTO_THE_BATTLEFIELD))? && eligible {
         g.put_onto_battlefield(card, item.controller, false)?;
     }
     Ok(())
