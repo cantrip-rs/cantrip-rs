@@ -1,4 +1,6 @@
-//! Devotion (CR 700.5), a count cards read: Thassa's Oracle, Nykthos, Shrine to Nyx, Setessan Petitioner.
+//! Devotion (CR 700.5), a count cards read: Thassa's Oracle, Nykthos, Shrine to Nyx, Setessan Petitioner; and the Theros
+//! Gods' "As long as your devotion to [color] is less than N, [this] isn't a creature" (`not_a_creature_below`).
+use crate::impending::not_a_creature;
 use cantrip_api::*;
 
 /// Mana symbols of `color` in a permanent's or spell's mana cost (CR 700.5, 202.2; Namor the Sub-Mariner counts a spell's): hybrid ({U/R}, {2/U}) and Phyrexian symbols of the
@@ -8,8 +10,56 @@ pub fn symbols_of(q: &dyn Query, id: ObjectId, color: Color) -> u32 {
     q.mana_symbols(id, color)
 }
 
+/// Whether a permanent on the battlefield counts toward its controller's devotion: every one but a permanent being judged as
+/// it would exist there as it enters (`GameState::judged_entering`, CR 614.12), which is not there yet - "Because
+/// replacement effects are considered before the God is on the battlefield, the mana symbols in its mana cost won't be
+/// counted" (the Theros Gods' ruling of 2020-01-24).
+fn counted(state: &GameState, id: ObjectId) -> bool {
+    state.judged_entering.get() != Some(id)
+}
+
 /// "Your devotion to [color]" (CR 700.5): the mana symbols of `color` among the mana costs of permanents `player`
 /// controls, counted now.
 pub fn devotion(q: &dyn Query, player: PlayerId, color: Color) -> u32 {
-    q.permanents_of(player).into_iter().map(|id| symbols_of(q, id, color)).sum()
+    q.permanents_of(player).into_iter().filter(|&id| counted(q.state(), id)).map(|id| symbols_of(q, id, color)).sum()
+}
+
+/// "Your devotion to [color]" or "to [color 1] and [color 2]" (CR 700.5) read by a static ability while the layers are applied:
+/// the mana symbols that are any of `colors` among the mana costs of the permanents `player` controls, a symbol of two of
+/// them once. It is worked out after copy, control and text-changing effects and before any other (CR 700.5a, an
+/// exception to 613.10): each permanent's mana cost is its copiable values' (layer 1; none for a face-down one, CR 708.2a,
+/// and a Room's unlocked doors, CR 709.5), and its controller is the one layer 2 settled (`LayerQuery::controller`). No
+/// effect of a later layer changes a mana cost, so nothing of those layers changes the count, and a color-changing effect
+/// on a permanent changes nothing either: devotion counts the symbols in its cost, not its colors.
+pub fn devotion_in_layers(q: &dyn LayerQuery, player: PlayerId, colors: ColorSet) -> u32 {
+    let state = q.state();
+    state
+        .battlefield()
+        .iter()
+        .filter(|&&id| q.controller(id) == player && counted(state, id))
+        .map(|&id| mana_cost_of(&|card| q.cards().get(card), state.obj(id), &q.chars(id)).symbols_among(colors))
+        .sum()
+}
+
+/// "As long as your devotion to [`COLORS`] is less than `N`, [this] isn't a creature" (CR 700.5, 613.1d): the source alone,
+/// while its controller's devotion to the colors - a bit set of `Color`s, `1 << Color::Red as u8`, two for a two-color God -
+/// is below `N`, each color word read through the source's text (CR 612). It is asked whenever characteristics are worked
+/// out (CR 611.3a), so the God is a creature the moment the count reaches `N` and stops being one the moment it drops.
+fn devotion_below<const COLORS: u8, const N: u32>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    if source != affected {
+        return false;
+    }
+    let words = q.words(source);
+    let colors = ColorSet(COLORS).iter().fold(ColorSet::NONE, |set, color| set.with(words.color(color)));
+    devotion_in_layers(q, q.controller(source), colors) < N
+}
+
+/// "As long as your devotion to [`COLORS`] is less than `N`, [this] isn't a creature." (CR 700.5, 613.1d, layer 4): it
+/// loses the creature type and its creature types, and has no power or toughness (`impending::not_a_creature`; CR 205.1a,
+/// 208.3), staying a legendary enchantment; the ability works only on the battlefield, so the card is a creature card
+/// everywhere else (the Gods' rulings). Purphoros, God of the Forge (red, five) prints it, as do the other Theros Gods -
+/// Heliod, God of the Sun (white, five), Erebos, God of the Dead (black, five) and the rest - and the two-color ones
+/// (Athreos, God of Passage: white and black, seven).
+pub const fn not_a_creature_below<const COLORS: u8, const N: u32>(text: &'static str) -> StaticDef {
+    static_ability(Layer::Type, devotion_below::<COLORS, N>, not_a_creature, text)
 }
