@@ -1,0 +1,6 @@
+{
+  "name": "Mental Misstep",
+  "manaCost": "{U/P}",
+  "type": "Instant",
+  "oracleText": "({U/P} can be paid with either {U} or 2 life.)\nCounter target spell with mana value 1."
+}

@@ -1,0 +1,32 @@
+# Mental Misstep's {U/P} paid with {U} keeps the life (CR 107.4f), and "target spell" takes its own caster's spell too
+# (CR 115.1), a noncreature one here: Bot1 floats {U}{U}{U} from Black Lotus, casts Ponder ({U}, mana value 1), then
+# Misstep at it with {U}: one {U} is left in the pool and Bot1 is at 20. Ponder is countered - nothing drawn, so
+# Bot1's hand is 7 less Lotus, Ponder and Misstep.
+
+[Bot1 Deck]
+Black Lotus
+Ponder
+Mental Misstep
+Island x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ponder.Cast
+Bot1.Hand.Mental Misstep.Cast(Stack.Ponder)
+Bot1.Modes()
+Bot1.Pass
+? Bot1.Mana = {U}
+? Bot1.Life = 20
+? Stack = Mental Misstep; Ponder
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Mental Misstep; Ponder; Black Lotus

@@ -1,0 +1,34 @@
+# A spell that can't be countered is still a legal target (CR 101.2: the counter does nothing, the spell stays): Bot1
+# pays 2 life for Mental Misstep at Rending Volley (mana value 1, "can't be countered"), Misstep resolves and does
+# nothing, then Volley resolves and kills Bot1's blue Merfolk of the Pearl Trident.
+
+[Bot1 Deck]
+Island
+Merfolk of the Pearl Trident
+Mental Misstep
+Swamp x17
+
+[Bot2 Deck]
+Mountain
+Rending Volley
+Mountain x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Rending Volley.Cast(Bot1.Battlefield.Merfolk of the Pearl Trident)
+Bot1.Hand.Mental Misstep.Cast(Stack.Rending Volley)
+Bot1.Modes(1)
+? Stack = Mental Misstep; Rending Volley
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot1.Graveyard = Merfolk of the Pearl Trident; Mental Misstep
+Bot2.Graveyard = Rending Volley

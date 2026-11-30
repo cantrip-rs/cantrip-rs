@@ -1,0 +1,38 @@
+# "Spell with mana value 1" is exact, and an {X} counts as the number chosen while the spell is on the stack (CR 202.3,
+# 202.3e). Mox Jet (mana value 0) is refused as Mental Misstep's target; Mind Twist ({X}{B}) with X = 0 is mana value 1
+# and Bot2 counters it, paying 2 life; with X = 1 it is mana value 2 and Bot2's second Misstep is refused, so it resolves
+# (Bot1 aims both at itself and discards one card at random). Bot1's hand: 7 less Mox, Lotus, two Twists and the discard.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mind Twist
+Mind Twist
+Swamp x16
+
+[Bot2 Deck]
+Mental Misstep
+Mental Misstep
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+! Bot2.Hand.Mental Misstep.Cast(Stack.Mox Jet)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mind Twist.Cast(Bot1; X: 0)
+Bot2.Hand.Mental Misstep.Cast(Stack.Mind Twist)
+Bot2.Modes(1)
+? Bot2.Life = 18
+Bot1.Hand.Mind Twist.Cast(Bot1; X: 1)
+! Bot2.Hand.Mental Misstep.Cast(Stack.Mind Twist)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot2.Graveyard = Mental Misstep
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 2

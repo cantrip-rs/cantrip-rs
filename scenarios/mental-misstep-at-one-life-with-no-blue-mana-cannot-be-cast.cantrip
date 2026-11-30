@@ -1,0 +1,30 @@
+# Mental Misstep's {U/P} is paid with {U} or 2 life (CR 107.4f), and a player at 1 life can't pay 2 (CR 119.4; the
+# card's ruling): Bot1 at 1 life with no mana cannot cast it at Bot2's Elite Vanguard (the runner shows it is offered with
+# mana to spare). The Vanguard resolves, and Bot1 is still at 1 with Misstep in hand.
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Mental Misstep
+Swamp x19
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Plains x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+! Bot1.Hand.Mental Misstep.Cast(Stack.Elite Vanguard; Mana: short)
+? Bot1.Life = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 1
+Bot1.Hand.Mental Misstep.Colors = Blue
+Bot2.Battlefield.Elite Vanguard.Power = 2

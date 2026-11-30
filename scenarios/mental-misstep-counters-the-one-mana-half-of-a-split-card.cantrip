@@ -1,0 +1,27 @@
+# A split card on the stack has the mana value of the half cast (CR 202.3d, 709.3b): Life // Death is mana value 3 in a
+# hand, but Life ({G}) on the stack is mana value 1, so Bot1 pays 2 life and Mental Misstep counters it: Bot2's Forest
+# stays a land, and the card goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Mental Misstep
+Swamp x19
+
+[Bot2 Deck]
+Forest
+Life // Death
+Forest x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Life // Death.Cast(Ability: Life)
+Bot1.Hand.Mental Misstep.Cast(Stack.Life)
+Bot1.Modes(1)
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Graveyard = Life // Death
+Bot2.Battlefield.Forest.Types = Land

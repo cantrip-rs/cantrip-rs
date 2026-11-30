@@ -1,0 +1,31 @@
+# Mental Misstep is an instant: on Bot2's turn, in response to Bot2's Elite Vanguard (a creature spell of mana value 1,
+# CR 202.3), Bot1 - no mana at all - pays its {U/P} with 2 life (CR 107.4f, 119.4) and counters it (CR 701.6a): Bot1 is
+# at 18 right after the cast, and the Vanguard goes to Bot2's graveyard, never the battlefield.
+
+[Bot1 Deck]
+Mental Misstep
+Swamp x19
+
+[Bot2 Deck]
+Plains
+Elite Vanguard
+Plains x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot1.Hand.Mental Misstep.Cast(Stack.Elite Vanguard)
+Bot1.Modes(1)
+? Bot1.Life = 18
+? Turn = 2
+? Stack = Mental Misstep; Elite Vanguard
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot1.Graveyard = Mental Misstep
+Bot2.Graveyard = Elite Vanguard
+Bot2.Battlefield.Elite Vanguard = (absent)
