@@ -1,0 +1,52 @@
+# "Dragon" is a word of Haven of the Spirit Dragon's text (CR 612.2). Turn 1, Artificial Evolution on it (Dragon to Elf): its
+# restricted mana now pays only for an Elf creature spell, so Devoted Hero ({W}, an Elf) is cast with it. Turn 3, its last ability
+# returns an Elf creature card, Llanowar Elves, from the graveyard but no longer the Dragon Whelp beside it.
+
+[Bot1 Deck]
+Haven of the Spirit Dragon
+Mox Sapphire
+Mox Ruby
+Artificial Evolution
+Faithless Looting
+Devoted Hero
+Dragon Whelp
+Llanowar Elves
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Haven of the Spirit Dragon.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Haven of the Spirit Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Llanowar Elves; Dragon Whelp)
+Bot1.Battlefield.Haven of the Spirit Dragon.Activate(Ability: any color; Color: W)
+? Bot1.Mana = {W} (ElfCreatureSpells)
+Bot1.Hand.Devoted Hero.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Haven of the Spirit Dragon.Activate(Ability: Return; Bot1.Graveyard.Dragon Whelp)
+Bot1.Battlefield.Haven of the Spirit Dragon.Activate(Ability: Return; Bot1.Graveyard.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Devoted Hero
+Bot1.Hand = Island; Island; Llanowar Elves
+Bot1.Graveyard = Haven of the Spirit Dragon; Faithless Looting; Dragon Whelp; Artificial Evolution

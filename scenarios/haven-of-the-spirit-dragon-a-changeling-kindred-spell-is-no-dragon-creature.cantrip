@@ -1,0 +1,57 @@
+# Haven of the Spirit Dragon: "a Dragon creature spell", "target Dragon creature card" (CR 205.3m, 702.73a). Nameless Inversion is a
+# Kindred instant with changeling, so a Dragon but no creature, on the stack and in the graveyard. Turn 1: with the Haven's {B} in
+# the pool and Mox Jet's {B} untapped, Nameless Inversion ({1}{B}) can't be cast at Ornithopter - the {B} would pay for it if it were
+# for any Dragon spell. Turn 3, Black Lotus's {R}{R}{R} pays for Faithless Looting (Dragon Whelp discarded) and, with Mox Jet,
+# Nameless Inversion, which kills Ornithopter; the Haven's last ability, paid with the last {R} and Mox Ruby, can't target Nameless
+# Inversion in the graveyard, and returns Dragon Whelp.
+
+[Bot1 Deck]
+Haven of the Spirit Dragon
+Mox Jet
+Mox Ruby
+Ornithopter
+Nameless Inversion
+Black Lotus
+Faithless Looting
+Dragon Whelp
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Haven of the Spirit Dragon.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Haven of the Spirit Dragon.Activate(Ability: any color; Color: B)
+? Bot1.Mana = {B} (DragonCreatureSpells)
+! Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Ornithopter; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dragon Whelp; Mountain)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Haven of the Spirit Dragon.Activate(Ability: Return; Bot1.Graveyard.Nameless Inversion)
+Bot1.Battlefield.Haven of the Spirit Dragon.Activate(Ability: Return; Bot1.Graveyard.Dragon Whelp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot1.Hand = Dragon Whelp; Mountain
+Bot1.Graveyard = Haven of the Spirit Dragon; Ornithopter; Nameless Inversion; Faithless Looting; Mountain; Black Lotus

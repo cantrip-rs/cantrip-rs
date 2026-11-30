@@ -1,0 +1,37 @@
+# Haven of the Spirit Dragon: "{T}: Add one mana of any color. Spend this mana only to cast a Dragon creature spell" (CR 106.6).
+# Turn 1: with its {R} in the pool and only Mox Jet's {B} besides, Mons's Goblin Raiders ({R}, a non-Dragon creature) can't be
+# cast - the {R} would pay for it if it were unrestricted. Then Mox Ruby joins and Phyrexian Dragon Engine ({3}, a Dragon creature)
+# is cast with the Haven's mana and the two Moxen, leaving the pool empty.
+
+[Bot1 Deck]
+Haven of the Spirit Dragon
+Mox Jet
+Mox Ruby
+Mons's Goblin Raiders
+Phyrexian Dragon Engine
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Haven of the Spirit Dragon.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Haven of the Spirit Dragon.Activate(Ability: any color; Color: R)
+? Bot1.Mana = {R} (DragonCreatureSpells)
+! Bot1.Hand.Mons's Goblin Raiders.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Phyrexian Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Haven of the Spirit Dragon; Mox Jet; Mox Ruby; Phyrexian Dragon Engine
+Bot1.Hand = Mons's Goblin Raiders; Mountain; Mountain

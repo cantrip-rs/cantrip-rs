@@ -1,0 +1,86 @@
+# Haven of the Spirit Dragon: "{2}, {T}, Sacrifice this land: Return target Dragon creature card or Ugin planeswalker card from your
+# graveyard to your hand." Turn 1 Faithless Looting twice (off Black Lotus) puts Ugin, Dragon Whelp, Grizzly Bears and Sarkhan,
+# Fireblood into Bot1's graveyard; Bot2 puts its own Dragon Whelp and Ugin into its graveyard on turn 2. Turn 3, the cost is
+# {2} exactly (refused with Mox Jet alone, then paid with Mox Jet and the second Haven's {C}), a non-Dragon creature card, a
+# non-Ugin planeswalker card and the opponent's Dragon Whelp are not targets, and the Dragon Whelp comes back; the Haven is
+# gone. Turn 5, the second Haven returns Ugin.
+
+[Bot1 Deck]
+Haven of the Spirit Dragon
+Haven of the Spirit Dragon
+Black Lotus
+Faithless Looting
+Faithless Looting
+Ugin, Eye of the Storms
+Dragon Whelp
+Grizzly Bears
+Sarkhan, Fireblood
+Mox Jet
+Mountain
+Mox Ruby
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Faithless Looting
+Dragon Whelp
+Ugin, Eye of the Storms
+Island x4
+Island x14
+
+[Actions]
+Bot1.Hand.Haven of the Spirit Dragon.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Ugin, Eye of the Storms; Dragon Whelp)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Grizzly Bears; Sarkhan, Fireblood)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Ugin, Eye of the Storms; Dragon Whelp)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 4
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Haven of the Spirit Dragon.Activate(Ability: Return; Mana: short)
+Bot1.Hand.Haven of the Spirit Dragon.Play
+Bot1.Battlefield.Haven of the Spirit Dragon#2.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Haven of the Spirit Dragon#1.Activate(Ability: Return; Bot1.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Haven of the Spirit Dragon#1.Activate(Ability: Return; Bot1.Graveyard.Sarkhan, Fireblood)
+! Bot1.Battlefield.Haven of the Spirit Dragon#1.Activate(Ability: Return; Bot2.Graveyard.Dragon Whelp)
+! Bot1.Battlefield.Haven of the Spirit Dragon#1.Activate(Ability: Return; Bot2)
+Bot1.Battlefield.Haven of the Spirit Dragon#1.Activate(Ability: Return; Bot1.Graveyard.Dragon Whelp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Hand.Dragon Whelp.Subtypes = Dragon
+? Bot1.Battlefield = Haven of the Spirit Dragon; Mox Jet
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Haven of the Spirit Dragon.Activate(Ability: Return; Bot1.Graveyard.Ugin, Eye of the Storms)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Dragon Whelp; Mountain; Mountain; Ugin, Eye of the Storms
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot1.Graveyard.Count = 7
+Bot2.Graveyard = Faithless Looting; Dragon Whelp; Ugin, Eye of the Storms; Black Lotus
