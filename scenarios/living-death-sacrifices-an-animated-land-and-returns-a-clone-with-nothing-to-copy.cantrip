@@ -1,0 +1,71 @@
+# Living Death's "all creatures they control" are creatures as they are on the battlefield, and what comes back is only what
+# the first instruction exiled. Bot1 animates Mishra's Factory into a 2/2 Assembly-Worker artifact creature before casting Living
+# Death: it is a creature, so it is sacrificed with Bot2's Memnite, and as a land card it was not exiled from a graveyard
+# and stays in Bot1's graveyard. Bot1's Clone ("You may have this creature enter as a copy of any creature on the
+# battlefield"), Entombed, returns together with Bot2's Grizzly Bears, and Clone's ruling: "If Clone somehow enters at the
+# same time as another creature, Clone can't become a copy of that creature. You may choose only a creature that's
+# already on the battlefield." (CR 614.12a). Every creature was sacrificed, so there is nothing to copy, no question is
+# asked, and the Clone enters a 0/0 and is put into the graveyard (CR 704.5f); the Bears stay on Bot2's battlefield.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mishra's Factory
+Black Lotus
+Mox Jet
+Living Death
+Mox Pearl
+Swamp
+Clone
+Swamp x14
+
+[Bot2 Deck]
+Swamp
+Entomb
+Memnite
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Clone)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Grizzly Bears)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes a 2/2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Factory.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Swamp
+Bot1.Graveyard = Clone; Living Death; Mishra's Factory; Black Lotus; Entomb
+Bot2.Battlefield = Grizzly Bears; Swamp
+Bot2.Graveyard = Memnite; Entomb
+Exile =

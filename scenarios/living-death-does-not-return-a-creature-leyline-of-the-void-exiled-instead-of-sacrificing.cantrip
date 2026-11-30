@@ -1,0 +1,67 @@
+# The ruling: "Only cards exiled by Living Death's first instruction are put onto the battlefield. If a replacement effect
+# (such as that of Leyline of the Void) causes any of the sacrificed creatures to be exiled instead of put into a graveyard,
+# those cards aren't returned to the battlefield." Bot1 Entombs Llanowar Elves and casts Ornithopter on turn 1; Bot2 casts
+# Leyline of the Void ("If a card would be put into an opponent's graveyard from anywhere, exile it instead") on turn 2.
+# Living Death exiles the Elves from Bot1's graveyard and returns them; Ornithopter, sacrificed into exile by the Leyline, is
+# in exile as the third instruction is done but was not exiled "this way" and stays there (CR 608.2c, 614.1a). Living Death
+# itself is exiled by the Leyline as it leaves the stack.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Ornithopter
+Mox Jet
+Mox Pearl
+Mox Ruby
+Living Death
+Swamp
+Llanowar Elves
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Leyline of the Void
+Island
+Island
+Island
+Island
+Island x16
+
+[Actions]
+Bot2.Decline
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Leyline of the Void.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Llanowar Elves; Mox Jet; Mox Pearl; Mox Ruby; Swamp; Swamp
+Exile = Living Death; Ornithopter
+Bot1.Graveyard = Entomb

@@ -1,0 +1,73 @@
+# Living Death's sacrifice and its return are each one simultaneous action for all players (CR 101.4, and the ruling: "Then
+# all players sacrifice all creatures they control at the same time. Then all players put all creatures they exiled onto the
+# battlefield at the same time"). Bot1's Blood Artist ("Whenever this creature or another creature dies, target player loses
+# 1 life and you gain 1 life") is sacrificed together with Bot2's Memnite, so it sees both die (CR 603.10a): two triggers,
+# Bot2 loses 2. Bot2's Rampaging Ferocidon ("Whenever another creature enters, this creature deals 1 damage to that
+# creature's controller"), Entombed into Bot2's graveyard, returns together with Bot1's Llanowar Elves and sees the Elves
+# enter (CR 603.6a): Bot1 takes 1. Ferocidon's "Players can't gain life" keeps Bot1 from gaining any as the Blood Artist
+# triggers resolve, so Bot1 ends at 19 and Bot2 at 18. Had Bot1 sacrificed before Bot2, Blood Artist would have left
+# before Memnite died; had Bot1's cards entered before Bot2's, Ferocidon would have missed the Elves.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Blood Artist
+Mox Jet
+Mox Pearl
+Black Lotus
+Living Death
+Swamp
+Llanowar Elves
+Swamp x14
+
+[Bot2 Deck]
+Swamp
+Entomb
+Memnite
+Island
+Island
+Island
+Island
+Island
+Rampaging Ferocidon
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Rampaging Ferocidon)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Llanowar Elves; Mox Jet; Mox Pearl; Swamp
+Bot2.Battlefield = Rampaging Ferocidon; Swamp
+Bot1.Life = 19
+Bot2.Life = 18
+Stack.Count = 0

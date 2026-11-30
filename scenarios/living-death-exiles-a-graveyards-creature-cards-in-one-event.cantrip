@@ -1,0 +1,68 @@
+# Living Death's first instruction exiles all creature cards from each graveyard at the same time (CR 101.4, and the ruling:
+# "all players exile their creature cards from graveyards at the same time"): one event. Bot2 Entombs two creature cards
+# (Llanowar Elves and Grizzly Bears) and casts Soul Enervation ("Whenever one or more creature cards leave your graveyard,
+# each opponent loses 1 life and you gain 1 life"; its enters trigger has no creature to target and is removed). Both
+# cards leave Bot2's graveyard together, so Soul Enervation triggers once (CR 603.2c): Bot1 19, Bot2 21. Exiled one at a
+# time they would have made it trigger twice. Both come back onto Bot2's battlefield.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Living Death
+Swamp
+Swamp
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Pearl
+Entomb
+Entomb
+Soul Enervation
+Island
+Llanowar Elves
+Grizzly Bears
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Llanowar Elves)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Grizzly Bears)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Soul Enervation.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Grizzly Bears; Llanowar Elves; Mox Jet; Mox Pearl; Soul Enervation; Swamp
+Bot1.Life = 19
+Bot2.Life = 21
+Stack.Count = 0

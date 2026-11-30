@@ -1,0 +1,61 @@
+# A Commander game. Bot1's commander, Kytheon, Hero of Akros, is killed by Lightning Bolt on turn 2 and Bot1 leaves it in
+# the graveyard (CR 903.9a: the move to the command zone is the owner's choice as the state-based actions are checked).
+# Living Death exiles it with the other creature cards in graveyards and puts it onto the battlefield in its third
+# instruction: a commander put into exile may go to the command zone only as the state-based actions are next checked
+# (CR 903.9a, 704.3), and none are checked while the spell resolves, so it is still in exile, one of the cards exiled this
+# way, and comes back under Bot1's control. It is on the battlefield afterwards, not in the command zone.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Plains
+Swamp
+Black Lotus
+Living Death
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Command.Kytheon, Hero of Akros.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kytheon, Hero of Akros)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot1.Graveyard = Kytheon, Hero of Akros
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Kytheon, Hero of Akros; Plains; Swamp
+Bot1.Command =
+Bot1.Graveyard = Living Death; Black Lotus
+Exile =

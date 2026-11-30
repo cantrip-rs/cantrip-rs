@@ -1,0 +1,70 @@
+# Living Death: "Each player exiles all creature cards from their graveyard, then sacrifices all creatures they control,
+# then puts all cards they exiled this way onto the battlefield." Before it each player Entombs a creature card into their
+# graveyard (Bot1 Llanowar Elves, Bot2 Grizzly Bears; the Entombs are noncreature cards left there) and controls a creature
+# (Bot1 Ornithopter, Bot2 Memnite). Living Death, cast on turn 3, exiles both creature cards, sacrifices both creatures,
+# then each player puts the card they exiled onto the battlefield under their own control (CR 110.2a): the Elves Bot1's, the
+# Bears Bot2's. The sacrificed creatures were not exiled by the first instruction and stay in their graveyards (CR 608.2c:
+# in the other order they would come back too), and the Entombs stay where they are.
+# The cost {3}{B}{B}: refused off one black and four white mana (Mox Jet still in hand), then paid off two black and four
+# white, leaving {W}.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Ornithopter
+Black Lotus
+Mox Jet
+Mox Pearl
+Living Death
+Swamp
+Llanowar Elves
+Swamp x14
+
+[Bot2 Deck]
+Swamp
+Entomb
+Memnite
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Llanowar Elves)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Grizzly Bears)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Living Death.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Living Death.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Llanowar Elves; Mox Jet; Mox Pearl; Swamp
+Bot1.Graveyard = Living Death; Ornithopter; Black Lotus; Entomb
+Bot2.Battlefield = Grizzly Bears; Swamp
+Bot2.Graveyard = Memnite; Entomb
+Exile =
