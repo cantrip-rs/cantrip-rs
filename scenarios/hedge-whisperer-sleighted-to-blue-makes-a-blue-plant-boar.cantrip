@@ -1,0 +1,55 @@
+# "Green" in Hedge Whisperer's text is a color word (CR 612.1): Sleight of Mind changes it to "blue" for good, and the
+# Mountain its ability animates becomes a blue 5/5 Plant Boar, not a green one. The Whisperer itself stays green - its color
+# comes from its mana cost, which is not text (CR 105.2, 612.1) - and its {3}{G} cost is a mana symbol, not a word.
+# Turn 1: Faithless Looting discards Hero of Bladehold (mana value 4) for the collect evidence 4 of turn 3.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Sapphire
+Hedge Whisperer
+Faithless Looting
+Sleight of Mind
+Island
+Hero of Bladehold
+Llanowar Elves
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hedge Whisperer.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Hero of Bladehold; Llanowar Elves)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Hedge Whisperer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Hedge Whisperer.Activate(Bot1.Battlefield.Mountain)
+Bot1.Choose(Hero of Bladehold)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Types = Land; Creature
+? Bot1.Battlefield.Mountain.Subtypes = Boar; Mountain; Plant
+? Bot1.Battlefield.Mountain.Power = 5
+
+[Expect]
+Bot1.Battlefield.Mountain.Colors = Blue
+Bot1.Battlefield.Hedge Whisperer.Colors = Green
+Exile = Hero of Bladehold

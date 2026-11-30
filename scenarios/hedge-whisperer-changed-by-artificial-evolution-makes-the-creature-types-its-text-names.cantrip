@@ -1,0 +1,61 @@
+# "Plant" and "Boar" in Hedge Whisperer's text are creature-type words (CR 612.1, 612.2). One Artificial Evolution changes
+# Plant to Elf on turn 1, another Boar to Goblin on turn 3, and the Mountain the Whisperer then animates becomes a green 5/5
+# Elf Goblin, still a Mountain land - neither a Plant nor a Boar. Turn 1: Faithless Looting discards Hero of
+# Bladehold (mana value 4) for the collect evidence 4 of turn 3.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Sapphire
+Hedge Whisperer
+Faithless Looting
+Artificial Evolution
+Artificial Evolution
+Hero of Bladehold
+Llanowar Elves
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hedge Whisperer.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Hero of Bladehold; Llanowar Elves)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Hedge Whisperer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plant)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Hedge Whisperer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Boar)
+Bot1.Modes(Goblin)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Hedge Whisperer.Activate(Bot1.Battlefield.Mountain)
+Bot1.Choose(Hero of Bladehold)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Types = Land; Creature
+? Bot1.Battlefield.Mountain.Colors = Green
+? Bot1.Battlefield.Mountain.Power = 5
+
+[Expect]
+Bot1.Battlefield.Mountain.Subtypes = Elf; Goblin; Mountain
+Bot1.Battlefield.Hedge Whisperer.Subtypes = Detective; Druid; Elf
+Exile = Hero of Bladehold
