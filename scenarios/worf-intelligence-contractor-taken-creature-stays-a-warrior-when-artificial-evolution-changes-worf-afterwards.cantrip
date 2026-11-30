@@ -1,0 +1,59 @@
+# The word "Warrior" of Worf, Intelligence Contractor's enters ability is read once, as it resolves (CR 608.2h, 113.7a), and
+# the effect it makes - "until end of turn, they become Warriors" - lasts as stated (CR 611.2a): it is the resolved ability's,
+# no text of Worf's, so a text-changing effect on Worf afterwards (CR 612.1) does not change it. Worf takes Bot2's Grizzly
+# Bears, a Bear Warrior with haste; then Artificial Evolution replaces Warrior with Goblin in Worf's text. Worf becomes a
+# Klingon Goblin Spy, and the Bears stays a Bear Warrior.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Worf, Intelligence Contractor
+Artificial Evolution
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Worf, Intelligence Contractor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Warrior
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Worf, Intelligence Contractor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Worf, Intelligence Contractor.Subtypes = Goblin; Klingon; Spy
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Warrior
+Bot1.Battlefield.Grizzly Bears.Keywords = Haste
