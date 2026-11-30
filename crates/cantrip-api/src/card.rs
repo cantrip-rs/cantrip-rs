@@ -5803,9 +5803,11 @@ impl CardTable {
         }
         // Where a triggered ability can function outside the battlefield: the zones the engine looks in for one (`settle`),
         // a library among them - a card discarded into one (Library of Leng) or cycled into one (Wheel of Sun and Moon)
-        // triggers from there (CR 113.6k, 702.29c). An ability said to function anywhere else, or a triggered mana ability
-        // that functions off the battlefield (CR 605.1b: tapping a permanent), would never be asked, so neither is made.
-        let elsewhere = ZoneKinds::of(&[ZoneKind::Stack, ZoneKind::Hand, ZoneKind::Graveyard, ZoneKind::Exile, ZoneKind::Library]);
+        // triggers from there (CR 113.6k, 702.29c) - and the command zone, where eminence functions ("if [this] is in the
+        // command zone or on the battlefield", CR 113.6b). An ability said to function anywhere else, or a triggered mana
+        // ability that functions off the battlefield (CR 605.1b: tapping a permanent), would never be asked, so neither is made.
+        let elsewhere =
+            ZoneKinds::of(&[ZoneKind::Stack, ZoneKind::Hand, ZoneKind::Graveyard, ZoneKind::Exile, ZoneKind::Library, ZoneKind::Command]);
         let functions_elsewhere = cards
             .iter()
             .map(|c| {
@@ -6207,6 +6209,13 @@ impl CardTable {
     /// (CR 707.2, 708.2a, 712.3). The printed card of a transformed permanent is its front.
     pub fn current(&self, obj: &Obj) -> CardId {
         obj.copied_card().unwrap_or_else(|| self.face(obj.card, obj.transformed))
+    }
+
+    /// Whether `obj` is an emblem (CR 114): an object in the command zone with no types (CR 114.3), all of whose abilities
+    /// function there (CR 113.6p, 114.4). Anything else there is a card - a commander - whose abilities function there only
+    /// where they say so (CR 113.6b: eminence), the others on the battlefield alone (CR 113.6).
+    pub fn is_emblem(&self, obj: &Obj) -> bool {
+        obj.zone.is(ZoneKind::Command) && self.get(self.current(obj)).types == TypeSet::NONE
     }
 
     /// Every definition an object has rules from now: the one it has (`current`), then, for a merged permanent - or a copy of

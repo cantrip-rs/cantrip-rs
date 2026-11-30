@@ -86,6 +86,18 @@ fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
         // Leyline of the Void exiles the discarded card), and its return finds nothing there.
         return WHERE_A_DISCARD_ENDS;
     }
+    // Eminence (CR 113.6b): "if [this] is in the command zone or on the battlefield" (Edgar Markov), or "triggers only if
+    // [this] is ..." (Sahir); "if [this] is in the command zone" alone, the command zone alone (Oloro, Ageless Ascetic).
+    if let Some(at) = text.find(" is in the command zone") {
+        let subject = text[..at].rsplit("if ").next().unwrap_or_default().trim();
+        if subject.starts_with("this ") || (!subject.is_empty() && name.starts_with(subject)) {
+            return if text[at..].starts_with(" is in the command zone or on the battlefield") {
+                ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])
+            } else {
+                ZoneKinds::of(&[ZoneKind::Command])
+            };
+        }
+    }
     // "When this card becomes plotted" (CR 702.170a): a plotted card is in exile, where the plot action put it.
     if condition.contains("this card becomes plotted") {
         return ZoneKinds::of(&[ZoneKind::Exile]);
@@ -159,6 +171,12 @@ fn the_reader_reads_the_printed_forms() {
         ("Whenever you cast a colorless spell, exile up to one target permanent that's one or more colors.", "Ugin, Eye of the Storms", ON_THE_BATTLEFIELD),
         ("When this card becomes plotted, target creature gets +3/+2 until end of turn.", "Aloe Alchemist", ZoneKinds::of(&[ZoneKind::Exile])),
         ("When this creature becomes plotted, you gain 1 life.", "Test", ON_THE_BATTLEFIELD),
+        // Eminence (CR 113.6b): the command zone and the battlefield, by the card's short name; or the command zone alone.
+        ("Eminence \u{2014} Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.", "Edgar Markov", ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])),
+        ("Eminence \u{2014} At the beginning of your upkeep, Sahir deals 1 damage to you. This ability triggers only if Sahir is in the command zone or on the battlefield.", "Sahir, Visitor in Darkness", ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])),
+        ("At the beginning of your upkeep, if Oloro is in the command zone, you gain 2 life.", "Oloro, Ageless Ascetic", ZoneKinds::of(&[ZoneKind::Command])),
+        // Another object's whereabouts are no zone of this one's.
+        ("Whenever you cast a spell, if your commander is in the command zone, draw a card.", "Test", ON_THE_BATTLEFIELD),
         // Suspend's two triggered abilities function in exile by CR 702.62a, not by their words.
         ("Suspend: at the beginning of your upkeep, if this card is suspended, remove a time counter from it.", "Lotus Bloom", ZoneKinds::of(&[ZoneKind::Exile])),
         ("Suspend: when the last time counter is removed from this card, if it's exiled, you may cast it without paying its mana cost.", "Lotus Bloom", ZoneKinds::of(&[ZoneKind::Exile])),

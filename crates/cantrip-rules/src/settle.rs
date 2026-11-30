@@ -915,8 +915,10 @@ type Found = Vec<(PendingTrigger, &'static TriggeredDef, Again)>;
 /// `CardTable::looks_back`) or those that don't, as `look_back` says. With `later`, both, the object's characteristics
 /// found once: the look-back ones onto `found`, the others onto `later`.
 ///
-/// `permanent`: the source is on the battlefield (or was, for a look-back ability); false for an emblem in the command zone,
-/// which is no permanent (CR 114.4), so "a triggered ability of a permanent" does not mean its abilities.
+/// `permanent`: the source is on the battlefield (or was, for a look-back ability); false for an object in the command zone,
+/// which is no permanent (CR 114.4), so "a triggered ability of a permanent" does not mean its abilities. There an emblem's
+/// abilities function (CR 113.6p), and a card's (a commander's) only those that say they function there (CR 113.6b:
+/// eminence, "if [this] is in the command zone or on the battlefield"), controlled by its owner (CR 109.4, 113.8).
 ///
 /// `then`: the source as it was just before the events, for a look-back pass over the permanents that were there. `board`:
 /// the battlefield then, which each of its abilities that looks back on the event is asked of (`BoardThen`, CR 603.10a).
@@ -943,6 +945,9 @@ fn consider(
         Some(None) => return,
         None => (layers::chars(cx.cards(), cx.s(), &cx.g.log, source), cx.s().obj(source).controller),
     };
+    // In the command zone, a card's (a commander's) abilities function only where they say so (`command_card`).
+    let command_card = !permanent && command_card(cx, source);
+    let controller = if command_card { cx.s().obj(source).owner } else { controller };
     // How it acquired each ability (CR 607.5), as it was then where it looks back (`Then`): worked out only for one that
     // triggers.
     let taken = then.and_then(|t| t.acquired(source));
@@ -961,6 +966,9 @@ fn consider(
     for (nth, ability) in chars.abilities().enumerate() {
         // Only a triggered ability is asked anything here.
         let AbilityDef::Triggered(t) = cx.cards().ability(ability) else { continue };
+        if command_card && !t.functions.contains(ZoneKind::Command) {
+            continue;
+        }
         // A triggered mana ability whose event arises from a mana ability resolves as that ends (CR 605.1b, 605.4a,
         // `actions::activation_triggers`), regardless of which event mask its matcher uses; its event arising elsewhere (a
         // Treasure's sacrifice is a mana ability's cost, a Clue's is not) it is no mana ability and waits on the stack. One
@@ -1134,18 +1142,28 @@ fn state_trigger_waiting(cx: &Cx, source: ObjectId, ability: AbilityRef, found: 
         || cx.s().stack.iter().any(|i| i.kind == StackKind::Triggered && !i.copied && i.object == source && i.ability == ability)
 }
 
+/// Whether `source` is a card in the command zone (a commander), not an emblem: its triggered abilities function there only
+/// where they say so (CR 113.6b: eminence), the others on the battlefield alone (CR 113.6); and the card is controlled by no
+/// one (CR 109.4), so its owner controls what triggers there (CR 113.8).
+fn command_card(cx: &Cx, source: ObjectId) -> bool {
+    let obj = cx.s().obj(source);
+    obj.zone.is(ZoneKind::Command) && !cx.cards().is_emblem(obj)
+}
+
 /// The state triggers whose states are true each time a player would receive priority (CR 603.8, 117.5): of the permanents
-/// and of the emblems in the command zone (CR 114.4). A state that became true with no event to ask it after, such as an
-/// effect ending, is found here.
+/// and of the emblems in the command zone (CR 114.4), and a commander's there that function there (`command_card`). A state
+/// that became true with no event to ask it after, such as an effect ending, is found here.
 fn state_triggers(cx: &mut Cx) {
     let mut found: Found = Vec::new();
     let sources: Vec<ObjectId> = cx.s().battlefield().iter().chain(cx.s().zone(Zone::COMMAND)).copied().collect();
     for source in sources {
         let chars = layers::chars(cx.cards(), cx.s(), &cx.g.log, source);
-        let controller = cx.s().obj(source).controller;
+        let command_card = command_card(cx, source);
+        let controller = if command_card { cx.s().obj(source).owner } else { cx.s().obj(source).controller };
         let acquired_at = |nth: usize| layers::acquired(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot_of(&chars, nth));
         for (nth, ability) in chars.abilities().enumerate() {
             if let AbilityDef::Triggered(t) = cx.cards().ability(ability)
+                && (!command_card || t.functions.contains(ZoneKind::Command))
                 && let Some(state) = t.state
                 && state(cx, &Asker { instance: Some(AbilityInstance::triggered(ability)), source, controller, by: cx.link_nth(source, &chars, nth), spell: false })
                 && !state_trigger_waiting(cx, source, ability, &found, None)
@@ -1197,10 +1215,12 @@ pub(crate) fn state_triggers_now(cx: &mut Cx) {
     let others = cx.others_text();
     for source in sources {
         let chars = layers::chars(cx.cards(), cx.s(), &cx.g.log, source);
-        let controller = cx.s().obj(source).controller;
+        let command_card = command_card(cx, source);
+        let controller = if command_card { cx.s().obj(source).owner } else { cx.s().obj(source).controller };
         let acquired_at = |nth: usize| layers::acquired(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot_of(&chars, nth));
         for (nth, ability) in chars.abilities().enumerate() {
             if let AbilityDef::Triggered(t) = cx.cards().ability(ability)
+                && (!command_card || t.functions.contains(ZoneKind::Command))
                 && let Some(state) = t.state
                 && state(cx, &Asker { instance: Some(AbilityInstance::triggered(ability)), source, controller, by: cx.link_nth(source, &chars, nth), spell: false })
                 && !state_trigger_waiting(cx, source, ability, &found, None)
@@ -1885,10 +1905,19 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
             // An emblem's triggered abilities function in the command zone (CR 114.4), which it never leaves, so it is there
             // both before the event and after it: its look-back abilities (a "whenever a creature dies"; CR 603.10a) and the
             // others alike are asked of it, each once, the look-back ones judged by what stopped or multiplied triggering
-            // before the event (`TriggerStatics`), as any other's are.
+            // before the event (`TriggerStatics`), as any other's are. A card there (a commander) is asked only if its text has
+            // a triggered ability that functions there (`CardTable::functions_elsewhere`, CR 113.6b: eminence), as a card in
+            // another zone is.
             if !cx.s().zone(Zone::COMMAND).is_empty() {
                 let mut later: Found = Vec::new();
+                let asked = |cx: &Cx, id: ObjectId| {
+                    let (cards, obj) = (cx.cards(), cx.s().obj(id));
+                    cards.is_emblem(obj) || cards.texts(cx.s(), obj).any(|c| cards.functions_elsewhere[c.0 as usize].contains(ZoneKind::Command))
+                };
                 for id in cx.s().zone(Zone::COMMAND).to_vec() {
+                    if !asked(cx, id) {
+                        continue;
+                    }
                     consider(cx, id, true, false, event, seen, mask, &mut statics, &mut found, Some(&mut later), None, board);
                 }
                 found.append(&mut later);

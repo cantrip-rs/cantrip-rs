@@ -1324,9 +1324,15 @@ fn static_sources<'a>(cards: &CardTable, state: &'a GameState) -> std::cell::Ref
                 made.targeting.push(source);
             }
         }
-        // An emblem's static abilities function in the command zone (CR 114.4).
+        // An emblem's static abilities function in the command zone (CR 113.6p, 114.4), as a permanent's do on the battlefield.
+        // A card there (a commander) has only those that say they function there (`StaticDef::from`, CR 113.6b); its others
+        // function on the battlefield alone (CR 113.6), so one with none of the command zone's is no source.
         for &source in state.zone(Zone::COMMAND) {
-            note(&mut made.list, source, ZoneKind::Battlefield);
+            if cards.is_emblem(state.obj(source)) {
+                note(&mut made.list, source, ZoneKind::Battlefield);
+            } else if statics_of(cards, state, source).any(|s| s.from == ZoneKind::Command) {
+                note(&mut made.list, source, ZoneKind::Command);
+            }
         }
         if cards.graveyard_statics {
             for p in state.seats() {

@@ -9578,8 +9578,9 @@ pub fn each_play_rule_named(q: &dyn Query, cards: &CardTable, player: PlayerId, 
     }
     let s = q.state();
     if cards.any_play_rules {
+        // Of the command zone, the emblems alone: a commander's play rules function on the battlefield (CR 113.6).
         let emblems: &[ObjectId] = if command { s.zone(Zone::COMMAND) } else { &[] };
-        for &id in s.battlefield().iter().chain(emblems) {
+        for &id in s.battlefield().iter().chain(emblems.iter().filter(|&&id| cards.is_emblem(s.obj(id)))) {
             let obj = s.obj(id);
             if obj.controller != player || !cards.texts(s, obj).any(|c| cards.play_rules[c.0 as usize]) || q.lost_all_abilities(id) {
                 continue;
@@ -10021,9 +10022,9 @@ fn given<T>(
     name: fn(CardId, usize) -> AbilityRef,
 ) -> Vec<Given<T>> {
     let mut all = Vec::new();
-    // Of the command zone, the emblems alone: an emblem has no types (CR 114.3), and anything else there (a commander) has
-    // its abilities function on the battlefield only (CR 113.6).
-    let emblems = s.zone(Zone::COMMAND).iter().filter(|&&id| cards.get(cards.current(s.obj(id))).types == TypeSet::NONE);
+    // Of the command zone, the emblems alone (`CardTable::is_emblem`): anything else there (a commander) has these abilities
+    // function on the battlefield only (CR 113.6).
+    let emblems = s.zone(Zone::COMMAND).iter().filter(|&&id| cards.is_emblem(s.obj(id)));
     for &id in s.battlefield().iter().chain(emblems) {
         let obj = s.obj(id);
         // A merged permanent's other components' are its own (CR 702.140e), each named by the card it is printed on.

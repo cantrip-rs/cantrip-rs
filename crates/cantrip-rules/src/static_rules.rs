@@ -1158,8 +1158,8 @@ pub fn block_requirements(cx: &Cx, allowed: &[(ObjectId, ObjectId)]) -> Vec<Requ
 /// Asked only when the rules need the answer: losing or winning, damage, or counters about to be put.
 fn any_static<R: Copy + 'static>(q: &dyn Query, cards: &CardTable, rules: fn(&CardDef) -> &'static [R], test: impl Fn(R, &Asker) -> bool) -> bool {
     let s = q.state();
-    // As in `actions::given`, commanders have no functioning abilities here (CR 113.6); emblems have no types.
-    let emblems = s.zone(Zone::COMMAND).iter().filter(|&&id| cards.get(cards.current(s.obj(id))).types == TypeSet::NONE);
+    // As in `actions::given`, commanders have no functioning abilities here (CR 113.6): the emblems alone.
+    let emblems = s.zone(Zone::COMMAND).iter().filter(|&&id| cards.is_emblem(s.obj(id)));
     s.battlefield().iter().chain(emblems).any(|&id| {
         let obj = s.obj(id);
         cards.texts_linked(s, id).any(|(card, by)| {
