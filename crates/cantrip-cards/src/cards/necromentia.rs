@@ -9,7 +9,7 @@ pub static EXTRA: &[&CardDef] = &[&tokens::ZOMBIE];
 /// each card exiled from their hand this way."
 ///
 /// The name is chosen as the spell resolves (CR 608.2c), and the core refuses a basic land's (CR 201.4a, 205.4c). You
-/// search the three zones in the order named, any number in each (CR 701.23b); the cards found are exiled together (CR
+/// search the three zones at once (CR 701.23a), any number in all (CR 701.23b); the cards found are exiled together (CR
 /// 406.2) and the opponent shuffles (CR 701.24). Then that player - not you - creates the tokens, one for each card that
 /// reached exile from their hand, all at once (CR 701.7a). With the opponent no longer a legal target the spell doesn't
 /// resolve (CR 608.2b).

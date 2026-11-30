@@ -1,0 +1,67 @@
+# Unmoored Ego: "Search target opponent's graveyard, hand, and library for up to four cards with that name and exile them.
+# That player shuffles, then draws a card for each card exiled from their hand this way." To search is to look at all the
+# cards in the zones searched (CR 701.23a), even when the cards a player may take are already found elsewhere. Bot2 discards
+# an Ornithopter to hand size at the end of each of its turns, so four are in its graveyard on turn 9; a fifth is in its hand
+# and a sixth in its library. Bot1 names Ornithopter and searches the three zones at once: the Islands of the hand and of the
+# library are shown to it, though none may be taken, and a fifth Ornithopter is refused. It takes the four in the graveyard;
+# Bot2 shuffles and draws nothing, none having come from its hand.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Unmoored Ego
+Swamp
+Swamp
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Island
+Island
+Island
+Island
+Ornithopter
+Island
+Island
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T4 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T6 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T8 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T9 Bot1.Main1]
+? Bot2.Graveyard = Ornithopter; Ornithopter; Ornithopter; Ornithopter
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unmoored Ego.Cast(Bot2)
+Bot1.Name(Ornithopter)
+! Bot1.Search(Bot2.Hand.Island)
+! Bot1.Search(Bot2.Library.Island)
+! Bot1.Search(Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter)
+Bot1.Search(Bot2.Graveyard.Ornithopter; Bot2.Graveyard.Ornithopter; Bot2.Graveyard.Ornithopter; Bot2.Graveyard.Ornithopter)
+[Bot1.Main2]
+
+[Expect]
+Exile = Ornithopter; Ornithopter; Ornithopter; Ornithopter
+Bot2.Graveyard.Count = 0
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Ornithopter
+Bot2.Library.Count = 11
+Bot2.Shuffles = 1
+Bot1.Graveyard = Unmoored Ego

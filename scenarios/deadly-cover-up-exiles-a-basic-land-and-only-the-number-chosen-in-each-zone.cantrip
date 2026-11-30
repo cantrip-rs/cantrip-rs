@@ -36,8 +36,7 @@ Bot1.Battlefield.Swamp.Activate
 Bot1.Choose(Griselbrand)
 Bot1.Pass
 Bot1.Choose(Island)
-Bot1.Choose(Island; Island)
-Bot1.Search(Island; Island; Island)
+Bot1.Search(Bot2.Hand.Island; Bot2.Hand.Island; Bot2.Library.Island; Bot2.Library.Island; Bot2.Library.Island)
 [T3 Bot1.Main2]
 
 [Expect]

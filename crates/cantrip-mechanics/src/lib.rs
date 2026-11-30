@@ -1118,7 +1118,7 @@ pub fn choose_colors(g: &mut dyn Game, player: PlayerId, source: ObjectId, choic
 /// library") for up to `count` cards (exactly as many as can be found, when not `optional`) that pass `eligible`, asked as
 /// `library::search` asks with the rule that says so: `select::up_to(count)` (any number for a `count` of `ANY_NUMBER`) or
 /// `select::as_many_as_can(count)` of the cards `eligible` passes. A search for zero cards, as Settle the Wreckage can make,
-/// finds nothing and is still a search. Kept for existing cards; new cards use `library::search` (or the
+/// finds nothing and is still a search, the library shown (CR 701.23a). Kept for existing cards; new cards use `library::search` (or the
 /// `library::find_to_*` wrappers) with a rule from `select`.
 pub fn search_library(
     g: &mut dyn Game,

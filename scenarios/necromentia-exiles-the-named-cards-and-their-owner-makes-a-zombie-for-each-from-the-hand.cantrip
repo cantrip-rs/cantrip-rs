@@ -42,9 +42,7 @@ Bot1.Battlefield.Mox Ruby.Activate
 ! Bot1.Hand.Necromentia.Cast(Bot1)
 Bot1.Hand.Necromentia.Cast(Bot2)
 Bot1.Name(Ornithopter)
-Bot1.Choose(Ornithopter)
-Bot1.Choose(Ornithopter)
-Bot1.Search(Ornithopter; Ornithopter)
+Bot1.Search(Bot2.Graveyard.Ornithopter; Bot2.Hand.Ornithopter; Bot2.Library.Ornithopter; Bot2.Library.Ornithopter)
 [Bot1.Main2]
 
 [Expect]

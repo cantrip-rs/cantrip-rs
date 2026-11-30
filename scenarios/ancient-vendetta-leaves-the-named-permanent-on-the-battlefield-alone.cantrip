@@ -1,6 +1,7 @@
 # Ancient Vendetta: "The ability has no effect on permanents with the chosen name that are on the battlefield." Bot2 has an
 # Ornithopter on the battlefield and one in hand (and none in its graveyard or library). Bot1 names Ornithopter: only the card in
-# hand is found and exiled; the permanent stays. The library holds no card of that name, so there is nothing to find there.
+# hand is found and exiled; the permanent stays. The library holds no card of that name, so there is nothing to find there: the
+# one search of the three zones offers only the card in hand.
 
 [Bot1 Deck]
 Swamp
@@ -36,8 +37,7 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Ancient Vendetta.Cast(Bot2)
 Bot1.Name(Ornithopter)
-Bot1.Choose(Ornithopter)
-Bot1.Search()
+Bot1.Search(Ornithopter)
 [Bot1.Main2]
 
 [Expect]

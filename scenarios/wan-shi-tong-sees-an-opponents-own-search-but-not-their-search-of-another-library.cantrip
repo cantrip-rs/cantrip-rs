@@ -68,8 +68,7 @@ Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Battlefield.Yavimaya Hollow.Activate(Bot1.Battlefield.Wan Shi Tong, Librarian; Ability: Regenerate)
 Bot2.Pass
 Bot2.Choose(Ornithopter)
-Bot2.Choose(Ornithopter)
-Bot2.Search(Ornithopter)
+Bot2.Search(Bot1.Hand.Ornithopter; Bot1.Library.Ornithopter)
 [T4 Bot2.Main2]
 
 [Expect]

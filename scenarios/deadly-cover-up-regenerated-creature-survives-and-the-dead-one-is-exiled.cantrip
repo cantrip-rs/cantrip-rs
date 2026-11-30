@@ -51,8 +51,7 @@ Bot2.Battlefield.Mox Emerald.Activate
 Bot2.Battlefield.Yavimaya Hollow.Activate(Bot2.Battlefield.Ornithopter; Ability: Regenerate)
 Bot1.Pass
 Bot1.Choose(Ornithopter)
-Bot1.Choose(Ornithopter)
-Bot1.Search(Ornithopter)
+Bot1.Search(Bot2.Hand.Ornithopter; Bot2.Library.Ornithopter)
 [T3 Bot1.Main2]
 
 [Expect]

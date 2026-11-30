@@ -69,9 +69,7 @@ Bot1.Pass
 ? Bot1.Graveyard = Ornithopter; Black Lotus; Dark Ritual
 [T5 Bot1.Main1]
 Bot1.Name(Llanowar Elves)
-Bot1.Choose(Llanowar Elves; Llanowar Elves)
-Bot1.Choose(Llanowar Elves)
-Bot1.Search(Llanowar Elves)
+Bot1.Search(Bot2.Graveyard.Llanowar Elves; Bot2.Graveyard.Llanowar Elves; Bot2.Hand.Llanowar Elves; Bot2.Library.Llanowar Elves)
 [T5 Bot1.Main2]
 ? Exile = Llanowar Elves; Llanowar Elves; Llanowar Elves; Llanowar Elves
 ? Bot2.Graveyard = Ornithopter; Black Lotus

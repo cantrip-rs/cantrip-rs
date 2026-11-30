@@ -1,8 +1,8 @@
 # "Exile all attacking creatures target player controls. That player may search their library for that many basic land cards
 # ..., then shuffle": on turn 4 Bot2 attacks with its own Ornithopter and casts Settle the Wreckage on Bot1, who controls two
 # Ornithopters that are not attacking. Nothing is exiled (the caster's own attacker and the target's non-attackers are untouched),
-# "that many" is zero, yet Bot1 is still asked (CR 608.2c): it accepts, and searches for zero cards (no search prompt follows, the
-# Forests stay in its library), then shuffles.
+# "that many" is zero, yet Bot1 is still asked (CR 608.2c): it accepts, and searches for zero cards - it looks at its whole
+# library all the same (CR 701.23a), a Forest shown but not one it may find, and the Forests stay there - then shuffles.
 
 [Bot1 Deck]
 Ornithopter
@@ -45,9 +45,12 @@ Bot2.Battlefield.Mox Pearl.Activate
 Bot2.Battlefield.Mox Jet.Activate
 Bot2.Hand.Settle the Wreckage.Cast(Bot1)
 Bot1.Accept
+! Bot1.Search(Forest)
+Bot1.Search()
 [Bot2.Main2]
 
 [Expect]
+Bot1.Shuffles = 1
 Exile.Count = 0
 Bot1.Battlefield = Ornithopter; Ornithopter
 Bot2.Battlefield.Ornithopter.Tapped = true

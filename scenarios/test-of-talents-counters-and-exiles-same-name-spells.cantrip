@@ -23,6 +23,8 @@ Bot2.Hand.Lightning Bolt.Cast(Bot1)
 Bot1.Hand.Test of Talents.Cast(Stack.Lightning Bolt)
 Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Search(Bot2.Hand.Island)
+Bot1.Search(Lightning Bolt; Lightning Bolt; Lightning Bolt)
 [T3 Bot1.Main2]
 
 [Expect]

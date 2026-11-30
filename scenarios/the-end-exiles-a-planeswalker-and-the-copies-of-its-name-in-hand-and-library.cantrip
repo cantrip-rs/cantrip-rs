@@ -1,5 +1,5 @@
 # The End targets "creature or planeswalker": here Bot2's Liliana of the Veil, exiled with the Lilianas in Bot2's hand and
-# library (the graveyard has none, so no choice is asked there). Bot2 draws one card for the one from its hand. Bot1 pays the
+# library, found in one search of the three zones (the graveyard has none). Bot2 draws one card for the one from its hand. Bot1 pays the
 # full {2}{B}{B} with Black Lotus and Mox Jet (Bot1 is at 20 life).
 
 [Bot1 Deck]
@@ -32,8 +32,7 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.The End.Cast(Bot2.Battlefield.Liliana of the Veil)
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose(Liliana of the Veil)
-Bot1.Search(Liliana of the Veil)
+Bot1.Search(Bot2.Hand.Liliana of the Veil; Bot2.Library.Liliana of the Veil)
 
 [Expect]
 Exile.Count = 3

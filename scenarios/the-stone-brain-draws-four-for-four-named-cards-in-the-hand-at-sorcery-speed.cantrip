@@ -1,7 +1,7 @@
 # The Stone Brain at sorcery speed only ("Activate only as a sorcery"): it cannot be activated with Mox Pearl on the stack, though
 # the lands are untapped, and can once the stack is empty. Bot1 names Island; Bot2 has seven Islands in hand and one in the graveyard.
-# Bot1 takes none from the graveyard and four from the hand (the limit), so Bot2 draws four, not the seven the hand held.
-# No library search is asked: four cards were already found.
+# Searching the three zones at once, Bot1 takes none from the graveyard and four from the hand (the limit), so Bot2 draws four,
+# not the seven the hand held. The library is looked at all the same (CR 701.23a), nothing found in it, and shuffled.
 
 [Bot1 Deck]
 Swamp
@@ -39,11 +39,11 @@ Bot1.Battlefield.Swamp#1.Activate
 Bot1.Battlefield.Swamp#2.Activate
 Bot1.Battlefield.The Stone Brain.Activate(Bot2)
 Bot1.Name(Island)
-Bot1.Choose()
-Bot1.Choose(Island; Island; Island; Island)
+Bot1.Search(Bot2.Hand.Island; Bot2.Hand.Island; Bot2.Hand.Island; Bot2.Hand.Island)
 [Bot1.Main2]
 
 [Expect]
 Exile = Island; Island; Island; Island; The Stone Brain
 Bot2.Graveyard = Island
 Bot2.Library.Count = 10
+Bot2.Shuffles = 1

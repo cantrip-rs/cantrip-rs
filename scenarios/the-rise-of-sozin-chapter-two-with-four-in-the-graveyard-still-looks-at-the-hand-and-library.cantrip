@@ -1,0 +1,72 @@
+# The Rise of Sozin, chapter II: "Search target opponent's graveyard, hand, and library for up to four cards with that name and
+# exile them. Then that player shuffles." To search is to look at all the cards in the zones searched (CR 701.23a), even when
+# the cards a player may take are already found elsewhere. Bot2 discards an Ornithopter to hand size at the end of each of its
+# turns, so four are in its graveyard on turn 9, when chapter II resolves (the Saga was cast on turn 7); a fifth is in its hand
+# and a sixth in its library. Bot1 names Ornithopter and searches the three zones at once: the Islands of the hand and of the
+# library are shown to it, though none may be taken, and a fifth Ornithopter is refused. It takes the four in the graveyard,
+# leaving the one in the hand and the one in the library; Bot2 shuffles.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Black Lotus
+The Rise of Sozin
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Island
+Island
+Island
+Island
+Ornithopter
+Island
+Island
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T4 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T6 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Rise of Sozin.Cast
+Bot1.Pass
+Bot1.Pass
+[T8 Bot2.Cleanup]
+Bot2.Discard(Ornithopter)
+[T9 Bot1.Main1]
+Bot1.Name(Ornithopter)
+! Bot1.Search(Bot2.Hand.Island)
+! Bot1.Search(Bot2.Library.Island)
+! Bot1.Search(Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter)
+Bot1.Search(Bot2.Graveyard.Ornithopter; Bot2.Graveyard.Ornithopter; Bot2.Graveyard.Ornithopter; Bot2.Graveyard.Ornithopter)
+[T9 Bot1.Main2]
+
+[Expect]
+Exile = Ornithopter; Ornithopter; Ornithopter; Ornithopter
+Bot2.Graveyard.Count = 0
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Ornithopter
+Bot2.Library.Count = 11
+Bot2.Shuffles = 1
+Bot1.Battlefield.The Rise of Sozin.Counters.Lore = 2

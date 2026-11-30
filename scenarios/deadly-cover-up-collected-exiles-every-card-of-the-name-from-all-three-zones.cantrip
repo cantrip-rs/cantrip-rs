@@ -46,9 +46,7 @@ Bot1.Battlefield.Swamp.Activate
 Bot1.Choose(Griselbrand)
 Bot1.Pass
 Bot1.Choose(Ornithopter)
-Bot1.Choose(Ornithopter)
-Bot1.Choose(Ornithopter)
-Bot1.Search(Ornithopter; Ornithopter)
+Bot1.Search(Bot2.Graveyard.Ornithopter; Bot2.Hand.Ornithopter; Bot2.Library.Ornithopter; Bot2.Library.Ornithopter)
 [T3 Bot1.Main2]
 
 [Expect]

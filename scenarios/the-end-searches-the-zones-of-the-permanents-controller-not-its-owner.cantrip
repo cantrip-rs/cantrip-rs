@@ -42,8 +42,7 @@ Bot1.Battlefield.Swamp.Activate
 Bot1.Hand.The End.Cast(Ornithopter)
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose(Ornithopter)
-Bot1.Search(Ornithopter)
+Bot1.Search(Bot1.Hand.Ornithopter; Bot1.Library.Ornithopter)
 
 [Expect]
 Exile.Count = 3

@@ -1,0 +1,69 @@
+# The End exiles Bot1's own Ornithopter, so "its controller's graveyard, hand, and library" are Bot1's, searched by Bot1, while
+# Bot2 controls Ashiok, Dream Render ("Spells and abilities your opponents control can't cause their controller to search their
+# library"). The library part of the one search is not made: no search of a library happens, so Bot2's Wan Shi Tong, Librarian
+# sees none, and the Ornithopter in Bot1's library is left. The hand is still searched (CR 701.23a, 101.2: only the library
+# search is forbidden) and its Ornithopter exiled, Bot1 shuffles all the same (the ruling: "your opponents shuffle their
+# libraries even though they can't search"), then draws a card for the one from its hand. Bot1 is at 5 life, so The End costs
+# {B}{B} (Mox Jet and a Swamp). The shuffle keeps the library's order, so the card drawn is the Island over the Ornithopter.
+
+[Life]
+Bot1: 5
+
+[Shuffles]
+Keep
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Ornithopter
+The End
+Ornithopter
+Island
+Island
+Island
+Island
+Ornithopter
+Island x7
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Ashiok, Dream Render
+Wan Shi Tong, Librarian
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot2.Hand.Ashiok, Dream Render.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wan Shi Tong, Librarian.Cast(X: 0)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.The End.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bot1.Hand.Ornithopter)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Ornithopter; Ornithopter
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library = Ornithopter; Island; Island; Island; Island; Island; Island; Island
+Bot1.Shuffles = 1
+Bot1.Graveyard = The End
+Bot2.Battlefield.Wan Shi Tong, Librarian.Counters.PlusOnePlusOne = (absent)

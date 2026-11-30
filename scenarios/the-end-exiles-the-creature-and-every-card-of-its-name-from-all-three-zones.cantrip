@@ -1,8 +1,9 @@
 # The End: "Exile target creature or planeswalker. Search its controller's graveyard, hand, and library for any number of
 # cards with the same name as that permanent and exile them. That player shuffles, then draws a card for each card exiled
 # from their hand this way." Bot2 has two Ornithopters on the battlefield, one in hand and one in the library. Bot1's
-# Lightning Bolt kills one (it is in the graveyard), then The End exiles the other and the Ornithopters in all three zones:
-# four cards in exile in all. Bot2 draws exactly one card, for the one exiled from its hand and not for the graveyard's or
+# Lightning Bolt kills one (it is in the graveyard), then The End exiles the other and the Ornithopters in all three zones,
+# found in one search of them that shows Bot1 every card in Bot2's hand and library, the Islands too (CR 701.23a): four
+# cards in exile in all. Bot2 draws exactly one card, for the one exiled from its hand and not for the graveyard's or
 # the library's: it is left with the five Islands it held plus that drawn card.
 
 [Bot1 Deck]
@@ -41,9 +42,9 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Black)
 Bot1.Hand.The End.Cast(Bot2.Battlefield.Ornithopter)
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose(Ornithopter)
-Bot1.Choose(Ornithopter)
-Bot1.Search(Ornithopter)
+! Bot1.Search(Bot2.Hand.Island)
+! Bot1.Search(Bot2.Library.Island)
+Bot1.Search(Bot2.Graveyard.Ornithopter; Bot2.Hand.Ornithopter; Bot2.Library.Ornithopter)
 
 [Expect]
 Exile.Count = 4

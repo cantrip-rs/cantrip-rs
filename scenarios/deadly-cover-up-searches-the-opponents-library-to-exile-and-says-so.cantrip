@@ -1,11 +1,12 @@
 # Browser
 # Deadly Cover-Up with evidence collected (CR 701.59a): what Bot1's page says at each question. The additional cost is asked as
-# a choice of additional costs; the card exiled from an opponent's graveyard is a card to exile; the rest of its name in that
-# graveyard is "any number of cards" to exile (the rules text's own words); and the library searched is Bot2's, whose cards go
-# to exile, not Bot1's own into its hand, which is what the search used to say ("search your library ... into your hand").
+# a choice of additional costs; the card exiled from an opponent's graveyard is a card to exile; and the search of Bot2's
+# graveyard, hand and library, one search of the three zones, is "any number of cards" to exile (the rules text's own words) in
+# Bot2's zones, not Bot1's own library into its hand, which is what the search used to say ("search your library ... into your
+# hand").
 # Bot2 casts three Ornithopters (all free), so after one is exiled two remain in its graveyard and two are left in its library.
-# Bot2's hand, four Islands with no Ornithopter, is searched too: shown to Bot1 whole (CR 701.23a) and asked of all the same (CR
-# 400.2), Bot1 choosing none, before the library's search.
+# Bot2's hand, four Islands with no Ornithopter, is searched too, in the same search: shown to Bot1 whole (CR 701.23a), none of
+# it to be found.
 
 [Bot1 Deck]
 Swamp
@@ -54,13 +55,10 @@ Bot1.Choose(Griselbrand)
 Bot1.Pass
 ? Client.Bot1.Prompt.Title = Deadly Cover-Up: choose a card to exile
 Bot1.Choose(Ornithopter)
-? Client.Bot1.Prompt.Title = Deadly Cover-Up: choose any number of cards to exile
-Bot1.Choose(Ornithopter)
-! Bot1.Choose(Island)
-Bot1.Choose()
 ? Client.Bot1.Prompt.Title = Search Bot2's library
 ? Client.Bot1.Prompt.Detail = Choose any number of cards to exile  ·  0 chosen
-Bot1.Search(Ornithopter; Ornithopter)
+! Bot1.Search(Bot2.Hand.Island)
+Bot1.Search(Bot2.Graveyard.Ornithopter; Bot2.Library.Ornithopter; Bot2.Library.Ornithopter)
 [T3 Bot1.Main2]
 
 [Expect]

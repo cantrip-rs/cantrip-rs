@@ -1,7 +1,7 @@
-# The library part of the search with Bot2's library empty (its 8-card deck is all in hand and drawn): both Ornithopters
-# die and one is exiled from the graveyard as the evidence effect asks, the other Ornithopter is found in the graveyard,
-# nothing asks for a library search (the script has no Search line, and one would hang), and Bot2 shuffles and draws no
-# card, since nothing came from its hand.
+# The search of the three zones with Bot2's library empty (its 8-card deck is all in hand and drawn): both Ornithopters
+# die and one is exiled from the graveyard as the evidence effect asks; the search shows Bot2's graveyard and its hand of
+# Islands, the library adding nothing, and the other Ornithopter is found in the graveyard. Bot2 shuffles and draws no card,
+# since nothing came from its hand.
 
 [Bot1 Deck]
 Swamp
@@ -41,7 +41,8 @@ Bot1.Battlefield.Swamp.Activate
 Bot1.Choose(Griselbrand)
 Bot1.Pass
 Bot1.Choose(Ornithopter)
-Bot1.Choose(Ornithopter)
+! Bot1.Search(Bot2.Hand.Island)
+Bot1.Search(Ornithopter)
 [T3 Bot1.Main2]
 
 [Expect]

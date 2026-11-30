@@ -57,7 +57,7 @@ Bot2.Hand.Llanowar Elves.Cast
 Bot2.Pass
 [T5 Bot1.Main1]
 Bot1.Name(Llanowar Elves)
-Bot1.Choose(Llanowar Elves; Llanowar Elves)
+Bot1.Search(Llanowar Elves; Llanowar Elves)
 [T5 Bot1.Main2]
 [T9 Bot1.Main1]
 

@@ -1,9 +1,9 @@
 # Ancient Vendetta: "Choose a card name. Search target opponent's graveyard, hand, and library for up to four cards with that name
 # and exile them. Then that player shuffles." Bot2 holds six Ornithopters: one in its graveyard (discarded to hand size at the end
-# of turn 2), two in its hand, three in its library. Bot1 names Ornithopter as the spell resolves and finds, in the order the text
-# names the zones, the one in the graveyard, both in the hand and only one in the library - four in all, the limit - leaving two in
-# the library even though they were there to find (the ruling: "you may only search for up to four cards with the chosen name, even if
-# you find more of them"). The Islands in every zone are untouched.
+# of turn 2), two in its hand, three in its library. Bot1 names Ornithopter as the spell resolves and searches the three zones at
+# once (CR 701.23a), finding the one in the graveyard, both in the hand and only one in the library - four in all, the limit, a
+# fifth refused - leaving two in the library even though they were there to find (the ruling: "you may only search for up to four
+# cards with the chosen name, even if you find more of them"). The Islands in every zone are untouched, and Bot2 shuffles.
 
 [Bot1 Deck]
 Swamp
@@ -46,12 +46,12 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Ancient Vendetta.Cast(Bot2)
 Bot1.Name(Ornithopter)
-Bot1.Choose(Ornithopter)
-Bot1.Choose(Ornithopter; Ornithopter)
-Bot1.Search(Ornithopter)
+! Bot1.Search(Ornithopter; Ornithopter; Ornithopter; Ornithopter; Ornithopter)
+Bot1.Search(Bot2.Graveyard.Ornithopter; Bot2.Hand.Ornithopter; Bot2.Hand.Ornithopter; Bot2.Library.Ornithopter)
 [Bot1.Main2]
 
 [Expect]
+Bot2.Shuffles = 1
 Exile = Ornithopter; Ornithopter; Ornithopter; Ornithopter
 Bot2.Graveyard.Count = 0
 Bot2.Hand = Island; Island; Island; Island; Island

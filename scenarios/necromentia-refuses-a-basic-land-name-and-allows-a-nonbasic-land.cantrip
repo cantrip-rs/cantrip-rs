@@ -37,8 +37,8 @@ Bot1.Hand.Necromentia.Cast(Bot2)
 ! Bot1.Name(Island)
 ! Bot1.Name(Snow-Covered Plains)
 Bot1.Name(Mutavault)
-Bot1.Choose(Mutavault)
-Bot1.Choose(Mutavault; Mutavault)
+! Bot1.Search(Bot2.Hand.Island)
+Bot1.Search(Mutavault; Mutavault; Mutavault)
 [Bot1.Main2]
 
 [Expect]

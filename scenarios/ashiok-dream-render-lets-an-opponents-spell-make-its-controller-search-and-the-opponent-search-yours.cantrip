@@ -3,7 +3,7 @@
 # not the spell's controller, searches Bot1's library for a basic land: allowed (the ruling: opponents' spells "may cause other
 # players to search their libraries"). Then, on turn 4 (the Moxen untapped), Bot2's Ancient Vendetta names Island, so Bot2 searches Bot1's library, not
 # its own ("their library"): allowed, and it finds two Islands in the
-# library and, by default, the one in Bot1's hand, which are exiled with the Ornithopter.
+# library and the one in Bot1's hand, which are exiled with the Ornithopter.
 
 [Bot1 Deck]
 Mox Ruby
@@ -55,7 +55,7 @@ Bot2.Battlefield.Mox Pearl.Activate
 Bot2.Battlefield.Mox Sapphire.Activate
 Bot2.Hand.Ancient Vendetta.Cast(Bot1)
 Bot2.Name(Island)
-Bot2.Search(Island; Island)
+Bot2.Search(Bot1.Hand.Island; Bot1.Library.Island; Bot1.Library.Island)
 
 [Expect]
 Turn = 4

@@ -34,9 +34,7 @@ Bot1.Hand.Unmoored Ego.Cast(Bot2)
 Bot1.Pass
 Bot2.Pass
 Bot1.Name(Shock)
-Bot1.Choose()
-Bot1.Choose(Shock#1)
-Bot1.Search()
+Bot1.Search(Bot2.Hand.Shock)
 [Expect]
 Exile = Shock
 Bot2.Graveyard = Shock

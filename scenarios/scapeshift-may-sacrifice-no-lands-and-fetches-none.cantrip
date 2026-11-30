@@ -1,5 +1,6 @@
 # Scapeshift: "any number" includes none (CR 608.2d), and then "up to that many" is up to zero land cards: nothing is found
-# even though the library holds a Plains (the search is for zero cards, CR 701.23b), and nothing is sacrificed. Bot1 pays with
+# even though the library holds a Plains (the search is for zero cards, CR 701.23b), and nothing is sacrificed. The library is
+# still looked at, the Plains shown but not one it may find (CR 701.23a). Bot1 pays with
 # a Black Lotus and a Forest, keeps the Forest on the battlefield and chooses no land. The Plains stays in the library.
 
 [Bot1 Deck]
@@ -25,6 +26,8 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Battlefield.Forest#1.Activate
 Bot1.Hand.Scapeshift.Cast
 Bot1.Choose()
+! Bot1.Search(Plains)
+Bot1.Search()
 [Bot1.Main2]
 
 [Expect]
