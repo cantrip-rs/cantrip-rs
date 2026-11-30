@@ -18,6 +18,43 @@ pub fn opponents_land_colors(q: &dyn Query, me: &Asker) -> ColorSet {
     colors
 }
 
+/// "Add one mana of any type that a land you control could produce" (CR 106.7, 106.1b): the type, chosen by the ability's
+/// controller where there are more than one, among those the abilities of the lands they control could produce now -
+/// through the layers and replacement effects, never minding their costs, whether they can be activated or whether the land
+/// is tapped (Reflecting Pool's and Incubation Druid's rulings) - colorless among them. None (no land, or only lands that
+/// could produce nothing) when no type can be defined: the ability then produces no mana (CR 106.5), whatever amount it
+/// would add. The mana it adds is plain: no restriction or rider of a land's mana comes with it (the rulings). Reflecting
+/// Pool, Incubation Druid, Naga Vitalist, Cactus Preserve and Horizon of Progress print it.
+pub fn choose_a_type_a_land_you_control_could_produce(g: &mut dyn Game, asker: &Asker) -> Result<Option<Mana>, Suspend> {
+    let (mut colors, mut colorless) = (ColorSet::NONE, false);
+    for land in g.permanents_of(asker.controller) {
+        if g.chars(land).is(CardType::Land) {
+            let (c, n) = g.producible_types(land);
+            colors = ColorSet(colors.0 | c.0);
+            colorless |= n;
+        }
+    }
+    let mut types: Vec<Mana> = colors.iter().map(Color::mana).collect();
+    if colorless {
+        types.push(Mana::C);
+    }
+    Ok(match types.as_slice() {
+        [] => None,
+        [m] => Some(*m),
+        _ => Some(types[crate::choose::one_of(g, asker.controller, asker.source, types.iter().copied().map(Label::ManaType).collect())? as usize]),
+    })
+}
+
+/// "{T}: Add one mana of any type that a land you control could produce." (CR 605.1a, 106.7): a mana ability's `add_by`, over
+/// `choose_a_type_a_land_you_control_could_produce`; with no type it may still be activated and adds nothing (CR 106.5).
+/// Reflecting Pool, Naga Vitalist and Cactus Preserve print it, and Horizon of Progress with "{T}, Pay 1 life" for its cost.
+pub fn add_one_mana_of_any_type_a_land_you_control_could_produce(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    if let Some(mana) = choose_a_type_a_land_you_control_could_produce(g, asker)? {
+        g.add_mana(asker.controller, mana, 1);
+    }
+    Ok(())
+}
+
 /// "If a land is tapped for mana, it ..." (CR 614.1a, 106.12b): the `applies` of a replacement that changes what any land
 /// produces, whoever taps it. Ritual of Subdual and Infernal Darkness print it.
 pub fn a_land_is_tapped(q: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
