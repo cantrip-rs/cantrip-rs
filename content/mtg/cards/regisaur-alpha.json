@@ -1,0 +1,8 @@
+{
+  "name": "Regisaur Alpha",
+  "manaCost": "{3}{R}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Other Dinosaurs you control have haste.\nWhen this creature enters, create a 3/3 green Dinosaur creature token with trample."
+}

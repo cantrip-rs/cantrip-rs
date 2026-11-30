@@ -1,0 +1,66 @@
+# Artificial Evolution changes Dinosaur to Goblin in the text of Regisaur Alpha's spell (CR 612.1, 612.2, 400.7a): the Alpha
+# enters a Goblin, its static ability reads "Other Goblins you control have haste", and its enters trigger makes a 3/3
+# green Goblin token with trample. Turn 1: the Goblin token has haste and attacks; the Alpha, though a Goblin, is not an
+# "other" one and is refused. Turn 3: Bot1's Pygmy Allosaurus, a Dinosaur cast this turn, has no haste and is refused,
+# while the token attacks again.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Emerald
+Mox Jet
+Black Lotus
+Regisaur Alpha
+Artificial Evolution
+Pygmy Allosaurus
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Regisaur Alpha.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Regisaur Alpha)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Regisaur Alpha.Subtypes = Goblin
+? Bot1.Battlefield.Goblin Token.Keywords = Haste; Trample
+! Bot1.Attack(Regisaur Alpha > Bot2)
+Bot1.Attack(Goblin Token > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pygmy Allosaurus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pygmy Allosaurus.Keywords = Swampwalk
+! Bot1.Attack(Pygmy Allosaurus > Bot2)
+Bot1.Attack(Goblin Token > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Goblin Token.Subtypes = Goblin
+Bot1.Battlefield.Goblin Token.Power = 3
+Bot1.Battlefield.Goblin Token.Colors = Green
+Bot1.Battlefield.Pygmy Allosaurus.Keywords = Swampwalk
+Bot2.Life = 14

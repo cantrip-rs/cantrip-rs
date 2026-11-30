@@ -1,0 +1,73 @@
+# Regisaur Alpha's haste lasts only as long as the Alpha is on the battlefield (CR 611.3a), and losing haste does not
+# remove a creature from combat (CR 506.4). Turn 1: a Plains and four Moxen make five mana with red and no green, and the
+# Alpha is refused (its {G}); with Mox Emerald the five Moxen pay for it exactly. Turn 3: Bot1's Pygmy Allosaurus, cast
+# this turn, has haste from the Alpha and attacks; Bot2 answers with Swords to Plowshares on the Alpha in the declare
+# attackers step. The Allosaurus loses haste at once but stays attacking and deals its 2 damage; Bot1 gains 4 from Swords.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Regisaur Alpha
+Pygmy Allosaurus
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Regisaur Alpha.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Regisaur Alpha.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pygmy Allosaurus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pygmy Allosaurus.Keywords = Haste; Swampwalk
+Bot1.Attack(Pygmy Allosaurus > Bot2)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Regisaur Alpha)
+Bot2.Pass
+Bot1.Pass
+? Exile = Regisaur Alpha
+? Bot1.Battlefield.Pygmy Allosaurus.Keywords = Swampwalk
+? Combat.Attackers = Pygmy Allosaurus > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Pygmy Allosaurus.Keywords = Swampwalk
+Bot1.Battlefield.Pygmy Allosaurus.Tapped = True
+Bot1.Battlefield.Dinosaur Token.Keywords = Trample
+Bot1.Life = 24
+Bot2.Life = 18

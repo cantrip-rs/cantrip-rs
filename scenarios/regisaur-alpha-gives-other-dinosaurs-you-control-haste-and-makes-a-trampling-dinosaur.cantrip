@@ -1,0 +1,107 @@
+# Regisaur Alpha ({3}{R}{G}; "Other Dinosaurs you control have haste."; enters: a 3/3 green Dinosaur creature token with
+# trample). Turn 1: a Plains and four Moxen make five mana with green and no red, and the Alpha is refused (its {R}); with Mox
+# Ruby the five Moxen pay for it exactly, the pool left empty. Its enters trigger makes the 3/3 green trampling Dinosaur,
+# which has haste from the Alpha and attacks the turn it is made (CR 702.10a, 613.1f), while the Alpha, no "other"
+# Dinosaur, is summoning sick and refused (CR 302.6). Turn 2: Bot2's own Pygmy Allosaurus, a Dinosaur Bot1 does not
+# control, has no haste. Turn 3: Bot1's Savannah Lions, a Cat, cast this turn, has none and is refused. Turn 5: Bot1's
+# Universal Automaton, a changeling (every creature type, a Dinosaur too; CR 702.73a), cast this turn, has haste and attacks.
+# CR 111.1, 603.6a, 701.7a.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Regisaur Alpha
+Savannah Lions
+Universal Automaton
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Pygmy Allosaurus
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Regisaur Alpha.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Regisaur Alpha.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dinosaur Token.Keywords = Haste; Trample
+? Bot1.Battlefield.Regisaur Alpha.Keywords = (absent)
+! Bot1.Attack(Regisaur Alpha > Bot2)
+Bot1.Attack(Dinosaur Token > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Pygmy Allosaurus.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Pygmy Allosaurus.Keywords = Swampwalk
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+! Bot1.Attack(Savannah Lions > Bot2)
+Bot1.Attack(Dinosaur Token > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Universal Automaton > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Dinosaur Token.Power = 3
+Bot1.Battlefield.Dinosaur Token.Toughness = 3
+Bot1.Battlefield.Dinosaur Token.Colors = Green
+Bot1.Battlefield.Dinosaur Token.Types = Creature
+Bot1.Battlefield.Dinosaur Token.Subtypes = Dinosaur
+Bot1.Battlefield.Dinosaur Token.Keywords = Haste; Trample
+Bot1.Battlefield.Dinosaur Token.Token = true
+Bot1.Battlefield.Regisaur Alpha.Keywords = (absent)
+Bot1.Battlefield.Regisaur Alpha.Power = 4
+Bot1.Battlefield.Regisaur Alpha.Toughness = 4
+Bot1.Battlefield.Regisaur Alpha.Colors = Green; Red
+Bot1.Battlefield.Regisaur Alpha.Types = Creature
+Bot1.Battlefield.Regisaur Alpha.Subtypes = Dinosaur
+Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Battlefield.Universal Automaton.Keywords = Changeling; Haste
+Bot1.Battlefield.Universal Automaton.Tapped = True
+Bot2.Battlefield.Pygmy Allosaurus.Keywords = Swampwalk
+Bot2.Life = 13
