@@ -149,7 +149,9 @@ author. Every check and every break in the loop below goes through it:
 - `card-check.py wait "Card Name" <the checks asked for>` is how a run that was moved to the background is waited
   for: it returns the moment those checks have results, or after two minutes (exit 3 - call it again). The harness
   moves every command at three minutes and nothing changes that; never end your turn to wait (it gives the worktree
-  up), and never improvise a polling loop.
+  up), and never improvise a polling loop. Any other long command (a crate's unit tests, a type-check) is run with
+  its output in a file under `.agent-scratch\` and waited for the same way with
+  `python tools/maintenance/wait-for.py <that file> --max 120`.
 - `card-check.py break "Card Name" --in <file> --old "<text>" --new "<text>" --what "<the decision broken>"` makes one
   wrong card (a break of meaning, in the card's file or its content JSON), runs its scenarios, records which went red
   - or that it SURVIVED - and restores the file. Never edit a file by hand to break it: a hand-made break is recorded
