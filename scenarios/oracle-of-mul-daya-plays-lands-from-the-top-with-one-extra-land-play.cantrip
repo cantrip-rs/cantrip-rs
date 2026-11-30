@@ -1,0 +1,50 @@
+# Oracle of Mul Daya: "You may play an additional land on each of your turns" (two land plays) and "You may play lands
+# from the top of your library" (CR 305.1, 305.2). Bot1 casts it on turn 1, plays an Island from hand (first play) and
+# the Forest on top of its library (second play, the extra one); the next top card is another Forest and a third land
+# play, from the library or the hand, is refused. Bot2's library top is a Forest too and is never Bot1's to play.
+# "Play with the top card of your library revealed" (CR 401.5): Bot2 sees Bot1's top card, Bot1 does not see Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Oracle of Mul Daya
+Island
+Island
+Island
+Island
+Forest
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x7
+Forest
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Oracle of Mul Daya.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Forest
+? Bot1.Sees.Bot2.LibraryTop = (hidden)
+Bot1.Hand.Island.Play
+Bot1.Library.Forest.Play
+? Bot1.LandsPlayed = 2
+! Bot1.Library.Forest.Play
+! Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 1
+Bot1.LandsPlayed = 2
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Library.Top = Forest
+Bot1.Hand.Count = 3
+Bot2.Library.Top = Forest

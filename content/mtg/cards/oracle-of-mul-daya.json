@@ -1,0 +1,8 @@
+{
+  "name": "Oracle of Mul Daya",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "You may play an additional land on each of your turns.\nPlay with the top card of your library revealed.\nYou may play lands from the top of your library."
+}

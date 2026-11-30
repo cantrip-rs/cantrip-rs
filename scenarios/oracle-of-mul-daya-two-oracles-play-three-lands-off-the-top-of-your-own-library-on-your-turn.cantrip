@@ -1,0 +1,84 @@
+# Oracle of Mul Daya, its rulings (2009-10-01): two Oracles' first abilities are cumulative, three land plays (CR 305.2);
+# after a land is played from the top and the new top is another land, that one can be played too; and the Oracle
+# doesn't change when a land can be played - a main phase of your turn with the stack empty, as one of your
+# land plays (CR 305.1, 305.2b). Bot1 plays the Forest, Plains and Swamp off its top one after another, each new top
+# revealed to Bot2 as soon as the play is done (CR 401.5); the Island under them is refused at three plays. Only
+# lands, only from Bot1's own library: Bot2's top Mountain is never Bot1's to play, nor is a Grizzly Bears on Bot1's
+# top to cast. On turn 3, after the draw reveals the Forest under the Island, the Forest waits for the stack to empty
+# and is then played; the Island under it is refused on Bot2's turn 4, with Bot1's land plays to spare.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Sol Ring
+Oracle of Mul Daya
+Oracle of Mul Daya
+Grizzly Bears
+Forest
+Plains
+Swamp
+Island
+Forest
+Island
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x7
+Mountain
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Oracle of Mul Daya.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Oracle of Mul Daya.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Sees.Bot1.LibraryTop = Forest
+Bot1.Library.Forest.Play
+? Bot2.Sees.Bot1.LibraryTop = Plains
+! Bot1.Library.Mountain.Play
+Bot1.Library.Plains.Play
+? Bot2.Sees.Bot1.LibraryTop = Swamp
+Bot1.Library.Swamp.Play
+? Bot1.LandsPlayed = 3
+? Bot2.Sees.Bot1.LibraryTop = Island
+! Bot1.Library.Island.Play
+[T3 Bot1.Main1]
+? Bot2.Sees.Bot1.LibraryTop = Forest
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Library.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Library.Forest.Play
+? Bot2.Sees.Bot1.LibraryTop = Island
+? Bot1.LandsPlayed = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Library.Island.Play
+[T5 Bot1.Main1]
+? Bot2.Sees.Bot1.LibraryTop = Grizzly Bears
+! Bot1.Library.Grizzly Bears.Cast
+
+[Expect]
+Turn = 5
+Bot1.LandsPlayed = 0
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Oracle of Mul Daya#2.Power = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand = Island; Island
+Bot1.Library.Top = Grizzly Bears
+Bot2.Library.Top = Island
