@@ -30,5 +30,5 @@ Bot2.Battlefield.Dwarven Mine.Activate(Ability: Add {W})
 ? Bot2.Mana = {W}
 [Expect]
 Turn = 2
-Bot2.Battlefield.Dwarf = (absent)
+Bot2.Battlefield.Dwarf Token = (absent)
 Bot2.Battlefield.Dwarven Mine.Subtypes = Plains

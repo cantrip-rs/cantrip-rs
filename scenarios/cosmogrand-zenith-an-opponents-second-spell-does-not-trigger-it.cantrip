@@ -29,7 +29,7 @@ Bot2.Hand.Mox Jet.Cast
 Bot2.Hand.Mox Ruby.Cast
 ! Bot1.Modes
 [T3 Bot1.Main1]
-? Bot1.Battlefield.Human Soldier = (absent)
+? Bot1.Battlefield.Human Soldier Token = (absent)
 ? Bot1.Battlefield.Cosmogrand Zenith.Counters.PlusOnePlusOne = (absent)
 Bot1.Hand.Mox Ruby.Cast
 Bot1.Pass
@@ -41,4 +41,4 @@ Bot1.Pass
 [Expect]
 Turn = 3
 Bot1.Battlefield.Cosmogrand Zenith.Counters.PlusOnePlusOne = 1
-Bot1.Battlefield.Human Soldier = (absent)
+Bot1.Battlefield.Human Soldier Token = (absent)

@@ -72,7 +72,7 @@ Bot1.Attack(Stonework Puma > Bot2.Battlefield.Liliana of the Veil)
 [T3 Bot1.Main2]
 Bot1.Pass
 Bot2.Pass
-? Bot2.Battlefield.Liliana of the Veil.Loyalty = (absent)
+? Bot2.Battlefield.Liliana of the Veil = (absent)
 ? Bot1.Hand.Count = 1
 [T4 Bot2.DeclareAttackers]
 Bot2.Attack(Stonework Puma > Bot1)

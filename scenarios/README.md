@@ -751,13 +751,29 @@ are compared as sets.
 library's order before a "then shuffle", shows the library was shuffled (Ashiok, Dream Render's forbidden search still
 shuffles). Use it only where no positive value can be known; never for a `Client.` key or `(absent)`.
 
-A key described above as absent is asserted absent with `(absent)`: `Bot2.Battlefield.Deep-Cavern Bat.Keywords =
-(absent)` holds when it has no keywords at all, and fails if the key is there. It also fails when the dump has no
-other key on the same object (`Bot2.Battlefield.Deep-Cavern Bat.`, or for a `.Counters.` key the permanent itself),
-so a misspelt or departed object cannot pass vacuously, and on a key the dump never writes - a parent such as
-`.Counters` (the dump writes `.Counters.MinusOneMinusOne`, one key per kind) or a misspelt property - which would be absent
-whatever the game did ("not a key the dump has"). An object itself, `Bot1.Battlefield.Ornithopter = (absent)`, holds when no
-object of that name is there (no `Ornithopter.` key, nor `Ornithopter#1.`). Anywhere else a missing key fails.
+A key described above as absent is asserted absent with `(absent)`, and it holds only for a key the dump could write
+there - anything else would be absent whatever the game did, and proves nothing:
+
+- A property of an object: `Bot2.Battlefield.Deep-Cavern Bat.Keywords = (absent)` holds when the Bat is there and has no
+  keywords at all, and fails if the key is there. The object must be there (a permanent is there by its `.Tapped`, a card
+  in a hand, graveyard, library, sideboard or exile by its `.Colors`), so a misspelt or departed object fails ("the dump
+  has no ... to look on"); and the last part must be a property the dump writes of an object in that zone (those listed
+  above: a card outside the battlefield has only `.Colors`, `.Power`, `.Toughness`, `.Subtypes` and counters), so a
+  misspelt property (`.Taped`) or a parent (`.Counters`) fails ("not a key the dump writes of ...", with the keys the
+  object has).
+- A counter kind: `Bot1.Battlefield.Wall of Vines.Counters.PlusOnePlusOne = (absent)` holds when the Wall is there with
+  no +1/+1 counters. The kind must be one the dump names (`CounterKind`'s dump names: `PlusOnePlusOne`,
+  `MinusOneMinusOne`, `Stun`, ...): `Counters.PlusOne` fails ("not a counter kind the dump knows", with the kinds like it),
+  as it would be absent even with +1/+1 counters on the Wall.
+- An object itself: `Bot1.Battlefield.Ornithopter = (absent)` holds when no object of that name is there (no
+  `Ornithopter`, nor `Ornithopter#1`), and the name, without its `#2`, is one an object can have, exactly as written: a
+  card's or a token's name (a face's, a door's, a Room's doors joined by ` // `), or none (a face-down permanent). A
+  misspelt name (`Ornithoptr`, `ornithopter`) fails ("no card or token is named ..."). A name may hold a `.` (`Dr.
+  Madison Li`, `All Good Things...`); which object a longer key is of is the longest such name the dump has there.
+- A key of a player or of the game (`Bot1.Speed`, `Monarch`, `Stack.Blitz Automaton.Prototyped`): it must be one the dump
+  writes (listed above), and for a player's or a spell's key the dump must have that player or spell.
+
+Anywhere else a missing key fails.
 
 ## Handing a position over
 

@@ -39,4 +39,4 @@ Exile = Walking Ballista
 Bot1.Battlefield.Walking Ballista.ManaValue = 0
 Bot1.Battlefield.Walking Ballista.Subtypes = Construct; Zombie
 Bot1.Battlefield.Walking Ballista.Power = 1
-Bot1.Battlefield.Walking Ballista.Counters.+1/+1 = (absent)
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = (absent)

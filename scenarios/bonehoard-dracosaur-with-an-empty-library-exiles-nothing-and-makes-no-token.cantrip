@@ -31,5 +31,5 @@ Bot1.Pass
 [Expect]
 Exile.Count = 0
 Bot1.Battlefield.Count = 3
-Bot1.Battlefield.Dinosaur = (absent)
+Bot1.Battlefield.Dinosaur Token = (absent)
 Bot1.Battlefield.Treasure Token = (absent)

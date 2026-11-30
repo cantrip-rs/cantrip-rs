@@ -207,10 +207,13 @@ sweeping seeds (CLAUDE.md).
   last comes first, so a spell that resolved and went to the graveyard is listed before what it destroyed, and two
   cards destroyed together keep the order they arrived in, newest first. `Hand`, `Battlefield` and the other lists are
   sorted by name. When the order is not what the test is about, assert `.Count` and the per-card keys instead.
-- **Asserting a key is missing.** `Bot2.Battlefield.Bat.Keywords = (absent)`; it fails unless the dump has some
-  other key on that object, so a typo cannot pass, and on a key the dump never writes (`Bat.Counters`, a misspelt
-  property). A counter kind at zero is absent from the dump: say which, `Bat.Counters.MinusOneMinusOne = (absent)`.
-  `Bot1.Battlefield.Bat = (absent)` says no object of that name is there.
+- **Asserting a key is missing.** `Bot2.Battlefield.Bat.Keywords = (absent)`. It holds only for a key the dump could
+  write: the object is there, and the last part is a property the dump writes of an object in that zone or a counter
+  kind it names. A counter kind at zero is absent from the dump: say which, `Bat.Counters.MinusOneMinusOne = (absent)`.
+  It fails on a departed or misspelt object, a misspelt property or counter kind (`Counters.PlusOne` - the kind is
+  `PlusOnePlusOne`), and a parent (`Bat.Counters`): those would be absent whatever the game did. `Bot1.Battlefield.Bat =
+  (absent)` says no object of that name is there, and fails unless some card or token is named exactly that.
+  `scenarios/README.md` has the whole rule.
 
 ## When the engine is wrong
 

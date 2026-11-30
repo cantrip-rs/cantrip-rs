@@ -983,30 +983,16 @@ impl StateDump {
         d
     }
 
-    /// What does not hold, one line each.
-    pub fn mismatches(&self, expectations: &[Expectation]) -> Vec<String> {
+    /// What does not hold, one line each. `object_name` says whether an object can have a name (`object_name`): what an
+    /// `(absent)` on an object itself, `Bot1.Battlefield.Ornithopter = (absent)`, may name.
+    pub fn mismatches(&self, expectations: &[Expectation], object_name: &dyn Fn(&str) -> bool) -> Vec<String> {
         let mut out = Vec::new();
         for e in expectations.iter().filter(|e| !e.is_client()) {
             if e.value == "(absent)" {
                 if let Some(actual) = self.values.get(&e.key) {
                     out.push(format!("line {}: {} expected to be absent, was \"{actual}\"", e.line, e.key));
-                } else if let Some(object) = object_key(&e.key)
-                    && !(object_key_shape(parent(object)) && self.values.keys().any(|k| k.starts_with(&format!("{}.", parent(object)))))
-                {
-                    // `Bot1.Battlefield.Ornithopter = (absent)`: no object of that name is there - none of its keys, nor
-                    // those of `Ornithopter#1`, `#2`.
-                    if let Some(k) = self.values.keys().find(|k| k.starts_with(&format!("{object}.")) || k.starts_with(&format!("{object}#"))) {
-                        out.push(format!("line {}: {} expected to be absent, but the dump has {k}", e.line, e.key));
-                    }
-                } else if !writable(&e.key) {
-                    // A key the dump never writes is always missing: `X.Counters` (the dump writes `X.Counters.<Kind>`) or a
-                    // misspelt property would hold whatever the game did.
-                    let near: Vec<&String> = self.values.keys().filter(|k| close(k, &e.key)).take(6).collect();
-                    out.push(format!("line {}: {} is not a key the dump has, so it is always absent (keys like it: {near:?})", e.line, e.key));
-                } else if let Some(owner) = owner(&e.key)
-                    && !self.values.keys().any(|k| k.starts_with(&owner))
-                {
-                    out.push(format!("line {}: {} cannot be absent: the dump has no {} to look on", e.line, e.key, owner));
+                } else if let Some(why) = self.cannot_be_absent(&e.key, object_name) {
+                    out.push(format!("line {}: {}", e.line, why));
                 }
                 continue;
             }
@@ -1026,6 +1012,84 @@ impl StateDump {
             }
         }
         out
+    }
+
+    /// Why `key`, which the dump does not have, proves nothing by being absent: `None` when its absence says something. It
+    /// does for a key the dump could write - a property it writes on an object, a player or the game, or a counter kind it
+    /// knows (`writable`) - of an object, player or zone the dump has, and for an object itself that is not there under a
+    /// name an object can have. Anything else would be absent whatever the game did: a misspelt property or counter kind
+    /// (`Counters.PlusOne`, where the dump writes `Counters.PlusOnePlusOne`), a parent such as `.Counters`, a property of an
+    /// object that is not there, or an object name no card or token has.
+    fn cannot_be_absent(&self, key: &str, object_name: &dyn Fn(&str) -> bool) -> Option<String> {
+        let Some((zone, rest)) = object_zone(key) else {
+            if !writable(key) {
+                let near: Vec<&String> = self.values.keys().filter(|k| close(k, key)).take(6).collect();
+                return Some(format!("{key} is not a key the dump has, so it is always absent (keys like it: {near:?})"));
+            }
+            if let Some(owner) = owner(key)
+                && !self.has_prefix(&owner)
+            {
+                return Some(format!("{key} cannot be absent: the dump has no {owner} to look on"));
+            }
+            return None;
+        };
+        // The object the key is a property of: the longest name before a `.` that the dump has an object of (a name may hold
+        // a `.` itself: `Dr. Madison Li`, `S.H.I.E.L.D. Helicarrier`; a face-down permanent's is empty, `Bot1.Battlefield..Tapped`).
+        let present = rest.match_indices('.').map(|(i, _)| i).rev().find(|&i| self.object_there(zone, &rest[..i]));
+        if let Some(i) = present {
+            let (object, property) = (format!("{zone}.{}", &rest[..i]), &rest[i + 1..]);
+            // One property of it (`Tapped`, `Keywords.Count`, `Counters.Stun`), not a property of a longer name.
+            let one = match property.split_once('.') {
+                None => true,
+                Some(("Counters", kind)) => !kind.contains('.'),
+                Some((p, "Count")) => !p.contains('.'),
+                Some(_) => false,
+            };
+            if one && writable(key) {
+                return None;
+            }
+            let keys: Vec<&str> = self.values.keys().filter_map(|k| k.strip_prefix(&format!("{object}."))).collect();
+            if let Some(kind) = property.strip_prefix("Counters.") {
+                return Some(format!("{key}: {kind} is not a counter kind the dump knows, so it is always absent (kinds like it: {:?}; {object} has {keys:?})", counter_kinds_like(kind)));
+            }
+            let properties = if CARD_ZONES.iter().any(|z| zone.ends_with(&format!(".{z}"))) { CARD_KEYS } else { PERMANENT_KEYS };
+            return Some(format!("{key}: {property} is not a key the dump writes of {object}, so it is always absent ({object} has {keys:?}; the dump writes {properties:?} and Counters.<Kind>)"));
+        }
+        // No object the key could be a property of is there: a property of an object that is not there proves nothing.
+        let counters = rest.find(".Counters.").map(|i| (&rest[..i], &rest[i + ".Counters.".len()..]));
+        if let Some((name, kind)) = counters
+            && !CounterKind::ALL.iter().any(|k| k.token() == kind)
+        {
+            return Some(format!("{key}: {kind} is not a counter kind the dump knows (kinds like it: {:?}), and the dump has no {zone}.{name} to look on", counter_kinds_like(kind)));
+        }
+        if counters.is_some() || writable(key) || rest.ends_with(".Counters") {
+            return Some(format!("{key} cannot be absent: the dump has no {} to look on", owner(key).unwrap_or_default()));
+        }
+        // An object itself, `Bot1.Battlefield.Ornithopter = (absent)`: no object of that name is there - none of its keys, nor
+        // those of `Ornithopter#1`, `#2` - and an object can have that name, so that a misspelt one is not absent for nothing.
+        if let Some(there) = [rest.to_string(), format!("{rest}#1")].into_iter().find(|name| self.object_there(zone, name)) {
+            return Some(format!("{key} expected to be absent, but the dump has {zone}.{there}"));
+        }
+        let name = without_ordinal(rest);
+        if !object_name(name) {
+            let there: Vec<&String> = self.values.keys().filter(|k| k.starts_with(&format!("{zone}."))).take(6).collect();
+            return Some(format!("{key}: no card or token is named \"{name}\", nor is it an object's key the dump writes, so it is always absent (keys there: {there:?})"));
+        }
+        None
+    }
+
+    /// Whether the dump has an object named `name` (with its `#2`) in `zone` (`BotN.<zone>`): by the key it writes of every
+    /// object there, a permanent's `.Tapped` and a card's `.Colors`, so that a name is not taken for the start of a longer
+    /// one (`Dr.` of `Dr. Madison Li`).
+    fn object_there(&self, zone: &str, name: &str) -> bool {
+        let anchor = if CARD_ZONES.iter().any(|z| zone.ends_with(&format!(".{z}"))) { "Colors" } else { "Tapped" };
+        self.values.contains_key(&format!("{zone}.{name}.{anchor}"))
+    }
+
+    /// Whether the dump has a key that starts with `prefix`.
+    fn has_prefix(&self, prefix: &str) -> bool {
+        use std::ops::Bound;
+        self.values.range::<str, _>((Bound::Included(prefix), Bound::Unbounded)).next().is_some_and(|(k, _)| k.starts_with(prefix))
     }
 
     pub fn render(&self) -> String {
@@ -1107,16 +1171,35 @@ const CARD_ZONES: [&str; 5] = ["Hand", "Graveyard", "Library", "Sideboard", "Exi
 /// The zones whose objects the dump writes keys of, `BotN.<zone>.<name>.<property>`.
 const OBJECT_ZONES: [&str; 7] = ["Battlefield", "PhasedOut", "Hand", "Graveyard", "Library", "Sideboard", "Exile"];
 
-/// `key` without its last segment.
-fn parent(key: &str) -> &str {
-    key.rsplit_once('.').map_or("", |(p, _)| p)
+/// A key under a zone the dump writes objects of, `BotN.<zone>.<rest>`, split as (`BotN.<zone>`, `<rest>`): `<rest>` is an
+/// object's name, then its property. A key the dump writes of the player (`Bot1.Library.Top`, `Bot1.Hand.Count`) is not one.
+fn object_zone(key: &str) -> Option<(&str, &str)> {
+    let (bot, after) = key.split_once('.')?;
+    let (zone, rest) = after.split_once('.')?;
+    let player_key = PLAYER_KEYS.contains(&after) || after.strip_suffix(".Count").is_some_and(|k| PLAYER_KEYS.contains(&k));
+    (object_key_shape(key) && !player_key).then(|| (&key[..bot.len() + 1 + zone.len()], rest))
 }
 
-/// The key of an object itself, `BotN.<zone>.<name>`, which the dump writes no value for: `(absent)` on it says no object of
-/// that name is there. A key whose last segment follows a name the dump has an object of is a property of it instead (a
-/// misspelt one is not writable, `mismatches`), as is `.Counters`.
-fn object_key(key: &str) -> Option<&str> {
-    (object_key_shape(key) && !key.ends_with(".Counters") && !writable(key)).then_some(key)
+/// An object's name without the `#2` the dump numbers a name held twice by.
+fn without_ordinal(name: &str) -> &str {
+    name.rsplit_once('#').filter(|(_, n)| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit())).map_or(name, |(base, _)| base)
+}
+
+/// The counter kinds whose dump names look like `kind`: they start with its first letters, or hold it.
+fn counter_kinds_like(kind: &str) -> Vec<&'static str> {
+    let kind = kind.to_ascii_lowercase();
+    let head: String = kind.chars().take(4).collect();
+    CounterKind::ALL.iter().map(|k| k.token()).filter(|t| { let t = t.to_ascii_lowercase(); t.starts_with(&head) || t.contains(&kind) }).take(12).collect()
+}
+
+/// Whether an object in the dump can be named `name` (without its `#2`): a card's or a token's name in `cards` - a face's,
+/// a door's, a Room's unlocked doors joined by ` // ` - or none at all (a face-down permanent, a Room with no door unlocked).
+/// Exactly as written, as the dump's keys are compared.
+pub fn object_name(cards: &CardTable) -> impl Fn(&str) -> bool + '_ {
+    move |name: &str| {
+        name.is_empty()
+            || name.split(" // ").all(|part| cards.cards.iter().any(|c| c.name == part || c.split.is_some_and(|(left, right)| left.name == part || right.name == part)))
+    }
 }
 
 /// Whether `key` is `BotN.<zone>.<name>` for a zone the dump writes objects of.
@@ -1303,7 +1386,8 @@ Bot1.Battlefield.Data probe.Counters.Corpse = (absent)
     }
 
     fn absent(d: &StateDump, key: &str) -> Vec<String> {
-        d.mismatches(&[Expectation { line: 1, key: key.to_string(), value: "(absent)".to_string(), negated: false }])
+        let names = |name: &str| ["Ornithopter", "Llanowar Elves", "Wall of Vines", "Dr. Madison Li", "Dr. Beverly Crusher", "All Good Things...", ""].contains(&name);
+        d.mismatches(&[Expectation { line: 1, key: key.to_string(), value: "(absent)".to_string(), negated: false }], &names)
     }
 
     #[test]
@@ -1315,5 +1399,40 @@ Bot1.Battlefield.Data probe.Counters.Corpse = (absent)
         assert!(!absent(&d, "Bot1.Battlefield.Ornithopter#2.Taped").is_empty(), "a misspelt property is never written");
         assert!(!absent(&d, "Bot1.Battlefield.Ornithopter").is_empty(), "two Ornithopters are there");
         assert!(absent(&d, "Bot1.Battlefield.Llanowar Elves").is_empty());
+    }
+
+    /// Issue #3420: `(absent)` holds only for a key the dump could write - a counter kind it knows on an object it has, a
+    /// property it writes, an object under a name an object can have - and a misspelt one fails, with what is there.
+    #[test]
+    fn absent_is_refused_on_a_misspelt_counter_kind_property_or_name() {
+        let d = dump(&["Bot1.Battlefield", "Bot1.Battlefield.Wall of Vines.Tapped", "Bot1.Battlefield.Dr. Madison Li.Tapped", "Bot1.Battlefield..Tapped",
+            "Bot1.Library.Top", "Bot1.Graveyard.Llanowar Elves.Colors"]);
+        // A counter kind the object does not have, or a property the dump omits, is absent; a misspelt kind is not a kind.
+        assert!(absent(&d, "Bot1.Battlefield.Wall of Vines.Counters.PlusOnePlusOne").is_empty());
+        assert!(absent(&d, "Bot1.Battlefield.Wall of Vines.Keywords").is_empty());
+        let wrong = absent(&d, "Bot1.Battlefield.Wall of Vines.Counters.PlusOne");
+        assert!(wrong.len() == 1 && wrong[0].contains("PlusOnePlusOne"), "{wrong:?}");
+        assert!(!absent(&d, "Bot1.Battlefield.Wall of Vines.Counterz.PlusOnePlusOne").is_empty());
+        assert!(!absent(&d, "Bot1.Battlefield.Wall of Vines.Keywordz.Tapped").is_empty());
+        // On an object that is not there, a counter kind or a property proves nothing, and a misspelt one is no name.
+        assert!(!absent(&d, "Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne").is_empty());
+        assert!(!absent(&d, "Bot1.Battlefield.Llanowar Elves.Counters.PlusOne").is_empty());
+        assert!(!absent(&d, "Bot1.Battlefield.Llanowar Elves.Taped").is_empty());
+        assert!(!absent(&d, "Bot1.Battlefield.Llanowar Elves.Counters").is_empty());
+        assert!(!absent(&d, "Bot1.Battlefield.Ornithoptr").is_empty(), "no card is named Ornithoptr");
+        assert!(!absent(&d, "Bot1.Battlefield.wall of vines").is_empty(), "names are compared as written");
+        // Names with a `.` in them, and none at all.
+        assert!(absent(&d, "Bot1.Battlefield.Dr. Madison Li.Counters.Stun").is_empty());
+        assert!(!absent(&d, "Bot1.Battlefield.Dr. Madison Li").is_empty());
+        assert!(absent(&d, "Bot1.Battlefield.Dr. Beverly Crusher").is_empty(), "Dr. is not an object there");
+        assert!(absent(&d, "Bot1.Battlefield.All Good Things...").is_empty());
+        assert!(absent(&d, "Bot1.Battlefield..Counters.Stun").is_empty());
+        assert!(!absent(&d, "Bot1.Battlefield..Counters.Stunned").is_empty());
+        assert!(absent(&d, "Bot1.Battlefield.Ornithopter#3").is_empty());
+        // A card zone's keys are its own; the player's keys under a zone's name are the player's.
+        assert!(absent(&d, "Bot1.Graveyard.Llanowar Elves.Subtypes").is_empty());
+        assert!(!absent(&d, "Bot1.Graveyard.Llanowar Elves.Tapped").is_empty());
+        assert!(absent(&d, "Bot2.Library.Top").len() == 1, "the dump has no Bot2 to look on");
+        assert!(!absent(&d, "Bot1.Library.Top").is_empty(), "Bot1's library has a top");
     }
 }

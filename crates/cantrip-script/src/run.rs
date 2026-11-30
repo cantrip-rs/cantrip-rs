@@ -304,7 +304,7 @@ impl<'s> Run<'s> {
     /// The game as it ended, judged against `[Expect]`.
     fn judge(&self) -> Result<StateDump, ScriptFailure> {
         let dump = StateDump::of(&self.game);
-        let mismatches = dump.mismatches(&self.script.expectations);
+        let mismatches = dump.mismatches(&self.script.expectations, &crate::dump::object_name(self.game.cards));
         if !mismatches.is_empty() {
             return Err(self.failure(format!("the game did not end as expected:
   {}", mismatches.join("
@@ -994,7 +994,7 @@ impl<'s> Run<'s> {
                 continue;
             }
             let dump = StateDump::of(&self.game);
-            let mismatches = dump.mismatches(std::slice::from_ref(expectation));
+            let mismatches = dump.mismatches(std::slice::from_ref(expectation), &crate::dump::object_name(self.game.cards));
             if let Some(m) = mismatches.first() {
                 return fail(format!("a check did not hold: {m}"));
             }

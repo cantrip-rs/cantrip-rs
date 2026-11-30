@@ -31,5 +31,5 @@ Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
 
 [Expect]
 Bot1.Battlefield.Ornithopter = (absent)
-Bot1.Battlefield.Jace = (absent)
+Bot1.Battlefield.Jace Token = (absent)
 Bot1.Life = 20
