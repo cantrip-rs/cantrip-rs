@@ -6641,7 +6641,17 @@ pub fn settle_control(cx: &mut Cx) -> bool {
         let events: Vec<Event> =
             cx.g.log[start..].iter().map(|r| r.event).filter(|e| matches!(e, Event::ControlChanged { .. })).collect();
         let before = before.as_ref().map(|(battlefield, then)| crate::settle::Before { battlefield, then, seen_by_all: &[] });
+        // The changes of control are what an effect beginning or ending made, not an instruction of their own: looking for
+        // their triggers leaves standing what the resolution has changed with no event and not yet said the end of
+        // (`StateCheck`) - judged again where the card says its instruction ends - so a second change after them with
+        // nothing said between is still found (`Cx::unsaid`).
+        let said = cx.g.check;
         crate::settle::collect_batch(cx, &events, before, start);
+        let check = &mut cx.g.check;
+        check.due |= said.due;
+        check.open |= said.open;
+        check.done |= said.done;
+        check.judged = said.judged;
     }
     changed
 }

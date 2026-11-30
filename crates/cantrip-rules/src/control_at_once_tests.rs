@@ -123,6 +123,46 @@ fn an_exchange_of_control_leaves_no_moment_between_its_halves() {
     assert_eq!(cx.s().obj(bear).controller, YOU);
 }
 
+/// A resolution (`StateCheck` at depth 1, the verifier on) of `them`'s spell that takes both of your Bears as `take` says.
+fn resolution_taking_two_bears(take: impl FnOnce(&mut Cx, ObjectId, [ObjectId; 2])) -> [ObjectId; 2] {
+    let (mut game, table) = game();
+    game.verify = true;
+    let bears = [put(&mut game, table, &BEAR, YOU), put(&mut game, table, &BEAR, YOU)];
+    let spell = put(&mut game, table, &BEAR, THEM);
+    let mut cx = cx(&mut game);
+    cx.g.check = crate::StateCheck { depth: 1, resolving: Some(spell), ..crate::StateCheck::NONE };
+    take(&mut cx, spell, bears);
+    assert_eq!(bears.map(|bear| cx.s().obj(bear).controller), [THEM; 2]);
+    bears
+}
+
+/// Under the verifier, two changes of control one after the other with nothing said between them - neither that they are
+/// one action nor that an instruction ended (CR 608.2c, 603.2c) - are refused, though each records an event of its own:
+/// those are what the effects beginning did, not instructions.
+#[test]
+#[should_panic(expected = "changed the game twice with no event between")]
+fn two_changes_of_control_with_nothing_said_between_are_caught() {
+    resolution_taking_two_bears(|cx, spell, bears| {
+        for bear in bears {
+            cantrip_api::Game::gain_control(cx, spell, bear, THEM, Duration::Indefinite);
+        }
+    });
+}
+
+/// The same two said to be one action, or two sentences, are accepted.
+#[test]
+fn changes_of_control_said_to_be_one_action_or_two_sentences_are_accepted() {
+    resolution_taking_two_bears(|cx, spell, bears| {
+        cantrip_api::Game::gain_control_of_all(cx, spell, &bears, THEM, Duration::Indefinite);
+    });
+    resolution_taking_two_bears(|cx, spell, bears| {
+        for bear in bears {
+            cantrip_api::Game::gain_control(cx, spell, bear, THEM, Duration::Indefinite);
+            cantrip_api::Game::end_sentence(cx);
+        }
+    });
+}
+
 /// An instruction that panics leaves settling as it found it: a host that catches the panic goes on with the game.
 #[test]
 fn a_panicking_instruction_does_not_leave_settling_held() {
