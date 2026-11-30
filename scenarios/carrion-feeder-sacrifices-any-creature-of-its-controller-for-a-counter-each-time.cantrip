@@ -1,0 +1,87 @@
+# Carrion Feeder: "This creature can't block. Sacrifice a creature: Put a +1/+1 counter on this creature." (CR 509.1b,
+# 602.2b, 701.21a, 122.1a.) Turn 1: with only the Mox Pearl untapped it can't be cast; the Swamp's {B} casts it,
+# leaving the Pearl's {W}, which then casts Doomed Traveler. The ability costs no mana and no tap: with every source
+# tapped, Bot1 activates it the turn the Feeder entered, three times in all. The Pearl and the Swamp are no creatures,
+# so no sacrifice. The Traveler dies (its own dies trigger makes a Spirit), then the Spirit token goes: one counter
+# each. Turn 2: Raging Goblin (haste) attacks; the Feeder can't block it, the Ornithopter can. With blockers declared,
+# at instant speed on Bot2's turn, Bot1 sacrifices the Ornithopter - not Bot2's Goblin - for a third counter. The
+# Goblin stays blocked and deals no damage. Turn 3: the Feeder, 4/4, attacks: it can't block, but it can attack.
+
+[Bot1 Deck]
+Mox Pearl
+Swamp
+Carrion Feeder
+Doomed Traveler
+Ornithopter
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Carrion Feeder.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+? Bot1.Mana = {W}
+Bot1.Hand.Doomed Traveler.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Swamp)
+Bot1.Choose(Doomed Traveler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carrion Feeder.Counters.PlusOnePlusOne = 1
+? Bot1.Graveyard = Doomed Traveler
+? Bot1.Battlefield.Spirit Token.Token = true
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Spirit Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carrion Feeder.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Carrion Feeder.Tapped = false
+? Bot1.Battlefield = Carrion Feeder; Mox Pearl; Ornithopter; Swamp
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin > Bot1)
+! Bot1.Block(Carrion Feeder > Raging Goblin)
+Bot1.Block(Ornithopter > Raging Goblin)
+Bot1.Battlefield.Carrion Feeder.Activate
+! Bot1.Choose(Raging Goblin)
+Bot1.Choose(Ornithopter)
+? Turn = 2
+? Step = Blockers
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carrion Feeder.Counters.PlusOnePlusOne = 3
+[T3 Bot1.Main1]
+Bot1.Attack(Carrion Feeder > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot1.Battlefield.Carrion Feeder.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Carrion Feeder.Power = 4
+Bot1.Battlefield.Carrion Feeder.Toughness = 4
+Bot1.Battlefield.Carrion Feeder.Colors = Black
+Bot1.Battlefield.Carrion Feeder.Types = Creature
+Bot1.Battlefield.Carrion Feeder.Subtypes = Zombie
+Bot1.Graveyard = Ornithopter; Doomed Traveler

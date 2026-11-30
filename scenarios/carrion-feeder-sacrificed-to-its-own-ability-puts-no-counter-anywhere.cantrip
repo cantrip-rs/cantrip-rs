@@ -1,0 +1,46 @@
+# Carrion Feeder may sacrifice itself to its own ability (CR 701.21a: any creature its controller controls), and the
+# counter then has nothing to go on: "this creature" is the Feeder that was, and it left the battlefield (CR 400.7).
+# Bot1 has two Feeders. The first sacrifices the Ornithopter; in response it sacrifices itself. Both abilities resolve
+# and put no counter on anything - not on the other Feeder, which shares its name.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Carrion Feeder
+Carrion Feeder
+Ornithopter
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Carrion Feeder#1.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Battlefield.Carrion Feeder#1.Activate
+Bot1.Choose(Carrion Feeder#1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Carrion Feeder; Ornithopter
+Bot1.Battlefield = Carrion Feeder; Mox Jet; Swamp
+Bot1.Battlefield.Carrion Feeder.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Carrion Feeder.Power = 1
