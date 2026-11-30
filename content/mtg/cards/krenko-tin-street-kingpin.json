@@ -1,0 +1,8 @@
+{
+  "name": "Krenko, Tin Street Kingpin",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Goblin",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever Krenko attacks, put a +1/+1 counter on it, then create a number of 1/1 red Goblin creature tokens equal to Krenko's power."
+}

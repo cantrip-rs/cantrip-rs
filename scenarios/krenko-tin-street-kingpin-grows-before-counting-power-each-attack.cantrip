@@ -1,0 +1,40 @@
+# Krenko, Tin Street Kingpin (1/2) attacks on turn 3: the +1/+1 counter goes on first (CR 608.2c, "then"), so its power is 2
+# and it makes two 1/1 red Goblin tokens, not one; they are not attacking. On turn 5 it attacks again as a 3/4 and makes
+# three more, five Goblins in all. The turn-2 pass shows nothing happens off an attack (no tokens before turn 3).
+
+[Bot1 Deck]
+Black Lotus
+Krenko, Tin Street Kingpin
+Plains x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Krenko, Tin Street Kingpin.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Krenko, Tin Street Kingpin
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Krenko, Tin Street Kingpin > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Krenko, Tin Street Kingpin.Power = 2
+? Bot1.Battlefield = Goblin Token; Goblin Token; Krenko, Tin Street Kingpin
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Krenko, Tin Street Kingpin > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Krenko, Tin Street Kingpin.Power = 3
+
+[Expect]
+Bot1.Battlefield.Krenko, Tin Street Kingpin.Power = 3
+Bot1.Battlefield.Krenko, Tin Street Kingpin.Toughness = 4
+Bot1.Battlefield.Krenko, Tin Street Kingpin.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Count = 6
+Combat.Attackers = Krenko, Tin Street Kingpin > Bot2

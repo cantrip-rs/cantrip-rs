@@ -1,0 +1,52 @@
+# Krenko, Tin Street Kingpin attacks on turn 3, grows to a 2/3 and makes two Goblin tokens. On turn 5 it attacks again and Bot2 Lightning Bolts it in response to the trigger. It is gone when the trigger
+# resolves, so no +1/+1 counter goes on a new object (CR 400.7), and its power is the 2 it last had on the battlefield (CR
+# 608.2h, ruling 2019-05-03): two more Goblin tokens, four in all - not one (the card's printed power in the graveyard),
+# three (a counter that still counted) or none.
+
+[Bot1 Deck]
+Black Lotus
+Krenko, Tin Street Kingpin
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Mountain x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Krenko, Tin Street Kingpin.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Krenko, Tin Street Kingpin > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Krenko, Tin Street Kingpin.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Krenko, Tin Street Kingpin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Krenko, Tin Street Kingpin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Krenko, Tin Street Kingpin; Black Lotus
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Goblin Token; Goblin Token; Goblin Token; Goblin Token
+Bot1.Graveyard = Krenko, Tin Street Kingpin; Black Lotus
+Bot1.Battlefield.Goblin Token#4.Colors = Red
+Bot1.Battlefield.Goblin Token#4.Power = 1
+Bot1.Battlefield.Goblin Token#4.Toughness = 1
+Bot1.Battlefield.Goblin Token#4.Tapped = false

@@ -1,0 +1,37 @@
+# Artificial Evolution changes the creature type word Goblin to Elf in Krenko's text, so its trigger makes Elf tokens, not
+# Goblins (CR 612.2a, 612.4). Krenko attacks as a 2/3 and makes two 1/1 Elf tokens; none of the battlefield is a Goblin token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Krenko, Tin Street Kingpin
+Artificial Evolution
+Plains x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Krenko, Tin Street Kingpin.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Krenko, Tin Street Kingpin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Krenko, Tin Street Kingpin > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Elf Token; Elf Token; Krenko, Tin Street Kingpin; Mox Sapphire
+Bot1.Battlefield.Elf Token#1.Subtypes = Elf
+Bot1.Battlefield.Elf Token#2.Subtypes = Elf
+Bot1.Battlefield.Count = 4
