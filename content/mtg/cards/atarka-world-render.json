@@ -1,0 +1,12 @@
+{
+  "name": "Atarka, World Render",
+  "manaCost": "{5}{R}{G}",
+  "type": "Legendary Creature — Dragon",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "Flying, trample\nWhenever a Dragon you control attacks, it gains double strike until end of turn.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}

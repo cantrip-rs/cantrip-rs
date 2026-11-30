@@ -1,0 +1,53 @@
+# Atarka, World Render: "Whenever a Dragon you control attacks, it gains double strike until end of turn" (CR 508.1m, 603.2):
+# two Dragons declared as attackers together trigger it twice, once for each, and each gains double strike itself - not once
+# for the batch. Turn 1 Dragon Engine (a Dragon Construct), turn 3 Atarka; turn 5 both attack: Atarka 6 x 2 = 12 and
+# Dragon Engine 1 x 2 = 2. Bot2: 20 - 14 = 6.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Black Lotus
+Dragon Engine
+Atarka, World Render
+Plains x14
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dragon Engine.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Atarka, World Render.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Atarka, World Render > Bot2; Dragon Engine > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Atarka, World Render.Keywords = DoubleStrike; Flying; Trample
+? Bot1.Battlefield.Dragon Engine.Keywords = DoubleStrike
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6

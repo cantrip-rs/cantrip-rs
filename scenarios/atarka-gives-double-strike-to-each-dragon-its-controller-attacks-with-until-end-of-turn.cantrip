@@ -1,0 +1,86 @@
+# Atarka, World Render: "Flying, trample. Whenever a Dragon you control attacks, it gains double strike until end of turn."
+# Turn 3 Atarka arrives. Turn 4 Bot2's Dragon Engine (a Dragon Bot1 does not control) attacks for 1: no double strike.
+# Turn 5 Bot1 attacks with Atarka (a Dragon) and Balduvian Bears (not one): Atarka gains double strike (6 x 2 = 12, flying)
+# and the Bears, 2, do not. On turn 6 Atarka has lost it (until end of turn). Turn 7 Dragon Engine (1 x 2) attacks with the
+# Bears (2) while Atarka stays home. Bot2: 20 - 12 - 2 - 2 - 2 = 2. Bot1: 20 - 1 = 19.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Black Lotus
+Balduvian Bears
+Atarka, World Render
+Dragon Engine
+Plains x14
+
+[Bot2 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Mox Ruby
+Dragon Engine
+Plains x2
+Plains x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Balduvian Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Engine.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Atarka, World Render.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Dragon Engine > Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Dragon Engine.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Atarka, World Render > Bot2; Balduvian Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Atarka, World Render.Keywords = DoubleStrike; Flying; Trample
+? Bot1.Battlefield.Balduvian Bears.Keywords = (absent)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Engine.Cast
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Atarka, World Render.Keywords = Flying; Trample
+[T7 Bot1.Main1]
+Bot1.Attack(Dragon Engine > Bot2; Balduvian Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Engine.Keywords = DoubleStrike
+? Bot1.Battlefield.Balduvian Bears.Keywords = (absent)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 2
