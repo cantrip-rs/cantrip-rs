@@ -2218,14 +2218,15 @@ pub fn creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> 
     }
 }
 
-/// "Whenever a creature you control with power 4 or greater enters" (CR 603.6a): any creature, this one included, under your
-/// control as it entered, whose power as it entered is 4 or more - the static abilities that apply to it and the counters it
-/// entered with count (the 2019-05-03 ruling on Kiora, Behemoth Beckoner). Garruk, Curse Breaker and Kiora, Behemoth
-/// Beckoner print it.
-pub fn creature_with_power_four_or_more_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+/// "Whenever a creature you control with power `N` or greater enters" (CR 603.6a): any creature, this one included, under your
+/// control as it entered, whose power as it entered is `N` or more - the static abilities that apply to it and the counters it
+/// entered with count, and a spell or ability that raises its power after it entered does not (the 2019-05-03 ruling on Kiora,
+/// Behemoth Beckoner, the 2025-10-02 ruling on Elemental Bond). Garruk, Curse Breaker and Kiora, Behemoth Beckoner print it with
+/// 4 (`CREATURE_WITH_POWER_FOUR_OR_MORE_YOU_CONTROL_ENTERS`), Elemental Bond with 3.
+pub fn creature_you_control_with_power_at_least_enters<const N: i32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     creature_you_control_enters(q, me, event)?;
     let Event::ZoneChange { new, .. } = event else { return None };
-    if q.chars(*new).power.is_some_and(|p| p >= 4) { Fired::PLAIN } else { None }
+    if q.chars(*new).power.is_some_and(|p| p >= N) { Fired::PLAIN } else { None }
 }
 
 /// "Whenever another creature you control with power `MIN` or greater and `MAX` or less enters" (CR 603.6a): a creature other than this
@@ -3278,7 +3279,7 @@ pub const EACH_BEGINNING_OF_COMBAT: Trigger = when(EventMask::STEP_BEGAN, each_b
 pub const EACH_END_STEP: Trigger = when(EventMask::STEP_BEGAN, each_end_step);
 pub const END_OF_COMBAT: Trigger = when(EventMask::STEP_BEGAN, end_of_combat);
 pub const CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_enters);
-pub const CREATURE_WITH_POWER_FOUR_OR_MORE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_with_power_four_or_more_you_control_enters);
+pub const CREATURE_WITH_POWER_FOUR_OR_MORE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_with_power_at_least_enters::<4>);
 pub const CREATURE_YOU_CONTROL_ATTACKS: Trigger = when_asked(EventMask::ATTACKS, creature_you_control_attacks);
 
 /// "Whenever a commander you control enters or attacks" (CR 603.2, 903.3): a permanent that is a player's designated commander
