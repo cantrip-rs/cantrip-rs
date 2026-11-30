@@ -1345,6 +1345,17 @@ pub static CAT_LIFELINK: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// A 1/1 white Vampire creature token with lifelink (CR 111). Preacher of the Schism and Charismatic Conqueror create this exact
+/// token (Legion's Landing, Martyr of Dusk, Mavren Fein, Paladin of the Bloodstained and Squire's Devotion print it too).
+pub static VAMPIRE_LIFELINK: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Lifelink]),
+    ..token!(Vampire)
+};
+
 /// A 1/2 white Moogle creature token with lifelink (CR 111). Moogles' Valor and Mog, Moogle Warrior create this exact token.
 pub static MOOGLE_1_2_LIFELINK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),

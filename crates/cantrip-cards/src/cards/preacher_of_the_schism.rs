@@ -10,19 +10,9 @@ fn attacks_while_you_have_most_life(q: &dyn Query, me: &Asker, event: &Event) ->
     }
 }
 
-/// A 1/1 white Vampire creature token with lifelink.
-static VAMPIRE: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(1),
-    toughness: Some(1),
-    keywords: Keywords::of(&[Keyword::Lifelink]),
-    ..token!(Vampire)
-};
-
 /// "Create a 1/1 white Vampire creature token with lifelink."
 fn create_vampire(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &VAMPIRE, 1)?;
+    tokens::create(g, item.controller, &tokens::VAMPIRE_LIFELINK, 1)?;
     Ok(())
 }
 
@@ -42,4 +32,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::PREACHER_OF_THE_SCHISM
 };
 
-pub static EXTRA: &[&CardDef] = &[&VAMPIRE];
+pub static EXTRA: &[&CardDef] = &[&tokens::VAMPIRE_LIFELINK];
