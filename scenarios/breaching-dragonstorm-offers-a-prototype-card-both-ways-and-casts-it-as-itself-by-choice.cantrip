@@ -1,0 +1,48 @@
+# Breaching Dragonstorm exiles Phyrexian Fleshgorger, the first nonland card under the Mountain: "you may cast it without paying
+# its mana cost if that spell's mana value is 8 or less" - both spells the card could be are (the card itself 7, prototyped 3:
+# CR 718.3, 718.3b), so Bot1 is asked which, and the choice is theirs (the ruling: an effect that lets you cast a card without
+# paying its mana cost lets you cast it normally or prototyped). Bot1 casts it as itself: a colorless 7/5 with mana value 7, not
+# prototyped (CR 718.4). The Mountain stays exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Breaching Dragonstorm
+Island
+Island
+Island
+Mountain
+Phyrexian Fleshgorger
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Breaching Dragonstorm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Phyrexian Fleshgorger)
+? Stack.Phyrexian Fleshgorger.ManaValue = 7
+? Stack.Phyrexian Fleshgorger.Prototyped = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Jet; Breaching Dragonstorm; Phyrexian Fleshgorger
+Bot1.Battlefield.Phyrexian Fleshgorger.Power = 7
+Bot1.Battlefield.Phyrexian Fleshgorger.Toughness = 5
+Bot1.Battlefield.Phyrexian Fleshgorger.Colors = (absent)
+Bot1.Battlefield.Phyrexian Fleshgorger.ManaValue = 7
+Bot1.Battlefield.Phyrexian Fleshgorger.Prototyped = (absent)
+Exile = Mountain
+Bot1.Hand = Island; Island; Island

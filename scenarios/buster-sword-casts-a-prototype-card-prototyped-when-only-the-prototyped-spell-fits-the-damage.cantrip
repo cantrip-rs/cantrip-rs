@@ -1,0 +1,49 @@
+# Buster Sword's free cast reaches a prototype card's prototyped spell (CR 718.3, 718.3a, 118.9; the ruling: casting prototyped is no
+# alternative cost, so "without paying its mana cost" applies to it). The Ornithopter (0/2, +3/+2) deals 3 damage, and the only
+# spell in hand is Phyrexian Fleshgorger: the card has mana value 7 (CR 718.4), over the damage, but prototyped it is a spell of
+# mana value 3 (CR 718.3b), exactly the damage, so it is offered and cast prototyped - no face question, the {7} spell not fitting.
+# It becomes a black 3/3 with mana value 3, a prototyped permanent with its menace and lifelink (CR 718.3b, 718.5).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Buster Sword
+Phyrexian Fleshgorger
+Plains x14
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Buster Sword.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Buster Sword.Activate(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Choose(Phyrexian Fleshgorger)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Phyrexian Fleshgorger.Power = 3
+Bot1.Battlefield.Phyrexian Fleshgorger.Toughness = 3
+Bot1.Battlefield.Phyrexian Fleshgorger.Colors = Black
+Bot1.Battlefield.Phyrexian Fleshgorger.ManaValue = 3
+Bot1.Battlefield.Phyrexian Fleshgorger.Prototyped = true
+Bot1.Battlefield.Phyrexian Fleshgorger.Keywords = Lifelink; Menace
+Bot1.Hand.Count = 1
+Stack.Count = 0

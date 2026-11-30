@@ -171,6 +171,8 @@ fn printed_label_text_in(table: &'static CardTable, label: &Label) -> &'static s
     let cards = || table;
     match *label {
         Label::Card(card, i) | Label::Option(card, i) | Label::WordedCard(card, i, _) | Label::WordedOption(card, i, _) => cards().get(card).labels.get(i as usize).copied().unwrap_or(""),
+        // A prototyped face shares its card's name (CR 718.5), so it is named as its cast is: by its prototype line.
+        Label::Face(card) if cards().get(card).prototyped => cards().get(card).prototype.map_or(cards().get(card).name, |p| p.text),
         Label::Name(card) | Label::Face(card) => cards().get(card).name,
         Label::Fused(_) => "Fuse: both halves",
         Label::Mutate { on_top: true } => "Put it on top",

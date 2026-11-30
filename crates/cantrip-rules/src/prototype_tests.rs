@@ -51,13 +51,23 @@ static RECURSION: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Red spells can't be cast" (CR 101.2, 601.3): judged on the spell the card would be (CR 601.3e, 718.3a).
+fn no_red_spells(q: &dyn Query, _: &Asker, _: PlayerId, spell: ObjectId) -> bool {
+    !q.chars(spell).colors.has(Color::Red)
+}
+static RED_WARDEN: CardDef =
+    CardDef { name: "Prototype Test Red Warden", types: TypeSet::of(&[CardType::Enchantment]), spell_rules: &[no_red_spells], ..CardDef::BLANK };
+
+/// A sorcery of yours, put on the stack to resolve: the effect that casts the card (CR 608.2g).
+static CASTER: CardDef = CardDef { name: "Prototype Test Caster", types: TypeSet::of(&[CardType::Sorcery]), ..CardDef::BLANK };
+
 fn cx(game: &mut Game) -> Cx<'_> {
     Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 
 /// Your main phase with priority and an empty stack.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &AUTOMATON, &OMNISCIENT, &RECURSION])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &AUTOMATON, &OMNISCIENT, &RECURSION, &RED_WARDEN, &CASTER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -297,4 +307,37 @@ fn a_permission_judged_on_the_prototyped_face_casts_it_from_the_graveyard() {
     let spell = cast(&mut g, card, WAY_PROTOTYPE);
     assert_eq!(g.state.player(YOU).pool.total(), 4, "it cost {{2}}{{R}}");
     assert_prototyped(&g, spell);
+}
+
+/// Each way an effect of yours resolving could cast `card` (CR 608.2g), with the mana value of the spell it would be.
+fn ways_during_resolution(g: &mut Game, card: ObjectId) -> Vec<(u8, u32)> {
+    let caster = g.cards.id_of(&CASTER);
+    let id = g.state.push_obj(Obj::new(caster, YOU, Zone::STACK));
+    g.state.zone_push(Zone::STACK, id);
+    g.state.stack_push(crate::actions::stack_item(StackKind::Spell, id, AbilityRef { card: caster, index: 0 }, YOU, &[]));
+    let serial = g.state.stack.last().expect("the caster").serial;
+    g.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
+    let frame = g.state.agenda.len() - 1;
+    let mut resolving = Cx { g, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    crate::actions::cast_ways_during_resolution(&mut resolving, card, YOU).iter().map(|w| (w.way, w.mana_value)).collect()
+}
+
+/// CR 718.3, 718.3b, 608.2g: an effect that casts the card as it resolves may cast it as itself (mana value 7) or prototyped
+/// (mana value 3), the way a cast with priority may - so "without paying its mana cost" reaches either (the ruling).
+#[test]
+fn an_effect_may_cast_a_prototype_card_either_way() {
+    let mut g = game();
+    let card = put(&mut g, &AUTOMATON, Zone::hand(YOU));
+    assert_eq!(ways_during_resolution(&mut g, card), vec![(0, 7), (WAY_PROTOTYPE, 3)]);
+}
+
+/// CR 718.3a, 601.3e, 101.2: each way is judged as the spell it would be, so "red spells can't be cast" leaves an effect only
+/// the card itself, colorless, to cast - not the red prototyped spell.
+#[test]
+fn a_ban_on_the_prototyped_spell_leaves_an_effect_the_card_itself() {
+    let mut g = game();
+    put(&mut g, &RED_WARDEN, Zone::BATTLEFIELD);
+    g.state.see_statics();
+    let card = put(&mut g, &AUTOMATON, Zone::hand(YOU));
+    assert_eq!(ways_during_resolution(&mut g, card), vec![(0, 7)]);
 }

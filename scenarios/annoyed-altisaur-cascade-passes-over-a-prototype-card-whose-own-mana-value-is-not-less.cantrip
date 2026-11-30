@@ -1,0 +1,33 @@
+# Cascade judges the exiled card by its own characteristics (CR 702.85a, 718.4): Annoyed Altisaur (mana value 7) exiles Phyrexian
+# Fleshgorger, a card of mana value 7 in exile - not less than 7, though the spell it could be cast prototyped would have mana
+# value 3 (CR 718.3b) - so the cascade goes on past it to Ornithopter (mana value 0), which Bot1 casts for nothing. The
+# Fleshgorger, exiled and not cast, goes to the bottom of the library.
+
+[Bot1 Deck]
+Black Lotus x3
+Annoyed Altisaur
+Island x3
+Phyrexian Fleshgorger
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Annoyed Altisaur.Cast
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Annoyed Altisaur; Ornithopter
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Phyrexian Fleshgorger
+Exile =

@@ -13289,8 +13289,8 @@ pub fn could_cast_during_resolution(cx: &mut Cx, card: ObjectId, player: PlayerI
 /// Each way `player` (the resolving effect's controller, or the player it names: `CastTerms::caster`) could cast `card` now (CR 608.2g), each face judged alone (CR 709.3a, 715.3a,
 /// 712.8a): the card itself unless it is a land or a split card (whose halves are what is cast, CR 709.3), a split card's two
 /// halves (an aftermath half only from a graveyard, CR 702.127a), an Adventurer's Adventure, an omen card's Omen (CR 720.3a),
-/// and a modal double-faced card's
-/// back face. A fused cast (CR 702.102a: a fuse split card cast from its owner's hand, both halves at once, its mana value the
+/// a modal double-faced card's back face, and a prototype card's prototyped face (CR 718.3, `WAY_PROTOTYPE`, its mana value
+/// the prototype's, CR 718.3b). A fused cast (CR 702.102a: a fuse split card cast from its owner's hand, both halves at once, its mana value the
 /// sum of theirs, CR 702.102c, 709.4b) is a way too, from a hand only: the ruling has a fuse card cast from a hand without
 /// paying its mana cost cast fused.
 ///
@@ -13388,16 +13388,14 @@ fn cast_ways_where_it_is(cx: &Cx, card: ObjectId, player: PlayerId) -> Vec<CastW
     if !def.is(CardType::Land) && castable(def) {
         ways.push(CastWay { way: 0, face: obj.card, mana_value: cx.mana_value(card) });
     }
-    for (way, inset) in def.inset_faces() {
-        if castable(inset) {
-            ways.push(CastWay { way, face: cx.card_id(inset), mana_value: inset.cost.mana_value() });
+    // Its other faces, as a cast with priority offers them (`faces_to_cast`): an Adventure, an Omen, a modal double-faced
+    // card's back face and a prototype card's prototyped face, each judged alone (CR 715.3a, 720.3, 712.8a, 718.3a) with its
+    // own mana value - the prototyped spell's is its prototype's (CR 718.3b). Casting prototyped is no alternative cost, so
+    // an effect that casts the card "without paying its mana cost" may cast it either way (the ruling).
+    for (way, face) in faces_to_cast(def).filter(|&(way, _)| way != 0) {
+        if castable(face) {
+            ways.push(CastWay { way, face: cx.card_id(face), mana_value: face.cost.mana_value() });
         }
-    }
-    if let Some(back) = def.back
-        && back.has_cost
-        && castable(back)
-    {
-        ways.push(CastWay { way: WAY_BACK_FACE, face: cx.card_id(back), mana_value: back.cost.mana_value() });
     }
     ways
 }
