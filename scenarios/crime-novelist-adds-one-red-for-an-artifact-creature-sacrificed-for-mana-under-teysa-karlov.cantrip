@@ -1,0 +1,57 @@
+# Crime Novelist: "Whenever you sacrifice an artifact" has the sacrifice as its trigger event (CR 701.21a), not the dying, so Teysa
+# Karlov ("if a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an additional
+# time") does not double it (the rulings of Teysa Karlov) - here as a triggered mana ability (CR 605.1b), the sacrifice paying
+# Ashnod's Altar's mana ability. The engine tells it from the trigger condition, with no word from the card. Turn 1: Teysa Karlov and
+# Ornithopter. Turn 3: Crime Novelist. Turn 5: Ashnod's Altar sacrifices Ornithopter: {C}{C} and one {R}, one +1/+1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Teysa Karlov
+Crime Novelist
+Ornithopter
+Ashnod's Altar
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Teysa Karlov.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crime Novelist.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ornithopter)
+? Bot1.Mana = {R}{C}{C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Crime Novelist.Power = 2
+Bot1.Battlefield.Crime Novelist.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Ornithopter; Black Lotus

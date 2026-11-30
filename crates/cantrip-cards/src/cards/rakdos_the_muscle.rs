@@ -33,7 +33,6 @@ pub static CARD: CardDef = CardDef {
             exile_and_play,
             "Whenever you sacrifice another creature, exile cards equal to its mana value from the top of target player's library. Until your next end step, you may play those cards, and mana of any type can be spent to cast those spells.",
         )
-        .on_sacrifice()
         .targets(&[targets::PLAYER]),
         ability(
             sacrifice(1, targets::filters::another_creature),

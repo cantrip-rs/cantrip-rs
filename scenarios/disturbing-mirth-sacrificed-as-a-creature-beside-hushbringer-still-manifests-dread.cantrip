@@ -1,0 +1,62 @@
+# Disturbing Mirth: "When you sacrifice this enchantment" has the sacrifice as its trigger event (CR 701.21a), not the dying, so
+# Hushbringer ("creatures ... dying don't cause abilities to trigger") does not stop it even while Opalescence makes the enchantment
+# a 2/2 creature that dies as it is sacrificed (Hushbringer's rulings: "whenever you sacrifice a creature" still triggers). The
+# engine tells it from the trigger condition, with no word from the card. Turn 1: Disturbing Mirth (with nothing else to sacrifice),
+# then Opalescence. Turn 3: Hushbringer and Viscera Seer, which sacrifices Disturbing Mirth: dread is manifested, one Swamp face down
+# onto the battlefield and the other into the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Disturbing Mirth
+Opalescence
+Hushbringer
+Viscera Seer
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Disturbing Mirth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hushbringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Disturbing Mirth.Power = 2
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Disturbing Mirth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = ; Hushbringer; Mox Jet; Mox Pearl; Mox Ruby; Opalescence; Viscera Seer
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..FaceDownName = Swamp
+Bot1.Battlefield..Power = 2
+Bot1.Graveyard = Swamp; Disturbing Mirth; Black Lotus

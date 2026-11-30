@@ -1,0 +1,58 @@
+# Carrot Cake: "When this artifact enters and when you sacrifice it" has the sacrifice as its second trigger event (CR 701.21a), not
+# the dying, so Hushbringer ("creatures ... dying don't cause abilities to trigger") does not stop it even while Animate Artifact
+# makes the Cake a 2/2 creature that dies as it is sacrificed (Hushbringer's rulings: "whenever you sacrifice a creature" still
+# triggers). The engine tells it from the trigger condition, with no word from the card. Turn 1: Carrot Cake (a Rabbit as it
+# enters), then Animate Artifact on it. Turn 3: Hushbringer and Viscera Seer, which sacrifices the Cake: a second Rabbit.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Carrot Cake
+Animate Artifact
+Hushbringer
+Viscera Seer
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrot Cake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Animate Artifact.Cast(Carrot Cake)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hushbringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Carrot Cake.Power = 2
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Carrot Cake)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Hushbringer; Mox Jet; Mox Pearl; Mox Ruby; Rabbit Token; Rabbit Token; Viscera Seer
+Bot1.Graveyard = Animate Artifact; Carrot Cake; Black Lotus

@@ -19,7 +19,6 @@ pub static CARD: CardDef = CardDef {
             tokens::create_an_ally,
             "Whenever you sacrifice a permanent during your turn, create a 1/1 white Ally creature token. This ability triggers only once each turn.",
         )
-        .on_sacrifice()
         .triggers_each_turn(1),
     ],
     ..oracle::TOLLS_OF_WAR

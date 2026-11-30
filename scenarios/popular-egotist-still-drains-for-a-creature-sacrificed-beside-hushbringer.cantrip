@@ -1,0 +1,50 @@
+# Popular Egotist: "Whenever you sacrifice a permanent" has the sacrifice as its trigger event (CR 701.21a), not the creature dying,
+# so Hushbringer ("creatures ... dying don't cause abilities to trigger") does not stop it (Hushbringer's rulings: "whenever you
+# sacrifice a creature" still triggers). The engine tells it from the trigger condition, with no word from the card. Turn 1:
+# Popular Egotist, Hushbringer and Gingerbrute. Turn 3: Gingerbrute sacrifices itself for 3 life, and the Egotist drains 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Popular Egotist
+Hushbringer
+Gingerbrute
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Popular Egotist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hushbringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gingerbrute.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gingerbrute.Activate(Ability: You gain 3 life)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 19
+Bot1.Graveyard = Gingerbrute; Black Lotus

@@ -11,7 +11,6 @@ pub static CARD: CardDef = CardDef {
             return_this_to_hand,
             "When you sacrifice a Clue, return this card from your graveyard to your hand.",
         )
-        .on_sacrifice()
         .functions_in(IN_A_GRAVEYARD),
     ],
     ..oracle::CURIOUS_CADAVER

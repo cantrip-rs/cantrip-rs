@@ -34,8 +34,7 @@ pub static CARD: CardDef = CardDef {
             when_asked(EventMask::ZONE_CHANGE, triggers::you_sacrifice_a_subtype::<{ lands::sub(Subtype::Food) }>),
             search_and_go_to_the_bottom,
             "Whenever you sacrifice a Food, you may search your library for a basic land card and put it onto the battlefield tapped. If you search your library this way, put this creature on the bottom of its owner's library, then shuffle.",
-        )
-        .on_sacrifice(),
+        ),
     ],
     ..oracle::UNLUCKY_CABBAGE_MERCHANT
 };

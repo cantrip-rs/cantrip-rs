@@ -11,8 +11,7 @@ pub static CARD: CardDef = CardDef {
             triggers::YOU_SACRIFICE_ANOTHER_PERMANENT,
             effects::creatures_you_control_get::<1, 0>,
             "Whenever you sacrifice another permanent, creatures you control get +1/+0 until end of turn.",
-        )
-        .on_sacrifice(),
+        ),
     ],
     ..oracle::ZHAO_RUTHLESS_ADMIRAL
 };

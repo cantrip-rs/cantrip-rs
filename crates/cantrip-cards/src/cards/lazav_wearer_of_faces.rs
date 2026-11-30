@@ -39,8 +39,7 @@ pub static CARD: CardDef = CardDef {
             when_asked(EventMask::ZONE_CHANGE, triggers::you_sacrifice_a_subtype::<{ lands::sub(Subtype::Clue) }>),
             become_copy_of_exiled,
             "Whenever you sacrifice a Clue, you may have Lazav become a copy of a creature card exiled with it until end of turn.",
-        )
-        .on_sacrifice(),
+        ),
     ],
     ..oracle::LAZAV_WEARER_OF_FACES
 };

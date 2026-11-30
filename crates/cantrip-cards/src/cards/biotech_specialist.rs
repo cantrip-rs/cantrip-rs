@@ -17,7 +17,6 @@ pub static CARD: CardDef = CardDef {
             effects::damage_first_target::<2>,
             "Whenever you sacrifice an artifact, this creature deals 2 damage to target opponent.",
         )
-        .on_sacrifice()
         .targets(&[targets::OPPONENT]),
     ],
     ..oracle::BIOTECH_SPECIALIST

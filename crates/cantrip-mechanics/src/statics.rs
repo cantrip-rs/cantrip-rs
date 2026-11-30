@@ -849,14 +849,15 @@ pub fn entering(event: &Event) -> Option<ObjectId> {
 /// Whether an event is a creature dying that causes this ability to trigger (CR 700.4, 603.10a): a creature put into a
 /// graveyard from the battlefield, judged as it last existed there (a land that had become a creature dies as a creature).
 /// Two abilities the event matches are not caused by the dying (the rulings of Hushbringer, Teysa Karlov and Drivnod): one
-/// whose trigger event is the sacrifice that caused it (CR 701.21a, "whenever you sacrifice a creature"), and the dying card's
-/// own ability that triggers when it is put into a graveyard from anywhere, which functions from the graveyard it reached.
+/// whose trigger event is the sacrifice that caused it (CR 701.21a, "whenever you sacrifice a creature"; the engine tells it
+/// from its condition, `Triggering::on_sacrifice`), and the dying card's own ability that triggers when it is put into a
+/// graveyard from anywhere, which functions from the graveyard it reached.
 /// Hushbringer ("creatures ... dying don't cause abilities to trigger"), Teysa Karlov and Drivnod, Carnage Dominus ("if a
 /// creature dying causes a triggered ability ... to trigger") ask it.
 pub fn creature_dying(q: &dyn Query, event: &Event, triggering: &Triggering) -> bool {
     match *event {
         Event::ZoneChange { old, new, from, to, .. } if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) => {
-            q.chars(old).is(CardType::Creature) && !triggering.def.on_sacrifice && triggering.source != new
+            q.chars(old).is(CardType::Creature) && triggering.source != new && !triggering.on_sacrifice(event)
         }
         _ => false,
     }

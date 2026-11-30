@@ -11,8 +11,7 @@ pub static CARD: CardDef = CardDef {
             when_asked(EventMask::ZONE_CHANGE, triggers::you_sacrifice_a_subtype::<{ lands::sub(Subtype::Food) }>),
             |g, item| tokens::create_tapped_treasure(g, item.controller),
             "Whenever you sacrifice a Food, create a tapped Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
-        )
-        .on_sacrifice(),
+        ),
     ],
     ..oracle::NUKA_COLA_VENDING_MACHINE
 };

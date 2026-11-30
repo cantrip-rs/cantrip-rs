@@ -10,8 +10,7 @@ pub static CARD: CardDef = CardDef {
             when_asked(EventMask::ZONE_CHANGE, triggers::you_sacrifice_a_subtype::<{ lands::sub(Subtype::Food) }>),
             tokens::create_rats_that_cant_block::<1>,
             "Whenever you sacrifice a Food, create a 1/1 black Rat creature token with \"This token can't block.\"",
-        )
-        .on_sacrifice(),
+        ),
     ],
     ..oracle::EXPERIMENTAL_CONFECTIONER
 };

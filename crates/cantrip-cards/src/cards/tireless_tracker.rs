@@ -16,8 +16,7 @@ pub static CARD: CardDef = CardDef {
             when_asked(EventMask::ZONE_CHANGE, triggers::you_sacrifice_a_subtype::<{ lands::sub(Subtype::Clue) }>),
             plus_one_counter_on_this,
             "Whenever you sacrifice a Clue, put a +1/+1 counter on Tireless Tracker.",
-        )
-        .on_sacrifice(),
+        ),
     ],
     ..oracle::TIRELESS_TRACKER
 };

@@ -1,0 +1,56 @@
+# Pirate Peddlers: "Whenever you sacrifice another permanent" has the sacrifice as its trigger event (CR 701.21a), not the dying, so
+# Teysa Karlov ("if a creature dying causes a triggered ability of a permanent you control to trigger, that ability triggers an
+# additional time") does not double it (the rulings of Teysa Karlov). The engine tells it from the trigger condition, with no word
+# from the card. Turn 1: Teysa Karlov, Viscera Seer and Gingerbrute. Turn 3: Pirate Peddlers, then Viscera Seer sacrifices
+# Gingerbrute: one +1/+1 counter, a 3/3, not a 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Teysa Karlov
+Viscera Seer
+Gingerbrute
+Pirate Peddlers
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Teysa Karlov.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gingerbrute.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pirate Peddlers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Gingerbrute)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Pirate Peddlers.Power = 3
+Bot1.Battlefield.Pirate Peddlers.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Gingerbrute; Black Lotus

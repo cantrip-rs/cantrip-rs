@@ -61,7 +61,6 @@ pub static CARD: CardDef = CardDef {
             effects::target_player_mills::<2>,
             "Whenever you sacrifice a permanent, target player mills two cards.",
         )
-        .on_sacrifice()
         .targets(&[targets::PLAYER]),
         class::level_three("{2}{B}", "{2}{B}: Level 3"),
         triggered(

@@ -15,8 +15,7 @@ pub static CARD: CardDef = CardDef {
             YOU_SACRIFICE_AN_ARTIFACT,
             effects::plus_one_counter_on_this,
             "Whenever you sacrifice an artifact, put a +1/+1 counter on this creature.",
-        )
-        .on_sacrifice(),
+        ),
     ],
     ..oracle::GLEAMING_GEARDRAKE
 };

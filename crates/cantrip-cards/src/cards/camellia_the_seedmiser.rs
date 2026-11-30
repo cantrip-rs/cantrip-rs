@@ -17,7 +17,6 @@ pub static CARD: CardDef = CardDef {
             |g, item| tokens::create(g, item.controller, &tokens::SQUIRREL, 1).map(drop),
             "Whenever you sacrifice one or more Foods, create a 1/1 green Squirrel creature token.",
         )
-        .on_sacrifice()
         .once_per_batch(),
         // "Forage" is one of two costs the player chooses (CR 701.61a, 601.2b), beside {2}.
         ability(

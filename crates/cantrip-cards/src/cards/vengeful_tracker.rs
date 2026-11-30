@@ -23,7 +23,6 @@ pub static CARD: CardDef = CardDef {
         when_asked(EventMask::ZONE_CHANGE, an_opponent_sacrifices_an_artifact),
         two_damage_to_them,
         "Whenever an opponent sacrifices an artifact, this creature deals 2 damage to them.",
-    )
-    .on_sacrifice()],
+    )],
     ..oracle::VENGEFUL_TRACKER
 };

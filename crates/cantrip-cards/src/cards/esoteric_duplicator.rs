@@ -39,8 +39,7 @@ pub static CARD: CardDef = CardDef {
             when_asked(EventMask::ZONE_CHANGE, you_sacrifice_an_artifact),
             pay_to_copy_it_at_end_step,
             "Whenever you sacrifice this artifact or another artifact, you may pay {2}. If you do, at the beginning of the next end step, create a token that's a copy of that artifact.",
-        )
-        .on_sacrifice(),
+        ),
         ability(cost("{2}").and(SACRIFICE_THIS), |g, item| effects::draw(g, item, 1), "{2}, Sacrifice this artifact: Draw a card."),
     ],
     delayed: &[delayed_trigger(create_copy, "If you do, at the beginning of the next end step, create a token that's a copy of that artifact.")],

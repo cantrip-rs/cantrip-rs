@@ -20,8 +20,7 @@ pub static CARD: CardDef = CardDef {
         triggered(
             when_asked(EventMask::ZONE_CHANGE, triggers::you_sacrifice_a_subtype::<{ lands::sub(Subtype::Clue) }>),
             target_opponent_gets_two_poison_counters, "Whenever you sacrifice a Clue, target opponent gets two poison counters.")
-            .targets(&[targets::OPPONENT])
-            .on_sacrifice(),
+            .targets(&[targets::OPPONENT]),
     ],
     ..oracle::PERSUASIVE_INTERROGATORS
 };

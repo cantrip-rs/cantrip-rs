@@ -43,8 +43,7 @@ pub static CARD: CardDef = CardDef {
             when_asked(EventMask::ZONE_CHANGE, a_player_sacrifices_another_creature),
             plus_one_counter_on_this,
             "Whenever a player sacrifices another creature, put a +1/+1 counter on Zodiark.",
-        )
-        .on_sacrifice(),
+        ),
     ],
     ..oracle::ZODIARK_UMBRAL_GOD
 };

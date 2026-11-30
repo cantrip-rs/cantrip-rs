@@ -14,7 +14,6 @@ pub static CARD: CardDef = CardDef {
             effects::target_player_loses_1_life_you_gain_1,
             "Whenever you sacrifice a permanent, target opponent loses 1 life and you gain 1 life.",
         )
-        .on_sacrifice()
         .targets(&[targets::OPPONENT]),
     ],
     ..oracle::POPULAR_EGOTIST

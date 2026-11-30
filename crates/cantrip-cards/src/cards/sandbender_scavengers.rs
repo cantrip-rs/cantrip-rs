@@ -10,8 +10,7 @@ pub static CARD: CardDef = CardDef {
             triggers::YOU_SACRIFICE_ANOTHER_PERMANENT,
             effects::plus_one_counter_on_this,
             "Whenever you sacrifice another permanent, put a +1/+1 counter on this creature.",
-        )
-        .on_sacrifice(),
+        ),
         triggered(
             triggers::THIS_DIES,
             |g, item| effects::may_exile_it_when_you_do(g, item, &CARD, &ASK),

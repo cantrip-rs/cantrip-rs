@@ -705,8 +705,8 @@ pub fn source_you_control_deals_noncombat_damage_to_an_opponent(q: &dyn Query, m
 }
 
 /// "Whenever you sacrifice an artifact" (CR 701.21a, 603.10a): an artifact of yours that a sacrifice moved from the battlefield,
-/// read as it was when it left, so a Lander or a Treasure sacrificed as a cost counts. The ability is `.on_sacrifice()`. Biotech
-/// Specialist and Gleaming Geardrake print it.
+/// read as it was when it left, so a Lander or a Treasure sacrificed as a cost counts. Its trigger event is the sacrifice, which
+/// the engine tells from it (`Triggering::on_sacrifice`). Biotech Specialist and Gleaming Geardrake print it.
 pub fn you_sacrifice_an_artifact(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let sacrificed = sacrificed_by(q, me.controller, event)?;
     if q.chars(sacrificed).is(CardType::Artifact) { Fired::PLAIN } else { None }
@@ -715,8 +715,8 @@ pub fn you_sacrifice_an_artifact(q: &dyn Query, me: &Asker, event: &Event) -> Op
 pub const YOU_SACRIFICE_AN_ARTIFACT: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_an_artifact);
 
 /// "Whenever you sacrifice a permanent" (CR 701.21a, 603.10a): any permanent of yours that moved from the battlefield by a sacrifice, the
-/// source itself included, read as it was when it left. One trigger for each permanent, however many are sacrificed together. The
-/// ability is `.on_sacrifice()`. Popular Egotist prints it.
+/// source itself included, read as it was when it left. One trigger for each permanent, however many are sacrificed together.
+/// Popular Egotist prints it.
 pub fn you_sacrifice_a_permanent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     sacrificed_by(q, me.controller, event)?;
     Fired::PLAIN
@@ -725,7 +725,7 @@ pub fn you_sacrifice_a_permanent(q: &dyn Query, me: &Asker, event: &Event) -> Op
 pub const YOU_SACRIFICE_A_PERMANENT: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_a_permanent);
 
 /// "Whenever you sacrifice another permanent" (CR 701.21a, 603.10a): `you_sacrifice_a_permanent` without the source itself, which
-/// sacrificed alongside others still sees them. The ability is `.on_sacrifice()`. Pirate Peddlers and Vito, Fanatic of Aclazotz print it.
+/// sacrificed alongside others still sees them. Pirate Peddlers and Vito, Fanatic of Aclazotz print it.
 pub fn you_sacrifice_another_permanent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let sacrificed = sacrificed_by(q, me.controller, event)?;
     if sacrificed == me.source { None } else { Fired::PLAIN }
@@ -734,8 +734,10 @@ pub fn you_sacrifice_another_permanent(q: &dyn Query, me: &Asker, event: &Event)
 pub const YOU_SACRIFICE_ANOTHER_PERMANENT: Trigger = when_asked(EventMask::ZONE_CHANGE, you_sacrifice_another_permanent);
 
 /// "Whenever you sacrifice [a permanent]" (CR 701.21a): the permanent `player` sacrificed, as it last was on the
-/// battlefield, for the card to judge the quality it names. The ability is `.on_sacrifice()`, and looks back as any ability
-/// that triggers on a sacrifice does (CR 603.10a). Tireless Tracker (a Clue) and Biotech Specialist (an artifact) print it.
+/// battlefield, for the card to judge the quality it names. The ability looks back as any ability that triggers on a sacrifice
+/// does (CR 603.10a), and its trigger event is the sacrifice, not the dying: the engine tells both from the event and the
+/// condition (`CardTable::looks_back`, `Triggering::on_sacrifice`). Tireless Tracker (a Clue) and Biotech Specialist (an
+/// artifact) print it.
 pub fn sacrificed_by(q: &dyn Query, player: PlayerId, event: &Event) -> Option<ObjectId> {
     sacrificed(event).filter(|&old| q.controller(old) == player)
 }
@@ -763,7 +765,7 @@ pub fn created_by(q: &dyn Query, player: PlayerId, event: &Event) -> Option<Obje
 
 /// "Whenever you sacrifice a [subtype]" (CR 701.21a, 205.3): a permanent of yours with the subtype that a sacrifice moved from the
 /// battlefield, as it last was there, the subtype a word of the text of the source (CR 612.2) and `SUBTYPE` a `Subtype` as `u16`
-/// (`lands::sub`). The ability is `.on_sacrifice()`; with `.once_per_batch()` it is "one or more". Camellia, the Seedmiser prints it
+/// (`lands::sub`). With `.once_per_batch()` it is "one or more". Camellia, the Seedmiser prints it
 /// for Foods (and Tireless Tracker for Clues).
 pub fn you_sacrifice_a_subtype<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let sacrificed = sacrificed_by(q, me.controller, event)?;
@@ -891,15 +893,14 @@ pub fn this_enters_or_attacks(q: &dyn Query, source: ObjectId, event: &Event) ->
 }
 
 /// "When you sacrifice this permanent" (CR 603.2, 701.21a): its controller sacrificing it, read as it last was on the battlefield.
-/// The ability is `.on_sacrifice()`, which looks back (CR 603.10a). Disturbing Mirth and Ordeal of Nylea print it. The `listens` mask
-/// is `ZONE_CHANGE`.
+/// It looks back (CR 603.10a). Disturbing Mirth and Ordeal of Nylea print it. The `listens` mask is `ZONE_CHANGE`.
 pub fn you_sacrifice_this(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     if sacrificed_by(q, asker.controller, event) == Some(asker.source) { Fired::PLAIN } else { None }
 }
 
 /// "When this permanent enters and when you sacrifice it" (CR 603.2, 603.6a, 701.21a): one triggered ability with two conditions,
-/// its own entering the battlefield, or its controller sacrificing it, read as it last was on the battlefield. The ability is
-/// `.on_sacrifice()`, which looks back (CR 603.10a). Carrot Cake and Heaped Harvest print it. The `listens` mask is `ZONE_CHANGE`.
+/// its own entering the battlefield, or its controller sacrificing it, read as it last was on the battlefield, which looks back
+/// (CR 603.10a). Carrot Cake and Heaped Harvest print it. The `listens` mask is `ZONE_CHANGE`.
 pub fn this_enters_or_you_sacrifice_it(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     this_enters(q, asker.source, event).or_else(|| you_sacrifice_this(q, asker, event))
 }

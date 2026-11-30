@@ -32,8 +32,7 @@ pub static CARD: CardDef = CardDef {
         triggers::YOU_SACRIFICE_ANOTHER_PERMANENT,
         sacrifice,
         "Whenever you sacrifice another permanent, you gain 2 life if this is the first time this ability has resolved this turn. If it's the second time, each opponent loses 2 life. If it's the third time, create a 4/3 white and black Vampire Demon creature token with flying.",
-    )
-    .on_sacrifice()],
+    )],
     ..oracle::VITO_FANATIC_OF_ACLAZOTZ
 };
 

@@ -14,7 +14,6 @@ pub static CARD: CardDef = CardDef {
         effects::damage_first_target::<1>,
         "Whenever a player sacrifices a permanent, this creature deals 1 damage to any target.",
     )
-    .on_sacrifice()
     .targets(&[targets::ANY])],
     ..oracle::MAYHEM_DEVIL
 };

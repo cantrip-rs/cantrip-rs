@@ -18,7 +18,6 @@ pub static CARD: CardDef = CardDef {
         when_asked(EventMask::ZONE_CHANGE, you_create_or_sacrifice_a_token),
         effects::each_opponent_loses_1_life,
         "Whenever you create or sacrifice a token, each opponent loses 1 life.",
-    )
-    .on_sacrifice()],
+    )],
     ..oracle::MIRKWOOD_BATS
 };

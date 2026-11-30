@@ -26,8 +26,7 @@ pub static CARD: CardDef = CardDef {
             triggers::YOU_SACRIFICE_THIS,
             library::search_for_two_basic_lands_onto_the_battlefield_tapped,
             "When you sacrifice this Aura, search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle.",
-        )
-        .on_sacrifice(),
+        ),
     ],
     ..oracle::ORDEAL_OF_NYLEA
 };

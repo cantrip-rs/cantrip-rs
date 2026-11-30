@@ -17,7 +17,6 @@ pub static CARD: CardDef = CardDef {
         when_asked(EventMask::ZONE_CHANGE, you_sacrifice_another_creature_or_artifact),
         plus_one_counter_on_this,
         "Whenever you sacrifice another creature or artifact, put a +1/+1 counter on this creature.",
-    )
-    .on_sacrifice()],
+    )],
     ..oracle::LIGHTLESS_EVANGEL
 };

@@ -19,7 +19,6 @@ pub static CARD: CardDef = CardDef {
             counter_and_red,
             "Whenever you sacrifice an artifact, put a +1/+1 counter on this creature and add {R}.",
         )
-        .on_sacrifice()
         .mana_ability(TriggeredMana::Unstated),
     ],
     ..oracle::CRIME_NOVELIST

@@ -15,8 +15,7 @@ pub static CARD: CardDef = CardDef {
             triggers::THIS_ENTERS_OR_YOU_SACRIFICE_IT,
             create_1_1_white_rabbit_and_scry,
             "When this artifact enters and when you sacrifice it, create a 1/1 white Rabbit creature token and scry 1.",
-        )
-        .on_sacrifice(),
+        ),
         ability(cost("{2}").and(SACRIFICE_THIS).and(TAP), |g, item| effects::gain_life(g, item, 3), "{2}, {T}, Sacrifice this artifact: You gain 3 life."),
     ],
     ..oracle::CARROT_CAKE
