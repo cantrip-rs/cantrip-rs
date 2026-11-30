@@ -334,6 +334,17 @@ fn artifact_creature_or_land_filter(q: &dyn Query, _: &Asker, t: Target) -> bool
 /// Enervate print it.
 pub const ARTIFACT_CREATURE_OR_LAND: TargetSpec = target(artifact_creature_or_land_filter);
 
+fn artifact_creature_or_planeswalker_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if on_battlefield(q, id) && {
+        let c = q.chars(id);
+        c.is(CardType::Artifact) || c.is(CardType::Creature) || c.is(CardType::Planeswalker)
+    })
+}
+
+/// "Target artifact, creature, or planeswalker" (CR 115.1, 205.2a): a permanent that is any of the three types. Bedevil and
+/// Underdark Rift print it.
+pub const ARTIFACT_CREATURE_OR_PLANESWALKER: TargetSpec = target(artifact_creature_or_planeswalker_filter);
+
 fn opponent_or_planeswalker_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     player_or_planeswalker_filter(q, asker, t) && t != Target::Player(asker.controller)
 }
