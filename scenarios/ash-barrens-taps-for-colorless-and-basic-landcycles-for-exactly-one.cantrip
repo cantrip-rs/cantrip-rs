@@ -1,0 +1,34 @@
+# Ash Barrens: "{T}: Add {C}." and "Basic landcycling {1}" (CR 702.29e). With no mana source at all the landcycling is
+# not offered; the first Ash Barrens, played as a land, taps for {C} (the pool checked), and that one {C} pays the second
+# Ash Barrens' landcycling from the hand exactly, so the pool is empty after it. The search finds Wastes, a basic land card
+# with no basic land type (CR 205.4c, 205.3i), so this is basic landcycling and not a land-type cycling; Tropical Island,
+# which has basic land types but not the basic supertype, may not be found.
+
+[Bot1 Deck]
+Ash Barrens
+Ash Barrens
+Plains x5
+Tropical Island
+Wastes
+Plains x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+! Bot1.Hand.Ash Barrens.Activate(Ability: Basic landcycling; Mana: short)
+Bot1.Hand.Ash Barrens.Play
+Bot1.Battlefield.Ash Barrens.Activate
+? Bot1.Mana = {C}
+Bot1.Hand.Ash Barrens.Activate(Ability: Basic landcycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Tropical Island)
+Bot1.Search(Wastes)
+
+[Expect]
+Bot1.Graveyard = Ash Barrens
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Wastes
+Bot1.Battlefield = Ash Barrens
+Bot1.Battlefield.Ash Barrens.Tapped = true
+Bot1.Library.Count = 13
