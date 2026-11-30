@@ -1,0 +1,84 @@
+# "When this creature enters or dies, mill three cards" mills the library of the ability's controller, the Supplier's controller
+# as it entered or as it died (CR 603.3a, 603.10a, 701.17a), not its owner's. Bot1 casts its Supplier and Shocks it: Bot1 mills
+# three Swamps, then three Forests. On turn 2 Bot2 Reanimates it from Bot1's graveyard - it enters from a graveyard, under Bot2
+# - and Bot2 mills three (Swamp, Forest, Plains); Bot2 Shocks it, it dies under Bot2's control into Bot1's graveyard, and Bot2
+# mills three more (Mountain, Lightning Bolt, Wastes). Bot1's library is not touched again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Stitcher's Supplier
+Shock
+Island
+Island
+Island
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Reanimate
+Shock
+Island
+Island
+Island
+Island
+Swamp
+Forest
+Plains
+Mountain
+Lightning Bolt
+Wastes
+Dark Ritual
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Stitcher's Supplier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forest; Forest; Forest; Stitcher's Supplier; Shock; Swamp; Swamp; Swamp
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Reanimate.Cast(Bot1.Graveyard.Stitcher's Supplier)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Jet; Mox Ruby; Stitcher's Supplier
+? Bot2.Graveyard = Plains; Forest; Swamp; Reanimate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Stitcher's Supplier)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Stitcher's Supplier; Forest; Forest; Forest; Shock; Swamp; Swamp; Swamp
+Bot1.Library.Count = 10
+Bot2.Graveyard = Wastes; Lightning Bolt; Mountain; Shock; Plains; Forest; Swamp; Reanimate
+Bot2.Library.Count = 11
+Bot2.Life = 19

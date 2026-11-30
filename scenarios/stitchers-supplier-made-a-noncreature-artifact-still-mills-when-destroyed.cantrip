@@ -1,0 +1,54 @@
+# "When this creature ... dies": "this creature" is the Supplier whatever it is as it dies (CR 700.7), and dying is being put
+# into a graveyard from the battlefield (CR 700.4). Swift Reconfiguration makes Stitcher's Supplier a Vehicle artifact that is
+# no creature; Disenchant destroys it, and Bot1 still mills three (Mountain, Lightning Bolt, Wastes) after the three it milled
+# as it entered (Swamp, Forest, Plains).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Stitcher's Supplier
+Swift Reconfiguration
+Disenchant
+Island
+Swamp
+Forest
+Plains
+Mountain
+Lightning Bolt
+Wastes
+Dark Ritual
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Plains; Forest; Swamp
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Stitcher's Supplier)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stitcher's Supplier.Types = Artifact
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Stitcher's Supplier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Wastes; Lightning Bolt; Mountain; Swift Reconfiguration; Disenchant; Stitcher's Supplier; Black Lotus; Plains; Forest; Swamp
+Bot1.Library.Count = 11

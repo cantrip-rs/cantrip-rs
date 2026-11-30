@@ -1,0 +1,8 @@
+{
+  "name": "Stitcher's Supplier",
+  "manaCost": "{B}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters or dies, mill three cards. (Put the top three cards of your library into your graveyard.)"
+}

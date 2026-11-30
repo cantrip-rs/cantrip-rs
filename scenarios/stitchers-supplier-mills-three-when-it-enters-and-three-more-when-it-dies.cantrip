@@ -1,0 +1,57 @@
+# "When this creature enters or dies, mill three cards": Stitcher's Supplier, cast for {B} off Mox Jet, mills exactly the top
+# three cards of Bot1's library as it enters (Swamp, Forest, Plains - Mountain stays on top), and when Shock kills it, three
+# more (Mountain, Lightning Bolt, Wastes - Dark Ritual stays). Both halves of the one ability trigger in one game (CR 603.2,
+# 700.4, 701.17a); neither asks a question. Its cost is {B}: with only Mox Ruby's {R} in the pool it is not castable, and cast
+# with Mox Jet's {B} added the {R} is left. It is a black 1/1 Zombie creature. Only Bot1's own library is milled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Stitcher's Supplier
+Shock
+Island
+Island
+Island
+Swamp
+Forest
+Plains
+Mountain
+Lightning Bolt
+Wastes
+Dark Ritual
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Stitcher's Supplier.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Stitcher's Supplier.Power = 1
+? Bot1.Battlefield.Stitcher's Supplier.Toughness = 1
+? Bot1.Battlefield.Stitcher's Supplier.Types = Creature
+? Bot1.Battlefield.Stitcher's Supplier.Subtypes = Zombie
+? Bot1.Battlefield.Stitcher's Supplier.Colors = Black
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Plains; Forest; Swamp
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Stitcher's Supplier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Wastes; Lightning Bolt; Mountain; Stitcher's Supplier; Shock; Plains; Forest; Swamp
+Bot1.Library.Count = 11
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 13

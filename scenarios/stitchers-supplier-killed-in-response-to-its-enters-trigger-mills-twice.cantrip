@@ -1,0 +1,51 @@
+# "When this creature enters or dies, mill three cards": one ability with two trigger events, and each event triggers it
+# (CR 603.2). Bot1 Shocks Stitcher's Supplier while its enters trigger is still on the stack: the dies trigger goes on above
+# it, and the two resolve as two separate mills of three - Swamp, Forest, Plains first, then Mountain, Lightning Bolt, Wastes.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Stitcher's Supplier
+Shock
+Island
+Island
+Island
+Swamp
+Forest
+Plains
+Mountain
+Lightning Bolt
+Wastes
+Dark Ritual
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Stitcher's Supplier)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Graveyard = Stitcher's Supplier; Shock
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Plains; Forest; Swamp; Stitcher's Supplier; Shock
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Wastes; Lightning Bolt; Mountain; Plains; Forest; Swamp; Stitcher's Supplier; Shock
+Bot1.Library.Count = 11

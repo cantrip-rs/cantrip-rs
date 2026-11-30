@@ -1,0 +1,74 @@
+# "When this creature enters or dies": a token copy of Stitcher's Supplier (Rite of Replication) has the ability and mills
+# three as it enters (CR 707.2, 603.6a); leaving the battlefield for anywhere but a graveyard is not dying (CR 700.4). On turn 1
+# Bot1 casts the Supplier (three Swamps milled), returns it to hand with Unsummon (nothing milled), casts it again (three
+# Forests), and makes the token copy (three Plains). On turn 3 it exiles a Supplier with Swords to Plowshares, drawn that turn:
+# nothing milled, and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Stitcher's Supplier
+Unsummon
+Rite of Replication
+Swamp
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Plains
+Plains
+Plains
+Swords to Plowshares
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Swamp; Swamp; Swamp; Black Lotus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Stitcher's Supplier)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Unsummon; Black Lotus; Swamp; Swamp; Swamp; Black Lotus
+Bot1.Hand.Stitcher's Supplier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Forest; Forest; Forest; Unsummon; Black Lotus; Swamp; Swamp; Swamp; Black Lotus
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rite of Replication.Cast(Bot1.Battlefield.Stitcher's Supplier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Sapphire; Stitcher's Supplier; Stitcher's Supplier
+? Bot1.Graveyard = Plains; Plains; Plains; Rite of Replication; Forest; Forest; Forest; Unsummon; Black Lotus; Swamp; Swamp; Swamp; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Stitcher's Supplier#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Swords to Plowshares; Plains; Plains; Plains; Rite of Replication; Forest; Forest; Forest; Unsummon; Black Lotus; Swamp; Swamp; Swamp; Black Lotus
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Stitcher's Supplier
+Bot1.Life = 21
