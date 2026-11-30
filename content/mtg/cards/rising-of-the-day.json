@@ -1,0 +1,6 @@
+{
+  "name": "Rising of the Day",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have haste.\nLegendary creatures you control get +1/+0."
+}

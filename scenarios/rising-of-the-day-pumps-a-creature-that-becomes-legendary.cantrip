@@ -1,0 +1,53 @@
+# Rising of the Day: "Creatures you control have haste. Legendary creatures you control get +1/+0." It costs {2}{R}: with
+# {U}{B}{B}{B}{B} floating and no other source, Bot1 cannot cast it; once a Mountain adds {R}, it is cast and one {B} of
+# {R}{B}{B}{B} is left. Likeness Looter, cast this turn, is a nonlegendary 1/1 and stays 1/1. Its haste lets it loot at
+# once ({T} ability, CR 702.10c), discarding Isamaru, Hound of Konda; then X=1 makes it a copy of Isamaru (CR 707.2): it is
+# now legendary and gets +1/+0 (judged on what the copy effect in layer 1 made it, CR 613.1a, 613.4c), a 3/2 with flying and haste.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Rising of the Day
+Likeness Looter
+Isamaru, Hound of Konda
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {U}{B}{B}{B}{B}
+! Bot1.Hand.Rising of the Day.Cast(Mana: short)
+Bot1.Hand.Likeness Looter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rising of the Day.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Likeness Looter.Power = 1
+Bot1.Battlefield.Likeness Looter.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Isamaru, Hound of Konda)
+Bot1.Battlefield.Likeness Looter.Activate(Ability: becomes a copy; X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Isamaru, Hound of Konda.Supertypes = Legendary
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Flying; Haste

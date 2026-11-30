@@ -1,0 +1,79 @@
+# Rising of the Day: "Creatures you control have haste. Legendary creatures you control get +1/+0." Bot2 has Tyrox, Saurid
+# Tyrant (a legendary 4/1) from turn 2. On turn 3 Bot1 casts Rising of the Day, then Isamaru, Hound of Konda (a legendary
+# 2/2) and Dragon Fodder's two nonlegendary 1/1 Goblin tokens. All three entered this turn and attack anyway: haste (CR
+# 702.10b, 302.6). Isamaru is a 3/2 (+1/+0, layer 7c, CR 613.4c), the tokens stay 1/1, Bot2's Tyrox gets neither haste nor
+# +1/+0 (it is not Bot1's): Bot2 takes 3 + 1 + 1. In Bot1's second main phase Bot2 Disenchants Rising of the Day and both
+# effects end with it (CR 611.3b): Isamaru is a 2/2 again, and nothing has haste.
+
+[Bot1 Deck]
+Mountain
+Plains
+Black Lotus
+Rising of the Day
+Isamaru, Hound of Konda
+Dragon Fodder
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Tyrox, Saurid Tyrant
+Mox Pearl
+Mox Jet
+Disenchant
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tyrox, Saurid Tyrant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rising of the Day.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Haste
+? Bot1.Battlefield.Goblin Token#1.Power = 1
+? Bot1.Battlefield.Goblin Token#1.Keywords = Haste
+? Bot2.Battlefield.Tyrox, Saurid Tyrant.Power = 4
+? Bot2.Battlefield.Tyrox, Saurid Tyrant.Keywords = (absent)
+Bot1.Attack(Isamaru, Hound of Konda; Goblin Token#1; Goblin Token#2 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Rising of the Day)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 15
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Battlefield.Goblin Token#1.Keywords = (absent)
+Bot1.Battlefield.Goblin Token#2.Keywords = (absent)
+Bot1.Graveyard = Rising of the Day; Dragon Fodder; Black Lotus

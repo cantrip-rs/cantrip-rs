@@ -1,0 +1,59 @@
+# Rising of the Day: "Creatures you control have haste. Legendary creatures you control get +1/+0." Both read control, not
+# ownership. Bot2's Tyrox, Saurid Tyrant (a legendary 4/1) is not pumped while Bot2 controls it. On turn 3 Bot1 steals it
+# with Control Magic: it now has haste and attacks the turn Bot1 gained control of it (CR 702.10b, 302.6), as a 5/1
+# (+1/+0, CR 613.4c, its toughness unchanged).
+
+[Bot1 Deck]
+Island
+Island
+Black Lotus
+Rising of the Day
+Control Magic
+Mox Jet
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Tyrox, Saurid Tyrant
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tyrox, Saurid Tyrant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rising of the Day.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rising of the Day.Types = Enchantment
+? Bot2.Battlefield.Tyrox, Saurid Tyrant.Power = 4
+? Bot2.Battlefield.Tyrox, Saurid Tyrant.Keywords = (absent)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Control Magic.Cast(Tyrox, Saurid Tyrant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Tyrox, Saurid Tyrant > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 15
+Bot1.Battlefield.Tyrox, Saurid Tyrant.Power = 5
+Bot1.Battlefield.Tyrox, Saurid Tyrant.Toughness = 1
+Bot1.Battlefield.Tyrox, Saurid Tyrant.Keywords = Haste
