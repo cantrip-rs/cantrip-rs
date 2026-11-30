@@ -1,0 +1,66 @@
+# Rishkar's Expertise with no creature on its controller's side draws nothing (CR 208.1, 107.1b) - Bot2's Elite Vanguard does
+# not count - and still offers the free cast. Leave // Chance is mana value 6 as a card in hand (CR 709.4b), but the spell cast
+# is the half chosen (CR 709.3a): Leave, mana value 2, is "a spell with mana value 5 or less" and is cast (Chance, aftermath,
+# is cast only from a graveyard), returning Mox Jet. Its cost is {4}{G}{G}: on turn 1 eight mana with one green cannot cast it;
+# on Bot2's turn 4, with the green sources untapped, a sorcery is not offered (CR 307.1); on turn 5 it is cast with exactly six.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Rishkar's Expertise
+Forest
+Leave // Chance
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Elite Vanguard
+Plains x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Rishkar's Expertise.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Upkeep]
+! Bot1.Hand.Rishkar's Expertise.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rishkar's Expertise.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Choose(Leave // Chance)
+Bot1.Target(Mox Jet)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Mox Jet
+Bot1.Library.Count = 10
+Bot1.Graveyard = Leave // Chance; Rishkar's Expertise; Black Lotus
+Bot2.Battlefield.Elite Vanguard.Power = 2
+Stack.Count = 0

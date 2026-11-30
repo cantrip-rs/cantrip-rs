@@ -1,0 +1,45 @@
+# Rishkar's Expertise: Elite Vanguard (power 2) draws two, Village Rites and a Forest. Village Rites cast without paying its
+# mana cost still has its additional cost, "sacrifice a creature", to pay (CR 118.9d, 601.2b): the Vanguard is sacrificed while
+# Rishkar's Expertise is still on the stack, which then goes to the graveyard above it; Village Rites resolves last and draws two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Elite Vanguard
+Rishkar's Expertise
+Village Rites
+Forest
+Island
+Island
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rishkar's Expertise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Village Rites)
+Bot1.Choose(Elite Vanguard)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Island
+Bot1.Graveyard = Village Rites; Rishkar's Expertise; Elite Vanguard; Black Lotus
+Bot1.Battlefield.Elite Vanguard = (absent)
+Stack.Count = 0

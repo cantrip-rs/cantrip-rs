@@ -1,0 +1,42 @@
+# Rishkar's Expertise: Elite Vanguard (power 2) draws two, Alpha Tyrranax (mana value 6) and a Forest (a land is no spell,
+# CR 305.1), so no card in Bot1's hand can be cast. The hand is a hidden zone (CR 400.2): Bot2 sees that Bot1 is being asked,
+# so the question is asked all the same - asking only when a card qualifies would tell Bot2 one is there. Bot1 chooses
+# nothing (the line), and both cards stay in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Elite Vanguard
+Rishkar's Expertise
+Alpha Tyrranax
+Forest
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rishkar's Expertise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand = Alpha Tyrranax; Forest
+Bot1.Library.Count = 10
+Bot1.Graveyard = Rishkar's Expertise; Black Lotus
+Stack.Count = 0

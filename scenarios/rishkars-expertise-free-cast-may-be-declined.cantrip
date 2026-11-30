@@ -1,0 +1,39 @@
+# Rishkar's Expertise: Elite Vanguard (power 2) draws two, Blanchwood Treefolk (mana value 5) and a Forest. The cast is a
+# "you may": Bot1 chooses nothing though the Treefolk could be cast, and it stays in hand (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Elite Vanguard
+Rishkar's Expertise
+Blanchwood Treefolk
+Forest
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rishkar's Expertise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand = Blanchwood Treefolk; Forest
+Bot1.Graveyard = Rishkar's Expertise; Black Lotus
+Stack.Count = 0

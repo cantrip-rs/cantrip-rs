@@ -1,0 +1,81 @@
+# Rishkar's Expertise draws cards equal to the greatest power among creatures its controller controls, read as it resolves
+# (CR 208.1): Bot1's Elite Vanguard (2) and Alpine Grizzly (4) make it four - not their sum, six, and not Bot2's Woolly
+# Thoctar (5). Then the free cast, from the cards in hand after the draw: the fourth card drawn, Blanchwood Treefolk (mana
+# value 5, at the limit), is cast, while Alpha Tyrranax (6), a land (no spell, CR 305.1) and Bot2's Bonebreaker Giant (another
+# hand) are refused. The creature is cast during the resolution, timing waived (CR 608.2g): it is alone on the stack once
+# Rishkar's Expertise has finished and gone to the graveyard, and resolves after it. {4}{G}{G} is paid by exactly six mana.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Elite Vanguard
+Alpine Grizzly
+Rishkar's Expertise
+Forest
+Forest
+Alpha Tyrranax
+Forest
+Island
+Blanchwood Treefolk
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Woolly Thoctar
+Bonebreaker Giant
+Plains
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Woolly Thoctar.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rishkar's Expertise.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Choose(Alpha Tyrranax)
+! Bot1.Choose(Forest)
+! Bot1.Choose(Bonebreaker Giant)
+Bot1.Choose(Blanchwood Treefolk)
+? Stack.Count = 1
+? Bot1.Graveyard = Rishkar's Expertise
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Alpha Tyrranax; Forest; Island
+Bot1.Library.Count = 10
+Bot1.Battlefield.Blanchwood Treefolk.Power = 4
+Bot1.Graveyard = Rishkar's Expertise
+Bot2.Hand.Bonebreaker Giant.Colors = Red
+Stack.Count = 0
