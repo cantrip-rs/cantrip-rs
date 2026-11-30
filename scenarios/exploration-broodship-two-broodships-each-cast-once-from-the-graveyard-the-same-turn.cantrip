@@ -1,0 +1,68 @@
+# Two Exploration Broodships at eight charge counters: "Once during each of your turns" is each Broodship's own (CR
+# 113.2c, 601.3) - on turn 3 Bot1 casts one Black Lotus from the graveyard by the first Broodship's permission and the
+# other by the second's, a Forest sacrificed for each; the first Broodship's once is not the second's.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Exploration Broodship
+Exploration Broodship
+Kalakscion, Hunger Tyrant
+Memnite
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Exploration Broodship.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kalakscion, Hunger Tyrant.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration Broodship.Cast
+Bot1.Pass
+Bot1.Battlefield.Exploration Broodship#1.Activate(Ability: Station)
+Bot1.Choose(Kalakscion, Hunger Tyrant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Exploration Broodship#1.Activate(Ability: Station)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exploration Broodship#1.Counters.Charge = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Exploration Broodship#2.Activate(Ability: Station)
+Bot1.Choose(Kalakscion, Hunger Tyrant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Exploration Broodship#2.Activate(Ability: Station)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exploration Broodship#2.Counters.Charge = 8
+Bot1.Hand.Forest.Play
+Bot1.Graveyard.Black Lotus.Cast(Ability: Once during each of your turns)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Black Lotus.Cast(Ability: Once during each of your turns)
+Bot1.Choose(Forest)
+? Turn = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Black Lotus; Exploration Broodship; Exploration Broodship; Kalakscion, Hunger Tyrant; Memnite
+Bot1.Graveyard = Forest; Forest

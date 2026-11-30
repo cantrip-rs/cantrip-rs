@@ -1,0 +1,60 @@
+# Exploration Broodship's "3+ | You may play an additional land on each of your turns" (CR 721.2a, 305.2). Stationed by one
+# Memnite at a time: with two charge counters (one below) the land play of the turn is all Bot1 has; at three it plays a
+# second land, and no third. Bot2 has one land play on its own turn: the rule is the Broodship's controller's. On Bot1's next
+# turn it plays two lands again.
+
+[Bot1 Deck]
+Forest
+Exploration Broodship
+Memnite
+Memnite
+Memnite
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Exploration Broodship.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Exploration Broodship.Activate(Ability: Station)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Exploration Broodship.Activate(Ability: Station)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exploration Broodship.Counters.Charge = 2
+! Bot1.Hand.Forest.Play
+Bot1.Battlefield.Exploration Broodship.Activate(Ability: Station)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exploration Broodship.Counters.Charge = 3
+Bot1.Hand.Forest.Play
+? Bot1.LandsPlayed = 2
+! Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forest.Play
+? Bot1.LandsPlayed = 2
+
+[Expect]
+Bot1.Battlefield.Exploration Broodship.Types = Artifact
+Bot1.Battlefield = Exploration Broodship; Forest; Forest; Forest; Forest; Memnite; Memnite; Memnite
+Bot2.Battlefield = Island

@@ -1,0 +1,93 @@
+# Exploration Broodship's 8+ striation (CR 721.2b): "Flying / Once during each of your turns, you may cast a permanent spell
+# from your graveyard by sacrificing a land in addition to paying its other costs." Kalakscion stations it to seven: still a
+# noncreature artifact, and Black Lotus in the graveyard can't be cast. Memnite makes it eight: a 4/4 artifact creature with
+# flying. On Bot2's turn the flash Cathar Commando can't be cast from Bot1's graveyard, nor in Bot1's upkeep the Grizzly Bears
+# (the ruling: a creature spell's own timing still applies). In Bot1's main phase Bot2's Ornithopter and Bot1's Faithless
+# Looting (no permanent) are refused; the Bears are cast paying {1}{G} and sacrificing a Forest (Memnite is no land), and
+# resolve. No second cast that turn (Black Lotus); on its own turn Bot2 gets no permission for its Ornithopter; on Bot1's
+# next turn the Lotus is cast for a Forest (CR 601.2b, 601.2f-h, 118.8).
+
+[Bot1 Deck]
+Forest
+Exploration Broodship
+Black Lotus
+Kalakscion, Hunger Tyrant
+Mox Ruby
+Faithless Looting
+Memnite
+Grizzly Bears
+Cathar Commando
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x7
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Exploration Broodship.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kalakscion, Hunger Tyrant.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Grizzly Bears; Cathar Commando)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Exploration Broodship.Activate(Ability: Station)
+Bot1.Choose(Kalakscion, Hunger Tyrant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exploration Broodship.Counters.Charge = 7
+? Bot1.Battlefield.Exploration Broodship.Types = Artifact
+! Bot1.Graveyard.Black Lotus.Cast
+Bot1.Battlefield.Exploration Broodship.Activate(Ability: Station)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exploration Broodship.Counters.Charge = 8
+? Bot1.Battlefield.Exploration Broodship.Types = Artifact; Creature
+? Bot1.Battlefield.Exploration Broodship.Power = 4
+? Bot1.Battlefield.Exploration Broodship.Toughness = 4
+? Bot1.Battlefield.Exploration Broodship.Keywords = Flying
+[T2 Bot2.Main1]
+! Bot1.Graveyard.Cathar Commando.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Graveyard.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Ornithopter.Cast
+! Bot1.Graveyard.Faithless Looting.Cast(Ability: Once during each of your turns)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Graveyard.Grizzly Bears.Cast(Ability: Once during each of your turns)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+! Bot1.Graveyard.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Graveyard.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Graveyard.Black Lotus.Cast(Ability: Once during each of your turns)
+Bot1.Choose(Forest)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Black Lotus; Exploration Broodship; Grizzly Bears; Kalakscion, Hunger Tyrant; Memnite; Mox Ruby
+Bot1.Graveyard = Forest; Forest; Faithless Looting; Cathar Commando
+Bot2.Graveyard = Ornithopter

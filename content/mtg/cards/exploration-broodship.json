@@ -1,0 +1,7 @@
+{
+  "name": "Exploration Broodship",
+  "manaCost": "{G}",
+  "type": "Artifact — Spacecraft",
+  "stationPt": "4/4",
+  "oracleText": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n3+ | You may play an additional land on each of your turns.\n8+ | Flying\nOnce during each of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in addition to paying its other costs."
+}
