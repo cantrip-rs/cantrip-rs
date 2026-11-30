@@ -1,0 +1,57 @@
+# Purphoros, God of the Forge's "isn't a creature" (layer 4) beside two other type-changing effects: Bot2's Mycosynth
+# Lattice ("All permanents are artifacts in addition to their other types") and Bot1's March of the Machines ("Each
+# noncreature artifact is an artifact creature with power and toughness each equal to its mana value"). March depends on
+# the God's ability (CR 613.8a: applying it changes what March applies to, a noncreature artifact) and on the Lattice, and
+# the God's ability depends on neither (devotion counts mana symbols, which no layer from 4 on changes, CR 700.5a) - so
+# March applies after it, though Purphoros entered last (CR 613.8b over 613.7). At devotion one Purphoros is an artifact
+# creature with base power and toughness 4/4, its mana value, and no God type (the God's ruling: "it loses the type
+# creature and the creature type God").
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+March of the Machines
+Purphoros, God of the Forge
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mycosynth Lattice
+Plains x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Mycosynth Lattice.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.March of the Machines.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Purphoros, God of the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment; Creature; Artifact
+Bot1.Battlefield.Purphoros, God of the Forge.Power = 4
+Bot1.Battlefield.Purphoros, God of the Forge.Toughness = 4
+Bot1.Battlefield.Purphoros, God of the Forge.Subtypes = (absent)

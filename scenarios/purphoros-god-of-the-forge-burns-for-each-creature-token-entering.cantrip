@@ -1,0 +1,35 @@
+# Purphoros, God of the Forge: "Whenever another creature you control enters" counts tokens too (CR 111.1, 603.6a). Dragon
+# Fodder makes two Goblin tokens at once, each one another creature entering under Bot1's control: two triggers, 2 damage
+# to Bot2 each, while Purphoros (devotion 1) is no creature.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Purphoros, God of the Forge
+Dragon Fodder
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Purphoros, God of the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Goblin Token; Goblin Token; Mox Ruby; Purphoros, God of the Forge
+Bot2.Life = 16
+Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment

@@ -1,0 +1,86 @@
+# Purphoros, God of the Forge (CR 506.4, the God's ruling of 2020-01-24: "If a God is attacking or blocking and it stops
+# being a creature, it will be removed from combat"). Turn 5, devotion four (its own {R}, Hurloon Minotaur's {R}{R}, Figure
+# of Destiny's {R/W}): Purphoros's {2}{R} gives Bot1's creatures +1/+0 - the Minotaur and Figure, not the God, which is no
+# creature as it resolves (CR 611.2c) - then Mons's Goblin Raiders makes five, and Purphoros is a creature, 6/5 (the pump
+# never reached it), and the Raiders 1/1. Purphoros attacks alone; Bot2's Lightning Bolt kills the Raiders in the declare
+# attackers step, devotion drops to four, and Purphoros is no creature and no attacker: Bot2 takes no combat damage.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Purphoros, God of the Forge
+Hurloon Minotaur
+Figure of Destiny
+Mons's Goblin Raiders
+Mountain x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Purphoros, God of the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Hurloon Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Purphoros, God of the Forge.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hurloon Minotaur.Power = 3
+? Bot1.Battlefield.Figure of Destiny.Power = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment; Creature
+? Bot1.Battlefield.Purphoros, God of the Forge.Power = 6
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Purphoros, God of the Forge > Bot2)
+? Combat.Attackers = Purphoros, God of the Forge > Bot2
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot2.Pass
+Bot1.Pass
+? Combat.Attackers.Count = 0
+? Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Graveyard = Mons's Goblin Raiders; Black Lotus; Black Lotus; Black Lotus
+Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment

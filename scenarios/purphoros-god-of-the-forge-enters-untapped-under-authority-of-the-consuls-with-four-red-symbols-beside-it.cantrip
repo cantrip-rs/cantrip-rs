@@ -1,0 +1,61 @@
+# Purphoros, God of the Forge entering under Bot2's Authority of the Consuls ("Creatures your opponents control enter
+# tapped"), with exactly four red symbols already on Bot1's side (Hurloon Minotaur {1}{R}{R}, Mons's Goblin Raiders {R},
+# Figure of Destiny {R/W}). Whether it enters tapped is judged on it as it would exist on the battlefield (CR 614.12), with
+# devotion counted from the permanents already there: its own {R} is not (the Theros Gods' ruling of 2020-01-24, "Because
+# replacement effects are considered before the God is on the battlefield, the mana symbols in its mana cost won't be
+# counted"). So it is no creature as it enters and enters untapped - and once there its own symbol makes five, so it is a
+# creature that entered: Authority's "whenever a creature an opponent controls enters" gains Bot2 1 life (the rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Hurloon Minotaur
+Mons's Goblin Raiders
+Figure of Destiny
+Purphoros, God of the Forge
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Authority of the Consuls
+Plains x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Hurloon Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Purphoros, God of the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Purphoros, God of the Forge.Tapped = false
+Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment; Creature
+Bot2.Life = 21

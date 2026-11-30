@@ -1,0 +1,68 @@
+# Purphoros, God of the Forge: "{2}{R}: Creatures you control get +1/+0 until end of turn." (CR 611.2c, 613.4c). Turn 3:
+# with {R}{G}{G} in the pool - exactly {2}{R} - it is activated while Purphoros is no creature (devotion 3: its own {R}
+# and Hurloon Minotaur's {R}{R}), and the pool is empty after. Bot1's Minotaur is 3/3 (power only); Bot2's Mons's Goblin
+# Raiders stays 1/1 ("you control"), and the noncreature Purphoros has no power to raise. Turn 5: the Minotaur is 2/3
+# again, and with the Mox Ruby tapped in the upkeep and three Forests untapped - enough mana, none red - the ability
+# can't be activated.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Mox Ruby
+Purphoros, God of the Forge
+Hurloon Minotaur
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Mountain
+Mons's Goblin Raiders
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Purphoros, God of the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hurloon Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}{G}{G}
+Bot1.Battlefield.Purphoros, God of the Forge.Activate
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Hurloon Minotaur.Power = 3
+? Bot1.Battlefield.Hurloon Minotaur.Toughness = 3
+? Bot2.Battlefield.Mons's Goblin Raiders.Power = 1
+? Bot2.Battlefield.Mons's Goblin Raiders.Toughness = 1
+? Bot1.Battlefield.Purphoros, God of the Forge.Power = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Hurloon Minotaur.Power = 2
+! Bot1.Battlefield.Purphoros, God of the Forge.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Hurloon Minotaur.Power = 2
+Bot1.Battlefield.Hurloon Minotaur.Toughness = 3

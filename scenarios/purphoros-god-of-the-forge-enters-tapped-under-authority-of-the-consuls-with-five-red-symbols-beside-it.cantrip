@@ -1,0 +1,59 @@
+# The other side of Purphoros's entering judgment (CR 614.12, 700.5): with five red symbols already on Bot1's side (two
+# Hurloon Minotaurs {1}{R}{R} and Mons's Goblin Raiders {R}), devotion is five without Purphoros's own {R}, so it is a
+# creature as it would exist on the battlefield and Bot2's Authority of the Consuls has it enter tapped. Authority gains Bot2
+# 1 life for it; Purphoros's own entering is not "another creature", so it deals Bot2 nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Hurloon Minotaur
+Hurloon Minotaur
+Mons's Goblin Raiders
+Purphoros, God of the Forge
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Authority of the Consuls
+Plains x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Hurloon Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Hurloon Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Purphoros, God of the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Purphoros, God of the Forge.Tapped = true
+Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment; Creature
+Bot2.Life = 21

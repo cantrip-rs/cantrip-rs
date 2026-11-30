@@ -1,0 +1,115 @@
+# Purphoros, God of the Forge: "As long as your devotion to red is less than five, Purphoros isn't a creature" (CR 700.5,
+# 613.1d) and "Whenever another creature you control enters, Purphoros deals 2 damage to each opponent." Turn 1: Purphoros
+# alone ({3}{R}, paid exactly from four red mana) is devotion 1, no creature, and its own entering is not "another" (Bot2
+# stays at 20); Hurloon Minotaur ({1}{R}{R}) makes 3 and burns Bot2 for 2 - the trigger works while Purphoros is no creature (its rulings). Turn 3: Figure of Destiny's
+# hybrid {R/W} counts once (4); Kobolds of Kher Keep is red by its color indicator but has no red symbol (still 4, no
+# creature: devotion counts symbols, not colors), and it burns for 2 as well. At four, Purphoros can't attack. Turn 4:
+# Bot2's own Mons's Goblin Raiders is red but Bot2's - it neither counts nor triggers - and Lightning Bolt can't target the
+# noncreature God. Turn 5: Bot1's Raiders makes five - Purphoros is a 6/5 creature at once and attacks, under Bot1's
+# control since turn 1 (CR 302.6). Turn 6: Bolt kills the Raiders, devotion drops to four, and Purphoros is no creature
+# again, still indestructible.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Purphoros, God of the Forge
+Hurloon Minotaur
+Kobolds of Kher Keep
+Mountain
+Figure of Destiny
+Mons's Goblin Raiders
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mons's Goblin Raiders
+Lightning Bolt
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Purphoros, God of the Forge.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment
+? Bot2.Life = 20
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hurloon Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Hand.Kobolds of Kher Keep.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Purphoros, God of the Forge > Bot2)
+Bot1.Attack(Hurloon Minotaur > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Purphoros, God of the Forge)
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 12
+? Bot1.Life = 20
+? Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 10
+? Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment; Creature
+? Bot1.Battlefield.Purphoros, God of the Forge.Power = 6
+? Bot1.Battlefield.Purphoros, God of the Forge.Toughness = 5
+? Bot1.Battlefield.Purphoros, God of the Forge.Subtypes = God
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Purphoros, God of the Forge > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 4
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 4
+Bot1.Graveyard = Mons's Goblin Raiders; Black Lotus; Black Lotus
+Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment
+Bot1.Battlefield.Purphoros, God of the Forge.Subtypes = (absent)
+Bot1.Battlefield.Purphoros, God of the Forge.Power = (absent)
+Bot1.Battlefield.Purphoros, God of the Forge.Keywords = Indestructible
+Bot1.Battlefield.Purphoros, God of the Forge.Supertypes = Legendary

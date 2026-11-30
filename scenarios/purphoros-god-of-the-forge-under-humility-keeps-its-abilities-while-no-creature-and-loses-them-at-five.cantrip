@@ -1,0 +1,75 @@
+# Purphoros, God of the Forge under Bot2's Humility ("All creatures lose all abilities and have base power and toughness
+# 1/1"). The God's ruling (2020-01-24): "If an effect causes a God to lose all abilities, its ability that causes it to
+# stop being a creature still applies if appropriate." Its "isn't a creature" applies in layer 4, before Humility's layer 6
+# could take it away (CR 613.1d, 613.1f, 613.6): at devotion four it is no creature, so Humility does not reach it - it
+# keeps indestructible and its trigger, and Figure of Destiny entering burns Bot2 for 2. Mons's Goblin Raiders makes five:
+# it is a creature, Humility takes every ability from it - a 1/1 without indestructible - and the Raiders entering burns
+# nothing.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Black Lotus
+Mox Ruby
+Purphoros, God of the Forge
+Hurloon Minotaur
+Figure of Destiny
+Mons's Goblin Raiders
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Humility
+Plains x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Purphoros, God of the Forge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hurloon Minotaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Humility.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hurloon Minotaur.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment
+? Bot1.Battlefield.Purphoros, God of the Forge.Keywords = Indestructible
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Purphoros, God of the Forge.Types = Enchantment; Creature
+Bot1.Battlefield.Purphoros, God of the Forge.Power = 1
+Bot1.Battlefield.Purphoros, God of the Forge.Toughness = 1
+Bot1.Battlefield.Purphoros, God of the Forge.Keywords = (absent)
