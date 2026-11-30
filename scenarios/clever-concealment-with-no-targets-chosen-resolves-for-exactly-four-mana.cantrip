@@ -1,0 +1,30 @@
+# Clever Concealment takes any number of targets, so none is a legal choice (CR 601.2c) even with Mox Pearl there to choose:
+# cast off exactly {W}{W}{W}{W} (Black Lotus and Mox Pearl), it leaves the pool empty - its whole cost is {2}{W}{W} - resolves
+# and phases nothing out.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Clever Concealment
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clever Concealment.Cast
+Bot1.Target()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl
+Bot1.PhasedOut.Count = 0
+Bot1.Graveyard = Clever Concealment; Black Lotus

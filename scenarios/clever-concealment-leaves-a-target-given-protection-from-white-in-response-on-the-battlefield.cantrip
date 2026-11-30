@@ -1,0 +1,43 @@
+# Clever Concealment phases out only the targets still legal as it resolves (CR 608.2b): Bot1 targets Savannah Lions
+# (tapped to convoke it, CR 702.51a) and Mother of Runes, then gives the Lions protection from white with Mother of Runes in
+# response. The Lions are still on the battlefield but no longer a legal target of the white spell (CR 702.16b), so they
+# stay; Mother of Runes phases out alone (CR 702.26b).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mother of Runes
+Savannah Lions
+Clever Concealment
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mother of Runes.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Clever Concealment.Cast(Convoke: Savannah Lions)
+Bot1.Target(Savannah Lions; Mother of Runes)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mother of Runes.Activate(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.PhasedOut = Mother of Runes
+Bot1.Battlefield = Mox Pearl; Plains; Plains; Savannah Lions
+Bot1.Graveyard = Clever Concealment

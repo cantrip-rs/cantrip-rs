@@ -1,0 +1,79 @@
+# Clever Concealment: "Convoke. Any number of target nonland permanents you control phase out." On turn 1 Bot1 makes Savannah
+# Lions with Holy Strength on it and four Warrior tokens, tapping every mana source it has. On turn 2, with Bot2's Wrath of God
+# on the stack, Bot1 casts Clever Concealment at instant speed with its whole {2}{W}{W} convoked by four summoning-sick creatures
+# (CR 702.51a). Bot2's Mox Pearl (not Bot1's) and Bot1's Plains (a land) are refused as targets (CR 115.1a, 601.2c). The Lions -
+# tapped for convoke - and Warrior #1 phase out together, Holy Strength indirectly with the Lions (CR 702.26b, 702.26g); the
+# Wrath then destroys only the other Warriors (CR 702.26b's example). They phase in at Bot1's next untap step, turn 3, the
+# Aura still on its Lions and the token still a token (CR 502.1, 702.26g, 702.26d).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Black Lotus
+Savannah Lions
+Holy Strength
+Secure the Wastes
+Clever Concealment
+Plains x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Wrath of God
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wrath of God.Cast
+? Bot1.Battlefield.Savannah Lions.SummoningSick = true
+Bot1.Hand.Clever Concealment.Cast(Convoke: Savannah Lions, Warrior Token, Warrior Token, Warrior Token)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+! Bot1.Target(Bot1.Battlefield.Plains)
+Bot1.Target(Bot1.Battlefield.Savannah Lions; Warrior Token#1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Holy Strength; Savannah Lions; Warrior Token
+? Bot1.PhasedOut.Savannah Lions.Tapped = true
+? Bot1.PhasedOut.Holy Strength.AttachedTo = Savannah Lions
+? Bot1.Battlefield.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Plains
+? Bot1.PhasedOut = Holy Strength; Savannah Lions; Warrior Token
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Holy Strength; Plains; Savannah Lions; Warrior Token
+Bot1.Battlefield.Holy Strength.AttachedTo = Savannah Lions
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 3
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot1.Battlefield.Warrior Token.Token = true
+Bot1.PhasedOut.Count = 0
+Bot1.Graveyard = Clever Concealment; Secure the Wastes; Black Lotus; Black Lotus

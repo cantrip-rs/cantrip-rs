@@ -1,0 +1,62 @@
+# Clever Concealment's cost is {2}{W}{W}: on turn 1 Bot1's only white creature and three colorless Ornithopters could convoke
+# {3}{W} but not {W}{W}, and with every other source tapped it is not offered (CR 702.51a). On turn 3 (the Mox tapped in the
+# upkeep, its mana gone) the Plains pays one {W},
+# Savannah Lions convokes the other {W} and two Ornithopters the generic {2}. A land is refused as a target (CR 115.1a); Mox
+# Pearl, the Lions and Ornithopter #3 are chosen, and Bot2 bolts the Ornithopter in response: as the spell resolves that target
+# is illegal and left alone, and the other two still phase out (CR 608.2b, 702.26b). They stay out through Bot2's turn 4 untap
+# step and phase in at Bot1's own, turn 5 (CR 502.1).
+
+[Bot1 Deck]
+Mox Pearl
+Savannah Lions
+Ornithopter
+Ornithopter
+Ornithopter
+Clever Concealment
+Island
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Clever Concealment.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Clever Concealment.Cast(Convoke: Ornithopter, Ornithopter, Savannah Lions)
+! Bot1.Target(Bot1.Battlefield.Plains)
+Bot1.Target(Mox Pearl; Savannah Lions; Ornithopter#3)
+Bot1.Battlefield.Plains.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter#3)
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Mox Pearl; Savannah Lions
+? Bot1.Battlefield = Ornithopter; Ornithopter; Plains
+[T4 Bot2.Main1]
+? Bot1.PhasedOut = Mox Pearl; Savannah Lions
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Ornithopter; Ornithopter; Plains; Savannah Lions
+Bot1.PhasedOut.Count = 0
+Bot1.Graveyard = Clever Concealment; Ornithopter
