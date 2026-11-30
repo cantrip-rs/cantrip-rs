@@ -1,0 +1,23 @@
+# The enters trigger (CR 603.6a) does not target: "a land you control" is chosen as it resolves (CR 608.2d), and the
+# Chamber is a land you control. With a Forest beside it,
+# Bot1 returns the Chamber itself and the Forest stays.
+
+[Bot1 Deck]
+Forest
+Simic Growth Chamber
+Forest x13
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Simic Growth Chamber.Play
+Bot1.Choose(Simic Growth Chamber)
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot1.Hand = Forest; Forest; Forest; Forest; Forest; Forest; Simic Growth Chamber

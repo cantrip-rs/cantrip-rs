@@ -1,0 +1,32 @@
+# Simic Growth Chamber enters tapped; its trigger returns "a land you control" (CR 603.6a): with Bot2's Island also on the
+# battlefield, Bot1 may not choose it (refusal) and returns its own Forest. On turn 5 the Chamber taps for {G}{U}, and the pool
+# is exactly that (the {T} cost and both colors).
+
+[Bot1 Deck]
+Forest
+Simic Growth Chamber
+Forest x13
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Simic Growth Chamber.Play
+! Bot1.Choose(Bot2.Battlefield.Island)
+Bot1.Choose(Forest)
+Bot1.Pass
+? Bot1.Battlefield = Simic Growth Chamber
+? Bot1.Battlefield.Simic Growth Chamber.Tapped = true
+? Bot2.Battlefield = Island
+[T5 Bot1.Main1]
+Bot1.Battlefield.Simic Growth Chamber.Activate
+? Bot1.Mana = {U}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Simic Growth Chamber
+Bot2.Battlefield = Island
