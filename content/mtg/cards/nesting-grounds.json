@@ -1,0 +1,5 @@
+{
+  "name": "Nesting Grounds",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Move a counter from target permanent you control onto a second target permanent. Activate only as a sorcery."
+}

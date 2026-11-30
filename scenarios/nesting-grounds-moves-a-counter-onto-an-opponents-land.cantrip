@@ -1,0 +1,65 @@
+# Nesting Grounds taps for {C}, and for {1} and a tap moves a counter from target permanent you control onto a second target
+# permanent of any controller and any type (the rulings: a +1/+1 counter onto a land). Turn 1: its {C} and Mox Pearl's {W}
+# cast Dockworker Drone, which enters with a +1/+1 counter. Turn 3: with Black Lotus on the stack the ability is not offered
+# (CR 602.5d: as a sorcery); an opponent's permanent is no first target ("you control"), and the Drone is not both targets
+# (the two targets are different permanents, Daghatar the Adamant's ruling for "a second target"). Then Black Lotus's {W}{W}{W}
+# pays {1} - {W}{W} left - and the Drone's counter moves onto Bot2's Island (CR 122.5). Turn 5: Mox Pearl, a permanent with no
+# counters, is the first target: there is nothing to move, and the Island keeps its one counter.
+
+[Bot1 Deck]
+Nesting Grounds
+Mox Pearl
+Dockworker Drone
+Black Lotus
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: Add)
+? Bot1.Mana = {C}
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+! Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Dockworker Drone)
+! Bot1.Target(Dockworker Drone)
+Bot1.Target(Bot2.Battlefield.Island)
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Nesting Grounds.Tapped = true
+Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Dockworker Drone.Power = 1
+Bot1.Battlefield.Mox Pearl.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Island.Counters.PlusOnePlusOne = 1

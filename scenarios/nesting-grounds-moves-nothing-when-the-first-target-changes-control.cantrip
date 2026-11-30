@@ -1,0 +1,61 @@
+# "Target permanent you control" is checked again as the ability resolves (CR 608.2b): if either permanent becomes an
+# illegal target, no counter is removed or put (the rulings). Bot1 aims Nesting Grounds at its Dockworker Drone's +1/+1
+# counter and Bot2's Island; in response Bot2's Ray of Command takes the Drone. The Island is still a legal target, so the
+# ability resolves, but the Drone is no longer a permanent Bot1 controls: its counter stays and the Island gets none.
+
+[Bot1 Deck]
+Nesting Grounds
+Mox Pearl
+Dockworker Drone
+Plains
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Black Lotus
+Ray of Command
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: Add)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Dockworker Drone)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Dockworker Drone)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Nesting Grounds.Tapped = true
+Bot2.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Island.Counters.PlusOnePlusOne = (absent)
+Bot2.Graveyard = Ray of Command; Black Lotus

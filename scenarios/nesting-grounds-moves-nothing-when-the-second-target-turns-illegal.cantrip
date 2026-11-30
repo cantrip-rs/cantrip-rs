@@ -1,0 +1,64 @@
+# "If either permanent becomes an illegal target, no counter is removed or put" (the rulings, CR 608.2b). Bot1 aims
+# Nesting Grounds at Dockworker Drone's +1/+1 counter and Bot2's Island; in response Bot2 casts Heroic Intervention, and its
+# Island gains hexproof. The Drone is still a legal target, so the ability resolves, but with the second target illegal the
+# counter stays on the Drone and the Island gets none.
+
+[Bot1 Deck]
+Nesting Grounds
+Mox Pearl
+Dockworker Drone
+Plains
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Heroic Intervention
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: Add)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Dockworker Drone)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Heroic Intervention.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Nesting Grounds.Tapped = true
+Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Island.Counters.PlusOnePlusOne = (absent)
+Bot2.Graveyard = Heroic Intervention
