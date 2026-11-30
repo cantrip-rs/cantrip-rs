@@ -1,0 +1,96 @@
+# Gravecrawler: "This creature can't block. You may cast this card from your graveyard as long as you control a Zombie."
+# (CR 601.3, 113.6e, 509.1b) Turn 1 Bot1 holds only red mana and may not cast the {B} Gravecrawler; it plays a Swamp, casts it
+# and keeps the {R}. Bot2 Bolts it on turn 2 and casts a Gutter Skulk and its own Gravecrawler, two Zombies. On turn 3 Bot1
+# controls no Zombie, and Bot2's do not count: its Gravecrawler stays in its graveyard. Bot1 Bolts Bot2's Gravecrawler, casts
+# a Walking Corpse and may then cast its own from its graveyard; Bot2's, in Bot2's graveyard, is not Bot1's to cast though
+# both control a Zombie. Bot2 casts its own from its graveyard on turn 4 and attacks with the Skulk: Gravecrawler can't block
+# it, the Walking Corpse can.
+
+[Bot1 Deck]
+Mox Ruby
+Swamp
+Gravecrawler
+Mox Jet
+Lightning Bolt
+Walking Corpse
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Gravecrawler
+Gutter Skulk
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Gravecrawler.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Gravecrawler
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Graveyard.Gravecrawler.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Gravecrawler; Lightning Bolt
+! Bot1.Graveyard.Gravecrawler.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gravecrawler.Power = 2
+! Bot1.Graveyard.Gravecrawler.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Graveyard.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Gutter Skulk > Bot1)
+! Bot1.Block(Gravecrawler > Gutter Skulk)
+Bot1.Block(Walking Corpse > Gutter Skulk)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Gravecrawler.Power = 2
+Bot1.Battlefield.Gravecrawler.Toughness = 1
+Bot1.Battlefield.Gravecrawler.Subtypes = Zombie
+Bot2.Battlefield.Gravecrawler.Power = 2
+Bot1.Graveyard = Walking Corpse; Lightning Bolt
+Bot2.Graveyard = Gutter Skulk; Lightning Bolt
+Bot1.Life = 20

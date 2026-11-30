@@ -1,0 +1,79 @@
+# Gravecrawler: "You may cast this card from your graveyard as long as you control a Zombie." (CR 601.3, 613.1d, 205.1a-b)
+# Bot1's only Zombie is a Walking Corpse. Bot2 Bolts the Gravecrawler on turn 2, and in Bot1's turn-3 upkeep turns the Corpse into
+# a blue Frog, which loses its other creature types: Bot1 controls no Zombie and may not cast Gravecrawler from its graveyard. Bot1
+# casts Arcane Adaptation naming Zombie; the Frog is a Zombie again by that later effect, and Gravecrawler may be cast. Bot2 Bolts
+# the Frog in response: once the spell is cast, losing the Zombie does not matter (the card's ruling), and Gravecrawler resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Gravecrawler
+Walking Corpse
+Arcane Adaptation
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Turn to Frog
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Gravecrawler; Black Lotus
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Walking Corpse)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Walking Corpse.Subtypes = Frog
+! Bot1.Graveyard.Gravecrawler.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot1.Modes(Zombie)
+? Bot1.Battlefield.Walking Corpse.Subtypes = Frog; Zombie
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Walking Corpse)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Walking Corpse; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Gravecrawler.Power = 2
+Bot1.Graveyard = Walking Corpse; Black Lotus

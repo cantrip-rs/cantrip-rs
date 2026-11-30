@@ -1,0 +1,48 @@
+# Gravecrawler: "You may cast this card from your graveyard as long as you control a Zombie." (CR 601.3) A Gravecrawler on
+# the battlefield is the Zombie that lets another be cast from the graveyard - the loop with a sacrifice outlet. Bot1 casts two
+# and sacrifices one to Phyrexian Altar for {B}, which casts it back from the graveyard while the other is on the battlefield;
+# then the other the same way. With both sacrificed, a Gravecrawler in the graveyard is no permanent and counts for neither:
+# neither may be cast, though the Altar's {B}{B} would pay.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Phyrexian Altar
+Gravecrawler
+Gravecrawler
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Altar.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot1.Battlefield.Phyrexian Altar.Activate(Sacrifice: Gravecrawler; Color: Black)
+? Bot1.Graveyard = Gravecrawler; Black Lotus
+Bot1.Graveyard.Gravecrawler.Cast
+Bot1.Pass
+? Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Phyrexian Altar.Activate(Sacrifice: Gravecrawler; Color: Black)
+Bot1.Graveyard.Gravecrawler.Cast
+Bot1.Pass
+? Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Phyrexian Altar.Activate(Sacrifice: Gravecrawler; Color: Black)
+Bot1.Battlefield.Phyrexian Altar.Activate(Sacrifice: Gravecrawler; Color: Black)
+? Bot1.Mana = {B}{B}
+! Bot1.Graveyard.Gravecrawler.Cast
+[T1 Bot1.End]
+
+[Expect]
+Bot1.Graveyard = Gravecrawler; Gravecrawler; Black Lotus
