@@ -125,7 +125,9 @@ def sweep(slot):
     """A landed workspace gate's test build is not reused - the next change to shared code rebuilds it - and at
     sixty gigabytes a slot eleven of them fill a two-terabyte disk. It is removed once the landing is pushed."""
     built = os.path.join(os.path.realpath(os.path.join(slot, "target")), "checked")
-    if os.path.isdir(built):
+    # Kept while the disk has room: the gate is a type-check now, and a slot that keeps its last one checks the next
+    # change in two or three minutes where a cold one takes eight.
+    if os.path.isdir(built) and shutil.disk_usage(built).free / 2 ** 30 < 100:
         shutil.rmtree(built, ignore_errors=True)
         print("  removed the slot's workspace test build", flush=True)
 
