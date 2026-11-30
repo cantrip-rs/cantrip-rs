@@ -1,0 +1,54 @@
+# With Rest in Peace out, the creature Saw in Half destroys is exiled instead of going to the graveyard: it was
+# destroyed but did not die (CR 700.4, 614.1a), so its controller creates no tokens (the rulings: "a replacement
+# effect moves it elsewhere, such as exile").
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Black Lotus
+Rest in Peace
+Saw in Half
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Kalonian Tusker
+Forest x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Kalonian Tusker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Saw in Half.Cast(Bot2.Battlefield.Kalonian Tusker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Kalonian Tusker = (absent)
+Exile = Black Lotus; Kalonian Tusker; Saw in Half
+Bot1.Battlefield.Count = 4

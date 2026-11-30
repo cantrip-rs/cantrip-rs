@@ -1,0 +1,77 @@
+# Saw in Half's tokens come only "if that creature dies this way" (CR 700.4, the rulings): Bot2's Darksteel Myr is
+# indestructible and is not destroyed (CR 702.12b), and Bot2's Drudge Skeletons regenerates in response, so its
+# destruction is replaced and it stays, tapped (CR 701.19a). Neither dies, and nobody creates a token.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Saw in Half
+Saw in Half
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Black Lotus
+Darksteel Myr
+Drudge Skeletons
+Swamp
+Swamp x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Saw in Half.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Darksteel Myr.Tapped = false
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Saw in Half.Cast(Bot2.Battlefield.Drudge Skeletons)
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 5
+Bot2.Battlefield.Darksteel Myr.Token = (absent)
+Bot2.Battlefield.Drudge Skeletons.Token = (absent)
+Bot2.Battlefield.Drudge Skeletons.Tapped = true
+Bot2.Graveyard = Black Lotus
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Saw in Half; Saw in Half; Black Lotus

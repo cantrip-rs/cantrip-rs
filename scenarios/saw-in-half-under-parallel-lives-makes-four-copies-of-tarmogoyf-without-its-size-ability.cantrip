@@ -1,0 +1,66 @@
+# Saw in Half on Bot1's own Tarmogoyf under Bot1's Parallel Lives: the two tokens are doubled to four (CR 614.1a,
+# 111.1). Tarmogoyf is 2/3 (Black Lotus and Bot2's discarded Island in graveyards), so each token is 1/2 - half its last
+# power and toughness, rounded up - and that stated size leaves its characteristic-defining ability behind (CR 707.9d,
+# the rulings): the tokens stay 1/2 when Tarmogoyf itself and Saw in Half reach the graveyard and a Goyf is 4/5.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Black Lotus
+Parallel Lives
+Tarmogoyf
+Saw in Half
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Tarmogoyf.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Tarmogoyf.Power = 2
+? Bot1.Battlefield.Tarmogoyf.Toughness = 3
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Saw in Half.Cast(Bot1.Battlefield.Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Tarmogoyf#1.Token = true
+Bot1.Battlefield.Tarmogoyf#1.Power = 1
+Bot1.Battlefield.Tarmogoyf#1.Toughness = 2
+Bot1.Battlefield.Tarmogoyf#2.Token = true
+Bot1.Battlefield.Tarmogoyf#2.Power = 1
+Bot1.Battlefield.Tarmogoyf#2.Toughness = 2
+Bot1.Battlefield.Tarmogoyf#3.Token = true
+Bot1.Battlefield.Tarmogoyf#3.Power = 1
+Bot1.Battlefield.Tarmogoyf#3.Toughness = 2
+Bot1.Battlefield.Tarmogoyf#4.Token = true
+Bot1.Battlefield.Tarmogoyf#4.Power = 1
+Bot1.Battlefield.Tarmogoyf#4.Toughness = 2
+Bot1.Graveyard.Tarmogoyf.Power = 4

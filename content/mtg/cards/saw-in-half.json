@@ -1,0 +1,6 @@
+{
+  "name": "Saw in Half",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature. If that creature dies this way, its controller creates two tokens that are copies of that creature, except their power is half that creature's power and their toughness is half that creature's toughness. Round up each time."
+}

@@ -1,0 +1,62 @@
+# Saw in Half on Bot1's own Hero in Training (2/2) with a +1/+1 counter from Honor: its controller, Bot1, creates two
+# Hero in Training tokens, each half its last 3/3 rounded up - 2/2 (the rulings: counters count; base 2/2 would make 1/1,
+# rounding down 1/1). The tokens copy no counters (CR 707.2, the rulings). Each token's enters ability triggers (the
+# rulings): two cards drawn, and each sees the other Hero for 2 life (24). On turn 3, with Mox Jet tapped in the upkeep,
+# three untapped white sources cannot cast it: its {B} is black.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Black Lotus
+Hero in Training
+Honor
+Saw in Half
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hero in Training.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Saw in Half.Cast(Bot1.Battlefield.Hero in Training; Mana: short)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Honor.Cast(Bot1.Battlefield.Hero in Training)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hero in Training.Counters.PlusOnePlusOne = 1
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Saw in Half.Cast(Bot1.Battlefield.Hero in Training)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hero in Training#1.Token = true
+Bot1.Battlefield.Hero in Training#1.Power = 2
+Bot1.Battlefield.Hero in Training#1.Toughness = 2
+Bot1.Battlefield.Hero in Training#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Hero in Training#2.Token = true
+Bot1.Battlefield.Hero in Training#2.Power = 2
+Bot1.Battlefield.Hero in Training#2.Toughness = 2
+Bot1.Battlefield.Hero in Training#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Count = 5
+Bot1.Life = 24
+Bot2.Battlefield.Count = 0

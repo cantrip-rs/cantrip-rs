@@ -1,0 +1,99 @@
+# Saw in Half on Bot1's Clone, which copies Bot2's Kalonian Tusker (3/3): the tokens copy what the Clone copied (CR
+# 707.2, the rulings) - two 2/2 Kalonian Tuskers, not 0/0 Clones. Their halved power and toughness are part of their
+# copiable values (CR 707.9b): Phantasmal Image copying one is a 2/2 too, not 3/3. Then Saw in Half on the other token:
+# a token that dies is a creature that died (CR 700.4), and its two copies are half its 2/2, 1/1. Bot2's Tusker is
+# untouched.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Black Lotus
+Clone
+Saw in Half
+Saw in Half
+Island
+Island
+Phantasmal Image
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Kalonian Tusker
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Kalonian Tusker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Kalonian Tusker.Power = 3
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Saw in Half.Cast(Bot1.Battlefield.Kalonian Tusker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kalonian Tusker#1.Token = true
+? Bot1.Battlefield.Kalonian Tusker#1.Power = 2
+? Bot1.Battlefield.Kalonian Tusker#1.Toughness = 2
+? Bot1.Battlefield.Kalonian Tusker#2.Token = true
+? Bot1.Battlefield.Kalonian Tusker#2.Power = 2
+? Bot1.Battlefield.Kalonian Tusker#2.Toughness = 2
+? Bot1.Graveyard = Saw in Half; Clone; Black Lotus
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Phantasmal Image.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Kalonian Tusker#1)
+Bot1.Pass
+? Bot1.Battlefield.Kalonian Tusker#3.Subtypes = Beast; Illusion
+? Bot1.Battlefield.Kalonian Tusker#3.Power = 2
+? Bot1.Battlefield.Kalonian Tusker#3.Toughness = 2
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Saw in Half.Cast(Bot1.Battlefield.Kalonian Tusker#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Kalonian Tusker#1.Token = true
+Bot1.Battlefield.Kalonian Tusker#1.Power = 2
+Bot1.Battlefield.Kalonian Tusker#1.Toughness = 2
+Bot1.Battlefield.Kalonian Tusker#2.Subtypes = Beast; Illusion
+Bot1.Battlefield.Kalonian Tusker#2.Power = 2
+Bot1.Battlefield.Kalonian Tusker#2.Toughness = 2
+Bot1.Battlefield.Kalonian Tusker#3.Token = true
+Bot1.Battlefield.Kalonian Tusker#3.Power = 1
+Bot1.Battlefield.Kalonian Tusker#3.Toughness = 1
+Bot1.Battlefield.Kalonian Tusker#4.Token = true
+Bot1.Battlefield.Kalonian Tusker#4.Power = 1
+Bot1.Battlefield.Kalonian Tusker#4.Toughness = 1
+Bot1.Graveyard = Saw in Half; Saw in Half; Clone; Black Lotus
+Bot2.Battlefield.Kalonian Tusker.Power = 3
+Bot2.Battlefield.Kalonian Tusker.Toughness = 3

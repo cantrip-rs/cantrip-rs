@@ -1,0 +1,71 @@
+# Bot1's Marsh Gas makes Bot2's Memnite (1/1) -1/1 and Caelorna, Coral Tyrant (0/8) -2/8, then Saw in Half destroys
+# each. Rounded up (CR 107.1a), half of -1 is 0 (down, -1) and half of -2 is -1 (not 0, as halving -2 + 1 toward zero
+# would make it), and a negative half stays negative, since the exception sets the tokens' power (CR 107.1b): Memnite's
+# tokens are 0/1 and Caelorna's -1/4. Marsh Gas affected only the creatures there as it
+# resolved (CR 611.2c), so the tokens keep those values. Caelorna's two are legendary copies with one name: the legend
+# rule leaves Bot2 one of them (CR 704.5j).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Marsh Gas
+Dark Ritual
+Saw in Half
+Saw in Half
+Swamp x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Memnite
+Caelorna, Coral Tyrant
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Marsh Gas.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = -1
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Power = -2
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Saw in Half.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Saw in Half.Cast(Bot2.Battlefield.Caelorna, Coral Tyrant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 5
+Bot2.Battlefield.Memnite#1.Token = true
+Bot2.Battlefield.Memnite#1.Power = 0
+Bot2.Battlefield.Memnite#1.Toughness = 1
+Bot2.Battlefield.Memnite#2.Token = true
+Bot2.Battlefield.Memnite#2.Power = 0
+Bot2.Battlefield.Memnite#2.Toughness = 1
+Bot2.Battlefield.Caelorna, Coral Tyrant.Token = true
+Bot2.Battlefield.Caelorna, Coral Tyrant.Power = -1
+Bot2.Battlefield.Caelorna, Coral Tyrant.Toughness = 4
+Bot2.Graveyard = Caelorna, Coral Tyrant; Memnite

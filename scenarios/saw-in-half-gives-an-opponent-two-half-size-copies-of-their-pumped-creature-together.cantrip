@@ -1,0 +1,62 @@
+# Saw in Half, cast at instant speed on Bot2's turn, destroys Bot2's Rampaging Ferocidon pumped by Giant Growth to 6/6:
+# Bot2, its controller, creates two Ferocidon tokens, each 3/3 - half the power and toughness it last had (CR 608.2h,
+# the rulings: Giant Growth counted, though it is no copiable value: base 3/3 would make 2/2), set as the tokens'
+# copiable values (CR 707.9b). Bot1 gets none. The two enter at once (CR 701.7a), so each sees the other enter and
+# deals Bot2 1 damage (CR 603.6a): 18 life, where tokens made one at a time would deal 1. {2}{B} is paid from
+# {B}{B}{B}{B}, leaving {B}; a noncreature is no target (CR 115.1).
+
+[Bot1 Deck]
+Saw in Half
+Giant Growth
+Dark Ritual
+Mox Jet
+Mox Emerald
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Rampaging Ferocidon
+Mountain x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Rampaging Ferocidon.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Rampaging Ferocidon)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Rampaging Ferocidon.Power = 6
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Saw in Half.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Hand.Saw in Half.Cast(Bot2.Battlefield.Rampaging Ferocidon)
+? Bot1.Mana = {B}
+? Turn = 2
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Rampaging Ferocidon#1.Token = true
+Bot2.Battlefield.Rampaging Ferocidon#1.Power = 3
+Bot2.Battlefield.Rampaging Ferocidon#1.Toughness = 3
+Bot2.Battlefield.Rampaging Ferocidon#2.Token = true
+Bot2.Battlefield.Rampaging Ferocidon#2.Power = 3
+Bot2.Battlefield.Rampaging Ferocidon#2.Toughness = 3
+Bot2.Graveyard = Rampaging Ferocidon; Black Lotus
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Count = 3
