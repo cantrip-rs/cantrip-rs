@@ -1,0 +1,8 @@
+{
+  "name": "Priest of Titania",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G} for each Elf on the battlefield."
+}

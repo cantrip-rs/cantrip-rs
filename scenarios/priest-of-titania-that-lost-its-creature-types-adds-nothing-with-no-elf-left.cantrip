@@ -1,0 +1,63 @@
+# Priest of Titania counts Elves as the layers have them as its ability resolves (CR 613.1d, 106.4): Giant Growth keeps it alive
+# through Nameless Inversion, which takes all its creature types (a 7/1 neither Elf nor Druid), and it keeps its ability. With no
+# Elf left on the battlefield - its printed type line still says Elf, and Bot2's Grizzly Bears is none - tapping it adds nothing:
+# the pool, empty before, stays empty.
+
+[Bot1 Deck]
+Forest
+Swamp
+Mox Emerald
+Mox Jet
+Priest of Titania
+Giant Growth
+Nameless Inversion
+Forest x15
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Mox Emerald
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Priest of Titania.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Priest of Titania)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Priest of Titania)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Priest of Titania.Subtypes = (absent)
+? Bot1.Mana =
+Bot1.Battlefield.Priest of Titania.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Priest of Titania.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Priest of Titania.Power = 7

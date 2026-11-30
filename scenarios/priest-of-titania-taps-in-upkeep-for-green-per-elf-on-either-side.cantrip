@@ -1,0 +1,81 @@
+# Priest of Titania's "{T}: Add {G} for each Elf on the battlefield" counts every player's Elves through the layers (its rulings):
+# itself, Bot1's Morcant's Eyes (a Kindred Enchantment - Elf, an Elf that is no creature, CR 308.2), Bot2's Llanowar Elves, and
+# Bot2's Universal Automaton, an Elf only by changeling (CR 702.73a). Bot2's Grizzly Bears, the lands and the Moxen are no Elves.
+# Four Elves: exactly {G}{G}{G}{G}. It is a mana ability (CR 605.1a) with no timing restriction, tapped here in Bot1's turn-3
+# upkeep, the first turn it is free of summoning sickness, with Morcant's Eyes' surveil trigger waiting on the stack.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Priest of Titania
+Morcant's Eyes
+Forest x15
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Universal Automaton
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Priest of Titania.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Morcant's Eyes.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Priest of Titania.Activate
+? Bot1.Mana = {G}{G}{G}{G}
+? Turn = 3
+? Step = Upkeep
+? Bot1.Battlefield.Morcant's Eyes.Types = Kindred; Enchantment
+Bot1.Arrange(Forest | )
+
+[Expect]
+Bot1.Battlefield.Priest of Titania.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Types = Creature

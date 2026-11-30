@@ -1,0 +1,64 @@
+# "Elf" is a creature type word in Priest of Titania's text (CR 612.2), so Artificial Evolution changing it to Cat changes what its
+# mana ability counts: "{T}: Add {G} for each Cat on the battlefield". The change rewrites its type line too (CR 612.1), so it is a
+# Cat Druid itself, the only Cat: it taps for exactly one {G}. Bot2's two Llanowar Elves no longer count (as printed, three Elves).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Priest of Titania
+Artificial Evolution
+Forest x14
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Llanowar Elves
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Priest of Titania.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Priest of Titania)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Cat)
+? Bot1.Battlefield.Priest of Titania.Subtypes = Cat; Druid
+Bot1.Battlefield.Priest of Titania.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Priest of Titania.Tapped = true
+Bot2.Battlefield.Llanowar Elves#1.Subtypes = Druid; Elf
+Bot2.Battlefield.Llanowar Elves#2.Subtypes = Druid; Elf
