@@ -1,0 +1,47 @@
+# High Market's sacrifice ability has no timing restriction (CR 602.2, 117.1b): on Bot2's turn, with Lightning Bolt on the
+# stack aimed at Ornithopter, Bot1 activates it and sacrifices Ornithopter as the cost (CR 602.2b, 601.2h) - the creature
+# is in the graveyard while the ability is still on the stack and no life is gained yet. The ability resolves for 1 life,
+# then the Bolt finds its only target gone and does nothing (CR 608.2b). On turn 3 High Market taps for {C}, and that {T}
+# leaves the sacrifice ability unavailable though Memnite could be sacrificed.
+
+[Bot1 Deck]
+High Market
+Ornithopter
+Memnite
+Plains x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Plains x14
+
+[Actions]
+Bot1.Hand.High Market.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.High Market.Activate(Ability: Sacrifice)
+Bot1.Choose(Ornithopter)
+? Turn = 2
+? Stack.Count = 2
+? Bot1.Graveyard = Ornithopter
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Life = 21
+[T3 Bot1.Main1]
+Bot1.Battlefield.High Market.Activate(Ability: Add)
+? Bot1.Mana = {C}
+! Bot1.Battlefield.High Market.Activate(Ability: Sacrifice)
+
+[Expect]
+Bot1.Life = 21
+Bot1.Graveyard = Ornithopter
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.High Market.Tapped = true

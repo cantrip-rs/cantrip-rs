@@ -1,0 +1,5 @@
+{
+  "name": "High Market",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}, Sacrifice a creature: You gain 1 life."
+}

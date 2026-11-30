@@ -1,0 +1,54 @@
+# High Market's "{T}, Sacrifice a creature: You gain 1 life." sacrifices a creature its controller controls (CR 701.21a):
+# on turn 3 Bot1 controls only noncreature artifacts (Mox Pearl, Mox Jet) and Bot2 controls Memnite, so the ability is not
+# offered; once Bot1 has a Warrior token and an Ornithopter, Mox Pearl and Bot2's Memnite are still not choices and the
+# token is sacrificed (a token is a creature like any other). It is not a mana ability (CR 605.1a): it goes on the stack,
+# the token already gone and no life gained yet, and resolves for exactly 1 life. Its {T} is paid: the land cannot then
+# tap for {C}.
+
+[Bot1 Deck]
+High Market
+Mox Pearl
+Mox Jet
+Secure the Wastes
+Ornithopter
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Plains x15
+
+[Actions]
+Bot1.Hand.High Market.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.High Market.Activate(Ability: Sacrifice)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 1)
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.High Market.Activate(Ability: Sacrifice)
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Warrior Token)
+? Stack.Count = 1
+? Bot1.Battlefield.Warrior Token = (absent)
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+! Bot1.Battlefield.High Market.Activate(Ability: Add)
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.High Market.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = false
