@@ -1,0 +1,69 @@
+# Nuka-Cola Vending Machine: "{1}, {T}: Create a Food token" and "Whenever you sacrifice a Food, create a tapped Treasure token."
+# Turn 1: three Moxen pay its {3}; Black Lotus's {B}{B}{B} pays the {1} and the pool keeps {B}{B} (CR 602.2b), and the tapped
+# Machine can't be activated again with it. Sacrificing the Lotus (an artifact, not a Food, CR 205.3g) makes no Treasure. The
+# Food is a real Food: its {2}, {T}, sacrifice gains 3 life, and sacrificing it as that cost makes one Treasure, tapped and
+# Bot1's (CR 111.10a). Turn 3 plays the loop the card makes, step by step: the untapped Treasure pays the Machine's {1}
+# (sacrificing a Treasure makes nothing), the new Food is eaten, and a second tapped Treasure comes.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Nuka-Cola Vending Machine
+Black Lotus
+Swamp x2
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nuka-Cola Vending Machine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Nuka-Cola Vending Machine.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}
+? Bot1.Battlefield = Food Token; Mox Jet; Mox Pearl; Mox Ruby; Nuka-Cola Vending Machine
+! Bot1.Battlefield.Nuka-Cola Vending Machine.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 23
+? Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Nuka-Cola Vending Machine; Treasure Token
+? Bot1.Battlefield.Treasure Token.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+Bot1.Battlefield.Nuka-Cola Vending Machine.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Mox Jet; Mox Pearl; Mox Ruby; Nuka-Cola Vending Machine
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Nuka-Cola Vending Machine; Treasure Token
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Nuka-Cola Vending Machine.Types = Artifact
+Bot1.Battlefield.Nuka-Cola Vending Machine.ManaValue = 3

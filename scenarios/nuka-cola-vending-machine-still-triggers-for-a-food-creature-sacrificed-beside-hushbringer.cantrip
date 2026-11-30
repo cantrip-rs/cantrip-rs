@@ -1,0 +1,54 @@
+# Nuka-Cola Vending Machine: its trigger event is the sacrifice (CR 701.21a), not the creature dying, so Hushbringer ("creatures
+# ... dying don't cause abilities to trigger") does not stop it (Hushbringer's rulings: "whenever you sacrifice a creature" still
+# triggers). Turn 3: Hushbringer and Gingerbrute (a Food Golem artifact creature) come down, Gingerbrute is sacrificed for its own
+# "{2}, {T}, Sacrifice this creature: You gain 3 life", and a tapped Treasure is created (CR 111.10a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Nuka-Cola Vending Machine
+Black Lotus
+Hushbringer
+Gingerbrute
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nuka-Cola Vending Machine.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hushbringer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gingerbrute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gingerbrute.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot1.Battlefield = Hushbringer; Mox Jet; Mox Pearl; Mox Ruby; Nuka-Cola Vending Machine; Treasure Token
+Bot1.Battlefield.Treasure Token.Tapped = true

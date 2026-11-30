@@ -1,0 +1,6 @@
+{
+  "name": "Nuka-Cola Vending Machine",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: Create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nWhenever you sacrifice a Food, create a tapped Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

@@ -1,0 +1,49 @@
+# Nuka-Cola Vending Machine: "Whenever you sacrifice a Food" looks back in time (CR 603.10a), so the Machine sacrificed in the same
+# event as a Food still triggers for it. Turn 3: the Machine makes a Food, then Pitiless Carnage sacrifices the Machine, the Food
+# and Mox Jet at once: one tapped Treasure (CR 111.10a), for the Food alone - the Machine and the Mox are not Foods.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Nuka-Cola Vending Machine
+Black Lotus
+Pitiless Carnage
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nuka-Cola Vending Machine.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nuka-Cola Vending Machine.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Food Token; Mox Jet; Mox Pearl; Mox Ruby; Nuka-Cola Vending Machine
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pitiless Carnage.Cast
+Bot1.Choose(Nuka-Cola Vending Machine; Food Token; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Treasure Token
+Bot1.Battlefield.Treasure Token.Tapped = true

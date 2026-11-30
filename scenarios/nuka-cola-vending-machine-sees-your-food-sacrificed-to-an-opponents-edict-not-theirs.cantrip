@@ -1,0 +1,80 @@
+# Nuka-Cola Vending Machine: "Whenever you sacrifice a Food" counts any Food you sacrifice, for any reason (rulings 2024-03-08),
+# and only yours (CR 701.21a: a player sacrifices only what they control). Turn 2: Bot2's Pick Your Poison makes Bot1 sacrifice an
+# artifact; Bot1 picks Candy Trail, a nontoken Food Clue, and the Machine makes a tapped Treasure. Turn 3: Bot1's Pick Your Poison
+# makes Bot2 sacrifice its Gingerbrute, a Food Bot1 doesn't control, and nobody gets a Treasure. Then the Machine makes a Food and
+# Bot1 Shatters it: a Food destroyed, not sacrificed (CR 701.8a), makes no Treasure.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Nuka-Cola Vending Machine
+Candy Trail
+Pick Your Poison
+Shatter
+Swamp x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Gingerbrute
+Pick Your Poison
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nuka-Cola Vending Machine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Candy Trail.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Gingerbrute.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Pick Your Poison.Cast
+Bot2.Modes(1)
+Bot1.Pass
+Bot1.Choose(Candy Trail)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Candy Trail
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Nuka-Cola Vending Machine; Treasure Token
+? Bot1.Battlefield.Treasure Token.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pick Your Poison.Cast
+Bot1.Modes(1)
+Bot2.Pass
+Bot2.Choose(Gingerbrute)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nuka-Cola Vending Machine.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Nuka-Cola Vending Machine; Treasure Token
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shatter.Cast(Food Token)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Shatter; Pick Your Poison; Candy Trail
+Bot2.Graveyard = Gingerbrute; Pick Your Poison
+Bot2.Battlefield = Mox Emerald; Mox Ruby
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Nuka-Cola Vending Machine; Treasure Token
