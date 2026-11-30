@@ -1,0 +1,8 @@
+{
+  "name": "Selvala, Heart of the Wilds",
+  "manaCost": "{1}{G}{G}",
+  "type": "Legendary Creature — Elf Scout",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever another creature enters, its controller may draw a card if its power is greater than each other creature's power.\n{G}, {T}: Add X mana in any combination of colors, where X is the greatest power among creatures you control."
+}

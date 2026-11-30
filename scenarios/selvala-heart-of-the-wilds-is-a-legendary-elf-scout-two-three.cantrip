@@ -1,0 +1,43 @@
+# Selvala, Heart of the Wilds: a legendary 2/3 Elf Scout. Bot1 casts two, each off a Black Lotus: the second Selvala
+# entering is another creature for the first, whose ability triggers, and the legend rule (CR 704.5j) has Bot1 keep the new
+# one and put the first into the graveyard. The trigger still resolves (CR 113.7a): the new Selvala's power, 2, is compared
+# with each other creature's, and there is none left - nothing has the same or a higher power, so Bot1 may draw, and does.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Selvala, Heart of the Wilds
+Selvala, Heart of the Wilds
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Selvala, Heart of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Selvala, Heart of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Selvala, Heart of the Wilds#2)
+? Stack.Count = 1
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Selvala, Heart of the Wilds; Black Lotus; Black Lotus
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Selvala, Heart of the Wilds.Supertypes = Legendary
+Bot1.Battlefield.Selvala, Heart of the Wilds.Types = Creature
+Bot1.Battlefield.Selvala, Heart of the Wilds.Subtypes = Elf; Scout
+Bot1.Battlefield.Selvala, Heart of the Wilds.Power = 2
+Bot1.Battlefield.Selvala, Heart of the Wilds.Toughness = 3
+Bot1.Hand.Count = 4

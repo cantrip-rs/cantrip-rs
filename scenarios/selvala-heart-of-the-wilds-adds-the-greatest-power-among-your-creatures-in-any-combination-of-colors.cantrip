@@ -1,0 +1,54 @@
+# Selvala, Heart of the Wilds: "{G}, {T}: Add X mana in any combination of colors, where X is the greatest power among
+# creatures you control." On turn 1 it can't be tapped: summoning sick (CR 302.6). Bot1 also controls Alpine Grizzly (4);
+# Bot2's Blistering Barrier (5) is not Bot1's and doesn't count. On turn 3 the Forest is tapped in the upkeep, so its mana is
+# gone by the main phase, and an Island alone can't pay the {G}. On turn 5 the Forest's {G} pays it exactly, and the mana
+# ability (no stack, CR 605.3b) adds four mana, the colors chosen as it resolves, repeats allowed: {W}{U}{R}{R}.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Black Lotus
+Selvala, Heart of the Wilds
+Alpine Grizzly
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Blistering Barrier
+Island x5
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Selvala, Heart of the Wilds.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Selvala, Heart of the Wilds.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Blistering Barrier.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Selvala, Heart of the Wilds.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Selvala, Heart of the Wilds.Activate
+Bot1.Colors(White; Blue; Red; Red)
+? Bot1.Mana = {W}{U}{R}{R}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Selvala, Heart of the Wilds.Tapped = true
+Bot2.Battlefield.Blistering Barrier.Power = 5

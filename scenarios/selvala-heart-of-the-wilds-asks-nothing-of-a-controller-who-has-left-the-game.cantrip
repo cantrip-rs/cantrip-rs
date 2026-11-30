@@ -1,0 +1,57 @@
+# Selvala, Heart of the Wilds: "its controller may draw a card". In a game of three, Bot2 (at 3 life) casts Kalonian Tusker
+# (3, greater than Selvala's 2) and, with the trigger on the stack, Bot1 bolts Bot2, who loses and leaves the game, the Tusker
+# with them (CR 800.4a). The trigger still resolves; the Tusker's last known power is still the greatest, but its controller
+# as it last existed has left the game and is asked nothing - nor is anyone asked in their place (Bot3, the opponent who would
+# make a departed opponent's choice, CR 800.4g): no one is left to draw. The game goes on between Bot1 and Bot3. (In a game of three
+# the first player draws on turn 1, CR 103.8a.)
+
+[Life]
+Bot2: 3
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Selvala, Heart of the Wilds
+Lightning Bolt
+Island x2
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Kalonian Tusker
+Island x5
+Island x10
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Selvala, Heart of the Wilds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Kalonian Tusker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+! Bot3.Accept
+
+[Expect]
+Turn = 2
+Result = InProgress
+Bot2.Status = Lost
+Stack.Count = 0
+Bot1.Hand.Count = 3

@@ -1,0 +1,72 @@
+# Selvala, Heart of the Wilds: the entering creature's power is compared with each other creature's as the trigger resolves,
+# and a creature that has left by then is compared by its power as it last existed on the battlefield, the effects on it
+# then included (the rulings; CR 608.2h). On turn 2 Bot2's Kalonian Tusker (3) enters and Bot1 bolts it in response to the
+# trigger: it is gone, but its last known power, 3, is greater than Selvala's 2, so Bot2, its controller as it last
+# existed, is asked and draws. On turn 3 Bot1's Grizzly Bears (2) only ties Selvala as the trigger goes on the stack, but
+# Giant Growth in response makes it 5/5, and Bot2 then exiles it with Swords to Plowshares: as it last existed it had 5
+# power (the card in exile has 2, which would only tie), so Bot1 is asked, and declines - no card is drawn.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Mox Emerald
+Selvala, Heart of the Wilds
+Lightning Bolt
+Grizzly Bears
+Giant Growth
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Kalonian Tusker
+Mox Pearl
+Swords to Plowshares
+Island x3
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Selvala, Heart of the Wilds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Kalonian Tusker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Kalonian Tusker)
+? Stack.Count = 2
+Bot2.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Mox Pearl.Activate
+? Stack.Count = 2
+Bot1.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Grizzly Bears
+Bot1.Life = 25
+Bot2.Graveyard.Count = 3
+Bot2.Hand.Count = 5
+Bot1.Hand.Count = 0
