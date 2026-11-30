@@ -1,0 +1,41 @@
+# Kami of Whispered Hopes applies to +1/+1 counters put on "a permanent you control" (CR 122.6, 614.1a), not only creatures:
+# Nissa, Who Shakes the World's +1 puts three +1/+1 counters on Bot1's Forest, which is a land and no creature when they are
+# put (it becomes a creature afterwards), so it gets 3 + 1 = 4. Kami comes first, off Black Lotus; Nissa off the second Lotus,
+# the Forest and a Mox.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Forest
+Kami of Whispered Hopes
+Nissa, Who Shakes the World
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kami of Whispered Hopes.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nissa, Who Shakes the World.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Nissa, Who Shakes the World.Activate(Bot1.Battlefield.Forest; Ability: Put three)
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Forest.Power = 4

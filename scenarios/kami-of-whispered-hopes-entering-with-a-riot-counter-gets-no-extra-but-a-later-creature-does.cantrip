@@ -1,0 +1,45 @@
+# Kami of Whispered Hopes does not apply to itself entering with +1/+1 counters (its ruling; CR 614.12: an entering
+# permanent's own replacement effect applies to it only if it affects only that permanent, not a general subset of
+# permanents that includes it, as the Kami's does): Rhythm of the Wild gives it riot, Bot1 takes the counter, and it enters with just 1. Llanowar Elves,
+# cast after it with riot too, enters with 1 + 1 = 2, the Kami now being on the battlefield.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Rhythm of the Wild
+Kami of Whispered Hopes
+Llanowar Elves
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Rhythm of the Wild.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kami of Whispered Hopes.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+? Bot1.Battlefield.Kami of Whispered Hopes.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Name(+1/+1 counter)
+
+[Expect]
+Bot1.Battlefield.Kami of Whispered Hopes.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kami of Whispered Hopes.Power = 2
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,46 @@
+# Two Kami of Whispered Hopes each apply once (CR 614.5): Honor puts one +1/+1 counter on Bot1's first Kami, so it gets
+# 1 + 2 = 3 (Bot1 picks the order, CR 616.1, and each applies once either way), and its power is 1 + 3 = 4. Its "{T}: Add X mana of any one color, where X is this creature's power" then adds
+# {G}{G}{G}{G}, read with the counters it has now (the Kami has been under Bot1's control since turn 1, so it can tap on turn 3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Kami of Whispered Hopes
+Kami of Whispered Hopes
+Mox Pearl
+Honor
+Mox Emerald
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kami of Whispered Hopes.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kami of Whispered Hopes.Cast
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honor.Cast(Bot1.Battlefield.Kami of Whispered Hopes#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+? Bot1.Battlefield.Kami of Whispered Hopes#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Kami of Whispered Hopes#1.Activate(Color: Green)
+? Bot1.Mana = {G}{G}{G}{G}
+
+[Expect]
+Bot1.Battlefield.Kami of Whispered Hopes#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Kami of Whispered Hopes#1.Power = 4
+Bot1.Battlefield.Kami of Whispered Hopes#1.Tapped = true
+Bot1.Battlefield.Kami of Whispered Hopes#2.Counters.PlusOnePlusOne = (absent)

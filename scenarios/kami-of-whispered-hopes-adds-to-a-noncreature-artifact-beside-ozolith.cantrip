@@ -1,0 +1,45 @@
+# Kami of Whispered Hopes applies to +1/+1 counters put on "a permanent you control", a noncreature artifact included
+# (CR 614.1a, 122.6), where Hardened Scales would not: Ozolith, the Shattered Spire's ability puts one counter on Bot1's Sol Ring,
+# and both Ozolith and Kami apply, each once (CR 614.5), so it gets 1 + 1 + 1 = 3 whichever Bot1 applies first (CR 616.1).
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Mox Emerald
+Mox Emerald
+Sol Ring
+Ozolith, the Shattered Spire
+Kami of Whispered Hopes
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kami of Whispered Hopes.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Ozolith, the Shattered Spire.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ozolith, the Shattered Spire.Activate(Sol Ring; Ability: Put a +1/+1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Counters.PlusOnePlusOne = 3
