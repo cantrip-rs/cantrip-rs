@@ -1,0 +1,34 @@
+# Cephalid Coliseum's mana ability adds {U} at once (a mana ability, no stack) and the land deals 1 damage to its
+# controller: life 19 after the first tap. Before it, Dark Ritual is not offered with the Coliseum and a Mox Pearl the
+# only sources - the land makes blue, not black. On turn 3 Healing Salve prevents the next 3 damage to Bot1 and the
+# second tap still adds {U} but costs no life - it is damage, which can be prevented, not loss of life (CR 605.1a,
+# 120.3a, 615.1, 615.7).
+[Bot1 Deck]
+Cephalid Coliseum
+Mox Pearl
+Healing Salve
+Dark Ritual
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Cephalid Coliseum.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Dark Ritual.Cast(Mana: short)
+Bot1.Battlefield.Cephalid Coliseum.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+? Bot1.Life = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Prevent the next 3 damage)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cephalid Coliseum.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Cephalid Coliseum.Tapped = true

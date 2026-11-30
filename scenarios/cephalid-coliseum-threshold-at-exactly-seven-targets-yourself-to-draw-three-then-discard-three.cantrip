@@ -1,0 +1,42 @@
+# Cephalid Coliseum's threshold ability at exactly seven cards in Bot1's graveyard (six Black Lotuses on turn 1, the
+# seventh on turn 5, whose {U}{U}{U} pays for it), targeting its own controller. Bot1 draws Lightning Bolt, Counterspell
+# and Giant Growth, then discards three cards of its choice from the four in hand - the Island it held and two it drew -
+# keeping Giant Growth (CR 608.2c, 701.9b).
+[Bot1 Deck]
+Cephalid Coliseum
+Black Lotus x6
+Island
+Black Lotus
+Lightning Bolt
+Counterspell
+Giant Growth
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Cephalid Coliseum.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Cephalid Coliseum.Activate(Bot1; Ability: Threshold)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Lightning Bolt; Counterspell)
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Hand = Giant Growth
+Bot1.Graveyard.Count = 11
+Bot2.Hand.Count = 7

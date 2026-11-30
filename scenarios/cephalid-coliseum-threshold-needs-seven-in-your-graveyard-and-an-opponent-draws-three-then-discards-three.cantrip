@@ -1,0 +1,66 @@
+# Cephalid Coliseum's threshold ability. Turn 1: Bot1 mills Bot2 for 20 with Space-Time Anomaly and ends with six cards in
+# its own graveyard: the ability is refused - Bot2's twenty cards are not "your graveyard", and the Coliseum it would
+# sacrifice is not counted, since a player can't begin to activate it unless the seven are already there (CR 602.5,
+# 602.2b, 601.2h). Turn 3: a seventh card, and the ability is still refused off {B}{B}{B} alone (its {U} is blue mana),
+# then refused once the Coliseum is tapped for its own mana ({T} is part of the cost). Turn 5: off {U}{U}{U} it costs
+# exactly {U}, targets Bot2, and Bot2 draws the three spells, then discards three cards it chooses - the three it just
+# drew, which it could not have discarded before drawing (CR 608.2c, 701.9b). The Coliseum is sacrificed.
+[Bot1 Deck]
+Cephalid Coliseum
+Space-Time Anomaly
+Black Lotus x5
+Black Lotus
+Black Lotus
+Island x10
+[Bot2 Deck]
+Island x7
+Island x20
+Island
+Island
+Lightning Bolt
+Counterspell
+Giant Growth
+Island x10
+[Actions]
+Bot1.Hand.Cephalid Coliseum.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Space-Time Anomaly.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+? Bot2.Graveyard.Count = 20
+! Bot1.Battlefield.Cephalid Coliseum.Activate(Bot2; Ability: Threshold)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+? Bot1.Mana = {B}{B}{B}
+! Bot1.Battlefield.Cephalid Coliseum.Activate(Bot2; Ability: Threshold; Mana: short)
+Bot1.Battlefield.Cephalid Coliseum.Activate(Ability: Add {U})
+? Bot1.Mana = {U}{B}{B}{B}
+! Bot1.Battlefield.Cephalid Coliseum.Activate(Bot2; Ability: Threshold)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Cephalid Coliseum.Activate(Bot2; Ability: Threshold)
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt; Counterspell; Giant Growth)
+[T5 Bot1.Main2]
+[Expect]
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Island
+Bot2.Graveyard.Count = 25
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Cephalid Coliseum = (absent)
+Bot1.Graveyard.Count = 9
+Bot1.Life = 19
