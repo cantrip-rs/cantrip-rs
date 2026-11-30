@@ -1,0 +1,49 @@
+# Shizo, Death's Storehouse: {B} specifically, and only a legendary creature, either player's. Bot2 casts Tyrox (legendary) on turn 2. At that turn's end Bot1 has only Mox Pearl's {W}:
+# the ability is refused (the cost is {B}, not any mana). On turn 3 Bot1 adds Mox Jet and pays exactly {B}: its own Ornithopter (not legendary) and Shizo itself (legendary, not a creature)
+# are not targets, the opponent's Tyrox is, and gains fear.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Ornithopter
+Shizo, Death's Storehouse
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Tyrox, Saurid Tyrant
+Island x20
+
+[Actions]
+Bot1.Hand.Shizo, Death's Storehouse.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Tyrox, Saurid Tyrant.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Shizo, Death's Storehouse.Activate(Ability: gains fear; Bot2.Battlefield.Tyrox, Saurid Tyrant; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Shizo, Death's Storehouse.Activate(Ability: gains fear; Ornithopter)
+! Bot1.Battlefield.Shizo, Death's Storehouse.Activate(Ability: gains fear; Shizo, Death's Storehouse)
+Bot1.Battlefield.Shizo, Death's Storehouse.Activate(Ability: gains fear; Bot2.Battlefield.Tyrox, Saurid Tyrant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Tyrox, Saurid Tyrant.Keywords = Fear
+
+[Expect]
+Bot1.Battlefield.Shizo, Death's Storehouse.Tapped = true

@@ -1,0 +1,57 @@
+# Shizo, Death's Storehouse ({B}, {T}: target legendary creature gains fear until end of turn). Bot1 casts Tyrox (legendary, vanilla) on turn 1 with Mox Ruby and Mox Pearl, keeping Mox Jet.
+# Bot2 builds a green blocker (Norwood Ranger) and an artifact one (Ornithopter) on turn 2. On turn 3 Bot1 pays exactly {B} (Mox Jet; the pool is empty after) and attacks with Tyrox:
+# the green creature cannot block it (CR 702.36b), the artifact one can. On turn 4 the fear is gone.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Tyrox, Saurid Tyrant
+Shizo, Death's Storehouse
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Ornithopter
+Norwood Ranger
+Island x20
+
+[Actions]
+Bot1.Hand.Shizo, Death's Storehouse.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Shizo, Death's Storehouse.Activate(Ability: Add)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tyrox, Saurid Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Norwood Ranger.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Shizo, Death's Storehouse.Activate(Ability: gains fear; Tyrox, Saurid Tyrant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tyrox, Saurid Tyrant.Keywords = Fear
+Bot1.Attack(Tyrox, Saurid Tyrant > Bot2)
+! Bot2.Block(Norwood Ranger > Tyrox, Saurid Tyrant)
+Bot2.Block(Ornithopter > Tyrox, Saurid Tyrant)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Tyrox, Saurid Tyrant.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Shizo, Death's Storehouse.Tapped = true
+Bot2.Graveyard = Ornithopter
