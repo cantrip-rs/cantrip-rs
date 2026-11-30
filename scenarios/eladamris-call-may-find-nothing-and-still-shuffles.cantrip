@@ -1,0 +1,39 @@
+# Eladamri's Call: the search is for a card with a stated quality, so Bot1 need not find the Llanowar Elves in its library
+# (CR 701.23b, the card's ruling): nothing is revealed or put into the hand, and the library is still shuffled (CR 701.24a).
+# Before that, with only {G} and {U} sources, the spell is not offered: its {W} is a white symbol.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Eladamri's Call
+Island
+Island
+Island
+Llanowar Elves
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Eladamri's Call.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eladamri's Call.Cast
+Bot1.Search()
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard = Eladamri's Call
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
+Bot1.Library.Count = 11

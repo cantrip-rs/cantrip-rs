@@ -1,0 +1,6 @@
+{
+  "name": "Eladamri's Call",
+  "manaCost": "{G}{W}",
+  "type": "Instant",
+  "oracleText": "Search your library for a creature card, reveal that card, put it into your hand, then shuffle."
+}

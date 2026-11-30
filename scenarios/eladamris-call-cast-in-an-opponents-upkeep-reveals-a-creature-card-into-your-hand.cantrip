@@ -1,0 +1,58 @@
+# Eladamri's Call: "Search your library for a creature card, reveal that card, put it into your hand, then shuffle."
+# An instant, cast in Bot2's upkeep off exactly {G}{W} (the pool is empty after the cast; on turn 1, with only {W} and
+# {U} sources, it is not offered: the {G} is a green symbol). The search offers only one creature card of Bot1's own
+# library (CR 701.23a): not the Lightning Bolt, the Sol Ring or the Forest, and not two creatures at once; Bot2's
+# library, with its Grizzly Bears, is not searched. Llanowar Elves is revealed (CR 701.20a), goes to Bot1's hand - not Bot2's - and Bot1's library is
+# shuffled (CR 701.24a); Bot2's library is not touched.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Eladamri's Call
+Island
+Island
+Island
+Lightning Bolt
+Sol Ring
+Forest
+Ornithopter
+Llanowar Elves
+Forest x10
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Eladamri's Call.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eladamri's Call.Cast
+? Turn = 2
+? Step = Upkeep
+? Bot1.Mana =
+? Stack.Count = 1
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Sol Ring)
+! Bot1.Search(Forest)
+! Bot1.Search(Llanowar Elves; Ornithopter)
+Bot1.Search(Llanowar Elves)
+
+[Expect]
+Turn = 2
+Bot1.Hand = Island; Island; Island; Llanowar Elves
+Bot1.Graveyard = Eladamri's Call
+Bot1.Revealed = Llanowar Elves
+Bot1.Shuffles = 1
+Bot1.Library.Count = 14
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 12
+Bot2.Revealed = (absent)
