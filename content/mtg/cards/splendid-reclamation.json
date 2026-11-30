@@ -1,0 +1,6 @@
+{
+  "name": "Splendid Reclamation",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Return all land cards from your graveyard to the battlefield tapped."
+}

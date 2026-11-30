@@ -1,0 +1,68 @@
+# Splendid Reclamation returns Vesuva, Cavern of Souls and Necroblossom Snarl at once (CR 603.6a), each asking what it asks as
+# it enters (CR 614.12). Vesuva may copy only a land already on the battlefield (CR 707.2; Vesuva's ruling): Bot1's Forest
+# or Bot2's Island, never the Cavern entering beside it; it copies the Island. The Cavern names Elf. Bot1 may still reveal
+# the Swamp in its hand for the Snarl, and the Snarl enters tapped all the same (the card's ruling: an "enters tapped unless"
+# land is put onto the battlefield tapped even if the condition is met). All three are tapped (CR 110.5b). Bot1 (life 3)
+# mills the three with Space-Time Anomaly on turn 1 and draws the Reclamation on turn 3.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Space-Time Anomaly
+Swamp
+Vesuva
+Cavern of Souls
+Necroblossom Snarl
+Splendid Reclamation
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Space-Time Anomaly.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Space-Time Anomaly; Necroblossom Snarl; Cavern of Souls; Vesuva
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Splendid Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Target(Cavern of Souls)
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Modes(Elf)
+Bot1.Accept
+Bot1.Choose(Swamp)
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Island.Subtypes = Island
+Bot1.Battlefield.Cavern of Souls.ChosenSubtype = Elf
+Bot1.Battlefield.Cavern of Souls.Tapped = true
+Bot1.Battlefield.Necroblossom Snarl.Tapped = true
+Bot1.Revealed = Swamp
+Bot1.Graveyard = Splendid Reclamation; Space-Time Anomaly

@@ -1,0 +1,92 @@
+# Splendid Reclamation {3}{G}, sorcery: "Return all land cards from your graveyard to the battlefield tapped." Bot1 (life 10)
+# mills itself ten with Space-Time Anomaly on turn 1: eight land cards with eight names - Field of the Dead, the five basics,
+# Seat of the Synod (an artifact land) and Dryad Arbor (a creature land) - Grizzly Bears, and Witch Enchanter, a modal
+# double-faced card whose back face is a land: in the graveyard it has only its front face's characteristics, a creature
+# card, not a land card (CR 712.8a), so it stays. Bot2 cracks Fabled Passage and
+# discards a Mountain to hand size, so land cards are in the opponent's graveyard too. Turn 3 the sorcery is refused in the
+# upkeep with five Moxen untapped (CR 307.1), then in the main phase with four mana but no green (the Emerald tapped in the
+# upkeep). Turn 5 it is paid with exactly {3}{G} out of five mana ({U} floats). All eight lands return tapped (CR 110.5b) and
+# together (CR 603.6a): Field of the Dead sees itself and the seven others enter with eight names already there and makes
+# eight Zombies; one at a time it would have made fewer. Grizzly Bears and Bot2's Fabled Passage and Mountain stay. The land
+# drop is untouched (CR 305.4: putting a land onto the battlefield is not playing one): Bayou is then played, untapped, and Field makes a ninth Zombie.
+
+[Life]
+Bot1: 10
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Space-Time Anomaly
+Splendid Reclamation
+Field of the Dead
+Forest
+Island
+Swamp
+Mountain
+Plains
+Seat of the Synod
+Dryad Arbor
+Grizzly Bears
+Witch Enchanter
+Bayou
+Plains x10
+
+[Bot2 Deck]
+Fabled Passage
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Space-Time Anomaly.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 11
+[T2 Bot2.Main1]
+Bot2.Hand.Fabled Passage.Play
+Bot2.Battlefield.Fabled Passage.Activate
+Bot2.Search(Mountain)
+[T3 Bot1.Upkeep]
+! Bot1.Hand.Splendid Reclamation.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+? Step = Upkeep
+[T3 Bot1.Main1]
+! Bot1.Hand.Splendid Reclamation.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Splendid Reclamation.Cast(Spend: B, R, W)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+Bot1.Hand.Bayou.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Field of the Dead.Tapped = true
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield.Seat of the Synod.Tapped = true
+Bot1.Battlefield.Dryad Arbor.Tapped = true
+Bot1.Battlefield.Bayou.Tapped = false
+Bot1.Battlefield.Count = 23
+Bot1.Graveyard = Splendid Reclamation; Space-Time Anomaly; Witch Enchanter; Grizzly Bears
+Bot2.Graveyard = Mountain; Fabled Passage
