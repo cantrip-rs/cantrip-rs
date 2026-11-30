@@ -76,7 +76,41 @@ def main():
                     print(f"    {f} fn {n}")
     if not found:
         print("no function body is shared with another card file")
+    like_shared(names)
     return 0
+
+
+NOT_CALLS = {"if", "match", "for", "while", "return", "let", "fn", "as", "usize", "into", "clone", "iter", "collect",
+             "map", "filter", "any", "all", "unwrap_or", "contains", "is_some", "is_none", "and_then", "copied", "from",
+             "new", "get", "len", "is_empty"}
+
+
+def calls(norm):
+    return frozenset(re.findall(r"\b([a-z_]\w+)\(", norm)) - NOT_CALLS
+
+
+def like_shared(names):
+    """A small helper in a card's file that makes exactly the engine calls a small shared function makes is most
+    often a hand copy of it (three reviews in a row blocked on one: `control_a_swamp` beside `statics::you_control_a`,
+    `indestructible_counter` beside `effects::counters_on_self`, each copied from a landed card that had the copy).
+    The shared ones are listed to be read: a copy is replaced by a call (CLAUDE.md)."""
+    mechanics = os.path.join(ROOT, "crates", "cantrip-mechanics", "src")
+    shared = {}
+    for file in sorted(os.listdir(mechanics)):
+        if file.endswith(".rs"):
+            for fname, norm, statements in functions(os.path.join(mechanics, file)):
+                if statements <= 4 and calls(norm):
+                    shared.setdefault(calls(norm), []).append(f"{file[:-3]}::{fname}")
+    for name in names:
+        path = os.path.join(CARDS, new_card.file_stem(name) + ".rs")
+        if not os.path.exists(path):
+            continue
+        for fname, norm, statements in functions(path):
+            same = shared.get(calls(norm)) if statements <= 4 else None
+            if same:
+                print(f"{os.path.basename(path)} fn {fname}: makes the same calls ({', '.join(sorted(calls(norm)))}) as "
+                      f"shared {', '.join(same[:10])}{' ...' if len(same) > 10 else ''}\n"
+                      "    read them: if one does what this does, call it and delete this")
 
 
 if __name__ == "__main__":
