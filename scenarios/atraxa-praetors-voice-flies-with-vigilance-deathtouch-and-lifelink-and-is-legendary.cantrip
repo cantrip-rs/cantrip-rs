@@ -1,0 +1,78 @@
+# Atraxa, Praetors' Voice: "Flying, vigilance, deathtouch, lifelink." Turn 1 Atraxa is cast off all five Moxen, so the pool
+# keeps exactly the {R} its {G}{W}{U}{B} does not take (a cost of one more or one less leaves another pool). Turn 3 it attacks
+# Bot2: Grizzly Bears can't block it (CR 702.9b: flying), Sporecap Spider, with reach, can; Atraxa's 4 damage destroys the 1/5
+# Spider (CR 702.2b: deathtouch) and Bot1 gains 4 life (CR 702.15b: lifelink), and having attacked Atraxa is still untapped
+# (CR 702.20b: vigilance). In the second main phase a second Atraxa is cast and the legend rule puts one into the graveyard
+# (CR 704.5j); the one kept is a 4/4 legendary Phyrexian Angel Horror, green, white, blue and black.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Atraxa, Praetors' Voice
+Atraxa, Praetors' Voice
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Sporecap Spider
+Grizzly Bears
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Atraxa, Praetors' Voice.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sporecap Spider.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Atraxa, Praetors' Voice > Bot2)
+! Bot2.Block(Grizzly Bears > Atraxa, Praetors' Voice)
+Bot2.Block(Sporecap Spider > Atraxa, Praetors' Voice)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Atraxa, Praetors' Voice.Tapped = false
+? Bot1.Life = 24
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Atraxa, Praetors' Voice.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Graveyard = Sporecap Spider; Black Lotus
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Atraxa, Praetors' Voice
+Bot1.Battlefield.Atraxa, Praetors' Voice.Power = 4
+Bot1.Battlefield.Atraxa, Praetors' Voice.Toughness = 4
+Bot1.Battlefield.Atraxa, Praetors' Voice.Keywords = Deathtouch; Flying; Lifelink; Vigilance
+Bot1.Battlefield.Atraxa, Praetors' Voice.Supertypes = Legendary
+Bot1.Battlefield.Atraxa, Praetors' Voice.Types = Creature
+Bot1.Battlefield.Atraxa, Praetors' Voice.Subtypes = Angel; Horror; Phyrexian
+Bot1.Battlefield.Atraxa, Praetors' Voice.Colors = Black; Blue; Green; White

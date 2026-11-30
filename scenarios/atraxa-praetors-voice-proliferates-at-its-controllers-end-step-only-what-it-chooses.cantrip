@@ -1,0 +1,80 @@
+# Atraxa, Praetors' Voice: "At the beginning of your end step, proliferate." Turn 2 Bot2's kicked Everflowing Chalice has a
+# charge counter, Bot2 gets an energy counter from Greenbelt Rampager (which returns to hand), and Bot2's end step is not
+# Atraxa's controller's: nothing is asked there. Turn 3 Glistener Elf gives Bot2 a poison counter and Bot1's own Chalice enters
+# with a charge counter; at Bot1's end step (not its upkeep - the question is asked with the step at End), Bot1, Atraxa's
+# controller, proliferates: Bot1 itself and its Glistener Elf, with no counter, are not offered; it chooses Bot2 and its own
+# Chalice and leaves Bot2's Chalice out (CR 701.34a: any number of permanents and/or players that have a counter, an
+# opponent's included; each gets another counter of each kind already there - Bot2 one poison and one energy). Turn 5 the
+# trigger asks again, and Bot1 chooses nothing ("any number" includes zero): nothing changes. Bot2 ends with two poison and
+# two energy counters, Bot1's Chalice with two charge counters, Bot2's with one.
+
+[Bot1 Deck]
+Forest
+Glistener Elf
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Atraxa, Praetors' Voice
+Everflowing Chalice
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Everflowing Chalice
+Forest
+Greenbelt Rampager
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Atraxa, Praetors' Voice.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Greenbelt Rampager.Cast
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Attack(Glistener Elf > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Poison = 1
+? Bot2.Energy = 1
+! Bot1.Target(Bot1)
+! Bot1.Target(Bot1.Battlefield.Glistener Elf)
+Bot1.Target(Bot2; Bot1.Battlefield.Everflowing Chalice)
+? Turn = 3
+? Step = End
+[T5 Bot1.Main2]
+? Bot2.Poison = 2
+Bot1.Target()
+? Turn = 5
+? Step = End
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Poison = 2
+Bot2.Energy = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
