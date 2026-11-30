@@ -1,0 +1,76 @@
+# Incubation Druid's "{3}{G}{G}: Adapt 3." and its mana with a +1/+1 counter. Its controller's lands are a Forest and Wastes,
+# so the types it may add are green and colorless - colorless is a type (CR 106.1b, the rulings) - chosen as it resolves.
+# Turn 3: with no counter it adds one {C}; with five mana in the pool and the Wastes untapped but one green (Mox Emerald
+# tapped in the upkeep) adapt is not offered. Turn 5: Emerald and Wastes tapped in the upkeep, the Druid's own {G}, the Forest and three Moxen pay
+# {3}{G}{G} exactly, leaving the pool empty, and adapt puts three +1/+1 counters on it (CR 701.46a). Turn 7: with counters it
+# adds three mana of the one type chosen, green, instead of one (not four); adapt is still activated and paid, and puts no
+# counter on a creature that has one (the rulings).
+[Bot1 Deck]
+Forest
+Wastes
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Incubation Druid
+Island x20
+[Bot2 Deck]
+Island x25
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Incubation Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Incubation Druid.Activate(Ability: {T})
+Bot1.Modes(C)
+? Bot1.Mana = {C}
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {W}{B}{R}{G}{C}
+! Bot1.Battlefield.Incubation Druid.Activate(Ability: Adapt; Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wastes.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Incubation Druid.Activate(Ability: {T})
+Bot1.Modes(G)
+? Bot1.Mana = {G}
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{B}{R}{G}{G}
+Bot1.Battlefield.Incubation Druid.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incubation Druid.Counters.PlusOnePlusOne = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Incubation Druid.Activate(Ability: {T})
+Bot1.Modes(G)
+? Bot1.Mana = {G}{G}{G}
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Incubation Druid.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Incubation Druid.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Incubation Druid.Power = 3
+Bot1.Battlefield.Incubation Druid.Toughness = 5
+Stack.Count = 0

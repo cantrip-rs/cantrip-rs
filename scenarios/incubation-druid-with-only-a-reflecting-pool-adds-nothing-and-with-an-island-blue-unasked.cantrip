@@ -1,0 +1,34 @@
+# Incubation Druid reads what its controller's lands could produce (CR 106.7), and a Reflecting Pool could produce only
+# what another land of theirs could: with a Reflecting Pool its only land, no type is defined and the Druid adds nothing
+# (CR 106.5, Reflecting Pool's rulings) - the Pool asking about itself in turn ends there. On turn 5 an Island joins it:
+# blue is then the one type, through the Island and the Pool alike, and the Druid adds {U} without a question.
+[Bot1 Deck]
+Reflecting Pool
+Mox Emerald
+Mox Ruby
+Incubation Druid
+Island x24
+[Bot2 Deck]
+Island x25
+[Actions]
+Bot1.Hand.Reflecting Pool.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Incubation Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Incubation Druid.Activate(Ability: {T})
+? Bot1.Mana =
+? Bot1.Battlefield.Incubation Druid.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Incubation Druid.Activate(Ability: {T})
+? Bot1.Mana = {U}
+[Expect]
+Bot1.Battlefield.Incubation Druid.Tapped = true
+Bot1.Battlefield.Reflecting Pool.Tapped = false

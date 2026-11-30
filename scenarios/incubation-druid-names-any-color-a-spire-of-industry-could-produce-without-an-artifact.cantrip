@@ -1,0 +1,28 @@
+# Incubation Druid reads what its controller's lands' mana abilities would produce, not whether they could be activated (the
+# rulings, CR 106.7): Spire of Industry's "{T}, Pay 1 life: Add one mana of any color. Activate only if you control an
+# artifact." makes every color a type the Druid may add, though its controller controls no artifact and the Spire is not
+# tapped or paid for. The Druid adds {U}, a color neither the Forest nor the Spire's free {C} could make; no life is paid.
+[Bot1 Deck]
+Forest
+Spire of Industry
+Incubation Druid
+Island x24
+[Bot2 Deck]
+Island x25
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Spire of Industry.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Spire of Industry.Activate(Ability: {C})
+Bot1.Hand.Incubation Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Incubation Druid.Activate(Ability: {T})
+Bot1.Modes(U)
+? Bot1.Mana = {U}
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Spire of Industry.Tapped = false
+Bot1.Battlefield.Incubation Druid.Tapped = true

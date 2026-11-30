@@ -1,0 +1,55 @@
+# "If this creature has a +1/+1 counter on it, add three mana of that type instead" reads any +1/+1 counter as the ability
+# resolves, however it got there, and only that kind (CR 122.1a). Turn 3: Armor Thrull puts a +1/+2 counter on the Druid -
+# another kind - and the Druid, its controller's only land a Forest, adds one {G}. Then Honor puts a single +1/+1 counter on
+# it (not adapt's three), and on turn 5 it adds {G}{G}{G}.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Incubation Druid
+Armor Thrull
+Honor
+Island x20
+[Bot2 Deck]
+Island x25
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Incubation Druid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Armor Thrull.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Armor Thrull.Activate(Bot1.Battlefield.Incubation Druid)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incubation Druid.Counters.Plus1Plus2 = 1
+Bot1.Battlefield.Incubation Druid.Activate(Ability: {T})
+? Bot1.Mana = {G}
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honor.Cast(Bot1.Battlefield.Incubation Druid)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incubation Druid.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Incubation Druid.Activate(Ability: {T})
+? Bot1.Mana = {G}{G}{G}
+[Expect]
+Bot1.Battlefield.Incubation Druid.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Incubation Druid.Counters.Plus1Plus2 = 1
+Bot1.Battlefield.Incubation Druid.Power = 2
+Bot1.Battlefield.Incubation Druid.Toughness = 5
