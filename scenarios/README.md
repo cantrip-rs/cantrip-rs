@@ -475,7 +475,8 @@ the cards it may find. The card must be in the library searched, or the refusal 
 a quality may always find nothing (CR 701.23b), so this is the only way to show a card is not one; the search itself
 is still answered by the next line, `Bot1.Search()` or another card. Several names that are all among the cards it may
 find are instead one answer, which the search's rule must refuse: `! Bot1.Search(A; B; C)` for "up to two", or two cards
-with a name in common for "with different names".
+with a name in common for "with different names". `! Bot1.Search()` says finding nothing is an answer the search must
+refuse: "a card", which has no quality to fail at (CR 701.23b), takes one while the library has any.
 
 `Choose(..)` and `Search(..)` lines are answered through the question's own selection rule (docs/engine-design.md,
 "Selection rules"), as a player picks: each name is the first card of that name that may be added to the ones named before

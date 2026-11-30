@@ -2564,6 +2564,14 @@ impl<'s> Run<'s> {
                 }
             }
             RequestKind::SearchLibrary { library, .. } => {
+                // `! Bot1.Search()`: finding nothing is an answer the search must refuse ("a card", with no quality to fail
+                // at, CR 701.23b).
+                if action.positional().next().is_none() {
+                    if check_answer(&self.game, request, &Answer::Cards(Vec::new())).is_ok() {
+                        return fail(format!("line {line} says {text} must not be an answer the search accepts, but it is"));
+                    }
+                    return Ok(());
+                }
                 let eligible = first_choices(&self.game, request);
                 // Several names that are all findable are one answer, which the search must refuse: more cards than it takes, or
                 // cards it may not find together (`! Bot1.Search(Forest; Forest)` for "with different names").
