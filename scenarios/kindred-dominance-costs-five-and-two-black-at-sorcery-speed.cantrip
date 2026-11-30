@@ -1,0 +1,53 @@
+# Kindred Dominance costs {5}{B}{B} and is a sorcery. On Bot2's turn it can't be cast, even with mana to spare
+# (CR 307.1). On turn 3, before the Swamp, Bot1 has seven mana but only one black source (Mox Jet): not enough, though a {B}
+# as {1} or {W} would be. With the Swamp, the seven mana B, B, C, C, W, U and R pay it exactly and the Island stays
+# untapped: a cost one more taps it, one less leaves mana in the pool. The type is chosen as it resolves, with no
+# creature on the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Sol Ring
+Island
+Kindred Dominance
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+! Bot1.Hand.Kindred Dominance.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Kindred Dominance.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{U}{B}{B}{R}{C}{C}
+Bot1.Hand.Kindred Dominance.Cast
+Bot1.Modes(Elf)
+? Bot1.Mana =
+? Bot1.Graveyard = Kindred Dominance
+
+[Expect]
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Graveyard = Kindred Dominance

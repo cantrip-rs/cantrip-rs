@@ -1,0 +1,89 @@
+# Kindred Dominance, Elf chosen as it resolves (CR 608.2d): every creature that isn't an Elf is destroyed, whoever controls
+# it - Bot1's own Blood Artist (a Vampire) and Bot2's Ornithopter (no creature type at all). The Elves survive on both
+# sides: Bot1's Llanowar Elves (an Elf Druid: one of its two types is the chosen one) and Bot2's Elvish Mystic, and so
+# does Bot2's Universal Automaton, a changeling and so every creature type (CR 702.73a). Bot2's Bitterblossom is a
+# Kindred Faerie, a noncreature permanent with a creature type that isn't Elf: not a creature, so untouched, like the
+# Moxen. The two creatures die at once (CR 701.8a): Blood Artist, entered first and so first in battlefield order, sees
+# the Ornithopter die beside it (CR 603.10a), so it triggers twice - destroyed one at a time, it would be gone first and
+# trigger once.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Llanowar Elves
+Blood Artist
+Kindred Dominance
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Elvish Mystic
+Ornithopter
+Universal Automaton
+Bitterblossom
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Bitterblossom.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kindred Dominance.Cast
+Bot1.Modes(Elf)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Llanowar Elves; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Battlefield = Bitterblossom; Elvish Mystic; Forest; Mox Emerald; Mox Jet; Mox Pearl; Universal Automaton
+Bot1.Graveyard = Kindred Dominance; Blood Artist; Black Lotus
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 22
+Bot2.Life = 18

@@ -1,0 +1,6 @@
+{
+  "name": "Kindred Dominance",
+  "manaCost": "{5}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose a creature type. Destroy all creatures that aren't of the chosen type."
+}

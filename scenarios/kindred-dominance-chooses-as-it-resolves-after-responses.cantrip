@@ -1,0 +1,89 @@
+# Kindred Dominance's type is chosen only as it resolves (CR 608.2d), after Bot2's responses: Bot2 animates Mishra's
+# Factory and shields Drudge Skeletons without knowing it. Bot1 then chooses Sliver, a creature type no object in the
+# game has - any creature type may be chosen. Every creature is then not of the chosen type, Bot1's own Llanowar Elves
+# included. The Factory, a land that is now an Assembly-Worker creature (CR 613.1d), is destroyed; the Skeletons are
+# destroyed and regenerated (CR 701.19a: tapped, still on the battlefield), since nothing says they can't be; Darksteel
+# Myr is indestructible (CR 702.12b). Both are left to the destroy verb, not to a filter of the card's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Llanowar Elves
+Island
+Kindred Dominance
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Drudge Skeletons
+Darksteel Myr
+Mishra's Factory
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mishra's Factory.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kindred Dominance.Cast
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: Assembly)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Mishra's Factory.Types = Land; Artifact; Creature
+Bot1.Modes(Sliver)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Kindred Dominance; Llanowar Elves; Black Lotus
+Bot2.Battlefield = Darksteel Myr; Drudge Skeletons; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Battlefield.Drudge Skeletons.Tapped = true
+Bot2.Graveyard = Mishra's Factory; Black Lotus
