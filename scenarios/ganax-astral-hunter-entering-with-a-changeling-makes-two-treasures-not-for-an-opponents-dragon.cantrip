@@ -1,0 +1,99 @@
+# Ganax, Astral Hunter: "Whenever Ganax or another Dragon you control enters, create a Treasure token." Turn 1 Bot1 has five mana and no
+# red (four Moxen and an Island): Ganax's {R} can't be paid. Turn 3, with a Mountain, it is cast, and Universal Automaton, a changeling
+# creature and so a Dragon (CR 702.73a), enters under Bot1: two Treasures. Turn 4 Bot2's Dragon Moose is a Dragon Bot1 does not
+# control: no Treasure for anyone. Turn 5 Morningtide's Light exiles Ganax, the Automaton and the Moose; at the end step all three
+# return at once (CR 603.6a: every permanent, the newcomers included, sees the event). Ganax triggers for itself and for the Automaton:
+# two more Treasures for Bot1, none for the Moose, which returned under Bot2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Ganax, Astral Hunter
+Island
+Universal Automaton
+Mountain
+Morningtide's Light
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Dragon Moose
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+! Bot1.Hand.Ganax, Astral Hunter.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ganax, Astral Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Dragon Moose.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 5
+? Bot1.Battlefield.Count = 10
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Morningtide's Light.Cast
+Bot1.Target(Bot1.Battlefield.Ganax, Astral Hunter; Bot1.Battlefield.Universal Automaton; Bot2.Battlefield.Dragon Moose)
+Bot1.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Count = 8
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 12
+Bot1.Battlefield.Ganax, Astral Hunter.Tapped = true
+Bot1.Battlefield.Universal Automaton.Tapped = true
+Bot2.Battlefield.Count = 5
+Bot2.Battlefield.Dragon Moose.Tapped = true

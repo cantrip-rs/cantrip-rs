@@ -1,0 +1,11 @@
+{
+  "name": "Ganax, Astral Hunter",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Dragon",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever Ganax or another Dragon you control enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nChoose a Background (You can have a Background as a second commander.)",
+  "keywords": [
+    "Flying"
+  ]
+}

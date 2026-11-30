@@ -1,0 +1,78 @@
+# Ganax, Astral Hunter: "Whenever Ganax or another Dragon you control enters, create a Treasure token." Turn 1 Bot1 casts Ganax ({4}{R})
+# from six red mana (two Black Lotuses): {R} is left, so the cost is exactly five. Ganax entering triggers itself (CR 603.6a): one
+# untapped Treasure, Bot1's, a real Treasure artifact. Ornithopter, a Thopter, is no Dragon: no Treasure. Stalactite Dagger, an
+# Equipment, is none either, but the Shapeshifter token with changeling it makes is a Dragon (CR 702.73a), a token too: a Treasure.
+# Turn 3 Firdoch Core, a Kindred artifact with changeling, enters: it has every creature type (CR 702.73a, 308.2) though it is not a
+# creature, so it is "another Dragon" and Ganax makes a third Treasure. Ganax is a legendary 3/4 Dragon with flying.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Ganax, Astral Hunter
+Ornithopter
+Stalactite Dagger
+Firdoch Core
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Ganax, Astral Hunter.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Treasure Token.Types = Artifact
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+? Bot1.Battlefield.Count = 4
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stalactite Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 11
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Ganax, Astral Hunter.Keywords = Flying
+Bot1.Battlefield.Ganax, Astral Hunter.Supertypes = Legendary
+Bot1.Battlefield.Ganax, Astral Hunter.Subtypes = Dragon
+Bot1.Battlefield.Ganax, Astral Hunter.Power = 3
+Bot1.Battlefield.Ganax, Astral Hunter.Toughness = 4
