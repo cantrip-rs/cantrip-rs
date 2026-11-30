@@ -1,0 +1,67 @@
+# Second Harvest's copies are created by one instruction, so they enter as one event (CR 701.7a, 603.2c), and a token doubler
+# applies to that one event (CR 614.1a): Parallel Lives makes it create twice that many of those tokens. Bot1 has Parallel
+# Lives, so Gilded Goose's Food is two Food tokens; Mister Fantastic, Reed Richards ("Whenever one or more tokens you
+# control enter, you may draw a card") watches. Second Harvest creates a copy of each Food - two tokens, doubled to four -
+# so Bot1 ends with six Food, and Mister Fantastic triggers once, for the one batch: a stack of one, and one card drawn.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Black Lotus
+Parallel Lives
+Gilded Goose
+Mister Fantastic, Reed Richards
+Second Harvest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mister Fantastic, Reed Richards.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Food Token#2.Token = true
+? Bot1.Battlefield.Food Token#3 = (absent)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Second Harvest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Food Token; Food Token; Food Token; Food Token; Food Token; Food Token; Forest; Gilded Goose; Mister Fantastic, Reed Richards; Mox Emerald; Mox Jet; Mox Sapphire; Parallel Lives
+Bot1.Battlefield.Food Token#6.Token = true
+Bot1.Library.Count = 9

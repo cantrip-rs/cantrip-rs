@@ -1,0 +1,83 @@
+# Second Harvest: "For each token you control, create a token that's a copy of that permanent." Bot1 controls two Goblin
+# tokens (Dragon Fodder), a Food token (Gilded Goose's), and the Goose itself; Bot2 controls two Goblin tokens of its own.
+# On turn 3 one of Bot1's Goblins attacks, and in the declare attackers step Snakeskin Veil puts a +1/+1 counter on it and
+# gives it hexproof; then Second Harvest, an instant, is cast in that same step. Every token Bot1 controls is copied - the
+# Food too, a noncreature token (the rulings) - and only its copiable values (CR 707.2, the rulings): the attacker's copy
+# is an untapped 1/1 Goblin with no counter, no hexproof and not attacking. The Goose (nontoken) and Bot2's Goblins are
+# not copied. The cast comes before its mana, paid by Black Lotus's {G}{G}{G} and Mox Ruby's {R} as it is cast, so the
+# checks right after it say directly that it was cast in the declare attackers step (an instant) and cost exactly {2}{G}{G}.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Dragon Fodder
+Mox Emerald
+Gilded Goose
+Black Lotus
+Second Harvest
+Snakeskin Veil
+Forest x10
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Dragon Fodder
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Attack(Goblin Token#1 > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Second Harvest.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+? Step = Attackers
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Step = Attackers
+
+[Expect]
+Bot1.Battlefield = Food Token; Food Token; Gilded Goose; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Mountain; Mox Emerald; Mox Ruby
+Bot1.Battlefield.Food Token#2.Token = true
+Bot1.Battlefield.Goblin Token#1.Tapped = true
+Bot1.Battlefield.Goblin Token#1.Power = 2
+Bot1.Battlefield.Goblin Token#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goblin Token#1.Keywords = Hexproof
+Bot1.Battlefield.Goblin Token#3.Token = true
+Bot1.Battlefield.Goblin Token#3.Tapped = false
+Bot1.Battlefield.Goblin Token#3.Power = 1
+Bot1.Battlefield.Goblin Token#3.Toughness = 1
+Bot1.Battlefield.Goblin Token#3.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Goblin Token#3.Keywords = (absent)
+Bot1.Battlefield.Goblin Token#4.Tapped = false
+Bot1.Battlefield.Goblin Token#4.Power = 1
+Bot1.Battlefield.Goblin Token#4.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Goblin Token#4.Keywords = (absent)
+Combat.Attackers.Count = 1
+Bot2.Battlefield = Goblin Token; Goblin Token; Mountain; Mox Ruby

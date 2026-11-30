@@ -1,0 +1,60 @@
+# Second Harvest copies a token that is itself a copy: its copiable values are those of what it copies (CR 707.2, 707.3),
+# so a copy of Replicate's Grizzly Bears token is another Grizzly Bears token; the nontoken Grizzly Bears is not copied.
+# Its cost is {2}{G}{G}: on turn 3, with four untapped sources but only one green (Forest, Mox Sapphire, Mox Jet, Mox Ruby),
+# it is not offered; on turn 5, Mox Ruby tapped in the upkeep and a second Forest played, it is paid exactly by {B}{U}{G}{G}
+# with nothing left.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Grizzly Bears
+Repudiate // Replicate
+Second Harvest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Repudiate // Replicate.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Replicate)
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Second Harvest.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Second Harvest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Grizzly Bears; Grizzly Bears; Grizzly Bears; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Grizzly Bears#1.Token = (absent)
+Bot1.Battlefield.Grizzly Bears#2.Token = true
+Bot1.Battlefield.Grizzly Bears#3.Token = true
+Bot1.Battlefield.Grizzly Bears#3.Power = 2
+Bot1.Battlefield.Grizzly Bears#3.Toughness = 2

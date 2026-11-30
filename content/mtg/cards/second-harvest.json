@@ -1,0 +1,6 @@
+{
+  "name": "Second Harvest",
+  "manaCost": "{2}{G}{G}",
+  "type": "Instant",
+  "oracleText": "For each token you control, create a token that's a copy of that permanent."
+}
