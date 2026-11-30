@@ -1,0 +1,74 @@
+# Reflections of Littjara (Elf chosen as it enters, CR 614.12a) copies a spell Bot1 casts of the chosen type: Bot1's Elvish Mystic
+# is cast and the copy, a permanent spell, resolves first and becomes a token (CR 707.10, 608.3f), so two Mystics arrive. Bot1's
+# Ornithopter (a Thopter, not an Elf) is not copied, and Bot2's own Elvish Mystic on its turn is not copied either: the trigger
+# is "whenever you cast". A Mystic cast on a later turn is copied too, though the Reflections entered earlier.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Black Lotus
+Mox Emerald
+Reflections of Littjara
+Elvish Mystic
+Ornithopter
+Elvish Mystic
+Forest x12
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Count = 2
+? Bot1.Battlefield.Count = 7
+[T3 Bot1.Main1]
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot2.Battlefield.Count = 2
+Stack.Count = 0

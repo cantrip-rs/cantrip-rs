@@ -1,0 +1,67 @@
+# Reflections of Littjara (Elf chosen) copies Bot1's Nameless Inversion (a Kindred Instant with Changeling, so an Elf; ruling
+# 2021-02-05). "Copy that spell" gives no new targets (CR 707.10), so the copy keeps Memnite as its target and no target question is
+# asked (`! Bot1.Target`) though Bot1's Ornithopter is also a legal target. The copy (+3/-3) kills Memnite and the original
+# fizzles; Ornithopter is untouched.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Black Lotus
+Mox Emerald
+Mox Jet
+Reflections of Littjara
+Nameless Inversion
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nameless Inversion.Cast(Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Nameless Inversion; Black Lotus
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2

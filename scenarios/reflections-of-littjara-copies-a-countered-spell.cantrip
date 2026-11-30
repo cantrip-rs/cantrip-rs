@@ -1,0 +1,64 @@
+# Reflections of Littjara (Elf chosen) triggers on Bot1's Elvish Mystic, and Bot2 counters the Mystic in response. The ability
+# still copies it, as the spell last existed on the stack (CR 608.2h, 707.10): the copy resolves and becomes an Elvish Mystic
+# token (CR 608.3f), while the card itself is in the graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Black Lotus
+Mox Emerald
+Reflections of Littjara
+Elvish Mystic
+Forest x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Elvish Mystic)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Elvish Mystic; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Elvish Mystic.Token = true
+Bot1.Graveyard = Elvish Mystic; Black Lotus
+Bot2.Graveyard = Counterspell
