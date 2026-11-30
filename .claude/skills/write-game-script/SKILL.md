@@ -128,6 +128,9 @@ sweeping seeds (CLAUDE.md).
     ask - where X can attack. Show summoning sickness by its keywords or by a later, positive attack.
   - *A pool that pays the wrong cost too.* Two Moxen of different colours pay `{1}{R}` and `{1}{B}` alike: a cost's
     colour is pinned by a pool of one colour, and by a second scenario or refusal for the other symbol.
+  - *An action placed to show timing.* A line under `[T2 Bot2.Upkeep]` that the engine does not offer there does not
+    fail: it waits for the next moment it is offered - the player's own main phase - and passes. To show an ability
+    works at instant speed, follow the action with `? Turn = 2` and `? Step = Upkeep`.
   - *An "unless" cost* is answered with `BotN.PayCost` or `BotN.Decline` (`scenarios/README.md`).
   - Whatever a refusal is there for, break the card that way once and see that line go red.
 - **How the dump writes things.** A pool is `{C}{W}{U}{B}{R}{G}` symbols in that order (`{W}{R}`, never `R W` or
