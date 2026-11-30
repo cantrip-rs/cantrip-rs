@@ -1,0 +1,10 @@
+{
+  "name": "Mithril Coat",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Flash\nIndestructible\nWhen Mithril Coat enters, attach it to target legendary creature you control.\nEquipped creature has indestructible.\nEquip {3}",
+  "keywords": [
+    "Flash",
+    "Indestructible"
+  ]
+}

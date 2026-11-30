@@ -1,0 +1,93 @@
+# Flash, "When Mithril Coat enters, attach it to target legendary creature you control" (CR 702.8a, 603.6a, 701.3a) and
+# "Equipped creature has indestructible" (CR 702.12b), "Equip {3}" (CR 702.6a). Bot1 holds three untapped moxen and flashes the Coat
+# in on Bot2's turn 4 (flash); the trigger refuses Bot1's nonlegendary Ornithopter and Bot2's legendary Isamaru and attaches to
+# Bot1's Isamaru (Happy Hogan is the other legal target). Paid exactly: the pool is empty right after. Equip {3} moves it to Happy
+# Hogan on Bot1's turn 5, so Bot2's Wrath of God on turn 6 destroys Ornithopter, both Isamarus and not the equipped Hogan.
+
+[Bot1 Deck]
+Isamaru, Hound of Konda
+Happy Hogan, Dauntless Driver
+Ornithopter
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mithril Coat
+Island x14
+
+[Bot2 Deck]
+Plains
+Isamaru, Hound of Konda
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Wrath of God
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mithril Coat.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Target(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mithril Coat.AttachedTo = Isamaru, Hound of Konda
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mithril Coat.Activate(Ability: Equip; Happy Hogan, Dauntless Driver)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mithril Coat.AttachedTo = Happy Hogan, Dauntless Driver
+[T6 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Happy Hogan, Dauntless Driver.Keywords = Indestructible
+Bot1.Battlefield.Isamaru, Hound of Konda = (absent)
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Isamaru, Hound of Konda = (absent)

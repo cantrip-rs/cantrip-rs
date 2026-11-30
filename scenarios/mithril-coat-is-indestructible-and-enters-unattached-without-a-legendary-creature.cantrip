@@ -1,0 +1,51 @@
+# Mithril Coat's own Indestructible (CR 702.12b) and its enters trigger with no legal target (CR 603.3d, ruling 2023-06-16): Bot1
+# controls only a nonlegendary Ornithopter, so the Coat is cast, its trigger is removed and it stays unattached. Bot2's Shatter
+# then targets it and the Coat survives.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mithril Coat
+Ornithopter
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Shatter
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mithril Coat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mithril Coat)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Mithril Coat.Keywords = Flash; Indestructible
+Bot1.Battlefield.Mithril Coat.AttachedTo = (absent)
+Bot2.Graveyard = Shatter
