@@ -100,6 +100,8 @@ pub fn artifact_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal
 /// "... twice that many of those tokens are created instead."
 fn twice_that_many_tokens(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::TokenCreation(t) = proposal {
+        // Copies of a doubler multiply the doublers, so play reaches 2^32 in a handful of turns; saturating never becomes
+        // a smaller, wrong count, and what is then created is the core's limit (#3435).
         t.count = t.count.saturating_mul(2);
     }
 }
@@ -145,7 +147,9 @@ pub const DOUBLE_PLUS_ONE_COUNTERS_ON_YOUR_CREATURES: ReplacementDef = replaceme
 );
 
 /// "If one or more tokens would be created under your control, twice that many of those tokens are created instead."
-/// Elspeth, Storm Slayer and Exalted Sunborn print it.
+/// Elspeth, Storm Slayer and Exalted Sunborn print it; Anointed Procession, Parallel Lives and Doubling Season print it
+/// as "If an effect would create one or more tokens under your control, it creates twice that many of those tokens
+/// instead", the same rule: only effects create tokens (CR 111.1).
 pub const DOUBLE_TOKENS: ReplacementDef =
     replacement(ReplacementKind::TokenCreation, tokens_under_your_control, twice_that_many_tokens, "twice that many tokens are created");
 
