@@ -1,0 +1,44 @@
+# Mystic Sanctuary's trigger targets the instant in its controller's graveyard; the opponent exiles that card with Cling to
+# Dust in response, so the trigger's only target is illegal as it would resolve and it does nothing (CR 608.2b): no "may"
+# is asked, and the card stays in exile rather than going on top of the library.
+[Bot1 Deck]
+Island
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Mystic Sanctuary
+Island
+Plains x20
+[Bot2 Deck]
+Mox Jet
+Cling to Dust
+Swamp x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mystic Sanctuary.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Cling to Dust.Cast(Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Exile = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[Expect]
+Turn = 7
+Exile = Lightning Bolt
+Bot1.Graveyard =
+Bot1.Library.Top = Plains

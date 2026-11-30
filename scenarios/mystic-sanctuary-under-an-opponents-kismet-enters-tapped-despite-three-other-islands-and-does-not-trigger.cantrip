@@ -1,0 +1,50 @@
+# Mystic Sanctuary's own condition never untaps it: "if another effect puts these lands onto the battlefield tapped, they
+# enter tapped, even if you control enough lands with the appropriate basic land type" (the ruling, CR 614.12). Bot1
+# controls three other Islands, but the opponent's Kismet makes lands they control enter tapped; Bot1 applies Kismet's
+# replacement first (CR 616.1), then the Sanctuary's own, which finds three Islands and leaves it as it is - tapped. It
+# entered tapped, so "when this land enters untapped" does not trigger (CR 603.2): the instant stays in the graveyard.
+[Bot1 Deck]
+Island
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Mystic Sanctuary
+Island
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Kismet
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Kismet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mystic Sanctuary.Play
+Bot1.Replace(Kismet)
+? Bot1.Battlefield.Mystic Sanctuary.Tapped = true
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[Expect]
+Turn = 7
+Bot1.Battlefield.Mystic Sanctuary.Tapped = true
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Top = Plains

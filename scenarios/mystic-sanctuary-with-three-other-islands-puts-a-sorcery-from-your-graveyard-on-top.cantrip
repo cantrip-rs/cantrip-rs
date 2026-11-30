@@ -1,0 +1,58 @@
+# Mystic Sanctuary entering with exactly three other Islands its controller controls - two basic Islands and a nonbasic
+# Tundra, an Island by its type line (CR 205.3i) - enters untapped (CR 614.12), so its "enters untapped" trigger goes on
+# the stack. Its target is an instant or sorcery card in its controller's graveyard (CR 115.1): two are there, the Bolt and
+# the Boltwave, so the target is asked; the creature card there and the opponent's instant in their own graveyard are
+# refused. Accepted, the sorcery goes on top of its owner's library (CR 400.3), the opponent's card stays where it is, and
+# the land, untapped, taps for {U} through its Island type (CR 305.6).
+[Bot1 Deck]
+Island
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Boltwave
+Island
+Tundra
+Mystic Sanctuary
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwave.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Tundra.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mystic Sanctuary.Play
+! Bot1.Target(Ornithopter)
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Boltwave)
+Bot1.Accept
+? Bot1.Library.Top = Boltwave
+? Bot1.Battlefield.Mystic Sanctuary.Tapped = false
+Bot1.Battlefield.Mystic Sanctuary.Activate
+? Bot1.Mana = {U}
+[Expect]
+Turn = 7
+Bot1.Library.Top = Boltwave
+Bot1.Graveyard = Ornithopter; Lightning Bolt
+Bot2.Graveyard.Lightning Bolt.Colors = Red
+Bot2.Library.Top = Island
