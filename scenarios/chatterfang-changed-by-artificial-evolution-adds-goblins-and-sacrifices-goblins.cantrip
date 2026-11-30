@@ -1,0 +1,65 @@
+# Artificial Evolution changes Squirrel to Goblin in Chatterfang's text (CR 612.1, 612.4, 612.2a): tokens it adds are 1/1 green
+# Goblin creature tokens, and the cost "Sacrifice X Squirrels" takes Goblins. On turn 3 Frontline Rush's two Goblins become
+# four Goblin tokens, and no Squirrel is made. Paying {B}, Bot1 sacrifices one of them (X = 1; Chatterfang, now a Goblin Warrior
+# too, stays) to give Chatterfang +1/-1. {B} is pinned: with only a Mox Sapphire's {U} to hand (Mox Jet not yet cast) the
+# ability is refused.
+
+[Bot1 Deck]
+Black Lotus
+Chatterfang, Squirrel General
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Mox Pearl
+Mox Jet
+Frontline Rush
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Chatterfang, Squirrel General.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Chatterfang, Squirrel General)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Squirrel)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Chatterfang, Squirrel General.Activate(Bot1.Battlefield.Chatterfang, Squirrel General; X: 1; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Chatterfang, Squirrel General.Activate(Bot1.Battlefield.Chatterfang, Squirrel General; X: 1)
+Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Chatterfang, Squirrel General; Goblin Token; Goblin Token; Goblin Token; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Chatterfang, Squirrel General.Power = 4
+Bot1.Battlefield.Chatterfang, Squirrel General.Toughness = 2
+Bot1.Battlefield.Chatterfang, Squirrel General.Subtypes = Goblin; Warrior

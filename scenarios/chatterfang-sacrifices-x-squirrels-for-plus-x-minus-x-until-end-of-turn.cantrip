@@ -1,0 +1,95 @@
+# Chatterfang, Squirrel General: "{B}, Sacrifice X Squirrels: Target creature gets +X/-X until end of turn." Turn 1 Bot1
+# makes two Goblins and, through Chatterfang, two Squirrels with Frontline Rush, then pays {B} and sacrifices one Squirrel (a
+# Goblin is not a Squirrel) to make Chatterfang itself a 4/2 (X = 1 exactly: the pool is empty after paying, and one Squirrel stays).
+# On turn 3 it is 3/3 again (until end of turn). Bot1 now has two Squirrels (the token and Chatterfang) and two Goblins, and Chatterfang is a Squirrel itself, so X = 3 cannot be announced; X = 1
+# targets (a Mox is no legal target) Bot2's Bears (an opponent's creature), which become 3/1 and are 2/2 again on turn 4. The Squirrel is sacrificed, not exiled: Blood Artist
+# sees it die (Bot1 gains 1, Bot2 loses 1).
+
+[Bot1 Deck]
+Black Lotus
+Chatterfang, Squirrel General
+Mox Ruby
+Mox Pearl
+Mox Jet
+Frontline Rush
+Blood Artist
+Swamp
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Balduvian Bears
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Chatterfang, Squirrel General.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Chatterfang, Squirrel General.Activate(Bot1.Battlefield.Chatterfang, Squirrel General; X: 1)
+! Bot1.Choose(Goblin Token)
+Bot1.Choose(Squirrel Token)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chatterfang, Squirrel General.Power = 4
+? Bot1.Battlefield.Chatterfang, Squirrel General.Toughness = 2
+? Bot1.Battlefield.Squirrel Token.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Chatterfang, Squirrel General.Power = 3
+? Bot1.Battlefield.Chatterfang, Squirrel General.Toughness = 3
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Chatterfang, Squirrel General.Activate(Bot2.Battlefield.Mox Ruby; X: 1)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Chatterfang, Squirrel General.Activate(Bot2.Battlefield.Balduvian Bears; X: 1)
+! Bot1.Battlefield.Chatterfang, Squirrel General.Activate(Bot2.Battlefield.Balduvian Bears; X: 3)
+Bot1.Choose(Squirrel Token)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Balduvian Bears.Power = 3
+? Bot2.Battlefield.Balduvian Bears.Toughness = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Balduvian Bears.Power = 2
+? Bot2.Battlefield.Balduvian Bears.Toughness = 2
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield = Chatterfang, Squirrel General; Goblin Token; Goblin Token; Blood Artist; Mox Jet; Mox Pearl; Mox Ruby; Swamp
+Bot2.Battlefield = Balduvian Bears; Mox Emerald; Mox Ruby

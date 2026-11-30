@@ -1,0 +1,54 @@
+# Chatterfang, Squirrel General with Parallel Lives (CR 616.1): Bot1 applies Parallel Lives first, so Adeline's one Human
+# becomes two, and "that many" counts those two - two Squirrels, never Chatterfang's again (CR 614.5). The Squirrels are made
+# as the Humans are, tapped and attacking (ruling 2021-06-18): Adeline (6: herself, Chatterfang, two Humans, two Squirrels),
+# two Humans and two Squirrels deal Bot2 10.
+
+[Bot1 Deck]
+Black Lotus
+Chatterfang, Squirrel General
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Plains
+Adeline, Resplendent Cathar
+Parallel Lives
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Chatterfang, Squirrel General.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Adeline, Resplendent Cathar.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Adeline, Resplendent Cathar > Bot2)
+Bot1.Replace(Parallel Lives)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Adeline, Resplendent Cathar; Chatterfang, Squirrel General; Human Token; Human Token; Mox Emerald; Mox Pearl; Mox Ruby; Parallel Lives; Plains; Squirrel Token; Squirrel Token
+Bot1.Battlefield.Squirrel Token#1.Tapped = true
+Bot1.Battlefield.Squirrel Token#2.Tapped = true
+Bot2.Life = 10

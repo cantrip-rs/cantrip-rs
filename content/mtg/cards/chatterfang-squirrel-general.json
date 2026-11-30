@@ -1,0 +1,11 @@
+{
+  "name": "Chatterfang, Squirrel General",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Squirrel Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)\nIf one or more tokens would be created under your control, those tokens plus that many 1/1 green Squirrel creature tokens are created instead.\n{B}, Sacrifice X Squirrels: Target creature gets +X/-X until end of turn.",
+  "keywords": [
+    "Forestwalk"
+  ]
+}

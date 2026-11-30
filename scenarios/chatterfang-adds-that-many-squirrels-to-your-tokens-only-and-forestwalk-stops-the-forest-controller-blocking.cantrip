@@ -1,0 +1,81 @@
+# Chatterfang, Squirrel General: "If one or more tokens would be created under your control, those tokens plus that many 1/1
+# green Squirrel creature tokens are created instead." On turn 1 Bot1 makes two Goblins with Frontline Rush and gets two
+# Squirrels with them (that many: two, not one). On turn 2 Bot2 makes two Goblins of its own: not under Bot1's control, so no
+# Squirrels for anyone. Forestwalk (CR 702.14): on turn 3 Bot1 attacks with Chatterfang and a Goblin; Bot2, who controls a
+# Forest, can block the Goblin with its Bears (which kills it) but not Chatterfang (Bot2 takes 3).
+
+[Bot1 Deck]
+Black Lotus
+Chatterfang, Squirrel General
+Mox Ruby
+Mox Pearl
+Frontline Rush
+Island x25
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Balduvian Bears
+Frontline Rush
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Chatterfang, Squirrel General.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Frontline Rush.Cast
+Bot2.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 7
+[T3 Bot1.Main1]
+Bot1.Attack(Chatterfang, Squirrel General > Bot2; Goblin Token > Bot2)
+Bot1.Pass
+! Bot2.Block(Balduvian Bears > Chatterfang, Squirrel General)
+Bot2.Block(Balduvian Bears > Goblin Token)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Chatterfang, Squirrel General; Goblin Token; Mox Pearl; Mox Ruby; Squirrel Token; Squirrel Token
+Bot1.Battlefield.Squirrel Token#1.Power = 1
+Bot1.Battlefield.Squirrel Token#1.Toughness = 1
+Bot1.Battlefield.Squirrel Token#1.Colors = Green
+Bot1.Battlefield.Squirrel Token#1.Subtypes = Squirrel
+Bot2.Battlefield = Balduvian Bears; Forest; Goblin Token; Goblin Token; Mox Emerald; Mox Pearl; Mox Ruby
+Bot2.Life = 17
