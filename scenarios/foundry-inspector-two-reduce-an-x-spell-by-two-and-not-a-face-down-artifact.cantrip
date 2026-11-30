@@ -1,0 +1,64 @@
+# Foundry Inspector: "Artifact spells you cast cost {1} less to cast." (CR 601.2f, 107.3a, 708.2) Black Lotus's three mana
+# casts the first Inspector, and the second costs {2}: two Moxes pay it and the pool is empty. On turn 3 Witness of the Ages
+# cast face down is a colorless 2/2 creature spell with no other type (CR 708.2), so two Inspectors leave its {3} alone: with two
+# Moxes it is refused, with the third Mox's mana it is cast and the pool is empty. On turn 5 a Walking Ballista with X chosen as 2
+# costs {X}{X} = {4} first, then {2} less for the two Inspectors (the 2016 ruling: X is chosen, then the cost reduced): two
+# Moxes pay it, the pool is empty, and it enters with two +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Foundry Inspector
+Foundry Inspector
+Mox Pearl
+Mox Jet
+Witness of the Ages
+Walking Ballista
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Foundry Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Foundry Inspector.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+[T3 Bot1.Main1]
+! Bot1.Hand.Witness of the Ages.Cast(Ability: Morph; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Witness of the Ages.Cast(Ability: Morph)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Stack.Count = 0
