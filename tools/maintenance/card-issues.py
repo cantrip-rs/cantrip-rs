@@ -543,13 +543,38 @@ def find_or_open(repo, issues, name):
     return made
 
 
+def converge(repo, issues, name, issue, opened_here):
+    """The one issue every claimant of a card claims on: the lowest-numbered open issue with its title. Two claims
+    started at once can each find no issue and each open one (Snap #3454/#3455, a pod's eight Ancient Copper Dragons);
+    each would then read only its own issue and think itself first. So the newest issues are listed again - through
+    REST, which a new issue reaches at once, unlike search - and every claimant moves to the lowest, where the earliest
+    claim comment wins as on any issue. A duplicate this claim opened itself is closed, pointing at that one."""
+    recent = gh("api", f"repos/{repo}/issues?state=open&sort=created&direction=desc&per_page=100")
+    numbers = {i["number"] for i in recent if i["title"] == title(name) and "pull_request" not in i}
+    numbers |= {n for n, i in issues.items() if i["title"] == title(name) and i["state"] == "OPEN"}
+    lowest = min(numbers | {issue["number"]})
+    if lowest == issue["number"]:
+        return issue
+    if opened_here:
+        gh("api", "-X", "POST", f"repos/{repo}/issues/{issue['number']}/comments", "--input", "-",
+           body={"body": f"Duplicate of #{lowest}, opened by a claim at the same moment."})
+        gh("api", "-X", "PATCH", f"repos/{repo}/issues/{issue['number']}", "--input", "-",
+           body={"state": "closed", "state_reason": "not_planned"})
+        issues[issue["number"]]["state"] = "CLOSED"
+        print(f"closed #{issue['number']}: a duplicate of #{lowest}")
+    base = issues.get(lowest) or {"number": lowest, "events": [], "from_comments": 0}
+    issues[lowest] = read_issue(repo, base)
+    return issues[lowest]
+
+
 def take(repo, issues, me, name, branch_ok=False):
     """Claim one card: True when it is now ours, False when someone else holds it or has implemented it. `branch_ok`
     claims a card that is implemented only on a local branch - a pull request's under review, whose cards have no issue."""
     if slug(name) in (missing.implemented() if branch_ok else done_anywhere()):
         print(f"{name}: already implemented, here or on a local branch")
         return False
-    issue = find_or_open(repo, issues, name)
+    opened_here = not any(i["title"] == title(name) and i["state"] == "OPEN" for i in issues.values())
+    issue = converge(repo, issues, name, find_or_open(repo, issues, name), opened_here)
     held = holder(issue)
     if held and held[0] != me:
         print(f"{name}: #{issue['number']} is held by {named(held[0])} until "
