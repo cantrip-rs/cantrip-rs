@@ -1,0 +1,40 @@
+# Treasure Vault is an artifact land (its type line, CR 205.2a): it is played as a land (CR 305.9) and is the turn's
+# one land, so the Island after it cannot be played (CR 305.2b), and on turn 3 Tolarian Academy adds {U} for each artifact Bot1 controls - the Vault
+# and Sol Ring, {U}{U}. Its "{T}: Add {C}." is a mana ability (CR 605.1a) adding exactly {C}, which pays Sol Ring's {1}.
+# Once tapped for mana it cannot be sacrificed for Treasures, since {T} is part of that cost (CR 601.2h, 602.2b): the
+# ability is refused though X = 0 would cost no mana. On turn 3 it is untapped and X = 0 is legal (CR 107.3a): the cost
+# is the {T} and the sacrifice alone - the Academy's {U}{U} is left in the pool - and no Treasure is made.
+
+[Bot1 Deck]
+Treasure Vault
+Sol Ring
+Island
+Tolarian Academy
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Treasure Vault.Play
+Bot1.Battlefield.Treasure Vault.Activate(Ability: Add)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Treasure Vault.Tapped = true
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Treasure Vault.Activate(Ability: Create)
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Tolarian Academy.Play
+Bot1.Battlefield.Tolarian Academy.Activate
+? Bot1.Mana = {U}{U}
+Bot1.Battlefield.Treasure Vault.Activate(Ability: Create; X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{U}
+
+[Expect]
+Bot1.Battlefield = Sol Ring; Tolarian Academy
+Bot1.Graveyard = Treasure Vault

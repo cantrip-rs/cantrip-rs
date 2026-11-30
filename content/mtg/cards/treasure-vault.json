@@ -1,0 +1,5 @@
+{
+  "name": "Treasure Vault",
+  "type": "Artifact Land",
+  "oracleText": "{T}: Add {C}.\n{X}{X}, {T}, Sacrifice this land: Create X Treasure tokens."
+}
