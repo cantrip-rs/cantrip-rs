@@ -1,0 +1,48 @@
+# "A Dragon creature card" needs both: changeling works in every zone (CR 702.73a), so in the library Nameless Inversion (Kindred
+# Instant - Shapeshifter, changeling) is a Dragon card but not a creature card and is refused, while Avian Changeling (a changeling
+# creature card) is a Dragon creature card and is put onto the battlefield. The refused Inversion goes to the bottom with the rest:
+# the ninth card, an Island, is drawn on turn 3 and the Inversion is still in the library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ureni of the Unwritten
+Nameless Inversion
+Island x6
+Avian Changeling
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ureni of the Unwritten.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Nameless Inversion)
+Bot1.Choose(Avian Changeling)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Avian Changeling; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ureni of the Unwritten
+Bot1.Hand = Forest
+Bot1.Library.Count = 17

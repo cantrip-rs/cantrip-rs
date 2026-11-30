@@ -1,0 +1,71 @@
+# Ureni of the Unwritten's attack trigger: on turn 1 the enters trigger looks at eight Islands (no Dragon, so nothing to choose; they go
+# to the bottom). On turn 3 it attacks, and the trigger looks at the top eight cards of the library after the turn's draw: a Dragon
+# creature card (Firespitter Whelp) is put onto the battlefield, the Grizzly Bears beside it is not offered. Flying: Bot2's Llanowar
+# Elves cannot block it; trample: Bot2's Birds of Paradise (toughness 1) does block it and 6 of its 7 damage still reaches Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ureni of the Unwritten
+Island x9
+Grizzly Bears
+Island x5
+Firespitter Whelp
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Birds of Paradise
+Llanowar Elves
+Island x3
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ureni of the Unwritten.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ureni of the Unwritten > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Firespitter Whelp)
+! Bot2.Block(Llanowar Elves > Ureni of the Unwritten)
+Bot2.Block(Birds of Paradise > Ureni of the Unwritten)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Graveyard = Birds of Paradise
+Bot1.Battlefield.Firespitter Whelp.Tapped = false
+Bot1.Looked = Island; Island; Island; Island; Island; Island; Island; Island; Grizzly Bears; Island; Island; Island; Island; Island; Firespitter Whelp; Island

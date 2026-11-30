@@ -1,0 +1,54 @@
+# "A Dragon creature card" is read through Ureni's own words (CR 612.2): on turn 3 Artificial Evolution changes Dragon to Elf in Ureni's text
+# before it attacks, so the attack trigger offers the Llanowar Elves (an Elf creature card) and refuses the Firespitter Whelp (a Dragon).
+# Turn 1's enters trigger looked at eight Islands only.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Ureni of the Unwritten
+Artificial Evolution
+Island x9
+Llanowar Elves
+Firespitter Whelp
+Island x6
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ureni of the Unwritten.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Ureni of the Unwritten)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+Bot1.Attack(Ureni of the Unwritten > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Firespitter Whelp)
+Bot1.Choose(Llanowar Elves)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Graveyard = Artificial Evolution; Black Lotus

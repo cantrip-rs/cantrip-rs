@@ -1,0 +1,12 @@
+{
+  "name": "Ureni of the Unwritten",
+  "manaCost": "{4}{G}{U}{R}",
+  "type": "Legendary Creature — Spirit Dragon",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Flying, trample\nWhenever Ureni enters or attacks, look at the top eight cards of your library. You may put a Dragon creature card from among them onto the battlefield. Put the rest on the bottom of your library in a random order.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
