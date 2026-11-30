@@ -109,6 +109,9 @@ sweeping seeds (CLAUDE.md).
     legal one. To show near-misses are not candidates, name only near-misses in one refusal, as many as the slot takes.
   - *A modal spell's target is not part of its cast.* `! ...Cast(Bot2; Mana: short)` on a modal spell matches nothing
     and so refuses nothing; write `! ...Cast(Mana: short)`.
+  - *A variable number of targets is not part of its cast either.* On an "up to N target" spell,
+    `! ...Cast(<target>)` passes even when that target is legal (Fight On! once refused nothing so); cast it, then
+    write `! BotN.Target(...)` naming only near-misses, before the real `BotN.Target(...)`.
   - *A pool check that stops at the payment prompt.* `? BotN.Mana = ...` right after a cast the engine cannot pay
     automatically reads the untouched pool while it asks which mana to spend, so a wrong cost still "fails" there and
     a right one would too. Pin a cost with a refusal on a pool that cannot pay it (the wrong colours, or one mana

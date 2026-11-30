@@ -45,9 +45,9 @@ Bot1.Pass
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Pearl.Activate
-! Bot1.Hand.Fight On!.Cast(Bot2.Graveyard.Burrog Banemaker)
-! Bot1.Hand.Fight On!.Cast(Bot1.Graveyard.Entomb#1)
 Bot1.Hand.Fight On!.Cast
+! Bot1.Target(Bot2.Graveyard.Burrog Banemaker)
+! Bot1.Target(Bot1.Graveyard.Entomb#1)
 Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Ornithopter)
 Bot1.Pass
 Bot2.Pass
