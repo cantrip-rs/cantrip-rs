@@ -1,0 +1,77 @@
+# Inkshield's "combat damage that would be dealt to you this turn" (CR 615.1, 611.2a, 510.2). Bot1 casts it at instant speed in
+# Bot2's turn-4 upkeep, before any combat, off exactly five Moxen with its Swamp left untapped: the pool is empty after the cast
+# ({3}{W}{B}). That turn Bot2's Lightning Bolt (noncombat damage) is dealt in full, 3, and Barbary Apes' 2 combat damage is
+# prevented: Bot1 makes exactly two Inklings. On turn 6 the effect has ended (CR 514.2), so the Apes' 2 is dealt and no Inkling
+# is made: Bot1 ends at 15 with two tokens. On turn 1 Bot1 tapped its Mox Pearl in the main phase, so in its end step its
+# other five sources - the Swamp and four Moxen, none white - can't pay {W}: Inkshield is not offered.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Inkshield
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Barbary Apes
+Mountain
+Lightning Bolt
+Island x22
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+[T1 Bot1.End]
+! Bot1.Hand.Inkshield.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Barbary Apes.Cast
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Inkshield.Cast
+Bot1.Pass
+? Bot1.Mana =
+? Turn = 4
+? Step = Upkeep
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Barbary Apes > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+? Bot1.Battlefield.Count = 8
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Barbary Apes > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Swamp.Tapped = false
+Prevented = 2 Barbary Apes > Bot1 by Inkshield

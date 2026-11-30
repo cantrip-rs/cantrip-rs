@@ -1,0 +1,64 @@
+# Inkshield's "for each 1 damage prevented this way" counts the damage as it is when Inkshield prevents it (CR 615.5, 616.1f).
+# Bot2's Furnace of Rath doubles damage; Bot2 attacks Bot1 with Barbary Apes and Bot1 casts Inkshield. As the Apes' 2 would be
+# dealt, Bot1 - the damaged player - orders the Furnace and Inkshield (CR 616.1, Inkshield's ruling) and has the Furnace apply
+# first: 4, all of it prevented by Inkshield, so Bot1 makes four Inklings, not two. Bot1 ends at 20 with four tokens.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Inkshield
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Ruby
+Black Lotus
+Furnace of Rath
+Mox Emerald
+Barbary Apes
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Furnace of Rath.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Barbary Apes.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Barbary Apes > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inkshield.Cast
+Bot1.Replace(Furnace of Rath)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 10
+Prevented = 4 Barbary Apes > Bot1 by Inkshield

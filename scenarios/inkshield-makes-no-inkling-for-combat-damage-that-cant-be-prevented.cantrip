@@ -1,0 +1,63 @@
+# Inkshield and damage that can't be prevented (CR 615.12): Bot2 attacks Bot1 with Questing Beast ("Combat damage that would be
+# dealt by creatures you control can't be prevented") and Llanowar Elves, and Bot1 casts Inkshield after attackers are declared.
+# None of the damage can be prevented, so all of it is dealt - the Beast's 4 and the Elves' 1 - and nothing was prevented
+# this way, so no Inkling is made: Bot1 ends at 15 with no token. On turn 1 Bot1 tapped its Mox Jet in the main phase, so in
+# its end step its other five sources - the Plains and four Moxen, none black - can't pay {B}: Inkshield is not offered.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Inkshield
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Questing Beast
+Llanowar Elves
+Island x22
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+[T1 Bot1.End]
+! Bot1.Hand.Inkshield.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Questing Beast.Cast
+Bot2.Pass
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Questing Beast > Bot1; Llanowar Elves > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Inkshield.Cast
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Inkshield
+Prevented = (absent)

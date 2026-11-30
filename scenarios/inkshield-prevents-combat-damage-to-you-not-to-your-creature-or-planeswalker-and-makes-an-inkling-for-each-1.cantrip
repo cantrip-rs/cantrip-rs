@@ -1,0 +1,88 @@
+# Inkshield: "Prevent all combat damage that would be dealt to you this turn. For each 1 damage prevented this way, create a
+# 2/1 white and black Inkling creature token with flying." Bot1 attacks Bot2 with Garruk's Companion (3/2 trample) and Elvish
+# Archers (2/1 first strike), and Bot2's Liliana of the Veil with Balduvian Bears; Bot2 blocks the Companion with Memnite and
+# casts Inkshield in the declare blockers step. Only damage to Bot2 is prevented (CR 615.1): the Archers' 2 first-strike
+# damage and the Companion's 2 trample damage assigned past Memnite (CR 702.19b), in two combat damage steps (CR 510.4), so
+# Bot2 stays at 20 and gets four Inklings (CR 615.5). Damage to Bot2's creature and planeswalker is not prevented: Memnite
+# dies and Liliana goes from 3 loyalty to 1; nor is damage Bot2's creature deals (the Companion is left with 1 damage).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Garruk's Companion
+Elvish Archers
+Balduvian Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Memnite
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Swamp
+Inkshield
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Garruk's Companion.Cast
+Bot1.Pass
+Bot1.Hand.Elvish Archers.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Garruk's Companion > Bot2; Elvish Archers > Bot2; Balduvian Bears > Liliana of the Veil)
+Bot2.Block(Memnite > Garruk's Companion)
+[T5 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Inkshield.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 10
+Bot2.Battlefield.Inkling Token#1.Power = 2
+Bot2.Battlefield.Inkling Token#1.Toughness = 1
+Bot2.Battlefield.Inkling Token#1.Colors = Black; White
+Bot2.Battlefield.Inkling Token#1.Types = Creature
+Bot2.Battlefield.Inkling Token#1.Subtypes = Inkling
+Bot2.Battlefield.Inkling Token#1.Keywords = Flying
+Bot2.Battlefield.Inkling Token#1.Token = true
+Bot2.Battlefield.Inkling Token#4.Tapped = false
+Prevented = 2 Elvish Archers > Bot2 by Inkshield; 2 Garruk's Companion > Bot2 by Inkshield
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 1
+Bot2.Graveyard = Memnite; Inkshield; Black Lotus
+Bot1.Battlefield.Garruk's Companion.Damage = 1

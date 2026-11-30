@@ -1,0 +1,58 @@
+# Inkshield's ruling: "If multiple damage prevention effects would apply to combat damage that would be dealt to you, you get to
+# choose the order the prevention effects are applied in" (CR 616.1). Bot2 attacks Bot1 with Barbary Apes; Bot1 casts Inkshield
+# and then Fog. As the Apes' 2 would be dealt, Bot1 applies Inkshield first: it prevents all 2, so Bot1 makes two Inklings and
+# Fog, applied to what is left, prevents nothing. Bot1 ends at 20 with two tokens, the one prevention Inkshield's.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Inkshield
+Fog
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Barbary Apes
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Barbary Apes.Cast
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Barbary Apes > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inkshield.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fog.Cast
+Bot1.Replace(Inkshield)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Count = 8
+Prevented = 2 Barbary Apes > Bot1 by Inkshield
