@@ -74,11 +74,26 @@ def main():
             os.remove(wide)
 
 
+def conflict(synced):
+    """A rebase that stopped on a conflict is taken back, so the slot holds its commits as they were, and the files
+    that conflicted are named: whoever resolves it starts from a known state, not from a rebase left half way."""
+    m = re.search(r"The rebase of (pool-\d+) onto origin/main stopped on a conflict", synced.stdout)
+    if not m:
+        return None
+    slot = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
+    files = subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"], cwd=slot, capture_output=True,
+                           text=True).stdout.split()
+    subprocess.run(["git", "rebase", "--abort"], cwd=slot, capture_output=True, text=True)
+    return (f"{m.group(1)}'s commits conflict with origin/main in: {', '.join(files) or '(see git)'}\n"
+            "nothing landed; the rebase was taken back and the slot holds its commits as they were. An agent in the "
+            "slot rebases it (`git rebase origin/main`), resolves and tests; then run this again.")
+
+
 def gate_and_land(args):
     synced = pool("sync", args.lease)
     m = re.search(r"(pool-\d+) is rebased onto origin/main", synced.stdout)
     if not m:
-        raise SystemExit(f"could not sync the lease's slot:\n{synced.stdout}{synced.stderr}")
+        raise SystemExit(conflict(synced) or f"could not sync the lease's slot:\n{synced.stdout}{synced.stderr}")
     slot = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
     base = git("rev-parse", "origin/main")
     room(slot, 80 if args.workspace else 20)
@@ -186,7 +201,8 @@ def land_gated(args, slot, base, commits):
         print(f"origin/main moved during the gate ({base[:9]} -> {now[:9]}, {again})", flush=True)
         synced = pool("sync", args.lease)
         if "is rebased onto origin/main" not in synced.stdout:
-            raise SystemExit("could not rebase the slot again; nothing landed: " + synced.stdout + synced.stderr)
+            raise SystemExit(conflict(synced)
+                             or "could not rebase the slot again; nothing landed: " + synced.stdout + synced.stderr)
         base = git("rev-parse", "origin/main")
         commits = git("rev-list", "--reverse", f"{base}..HEAD", cwd=slot).split()
         gate(args, slot, wide)
