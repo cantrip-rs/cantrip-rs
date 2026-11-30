@@ -1,0 +1,8 @@
+{
+  "name": "Warren Soultrader",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Goblin Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Pay 1 life, Sacrifice another creature: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

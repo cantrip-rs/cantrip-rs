@@ -1,0 +1,47 @@
+# Warren Soultrader: "Pay 1 life, Sacrifice another creature: Create a Treasure token." Both are costs, paid as the
+# ability is activated with no mana (CR 602.2, 119.4, 701.21). Warren is cast off Black Lotus's {B}{B}{B} alone, which
+# its {2}{B} spends exactly. Bot1 then has Warren, an Ornithopter and Mox Pearl (an artifact, not a creature) on the
+# battlefield: at the cost's question neither Warren itself ("another") nor the Mox may be sacrificed, and Ornithopter
+# is - in Bot2's upkeep, since nothing limits when the ability may be activated (CR 117.1b). Bot1 goes from 20 to 19
+# life and gets one Treasure. With Ornithopter gone, Warren is the only creature left, so the
+# ability is no longer offered at all.
+
+[Bot1 Deck]
+Warren Soultrader
+Black Lotus
+Mox Pearl
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Warren Soultrader.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Warren Soultrader.Activate(Sacrifice: Ornithopter)
+! Bot1.Choose(Warren Soultrader)
+! Bot1.Choose(Mox Pearl)
+? Bot1.Life = 19
+? Turn = 2
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Types = Artifact
+! Bot1.Battlefield.Warren Soultrader.Activate
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Mox Pearl; Treasure Token; Warren Soultrader
+Bot1.Graveyard = Ornithopter; Black Lotus
