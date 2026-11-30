@@ -1,6 +1,6 @@
 # Silverback Elder, second mode: none of the five cards looked at is a land (a Swamp is the sixth), so there is nothing to
-# choose and nobody is asked: `! Bot1.Choose` after both pass. At the resolution nothing enters, and the five go
-# to the bottom, the Swamp staying in the library.
+# choose, but Bot1 is still asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - and a Llanowar Elves can't be chosen. Nothing enters, and
+# the five go to the bottom, the Swamp staying in the library.
 
 [Bot1 Deck]
 Forest
@@ -33,7 +33,8 @@ Bot1.Hand.Llanowar Elves.Cast
 Bot1.Modes(Look at the top five)
 Bot1.Pass
 Bot2.Pass
-! Bot1.Choose
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose()
 [T1 Bot1.Main2]
 
 [Expect]

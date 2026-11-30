@@ -1,7 +1,8 @@
 # Ajani, Outland Chaperone, -8: with no nonland permanent card of mana value 3 or less among the cards looked at (Beza costs four,
-# Lightning Bolt is not a permanent, Plains is a land) nobody is asked to choose, and the library keeps all three. The positive
-# control, where a card is eligible and Bot1 is asked, is the scenario that puts eligible cards onto the battlefield.
-# Same route to 8 loyalty as the scenario with the full library: +1 on turns 1, 3 and 5, and two Tezzeret's Gambits.
+# Lightning Bolt is not a permanent, Plains is a land) Bot1 is still asked to choose - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - and
+# may choose none of them (Beza is refused), so the library keeps all three. The control, where a card is eligible, is the scenario
+# that puts eligible cards onto the battlefield. Same route to 8 loyalty as the scenario with the full library: +1 on turns 1, 3 and
+# 5, and two Tezzeret's Gambits.
 
 [Bot1 Deck]
 Black Lotus
@@ -59,7 +60,8 @@ Bot1.Pass
 [T7 Bot1.Main1]
 Bot1.Battlefield.Ajani, Outland Chaperone.Activate(Ability: Look at the top X)
 Bot1.Pass
-! Bot1.Choose
+! Bot1.Choose(Beza, the Bounding Spring)
+Bot1.Choose()
 [T7 Bot1.Main2]
 
 [Expect]

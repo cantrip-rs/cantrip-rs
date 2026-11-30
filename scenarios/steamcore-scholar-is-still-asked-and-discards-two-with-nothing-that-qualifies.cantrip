@@ -1,5 +1,6 @@
 # Steamcore Scholar: with no instant, sorcery or flying creature card in hand after the draw (Thraben Inspector does
-# not qualify) the choice of how to discard is not offered, and two cards are discarded.
+# not qualify) the choice of how to discard is still offered - offered only with such a card in hand, it would tell the other seats
+# one is there (CR 400.2) - and taking the one card, with none to give, discards two cards.
 
 [Bot1 Deck]
 Mox Sapphire
@@ -24,7 +25,7 @@ Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Steamcore Scholar.Cast
-! Bot1.Modes
+Bot1.Modes(Discard an instant or sorcery card or a creature card with flying)
 Bot1.Choose(Thraben Inspector; Island)
 [Bot1.Main2]
 

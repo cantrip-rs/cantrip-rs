@@ -1,7 +1,7 @@
 # Aang, at the Crossroads enters and looks at five cards with no creature card of mana value 4 or less among them: Amazing
-# Spider-Girl is a creature of mana value 5, the rest are not creatures. Nothing can be put onto the battlefield, so Bot1 is
-# asked no choice of cards (the bare refusal); all five still go to the bottom, and the card drawn on turn 3 is the sixth,
-# an Island.
+# Spider-Girl is a creature of mana value 5, the rest are not creatures. Nothing can be put onto the battlefield, but Bot1 is still
+# asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - and Amazing Spider-Girl can't be chosen; all five still go to the bottom, and the
+# card drawn on turn 3 is the sixth, an Island.
 
 [Bot1 Deck]
 Forest
@@ -37,8 +37,9 @@ Bot1.Pass
 Bot2.Pass
 ? Stack.Count = 1
 Bot1.Pass
-! Bot1.Choose
 Bot2.Pass
+! Bot1.Choose(Amazing Spider-Girl)
+Bot1.Choose()
 [T3 Bot1.Main1]
 
 [Expect]

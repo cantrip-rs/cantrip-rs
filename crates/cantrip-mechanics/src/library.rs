@@ -133,7 +133,8 @@ pub fn find_to_top(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule: S
 /// the library (`ask`, by `ask_may_search`, a search the effect can't cause being declined). If they do, `zones` and the
 /// library are searched together: one selection over the cards of all of them that `rule` allows, so the one card of "a [quality]
 /// card" may be taken from any, having seen all (the library is searched whatever is found, and the caller shuffles it). If
-/// they don't, only `zones` are searched, and nothing is asked when no card there fits. A card may be left unfound only in a
+/// they don't, only `zones` are searched: with a hidden one among them (a hand) whenever they hold a card, and otherwise
+/// only when a card there fits (CR 400.2). A card may be left unfound only in a
 /// hidden zone (CR 701.23b): searched alone, public zones such as the graveyard must give up a card that fits, so an
 /// "up to" count there is "as many as there are". The cards are left where they were found for the caller to move.
 /// Last Light of Durin's Day (a Dragon card from the hand, onto the battlefield), Vision Quest (an artifact creature card
@@ -155,9 +156,13 @@ pub fn search_zone_and_or_library(
         let found = search_with(g, player, player, source, destination, rule, cards)?;
         return Ok((found, true));
     }
-    let any = cantrip_api::select::first_answer(&*g, &rule, player, source, &cards, true).is_some_and(|taken| !taken.is_empty());
+    // A hidden zone (the hand) with a card in it is searched even when no card there fits: skipped, it would tell the other
+    // seats there is one (CR 400.2).
+    let hidden = zones.iter().any(|zone| zone.kind().is_hidden());
+    let any = zones.iter().any(|&zone| zone.kind().is_hidden() && !g.state().zone(zone).is_empty())
+        || cantrip_api::select::first_answer(&*g, &rule, player, source, &cards, true).is_some_and(|taken| !taken.is_empty());
     let rule = match rule.count {
-        crate::select::Count::UpTo(n) if zones.iter().all(|zone| !zone.kind().is_hidden()) => rule.taking(crate::select::as_many_as_can(n)),
+        crate::select::Count::UpTo(n) if !hidden => rule.taking(crate::select::as_many_as_can(n)),
         _ => rule,
     };
     let found = if any { crate::choose::select(g, player, source, purpose, cards, rule)? } else { Vec::new() };
@@ -340,8 +345,11 @@ pub fn exile_any_number_named_from_graveyard_hand_and_library(
     let graveyard: Vec<ObjectId> = g.state().zone(Zone::graveyard(owner)).iter().copied().filter(|&c| has_name(g, c)).collect();
     let mut found = crate::choose::any_number_of(g, searcher, source, Purpose::Exile, "", graveyard.clone(), graveyard)?;
     let in_graveyard = found.len();
-    let hand: Vec<ObjectId> = g.state().zone(Zone::hand(owner)).iter().copied().filter(|&c| has_name(g, c)).collect();
-    found.extend(crate::choose::any_number_of(g, searcher, source, Purpose::Exile, "", hand.clone(), hand)?);
+    // The whole hand is searched, so seen (CR 701.23a), and asked of even with no card of the name in it: skipped, it would tell
+    // the other seats there is one (CR 400.2).
+    let hand = g.state().zone(Zone::hand(owner)).to_vec();
+    let named: Vec<ObjectId> = hand.iter().copied().filter(|&c| has_name(g, c)).collect();
+    found.extend(crate::choose::any_number_of(g, searcher, source, Purpose::Exile, "", hand, named)?);
     let cards_found = found.len();
     // The library is searched and everything found goes to exile together; the owner shuffles (CR 701.23, 406.2).
     let moved = search_to_exile(g, searcher, owner, source, Find::ONE.up_to(crate::ANY_NUMBER), &found, |q, c| has_name(q, c))?;
@@ -386,9 +394,11 @@ fn exile_up_to_four_named(g: &mut dyn Game, item: &StackItem) -> Result<Option<(
     let graveyard: Vec<ObjectId> = g.state().zone(Zone::graveyard(owner)).iter().copied().filter(|&c| named(g, c)).collect();
     let mut found = crate::choose::cards(g, you, item.object, Purpose::Exile, graveyard, u32::from(MOST), true)?;
     let in_graveyard = found.len();
-    let hand: Vec<ObjectId> = g.state().zone(Zone::hand(owner)).iter().copied().filter(|&c| named(g, c)).collect();
+    // The whole hand is searched, so seen (CR 701.23a), and asked of even with no card of the name in it (CR 400.2).
+    let hand = g.state().zone(Zone::hand(owner)).to_vec();
+    let in_hand: Vec<ObjectId> = hand.iter().copied().filter(|&c| named(g, c)).collect();
     let remaining = MOST - found.len() as u8;
-    found.extend(crate::choose::cards(g, you, item.object, Purpose::Exile, hand, u32::from(remaining), true)?);
+    found.extend(crate::choose::cards_from(g, you, item.object, Purpose::Exile, hand, in_hand, u32::from(remaining), true)?);
     let cards_found = found.len();
     let remaining = MOST - found.len() as u8;
     let moved = search_to_exile(g, you, owner, item.object, Find::ONE.up_to(u32::from(remaining)), &found, named)?;
@@ -531,8 +541,10 @@ const BIN: Question = Question::new(
 );
 
 /// "Look at the top card of your library. If it [passes `qualifies`], you may reveal it and put it into your hand." (CR 701.20a.)
-/// The card is looked at whatever it is, and may be left unrevealed even if it qualifies (`reveal` is the question asked then);
-/// an empty library has nothing to look at. `qualifies` is judged on the card looked at. Returns the card looked at and whether
+/// The card is looked at whatever it is, and may be left unrevealed even if it qualifies. `reveal` is asked whatever the card
+/// is, since asking only of one that qualifies would tell the other seats it does (CR 400.2): its words say the card must
+/// qualify, and a yes to one that doesn't leaves it where it is. An empty library has nothing to look at. `qualifies` is
+/// judged on the card looked at. Returns the card looked at and whether
 /// it went to the hand. Herald's Horn, Traveling Botanist and Gathering Stone print it.
 pub fn look_at_top_may_take(
     g: &mut dyn Game,
@@ -545,7 +557,9 @@ pub fn look_at_top_may_take(
         return Ok(None);
     };
     g.look_at(you, &[top]);
-    if qualifies(g, top) && crate::effects::ask_may(g, you, item.object, Purpose::Ask(reveal))? {
+    // Asked whatever the card is, so that the other seats can't tell from the question whether it qualifies (CR 400.2); a yes
+    // with a card that doesn't is a no.
+    if crate::effects::ask_may(g, you, item.object, Purpose::Ask(reveal))? && qualifies(g, top) {
         g.reveal(you, &[top]);
         g.return_to_hand_revealed(&[top]);
         return Ok(Some((top, true)));
@@ -716,10 +730,10 @@ pub fn reveal_top_select_to_hand_rest_to_bottom_in_random_order(g: &mut dyn Game
     Ok(taken)
 }
 
-/// "If it's a land card, you may put it onto the battlefield [tapped]" (CR 608.2d, 305.1) for a card just revealed or looked at as the
-/// ability resolves: asked only of a land card, and the permanent arrives under its owner's control, `tapped` or not. Whether it
-/// entered - not whether the player said yes, so one a replacement effect stops (CR 614.6) did not. Risen Reef and Commander Spock
-/// (tapped) and Wickerfolk Thresher (untapped) print it.
+/// "If it's a land card, you may put it onto the battlefield [tapped]" (CR 608.2d, 305.1) for a card just revealed as the ability
+/// resolves: asked only of a land card, which every player can see it is, and the permanent arrives under its owner's control,
+/// `tapped` or not. Whether it entered - not whether the player said yes, so one a replacement effect stops (CR 614.6) did not.
+/// Commander Spock (tapped) prints it; a card only looked at is `look_at_top_may_put_land_onto_battlefield`'s.
 pub fn may_put_land_onto_battlefield(
     g: &mut dyn Game,
     player: PlayerId,
@@ -730,20 +744,29 @@ pub fn may_put_land_onto_battlefield(
     if !g.chars(card).is(CardType::Land) || !crate::effects::ask_may(g, player, source, Purpose::Optional)? {
         return Ok(false);
     }
+    put_land_onto_battlefield(g, card, tapped)
+}
+
+/// `card`, a land card, onto the battlefield under its owner's control, `tapped` or not: whether it entered.
+fn put_land_onto_battlefield(g: &mut dyn Game, card: ObjectId, tapped: bool) -> Result<bool, Suspend> {
     let arrived = g.put_onto_battlefield(card, g.obj(card).owner, tapped)?;
     Ok(g.is_on_battlefield(arrived))
 }
 
 /// "Look at the top card of your library. If it's a land card, you may put it onto the battlefield [tapped]." (CR 701.20a,
-/// 608.2c): the card is looked at whatever it is and a land is offered (`may_put_land_onto_battlefield`). The card looked at and
-/// whether it entered, `None` when the library is empty and nothing is looked at; a card that did not enter stays where it is.
-/// Mobile Homestead prints it as it is; `look_at_top_land_onto_battlefield_else_hand` adds the card going to the hand.
+/// 608.2c): the card is looked at whatever it is, and the player asked whatever it is too, since asking only of a land would
+/// tell the other seats it is one (CR 400.2): a yes to a nonland card leaves it where it is. The card looked at and whether it
+/// entered (as `may_put_land_onto_battlefield`), `None` when the library is empty and nothing is looked at; a card that did not
+/// enter stays where it is. Mobile Homestead prints it as it is; `look_at_top_land_onto_battlefield_else_hand` adds the card
+/// going to the hand.
 pub fn look_at_top_may_put_land_onto_battlefield(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<Option<(ObjectId, bool)>, Suspend> {
     let looked = top_of_library(g, item.controller, 1);
     g.look_at(item.controller, &looked);
     g.end_sentence();
     let Some(&original) = looked.first() else { return Ok(None) };
-    let entered = may_put_land_onto_battlefield(g, item.controller, item.object, original, tapped)?;
+    let entered = crate::effects::ask_may(g, item.controller, item.object, Purpose::Optional)?
+        && g.chars(original).is(CardType::Land)
+        && put_land_onto_battlefield(g, original, tapped)?;
     g.end_sentence();
     Ok(Some((original, entered)))
 }

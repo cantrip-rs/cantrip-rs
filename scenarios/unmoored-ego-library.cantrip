@@ -1,4 +1,6 @@
 # The search can find a named card only in the library and leaves the opponent’s hand and graveyard unchanged (CR 701.23, 701.24).
+# The hand, with no Grizzly Bears in it, is still searched: Bot1 is shown it whole (CR 701.23a) and asked - asking only when the
+# name is there would tell the other seats it is (CR 400.2) - and a Shock can't be chosen.
 [Bot1 Deck]
 Mox Sapphire
 Mox Sapphire
@@ -35,6 +37,8 @@ Bot1.Hand.Unmoored Ego.Cast(Bot2)
 Bot1.Pass
 Bot2.Pass
 Bot1.Name(Grizzly Bears)
+! Bot1.Choose(Shock)
+Bot1.Choose()
 Bot1.Search(Grizzly Bears)
 [Expect]
 Exile = Grizzly Bears

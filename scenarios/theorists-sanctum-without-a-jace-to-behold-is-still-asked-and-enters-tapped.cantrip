@@ -1,0 +1,22 @@
+# Theorist's Sanctum: with nothing to behold (CR 608.2d, 701.4a) Bot1 is still asked, holding a card - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) -
+# and the land enters tapped. Bot1's hand holds a card that is not a Jace (Ajani, Nacatl Pariah, a Cat Warrior; only its back face
+# is an Ajani) and can't be beheld, and its battlefield no Jace; the sibling scenarios give the same land a Jace and it is beheld.
+# The Sanctum itself is no Jace either.
+
+[Bot1 Deck]
+Theorist's Sanctum
+Ajani, Nacatl Pariah
+Island x5
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Theorist's Sanctum.Play
+! Bot1.Choose(Ajani, Nacatl Pariah)
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Theorist's Sanctum.Tapped = true
+Bot1.Revealed = (absent)

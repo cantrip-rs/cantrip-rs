@@ -1,5 +1,6 @@
 # Thirst for Identity: with no creature card in the hand after the draw (Mountain, Island, Island, Plains, Plains) the choice between a creature
-# card and two cards isn't offered (the refusal of the mode question): Bot1 discards two cards of its choice. A Mountain and a Plains go.
+# card and two cards is still offered - offered only with a creature card in hand, it would tell the other seats one is there
+# (CR 400.2) - and taking the creature card, with none to give, discards two cards of Bot1's choice. A Mountain and a Plains go.
 
 [Bot1 Deck]
 Mox Sapphire
@@ -25,7 +26,7 @@ Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Thirst for Identity.Cast
-! Bot1.Modes
+Bot1.Modes(Discard a creature card)
 Bot1.Choose(Mountain; Plains)
 [Bot1.Main2]
 

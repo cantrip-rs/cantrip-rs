@@ -323,9 +323,10 @@ pub fn each_discards_cards(g: &mut dyn Game, players: &[PlayerId], source: Objec
 
 /// "[Each of `players`] discards two cards unless they discard [a quality of card]" (CR 608.2d, 701.9, 101.4): in the order
 /// given (turn order from the active player, `apnap()`), each player still in the game chooses; then every chosen card is
-/// discarded together, and the cards discarded are returned. With a card of the quality in hand a player chooses between
-/// discarding one such card and discarding two cards of any kind (the card's `labels` 0 and 1 name the two answers, in that
-/// order); a card of the quality may be one of the two. With none in hand nothing is offered but the two cards.
+/// discarded together, and the cards discarded are returned. A player with a card in hand chooses between discarding one card
+/// of the quality and discarding two cards of any kind (the card's `labels` 0 and 1 name the two answers, in that order); a
+/// card of the quality may be one of the two. The choice is offered with no card of the quality in hand too, since offering
+/// it only with one would tell the other seats it is there (CR 400.2): choosing the one card then discards the two.
 ///
 /// The one card pays the "unless", a cost that specifies a characteristic of it (CR 118.12a): no replacement that would put
 /// it into a hidden zone unrevealed is offered (CR 701.9c, `Game::discard_paying`). The two cards specify none. Steamcore
@@ -343,9 +344,11 @@ pub fn discard_two_unless_discarding(
         }
         let hand = g.state().zone(Zone::hand(player)).to_vec();
         let qualifying: Vec<ObjectId> = hand.iter().copied().filter(|&c| qualifies(&g.chars(c))).collect();
-        if !qualifying.is_empty() {
+        // Asked of any hand with a card, so as not to tell the other seats whether it holds one of the quality (CR 400.2): with
+        // none, the one card is not there to discard and the two are.
+        if !hand.is_empty() {
             let card = g.obj(source).card;
-            if choose::one_of(g, player, source, vec![Label::Card(card, 0), Label::Card(card, 1)])? == 0 {
+            if choose::one_of(g, player, source, vec![Label::Card(card, 0), Label::Card(card, 1)])? == 0 && !qualifying.is_empty() {
                 let one = choose::cards_from(g, player, source, Purpose::Discard, hand, qualifying, 1, false)?;
                 paying.extend_from_slice(&one);
                 chosen.extend(one);

@@ -1,4 +1,5 @@
-# Uro's land choice is asked only when there is a land card in hand: Bot1 casts Uro, draws an Ornithopter and holds no land, so nothing is asked and nothing enters; Uro is sacrificed.
+# Uro's land choice is asked of any hand with a card, a land card in it or not - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2): Bot1 casts Uro,
+# draws an Ornithopter and holds no land, so the Ornithopter can't be chosen and nothing enters; Uro is sacrificed.
 
 [Bot1 Deck]
 Mox Emerald
@@ -23,6 +24,8 @@ Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Uro, Titan of Nature's Wrath.Cast
 Bot1.Triggers(sacrifice it unless; gain 3 life and draw)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
 [Bot1.Main2]
 
 [Expect]

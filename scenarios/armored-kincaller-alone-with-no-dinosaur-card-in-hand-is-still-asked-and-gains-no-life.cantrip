@@ -1,5 +1,6 @@
 # Armored Kincaller's ability: the Kincaller is a Dinosaur but not "another" one (CR 608.2c), and the hand holds no Dinosaur card (a
-# Serra Angel is no reveal), so nothing is asked and no life is gained.
+# Serra Angel is no reveal). The reveal is still asked - the other seats see who is asked, so asking only with a Dinosaur in hand would
+# tell them one is there (CR 400.2) - and offers no card: the Serra Angel can't be chosen, nothing is revealed and no life is gained.
 
 [Bot1 Deck]
 Armored Kincaller
@@ -30,9 +31,11 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Pass
 Bot2.Pass
-! Bot1.Choose
+! Bot1.Choose(Serra Angel)
+Bot1.Choose()
 
 [Expect]
 Stack.Count = 0
 Bot1.Life = 20
 Bot1.Revealed = (absent)
+Bot1.Hand.Count = 3

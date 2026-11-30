@@ -1,5 +1,5 @@
-# No creature card among the top six (instants and Forests): nobody is asked to reveal anything (`! Bot1.Choose`), nothing
-# is revealed, and the six go to the bottom.
+# No creature card among the top six (instants and Forests): Bot1 is still asked to reveal one - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) -
+# the Lightning Bolt can't be chosen, nothing is revealed, and the six go to the bottom.
 
 [Bot1 Deck]
 Break Out
@@ -32,7 +32,8 @@ Bot1.Hand.Forest.Play
 Bot1.Battlefield.Mountain.Activate
 Bot1.Battlefield.Forest.Activate
 Bot1.Hand.Break Out.Cast
-! Bot1.Choose
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose()
 
 [Expect]
 Bot1.Battlefield = Mountain; Forest

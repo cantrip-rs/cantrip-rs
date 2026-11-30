@@ -48,7 +48,8 @@ fn listed_count(eligible: &[ObjectId], count: u32, up_to: bool) -> Count {
 
 /// `count` of `eligible` (or up to `count` with `up_to`), chosen from among `shown`, every one of which the player sees:
 /// Aesir Escape Valhalla shows the whole graveyard and lets only its permanent cards be chosen. Nothing is asked when
-/// nothing is eligible. Fewer than `count` come back only when fewer were eligible, or when the choice is a discard or
+/// nothing is eligible, but for an "up to" choice over a hand or a library's cards (`none_eligible`, CR 400.2). Fewer than
+/// `count` come back only when fewer were eligible, or when the choice is a discard or
 /// sacrifice the player can't be made to make (CR 101.2). Kept for existing cards; new cards use `select`.
 pub fn cards_from(
     g: &mut dyn Game,
@@ -77,21 +78,49 @@ pub fn cards_from_kind(
     count: u32,
     up_to: bool,
 ) -> Result<Vec<ObjectId>, Suspend> {
-    if eligible.is_empty() || count == 0 {
+    if count == 0 {
         return Ok(Vec::new());
     }
+    if eligible.is_empty() {
+        return none_eligible(g, player, source, purpose, kind, shown, Count::UpTo(count), up_to);
+    }
     let rule = Selection::listed(listed_count(&eligible, count, up_to), &shown, eligible).called(kind);
+    select(g, player, source, purpose, shown, rule)
+}
+
+/// A choice with nothing `shown` that may be chosen. An optional one (`up_to`) over a card in a hidden zone - a hand, the
+/// cards looked at in a library - is asked all the same, and nothing can be chosen: the other seats see a seat being asked, so
+/// asking only when such a card is there would tell them it is (CR 400.2). A choice that must be made, or one over public
+/// cards only, asks nothing: what it does shows the same.
+fn none_eligible(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    purpose: Purpose,
+    kind: &'static str,
+    shown: Vec<ObjectId>,
+    count: Count,
+    up_to: bool,
+) -> Result<Vec<ObjectId>, Suspend> {
+    if !up_to || !shown.iter().any(|&card| g.obj(card).zone.kind().is_hidden()) {
+        return Ok(Vec::new());
+    }
+    let rule = Selection::listed(count, &shown, Vec::new()).called(kind);
     select(g, player, source, purpose, shown, rule)
 }
 
 /// "For each card type, you may [do something with] a card of that type from among" `shown` (CR 205.2a, 608.2d): one question per
 /// card type that some card not yet chosen has, up to one card each, in the order of `CardType::ALL`. A card is counted as only
 /// one of its types, so an artifact creature chosen for artifact is no longer there to be the creature. The cards chosen, in
-/// the order chosen; nothing is asked when no card has a type left. Atraxa, Grand Unifier and Portent of Calamity print it.
+/// the order chosen; nothing is asked when no card has a type left. Atraxa, Grand Unifier and Portent of Calamity print it,
+/// both of the cards they reveal, so a type none of them has is seen by every player and asks nothing.
 pub fn one_of_each_card_type(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Purpose, shown: &[ObjectId]) -> Result<Vec<ObjectId>, Suspend> {
     let mut chosen: Vec<ObjectId> = Vec::new();
     for t in CardType::ALL {
         let eligible: Vec<ObjectId> = shown.iter().copied().filter(|&c| !chosen.contains(&c) && g.chars(c).is(t)).collect();
+        if eligible.is_empty() {
+            continue;
+        }
         chosen.extend(cards_from(g, player, source, purpose, shown.to_vec(), eligible, 1, true)?);
     }
     Ok(chosen)
@@ -109,8 +138,9 @@ pub fn a_creature_card_and_or_a_land_card(g: &mut dyn Game, player: PlayerId, so
 }
 
 /// "Any number of" `eligible` (CR 608.2d: none, some or all), chosen from among `shown`, every one of which the player sees,
-/// the choice worded as the card words it (`kind`, empty for "card"). Nothing is asked when nothing is eligible. Kept for
-/// existing cards; new cards use `select` with `select::ANY_NUMBER`.
+/// the choice worded as the card words it (`kind`, empty for "card"). Nothing is asked when nothing is eligible, but over a
+/// hand or a library's cards (`none_eligible`, CR 400.2). Kept for existing cards; new cards use `select` with
+/// `select::ANY_NUMBER`.
 pub fn any_number_of(
     g: &mut dyn Game,
     player: PlayerId,
@@ -121,7 +151,7 @@ pub fn any_number_of(
     eligible: Vec<ObjectId>,
 ) -> Result<Vec<ObjectId>, Suspend> {
     if eligible.is_empty() {
-        return Ok(Vec::new());
+        return none_eligible(g, player, source, purpose, kind, shown, crate::select::ANY_NUMBER, true);
     }
     let rule = Selection::listed(crate::select::ANY_NUMBER, &shown, eligible).called(kind);
     select(g, player, source, purpose, shown, rule)
@@ -129,7 +159,8 @@ pub fn any_number_of(
 
 /// Up to `count` of `eligible` "with total mana value `most` or less" (CR 202.3, `select::total_mana_value_at_most`), chosen
 /// from among `shown`. A card worth more than `most` by itself is not eligible; the core refuses a choice whose total is too
-/// much. Nothing is asked when nothing is eligible. Michelangelo's Technique (up to two, 6), Lively Dirge (up to two, 4)
+/// much. Nothing is asked when nothing is eligible, but over a hand or a library's cards (`none_eligible`, CR 400.2).
+/// Michelangelo's Technique (up to two, 6), Lively Dirge (up to two, 4)
 /// and Ao, the Dawn Sky (any number, 4) print it. Kept for existing cards; new cards use `select` with that part.
 pub fn cards_within_total(
     g: &mut dyn Game,
@@ -143,8 +174,11 @@ pub fn cards_within_total(
     most: u32,
 ) -> Result<Vec<ObjectId>, Suspend> {
     let eligible: Vec<ObjectId> = eligible.into_iter().filter(|&c| g.mana_value(c) <= most).collect();
-    if eligible.is_empty() || count == 0 {
+    if count == 0 {
         return Ok(Vec::new());
+    }
+    if eligible.is_empty() {
+        return none_eligible(g, player, source, purpose, kind, shown, Count::UpTo(count), true);
     }
     let rule = Selection::listed(listed_count(&eligible, count, true), &shown, eligible).called(kind).with(total_mana_value_at_most(most));
     select(g, player, source, purpose, shown, rule)
@@ -381,8 +415,9 @@ pub fn cast_way(g: &mut dyn Game, player: PlayerId, card: ObjectId, ways: Vec<Ca
 
 /// "You may cast a spell from your hand [that `fits`] without paying its mana cost" as an effect resolves (CR 608.2g, 118.9):
 /// the controller chooses a card in their hand with a way to cast it that `fits` the words (a mana value, a type of the spell the card would be cast as,
-/// that would be cast, CR 709.3a, 715.3a), then the way if the card has several, and casts it for nothing. Nothing is asked when
-/// no card in hand qualifies; `kind` is how the question words the card ("artifact", or "" for any). The spell cast, for an
+/// that would be cast, CR 709.3a, 715.3a), then the way if the card has several, and casts it for nothing. Asked whenever the
+/// hand has a card, even one with no card that qualifies (CR 400.2, `cards_from_kind`); `kind` is how the question words the
+/// card ("artifact", or "" for any). The spell cast, for an
 /// effect that does something with "that spell" (Cmdr. Troi, Outgoing Empath copies it, CR 707.10), or nothing.
 pub fn may_cast_from_hand_free_spell(
     g: &mut dyn Game,

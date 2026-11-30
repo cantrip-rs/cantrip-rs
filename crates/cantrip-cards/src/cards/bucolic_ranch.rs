@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 const REVEAL: Question = Question::new(
     "RevealMountToHand",
     "reveal it and put it into your hand?",
-    "It is a Mount card. If you don't, you may put it on the bottom of your library instead",
+    "Only a Mount card is. If you don't, you may put it on the bottom of your library instead",
     "Reveal it",
     "Don't",
 );

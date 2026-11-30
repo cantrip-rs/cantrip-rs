@@ -1,5 +1,6 @@
 # The search is a "may" for a card that need not be found, and the activated ability, with no Equipment card in hand, has nothing
-# to put onto the battlefield and asks nothing (the refused Choose); it is still paid for ({T}).
+# to put onto the battlefield but is still asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - a Plains can't be chosen, nothing
+# enters, and the ability is still paid for ({T}).
 
 [Bot1 Deck]
 Mox Pearl
@@ -26,7 +27,8 @@ Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Stoneforge Mystic.Activate
 Bot1.Pass
-! Bot1.Choose
+! Bot1.Choose(Plains)
+Bot1.Choose()
 [Bot1.Main2]
 
 [Expect]

@@ -1,4 +1,6 @@
-# Alpharael, Dreaming Acolyte: with no artifact card in hand after the draw (Bot1 draws two Islands) the choice of how to discard is not offered and two cards are discarded.
+# Alpharael, Dreaming Acolyte: with no artifact card in hand after the draw (Bot1 draws two Islands) the choice of how to discard is still
+# offered - offered only with an artifact card in hand, it would tell the other seats one is there (CR 400.2) - and
+# taking the artifact card, with none to give, discards two cards.
 
 [Bot1 Deck]
 Mox Sapphire
@@ -23,7 +25,7 @@ Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Alpharael, Dreaming Acolyte.Cast
 Bot1.Pass
 Bot2.Pass
-! Bot1.Modes
+Bot1.Modes(Discard an artifact card)
 Bot1.Choose(Island; Plains)
 
 [Expect]

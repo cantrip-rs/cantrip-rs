@@ -3,7 +3,8 @@
 # a card of the chosen type, you may reveal it and put it into your hand. If you don't put the card into your hand, you may
 # put it into your graveyard." Turn 1 Griffin is chosen; the top card, an Abbey Griffin, is looked at and revealed into the
 # hand. Bot2's own Abbey Griffin ({3}{W}) is not reduced (three Moxen cannot pay it). Turn 3 upkeep: the top card, a Forest,
-# is looked at; it is no Griffin so nothing may be revealed, and it goes to the graveyard. Then Abbey Griffin is cast with
+# is looked at; it is no Griffin so nothing may be revealed (the question is still asked, CR 400.2, and
+# Bot1's yes does nothing), and it goes to the graveyard. Then Abbey Griffin is cast with
 # exactly three Moxen ({3}{W} less {1} generic, never the {W}), and Sol Ring ({1}, no Griffin) is not reduced. Turn 5 upkeep:
 # a Griffin on top, left unrevealed (the ruling), then left on top too, and drawn.
 
@@ -59,6 +60,7 @@ Bot2.Battlefield.Mox Pearl.Activate
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Looked = Abbey Griffin; Forest
+Bot1.Accept
 Bot1.Accept
 ? Bot1.Graveyard.Count = 1
 ? Bot2.Graveyard.Count = 0

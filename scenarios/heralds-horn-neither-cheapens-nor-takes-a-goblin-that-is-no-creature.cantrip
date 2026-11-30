@@ -1,7 +1,7 @@
 # Herald's Horn: "Creature spells you cast of the chosen type" and "a creature card of the chosen type" (CR 109.2b,
 # 205.3m). Firdoch Core is a Kindred Artifact with changeling - a Goblin, but no creature: cast with Goblin chosen it still
 # costs its whole {3} (two mana are refused, the pool is empty after three), and on top of the library at the upkeep it is
-# looked at but cannot be revealed and put into the hand.
+# looked at but can't be revealed and put into the hand: the question is still asked (CR 400.2), and Bot1's yes does nothing.
 
 [Bot1 Deck]
 Herald's Horn
@@ -40,7 +40,7 @@ Bot2.Pass
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Looked = Firdoch Core
-! Bot1.Accept
+Bot1.Accept
 ? Bot1.Revealed = (absent)
 ? Bot1.Hand.Count = 1
 

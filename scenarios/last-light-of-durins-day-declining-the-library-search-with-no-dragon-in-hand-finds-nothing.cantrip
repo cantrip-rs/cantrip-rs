@@ -1,6 +1,7 @@
 # Last Light of Durin's Day, the sixth Mountain (turn 13), sacrificed with no Dragon card in the hand: Bot1 declines to search its
-# library, so only the hand is searched, and with nothing there to find it is asked nothing more. No card is put onto the
-# battlefield, and the library - the Draconic Visitor still on top - is neither searched nor shuffled.
+# library, so only the hand is searched - asked all the same with nothing there to find, since asking only with a Dragon card there
+# would tell the other seats there is one (CR 400.2) - and an Island can't be chosen. No card is put onto the battlefield, and the
+# library - the Draconic Visitor still on top - is neither searched nor shuffled.
 
 [Bot1 Deck]
 Mox Ruby
@@ -88,7 +89,8 @@ Bot1.Hand.Mountain.Play
 Bot1.Pass
 Bot2.Pass
 Bot1.Decline
-! Bot1.Choose
+! Bot1.Choose(Island)
+Bot1.Choose()
 Bot1.Pass
 Bot2.Pass
 

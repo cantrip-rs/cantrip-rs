@@ -91,14 +91,17 @@ pub fn jace(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
 }
 
 /// A [quality] permanent `player` controls or card in their hand that passes `filter` (except `except`) is chosen, if they
-/// have one and want to (CR 701.4a); a card from the hand is revealed to every player. Whether they beheld. Nobody is
-/// asked when there is nothing to behold.
+/// have one and want to (CR 701.4a); a card from the hand is revealed to every player. Whether they beheld. The question
+/// shows the permanents that qualify and the whole hand, and is asked whenever the hand has a card, even with nothing to
+/// behold: asking only when the hand holds a card that qualifies would tell the other seats it does (CR 400.2). With no
+/// such permanent and an empty hand, nobody is asked.
 fn behold_one(g: &mut dyn Game, player: PlayerId, source: ObjectId, except: Option<ObjectId>, filter: ObjectFilter, quality: &'static str) -> Result<bool, Suspend> {
     let asker = Asker { instance: None, source, controller: player, by: None, spell: false };
-    let mut eligible = g.permanents_of(player);
-    eligible.extend(g.state().zone(Zone::hand(player)).iter().copied());
-    eligible.retain(|&id| Some(id) != except && filter(&*g, &asker, id));
-    let chosen = crate::choose::cards_from_kind(g, player, source, Purpose::Behold, quality, eligible.clone(), eligible, 1, true)?;
+    let mut shown = g.permanents_of(player);
+    shown.retain(|&id| Some(id) != except && filter(&*g, &asker, id));
+    shown.extend(g.state().zone(Zone::hand(player)).iter().copied().filter(|&id| Some(id) != except));
+    let eligible: Vec<ObjectId> = shown.iter().copied().filter(|&id| filter(&*g, &asker, id)).collect();
+    let chosen = crate::choose::cards_from_kind(g, player, source, Purpose::Behold, quality, shown, eligible, 1, true)?;
     let Some(&card) = chosen.first() else { return Ok(false) };
     if g.obj(card).zone.is(ZoneKind::Hand) {
         g.reveal(player, &[card]);
@@ -108,14 +111,16 @@ fn behold_one(g: &mut dyn Game, player: PlayerId, source: ObjectId, except: Opti
 
 /// "As this permanent enters, you may behold a [quality]" (CR 701.4a, 614.12a): the entering permanent's controller may
 /// choose a permanent they control or reveal a card in their hand that passes `filter`, the entering card apart. Whether
-/// they beheld. Nobody is asked when they have nothing to behold. Theorist's Sanctum prints it with a Jace.
+/// they beheld. Asked as `behold_one` says: nobody with nothing to behold and an empty hand. Theorist's Sanctum prints it with
+/// a Jace.
 pub fn as_enters(g: &mut dyn Game, entering: &Entering, filter: ObjectFilter, quality: &'static str) -> Result<bool, Suspend> {
     behold_one(g, entering.controller, entering.object, Some(entering.object), filter, quality)
 }
 
 /// "You may behold a [quality]" as a spell or ability resolves (CR 701.4a, 608.2d): `player` may choose a permanent they
 /// control or reveal a card in their hand that passes `filter`, read as the source's text says it. Whether they beheld; "if
-/// you do" follows it. Nobody is asked when they have nothing to behold. Sarkhan, Dragon Ascendant prints it with a Dragon.
+/// you do" follows it. Asked as `behold_one` says: nobody with nothing to behold and an empty hand. Sarkhan, Dragon Ascendant
+/// prints it with a Dragon.
 pub fn on_resolution(g: &mut dyn Game, player: PlayerId, source: ObjectId, filter: ObjectFilter, quality: &'static str) -> Result<bool, Suspend> {
     behold_one(g, player, source, None, filter, quality)
 }

@@ -11,11 +11,10 @@ const REVEAL_UP_TO_ONE: Selection = Selection::of(select::up_to(1), &[select::su
 /// Dinosaur (the ruling), gains the life.
 fn reveal_a_dinosaur_to_gain_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    // A Dinosaur card, read through the words of this creature's text (CR 205.3m, 612.2): nothing is asked of a hand with none.
-    let hand: Vec<ObjectId> = g.state().zone(Zone::hand(you)).iter().copied().collect();
-    let rule = REVEAL_UP_TO_ONE;
-    let any = cantrip_api::select::first_answer(&*g, &rule, you, item.object, &hand, true).is_some_and(|taken| !taken.is_empty());
-    let revealed = if any { choose::select(g, you, item.object, Purpose::Reveal, hand, rule)? } else { Vec::new() };
+    // A Dinosaur card, read through the words of this creature's text (CR 205.3m, 612.2). Asked of any hand with a card, even one
+    // with no Dinosaur: asking only of a hand with one would tell the other seats it is there (CR 400.2).
+    let hand: Vec<ObjectId> = g.state().zone(Zone::hand(you)).to_vec();
+    let revealed = choose::select(g, you, item.object, Purpose::Reveal, hand, REVEAL_UP_TO_ONE)?;
     g.reveal(you, &revealed);
     g.end_sentence();
     if !revealed.is_empty() || statics::you_control_another::<{ lands::sub(Subtype::Dinosaur) }>(g, &Asker::new(item.object, you)) {

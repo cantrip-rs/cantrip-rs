@@ -63,6 +63,7 @@ Bot2.Battlefield.Swamp.Activate
 Bot2.Battlefield.Swamp#2.Activate
 Bot2.Pass
 Bot1.Pass
+Bot2.Choose()
 Bot2.Choose(Crimson Kobolds)
 [T5 Bot1.Main1]
 ! Bot1.Exile.Crimson Kobolds.Activate

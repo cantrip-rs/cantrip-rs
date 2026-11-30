@@ -1,4 +1,5 @@
-# A nonland looked at by Risen Reef is put into hand rather than left on top (CR 608.2c).
+# A nonland looked at by Risen Reef is put into hand rather than left on top (CR 608.2c). Whether to put it onto the battlefield is
+# still asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - and Bot1's yes does nothing with a nonland card.
 [Bot1 Deck]
 Island
 Mox Emerald
@@ -24,7 +25,7 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Pass
 Bot2.Pass
-! Bot1.Accept
+Bot1.Accept
 [Expect]
 Bot1.Hand.Shock.Colors = Red
 Bot1.Looked = Shock

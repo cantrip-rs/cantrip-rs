@@ -1,4 +1,6 @@
-# A card that is not a Mount card (a Mountain, whose subtype is not Mount) is looked at but cannot be revealed: only the bottom question is asked, so the single Accept puts it on the bottom (the second Accept is refused) and the Swamp under it is drawn on turn 3. Nothing was revealed.
+# A card that is not a Mount card (a Mountain, whose subtype is not Mount) is looked at and can't be revealed, but the reveal is still
+# asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2). Bot1's yes does nothing with it; the bottom question follows and its yes puts the
+# Mountain on the bottom (a third question is refused), and the Swamp under it is drawn on turn 3. Nothing was revealed.
 
 [Bot1 Deck]
 Bucolic Ranch
@@ -25,6 +27,7 @@ Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Looked = Mountain
+Bot1.Accept
 Bot1.Accept
 ! Bot1.Accept
 ? Bot1.Revealed = (absent)

@@ -157,7 +157,8 @@ pub fn exile_owner_may_play_for_two_more(g: &mut dyn Game, card: ObjectId) {
 
 /// "You may put a [kind of] card from your hand onto the battlefield" (CR 608.2d, 101.4): one card of the hand that passes
 /// `eligible`, chosen as an "up to one" with the whole hand shown, then put onto the battlefield under the player's control
-/// (an Aura chooses what it enchants as it enters, CR 303.4f). Nothing is asked when no card is eligible. The new object, or
+/// (an Aura chooses what it enchants as it enters, CR 303.4f). Asked whenever the hand has a card, even with none eligible:
+/// asking only then would tell the other seats the hand holds one (CR 400.2, `choose::cards_from`). The new object, or
 /// none if nothing was put; it may have left the battlefield again by the time the caller looks. Kona, Rescue Beastie, Uro,
 /// Sneak Attack, Flash and Through the Breach print it.
 pub fn may_put_onto_battlefield(

@@ -1,5 +1,6 @@
-# Wickerfolk Thresher with delirium looks at a nonland card (Grizzly Bears): nothing is asked (the refusal), and it is put into the hand
-# (CR 608.2c: the card was not put onto the battlefield).
+# Wickerfolk Thresher with delirium looks at a nonland card (Grizzly Bears): Bot1 is still asked whether to put it onto the
+# battlefield - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - and its yes does nothing with a nonland card: it is put into the hand (CR 608.2c:
+# the card was not put onto the battlefield).
 
 [Bot1 Deck]
 Mox Ruby
@@ -36,7 +37,7 @@ Bot1.Hand.Wickerfolk Thresher.Cast
 Bot2.Pass
 [T3 Bot1.Main1]
 Bot1.Attack(Wickerfolk Thresher > Bot2)
-! Bot1.Accept
+Bot1.Accept
 [T3 Bot1.Main2]
 
 [Expect]

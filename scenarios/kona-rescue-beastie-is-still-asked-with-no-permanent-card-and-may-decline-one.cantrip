@@ -1,7 +1,7 @@
 # Kona, Rescue Beastie: "you may put a permanent card from your hand". Turn 3: Kona attacks; the hand holds only Lightning Bolt
-# and a third drawn: no permanent card, so the trigger asks nothing (the refusal) and the hand is unchanged. Turn 5: Kona
-# attacks again (it untapped in the untap step) with a Forest drawn into the hand; the choice is offered and Bot1 declines it
-# by choosing none ("may"): the Forest stays in hand.
+# and a third drawn: no permanent card, but the trigger still asks - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - a Lightning Bolt can't be
+# chosen, and the hand is unchanged. Turn 5: Kona attacks again (it untapped in the untap step) with a Forest drawn into the hand;
+# the choice is offered and Bot1 declines it by choosing none ("may"): the Forest stays in hand.
 
 [Bot1 Deck]
 Mox Emerald
@@ -33,7 +33,8 @@ Bot2.Pass
 Bot1.Attack(Kona, Rescue Beastie > Bot2)
 [T3 Bot1.Main2]
 Bot1.Pass
-! Bot1.Choose
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose()
 ? Bot1.Hand = Lightning Bolt; Lightning Bolt; Lightning Bolt
 [T5 Bot1.Main1]
 Bot1.Attack(Kona, Rescue Beastie > Bot2)

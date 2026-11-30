@@ -1140,7 +1140,8 @@ pub fn put_first_target_on_top_of_library(g: &mut dyn Game, item: &StackItem) ->
 }
 
 /// "You may put a land card from your hand onto the battlefield tapped." (CR 608.2d, 110.5b), an ability's whole effect or its
-/// last sentence: any land card of the hand may be chosen, or none; nothing is asked with no land card. Putting a land onto the
+/// last sentence: any land card of the hand may be chosen, or none; asked whenever the hand has a card, a land card or not
+/// (CR 400.2, `hand::may_put_onto_battlefield`). Putting a land onto the
 /// battlefield is not playing it, so it uses no land play and works after the turn's land drop (CR 305.4). Arboreal Grazer and
 /// Nicanzil, Current Conductor print it alone; Lessons from Life, Embrace the Paradox and `draw_a_card_then_may_put_a_land_tapped`
 /// after a draw.
@@ -1377,8 +1378,10 @@ pub fn may_sacrifice(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule:
 
 /// "You may sacrifice [a permanent of a type] or discard [a kind of] card" (CR 608.2c-d, 701.9, 701.21): the player chooses as
 /// the effect resolves which of the two to do, or neither; the sacrifice is one permanent of `sacrifice`'s type they control,
-/// the discard one card `discard` allows of their hand. An option with nothing to do it with (no such permanent, no card of
-/// the kind in hand) is not offered, and nothing is asked with neither possible. Returns whether the sacrifice or the discard
+/// the discard one card `discard` allows of their hand. The sacrifice is offered only with such a permanent (the battlefield
+/// is public), the discard whenever the hand has a card: offered only with a card of the kind, it would tell the other seats
+/// the hand holds one (CR 400.2), so with none, discarding takes nothing and is the same as neither. Nothing is asked with
+/// neither offered. Returns whether the sacrifice or the discard
 /// actually happened, for the "if you do" or reflexive "when you do" (CR 608.2c, 603.12) that follows. The options are the
 /// card's `labels`, in the order "Sacrifice ...", "Discard ...", "Neither". Chandra, Spark Hunter, Vision of Love and Kun Lun
 /// Warrior (an artifact, a card), Bullseye, Death Dealer (an artifact, a nonland card) and Highway Robbery (a land, a card)
@@ -1390,13 +1393,14 @@ pub fn may_sacrifice_or_discard(g: &mut dyn Game, player: PlayerId, source: Obje
     // A permanent that can't be sacrificed is nothing to do it with (CR 101.2: the option can't be taken).
     let permanents: Vec<ObjectId> =
         g.permanents_of(player).into_iter().filter(|&id| g.chars(id).is(sacrifice) && g.can_sacrifice(player, id)).collect();
-    let rule = discard.taking(crate::select::exactly(1));
+    // One card of the kind, or none when the hand has none to give.
+    let rule = discard.taking(crate::select::as_many_as_can(1));
     let hand = g.state().zone(Zone::hand(player)).to_vec();
     let mut options = Vec::new();
     if !permanents.is_empty() {
         options.push(SACRIFICE);
     }
-    if cantrip_api::select::first_answer(&*g, &rule, player, source, &hand, true).is_some_and(|cards| !cards.is_empty()) {
+    if !hand.is_empty() {
         options.push(DISCARD);
     }
     if options.is_empty() {

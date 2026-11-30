@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 const REVEAL: Question = Question::new(
     "RevealLandToHand",
     "reveal it and put it into your hand?",
-    "It is a land card. If you don't, you may put it into your graveyard instead",
+    "Only a land card is. If you don't, you may put it into your graveyard instead",
     "Reveal it",
     "Don't",
 );

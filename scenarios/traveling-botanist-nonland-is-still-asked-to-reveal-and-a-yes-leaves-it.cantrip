@@ -1,4 +1,6 @@
-# A nonland card (Mox Jet) is looked at but cannot be revealed into the hand: only the graveyard question is asked.
+# A nonland card (Mox Jet) is looked at and can't be revealed into the hand, but the reveal is still asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2).
+# Bot1 says yes, which with a nonland card does what no does: the card stays, and the graveyard question follows, which Bot1
+# also accepts.
 
 [Bot1 Deck]
 Black Lotus
@@ -19,6 +21,7 @@ Bot1.Pass
 Bot2.Pass
 [T3 Bot1.DeclareAttackers]
 Bot1.Attack(Traveling Botanist > Bot2)
+Bot1.Accept
 Bot1.Accept
 
 [Expect]

@@ -13,8 +13,9 @@ pub fn become_plotted(g: &mut dyn Game, exiled: ObjectId) {
 }
 
 /// "You may exile a nonland card with mana value 3 or less from your hand. If you do, it becomes plotted." (CR 702.170a) It is
-/// a choice made as the effect resolves (CR 608.2d): declining is the empty answer to an up-to-one choice, and nothing is asked
-/// of a hand with no such card. Jace Reawakened (+1) and Kellan Joins Up print it.
+/// a choice made as the effect resolves (CR 608.2d): declining is the empty answer to an up-to-one choice, asked of a hand with
+/// no such card too, so as not to tell the other seats whether it holds one (CR 400.2). Jace Reawakened (+1) and Kellan Joins
+/// Up print it.
 pub fn may_exile_a_cheap_nonland_card_from_hand_and_plot(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let hand = g.state().zone(Zone::hand(you)).to_vec();

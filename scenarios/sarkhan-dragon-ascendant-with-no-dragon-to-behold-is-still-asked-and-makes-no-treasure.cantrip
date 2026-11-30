@@ -1,5 +1,6 @@
-# With no Dragon permanent and no Dragon card in hand there is nothing to behold: Sarkhan's enters trigger asks nothing
-# (`! Bot1.Choose`) and creates no Treasure (CR 701.4a, 608.2d "if you do"). An Ornithopter in hand is not a Dragon.
+# With no Dragon permanent and no Dragon card in hand there is nothing to behold, but with a card in hand Sarkhan's enters trigger
+# still asks - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2). An Ornithopter in hand is not a Dragon and can't be beheld, nothing is, and no
+# Treasure is created (CR 701.4a, 608.2d "if you do").
 
 [Bot1 Deck]
 Mountain
@@ -17,7 +18,8 @@ Bot1.Hand.Mox Ruby.Cast
 Bot1.Battlefield.Mountain.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Sarkhan, Dragon Ascendant.Cast
-! Bot1.Choose
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
 [T1 Bot1.Main2]
 ? Bot1.Battlefield.Count = 3
 ? Bot1.Revealed = (absent)

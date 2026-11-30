@@ -1,5 +1,5 @@
-# A hand of Lightning Bolts (instants) has nothing of the four types to put onto the battlefield: Bot2 is not asked
-# and nothing happens to its hand. Bot1 puts its creature.
+# A hand of Lightning Bolts (instants) has nothing of the four types to put onto the battlefield, but Bot2 is still asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) -
+# the Lightning Bolt can't be chosen, and nothing happens to its hand. Bot1 puts its creature.
 
 [Bot1 Deck]
 Island
@@ -29,6 +29,8 @@ Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Island.Activate
 Bot1.Hand.Show and Tell.Cast
 Bot1.Choose(Mother of Runes)
+! Bot2.Choose(Lightning Bolt)
+Bot2.Choose()
 
 [Expect]
 Turn = 5

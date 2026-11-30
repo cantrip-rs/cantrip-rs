@@ -1,5 +1,6 @@
 # The top card must be a creature card of the chosen type: the Bird chosen, the Grizzly Bears on top of Bot1's library is
-# looked at and nothing else - no card is revealed, the hand stays at 5, and the Bears stay on top and are drawn.
+# looked at and nothing else. The question is still asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - but Bot1's yes reveals no card: the
+# hand stays at 5, and the Bears stay on top and are drawn.
 
 [Bot1 Deck]
 Herald's Horn
@@ -28,7 +29,7 @@ Bot2.Pass
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Looked = Grizzly Bears
-! Bot1.Accept
+Bot1.Accept
 ? Bot1.Revealed = (absent)
 ? Bot1.Hand.Count = 5
 [T3 Bot1.Main1]

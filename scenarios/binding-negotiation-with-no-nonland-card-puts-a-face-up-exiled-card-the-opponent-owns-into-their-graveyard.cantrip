@@ -1,5 +1,5 @@
-# Binding Negotiation's "otherwise": Bot1's revealed hand holds only lands, so there is nothing to choose from it and
-# Bot2 is not asked (CR 608.2d); Bot2 may then put a face-up exiled card Bot1 owns into Bot1's graveyard. Bot1's exile holds
+# Binding Negotiation's "otherwise": Bot1's revealed hand holds only lands, so there is nothing to choose from it: Bot2
+# is shown it and chooses none (an Island can't be chosen, CR 608.2d); Bot2 may then put a face-up exiled card Bot1 owns into Bot1's graveyard. Bot1's exile holds
 # its Simian Spirit Guide, exiled for mana, and a Black Lotus Shelldock Isle hid face down, which is not a face-up card
 # (CR 406.3). Bot2's own Elvish Spirit Guide, exiled to help pay for the spell, is not Bot1's. Only the Simian Spirit Guide
 # is offered, and Bot2 puts it into Bot1's graveyard.
@@ -27,6 +27,8 @@ Bot2.Hand.Swamp.Play
 Bot2.Battlefield.Swamp.Activate
 Bot2.Hand.Elvish Spirit Guide.Activate
 Bot2.Hand.Binding Negotiation.Cast(Bot1)
+! Bot2.Choose(Island)
+Bot2.Choose()
 ! Bot2.Choose(Black Lotus)
 ! Bot2.Choose(Elvish Spirit Guide)
 Bot2.Choose(Simian Spirit Guide)

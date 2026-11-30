@@ -1,7 +1,7 @@
 # No creature card among the top eight that could be chosen (Sol Ring, Mox Sapphire, Craterclaw Colossus and five Islands): the
-# Colossus is a creature card, but worth 7 by itself it could never be put onto the battlefield within a total of 6, so it is not
-# offered. Bot1 has looked at the eight but is asked nothing (the bare refusal), and all eight go to the bottom below Black Lotus,
-# the ninth card, which Bot1 draws on turn 3.
+# Colossus is a creature card, but worth 7 by itself it could never be put onto the battlefield within a total of 6, so it can't be
+# chosen. Bot1 has looked at the eight and is still asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) - and all eight go to the bottom below
+# Black Lotus, the ninth card, which Bot1 draws on turn 3.
 
 [Bot1 Deck]
 Forest
@@ -37,7 +37,8 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Michelangelo's Technique.Cast
 Bot1.Pass
-! Bot1.Choose
+! Bot1.Choose(Craterclaw Colossus)
+Bot1.Choose()
 Bot1.Pass
 [T3 Bot1.Main1]
 

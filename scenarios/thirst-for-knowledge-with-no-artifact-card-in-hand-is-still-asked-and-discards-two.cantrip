@@ -1,6 +1,7 @@
 # Thirst for Knowledge: with no artifact card in the hand after the draw (the Moxen are on the battlefield; Plains, Plains,
-# Mountain, Mountain, Island, Island remain) the choice between an artifact card and two cards isn't offered (the refusal of
-# the mode question): Bot1 discards two cards of its choice, a Mountain and a Plains here.
+# Mountain, Mountain, Island, Island remain) the choice between an artifact card and two cards is still offered - offered only
+# with an artifact card in hand, it would tell the other seats one is there (CR 400.2) - and taking the artifact card, with
+# none to give, discards two cards of Bot1's choice, a Mountain and a Plains here.
 
 [Bot1 Deck]
 Mox Sapphire
@@ -26,7 +27,7 @@ Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Thirst for Knowledge.Cast
-! Bot1.Modes
+Bot1.Modes(Discard an artifact card)
 Bot1.Choose(Mountain; Plains)
 [Bot1.Main2]
 

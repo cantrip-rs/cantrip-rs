@@ -1,6 +1,6 @@
 # Insidious Fungus, third mode with no land card in hand: the cards in hand and the card drawn are all Lightning Bolts, so
-# "you may put a land card from your hand onto the battlefield tapped" has nothing to offer and Bot1 is asked nothing (the bare
-# refusal). The control, where a land card is offered, is the other Fungus scenarios.
+# "you may put a land card from your hand onto the battlefield tapped" has nothing to offer, but Bot1 is still asked - the other seats see who is asked, so asking only when there is one would tell them so (CR 400.2) -
+# and a Lightning Bolt can't be chosen. The control, where a land card is offered, is the other Fungus scenarios.
 
 [Bot1 Deck]
 Mox Emerald
@@ -29,7 +29,8 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Insidious Fungus.Activate
 Bot1.Modes(3)
 Bot2.Pass
-! Bot1.Choose
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose()
 [Bot1.Main2]
 
 [Expect]

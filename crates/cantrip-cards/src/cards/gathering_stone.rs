@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 const REVEAL: Question = Question::new(
     "RevealChosenTypeToHand",
     "reveal it and put it into your hand?",
-    "It is a card of the chosen type. If you don't, you may put it into your graveyard instead",
+    "Only a card of the chosen type is. If you don't, you may put it into your graveyard instead",
     "Reveal it",
     "Don't",
 );
