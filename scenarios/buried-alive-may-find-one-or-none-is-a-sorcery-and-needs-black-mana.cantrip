@@ -1,0 +1,45 @@
+# Buried Alive: "up to three creature cards" - fewer may be found, or none (CR 701.23b). With only {W}{U}{R} in the pool
+# and no other source, the {2}{B} spell is refused (Mana: short: the black is what is missing). With Mox Jet's {B} and
+# Black Lotus's {B}{B}{B} added Bot1 casts it, may not cast the second one while the first is on the stack though the
+# pool could pay for it (a sorcery, CR 307.1), and finds just the Grizzly Bears, leaving the Memnite. The second Buried
+# Alive, cast once the stack is empty, finds nothing at all.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Black Lotus
+Buried Alive
+Buried Alive
+Grizzly Bears
+Memnite
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Buried Alive.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Buried Alive.Cast
+! Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Grizzly Bears)
+? Bot1.Graveyard = Buried Alive; Grizzly Bears; Black Lotus
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = Buried Alive; Buried Alive; Grizzly Bears; Black Lotus
+Bot1.Library.Count = 11

@@ -1,0 +1,49 @@
+# Buried Alive: "Search your library for up to three creature cards, put them into your graveyard, then shuffle"
+# (CR 701.23, 701.24). Bot1 pays {2}{B} with exactly {U}{B}{R} from three Moxen (the pool is empty after, so a cost of
+# {1}{B} would leave mana and one of {3}{B} could not be paid). Its library holds four creature cards - a plain one, an
+# artifact creature and a land creature among them - and a Lightning Bolt: four creature cards at once are refused
+# (three is the limit), the instant can't be found at all, and three creature cards go to Bot1's graveyard, the fourth
+# staying in the library. Bot2's library holds creature cards too, and neither it nor Bot2's graveyard changes.
+# The three go to the graveyard together, so their owner arranges them in any order (CR 404.3): Shallow Grave in Bot1's
+# library reads a graveyard's order, so Bot1 is asked it - once, for all three - and puts Memnite on top, an order
+# neither the one they were found in nor its reverse. Then Bot1's library is shuffled: it is no longer in the order it
+# was left in by the search (CR 701.24a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Buried Alive
+Swamp x3
+Grizzly Bears
+Memnite
+Dryad Arbor
+Elite Vanguard
+Lightning Bolt
+Shallow Grave
+Swamp x7
+
+[Bot2 Deck]
+Elite Vanguard x10
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Buried Alive.Cast
+! Bot1.Search(Grizzly Bears; Memnite; Dryad Arbor; Elite Vanguard)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Grizzly Bears; Memnite; Dryad Arbor)
+Bot1.Arrange(Memnite; Grizzly Bears; Dryad Arbor)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Buried Alive; Memnite; Grizzly Bears; Dryad Arbor
+Bot1.Library.Count = 10
+Bot1.Library != Elite Vanguard; Lightning Bolt; Shallow Grave; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot2.Graveyard =
+Bot2.Library.Count = 13
