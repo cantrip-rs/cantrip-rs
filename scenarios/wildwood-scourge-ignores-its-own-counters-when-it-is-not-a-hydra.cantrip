@@ -1,0 +1,49 @@
+# Wildwood Scourge: "another non-Hydra creature you control" - "another" leaves the Scourge itself out even when it is no
+# Hydra. Nameless Inversion makes it lose all creature types until end of turn (+3/-3 on a 4/4 with four counters), then
+# Snakeskin Veil puts a +1/+1 counter on it: a counter on itself, so it does not trigger, and it ends with five.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Wildwood Scourge
+Nameless Inversion
+Snakeskin Veil
+Island x10
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wildwood Scourge.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wildwood Scourge.Counters.PlusOnePlusOne = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Wildwood Scourge)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wildwood Scourge.Toughness = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Wildwood Scourge)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Wildwood Scourge.Counters.PlusOnePlusOne = 5
+Stack.Count = 0
