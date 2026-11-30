@@ -409,6 +409,20 @@ impl StateDump {
             if !surveilled.is_empty() {
                 d.list(&format!("{b}.Surveilled"), surveilled, false);
             }
+            // Every die this player rolled, oldest first: its sides and its result, with the natural result beside a result a
+            // modifier changed (CR 706.2) - "d20: 17", "d20: 19 (natural 17)". Absent until one has.
+            let rolled: Vec<String> = game
+                .history()
+                .select(EventQuery::kind(EventMask::DIE_ROLLED).player(p))
+                .filter_map(|r| match r.event {
+                    Event::DieRolled { sides, natural, result, .. } if result == natural as i32 => Some(format!("d{sides}: {result}")),
+                    Event::DieRolled { sides, natural, result, .. } => Some(format!("d{sides}: {result} (natural {natural})")),
+                    _ => None,
+                })
+                .collect();
+            if !rolled.is_empty() {
+                d.list(&format!("{b}.DiceRolled"), rolled, false);
+            }
             if player.room != 0
                 && let Some(dungeon) = game.cards.undercity
             {
@@ -1149,7 +1163,7 @@ const GAME_KEYS: &[&str] = &[
 /// The keys the dump writes of a player, after `BotN.`.
 const PLAYER_KEYS: &[&str] = &[
     "Life", "Poison", "Energy", "Experience", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing",
-    "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "TurnsToSkip", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "Shuffles",
+    "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "TurnsToSkip", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "DiceRolled", "Shuffles",
     "Sees", "Hand", "Revealed", "Crimes", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
 ];
 

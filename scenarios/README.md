@@ -658,6 +658,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   once they have looked at any and absent until then
 - `BotN.Surveilled`, each completed surveil in order as `<count> requested, <looked> looked` (CR 701.25a, 701.25d),
   absent until the player surveils
+- `BotN.DiceRolled`, each die the player rolled, oldest first, as `d<sides>: <result>` - `d20: 17` - with `(natural <n>)`
+  after a result a modifier changed (CR 706.2); absent until the player rolls one
 - `BotN.Hand`, `.Library`, `.Graveyard`, `.Battlefield`, `.Emblems` (CR 114, from the command zone), each with `.Count`
 - `BotN.Emblems.MadeBy`: the object that made each of BotN's emblems whose text names its maker (`Query::made_by`), in
   emblem order, wherever it is now; `BotN.Emblems.ExiledWithMakers`: the cards in exile linked to those makers, each emblem's
