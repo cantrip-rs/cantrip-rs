@@ -1,0 +1,36 @@
+# Seat of the Synod is an artifact land: it is played as a land, never cast (CR 305.9), and the land it is counts
+# toward the one land a turn (CR 305.2b), so with a second Seat in hand Bot1 can neither play nor cast it. Its {T}
+# ability adds exactly {U} (CR 605.1a, 106.1a): the pool holds {U} and nothing else, and Ancestral Recall ({U}) is paid
+# by that mana alone, leaving the pool empty. Bot1's other cards are Mountains, so nothing else could pay the {U}.
+# On turn 3 Tolarian Academy adds {U} for the one artifact Bot1 controls - the Seat, so it is an artifact too.
+
+[Bot1 Deck]
+Seat of the Synod
+Seat of the Synod
+Ancestral Recall
+Tolarian Academy
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Seat of the Synod.Play
+! Bot1.Hand.Seat of the Synod.Play
+! Bot1.Hand.Seat of the Synod.Cast
+Bot1.Battlefield.Seat of the Synod.Activate
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Seat of the Synod.Tapped = true
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+[T3 Bot1.Main1]
+Bot1.Hand.Tolarian Academy.Play
+Bot1.Battlefield.Tolarian Academy.Activate
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Seat of the Synod.Types = Artifact; Land
+Bot1.Battlefield.Tolarian Academy.Tapped = true

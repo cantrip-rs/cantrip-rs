@@ -1,0 +1,31 @@
+# Seat of the Synod is an artifact as well as a land (its type line, CR 205.2a), so Shatter ("Destroy target
+# artifact.") can target and destroy it. Bot2's own Mox Ruby is a second artifact on the battlefield, so the target is
+# a real choice and not the only legal one taken without a question; the Mox stays.
+
+[Bot1 Deck]
+Seat of the Synod
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Seat of the Synod.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Seat of the Synod)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Seat of the Synod = (absent)
+Bot1.Graveyard = Seat of the Synod
+Bot2.Battlefield.Mox Ruby.Tapped = true
