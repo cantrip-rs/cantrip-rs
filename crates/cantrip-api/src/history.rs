@@ -404,6 +404,13 @@ impl<'a> History<'a> {
         self.records.iter().filter(|r| matches!(&r.event, Event::Cast(c) if c.player == player)).count()
     }
 
+    /// How many times the Ring has tempted `player` this game (CR 701.54c-d): how many abilities their Ring has (up to its
+    /// four), what "if the Ring has tempted you two or more times this game" asks (Frodo, Adventurous Hobbit), and what the
+    /// host shows of their Ring. The temptations themselves are the record: nothing counts them as they happen.
+    pub fn times_ring_tempted(&self, player: PlayerId) -> usize {
+        self.count(EventQuery::kind(EventMask::RING_TEMPTED).player(player))
+    }
+
     /// The permanents that entered the battlefield this turn, in order, as each was when it entered (CR 603.6a): the player who
     /// controlled it and its card types then (`Event::Entered`), whatever has happened to it since; `Entered::chars` is all
     /// its characteristics then.

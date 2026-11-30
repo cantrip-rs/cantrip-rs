@@ -6251,6 +6251,9 @@ fn write_controller(cx: &mut Cx, id: ObjectId, controller: PlayerId, by_effect: 
         if o.controller != controller {
             o.controller = controller;
             o.controlled_since = turn;
+            // A Ring-bearer stops being one as another player gains control of it (CR 701.54a), for good: it is not its
+            // new controller's, and does not become its old one's again as control comes back.
+            o.marks.ring_bearer = false;
         }
     });
     if controller != obj.controller {

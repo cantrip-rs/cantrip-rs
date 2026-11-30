@@ -198,6 +198,11 @@ pub struct Marks {
     /// battlefield. A permanent that becomes a copy of a solved Case is not solved; a solved Case that becomes a copy of
     /// another Case stays solved.
     pub solved: bool,
+    /// It is its controller's Ring-bearer (CR 701.54a-b): a designation, neither an ability nor a copiable value, given as
+    /// the Ring tempts its controller and they choose it, and ended when another creature becomes that player's Ring-bearer,
+    /// when another player gains control of it (`cantrip_rules::designations::ring_tempts`, the layer-2 write of its
+    /// controller), or when it leaves the battlefield (CR 400.7). So a permanent that has it is always its controller's.
+    pub ring_bearer: bool,
     /// The player protecting a battle (CR 310.9): chosen as it entered (CR 310.9a), the defending player of what
     /// attacks it (CR 310.9d) and the only one who may block that.
     pub protector: Option<PlayerId>,
@@ -762,6 +767,7 @@ impl Obj {
             exerted_by: _,
             monstrous: _,
             solved: _,
+            ring_bearer: _,
             protector: _,
             gains_haste: _,
             gains: _,

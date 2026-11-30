@@ -147,6 +147,39 @@ pub fn take_initiative(cx: &mut Cx, player: PlayerId) {
     cx.emit(Event::TookInitiative { player });
 }
 
+/// The Ring tempts `player` (CR 701.54a, 701.54d), who has their Ring by now (CR 701.54c, `cantrip_mechanics::the_ring`) and
+/// has chosen `bearer`, a creature they control, or nothing when they control none. The chosen creature becomes their
+/// Ring-bearer (CR 701.54b, `Marks::ring_bearer`) and whichever permanent was stops being it; then the Ring has tempted
+/// them, even if choosing was impossible (CR 701.54d). Both are events: "whenever you choose a creature as your
+/// Ring-bearer" sees the choice even of the creature that was already (CR 701.54a: "it may be the current one"), and the
+/// history's count of the temptations is how many abilities their Ring has (CR 701.54c).
+pub fn ring_tempts(cx: &mut Cx, player: PlayerId, bearer: Option<ObjectId>) {
+    let bearer = bearer.filter(|&id| {
+        let o = cx.s().obj(id);
+        o.zone.is(ZoneKind::Battlefield) && o.became.is_none() && o.controller == player && cx.chars(id).is(CardType::Creature)
+    });
+    if let Some(creature) = bearer {
+        // "Until another creature becomes your Ring-bearer" (CR 701.54a): only the one that was this player's stops, a phased-out
+        // one too (CR 702.26b: it is still the object it was, and would phase in with the designation).
+        let s = cx.s();
+        let former: Vec<ObjectId> = s
+            .battlefield()
+            .iter()
+            .chain(s.zone(Zone::PHASED_OUT))
+            .copied()
+            .filter(|&id| id != creature && s.obj(id).marks.ring_bearer && s.obj(id).controller == player)
+            .collect();
+        for id in former {
+            cx.st().update_obj(id, |o| o.marks.ring_bearer = false);
+        }
+        if !cx.s().obj(creature).marks.ring_bearer {
+            cx.st().update_obj(creature, |o| o.marks.ring_bearer = true);
+        }
+        cx.emit(Event::RingBearerChosen { player, creature });
+    }
+    cx.emit(Event::RingTempted { player, bearer });
+}
+
 /// Venturing into the Undercity (CR 701.49): enter it at its first room; or from a room move on along an arrow, the
 /// player's choice where there are two (CR 309.5a); or from the bottommost room complete it (CR 309.7) and enter it
 /// again (CR 701.49c). The room moved into triggers its ability (CR 309.4c).

@@ -374,6 +374,15 @@ pub enum Event {
     Solved { permanent: ObjectId },
     /// A permanent became suspected (CR 701.60a): it was not suspected before (CR 701.60d).
     Suspected { permanent: ObjectId },
+    /// A player chose a creature as their Ring-bearer (CR 701.54a) as the Ring tempted them: "whenever you choose a creature
+    /// as your Ring-bearer" (Call of the Ring), the creature that was their Ring-bearer already included.
+    RingBearerChosen { player: PlayerId, creature: ObjectId },
+    /// The Ring tempted a player (CR 701.54d): they completed 701.54a's actions, even with no creature to choose (`bearer`
+    /// `None`), the creature chosen otherwise. "Whenever the Ring tempts you" triggers on it, "if you chose a creature other
+    /// than [this] as your Ring-bearer" reads `bearer`, and the number of times the Ring has tempted a player - how many
+    /// abilities their Ring has (CR 701.54c), "the Ring has tempted you two or more times this game" - is how many of these
+    /// the history holds for them (`History::times_ring_tempted`).
+    RingTempted { player: PlayerId, bearer: Option<ObjectId> },
     /// A permanent entered the battlefield face down (CR 708.3: turned face down before it entered; manifest, CR 701.40a,
     /// and manifest dread, CR 701.62a), under `controller`'s control. Recorded with its `ZoneChange`, so "a permanent
     /// entered the battlefield face down under your control this turn" is asked of the history after it has been turned
@@ -719,6 +728,8 @@ impl Event {
             | Event::Shuffled { player }
             | Event::Randomized { player, .. }
             | Event::PlayerControlled { player, .. }
+            | Event::RingBearerChosen { player, .. }
+            | Event::RingTempted { player, .. }
             | Event::ModesChosen { player, .. } => Some(player),
             Event::ControlChanged { controller, .. } => Some(controller),
             Event::Cast(c) => Some(c.player),
@@ -740,6 +751,8 @@ impl Event {
             Event::ResolutionPaymentBegan { source, .. } => source == object,
             Event::ResolutionCostObjectPaid { source, object: paid, .. } => source == object || paid == object,
             Event::CombatFirstStrike { creature } | Event::CouldAttack { creature } => creature == object,
+            Event::RingBearerChosen { creature, .. } => creature == object,
+            Event::RingTempted { bearer, .. } => bearer == Some(object),
             Event::EffectRevealScope { .. } | Event::TokenCreatedByAbility { .. } | Event::AbilityCopied { .. } | Event::ActivatedAs { .. } => false,
             Event::CombatPaymentBegan { .. } => false,
             Event::CombatCostObjectPaid { source, attacker, object: paid, .. } => source == object || attacker == object || paid == object,
@@ -927,6 +940,10 @@ impl EventMask {
     pub const COULD_ATTACK: EventMask = EventMask(1 << 78);
     /// A player proliferated (CR 701.34a).
     pub const PROLIFERATED: EventMask = EventMask(1 << 79);
+    /// The Ring tempted a player (CR 701.54d).
+    pub const RING_TEMPTED: EventMask = EventMask(1 << 80);
+    /// A player chose a creature as their Ring-bearer (CR 701.54a).
+    pub const RING_BEARER_CHOSEN: EventMask = EventMask(1 << 81);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
 
@@ -1006,6 +1023,8 @@ impl EventMask {
             Event::Monstrous { .. } => EventMask::MONSTROUS,
             Event::Solved { .. } => EventMask::SOLVED,
             Event::Suspected { .. } => EventMask::SUSPECTED,
+            Event::RingTempted { .. } => EventMask::RING_TEMPTED,
+            Event::RingBearerChosen { .. } => EventMask::RING_BEARER_CHOSEN,
             Event::EnteredFaceDown { .. } => EventMask::ENTERED_FACE_DOWN,
             Event::TurnedFaceUp { .. } => EventMask::TURNED_FACE_UP,
             // Counters put on and taken off share a kind: an ability listening for either tells them apart by the event.

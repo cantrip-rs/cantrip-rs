@@ -1024,6 +1024,20 @@ pub trait Query {
         self.obj(id).marks.solved
     }
 
+    /// Whether `id` is a Ring-bearer (CR 701.54b) - its controller's, the only player whose it can be: a permanent on the
+    /// battlefield with the designation. One that has left is not (CR 701.54e, 400.7), nor one phased out (CR 702.26b).
+    /// "Protection from Ring-bearers" (Lord of the Nazgûl) asks this.
+    fn is_ring_bearer(&self, id: ObjectId) -> bool {
+        let o = self.obj(id);
+        o.marks.ring_bearer && o.zone.is(ZoneKind::Battlefield) && o.became.is_none()
+    }
+
+    /// "Your Ring-bearer" (CR 701.54e): the creature on the battlefield under `player`'s control with the Ring-bearer
+    /// designation, if they have one. "If you don't control a Ring-bearer" (Dúnedain Rangers) is its `None`.
+    fn ring_bearer(&self, player: PlayerId) -> Option<ObjectId> {
+        self.state().battlefield().iter().copied().find(|&id| self.obj(id).controller == player && self.is_ring_bearer(id))
+    }
+
     /// Whether a permanent is suspected (CR 701.60b): the designation lasts until it leaves the battlefield.
     fn is_suspected(&self, id: ObjectId) -> bool {
         self.state().effects.iter().any(|e| e.affected == id && e.kind == EffectKind::Suspected)
@@ -1851,6 +1865,12 @@ pub trait Game: Query {
     /// A permanent is no longer suspected (CR 701.60a): a suspected one loses the designation, and the menace and "This
     /// creature can't block" it gave (CR 701.60c). One that is not suspected is unchanged.
     fn unsuspect(&mut self, permanent: ObjectId);
+    /// The Ring tempts `player` (CR 701.54a, 701.54d), once they have their Ring (`cantrip_mechanics::the_ring`, CR 701.54c)
+    /// and have chosen `bearer`, a creature they control, or none when they control none: `bearer` becomes their
+    /// Ring-bearer (CR 701.54b) - whatever was stops being it - which `Event::RingBearerChosen` says even when it was
+    /// already, and then `Event::RingTempted` says the Ring has tempted them. A `bearer` that is not a creature on the
+    /// battlefield under their control is no choice at all.
+    fn the_ring_tempts(&mut self, player: PlayerId, bearer: Option<ObjectId>);
     /// Two creatures fight (CR 701.14a): each deals damage equal to its power to the other, at once; one that fights
     /// itself deals twice its power to itself (CR 701.14c). Nothing happens unless both are creatures on the battlefield
     /// (CR 701.14b).

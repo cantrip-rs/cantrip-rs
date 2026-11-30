@@ -3534,6 +3534,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::suspect(self, permanent);
     }
 
+    fn the_ring_tempts(&mut self, player: PlayerId, bearer: Option<ObjectId>) {
+        designations::ring_tempts(self, player, bearer);
+    }
+
     fn unsuspect(&mut self, permanent: ObjectId) {
         ops::unsuspect(self, permanent);
     }

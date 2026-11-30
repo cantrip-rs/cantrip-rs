@@ -1647,12 +1647,17 @@ fn cant_block(cx: &Cx, id: ObjectId) -> bool {
         || crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::CantBlock).next().is_some()
 }
 
-/// Live sources of static blocking rules, shared by declaration legality and its rule-specific tests.
+/// Live sources of static blocking rules, shared by declaration legality and its rule-specific tests: permanents, and emblems,
+/// whose abilities function in the command zone (CR 114.4: the Ring's "your Ring-bearer ... can't be blocked by creatures
+/// with greater power", CR 701.54c). Of the command zone, the emblems alone: an emblem has no types (CR 114.3), and anything
+/// else there (a commander) has none of its abilities functioning (CR 113.6).
 fn blocking_rule_sources(cx: &Cx) -> Vec<ObjectId> {
-    cx
-        .s()
+    let s = cx.s();
+    let emblems = s.zone(Zone::COMMAND).iter().filter(|&&id| cx.cards().get(cx.cards().current(s.obj(id))).types == TypeSet::NONE);
+    s
         .battlefield()
         .iter()
+        .chain(emblems)
         .copied()
         .filter(|&id| {
             let obj = cx.s().obj(id);
