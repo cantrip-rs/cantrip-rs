@@ -1,0 +1,58 @@
+# Parallel Lives and Quina, Qu Gourmet both replace Bot1's token creations; Bot1 chooses which applies first (CR 616.1),
+# and here the order matters. Quina's Frog is part of the event, so Parallel Lives doubles it if it applies after
+# (CR 616.1f), and each applies once (CR 614.5).
+# - Turn 1: Parallel Lives (four Moxen) and Quina (Black Lotus's three green).
+# - Turn 3: Dragon Fodder, Parallel Lives first: two Goblins become four, then Quina adds one Frog.
+# - Turn 5: Dragon Fodder, Quina first: two Goblins and a Frog, all doubled: four Goblins and two Frogs.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Parallel Lives
+Mox Ruby
+Mox Jet
+Mox Pearl
+Quina, Qu Gourmet
+Dragon Fodder
+Dragon Fodder
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Quina, Qu Gourmet.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Parallel Lives)
+? Bot1.Battlefield = Frog Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Parallel Lives; Quina, Qu Gourmet
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Quina, Qu Gourmet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Frog Token; Frog Token; Frog Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Parallel Lives; Quina, Qu Gourmet

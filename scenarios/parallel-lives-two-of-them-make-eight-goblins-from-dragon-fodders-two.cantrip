@@ -1,0 +1,48 @@
+# Two Parallel Lives each apply once to the same event (CR 614.5, 616.1): the ruling, "If you control two Parallel Lives,
+# then the number of tokens created is four times the original number." Turn 1 Bot1 casts one (Black Lotus's green and
+# Mox Emerald), turn 3 the other (Mox Emerald and three more Moxen), and turn 5 Dragon Fodder's two Goblins become four,
+# then eight.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Parallel Lives
+Mox Ruby
+Mox Jet
+Mox Pearl
+Forest
+Parallel Lives
+Dragon Fodder
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Parallel Lives; Parallel Lives

@@ -1,0 +1,60 @@
+# Parallel Lives: "If an effect would create one or more tokens under your control, it creates twice that many of those
+# tokens instead" (CR 614.1a, 111.1). Turn 1 Bot1 casts it for exactly {3}{G} (Black Lotus's three green and Mox Emerald,
+# nothing else untapped), and the pool is empty after. Turn 2 Bot2's Beast Within destroys Bot1's Mox Emerald: the effect
+# is Bot2's but the token would be created under Bot1's control, so one Beast becomes two 3/3 green Beasts - two, not
+# three: the one token is not also created. Turn 3 Bot1's own Beast Within destroys Bot2's Forest: that Beast would be
+# Bot2's, so Bot2 gets just the one (the refusal for "under your control").
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Parallel Lives
+Mox Sapphire
+Forest
+Beast Within
+Forest
+Forest x12
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Beast Within
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+? Bot1.Battlefield.Parallel Lives.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Beast Within.Cast(Bot1.Battlefield.Mox Emerald)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Beast Token; Beast Token; Forest; Mox Sapphire; Parallel Lives
+? Bot1.Battlefield.Beast Token#2.Power = 3
+? Bot1.Battlefield.Beast Token#2.Toughness = 3
+? Bot1.Battlefield.Beast Token#2.Colors = Green
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Beast Within.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Beast Token
+Bot1.Battlefield = Beast Token; Beast Token; Forest; Forest; Mox Sapphire; Parallel Lives

@@ -1,0 +1,52 @@
+# Parallel Lives with Kavaron Harrier ("create a 2/2 colorless Robot artifact creature token that's tapped and attacking.
+# Sacrifice that token at end of combat."). The rulings: everything the effect says of the token is true of the extra one
+# too, so both Robots enter tapped and attacking (CR 614.1a, 508.4), and the later instruction is about both (CR 603.7).
+# Turn 1 Bot1 casts Parallel Lives (Black Lotus's green and Mox Emerald) and the Harrier (Mox Ruby). Turn 3 the Harrier
+# attacks and Bot1 pays {2} with two Moxen: two Robots attack beside it, so Bot2 goes from 20 to 14, and at end of combat
+# both are sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Parallel Lives
+Mox Ruby
+Kavaron Harrier
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kavaron Harrier.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Attack(Kavaron Harrier > Bot2)
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Robot Token#1.Tapped = true
+? Bot1.Battlefield.Robot Token#2.Tapped = true
+? Bot1.Battlefield.Robot Token#2.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield = Kavaron Harrier; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Parallel Lives
