@@ -1,0 +1,49 @@
+# Explore after the turn's land was played: its permission (CR 305.2) lets Bot1 play a second land this turn, the
+# Plains it drew off Explore itself (the draw comes as Explore resolves, CR 608.2c, 121.1; the land is played later
+# by the normal timing, the ruling), and no third. On Bot1's next turn the permission has ended: one land, no second.
+# The pool of {G}{U} is checked empty right after the cast, so the cost is {1}{G} exactly. The second Explore is not
+# offered on Bot2's turn with Forest and Plains untapped: it is a sorcery (CR 307.1).
+
+[Bot1 Deck]
+Explore
+Explore
+Mox Emerald
+Mox Sapphire
+Forest
+Island
+Swamp
+Plains
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Explore.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 11
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+! Bot1.Hand.Explore.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Swamp.Play
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Explore
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Hand = Explore; Mountain; Swamp
+Bot1.Library.Count = 10

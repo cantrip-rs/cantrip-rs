@@ -1,0 +1,6 @@
+{
+  "name": "Explore",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "You may play an additional land this turn.\nDraw a card."
+}

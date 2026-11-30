@@ -1,0 +1,38 @@
+# Explore resolved and Bot1 plays no land that turn: the card is still drawn (the Plains), and the unused permission
+# (CR 305.2, "this turn") is not kept: on Bot1's next turn it plays one land and no second.
+
+[Bot1 Deck]
+Explore
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Swamp
+Swamp
+Plains
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Explore.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Plains; Swamp; Swamp
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Island.Play
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Island = (absent)
+Bot1.Library.Count = 10
