@@ -26,10 +26,7 @@ fn bigger_and_bigger(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     let me = item.controller;
     effects::draw(g, item, 1)?;
     if total_toughness(g, me) >= 20 {
-        let creatures: Vec<ObjectId> = g.permanents_of(me).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
-        for creature in creatures {
-            g.untap(creature);
-        }
+        effects::untap_all_creatures_you_control(g, item)?;
     }
     if total_toughness(g, me) >= 40 {
         // Every opponent's half is worked out first, then they all lose it together (CR 101.4, 119.3).
