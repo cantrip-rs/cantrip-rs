@@ -1,0 +1,63 @@
+# The Ozolith's first ability looks back in time (CR 603.10a): destroyed together with Bot1's creatures, it still sees each
+# of them leave, and triggers once for each that had counters - but the counters go nowhere, The Ozolith being gone (CR
+# 400.7). Sunshower Druid and Emergency Medical Hologram each put a +1/+1 counter on themselves on turn 1; on turn 4 Bot2's
+# Nevinyrral's Disk destroys all artifacts and creatures at once, and two abilities go on the stack.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Pearl
+The Ozolith
+Sunshower Druid
+Emergency Medical Hologram
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Nevinyrral's Disk
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.The Ozolith.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sunshower Druid.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Emergency Medical Hologram.Cast
+Bot1.Target(Emergency Medical Hologram)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Nevinyrral's Disk.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Nevinyrral's Disk.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Graveyard.Count = 6
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Stack.Count = 0

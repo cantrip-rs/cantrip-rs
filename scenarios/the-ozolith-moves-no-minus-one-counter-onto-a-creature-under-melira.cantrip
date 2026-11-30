@@ -1,0 +1,65 @@
+# Moving all counters moves each one that can be moved (CR 122.5): Melira, Sylvok Outcast says creatures Bot2 controls can't
+# have -1/-1 counters put on them, so moving The Ozolith's counters onto Melira moves its flying, first strike and lifelink
+# counters and leaves the -1/-1 counter on The Ozolith - it is neither removed nor lost. The Ozolith gets the four kinds as
+# in the-ozolith-moves-every-kind-of-counter-onto-an-opponents-creature: Flitterwing Nuisance's -1/-1 counter and Abigale's
+# three keyword counters, Flitterwing returned to Bot1's hand by Unsummon.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+The Ozolith
+Flitterwing Nuisance
+Abigale, Eloquent First-Year
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Melira, Sylvok Outcast
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Ozolith.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flitterwing Nuisance.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Melira, Sylvok Outcast.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Target(Flitterwing Nuisance)
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Flitterwing Nuisance)
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.The Ozolith.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.The Ozolith.Counters.Flying = 1
+Bot1.Target(Melira, Sylvok Outcast)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Melira, Sylvok Outcast.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Melira, Sylvok Outcast.Counters.Flying = 1
+Bot2.Battlefield.Melira, Sylvok Outcast.Counters.FirstStrike = 1
+Bot2.Battlefield.Melira, Sylvok Outcast.Counters.Lifelink = 1
+Bot1.Battlefield.The Ozolith.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.The Ozolith.Counters.Flying = (absent)
+Bot1.Battlefield.The Ozolith.Counters.FirstStrike = (absent)
+Bot1.Battlefield.The Ozolith.Counters.Lifelink = (absent)

@@ -1,0 +1,64 @@
+# Moving a counter puts it onto a second object (CR 122.5): The Ozolith, a creature under Ensoul Artifact, may target
+# itself, and moving its counters onto itself moves none - none is removed or put, so Hardened Scales adds none. Moved onto
+# another creature, the counters are put on it through the replacement effects of counters being put (CR 614.1a; Nexus
+# Mentality's ruling on moving counters): Hardened Scales makes the two +1/+1 counters moved onto Bot1's Ornithopter three.
+# Sunshower Druid's counter is two under Hardened Scales; on turn 3 Unsummon returns the Druid to Bot1's hand and The
+# Ozolith, not yet a creature, gets those two, and Bot1 declines to move them at that combat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ornithopter
+The Ozolith
+Hardened Scales
+Sunshower Druid
+Unsummon
+Ensoul Artifact
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Ozolith.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot1.Hand.Sunshower Druid.Cast
+Bot1.Target(Sunshower Druid)
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Sunshower Druid.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Sunshower Druid)
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = 2
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ensoul Artifact.Cast(The Ozolith)
+[T5 Bot1.BeginCombat]
+? Bot1.Battlefield.The Ozolith.Power = 7
+Bot1.Target(The Ozolith)
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.The Ozolith.Power = 7
+[T7 Bot1.BeginCombat]
+Bot1.Target(Ornithopter)
+Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.The Ozolith.Power = 5

@@ -1,0 +1,66 @@
+# The Ozolith takes every kind of counter a creature of Bot1's had as it left the battlefield, and moves all of them onto
+# Bot2's creature. Flitterwing Nuisance enters with a -1/-1 counter, and on turn 3 Abigale puts a flying, a first strike and
+# a lifelink counter on it. Unsummon returns it to Bot1's hand - it leaves the battlefield without dying - and The Ozolith
+# gets one counter of each of the four kinds it had as it last existed (CR 603.10a, 122.8). At the beginning of combat Bot1
+# moves them all onto Bot2's Ornithopter (CR 122.5): a -1/1 with flying, first strike and lifelink, and The Ozolith keeps
+# none. The Ozolith is cast for {1} off Mox Pearl, which leaves the pool empty.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+The Ozolith
+Flitterwing Nuisance
+Abigale, Eloquent First-Year
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Ozolith.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flitterwing Nuisance.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Target(Flitterwing Nuisance)
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Flitterwing Nuisance)
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.The Ozolith.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.The Ozolith.Counters.Flying = 1
+? Bot1.Battlefield.The Ozolith.Counters.FirstStrike = 1
+? Bot1.Battlefield.The Ozolith.Counters.Lifelink = 1
+Bot1.Target(Ornithopter)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Ornithopter.Counters.Flying = 1
+Bot2.Battlefield.Ornithopter.Counters.FirstStrike = 1
+Bot2.Battlefield.Ornithopter.Counters.Lifelink = 1
+Bot2.Battlefield.Ornithopter.Power = -1
+Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot1.Battlefield.The Ozolith.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.The Ozolith.Counters.Flying = (absent)
+Bot1.Battlefield.The Ozolith.Counters.FirstStrike = (absent)
+Bot1.Battlefield.The Ozolith.Counters.Lifelink = (absent)
+Bot1.Hand = Flitterwing Nuisance

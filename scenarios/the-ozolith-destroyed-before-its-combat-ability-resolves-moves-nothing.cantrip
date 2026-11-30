@@ -1,0 +1,56 @@
+# If The Ozolith leaves the battlefield after its combat ability triggers but before it resolves, no counters are moved
+# (the rulings; CR 122.5, 400.7): the counters it had as it last existed are not put on the target. Sunshower Druid puts a
+# +1/+1 counter on itself on turn 1; on turn 3 Unsummon returns it to Bot1's hand and The Ozolith gets the counter. At the
+# beginning of combat its ability targets Bot1's Ornithopter, and Bot2 destroys The Ozolith with Shatter in response. The
+# Ozolith, a noncreature artifact, triggers nothing as it leaves with its counter (only the combat ability is on the stack
+# then), and though Bot1 chooses to move the counters, the Ornithopter gets none.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Ornithopter
+The Ozolith
+Sunshower Druid
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.The Ozolith.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sunshower Druid.Cast
+Bot1.Target(Sunshower Druid)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Sunshower Druid)
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Shatter.Cast(The Ozolith)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = The Ozolith; Unsummon
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0

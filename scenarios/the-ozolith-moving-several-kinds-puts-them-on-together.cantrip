@@ -1,0 +1,63 @@
+# Moving all of The Ozolith's counters is one move: the four kinds are put on the target together, one event, so The Great
+# Goblin's "whenever you put one or more counters on a Goblin, Orc, or Army you control" triggers once, not once for each
+# kind (CR 122.5, 122.6, 603.2c). Flitterwing Nuisance enters with a -1/-1 counter and Abigale puts a flying, a first strike
+# and a lifelink counter on it; Bot2's Unsummon returns it to Bot1's hand, so The Ozolith gets one of each kind (a creature
+# Bot1 controls leaves, whoever made it leave). At the beginning of combat Bot1 moves them all onto The Great Goblin: it is
+# a 2/1 with the four counters, and Bot2 takes 2 damage, not 8.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+The Ozolith
+Flitterwing Nuisance
+The Great Goblin
+Abigale, Eloquent First-Year
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Great Goblin.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Ozolith.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flitterwing Nuisance.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Target(Flitterwing Nuisance)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Flitterwing Nuisance)
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.The Ozolith.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.The Ozolith.Counters.Lifelink = 1
+Bot1.Target(The Great Goblin)
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.The Great Goblin.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.The Great Goblin.Counters.Flying = 1
+Bot1.Battlefield.The Great Goblin.Counters.FirstStrike = 1
+Bot1.Battlefield.The Great Goblin.Counters.Lifelink = 1
+Bot1.Battlefield.The Great Goblin.Toughness = 1

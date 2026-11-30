@@ -1,0 +1,93 @@
+# The Ozolith's first ability triggers once for each creature its controller controls that leaves with counters on it,
+# and only for those (CR 603.4, 603.10a). Bot1's Sunshower Druid and Emergency Medical Hologram each put a +1/+1 counter on
+# themselves; Bot1's Ornithopter has none, and Bot2's Sunshower Druid has one. Bot2's Wrath of God destroys all four on turn
+# 4: two abilities trigger - the Ornithopter's leaving and Bot2's creature trigger nothing - and The Ozolith gets two +1/+1
+# counters. On turn 3 The Ozolith had no counters, so its combat ability did not trigger. On turn 5 its combat ability
+# targets Bot1's own Grizzly Bears (The Ozolith, a noncreature artifact, is no target; Bot2's Ornithopter, cast after the
+# Wrath, is there so the target is asked) and Bot1 declines: The Ozolith keeps
+# both counters. On turn 7 Bot1 moves them: the Bears are a 4/4 and The Ozolith has none.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Ornithopter
+The Ozolith
+Sunshower Druid
+Emergency Medical Hologram
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Mox Jet
+Sunshower Druid
+Wrath of God
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.The Ozolith.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sunshower Druid.Cast
+Bot1.Target(Sunshower Druid)
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Emergency Medical Hologram.Cast
+Bot1.Target(Emergency Medical Hologram)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sunshower Druid.Cast
+Bot2.Target(Bot2.Battlefield.Sunshower Druid)
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.BeginCombat]
+! Bot1.Target
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Sunshower Druid.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+[T4 Bot2.Main2]
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.BeginCombat]
+! Bot1.Target(The Ozolith)
+Bot1.Target(Grizzly Bears)
+Bot1.Decline
+[T5 Bot1.Main2]
+? Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+[T7 Bot1.BeginCombat]
+Bot1.Target(Grizzly Bears)
+Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.The Ozolith.Counters.PlusOnePlusOne = (absent)
