@@ -1,0 +1,74 @@
+# Psychosis Crawler: its power and toughness come from a characteristic-defining ability (CR 604.3), so once The Wondrous Wasp
+# takes its abilities away each star is worth 0 (CR 208.2a, 208.5) whatever is in its controller's hand: with one card in hand
+# and Glorious Anthem it is a 2/2 before and a 1/1 (0/0 plus the Anthem, not the 1/1 the hand would make) after, alive.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Psychosis Crawler
+Glorious Anthem
+Plains x22
+
+[Bot2 Deck]
+Mox Sapphire
+The Wondrous Wasp
+Island x28
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychosis Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Psychosis Crawler.Power = 2
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Psychosis Crawler.Power = 2
+? Bot1.Battlefield.Psychosis Crawler.Toughness = 2
+[T5 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.The Wondrous Wasp.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Target(Psychosis Crawler)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Psychosis Crawler.Power = 1
+Bot1.Battlefield.Psychosis Crawler.Toughness = 1

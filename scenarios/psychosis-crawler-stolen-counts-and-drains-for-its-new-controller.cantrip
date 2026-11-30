@@ -1,0 +1,64 @@
+# Psychosis Crawler under another player's control: "your" is its controller (CR 109.5), so the characteristic-defining
+# ability counts the hand of whoever controls it now (CR 604.3, 613.4a), and only that player's draws trigger it, draining
+# that player's opponents (CR 121.1, 603.2). Bot1 casts it holding two cards; Bot2 takes it with Act of Treason while
+# holding three, then draws three with Ancestral Recall: a 3/3 and then a 5/5, and Bot1, its owner, loses 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Psychosis Crawler
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Act of Treason
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychosis Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Psychosis Crawler.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Psychosis Crawler)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Psychosis Crawler.Power = 3
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 5
+Bot2.Battlefield.Psychosis Crawler.Power = 5
+Bot2.Battlefield.Psychosis Crawler.Toughness = 5
+Bot1.Life = 17
+Bot2.Life = 20

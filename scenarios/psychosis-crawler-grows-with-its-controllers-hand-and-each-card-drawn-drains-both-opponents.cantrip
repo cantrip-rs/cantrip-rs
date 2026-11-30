@@ -1,0 +1,61 @@
+# Psychosis Crawler (CR 604.3, 613.4a): its power and toughness are the number of cards in ITS CONTROLLER's hand, not the opponents'.
+# Bot1 casts it holding three cards (a 3/3; Bot1 draws on turn 1 in a 3-player game) while Bot2 and Bot3 hold seven. Ancestral Recall then draws three: a 5/5,
+# and each draw is its own trigger, so both opponents lose 3 life (CR 121.1, 603.2). Bot2's draw on turn 2 drains nobody.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Psychosis Crawler
+Ancestral Recall
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Psychosis Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Psychosis Crawler.Power = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Psychosis Crawler.Power = 5
+Bot1.Battlefield.Psychosis Crawler.Toughness = 5
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 7
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
