@@ -1,0 +1,48 @@
+# Old Gnawbone {5}{G}{G}, a 7/7 flyer: "Whenever a creature you control deals combat damage to a player, create that many Treasure tokens." Bot1 pays with Black Lotus and four Moxen on turn 1 and casts Memnite. On turn 3 Gnawbone (7) and Memnite (1) both attack and are unblocked: two triggers (CR 603.2, one for each creature), 7 + 1 = 8 Treasures, not 1 or 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Old Gnawbone
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Old Gnawbone.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 6
+Bot1.Attack(Old Gnawbone; Memnite)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 12
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Count = 14
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#8.Tapped = false
