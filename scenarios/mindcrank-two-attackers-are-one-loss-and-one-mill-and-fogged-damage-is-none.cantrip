@@ -1,0 +1,70 @@
+# Mindcrank: the combat damage two unblocked attackers deal Bot2 at once is one event, so Bot2 loses 3 life once (CR 510.2,
+# 120.4c) and Mindcrank triggers once for 3 (one trigger on the stack, not two). Bot2's library then holds only two cards
+# (Ornithopter, Crimson Kobolds): it mills those two and nothing more (CR 701.17b). On the turn before, Bot2's Fog prevented
+# all the combat damage: no life was lost, so nothing triggered and nothing was milled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mindcrank
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Forest
+Fog
+Island x5
+Island
+Island
+Ornithopter
+Crimson Kobolds
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mindcrank.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears; Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fog.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Graveyard = Fog
+? Bot2.Library.Count = 3
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears; Memnite > Bot2)
+[T5 Bot1.Damage]
+? Bot2.Life = 17
+? Stack.Count = 1
+? Bot2.Graveyard = Fog
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Crimson Kobolds; Ornithopter; Fog
+Bot2.Library.Count = 0

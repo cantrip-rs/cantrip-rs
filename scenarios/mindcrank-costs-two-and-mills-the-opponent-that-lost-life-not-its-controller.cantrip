@@ -1,0 +1,66 @@
+# Mindcrank {2}: "Whenever an opponent loses life, that player mills that many cards." One Mox is one mana short, so the cast
+# is refused; two Moxen pay it with nothing left over (the pool checked right after the cast). Bot1's Lightning Bolt at Bot2
+# makes Bot2 - an opponent - lose 3 (CR 120.3a) and mill its top three cards (Crimson Kobolds, Ornithopter, Memnite) (CR
+# 701.17a). Bot2's Bolt at Bot1 makes Mindcrank's own controller lose 3: no trigger, and Bot1's graveyard holds only its Bolt.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mindcrank
+Mox Ruby
+Lightning Bolt
+Memnite
+Ornithopter
+Mox Emerald
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x5
+Crimson Kobolds
+Ornithopter
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Mindcrank.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mindcrank.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Ornithopter; Crimson Kobolds
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Mindcrank.Types = Artifact
+Bot1.Life = 17
+Bot1.Graveyard = Lightning Bolt
+Bot1.Library.Count = 11
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt; Memnite; Ornithopter; Crimson Kobolds

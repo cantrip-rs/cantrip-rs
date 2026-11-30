@@ -1,0 +1,80 @@
+# Mindcrank with Syr Konrad, the Grim: each player mills a card; Bot2's Memnite, a creature card put into a graveyard from
+# the library, makes Konrad deal 1 damage to Bot2, whose 1 life lost makes Mindcrank mill Bot2 one card (Ornithopter), which
+# triggers Konrad again, and so on (CR 603.2): each trigger is its own event and goes on the stack alone, Konrad's and
+# Mindcrank's in turn. The chain stops when Bot2 mills a noncreature card (an Island) - three losses of 1, three mills of 1.
+# Bot1 mills a Plains, which triggers nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mindcrank
+Black Lotus
+Syr Konrad, the Grim
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x7
+Island
+Memnite
+Ornithopter
+Crimson Kobolds
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mindcrank.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Syr Konrad, the Grim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Syr Konrad, the Grim.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Bot1.Graveyard = Plains; Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter; Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Crimson Kobolds; Ornithopter; Memnite
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Island; Crimson Kobolds; Ornithopter; Memnite
+Stack.Count = 0

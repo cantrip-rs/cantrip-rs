@@ -1,0 +1,6 @@
+{
+  "name": "Mindcrank",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever an opponent loses life, that player mills that many cards. (Damage causes loss of life.)"
+}

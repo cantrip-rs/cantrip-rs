@@ -1,0 +1,58 @@
+# Mindcrank in a three-player game: Boltwave deals 3 damage to each of Bot2 and Bot3 at once, one event. Each opponent's loss
+# in it is its own trigger (CR 603.2c), and each mills the player who lost the life - Bot2 its own top three (Crimson Kobolds,
+# Ornithopter, Memnite), Bot3 its own (Grizzly Bears, Mox Emerald, Mox Sapphire) - and Bot1, who lost nothing, mills nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mindcrank
+Mox Ruby
+Boltwave
+Plains x15
+
+[Bot2 Deck]
+Island x7
+Crimson Kobolds
+Ornithopter
+Memnite
+Island x10
+
+[Bot3 Deck]
+Island x7
+Grizzly Bears
+Mox Emerald
+Mox Sapphire
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mindcrank.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+? Bot3.Life = 17
+Bot1.Triggers(Mindcrank; Mindcrank)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Boltwave
+Bot2.Graveyard = Memnite; Ornithopter; Crimson Kobolds
+Bot3.Graveyard = Mox Sapphire; Mox Emerald; Grizzly Bears

@@ -1,0 +1,77 @@
+# Mindcrank: a life total set lower is a loss of the difference (CR 119.5), and a gain is no loss. Bot2's Healing Salve gains
+# Bot2 3 life (20 -> 23): no trigger, nothing milled. On turn 5 Bot1's Blessed Wind makes Bot2's life total 20, a loss of 3,
+# and Bot2 mills its top three cards (Crimson Kobolds, Ornithopter, Memnite).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mindcrank
+Plains
+Black Lotus
+Blessed Wind
+Mox Pearl
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Healing Salve
+Island x5
+Island
+Island
+Crimson Kobolds
+Ornithopter
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mindcrank.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+? Stack.Count = 0
+[T2 Bot2.Main2]
+? Bot2.Graveyard = Healing Salve
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blessed Wind.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Stack.Count = 1
+? Bot2.Graveyard = Healing Salve
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Ornithopter; Crimson Kobolds; Healing Salve
