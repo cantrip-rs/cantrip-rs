@@ -15,12 +15,7 @@ const ASK: Question = Question::new(
 /// "Whenever Pantlaza or another Dinosaur you control enters" (CR 603.6a): the shared trigger, about the permanent that entered
 /// (`StackItem::subject`), whose toughness is X. Not at all once its controller has discovered with it this turn (CR 603.2h).
 fn pantlaza_or_another_dinosaur_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { new, .. } if !done_this_turn(q, me) => {
-            triggers::this_or_another_of_subtype_you_control_enters::<{ lands::sub(Subtype::Dinosaur) }>(q, me, event).and(Fired::about(Target::Object(*new)))
-        }
-        _ => None,
-    }
+    triggers::this_or_another_of_subtype_you_control_enters::<{ lands::sub(Subtype::Dinosaur) }>(q, me, event).filter(|_| !done_this_turn(q, me))
 }
 
 /// "You may discover X, where X is that creature's toughness. Do this only once each turn." (CR 701.57a, 603.2h, 608.2h): asked
