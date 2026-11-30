@@ -1,0 +1,55 @@
+# Mulldrifter cast for its mana cost {4}{U}: on turn 1 four sources (Island and three Moxen) are one short, so the
+# mana-cost cast is not offered; on turn 3 five mana pay it exactly, leaving the pool empty. Its evoke cost was not paid,
+# so the evoke trigger does not trigger (CR 702.74a): it draws exactly two cards (Mountain and Forest, not the Island
+# under them) and stays on the battlefield, a 2/2 Elemental with flying.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mulldrifter
+Island
+Plains
+Swamp
+Mountain
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Mulldrifter.Cast(Ability: #1; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{U}{U}{B}{R}
+Bot1.Hand.Mulldrifter.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand = Forest; Mountain; Plains; Swamp
+Bot1.Graveyard =
+Bot1.Battlefield.Mulldrifter.Keywords = Flying
+Bot1.Battlefield.Mulldrifter.Power = 2
+Bot1.Battlefield.Mulldrifter.Toughness = 2
+Bot1.Battlefield.Mulldrifter.Types = Creature
+Bot1.Battlefield.Mulldrifter.Subtypes = Elemental
+Bot1.Battlefield.Mulldrifter.ManaValue = 5
+Bot1.Battlefield.Mulldrifter.Colors = Blue

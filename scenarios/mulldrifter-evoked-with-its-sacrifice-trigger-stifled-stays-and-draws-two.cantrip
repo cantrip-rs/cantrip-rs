@@ -1,0 +1,43 @@
+# The evoke sacrifice is a triggered ability of its own (CR 702.74a), separate from the draw: Bot1 evokes Mulldrifter,
+# puts the sacrifice trigger on top, and counters it with Stifle. The draw trigger still resolves, drawing two (Plains and
+# Swamp), and Mulldrifter, never sacrificed, stays on the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mulldrifter
+Stifle
+Island
+Island
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mulldrifter.Cast(Ability: Evoke)
+Bot1.Triggers(draw; sacrifice)
+? Stack.Count = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stifle.Cast(Stack.Mulldrifter)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Island; Plains; Swamp
+Bot1.Graveyard = Stifle
+Bot1.Battlefield.Mulldrifter.Power = 2

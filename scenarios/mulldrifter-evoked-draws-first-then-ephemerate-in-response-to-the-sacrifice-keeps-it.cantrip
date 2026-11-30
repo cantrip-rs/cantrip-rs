@@ -1,0 +1,51 @@
+# Mulldrifter evoked: Bot1 orders its two enters triggers (CR 603.3b) so the draw resolves first, then - as the ruling
+# allows - casts a spell before the sacrifice resolves: Ephemerate exiles Mulldrifter and returns it. The returned card
+# is a new object (CR 400.7) that was not cast, so its evoke cost was not paid: only its draw trigger triggers again
+# (two more cards, four in all), and the old evoke trigger finds nothing to sacrifice. Mulldrifter stays.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mulldrifter
+Ephemerate
+Island
+Island
+Plains
+Swamp
+Mountain
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mulldrifter.Cast(Ability: Evoke)
+Bot1.Triggers(sacrifice; draw)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand = Ephemerate; Island; Plains; Swamp
+? Bot1.Battlefield.Mulldrifter.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Mulldrifter)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Forest; Island; Mountain; Plains; Swamp
+Bot1.Graveyard =
+Bot1.Battlefield.Mulldrifter.Power = 2
+Exile = Ephemerate

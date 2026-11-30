@@ -1,0 +1,38 @@
+# Only one alternative cost applies to a spell (CR 118.9a): Mulldrifter cast with Omniscience's "without paying its mana
+# cost" is not cast for its evoke cost, so its evoke trigger does not trigger (CR 702.74a). It draws two (Plains and
+# Swamp) and stays on the battlefield.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Show and Tell
+Omniscience
+Mulldrifter
+Island
+Island
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mulldrifter.Cast(Ability: Without paying)
+[Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Island; Island; Plains; Swamp
+Bot1.Graveyard = Show and Tell; Black Lotus
+Bot1.Battlefield.Mulldrifter.Power = 2
+Bot1.Battlefield.Omniscience.Tapped = false

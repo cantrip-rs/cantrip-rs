@@ -1,0 +1,72 @@
+# Mulldrifter's evoke cost {2}{U} (CR 702.74a, 118.9): on turn 1 three Moxen with no blue cannot pay it, and on turn 3
+# an Island and Mox Jet (Mox Ruby and Mox Pearl tapped in the upkeep, their mana gone) are one short; with Mox Emerald
+# added the three pay it exactly, leaving the pool empty. Both enters triggers trigger and Bot1 orders them (CR 603.3b)
+# so the evoke sacrifice resolves first: Mulldrifter is in the graveyard while its draw trigger still waits, and that
+# trigger still draws exactly two (Plains and Mountain). On turn 5 Reanimate returns it: a new object that was never
+# cast (CR 400.7), so its evoke cost was not paid - it draws two more (Black Lotus and Mox Sapphire) and stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island
+Mulldrifter
+Mox Emerald
+Swamp
+Reanimate
+Plains
+Mountain
+Forest
+Black Lotus
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Mulldrifter.Cast(Ability: Evoke; Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Mulldrifter.Cast(Ability: Evoke; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {U}{B}{G}
+Bot1.Hand.Mulldrifter.Cast(Ability: Evoke)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Triggers(draw; sacrifice)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Mulldrifter
+? Bot1.Hand = Reanimate; Swamp
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Mountain; Plains; Reanimate; Swamp
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Mulldrifter)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 15
+Bot1.Hand = Black Lotus; Forest; Mountain; Mox Sapphire; Plains
+Bot1.Graveyard = Reanimate
+Bot1.Battlefield.Mulldrifter.Power = 2
