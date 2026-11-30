@@ -1441,6 +1441,15 @@ pub fn create_a_3_3_beast(g: &mut dyn Game, item: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
+/// The 3/3 green Frog Lizard creature token (CR 111.1, 111.4). Rapid Hybridization and Incubation // Incongruity make it.
+pub static FROG_LIZARD: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Frog Lizard)
+};
+
 /// A 4/4 green Beast creature token. Baloth Prime and Rampaging Baloths make it.
 pub static BEAST_4_4: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),
