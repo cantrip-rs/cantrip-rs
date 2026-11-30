@@ -158,6 +158,15 @@ def gate(args, slot, wide):
             if out.returncode or not ran or int(ran.group(1)) == 0 or int(ran.group(2)):
                 raise SystemExit(f"GATE FAILED: {card}: {last}\n{(out.stdout + out.stderr)[-3000:]}")
             print(f"  {card}: {last}", flush=True)
+        # The cards crate's own checks read every card at once (token names against the texts, X restrictions, how
+        # instructions are written): a card can break one without any of its scenarios failing, and each takes
+        # well under a second once built. They link against the cards build the runner just made.
+        t = time.time()
+        p = run(["cargo", "test", "--profile", "cards", "-p", "cantrip-cards", "--test", "*"], slot, env)
+        tallies = re.findall(r"test result: \w+\. (\d+) passed; (\d+) failed", p.stdout)
+        if p.returncode or not tallies or any(int(b) for _, b in tallies):
+            raise SystemExit(f"GATE FAILED: the cards crate's checks\n{(p.stdout + p.stderr)[-4000:]}")
+        step(f"the cards crate's checks: {sum(int(a) for a, _ in tallies)} passed in {len(tallies)} test binaries", t)
     for command in args.also:
         t = time.time()
         p = subprocess.run(command, cwd=slot, env=env, shell=True, capture_output=True, text=True, encoding="utf-8",
