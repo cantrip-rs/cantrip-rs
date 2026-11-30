@@ -5430,6 +5430,7 @@ fn some_activation(
     asker: &Asker,
     def: &ActivatedDef,
     ability: AbilityRef,
+    x_mana: XMana,
     cost: ManaCost,
     covered: &dyn Fn(ManaCost, &[Target]) -> bool,
 ) -> bool {
@@ -5455,7 +5456,7 @@ fn some_activation(
         let mut owed = cost;
         if cost.x > 0 && def.x_defined.is_none() {
             // "Spend only black mana on X" (CR 107.3, 601.2h): X's generic mana only that mana may pay.
-            owed = cost.with_x_mana(def.x_mana).plus_x(u32::from(x) * u32::from(cost.x), def.x_mana);
+            owed = cost.with_x_mana(x_mana).plus_x(u32::from(x) * u32::from(cost.x), x_mana);
             owed.x = 0;
         }
         for &mask in &masks {
@@ -5825,7 +5826,8 @@ pub fn activation_costs(game: &crate::Game, player: PlayerId, source: ObjectId, 
     // The ability asked as it is (CR 607.5): its own cost change reads its own links.
     let by = cx.link_of_nth(source, index as usize);
     let asker = Asker { instance: None, source, controller: player, by, spell: false };
-    let printed = |targets: &[Target]| with_defined_x(&cx, &asker, def, base, targets);
+    let x_mana = x_mana(def.x_mana, || activated_words(&cx, source, index as usize));
+    let printed = |targets: &[Target]| with_defined_x(&cx, &asker, def, x_mana, base, targets);
     if candidates.is_empty() {
         vec![apply_cost_changes_total(&cx, player, Costed::Ability(source, ability, by), printed(&[]), &[])]
     } else {
@@ -7082,7 +7084,7 @@ fn least_cost_parts(
         return false;
     }
     // "Spend only black mana on X" (CR 107.3, 601.2h): X's generic mana only that mana may pay (`ManaCost::plus_x`).
-    let mut cost = at_least_x(base.with_x_mana(def.x_mana), def.x_cant_be_zero);
+    let mut cost = at_least_x(base.with_x_mana(spell_x_mana(cx, card, def)), def.x_cant_be_zero);
     // The X announced, where it is more than the least (CR 107.3a, 601.2b).
     let more_x = u32::from(earlier.x.saturating_sub(least_x(def.x_cant_be_zero)));
     cost = cost.plus_x(more_x * u32::from(base.x), cost.x_mana);
@@ -9193,6 +9195,8 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 continue;
             }
             let asker = Asker { instance: None, source: id, controller: player, by, spell: false };
+            // What may pay its X, as its text says it now (CR 612.1).
+            let x_mana = x_mana(def.x_mana, || activated_words(cx, id, index));
             // Which instance of the ability it is (CR 113.2c) is worked out only for a condition that may ask it.
             if let Some(condition) = def.condition
                 && !condition(cx, &Asker { instance: Some(AbilityInstance { ability, acquisition: instance_nth(cx, id, &chars, index) }), ..asker })
@@ -9258,7 +9262,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
             let payment = if def.special_action { payment_for(cx, player, id, special_action_paying(cx, ability)) } else { ability_payment(cx, id, chars.types, chars.subtypes, def.equip) };
             // `life`: what the cost pays in life beside its mana, which its Phyrexian symbols paid with life are judged with.
             let covered = |a: &Available, owed: ManaCost, life: u32, targets: &[Target]| {
-                let owed = at_least_x(with_defined_x(cx, &asker, def, owed, targets), def.x_cant_be_zero);
+                let owed = at_least_x(with_defined_x(cx, &asker, def, x_mana, owed, targets), def.x_cant_be_zero);
                 // A special action is no activated ability (CR 116.2): what changes the cost of activating abilities does not
                 // touch it; what changes its own cost is already in `owed` (`special_action_cost`), which `special_action`
                 // pays. A cost of nothing is judged too: an increase still applies to it (CR 118.9d, 601.2f).
@@ -9303,7 +9307,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 !def.special_action && (def.modal.is_some() || !def.targets.is_empty()) && !(targets_with_activation(def) && def.modal.is_none()) && changes(a)
             });
             let judged = |a: &Available, cost: ManaCost, life: u32| {
-                if announced { some_activation(cx, a, &asker, def, ability, cost, &|c, t| covered(a, c, life, t)) } else { covered(a, cost, life, &[]) }
+                if announced { some_activation(cx, a, &asker, def, ability, x_mana, cost, &|c, t| covered(a, c, life, t)) } else { covered(a, cost, life, &[]) }
             };
             // Each cost a static ability lets the player pay rather than its activation cost (CR 118.9, 602.2b: Forge Anew's,
             // Kili's {0} equip), made by that permanent (`ActionOption::paid_by`).
@@ -12605,7 +12609,7 @@ fn cast(
     if x_symbols > 0 || def.kicker.is_some() || extra.pay_x_life || sacrifices_x || crate::x_rules::defines(def.x_rule) {
         // "Spend only black mana on X" (CR 107.3, 601.2h): the X announced, its mana cost's or its kicker's, is generic mana
         // only that mana may pay (`ManaCost::plus_x`).
-        cost.mana = cost.mana.with_x_mana(def.x_mana);
+        cost.mana = cost.mana.with_x_mana(spell_x_mana(cx, spell, def));
         let base = cost.mana;
         // X paid in life is announced up to the life there is (CR 119.4), and X creatures sacrificed up to the creatures
         // there are (CR 601.2b).
@@ -14990,15 +14994,38 @@ pub(crate) const fn x_only_zero(x_cant_be_zero: bool, printed_x: u8, paid_x: u8)
 /// An activation cost `cost` with the X its ability's text defines (CR 107.3c, `ActivatedDef::x_defined`) filled in for the
 /// targets announced, as `activate` determines it (CR 601.2f by way of 602.2b), and no {X} left to announce; `cost`
 /// unchanged for an ability whose X is announced.
-fn with_defined_x(cx: &Cx, asker: &Asker, def: &ActivatedDef, cost: ManaCost, targets: &[Target]) -> ManaCost {
+fn with_defined_x(cx: &Cx, asker: &Asker, def: &ActivatedDef, x_mana: XMana, cost: ManaCost, targets: &[Target]) -> ManaCost {
     match def.x_defined {
         Some(defined) if cost.x > 0 => {
-            let mut total = cost.with_x_mana(def.x_mana).plus_x(defined(cx, asker, targets) * u32::from(cost.x), def.x_mana);
+            let mut total = cost.with_x_mana(x_mana).plus_x(defined(cx, asker, targets) * u32::from(cost.x), x_mana);
             total.x = 0;
             total
         }
         _ => cost,
     }
+}
+
+/// What may pay the X of a spell or an ability whose text restricts it as `declared` says (`CardDef::x_mana`,
+/// `ActivatedDef::x_mana`: "Spend only black mana on X", CR 107.3, 601.2f-h), read through `words`, the words of that text
+/// now (CR 612.1, `XMana::through`): with "black" changed to "green", only green mana pays it. Every place a cost is
+/// judged or paid reads a declared restriction through this; `words` is worked out only for one that names a color.
+fn x_mana(declared: XMana, words: impl FnOnce() -> Words) -> XMana {
+    if declared.color_words { declared.through(&words()) } else { declared }
+}
+
+/// What may pay the X of the mana cost or kicker of `spell`, cast as `def` (`x_mana`): read through the spell's own words,
+/// which a text change on it as it is cast changes (CR 612.1, 601.2a: Swirl the Mists's "the text of spells").
+pub(crate) fn spell_x_mana(cx: &Cx, spell: ObjectId, def: &CardDef) -> XMana {
+    x_mana(def.x_mana, || cantrip_api::words(cx.s(), spell))
+}
+
+/// The words of the text the activated ability `index` of `source` (numbered as its options are) is (CR 612.1): the
+/// granting text's for one an effect granted (`layers::granted_words_at`, CR 611.2c, 612.3), else `source`'s now - what its
+/// stack item keeps as it is put on the stack (CR 602.2, 113.7a; `StackItem::words`).
+fn activated_words(cx: &Cx, source: ObjectId, index: usize) -> Words {
+    let chars = cx.chars(source);
+    let slot = chars.abilities.iter().enumerate().filter(|(_, a)| a.is_some()).nth(index).map_or(0, |(slot, _)| slot);
+    layers::granted_words_at(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot).unwrap_or_else(|| cantrip_api::words(cx.s(), source))
 }
 
 /// `cost` as the least it could be announced to come to: each {X} as the least X may be (`least_x`), in generic mana.
@@ -15139,9 +15166,7 @@ fn activate(
     // Its text is fixed as it is announced (CR 602.2, 113.7a): the source's words now, which nothing that changes the
     // source's text later changes.
     // One an effect granted is the granting text's, with its words (`ContinuousEffect::words`, CR 611.2c).
-    let chars = cx.chars(source);
-    let slot = chars.abilities.iter().enumerate().filter(|(_, a)| a.is_some()).nth(index as usize).map_or(0, |(slot, _)| slot);
-    item.words = layers::granted_words_at(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot).unwrap_or_else(|| cantrip_api::words(cx.s(), source));
+    item.words = activated_words(cx, source, index as usize);
     let mut mana = def.cost.mana;
     // The activation cost paid beside its mana: the ability's own.
     let mut base = def.cost;
@@ -15196,7 +15221,7 @@ fn activate(
         // "Pay X life" (CR 107.3a, 119.4, 118.3): X is announced up to the life there is to pay beside the cost's other life.
         let cap = if whole.pay_x_life { cap.min((payable_life_for(cx, player, paid) - i32::try_from(whole.life).unwrap_or(i32::MAX)).max(0) as u32) } else { cap };
         // "Spend only black mana on X" (CR 107.3, 601.2h by way of 602.2b): X's generic mana only that mana may pay.
-        mana = mana.with_x_mana(def.x_mana);
+        mana = mana.with_x_mana(x_mana(def.x_mana, || item.words));
         // What the total comes to at each X (`x_total`), with the targets still to be chosen and the cost changes they may
         // meet (CR 601.2c, 601.2f by way of 602.2b), for the advice of how much X could be paid.
         let paid = XCost {
@@ -15287,7 +15312,8 @@ fn activate(
         && mana.x > 0
     {
         let n = defined(&*cx, &Asker { instance: None, source, controller: player, by, spell: false }, &targets);
-        mana = mana.with_x_mana(def.x_mana).plus_x(n * u32::from(mana.x), def.x_mana);
+        let x_mana = x_mana(def.x_mana, || item.words);
+        mana = mana.with_x_mana(x_mana).plus_x(n * u32::from(mana.x), x_mana);
         item.x = n;
         let at = cx.s().stack.len() - 1;
         let mut with = cx.s().stack[at];
@@ -15867,7 +15893,7 @@ fn activate_mana_as(
         }
         _ => None,
     };
-    let paid_x = untargeted_x(mana.with_x_mana(def.x_mana), XCosted::Ability(ability, by));
+    let paid_x = untargeted_x(mana.with_x_mana(x_mana(def.x_mana, || activated_words(cx, source, index as usize))), XCosted::Ability(ability, by));
     let x = if let Some((_, n)) = removes {
         Some(n)
     } else if mana.x > 0 {
@@ -16160,7 +16186,8 @@ fn activate_player_mana_effect(cx: &mut Cx, player: PlayerId, source: ObjectId, 
         Some(VariableCost::BlightX) => u32::MAX,
         _ => u32::MAX,
     };
-    let paid_x = untargeted_x(mana.with_x_mana(def.x_mana), XCosted::Ability(ability, None));
+    // Its text is the granting effect's (CR 611.2c).
+    let paid_x = untargeted_x(mana.with_x_mana(x_mana(def.x_mana, || effect.words)), XCosted::Ability(ability, None));
     let x = if mana.x > 0 || variable_x {
         Some(announce_x(cx, player, source, mana, None, (mana.x > 0).then_some(&paid_x), u32::from(least_x(def.x_cant_be_zero)), cap, false, 0,
             def.cost.variable.map_or("", |variable| variable.governs()))?)

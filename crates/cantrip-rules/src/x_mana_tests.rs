@@ -5,7 +5,7 @@
 //! Life's ruling), a cost increase is not X's (Atalya's ruling); and "Spend only colored mana on X. No more than one mana
 //! of each color may be spent this way" (Emblazoned Golem) takes one of each color at most.
 
-use crate::actions::{can_afford, most_affordable_x, ways, Ways};
+use crate::actions::{can_afford, most_affordable_x, spell_x_mana, ways, Ways};
 use crate::{Cx, Game, Setup};
 use cantrip_api::*;
 use cantrip_state::{Frame, FrameKind};
@@ -712,4 +712,66 @@ fn snow_mana_in_the_pool_pays_no_x_only_black_may() {
     let r = announce_paid(&mut g, &r, 1);
     assert!(matches!(r.kind, RequestKind::PayCosts { announcing: false, .. }), "the cost is not paid, got {:?}", r.kind);
     assert_eq!(spent_on_x(&g), [0; 6]);
+}
+
+/// A text-changing effect of `source`'s on `id` (CR 612.1): every instance of `from` in its text becomes `to`. Sleight of
+/// Mind on a permanent.
+fn change(g: &mut Game, source: ObjectId, id: ObjectId, from: Color, to: Color) {
+    let mut c = cx(g);
+    cantrip_api::Game::add_effect(&mut c, source, id, EffectKind::ChangeText { from: Word::Color(from), to: Word::Color(to) }, Duration::Indefinite);
+    cantrip_api::Game::end_sentence(&mut c);
+}
+
+#[test]
+fn a_restriction_reads_its_color_words_through_the_text() {
+    let green = Words::NONE.changed(Word::Color(Color::Black), Word::Color(Color::Green));
+    let red = Words::NONE.changed(Word::Color(Color::Black), Word::Color(Color::Red));
+    let types = |x: XMana| Mana::ALL.into_iter().filter(|&m| x.may_pay(m)).collect::<Vec<_>>();
+    assert_eq!(types(XMana::only(Mana::B).through(&green)), vec![Mana::G], "\"only green mana\"");
+    assert_eq!(types(XMana::only(Mana::B).through(&Words::NONE)), vec![Mana::B], "printed, black");
+    assert_eq!(types(XMana::either(Mana::B, Mana::R).through(&green)), vec![Mana::R, Mana::G], "\"green and/or red\"");
+    assert_eq!(types(XMana::either(Mana::B, Mana::R).through(&red)), vec![Mana::R], "\"red and/or red\": red alone");
+    assert_eq!(XMana::only(Mana::R).through(&green), XMana::only(Mana::R), "no black in it to change");
+    assert_eq!(XMana::only(Mana::C).through(&green), XMana::only(Mana::C), "\"colorless\" is no color word");
+    let swirl = Words::NONE.changed(Word::Color(Color::White), Word::Color(Color::Blue));
+    assert_eq!(XMana::COLORED_ONE_EACH.through(&swirl), XMana::COLORED_ONE_EACH, "\"colored\" is no color word");
+    assert_eq!(XMana::ANY.through(&green), XMana::ANY);
+}
+
+#[test]
+fn a_spells_restriction_is_read_through_the_spells_words() {
+    // Drain and Soul as spells whose text was changed (Swirl the Mists: "All instances of color words in the text of spells
+    // and permanents are changed to the chosen color word"). What their cast and the advice read (`spell_x_mana`): only
+    // green mana for Drain's "black" changed to "green"; red alone for Soul's "black and/or red" with "black" changed to
+    // "red". No implemented card changes a spell's text before its costs are paid (CR 601.2a-h), so the cast itself is
+    // driven only once one does.
+    let mut g = game();
+    let drain = put(&mut g, &DRAIN, Zone::STACK);
+    let soul = put(&mut g, &SOUL, Zone::STACK);
+    let printed = put(&mut g, &DRAIN, Zone::STACK);
+    change(&mut g, drain, drain, Color::Black, Color::Green);
+    change(&mut g, soul, soul, Color::Black, Color::Red);
+    let c = cx(&mut g);
+    assert_eq!(spell_x_mana(&c, drain, &DRAIN), XMana::only(Mana::G));
+    assert_eq!(spell_x_mana(&c, soul, &SOUL), XMana::only(Mana::R));
+    assert_eq!(spell_x_mana(&c, printed, &DRAIN), XMana::only(Mana::B), "a text change on another spell changes none of it");
+    // The cost it is cast for: X's {2} only green pays, the rest any mana.
+    let cost = mana("{1}{B}").with_x_mana(spell_x_mana(&c, drain, &DRAIN)).plus_x(2, spell_x_mana(&c, drain, &DRAIN));
+    assert!(matches!(ways(&pool(&[Mana::B, Mana::B, Mana::B, Mana::B]), &cost), Ways::None), "black pays no X");
+    assert!(matches!(ways(&pool(&[Mana::B, Mana::B, Mana::G, Mana::G]), &cost), Ways::One(_)), "green pays it");
+}
+
+#[test]
+fn an_abilitys_changed_color_word_changes_the_mana_that_pays_its_x() {
+    // Sleight of Mind on Crypt Rats, black to red: "{X}: ... Spend only red mana on X."
+    let mut g = game();
+    let rats = put(&mut g, &RATS, Zone::BATTLEFIELD);
+    change(&mut g, rats, rats, Color::Black, Color::Red);
+    add_mana(&mut g, &[Mana::B, Mana::R]);
+    let r = announce(&mut g, rats);
+    assert_eq!(most_x(&g, &r), Some(1), "X up to the red");
+    let r = announce_as(&mut g, &r, 2);
+    assert_eq!(spendable(&r), vec![Mana::R], "only the red mana pays the ability's X");
+    let r = spend(&mut g, &r, Mana::R);
+    assert!(spendable(&r).is_empty(), "the black can't pay the second");
 }

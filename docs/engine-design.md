@@ -2885,7 +2885,16 @@ Master's modes, "black and/or red mana" for Soul Burn) restricts what pays the X
 (CR 107.3, 601.2h): it is `CardDef::x_mana` for the X of a spell's mana cost or kicker and `ActivatedDef::x_mana`
 (`.x_mana(..)`) for an activation cost's, an `XMana` - the types that may pay X, and whether one of each at most
 (Emblazoned Golem's "Spend only colored mana on X. No more than one mana of each color may be spent this way",
-`XMana::COLORED_ONE_EACH`). `cantrip-cards/tests/x_mana_matches_oracle.rs` holds both to the Oracle text.
+`XMana::COLORED_ONE_EACH`). `cantrip-cards/tests/x_mana_matches_oracle.rs` holds both to the Oracle text. The
+declaration is the printed text; its color words are words of the text (CR 612.1, `XMana::color_words`; "colored" and
+"colorless" are not), so every place a cost is judged or paid reads it through the words of the spell or ability whose cost
+it is (`actions::x_mana`, `XMana::through`): the spell's own words (`spell_x_mana`: Swirl the Mists changes a spell's text
+as it is cast), an activated ability's the words its stack item is put on the stack with (`activated_words`, the granting
+text's for a granted one; Sleight of Mind on Crypt Rats makes it "Spend only red mana on X"). "Black and/or red" with both
+words made red is red alone. It is read as X is announced (CR 601.2b), and the cost carries it to its payment (601.2f-h).
+No implemented card changes a spell's text before its costs are paid, so the cast under a changed text is shown only by
+Rust tests (`cantrip-rules/src/x_mana_tests.rs`): the card that first does (Swirl the Mists) owes the scenarios of Drain
+Life and Soul Burn cast under it, and Crypt Rats or Crimson Hellkite the one of its ability under Sleight of Mind.
 
 The cost carries it once X is announced (`ManaCost::with_x_mana`, then `plus_x`): `generic` is still all the generic mana,
 `not_x` how much of it is not X's, and `x_part` the rest. A cost increase is not X's (Atalya's ruling; `add_generic`, which

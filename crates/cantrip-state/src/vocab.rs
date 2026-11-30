@@ -306,28 +306,47 @@ impl ManaTally {
 /// each color may be spent this way." (Emblazoned Golem). X itself is generic mana (CR 107.3a): a generic reduction may
 /// reduce it (Drain Life's ruling), and what pays generic mana without spending mana (convoke, delve, improvise) may pay
 /// it. A cost increase is not X (Atalya's ruling), so it is not restricted.
+///
+/// "Black" and "red" in it are color words of the text (CR 612.1): a text-changing effect on the spell or on the ability's
+/// text changes which mana may pay X (`through`). "Colored" and "colorless" are no color words.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct XMana {
     /// The types of mana that may be spent on X: a bit for each `Mana`, W U B R G C.
     pub types: u8,
     /// No more than one mana of each type may be spent on X: once a type has paid for X, `types` loses it.
     pub one_each: bool,
+    /// The colors of `types` are named by color words of the text ("Spend only black mana on X"), which a text change
+    /// changes (`through`); not for "colored mana" (Emblazoned Golem) or no restriction.
+    pub color_words: bool,
 }
 
 impl XMana {
     /// Any mana: no restriction.
-    pub const ANY: XMana = XMana { types: 0b11_1111, one_each: false };
+    pub const ANY: XMana = XMana { types: 0b11_1111, one_each: false, color_words: false };
     /// "Spend only colored mana on X. No more than one mana of each color may be spent this way." (Emblazoned Golem)
-    pub const COLORED_ONE_EACH: XMana = XMana { types: 0b1_1111, one_each: true };
+    pub const COLORED_ONE_EACH: XMana = XMana { types: 0b1_1111, one_each: true, color_words: false };
 
     /// "Spend only [type] mana on X."
     pub const fn only(mana: Mana) -> XMana {
-        XMana { types: 1 << mana as u8, one_each: false }
+        XMana { types: 1 << mana as u8, one_each: false, color_words: !matches!(mana, Mana::C) }
     }
 
     /// "Spend only [type] and/or [type] mana on X."
     pub const fn either(a: Mana, b: Mana) -> XMana {
-        XMana { types: 1 << a as u8 | 1 << b as u8, one_each: false }
+        XMana { types: 1 << a as u8 | 1 << b as u8, one_each: false, color_words: !matches!((a, b), (Mana::C, Mana::C)) }
+    }
+
+    /// The restriction as a text with `words` says it (CR 612.1, 612.2): each color it names by a color word is the color
+    /// that word is now, so "Spend only black mana on X" with "black" changed to "green" lets only green mana pay X, and
+    /// "black and/or red" with "black" changed to "red" says "red and/or red": red alone. Colorless mana is named by no
+    /// color word ("colorless" is not one), so it stays; "colored mana" names no color and is unchanged.
+    pub fn through(self, words: &Words) -> XMana {
+        if !self.color_words || words.is_printed() {
+            return self;
+        }
+        let colorless = self.types & 1 << Mana::C as u8;
+        let types = Mana::ALL.into_iter().filter(|&m| self.may_pay(m)).filter_map(Mana::color).fold(colorless, |t, c| t | 1 << words.color(c).mana() as u8);
+        XMana { types, ..self }
     }
 
     pub const fn is_any(self) -> bool {
@@ -341,7 +360,7 @@ impl XMana {
 
     /// After a unit of `mana` was spent on X: one of each type takes that type away.
     pub const fn spent(self, mana: Mana) -> XMana {
-        if self.one_each { XMana { types: self.types & !(1 << mana as u8), one_each: true } } else { self }
+        if self.one_each { XMana { types: self.types & !(1 << mana as u8), ..self } } else { self }
     }
 
     /// How many units of X it could still pay at most: one for each type where it takes one of each, unbounded otherwise.

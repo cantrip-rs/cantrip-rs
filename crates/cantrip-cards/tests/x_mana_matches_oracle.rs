@@ -1,10 +1,13 @@
-//! "Spend only black mana on X" (CR 107.3, 601.2h) is declared by a card, not read from its words: `CardDef::x_mana` for the
-//! X of a spell's mana cost or of its kicker (Drain Life, Emblazoned Golem), `ActivatedDef::x_mana` (`ability(..).x_mana(..)`)
-//! for the X of an activation cost (Crypt Rats, Crimson Hellkite, Atalya, Samite Master, whose modes each say it). A
-//! restriction a card can forget is a rules deviation waiting to happen, so this test holds the declarations to the card's
-//! Oracle text (`CardDef::text`), reminder text left out: an activated ability whose text says it has it, a card whose
-//! other lines say it has it, and the restriction is the one the words name. The other way round, no card and no ability
-//! declares one without saying the words.
+//! "Spend only black mana on X" (CR 107.3, 601.2h) is declared by a card as its printed text says it: `CardDef::x_mana` for
+//! the X of a spell's mana cost or of its kicker (Drain Life, Emblazoned Golem), `ActivatedDef::x_mana`
+//! (`ability(..).x_mana(..)`) for the X of an activation cost (Crypt Rats, Crimson Hellkite, Atalya, Samite Master, whose
+//! modes each say it). Its color words are words of the text: the core reads the declaration through the words of the spell
+//! or ability whose cost it is wherever the cost is judged or paid (`XMana::through`, CR 612.1), so a text-changing effect
+//! changes which mana pays X. A restriction a card can forget is a rules deviation waiting to happen, so this test holds the
+//! declarations to the card's Oracle text (`CardDef::text`), reminder text left out: an activated ability whose text says
+//! it has it, a card whose other lines say it has it, and the restriction is the one the words name - color words as such
+//! (`XMana::color_words`), "colored" and "colorless" not. The other way round, no card and no ability declares one without
+//! saying the words.
 
 use cantrip_api::*;
 
