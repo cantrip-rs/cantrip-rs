@@ -1,0 +1,69 @@
+# Cruel Celebrant: "Whenever this creature or another creature or planeswalker you control dies, each opponent loses 1 life
+# and you gain 1 life." Bot1 has Cruel Celebrant, two Goblin tokens (Dragon Fodder) and Liliana of the Veil (loyalty 3); on
+# turn 4 Bot2's Brotherhood's End deals 3 damage to each creature and each planeswalker, and they all die at once with Bot2's
+# Ornithopter. The Celebrant looks back on the event it leaves in (CR 603.10a) and triggers once for itself, once for each
+# token and once for the planeswalker (CR 603.2c, 700.4): four times, so Bot2 loses 4 and Bot1 gains 4. Bot2's Ornithopter is
+# not Bot1's, and the Black Lotuses each player sacrificed are neither a creature nor a planeswalker, so none of those counts:
+# the first Lotus dies on turn 1 with the Celebrant already out, and both players are still at 20 after it. The cost is {W}{B}:
+# a pool of {W}{R} cannot pay it, so {B} is not generic, and {W}{R}{B} pays it leaving {R}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Cruel Celebrant
+Liliana of the Veil
+Island
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Brotherhood's End
+Ornithopter
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Cruel Celebrant.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cruel Celebrant.Cast
+? Bot1.Mana = {R}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Cruel Celebrant; Goblin Token; Goblin Token; Liliana of the Veil; Mox Jet; Mox Pearl; Mox Ruby
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Brotherhood's End.Cast
+Bot2.Modes(1)
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Graveyard = Ornithopter; Brotherhood's End; Black Lotus
+Bot1.Life = 24
+Bot2.Life = 16

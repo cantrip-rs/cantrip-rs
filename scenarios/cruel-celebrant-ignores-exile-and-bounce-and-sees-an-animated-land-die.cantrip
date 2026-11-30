@@ -1,0 +1,78 @@
+# Cruel Celebrant's trigger is "dies", put into a graveyard from the battlefield (CR 700.4): on turn 1 Bot1's Ornithopter is
+# returned to its hand by Unsummon, and on turn 3 the recast Ornithopter is exiled by Swords to Plowshares (power 0, so no life
+# is gained) - neither dies, and both players stay at 20. On turn 4 Bot1 animates Mutavault in Bot2's upkeep and Bot2's Lightning
+# Bolt kills it: a creature only by an effect is a creature as it last was on the battlefield (CR 603.10a), so it triggers.
+# Bot2 began the game with Leyline of Punishment ("Players can't gain life"): the ability does as much as it can (CR 609.3), so
+# Bot2 still loses 1 (CR 119.3) and Bot1 gains nothing. The cost is {W}{B}: a pool of {C}{U}{B} cannot pay it, so {W} is not
+# generic, and a pool of {C}{W}{U}{B} pays it leaving {C}{U}.
+
+[Bot1 Deck]
+Mutavault
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Cruel Celebrant
+Ornithopter
+Unsummon
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Leyline of Punishment
+Mountain
+Lightning Bolt
+Island x4
+Island x20
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mutavault.Activate(Ability: {T})
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Cruel Celebrant.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cruel Celebrant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{C}
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Ornithopter
+? Bot2.Life = 20
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: {1})
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mutavault)
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mutavault; Swords to Plowshares; Unsummon
+Bot1.Battlefield = Cruel Celebrant; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Cruel Celebrant.Types = Creature
+Bot1.Battlefield.Cruel Celebrant.Subtypes = Vampire
+Bot1.Battlefield.Cruel Celebrant.Colors = Black; White
+Bot1.Battlefield.Cruel Celebrant.Power = 1
+Bot1.Battlefield.Cruel Celebrant.Toughness = 2
+Bot1.Life = 20
+Bot2.Life = 19
