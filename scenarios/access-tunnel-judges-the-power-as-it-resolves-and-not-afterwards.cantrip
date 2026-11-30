@@ -1,0 +1,104 @@
+# Access Tunnel's "{3}, {T}: Target creature with power 3 or less can't be blocked this turn." In turn 4, on Bot2's turn, Bot1
+# targets Bot2's Grizzly Bears (an opponent's creature is a legal target, CR 115.1): Bot1's Runeclaw Bear may not block it and
+# Bot1 takes 2. In turn 5 the ability resolves on Bot1's Runeclaw Bear, then Giant Growth makes it 5/5: the effect already applied
+# lasts the turn (CR 611.2a; the official ruling), so Bot2's Ornithopter may not block it and Bot2 takes 5. In turn 7 Bot2 answers the
+# ability with Giant Growth on the Bear, whose power is 5 as the ability resolves: its target is illegal and it does nothing
+# (CR 608.2b; the official ruling), so Ornithopter blocks the Bear and dies.
+
+[Bot1 Deck]
+Access Tunnel
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Runeclaw Bear
+Giant Growth
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Ornithopter
+Giant Growth
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Access Tunnel.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Access Tunnel.Activate(Ability: {T}: Add)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Access Tunnel.Activate(Ability: {3}; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.CantBeBlocked = true
+Bot2.Attack(Grizzly Bears > Bot1)
+! Bot1.Block(Runeclaw Bear > Grizzly Bears)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Access Tunnel.Activate(Ability: {3}; Bot1.Battlefield.Runeclaw Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Runeclaw Bear)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Runeclaw Bear.Power = 5
+? Bot1.Battlefield.Runeclaw Bear.CantBeBlocked = true
+Bot1.Attack(Runeclaw Bear > Bot2)
+! Bot2.Block(Ornithopter > Runeclaw Bear)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Access Tunnel.Activate(Ability: {3}; Bot1.Battlefield.Runeclaw Bear)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Runeclaw Bear)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Runeclaw Bear.Power = 5
+Bot1.Attack(Runeclaw Bear > Bot2)
+Bot2.Block(Ornithopter > Runeclaw Bear)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 15
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Ornithopter = (absent)

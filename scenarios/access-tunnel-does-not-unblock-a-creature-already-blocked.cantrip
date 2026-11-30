@@ -1,0 +1,50 @@
+# Access Tunnel's "{3}, {T}: Target creature with power 3 or less can't be blocked this turn." activated after blockers are
+# declared: the restriction is checked only as blockers are declared (CR 509.1b), so it does not undo a block already made: a
+# blocked creature stays blocked unless an effect says it becomes unblocked (CR 509.1h; the official ruling: once blocked, the ability won't cause it to become unblocked). Bot1's Grizzly Bears attacks,
+# Bot2's Ornithopter blocks it, and only then does the ability resolve on the Bears: the block stands, the Bears deal their
+# damage to Ornithopter, which dies, and Bot2 takes none.
+
+[Bot1 Deck]
+Access Tunnel
+Mox Emerald
+Mox Ruby
+Mox Jet
+Grizzly Bears
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Access Tunnel.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Access Tunnel.Activate(Ability: {T}: Add)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter > Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Access Tunnel.Activate(Ability: {3}; Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Grizzly Bears.CantBeBlocked = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter

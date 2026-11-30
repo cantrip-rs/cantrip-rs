@@ -1,0 +1,90 @@
+# Access Tunnel: "{T}: Add {C}." is a mana ability (CR 605.1a) - the pool holds {C} the moment it is tapped, with nothing on
+# the stack. "{3}, {T}: Target creature with power 3 or less can't be blocked this turn." (CR 509.1b): in turn 3, with Mox Ruby
+# and Mox Jet tapped in the upkeep, two sources (Mox Emerald and Mox Sapphire) cannot pay {3} and the ability is not offered;
+# with the Island played the three mana ({U}{U}{G}: no white, black or red - the other scenario pays {W}{B}{R}, so the {3} is
+# generic) pay it exactly (the pool is empty after) and the Tunnel is tapped. Bot2's 4/2 Alpine Grizzly (one past the limit)
+# is refused as a target while Bot1's 3/3 Hill Giant (exactly 3) is accepted. Ornithopter may not block the Giant in turn 3 (Bot2
+# takes 3) but may in turn 5, the effect having ended with the turn (CR 514.2). The Tunnel is a land and nothing else.
+
+[Bot1 Deck]
+Access Tunnel
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Hill Giant
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Alpine Grizzly
+Ornithopter
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Access Tunnel.Play
+Bot1.Battlefield.Access Tunnel.Activate(Ability: {T}: Add)
+? Bot1.Mana = {C}
+? Stack.Count = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Access Tunnel.Activate(Ability: {3}; Bot1.Battlefield.Hill Giant; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Access Tunnel.Activate(Ability: {3}; Bot2.Battlefield.Alpine Grizzly)
+Bot1.Battlefield.Access Tunnel.Activate(Ability: {3}; Bot1.Battlefield.Hill Giant)
+? Bot1.Mana =
+? Bot1.Battlefield.Access Tunnel.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.CantBeBlocked = true
+Bot1.Attack(Hill Giant > Bot2)
+! Bot2.Block(Ornithopter > Hill Giant)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Ornithopter > Hill Giant)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Access Tunnel.Types = Land
+Bot1.Battlefield.Access Tunnel.Subtypes = (absent)
+Bot1.Battlefield.Access Tunnel.Supertypes = (absent)
+Bot2.Life = 17
+Bot2.Graveyard = Ornithopter
