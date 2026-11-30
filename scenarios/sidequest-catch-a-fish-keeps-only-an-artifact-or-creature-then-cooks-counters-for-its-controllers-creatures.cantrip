@@ -1,4 +1,6 @@
-# Sidequest: Catch a Fish: at Bot1's turn 3 upkeep the top card is a Plains, so nothing is asked and it is drawn. At turn 5
+# Sidequest: Catch a Fish: at Bot1's turn 3 upkeep the top card is a Plains. Bot1 is asked all the same - the library is a
+# hidden zone (CR 400.2), and asking only for an artifact or creature would tell Bot2 what the card is - and says yes, but
+# a Plains is not taken: it stays on top and is drawn, with no Food token and no transformation. At turn 5
 # Bot1 is asked of an Ornithopter (an artifact creature) and declines: it stays on top, is drawn, and the enchantment does
 # not transform (the 2025-06-06 ruling). At turn 7 Bot1 reveals Grizzly Bears (a creature that is no
 # artifact) and puts it into its hand: a Food token, and the
@@ -42,9 +44,11 @@ Bot2.Hand.Ornithopter.Cast
 [T3 Bot1.Upkeep]
 Bot1.Pass
 Bot2.Pass
-! Bot1.Accept
+Bot1.Accept
 [T3 Bot1.Main1]
 ? Bot1.Hand = Plains
+? Bot1.Battlefield.Food Token = (absent)
+? Bot1.Battlefield.Sidequest: Catch a Fish.Types = Enchantment
 [T5 Bot1.Upkeep]
 Bot1.Pass
 Bot2.Pass
