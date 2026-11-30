@@ -1,0 +1,67 @@
+# Maskwood Nexus: "{3}, {T}: Create a 2/2 blue Shapeshifter creature token with changeling." Bot1 casts Shatter at the
+# Nexus and, with Shatter on the stack, activates it - an activated ability with no timing restriction can be activated
+# whenever its controller has priority (CR 602.2, 117.1b). Paid from a pool of {G}{G}{G}, it leaves nothing (exactly {3},
+# CR 602.2b) and taps the Nexus; the token is a 2/2 blue Shapeshifter with changeling (CR 111.1, 702.73a). While the Nexus
+# is there Bot1's Ornithopter is every creature type too. Then Shatter destroys the Nexus: its effect ends, so the
+# Ornithopter is a Thopter alone again, but the token keeps every creature type, since that comes from its own changeling
+# (the 2021-02-05 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Maskwood Nexus
+Ornithopter
+Black Lotus
+Mox Emerald
+Mox Ruby
+Shatter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Maskwood Nexus.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Maskwood Nexus)
+? Bot1.Mana = {G}{G}{G}
+Bot1.Battlefield.Maskwood Nexus.Activate
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maskwood Nexus.Tapped = true
+? Bot1.Battlefield.Shapeshifter Token.Colors = Blue
+? Bot1.Battlefield.Shapeshifter Token.Power = 2
+? Bot1.Battlefield.Shapeshifter Token.Toughness = 2
+? Bot1.Battlefield.Shapeshifter Token.Keywords = Changeling
+? Bot1.Battlefield.Shapeshifter Token.Subtypes = (every creature type)
+? Bot1.Battlefield.Ornithopter.Subtypes = (every creature type)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Maskwood Nexus = (absent)
+Bot1.Battlefield.Ornithopter.Subtypes = Thopter
+Bot1.Battlefield.Shapeshifter Token.Subtypes = (every creature type)
+Bot1.Battlefield.Shapeshifter Token.Colors = Blue

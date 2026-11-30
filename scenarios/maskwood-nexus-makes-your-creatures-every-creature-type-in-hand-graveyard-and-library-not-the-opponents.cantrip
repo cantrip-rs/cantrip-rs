@@ -1,0 +1,59 @@
+# Maskwood Nexus: "Creatures you control are every creature type. The same is true for creature spells you control and
+# creature cards you own that aren't on the battlefield." A static ability that says so works on objects in every zone
+# (CR 611.3a), in layer 4 (CR 613.1d), adding every creature type and keeping the others (CR 205.3m): Bot1's Llanowar
+# Elves on the battlefield, the Doomed Traveler in its hand, the Walking Ballista in its graveyard (cast for X = 0) and the
+# Ornithopter on top of its library are every creature type. The Nexus itself is no creature and gets no creature type.
+# Bot2's creatures are not Bot1's: its Llanowar Elves on the battlefield and the Doomed Traveler in its hand keep their
+# own types alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Maskwood Nexus
+Llanowar Elves
+Walking Ballista
+Doomed Traveler
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Doomed Traveler
+Forest x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Maskwood Nexus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Maskwood Nexus.Subtypes = (absent)
+Bot1.Battlefield.Llanowar Elves.Subtypes = (every creature type)
+Bot1.Hand.Doomed Traveler.Subtypes = (every creature type)
+Bot1.Graveyard.Walking Ballista.Subtypes = (every creature type)
+Bot1.Library.Ornithopter.Subtypes = (every creature type)
+Bot2.Battlefield.Llanowar Elves.Subtypes = Druid; Elf
+Bot2.Hand.Doomed Traveler.Subtypes = Human; Soldier
