@@ -567,6 +567,13 @@ pub static GREEN_DINOSAUR: CardDef = CardDef {
     ..token!(Dinosaur)
 };
 
+/// A 3/3 green Dinosaur creature token with trample (CR 111.1, 111.4, 702.19). Regisaur Alpha, Crested Herdcaller, Huatli,
+/// Warrior Poet, Thundering Spineback and Raptor Hatchling make it.
+pub static GREEN_DINOSAUR_TRAMPLE: CardDef = CardDef {
+    keywords: Keywords::of(&[Keyword::Trample]),
+    ..GREEN_DINOSAUR
+};
+
 /// The 3/2 colorless Vehicle artifact token with crew 1 (CR 111, 301.7, 702.122). Chandra, Spark Hunter and Mu Yanling, Wind Rider
 /// make it.
 pub static VEHICLE_CREW_1: CardDef = CardDef {
