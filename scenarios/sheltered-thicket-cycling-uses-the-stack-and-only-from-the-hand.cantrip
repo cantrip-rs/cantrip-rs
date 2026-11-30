@@ -1,0 +1,51 @@
+# Sheltered Thicket's cycling (CR 702.29a) functions only in the hand: the Thicket on the battlefield offers no cycling.
+# The one in the hand is discarded as the cost (CR 602.2b), before the ability resolves, and the ability waits on the
+# stack (CR 602.2a) where Bot2 answers it with Lightning Bolt; the Bolt resolves first, and only then is the card drawn -
+# the Forest under the Island drawn on turn 3.
+
+[Bot1 Deck]
+Sheltered Thicket x2
+Mox Ruby
+Mox Emerald
+Island x3
+Island
+Forest
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x18
+
+[Actions]
+Bot1.Hand.Sheltered Thicket.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sheltered Thicket.Activate(Ability: Cycling)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sheltered Thicket.Activate
+? Stack.Count = 1
+? Bot1.Graveyard = Sheltered Thicket
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot1.Graveyard = Sheltered Thicket
+Bot1.Hand = Forest; Island; Island; Island; Island

@@ -1,0 +1,26 @@
+# Sheltered Thicket's land types are Mountain and Forest (CR 305.6, 205.3i), and other cards read them: Dragonskull
+# Summit ("unless you control a Swamp or a Mountain") enters untapped beside it on turn 3 for its Mountain type, and
+# Woodland Cemetery ("unless you control a Swamp or a Forest") on turn 5 for its Forest type - the Summit is neither,
+# so the Thicket is the only land either can count.
+
+[Bot1 Deck]
+Sheltered Thicket
+Dragonskull Summit
+Woodland Cemetery
+Island x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Sheltered Thicket.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Dragonskull Summit.Play
+? Bot1.Battlefield.Dragonskull Summit.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Hand.Woodland Cemetery.Play
+? Bot1.Battlefield.Woodland Cemetery.Tapped = false
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Dragonskull Summit; Sheltered Thicket; Woodland Cemetery

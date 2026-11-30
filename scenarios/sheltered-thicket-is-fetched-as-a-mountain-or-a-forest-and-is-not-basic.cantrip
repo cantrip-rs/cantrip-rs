@@ -1,0 +1,39 @@
+# Sheltered Thicket is a nonbasic land (CR 305.8: no basic supertype) with the land types Mountain and Forest
+# (CR 205.3i). Evolving Wilds searches for a basic land card and cannot find it (it finds a Forest instead); Bloodstained
+# Mire ("a Swamp or Mountain card") finds one Thicket for its Mountain type on turn 3, and Verdant Catacombs ("a Swamp
+# or Forest card") the other for its Forest type on turn 5. The fetches put it onto the battlefield untapped, yet it
+# enters tapped (CR 614.1d). Two lives paid for the fetches: 20 - 2 = 18.
+
+[Bot1 Deck]
+Evolving Wilds
+Bloodstained Mire
+Verdant Catacombs
+Plains x4
+Island x4
+Sheltered Thicket x2
+Forest
+Island x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+! Bot1.Search(Sheltered Thicket)
+Bot1.Search(Forest)
+[T3 Bot1.Main1]
+Bot1.Hand.Bloodstained Mire.Play
+Bot1.Battlefield.Bloodstained Mire.Activate
+Bot1.Search(Sheltered Thicket)
+? Bot1.Battlefield.Sheltered Thicket.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Verdant Catacombs.Play
+Bot1.Battlefield.Verdant Catacombs.Activate
+Bot1.Search(Sheltered Thicket)
+
+[Expect]
+Turn = 5
+Bot1.Life = 18
+Bot1.Battlefield = Forest; Sheltered Thicket; Sheltered Thicket
+Bot1.Battlefield.Sheltered Thicket#2.Tapped = true

@@ -1,0 +1,34 @@
+# Sheltered Thicket's cycling {2} (CR 702.29a) is an activated ability of the card in the hand, so it is played at
+# instant speed: Bot1 cycles it in Bot2's upkeep. The cost is paid exactly with Mana Crypt's {C}{C} - colorless, so a
+# colored cost could not take it, and the pool ends empty, so a cheaper one would leave mana; with only Blasted
+# Landscape's {C} on turn 1 the ability is not offered. The card is discarded and one card drawn: the Forest on top.
+
+[Bot1 Deck]
+Blasted Landscape
+Mana Crypt
+Sheltered Thicket
+Island x4
+Forest
+Island x12
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Blasted Landscape.Play
+! Bot1.Hand.Sheltered Thicket.Activate(Mana: short)
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Sheltered Thicket.Activate
+? Turn = 2
+? Step = Upkeep
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Sheltered Thicket
+Bot1.Hand = Forest; Island; Island; Island; Island
+Bot1.Library.Count = 12

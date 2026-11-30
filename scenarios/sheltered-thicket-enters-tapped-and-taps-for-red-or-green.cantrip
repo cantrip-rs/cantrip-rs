@@ -1,0 +1,27 @@
+# Sheltered Thicket enters tapped (CR 614.1d), so it cannot be tapped for mana the turn it is played; its basic land
+# types Mountain and Forest give it "{T}: Add {R}" and "{T}: Add {G}" (CR 305.6). Bot1 plays it on turn 1 and it is
+# tapped; on turn 3 it untaps and adds {R}, on turn 5 {G}, each the single mana the {T} buys, and white is never offered.
+
+[Bot1 Deck]
+Sheltered Thicket
+Island x19
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Sheltered Thicket.Play
+? Bot1.Battlefield.Sheltered Thicket.Tapped = true
+! Bot1.Battlefield.Sheltered Thicket.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Sheltered Thicket.Activate(Ability: {W})
+Bot1.Battlefield.Sheltered Thicket.Activate(Ability: {R})
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Sheltered Thicket.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sheltered Thicket.Activate(Ability: {G})
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Sheltered Thicket.Tapped = true
