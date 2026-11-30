@@ -235,7 +235,43 @@ def only_comments(base, now, path):
 def take_lock(name="cantrip-land.lock", stale=600, patience=900):
     lock = os.path.join(ROOT, ".git", name)
     waited = time.time()
+    # Those waiting take the lock in the order they came: each keeps a ticket named for when it began, touched as it
+    # waits, and only the oldest live ticket may take the lock. Without it whoever polled first won, and a landing
+    # that had waited an hour was passed by one that had just started.
+    queue = lock + ".queue"
+    os.makedirs(queue, exist_ok=True)
+    ticket = os.path.join(queue, f"{time.time():017.3f}-{os.getpid()}")
+    open(ticket, "w").close()
+    try:
+        return wait_for_lock(lock, queue, ticket, name, stale, patience, waited)
+    finally:
+        try:
+            os.remove(ticket)
+        except OSError:
+            pass
+
+
+def wait_for_lock(lock, queue, ticket, name, stale, patience, waited):
     while True:
+        os.utime(ticket)
+        ahead = False
+        for other in sorted(os.listdir(queue)):
+            path = os.path.join(queue, other)
+            if path == ticket:
+                break
+            try:
+                if time.time() - os.path.getmtime(path) > 30:  # its waiter died: it touches the ticket every 2 s
+                    os.remove(path)
+                else:
+                    ahead = True
+                    break
+            except OSError:
+                continue
+        if ahead:
+            if time.time() - waited > patience:
+                raise SystemExit(f"waited {patience // 60} minutes in line for {name}: nothing landed")
+            time.sleep(2)
+            continue
         try:
             os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
             return lock
