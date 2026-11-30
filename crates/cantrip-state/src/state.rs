@@ -124,6 +124,13 @@ pub struct GameState {
     /// 720.3): the face's characteristics with the effects that apply to the card there, as a spell. Set only for the length
     /// of that judgment (`cantrip_rules::layers::chars_as_face`), `None` at any other time; no part of the position.
     pub judged_as: std::cell::Cell<Option<(ObjectId, CardId)>>,
+    /// The permanent being judged as it would exist on the battlefield as it enters (CR 614.12;
+    /// `cantrip_rules::ops::as_it_would_exist`): put there only for the question, it is not yet one of the permanents its
+    /// controller controls for what counts them in that judgment - devotion leaves its own mana cost out (CR 700.5; the
+    /// Theros Gods' ruling of 2020-01-24: "Because replacement effects are considered before the God is on the
+    /// battlefield, the mana symbols in its mana cost won't be counted"). Set only for the length of that judgment, `None`
+    /// at any other time; no part of the position.
+    pub judged_entering: std::cell::Cell<Option<ObjectId>>,
     /// The permanents leaving the battlefield in the move whose entering permanents are being worked out (CR 101.4,
     /// 614.12: Goblin Welder's sacrifice and return), which a permanent judged as it would exist there does not see. Set only
     /// for the length of that work, empty at any other time; no part of the position.
@@ -588,6 +595,7 @@ impl GameState {
             static_sources: std::cell::RefCell::new(StaticSources::none()),
             judged_face_up: std::cell::Cell::new(None),
             judged_as: std::cell::Cell::new(None),
+            judged_entering: std::cell::Cell::new(None),
             leaving_together: std::cell::RefCell::new(Vec::new()),
             settle_held: std::cell::Cell::new(0),
             returning: std::cell::Cell::new(false),

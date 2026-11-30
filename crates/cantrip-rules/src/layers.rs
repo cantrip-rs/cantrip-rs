@@ -608,7 +608,7 @@ fn cross_check(cards: &CardTable, state: &GameState, log: &[Record], o: &ObjCtx,
         return;
     }
     CHECKING.with(|c| c.set(true));
-    let fresh = Pass::new(PassKey { epoch: state.chars_epoch, judged: state.judged_face_up.get(), judged_as: state.judged_as.get() }, state.epoch);
+    let fresh = Pass::new(PassKey::of(state), state.epoch);
     let again = before(&Ctx { cards, state, log, pass: &fresh }, o, layers, false).chars;
     CHECKING.with(|c| c.set(false));
     assert!(again == *kept, "the layers' pass kept other characteristics for {:?} than a pass of its own works out", o.id);
@@ -878,6 +878,16 @@ struct PassKey {
     epoch: u64,
     judged: Option<ObjectId>,
     judged_as: Option<(ObjectId, CardId)>,
+    /// The permanent being judged as it would exist on the battlefield as it enters (`GameState::judged_entering`), which
+    /// devotion does not count there: what is worked out for that question is kept apart.
+    entering: Option<ObjectId>,
+}
+
+impl PassKey {
+    /// The key of a pass made for `state` as it stands now.
+    fn of(state: &GameState) -> PassKey {
+        PassKey { epoch: state.chars_epoch, judged: state.judged_face_up.get(), judged_as: state.judged_as.get(), entering: state.judged_entering.get() }
+    }
 }
 
 /// An object's characteristics at a point of the layers, with the parts of effects (CR 613.6) that began to apply to it.
@@ -923,7 +933,7 @@ pub(crate) fn verifying() -> bool {
 /// The pass for this position and history, made if there is none.
 fn pass(cards: &CardTable, state: &GameState, log: &[Record]) -> std::rc::Rc<Pass> {
     let _ = cards;
-    let key = PassKey { epoch: state.chars_epoch, judged: state.judged_face_up.get(), judged_as: state.judged_as.get() };
+    let key = PassKey::of(state);
     {
         let cache = state.layer_pass.0.borrow();
         for kept in cache.iter().rev() {

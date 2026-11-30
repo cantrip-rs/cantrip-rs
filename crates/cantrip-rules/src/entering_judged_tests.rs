@@ -644,3 +644,75 @@ fn an_x_spell_entering_has_the_mana_value_it_would_have_on_the_battlefield() {
         assert_eq!(cx.s().obj(new).counters(CounterKind::PlusOne), 1, "with a static ability there: {with_static}");
     }
 }
+
+/// Red mana symbols among the mana costs of the permanents `player` controls (CR 700.5), as devotion counts them: not the
+/// mana cost of a permanent being judged as it would exist on the battlefield as it enters (`GameState::judged_entering`).
+fn red_devotion(q: &dyn LayerQuery, player: PlayerId) -> u32 {
+    let s = q.state();
+    s.battlefield()
+        .iter()
+        .filter(|&&id| q.controller(id) == player && s.judged_entering.get() != Some(id))
+        .map(|&id| mana_cost_of(&|c| q.cards().get(c), s.obj(id), &q.chars(id)).symbols_of(Color::Red))
+        .sum()
+}
+
+fn below_two_red(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    source == affected && red_devotion(q, q.controller(source)) < 2
+}
+
+fn not_a_creature(_: &dyn LayerQuery, _: ObjectId, c: &mut Chars) {
+    c.types = TypeSet(c.types.0 & !(1 << CardType::Creature as u8));
+    c.power = None;
+    c.toughness = None;
+}
+
+/// "As long as your devotion to red is less than two, this isn't a creature."
+static GOD: CardDef = CardDef {
+    name: "Judged God",
+    cost: mana("{R}"),
+    types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    statics: &[static_ability(Layer::Type, below_two_red, not_a_creature, "")],
+    ..CardDef::BLANK
+};
+static RED: CardDef = CardDef { name: "Judged Red", cost: mana("{R}"), types: TypeSet::of(&[CardType::Enchantment]), ..CardDef::BLANK };
+
+/// "Creatures your opponents control enter tapped."
+fn opponents_creature(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Battlefield) && z.controller != asker.controller && q.chars(z.object).is(CardType::Creature))
+}
+
+static CONSULS: CardDef = CardDef {
+    name: "Judged Consuls",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::ZoneChange, opponents_creature, enters_tapped, "")],
+    ..CardDef::BLANK
+};
+
+/// A God entering is judged as it would exist on the battlefield (CR 614.12) with its controller's devotion counted from
+/// the permanents already there: its own mana symbols are not (CR 700.5; the Theros Gods' ruling of 2020-01-24, "Because
+/// replacement effects are considered before the God is on the battlefield, the mana symbols in its mana cost won't be
+/// counted"). With one red symbol beside it, it is no creature as it enters - the opponent's "creatures enter tapped" does
+/// not tap it - and a creature once there, where its own symbol counts. With two beside it, it is a creature as it enters
+/// and enters tapped. The judgment names it only while it lasts.
+#[test]
+fn a_permanent_judged_as_it_enters_does_not_count_its_own_mana_symbols_toward_devotion() {
+    for others in [1, 2] {
+        let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&GOD, &RED, &CONSULS])));
+        let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+        put(&mut game, table, &CONSULS, Zone::BATTLEFIELD, P1);
+        for _ in 0..others {
+            put(&mut game, table, &RED, Zone::BATTLEFIELD, P0);
+        }
+        let god = put(&mut game, table, &GOD, Zone::hand(P0), P0);
+        let mut cx = cx(&mut game);
+        assert_eq!(ops::as_it_would_exist(&mut cx, &entering(god, P0, false)).chars.is(CardType::Creature), others == 2, "{others} beside it");
+        assert_eq!(cx.s().judged_entering.get(), None, "only while it is judged");
+        let moves = [Moving { entering: Some(entering(god, P0, false)), ..Moving::to(god, Zone::BATTLEFIELD) }];
+        let new = ops::move_together(&mut cx, &moves, ZoneReason::Other)[0];
+        assert_eq!(cx.s().obj(new).tapped, others == 2, "{others} beside it");
+        assert!(cx.chars(new).is(CardType::Creature), "its own symbol counts once it is there");
+        assert_eq!(cx.s().judged_entering.get(), None);
+    }
+}

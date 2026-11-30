@@ -2061,6 +2061,10 @@ pub(crate) struct WouldExist {
 pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist {
     let id = entering.object;
     let mark = cx.s().mark();
+    // It is there only for the question: not yet a permanent its controller controls for what counts them, devotion
+    // (`GameState::judged_entering`; CR 614.12, 700.5 and the Theros Gods' ruling). Named before anything of it is worked
+    // out, so every pass made for the question is made with it (`layers::PassKey`), and put back as the question reverts.
+    let judged = cx.s().judged_entering.replace(Some(id));
     // Where it is, and whether the effects on it there are a permanent spell's, which the permanent it becomes keeps
     // (CR 400.7a): read before it is moved, and only where any is on it.
     let from = cx.s().obj(id).zone;
@@ -2121,6 +2125,7 @@ pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist 
     let chars = layers::chars(cx.cards(), cx.s(), &cx.g.log, id);
     let mana_value = cantrip_api::mana_value_as_permanent(&|c| cx.card(c), cx.s().obj(id), &chars);
     let lost = layers::lost_all_abilities(cx.cards(), cx.s(), &cx.g.log, id);
+    cx.s().judged_entering.set(judged);
     cx.st().revert(mark);
     WouldExist { object: id, entering: *entering, chars, mana_value, lost }
 }
