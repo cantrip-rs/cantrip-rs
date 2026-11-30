@@ -1,0 +1,6 @@
+{
+  "name": "Distant Melody",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose a creature type. Draw a card for each permanent you control of that type."
+}

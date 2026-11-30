@@ -1,0 +1,52 @@
+# Distant Melody counts only permanents its controller controls: Bot1 controls an Ornithopter (a Thopter), Bot2 a
+# Llanowar Elves; Bot1 chooses Elf and draws nothing (the Plains drawn on turn 3 is its whole hand). It is a sorcery
+# costing {3}{U}: on turn 1, with four Moxen of the other colors and no blue source, it is not castable; on Bot2's
+# turn, with the Island untapped as well, it is not castable either (CR 307.1). On turn 3 the Island and three Moxen
+# pay for it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Ornithopter
+Distant Melody
+Island
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Distant Melody.Cast(Mana: short)
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+! Bot1.Hand.Distant Melody.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Distant Melody.Cast
+Bot1.Modes(Elf)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Graveyard = Distant Melody
+Bot2.Battlefield.Llanowar Elves.Subtypes = Druid; Elf

@@ -1,0 +1,75 @@
+# Distant Melody chooses the type and counts as it resolves (CR 608.2c, 608.2d), after every response: Bot1 controls
+# Firdoch Core (a Kindred artifact with changeling, so a noncreature permanent with every creature type: the card's
+# ruling counts it), Llanowar Elves and Fyndhorn Elves, and casts the spell. In response Bot1 flashes in Mischievous
+# Sneakling (changeling), and Bot2 kills Llanowar Elves with Lightning Bolt and turns Fyndhorn Elves into a Frog
+# (Turn to Frog: it is a Frog now, no Elf, CR 613.1d). Bot1 chooses Elf: the Core and the Sneakling count, two cards
+# (Plains and Swamp), where counting before the responses, or by the printed types, would make three.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Llanowar Elves
+Fyndhorn Elves
+Firdoch Core
+Mischievous Sneakling
+Distant Melody
+Plains
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Island
+Island
+Lightning Bolt
+Turn to Frog
+Island
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fyndhorn Elves.Cast
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Firdoch Core.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: {T}; Color: B)
+Bot1.Hand.Distant Melody.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Mischievous Sneakling.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Fyndhorn Elves)
+Bot1.Modes(Elf)
+[T5 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Plains; Swamp
+Bot1.Graveyard = Distant Melody; Llanowar Elves
+Bot1.Battlefield.Fyndhorn Elves.Subtypes = Frog
+Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact

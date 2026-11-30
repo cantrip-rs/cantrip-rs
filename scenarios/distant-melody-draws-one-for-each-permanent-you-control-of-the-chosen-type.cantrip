@@ -1,0 +1,52 @@
+# Distant Melody: "Choose a creature type. Draw a card for each permanent you control of that type." Bot1 controls
+# Llanowar Elves (an Elf Druid: two types, counted once) and Ornithopter (a Thopter only); Bot2 controls a Llanowar
+# Elves of its own. Bot1 chooses Elf as the spell resolves (CR 608.2d) and draws one card - the Plains on top of its
+# library, not the Swamp under it - beside the Mountain it drew for the turn. The cost {3}{U} is paid from
+# {U}{B}{B}{B}{B} (Island, Mox Jet, Black Lotus for three black): one {B} is left, so it is four mana with one blue.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Llanowar Elves
+Ornithopter
+Black Lotus
+Distant Melody
+Mox Jet
+Mountain
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Distant Melody.Cast
+? Bot1.Mana = {B}
+Bot1.Modes(Elf)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Mountain; Plains
+Bot1.Graveyard = Distant Melody; Black Lotus
+Bot2.Battlefield.Llanowar Elves.Subtypes = Druid; Elf
