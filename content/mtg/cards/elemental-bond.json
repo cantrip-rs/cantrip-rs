@@ -1,0 +1,6 @@
+{
+  "name": "Elemental Bond",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control with power 3 or greater enters, draw a card."
+}

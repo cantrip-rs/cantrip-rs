@@ -1,0 +1,69 @@
+# Elemental Bond: "enters" is any way onto the battlefield, not only a cast (CR 603.6a). On turn 1 Bot1 casts the Bond, then
+# Beast Within on its own Mox Ruby, and creates a 3/3 Beast token: it enters under Bot1's control with power 3, and Bot1 draws
+# (the Swamp). On turn 3 Entomb puts Kalonian Tusker (3/3) from the library into the graveyard and Reanimate returns it to
+# the battlefield, never cast: Bot1 draws again. Library: 20 - 7 = 13; the token's draw 12, the turn 3 draw 11, Entomb 10, the
+# Tusker's draw 9; the hand ends as that last card.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Elemental Bond
+Black Lotus
+Beast Within
+Entomb
+Swamp
+Reanimate
+Island x10
+Kalonian Tusker
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elemental Bond.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Beast Within.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beast Token.Power = 3
+? Stack.Count = 1
+? Bot1.Library.Count = 13
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 12
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Kalonian Tusker)
+? Bot1.Library.Count = 10
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Kalonian Tusker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kalonian Tusker.Power = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 9
+Bot1.Hand = Island
+Bot1.Life = 18
+Bot1.Battlefield.Beast Token.Power = 3
+Bot1.Battlefield.Kalonian Tusker.Power = 3

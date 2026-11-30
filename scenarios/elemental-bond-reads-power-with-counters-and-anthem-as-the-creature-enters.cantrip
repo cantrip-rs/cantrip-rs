@@ -1,0 +1,66 @@
+# Elemental Bond reads the entering creature's power as it enters: "Static abilities that raise (or lower) a creature's power
+# are taken into account" (2025-10-02 ruling; CR 603.6a), and the +1/+1 counters it enters with count (CR 614.1c). On turn 1
+# Bot1 casts the Bond and Glorious Anthem, then plays Mutavault - a land, no creature as it enters - and animates it: a 3/3
+# under the Anthem, but it entered as a land and becomes a creature without entering, so nothing draws (hand 0, library 11).
+# On turn 3 Walking Ballista (printed 0/0) is cast with X = 2 and enters with two counters under the Anthem: a 3/3 as it
+# enters, so Bot1 draws. Library: 18 - 7 = 11, the turn 3 draw 10, the Bond's 9; the hand is that card.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Elemental Bond
+Black Lotus
+Glorious Anthem
+Mutavault
+Walking Ballista
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elemental Bond.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot1.Hand.Mutavault.Play
+Bot1.Battlefield.Mutavault.Activate(Ability: Add {C})
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mutavault.Power = 3
+? Bot1.Battlefield.Mutavault.Types = Land; Creature
+? Stack.Count = 0
+? Bot1.Hand.Count = 0
+? Bot1.Library.Count = 11
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: Add {C})
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Power = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 9
+Bot1.Hand = Island
+Bot1.Battlefield.Walking Ballista.Power = 3

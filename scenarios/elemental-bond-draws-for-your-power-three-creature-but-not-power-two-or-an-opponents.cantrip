@@ -1,0 +1,96 @@
+# Elemental Bond: "Whenever a creature you control with power 3 or greater enters, draw a card" (CR 603.6a). Its cost {2}{G}
+# is pinned first: on turn 1 a pool of {U}{B}{R} (every source tapped, no green) cannot cast it, and on turn 3 a pool of
+# exactly {B}{R}{G} casts it and leaves nothing. Then Bot1's Balduvian Bears (2/2, one under the limit) entering draws
+# nothing, Bot2's Kalonian Tusker (3/3, not Bot1's) entering draws nothing, Bot1's Smuggler's Copter (a 3/3 Vehicle, not a
+# creature as it enters) draws nothing, and Bot1's own Kalonian Tusker (exactly 3) draws a card. Hand: 7 - three Moxen = 4;
+# turn 3 draw 5, Emerald, Bond, Forest and Bears 1; turn 5 draw 2, Copter and Tusker 0, +1 = 1. Library: 22 - 7 = 15, two
+# draw steps 13, the Bond's draw 12.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Elemental Bond
+Balduvian Bears
+Kalonian Tusker
+Forest
+Smuggler's Copter
+Forest x13
+
+[Bot2 Deck]
+Black Lotus
+Kalonian Tusker
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{B}{R}
+! Bot1.Hand.Elemental Bond.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{R}{G}
+Bot1.Hand.Elemental Bond.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Bond.Types = Enchantment
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Kalonian Tusker.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Kalonian Tusker.Power = 3
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Kalonian Tusker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Kalonian Tusker.Power = 3
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 12
