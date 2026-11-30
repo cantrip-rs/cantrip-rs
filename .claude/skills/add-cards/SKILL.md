@@ -181,7 +181,9 @@ author. Every check and every break in the loop below goes through it:
 - `card-check.py note "Card Name" "<text>"` records something settled by reading (a mutant that survived because it
   means the same, and why). A note shows DIRTY once the files it was written on change: read it again, then
   `note "Card Name" --replace "<what still holds>"` drops the DIRTY ones and records that (with no text, it only
-  drops them). The ledger file itself is never edited.
+  drops them). `card-check.py drop "Card Name" --break "<words>" --why "<reason>"` (or `--note "<words>"`) takes out
+  one entry nothing else can: a break of code the card no longer calls, or a note that is wrong though its files have
+  not changed; `status` keeps the reason. The ledger file itself is never edited.
 - `break --in` takes any file of the tree, a shared mechanics file included: a decision the card leaves to a shared
   function ("you control" inside a shared search) is broken there, and the card's scenarios must catch it.
 - `card-check.py status "Card Name"` shows every entry as CLEAN, DIRTY or MISSING. Each is tied by hash to the files

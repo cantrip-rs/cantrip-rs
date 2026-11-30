@@ -475,6 +475,29 @@ def cmd_note(args):
     return 0
 
 
+def cmd_drop(args):
+    """Takes one entry out of the ledger and says why: a break of code the card no longer calls (it can neither be
+    replayed nor caught), or a note that was wrong though nothing it was written on has changed. The reason is kept,
+    so a reviewer sees what went and why."""
+    ledger = load(args.card)
+    kind, text = ("breaks", args.what) if args.what else ("notes", args.note)
+    if not text:
+        print("name what to drop: --break \"<words of its description>\" or --note \"<words of the note>\"")
+        return 2
+    key = "what" if kind == "breaks" else "text"
+    found = [e for e in ledger.get(kind, []) if text.lower() in e.get(key, "").lower()]
+    if len(found) != 1:
+        print(f"{len(found)} {kind} match {text!r}; name exactly one:")
+        for e in found:
+            print(f"  {e.get(key, '')}")
+        return 2
+    ledger[kind] = [e for e in ledger[kind] if e is not found[0]]
+    ledger.setdefault("dropped", []).append({"kind": kind, key: found[0].get(key, ""), "why": args.why, "at": now()})
+    save(args.card, ledger)
+    print(f"dropped: {found[0].get(key, '')}")
+    return 0
+
+
 def cmd_status(args):
     ledger, current = load(args.card), inputs(args.card)
     print(f"{args.card}: {len(impl_files(args.card))} implementation file(s), {len(scenario_files(args.card))} scenario(s)")
@@ -497,6 +520,8 @@ def cmd_status(args):
     for n in ledger["notes"]:
         changed = stale(n, current, ("impl", "scen"))
         print(f"  note{' (DIRTY)' if changed else ''}: {n['text']}")
+    for d in ledger.get("dropped", []):
+        print(f"  dropped {d['kind'][:-1]}: {d.get('what') or d.get('text')} - {d['why']}")
     return 0
 
 
@@ -566,10 +591,15 @@ def main():
     p.add_argument("text", nargs="?", default="")
     p.add_argument("--replace", nargs="?", const="", default=None, metavar="TEXT",
                    help="drop the DIRTY notes (written before an edit); the text, if given, is what still holds of them")
+    p = sub.add_parser("drop", help="take one break or note out of the ledger, with the reason")
+    p.add_argument("card")
+    p.add_argument("--break", dest="what", default="", metavar="WORDS", help="words of the break's description")
+    p.add_argument("--note", default="", metavar="WORDS", help="words of the note")
+    p.add_argument("--why", required=True, help="why it no longer belongs (kept in the ledger)")
     args = parser.parse_args()
     return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "breaks": cmd_breaks, "rebreak": cmd_rebreak,
             "wait": cmd_wait,
-            "note": cmd_note}[args.command](args)
+            "note": cmd_note, "drop": cmd_drop}[args.command](args)
 
 
 if __name__ == "__main__":
