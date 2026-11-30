@@ -1,0 +1,80 @@
+# Avenger of Zendikar's landfall ability is a "you may" (CR 603.5): declined on turn 3, no Plant gets a counter; accepted on turn
+# 7, each Plant creature Bot1 controls gets one +1/+1 counter - the Plant token the Avenger made and Wall of Vines, a Plant it did
+# not make (any Plant creature, not only its tokens). Firdoch Core is a Plant too (changeling) but not a creature, Bot2's Wall of Vines is a Plant
+# creature Bot1 does not control, and the Avenger is an Elemental: none of them gets one. Bot2's own land on turn 6 is not a
+# land Bot1 controls: nothing triggers and Bot1 is asked nothing (the refusal after it).
+# Avenger of Zendikar {5}{G}{G}: Creature — Elemental
+#   When this creature enters, create a 0/1 green Plant creature token for each land you control.
+#   Landfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.
+
+[Bot1 Deck]
+Avenger of Zendikar
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Forest
+Wall of Vines
+Forest
+Firdoch Core
+Forest
+Forest x10
+
+[Bot2 Deck]
+Forest
+Wall of Vines
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Avenger of Zendikar.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Vines.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Vines.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Decline
+? Bot1.Battlefield.Plant Token.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Wall of Vines.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Plant Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Plant Token.Power = 1
+Bot1.Battlefield.Wall of Vines.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Firdoch Core.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact
+Bot1.Battlefield.Avenger of Zendikar.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Wall of Vines.Counters.PlusOnePlusOne = (absent)

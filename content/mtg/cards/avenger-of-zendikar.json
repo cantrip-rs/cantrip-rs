@@ -1,0 +1,8 @@
+{
+  "name": "Avenger of Zendikar",
+  "manaCost": "{5}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When this creature enters, create a 0/1 green Plant creature token for each land you control.\nLandfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control."
+}

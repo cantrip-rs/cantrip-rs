@@ -1,0 +1,66 @@
+# Avenger of Zendikar's enters ability makes a 0/1 green Plant creature token for each land its controller controls as it
+# resolves (CR 608.2h). Bot1 has three Forests when it enters; with the ability on the stack Bot2 sacrifices
+# Strip Mine to destroy one of them, so two Plants are made: three would be the count as it triggered, and three again
+# every land on the battlefield (Bot2 keeps one Forest), so a count of either kind fails.
+# Avenger of Zendikar {5}{G}{G}: Creature — Elemental
+#   When this creature enters, create a 0/1 green Plant creature token for each land you control.
+#   Landfall — Whenever a land you control enters, you may put a +1/+1 counter on each Plant creature you control.
+
+[Bot1 Deck]
+Avenger of Zendikar
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Strip Mine
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Avenger of Zendikar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Avenger of Zendikar; Forest; Forest; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plant Token; Plant Token
+Bot1.Battlefield.Plant Token#1.Power = 0
+Bot1.Battlefield.Plant Token#1.Toughness = 1
+Bot1.Battlefield.Plant Token#1.Colors = Green
+Bot1.Battlefield.Plant Token#1.Types = Creature
+Bot1.Battlefield.Plant Token#1.Subtypes = Plant
+Bot2.Battlefield = Forest
