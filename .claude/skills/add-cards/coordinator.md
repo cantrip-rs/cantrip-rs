@@ -39,9 +39,13 @@ core-feature agents and review agents run on Opus. Agents read only what their w
 1. **One card per agent, one lease per card.** Before starting an agent, `card-issues.py next <format>`: an agent
    started on an empty format spends minutes finding that out. Once a day, before the first agents start, run
    `python tools/maintenance/scryfall.py --refresh` from the main checkout: only the coordinator refreshes the shared
-   Scryfall cache, and agents only read it (it is refused in a pool slot). For each card, `acquire` a lease and start a card agent
-   with a token for it: the agent claims the card (`claim --format <format>`, or the card named), implements it,
-   commits, reports and leaves. Its review and fixes follow in the same lease, each agent with its own token (4). When
+   Scryfall cache, and agents only read it (it is refused in a pool slot). For each card, `acquire` a lease, then
+   **claim the card yourself, one lease at a time, in the slot's name** (`card-issues.py --as <slot>-<machine mark>
+   claim --format <format> -n 1`; the mark is the four hex digits `status` shows after this machine's slots), and
+   start a card agent with a token for the lease and the card's name and issue in its prompt: the agent confirms the
+   claim (`claim "Name"`), implements it, commits, reports and leaves. Never start several agents that each run
+   `claim --format` themselves: eight started at once were all given Ancient Copper Dragon and built it eight times
+   (2026-11-29). A token is copied whole into the prompt - it can end in a hyphen or an underscore. Its review and fixes follow in the same lease, each agent with its own token (4). When
    the card has landed, `release`; the next card takes a new lease and a fresh agent: the finished card's history is no
    help to the next one and only costs tokens. Cards go in list order, never pre-sorted by difficulty. The
    coordinator's job is the format and how many leases are out, not the claims, and it releases nothing an agent has
