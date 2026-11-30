@@ -1752,6 +1752,38 @@ impl<'a> Cx<'a> {
         Err(Stop::Suspend)
     }
 
+    /// Whether nothing this run does from here on can matter: it has put a question to a player that it could not stop at
+    /// (`asked_at`: which replacement effect applies first, a "you may ... instead") and goes on only with a default answer
+    /// no one gave, to be wound back to where the question was asked once it ends (`Game::run`) and run again with the
+    /// answer. Every way that run can end is that: one that returns with the question waiting, or stops at a later
+    /// question, which finds it waiting. So the work it would do is thrown away whatever it is - the 2^K draws K "draw two
+    /// cards instead" make of one (#3451) - and is not done.
+    ///
+    /// Only where nothing can keep that work or wind the run back past its question instead: in a frame not written in
+    /// stages (a staged run that stops keeps what it did, `ask_then`), not an announcement (one given up is taken back to
+    /// where it began, `Stop::Cancel`), with no action under way that began before the question (a cast or payment an
+    /// effect makes, a mana ability activated for one, a declaration with costs: a take-back winds it back to its start,
+    /// before the question, `takeback::none_under_way_since_before`), and outside a hypothetical game whose chance is
+    /// enumerated (a speculation or a judge of mana counts the chance operations its runs meet).
+    #[inline]
+    pub(crate) fn past_its_question(&self) -> bool {
+        match self.asked_at {
+            None => false,
+            Some((asked, _)) => self.question_waits_unkept(asked),
+        }
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn question_waits_unkept(&self, asked: Mark) -> bool {
+        let Some(frame) = self.g.state.agenda.get(self.frame) else { return false };
+        frame.pending.is_some()
+            && !frame.staged
+            && !matches!(frame.kind, FrameKind::Act { .. })
+            && self.g.hypothetical_chance.is_none()
+            && takeback::none_under_way_since_before(self.g, asked)
+    }
+
     /// Whether a question shows its player the cards it names (`shown`).
     fn shows(kind: &RequestKind) -> bool {
         matches!(

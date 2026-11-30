@@ -4281,6 +4281,11 @@ pub fn draw_cards_with_receipt(cx: &mut Cx, player: PlayerId, count: u32) -> Vec
 }
 
 fn draw_cards_receipted<const RECEIPT: bool>(cx: &mut Cx, player: PlayerId, count: u32) -> Vec<ObjectId> {
+    // A run going on past a question it could not stop at is thrown away from that question (`Cx::past_its_question`): it
+    // makes no draws, which are the 2^K K "draw two cards instead" make of one, each asking (#3451).
+    if cx.past_its_question() {
+        return Vec::new();
+    }
     let (count, replaced) = if RECEIPT {
         replace::draw_count_with_receipt(cx, player, count)
     } else {
@@ -4288,6 +4293,9 @@ fn draw_cards_receipted<const RECEIPT: bool>(cx: &mut Cx, player: PlayerId, coun
     };
     let mut cards = Vec::new();
     for n in 0..count {
+        if cx.past_its_question() {
+            break;
+        }
         // Cards are drawn one at a time (CR 121.2): what a draw changed with no event (a replacement effect used up) is a
         // point of the game the state triggers see before the next.
         if n > 0 {

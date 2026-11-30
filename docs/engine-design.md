@@ -1405,6 +1405,13 @@ declined leaves the event to the others. Dredge functions in its owner's graveya
 kind of replacement a card there has. A resolved "the next time you would draw a card" is a granted replacement that is used
 up as it applies (`GrantedReplacementDef::once`). A question a `then` asks (which card to discard) suspends a run that cannot
 stop there; the run is wound back to where the question was asked (`Cx::asked_at`), so the question names objects that exist.
+What such a run does after its question, with a default answer no one gave, is thrown away however it ends, so it makes no
+more draws (`Cx::past_its_question`, checked before each draw of an instruction): K "draw two cards instead" and an effect
+that does more than draw (an opponent's Notion Thief) would otherwise walk all 2^K draws before the first question is shown
+(#3451). It stops only where that work is certain to be thrown away: not in a frame written in stages (`Game::ask_then`, whose
+stopped run keeps what it did), not in an announcement, not while an action begun before the question is under way that a
+take-back could wind back to its start (`takeback::action_begins`: a cast or payment an effect makes, a mana ability activated
+for one, a declaration with costs), and not in a hypothetical game that enumerates chance.
 
 A permanent conniving (CR 701.50) is an event of its own, `Proposal::Connive` (`cantrip_mechanics::connive_n` asks `Game::would_connive`
 before it draws; connive 0 is no event, CR 701.50e): "instead you draw a card, then that creature connives" (Leader, Super-Genius)

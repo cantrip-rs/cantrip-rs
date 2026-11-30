@@ -13781,7 +13781,7 @@ fn cast_during_resolution_inner(cx: &mut Cx, card: ObjectId, terms: CastTerms) -
     }
     let mark = cx.s().mark();
     let log_mark = cx.g.log.len();
-    let since = crate::takeback::since(cx.g);
+    let since = crate::takeback::action_begins(cx.g);
     // CR 707.12: it is a copy of the card that is cast, and the card stays where it is. A cast given up reverts the copy too.
     let card = if terms.copy { ops::copy_card(cx, card, player) } else { card };
     let by = CastBy { alternative, paid_by, ..CastBy::default() };
@@ -13848,7 +13848,7 @@ pub fn cast_transformed_during_resolution(cx: &mut Cx, card: ObjectId) -> R<bool
     let Some(player) = cx.resolving().map(|i| i.controller) else { return Ok(false) };
     let mark = cx.s().mark();
     let log_mark = cx.g.log.len();
-    let since = crate::takeback::since(cx.g);
+    let since = crate::takeback::action_begins(cx.g);
     match cast(cx, player, card, WAY_TRANSFORMED, &[], CastTerms { instead: Some(ManaCost::ZERO), ..CastTerms::default() }, CastBy::default(), true) {
         Ok(()) => {
             crate::takeback::finished(cx.g, since);
@@ -13896,7 +13896,7 @@ pub fn cast_face_down_during_resolution(cx: &mut Cx, card: ObjectId) -> R<Option
     let Some(player) = cx.resolving().map(|i| i.controller) else { return Ok(None) };
     let mark = cx.s().mark();
     let log_mark = cx.g.log.len();
-    let since = crate::takeback::since(cx.g);
+    let since = crate::takeback::action_begins(cx.g);
     match cast(cx, player, card, WAY_FACE_DOWN, &[], CastTerms { instead: Some(ManaCost::ZERO), ..CastTerms::default() }, CastBy::default(), true) {
         Ok(()) => {
             crate::takeback::finished(cx.g, since);
@@ -19295,9 +19295,9 @@ fn pay_during_resolution_inner(
                 let from = action.source.expect("source");
                 // A mana ability whose activation is taken back (its cost found unpayable once its mana is paid) is undone,
                 // and the payer asked again.
-                let (mark, log_mark, since) = (cx.s().mark(), cx.g.log.len(), crate::takeback::since(cx.g));
+                let (mark, log_mark, since) = (cx.s().mark(), cx.g.log.len(), crate::takeback::action_begins(cx.g));
                 match activate_mana(cx, payer, from, action.index, action.color, action.color.is_none() && action.mana == Some(Mana::C), &action.targets) {
-                    Ok(()) => { cx.judge_if_due(); refused = false; }
+                    Ok(()) => { crate::takeback::action_over(cx.g, since); cx.judge_if_due(); refused = false; }
                     Err(Stop::Cancel) => { crate::takeback::take_back(cx, mark, log_mark, since); cx.judge_if_due(); }
                     Err(stop) => return Err(stop),
                 }
@@ -19321,7 +19321,7 @@ fn pay_during_resolution_inner(
                 x = x.map(|n| n.saturating_sub(1));
             }
             ActionKind::PayCost => {
-                let (mark, log_mark, asked, since) = (cx.s().mark(), cx.g.log.len(), cx.cursor, crate::takeback::since(cx.g));
+                let (mark, log_mark, asked, since) = (cx.s().mark(), cx.g.log.len(), cx.cursor, crate::takeback::action_begins(cx.g));
                 match pay_announced(cx, payer, source, with, cost, total, life, x.unwrap_or(0), purpose) {
                     // Without an X, what was paid is how many the variable part took (`may_pay_counted`), if it has one.
                     Ok(taken) => {
@@ -19365,9 +19365,10 @@ pub fn activate_mana_ability_of(cx: &mut Cx, player: PlayerId, source: ObjectId,
         let answer = cx.ask_core(player, RequestKind::ActivateManaAbility { source, options: options.clone() }, false)?;
         let Answer::Act(action) = answer else { return Ok(None) };
         let from = action.source.expect("source");
-        let (mark, log_mark, since, asked) = (cx.s().mark(), cx.g.log.len(), crate::takeback::since(cx.g), cx.cursor);
+        let (mark, log_mark, since, asked) = (cx.s().mark(), cx.g.log.len(), crate::takeback::action_begins(cx.g), cx.cursor);
         match activate_mana(cx, player, from, action.index, action.color, action.color.is_none() && action.mana == Some(Mana::C), &action.targets) {
             Ok(()) => {
+                crate::takeback::action_over(cx.g, since);
                 cx.judge_if_due();
                 return Ok(Some(from));
             }

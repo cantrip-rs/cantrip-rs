@@ -107,6 +107,10 @@ pub(crate) struct Trail {
     /// How many casts an effect requires are being made (`CastTerms::if_able`): nothing asked meanwhile may give them up
     /// (`may_take_back`).
     required: u32,
+    /// Where the journal stood as each action under way began that a take-back may wind back to its start (`action_begins`),
+    /// outermost first: a cast or a payment an effect makes, a mana ability activated for one, a declaration of attackers
+    /// or blockers with its costs. One that ended without saying so (left by a question) stays until the run ends.
+    actions: Vec<u32>,
 }
 
 /// Where the trail stood: what an action begun then has added since.
@@ -119,6 +123,8 @@ pub(crate) struct Since {
     fixed: usize,
     /// How many objects the game had.
     objects: usize,
+    /// How many actions were under way (`Trail::actions`).
+    actions: usize,
 }
 
 impl Since {
@@ -172,6 +178,7 @@ impl Takeback {
         t.fixed.clear();
         t.committing = false;
         t.required = 0;
+        t.actions.clear();
         if !self.search.is_empty() {
             self.end_searches();
         }
@@ -187,9 +194,30 @@ impl Takeback {
 }
 
 /// Where the trail stands now.
-pub(crate) fn since(g: &Game) -> Since {
+fn since(g: &Game) -> Since {
     let t = &g.takeback.trail;
-    Since { runs: t.runs.len(), asks: t.asks.len(), pays: t.pays.len(), riders: t.riders.len(), fixed: t.fixed.len(), objects: g.state.objects.len() }
+    Since { runs: t.runs.len(), asks: t.asks.len(), pays: t.pays.len(), riders: t.riders.len(), fixed: t.fixed.len(), objects: g.state.objects.len(), actions: t.actions.len() }
+}
+
+/// An action begins that a take-back may wind back to where the journal stands now (CR 733.1): where the trail stands, for
+/// `finished` or `take_back` to end it with.
+pub(crate) fn action_begins(g: &mut Game) -> Since {
+    let since = since(g);
+    let mark = g.state.mark().0;
+    g.takeback.trail.actions.push(mark);
+    since
+}
+
+/// The action begun at `since` is over, neither finished as a payment nor taken back (a mana ability activated as an effect
+/// or a payment asks): no take-back winds back to its start any more.
+pub(crate) fn action_over(g: &mut Game, since: Since) {
+    g.takeback.trail.actions.truncate(since.actions);
+}
+
+/// Whether no action still under way began before the journal's `mark`: then nothing the run goes on to do can be taken back
+/// to before it (`take_back` reverts only to an action's start).
+pub(crate) fn none_under_way_since_before(g: &Game, mark: Mark) -> bool {
+    g.takeback.trail.actions.iter().all(|&m| m >= mark.0)
 }
 
 /// A step of an action's own payment, begun at `from` in the history, is paid (CR 601.2h, 602.2b): what it did that made
@@ -229,6 +257,7 @@ pub(crate) fn committing(g: &mut Game, on: bool) {
 /// The action begun at `since` was made: what its payment fixed (`paid`) is no part of whatever the run goes on to do.
 pub(crate) fn finished(g: &mut Game, since: Since) {
     g.takeback.trail.fixed.truncate(since.fixed);
+    g.takeback.trail.actions.truncate(since.actions);
 }
 
 /// A mana ability's activation begins.
@@ -633,6 +662,7 @@ fn truncate(g: &mut Game, since: Since) {
     t.fixed.truncate(since.fixed);
     t.open.retain(|&r| r < since.runs);
     t.paying.retain(|&p| p < since.pays);
+    t.actions.truncate(since.actions);
 }
 
 /// Spends mana from `player`'s pool for a mana ability's payment of its own mana cost, as `GameState::spend_mana` does,

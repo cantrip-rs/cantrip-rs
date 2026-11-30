@@ -69,6 +69,19 @@ static THIEF: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Draw two cards": a spell whose resolution makes the draws.
+static DRAW_TWO: CardDef = CardDef {
+    name: "Draw Two",
+    types: TypeSet::of(&[CardType::Instant]),
+    spell: spell(&[], draw_two),
+    ..CardDef::BLANK
+};
+
+fn draw_two(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.draw(item.controller, 2);
+    Ok(())
+}
+
 fn an_opponent_would_draw(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::Draw(d) if d.player != asker.controller)
 }
@@ -118,10 +131,10 @@ fn game_dredging(doublers: usize, library: usize) -> Game {
     game
 }
 
-/// `game`, the second player with each of `theirs` on the battlefield and `their_library` Fillers in their library.
-fn game_with(doublers: usize, others: &[&'static CardDef], library: usize, theirs: &[&'static CardDef], their_library: usize) -> Game {
+/// The board of `game_with`, with no frame on the agenda.
+fn board(doublers: usize, others: &[&'static CardDef], library: usize, theirs: &[&'static CardDef], their_library: usize) -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&FILLER, &DOUBLER, &SKIPPER, &WINNER, &GAINER, &THIEF, &MAY_SKIPPER, &DREDGER])));
+        Box::leak(Box::new(CardTable::new([&FILLER, &DOUBLER, &SKIPPER, &WINNER, &GAINER, &THIEF, &MAY_SKIPPER, &DREDGER, &DRAW_TWO])));
     let deck: Vec<CardId> = std::iter::repeat_n(table.id_of(&FILLER), 7 + library).collect();
     let their_deck: Vec<CardId> = std::iter::repeat_n(table.id_of(&FILLER), their_library).collect();
     let mut game = Game::new(table, &Setup { decks: vec![deck, their_deck], ..Default::default() });
@@ -130,6 +143,12 @@ fn game_with(doublers: usize, others: &[&'static CardDef], library: usize, their
         let id = game.state.push_obj(Obj::new(table.id_of(def), controller, Zone::BATTLEFIELD));
         game.state.zone_push(Zone::BATTLEFIELD, id);
     }
+    game
+}
+
+/// `game`, the second player with each of `theirs` on the battlefield and `their_library` Fillers in their library.
+fn game_with(doublers: usize, others: &[&'static CardDef], library: usize, theirs: &[&'static CardDef], their_library: usize) -> Game {
+    let mut game = board(doublers, others, library, theirs, their_library);
     game.state.frame_push(Frame::new(FrameKind::Settle));
     let at = game.state.agenda.len() - 1;
     let answers = vec![Answer::Index(0); 2 << doublers.min(16)];
@@ -255,4 +274,105 @@ fn dredge_is_offered_at_every_draw_while_the_library_has_cards() {
     assert_eq!(draw_one(&mut g), (0, 7 + 8));
     assert_eq!(g.state.zone(Zone::library(ME)).len(), 20 - 8);
     assert_eq!(g.state.zone(Zone::graveyard(ME)).len(), 1 + 8);
+}
+
+const THEM: PlayerId = PlayerId(1);
+
+/// The first player draws one card in a run with no answers given yet, as `Game::run` makes it: the cards each player
+/// drew while the run went on, and whether a question waits.
+fn draw_one_unanswered(game: &mut Game) -> (usize, usize, bool) {
+    let frame = game.state.agenda.len() - 1;
+    game.state.update_frame(frame, |f| f.answers.clear());
+    let mut cx = Cx { g: game, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    crate::ops::draw_cards(&mut cx, ME, 1);
+    let waiting = cx.s().agenda[frame].pending.is_some();
+    (game.history().drawn(ME), game.history().drawn(THEM), waiting)
+}
+
+/// #3451: twelve doublers and an opponent's "you draw a card instead" (Notion Thief's kind) meet the first draw, and its
+/// controller is asked which applies first (CR 616.1). The run can't stop there; what it goes on to do is thrown away and
+/// redone with the answer (`Game::run`), so it makes no more draws - not the 4,096 the doublers make of the draw with the
+/// first effect taken each time, each of them the opponent's.
+#[test]
+fn a_run_past_its_question_makes_no_more_draws() {
+    let mut g = board(12, &[], 10, &[&THIEF], 5000);
+    g.state.frame_push(Frame::new(FrameKind::Settle));
+    assert_eq!(draw_one_unanswered(&mut g), (0, 0, true));
+}
+
+/// The same draw in a run with an action under way since before its question (a payment an effect makes, a cast during a
+/// resolution): a take-back can wind the run back to where the action began, before the question, so what it does after the
+/// question is not certain to be thrown away, and it goes on as before - 64 draws, the opponent's, from six doublers.
+#[test]
+fn a_run_past_its_question_inside_an_action_begun_before_it_goes_on() {
+    let mut g = board(6, &[], 10, &[&THIEF], 100);
+    g.state.frame_push(Frame::new(FrameKind::Settle));
+    let _ = crate::takeback::action_begins(&mut g);
+    assert_eq!(draw_one_unanswered(&mut g), (0, 64, true));
+}
+
+/// The same in a frame written in stages, whose run keeps what it did when it stops (`Game::ask_then`): it goes on as before.
+#[test]
+fn a_staged_run_past_its_question_goes_on() {
+    let mut g = board(6, &[], 10, &[&THIEF], 100);
+    g.state.frame_push(Frame::new(FrameKind::Settle));
+    let at = g.state.agenda.len() - 1;
+    g.state.update_frame(at, |f| f.staged = true);
+    assert_eq!(draw_one_unanswered(&mut g), (0, 64, true));
+}
+
+/// The same in an announcement (a cast or an activation, whose run a take-back winds back to where it began, before the
+/// question, `Stop::Cancel`): it goes on as before.
+#[test]
+fn an_announcement_past_its_question_goes_on() {
+    let mut g = board(6, &[], 10, &[&THIEF], 100);
+    g.state.frame_push(Frame::new(FrameKind::Act { player: ME }));
+    assert_eq!(draw_one_unanswered(&mut g), (0, 64, true));
+}
+
+/// A game where the first player's "draw two cards" is about to resolve, over a frame that waits on a question nobody
+/// answers, so `Game::run` stops there once the resolution and what follows it are done.
+fn resolving(mut game: Game) -> Game {
+    let mut stop = Frame::new(FrameKind::Settle);
+    let id = game.state.request_id();
+    stop.pending = Some(Request { id, player: THEM, kind: RequestKind::May { source: ObjectId::NONE, purpose: Purpose::Band }, may_cancel: false });
+    game.state.frame_push(stop);
+    let card = game.cards.id_of(&DRAW_TWO);
+    let spell = game.state.push_obj(Obj::new(card, ME, Zone::STACK));
+    game.state.zone_push(Zone::STACK, spell);
+    game.state.stack_push(crate::actions::stack_item(StackKind::Spell, spell, AbilityRef::spell(card), ME, &[]));
+    let serial = game.state.stack.last().expect("the spell").serial;
+    game.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
+    game
+}
+
+/// #3451, CR 616.1: a stop of the work done past a question changes nothing the players see. "Draw two cards" resolves with
+/// three doublers and an opponent's "you draw a card instead": every question is put to the player as it was, each answered
+/// in turn (an order mixing first, last and middle effects), and the game they lead to is the one the same answers give
+/// when each is known as the run reaches its question - the run that never goes past a question, and so never stops early.
+#[test]
+fn the_questions_and_the_game_after_each_answer_are_those_of_a_run_given_every_answer() {
+    let mut asked = resolving(board(3, &[], 10, &[&THIEF], 40));
+    asked.run();
+    let mut answers: Vec<(Option<PlayerId>, Answer)> = Vec::new();
+    while asked.state.agenda.len() > 1 {
+        let request = asked.pending().expect("a question").clone();
+        let RequestKind::ChooseReplacement { sources, .. } = &request.kind else { panic!("asked {:?}", request.kind) };
+        let answer = Answer::Index(((answers.len() * 7 + 3) % sources.len()) as u8);
+        answers.push((Some(request.player), answer.clone()));
+        asked.answer(request.id, request.player, answer).expect("a legal answer");
+    }
+    // A question at each draw met by two or more effects: the first draw given to the opponent's at once (one question);
+    // the second to a doubler, whose two draws are the opponent's and another doubler's, whose two meet the last doubler and
+    // the opponent's, and then the opponent's alone (five).
+    assert_eq!(answers.len(), 6);
+    assert_eq!((asked.history().drawn(ME), asked.history().drawn(THEM)), (0, 5));
+    let mut given = resolving(board(3, &[], 10, &[&THIEF], 40));
+    let at = given.state.agenda.len() - 1;
+    given.state.update_frame(at, |f| f.answers = answers.clone());
+    given.run();
+    assert_eq!(given.state.agenda.len(), 1, "every question was answered by the answers given");
+    assert!(asked.state == given.state, "the same game");
+    let events = |g: &Game| g.log.iter().map(|r| r.event).collect::<Vec<_>>();
+    assert_eq!(events(&asked), events(&given));
 }

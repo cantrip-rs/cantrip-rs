@@ -1167,7 +1167,7 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
         // declared again.
         let mark = cx.s().mark();
         let log_mark = cx.g.log.len();
-        let since = crate::takeback::since(cx.g);
+        let since = crate::takeback::action_begins(cx.g);
         // An active player who has left declares nothing, and the turn goes on without them (CR 800.4j).
         let Some(Answer::Attack(attacks)) = cx.ask_rule(active, kind.clone())? else { return Ok(()) };
         // CR 508.1e: the bands among them, announced before they tap.
@@ -1229,6 +1229,7 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
                 AttackOption::Exert => ops::exert(cx, o.attacker, active),
             }
         }
+        crate::takeback::action_over(cx.g, since);
         break (attacks, bands, options);
     };
     let (attacks, bands, options) = attacks;
@@ -1856,7 +1857,7 @@ fn declare_paid_blocks(cx: &mut Cx, declarer: PlayerId, defender: PlayerId, mut 
     loop {
         let mark = cx.s().mark();
         let log_mark = cx.g.log.len();
-        let since = crate::takeback::since(cx.g);
+        let since = crate::takeback::action_begins(cx.g);
         // A defending player who has left blocks with nothing (CR 800.4a), whoever was declaring for them.
         if cx.s().player(defender).lost {
             return Ok(None);
@@ -1865,6 +1866,7 @@ fn declare_paid_blocks(cx: &mut Cx, declarer: PlayerId, defender: PlayerId, mut 
         let RequestKind::DeclareBlockers { requirements, .. } = &mut kind else { return Ok(Some(blocks)) };
         let total = requirements.total_cost(&blocks);
         if total.is_zero() {
+            crate::takeback::action_over(cx.g, since);
             return Ok(Some(blocks));
         }
         // The payment is shown as for the first permanent asking it, and for the creatures whose blocks cost something.
