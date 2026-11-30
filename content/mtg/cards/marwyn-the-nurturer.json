@@ -1,0 +1,8 @@
+{
+  "name": "Marwyn, the Nurturer",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another Elf you control enters, put a +1/+1 counter on Marwyn.\n{T}: Add an amount of {G} equal to Marwyn's power."
+}

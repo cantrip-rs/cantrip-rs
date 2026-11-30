@@ -1,0 +1,67 @@
+# Marwyn, the Nurturer {2}{G}: "{T}: Add an amount of {G} equal to Marwyn's power." On turn 1 a pool of {U}{B}{R} cannot cast it
+# (its {G}); with a Mox Emerald's {G} too it is cast for exactly three, leaving {R}, and summoning sick it cannot tap (CR 302.6). On
+# turn 3 Sarkhan's Resolve makes it a 4/4, and tapped while Grizzly Bears is being paid for (a mana ability, no stack, CR 605.3a) it
+# adds {G}{G}{G}{G}, two of which pay for the Bears. On turn 5 Depower makes it a -3/1 and it adds no mana (CR 107.1b).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Marwyn, the Nurturer
+Sarkhan's Resolve
+Grizzly Bears
+Depower
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {U}{B}{R}
+! Bot1.Hand.Marwyn, the Nurturer.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Marwyn, the Nurturer.Cast(Spend: G, U, B)
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Pass
+! Bot1.Battlefield.Marwyn, the Nurturer.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sarkhan's Resolve.Cast
+Bot1.Modes(Target creature gets +3/+3 until end of turn)
+Bot1.Target(Bot1.Battlefield.Marwyn, the Nurturer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Marwyn, the Nurturer.Power = 4
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Marwyn, the Nurturer.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Depower.Cast(Bot1.Battlefield.Marwyn, the Nurturer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Marwyn, the Nurturer.Power = -3
+Bot1.Battlefield.Marwyn, the Nurturer.Activate
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Marwyn, the Nurturer.Tapped = true

@@ -1,0 +1,72 @@
+# Marwyn, the Nurturer: "Whenever another Elf you control enters, put a +1/+1 counter on Marwyn." Artificial Evolution
+# replaces Elf with Goblin in Marwyn's text for good (CR 612.1), its type line too: the word is read through Marwyn's own
+# words, so on turn 1 Raging Goblin entering adds a counter and on turn 3 Llanowar Elves adds none. On turn 5 Temporal
+# Tribulation exiles Marwyn and the Elves, and at the end step they return together as new objects (CR 400.7): the new
+# Marwyn's text says Elf again, and it sees the Elves entering beside it (all permanents, the newcomers included, are
+# checked, CR 603.6a): one counter, a 2/2 Elf Druid.
+
+[Bot1 Deck]
+Black Lotus
+Marwyn, the Nurturer
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Artificial Evolution
+Raging Goblin
+Llanowar Elves
+Temporal Tribulation
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Marwyn, the Nurturer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Marwyn, the Nurturer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Marwyn, the Nurturer.Subtypes = Druid; Goblin
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Marwyn, the Nurturer.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Marwyn, the Nurturer.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Temporal Tribulation.Cast
+Bot1.Target(Bot1.Battlefield.Marwyn, the Nurturer; Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Exile = Llanowar Elves; Marwyn, the Nurturer
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Marwyn, the Nurturer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Marwyn, the Nurturer.Power = 2
+Bot1.Battlefield.Marwyn, the Nurturer.Subtypes = Druid; Elf
+Bot1.Battlefield = Llanowar Elves; Marwyn, the Nurturer; Mox Emerald; Mox Ruby; Mox Sapphire; Raging Goblin
