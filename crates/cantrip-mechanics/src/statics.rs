@@ -97,6 +97,22 @@ pub fn attacking_creatures_you_control(view: &dyn LayerQuery, source: ObjectId, 
         && state.attackers.iter().any(|a| a.id == affected)
 }
 
+/// "Creatures you control" while "you control a [land type]" (CR 613.1f) as `StaticDef::affects`, `SUBTYPE` a `Subtype` as `u16`
+/// (`lands::sub`), for a card whose static ability functions only from its owner's graveyard (CR 113.6b, 604.1). A card in a
+/// graveyard has no controller, so "you" is its owner (CR 109.5, 108.4a) - never the affected creature's controller: a creature
+/// that owner controls, while that owner controls a permanent of the subtype as the earlier layers made it. The subtype is read
+/// through the words of the source's text (CR 612.2). The Judgment Incarnations print it: Anger (Mountain) and Wonder (Island),
+/// and Valor (Plains), Filth (Swamp) and Brawn (Forest).
+pub fn your_creatures_while_you_control_subtype<const SUBTYPE: u16>(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    let state = q.state();
+    let you = state.obj(source).owner;
+    if !so_far.is(CardType::Creature) || state.obj(affected).controller != you {
+        return false;
+    }
+    let word = q.words(source).subtype(crate::lands::printed(SUBTYPE));
+    state.battlefield().iter().any(|&id| state.obj(id).controller == you && q.chars(id).has_subtype(word))
+}
+
 /// "Attacking [subtype]s you control" (CR 506.4, 613.1f) as `StaticDef::affects`, `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): an
 /// attacking creature of the source's controller that is that creature type as the earlier layers made it, the type read
 /// through the words of the source's text (CR 612.2). Dark Leo & Shredder (Ninjas) and Crossway Troublemakers (Vampires) print it.
