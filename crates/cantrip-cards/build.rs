@@ -50,6 +50,9 @@ fn main() {
             writeln!(out, "    cards.extend({m}::EXTRA.iter().copied());").unwrap();
         }
     }
+    // The emblem the rules give a player the Ring tempts (CR 701.54c): one definition for every card that tempts, registered
+    // once here rather than by each of them.
+    out.push_str("    cards.push(&cantrip_mechanics::the_ring::THE_RING);\n");
     // Cards that are their characteristics alone; a card's own file, pushed first, wins over its entry there.
     // Only a card's name is a card's: a token named for its subtypes (CR 111.4) never stands for a card.
     out.push_str("    let named: std::collections::HashSet<&str> = cards.iter().filter(|c| c.oracle).map(|c| c.name).collect();\n");

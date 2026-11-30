@@ -321,6 +321,8 @@ mod multi_block_tests;
 #[cfg(test)]
 mod blocked_transition_tests;
 #[cfg(test)]
+mod the_ring_tests;
+#[cfg(test)]
 mod room_door_tests;
 #[cfg(test)]
 mod play_permission_tests;
