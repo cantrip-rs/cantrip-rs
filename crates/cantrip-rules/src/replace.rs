@@ -394,6 +394,7 @@ static NO_REPLACEMENT: ReplacementDef = ReplacementDef {
     applies: nothing_applies,
     apply: nothing_done,
     then: None,
+    draws: 0,
     afterward: None,
     damage: None,
     plus: None,
@@ -456,15 +457,70 @@ fn graveyard_replaces_draws(cx: &Cx, player: PlayerId) -> bool {
         })
 }
 
-/// Whether every draw `player` has left would only repeat the attempt from an empty library already made (CR 121.4): the
-/// library has no cards in it (CR 108.2b: a token there is none) and was drawn from (or no draw can happen, CR 121.2b), and no effect would replace a draw of this
-/// player's (CR 121.6): an unrelated replacement effect in the game does not defeat the stop, only one that applies to
-/// this draw does (Hullbreacher).
+/// Whether every draw `player` has left of the instruction under way changes nothing (CR 121.4, 121.6): the library has no
+/// cards in it (CR 108.2b: a token there is none), and each effect that would replace the next draw (CR 121.6a), one of the
+/// effects not yet applied to the event these draws are part of (`Cx::lineage`, CR 614.5), does nothing but turn it into
+/// draws of this same player's, or into none (`only_redraws`) - an unrelated replacement effect in the game does not
+/// defeat the stop, only one that applies to this draw does (Hullbreacher, Laboratory Maniac; never dredge, which needs
+/// cards in the library, CR 702.52b). Then, with the game
+/// otherwise just as it is (nothing those effects do changes it), every draw left and every draw those effects make of it
+/// is replaced by more of the same or attempted from the empty library, which draws nothing, triggers nothing (no card
+/// is drawn: "whenever you draw a card" and the history's count of cards drawn see none, CR 614.6) and changes nothing
+/// once an attempt has been made: the player has attempted to draw from it (CR 704.5b) - or no draw can happen at all
+/// (CR 121.2b, 614.17c). Nor does any if one of the effects replaces the draw with nothing (Living Conundrum's "skip that
+/// draw"): it applies to every one of those draws in turn until it has replaced it, so none is ever attempted. K "draw two
+/// cards instead" make one draw 2^K (CR 614.5); from an empty library all but the first attempt are these.
+///
+/// Nor does a draw an effect makes in place of a draw (`Cx::lineage`) once the game has ended (CR 104.1): Laboratory
+/// Maniac's "you win the game instead" of the first attempt among a doubler's 2^K. The draws of the instruction itself
+/// go on as before after the game has ended, as the rest of the resolution does; the first of them that asks which effect
+/// applies first leaves the run there, the game over (`Game::run`).
 pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: PlayerId) -> bool {
-    cx.s().library_top(player).is_none()
-        && (cx.s().player(player).drew_from_empty || crate::static_rules::cant_draw(cx, cx.cards(), player, 1))
-        && !graveyard_replaces_draws(cx, player)
-        && (!possible(cx, None) || candidates(cx, &Proposal::Draw(CardDraw { player, replaced: false }), &[], None, [None; 8]).is_empty())
+    if cx.s().library_top(player).is_some() {
+        return false;
+    }
+    if cx.s().is_over() && !cx.lineage.is_empty() {
+        return true;
+    }
+    let attempted = cx.s().player(player).drew_from_empty || crate::static_rules::cant_draw(cx, cx.cards(), player, 1);
+    // A card in the graveyard whose ability replaces draws (dredge) is judged with the rest, by `candidates`: dredge needs
+    // cards in the library to mill (CR 702.52b), so it never replaces a draw from an empty one.
+    if !graveyard_replaces_draws(cx, player) && !possible(cx, None) {
+        return attempted;
+    }
+    let draw = Proposal::Draw(CardDraw { player, replaced: false });
+    let mut skips = false;
+    for c in candidates(cx, &draw, &cx.lineage, None, [None; 8]) {
+        match only_redraws(cx, &c, &draw) {
+            Some(skip) => skips |= skip,
+            None => return false,
+        }
+    }
+    attempted || skips
+}
+
+/// What an effect that would replace `draw` makes of it, where that is only draws of the same player's: `Some(true)` where
+/// it replaces the draw with none (Living Conundrum's), `Some(false)` where with draws of that player's (Thought
+/// Reflection's `ReplacementDef::draws`); `None` where it does anything else or may (a "you may", a `then`, a lasting
+/// effect a spell or ability made, any of the rules' own). A printed effect does nothing to the game but reshape the event
+/// (a query) and what its `then` and `draws` say.
+fn only_redraws(cx: &Cx, c: &Candidate, draw: &Proposal) -> Option<bool> {
+    let Proposal::Draw(CardDraw { player, .. }) = *draw else { return None };
+    let _others = cx.others_text();
+    if c.origin != Origin::Printed {
+        return None;
+    }
+    let def = printed_replacement(cx, c.source, c.index);
+    if def.then.is_some() || def.afterward.is_some() || def.optional.is_some() || printed_controller(cx, c.source, c.index, draw) != player {
+        return None;
+    }
+    let asker = Asker { instance: None, source: c.source, controller: player, by: printed_link(cx, c.source, c.index), spell: false };
+    let mut after = *draw;
+    def.reshape(cx, &asker, &mut after);
+    match after {
+        Proposal::Draw(d) if d.player == player => Some(d.replaced && def.draws == 0),
+        _ => None,
+    }
 }
 
 fn subject_of(proposal: &Proposal) -> Option<ObjectId> {
@@ -1719,6 +1775,10 @@ fn apply_printed(cx: &mut Cx, proposal: &mut Proposal, source: ObjectId, index: 
     if let Some(then) = then {
         let after = *proposal;
         run_then(cx, applied, source, controller, |cx| then(cx, &asker, &before, &after));
+    }
+    // "Draw two cards instead" (CR 121.6): the effect's controller's draws, made as it applies, as a `then`'s are.
+    if def.draws > 0 {
+        run_then(cx, applied, source, controller, |cx| crate::ops::draw_cards(cx, controller, def.draws));
     }
     // The rest of the modified event, once the event has happened (CR 614.6): kept until the move or creation is announced.
     if let Some(afterward) = def.afterward {
@@ -3160,7 +3220,7 @@ mod tests {
     static DOUBLER: CardDef = CardDef {
         name: "Doubler",
         types: TypeSet::of(&[CardType::Enchantment]),
-        replacements: &[replacement(ReplacementKind::Draw, you_would_draw, instead, "draws two cards instead").then(draw_two)],
+        replacements: &[replacement(ReplacementKind::Draw, you_would_draw, instead, "draws two cards instead").draws(2)],
         ..CardDef::BLANK
     };
     /// "If you would draw a card, you gain 1 life instead."

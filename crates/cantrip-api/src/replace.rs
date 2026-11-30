@@ -547,6 +547,13 @@ pub struct ReplacementDef {
     pub mana_types: Option<fn(&dyn Query, &Asker, ObjectId, PlayerId) -> Vec<Mana>>,
     /// Game operations the effect performs as it applies (see [`ReplacementThen`]).
     pub then: Option<ReplacementThen>,
+    /// "Draw two cards instead" (CR 121.6, 614.1a): how many cards the effect's controller draws in place of the draw it
+    /// replaces, drawn by the engine as the effect applies, as a `then` would draw them - each meeting the effects that have
+    /// not yet had their opportunity at the draw (CR 614.5), so two such effects make four. 0 for none. All such an effect
+    /// does is said here, so the engine knows that a draw it alone would replace, from a library with no cards in it, can
+    /// make nothing but more attempts to draw from it (CR 121.4; `cantrip_rules::replace::draws_only_repeat_an_attempt_from_an_empty_library`).
+    /// Thought Reflection's, Alhammarret's Archive's.
+    pub draws: u32,
     /// Game operations of the modified event that follow the event itself (CR 614.6): "that player instead puts that land onto
     /// the battlefield then sacrifices a land" (Land Equilibrium). The event goes on as the effects leave it, and once it has
     /// happened and been announced - the object where it went, with everything else that moved with it (CR 101.4) - this is
@@ -758,6 +765,7 @@ impl ReplacementDef {
         fixed_mana: None,
         mana_types: None,
         then: None,
+        draws: 0,
         afterward: None,
         damage: None,
         plus: None,

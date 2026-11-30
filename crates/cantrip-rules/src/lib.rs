@@ -279,6 +279,8 @@ mod token_plus_tests;
 #[cfg(test)]
 mod token_capacity_tests;
 #[cfg(test)]
+mod draw_doubler_tests;
+#[cfg(test)]
 mod effect_text_tests;
 #[cfg(test)]
 mod resolved_damage_rule_tests;

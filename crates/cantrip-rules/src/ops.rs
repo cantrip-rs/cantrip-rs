@@ -4291,8 +4291,9 @@ fn draw_cards_receipted<const RECEIPT: bool>(cx: &mut Cx, player: PlayerId, coun
         // Cards are drawn one at a time (CR 121.2): what a draw changed with no event (a replacement effect used up) is a
         // point of the game the state triggers see before the next.
         if n > 0 {
-            // CR 121.4: with the library empty and the attempt already made, and no effect to replace or forbid a draw,
-            // each draw left only repeats it - an instruction for 2^32 or more cards (Mathemagics) ends here.
+            // CR 121.4: with the library empty and the attempt already made, and no effect to replace or forbid a draw but
+            // ones that only make more draws of it, each draw left only repeats it - an instruction for 2^32 or more cards
+            // (Mathemagics) ends here, and so do the 2^K draws K "draw two cards instead" make of one.
             if replace::draws_only_repeat_an_attempt_from_an_empty_library(cx, player) {
                 break;
             }

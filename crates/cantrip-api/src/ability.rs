@@ -1330,6 +1330,13 @@ impl ReplacementDef {
         ReplacementDef { then: Some(then), ..self }
     }
 
+    /// "... draw `count` cards instead" (CR 121.6, 614.1a): the effect's controller draws them in place of the draw it
+    /// replaces (`ReplacementDef::draws`).
+    pub const fn draws(self, count: u32) -> ReplacementDef {
+        assert!(matches!(self.kind, ReplacementKind::Draw), "only a draw replacement draws cards instead");
+        ReplacementDef { draws: count, ..self }
+    }
+
     /// What the modified event does once the event itself has happened (CR 614.6): "instead puts that land onto the
     /// battlefield then sacrifices a land" (`ReplacementDef::afterward`).
     pub const fn afterward(self, afterward: ReplacementThen) -> ReplacementDef {

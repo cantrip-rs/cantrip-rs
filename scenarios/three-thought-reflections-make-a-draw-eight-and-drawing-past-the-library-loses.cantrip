@@ -1,0 +1,82 @@
+# Three Thought Reflections: each "draw two cards instead" gets one opportunity at a draw and at the draws that replace it
+# (CR 614.5), so with three a draw is 2 x 2 x 2 = 8 draws, each its own (CR 121.2). Bot1 casts one on turn 1, one on turn 3
+# (its draw step drawing two) and one on turn 5 (its draw step drawing four); turn 7's draw step draws exactly eight, and
+# leaves two cards in the library. Ancestral Recall then has Bot1 draw three: 24 draws, of which the first two take the
+# library's last cards and the third attempts to draw from the empty library (CR 121.4, 614.11: the replacement applies to
+# it all the same). The rest only repeat that attempt (#3449). Bot1 loses at the next check of state-based actions
+# (CR 704.5b, 104.3c).
+
+[Bot1 Deck]
+Island
+Sol Ring
+Black Lotus
+Mox Sapphire
+Mox Jet
+Thought Reflection
+Thought Reflection
+Island
+Mox Emerald
+Thought Reflection
+Island
+Ancestral Recall
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thought Reflection.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thought Reflection.Cast
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 0
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thought Reflection.Cast
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 2
+? Bot1.Library.Count = 10
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 10
+? Bot1.Library.Count = 2
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+
+[Expect]
+Result = Bot2 won
+Bot1.LostTo = EmptyLibrary
+Bot1.Hand.Count = 10
+Bot1.Library.Count = 0

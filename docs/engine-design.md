@@ -1390,7 +1390,17 @@ replacement effect replaces it (CR 614.17c) - then the `Proposal::Draw` replacem
 What an effect does instead is its `then`, done as it applies (CR 121.6b); the draws and the rest it makes are the modified
 event, and meet only the effects that have not yet had their one opportunity at the event (CR 614.5): `Cx::lineage` carries the
 effects applied so far into them, so two "draw two cards instead" make four, and a Notion Thief on each side returns the card
-to its drawer. A "you may ... instead" (`ReplacementDef::optional`, dredge, Abundance) asks its question as it would apply, and
+to its drawer. "Draw two cards instead" says so in `ReplacementDef::draws` (built with `.draws(2)`), not in a `then`: the
+engine makes those draws itself, and so knows all the effect does. That is what lets K of them (Thought Reflection's copies,
+2^K draws of one) end: every draw that takes a card is made, each its own (CR 121.2), but once the library has no cards in it
+and the player has attempted to draw from it (CR 121.4, 704.5b), a draw left of an instruction that only such effects would
+replace - effects that make nothing of a draw but more draws of the same player, or none (Living Conundrum's skip, which leaves
+no attempt at all) - is more of the same attempt: it draws nothing, triggers nothing, is in no count of cards drawn, and is
+not made (`replace::draws_only_repeat_an_attempt_from_an_empty_library`, judged between the draws of each instruction,
+nested ones included, against the effects not yet applied, `Cx::lineage`). An effect that does anything else with a draw
+(Hullbreacher's Treasure, Laboratory Maniac's win, a "you may") keeps every draw made, as do a `then` and a lasting effect
+(dredge, which needs cards in the library to mill, CR 702.52b, never applies to a draw from an empty one);
+once the game has ended (CR 104.1), the draws an effect makes in place of a draw are not made either. A "you may ... instead" (`ReplacementDef::optional`, dredge, Abundance) asks its question as it would apply, and
 declined leaves the event to the others. Dredge functions in its owner's graveyard (`ReplacementDef::in_graveyard`), the one
 kind of replacement a card there has. A resolved "the next time you would draw a card" is a granted replacement that is used
 up as it applies (`GrantedReplacementDef::once`). A question a `then` asks (which card to discard) suspends a run that cannot
