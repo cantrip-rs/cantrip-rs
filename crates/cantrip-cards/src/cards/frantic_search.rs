@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::choose;
+use cantrip_mechanics::untap;
 use cantrip_mechanics::discard_chosen;
 use cantrip_oracle as oracle;
 
@@ -8,9 +8,7 @@ use cantrip_oracle as oracle;
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.draw(item.controller, 2);
     discard_chosen(g, item.controller, item.object, 2)?;
-    let lands: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).is(CardType::Land)).collect();
-    let chosen = choose::cards(g, item.controller, item.object, Purpose::Untap, lands, 3, true)?;
-    g.untap_together(&chosen);
+    untap::up_to_lands(g, item.object, item.controller, 3)?;
     Ok(())
 }
 

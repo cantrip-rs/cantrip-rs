@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, delayed, effects, targets, tokens};
+use cantrip_mechanics::{delayed, effects, targets, tokens, untap};
 use cantrip_oracle as oracle;
 
 /// +1: draw a card, then "at the beginning of the next end step, untap up to two lands" (CR 603.7), created as the ability
@@ -13,10 +13,7 @@ fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// Untap up to two lands, chosen as the delayed ability resolves and not targeted: any lands on the battlefield, tapped or
 /// not, nothing asked when there are none.
 fn untap_two_lands(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let lands: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).is(CardType::Land)).collect();
-    let chosen = choose::cards(g, item.controller, item.object, Purpose::Untap, lands, 2, true)?;
-    g.untap_together(&chosen);
-    Ok(())
+    untap::up_to_lands(g, item.object, item.controller, 2)
 }
 
 /// -3: put target nonland permanent into its owner's library third from the top (a token simply ceases to exist).
