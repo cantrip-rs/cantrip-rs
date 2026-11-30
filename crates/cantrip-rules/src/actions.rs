@@ -1128,7 +1128,7 @@ fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &
     }
     // Exiling cards with N or more mana symbols of a color among their costs: payable only if the graveyard's cards of that
     // color, the source apart, have that many between them - or a mana ability could put more there.
-    if let Some((color, n)) = cost.exile_symbols {
+    if let Some((color, n)) = symbol_cost(cx, source, cost) {
         let total: u32 = symbol_exiles(cx, controller, source, color).iter().map(|&c| cx.mana_symbols(c, color)).sum();
         if total < n as u32 && !fed().graveyard_may_grow() {
             return false;
@@ -1798,7 +1798,7 @@ fn choose_hand_exiles(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Co
 /// Collect evidence N (CR 701.59a): the cards, with total mana value N or more, that a cost exiles from the graveyard;
 /// always asked. None of `taken`, the cards another cost of the same payment exiles, is among them (CR 601.2h, 118.3).
 fn choose_evidence(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Cost, taken: &[ObjectId]) -> R<Vec<ObjectId>> {
-    let (cards, values, minimum, symbols) = if let Some((color, n)) = cost.exile_symbols {
+    let (cards, values, minimum, symbols) = if let Some((color, n)) = symbol_cost(cx, source, cost) {
         let cards: Vec<ObjectId> = symbol_exiles(cx, player, source, color).into_iter().filter(|c| !taken.contains(c)).collect();
         let values: Vec<u32> = cards.iter().map(|&c| cx.mana_symbols(c, color)).collect();
         (cards, values, u32::from(n), Some(color))
@@ -1820,8 +1820,18 @@ fn choose_evidence(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Cost,
     }
 }
 
+/// What a cost exiling cards with N or more mana symbols of a color among their mana costs asks (`Cost::exile_symbols`): the
+/// color as the words of `source`'s text have it now, and N. The cost's two color words - which cards it may exile and which
+/// of their symbols count - are words of that text, which a text-changing effect changes (CR 612.1, 612.2): Sleight of Mind
+/// changing "black" to "red" on Baron Helmut Zemo makes it "any number of red cards ... fifteen or more red mana symbols". Read
+/// through `Query::words` of the source, as a cost's filter reads a color it names (`Asker::source`), wherever the cost is
+/// judged or paid.
+fn symbol_cost(cx: &Cx, source: ObjectId, cost: &Cost) -> Option<(Color, u8)> {
+    cost.exile_symbols.map(|(printed, n)| (Query::words(cx, source).color(printed), n))
+}
+
 /// The cards of `player`'s graveyard a cost counting mana symbols of `color` may exile: those of that color, the source apart
-/// (Baron Helmut Zemo's "any number of black cards").
+/// (Baron Helmut Zemo's "any number of black cards"). `color` is the cost's as its source's words have it (`symbol_cost`).
 fn symbol_exiles(cx: &Cx, player: PlayerId, source: ObjectId, color: Color) -> Vec<ObjectId> {
     cx.s().zone(Zone::graveyard(player)).iter().copied().filter(|&c| c != source && cx.chars(c).colors.has(color)).collect()
 }
@@ -3619,7 +3629,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
                         cx.s().zone(Zone::hand(player)).iter().filter(|&&id| id != spell && !taken.contains(&id) && filter(cx, &asker, id)).count() >= usize::from(n)
                     }
                     CostPart::Evidence | CostPart::ExileSymbols => {
-                        if let Some((color, n)) = cost.exile_symbols {
+                        if let Some((color, n)) = symbol_cost(cx, asker.source, cost) {
                             symbol_exiles(cx, player, spell, color).into_iter().filter(|id| !taken.contains(id)).map(|id| cx.mana_symbols(id, color)).sum::<u32>() >= u32::from(n)
                         } else {
                             cx.s().zone(Zone::graveyard(player)).iter().copied().filter(|id| *id != spell && !taken.contains(id)).map(|id| cx.mana_value(id)).sum::<u32>() >= cost.collect_evidence
@@ -20700,6 +20710,10 @@ mod random_discard_cost_tests;
 #[cfg(test)]
 #[path = "collect_evidence_x_tests.rs"]
 mod collect_evidence_x_tests;
+
+#[cfg(test)]
+#[path = "symbol_exile_words_tests.rs"]
+mod symbol_exile_words_tests;
 
 #[cfg(test)]
 #[path = "resolution_x_tests.rs"]

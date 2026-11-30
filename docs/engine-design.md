@@ -2155,7 +2155,10 @@ A cost that exiles graveyard cards by a total other than mana value is `Cost::ex
 from your graveyard with fifteen or more black mana symbols among their mana costs", Baron Helmut Zemo's boast): the same
 `CollectEvidence` choice, offered the graveyard's cards of the color with each one's symbols of it (`Query::mana_symbols`, as
 devotion counts them, CR 700.5) as its values; the prompt's `kind` names what is counted. The cards it exiled, as they are in
-exile, are the activated ability's `Query::cost_objects`.
+exile, are the activated ability's `Query::cost_objects`. The color is a word of its source's text, used twice (the cards it
+may exile, the symbols they count): wherever the cost is judged or paid it is read through the source's words
+(`actions::symbol_cost`, `Query::words`), as a cost's filter reads a color it names, so Sleight of Mind turning "black" to
+"green" on Zemo makes both green (CR 612.1, 612.2).
 
 ### Actions: the source's own option, and what made it possible
 

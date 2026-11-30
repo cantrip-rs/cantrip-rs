@@ -1,0 +1,62 @@
+# Baron Helmut Zemo: "Boast - Exile any number of black cards from your graveyard with fifteen or more black mana symbols among
+# their mana costs: ..." Sleight of Mind turns both of the cost's "black" words to "green" (CR 612.1, 612.2), and the graveyard's
+# only black card is Dark Ritual (one black symbol): the green cost is judged and paid with green alone, at every step of the
+# payment, so three Gigantosaurus ({G}x5), fifteen green symbols, pay it though there are not fifteen black symbols to be had.
+# Zemo comes down on turn 1 (Mox Jet into Dark Ritual), and Bazaar of Baghdad discards two Gigantosaurus on turn 1 and the
+# third on turn 3. Sleight of Mind turns black to green on Zemo, Zemo attacks and boasts, exiling the three, and Bot1 casts one
+# copy, a Gigantosaurus token.
+
+[Bot1 Deck]
+Bazaar of Baghdad
+Mox Jet
+Mox Sapphire
+Dark Ritual
+Baron Helmut Zemo
+Sleight of Mind
+Swamp
+Gigantosaurus
+Gigantosaurus
+Gigantosaurus
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Bazaar of Baghdad.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Hand.Baron Helmut Zemo.Cast
+Bot1.Pass
+Bot1.Battlefield.Bazaar of Baghdad.Activate
+Bot1.Pass
+Bot1.Choose(Gigantosaurus#1; Gigantosaurus#2; Swamp)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bazaar of Baghdad.Activate
+Bot1.Pass
+Bot1.Choose(Gigantosaurus; Island#1; Island#2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Baron Helmut Zemo)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot1.Attack(Baron Helmut Zemo > Bot2)
+Bot1.Battlefield.Baron Helmut Zemo.Activate
+Bot1.Choose(Gigantosaurus#1; Gigantosaurus#2; Gigantosaurus#3)
+Bot1.Choose(Gigantosaurus)
+Bot1.Choose()
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Baron Helmut Zemo; Bazaar of Baghdad; Gigantosaurus; Mox Jet; Mox Sapphire
+Bot1.Battlefield.Gigantosaurus.Token = true
+Bot1.Graveyard = Sleight of Mind; Island; Island; Swamp; Dark Ritual
+Exile = Gigantosaurus; Gigantosaurus; Gigantosaurus
+Bot2.Life = 17
+Stack.Count = 0
