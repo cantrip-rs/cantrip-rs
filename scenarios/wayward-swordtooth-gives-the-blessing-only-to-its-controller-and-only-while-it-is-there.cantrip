@@ -1,0 +1,101 @@
+# Ascend gives the city's blessing only to the controller of a permanent with ascend (CR 702.131b; the ruling: ten permanents and
+# no permanent with ascend give nothing). Turn 1, with {W}{W}{W}{W}{U}{B}{R} and no green source, Bot1 can't cast its Swordtooth
+# ({2}{G}); it controls ten permanents - four Moxen and six Warrior tokens from Secure the Wastes - and no blessing. Bot2 casts
+# its own Wayward Swordtooth on turn 2 with five permanents. Turn 3, the drawn Forest pays for Bot1's Swordtooth, which arrives: Bot1 has the blessing at once, Bot2 does not. So Bot2's Swordtooth may not attack on turn 4, and on turn 5
+# may not block Bot1's, which attacks for 5: "you" is each Swordtooth's own controller. Turn 6, Bot2 takes Bot1's Swordtooth
+# with Control Magic: under Bot2, who has no blessing, it may neither attack on turn 8 (untapped, and Bot2's since that turn began) nor block Bot1's Warrior on turn 9,
+# though its owner has the blessing - "you" is its controller as attackers and blockers are declared, not its owner.
+
+[Bot1 Deck]
+Wayward Swordtooth
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Secure the Wastes
+Forest
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Memnite
+Wayward Swordtooth
+Island
+Island
+Control Magic
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Wayward Swordtooth.Cast(Mana: short)
+Bot1.Hand.Secure the Wastes.Cast(X: 6)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+? Bot1.CitysBlessing = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Wayward Swordtooth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wayward Swordtooth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.CitysBlessing = true
+? Bot2.CitysBlessing = (absent)
+[T4 Bot2.Main1]
+! Bot2.Attack(Wayward Swordtooth > Bot1)
+Bot2.Attack()
+[T5 Bot1.Main1]
+Bot1.Attack(Wayward Swordtooth > Bot2)
+! Bot2.Block(Bot2.Battlefield.Wayward Swordtooth > Bot1.Battlefield.Wayward Swordtooth)
+Bot2.Block()
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Wayward Swordtooth)
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+! Bot2.Attack(Bot2.Battlefield.Wayward Swordtooth#2 > Bot1)
+Bot2.Attack()
+[T9 Bot1.Main1]
+Bot1.Attack(Warrior Token > Bot2)
+! Bot2.Block(Bot2.Battlefield.Wayward Swordtooth#2 > Warrior Token)
+Bot2.Block()
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.CitysBlessing = true
+Bot2.CitysBlessing = (absent)
+Bot2.Life = 14
+Bot2.Battlefield.Count = 9

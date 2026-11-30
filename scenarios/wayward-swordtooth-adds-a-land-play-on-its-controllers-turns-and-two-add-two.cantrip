@@ -1,0 +1,57 @@
+# "You may play an additional land on each of your turns" (CR 305.2, 505.6b; the ruling: cumulative with a second Swordtooth).
+# Turn 1, with one Wayward Swordtooth, Bot1 plays a second Forest and is refused a third. Turn 2, Bot2 plays one Island and is
+# refused a second: the land play is Bot1's alone. Turn 3, with two Swordtooths (the second cast, then Ancestral Recall draws
+# three Forests), Bot1 plays three Forests and is refused a fourth.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Mox Jet
+Mox Sapphire
+Wayward Swordtooth
+Wayward Swordtooth
+Ancestral Recall
+Forest
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wayward Swordtooth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wayward Swordtooth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Bot1.Hand = Forest
+Bot2.Battlefield = Island

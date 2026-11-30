@@ -1,0 +1,93 @@
+# Wayward Swordtooth ({2}{G} 5/5 Dinosaur; ascend; "can't attack or block unless you have the city's blessing", CR 702.131,
+# 508.1c, 509.1b). Turn 1, off Forest, Mox Emerald, Mox Jet and Mox Pearl, it costs {2}{G} and leaves {G}; the second Forest is its
+# additional land (the {W} and {B} named for the generic mana, the {G} for {G}). Bot1 controls nine permanents on turn 5 (lands, Moxen, Memnite, Ornithopter): no blessing, and Swordtooth may
+# neither attack then (Bot1's Memnite does, for 1) nor block Bot2's Memnite on turn 6 (Ornithopter does): the restriction is
+# Swordtooth's alone, and Bot2's Memnite attacks with no blessing. Turn 7's Forest is the tenth permanent: the blessing comes with the land
+# play, with no stack (CR 702.131b). Turn 8, Shatter takes Bot1 back to nine permanents: the blessing is kept for the rest of the
+# game (CR 702.131b and the ruling), so Swordtooth blocks and kills Memnite, and on turn 9 attacks for 5.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Memnite
+Wayward Swordtooth
+Forest
+Ornithopter
+Forest
+Island x10
+
+[Bot2 Deck]
+Mountain
+Memnite
+Mountain
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wayward Swordtooth.Cast(Spend: W, B, G)
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Pass
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 9
+? Bot1.CitysBlessing = (absent)
+! Bot1.Attack(Wayward Swordtooth > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Wayward Swordtooth > Memnite)
+Bot1.Block(Ornithopter > Memnite)
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Count = 10
+? Bot1.CitysBlessing = true
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Jet)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 9
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Wayward Swordtooth > Memnite)
+[T8 Bot2.Main2]
+? Bot2.Graveyard = Memnite; Shatter
+[T9 Bot1.Main1]
+Bot1.Attack(Wayward Swordtooth > Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot1.CitysBlessing = true
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Wayward Swordtooth.Types = Creature
+Bot1.Battlefield.Wayward Swordtooth.Subtypes = Dinosaur
+Bot1.Battlefield.Wayward Swordtooth.Power = 5
+Bot1.Battlefield.Wayward Swordtooth.Toughness = 5
+Bot2.Graveyard = Memnite; Shatter
