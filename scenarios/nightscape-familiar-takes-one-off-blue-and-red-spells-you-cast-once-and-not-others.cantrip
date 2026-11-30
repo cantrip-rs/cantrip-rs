@@ -1,0 +1,80 @@
+# Nightscape Familiar: "Blue spells and red spells you cast cost {1} less to cast" (CR 601.2f, 118.7a). Each cast is paid
+# with exactly the mana it should cost and the pool checked empty right after. Turn 1: Mox Jet and Mox Pearl pay the
+# Familiar ({1}{B}); Horned Turtle ({2}{U}, blue) costs {1}{U}, Mox Sapphire and Mox Ruby. Turn 2: Bot2's own Horned
+# Turtle is not Bot1's spell and costs its full {2}{U}, three sources. Turn 3: Kraum ({2}{U}{R}, blue and red) costs {1} less
+# once, not twice (the ruling of 2022-12-08): {1}{U}{R}, three Moxen. Turn 5: Goblin Piker ({1}{R}, red) costs {R}, Mox Ruby
+# alone; a second Nightscape Familiar ({1}{B}, black) is not reduced and takes Mox Jet and Mox Pearl.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Nightscape Familiar
+Horned Turtle
+Goblin Piker
+Kraum, Violent Cacophony
+Nightscape Familiar
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Horned Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nightscape Familiar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Horned Turtle.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Horned Turtle.Cast
+? Bot2.Mana =
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kraum, Violent Cacophony.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nightscape Familiar.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Goblin Piker; Horned Turtle; Kraum, Violent Cacophony; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Nightscape Familiar; Nightscape Familiar
+Bot2.Battlefield = Island; Horned Turtle; Mox Pearl; Mox Sapphire

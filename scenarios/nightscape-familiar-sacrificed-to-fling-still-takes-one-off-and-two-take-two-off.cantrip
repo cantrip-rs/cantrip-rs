@@ -1,0 +1,67 @@
+# Two rulings on Nightscape Familiar's "Blue spells and red spells you cast cost {1} less to cast" (CR 601.2f, 601.2h,
+# 118.7a). Turn 1: sacrificed to pay Fling's additional cost, the Familiar still takes {1} off it (the ruling of
+# 2004-10-04: the total cost is locked in before it is paid), so Fling ({1}{R}) costs {R}, Mox Ruby alone, and deals the
+# Familiar's 1. Turns 3 and 5: two more Familiars; turn 7: the effect is cumulative (the ruling of 2004-10-04), so Horned
+# Turtle ({2}{U}) costs {U}, Mox Sapphire alone. Each cast is paid out of the pool, which is empty after it.
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Nightscape Familiar
+Fling
+Nightscape Familiar
+Nightscape Familiar
+Horned Turtle
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nightscape Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fling.Cast(Bot2)
+Bot1.Choose(Nightscape Familiar)
+? Bot1.Mana =
+? Bot1.Graveyard = Nightscape Familiar
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nightscape Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nightscape Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Horned Turtle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Horned Turtle; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Nightscape Familiar; Nightscape Familiar; Swamp
+Bot1.Graveyard = Fling; Nightscape Familiar
+Bot2.Life = 19

@@ -1,0 +1,58 @@
+# Sleight of Mind changes Nightscape Familiar's "Blue" to "green" (CR 612.1, 612.2): green spells Bot1 casts now cost {1}
+# less and blue ones do not. Turn 1: the Familiar off Mox Jet and Mox Pearl; Sleight of Mind ({U}, blue but with no generic
+# mana to take off, CR 118.7a) still costs Mox Sapphire's {U}; then Bear Cub ({1}{G}) costs {G}, Mox Emerald alone. Turn 3:
+# Horned Turtle ({2}{U}) costs all of {2}{U}, three Moxen, and the pool is empty after each cast.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Nightscape Familiar
+Sleight of Mind
+Bear Cub
+Horned Turtle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nightscape Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Nightscape Familiar)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bear Cub.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Horned Turtle.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Bear Cub; Horned Turtle; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Nightscape Familiar
+Bot1.Battlefield.Nightscape Familiar.Power = 1
+Bot1.Battlefield.Nightscape Familiar.Toughness = 1
+Bot1.Battlefield.Nightscape Familiar.ManaValue = 2
+Bot1.Battlefield.Nightscape Familiar.Colors = Black

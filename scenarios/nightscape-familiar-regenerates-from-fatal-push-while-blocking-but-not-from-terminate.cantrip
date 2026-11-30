@@ -1,0 +1,82 @@
+# Nightscape Familiar's "{1}{B}: Regenerate this creature" (CR 701.19a). Turn 1: with only Island and Mox Sapphire
+# untapped (two blue mana, no black) the ability is refused. Turn 4: the Familiar blocks Bot2's Goblin Piker (2/1); Bot2
+# casts Fatal Push on it and Bot1, at instant speed on Bot2's turn, pays {1}{B} with Swamp and Island (the pool empty
+# after). Fatal Push's destruction is replaced: the Familiar is tapped and removed from combat (CR 701.19a, 506.4), so it deals
+# no damage to the Piker, which survives, and the Piker stays blocked (CR 509.1h), so Bot1 takes none. In the second main
+# phase Bot2's Terminate ("It can't be regenerated", CR 701.19c) destroys it despite a new shield.
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Nightscape Familiar
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Ruby
+Goblin Piker
+Swamp
+Fatal Push
+Terminate
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nightscape Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nightscape Familiar.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot1.Block(Nightscape Familiar > Goblin Piker)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Fatal Push.Cast(Bot1.Battlefield.Nightscape Familiar)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Nightscape Familiar.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 4
+? Step = Blockers
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Nightscape Familiar.Tapped = true
+? Bot2.Battlefield.Goblin Piker.Tapped = true
+? Bot1.Life = 20
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Nightscape Familiar)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Nightscape Familiar.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Nightscape Familiar
+Bot2.Battlefield = Goblin Piker; Mox Ruby; Swamp; Swamp
+Bot1.Life = 20

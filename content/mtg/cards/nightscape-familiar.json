@@ -1,0 +1,8 @@
+{
+  "name": "Nightscape Familiar",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Blue spells and red spells you cast cost {1} less to cast.\n{1}{B}: Regenerate this creature."
+}
