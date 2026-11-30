@@ -1,0 +1,114 @@
+# Inexorable Tide: "Whenever you cast a spell, proliferate." Bot2's spells (Moxen, a kicked Everflowing Chalice, Greenbelt
+# Rampager, which gives Bot2 {E} as it returns to hand) trigger nothing: only spells the Tide's controller casts do (CR 603.2).
+# Each of Bot1's spells - a creature, an artifact, a sorcery - triggers it, and the trigger goes on the stack above the spell
+# and resolves first (CR 603.3, 405.5): while proliferating, Icatian Javelineers is still on the stack, so its javelin counter
+# is not there yet. Proliferate (CR 701.34a) lets Bot1 choose any number of the permanents and players that have a counter,
+# whoever controls them: first Bot2 alone (its Chalice left out keeps one charge counter), then Bot1's Javelineers and Bot2's
+# Chalice (Bot2 left out keeps two energy), then nothing at all ("any number" includes none), and last the Javelineers and Bot2
+# together - the Javelineers, with a javelin and a +1/+1 counter from Honor by then, gets one more of each kind.
+
+[Bot1 Deck]
+Inexorable Tide
+Black Lotus
+Mox Ruby
+Mox Jet
+Plains
+Icatian Javelineers
+Honor
+Mox Pearl
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Everflowing Chalice
+Mox Emerald
+Greenbelt Rampager
+Forest x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Inexorable Tide.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Greenbelt Rampager.Cast
+? Stack = Greenbelt Rampager
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Energy = 1
+? Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Icatian Javelineers.Cast
+? Stack = Inexorable Tide; Icatian Javelineers
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack = Icatian Javelineers
+? Bot2.Energy = 2
+? Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Icatian Javelineers.Counters.Javelin = 1
+Bot1.Hand.Mox Pearl.Cast
+? Stack = Inexorable Tide; Mox Pearl
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Icatian Javelineers; Bot2.Battlefield.Everflowing Chalice)
+? Stack = Mox Pearl
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Icatian Javelineers.Counters.Javelin = 2
+? Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 2
+? Bot2.Energy = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honor.Cast(Icatian Javelineers)
+? Stack = Inexorable Tide; Honor
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack = Honor
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Icatian Javelineers.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Icatian Javelineers.Counters.Javelin = 2
+? Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 2
+? Bot2.Energy = 2
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Icatian Javelineers; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Icatian Javelineers.Counters.Javelin = 3
+Bot1.Battlefield.Icatian Javelineers.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot2.Energy = 3
+Bot1.Energy = 0

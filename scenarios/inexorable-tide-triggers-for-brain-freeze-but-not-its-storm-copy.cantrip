@@ -1,0 +1,52 @@
+# Inexorable Tide triggers on Mox Sapphire's cast with no permanent or player holding a counter: the trigger goes on the stack
+# above the Mox and resolves doing nothing (CR 701.34a: there is nothing to choose). Then Brain Freeze, an instant and the second
+# spell Bot1 casts this turn, triggers it again. Bot1 puts the storm trigger above the Tide's, so it resolves first and puts one
+# copy on the stack - a copy is not cast (CR 707.10, 702.40a), so no third Tide trigger goes above it: the stack is the copy,
+# the Tide's trigger and Brain Freeze. The two Brain Freezes mill Bot2 six cards: library 25 - 7 - 1 - 6 = 11.
+
+[Bot1 Deck]
+Inexorable Tide
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Brain Freeze
+Island x10
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Inexorable Tide.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+? Stack = Inexorable Tide; Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+? Stack = Mox Sapphire
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot2)
+Bot1.Triggers(Inexorable Tide; Brain Freeze)
+? Stack = Brain Freeze; Inexorable Tide; Brain Freeze
+Bot1.Pass
+Bot2.Pass
+? Stack = Brain Freeze; Inexorable Tide; Brain Freeze
+[Expect]
+Stack.Count = 0
+Bot2.Library.Count = 11

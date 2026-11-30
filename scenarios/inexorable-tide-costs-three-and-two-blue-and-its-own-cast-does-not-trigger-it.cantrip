@@ -1,0 +1,46 @@
+# Inexorable Tide costs {3}{U}{U}. Five Moxen with one blue among them can't cast it; an Island and four Moxen (two blue, three
+# other) pay it exactly and leave the pool empty, with Mox Pearl untapped. "Whenever you cast a spell" is a triggered ability of
+# a permanent, working only on the battlefield (CR 113.6, 603.2): while the Tide itself is being cast it is on the stack, not the battlefield, so its own cast
+# triggers nothing and the Tide is alone on the stack.
+
+[Bot1 Deck]
+Inexorable Tide
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Inexorable Tide.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Inexorable Tide.Cast
+? Bot1.Mana =
+? Stack = Inexorable Tide
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Inexorable Tide.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
