@@ -1,0 +1,56 @@
+# Simic Ascendancy: "Whenever one or more +1/+1 counters are put on a creature you control" asks what the permanent is
+# immediately after the counters are put (CR 603.10, 603.2). Haunted Screen's "{7}: Put seven +1/+1 counters on this
+# artifact. It becomes a 0/0 Spirit creature in addition to its other types" puts the counters on a noncreature artifact and
+# only then makes it a creature: when they were put it was no creature, so the Ascendancy gets no growth counter - though
+# the Screen is a 7/7 creature with them once the ability has resolved, before any trigger could be put on the stack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Channel
+Simic Ascendancy
+Haunted Screen
+Island x10
+
+[Bot2 Deck]
+Plains x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Channel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Simic Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Channel.Activate
+Bot1.Hand.Haunted Screen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Channel.Activate
+Bot1.Battlefield.Haunted Screen.Activate(Ability: seven)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Haunted Screen.Power = 7
+
+[Expect]
+Bot1.Battlefield.Haunted Screen.Types = Artifact; Creature
+Bot1.Battlefield.Haunted Screen.Counters.PlusOnePlusOne = 7
+Bot1.Battlefield.Simic Ascendancy.Counters.Growth = (absent)
+Bot1.Life = 12

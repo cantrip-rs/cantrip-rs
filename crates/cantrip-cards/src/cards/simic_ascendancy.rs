@@ -1,27 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::YOUR_UPKEEP;
+use cantrip_mechanics::triggers::{YOUR_UPKEEP, plus_one_counters_put_on_a_creature_you_control};
 use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
-/// "Whenever one or more +1/+1 counters are put on a creature you control" (CR 122.6, 603.2c): put by anyone's effect, on a
-/// permanent that was a creature as they were put (the event's `types`, never a card in another zone) under this ability's
-/// controller's control - one entering with them included (CR 122.6, the ruling). The number is the event's: as many as the
-/// replacement effects left (CR 614.1a), doubled ones counted. The core records one event for the +1/+1 counters put on one
-/// creature at once, so each creature is a trigger of its own: counters put on two creatures at once trigger it twice, each
-/// with its own number (CR 603.2c).
-fn plus_one_counters_put_on_a_creature_you_control(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::CountersPut { object, kind: CounterKind::PlusOne, amount, types, .. }
-            if types.has(CardType::Creature) && q.controller(*object) == me.controller =>
-        {
-            Some(Fired { subject: Target::Object(*object), data: [*amount as u32, 0] })
-        }
-        _ => None,
-    }
-}
-
-/// "Put that many growth counters on this enchantment." (CR 122.1): none once it has left the battlefield, as a new object it
-/// is another (CR 400.7).
+/// "Put that many growth counters on this enchantment." (CR 122.1): the number of +1/+1 counters put on that creature, after
+/// replacement effects, from the shared trigger (`plus_one_counters_put_on_a_creature_you_control`); none once the enchantment
+/// has left the battlefield, as a new object it is another (CR 400.7).
 fn that_many_growth_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_counters(item.object, CounterKind::Growth, item.data[0] as i32);
     Ok(())
@@ -48,7 +32,8 @@ pub static CARD: CardDef = CardDef {
             when_asked(EventMask::COUNTERS, plus_one_counters_put_on_a_creature_you_control),
             that_many_growth_counters,
             "Whenever one or more +1/+1 counters are put on a creature you control, put that many growth counters on this enchantment.",
-        ),
+        )
+        .sums_per_subject(),
         triggered(
             YOUR_UPKEEP,
             win_the_game,
