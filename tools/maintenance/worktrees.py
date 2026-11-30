@@ -65,7 +65,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 sys.dont_write_bytecode = True  # no __pycache__ left in tools/maintenance
 
-TOKEN_LIFE = datetime.timedelta(minutes=2)
+TOKEN_LIFE = datetime.timedelta(minutes=10)  # a coordinator writes the agent's whole prompt between making its token and starting it
 STALE = datetime.timedelta(hours=6)  # a lease or member this old is listed by reconcile
 LOCK_WAIT = 30.0
 LOCK_STALE = 300.0  # a lock file this old is left by a killed command, and broken
