@@ -327,6 +327,23 @@ pub fn types_view(types: TypeSet) -> Vec<CardTypeView> {
     TYPE_ORDER.iter().filter(|(t, _)| types.has(*t)).map(|(_, v)| *v).collect()
 }
 
+/// The spells a "cast as though they had flash" permission names (`EffectKind::CastAsThoughFlash`), as Oracle text words them:
+/// "spells" for every card type a spell can have (`cantrip_mechanics::effects::cast_spells_as_though_flash_this_turn`), otherwise
+/// its types ("sorcery spells", "instant and sorcery spells", "artifact, creature, and sorcery spells").
+fn flash_spells_text(types: TypeSet) -> String {
+    if types == TypeSet::of(&CardType::ALL) {
+        return "spells".to_string();
+    }
+    let words: Vec<String> = types.iter().map(|t| t.name().to_lowercase()).collect();
+    let list = match words.as_slice() {
+        [] => "no".to_string(),
+        [one] => one.clone(),
+        [a, b] => format!("{a} and {b}"),
+        [rest @ .., last] => format!("{}, and {last}", rest.join(", ")),
+    };
+    format!("{list} spells")
+}
+
 pub fn supertypes_view(s: Supertypes) -> Vec<SupertypeView> {
     let mut out = Vec::new();
     if s.legendary {
@@ -1035,6 +1052,9 @@ impl<'a> Projector<'a> {
                 EffectKind::LifeTotalCantChange(q) if q == p => {
                     format!("{} life total can't change", if p == self.viewer { "Your" } else { "Their" })
                 }
+                // "You may cast [sorcery] spells as though they had flash" (CR 702.8a, 611.2c): a permission about the player, on no
+                // object (Borne Upon a Wind, Teferi, Time Raveler's +1).
+                EffectKind::CastAsThoughFlash(types) if e.controller == p => format!("{you} may cast {} as though they had flash", flash_spells_text(types)),
                 _ => continue,
             };
             summary.pending_effects.push(format!("{text}{}.", self.effect_until_text(e)));

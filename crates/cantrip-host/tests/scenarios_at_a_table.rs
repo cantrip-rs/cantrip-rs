@@ -1019,6 +1019,41 @@ fn an_additional_land_play_is_shown_to_both_seats_and_gone_after_the_turn() {
     assert_eq!(seen, [0, 1, 0, 1, 2], "the extra plays were shown, in order: none, one (turn 1), none (turn 2), one then two (turn 3)");
 }
 
+/// Each seat's view of what it says beside the life total of `about` (0 or 1) of a "cast as though they had flash" permission
+/// (`EffectKind::CastAsThoughFlash`), as the scenario `name` plays at a table: each change of `viewer` 0's and 1's line in turn,
+/// with nothing ever said of the other player.
+fn flash_permission_lines(name: &str) -> Vec<(Option<String>, Option<String>)> {
+    let line = |views: &[cantrip_host::protocol::PlayerView; 2], viewer: usize, about: usize| {
+        views[viewer].players[about].pending_effects.iter().find(|f| f.contains("as though they had flash")).cloned()
+    };
+    let mut seen: Vec<(Option<String>, Option<String>)> = Vec::new();
+    play_looking(name, |_, views, _| {
+        assert!(line(views, 0, 1).is_none() && line(views, 1, 1).is_none(), "Bot2 is told it may cast spells as though they had flash");
+        let now = (line(views, 0, 0), line(views, 1, 0));
+        if seen.last() != Some(&now) {
+            seen.push(now);
+        }
+        false
+    });
+    seen
+}
+
+/// Teferi, Time Raveler's +1, "until your next turn, you may cast sorcery spells as though they had flash" (CR 702.8a, 611.2c),
+/// is a permission about the player, on no object, so it is said beside Bot1's life total from its resolution - "You" to
+/// Bot1, "They" to Bot2 - with its card types and its own duration.
+#[test]
+fn teferis_sorcery_flash_permission_is_shown_to_both_seats() {
+    let sorceries = (
+        Some("You may cast sorcery spells as though they had flash until your next turn.".to_string()),
+        Some("They may cast sorcery spells as though they had flash until Bot1's next turn.".to_string()),
+    );
+    assert_eq!(
+        flash_permission_lines("teferi-time-raveler-plus-one-lets-a-sorcery-be-cast-on-the-opponents-upkeep"),
+        [(None, None), sorceries],
+        "Teferi's +1 was shown with its types and duration"
+    );
+}
+
 /// A delayed ability waiting for a step of its controller's next turn (Kav Landseeker's) is said for where things stand: from
 /// turn 3, when it is made, through the turn Bot1 skips with Time Vault (turn 5, not taken, CR 614.10a), Bot1 is told "on your
 /// next turn" and Bot2 "on their next turn"; during turn 6, the turn it waits for, both are told "this turn's end step", not
