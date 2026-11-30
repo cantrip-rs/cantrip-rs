@@ -1,0 +1,40 @@
+# "Red" in Electro, Assaulting Battery's "You don't lose unspent red mana as steps and phases end" is a color word of its
+# text (CR 612.1, 612.2): Sleight of Mind changes it to green. Casting it, an instant, triggers Electro's "add {R}" (a mana
+# symbol, still red). That {R} and Mox Ruby's empty as the main phase ends, and Mox Emerald's {G} stays, into Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Electro, Assaulting Battery
+Sleight of Mind
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Electro, Assaulting Battery.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Electro, Assaulting Battery)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {R}{R}{G}
+[T1 Bot1.BeginCombat]
+? Bot1.Mana = {G}
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Mana = {G}
+Bot1.Graveyard = Sleight of Mind; Black Lotus

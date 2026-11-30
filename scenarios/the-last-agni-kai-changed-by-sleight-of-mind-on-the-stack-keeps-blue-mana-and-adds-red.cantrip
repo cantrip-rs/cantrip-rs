@@ -1,0 +1,56 @@
+# The Last Agni Kai on the stack: Sleight of Mind changes the color word "red" of "you don't lose unspent red mana" to blue
+# (CR 612.1, 612.2). It resolves with that text: Grizzly Bears fights Memnite, 1 excess damage adds {R} (a mana symbol, still
+# red), and until end of turn its controller keeps blue mana, not red. As the main phase ends, the {R} left over from Black
+# Lotus and the {R} it added empty, and Mox Sapphire's {U} stays - until the turn ends.
+
+[Bot1 Deck]
+Mox Emerald x2
+Grizzly Bears
+Black Lotus
+The Last Agni Kai
+Mox Sapphire x2
+Sleight of Mind
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Last Agni Kai.Cast
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Memnite)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.The Last Agni Kai)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{R}{R}
+? Bot2.Graveyard = Memnite
+[T3 Bot1.BeginCombat]
+? Bot1.Mana = {U}
+[T4 Bot2.Upkeep]
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = The Last Agni Kai; Sleight of Mind; Black Lotus
+Stack.Count = 0

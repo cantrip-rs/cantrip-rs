@@ -14,9 +14,10 @@ const PAY_X: Question = Question::new(
 
 /// "You don't lose unspent red mana as steps and phases end" (CR 106.4, 500.5): its controller's red mana, restricted or not
 /// (the rulings), stays in their pool while Electro is on the battlefield. Once he leaves, it is lost as the step or phase
-/// that is under way ends.
-fn keeps_red(_: &dyn Query, asker: &Asker, player: PlayerId, mana: Mana) -> bool {
-    player == asker.controller && mana == Mana::R
+/// that is under way ends. "Red" is a color word, read through Electro's words (CR 612.1, 612.2): a text change makes it
+/// another color's mana that is kept.
+fn keeps_red(q: &dyn Query, asker: &Asker, player: PlayerId, mana: Mana) -> bool {
+    player == asker.controller && mana == q.words(asker.source).color(Color::Red).mana()
 }
 
 /// "Add {R}": a triggered ability that adds mana and doesn't trigger from a mana ability is not a mana ability. It uses the

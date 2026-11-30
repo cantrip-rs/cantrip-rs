@@ -1,0 +1,40 @@
+# "Red" in Ozai, the Phoenix King's "If you would lose unspent mana, that mana becomes red instead" is a color word of its
+# text (CR 612.1, 612.2): Sleight of Mind changes it to green. The {U}{U} Black Lotus left after paying for Sleight of Mind
+# is not lost as the main phase ends: it becomes {G}{G}, not {R}{R}.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby x2
+Mox Sapphire
+Ozai, the Phoenix King
+Sleight of Mind
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ozai, the Phoenix King.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Ozai, the Phoenix King)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+? Bot1.Mana = {U}{U}
+[T1 Bot1.BeginCombat]
+
+[Expect]
+Bot1.Mana = {G}{G}
+Bot1.Graveyard = Sleight of Mind; Black Lotus; Black Lotus

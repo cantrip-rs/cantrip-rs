@@ -2,9 +2,10 @@ use cantrip_api::*;
 use cantrip_mechanics::firebending;
 use cantrip_oracle as oracle;
 
-/// "If you would lose unspent mana, that mana becomes red instead" (CR 106.4, 614.1a): the controller's mana only.
-fn your_unspent_mana_becomes_red(_: &dyn Query, asker: &Asker, player: PlayerId) -> Option<Mana> {
-    (player == asker.controller).then_some(Mana::R)
+/// "If you would lose unspent mana, that mana becomes red instead" (CR 106.4, 614.1a): the controller's mana only. "Red" is
+/// a color word, read through Ozai's words (CR 612.1, 612.2): a text change makes the mana become that other color.
+fn your_unspent_mana_becomes_red(q: &dyn Query, asker: &Asker, player: PlayerId) -> Option<Mana> {
+    (player == asker.controller).then(|| q.words(asker.source).color(Color::Red).mana())
 }
 
 /// "... as long as you have six or more unspent mana" (CR 106.4, 604.2): the source itself, counting everything in its
