@@ -1,0 +1,6 @@
+{
+  "name": "Rapid Hybridization",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature. It can't be regenerated. That creature's controller creates a 3/3 green Frog Lizard creature token."
+}

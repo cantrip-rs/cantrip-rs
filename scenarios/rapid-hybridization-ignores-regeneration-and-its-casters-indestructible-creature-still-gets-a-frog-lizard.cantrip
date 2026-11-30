@@ -1,0 +1,66 @@
+# Rapid Hybridization: "Destroy target creature. It can't be regenerated. That creature's controller creates a 3/3 green
+# Frog Lizard creature token." (CR 701.8, 701.19c, and the ruling: a creature not destroyed still gets its controller the
+# token). On turn 3 Bot1 targets Bot2's Drudge Skeletons and Bot2 regenerates it in response off its Swamp: the shield
+# does not save it, and Bot2 gets a Frog Lizard. Above both, Bot1 casts its second Rapid Hybridization - an instant, so
+# with spells on the stack - on its own indestructible Darksteel Myr (the caster's creature is a legal target): it
+# resolves first, the Myr stays, and Bot1, its controller, gets a Frog Lizard all the same.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Darksteel Myr
+Rapid Hybridization
+Rapid Hybridization
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Drudge Skeletons
+Swamp x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Darksteel Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rapid Hybridization.Cast(Bot2.Battlefield.Drudge Skeletons)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rapid Hybridization.Cast(Bot1.Battlefield.Darksteel Myr)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Darksteel Myr; Frog Lizard Token; Island; Island
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Rapid Hybridization; Rapid Hybridization; Black Lotus
+Bot2.Graveyard = Drudge Skeletons; Black Lotus
+Bot2.Battlefield = Frog Lizard Token; Swamp
+Bot1.Battlefield = Darksteel Myr; Frog Lizard Token; Island; Island
+Bot1.Battlefield.Frog Lizard Token.Power = 3

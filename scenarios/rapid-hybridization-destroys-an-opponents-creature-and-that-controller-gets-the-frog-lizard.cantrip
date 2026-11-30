@@ -1,0 +1,51 @@
+# Rapid Hybridization on Bot2's Memnite: Memnite is destroyed and the 3/3 green Frog Lizard goes to Memnite's
+# controller, Bot2, not to the caster (CR 701.8, 111.2). Its cost is {U}: on turn 2 Bot1 has only a Mountain untapped and
+# cannot cast it; on turn 3 one Island pays it exactly. "Target creature" refuses Bot2's Island, a noncreature permanent.
+
+[Bot1 Deck]
+Mountain
+Rapid Hybridization
+Island
+Island
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Hand.Rapid Hybridization.Cast(Bot2.Battlefield.Memnite; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Rapid Hybridization.Cast(Bot2.Battlefield.Island)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rapid Hybridization.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Rapid Hybridization
+Bot2.Battlefield = Frog Lizard Token; Island
+Bot2.Battlefield.Frog Lizard Token.Power = 3
+Bot2.Battlefield.Frog Lizard Token.Toughness = 3
+Bot2.Battlefield.Frog Lizard Token.Colors = Green
+Bot2.Battlefield.Frog Lizard Token.Token = true
+Bot2.Battlefield.Frog Lizard Token.Types = Creature
+Bot2.Battlefield.Frog Lizard Token.Subtypes = Frog; Lizard
+Bot1.Battlefield = Island; Mountain
