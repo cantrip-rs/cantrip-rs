@@ -1,0 +1,66 @@
+# Welcoming Vampire's "only once each turn" is counted per turn and per object. Turn 1: an Ornithopter draws (the turn's one
+# triggering). Turn 2, Bot2's: Bot1 casts Fire Nation Attacks at instant speed and its two 2/2 Soldier tokens enter together:
+# a new turn, so it triggers again - once for the batch (CR 603.2c), one card, and tokens count. Turn 3: a second Welcoming
+# Vampire (power 2) enters and the first draws; an Ornithopter then enters and only the second Vampire draws, its own ability
+# not yet triggered this turn while the first's has. 15 - 1 - 1 - 1 (draw step) - 2 = 10 cards left.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Welcoming Vampire
+Ornithopter
+Fire Nation Attacks
+Welcoming Vampire
+Ornithopter
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Welcoming Vampire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Library.Count = 14
+[T2 Bot2.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fire Nation Attacks.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot1.Battlefield = Mox Pearl; Mox Ruby; Ornithopter; Soldier Token; Soldier Token; Welcoming Vampire
+? Bot1.Library.Count = 13
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Welcoming Vampire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Library.Count = 11
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 10
+Bot1.Battlefield.Welcoming Vampire#2.Keywords = Flying

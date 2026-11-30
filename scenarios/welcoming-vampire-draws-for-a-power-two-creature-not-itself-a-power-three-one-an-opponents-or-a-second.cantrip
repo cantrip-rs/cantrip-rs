@@ -1,0 +1,68 @@
+# Welcoming Vampire: "Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability
+# triggers only once each turn." Turn 1: Bot1 casts it off a pool of {W}{B}{B}{B} ({2}{W} leaves {B}) and draws nothing: it
+# is not another creature (CR 603.6a). Turn 2: Bot2's Savannah Lions (power 2) enters: not Bot1's, no draw. Turn 3: Cathar
+# Commando (power 3) enters - no draw, checked before the next creature can use the turn's one triggering; Savannah Lions
+# (power 2, exactly at the limit) draws; Ornithopter (power 0) the same turn draws nothing (the ability triggered once
+# this turn already). Bot1 draws on turn 3 and from the Lions alone: 20 - 1 - 1 = 18 cards left.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Welcoming Vampire
+Mox Jet
+Cathar Commando
+Savannah Lions
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Welcoming Vampire.Cast
+Bot1.Pass
+? Bot1.Mana = {B}
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Welcoming Vampire.Keywords = Flying
+? Bot1.Library.Count = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Savannah Lions.Power = 2
+? Bot1.Library.Count = 20
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cathar Commando.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Library.Count = 19
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Library.Count = 18
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 18
+Bot1.Battlefield.Cathar Commando.Power = 3
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 0
