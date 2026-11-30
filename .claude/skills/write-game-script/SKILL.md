@@ -127,7 +127,12 @@ sweeping seeds (CLAUDE.md).
     creature that can attack, so `! Bot2.Attack(X > Bot1)` on the turn X entered waits for the next turn it does
     ask - where X can attack. Show summoning sickness by its keywords or by a later, positive attack.
   - *A pool that pays the wrong cost too.* Two Moxen of different colours pay `{1}{R}` and `{1}{B}` alike: a cost's
-    colour is pinned by a pool of one colour, and by a second scenario or refusal for the other symbol.
+    colour is pinned by a pool of one colour, and by a second scenario or refusal for the other symbol. A source
+    that would pay the symbol under test is taken out of the way by tapping it earlier - in the first main phase, or
+    in the upkeep - so its mana is gone from the pool by the step the cost is paid in.
+  - *A lone legal target is taken without a question.* A `Target(...)` line for a spell or trigger with one legal
+    target never matches (the run times out turns later), and a refusal `! BotN.Target(X)` has nothing to be checked
+    against. Put a second legal target on the battlefield whenever the choice, or a refusal, is what the line shows.
   - *An action placed to show timing.* A line under `[T2 Bot2.Upkeep]` that the engine does not offer there does not
     fail: it waits for the next moment it is offered - the player's own main phase - and passes. To show an ability
     works at instant speed, follow the action with `? Turn = 2` and `? Step = Upkeep`.
