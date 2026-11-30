@@ -1,0 +1,91 @@
+# Mondrak, Glory Dominus: "{1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures: Put an indestructible counter on
+# Mondrak." The sacrifice is a cost (CR 601.2h, 602.2b) of Bot1's own permanents (CR 701.21a), Mondrak never one of them.
+# - Turn 3, with two Plains and a Mox Pearl untapped, Bot1 controls one other artifact or creature (the Mox; Bot2's
+#   Ornithopter is not Bot1's, the Plains is neither): the ability is not offered, though it could be paid.
+# - Then four Goblins (Frontline Rush, doubled) and a second Black Lotus's {W}{W}{W}: both {W/P} paid with white (CR 107.4f),
+#   the pool empty and no life paid; Bot2's Ornithopter and Mondrak itself are refused as the sacrifice, and Bot1 sacrifices an
+#   artifact and a creature together (Mox Ruby and a Goblin).
+# - A Plains pays the {1} and both {W/P} are paid with 2 life each: 20 to 16; two Goblins.
+# - Turn 5, two Plains pay {1}{W} and the other {W/P} 2 life: 16 to 14; the last Goblin and Mox Pearl.
+# Three activations, three indestructible counters; exactly two permanents went each time.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mondrak, Glory Dominus
+Mox Pearl
+Mox Ruby
+Frontline Rush
+Black Lotus
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mondrak, Glory Dominus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Mondrak, Glory Dominus.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mondrak, Glory Dominus.Activate
+Bot1.Modes()
+! Bot1.Choose(Bot2.Battlefield.Ornithopter; Mondrak, Glory Dominus)
+Bot1.Choose(Mox Ruby; Goblin Token)
+? Bot1.Mana =
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mondrak, Glory Dominus.Counters.Indestructible = 1
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mondrak, Glory Dominus.Activate
+Bot1.Modes(1; 2)
+Bot1.Choose(Goblin Token; Goblin Token)
+? Bot1.Mana =
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Goblin Token; Mondrak, Glory Dominus; Mox Pearl; Plains; Plains
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mondrak, Glory Dominus.Activate
+Bot1.Modes(1)
+Bot1.Choose(Goblin Token; Mox Pearl)
+? Bot1.Mana =
+? Bot1.Life = 14
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 14
+Bot1.Battlefield = Mondrak, Glory Dominus; Plains; Plains; Plains
+Bot1.Battlefield.Mondrak, Glory Dominus.Counters.Indestructible = 3
+Bot1.Battlefield.Mondrak, Glory Dominus.Keywords = Indestructible
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature

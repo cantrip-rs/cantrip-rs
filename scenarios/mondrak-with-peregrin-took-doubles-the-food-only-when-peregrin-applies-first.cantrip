@@ -1,0 +1,61 @@
+# Mondrak, Glory Dominus and Peregrin Took both replace Bot1's token creations, and Bot1 chooses the order (CR 616.1).
+# Peregrin's Food is part of the event from then on, so Mondrak doubles it if it applies after (CR 616.1f); each applies
+# once to the event (CR 614.5). Each time Frontline Rush makes two Goblins:
+# - Turn 3, Peregrin first: 2 Goblins + 1 Food, then twice that many: 4 Goblins and 2 Foods.
+# - Turn 5, Mondrak first: 2 Goblins doubled to 4, then + 1 Food: 4 Goblins and 1 Food.
+# So 8 Goblins and 3 Foods in all.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mondrak, Glory Dominus
+Peregrin Took
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Frontline Rush
+Frontline Rush
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mondrak, Glory Dominus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Peregrin Took.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Peregrin Took)
+? Bot1.Battlefield = Food Token; Food Token; Forest; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Mondrak, Glory Dominus; Mox Pearl; Mox Ruby; Mox Sapphire; Peregrin Took
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Mondrak, Glory Dominus)
+
+[Expect]
+Bot1.Battlefield = Food Token; Food Token; Food Token; Forest; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Mondrak, Glory Dominus; Mox Pearl; Mox Ruby; Mox Sapphire; Peregrin Took

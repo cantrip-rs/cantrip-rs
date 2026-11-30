@@ -1,0 +1,85 @@
+# Mondrak, Glory Dominus's ability has no timing restriction (CR 117.1b): on Bot2's turn 2, with Bot2's Beast Within
+# targeting it on the stack, Bot1 activates it (Mox Jet for {1}, both {W/P} as 2 life each) and sacrifices two Goblins.
+# The indestructible counter gives Mondrak indestructible (CR 122.1b, 702.12b): Beast Within does not destroy it, and Bot1,
+# its controller, still creates the Beast - a token created under Bot1's control by Bot2's spell, so two Beasts. Then two
+# Lightning Bolts mark 6 damage on the 4/4, and state-based actions do not destroy it either (CR 704.5g).
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mondrak, Glory Dominus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Frontline Rush
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Beast Within
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mondrak, Glory Dominus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Beast Within.Cast(Mondrak, Glory Dominus)
+Bot2.Pass
+Bot1.Battlefield.Mondrak, Glory Dominus.Activate
+Bot1.Modes(1; 2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Choose(Goblin Token; Goblin Token)
+? Turn = 2
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mondrak, Glory Dominus.Counters.Indestructible = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Beast Token; Beast Token; Goblin Token; Goblin Token; Mondrak, Glory Dominus; Mox Jet; Mox Pearl; Mox Ruby; Plains
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Mondrak, Glory Dominus)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Mondrak, Glory Dominus)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Beast Token; Beast Token; Goblin Token; Goblin Token; Mondrak, Glory Dominus; Mox Jet; Mox Pearl; Mox Ruby; Plains
+Bot1.Battlefield.Mondrak, Glory Dominus.Damage = 6
+Bot1.Battlefield.Mondrak, Glory Dominus.Counters.Indestructible = 1
+Bot1.Battlefield.Mondrak, Glory Dominus.Keywords = Indestructible
+Bot1.Life = 16
+Bot2.Battlefield = Mountain; Mox Ruby

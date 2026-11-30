@@ -1,0 +1,62 @@
+# Mondrak, Glory Dominus: "If one or more tokens would be created under your control, twice that many of those tokens are
+# created instead." (CR 614.1a.) Bot1 casts Mondrak for {2}{W}{W} off exactly four white mana (the pool empty after), then
+# Frontline Rush makes Bot1 two Goblins: four are created, not two and not six (the replaced event does not also happen).
+# On turn 2 Bot2's own Frontline Rush makes Bot2 two Goblins: tokens created under Bot2's control are not doubled.
+# Mondrak is a legendary 4/4 Phyrexian Horror.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mondrak, Glory Dominus
+Mox Ruby
+Mox Pearl
+Frontline Rush
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Frontline Rush
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mondrak, Glory Dominus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Goblin Token; Goblin Token; Goblin Token; Goblin Token; Mondrak, Glory Dominus; Mox Pearl; Mox Ruby; Plains
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Frontline Rush.Cast
+Bot2.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Goblin Token; Goblin Token; Goblin Token; Goblin Token; Mondrak, Glory Dominus; Mox Pearl; Mox Ruby; Plains
+Bot2.Battlefield = Goblin Token; Goblin Token; Mox Pearl; Mox Ruby
+Bot1.Battlefield.Mondrak, Glory Dominus.Power = 4
+Bot1.Battlefield.Mondrak, Glory Dominus.Toughness = 4
+Bot1.Battlefield.Mondrak, Glory Dominus.Supertypes = Legendary
+Bot1.Battlefield.Mondrak, Glory Dominus.Types = Creature
+Bot1.Battlefield.Mondrak, Glory Dominus.Subtypes = Horror; Phyrexian
+Bot1.Battlefield.Mondrak, Glory Dominus.Colors = White
