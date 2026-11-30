@@ -1,0 +1,103 @@
+# The World Tree: "{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}, {T}, Sacrifice this land: Search your library for any number of God
+# cards, put them onto the battlefield, then shuffle." (CR 602.2, 601.2g-h, 701.23, 205.3m). Bot1 plays the Tree and one
+# land a turn until it controls six lands on turn 11, and has the five Moxen. On turn 11 every other source is tapped for
+# ten mana with a third {W} where the second {G} should be: the ability is not offered (one {G} short; a {G} of the cost
+# read as generic would be paid). Then the Tree taps for its own {G}: with all ten colors in the pool the ability is still
+# not offered, since the Tree cannot pay its {T}. On turn 13 the Moxen make
+# {W}{U}{B}{R}{G}; the Tree's ability is activated, and the rest is paid by tapping the five other lands for one mana of any
+# color each, through the ability the Tree gives them (mana abilities are activated before the costs are paid, CR 601.2g,
+# so the sacrifice has not taken the sixth land away yet) - each for a color it could not make alone. The pool is empty
+# once the ten are paid: one mana fewer or more fails. The search finds Thor Odinson, Ojer Taq (a double-faced card, a God
+# by its front face, CR 712.8a) and Woodland Changeling (changeling: every creature type, CR 702.73a), all three put onto
+# the battlefield untapped under Bot1's control; Venat, Heart of Hydaelyn is a God only on its back face and Grizzly Bears
+# is no God, and neither may be found. Bot2's Thor Odinson stays in Bot2's library.
+
+[Bot1 Deck]
+The World Tree
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Island
+Swamp
+Mountain
+Forest
+Plains
+Plains
+Thor Odinson
+Ojer Taq, Deepest Foundation
+Woodland Changeling
+Venat, Heart of Hydaelyn
+Grizzly Bears
+Plains x10
+
+[Bot2 Deck]
+Island x15
+Thor Odinson
+Island x5
+
+[Actions]
+Bot1.Hand.The World Tree.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate(Ability: any color; Color: Blue)
+Bot1.Battlefield.Island.Activate(Ability: any color; Color: Black)
+Bot1.Battlefield.Swamp.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Mountain.Activate(Ability: any color; Color: White)
+Bot1.Battlefield.Forest.Activate(Ability: any color; Color: White)
+? Bot1.Mana = {W}{W}{W}{U}{U}{B}{B}{R}{R}{G}
+! Bot1.Battlefield.The World Tree.Activate(Ability: Search; Mana: short)
+Bot1.Battlefield.The World Tree.Activate(Ability: Add {G})
+? Bot1.Mana = {W}{W}{W}{U}{U}{B}{B}{R}{R}{G}{G}
+! Bot1.Battlefield.The World Tree.Activate(Ability: Search)
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Battlefield.The World Tree.Activate(Ability: Search)
+Bot1.Battlefield.Plains.Activate(Ability: any color; Color: Blue)
+Bot1.Battlefield.Island.Activate(Ability: any color; Color: Black)
+Bot1.Battlefield.Swamp.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Mountain.Activate(Ability: any color; Color: Green)
+Bot1.Battlefield.Forest.Activate(Ability: any color; Color: White)
+? Bot1.Mana =
+? Bot1.Graveyard = The World Tree
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Venat, Heart of Hydaelyn)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Thor Odinson; Ojer Taq, Deepest Foundation; Woodland Changeling)
+
+[Expect]
+Turn = 13
+Bot1.Graveyard = The World Tree
+Bot1.Battlefield.Thor Odinson.Tapped = false
+Bot1.Battlefield.Ojer Taq, Deepest Foundation.Tapped = false
+Bot1.Battlefield.Woodland Changeling.Tapped = false
+Bot1.Battlefield.Venat, Heart of Hydaelyn = (absent)
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Library.Count = 12
+Bot2.Library.Thor Odinson.Colors = Red; White

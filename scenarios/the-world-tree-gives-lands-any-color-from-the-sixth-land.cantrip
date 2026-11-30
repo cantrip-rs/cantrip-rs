@@ -1,0 +1,59 @@
+# The World Tree: "This land enters tapped. {T}: Add {G}. As long as you control six or more lands, lands you control have
+# '{T}: Add one mana of any color.'" (CR 604.1, 611.3a, 613.1f). Azusa, Lost but Seeking (off Black Lotus) lets Bot1 play
+# three lands a turn. The Tree enters tapped on turn 1 with two Islands. On turn 3 it has untapped; with five lands - and
+# Bot2's Island on the battlefield, which is not one Bot1 controls - neither the Tree nor an Island has the granted
+# ability, and the Tree taps for its own {G}. The sixth land (the Tree counts itself) gives every land Bot1 controls the
+# ability: an Island makes {R}, the Swamp {W}, and the Plains still has its own "{T}: Add {W}" (the ruling: nothing is
+# lost). Bot2's Island never has it. On turn 5 the Tree itself taps for {U} through the ability it gives itself.
+
+[Bot1 Deck]
+Azusa, Lost but Seeking
+Black Lotus
+The World Tree
+Island
+Island
+Swamp
+Plains
+Mountain
+Plains x15
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Azusa, Lost but Seeking.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.The World Tree.Play
+? Bot1.Battlefield.The World Tree.Tapped = true
+Bot1.Hand.Island.Play
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Plains.Play
+? Bot1.LandsPlayed = 2
+! Bot1.Battlefield.The World Tree.Activate(Ability: any color)
+! Bot1.Battlefield.Island.Activate(Ability: any color)
+Bot1.Battlefield.The World Tree.Activate(Ability: Add {G})
+? Bot1.Mana = {G}
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island#1.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Swamp.Activate(Ability: any color; Color: White)
+Bot1.Battlefield.Plains.Activate(Ability: Add {W})
+? Bot1.Mana = {W}{W}{R}{G}
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot2.Battlefield.Island.Activate(Ability: any color)
+[T5 Bot1.Main1]
+Bot1.Battlefield.The World Tree.Activate(Ability: any color; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.The World Tree.Tapped = true
+Bot1.Battlefield.Count = 7
