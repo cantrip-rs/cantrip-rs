@@ -1,0 +1,71 @@
+# Call of the Ring: "you" is the controller. Bot1 casts it, then Harmless Offering gives it to Bot2. Bot2's turn-2 upkeep tempts Bot2
+# (no creature yet: once); Bot1's turn-3 upkeep tempts nobody (Bot1 has no Ring, Bot2's count stays 1); Bot2's turn-4 upkeep
+# tempts Bot2 again (its Memnite becomes its Ring-bearer, the draw is offered to Bot2 and accepted: 18 life), Bot1's life untouched.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Call of the Ring
+Harmless Offering
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Call of the Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Call of the Ring)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.RingTempted = (absent)
+? Bot2.RingTempted = 1
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T4 Bot2.Main1]
+? Bot2.RingTempted = 2
+? Bot1.RingTempted = (absent)
+? Bot2.Life = 18
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot2.Battlefield.Memnite.RingBearer = true
+Bot2.Battlefield.Call of the Ring.Types = Enchantment
+Bot1.Battlefield.Call of the Ring = (absent)

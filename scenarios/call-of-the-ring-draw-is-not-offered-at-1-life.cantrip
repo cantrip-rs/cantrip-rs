@@ -1,0 +1,44 @@
+# Call of the Ring: "you may pay 2 life" cannot be paid with 1 life (CR 119.4) - at Bot1's turn-3 upkeep, with Bot1 at 1 life,
+# the Ring-bearer is chosen but the draw is not offered (`! Bot1.Accept`), life stays 1 and no card is drawn (hand 4 after the
+# draw step). 
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Call of the Ring
+Memnite
+Swamp x3
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 1
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Call of the Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.RingBearer = true
+
+[Expect]
+Bot1.Life = 1
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Memnite.RingBearer = true

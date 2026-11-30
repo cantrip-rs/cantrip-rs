@@ -1,0 +1,74 @@
+# Call of the Ring: "whenever YOU choose a creature as your Ring-bearer" - with a Call of the Ring on each side, Bot1's turn-3
+# upkeep (Bot1 chooses Memnite; its own offer is left to the default, a decline) offers Bot2's Call nothing (`! Bot2.Accept`; Bot2's
+# trigger would be on top of the stack, so it would be asked first), and Bot2's turn-4 upkeep likewise offers Bot1's nothing
+# (`! Bot1.Accept`): each Call asks only its own controller, on that player's own choice. Life stays 20 each.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Call of the Ring
+Memnite
+Swamp x3
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Call of the Ring
+Memnite
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Call of the Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Call of the Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Accept
+[T3 Bot1.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main1]
+? Bot2.Life = 20
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.RingTempted = 1
+Bot2.RingTempted = 1

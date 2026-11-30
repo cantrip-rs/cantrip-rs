@@ -1,0 +1,39 @@
+# Call of the Ring: the Ring tempts Bot1 on its upkeep even with no creature (RingTempted goes up, the emblem exists), but no creature
+# is chosen as Ring-bearer, so "whenever you choose a creature as your Ring-bearer" does not trigger (ruling 2023-06-16): the draw
+# is not offered (`! Bot1.Accept` after the passes that resolve the temptation) and life stays 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Call of the Ring
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Call of the Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.RingTempted = 1
+? Bot1.Emblems = The Ring
+
+[Expect]
+Bot1.RingTempted = 1
+Bot1.Emblems = The Ring
+Bot1.Life = 20
+Bot1.Hand.Count = 5

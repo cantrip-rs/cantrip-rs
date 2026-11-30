@@ -1,0 +1,77 @@
+# Call of the Ring: "At the beginning of your upkeep, the Ring tempts you. Whenever you choose a creature as your Ring-bearer, you may
+# pay 2 life. If you do, draw a card." Bot1's upkeep on turn 3 tempts it (Memnite is chosen, the draw is accepted: 18 life, one
+# card more; the Ring's first ability makes the Ring-bearer legendary and it does not loot when it attacks). Turn 4 is Bot2's upkeep:
+# no temptation for either player. On turn 5 the Ring tempts again, Memnite is chosen again - still "choosing" it (ruling
+# 2023-06-16), so the draw is offered again, declined (life unchanged); the Ring's second ability now loots as Memnite attacks.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Call of the Ring
+Memnite
+Swamp x3
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Call of the Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.RingTempted = (absent)
+[T2 Bot2.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.RingTempted = (absent)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.RingTempted = 1
+? Bot1.Emblems = The Ring
+? Bot1.Life = 18
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Memnite.RingBearer = true
+? Bot1.Battlefield.Memnite.Supertypes = Legendary
+? Bot2.RingTempted = (absent)
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.RingTempted = 1
+? Bot1.Hand.Count = 5
+? Bot1.Graveyard.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.RingTempted = 2
+? Bot1.Emblems = The Ring
+? Bot1.Life = 18
+? Bot1.Hand.Count = 6
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Memnite.RingBearer = true

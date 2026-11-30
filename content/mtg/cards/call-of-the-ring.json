@@ -1,0 +1,6 @@
+{
+  "name": "Call of the Ring",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, the Ring tempts you.\nWhenever you choose a creature as your Ring-bearer, you may pay 2 life. If you do, draw a card."
+}

@@ -1,0 +1,41 @@
+# Call of the Ring: with exactly 2 life the 2 life can be paid (CR 119.4): at Bot1's turn-3 upkeep, at 2 life, the draw is offered and
+# accepted (Bot1 is at 0 life and has drawn the card), so Bot1 has lost the game (CR 704.5a). Beside the 1-life scenario, the limit.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Call of the Ring
+Memnite
+Swamp x3
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 2
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Call of the Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 0
+Bot1.Status = Lost
+Bot1.Hand.Count = 4
