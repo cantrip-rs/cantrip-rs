@@ -1,0 +1,46 @@
+# Voice of Victory's mobilize 2 creates two tapped and attacking Warriors; with Anointed Procession four are created, all
+# with the same characteristics and all tapped and attacking (CR 614.1a, 508.4; the card's ruling that they enter
+# together alike). The ruling: what the effect says to do with "those tokens" later is done to all of them, so all four
+# are sacrificed at the beginning of the next end step (CR 702.181a). With the Voice's 1 power, Bot2 takes 5.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Black Lotus
+Voice of Victory
+Anointed Procession
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Voice of Victory.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Anointed Procession.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Voice of Victory > Bot2)
+[T3 Bot1.Blockers]
+? Bot1.Battlefield.Warrior Token#1.Tapped = true
+? Bot1.Battlefield.Warrior Token#4.Tapped = true
+? Combat.Attackers.Count = 5
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Anointed Procession; Mox Jet; Mox Pearl; Plains; Voice of Victory
+Bot1.Graveyard = Black Lotus

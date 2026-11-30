@@ -1,0 +1,62 @@
+# Quina, Qu Gourmet ("those tokens plus a 1/1 green Frog creature token are created instead") and Anointed Procession both
+# replace Bot1's investigation; Bot1 chooses which applies first (CR 616.1), and here the order matters: the Frog is part of
+# the event only once Quina has applied, so Procession doubles it only if it applies after (CR 616.1f, 614.5).
+# - Turn 3, Procession first: two Clues, then one Frog.
+# - Turn 5, Quina first: a Clue and a Frog, then Procession doubles both: two Clues and two Frogs.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Anointed Procession
+Quina, Qu Gourmet
+Thraben Inspector
+Thraben Inspector
+Plains x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Anointed Procession.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Quina, Qu Gourmet.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Anointed Procession)
+? Bot1.Battlefield = Anointed Procession; Clue Token; Clue Token; Frog Token; Mox Emerald; Mox Jet; Mox Ruby; Plains; Quina, Qu Gourmet; Thraben Inspector
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Quina, Qu Gourmet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Anointed Procession; Clue Token; Clue Token; Clue Token; Clue Token; Frog Token; Frog Token; Frog Token; Mox Emerald; Mox Jet; Mox Ruby; Plains; Quina, Qu Gourmet; Thraben Inspector; Thraben Inspector

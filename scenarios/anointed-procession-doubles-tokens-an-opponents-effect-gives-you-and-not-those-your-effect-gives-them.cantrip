@@ -1,0 +1,71 @@
+# Anointed Procession: "If an effect would create one or more tokens under your control, it creates twice that many of those
+# tokens instead." It reads whose the tokens would be, not whose effect makes them (CR 111.1, 614.1a).
+# - Turn 1: with four non-white mana in the pool and nothing else to tap, Procession can't be cast (its {W}); in the second
+#   main phase it is cast off Black Lotus's three white and Mox Pearl, and the pool is empty after ({3}{W}, not less).
+# - Turn 2: Bot2's Beast Within destroys Bot1's Mox Sapphire, and Bot1 creates the Beast: one token, exactly "one or more",
+#   under Bot1's control by an opponent's effect, so two Beasts are created - not one, and not three ("instead").
+# - Turn 3: Bot1's own Beast Within destroys Bot2's Mox Pearl: the Beast is created under Bot2's control, so one.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Anointed Procession
+Beast Within
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Beast Within
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Anointed Procession.Cast(Mana: short)
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Anointed Procession.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Beast Within.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Anointed Procession; Beast Token; Beast Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beast Within.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Anointed Procession; Beast Token; Beast Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Battlefield.Anointed Procession.Types = Enchantment
+Bot2.Battlefield = Beast Token
