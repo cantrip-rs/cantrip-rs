@@ -249,7 +249,8 @@ pub fn another_nontoken_you_control_enters<const TYPE: u8>(q: &dyn Query, me: &A
 /// "Whenever this permanent or another nontoken [subtype] you control enters" (CR 603.6a), `SUBTYPE` a `Subtype` as `u16`
 /// (`lands::sub`): the source itself, token or not, or another permanent with that type that is no token, under the
 /// source's controller's control as it entered. "Nontoken" qualifies only "another [subtype]". The type is read through the
-/// words of the source's text (CR 612.2). Fíli the Pathfinder (Dwarves) and Arahbo, the First Fang (Cats) print it.
+/// words of the source's text (CR 612.2). The trigger is about the permanent that entered (`StackItem::subject`). Fíli the
+/// Pathfinder (Dwarves) and Arahbo, the First Fang (Cats) print it.
 pub fn this_or_another_nontoken_of_subtype_you_control_enters<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. }
@@ -260,7 +261,7 @@ pub fn this_or_another_nontoken_of_subtype_you_control_enters<const SUBTYPE: u16
                         && q.chars(*new).has_subtype(crate::lands::word(q, me.source, SUBTYPE))
                 }) =>
         {
-            Fired::PLAIN
+            Fired::about(Target::Object(*new))
         }
         _ => None,
     }
@@ -2305,7 +2306,8 @@ pub fn of_subtype_you_control_turned_face_up<const SUBTYPE: u16>(q: &dyn Query, 
 /// "Whenever [this permanent] or another [subtype] you control enters" (CR 603.6a, 201.5): this permanent, whatever it is as it
 /// enters (the name is the object, not its types), or another permanent under your control as it entered that has that subtype,
 /// a token too, the type read through the words of the source's text (CR 612). `SUBTYPE` is a `Subtype` as `u16`
-/// (`lands::sub`). Genghis Frog (Mutants) and Balin, Loremaster (Dwarves) print it.
+/// (`lands::sub`). The trigger is about the permanent that entered (`StackItem::subject`): "that creature" of Pantlaza,
+/// Sun-Favored, "it" of Scourge of Valkas. Genghis Frog (Mutants) and Balin, Loremaster (Dwarves) print it too.
 pub fn this_or_another_of_subtype_you_control_enters<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. }
@@ -2314,7 +2316,7 @@ pub fn this_or_another_of_subtype_you_control_enters<const SUBTYPE: u16>(q: &dyn
                     q.controller(*new) == me.controller && q.chars(*new).has_subtype(crate::lands::word(q, me.source, SUBTYPE))
                 }) =>
         {
-            Fired::PLAIN
+            Fired::about(Target::Object(*new))
         }
         _ => None,
     }
@@ -2323,7 +2325,7 @@ pub fn this_or_another_of_subtype_you_control_enters<const SUBTYPE: u16>(q: &dyn
 /// "Whenever this [permanent] or another [types] you control enters" (CR 603.6a, 700.7), `TYPES` a set from `types`: this
 /// permanent, whatever it is as it enters, or another permanent of those types under your control as it entered. The trigger is
 /// about the permanent that entered (`StackItem::subject`). Proctor of Potential and Clement, the Worrywort (creatures), Pactdoll
-/// Terror and Dowsing Device (artifacts), Haliya, Guided by Light (creatures or artifacts) and Field of the Dead (lands) print it.
+/// Terror, Dowsing Device and Kappa Cannoneer (artifacts), Haliya, Guided by Light (creatures or artifacts) and Field of the Dead (lands) print it.
 pub fn this_or_another_of_types_you_control_enters<const TYPES: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. }
@@ -2446,7 +2448,8 @@ pub fn artifact_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> 
 }
 
 /// "Whenever another artifact you control enters" (CR 603.6a): an artifact other than this permanent, under your control as it
-/// entered. Kappa Cannoneer and Machinesmith Automaton print it.
+/// entered. Machinesmith Automaton, Mechan Assembler, Oreplate Pangolin and Rook Turret print it; Kappa Cannoneer's "this
+/// creature or another artifact you control enters" is `this_or_another_of_types_you_control_enters`.
 pub fn another_artifact_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. }
