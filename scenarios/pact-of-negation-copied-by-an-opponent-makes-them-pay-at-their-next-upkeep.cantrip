@@ -1,0 +1,39 @@
+# Bot1's Pact of Negation targets Bot2's Mox Jet on turn 2; Bot2 copies it with Narset's Reversal, which returns Pact to
+# Bot1's hand. The copy is Bot2's (CR 707.10): it counters Mox Jet and its delayed ability is Bot2's, at Bot2's next
+# upkeep (CR 603.7d). Bot1's Pact never resolved, so Bot1 is asked nothing on turn 3. On turn 4 Bot2's trigger is on the
+# stack - an ability, which Pact can't target, unlike the spells it countered - and Bot2, unable to pay, loses
+# (CR 115.1, 701.6, 118.12, 104.3e).
+[Bot1 Deck]
+Pact of Negation
+Island x20
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Narset's Reversal
+Island x20
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot1.Hand.Pact of Negation.Cast(Stack.Mox Jet)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Narset's Reversal.Cast(Stack.Pact of Negation)
+[T3 Bot1.Main1]
+? Bot1.Hand.Pact of Negation.Colors = Blue
+Bot1.Hand.Island.Play
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Hand.Pact of Negation.Cast(Stack.Pact of Negation)
+Bot1.Pass
+Bot2.Decline
+[Expect]
+Result = Bot1 won
+Bot2.LostTo = Effect
+Turn = 4
+Bot1.Graveyard =
+Bot2.Graveyard = Mox Jet; Narset's Reversal

@@ -1,0 +1,58 @@
+# Bot2 casts Abrupt Decay, which can't be countered, in Bot1's turn-3 upkeep, and Bot1 answers with Pact of Negation.
+# Pact resolves with a legal target, fails to counter it (Decay still destroys a Mox Ruby), and still makes its delayed
+# ability (the ruling). Made during Bot1's upkeep, it waits for the next one to begin, turn 5's: had it triggered in
+# turn 3's, Bot1 would have been asked to pay there and lost. On turn 5 Bot1 pays (CR 603.7, 503.1, 101.2, 118.12).
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Pact of Negation
+Island
+Island x10
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Abrupt Decay
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Abrupt Decay.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Pact of Negation.Cast(Stack.Abrupt Decay)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Step = Upkeep
+? Bot1.Graveyard = Pact of Negation
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+? Bot1.Mana =
+? Turn = 5
+[T5 Bot1.Main1]
+[Expect]
+Result = InProgress
+Bot1.Graveyard = Mox Ruby; Pact of Negation
+Bot2.Graveyard = Abrupt Decay

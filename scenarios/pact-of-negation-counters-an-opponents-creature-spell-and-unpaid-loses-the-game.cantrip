@@ -1,0 +1,45 @@
+# Pact of Negation counters Bot2's creature spell (Grizzly Bears) on Bot2's turn 2. At Bot1's next upkeep, turn 3, Bot1
+# has made {U}{R}{R}{R}{R}: five mana but only one blue, so paying {3}{U}{U} is not offered (a cost with one {U} would be);
+# Bot1 doesn't pay and loses the game (CR 701.6, 118.12, 104.3e).
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Pact of Negation
+Island x10
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Hand.Pact of Negation.Cast(Stack.Grizzly Bears)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {U}{R}{R}{R}{R}
+Bot1.Pass
+! Bot1.PayCost
+Bot1.Decline
+[Expect]
+Result = Bot2 won
+Bot1.LostTo = Effect
+Turn = 3
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Grizzly Bears = (absent)

@@ -1,0 +1,9 @@
+{
+  "name": "Pact of Negation",
+  "manaCost": "{0}",
+  "colorIndicator": [
+    "Blue"
+  ],
+  "type": "Instant",
+  "oracleText": "Counter target spell.\nAt the beginning of your next upkeep, pay {3}{U}{U}. If you don't, you lose the game."
+}
