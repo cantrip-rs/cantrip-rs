@@ -1,0 +1,80 @@
+# Conduit of Worlds: "You may play lands from your graveyard", and "{T}: Choose target nonland permanent card in your
+# graveyard. If you haven't cast a spell this turn, you may cast that card. If you do, you can't cast additional spells
+# this turn. Activate only as a sorcery." Both players loot a Grizzly Bears and a Forest into their graveyards. The ability
+# is not offered on Bot2's turn (CR 602.5d), nor at a land card, an instant card or a card in Bot2's graveyard (CR 115.1).
+# On turn 3 Bot1 has cast nothing yet - its spells were on turn 1 - so after playing the Forest from its graveyard (CR
+# 305.1) it casts the Bears with the ability, paying {1}{G} (CR 608.2g); then no spell may be cast this turn, from hand or
+# by flashback from the graveyard (CR 101.2). The rule ends with the turn (CR 514.2): on turn 5 Mox Pearl is cast.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Black Lotus
+Mox Emerald
+Conduit of Worlds
+Mox Pearl
+Island
+Grizzly Bears
+Forest
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Forest
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Grizzly Bears; Forest)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Conduit of Worlds.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Upkeep]
+! Bot1.Battlefield.Conduit of Worlds.Activate(Bot1.Graveyard.Grizzly Bears)
+? Turn = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Grizzly Bears; Forest)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Conduit of Worlds.Activate(Bot1.Graveyard.Forest)
+! Bot1.Battlefield.Conduit of Worlds.Activate(Bot1.Graveyard.Faithless Looting)
+! Bot1.Battlefield.Conduit of Worlds.Activate(Bot2.Graveyard.Grizzly Bears)
+Bot1.Graveyard.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Conduit of Worlds.Activate(Bot1.Graveyard.Grizzly Bears)
+? Bot1.Battlefield.Conduit of Worlds.Tapped = true
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Grizzly Bears.Types = Creature
+! Bot1.Hand.Mox Pearl.Cast
+! Bot1.Graveyard.Faithless Looting.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.LandsPlayed = 0
+Bot1.Battlefield = Conduit of Worlds; Forest; Grizzly Bears; Mox Emerald; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Black Lotus; Faithless Looting
+Bot2.Graveyard.Count = 3
+Bot2.Graveyard.Grizzly Bears.Colors = Green
