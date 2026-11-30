@@ -1,0 +1,79 @@
+# "Whenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card." (CR 603.2c, 603.10a; the rulings: "If you
+# sacrifice Korvold, its last ability triggers. You won't put a +1/+1 counter on anything, but you'll draw a card.") Korvold
+# enters on turn 1 and sacrifices the Mox Pearl: one counter, one card. On turn 3 Pitiless Carnage sacrifices the Mox Ruby and the
+# Mox Emerald at once: two triggers, two more counters (a 7/7) and two cards beside Carnage's two. On turn 5 a second Carnage
+# sacrifices Korvold and the Mox Jet at once: Korvold looks back and triggers for both, drawing two cards beside Carnage's two,
+# and puts no counter on anything.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Korvold, Fae-Cursed King
+Pitiless Carnage
+Swamp
+Pitiless Carnage
+Swamp
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Korvold, Fae-Cursed King.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pitiless Carnage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Ruby; Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Korvold, Fae-Cursed King.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Korvold, Fae-Cursed King.Power = 7
+? Bot1.Hand.Count = 5
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pitiless Carnage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Korvold, Fae-Cursed King; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield = Mox Sapphire; Swamp; Swamp
+Bot1.Hand.Count = 8

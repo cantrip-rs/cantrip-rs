@@ -1,0 +1,70 @@
+# Korvold, Fae-Cursed King costs {2}{B}{R}{G} (CR 202.1, 601.2f-h). Bot1 has six Moxen (two Pearls, a Sapphire, a Jet, a Ruby
+# and an Emerald) and taps one coloured Mox in the first main phase of turns 1, 3 and 5, so by the second main phase that
+# colour's mana is gone and the five Moxen left can't cast Korvold: no {B} on turn 1, no {R} on turn 3, no {G} on turn 5. On
+# turn 7 it taps exactly two Pearls, the Jet, the Ruby and the Emerald and casts Korvold, the pool empty after.
+# "Whenever Korvold enters or attacks, sacrifice another permanent." (CR 603.6a, 701.21a, 608.2d): no "may" - the choice of
+# no permanent is refused, and Korvold is not "another". Bot1 sacrifices the Mox Sapphire, and "Whenever you sacrifice a
+# permanent, put a +1/+1 counter on Korvold and draw a card" puts exactly one counter on it (a 5/5) and draws exactly one card.
+# Korvold is a legendary Dragon Noble with flying.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Korvold, Fae-Cursed King
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+[T1 Bot1.Main2]
+! Bot1.Hand.Korvold, Fae-Cursed King.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main2]
+! Bot1.Hand.Korvold, Fae-Cursed King.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+[T5 Bot1.Main2]
+! Bot1.Hand.Korvold, Fae-Cursed King.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Korvold, Fae-Cursed King.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Korvold, Fae-Cursed King)
+! Bot1.Choose()
+Bot1.Choose(Mox Sapphire)
+? Bot1.Battlefield.Korvold, Fae-Cursed King.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Graveyard = Mox Sapphire
+Bot1.Battlefield.Count = 6
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Korvold, Fae-Cursed King.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Korvold, Fae-Cursed King.Power = 5
+Bot1.Battlefield.Korvold, Fae-Cursed King.Toughness = 5
+Bot1.Battlefield.Korvold, Fae-Cursed King.Keywords = Flying
+Bot1.Battlefield.Korvold, Fae-Cursed King.Supertypes = Legendary
+Bot1.Battlefield.Korvold, Fae-Cursed King.Subtypes = Dragon; Noble
+Bot1.Battlefield.Korvold, Fae-Cursed King.Colors = Black; Green; Red

@@ -1,0 +1,64 @@
+# Hushbringer: "Creatures entering or dying don't cause abilities to trigger." Its rulings: it stops a creature's own enter
+# trigger, and "an ability that triggers on an event that causes a creature to die will still trigger. For example, an ability
+# that triggers 'whenever you sacrifice a creature' still triggers" (CR 603.2, 701.21a). Bot2's Hushbringer is down on turn 2. On
+# turn 3 Korvold enters and its "enters or attacks" trigger does not trigger: no Mox is sacrificed. Bot1's Viscera Seer then
+# sacrifices an Ornithopter as a cost: the creature dies, but Korvold's "Whenever you sacrifice a permanent" triggers for the
+# sacrifice - one +1/+1 counter and one card.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Viscera Seer
+Ornithopter
+Korvold, Fae-Cursed King
+Island x14
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Hushbringer
+Plains x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hushbringer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Korvold, Fae-Cursed King.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Count = 7
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Korvold, Fae-Cursed King.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,80 @@
+# "Whenever you sacrifice a permanent, put a +1/+1 counter on Korvold and draw a card." (CR 701.21a, 603.2c.) Bot1 casts Korvold
+# off a Black Lotus and two Moxen (that Lotus is sacrificed before Korvold is there), and its enter trigger sacrifices the Mox
+# Ruby: one counter. Bot1 then sacrifices a second Black Lotus as the cost of its mana ability: two. On turn 2 Bot2 sacrifices its
+# own Black Lotus (an opponent's sacrifice: nothing), makes Bot1 sacrifice an Ornithopter with Diabolic Edict (Bot1 sacrifices it,
+# though an opponent's spell made it: three), and Lightning Bolts the other Ornithopter (destroyed, not sacrificed: nothing).
+# Korvold ends with three counters, a 7/7, and Bot1 drew three cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Korvold, Fae-Cursed King
+Ornithopter
+Ornithopter
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Diabolic Edict
+Lightning Bolt
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Korvold, Fae-Cursed King.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Korvold, Fae-Cursed King.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Korvold, Fae-Cursed King.Counters.PlusOnePlusOne = 2
+? Bot1.Hand.Count = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Diabolic Edict.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Korvold, Fae-Cursed King.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield = Korvold, Fae-Cursed King; Mox Emerald
+Bot1.Graveyard.Count = 5
+Bot2.Graveyard = Lightning Bolt; Diabolic Edict; Black Lotus
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Korvold, Fae-Cursed King.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Korvold, Fae-Cursed King.Power = 7
