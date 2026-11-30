@@ -1,0 +1,55 @@
+# Idol of Oblivion: "Activate only if you created a token this turn" counts creations only. A copy of a permanent spell
+# becomes a token as it resolves and is not "created" for any rules or effects that refer to creating a token (CR 608.3f,
+# 111.13, 707.10f): on turn 1 Combadge copies itself as it is cast, its copy enters as a token, and the Idol's draw is still
+# not offered. On turn 3 Gold Pan creates a Treasure, and then it draws.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Idol of Oblivion
+Combadge
+Gold Pan
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Idol of Oblivion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Combadge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Combadge#1.Token = true
+! Bot1.Battlefield.Idol of Oblivion.Activate(Ability: Draw)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gold Pan.Cast
+Bot1.Battlefield.Idol of Oblivion.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Idol of Oblivion.Tapped = true
+Bot1.Battlefield.Treasure Token.Tapped = false

@@ -1,0 +1,65 @@
+# Idol of Oblivion: "{T}: Draw a card. Activate only if you created a token this turn" (CR 602.1b, 111.2). On turn 1 Bot1's Gold
+# Pan makes a Treasure before the Idol is cast, and the Treasure is sacrificed to pay for it: the ruling says that token still
+# counts, so the Idol draws one card and is tapped - and, tapped, its {8} ability is not offered. On turn 3 the turn-1 token no
+# longer counts ("this turn"), nor does the Warrior Bot2 creates on Bot1's turn ("you"): the ability is not offered until Bot1's
+# second Gold Pan makes a Treasure, and then it draws.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Gold Pan
+Idol of Oblivion
+Gold Pan
+Island
+Island x12
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Secure the Wastes
+Plains x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gold Pan.Cast
+Bot1.Battlefield.Treasure Token.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Idol of Oblivion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token = (absent)
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Idol of Oblivion.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Idol of Oblivion.Tapped = true
+! Bot1.Battlefield.Idol of Oblivion.Activate(Ability: {8})
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Secure the Wastes.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Warrior Token.Power = 1
+! Bot1.Battlefield.Idol of Oblivion.Activate(Ability: Draw)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gold Pan.Cast
+Bot1.Battlefield.Idol of Oblivion.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Idol of Oblivion.Tapped = true
+Bot1.Battlefield.Treasure Token.Tapped = false
