@@ -106,8 +106,52 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-174](#ki-174-vizier-of-the-menageries-any-type-rule-has-no-scenario-that-tells-it-from-any-color) | Vizier of the Menagerie's any-type rule has no scenario that tells it from any-color | Pri-2 | Open |
 | [KI-175](#ki-175-the-x-announcement-never-says-when-x-is-paid-in-life) | The X announcement never says when X is paid in life | Pri-2 | Open |
 | [KI-178](#ki-178-a-hideaway-cards-play-question-says-it-uses-a-land-play-when-the-card-may-instead-be-cast) | A hideaway card's "Play?" question says it uses a land play when the card may instead be cast | Pri-2 | Open |
+| [KI-180](#ki-180-a-creation-makes-a-player-no-more-tokens-than-bring-them-to-512-tokens) | A creation makes a player no more tokens than bring them to 512 tokens | Pri-3 | Allowed exception (RX-11) |
 
 ## Issues
+
+### KI-180: A creation makes a player no more tokens than bring them to 512 tokens
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-3 | Allowed exception (RX-11) | engine (`crates/cantrip-rules/src/ops.rs`, `MOST_TOKENS_A_PLAYER_CONTROLS`, `token_room`, `create_tokens_entering`; `replace::token_batch`, `replace::normalize`) | 2026-11-29, #3435 (review of Anointed Procession, #3431) |
+
+**Notes.** This is a deviation the repository owner allowed on 2026-11-29: `docs/rules-exceptions.md`, RX-11, says what
+the rules say, what the engine does and why. It is not "beyond practical scale": the limit is low enough that a game can
+reach it, by design. It is listed here for the figures it was decided on and the tests that hold it.
+
+Doublers of token doublers grow without any bound a machine can hold: Extravagant Replication copying Doubling Season
+each upkeep takes the Doubling Seasons 1, 3, 11, 2,059, and the fourth upkeep asks for 2^2059 tokens (Anointed
+Procession, Parallel Lives, Exalted Sunborn with a token-copy effect reach the same); before #3435 the count saturated at
+`u32::MAX` and the engine ran out of memory making the list of them. Now a creation makes a player tokens only while they
+control fewer than 512 tokens, phased-out ones among them (`token_room`): the first of theirs that enter, in the order
+asked for and then the ones effects added, and none at the limit; the game goes on. Each player's room is their own, a
+token that is not created takes none, nontoken permanents are not counted, and a token taken by a control-changing effect
+is kept (the limit is on creating). A token count is held at 512 as each replacement effect applies (`replace::normalize`,
+and a `PlusCount::ForTheGroup`), and a count a card asks for is made a list no longer than that (`tokens_asked`), so
+"twice that many" and "three times that many" stay plain arithmetic.
+
+The engine's figures behind the owner's decision ("Make the cap account not just for engine perf but rendering perf. It
+should be pretty low, like 255 or 512 tokens."): a creation's cost grows with the square of the tokens it makes - 1,000
+plain tokens in one creation take 0.07 s, 5,000 take 1.7 s and 10,000 take 6.8 s (checked profile, 2026-11-29; the
+release build is barely faster, 0.05 s, 1.3 s and 5.3 s, since each token's entry costs in proportion to the permanents
+already there: one token on a battlefield of 10,000 takes 2.5 ms, on an empty one 20 us). A player's priority options over
+10,000 tokens take 1.5 ms. An object is never reused once it leaves (CR 400.7) and the game keeps what each creation did
+(some 16 KB a token, measured on copies of Doubling Season). What the client can draw was the owner's further reason for a
+low figure. 512 and "per player" were the coordinator's choices within the decision (512, not 255, so that a player's
+counts past 255 - where a narrow type would wrap - stay reachable in play and in the scenarios that test them); each is
+one constant or one function to change.
+
+**Tests.** `token_capacity_tests` (cantrip-rules): eight doublers make 256, seven 384 of three, nine 512 and ten 512 of
+1,024, forty never wrap, a tripler after thirty-one never overflows; a creation of 256 is whole; real creations one and
+two short of the limit and at it, with a replacement and
+without; the tokens asked for before the ones an effect adds; an opponent unaffected by a player at the limit; several
+players' tokens in one creation; phased-out tokens counted; nontoken permanents not counted; a token taken past the limit
+kept; a token that is not created (a copy of an instant) taking no room. In a real game,
+[`scenarios/krenko-mob-boss-makes-no-tokens-past-the-512-token-limit-and-the-opponent-still-makes-them.cantrip`](../scenarios/krenko-mob-boss-makes-no-tokens-past-the-512-token-limit-and-the-opponent-still-makes-them.cantrip):
+Krenko under Doubling Season is made 270 of 486 Goblins, reaching 512, then none, while the opponent's Krenko still makes
+its Goblin. The scenarios that show counts past 255 (Altar of the Wretched's craft, Everflowing Chalice's 300 kicks, Guide
+of Souls' energy, Rabid Attack's targets, Ulamog's annihilator) make 323 tokens, under the limit.
 
 ### KI-178: A hideaway card's "Play?" question says it uses a land play when the card may instead be cast
 

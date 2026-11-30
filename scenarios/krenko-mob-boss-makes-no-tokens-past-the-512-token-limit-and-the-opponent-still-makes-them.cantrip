@@ -1,0 +1,70 @@
+# A creation makes a player no more tokens than bring them to 512 (`docs/rules-exceptions.md`, RX-11): an allowed
+# deviation, per player. Turn 1: Black Lotuses pay for Doubling Season and Krenko, Mob Boss; Krenko triples Bot1's Goblins
+# on turns 3 to 11 (each X doubled): 2, 8, 26, 80 and 242 tokens. Turn 13: Krenko asks for 243 doubled, 486, and Bot1 is
+# made the first 270 of them - 512 tokens. Turn 14: Bot2's own Krenko makes its one Goblin: one player at the limit
+# stops no other. Turn 15: Bot1's Krenko asks for 513 doubled and is made none; the game goes on.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x4
+Doubling Season
+Krenko, Mob Boss
+Island x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Krenko, Mob Boss
+Island x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Doubling Season.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Krenko, Mob Boss.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Krenko, Mob Boss.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T9 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T11 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T11 Bot1.Main2]
+? Bot1.Battlefield.Count = 245
+[T13 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T13 Bot1.Main2]
+? Bot1.Battlefield.Count = 515
+? Bot1.Battlefield.Goblin Token#512.Power = 1
+[T14 Bot2.Main1]
+Bot2.Battlefield.Krenko, Mob Boss.Activate
+[T14 Bot2.Main2]
+? Bot2.Battlefield.Count = 3
+[T15 Bot1.Main1]
+Bot1.Battlefield.Krenko, Mob Boss.Activate
+[T15 Bot1.Main2]
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Count = 515
+Bot1.Battlefield.Goblin Token#512.Power = 1
+Bot1.Battlefield.Goblin Token#513 = (absent)
+Bot2.Battlefield.Count = 3
+Bot2.Battlefield.Goblin Token.Power = 1
+Stack.Count = 0

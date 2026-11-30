@@ -109,7 +109,7 @@ mandatory actions while a player holds an unused response outside it (drawn afte
 
 | Rule | Category | Decided by | Date |
 | --- | --- | --- | --- |
-| Any rule that counts (kicker and multikicker, player counters) | beyond practical scale | jschibel | 2026-10-21 |
+| Any rule that counts (kicker and multikicker, player counters; counters, damage, life and mana past 32 bits) | beyond practical scale | jschibel | 2026-10-21, 2026-11-29 |
 
 **What the rules say.** A number in the game has no upper limit.
 
@@ -129,6 +129,12 @@ no more and never panics; a repeatable modal counts each mode to 15.
 Narrowed 2026-11-01 by jschibel: mana costs and text changes are exact; RX-5 now covers only what it still lists.
 Narrowed 2026-11-05 by jschibel: power, toughness, counters, damage and X are exact (32-bit, plain arithmetic, PR #2406);
 RX-5 now covers only what it still lists.
+
+Extended 2026-11-29 by jschibel (#3447, closed on it): the counts of counters, damage, life and mana stay 32-bit with plain
+arithmetic, and a count pushed past what its 32 bits hold wraps. Only doublers of doublers reach that - Extravagant Replication copying
+Doubling Season (counters), Furnace of Rath (damage), Boon Reflection (life) or Mana Reflection (mana) each upkeep - and
+the owner's judgement is that it does not happen under practical play. Saturating at every use would be too complicated,
+and a wider type only moves the question. Tokens, which the same doublers multiply, are limited instead (RX-11).
 
 ### RX-6: A player keeps after their seventh mulligan
 
@@ -249,3 +255,39 @@ it keeps such cards from adding markup to every target slot of every card.
 
 **Cards and cases it covers.** Wall of Shadows, and any later card with the same archaic "spells (or abilities) that can
 target only [type]" templating.
+
+### RX-11: A creation makes a player no more tokens than bring them to 512 tokens
+
+| Rule | Category | Decided by | Date |
+| --- | --- | --- | --- |
+| CR 701.7a, 111.1-2, 614.1a | engine and client cost (reachable in play, by design) | jschibel (repository owner) | 2026-11-29 |
+
+**What the rules say.** To create tokens is to put the specified number of them onto the battlefield (CR 701.7a), each
+under the control of the player who creates it (CR 111.2), however many that player already has; a replacement effect
+that changes how many are created ("twice that many ... instead", CR 614.1a) changes that number, with no upper limit.
+
+**What the engine does instead, and why.** A creation makes a player tokens only while they control fewer than 512
+tokens, phased-out ones among them: it makes them the first of their tokens that enter, in the order asked for and then
+the ones replacement effects added, up to that room, and none once they are at it; the game goes on. A token that is not
+created anyway (a copy of an instant or sorcery, an Aura with nothing to enchant, an entry sent elsewhere) takes no room.
+The limit is each player's: one player at it never stops another's tokens (a Treasure, a Food, a blocker) being made,
+and a creation for several players judges each player's tokens by their own room. It is a limit on creating only:
+nontoken permanents are not counted or limited; the token a copy of a permanent spell becomes is not created (CR 111.13),
+so it is not limited, though once there it counts as any token does; and a token that comes under a player's control by
+a control-changing effect is never refused or removed, so a player may control more than 512 by taking them. A count
+asked for past 512, and a count a replacement effect makes past it, is taken as 512 before any token is made, so doublers
+of doublers stay plain arithmetic and never overflow; where some of those 512 are then not created (an effect that sends
+only the next one elsewhere), the player is made fewer than their room, though more were asked for. The owner's reason: doublers of token doublers grow past anything a machine holds (Extravagant Replication
+copying Doubling Season each upkeep asks for 2^2059 tokens on the fourth), the engine's cost of each entry grows with the
+permanents already there (measured in KI-180: a creation of 5,000 tokens takes 1.7 s), and the client must draw what a
+player controls - so the limit is set for what can be drawn, not only for the engine: "It should be pretty low, like 255
+or 512 tokens." 512, and "per player", were the coordinator's choices within that decision. 512 rather than 255 because
+tokens are the only practical way a game takes one player past 255 creatures, and the counts that pass 255 there -
+creatures on the battlefield, "any number of" targets, energy banked from creatures entering, counters, annihilator - are
+exactly where a narrow type would wrap: at 512 that boundary stays reachable in play and tested by scenarios. The number
+is one constant and the rule one function (`MOST_TOKENS_A_PLAYER_CONTROLS` and `token_room`, `crates/cantrip-rules/src/ops.rs`), applied in
+`create_tokens_entering`, which every creation goes through.
+
+**Cards and cases it covers.** Every token creation, and every effect that multiplies one: Doubling Season, Parallel
+Lives, Anointed Procession, Primal Vigor, Ojer Taq, Chatterfang and the other "plus" effects, and copies of them. Below
+the limit every count is exact.

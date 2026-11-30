@@ -697,7 +697,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
             if let (Some(_), Some(damage), Proposal::Damage(before)) = (def.optional, def.damage, selected) {
                 let mut after = selected;
                 (def.apply)(&reads, &asker, e.affected, &mut after);
-                normalize_damage(&mut after);
+                normalize(&mut after);
                 if let Proposal::Damage(after) = after {
                     let components = damage(&reads, &asker, e.affected, &before, &after);
                     if !valid_damage_components(cx, &selected, &components) { continue; }
@@ -1671,10 +1671,16 @@ fn candidate_optional(cx: &Cx, c: Candidate) -> bool {
     }
 }
 
-/// Damage quantities are nonnegative even though their expression domain is
-/// signed (CR 107.1b). Normalize before expansion/continuation reads the result.
-fn normalize_damage(proposal: &mut Proposal) {
-    if let Proposal::Damage(d) = proposal { d.amount = d.amount.max(0); }
+/// What an effect has just made of the event, before expansion/continuation reads it. Damage quantities are nonnegative
+/// even though their expression domain is signed (CR 107.1b). A token count is held at the most tokens a creation makes a
+/// player (`ops::MOST_TOKENS_A_PLAYER_CONTROLS`, RX-11, `token_batch`): every effect that applies next starts from no more
+/// than that, so "twice that many" and "three times that many" stay plain arithmetic however many doublers there are.
+fn normalize(proposal: &mut Proposal) {
+    match proposal {
+        Proposal::Damage(d) => d.amount = d.amount.max(0),
+        Proposal::TokenCreation(t) => t.count = t.count.min(crate::ops::MOST_TOKENS_A_PLAYER_CONTROLS as u32),
+        _ => {}
+    }
 }
 
 /// A source's printed effect, taken, applied to the event: what it changes of it, unless that is a redirection that can't be
@@ -1700,7 +1706,7 @@ fn apply_printed(cx: &mut Cx, proposal: &mut Proposal, source: ObjectId, index: 
     } else {
         def.reshape(&*cx, &asker, &mut after);
     }
-    normalize_damage(&mut after);
+    normalize(&mut after);
     if !valid_redirection(&*cx, &before, |p| *p = after) { return; }
     let components = if let (Some(damage), Proposal::Damage(before), Proposal::Damage(after)) = (def.damage, before, after) {
         damage(&*cx, &asker, &before, &after)
@@ -1778,7 +1784,7 @@ fn apply_granted(
     let reads = WithWords::effect(&*cx, &e);
     let mut after = before;
     apply(&reads, &asker, e.affected, &mut after);
-    normalize_damage(&mut after);
+    normalize(&mut after);
     if !valid_redirection(&*cx, &before, |p| *p = after) { return false; }
     let components = if let (Some(damage), Proposal::Damage(before), Proposal::Damage(after)) = (def.damage, before, after) {
         damage(&reads, &asker, e.affected, &before, &after)
@@ -1844,7 +1850,8 @@ fn plus_of(
         match p.count {
             PlusCount::OneForTheEvent => for_the_event.push(group(1)),
             PlusCount::ForTheGroup(0) => {}
-            PlusCount::ForTheGroup(n) => added.push((group(n), made_for)),
+            // Held as an effect's own count is (`normalize`).
+            PlusCount::ForTheGroup(n) => added.push((group(n.min(crate::ops::MOST_TOKENS_A_PLAYER_CONTROLS as u32)), made_for)),
         }
     }
     if once.is_none() && !for_the_event.is_empty() {
@@ -2386,6 +2393,11 @@ pub fn draw_replaced(cx: &mut Cx, player: PlayerId) -> bool {
 /// over the places of its run in turn, so under Doubling Season each place asked for has two. A token an effect added for a
 /// group ("that many", "one of each": `PlusCount::ForTheGroup`) stands for the tokens asked for that the group stands for,
 /// dealt out over them in the same way; one added for the whole event ("those tokens plus a [token]") stands for none.
+///
+/// A count is held at `ops::MOST_TOKENS_A_PLAYER_CONTROLS` as each effect applies (`normalize`), so doublers of doublers
+/// never take one past what a `u32` holds, none of their arithmetic needs to saturate and no run is longer than that. How
+/// many of them each player has room for is judged as they enter (`ops::token_room`, in `create_tokens_entering`), where a
+/// token that is not created leaves its place to the next.
 pub fn token_batch(cx: &mut Cx, tokens: &[(CardId, Option<Copiable>, PlayerId)]) -> Option<(Vec<(CardId, Option<Copiable>, PlayerId)>, Vec<Option<usize>>)> {
     if !possible(cx, None) {
         return None;

@@ -2991,7 +2991,7 @@ pub fn create_token_copies_tapped(cx: &mut Cx, values: Copiable, controller: Pla
 /// Thousand-Faced Shadow and Flamerush Rider make token copies entering tapped and attacking (CR 508.4, 707.2).
 /// The explicit defender, or each token's controller's choice, is established before ETB matching (CR 603.6a).
 pub fn create_token_copies_attacking(cx: &mut Cx, values: Copiable, controller: PlayerId, count: u32, tapped: bool, defender: Option<Target>) -> R<Vec<ObjectId>> {
-    let tokens = vec![(values.card, controller); count as usize];
+    let tokens = vec![(values.card, controller); tokens_asked(count)];
     let attack = defender.map_or(AttackEntry::Choose, AttackEntry::Defender);
     create_tokens_onto(cx, &tokens, tapped, Copies::All(Some(values)), &[], Words::NONE, None, &[], Some(attack))
 }
@@ -3173,6 +3173,44 @@ fn spell_changed(cx: &Cx, entering: &Entering, of: impl Fn(EffectKind) -> bool) 
         && cantrip_api::enters_as_spell(cx.s(), id)
 }
 
+/// The most tokens a creation makes a player control, phased-out ones among them: a limit the repository owner allowed
+/// (`docs/rules-exceptions.md`, RX-11), not a rule. Doublers of token doublers - Extravagant Replication copying Doubling
+/// Season each upkeep - ask for 2^2059 tokens in four upkeeps, which no machine holds; and the engine's cost of each entry,
+/// and what the client can draw, grow with the permanents there (KI-180). A creation makes tokens for a player only while
+/// they control fewer than this (`token_room`), and the game goes on. Per player, so that one player at the limit never
+/// stops another's tokens being made. A token that comes under a player's control otherwise (a control-changing effect) is
+/// never refused or removed: the limit is on creating. One constant: the owner's figure was "255 or 512", and 512 keeps a
+/// player's count of creatures, targets and the like past 255 - where a narrow type would wrap - reachable and tested.
+pub const MOST_TOKENS_A_PLAYER_CONTROLS: usize = 512;
+
+/// How many more tokens a creation can make for `player`: the room left under `MOST_TOKENS_A_PLAYER_CONTROLS` by the tokens
+/// they control, on the battlefield or phased out, none once they are at it (or past it, by taking control of others).
+/// Nontoken permanents are bounded by decks and by hand play: not counted, nor limited. The token a copy of a permanent
+/// spell becomes is not created (CR 111.13), so it is not limited, but once there it counts as any token does. The one
+/// place the rule of the limit is decided.
+pub(crate) fn token_room(s: &GameState, player: PlayerId) -> usize {
+    let theirs = s.battlefield().iter().chain(s.zone(Zone::PHASED_OUT)).filter(|&&id| s.obj(id).token && s.obj(id).controller == player).count();
+    MOST_TOKENS_A_PLAYER_CONTROLS.saturating_sub(theirs)
+}
+
+/// A count of tokens asked for, as the length of the list that asks for them: held at `MOST_TOKENS_A_PLAYER_CONTROLS` before
+/// the list is made, since no creation makes a player more than that (RX-11).
+pub(crate) fn tokens_asked(count: u32) -> usize {
+    (count as usize).min(MOST_TOKENS_A_PLAYER_CONTROLS)
+}
+
+/// The room `player` has left in a creation under way: their `token_room` as it is first asked, kept in `rooms`.
+fn room_left<'a>(s: &GameState, rooms: &'a mut Vec<(PlayerId, usize)>, player: PlayerId) -> &'a mut usize {
+    let at = match rooms.iter().position(|&(p, _)| p == player) {
+        Some(at) => at,
+        None => {
+            rooms.push((player, token_room(s, player)));
+            rooms.len() - 1
+        }
+    };
+    &mut rooms[at].1
+}
+
 /// Creates tokens (CR 111.2): each a new object on the battlefield, from no zone.
 pub fn create_tokens(cx: &mut Cx, card: CardId, controller: PlayerId, count: u32, tapped: bool) -> R<Vec<ObjectId>> {
     create_tokens_as(cx, card, controller, count, tapped, None, &[])
@@ -3187,7 +3225,7 @@ fn create_tokens_as(
     copy: Option<Copiable>,
     with: &[(CounterKind, i32)],
 ) -> R<Vec<ObjectId>> {
-    let tokens: Vec<(CardId, PlayerId)> = (0..count).map(|_| (card, controller)).collect();
+    let tokens = vec![(card, controller); tokens_asked(count)];
     create_tokens_batch(cx, &tokens, tapped, copy, with)
 }
 
@@ -3343,7 +3381,17 @@ fn create_tokens_entering(
     let mut arriving: Vec<(ObjectId, PlayerId, Entering, Option<PlayerId>, usize)> = Vec::with_capacity(tokens.len());
     // The token asked for that each token made is one of "those tokens" for, once a replacement has changed the creation.
     let mut places: Vec<Option<usize>> = Vec::with_capacity(tokens.len());
+    // A creation makes each player no more tokens than they have room for (`token_room`, RX-11): the first of theirs that
+    // enter, in the order asked for and then added, and none once they are at the limit; the game goes on. Each player's
+    // room is judged by their own tokens, as it is first needed, and only a token that enters uses it up: one that is not
+    // created (below) leaves its place to the next. The one place every creation is held to it; the token a copy of a
+    // permanent spell becomes is not created, and is not held to it.
+    let mut rooms: Vec<(PlayerId, usize)> = Vec::new();
     for (place, &(card, copy, controller)) in tokens.iter().enumerate() {
+        let made_for = controller;
+        if spell.is_none() && *room_left(cx.s(), &mut rooms, made_for) == 0 {
+            continue;
+        }
         let (card, copy, back_up, one_face) = token_faces(cx.cards(), card, copy);
         let turn = cx.s().turn.number;
         let timestamp = cx.st().timestamp();
@@ -3484,6 +3532,9 @@ fn create_tokens_entering(
             attacking.push(id);
         }
         arriving.push((id, controller, entering, change.put_by, place));
+        if spell.is_none() {
+            *room_left(cx.s(), &mut rooms, made_for) -= 1;
+        }
     }
     for (id, controller, entering, put_by, place) in arriving {
         let chosen = keep_chosen(cx, &entering);

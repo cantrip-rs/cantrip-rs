@@ -1,8 +1,11 @@
 # Multikicker is paid any number of times (CR 702.33c), and "enters with a charge counter on it for each time it was
 # kicked" counts every one of them (CR 702.33d, 107.1): 300 kicks are 300, not a count cut to 255 or wrapped past it.
-# Turn 1: Black Lotuses pay for Doubling Season and Krenko, Mob Boss. Krenko triples the Goblins on turns 3 to 13 (each
-# X doubled): 3, 9, 27, 81, 243 and 729. Turn 15: Gaea's Cradle taps for 729 green, Everflowing Chalice is cast kicked
-# 300 times for 600 of it, and it enters with 300 charge counters, doubled to 600.
+# Turn 1: a Black Lotus and the Mountain pay for Krenko, Mob Boss, who doubles the Goblins to 2 and 4 on turns 3 and 5.
+# Turn 7: the other two Lotuses pay for Doubling Season, and Krenko triples them from then on (each X doubled): 12, 36,
+# 108 and 324 Goblins on turns 7 to 13, 323 of them tokens - under the 512 tokens a player may be made
+# (`docs/rules-exceptions.md`, RX-11). Turn 9: Gaea's Cradle, played, pays for Voyaging Satyr. Turn 15: the Cradle taps for
+# 325 green, the Satyr untaps it and it taps for 325 more, and Everflowing Chalice is cast kicked 300 times for 600 of it:
+# it enters with 300 charge counters, doubled to 600.
 
 [Bot1 Deck]
 Mountain
@@ -11,6 +14,7 @@ Doubling Season
 Krenko, Mob Boss
 Gaea's Cradle
 Everflowing Chalice
+Voyaging Satyr
 Mountain x20
 
 [Bot2 Deck]
@@ -21,9 +25,6 @@ Bot1.Hand.Mountain.Play
 Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Black Lotus.Cast
-Bot1.Hand.Doubling Season.Cast
-Bot1.Battlefield.Black Lotus.Activate(Color: Green)
-Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Krenko, Mob Boss.Cast
 Bot1.Battlefield.Black Lotus.Activate(Color: Red)
 Bot1.Battlefield.Mountain.Activate
@@ -32,17 +33,27 @@ Bot1.Battlefield.Krenko, Mob Boss.Activate
 [T5 Bot1.Main1]
 Bot1.Battlefield.Krenko, Mob Boss.Activate
 [T7 Bot1.Main1]
+Bot1.Hand.Doubling Season.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
 Bot1.Battlefield.Krenko, Mob Boss.Activate
 [T9 Bot1.Main1]
 Bot1.Battlefield.Krenko, Mob Boss.Activate
+Bot1.Pass
+Bot1.Hand.Gaea's Cradle.Play
+Bot1.Battlefield.Gaea's Cradle.Activate
+Bot1.Hand.Voyaging Satyr.Cast
 [T11 Bot1.Main1]
 Bot1.Battlefield.Krenko, Mob Boss.Activate
 [T13 Bot1.Main1]
 Bot1.Battlefield.Krenko, Mob Boss.Activate
 [T13 Bot1.Main2]
-? Bot1.Battlefield.Count = 731
+? Bot1.Battlefield.Count = 328
 [T15 Bot1.Main1]
-Bot1.Hand.Gaea's Cradle.Play
+Bot1.Battlefield.Gaea's Cradle.Activate
+Bot1.Battlefield.Voyaging Satyr.Activate(Target: Bot1.Battlefield.Gaea's Cradle)
+Bot1.Pass
 Bot1.Battlefield.Gaea's Cradle.Activate
 Bot1.Hand.Everflowing Chalice.Cast(Kicked: 300)
 [T15 Bot1.Main2]

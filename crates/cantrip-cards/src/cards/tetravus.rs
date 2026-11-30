@@ -23,7 +23,9 @@ fn make_tokens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(n) = g.may_pay_x(item.controller, item.object, item.object, cost, &REMOVE)? {
         g.end_sentence();
         let card = g.card_id(&TETRAVITE);
-        g.create_tokens_worded(&vec![(card, item.controller); n as usize], false, None, g.words(item.object))?;
+        // By count: the counters removed can be more than a creation makes (doubled counters), never a list that long.
+        let words = g.words(item.object);
+        g.create_tokens_with_counters(card, item.controller, n, false, &[], words)?;
     }
     Ok(())
 }

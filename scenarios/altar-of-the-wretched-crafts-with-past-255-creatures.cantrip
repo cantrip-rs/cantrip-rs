@@ -1,8 +1,10 @@
 # "Craft with one or more creatures" (CR 702.167a) exiles as many as are chosen, however many: Altar of the Wretched is
-# crafted with 300 creatures, not 255. Turn 1: Black Lotuses pay for Doubling Season and Krenko, Mob Boss. Krenko doubles
-# into 3, 9, 27, 81, 243 and 729 Goblins on turns 3 to 13 (each X doubled again); the Altar is cast on turn 7, sacrificing
-# nothing. Turn 13: the Altar is crafted with Krenko and 299 Goblin tokens. The tokens cease to exist (CR 111.7), so the
-# Wretched Bonemass's power and toughness are Krenko's 3 alone (CR 702.167c), and 429 tokens stay.
+# crafted with 300 creatures, not 255 (nor 44, a count wrapped past 255). Turn 1: two Black Lotuses pay for Krenko, Mob
+# Boss, who doubles the Goblins to 2 and 4 on turns 3 and 5. Turn 7: the other two pay for Doubling Season, and Krenko
+# triples them from then on (each X doubled): 12, 36, 108 and 324 Goblins on turns 7 to 13, 323 of them tokens - under the
+# 512 tokens a player may be made (`docs/rules-exceptions.md`, RX-11). The Altar is cast on turn 7, sacrificing nothing.
+# Turn 13: the Altar is crafted with Krenko and 299 Goblin tokens. The tokens cease to exist (CR 111.7), so the Wretched
+# Bonemass's power and toughness are Krenko's 3 alone (CR 702.167c), and 24 tokens stay.
 
 [Bot1 Deck]
 Mountain
@@ -24,9 +26,6 @@ Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Black Lotus.Cast
 Bot1.Hand.Black Lotus.Cast
-Bot1.Hand.Doubling Season.Cast
-Bot1.Battlefield.Black Lotus.Activate(Color: Green)
-Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Krenko, Mob Boss.Cast
 Bot1.Battlefield.Black Lotus.Activate(Color: Red)
 Bot1.Battlefield.Black Lotus.Activate(Color: Red)
@@ -37,6 +36,10 @@ Bot1.Battlefield.Krenko, Mob Boss.Activate
 Bot1.Battlefield.Krenko, Mob Boss.Activate
 [T7 Bot1.Main1]
 Bot1.Hand.Swamp.Play
+Bot1.Hand.Doubling Season.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
 Bot1.Battlefield.Krenko, Mob Boss.Activate
 Bot1.Pass
 Bot1.Battlefield.Mountain.Activate
@@ -53,7 +56,7 @@ Bot1.Battlefield.Krenko, Mob Boss.Activate
 Bot1.Battlefield.Krenko, Mob Boss.Activate
 Bot1.Pass
 Bot1.Battlefield.Altar of the Wretched.Activate(Ability: Craft)
-? Bot1.Battlefield.Count = 735
+? Bot1.Battlefield.Count = 330
 Bot1.Battlefield.Mountain.Activate
 Bot1.Battlefield.Swamp.Activate
 Bot1.Battlefield.Swamp#2.Activate
@@ -63,9 +66,9 @@ Bot1.Choose(Krenko, Mob Boss; Goblin Token#1; Goblin Token#2; Goblin Token#3; Go
 
 [Expect]
 Turn = 13
-Bot1.Battlefield.Count = 435
+Bot1.Battlefield.Count = 30
 Bot1.Battlefield.Wretched Bonemass.Power = 3
 Bot1.Battlefield.Wretched Bonemass.Toughness = 3
-Bot1.Battlefield.Goblin Token#429.Power = 1
-Bot1.Battlefield.Goblin Token#430 = (absent)
+Bot1.Battlefield.Goblin Token#24.Power = 1
+Bot1.Battlefield.Goblin Token#25 = (absent)
 Exile = Krenko, Mob Boss

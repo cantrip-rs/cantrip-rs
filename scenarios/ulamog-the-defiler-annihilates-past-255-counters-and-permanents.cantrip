@@ -1,10 +1,12 @@
 # Ulamog, the Defiler's "annihilator X, where X is the number of +1/+1 counters on it" (CR 702.86a) counts every counter,
 # however many (CR 107.1), and the defending player sacrifices that many permanents. Turn 1: Black Lotuses pay for Bot1's
-# Doubling Season. Turn 2: Bot2's pay for its own Doubling Season and Krenko, Mob Boss. Turn 3: Ulamog's cast trigger
-# exiles the top half of Bot2's library with Emrakul, the Aeons Torn among it (mana value 15), so Ulamog enters with 15
-# counters, doubled to 30. Krenko doubles into 3, 9, 27, 81, 243 and 729 Goblins on turns 4 to 14 (each X doubled
-# again). Bristly Bill doubles Ulamog's counters on turns 13 and 15, each doubling doubled again: 90, then 270. Turn 15:
-# Ulamog attacks, and Bot2, with 731 permanents, sacrifices 270 of them, not 255.
+# Doubling Season. Turn 2: one of Bot2's and its Mountain pay for Krenko, Mob Boss. Turn 3: Ulamog's cast trigger exiles
+# the top half of Bot2's library with Emrakul, the Aeons Torn among it (mana value 15), so Ulamog enters with 15
+# counters, doubled to 30. Krenko doubles Bot2's Goblins to 2 and 4 on turns 4 and 6; turn 8, Bot2's other two Lotuses pay
+# for its own Doubling Season, and Krenko triples them from then on (each X doubled): 12, 36, 108 and 324 Goblins on turns
+# 8 to 14, 323 of them tokens - under the 512 tokens a player may be made (`docs/rules-exceptions.md`, RX-11). Bristly Bill
+# doubles Ulamog's counters on turns 13 and 15, each doubling doubled again: 90, then 270. Turn 15: Ulamog attacks, and
+# Bot2, with 326 permanents, sacrifices 270 of them, not 255 (nor 14, a count wrapped past it), and keeps 56.
 
 [Bot1 Deck]
 Island
@@ -41,9 +43,6 @@ Bot2.Hand.Mountain.Play
 Bot2.Hand.Black Lotus.Cast
 Bot2.Hand.Black Lotus.Cast
 Bot2.Hand.Black Lotus.Cast
-Bot2.Hand.Doubling Season.Cast
-Bot2.Battlefield.Black Lotus.Activate(Color: Green)
-Bot2.Battlefield.Black Lotus.Activate(Color: Green)
 Bot2.Hand.Krenko, Mob Boss.Cast
 Bot2.Battlefield.Black Lotus.Activate(Color: Red)
 Bot2.Battlefield.Mountain.Activate
@@ -69,6 +68,10 @@ Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Forest.Activate
 Bot1.Hand.Bristly Bill, Spine Sower.Cast
 [T8 Bot2.Main1]
+Bot2.Hand.Doubling Season.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Pass
 Bot2.Battlefield.Krenko, Mob Boss.Activate
 [T9 Bot1.Main1]
 Bot1.Hand.Forest.Play
@@ -95,7 +98,7 @@ Bot1.Battlefield.Bristly Bill, Spine Sower.Activate
 [T14 Bot2.Main1]
 Bot2.Battlefield.Krenko, Mob Boss.Activate
 [T14 Bot2.Main2]
-? Bot2.Battlefield.Count = 731
+? Bot2.Battlefield.Count = 326
 [T15 Bot1.Main1]
 Bot1.Hand.Forest.Play
 Bot1.Target(Bristly Bill, Spine Sower)
@@ -114,4 +117,4 @@ Bot2.Pass
 
 [Expect]
 Turn = 15
-Bot2.Battlefield.Count = 461
+Bot2.Battlefield.Count = 56

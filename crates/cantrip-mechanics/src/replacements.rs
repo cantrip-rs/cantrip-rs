@@ -97,12 +97,11 @@ pub fn artifact_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Artifact))
 }
 
-/// "... twice that many of those tokens are created instead."
+/// "... twice that many of those tokens are created instead." Plain arithmetic: the core hands an effect no more tokens than a
+/// creation makes a player (`MOST_TOKENS_A_PLAYER_CONTROLS`, RX-11).
 fn twice_that_many_tokens(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::TokenCreation(t) = proposal {
-        // Copies of a doubler multiply the doublers, so play reaches 2^32 in a handful of turns; saturating never becomes
-        // a smaller, wrong count, and what is then created is the core's limit (#3435).
-        t.count = t.count.saturating_mul(2);
+        t.count *= 2;
     }
 }
 

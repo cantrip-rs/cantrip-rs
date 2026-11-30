@@ -849,7 +849,8 @@ pub fn create_sized(
 /// reminder text is no rules text (CR 207.2a). Created together (CR 101.4), `tapped` as given.
 pub fn create_by_rule(g: &mut dyn Game, controller: PlayerId, def: &'static CardDef, count: u32, tapped: bool) -> Result<Vec<ObjectId>, Suspend> {
     let def = g.card_id(def);
-    g.create_tokens_worded(&vec![(def, controller); count as usize], tapped, None, Words::NONE)
+    // By count, never as a list made here: the core makes the list no longer than a creation makes a player (RX-11).
+    g.create_tokens_with_counters(def, controller, count, tapped, &[], Words::NONE)
 }
 
 fn fetch_basic_land_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

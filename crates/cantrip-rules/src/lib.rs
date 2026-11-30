@@ -277,6 +277,8 @@ mod own_text_tests;
 #[cfg(test)]
 mod token_plus_tests;
 #[cfg(test)]
+mod token_capacity_tests;
+#[cfg(test)]
 mod effect_text_tests;
 #[cfg(test)]
 mod resolved_damage_rule_tests;
@@ -3047,7 +3049,7 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn create_tokens_with_counters(&mut self, def: CardId, controller: PlayerId, count: u32, tapped: bool, counters: &[(CounterKind, i32)], words: Words) -> Result<Vec<ObjectId>, Suspend> {
-        let tokens: Vec<(CardId, PlayerId)> = (0..count).map(|_| (def, controller)).collect();
+        let tokens = vec![(def, controller); ops::tokens_asked(count)];
         ops::create_tokens_worded(self, &tokens, tapped, None, counters, words, None, None).map_err(|_| Suspend)
     }
 

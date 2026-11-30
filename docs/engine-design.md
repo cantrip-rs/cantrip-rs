@@ -1155,6 +1155,22 @@ for a group stands for the tokens asked for that its group stands for (the host 
 defender it enters attacking), dealt out in turn as Doubling Season's extra tokens are; one added for the event stands
 for none.
 
+A creation makes a player tokens only while they control fewer than `ops::MOST_TOKENS_A_PLAYER_CONTROLS` (512) tokens,
+phased-out ones among them: a deviation the owner allowed (`docs/rules-exceptions.md`, RX-11; KI-180), since doublers of
+token doublers - Extravagant Replication copying Doubling Season each upkeep - ask for 2^2059 tokens within four upkeeps,
+and the engine's cost of each entry and what the client draws grow with the permanents there. `create_tokens_entering`,
+which every creation goes through, judges it token by token, by the player each is created for (`token_room`, that
+player's own tokens; nontoken permanents are not counted): a token is skipped before anything is asked about it once its
+player has no room, and only a token that enters uses room up, so one that is not created (a copy of an instant, an Aura
+with nothing to enchant, an entry sent elsewhere) leaves its place to the next. Each player gets the first of their tokens
+that enter, in the order asked for and then added, and none at the limit; one player at it never stops another's. The
+limit is on creating: a token that comes under a player's control by a control-changing effect is never refused or
+removed. So that nothing on the way allocates past it or overflows, a token count is held at the limit as each
+replacement effect applies (`replace::normalize`, beside damage's floor at zero; and a `PlusCount::ForTheGroup`), and a
+count asked for is made a list no longer than it (`tokens_asked`): "twice that many" and "three times that many" stay plain
+arithmetic under any number of doublers. Below the limit every count is exact. The token a copy of a permanent spell
+becomes is not created (CR 111.13) and is not held to it.
+
 A delayed triggered ability waits as a `Delayed` record in the state, on no object (CR 603.7): once at the next such step
 (`DelayedWhen::Step`), at each such step for the rest of the game (`EachStep`: paradigm, CR 702.192a, which goes on whatever
 happens to the card it came from; Cyclopean Tomb's "at the beginning of each of your upkeeps for the rest of the game",
