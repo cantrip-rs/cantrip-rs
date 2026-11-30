@@ -1,0 +1,47 @@
+# Charismatic Conqueror in a three-player game: "an artifact or creature an opponent controls" is each opponent's, and "they" -
+# the one asked, and the one who taps - is that permanent's controller (CR 603.6a, 701.26a). Turn 2: Bot2's Mox Emerald (an
+# artifact) enters untapped; Bot2 is asked, accepts and taps it themselves, so no Vampire. Turn 3: Bot3's Memnite, an artifact
+# creature, triggers once; Bot3 declines, so Bot1 gets exactly one Vampire and the Memnite stays untapped.
+
+[Bot1 Deck]
+Charismatic Conqueror
+Mox Pearl
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Charismatic Conqueror.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Accept
+? Bot2.Taps = Mox Emerald
+? Bot1.Taps =
+? Bot1.Battlefield.Count = 3
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot3.Decline
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Vampire Token.Power = 1
+Bot2.Battlefield.Mox Emerald.Tapped = true
+Bot3.Battlefield.Memnite.Tapped = false
+Bot3.Battlefield.Count = 1

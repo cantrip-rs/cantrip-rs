@@ -1,0 +1,77 @@
+# Charismatic Conqueror: "Whenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. If
+# they don't, you create a 1/1 white Vampire creature token with lifelink." (CR 603.6a, 701.7a). Turn 1: with only {U}{B} from
+# two Moxen Bot1 can't cast the Conqueror ({1}{W}: its white); with Mox Pearl it casts it off exactly {W}{U}, then its own Mox
+# Ruby - its own artifact, which triggers nothing, nor does the Conqueror or the token. Turn 2:
+# Bot2's Forest (a land) triggers nothing; its Llanowar Elves enters untapped, Bot2 is asked and declines, so the Elves stay
+# untapped and Bot1 - not Bot2 - gets exactly one Vampire: 1/1, white, lifelink. Turn 3: the Conqueror attacks and, with
+# vigilance (CR 702.20b), stays untapped. Turn 4: Bot2's Flood, an enchantment - neither artifact nor creature - enters
+# untapped and triggers nothing.
+
+[Bot1 Deck]
+Charismatic Conqueror
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Flood
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Charismatic Conqueror.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Charismatic Conqueror.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T3 Bot1.Main1]
+Bot1.Attack(Charismatic Conqueror > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Charismatic Conqueror.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Charismatic Conqueror.Power = 2
+Bot1.Battlefield.Charismatic Conqueror.Toughness = 2
+Bot1.Battlefield.Charismatic Conqueror.Subtypes = Soldier; Vampire
+Bot1.Battlefield.Vampire Token.Power = 1
+Bot1.Battlefield.Vampire Token.Toughness = 1
+Bot1.Battlefield.Vampire Token.Colors = White
+Bot1.Battlefield.Vampire Token.Keywords = Lifelink
+Bot1.Battlefield.Vampire Token.Subtypes = Vampire
+Bot1.Battlefield.Charismatic Conqueror.Keywords = Vigilance
+Bot1.Battlefield.Charismatic Conqueror.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Battlefield.Count = 4
+Bot2.Battlefield.Flood.Tapped = false
+Bot2.Life = 18

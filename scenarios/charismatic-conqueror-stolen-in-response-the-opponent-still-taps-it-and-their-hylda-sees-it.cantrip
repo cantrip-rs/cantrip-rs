@@ -1,0 +1,93 @@
+# Charismatic Conqueror's "they" is the opponent who controlled the permanent as it entered, and they are the one who taps it
+# (CR 701.26a), whoever controls it by then. Turn 4: Bot2's Llanowar Elves enter untapped and trigger the Conqueror; in response
+# Bot1 takes the Elves with Ray of Command. Bot2 is still the one asked, accepts, and taps the Elves - now a creature an opponent
+# controls - so Bot2's Hylda of the Icy Crown ("Whenever you tap an untapped creature an opponent controls"; ruling 2023-09-01:
+# an effect that instructs you to tap it) triggers: Bot2 pays {1} and makes a 4/4 Elemental. Bot1 gets no Vampire for the Elves;
+# the Elemental token entering untapped triggers the Conqueror in turn, Bot2 declines, and Bot1 gets one for it.
+
+[Bot1 Deck]
+Charismatic Conqueror
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Mox Jet
+Ray of Command
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Hylda of the Icy Crown
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hylda of the Icy Crown.Cast
+Bot2.Pass
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Charismatic Conqueror.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Hand.Ray of Command.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+? Bot2.Taps = Forest; Llanowar Elves
+? Bot1.Taps = Black Lotus; Mox Jet
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Battlefield.Count = 5
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.PayCost
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Vampire Token.Power = 1
+Bot2.Battlefield.Elemental Token.Power = 4
+Bot2.Battlefield.Elemental Token.Tapped = false

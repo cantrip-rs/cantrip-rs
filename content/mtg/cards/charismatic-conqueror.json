@@ -1,0 +1,11 @@
+{
+  "name": "Charismatic Conqueror",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Vampire Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhenever an artifact or creature an opponent controls enters untapped, they may tap that permanent. If they don't, you create a 1/1 white Vampire creature token with lifelink.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

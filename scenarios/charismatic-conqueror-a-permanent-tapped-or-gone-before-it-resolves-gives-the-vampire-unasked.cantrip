@@ -1,0 +1,66 @@
+# Charismatic Conqueror's ruling (2023-11-10): "If the permanent is tapped as the ability resolves, the opponent can't choose to
+# tap it, so you'll create a Vampire token. Similarly, if it's no longer on the battlefield as the ability resolves, they can't
+# choose to tap it, and you'll create a Vampire token." Turn 2: Bot2's Mox Emerald triggers it and Bot2 taps the Mox for mana
+# in response; Bot2's Llanowar Elves trigger it and Bot1 Lightning Bolts the Elves in response. Neither time is Bot2 asked, and
+# Bot1 gets a Vampire each time.
+
+[Bot1 Deck]
+Charismatic Conqueror
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Charismatic Conqueror.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 5
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Vampire Token#1.Power = 1
+Bot1.Battlefield.Vampire Token#2.Power = 1
+Bot2.Battlefield.Mox Emerald.Tapped = true
+Bot2.Graveyard = Llanowar Elves
