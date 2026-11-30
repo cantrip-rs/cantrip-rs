@@ -1,0 +1,31 @@
+# What a mana ability that asks as it resolves does past mana still keeps it from being taken back (cantrip_engine::undo,
+# #3386): Wizard's Rockets' X = 2 is paid with two Islands, and it asks its colors as it resolves (CR 605.3a) - red and
+# green - but going to the graveyard triggered its draw, so it is not offered to take back (the Islands before it were,
+# and the Rockets' activation ends that too). The draw happens.
+[Bot1 Deck]
+Island x2
+Wizard's Rockets
+Lightning Bolt
+Island x3
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wizard's Rockets.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Wizard's Rockets.Activate(X: 2)
+Bot1.Colors(Red; Green)
+? Bot1.Mana = {R}{G}
+! Bot1.Undo
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Wizard's Rockets
+Bot1.Library.Count = 18
+Bot1.Hand.Count = 6

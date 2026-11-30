@@ -3,8 +3,9 @@
 //! and it and everything since only tapped, sacrificed from the battlefield, removed counters, added mana or cost life
 //! - a land, Black Lotus, Lotus Petal, Pentad Prism, a Treasure - the player may take it back, and the game goes back to
 //! before it through the game-log tree (`Game::goto`). Never taken back: an ability whose cost discards (Lion's Eye
-//! Diamond shows the hand), and one that triggered anything (Chromatic Star draws). Any other answer, casting a spell
-//! included, clears what can be taken back.
+//! Diamond shows the hand), and one that triggered anything (Chromatic Star draws). A mana ability that asks which mana it
+//! adds as it resolves (Reflecting Pool) is followed through that question and taken back as any other, its answer with
+//! it (`Undo::track`). Any other answer, casting a spell included, clears what can be taken back.
 //!
 //! The host and the scenario runner share it: what one offers, the other can script (`Bot1.Undo`).
 
@@ -16,7 +17,7 @@ use cantrip_rules::tree::NodeId;
 /// told events and handles; nothing for the scenario runner).
 pub struct Undo<T> {
     entries: Vec<Entry<T>>,
-    pending: Option<(Before, T, usize, usize)>,
+    pending: Option<(Before, T, Option<usize>, usize)>,
 }
 
 struct Entry<T> {
@@ -85,34 +86,40 @@ impl<T> Undo<T> {
         undoable
     }
 
-    /// Follows a priority-started mana activation across its suspended cost and effect questions. Only public payment
-    /// and color questions are retained; all other questions conservatively end the courtesy undo history.
+    /// Follows a mana activation across the questions it asks before it is over: its cost's, and those its effect asks as it
+    /// resolves (CR 605.3a) - Reflecting Pool's and Jeweled Amulet's type, Relic of Sauron's colors, Mana Flare's type for the
+    /// land it was tapped with. Only public payment and mana questions are followed (`own_question`); any other question
+    /// conservatively ends the courtesy undo history. Once the activation is over it is judged as one asked nothing
+    /// (`may_take_back`), from the answer that began it, and taking it back goes to before that answer: the tap, the mana
+    /// and the answers all go, and tapping again asks again.
     pub fn track(&mut self, game: &Game, before: Before, kept: Option<T>) -> bool {
         if let Some((start, saved, depth, previously_activated)) = self.pending.take() {
-            let active = game.state.agenda.get(depth).is_some_and(|f| {
-                matches!(f.kind, cantrip_state::FrameKind::Act { player } if player == start.player)
-            });
-            if active {
-                let safe = game.pending().is_some_and(|r| r.player == start.player && matches!(r.kind,
-                    RequestKind::PayCosts { .. } | RequestKind::ChooseCostPayment { .. } | RequestKind::ChooseColors { .. }));
-                if safe { let count = activation_count(game, &start); self.pending = Some((start, saved, depth, count)); return true; }
+            if under_way(game, &start, depth) {
+                if own_question(game, &start, depth) {
+                    let count = activation_count(game, &start);
+                    self.pending = Some((start, saved, depth, count));
+                    return true;
+                }
                 self.entries.clear();
                 return false;
             }
-            let completed = !before.cancels && activation_count(game, &start) > previously_activated;
+            // Each answer redoes the activation from its start (`Game::answer`), so the records made before the last
+            // question are made again: one past them is the activation's own, its costs paid after that question; as many
+            // as there were, where it had been activated and its effect was asking (its record is made before its effect,
+            // CR 605.3a). Fewer, it was given up and reverted.
+            let completed = !before.cancels && activation_count(game, &start) >= previously_activated.max(1);
             if completed && self.may_take_back(game, &start) { self.push(start, saved); return true; }
             self.entries.clear();
             return false;
         }
         if let Some(saved) = kept {
-            let depth = before.priority_depth.unwrap_or(usize::MAX);
-            let active = game.state.agenda.get(depth).is_some_and(|f| {
-                matches!(f.kind, cantrip_state::FrameKind::Act { player } if player == before.player)
-            });
-            if active {
-                let safe = game.pending().is_some_and(|r| r.player == before.player && matches!(r.kind,
-                    RequestKind::PayCosts { .. } | RequestKind::ChooseCostPayment { .. } | RequestKind::ChooseColors { .. }));
-                if safe { let count = activation_count(game, &before); self.pending = Some((before, saved, depth, count)); return true; }
+            let depth = before.priority_depth;
+            if under_way(game, &before, depth) {
+                if own_question(game, &before, depth) {
+                    let count = activation_count(game, &before);
+                    self.pending = Some((before, saved, depth, count));
+                    return true;
+                }
                 self.entries.clear();
                 return false;
             }
@@ -161,8 +168,46 @@ impl<T> Undo<T> {
     }
 }
 
-/// Replayed activation records for this source since the original priority answer. Requiring a new record on the
-/// final answer avoids treating an earlier nested activation of the same source as a completed outer activation.
+/// Whether the activation `start` noted is not over yet, the game asking something of it. One begun at priority has its
+/// own frame (`depth`), there until it is over. One begun while a payment asks has none: the payment's frame goes on after
+/// it, so it is under way while the question is one only an activating mana ability asks - which mana it adds - and over
+/// once the payment asks again.
+fn under_way(game: &Game, start: &Before, depth: Option<usize>) -> bool {
+    match depth {
+        Some(depth) => game.state.agenda.get(depth).is_some_and(|f| {
+            matches!(f.kind, cantrip_state::FrameKind::Act { player } if player == start.player)
+        }),
+        None => game.pending().is_some_and(|r| r.player == start.player && mana_question(&r.kind, start)),
+    }
+}
+
+/// Whether what the game asks now is a public question of the activation `start` noted, asked of its player: its cost's
+/// payment (one begun at priority; one begun within a payment pays its own cost inside it, after which the payment's own
+/// questions are the payment's), or which mana it adds.
+fn own_question(game: &Game, start: &Before, depth: Option<usize>) -> bool {
+    game.pending().is_some_and(|r| {
+        r.player == start.player
+            && (mana_question(&r.kind, start)
+                || depth.is_some() && matches!(r.kind, RequestKind::PayCosts { .. } | RequestKind::ChooseCostPayment { .. }))
+    })
+}
+
+/// Whether `kind` asks which mana a mana ability adds as it resolves (CR 605.3a, 106.1b): colors (Relic of Sauron's
+/// combination), a type among mana types (Reflecting Pool, Jeweled Amulet, Mana Flare, a replacement
+/// effect's "mana of any type"), or a choice the activated source's own ability offers (Adarkar Unicorn's bundles). Nothing
+/// hidden is in any of them; following one only waits for the activation to be over, and what it did is then judged as
+/// any other's (`may_take_back`): a reveal, a draw, a shuffle or a trigger still keeps it (Phyrexian Altar sacrificing
+/// Blightsteel Colossus, Wizard's Rockets).
+fn mana_question(kind: &RequestKind, start: &Before) -> bool {
+    match kind {
+        RequestKind::ChooseColors { .. } => true,
+        RequestKind::ChooseModes { source, modes, .. } => Some(*source) == start.source || modes.iter().all(|m| matches!(m, Label::ManaType(_))),
+        _ => false,
+    }
+}
+
+/// Replayed activation records for this source since the answer that began the activation: each answer redoes the run
+/// from its start, so what was recorded before the question is recorded again.
 fn activation_count(game: &Game, before: &Before) -> usize {
     game.log[before.log_from.min(game.log.len())..].iter().filter(|r| matches!(r.event,
         Event::AbilityActivated { source, player, .. } if Some(source) == before.source && player == before.player)).count()

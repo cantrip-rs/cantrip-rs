@@ -1,0 +1,48 @@
+# A mana ability that asks its type as it resolves is taken back like any other (cantrip_engine::undo, #3386): Reflecting
+# Pool beside an Island and a Mountain asks blue or red (CR 106.7, 605.3a). Bot1 taps it at priority, answers blue, and
+# takes it back: the Pool is untapped and the blue gone. Then, paying for Lightning Bolt (CR 601.2g), Bot1 taps it and
+# answers blue again, which can't pay, and takes that back too: the Pool is untapped and the Bolt still owed. Tapped a
+# third time it asks again, and red, a different answer, is what it adds; that red pays for the Bolt, and once it is
+# spent the tap is past taking back.
+[Bot1 Deck]
+Reflecting Pool
+Island
+Mountain
+Lightning Bolt
+Plains x11
+[Bot2 Deck]
+Island x15
+[Actions]
+Bot1.Hand.Reflecting Pool.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(U)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Reflecting Pool.Tapped = true
+Bot1.Undo
+? Bot1.Mana =
+? Bot1.Battlefield.Reflecting Pool.Tapped = false
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(U)
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Reflecting Pool.Tapped = true
+Bot1.Undo
+? Bot1.Mana =
+? Bot1.Battlefield.Reflecting Pool.Tapped = false
+? Stack = Lightning Bolt
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(R)
+? Bot1.Mana =
+! Bot1.Undo
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Reflecting Pool.Tapped = true
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Mountain.Tapped = false

@@ -1,0 +1,39 @@
+# Taking back a mana ability activated while a spell is paid for (CR 601.2g, 605.3a) takes back that activation alone
+# (cantrip_engine::undo, #3386): paying Blood Knight's {R}{R}, Bot1 taps the Mountain, then Reflecting Pool for {U}, which
+# can't pay, and takes the Pool back - the Pool untapped and its {U} gone, but the Mountain still tapped with its {R}, and
+# the Knight still on the stack, owed. The Pool tapped again for {R} finishes the payment, and that is past taking back.
+[Bot1 Deck]
+Reflecting Pool
+Island
+Mountain
+Blood Knight
+Plains x11
+[Bot2 Deck]
+Island x15
+[Actions]
+Bot1.Hand.Reflecting Pool.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Blood Knight.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(U)
+? Bot1.Mana = {U}{R}
+Bot1.Undo
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Reflecting Pool.Tapped = false
+? Bot1.Battlefield.Mountain.Tapped = true
+? Stack = Blood Knight
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(R)
+? Bot1.Mana =
+! Bot1.Undo
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Reflecting Pool; Island; Mountain; Blood Knight
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Reflecting Pool.Tapped = true

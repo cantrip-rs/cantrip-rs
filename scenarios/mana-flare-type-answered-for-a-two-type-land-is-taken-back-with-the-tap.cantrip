@@ -1,0 +1,44 @@
+# Mana Flare's question - which type of the {W}{U} Azorius Chancery produced to add (CR 106.12a, 605.4a) - is asked by a
+# triggered mana ability as the Chancery's mana ability resolves, and the tap is taken back with it like any other
+# (cantrip_engine::undo, #3386): Bot1 taps the Chancery, chooses {U} for {W}{U}{U}, and takes it back - the Chancery is
+# untapped and the pool empty. Tapped again, the Flare asks again and {W}, a different answer, is what it adds.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mana Flare
+Azorius Chancery
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mana Flare.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Azorius Chancery.Play
+Bot1.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Azorius Chancery.Activate
+Bot1.Modes({U})
+? Bot1.Mana = {W}{U}{U}
+? Bot1.Battlefield.Azorius Chancery.Tapped = true
+Bot1.Undo
+? Bot1.Mana =
+? Bot1.Battlefield.Azorius Chancery.Tapped = false
+Bot1.Battlefield.Azorius Chancery.Activate
+Bot1.Modes({W})
+? Bot1.Mana = {W}{W}{U}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Azorius Chancery; Mana Flare
+Bot1.Battlefield.Azorius Chancery.Tapped = true

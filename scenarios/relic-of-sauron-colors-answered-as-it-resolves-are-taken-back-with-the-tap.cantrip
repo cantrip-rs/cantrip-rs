@@ -1,0 +1,39 @@
+# Relic of Sauron's {T}: add two mana in any combination of {U}, {B} and/or {R} (CR 106.1b) asks its colors as it
+# resolves (CR 605.3a), and is taken back like any other mana ability (cantrip_engine::undo, #3386): Bot1 chooses blue
+# and black, takes the tap back - the Relic is untapped and the pool empty - and tapped again it asks again: red and red.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Relic of Sauron
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Relic of Sauron.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Relic of Sauron.Activate(Ability: Add 2 mana)
+Bot1.Colors(Blue; Black)
+? Bot1.Mana = {U}{B}
+Bot1.Undo
+? Bot1.Mana =
+? Bot1.Battlefield.Relic of Sauron.Tapped = false
+Bot1.Battlefield.Relic of Sauron.Activate(Ability: Add 2 mana)
+Bot1.Colors(Red; Red)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Relic of Sauron.Tapped = true
+Bot1.Mana = {R}{R}
