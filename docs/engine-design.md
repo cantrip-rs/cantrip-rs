@@ -1454,6 +1454,16 @@ event as it was and scries in its `then`; two of them scry twice and the creatur
 the explore is `Event::Explored` (CR 701.44b), which the explore triggers listen to; the creature is read as it was if it has left
 the battlefield (CR 701.44c).
 
+A player proliferating (CR 701.34a) is an event too, `Proposal::Proliferate { player, source, replaced }` (`ReplacementKind::Proliferate`),
+met at the top of `ops::proliferate` before anything is chosen (`replace::would_proliferate`, nothing looked at in a game where no
+replacement effect could apply). "If you would proliferate, proliferate twice instead" (Tekuthal, Inquiry Dominus) replaces it
+(`replaced`, CR 614.6) and says what it does instead as data, `ReplacementDef::proliferates` (`.proliferates(2)`), as "draw two cards
+instead" does: the engine makes those proliferates as the effect applies, one after another, each the whole procedure with its own
+choice about the replaced one's source, and each a proliferate that meets the effects that have not yet had their opportunity at
+the one it replaced (`Cx::lineage`, CR 614.5) - so two Tekuthals make four, and copies of one are ordered unasked (RX-12). Each
+proliferate carried out is recorded, `Event::Proliferated { player }` - one in which nothing was chosen, or nothing had a counter to
+choose, included ("whenever you proliferate" triggers then too); a replaced one is not.
+
 A modified event whose own part comes first and the effect's after it - "that player instead puts that land onto the
 battlefield then sacrifices a land" (Land Equilibrium) - leaves the zone change as it was and does the rest in its
 `afterward` (`ReplacementDef::afterward`, zone changes only), not its `then`: a `then` runs as the effect applies, before

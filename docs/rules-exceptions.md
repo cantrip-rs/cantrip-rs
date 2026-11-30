@@ -342,7 +342,9 @@ Two effects are identical only if all of these hold; when in doubt they are not,
 
 **Cards and cases it covers.** Every printed replacement effect that meets the conditions above more than once on a
 battlefield - several Doubling Seasons, Parallel Lives or Hardened Scales, and their copies (Extravagant Replication's
-token copies, Spark Double), Thought Reflections and their copies, two Laboratory Maniacs. The same judgment ends the
+token copies, Spark Double), Thought Reflections and their copies, two Laboratory Maniacs, and copies of Tekuthal, Inquiry Dominus (its
+"proliferate twice instead" is data, `ReplacementDef::proliferates`, as "draw two cards instead" is: the proliferates are
+its controller's, about the replaced proliferate's source, which the copies share). The same judgment ends the
 draws left from an empty library (`replace::draws_only_repeat_an_attempt_from_an_empty_library`): not making a draw
 skips the questions that would order the effects at it, which is allowed only where they are one set of identical
 effects. The same question for triggered abilities that trigger at once (CR 603.3b) is not covered: it is one question

@@ -549,6 +549,10 @@ pub enum Event {
     /// or none when the library ran out first (CR 701.57b: it has still been discovered). `n` is the discover value (Curator of Sun's
     /// Creation's "for the same value").
     Discovered { player: PlayerId, n: u32 },
+    /// `player` proliferated (CR 701.34a), recorded once each proliferate is complete - one in which nothing was chosen, or
+    /// nothing had a counter to choose, included ("whenever you proliferate" triggers then too, the ruling). A proliferate a
+    /// replacement effect replaced did not happen (CR 614.6) and is not recorded; each proliferate it made in its place is.
+    Proliferated { player: PlayerId },
     /// `player` bent (CR 701.67c, 701.65b, 701.66b, 702.189b): paid a waterbend cost, however it was paid; exiled one or more
     /// objects as an airbend; earthbent, once the earthbend's actions are done even if some were impossible; or had a
     /// firebending ability resolve. Recorded as each is done, for "whenever you waterbend, earthbend, firebend, or airbend" and
@@ -704,6 +708,7 @@ impl Event {
             | Event::ManifestedDread { player, .. }
             | Event::Explored { player, .. }
             | Event::Discovered { player, .. }
+            | Event::Proliferated { player }
             | Event::Bent { player, .. }
             | Event::Foraged { player, .. }
             | Event::CollectedEvidence { player, .. }
@@ -791,7 +796,7 @@ impl Event {
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } => false,
+            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } => false,
         }
     }
 }
@@ -920,6 +925,8 @@ impl EventMask {
     pub const PLOTTED: EventMask = EventMask(1 << 72);
     /// A creature could have been declared as an attacker (CR 508.1, `Event::CouldAttack`): recorded only, for the history.
     pub const COULD_ATTACK: EventMask = EventMask(1 << 78);
+    /// A player proliferated (CR 701.34a).
+    pub const PROLIFERATED: EventMask = EventMask(1 << 79);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
 
@@ -1043,6 +1050,7 @@ impl EventMask {
             Event::ManifestedDread { .. } => EventMask::MANIFESTED_DREAD,
             Event::Explored { .. } => EventMask::EXPLORED,
             Event::Discovered { .. } => EventMask::DISCOVERED,
+            Event::Proliferated { .. } => EventMask::PROLIFERATED,
             Event::Bent { .. } => EventMask::BENT,
             Event::Foraged { .. } => EventMask::FORAGED,
             Event::CollectedEvidence { .. } => EventMask::COLLECTED_EVIDENCE,

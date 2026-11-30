@@ -395,6 +395,7 @@ static NO_REPLACEMENT: ReplacementDef = ReplacementDef {
     apply: nothing_done,
     then: None,
     draws: 0,
+    proliferates: 0,
     wins: false,
     afterward: None,
     damage: None,
@@ -551,6 +552,7 @@ fn subject_of(proposal: &Proposal) -> Option<ObjectId> {
         Proposal::CombatDamageAssignment(a) => Some(a.creature),
         Proposal::DrawInstruction(_)
         | Proposal::Draw(_)
+        | Proposal::Proliferate(_)
         | Proposal::Mill(_)
         | Proposal::TokenCreation(_)
         | Proposal::PlayerCounters(_)
@@ -590,6 +592,8 @@ fn affected(cx: &Cx, proposal: &Proposal) -> PlayerId {
         Proposal::Connive(c) => cx.s().obj(c.creature).controller,
         // Whoever controls the exploring creature (last controlled, CR 701.44c), who is the one that reveals and decides.
         Proposal::Explore(e) => cx.s().obj(e.creature).controller,
+        // The player who would proliferate, the one whose action it is.
+        Proposal::Proliferate(p) => p.player,
         Proposal::TokenCreation(t) => t.controller,
         Proposal::LifeChange(l) => l.player,
         // "If multiple replacement effects would modify the mana an ability you control produces, choose one to apply"
@@ -622,6 +626,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     }
     if let Proposal::Draw(d) = proposal
         && d.replaced
+    {
+        return Vec::new();
+    }
+    // Nor is a proliferate an effect has replaced (CR 614.6): the proliferates it makes instead are events of their own.
+    if let Proposal::Proliferate(p) = proposal
+        && p.replaced
     {
         return Vec::new();
     }
@@ -995,9 +1005,10 @@ fn prevents_all(cx: &Cx, c: &Candidate) -> bool {
 /// applies - no "you may" (`optional`), no choice of mana (`mana_types`), no card code run on the game as it applies or
 /// after (`then`, `afterward`), no damage or tokens added beside the event (`damage`, `plus`), not functioning from a
 /// graveyard - and whose source is not what the event is about (nor the permanent entering), so the effect cannot be
-/// telling itself from its copies by the event. Its controller's draws ("draw two cards instead", `draws`) and win ("you win
-/// the game instead", `wins`), made as it applies, depend on nothing but its definition and that controller, which the
-/// effects of one set share (`same_effect`). `None` for any other.
+/// telling itself from its copies by the event. Its controller's draws ("draw two cards instead", `draws`), proliferates
+/// ("proliferate twice instead", `proliferates`, about the event's own source) and win ("you win the game instead", `wins`),
+/// made as it applies, depend on nothing but its definition, that controller and the event, which the effects of one set
+/// share (`same_effect`). `None` for any other.
 fn stackable_probe(cx: &Cx, parts: &[Proposal], c: Candidate) -> Option<Vec<Proposal>> {
     if c.origin != Origin::Printed
         || !cx.s().obj(c.source).zone.is(ZoneKind::Battlefield)
@@ -1906,6 +1917,21 @@ fn apply_printed(cx: &mut Cx, proposal: &mut Proposal, source: ObjectId, index: 
     if def.draws > 0 {
         run_then(cx, applied, source, controller, |cx| crate::ops::draw_cards(cx, controller, def.draws));
     }
+    // "Proliferate twice instead" (CR 701.34a): the effect's controller's proliferates, one after another, each a whole
+    // proliferate with its own choice about the replaced one's source, made as the effect applies, as a `then`'s are - each
+    // meeting the effects that have not yet had their opportunity at the proliferate (CR 614.5). A question one of them asks
+    // that has no answer yet leaves the run to be redone with it, as a `then`'s does (`Cx::asked_at`).
+    if def.proliferates > 0
+        && let Proposal::Proliferate(replaced) = before
+    {
+        run_then(cx, applied, source, controller, |cx| {
+            for _ in 0..def.proliferates {
+                if crate::ops::proliferate(cx, controller, replaced.source).is_err() {
+                    break;
+                }
+            }
+        });
+    }
     // "You win the game instead" (CR 104.2b): the effect's controller wins, if they can, as a `then` would have them win.
     if def.wins {
         run_then(cx, applied, source, controller, |cx| crate::ops::win_game(cx, controller));
@@ -2516,6 +2542,20 @@ pub fn would_explore(cx: &mut Cx, creature: ObjectId) {
     if possible(cx, None) {
         apply(cx, &mut Proposal::Explore(Explore { creature }));
     }
+}
+
+/// A player about to proliferate (CR 701.34a), before anything is chosen: whether an effect has replaced the proliferate
+/// (CR 614.1a), so that it does not happen (CR 614.6). What the effect does instead - "proliferate twice instead"
+/// (`ReplacementDef::proliferates`), each of those a proliferate of its own that meets the effects not yet applied to this
+/// one (CR 614.5, `Cx::lineage`) - is done as it applies. Nothing is looked at in a game where no replacement effect could
+/// apply (`possible`).
+pub fn would_proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> bool {
+    if !possible(cx, None) {
+        return false;
+    }
+    let mut proposal = Proposal::Proliferate(Proliferate { player, source, replaced: false });
+    apply(cx, &mut proposal);
+    matches!(proposal, Proposal::Proliferate(Proliferate { replaced: true, .. }))
 }
 
 /// Whether a lasting replacement effect a spell or ability made watches for events of `kind` (CR 611.2, 614.1): the guard of

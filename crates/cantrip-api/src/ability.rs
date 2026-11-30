@@ -1337,6 +1337,13 @@ impl ReplacementDef {
         ReplacementDef { draws: count, ..self }
     }
 
+    /// "... proliferate `times` times instead" (CR 701.34a, 614.1a): the effect's controller proliferates that many times in
+    /// place of the proliferate it replaces (`ReplacementDef::proliferates`).
+    pub const fn proliferates(self, times: u32) -> ReplacementDef {
+        assert!(matches!(self.kind, ReplacementKind::Proliferate), "only a proliferate replacement proliferates instead");
+        ReplacementDef { proliferates: times, ..self }
+    }
+
     /// "... you win the game instead" (CR 104.2b, 614.1a): the effect's controller wins the game in place of the event it
     /// replaces, if they can (`ReplacementDef::wins`).
     pub const fn wins(self) -> ReplacementDef {

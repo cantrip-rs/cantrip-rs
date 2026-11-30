@@ -202,6 +202,18 @@ pub struct Explore {
     pub creature: ObjectId,
 }
 
+/// A player about to proliferate (CR 701.34a), before anything is chosen: "if you would proliferate, proliferate twice
+/// instead" (Tekuthal, Inquiry Dominus) replaces the whole action, choice and counters (CR 614.1a). `source` is the object
+/// whose effect proliferates, about which the choice is asked. `replaced` is set by an effect that replaces the proliferate:
+/// it does not happen then (CR 614.6), and what the effect does in its place (`ReplacementDef::proliferates`) is the modified
+/// event.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Proliferate {
+    pub player: PlayerId,
+    pub source: ObjectId,
+    pub replaced: bool,
+}
+
 /// One card about to be drawn (CR 121.1, 121.6): replaceable even when the library has no cards to draw. `replaced`
 /// is set by an effect that replaces the draw ("instead you win the game"): nothing is drawn then (CR 614.6).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -414,6 +426,7 @@ pub enum Proposal {
     Draw(CardDraw),
     Connive(Connive),
     Explore(Explore),
+    Proliferate(Proliferate),
     Mill(MillInstruction),
     Damage(DamageEvent),
     TokenCreation(TokenCreation),
@@ -435,6 +448,8 @@ pub enum ReplacementKind {
     Connive,
     /// A permanent exploring (CR 701.44): `Proposal::Explore`.
     Explore,
+    /// A player proliferating (CR 701.34a): `Proposal::Proliferate`.
+    Proliferate,
     /// An instruction to mill cards (CR 701.17a): `Proposal::Mill`.
     Mill,
     Damage,
@@ -459,6 +474,7 @@ impl Proposal {
             Proposal::Draw(_) => ReplacementKind::Draw,
             Proposal::Connive(_) => ReplacementKind::Connive,
             Proposal::Explore(_) => ReplacementKind::Explore,
+            Proposal::Proliferate(_) => ReplacementKind::Proliferate,
             Proposal::Mill(_) => ReplacementKind::Mill,
             Proposal::Damage(_) => ReplacementKind::Damage,
             Proposal::TokenCreation(_) => ReplacementKind::TokenCreation,
@@ -531,7 +547,7 @@ pub struct FixedManaReplacement {
 
 /// A replacement effect of a static ability (CR 614.1, 604).
 ///
-/// Several of one such effect that only reshape the event, besides its `draws` and `wins` (no `then`, `afterward`,
+/// Several of one such effect that only reshape the event, besides its `draws`, `proliferates` and `wins` (no `then`, `afterward`,
 /// `optional`, `mana_types`, `damage` or `plus`), are stacked without asking the player which applies first when they are
 /// told apart by nothing they read (RX-12, `cantrip_rules::replace::same_effect`): `applies` and `apply` may read anything of
 /// the source the permanent's row and characteristics hold, but not its timestamp, whether it is a token, its copy row, when
@@ -562,6 +578,13 @@ pub struct ReplacementDef {
     /// make nothing but more attempts to draw from it (CR 121.4; `cantrip_rules::replace::draws_only_repeat_an_attempt_from_an_empty_library`).
     /// Thought Reflection's, Alhammarret's Archive's.
     pub draws: u32,
+    /// "Proliferate twice instead" (CR 701.34a, 614.1a): how many times the effect's controller proliferates in place of the
+    /// proliferate it replaces, each a whole proliferate with its own choice, one after another, about the replaced one's
+    /// source - made by the engine as the effect applies, as a `then` would make them, each meeting the effects that have
+    /// not yet had their opportunity at the proliferate (CR 614.5), so two such effects make four. 0 for none. Said here
+    /// rather than in a `then`, so the effect does nothing but what its definition says and identical ones are ordered
+    /// unasked (RX-12, `cantrip_rules::replace::identical_sets`). Tekuthal, Inquiry Dominus's.
+    pub proliferates: u32,
     /// "You win the game instead" (CR 104.2b, 614.1a): the effect's controller wins the game as the effect applies, as a
     /// `then` would have them win - unless a player can't win it or an opponent can't lose it (Platinum Angel), when the
     /// effect does nothing but replace the event. All such an effect does is said here, so the engine knows that a draw it
@@ -780,6 +803,7 @@ impl ReplacementDef {
         mana_types: None,
         then: None,
         draws: 0,
+        proliferates: 0,
         wins: false,
         afterward: None,
         damage: None,

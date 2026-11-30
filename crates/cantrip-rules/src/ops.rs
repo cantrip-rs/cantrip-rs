@@ -5734,7 +5734,14 @@ pub fn change_energy(cx: &mut Cx, player: PlayerId, delta: i32, by: PlayerId) {
 /// offered, battlefield order first; any number are chosen, and each gets one more of every kind it had. What each had is
 /// read before any counter goes on, so one put on by a replacement effect is not "already there" for a later one. The
 /// proliferating player puts them all (CR 122.6a).
+///
+/// The proliferate is an event replacement effects apply to first (CR 614.1a, `replace::would_proliferate`): one that
+/// replaces it ("proliferate twice instead") leaves nothing of it to do here. Once done it is recorded
+/// (`Event::Proliferated`), whatever was chosen - nothing, or nothing there to choose, included.
 pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
+    if crate::replace::would_proliferate(cx, player, source) {
+        return Ok(());
+    }
     let mut candidates: Vec<Target> = cx
         .s()
         .battlefield()
@@ -5750,6 +5757,7 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
         }
     }
     if candidates.is_empty() {
+        cx.emit(Event::Proliferated { player });
         return Ok(());
     }
     let ask = RequestKind::ChooseTarget { replacing: None, ability: None, label: "", slot_player: None, together: None,
@@ -5761,7 +5769,10 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
             least: 0,
         any_number: true,
     };
-    let Answer::Targets(chosen) = cx.ask_core(player, ask, false)? else { return Ok(()) };
+    let Answer::Targets(chosen) = cx.ask_core(player, ask, false)? else {
+        cx.emit(Event::Proliferated { player });
+        return Ok(());
+    };
     // Read every recipient before any replacement runs. All kinds on one recipient are one placement, whether
     // that recipient is a permanent or a player (CR 701.34a); no sequential per-kind player applications.
     let one = |n: u32| u32::from(n > 0);
@@ -5785,6 +5796,7 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
     // The counter path shares damage's APNAP scheduling and defers every original result until all replacements
     // have been prepared, including those for players (CR 101.4, 616.1).
     counters::put_mixed_together(cx, &placements, &players, counters::How::Effect);
+    cx.emit(Event::Proliferated { player });
     Ok(())
 }
 
