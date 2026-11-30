@@ -12,7 +12,7 @@ fn creature_you_control_with_lesser_mana_value(q: &dyn Query, asker: &Asker, t: 
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        triggers::CREATURE_YOU_CONTROL_ENTERS,
+        when_asked(EventMask::ZONE_CHANGE, triggers::this_or_another_of_types_you_control_enters::<{ triggers::types::CREATURE }>),
         effects::return_first_target_to_hand,
         "Whenever Clement or another creature you control enters, return up to one target creature you control with lesser mana value to its owner's hand.",
     )

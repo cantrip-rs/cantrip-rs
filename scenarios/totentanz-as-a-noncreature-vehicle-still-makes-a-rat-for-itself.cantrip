@@ -1,0 +1,55 @@
+# "Whenever Totentanz or another nontoken creature you control dies" names Totentanz itself whatever it is as it dies
+# (CR 700.7). On turn 1 Bot1 enchants Totentanz, Swarm Piper with Swift Reconfiguration - a Vehicle artifact, no longer a
+# creature, its abilities kept - and on turn 2 Bot2 Shatters it, a noncreature artifact as it dies (CR 700.4): it triggers
+# for itself and Bot1 gets a Rat.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Totentanz, Swarm Piper
+Swift Reconfiguration
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Totentanz, Swarm Piper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Totentanz, Swarm Piper)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Totentanz, Swarm Piper.Types = Artifact
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Totentanz, Swarm Piper)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Rat Token; Swamp

@@ -1,22 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::YOUR_END_STEP;
+use cantrip_mechanics::triggers::{self, YOUR_END_STEP};
 use cantrip_mechanics::warp;
 use cantrip_oracle as oracle;
-
-/// "Whenever Haliya or another creature or artifact you control enters" (CR 603.6a): any creature or artifact that enters
-/// under Haliya's controller's control, Haliya included; an artifact creature is one event and triggers once.
-fn creature_or_artifact_you_control_enters(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { new, to, .. }
-            if to.is(ZoneKind::Battlefield)
-                && q.controller(*new) == q.controller(source)
-                && (q.chars(*new).is(CardType::Creature) || q.chars(*new).is(CardType::Artifact)) =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
-}
 
 /// You gain 1 life.
 fn gain(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -35,7 +20,13 @@ fn draw_if_gained_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(when(EventMask::ZONE_CHANGE, creature_or_artifact_you_control_enters), gain, "Whenever Haliya or another creature or artifact you control enters, you gain 1 life."),
+        // "Whenever Haliya or another creature or artifact you control enters" (CR 603.6a, 700.7): Haliya whatever it is as it
+        // enters, or a creature or artifact entering under your control; an artifact creature is one event and triggers once.
+        triggered(
+            when_asked(EventMask::ZONE_CHANGE, triggers::this_or_another_of_types_you_control_enters::<{ triggers::types::CREATURE_OR_ARTIFACT }>),
+            gain,
+            "Whenever Haliya or another creature or artifact you control enters, you gain 1 life.",
+        ),
         triggered(YOUR_END_STEP, draw_if_gained_three, "At the beginning of your end step, draw a card if you've gained 3 or more life this turn."),
     ],
     ways: &[warp::way(mana("{W}"), "Warp {W}")],

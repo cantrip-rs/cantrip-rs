@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, library, select, triggers};
+use cantrip_mechanics::{effects, lands, library, select, triggers};
 use cantrip_oracle as oracle;
 
 /// "Up to two basic Forest cards" (CR 205.4a, 205.3i, 701.23b): basic, with the subtype Forest read through the words of the
@@ -20,9 +20,10 @@ fn claim_territory(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CLAIM_TERRITORY: CardDef = CardDef { spell: spell(&[], claim_territory), ..oracle::CLAIM_TERRITORY };
 
 pub static CARD: CardDef = CardDef {
-    // "This creature or another Dragon you control" (CR 603.6a): a Dragon under your control as it enters, this one included.
+    // "This creature or another Dragon you control" (CR 603.6a, 700.7): a Dragon under your control as it enters, and this one
+    // whatever its creature types as it enters (a Conspiracy naming another type does not stop it).
     abilities: &[triggered(
-        triggers::DRAGON_YOU_CONTROL_ENTERS,
+        when_asked(EventMask::ZONE_CHANGE, triggers::this_or_another_of_subtype_you_control_enters::<{ lands::sub(Subtype::Dragon) }>),
         effects::gain_three_life,
         "Whenever this creature or another Dragon you control enters, you gain 3 life.",
     )],

@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when_asked(EventMask::ZONE_CHANGE, triggers::another_creature_or_artifact_you_control_dies),
+        when_asked(EventMask::ZONE_CHANGE, triggers::another_of_types_you_control_dies::<{ triggers::types::CREATURE_OR_ARTIFACT }>),
         |g, item| effects::draw(g, item, 1),
         "The Allagan Eye \u{2014} Whenever one or more other creatures and/or artifacts you control die, draw a card. This ability triggers only once each turn.",
     )

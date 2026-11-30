@@ -2,15 +2,15 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever this creature or another creature you control with flying dies" (CR 700.4, 603.10a): this creature, or a creature
-/// that had flying as it last was on the battlefield under the controller it last had; the trigger is about that creature as it
-/// last existed (its mana value, `StackItem::subject`).
+/// "Whenever this creature or another creature you control with flying dies" (CR 700.4, 603.10a, 700.7): this creature whatever it
+/// is as it dies, or a creature that had flying as it last was on the battlefield, under the controller it last had; the trigger is
+/// about that permanent as it last existed (its mana value, `StackItem::subject`).
 fn this_or_another_flying_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    triggers::creature_you_control_dies(q, me, event)?;
-    match event {
-        Event::ZoneChange { old, .. } if *old == me.source || q.chars(*old).has(Keyword::Flying) => Fired::about(Target::Object(*old)),
-        _ => None,
-    }
+    let old = triggers::dying(q, me.source, triggers::Which::ThisOrAnother, event, |q, old| {
+        let c = q.chars(old);
+        c.is(CardType::Creature) && c.has(Keyword::Flying)
+    })?;
+    if q.controller(old) == me.controller { Fired::about(Target::Object(old)) } else { None }
 }
 
 /// "Another target creature card with lesser mana value from your graveyard" (CR 115.1, 202.3): a creature card in your

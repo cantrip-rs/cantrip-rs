@@ -254,10 +254,11 @@ pub fn this_or_another_nontoken_of_subtype_you_control_enters<const SUBTYPE: u16
     match event {
         Event::ZoneChange { new, to, .. }
             if to.is(ZoneKind::Battlefield)
-                && (*new == me.source
-                    || (q.controller(*new) == me.controller
+                && Which::ThisOrAnother.admits(me.source, *new, || {
+                    q.controller(*new) == me.controller
                         && !q.obj(*new).token
-                        && q.chars(*new).has_subtype(crate::lands::word(q, me.source, SUBTYPE)))) =>
+                        && q.chars(*new).has_subtype(crate::lands::word(q, me.source, SUBTYPE))
+                }) =>
         {
             Fired::PLAIN
         }
@@ -2309,10 +2310,27 @@ pub fn this_or_another_of_subtype_you_control_enters<const SUBTYPE: u16>(q: &dyn
     match event {
         Event::ZoneChange { new, to, .. }
             if to.is(ZoneKind::Battlefield)
-                && (*new == me.source
-                    || (q.controller(*new) == me.controller && q.chars(*new).has_subtype(crate::lands::word(q, me.source, SUBTYPE)))) =>
+                && Which::ThisOrAnother.admits(me.source, *new, || {
+                    q.controller(*new) == me.controller && q.chars(*new).has_subtype(crate::lands::word(q, me.source, SUBTYPE))
+                }) =>
         {
             Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever this [permanent] or another [types] you control enters" (CR 603.6a, 700.7), `TYPES` a set from `types`: this
+/// permanent, whatever it is as it enters, or another permanent of those types under your control as it entered. The trigger is
+/// about the permanent that entered (`StackItem::subject`). Proctor of Potential and Clement, the Worrywort (creatures), Pactdoll
+/// Terror and Dowsing Device (artifacts), Haliya, Guided by Light (creatures or artifacts) and Field of the Dead (lands) print it.
+pub fn this_or_another_of_types_you_control_enters<const TYPES: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. }
+            if to.is(ZoneKind::Battlefield)
+                && Which::ThisOrAnother.admits(me.source, *new, || q.controller(*new) == me.controller && has_types::<TYPES>(q, *new)) =>
+        {
+            Fired::about(Target::Object(*new))
         }
         _ => None,
     }
@@ -2415,7 +2433,7 @@ pub fn opponents_creature_enters(q: &dyn Query, me: &Asker, event: &Event) -> Op
 
 /// "Whenever an artifact you control enters" (CR 603.6a): any artifact, this one included if it is one, under your control as
 /// it entered. Tezzeret, Cruel Captain and Chandra, Spark Hunter's emblem print it; Dowsing Device's "this artifact or another
-/// artifact you control enters" is the same event.
+/// artifact you control enters" names itself whatever it is (CR 700.7), `this_or_another_of_types_you_control_enters`.
 pub fn artifact_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. }
@@ -2467,19 +2485,113 @@ pub fn another_creature_you_control_with_flying_enters(q: &dyn Query, me: &Asker
     if q.chars(*new).has(Keyword::Flying) { Fired::PLAIN } else { None }
 }
 
-/// "Whenever a creature dies" (CR 700.4, 603.10a), looked back on: any creature, anyone's, as it last was on the battlefield.
-/// The ability carries the player who then controlled it (CR 608.2h). On a permanent or an emblem alike (the Sephiroth,
-/// One-Winged Angel emblem), a dies ability is a leaves-the-battlefield ability wherever it functions from, and looks back
-/// (`CardTable::looks_back`). Fecundity and Ashes of the Abhorrent print it.
-pub fn creature_dies(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+/// Card-type sets for the `TYPES` parameter of the "[types] dies" and "[types] enters" matchers: `TypeSet(..).0`, an object
+/// qualifying if it has any one of them. Card types are no words a text-changing effect can change (CR 612.2), so the set is
+/// fixed.
+pub mod types {
+    use cantrip_api::{CardType, TypeSet};
+
+    pub const CREATURE: u16 = TypeSet::of(&[CardType::Creature]).0;
+    pub const CREATURE_OR_ARTIFACT: u16 = TypeSet::of(&[CardType::Creature, CardType::Artifact]).0;
+    pub const CREATURE_OR_PLANESWALKER: u16 = TypeSet::of(&[CardType::Creature, CardType::Planeswalker]).0;
+    pub const ARTIFACT: u16 = TypeSet::of(&[CardType::Artifact]).0;
+    pub const LAND: u16 = TypeSet::of(&[CardType::Land]).0;
+}
+
+/// Which objects of a kind a trigger condition names: "a [kind]", "another [kind]" or "this [permanent] or another [kind]".
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Which {
+    /// "A [kind]": any object of the kind, this one included while it is one.
+    A,
+    /// "Another [kind]": any object of the kind but this one.
+    Another,
+    /// "This [permanent] or another [kind]" ("[Name] or another [kind]"): this object whatever it is at the time (CR 700.7: "this
+    /// creature" and the card's name refer to that object even if it isn't a creature then), or another object of the kind.
+    ThisOrAnother,
+}
+
+impl Which {
+    /// Whether `object` is one this condition names, for the ability whose source is `source`; `of_kind` says whether it is of
+    /// the kind, as it is or as it last was. This is the self clause of "this or another" (CR 700.7): a matcher for such a text
+    /// asks it rather than writing `object == source ||` again.
+    pub fn admits(self, source: ObjectId, object: ObjectId, of_kind: impl FnOnce() -> bool) -> bool {
+        match self {
+            Which::A => of_kind(),
+            Which::Another => object != source && of_kind(),
+            Which::ThisOrAnother => object == source || of_kind(),
+        }
+    }
+}
+
+/// The permanent a dies event is about (CR 700.4: put into a graveyard from the battlefield), as it last existed there, when it
+/// is one `which` names among those `of_kind` admits (CR 603.10a: a leaves-the-battlefield ability looks back). Every death is
+/// its own event, so several dying at once trigger once each, this permanent among them.
+pub fn dying(q: &dyn Query, source: ObjectId, which: Which, event: &Event, of_kind: impl FnOnce(&dyn Query, ObjectId) -> bool) -> Option<ObjectId> {
     match event {
         Event::ZoneChange { old, from, to, .. }
-            if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) && q.chars(*old).is(CardType::Creature) =>
+            if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) && which.admits(source, *old, || of_kind(q, *old)) =>
         {
-            Fired::about(Target::Player(q.controller(*old)))
+            Some(*old)
         }
         _ => None,
     }
+}
+
+/// Whether `id` has one of the card types in `TYPES` (`types`), as it is or as it last existed.
+fn has_types<const TYPES: u16>(q: &dyn Query, id: ObjectId) -> bool {
+    q.chars(id).types.0 & TYPES != 0
+}
+
+/// "Whenever a [types] dies" (CR 700.4, 603.10a), `TYPES` a set from `types`, looked back on: any permanent of those types,
+/// anyone's, as it last was on the battlefield. The ability carries the player who then controlled it (CR 608.2h). On a
+/// permanent or an emblem alike (the Sephiroth, One-Winged Angel emblem), a dies ability is a leaves-the-battlefield ability
+/// wherever it functions from, and looks back (`CardTable::looks_back`). `creature_dies` is the creature's.
+pub fn of_types_dies<const TYPES: u16>(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let old = dying(q, source, Which::A, event, has_types::<TYPES>)?;
+    Fired::about(Target::Player(q.controller(old)))
+}
+
+/// "Whenever another [types] dies" (CR 700.4, 603.10a): `of_types_dies` for a permanent other than the source.
+pub fn another_of_types_dies<const TYPES: u16>(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let old = dying(q, source, Which::Another, event, has_types::<TYPES>)?;
+    Fired::about(Target::Player(q.controller(old)))
+}
+
+/// "Whenever this [creature] or another [types] dies" (CR 700.4, 603.10a, 700.7): `of_types_dies`, and this permanent whatever
+/// it is as it dies. Blood Artist prints it (creatures, `THIS_OR_ANOTHER_CREATURE_DIES`).
+pub fn this_or_another_of_types_dies<const TYPES: u16>(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let old = dying(q, source, Which::ThisOrAnother, event, has_types::<TYPES>)?;
+    Fired::about(Target::Player(q.controller(old)))
+}
+
+/// "Whenever a [types] you control dies" (CR 700.4, 603.10a), `TYPES` a set from `types`, looked back on: a permanent of those
+/// types as it last was on the battlefield, under the controller it last had, on a permanent or an emblem alike; one of two of
+/// the types (an artifact creature) is one event and triggers once.
+pub fn of_types_you_control_dies<const TYPES: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let old = dying(q, me.source, Which::A, event, has_types::<TYPES>)?;
+    if q.controller(old) == me.controller { Fired::PLAIN } else { None }
+}
+
+/// "Whenever another [types] you control dies" (CR 700.4, 603.10a): `of_types_you_control_dies` for a permanent other than the
+/// source. Edgar, Ancient Bloodlord and Massacre Girl, Most Wanted (creatures or planeswalkers), G'raha Tia, Judge Magister
+/// Gabranth and Marionette Apprentice (creatures or artifacts) print it.
+pub fn another_of_types_you_control_dies<const TYPES: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let old = dying(q, me.source, Which::Another, event, has_types::<TYPES>)?;
+    if q.controller(old) == me.controller { Fired::PLAIN } else { None }
+}
+
+/// "Whenever this [creature] or another [types] you control dies" (CR 700.4, 603.10a, 700.7): `of_types_you_control_dies`, and
+/// this permanent whatever it is as it dies (a creature turned into a noncreature Vehicle by Swift Reconfiguration still
+/// triggers it). Zulaport Cutthroat (creatures), Cruel Celebrant (creatures or planeswalkers), Al Bhed Salvagers and Susurian
+/// Voidborn (creatures or artifacts) print it.
+pub fn this_or_another_of_types_you_control_dies<const TYPES: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let old = dying(q, me.source, Which::ThisOrAnother, event, has_types::<TYPES>)?;
+    if q.controller(old) == me.controller { Fired::PLAIN } else { None }
+}
+
+/// "Whenever a creature dies" (CR 700.4, 603.10a): `of_types_dies` for creatures. Fecundity and Ashes of the Abhorrent print it.
+pub fn creature_dies(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    of_types_dies::<{ types::CREATURE }>(q, source, event)
 }
 
 /// "Whenever a creature an opponent controls dies" (CR 700.4, 603.10a): a creature as it last was on the battlefield, under the
@@ -2495,10 +2607,7 @@ pub fn creature_an_opponent_controls_dies(q: &dyn Query, me: &Asker, event: &Eve
 /// "Whenever another creature dies" (CR 700.4, 603.10a): a creature other than the source, using its last-known
 /// characteristics. Battle-Scarred Survivalist and Sephiroth, Fabled SOLDIER print it.
 pub fn another_creature_dies(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, .. } if *old == source => None,
-        _ => creature_dies(q, source, event),
-    }
+    another_of_types_dies::<{ types::CREATURE }>(q, source, event)
 }
 
 /// "Whenever another nontoken creature dies" (CR 700.4, 603.10a, 111.7): `another_creature_dies` for a creature that was not a
@@ -2511,30 +2620,25 @@ pub fn another_nontoken_creature_dies(q: &dyn Query, me: &Asker, event: &Event) 
     }
 }
 
-/// "Whenever a creature you control dies" (CR 700.4, 603.10a), looked back on: the creature as it last was on the
-/// battlefield, under the controller it last had, on a permanent or an emblem alike. Grave Venerations and Warhost's Frenzy
-/// print it.
+/// "Whenever a creature you control dies" (CR 700.4, 603.10a): `of_types_you_control_dies` for creatures, this one included only
+/// while it is a creature. Grave Venerations and Warhost's Frenzy print it.
 pub fn creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, from, to, .. }
-            if from.is(ZoneKind::Battlefield)
-                && to.is(ZoneKind::Graveyard)
-                && q.chars(*old).is(CardType::Creature)
-                && q.obj(*old).controller == me.controller =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
+    of_types_you_control_dies::<{ types::CREATURE }>(q, me, event)
 }
 
-/// "Whenever a creature you control dies, if it had counters on it" (CR 700.4, 603.4, 603.10a): `creature_you_control_dies`,
-/// narrowed to a creature that had counters of any kind as it last was on the battlefield. Each creature is its own event, so
-/// creatures dying together trigger once each. The trigger is about that creature (`Fired::about`), which `effects::
-/// put_the_subjects_counters_on_target` reads. Host of the Hereafter and Reluctant Role
+/// "Whenever this creature or another creature you control dies" (CR 700.4, 603.10a, 700.7): `this_or_another_of_types_you_control_dies`
+/// for creatures. Zulaport Cutthroat and Vengeful Bloodwitch print it.
+pub fn this_or_another_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    this_or_another_of_types_you_control_dies::<{ types::CREATURE }>(q, me, event)
+}
+
+/// "Whenever this creature or another creature you control dies, if it had counters on it" (CR 700.4, 700.7, 603.4, 603.10a):
+/// `this_or_another_creature_you_control_dies`, narrowed to a permanent that had counters of any kind as it last was on the
+/// battlefield. Each is its own event, so several dying together trigger once each. The trigger is about that permanent
+/// (`Fired::about`), which `effects::put_the_subjects_counters_on_target` reads. Host of the Hereafter and Reluctant Role
 /// Model print it.
-pub fn creature_you_control_with_counters_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    creature_you_control_dies(q, me, event)?;
+pub fn this_or_another_creature_you_control_with_counters_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    this_or_another_creature_you_control_dies(q, me, event)?;
     match event {
         Event::ZoneChange { old, .. } if q.obj(*old).counter_array().iter().any(|&n| n != 0) => Fired::about(Target::Object(*old)),
         _ => None,
@@ -2568,26 +2672,25 @@ pub fn creature_you_control_with_a_plus_one_counter_dies(q: &dyn Query, me: &Ask
 /// last had, the type read through the words of the source's text (CR 612). This permanent too, if it is one. Bishop of Wings
 /// (Angels) and Slimefoot, the Stowaway (Saprolings) print it.
 pub fn of_subtype_you_control_dies<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, from, to, .. }
-            if from.is(ZoneKind::Battlefield)
-                && to.is(ZoneKind::Graveyard)
-                && q.obj(*old).controller == me.controller
-                && q.chars(*old).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
+    of_subtype_you_control_dying::<SUBTYPE>(q, me, Which::A, event)
 }
 
 /// "Whenever another [subtype] you control dies" (CR 700.4, 603.10a): `of_subtype_you_control_dies` for a permanent other than this
 /// one. Boggart Cursecrafter (Goblins) and Aatchik, Emerald Radian (Insects) print it.
 pub fn another_of_subtype_you_control_dies<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, .. } if *old == me.source => None,
-        _ => of_subtype_you_control_dies::<SUBTYPE>(q, me, event),
-    }
+    of_subtype_you_control_dying::<SUBTYPE>(q, me, Which::Another, event)
+}
+
+/// "Whenever this creature or another [subtype] you control dies" (CR 700.4, 603.10a, 700.7): `of_subtype_you_control_dies`, and
+/// this permanent whatever its types as it dies ("this creature", not "this Vampire": one that lost its creature types and kept
+/// its abilities still triggers). Kalastria Highborn (Vampires) and Omnath, Locus of Rage (Elementals) print it.
+pub fn this_or_another_of_subtype_you_control_dies<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    of_subtype_you_control_dying::<SUBTYPE>(q, me, Which::ThisOrAnother, event)
+}
+
+fn of_subtype_you_control_dying<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, which: Which, event: &Event) -> Option<Fired> {
+    let old = dying(q, me.source, which, event, |q, old| q.chars(old).has_subtype(crate::lands::word(q, me.source, SUBTYPE)))?;
+    if q.controller(old) == me.controller { Fired::PLAIN } else { None }
 }
 
 /// "Whenever you attack with one or more [subtype]s" (CR 508.1m, 603.2c): a creature its controller declares as an attacker that
@@ -2623,22 +2726,18 @@ pub fn opponent_loses_life(q: &dyn Query, me: &Asker, event: &Event) -> Option<F
 /// "Whenever another creature you control dies" (CR 700.4, 603.10a): a creature other than the source, looked back on as it last
 /// was on the battlefield, under the controller it last had. Heirloom Auntie and Pitiless Plunderer print it.
 pub fn another_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, .. } if *old == me.source => None,
-        _ => creature_you_control_dies(q, me, event),
-    }
+    another_of_types_you_control_dies::<{ types::CREATURE }>(q, me, event)
 }
 
-/// "Whenever a creature you control leaves the battlefield without dying" (CR 603.6c, 603.10a, 700.4): a creature as it last was on
-/// the battlefield, under the controller it last had, that went to any zone but the graveyard (hand, library, exile, command
-/// zone; a token that goes to the graveyard dies). This permanent too, if it is one: it looks back on its own departure.
-/// Three Tree Scribe prints it; Dour Port Mage's "other creatures" form is `another_creature_you_control_leaves_without_dying`.
-pub fn creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+/// A creature `which` names leaving the battlefield without dying (CR 603.6c, 603.10a, 700.4): as it last was on the battlefield,
+/// under the controller it last had, going to any zone but the graveyard (hand, library, exile, command zone; a token that goes to
+/// the graveyard dies). This permanent looks back on its own departure.
+fn creature_you_control_leaving_without_dying(q: &dyn Query, me: &Asker, which: Which, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { old, from, to, .. }
             if from.is(ZoneKind::Battlefield)
                 && !to.is(ZoneKind::Graveyard)
-                && q.chars(*old).is(CardType::Creature)
+                && which.admits(me.source, *old, || q.chars(*old).is(CardType::Creature))
                 && q.obj(*old).controller == me.controller =>
         {
             Fired::PLAIN
@@ -2647,13 +2746,16 @@ pub fn creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, even
     }
 }
 
+/// "Whenever this creature or another creature you control leaves the battlefield without dying" (CR 603.6c, 603.10a, 700.4,
+/// 700.7): a creature you control, or this permanent whatever it is as it leaves. Three Tree Scribe prints it.
+pub fn this_or_another_creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    creature_you_control_leaving_without_dying(q, me, Which::ThisOrAnother, event)
+}
+
 /// "Whenever one or more other creatures you control leave the battlefield without dying" (CR 603.6c, 603.10a): the creatures
 /// other than the source; add `.once_per_batch()` for "one or more". Dour Port Mage prints it.
 pub fn another_creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, .. } if *old == me.source => None,
-        _ => creature_you_control_leaves_without_dying(q, me, event),
-    }
+    creature_you_control_leaving_without_dying(q, me, Which::Another, event)
 }
 
 /// "Whenever you cast a spell during an opponent's turn" (CR 603.2, 601.2i): a spell cast (not copied, CR 707.10) by this
@@ -2802,34 +2904,6 @@ pub fn deals_combat_damage_to_a_creature(q: &dyn Query, source: ObjectId, event:
             Fired::about(Target::Object(*id))
         }
         _ => None,
-    }
-}
-
-/// "Whenever this creature or another creature or artifact you control dies" (CR 700.4, 603.10a): any creature or artifact put into
-/// a graveyard from the battlefield, looked back on as it last was and under the controller it last had; the source itself is one
-/// of them, since it is a creature or an artifact. Several dying together trigger it once each, and an artifact creature, one
-/// event, once. Al Bhed Salvagers and Susurian Voidborn print it.
-pub fn this_or_another_creature_or_artifact_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, from, to, .. }
-            if from.is(ZoneKind::Battlefield)
-                && to.is(ZoneKind::Graveyard)
-                && q.controller(*old) == me.controller
-                && (q.chars(*old).is(CardType::Creature) || q.chars(*old).is(CardType::Artifact)) =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
-}
-
-/// "Whenever another creature or artifact you control dies" (CR 700.4, 603.10a): `this_or_another_creature_or_artifact_you_control_dies`
-/// without the source itself ("dies" is "put into a graveyard from the battlefield", CR 700.4). G'raha Tia prints it ("one or more", with
-/// `once_per_batch`); Judge Magister Gabranth, Marionette Apprentice, Charforger, Forgehammer Centurion and Necrosquito print it one by one.
-pub fn another_creature_or_artifact_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, .. } if *old == me.source => None,
-        _ => this_or_another_creature_or_artifact_you_control_dies(q, me, event),
     }
 }
 
@@ -3356,14 +3430,19 @@ pub const ANOTHER_ARTIFACT_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::Z
 pub const ANOTHER_CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_WITH_FLYING_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_with_flying_enters);
 pub const CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, creature_dies);
+/// "Whenever this creature or another creature dies" (CR 700.7): Blood Artist.
+pub const THIS_OR_ANOTHER_CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, this_or_another_of_types_dies::<{ types::CREATURE }>);
 
 /// A different creature dies, using the characteristics it last had on the battlefield.
 pub const ANOTHER_CREATURE_DIES: Trigger = when(EventMask::ZONE_CHANGE, another_creature_dies);
 pub const CREATURE_AN_OPPONENT_CONTROLS_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_an_opponent_controls_dies);
 pub const CREATURE_YOU_CONTROL_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_dies);
+pub const THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, this_or_another_creature_you_control_dies);
 pub const ANOTHER_CREATURE_YOU_CONTROL_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_dies);
-pub const CREATURE_YOU_CONTROL_WITH_COUNTERS_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_with_counters_dies);
-pub const CREATURE_YOU_CONTROL_LEAVES_WITHOUT_DYING: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_leaves_without_dying);
+pub const THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_WITH_COUNTERS_DIES: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, this_or_another_creature_you_control_with_counters_dies);
+pub const THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_LEAVES_WITHOUT_DYING: Trigger =
+    when_asked(EventMask::ZONE_CHANGE, this_or_another_creature_you_control_leaves_without_dying);
 pub const ANOTHER_CREATURE_YOU_CONTROL_LEAVES_WITHOUT_DYING: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_leaves_without_dying);
 
 /// "Whenever a nontoken creature you control dies" (CR 700.4, 603.10a, 111.7): a creature you controlled as it died, one that was not
@@ -3383,24 +3462,14 @@ pub fn another_nontoken_creature_you_control_dies(q: &dyn Query, me: &Asker, eve
         _ => another_creature_you_control_dies(q, me, event),
     }
 }
-/// "Whenever [this creature] or another nontoken creature you control dies" (CR 700.4, 603.10a, 201.5): "nontoken" qualifies only
-/// "another ... creature", so this permanent triggers it whatever it is, a token copy of it included; any other creature you
+/// "Whenever [this creature] or another nontoken creature you control dies" (CR 700.4, 603.10a, 201.5, 700.7): "nontoken" qualifies
+/// only "another ... creature", so this permanent triggers it whatever it is, a token copy of it or a noncreature included; any other creature you
 /// controlled as it died, looked back on as it last was on the battlefield, only if it was not a token (CR 111.7). The ability is
 /// about the creature that died, from which "that card" finds what it became (CR 400.7). Avacyn, Angel of Horror and Totentanz,
 /// Swarm Piper print it.
 pub fn this_or_another_nontoken_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, from, to, .. }
-            if from.is(ZoneKind::Battlefield)
-                && to.is(ZoneKind::Graveyard)
-                && q.chars(*old).is(CardType::Creature)
-                && q.obj(*old).controller == me.controller
-                && (*old == me.source || !q.obj(*old).token) =>
-        {
-            Fired::about(Target::Object(*old))
-        }
-        _ => None,
-    }
+    let old = dying(q, me.source, Which::ThisOrAnother, event, |q, old| !q.obj(old).token && q.chars(old).is(CardType::Creature))?;
+    if q.controller(old) == me.controller { Fired::about(Target::Object(old)) } else { None }
 }
 pub const NONTOKEN_CREATURE_YOU_CONTROL_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, nontoken_creature_you_control_dies);
 pub const ANOTHER_NONTOKEN_CREATURE_YOU_CONTROL_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, another_nontoken_creature_you_control_dies);

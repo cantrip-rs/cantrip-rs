@@ -1,0 +1,50 @@
+# "Whenever this creature or another creature you control is turned face up" names Pyrotechnic Performer itself whatever it
+# is as it is turned up (CR 700.7). On turn 1 Bot1 casts it face down for its disguise and enchants the face-down 2/2 with
+# Swift Reconfiguration - a Vehicle artifact, no longer a creature (its own spell: ward {2} asks only an opponent). On turn 3
+# Bot1 turns it face up for {R}, a special action (CR 116.2b): it is the Performer, still a noncreature Vehicle, and its
+# ability triggers for itself - the one object on the stack after the turning up. As a noncreature it has no power (CR 208.3),
+# so "damage equal to its power" is 0 and Bot2 stays at 20.
+
+[Bot1 Deck]
+Pyrotechnic Performer
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mountain
+Swift Reconfiguration
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyrotechnic Performer.Cast(Ability: Disguise)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.#1.Activate(Ability: disguise cost)
+? Stack.Count = 1
+? Stack = Pyrotechnic Performer
+? Bot1.Battlefield.Pyrotechnic Performer.Types = Artifact
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Pyrotechnic Performer.Types = Artifact
+Bot1.Battlefield.Pyrotechnic Performer.Subtypes = Vehicle
+Bot2.Life = 20
+Bot1.Life = 20

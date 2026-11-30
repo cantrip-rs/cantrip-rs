@@ -1,0 +1,67 @@
+# "Whenever this creature or another creature you control dies" names Zulaport Cutthroat itself whatever it is as it dies
+# (CR 700.7); "whenever a creature you control dies" names it only while it is a creature. On turn 1 Bot1 enchants its
+# Cutthroat with Swift Reconfiguration - a Vehicle artifact, no longer a creature, its ability kept - and on turn 3 casts
+# Grave Venerations. On turn 4 Bot2 Shatters the Cutthroat, a noncreature artifact as it dies (CR 700.4): the Cutthroat
+# triggers for itself (Bot2 20 -> 19, Bot1 20 -> 21) and Grave Venerations does not (it would make them 18 and 22).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+Swamp
+Zulaport Cutthroat
+Swift Reconfiguration
+Grave Venerations
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Shatter
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zulaport Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Zulaport Cutthroat)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zulaport Cutthroat.Types = Artifact
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Grave Venerations.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grave Venerations.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Zulaport Cutthroat)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Zulaport Cutthroat.Power = 1
+Bot1.Battlefield.Zulaport Cutthroat = (absent)
+Bot1.Battlefield.Grave Venerations.Types = Enchantment
+Bot2.Life = 19
+Bot1.Life = 21

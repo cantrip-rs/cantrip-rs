@@ -16,7 +16,7 @@ pub static CARD: CardDef = CardDef {
             "When this creature enters, create X 1/1 red Officer creature tokens, where X is the number of differently named lands you control.",
         ),
         triggered(
-            triggers::CREATURE_YOU_CONTROL_DIES,
+            triggers::THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_DIES,
             effects::plus_one_counter_on_target,
             "Whenever this creature or another creature you control dies, put a +1/+1 counter on target creature you control.",
         )

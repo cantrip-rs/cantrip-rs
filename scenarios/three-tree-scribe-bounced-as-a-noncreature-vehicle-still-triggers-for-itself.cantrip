@@ -1,0 +1,55 @@
+# "Whenever this creature or another creature you control leaves the battlefield without dying" names Three Tree Scribe
+# itself whatever it is as it leaves (CR 700.7). On turn 1 Bot1 enchants its Scribe with Swift Reconfiguration - a Vehicle
+# artifact, no longer a creature, its ability kept - and on turn 2 Bot2 Boomerangs it to Bot1's hand: it triggers for itself,
+# and its +1/+1 counter goes on Bot1's Memnite, the one creature Bot1 controls.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Forest
+Memnite
+Three Tree Scribe
+Swift Reconfiguration
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Boomerang
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Three Tree Scribe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Three Tree Scribe)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Three Tree Scribe.Types = Artifact
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Three Tree Scribe)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Three Tree Scribe.Colors = Green
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1

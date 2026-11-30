@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
 /// The 3/3 green and white Phyrexian Hydra creature token with reach (CR 111.3, 111.4).
@@ -20,20 +20,12 @@ pub static HYDRA_LIFELINK: CardDef = CardDef {
 
 /// "Whenever Polukranos or another nontoken Hydra you control dies" (CR 700.4, 603.10a), looked back on: each Hydra as it
 /// last was on the battlefield, under the controller it last had, so Hydras that die together trigger it once each.
-/// "Nontoken" qualifies only "another Hydra": Polukranos itself triggers it whatever it is, a token copy included.
+/// "Nontoken" qualifies only "another Hydra": Polukranos itself triggers it whatever it is, a token copy included (CR 700.7).
 fn hydra_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, from, to, .. }
-            if from.is(ZoneKind::Battlefield)
-                && to.is(ZoneKind::Graveyard)
-                && q.obj(*old).controller == me.controller
-                && (*old == me.source
-                    || (!q.obj(*old).token && q.chars(*old).has_subtype(q.words(me.source).subtype(Subtype::Hydra)))) =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
+    let old = triggers::dying(q, me.source, triggers::Which::ThisOrAnother, event, |q, old| {
+        !q.obj(old).token && q.chars(old).has_subtype(q.words(me.source).subtype(Subtype::Hydra))
+    })?;
+    if q.controller(old) == me.controller { Fired::PLAIN } else { None }
 }
 
 /// "Create a 3/3 green and white Phyrexian Hydra creature token with reach and a 3/3 green and white Phyrexian Hydra

@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 pub static CARD: CardDef = CardDef {
     enters: Some(effects::enters_with_plus_one_counters::<2>),
     abilities: &[triggered(
-        triggers::CREATURE_YOU_CONTROL_WITH_COUNTERS_DIES,
+        triggers::THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_WITH_COUNTERS_DIES,
         effects::put_the_subjects_counters_on_target,
         "Whenever this creature or another creature you control dies, if it had counters on it, put its counters on up to one target creature you control.",
     )

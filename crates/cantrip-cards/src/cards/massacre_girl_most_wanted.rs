@@ -1,26 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{targets, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever another creature or planeswalker you control dies" (CR 700.4, 603.10a): judged as it last was on the
-/// battlefield, under the controller it last had, and never Massacre Girl herself.
-fn another_creature_or_planeswalker_you_control_dies(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, from, to, .. }
-            if *old != source
-                && from.is(ZoneKind::Battlefield)
-                && to.is(ZoneKind::Graveyard)
-                && q.controller(*old) == q.controller(source)
-                && {
-                    let c = q.chars(*old);
-                    c.is(CardType::Creature) || c.is(CardType::Planeswalker)
-                } =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
-}
 
 /// "Massacre Girl deals 1 damage to target opponent and you gain 1 life." One target; if it is illegal the whole
 /// ability does nothing (CR 608.2b).
@@ -53,8 +33,10 @@ fn add_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
+        // "Another creature or planeswalker you control" (CR 700.4, 603.10a): judged as it last was on the battlefield, under the
+        // controller it last had, and never Massacre Girl herself.
         triggered(
-            when(EventMask::ZONE_CHANGE, another_creature_or_planeswalker_you_control_dies),
+            when_asked(EventMask::ZONE_CHANGE, triggers::another_of_types_you_control_dies::<{ triggers::types::CREATURE_OR_PLANESWALKER }>),
             damage_and_gain,
             "Whenever another creature or planeswalker you control dies, Massacre Girl deals 1 damage to target opponent and you gain 1 life.",
         )

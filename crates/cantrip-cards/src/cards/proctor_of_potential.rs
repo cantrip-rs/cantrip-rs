@@ -1,6 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
-use cantrip_mechanics::triggers::CREATURE_YOU_CONTROL_ENTERS;
+use cantrip_mechanics::{effects, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever this creature or another creature you control enters, surveil 1" (CR 603.6a, 701.25): this creature itself
@@ -17,7 +16,7 @@ fn scried_or_surveilled_this_turn(q: &dyn Query, asker: &Asker) -> bool {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            CREATURE_YOU_CONTROL_ENTERS,
+            when_asked(EventMask::ZONE_CHANGE, triggers::this_or_another_of_types_you_control_enters::<{ triggers::types::CREATURE }>),
             surveil_one,
             "Whenever this creature or another creature you control enters, surveil 1.",
         ),

@@ -44,7 +44,7 @@ pub static BACK: CardDef = CardDef {
 };
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(triggers::ARTIFACT_YOU_CONTROL_ENTERS, pump_then_transform, "Whenever this artifact or another artifact you control enters, up to one target creature you control gets +1/+0 and gains haste until end of turn. Then transform this artifact if you control four or more artifacts.")
+    abilities: &[triggered(when_asked(EventMask::ZONE_CHANGE, triggers::this_or_another_of_types_you_control_enters::<{ triggers::types::ARTIFACT }>), pump_then_transform, "Whenever this artifact or another artifact you control enters, up to one target creature you control gets +1/+0 and gains haste until end of turn. Then transform this artifact if you control four or more artifacts.")
         .targets(&[UP_TO_ONE_CREATURE_YOU_CONTROL])],
     back: Some(&BACK),
     ..oracle::DOWSING_DEVICE

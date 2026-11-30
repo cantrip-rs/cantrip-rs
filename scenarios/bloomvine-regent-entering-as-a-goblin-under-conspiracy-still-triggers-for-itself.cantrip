@@ -1,0 +1,51 @@
+# "Whenever this creature or another Dragon you control enters" names Bloomvine Regent itself whatever its creature types as
+# it enters (CR 700.7). On turn 1 Bot1 casts Conspiracy naming Goblin - creature spells and creatures it controls are Goblins
+# and nothing else (CR 205.1a) - and on turn 3 casts Bloomvine Regent: it enters a Goblin, no Dragon, and still triggers for
+# itself, so Bot1 gains 3 life (20 -> 23).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Swamp
+Conspiracy
+Bloomvine Regent
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Conspiracy.Cast
+Bot1.Pass
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bloomvine Regent.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloomvine Regent.Subtypes = Goblin
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Conspiracy.ChosenSubtype = Goblin
+Bot1.Battlefield.Bloomvine Regent.Subtypes = Goblin
+Bot1.Life = 23

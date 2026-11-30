@@ -24,7 +24,7 @@ pub static CARD: CardDef = CardDef {
         )
         .condition(triggers::this_is_tapped),
         triggered(
-            triggers::CREATURE_YOU_CONTROL_WITH_COUNTERS_DIES,
+            triggers::THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_WITH_COUNTERS_DIES,
             effects::put_the_subjects_counters_on_target,
             "Whenever this creature or another creature you control dies, if it had counters on it, put those counters on up to one target creature.",
         )
