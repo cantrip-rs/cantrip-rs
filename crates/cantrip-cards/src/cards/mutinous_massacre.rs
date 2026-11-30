@@ -17,9 +17,8 @@ fn massacre(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     // They change hands at once (CR 603.2c): Zidane, Tantalus Thief taken with another creature triggers for both.
     g.gain_control_of_all(item.object, &creatures, item.controller, Duration::EndOfTurn);
     g.end_sentence();
-    for &creature in &creatures {
-        g.untap(creature);
-    }
+    // "Untap them": one instruction, so they untap together (CR 701.26b, 603.2c).
+    g.untap_together(&creatures);
     g.end_sentence();
     instruction(g, |g| {
         for &creature in &creatures {
