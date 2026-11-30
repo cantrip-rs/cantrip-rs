@@ -23,6 +23,7 @@ it runs the whole gate again. Run from the main checkout, by whoever holds the l
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -80,6 +81,7 @@ def gate_and_land(args):
         raise SystemExit(f"could not sync the lease's slot:\n{synced.stdout}{synced.stderr}")
     slot = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
     base = git("rev-parse", "origin/main")
+    room(slot, 80 if args.workspace else 20)
     commits = git("rev-list", "--reverse", f"{base}..HEAD", cwd=slot).split()
     if not commits:
         raise SystemExit(f"{m.group(1)} holds no commit that is not on origin/main")
@@ -89,6 +91,26 @@ def gate_and_land(args):
 
     gate(args, slot, wide=True)
     return land(args, slot, base, commits)
+
+
+def room(slot, gigabytes):
+    """Refuses to start a gate the disk cannot hold. A workspace's test build is some sixty gigabytes a slot, and a
+    full disk fails a build half way - as a write error, or as the compiler itself crashing - and leaves the slot's
+    build output broken."""
+    target = os.path.realpath(os.path.join(slot, "target"))
+    free = shutil.disk_usage(target if os.path.exists(target) else slot).free / 2 ** 30
+    if free < gigabytes:
+        raise SystemExit(f"only {free:.0f} GB free where {target} is; this gate needs about {gigabytes}: free some "
+                         "(a slot's target\\checked is a workspace test build nothing else uses) and run it again")
+
+
+def sweep(slot):
+    """A landed workspace gate's test build is not reused - the next change to shared code rebuilds it - and at
+    sixty gigabytes a slot eleven of them fill a two-terabyte disk. It is removed once the landing is pushed."""
+    built = os.path.join(os.path.realpath(os.path.join(slot, "target")), "checked")
+    if os.path.isdir(built):
+        shutil.rmtree(built, ignore_errors=True)
+        print("  removed the slot's workspace test build", flush=True)
 
 
 CARD_ONLY = ("content/", "crates/cantrip-cards/src/cards/", "scenarios/")
@@ -136,6 +158,14 @@ def gate(args, slot, wide):
 
 
 def land(args, slot, base, commits):
+    try:
+        return land_gated(args, slot, base, commits)
+    finally:
+        if args.workspace:
+            sweep(slot)
+
+
+def land_gated(args, slot, base, commits):
     """The gate passed in the slot; main only merges and pushes - one landing at a time, under a lock that is never
     held across a build."""
     for _ in range(4):
