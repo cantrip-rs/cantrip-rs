@@ -1,0 +1,35 @@
+# Both of Tainted Field's abilities are mana abilities (CR 605.1a), activated while a cost is paid (CR 601.2g): its
+# {C} pays for Sol Ring on turn 1. On turn 3, with no Swamp, Holy Day ({W}) is not offered: the Field's {W} is closed and
+# Sol Ring makes only {C} - payment planning counts the {W} or {B} only while the restriction holds. Once Bot1 controls
+# a Swamp the Field's {W} pays for Holy Day, which the Swamp cannot.
+
+[Bot1 Deck]
+Tainted Field
+Sol Ring
+Holy Day
+Swamp
+Plains x16
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Tainted Field.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Tainted Field.Activate(Ability: Add {C})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+[T3 Bot1.Main1]
+! Bot1.Hand.Holy Day.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Holy Day.Cast
+Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: White)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tainted Field.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Graveyard = Holy Day

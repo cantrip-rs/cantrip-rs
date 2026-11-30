@@ -1,0 +1,27 @@
+# "You control": Bot2's Swamp (turn 2) does not enable Bot1's {W} or {B}; Bot1's own Swamp does, and it makes {B}.
+# The restriction is an activation instruction (CR 602.1b), checked as the ability would be activated (CR 602.5): refused
+# on turn 3 until Bot1's Swamp is played, though the Field entered with no Swamp around.
+
+[Bot1 Deck]
+Tainted Field
+Swamp
+Plains x18
+
+[Bot2 Deck]
+Swamp
+Plains x19
+
+[Actions]
+Bot1.Hand.Tainted Field.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: White)
+! Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: Black)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Tainted Field.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = false

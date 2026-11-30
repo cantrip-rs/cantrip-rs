@@ -1,0 +1,21 @@
+# "A Swamp" is the land type (CR 205.3i), not the name: Scrubland, a Plains Swamp named otherwise, enables Tainted
+# Field's {W} or {B} with no basic Swamp anywhere.
+
+[Bot1 Deck]
+Scrubland
+Tainted Field
+Plains x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Scrubland.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Tainted Field.Play
+Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Tainted Field.Tapped = true
+Bot1.Battlefield.Scrubland.Tapped = false

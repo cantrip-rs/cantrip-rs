@@ -1,0 +1,29 @@
+# Tainted Field: "{T}: Add {C}." always; "{T}: Add {W} or {B}. Activate only if you control a Swamp." Alone it makes
+# only {C} (white and black refused); with a Swamp it makes {W} and no third color. ({B}: the opponent's-Swamp scenario.)
+
+[Bot1 Deck]
+Tainted Field
+Swamp
+Plains x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Tainted Field.Play
+! Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: White)
+! Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: Black)
+Bot1.Battlefield.Tainted Field.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Tainted Field.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: Blue)
+! Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: Red)
+! Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: Green)
+Bot1.Battlefield.Tainted Field.Activate(Ability: {W} or {B}; Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Tainted Field.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = false
