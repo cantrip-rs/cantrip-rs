@@ -3668,6 +3668,10 @@ impl cantrip_api::Game for Cx<'_> {
         counters::move_all(self, from, to)
     }
 
+    fn move_counters_together(&mut self, moves: &[(ObjectId, ObjectId, CounterKind, i32)]) -> i32 {
+        counters::move_among(self, moves)
+    }
+
     fn remove_counters(&mut self, object: ObjectId, kind: CounterKind, amount: i32) -> i32 {
         let before = self.g.state.obj(object).counters(kind);
         counters::remove(self, object, kind, amount);

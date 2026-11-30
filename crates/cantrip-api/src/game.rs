@@ -2085,6 +2085,15 @@ pub trait Game: Query {
     /// while the rest move, and nothing moves onto the same object or if either is no longer where it was (CR 400.7) or has
     /// phased out. Says how many came off `from`, every kind together. The Ozolith, Fate Transfer, Nexus Mentality.
     fn move_all_counters(&mut self, from: ObjectId, to: ObjectId) -> i32;
+    /// Counters moved by one instruction (CR 122.5): each `(from, to, kind, amount)` moves up to `amount` counters of `kind`
+    /// from `from` onto `to`, each judged as `move_counters` judges its one, against the state before any counter moves - a
+    /// move that can't happen leaves its counters where they are while the others go ahead - and moves drawing on one
+    /// object's counters of one kind share what it has, in the order given. What came off goes on as one placement on each
+    /// recipient, its replacement effects applying once however many objects its counters came from (CR 614.1a), all put
+    /// together as one event "whenever one or more counters are put on one or more ..." sees once (CR 603.2c). Says how many
+    /// came off, every move together. One onto several: Forgotten Ancient; several onto one: Aetherborn Marauder, Slippery
+    /// Bogbonder.
+    fn move_counters_together(&mut self, moves: &[(ObjectId, ObjectId, CounterKind, i32)]) -> i32;
     /// Removes up to `amount` counters of one kind from an object (CR 122.1) and says how many came off: none from an
     /// object that has changed zones (CR 400.7). It answers "if you do" and "for each counter removed this way", as Dawn of a
     /// New Age and Coalition Relic ask.
