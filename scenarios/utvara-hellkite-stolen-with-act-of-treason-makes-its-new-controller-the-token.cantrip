@@ -1,0 +1,63 @@
+# Utvara Hellkite: "Whenever a Dragon you control attacks, create a 6/6 red Dragon creature token" (CR 109.5, 603.2): "you" is
+# the controller of the Hellkite. Bot2 steals it with Act of Treason on turn 4 and attacks with it: the trigger is Bot2's and the
+# token comes in under Bot2 - not under Bot1, its owner. Bot1: 20 - 6 = 14.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Utvara Hellkite
+Plains x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Act of Treason
+Plains x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Utvara Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Utvara Hellkite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Utvara Hellkite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 14
+Bot2.Battlefield.Dragon Token.Power = 6
+Bot1.Battlefield.Count = 5

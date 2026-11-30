@@ -1,0 +1,60 @@
+# Utvara Hellkite: "Whenever a Dragon you control attacks, create a 6/6 red Dragon creature token with flying" (CR 508.1m,
+# 603.2): two Dragons declared as attackers together (Hellkite and Dragon Engine, a Dragon Construct) trigger it twice, once
+# for each - not once for the batch - so two 6/6 Dragon tokens, which were not declared attackers, come in. Hellkite turn 1,
+# Dragon Engine turn 3, attack turn 5: 6 + 1 = 7 damage, Bot2 at 13.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Utvara Hellkite
+Dragon Engine
+Plains x14
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Utvara Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Utvara Hellkite > Bot2; Dragon Engine > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Dragon Token#1.Power = 6
+Bot1.Battlefield.Dragon Token#1.Toughness = 6
+Bot1.Battlefield.Dragon Token#1.Colors = Red
+Bot1.Battlefield.Dragon Token#1.Keywords = Flying
+Bot1.Battlefield.Dragon Token#2.Power = 6
+Bot1.Battlefield.Dragon Token#3 = (absent)

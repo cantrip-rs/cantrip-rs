@@ -1,0 +1,66 @@
+# Artificial Evolution replaces the creature type Dragon with Elf in Utvara Hellkite's text (CR 612.1, indefinitely): "whenever
+# a Dragon you control attacks" now means Elves. Hellkite herself is now an Elf, so on turn 7 she attacks and triggers (one
+# token), while Bot1's Dragon Engine, a Dragon, attacking beside her does not (one token, not two). The same change makes the
+# token an Elf (an "Elf Token", CR 612.2a). Bot2: 20 - 7 = 13.
+
+[Bot1 Deck]
+Utvara Hellkite
+Mox Ruby
+Mox Emerald
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Artificial Evolution
+Dragon Engine
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Utvara Hellkite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Artificial Evolution.Cast(Utvara Hellkite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Utvara Hellkite > Bot2; Dragon Engine > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Elf Token.Power = 6
+Bot1.Battlefield.Elf Token.Toughness = 6
+Bot1.Battlefield.Count = 8
