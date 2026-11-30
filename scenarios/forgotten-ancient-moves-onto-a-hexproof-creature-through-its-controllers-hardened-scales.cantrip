@@ -1,0 +1,52 @@
+# Forgotten Ancient's upkeep ability targets nothing (its ruling), so a counter moves onto Bot2's Gladecover Scout, which has
+# hexproof from Bot1. The counter is put on the Scout (CR 122.5), so the replacement effects of the Scout's controller apply:
+# Bot2's Hardened Scales makes it two. The Ancient took a counter for Bot2's Scout and Scales (declining one for Bot2's Mox
+# Emerald) and Bot1 moves one of its two: the other stays.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Forgotten Ancient
+Island x15
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Gladecover Scout
+Hardened Scales
+Forest x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forgotten Ancient.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot1.Decline
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Accept
+Bot2.Hand.Hardened Scales.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot1.Accept
+? Bot1.Battlefield.Forgotten Ancient.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(1)
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield.Forgotten Ancient.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Gladecover Scout.Counters.PlusOnePlusOne = 2

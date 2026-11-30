@@ -1,0 +1,47 @@
+# Forgotten Ancient's upkeep ability with no +1/+1 counters on it has nothing to move, though Memnite is there to take them:
+# nothing is asked (Bot1 declined the counter for Memnite). On turn 3 it takes one for Mox Sapphire, and at the next upkeep
+# Bot1 is asked how many to move and chooses none ("you may"): the counter stays and Memnite gets nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Forgotten Ancient
+Memnite
+Mox Sapphire
+Island x13
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forgotten Ancient.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Decline
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Accept
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(0)
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield.Forgotten Ancient.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

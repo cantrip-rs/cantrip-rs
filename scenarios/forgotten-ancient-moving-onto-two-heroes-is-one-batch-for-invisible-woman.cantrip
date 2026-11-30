@@ -1,0 +1,65 @@
+# Forgotten Ancient moves one +1/+1 counter onto each of two Heroes Bot1 controls, Masked Meower and Agent of Atlas. The move is
+# one instruction: both are put at the same time (CR 122.5, 122.6), so Invisible Woman's "whenever you put one or more +1/+1
+# counters on one or more other Heroes you control" triggers once (CR 603.2c), not once for each Hero.
+# The Ancient takes a counter for Masked Meower, Agent of Atlas and Invisible Woman, one a turn; it moves two at turn 7's upkeep.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Forgotten Ancient
+Masked Meower
+Plains
+Agent of Atlas
+Invisible Woman, Sue Storm
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forgotten Ancient.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Masked Meower.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Agent of Atlas.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Hand.Invisible Woman, Sue Storm.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Accept
+? Bot1.Battlefield.Forgotten Ancient.Counters.PlusOnePlusOne = 3
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+Bot1.Choose(Masked Meower)
+Bot1.Choose(Agent of Atlas)
+? Stack.Count = 1
+Bot1.Accept
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield.Forgotten Ancient.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Masked Meower.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Agent of Atlas.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Wall Token.Toughness = 4

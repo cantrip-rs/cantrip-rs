@@ -1,0 +1,67 @@
+# Forgotten Ancient takes a counter for each of four spells (two of Bot1's, two of Bot2's) and declines one for Blossombind.
+# At Bot1's upkeep it moves all four (CR 122.5; chosen as the ability resolves, its ruling): five is refused, and the
+# Ancient itself is no choice ("other creatures"). Two go onto Bot1's Phyrexian Walker and one onto Bot2's Ornithopter;
+# the one chosen for Memnite, which Blossombind says can't have counters put on it, can't be moved and stays on the Ancient.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Forgotten Ancient
+Memnite
+Phyrexian Walker
+Island x13
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Ornithopter
+Blossombind
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Forgotten Ancient.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Accept
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot1.Accept
+Bot2.Hand.Ornithopter.Cast
+Bot1.Accept
+Bot2.Hand.Blossombind.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot1.Decline
+? Bot1.Battlefield.Forgotten Ancient.Counters.PlusOnePlusOne = 4
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Number(5)
+Bot1.Number(4)
+! Bot1.Choose(Forgotten Ancient)
+Bot1.Choose(Phyrexian Walker)
+Bot1.Choose(Phyrexian Walker)
+Bot1.Choose(Ornithopter)
+Bot1.Choose(Memnite)
+? Step = Upkeep
+
+[Expect]
+Bot1.Battlefield.Forgotten Ancient.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Forgotten Ancient.Power = 1
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
