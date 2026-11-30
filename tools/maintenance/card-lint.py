@@ -63,8 +63,10 @@ LINE_CHECKS = [
 ONE_AT_A_TIME = r"\.(?:damage|deal_damage|destroy|exile|sacrifice|lose_life|return_to_hand|discard|tap|untap|put_onto_battlefield)\("
 
 # A subtype or color tested as printed: `words.subtype(Subtype::Goblin)` and `words.color(Color::Red)` are the words read
-# through the object (`cantrip_state::vocab`), so only a test handed the printed constant itself is found.
-TYPE_USE = r"\b(?:has_subtype|has)\(\s*(?:Subtype|Color)::(\w+)"
+# through the object (`cantrip_state::vocab`), and `lands::sub(Subtype::Swamp)` names the word for a shared function
+# that reads it so: the printed constant anywhere else - a test, or an argument such as
+# `controls_land_type(q, p, Subtype::Swamp)`, which the lint once passed as clean - is found.
+TYPE_USE = r"(?<!\.subtype\()(?<!\.color\()(?<!sub\()\b(?:Subtype|Color)::(\w+)"
 
 
 def _words_rules():
