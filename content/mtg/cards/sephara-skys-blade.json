@@ -1,0 +1,12 @@
+{
+  "name": "Sephara, Sky's Blade",
+  "manaCost": "{4}{W}{W}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "You may pay {W} and tap four untapped creatures you control with flying rather than pay this spell's mana cost.\nFlying, lifelink\nOther creatures you control with flying have indestructible. (Damage and effects that say \"destroy\" don't destroy them.)",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}

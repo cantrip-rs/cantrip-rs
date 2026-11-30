@@ -1,0 +1,45 @@
+# Sephara, Sky's Blade: a cost increase applies to its alternative cost (CR 118.9d, 601.2f; the card's ruling of 2019-07-12).
+# Bot2's Sphere of Resistance makes it {1}{W} and four fliers: with four untapped Ornithopters and Mox Pearl alone, Bot1 is
+# refused for want of mana; with the Island drawn and played as well, it is cast and the pool is empty after.
+
+[Bot1 Deck]
+Sephara, Sky's Blade
+Ornithopter x4
+Mox Pearl
+Plains
+Island
+Plains x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Sphere of Resistance
+Mountain x17
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Sphere of Resistance.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Sephara, Sky's Blade.Cast(Ability: Pay {W}; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sephara, Sky's Blade.Cast(Ability: Pay {W})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sephara, Sky's Blade.Tapped = false
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#4.Tapped = true
+Bot2.Battlefield.Sphere of Resistance.Tapped = false

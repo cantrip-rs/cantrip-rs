@@ -1,0 +1,41 @@
+# Sephara, Sky's Blade's alternative cost is {W} and four fliers the caster chooses (CR 118.9, 601.2h). Bot1 has five
+# untapped Ornithopters and Mox Sapphire: blue mana cannot pay the {W}, so the way is refused while Mox Pearl is still in hand.
+# With Pearl and Sapphire tapped for {W}{U}, the cast takes the {W} and leaves {U}, and taps the four Ornithopters chosen, not
+# the first four: the first stays untapped. On the stack the spell's mana value is still 7, its mana cost's (CR 118.9c).
+
+[Bot1 Deck]
+Sephara, Sky's Blade
+Ornithopter x5
+Mox Sapphire
+Mox Pearl
+Plains x12
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Sephara, Sky's Blade.Cast(Ability: Pay {W}; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sephara, Sky's Blade.Cast(Ability: Pay {W})
+Bot1.Choose(Ornithopter#2; Ornithopter#3; Ornithopter#4; Ornithopter#5)
+? Bot1.Mana = {U}
+? Stack.Sephara, Sky's Blade.ManaValue = 7
+
+[Expect]
+Bot1.Battlefield.Sephara, Sky's Blade.Tapped = false
+Bot1.Battlefield.Ornithopter#1.Tapped = false
+Bot1.Battlefield.Ornithopter#2.Tapped = true
+Bot1.Battlefield.Ornithopter#3.Tapped = true
+Bot1.Battlefield.Ornithopter#4.Tapped = true
+Bot1.Battlefield.Ornithopter#5.Tapped = true
