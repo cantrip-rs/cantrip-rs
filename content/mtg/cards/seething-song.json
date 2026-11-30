@@ -1,0 +1,6 @@
+{
+  "name": "Seething Song",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Add {R}{R}{R}{R}{R}."
+}

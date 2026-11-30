@@ -1,0 +1,45 @@
+# Seething Song, cast off exactly {2}{R} from three Moxen, adds {R}{R}{R}{R}{R} to its caster's pool as it resolves: a spell, never a
+# mana ability (CR 605.5b), so while it is on the stack the pool is empty, and the five red are there only once both players pass.
+# Bot2's pool gets nothing. The mana stays through the main phase (CR 106.4): it pays for Hill Giant ({3}{R}), cast right after,
+# with {R} left over - four of the five would not leave one, six would leave two.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Seething Song
+Hill Giant
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seething Song.Cast
+? Bot1.Mana =
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}{R}{R}{R}
+? Bot2.Mana =
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Seething Song
+Bot1.Mana = {R}

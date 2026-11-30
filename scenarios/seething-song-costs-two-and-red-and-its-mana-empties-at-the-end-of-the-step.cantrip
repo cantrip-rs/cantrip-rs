@@ -1,0 +1,45 @@
+# Seething Song costs {2}{R} (CR 202.1). On turn 1 Mox Ruby and Mox Jet alone are one mana short, so it is not offered; on turn 3,
+# with Mox Ruby tapped in the upkeep (its {R} gone with the upkeep, CR 106.4), Mox Jet, Mox Pearl and Mox Sapphire are three mana
+# with no red, and it is not offered. A Mountain, Mox Jet and Mox Pearl then pay it exactly, leaving the pool empty. Its five {R}
+# go unspent in the first main phase and are gone by the second (CR 106.4).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Seething Song
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Seething Song.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Seething Song.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seething Song.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}
+[T3 Bot1.Main2]
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Seething Song
+Bot1.Battlefield.Mox Sapphire.Tapped = false

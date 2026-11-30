@@ -1,0 +1,50 @@
+# Seething Song is an instant (CR 304.1): Bot1 casts it on Bot2's turn 2, in response to Bot2's Memnite. It is a spell, never a mana
+# ability (CR 605.5b), so it can be countered: Bot2's Counterspell counters it, it does not resolve and adds nothing, and it goes to
+# Bot1's graveyard (CR 701.6a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Seething Song
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Memnite
+Counterspell
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seething Song.Cast
+? Turn = 2
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Seething Song)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Seething Song
+Bot2.Graveyard = Counterspell
+Bot2.Battlefield = Island; Memnite; Mox Sapphire
+Bot1.Mana =
