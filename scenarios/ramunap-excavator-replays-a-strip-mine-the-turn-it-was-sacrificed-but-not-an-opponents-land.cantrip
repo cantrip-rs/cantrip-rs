@@ -1,0 +1,50 @@
+# Ramunap Excavator: "You may play lands from your graveyard" (CR 305.1), which uses the turn's land play (CR 305.2) and
+# reads only its controller's graveyard (the rulings). Bot1 plays Strip Mine and casts the Excavator off a Black Lotus on
+# turn 1; Bot2 cracks a Marsh Flats on turn 2. On turn 3, its land play unused, Bot1 may not play Bot2's Marsh Flats
+# (the only one in a graveyard); it sacrifices Strip Mine to destroy Bot2's Swamp and plays the Strip Mine again from its
+# own graveyard the same turn, which spends the land play: the Island in hand can no longer be played. On turn 4 Bot2,
+# with no Excavator, may not play its Marsh Flats from its graveyard.
+
+[Bot1 Deck]
+Strip Mine
+Black Lotus
+Ramunap Excavator
+Island
+Swamp x3
+Swamp x10
+
+[Bot2 Deck]
+Marsh Flats
+Island x6
+Island x3
+Swamp
+Island x8
+
+[Actions]
+Bot1.Hand.Strip Mine.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ramunap Excavator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Marsh Flats.Play
+Bot2.Battlefield.Marsh Flats.Activate
+Bot2.Search(Swamp)
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Marsh Flats.Play
+Bot1.Battlefield.Strip Mine.Activate(Bot2.Battlefield.Swamp; Ability: Destroy)
+? Bot1.Graveyard = Strip Mine; Black Lotus
+Bot1.Graveyard.Strip Mine.Play
+? Bot1.LandsPlayed = 1
+! Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+! Bot2.Graveyard.Marsh Flats.Play
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Ramunap Excavator; Strip Mine
+Bot1.Battlefield.Ramunap Excavator.Power = 2
+Bot1.Battlefield.Ramunap Excavator.Toughness = 3
+Bot1.Battlefield.Ramunap Excavator.Subtypes = Cleric; Snake
+Bot1.Graveyard = Black Lotus
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Swamp; Marsh Flats

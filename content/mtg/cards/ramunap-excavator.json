@@ -1,0 +1,8 @@
+{
+  "name": "Ramunap Excavator",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Snake Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "You may play lands from your graveyard."
+}

@@ -1,0 +1,45 @@
+# Ramunap Excavator's permission is its own and lasts only while it is on the battlefield (CR 611.3b), and a land played
+# from the graveyard is the turn's land play, never an extra one (CR 305.2, the rulings). Bot1 cracks Marsh Flats on turn 1
+# and casts the Excavator for exactly {2}{G} off a Black Lotus (the pool is empty after); with the turn's land play spent
+# on the Flats it may not play them again from its graveyard. Bot2's Lightning Bolt kills the Excavator on turn 2, and on
+# turn 3 Bot1, its land play unused, may not play the Flats from its graveyard; it plays an Island from its hand.
+
+[Bot1 Deck]
+Marsh Flats
+Black Lotus
+Ramunap Excavator
+Island x4
+Swamp
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x5
+Island x10
+
+[Actions]
+Bot1.Hand.Marsh Flats.Play
+Bot1.Battlefield.Marsh Flats.Activate
+Bot1.Search(Swamp)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ramunap Excavator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield = Ramunap Excavator; Swamp
+! Bot1.Graveyard.Marsh Flats.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ramunap Excavator)
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Marsh Flats.Play
+Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Island; Swamp
+Bot1.Graveyard = Ramunap Excavator; Black Lotus; Marsh Flats
+Bot1.LandsPlayed = 1
