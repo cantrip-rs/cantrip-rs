@@ -61,6 +61,11 @@ Three layers, kept apart by the compiler (`cantrip-api` is all a card can see):
   "each opponent" is `opponents(p)`; both leave out players who have left (CR 800.4a), targeting refuses them, and a
   resolving ability's controller is always in the game. `seats()` is every seat, for walking zones by owner, never
   "each player". Only a player named another way (Fecundity's "that creature's controller") is asked `in_game(p)`;
+- skip a "you may" question because a hidden zone holds nothing to choose ("you may reveal a Swamp card from your
+  hand", "you may discard an artifact card"): the other seats see that a seat is being asked - a state goes to every
+  seat, the asked seat's clock runs - so asking only when the hand holds such a card tells them it does (CR 400.2).
+  The question is always asked; an accept with nothing to show does what declining does. A question about a public
+  zone (the battlefield, a graveyard) may be skipped when it has no answer;
 - name a color word, basic land type or creature type its rules text uses without reading it through the words of the
   object whose text it is (`g.words(item.object).subtype(Subtype::Goblin)`, `view.words(source).color(Color::Red)`),
   so a text-changing effect (CR 612) changes what the card does (`docs/adding-cards.md`, "Words of its rules text").
