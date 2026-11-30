@@ -400,6 +400,17 @@ pub static SAMURAI: CardDef = CardDef {
     ..token!(Samurai)
 };
 
+/// A 1/1 black Snake creature token with deathtouch (CR 111.4). Ophiomancer and Aphelia, Viper Whisperer make it.
+pub static SNAKE_DEATHTOUCH: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Deathtouch]),
+    text: "Deathtouch",
+    ..token!(Snake)
+};
+
 /// A 2/2 white Knight creature token (CR 111.4). Battle Menu and Dion, Bahamut's Dominant make it.
 pub static KNIGHT_2_2_WHITE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
