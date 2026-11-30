@@ -1,0 +1,65 @@
+# Life from the Loam: "Return up to three target land cards from your graveyard to your hand." Three Thought Scours mill two of
+# Bot2's cards (a Forest and a Plains) and four of Bot1's lands into the graveyards. Bot2's Forest is not a land card in Bot1's
+# graveyard and a Thought Scour is not a land card: neither is a legal target (CR 115.1, 601.2c). Four targets are one too many;
+# three return to Bot1's hand, and the fourth land and Bot2's cards stay where they are. Loam is paid with {U}{G} exactly, the pool
+# checked right after the cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Thought Scour
+Thought Scour
+Thought Scour
+Life from the Loam
+Mox Emerald
+Forest
+Plains
+Island
+Mountain
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x7
+Forest
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Life from the Loam.Cast
+! Bot1.Target(Bot2.Graveyard.Forest; Bot2.Graveyard.Plains)
+! Bot1.Target(Bot1.Graveyard.Thought Scour#1; Bot1.Graveyard.Thought Scour#2; Bot1.Graveyard.Thought Scour#3)
+! Bot1.Target(Bot1.Graveyard.Forest; Bot1.Graveyard.Plains; Bot1.Graveyard.Mountain; Bot1.Graveyard.Swamp)
+Bot1.Target(Bot1.Graveyard.Forest; Bot1.Graveyard.Plains; Bot1.Graveyard.Mountain)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Forest; Island; Mountain; Plains
+Bot1.Graveyard = Life from the Loam; Thought Scour; Swamp; Thought Scour; Thought Scour
+Bot2.Graveyard = Plains; Forest

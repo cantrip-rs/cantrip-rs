@@ -1,0 +1,65 @@
+# Life from the Loam: "up to three" targets may be fewer (CR 601.2c) - on turn 1 one is chosen, and only that land (Plains) comes
+# back while the Mountain stays. Then Dredge 3 (CR 702.52a): with Loam in Bot1's graveyard and at least three cards in its
+# library, Bot1's turn 3 draw is replaced - it mills exactly three cards (three Swamps) and Loam returns to its hand; no card is
+# drawn. Back in hand in the draw step, the sorcery cannot be cast there (CR 307.1); cast again in the main phase with no target
+# chosen at all, it returns nothing: the Mountain and the Swamps stay.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Thought Scour
+Life from the Loam
+Island
+Island
+Plains
+Mountain
+Island
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Thought Scour; Mountain; Plains
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Life from the Loam.Cast
+Bot1.Target(Bot1.Graveyard.Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Island; Plains
+? Bot1.Graveyard = Life from the Loam; Thought Scour; Mountain
+[T3 Bot1.Upkeep]
+? Bot1.Library.Count = 23
+Bot1.Accept
+? Step = Draw
+! Bot1.Hand.Life from the Loam.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Island; Island; Life from the Loam; Plains
+? Bot1.Library.Count = 20
+? Bot1.Graveyard = Swamp; Swamp; Swamp; Thought Scour; Mountain
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Life from the Loam.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Plains
+Bot1.Library.Count = 20
+Bot1.Graveyard = Life from the Loam; Swamp; Swamp; Swamp; Thought Scour; Mountain
