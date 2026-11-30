@@ -2,9 +2,9 @@ use cantrip_api::*;
 use cantrip_mechanics::{creature_cards_in_graveyard, tokens};
 use cantrip_oracle as oracle;
 
-/// "Create a tapped 2/1 black Villain creature token with menace." (CR 111.1, 614.1c).
+/// "Create a tapped 2/1 black Villain creature token with menace." (CR 111.1, 110.5b).
 fn tapped_villain(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_by_rule(g, item.controller, &tokens::VILLAIN_2_1_BLACK_MENACE, 1, true)?;
+    tokens::create_tapped(g, item.controller, &tokens::VILLAIN_2_1_BLACK_MENACE, 1)?;
     Ok(())
 }
 

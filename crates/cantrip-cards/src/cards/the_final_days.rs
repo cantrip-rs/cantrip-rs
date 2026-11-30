@@ -21,7 +21,7 @@ fn horrors(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     } else {
         2
     };
-    tokens::create_by_rule(g, item.controller, &HORROR, count, true)?;
+    tokens::create_tapped(g, item.controller, &HORROR, count)?;
     Ok(())
 }
 

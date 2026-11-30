@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// The trigger fires once a turn, on the second card drawn, whoever's turn it is (CR 603.2, 121.2), and both tokens
 /// enter together as one event (CR 111.1, 603.6a). "Seek out" is an ability word the Comp Rules give no meaning (CR 207.2c).
 fn create_two_faeries(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_by_rule(g, item.controller, &tokens::FAERIE, 2, false)?;
+    tokens::create(g, item.controller, &tokens::FAERIE, 2)?;
     Ok(())
 }
 

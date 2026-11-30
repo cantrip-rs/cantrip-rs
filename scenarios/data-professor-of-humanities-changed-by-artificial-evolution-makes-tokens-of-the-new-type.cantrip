@@ -1,0 +1,54 @@
+# Data's Faerie tokens are what its text says (CR 612.2a, 612.4, 111.4): Artificial Evolution changes Faerie to Elf in Data's
+# text, and on turn 5's second draw (Howling Mine) it makes two 1/1 blue Elf tokens with flying, named Elf, and no Faerie.
+
+[Bot1 Deck]
+Data, Professor of Humanities
+Howling Mine
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Island
+Artificial Evolution
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Howling Mine.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Data, Professor of Humanities.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Data, Professor of Humanities)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Faerie)
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Faerie Token = (absent)
+Bot1.Battlefield.Elf Token#1.Subtypes = Elf
+Bot1.Battlefield.Elf Token#2.Subtypes = Elf
+Bot1.Battlefield.Elf Token#1.Colors = Blue
+Bot1.Battlefield.Elf Token#1.Keywords = Flying
+Bot1.Battlefield.Elf Token#3 = (absent)

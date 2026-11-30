@@ -1,0 +1,61 @@
+# Deliver from Chaos's Borg tokens are what its text says (CR 612.2a, 612.4, 111.4): Artificial Evolution changes Borg to
+# Elf in the spell's text on the stack, and exiling Llanowar Elves (mana value 1) makes one 1/1 colorless Elf artifact
+# creature token, named Elf, and no Borg.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Deliver from Chaos
+Swamp
+Artificial Evolution
+Swamp x14
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Deliver from Chaos.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Deliver from Chaos)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Borg)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Llanowar Elves
+Bot1.Battlefield.Borg Token = (absent)
+Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Battlefield.Elf Token.Types = Artifact; Creature
+Bot1.Battlefield.Elf Token#2 = (absent)

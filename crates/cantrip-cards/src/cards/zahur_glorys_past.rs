@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::max_speed::max_speed;
-use cantrip_mechanics::tokens::{create_by_rule, ZOMBIE};
+use cantrip_mechanics::tokens::{create_tapped, ZOMBIE};
 use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
@@ -8,7 +8,7 @@ pub static EXTRA: &[&CardDef] = &[&ZOMBIE];
 
 /// "Create a tapped 2/2 black Zombie creature token" (CR 111.1, 110.5b), once for each nontoken creature that died.
 fn create_a_tapped_zombie(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    create_by_rule(g, item.controller, &ZOMBIE, 1, true)?;
+    create_tapped(g, item.controller, &ZOMBIE, 1)?;
     Ok(())
 }
 

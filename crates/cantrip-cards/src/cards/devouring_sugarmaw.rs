@@ -15,11 +15,12 @@ fn sacrifice_or_tap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Create a 1/1 white Human creature token and a Food token." (CR 111.10b): both are created together, as one event.
+/// "Create a 1/1 white Human creature token and a Food token." (CR 111.10b): both are created together, as one event, with the
+/// words of the spell's text, so a text change of it changes the Human's color and creature type (CR 612.2a, 612.4).
 fn create_a_human_and_a_food(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let (human, food) = (g.card_id(&tokens::HUMAN), g.card_id(&tokens::FOOD));
-    g.create_tokens_worded(&[(human, you), (food, you)], false, None, Words::NONE)?;
+    g.create_tokens_worded(&[(human, you), (food, you)], false, None, g.words(item.object))?;
     Ok(())
 }
 

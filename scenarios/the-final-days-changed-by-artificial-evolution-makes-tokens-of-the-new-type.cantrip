@@ -1,0 +1,38 @@
+# The Final Days' Horror tokens are what its text says (CR 612.2a, 612.4, 111.4): Artificial Evolution changes Horror to
+# Elf in the spell's text on the stack, and it makes two tapped 2/2 black Elf tokens, named Elf, and no Horror.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+The Final Days
+Artificial Evolution
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.The Final Days.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.The Final Days)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Horror)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Horror Token = (absent)
+Bot1.Battlefield.Elf Token#1.Subtypes = Elf
+Bot1.Battlefield.Elf Token#2.Subtypes = Elf
+Bot1.Battlefield.Elf Token#1.Colors = Black
+Bot1.Battlefield.Elf Token#1.Tapped = true
+Bot1.Battlefield.Elf Token#2.Tapped = true

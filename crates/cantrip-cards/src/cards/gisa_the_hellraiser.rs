@@ -13,7 +13,7 @@ fn skeletons_and_zombies_you_control(view: &dyn LayerQuery, source: ObjectId, af
 
 /// "Create two tapped 2/2 blue and black Zombie Rogue creature tokens" (CR 111.1): both at once, entering tapped.
 fn create_two_tapped_zombie_rogues(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_by_rule(g, item.controller, &tokens::ZOMBIE_ROGUE, 2, true)?;
+    tokens::create_tapped(g, item.controller, &tokens::ZOMBIE_ROGUE, 2)?;
     Ok(())
 }
 

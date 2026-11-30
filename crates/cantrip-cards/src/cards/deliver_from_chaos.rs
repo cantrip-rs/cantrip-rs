@@ -13,7 +13,7 @@ fn deliver_from_chaos(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     g.exile(permanent);
     g.end_sentence();
     if x > 0 {
-        tokens::create_by_rule(g, item.controller, &tokens::BORG, x, false)?;
+        tokens::create(g, item.controller, &tokens::BORG, x)?;
     }
     Ok(())
 }

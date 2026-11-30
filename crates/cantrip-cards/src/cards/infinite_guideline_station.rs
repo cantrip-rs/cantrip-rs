@@ -16,7 +16,7 @@ fn multicolored_permanents_you_control(q: &dyn Query, player: PlayerId) -> u32 {
 /// permanent you control" (CR 701.7): counted once as the ability resolves, the tokens made together (CR 101.4).
 fn create_robots(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let count = multicolored_permanents_you_control(g, item.controller);
-    tokens::create_by_rule(g, item.controller, &ROBOT_2_2, count, true)?;
+    tokens::create_tapped(g, item.controller, &ROBOT_2_2, count)?;
     Ok(())
 }
 

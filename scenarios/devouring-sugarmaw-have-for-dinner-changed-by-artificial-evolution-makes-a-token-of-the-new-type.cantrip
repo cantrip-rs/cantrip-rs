@@ -1,0 +1,41 @@
+# Have for Dinner's Human token is what its text says (CR 612.2a, 612.4, 111.4): Artificial Evolution changes Human to Elf
+# in the Adventure's text on the stack, and it makes a 1/1 white Elf token, named Elf, beside the Food.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Devouring Sugarmaw
+Artificial Evolution
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devouring Sugarmaw.Cast(Ability: Adventure)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Have for Dinner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Devouring Sugarmaw
+Bot1.Battlefield = Elf Token; Food Token; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Battlefield.Elf Token.Colors = White
+Bot1.Battlefield.Elf Token.Power = 1
+Bot1.Battlefield.Elf Token.Toughness = 1

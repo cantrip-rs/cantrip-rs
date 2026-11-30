@@ -1,0 +1,58 @@
+# Gisa's Zombie Rogue tokens are what her text says (CR 612.2a, 612.4, 111.4): Artificial Evolution changes Rogue to Faerie
+# in Gisa's text, and a crime makes two tapped 2/2 blue and black Zombie Faerie tokens, named Zombie Faerie, and no Zombie
+# Rogue; they are still Zombies, so Gisa makes them 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Swamp
+Gisa, the Hellraiser
+Mox Jet
+Desert's Due
+Mox Sapphire
+Artificial Evolution
+Swamp x11
+
+[Bot2 Deck]
+Ornithopter
+Swamp x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gisa, the Hellraiser.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Gisa, the Hellraiser)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rogue)
+Bot1.Modes(Faerie)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Desert's Due.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Zombie Rogue Token = (absent)
+Bot1.Battlefield.Zombie Faerie Token#1.Subtypes = Faerie; Zombie
+Bot1.Battlefield.Zombie Faerie Token#2.Subtypes = Faerie; Zombie
+Bot1.Battlefield.Zombie Faerie Token#1.Colors = Black; Blue
+Bot1.Battlefield.Zombie Faerie Token#1.Tapped = true
+Bot1.Battlefield.Zombie Faerie Token#1.Power = 3

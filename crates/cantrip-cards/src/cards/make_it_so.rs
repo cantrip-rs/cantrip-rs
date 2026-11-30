@@ -14,7 +14,7 @@ fn untap_and_target_player_draws(g: &mut dyn Game, item: &StackItem) -> Result<(
 
 /// "Create a 1/1 red Officer creature token and draw two cards" (CR 111.1, 121.1).
 fn officer_and_draw_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_by_rule(g, item.controller, &tokens::OFFICER, 1, false)?;
+    tokens::create(g, item.controller, &tokens::OFFICER, 1)?;
     effects::draw(g, item, 2)
 }
 

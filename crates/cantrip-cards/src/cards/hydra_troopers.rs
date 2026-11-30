@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// do not count themselves.
 fn villain_or_mill(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if creature_cards_in_graveyard(g, item.controller) >= 2 {
-        tokens::create_by_rule(g, item.controller, &tokens::VILLAIN_2_1_BLACK_MENACE, 1, true)?;
+        tokens::create_tapped(g, item.controller, &tokens::VILLAIN_2_1_BLACK_MENACE, 1)?;
     } else {
         g.mill(item.controller, 2);
     }

@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// counted as the spell resolves, after the token has entered (it is no land), as the layers have made them (a count of none puts no counter, CR 122.1). Every token made (a token doubler makes more) gets them, all at once.
 fn create_a_hero_with_a_counter_per_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let made = tokens::create_by_rule(g, you, &HERO_1_1_COLORLESS, 1, false)?;
+    let made = tokens::create(g, you, &HERO_1_1_COLORLESS, 1)?;
     let lands = g.permanents_of(you).into_iter().filter(|&id| g.chars(id).is(CardType::Land)).count();
     let puts: Vec<_> = made.iter().map(|&token| (token, CounterKind::PlusOne, lands as i32)).collect();
     g.add_counters_together(&puts);

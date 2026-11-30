@@ -1,0 +1,62 @@
+# HYDRA Troopers' Villain token is what its text says (CR 612.2a, 612.4, 111.4): Artificial Evolution changes Villain to Elf
+# in the second Troopers' text while it is a spell, the change goes on to the permanent (CR 400.7a), and its enters trigger
+# makes a tapped 2/1 black Elf token with menace, named Elf, and no Villain.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Swamp
+HYDRA Troopers
+HYDRA Troopers
+Savannah Lions
+Savannah Lions
+Artificial Evolution
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.HYDRA Troopers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Savannah Lions; Savannah Lions
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.HYDRA Troopers.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.HYDRA Troopers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Villain)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Villain Token = (absent)
+Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Battlefield.Elf Token.Colors = Black
+Bot1.Battlefield.Elf Token.Keywords = Menace
+Bot1.Battlefield.Elf Token.Tapped = true
