@@ -57,10 +57,24 @@ pub fn put_on_creature_you_control(g: &mut dyn Game, item: &StackItem, kind: Cou
 /// controller's opponents control), Feast of the Victorious Dead and Blessing of Frost print it with +1/+1 counters among creatures
 /// their controller controls.
 pub fn distribute(g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, n: u8) -> Result<(), Suspend> {
+    let puts = choose_shares(g, controller, source, among, kind, u32::from(n))?;
+    g.add_counters_together(&puts);
+    Ok(())
+}
+
+/// Where each of `n` `kind` counters goes among `among`, chosen as `distribute` asks it (CR 608.2d): by `controller`, one counter at a
+/// time, not targeting, a lone creature taken without a question; nothing is put. One entry for each creature that gets any, with
+/// its count, ready for one simultaneous placement (`Game::add_counters_together`). The question is asked in this one place for every card that has a
+/// player divide counters among creatures as its effect resolves: `distribute` puts them (Crashing Wave, Feast of the Victorious
+/// Dead, Blessing of Frost), and Forgotten Ancient moves them off itself (CR 122.5: "you choose how many ... and onto which
+/// creatures as the ability resolves", its ruling).
+pub fn choose_shares(
+    g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, n: u32,
+) -> Result<Vec<(ObjectId, CounterKind, i32)>, Suspend> {
     let mut puts: Vec<(ObjectId, CounterKind, i32)> = Vec::new();
     for _ in 0..n {
         let chosen = match among {
-            [] => return Ok(()),
+            [] => break,
             [only] => Some(*only),
             _ => {
                 let rule = select::Selection::of(select::exactly(1), &[select::CREATURE]).called("creature");
@@ -73,8 +87,7 @@ pub fn distribute(g: &mut dyn Game, controller: PlayerId, source: ObjectId, amon
             None => puts.push((creature, kind, 1)),
         }
     }
-    g.add_counters_together(&puts);
-    Ok(())
+    Ok(puts)
 }
 
 fn player_puts_subtype_onto_battlefield<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
