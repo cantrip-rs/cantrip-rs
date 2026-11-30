@@ -1718,6 +1718,18 @@ pub static INKLING: CardDef = CardDef {
     ..token!(Inkling)
 };
 
+/// The 2/1 white and black Inkling creature token with flying. Inkshield, Inkling Summoning, Umbral Juke, Fain, the Broker and
+/// Dramatic Finale make it. It shares its name with the 1/1 [`INKLING`].
+pub static INKLING_2_1: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Black).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Inkling)
+};
+
 /// The 1/1 blue Faerie creature token with flying. Faebloom Trick, Troi, Winging It, Mischievous Mystic and others make it.
 pub static FAERIE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Blue)),
