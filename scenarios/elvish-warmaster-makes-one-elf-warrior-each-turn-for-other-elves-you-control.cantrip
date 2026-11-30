@@ -1,0 +1,67 @@
+# Elvish Warmaster: "Whenever one or more other Elves you control enter, create a 1/1 green Elf Warrior creature token. This
+# ability triggers only once each turn." (CR 603.6a, 111.1, 701.7a). On turn 1 the Warmaster's own entering makes nothing
+# ("other"); a Willow Elf entering makes one green 1/1 Elf Warrior, and that token, an Elf entering under Bot1's control too,
+# makes no second one (the ability has triggered once this turn). On Bot2's turn 2 the limit is fresh: Bot2's own Willow Elf
+# makes Bot1 nothing ("you control"), checked at the end step before Bot1 does anything there, and then Bot1's Mischievous
+# Sneakling, a changeling flashed in at that end step, is an Elf and makes the turn's one token. The Warmaster is cast off
+# exactly {1}{G}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Elvish Warmaster
+Forest
+Willow Elf
+Black Lotus
+Mischievous Sneakling
+Island x20
+
+[Bot2 Deck]
+Forest
+Willow Elf
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elvish Warmaster.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Warmaster.Power = 2
+? Bot1.Battlefield.Elf Warrior Token = (absent)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Warrior Token.Power = 1
+? Bot1.Battlefield.Elf Warrior Token.Toughness = 1
+? Bot1.Battlefield.Elf Warrior Token.Colors = Green
+? Bot1.Battlefield.Elf Warrior Token.Subtypes = Elf; Warrior
+? Bot1.Battlefield.Elf Warrior Token.Types = Creature
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Willow Elf.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Bot1.Battlefield.Count = 7
+? Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Mischievous Sneakling.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Elf Warrior Token; Elf Warrior Token; Elvish Warmaster; Forest; Mischievous Sneakling; Mox Emerald; Mox Pearl; Willow Elf
+Bot2.Battlefield = Forest; Willow Elf

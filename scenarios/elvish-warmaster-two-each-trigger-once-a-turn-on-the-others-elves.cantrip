@@ -1,0 +1,38 @@
+# Two Elvish Warmasters: "Whenever one or more other Elves you control enter, create a 1/1 green Elf Warrior creature token.
+# This ability triggers only once each turn." (CR 603.6a). The second Warmaster entering triggers the first (another Elf), not
+# itself ("other"); the first's Elf Warrior token is an Elf entering under Bot1's control, so it triggers the second - a token
+# counts, and each Warmaster is its own object with its own once-a-turn limit - and the second's token then triggers neither,
+# both having triggered this turn. Two tokens in all, the chain ending there.
+
+[Bot1 Deck]
+Mox Emerald x2
+Mox Pearl x2
+Elvish Warmaster x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Elvish Warmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Elvish Warmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Elf Warrior Token; Elf Warrior Token; Elvish Warmaster; Elvish Warmaster; Mox Emerald; Mox Emerald; Mox Pearl; Mox Pearl

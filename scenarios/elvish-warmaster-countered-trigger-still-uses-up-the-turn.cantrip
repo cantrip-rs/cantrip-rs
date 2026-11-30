@@ -1,0 +1,55 @@
+# Elvish Warmaster: "This ability triggers only once each turn." - not "do this only once each turn" (CR 603.2h): the ruling,
+# "Once the triggered ability has triggered once during a turn, it can't trigger again, even if the triggered ability is still
+# on the stack, has been countered, or has otherwise left the stack." On turn 3 Willow Elf enters and triggers the Warmaster;
+# Bot1 counters that trigger with Stifle (CR 701.6a), so no Elf Warrior token is made, and Llanowar Elves entering later that
+# turn triggers nothing: the turn's one triggering is used up.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Elvish Warmaster
+Forest
+Willow Elf
+Llanowar Elves
+Stifle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elvish Warmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stifle.Cast(Stack.Elvish Warmaster)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Elf Warrior Token = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Elvish Warmaster; Forest; Llanowar Elves; Mox Emerald; Mox Pearl; Mox Sapphire; Willow Elf
+Bot1.Graveyard = Stifle

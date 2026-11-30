@@ -1,0 +1,67 @@
+# Elvish Warmaster: "Whenever one or more other Elves you control enter, create a 1/1 green Elf Warrior creature token."
+# (CR 603.2c, 603.6a; the ruling: "It doesn't matter how many Elves enter ... The ability creates only one Elf Warrior
+# creature token.") Bot2's two Willow Elves entering on turn 2 make Bot1 nothing ("you control"). On turn 3 Face Yourself copies both
+# for Bot1, the two token Elves created together: one trigger, one Elf Warrior token.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Elvish Warmaster
+Face Yourself
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Willow Elf x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elvish Warmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Willow Elf.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Willow Elf.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Bot1.Battlefield.Count = 6
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Face Yourself.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Elf Warrior Token; Elvish Warmaster; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Willow Elf; Willow Elf
+Stack.Count = 0

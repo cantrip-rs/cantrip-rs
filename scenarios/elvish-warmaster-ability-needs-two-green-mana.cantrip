@@ -1,0 +1,56 @@
+# Elvish Warmaster's "{5}{G}{G}: Elves you control get +2/+2 and gain deathtouch until end of turn." costs two green mana
+# (CR 602.2b, 601.2h). On turn 3 Bot1 has {R}{R}{R} from Black Lotus in the pool and five Moxen untapped, eight mana with one green
+# among it: the ability is refused for want of mana. A Forest played then brings the second green, and the ability is
+# activated and resolves.
+
+[Bot1 Deck]
+Elvish Warmaster
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elvish Warmaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+! Bot1.Battlefield.Elvish Warmaster.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Elvish Warmaster.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Warmaster.Power = 4
+Bot1.Battlefield.Elvish Warmaster.Toughness = 4
+Bot1.Battlefield.Elvish Warmaster.Keywords = Deathtouch
+Bot1.Battlefield.Elvish Warmaster.Colors = Green
+Bot1.Battlefield.Elvish Warmaster.Subtypes = Elf; Warrior
