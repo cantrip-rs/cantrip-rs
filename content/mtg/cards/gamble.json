@@ -1,0 +1,6 @@
+{
+  "name": "Gamble",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a card, put that card into your hand, discard a card at random, then shuffle."
+}

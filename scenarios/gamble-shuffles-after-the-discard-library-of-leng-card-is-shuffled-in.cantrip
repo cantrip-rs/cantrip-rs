@@ -1,0 +1,45 @@
+# Gamble's "then shuffle" comes after the discard (CR 608.2c, 701.24a). The random discard ([Dice], face 2 of three:
+# Island, Plains, the Lightning Bolt found) takes the Plains, and Library of Leng puts it on top of the library instead of
+# into the graveyard. The shuffle that follows is fixed to reverse the library ([Shuffles]), so the Plains, on top when it
+# began, ends at the bottom - shuffled in, as only a shuffle after the discard can do. The Bolt found stays in hand.
+[Dice]
+2
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Library of Leng
+Mox Ruby
+Gamble
+Island
+Plains
+Lightning Bolt
+Swamp x3
+Forest x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Library of Leng.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gamble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lightning Bolt)
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Lightning Bolt
+Bot1.Graveyard = Gamble; Black Lotus
+Bot1.Library = Forest; Forest; Forest; Swamp; Swamp; Swamp; Plains
+Bot1.Shuffles = 1

@@ -1,0 +1,35 @@
+# Gamble with five lands left in hand: the Lightning Bolt found joins them, and the card discarded is chosen at random
+# among all six (CR 701.9b) - the random choice is fixed by [Dice] (scenarios/README.md, "Dice": face k takes the k-th
+# card), here the Bolt, the card just searched for (the ruling). The five lands stay in hand. The text has no "reveal
+# it", so the Bolt found is never shown to Bot2: Bot1 has revealed nothing (CR 701.20a).
+[Dice]
+6
+
+[Bot1 Deck]
+Mox Ruby
+Gamble
+Island
+Plains
+Swamp
+Forest
+Mountain
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gamble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Mountain; Plains; Swamp
+Bot1.Graveyard = Gamble; Lightning Bolt
+Bot1.Library.Count = 10
+Bot1.Revealed = (absent)

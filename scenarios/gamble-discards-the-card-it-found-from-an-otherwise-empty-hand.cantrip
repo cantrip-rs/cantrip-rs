@@ -1,0 +1,50 @@
+# Gamble cast from a hand that holds nothing else: the search must find a card (CR 701.23b, "a card" - finding nothing
+# is refused), the Lightning Bolt found is put into the hand first, and then the discard at random takes the only card
+# there, the Bolt itself (the ruling: "You might end up discarding the card you searched for"). Then the library is
+# shuffled (CR 701.24a). Bot2's library holds a Lightning Bolt too and Bot2's hand is full: neither is touched - the
+# search is of Bot1's library and the discard from Bot1's hand. The cost is {R}: with three black mana floating and
+# white, blue, black and green Moxen untapped it is not offered; once the Mox Ruby is out it is paid with its red, and the
+# black is left.
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Black Lotus
+Gamble
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Gamble.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gamble.Cast
+Bot1.Pass
+? Bot1.Mana = {B}{B}{B}
+? Bot1.Hand.Count = 0
+Bot2.Pass
+! Bot1.Search()
+Bot1.Search(Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Gamble; Lightning Bolt; Black Lotus
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 11
