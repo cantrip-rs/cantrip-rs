@@ -128,16 +128,32 @@ pub fn translate(
         AnswerPayload::CardsChosenAnswer(a) => Answer::Cards(cards(handles, game, &a.cards)?),
         AnswerPayload::TakeActionAnswer(a) => {
             let kind = kind_of(a.kind)?;
+            // The restriction the wire names is the one that writes back exactly as it was given - filter, effect, subtypes and
+            // mana value - and unrestricted mana is all four left empty. Anything else is no restriction the seat could have been
+            // offered: a mana value no restriction holds, a subtype no restriction has, an effect or subtypes or a mana value
+            // beside a filter that has none (Goblin mana that gives haste, unrestricted mana naming Dragons). It is refused, never
+            // read as the restriction its other fields name. `restriction_view` has a word for everything `restriction_of`
+            // returns (it builds no creature mana-value limit without X and no creature limit on permanents' abilities, and finds
+            // the rest by `restriction_view` itself), so the write-back cannot fail on what a client sends.
+            let restriction = restriction_of(a.filter, a.effect, &a.spend_subtypes, a.spend_mana_value, restriction_card_of(handles, game, request, a.spend_card));
+            let named = (a.filter, a.effect, a.spend_subtypes.clone(), a.spend_mana_value);
+            let reads_back = match restriction {
+                Some(r) => restriction_view(r) == named,
+                None => named == (ManaSpendFilterView::None, ManaSpendEffectView::None, Vec::new(), 0),
+            };
+            if !reads_back {
+                return Err(Untranslatable::Illegal("that mana restriction is not one the engine has".into()));
+            }
             let mut action = Action {
                 kind,
                 source: if a.source.is_none() { None } else { Some(object(handles, game, a.source)?) },
-                index: a.ability_index.clamp(0, 255) as u8,
+                index: u8::try_from(a.ability_index).map_err(|_| Untranslatable::Illegal(format!("{} is no ability index", a.ability_index)))?,
                 granted_by: None,
                 paid_by: None,
                 targets: a.targets.iter().map(|t| target(handles, game, t)).collect::<Result<_, _>>()?,
                 color: a.color.map(color_of),
                 mana: a.mana.map(mana_of),
-                restriction: restriction_of(a.filter, a.effect, &a.spend_subtypes, a.spend_mana_value, restriction_card_of(handles, game, request, a.spend_card)),
+                restriction,
                 snow: a.snow,
                 pay_snow: a.pay_snow,
                 rider: 0,
@@ -273,11 +289,23 @@ pub fn translate(
                 if value > *most { return Err(Untranslatable::Illegal("not a number offered".into())); }
                 Answer::Announce(value)
             } else {
-                Answer::Modes(a.modes.iter().map(|&m| m.clamp(0, 255) as u8).collect())
+                Answer::Modes(
+                    a.modes
+                        .iter()
+                        .map(|&m| u8::try_from(m).map_err(|_| Untranslatable::Illegal(format!("{m} is no mode offered"))))
+                        .collect::<Result<_, _>>()?,
+                )
             }
         }
-        AnswerPayload::ReplacementChosenAnswer(a) => Answer::Index(a.index.clamp(0, 255) as u8),
-        AnswerPayload::TriggersOrderedAnswer(a) => Answer::Order(a.order.iter().map(|&m| u32::try_from(m).unwrap_or(u32::MAX)).collect()),
+        AnswerPayload::ReplacementChosenAnswer(a) => {
+            Answer::Index(u8::try_from(a.index).map_err(|_| Untranslatable::Illegal(format!("{} is no choice offered", a.index)))?)
+        }
+        AnswerPayload::TriggersOrderedAnswer(a) => Answer::Order(
+            a.order
+                .iter()
+                .map(|&m| u32::try_from(m).map_err(|_| Untranslatable::Illegal(format!("{m} is no place in the order"))))
+                .collect::<Result<_, _>>()?,
+        ),
         // An empty name is no name, which no name question allows (CR 201.3): never the lookup of "", which a nameless
         // token matches.
         AnswerPayload::CardNamedAnswer(a) if a.name.is_empty() => {
@@ -293,7 +321,10 @@ pub fn translate(
         AnswerPayload::TargetsDividedAnswer(a) => Answer::Divided(
             a.shares
                 .iter()
-                .map(|s| Ok((target(handles, game, &s.target)?, u32::try_from(s.amount).unwrap_or(0))))
+                .map(|s| {
+                    let amount = u32::try_from(s.amount).map_err(|_| Untranslatable::Illegal(format!("{} is no share of an amount", s.amount)))?;
+                    Ok((target(handles, game, &s.target)?, amount))
+                })
                 .collect::<Result<_, Untranslatable>>()?,
         ),
         AnswerPayload::CountersRemovedAnswer(a) => Answer::Counters(
@@ -522,5 +553,168 @@ mod option_id_tests {
         taken.option_id = 1;
         taken.ability_index = 1;
         assert!(matches!(translate(&AnswerPayload::TakeActionAnswer(taken), &request, &handles, &game), Err(Untranslatable::Illegal(_))));
+    }
+
+    fn refused(payload: AnswerPayload, request: &Request, handles: &HandleSpace, game: &Game) -> bool {
+        matches!(translate(&payload, request, handles, game), Err(Untranslatable::Illegal(_)))
+    }
+
+    /// An ability index that does not fit is refused, never clamped into another ability: -1 is not ability 0 (the option
+    /// offered here), nor 300 the player's own (`AbilityRef::OWN`, 255), with or without the option's id.
+    #[test]
+    fn an_ability_index_that_does_not_fit_is_refused_never_clamped() {
+        let (game, request, handles, source) = fixture();
+        for index in [-1, 256, 300, i32::MIN, i32::MAX] {
+            for option_id in [0, 1] {
+                let mut taken = TakeActionAnswer::new(ActionKindView::CastSpell, source);
+                taken.option_id = option_id;
+                taken.ability_index = index;
+                assert!(refused(AnswerPayload::TakeActionAnswer(taken), &request, &handles, &game), "ability index {index}, option {option_id}");
+            }
+        }
+        let mut taken = TakeActionAnswer::new(ActionKindView::CastSpell, source);
+        taken.option_id = 1;
+        let Ok(Answer::Act(action)) = translate(&AnswerPayload::TakeActionAnswer(taken), &request, &handles, &game) else { panic!("the offered option") };
+        assert_eq!(action.index, 0);
+        let mut taken = TakeActionAnswer::new(ActionKindView::ActivateAbility, source);
+        taken.ability_index = 255;
+        let Ok(Answer::Act(action)) = translate(&AnswerPayload::TakeActionAnswer(taken), &request, &handles, &game) else { panic!("an index that fits") };
+        assert_eq!(action.index, 255);
+    }
+
+    /// A mana value a restriction cannot hold is refused, never read as unrestricted mana; one that fits is the restriction.
+    #[test]
+    fn a_restriction_mana_value_that_does_not_fit_is_refused_never_unrestricted() {
+        let (game, request, handles, _) = fixture();
+        let assign = |mana_value: i32| {
+            let mut taken = TakeActionAnswer::new(ActionKindView::AssignMana, ViewHandle::NONE);
+            taken.mana = Some(ManaTypeView::Green);
+            taken.filter = ManaSpendFilterView::ManaValueSpells;
+            taken.spend_mana_value = mana_value;
+            AnswerPayload::TakeActionAnswer(taken)
+        };
+        for mana_value in [-1, 256, i32::MAX] {
+            assert!(refused(assign(mana_value), &request, &handles, &game), "mana value {mana_value}");
+        }
+        let Ok(Answer::Act(action)) = translate(&assign(4), &request, &handles, &game) else { panic!("a mana value that fits") };
+        assert_eq!(action.restriction, Some(ManaRestriction::ManaValue(ManaValueSpells { at_least: 4, or_x: false, creature: false })));
+    }
+
+    /// A restriction is taken only as it writes back (CR 106.6): a field its filter has no place for - an effect beside subtypes
+    /// or a mana value that never carry it, subtypes or a mana value beside a filter with none, subtypes on unrestricted mana - is
+    /// refused, never read as the restriction the other fields name. Every restriction the host can offer is taken as itself.
+    #[test]
+    fn a_restriction_that_does_not_write_back_as_given_is_refused() {
+        let (game, request, handles, _) = fixture();
+        let assign = |filter, effect, subtypes: &[&str], mana_value| {
+            let mut taken = TakeActionAnswer::new(ActionKindView::AssignMana, ViewHandle::NONE);
+            taken.mana = Some(ManaTypeView::Green);
+            (taken.filter, taken.effect, taken.spend_mana_value) = (filter, effect, mana_value);
+            taken.spend_subtypes = subtypes.iter().map(|s| s.to_string()).collect();
+            AnswerPayload::TakeActionAnswer(taken)
+        };
+        use ManaSpendEffectView as E;
+        use ManaSpendFilterView as F;
+        for (filter, effect, subtypes, mana_value) in [
+            // Goblin mana that gives haste: read as plain Goblin mana before.
+            (F::SubtypeSpells, E::GainsHaste, &["Goblin"][..], 0),
+            // Unrestricted mana naming Dragons: read as unrestricted mana before.
+            (F::None, E::None, &["Dragon"][..], 0),
+            (F::None, E::None, &[][..], 3),
+            // A mana value that makes its spell uncounterable: read as the mana value alone before.
+            (F::ManaValueSpells, E::CantBeCountered, &[][..], 4),
+            // Artifact-spell mana naming a subtype and a mana value, or a mana value none holds: read as artifact-spell mana before.
+            (F::ArtifactSpells, E::None, &["Goblin"][..], 7),
+            (F::ArtifactSpells, E::None, &[][..], -1),
+            // A subtype twice, or one no card has.
+            (F::SubtypeSpells, E::None, &["Goblin", "Goblin"][..], 0),
+            (F::SubtypeSpells, E::None, &["Gobbo"][..], 0),
+        ] {
+            assert!(refused(assign(filter, effect, subtypes, mana_value), &request, &handles, &game), "{filter:?} {effect:?} {subtypes:?} {mana_value}");
+        }
+        let offered = ManaRestriction::NAMED.into_iter().map(|(r, _)| r).chain(ManaRestriction::ANY_OF.into_iter().map(ManaRestriction::AnyOf)).chain([
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Equipment).or_equip_abilities()),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors()),
+            ManaRestriction::SubtypeGainsHaste(SubtypeSet::of(&[Subtype::Dragon])),
+            ManaRestriction::Subtypes(SubtypeSpells { subtypes: SubtypeSet::of(&[Subtype::Elf]), chosen: false, creature: true, uncounterable: true, equip: false, unlock: false, abilities: None }),
+            ManaRestriction::Subtypes(SubtypeSpells { subtypes: SubtypeSet::of(&[Subtype::Elemental]), chosen: false, creature: true, uncounterable: false, equip: false, unlock: false, abilities: Some(AbilitiesOf::Sources) }),
+            ManaRestriction::mana_value_at_least(4),
+            ManaRestriction::mana_value_at_least_or_x(4),
+            ManaRestriction::ManaValue(ManaValueSpells { at_least: 4, or_x: true, creature: true }),
+            ManaRestriction::Card(ObjectId::NONE),
+        ]);
+        for restriction in offered {
+            let (filter, effect, subtypes, mana_value) = restriction_view(restriction);
+            let subtypes: Vec<&str> = subtypes.iter().map(String::as_str).collect();
+            let Ok(Answer::Act(action)) = translate(&assign(filter, effect, &subtypes, mana_value), &request, &handles, &game) else {
+                panic!("{} is taken", restriction.name())
+            };
+            assert_eq!(action.restriction, Some(restriction), "{}", restriction.name());
+        }
+        let Ok(Answer::Act(action)) = translate(&assign(F::None, E::None, &[], 0), &request, &handles, &game) else { panic!("unrestricted mana is taken") };
+        assert_eq!(action.restriction, None);
+    }
+
+    #[test]
+    fn modes_that_do_not_fit_are_refused_never_clamped() {
+        let (game, request, handles, _) = fixture();
+        for modes in [vec![-1], vec![0, 256], vec![i32::MIN], vec![i32::MAX]] {
+            assert!(refused(AnswerPayload::ModesChosenAnswer(ModesChosenAnswer { modes: modes.clone() }), &request, &handles, &game), "{modes:?}");
+        }
+        let Ok(Answer::Modes(modes)) = translate(&AnswerPayload::ModesChosenAnswer(ModesChosenAnswer { modes: vec![0, 2, 255] }), &request, &handles, &game) else {
+            panic!("modes that fit")
+        };
+        assert_eq!(modes, [0, 2, 255]);
+    }
+
+    #[test]
+    fn a_replacement_index_that_does_not_fit_is_refused_never_clamped() {
+        let (game, request, handles, _) = fixture();
+        for index in [-1, 256, i32::MIN, i32::MAX] {
+            assert!(refused(AnswerPayload::ReplacementChosenAnswer(ReplacementChosenAnswer { index }), &request, &handles, &game), "{index}");
+        }
+        let Ok(Answer::Index(3)) = translate(&AnswerPayload::ReplacementChosenAnswer(ReplacementChosenAnswer { index: 3 }), &request, &handles, &game) else {
+            panic!("an index that fits")
+        };
+    }
+
+    /// A trigger order and a divided share are unsigned, and every `i32` too large for them fits: only a negative one does not.
+    #[test]
+    fn a_negative_trigger_place_or_divided_share_is_refused() {
+        let (game, request, handles, _) = fixture();
+        for order in [vec![-1], vec![1, -1], vec![i32::MIN]] {
+            assert!(refused(AnswerPayload::TriggersOrderedAnswer(TriggersOrderedAnswer { order: order.clone() }), &request, &handles, &game), "{order:?}");
+        }
+        let Ok(Answer::Order(order)) = translate(&AnswerPayload::TriggersOrderedAnswer(TriggersOrderedAnswer { order: vec![1, 0, i32::MAX] }), &request, &handles, &game) else {
+            panic!("an order that fits")
+        };
+        assert_eq!(order, [1, 0, i32::MAX as u32]);
+        let divided = |amount: i32| AnswerPayload::TargetsDividedAnswer(TargetsDividedAnswer { shares: vec![TargetShareMessage { target: TargetMessage::player(1), amount }] });
+        for amount in [-1, i32::MIN] {
+            assert!(refused(divided(amount), &request, &handles, &game), "{amount}");
+        }
+        let Ok(Answer::Divided(shares)) = translate(&divided(2), &request, &handles, &game) else { panic!("a share that fits") };
+        assert_eq!(shares, [(Target::Player(PlayerId(0)), 2)]);
+    }
+
+    /// A seat past the last a player can have is no seat: 257 is not seat 1, nor 256 the public.
+    #[test]
+    fn a_seat_that_does_not_fit_is_refused_never_wrapped() {
+        let (game, request, handles, source) = fixture();
+        assert_eq!(player_at(1), Some(PlayerId(0)));
+        assert_eq!(player_at(255), Some(PlayerId(254)));
+        for seat in [0, -1, 256, 257, 512, i32::MIN, i32::MAX] {
+            assert_eq!(player_at(seat), None, "seat {seat}");
+            assert!(refused(AnswerPayload::PlayerChosenAnswer(PlayerChosenAnswer { player: seat }), &request, &handles, &game), "seat {seat}");
+            if seat != 0 {
+                let targets = vec![TargetMessage::player(seat)];
+                assert!(refused(AnswerPayload::TargetsChosenAnswer(TargetsChosenAnswer { targets }), &request, &handles, &game), "seat {seat}");
+            }
+            let attacks = vec![AttackMessage { attacker: source, target_player: seat, target_permanent: ViewHandle::NONE }];
+            assert!(refused(AnswerPayload::AttackersDeclaredAnswer(AttackersDeclaredAnswer { attacks }), &request, &handles, &game), "seat {seat}");
+        }
+        let Ok(Answer::Player(PlayerId(1))) = translate(&AnswerPayload::PlayerChosenAnswer(PlayerChosenAnswer { player: 2 }), &request, &handles, &game) else {
+            panic!("a seat that fits")
+        };
     }
 }

@@ -230,8 +230,19 @@ impl Session {
             decks.push(list);
             decklists.push(shown);
         }
-        let chooser = deal.chooser.and_then(player_at);
-        let first = deal.first_player.and_then(player_at);
+        // A first player or chooser named is a seat of the deal: one past the last is refused, never dealt (its player has no
+        // place at the table) nor taken as no one named.
+        let seat_of = |named: Option<i32>, what: &str| {
+            named
+                .map(|n| {
+                    player_at(n)
+                        .filter(|p| p.index() < deal.seats.len())
+                        .ok_or_else(|| Rejection::new("InvalidSetup", format!("the {what} names seat {n}, which is no seat of the game")))
+                })
+                .transpose()
+        };
+        let chooser = seat_of(deal.chooser, "chooser")?;
+        let first = seat_of(deal.first_player, "first player")?;
         let opening_chooser = chooser.or(first.filter(|_| !deal.shuffle));
         let basic_lands_outside = deal
             .basic_lands_outside
@@ -322,6 +333,15 @@ impl Session {
             decklists.push(shown);
         }
         let seats = decklists.len();
+        // A driven seat is a seat of the scenario: one past the last is refused, never left to the script unsaid.
+        let driven = driven
+            .iter()
+            .map(|&s| {
+                player_at(s)
+                    .filter(|p| p.index() < seats)
+                    .ok_or_else(|| Rejection::new("InvalidSetup", format!("{name} drives seat {s}, which is no seat of the scenario")))
+            })
+            .collect::<Result<Vec<_>, _>>()?;
         let names: Vec<String> = (0..seats).map(|i| names.get(i).cloned().unwrap_or_else(|| format!("Bot{}", i + 1))).collect();
         let mut scripted = Scripted::deal(script).map_err(|f| Rejection::new("InvalidSetup", f.report))?;
         let game = scripted.game().clone();
@@ -340,7 +360,7 @@ impl Session {
             undoable: Undo::default(),
             scenario: Some(Scenario {
                 scripted,
-                driven: driven.iter().filter_map(|&s| player_at(s)).collect(),
+                driven,
                 expected: None,
                 checks: Vec::new(),
                 verdict: None,
@@ -1829,5 +1849,54 @@ mod tests {
             assert_eq!(rolls.len(), 1, "seat {seat}");
             assert_eq!((rolls[0]["Player"].as_i64(), rolls[0]["Sides"].as_i64(), rolls[0]["Result"].as_i64()), (Some(1), Some(6), Some(2)), "seat {seat}");
         }
+    }
+
+    /// A seat number no player of the game has is no seat: a view, a concession and a win asked for it are refused, never
+    /// another seat's - 257 is not seat 1, whose hand that view would show (#3325) - nor the public's (256).
+    #[test]
+    fn a_seat_the_game_has_not_is_refused_for_a_view_a_concession_and_a_win() {
+        let mut session = Session::new(deal(&["Lightning Bolt"], "Mountain", 19)).ok().unwrap();
+        session.step();
+        assert_eq!(session.view(1).ok().map(|v| v.viewer), Some(1));
+        for seat in [0, -1, 3, 255, 256, 257, 258, i32::MIN, i32::MAX] {
+            assert!(session.view(seat).is_err(), "a view for seat {seat}");
+            assert!(session.concede(seat).is_err(), "seat {seat} conceding");
+            assert!(session.end(Some(seat)).is_err(), "a win for seat {seat}");
+        }
+        assert!(!session.is_over());
+    }
+
+    /// A deal's first player or chooser that is no seat of the game is refused: seat 3 of two is not dealt (unshuffled, it
+    /// went first and the engine failed on a player with no place), nor is 257 seat 1 or no one named.
+    #[test]
+    fn a_first_player_or_chooser_the_game_has_not_is_refused() {
+        for shuffle in [false, true] {
+            for seat in [0, -1, 3, 256, 257, i32::MAX] {
+                for chooser in [false, true] {
+                    let mut dealt = deal(&[], "Forest", 20);
+                    dealt.shuffle = shuffle;
+                    (dealt.first_player, dealt.chooser) = if chooser { (None, Some(seat)) } else { (Some(seat), None) };
+                    let refused = Session::new(dealt).err().map(|r| r.code);
+                    assert_eq!(refused, Some("InvalidSetup"),"seat {seat}, chooser {chooser}, shuffled {shuffle}");
+                }
+            }
+        }
+        let mut dealt = deal(&[], "Forest", 20);
+        dealt.first_player = Some(2);
+        let mut session = Session::new(dealt).ok().unwrap();
+        assert_eq!(session.step()["Requests"][0]["Seat"], 2, "seat 2 goes first");
+    }
+
+    /// A scenario's driven seat that is no seat of it is refused, never dropped (its questions left to the script): 257 is not
+    /// seat 1, nor 4 a seat of this scenario's three.
+    #[test]
+    fn a_driven_seat_the_scenario_has_not_is_refused() {
+        let text = include_str!("../../../scenarios/benjamin-sisko-besieged-reveals-only-your-current-top-to-every-opponent.cantrip");
+        for seat in [0, -1, 4, 256, 257, i32::MIN] {
+            let refused = Session::scenario(text, "driven", Vec::new(), &[1, seat]).err().map(|r| r.code);
+            assert_eq!(refused, Some("InvalidSetup"), "seat {seat}");
+        }
+        let Ok(session) = Session::scenario(text, "driven", Vec::new(), &[1, 3]) else { panic!("seats 1 and 3 are driven") };
+        assert_eq!(session.scenario.as_ref().map(|s| s.driven.clone()), Some(vec![PlayerId(0), PlayerId(2)]));
     }
 }

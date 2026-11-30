@@ -29,9 +29,11 @@ pub fn seat(player: PlayerId) -> i32 {
     if player == PUBLIC { 0 } else { i32::from(player.0) + 1 }
 }
 
-/// The player at a seat number, or none for zero.
+/// The player at a seat number, or none for zero and for a number no player's seat can be: never another seat's player for
+/// one past the last (257 is not seat 1), nor the public (`PUBLIC`), which is no seat.
 pub fn player_at(seat: i32) -> Option<PlayerId> {
-    (seat > 0).then(|| PlayerId((seat - 1) as u8))
+    let index = u8::try_from(seat.checked_sub(1)?).ok()?;
+    Some(PlayerId(index)).filter(|&p| p != PUBLIC)
 }
 
 pub fn zone_kind_view(kind: ZoneKind) -> ZoneKindView {

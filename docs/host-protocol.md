@@ -84,6 +84,17 @@ source or index, is refused with `IllegalAnswer`; an answer without one (0) is t
 source and index, and refused where several do. The rows themselves say what tells them apart (`Description`: "Pay {E} rather
 than its mana cost (Lurrus of the Dream-Den)", "Mystic Forge"). The C# protocol is version 194 for this.
 
+A number in any answer that does not fit what it names - a negative `AbilityIndex`, mode, replacement index, trigger place
+or divided share, one past the engine's range (an `AbilityIndex` or mode over 255, a seat past the last a player can have) -
+is refused with `IllegalAnswer`. It is never clamped, wrapped or truncated into another, in-range answer the seat did not
+give. A mana restriction in a `TakeActionAnswer` is taken only as it writes back: `Filter`, `Effect`, `SpendSubtypes` and
+`SpendManaValue` exactly as the restriction is sent (`RestrictedManaView`, the option's), and unrestricted mana with all four
+empty; anything else - a `SpendManaValue` no restriction holds, a subtype the engine does not have, an effect, subtypes or a
+mana value beside a filter that has none - is refused with `IllegalAnswer`, never read as the restriction its other fields
+name. So is a seat number no player of the game has, wherever a request names one: a `View`, `Concede` or `End`'s `Winner`
+for it is `Rejected` (257 is never seat 1), and a `NewGame` whose `FirstPlayer`, `Chooser` or scenario `Driven` seat is no
+seat of its game is `Rejected` with `InvalidSetup`.
+
 **What a priority offers is not a promise it can be paid.** The engine offers every action it cannot rule out paying for,
 and leaves out only those it can (CR 601.2a, 602.2): an action that can be paid is always offered. The judgment is an upper
 bound, not exhaustive: what a mana ability could feed the rest of a cost before it is paid (CR 601.2g-h) is counted from what

@@ -127,6 +127,30 @@ fn ice_cauldrons_mana_for_one_card_is_spent_at_a_table() {
     }
 }
 
+/// Mana with a restriction of each shape the wire has (CR 106.6) is spent at a table, the answer naming its restriction as the
+/// pool and the option did: a named one (Mishra's Workshop's), a union (Purple Dragon Punks'), subtypes with an effect
+/// (Cavern of Souls'), with creature spells (Unclaimed Territory's), with their abilities (Secluded Courtyard's), with equip
+/// abilities (Ronin's), with unlocking doors (Smoky Lounge's), haste beside subtypes and no limit (Carnelian Orb of
+/// Dragonkind's), and a least mana value (Helga's). Each reads back as offered: none is refused as a restriction the engine
+/// has not (#3325).
+#[test]
+fn restricted_mana_of_every_shape_is_spent_at_a_table() {
+    for name in [
+        "mishras-workshop-makes-three-colorless-mana-for-artifact-spells",
+        "purple-dragon-punks-mana-casts-an-artifact-spell",
+        "cavern-of-souls-elf-cast-with-its-mana-cant-be-countered-one-cast-with-a-forest-can",
+        "unclaimed-territory-mana-casts-only-a-creature-of-the-chosen-type-beside-other-restricted-mana",
+        "secluded-courtyard-mana-of-the-chosen-type-casts-and-activates-only-its-creatures",
+        "ronin-shadow-stalker-mana-pays-an-equip-ability-and-sacrificing-the-equipment-gives-minus-four",
+        "smoky-lounge-adds-red-red-for-room-spells-and-unlocking-doors-only-and-the-salon-makes-a-spirit-counting-its-own-door",
+        "carnelian-orb-of-dragonkind-mana-spent-on-a-dragon-creature-spell-gives-it-haste-for-the-turn",
+        "helga-skittish-seer-mana-pays-for-an-x-creature-spell-whose-chosen-x-sets-its-mana-value-and-her-power-sets-the-amount",
+    ] {
+        let text = std::fs::read_to_string(scripts().join(format!("{name}.cantrip"))).unwrap();
+        at_a_table(name, &text).unwrap_or_else(|report| panic!("{name}: {report}"));
+    }
+}
+
 /// Word of Command's scenarios play at a table (CR 723.2): the controlled player's questions go to the seat controlling them,
 /// and a required cast made again after a reversed attempt is answered there as in the script.
 #[test]
