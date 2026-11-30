@@ -177,8 +177,10 @@ author. Every check and every break in the loop below goes through it:
 - `break --in` takes any file of the tree, a shared mechanics file included: a decision the card leaves to a shared
   function ("you control" inside a shared search) is broken there, and the card's scenarios must catch it.
 - `card-check.py status "Card Name"` shows every entry as CLEAN, DIRTY or MISSING. Each is tied by hash to the files
-  it was made on: edit the card's file or JSON and everything goes DIRTY; edit a scenario and what reads scenarios does
-  (lint and dupes stay clean). DIRTY entries are run again; CLEAN ones are left alone.
+  it was made on: edit the card's file or JSON and everything goes DIRTY; edit a scenario and the checks that read scenarios do
+  (lint and dupes stay clean). A break that was caught stays CLEAN while the card's files and a scenario that caught
+  it are unchanged - adding a scenario, or editing another one, replays no break; one that SURVIVED goes DIRTY with
+  any scenario change, since the new one may catch it. DIRTY entries are run again; CLEAN ones are left alone.
 
 A card is ready for review when `status` shows every check CLEAN and a caught break for each test point and each thing
 its own code decides. The report gives that `status` output in place of a retelling of it.

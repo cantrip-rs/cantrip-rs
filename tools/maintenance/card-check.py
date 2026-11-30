@@ -144,6 +144,25 @@ def stale(entry, current, deps):
     return [d for d in deps if entry["inputs"].get(d) != current[d]]
 
 
+def scenario_digest(name):
+    """The hash of one scenario file by its name, or None when it is gone."""
+    path = os.path.join(ROOT, "scenarios", name + ".cantrip")
+    return digest([open(path, "rb").read()]) if os.path.exists(path) else None
+
+
+def break_stale(entry, current):
+    """What changed under a recorded break. A break a scenario caught stays caught while the card's files and that
+    scenario are as they were: a scenario added or edited elsewhere cannot un-catch it, so it does not make the break
+    DIRTY (a reviewer who adds one scenario no longer replays every break). A break that SURVIVED is stale as soon as
+    any scenario changes - the new one may be what catches it - and so is an entry made before this was recorded."""
+    if entry["inputs"].get("impl") != current["impl"]:
+        return ["impl"]
+    caught = entry.get("caught")
+    if entry.get("result") == "caught" and caught:
+        return [] if any(scenario_digest(n) == h for n, h in caught.items()) else ["scen"]
+    return stale(entry, current, ("scen",))
+
+
 WORDS = {"impl": "the card's file or JSON changed", "scen": "its scenarios changed", "engine": "the engine changed"}
 
 
@@ -293,7 +312,7 @@ def breaks_of(args, todo, marker):
             raise SystemExit(f"break {i}: no file {b['in']} in {ROOT}")
         rel = os.path.relpath(path, ROOT).replace("\\", "/")
         ledger, current = load(args.card), inputs(args.card)
-        if any((x["file"], x["old"], x["new"]) == (rel, b["old"], b["new"]) and not stale(x, current, BREAK_DEPS)
+        if any((x["file"], x["old"], x["new"]) == (rel, b["old"], b["new"]) and not break_stale(x, current)
                for x in ledger["breaks"]):
             continue
         if args.seconds and time.time() - started > args.seconds:
@@ -333,7 +352,8 @@ def make_break(card, path, old, new, what, batch=False):
     passed, failed, red, line = result
     verdict = "caught" if failed else "SURVIVED"
     entry = {"what": what, "file": os.path.relpath(path, ROOT).replace("\\", "/"), "old": old,
-             "new": new, "result": verdict, "red": red, "line": line, "at": now(), "inputs": before}
+             "new": new, "result": verdict, "red": red, "line": line, "at": now(), "inputs": before,
+             "caught": {n: h for n in red for h in [scenario_digest(n)] if h}}
     ledger = load(card)
     ledger["breaks"] = [b for b in ledger["breaks"] if (b["file"], b["old"], b["new"]) !=
                         (entry["file"], entry["old"], entry["new"])] + [entry]
@@ -350,7 +370,7 @@ def cmd_rebreak(args):
     longer in its file exactly once cannot be made as recorded: it is dropped from the ledger and named, for its
     author to make afresh on the code as it is now (or to leave out, if the decision it broke is gone)."""
     ledger, current, worst = load(args.card), inputs(args.card), 0
-    dirty = [b for b in ledger["breaks"] if stale(b, current, BREAK_DEPS)]
+    dirty = [b for b in ledger["breaks"] if break_stale(b, current)]
     if not dirty:
         print("no break is DIRTY")
         return 0
@@ -412,7 +432,7 @@ def cmd_status(args):
         print(f"  {state}  {check}: {entry['summary'].splitlines()[0] if entry['summary'] else ''}{why}")
     print(f"  breaks made: {len(ledger['breaks'])}")
     for b in ledger["breaks"]:
-        changed = stale(b, current, BREAK_DEPS)
+        changed = break_stale(b, current)
         state = "DIRTY  " if changed else ("CLEAN  " if b["result"] == "caught" else "SURVIVED")
         red = f" -> {', '.join(b['red'][:3])}" if b["red"] else ""
         why = f" - {'; '.join(WORDS[c] for c in changed)}" if changed else ""
@@ -438,7 +458,7 @@ def cmd_wait(args):
     while True:
         if breaking and os.path.exists(marker) and time.time() - os.path.getmtime(marker) < 1800:
             if time.time() >= deadline:
-                made = sum(1 for b in load(args.card)["breaks"] if not stale(b, inputs(args.card), BREAK_DEPS))
+                made = sum(1 for b in load(args.card)["breaks"] if not break_stale(b, inputs(args.card)))
                 print(f"breaks are still being made after {args.max} s ({made} made so far on these files) - run "
                       "`wait` again", flush=True)
                 return 3
