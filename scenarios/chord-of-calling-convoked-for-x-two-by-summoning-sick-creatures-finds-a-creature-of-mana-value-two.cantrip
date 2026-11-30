@@ -1,0 +1,61 @@
+# Chord of Calling cast with X = 2 has the total cost {2}{G}{G}{G} (CR 107.3a, 601.2f). Convoke taps creatures for it
+# (CR 702.51a): the green Willow Elf and Trained Jackal each pay a {G}, the colourless Memnite and the red Crimson Kobolds
+# each pay a {1}, all four cast this turn (summoning sickness does not stop convoke), and the last {G} comes from the pool
+# of {G}{G} - so {G} is left over. The search (CR 701.23) offers only Bot1's own library's creature cards of mana value 2
+# or less: the Grizzly Bears (exactly 2) is found, the Centaur Courser (3, one past) and a Forest (not a creature) are
+# not, # it finds one card only (not the Bears and the Norwood Ranger together), and the Barbary Apes on top of Bot2's library
+# stays there. The Bears enters untapped under Bot1's control, and Bot1's library is shuffled (CR 701.24), Bot2's not.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Willow Elf
+Trained Jackal
+Memnite
+Crimson Kobolds
+Chord of Calling
+Centaur Courser
+Grizzly Bears
+Norwood Ranger
+Forest x10
+
+[Bot2 Deck]
+Island x7
+Barbary Apes
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Willow Elf.Cast
+Bot1.Hand.Trained Jackal.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Chord of Calling.Cast(X: 2; Convoke: Willow Elf, Trained Jackal, Memnite, Crimson Kobolds)
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Pass
+! Bot1.Search(Centaur Courser)
+! Bot1.Search(Forest)
+! Bot1.Search(Grizzly Bears; Norwood Ranger)
+Bot1.Search(Grizzly Bears)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Willow Elf.Tapped = true
+Bot1.Battlefield.Trained Jackal.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Crimson Kobolds.Tapped = true
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Centaur Courser = (absent)
+Bot1.Battlefield.Norwood Ranger = (absent)
+Bot1.Graveyard = Chord of Calling; Black Lotus
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot2.Battlefield.Count = 0

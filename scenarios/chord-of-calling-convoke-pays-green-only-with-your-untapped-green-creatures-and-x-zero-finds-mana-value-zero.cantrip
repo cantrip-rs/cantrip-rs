@@ -1,0 +1,65 @@
+# Convoke pays a {G} only by tapping an untapped green creature its caster controls (CR 702.51a). On turn 3 Bot1's lands
+# are tapped, and of its creatures only the green Willow Elf and Norwood Ranger are untapped: the green Trained Jackal is
+# tapped from attacking, Memnite is colourless and Crimson Kobolds red, and Bot2's untapped green Willow Elf is not
+# Bot1's - so the {G}{G}{G} of Chord of Calling even at X = 0 cannot be paid. On turn 5, with all three green creatures
+# untapped, X = 0 costs exactly {G}{G}{G}: they pay it all and the {G} in the pool is left; Bot2's Willow Elf, on the
+# battlefield before Bot1's (cast on turn 3), is never offered to tap and stays untapped. A search with X = 0 finds a
+# creature card of mana value 0 (Ornithopter, exactly at the limit), not one of mana value 1 (Woodland Druid).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Willow Elf
+Trained Jackal
+Memnite
+Crimson Kobolds
+Chord of Calling
+Norwood Ranger
+Forest
+Woodland Druid
+Ornithopter
+Forest x10
+
+[Bot2 Deck]
+Forest
+Willow Elf
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Trained Jackal.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Willow Elf.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Elf.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Norwood Ranger.Cast
+Bot1.Attack(Trained Jackal > Bot2)
+[T3 Bot1.Main2]
+! Bot1.Hand.Chord of Calling.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chord of Calling.Cast(X: 0; Convoke: Willow Elf, Trained Jackal, Norwood Ranger)
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Pass
+! Bot1.Search(Woodland Druid)
+Bot1.Search(Ornithopter)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Woodland Druid = (absent)
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Crimson Kobolds.Tapped = false
+Bot2.Battlefield.Willow Elf.Tapped = false
+Bot1.Graveyard = Chord of Calling
+Bot1.Shuffles = 1

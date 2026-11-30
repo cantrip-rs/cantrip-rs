@@ -1,0 +1,29 @@
+# Chord of Calling with X = 0, paid by Black Lotus's {G}{G}{G}. The library holds a creature card of mana value 0
+# (Ornithopter), but a search of a hidden zone for a card of a stated quality need not find it (CR 701.23b): Bot1 finds
+# nothing, nothing enters, and the library is still shuffled (CR 701.24).
+
+[Bot1 Deck]
+Black Lotus
+Chord of Calling
+Island x5
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Chord of Calling.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Chord of Calling; Black Lotus
+Bot1.Shuffles = 1

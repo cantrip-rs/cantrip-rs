@@ -1,0 +1,33 @@
+# Chord of Calling is an instant: Bot1 casts it in Bot2's upkeep, X = 1, paid by Black Lotus's {G}{G}{G} and Mox
+# Emerald's {G} (CR 107.3a). "Mana value X or less" takes a creature card below X too: the search finds Ornithopter,
+# mana value 0 (CR 701.23), which enters untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Chord of Calling
+Island x4
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Chord of Calling.Cast(X: 1)
+? Turn = 2
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Ornithopter)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Graveyard = Chord of Calling; Black Lotus
+Bot1.Shuffles = 1
