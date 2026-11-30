@@ -377,13 +377,23 @@ def breaks_of(args, todo, marker):
 def make_break(card, path, old, new, what, batch=False):
     """Makes one break, runs the card's scenarios on it, records the outcome and restores the file."""
     original = open(path, "rb").read()
+    text = original.decode("utf-8")
+    recorded = (old, new)  # the ledger keeps the text as given, so a checkout with other line endings makes it again
+    # A working copy checked out with CRLF (core.autocrlf) holds "\r\n" where the break's text, read and written
+    # through text mode, holds "\n": a multi-line break would then change nothing and be recorded as SURVIVED.
+    if "\r\n" in text and "\r\n" not in old:
+        old, new = old.replace("\n", "\r\n"), new.replace("\n", "\r\n")
+    if text.count(old) != 1:
+        print(f"NOT MADE: {what} - its text must be in {os.path.relpath(path, ROOT)} exactly once; it is there "
+              f"{text.count(old)} times (not recorded)", flush=True)
+        return 1
     before = inputs(card)
     marker = ledger_path(card) + ".breaking"  # what `wait "Card" break` watches
     os.makedirs(os.path.dirname(marker), exist_ok=True)
     try:
         open(marker, "w").close()
         with open(path, "wb") as f:
-            f.write(original.decode("utf-8").replace(old, new).encode("utf-8"))
+            f.write(text.replace(old, new).encode("utf-8"))
         result, out = play_few(card)
     finally:
         with open(path, "wb") as f:
@@ -396,8 +406,8 @@ def make_break(card, path, old, new, what, batch=False):
         return 1
     passed, failed, red, line = result
     verdict = "caught" if failed else "SURVIVED"
-    entry = {"what": what, "file": os.path.relpath(path, ROOT).replace("\\", "/"), "old": old,
-             "new": new, "result": verdict, "red": red, "line": line, "at": now(), "inputs": before,
+    entry = {"what": what, "file": os.path.relpath(path, ROOT).replace("\\", "/"), "old": recorded[0],
+             "new": recorded[1], "result": verdict, "red": red, "line": line, "at": now(), "inputs": before,
              "caught": {n: h for n in red for h in [scenario_digest(n)] if h},
              "target": digest([original])}
     ledger = load(card)
