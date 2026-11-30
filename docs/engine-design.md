@@ -2024,7 +2024,10 @@ to be revealed." Beside it is the owner's ruling: **an undo never reveals inform
 made hidden information known - a card drawn (Chromatic Sphere), a card leaving a hand, a library, the outside of the game
 or face-down exile (Elvish Spirit Guide's exile, a discarded hand), a card moved into a library, a reveal, a look, a search,
 a card a question showed, a shuffle, a scry - is not reversed; one that only moved a card into a hidden zone (returned to a
-hand) is. Every place that takes an action back goes through `takeback::take_back`: the Act frame's cancel in `Game::run`,
+hand) is. Nor is one whose result was random - a die rolled (Vexing Puzzlebox's d20), a coin flipped, a choice at random:
+reversing a mana ability is the player's option, the same game as activating it again only where it would do the same
+again, and a random one would not, so it is always kept (RX-9, the owner's ruling of 2026-12-05); the generator is
+journalled, so its replay draws what it drew. Every place that takes an action back goes through `takeback::take_back`: the Act frame's cancel in `Game::run`,
 a cast during a resolution, a mana ability given up while an "unless pays" cost is paid, and a declaration of attackers
 whose cost is not paid.
 

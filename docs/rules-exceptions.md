@@ -202,7 +202,7 @@ within a game may cite this decision.
 
 | Rule | Category | Decided by | Date |
 | --- | --- | --- | --- |
-| CR 601.2h, 602.2b, 733.1 | paper-only | jschibel | 2026-11-21 |
+| CR 601.2h, 602.2b, 733.1 | paper-only | jschibel | 2026-11-21, 2026-12-05 |
 
 **What the rules say.** A spell's or ability's costs are paid in any order the player chooses, each carried out as it is
 paid (CR 601.2h, by way of 602.2b for an ability), and the spell or ability becomes cast or activated once they are all
@@ -232,6 +232,14 @@ payment: Force of Will and the other pitch spells, discard and hand-exile costs 
 ninjutsu and every ability activated from a hand or a library (with RX-7), behold, a card put into a library as a cost, A
 Killer Among Us's revealed creature type, Ashiok, Wicked Manipulator's replaced life, and special actions' costs (a morph
 cost that discards, Putrid Raptor).
+
+Extended 2026-12-05 by jschibel (#3583, closed on it): a mana ability whose result was random - a die rolled, a coin
+flipped, a choice made at random, as with a shuffle or a random order in a library - is always kept through a take-back
+or a cancel, never reversed, although CR 733.1 says its player "may" reverse it (`takeback::reveals`); and a step of an
+action's own payment that drew such a result is past cancelling, as a revealing one is (`takeback::paid`). Illegal
+actions are generally refused before they happen, so the forced take-back barely arises; the cancel is among the things
+the engine can reliably undo, but a player cannot roll a die, see the result and then undo it - a judge would rule the
+same in paper. It covers Vexing Puzzlebox's d20 and any mana ability or payment step with a random result.
 
 ### RX-10: "Spells and abilities that can target only Walls" is a hand-kept list of named spells and abilities
 

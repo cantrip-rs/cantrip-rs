@@ -187,6 +187,48 @@ static GIANT: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn red_and_roll(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::R, 1);
+    g.roll_die(asker.controller, 20);
+    Ok(())
+}
+
+/// "{T}: Add {R}. Roll a d20." (Vexing Puzzlebox's shape, red only.)
+static DIE: CardDef = CardDef {
+    name: "Takeback Test Die",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(TAP, add(Mana::R).by(red_and_roll), "{T}: Add {R}. Roll a d20.")],
+    ..CardDef::BLANK
+};
+
+fn red_and_flip(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::R, 1);
+    g.flip_coin(asker.controller);
+    Ok(())
+}
+
+/// "{T}: Add {R}. Flip a coin."
+static COIN: CardDef = CardDef {
+    name: "Takeback Test Coin",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(TAP, add(Mana::R).by(red_and_flip), "{T}: Add {R}. Flip a coin.")],
+    ..CardDef::BLANK
+};
+
+fn red_and_pick(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::R, 1);
+    g.choose_at_random(3);
+    Ok(())
+}
+
+/// "{T}: Add {R}. Choose one of three at random."
+static LOT: CardDef = CardDef {
+    name: "Takeback Test Lot",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(TAP, add(Mana::R).by(red_and_pick), "{T}: Add {R}. Choose one of three at random.")],
+    ..CardDef::BLANK
+};
+
 fn any_creature(q: &dyn Query, _: &Asker, id: ObjectId) -> bool { q.chars(id).is(CardType::Creature) }
 fn giant_creature(q: &dyn Query, _: &Asker, id: ObjectId) -> bool { q.chars(id).name == "Takeback Test Giant" }
 static OVERLAP_OGRE: CardDef = CardDef {
@@ -207,7 +249,7 @@ static DISCARDING_OGRE: CardDef = CardDef {
 
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&FILLER, &MOUNTAIN, &FOREST, &OGRE, &COSTED_OGRE, &CONVOKE_OGRE, &OVERLAP_OGRE, &SPHERE, &LIFE_SPHERE, &PAID_SPHERE, &BOUNCER, &DIAMOND, &GUIDE, &SIGHT, &GIANT, &DEAR_SPHERE, &FILTER, &TITAN, &FICKLE_SPHERE, &DISCARDING_OGRE])));
+        Box::leak(Box::new(CardTable::new([&FILLER, &MOUNTAIN, &FOREST, &OGRE, &COSTED_OGRE, &CONVOKE_OGRE, &OVERLAP_OGRE, &SPHERE, &LIFE_SPHERE, &PAID_SPHERE, &BOUNCER, &DIAMOND, &GUIDE, &SIGHT, &GIANT, &DEAR_SPHERE, &FILTER, &TITAN, &FICKLE_SPHERE, &DISCARDING_OGRE, &DIE, &COIN, &LOT])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     g.verify = true;
@@ -730,4 +772,61 @@ fn a_discard_the_payer_pays_before_sacrifices_is_discarded_at_once_and_the_cast_
     let graveyard = g.state.zone(Zone::graveyard(YOU));
     assert_eq!(graveyard.len(), 3);
     assert_eq!(g.state.obj(graveyard[0]).card, g.cards.id_of(&FILLER), "the discarded card arrived first");
+}
+
+fn random_results(g: &Game) -> Vec<Event> {
+    g.log.iter().map(|r| r.event).filter(|e| matches!(e, Event::DieRolled { .. } | Event::CoinFlipped { .. } | Event::ChosenAtRandom { .. })).collect()
+}
+
+/// CR 733.1: a player "may" reverse the mana abilities activated during an action taken back. Reversing one is the same game
+/// as activating it again only where it would do the same again; a die rolled for mana would roll anew. So it stays, as one
+/// that showed hidden information does: the d20 stays rolled, its mana in the pool and its source tapped, and the Mountains
+/// tapped before and after it are reversed.
+#[test]
+fn a_mana_ability_that_rolled_a_die_is_not_taken_back_with_the_cast() {
+    let mut g = game();
+    let titan = put(&mut g, &TITAN, Zone::hand(YOU));
+    let before = put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    let die = put(&mut g, &DIE, Zone::BATTLEFIELD);
+    let after = put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    // Enough for the Titan, so that it may be cast; left untapped.
+    put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    g.state.force_rolls(&[17]);
+    cast(&mut g, titan);
+    tap(&mut g, before);
+    tap(&mut g, die);
+    tap(&mut g, after);
+    cancel(&mut g);
+    assert_eq!(g.state.zone(Zone::hand(YOU)), &[titan], "the Titan is back in the hand");
+    assert!(g.state.stack.is_empty(), "nothing is cast");
+    assert!(g.state.obj(die).tapped, "the Die is not reversed: it stays tapped and can't roll again");
+    assert!(!g.state.obj(before).tapped && !g.state.obj(after).tapped, "the Mountains are reversed");
+    assert_eq!(pool(&g, Mana::R), 1, "the Die's {{R}} stays in the pool");
+    assert_eq!(random_results(&g), vec![Event::DieRolled { player: YOU, sides: 20, natural: 17, result: 17 }], "the roll stays, once");
+}
+
+/// A coin flipped and a choice made at random for mana stay as they were, drawn again from the generator as the replay
+/// redoes them: the same results, once each.
+#[test]
+fn mana_abilities_that_flipped_a_coin_or_chose_at_random_are_not_taken_back_with_the_cast() {
+    let mut g = game();
+    let titan = put(&mut g, &TITAN, Zone::hand(YOU));
+    let coin = put(&mut g, &COIN, Zone::BATTLEFIELD);
+    let mountain = put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    let lot = put(&mut g, &LOT, Zone::BATTLEFIELD);
+    put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    cast(&mut g, titan);
+    tap(&mut g, coin);
+    tap(&mut g, mountain);
+    tap(&mut g, lot);
+    let drawn = random_results(&g);
+    assert!(matches!(drawn[..], [Event::CoinFlipped { .. }, Event::ChosenAtRandom { count: 3, .. }]), "{drawn:?}");
+    cancel(&mut g);
+    assert_eq!(g.state.zone(Zone::hand(YOU)), &[titan]);
+    assert!(g.state.obj(coin).tapped && g.state.obj(lot).tapped, "the Coin and the Lot are not reversed");
+    assert!(!g.state.obj(mountain).tapped, "the Mountain between them is");
+    assert_eq!(pool(&g, Mana::R), 2, "their {{R}}{{R}} stays in the pool");
+    assert_eq!(random_results(&g), drawn, "the flip and the choice stay what they were, once each");
 }

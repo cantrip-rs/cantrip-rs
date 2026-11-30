@@ -7,7 +7,9 @@
 //! library to be shuffled, or caused cards from a library to be revealed" (CR 733.1). With the owner's ruling beside it: an
 //! undo never reveals information, so a mana ability that made hidden information known - a card drawn, a card leaving a
 //! hand, a library or face-down exile (Elvish Spirit Guide's exile, Lion's Eye Diamond's discard, Chromatic Sphere's draw),
-//! a reveal, a look, a search - is not reversed either. One that only moved a card into a hidden zone may be.
+//! a reveal, a look, a search - is not reversed either. One that only moved a card into a hidden zone may be. Nor is one
+//! whose result was random - a die rolled, a coin flipped, a choice at random: reversing it is the same game as activating
+//! it again only where it would do the same again, and it would not (`reveals`).
 //!
 //! Every write of the action is in the journal, and the journal undoes in order only: it cannot take the action out from
 //! under a mana ability that stays. So the action is reverted whole (`GameState::revert`), as before, and each mana ability
@@ -405,6 +407,15 @@ pub(crate) fn replaying(g: &Game) -> bool {
 /// left a hidden zone - a library, a hand, outside the game - or left anywhere face down (CR 708.9), a card was moved into a
 /// library (CR 733.1), drawn, revealed, looked at, searched for, shown by a question, shuffled into or put at random into a
 /// library, scried or surveilled, or turned face up.
+///
+/// Or it made known a random result, which no undo may draw again: a die rolled (CR 706), a coin flipped (CR 705), one of
+/// several things chosen at random. Reversing a mana ability is the player's option (CR 733.1's "may"), the same game as
+/// activating it again only where it would do the same again; one that rolled, flipped or chose at random would not, and
+/// reversing it would take from its player the result they may keep (Vexing Puzzlebox's d20, and the charge counters it
+/// puts) and let a cancel draw it anew. These, with the shuffle and the random placing in a library above, are every random
+/// draw a card makes (`Game::roll_die`, `flip_coins`, `choose_at_random`, `shuffle`, a random order on the bottom of a
+/// library). The generator is journalled and reverted with the action, and every draw made in a mana ability keeps it, so
+/// the replay of the kept ones draws again, in order, what they drew.
 fn reveals(g: &Game, event: &Event) -> bool {
     match *event {
         Event::ZoneChange { old, from, to, .. } => {
@@ -421,7 +432,10 @@ fn reveals(g: &Game, event: &Event) -> bool {
         | Event::Surveilled { .. }
         | Event::ManifestedDread { .. }
         | Event::Explored { .. }
-        | Event::TurnedFaceUp { .. } => true,
+        | Event::TurnedFaceUp { .. }
+        | Event::DieRolled { .. }
+        | Event::CoinFlipped { .. }
+        | Event::ChosenAtRandom { .. } => true,
         _ => false,
     }
 }
