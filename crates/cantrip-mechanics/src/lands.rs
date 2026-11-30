@@ -142,6 +142,21 @@ pub fn enters_tapped_unless_you_control_a_planeswalker(g: &mut dyn Game, enterin
     Ok(())
 }
 
+/// "This land enters tapped unless you control a legendary creature" (CR 614.12, 614.1d): read on the battlefield as it is while
+/// the land enters, through the layers; a legendary creature entering at the same time is not counted (the rulings), and only
+/// the controller's own creatures count, never an opponent's. The five legendary lands of The Lord of the Rings: Tales of
+/// Middle-earth print it (Minas Tirith, Rivendell, Barad-dûr, Mines of Moria, The Shire).
+pub fn enters_tapped_unless_you_control_a_legendary_creature(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let controls_legendary_creature = g
+        .permanents_of(entering.controller)
+        .into_iter()
+        .any(|id| g.obj(id).became.is_none() && g.chars(id).is(CardType::Creature) && g.chars(id).supertypes.legendary);
+    if !controls_legendary_creature {
+        entering.tapped = true;
+    }
+    Ok(())
+}
+
 /// "This land enters tapped unless you control a basic land" (CR 614.1d, 205.4a): the supertype, not a land type, read
 /// on the battlefield as it is while the land enters, so the land itself is not counted. Abandoned Air Temple and Agna
 /// Qel'a print it.
