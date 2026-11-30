@@ -163,10 +163,24 @@ def stale(entry, current, deps):
     return [d for d in deps if entry["inputs"].get(d) != current[d]]
 
 
-def scenario_digest(name):
-    """The hash of one scenario file by its name, or None when it is gone."""
+def scenario_digest(name, raw=False):
+    """The hash of what one scenario plays, by its name, or None when it is gone: its lines without the blank ones and
+    the comments, so a citation corrected in a comment after the breaks were made leaves every break it caught clean
+    (thirteen were replayed for one such fix). The comments that change how it is run - `# Browser`, `# Known bug` -
+    count. `raw` is the hash of the whole file, which older ledgers hold."""
     path = os.path.join(ROOT, "scenarios", name + ".cantrip")
-    return digest([open(path, "rb").read()]) if os.path.exists(path) else None
+    if not os.path.exists(path):
+        return None
+    data = open(path, "rb").read()
+    if raw:
+        return digest([data])
+    kept = []
+    for line in data.decode("utf-8", "replace").splitlines():
+        text = line.strip()
+        if not text or (text.startswith("#") and not text.startswith(("# Browser", "# Known bug"))):
+            continue
+        kept.append(text)
+    return digest([chr(10).join(kept).encode("utf-8")])
 
 
 def file_digest(rel):
@@ -188,7 +202,7 @@ def break_stale(entry, current):
         return ["impl"]
     caught = entry.get("caught")
     if entry.get("result") == "caught" and caught:
-        return [] if any(scenario_digest(n) == h for n, h in caught.items()) else ["scen"]
+        return [] if any(h in (scenario_digest(n), scenario_digest(n, raw=True)) for n, h in caught.items()) else ["scen"]
     return stale(entry, current, ("scen",))
 
 
