@@ -1,0 +1,55 @@
+# Skyshroud Claim, paid with exactly {3}{G} from four Moxen, searches its caster's library for up to two Forest cards: a
+# card is a Forest by the land type on its type line, so Stomping Ground and Breeding Pool qualify and an Island does not,
+# and three are too many. The two found enter untapped, and each shock land's 2 life is asked while no shuffle has happened
+# yet - the library is shuffled after they enter. The basic Forest left behind and the opponent's Forest stay in their
+# libraries (CR 205.3i, 701.23, 701.24).
+[Bot1 Deck]
+Skyshroud Claim
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains x2
+Stomping Ground
+Breeding Pool
+Forest
+Island
+Plains x10
+[Bot2 Deck]
+Island x7
+Forest
+Island x12
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skyshroud Claim.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Forest; Stomping Ground; Breeding Pool)
+Bot1.Search(Stomping Ground; Breeding Pool)
+? Bot1.Shuffles = 0
+Bot1.PayCost
+Bot1.PayCost
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Stomping Ground.Tapped = false
+Bot1.Battlefield.Breeding Pool.Tapped = false
+Bot1.Battlefield.Forest = (absent)
+Bot1.Library.Forest.Colors =
+Bot1.Life = 16
+Bot1.Shuffles = 1
+Bot1.Graveyard = Skyshroud Claim
+Bot2.Library.Forest.Colors =
+Bot2.Shuffles = 0

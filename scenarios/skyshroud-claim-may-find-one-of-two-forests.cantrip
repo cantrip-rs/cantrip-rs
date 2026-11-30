@@ -1,0 +1,38 @@
+# Skyshroud Claim's "up to two" lets its caster find fewer than two: with two Forests in the library Bot1 takes one, which
+# enters untapped and taps at once for {G}, and the other stays in the library (CR 701.23b).
+[Bot1 Deck]
+Skyshroud Claim
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains x2
+Forest
+Forest
+Plains x12
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skyshroud Claim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest#1)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Library.Forest.Colors =
+Bot1.Shuffles = 1

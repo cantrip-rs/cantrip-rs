@@ -1,0 +1,6 @@
+{
+  "name": "Skyshroud Claim",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for up to two Forest cards, put them onto the battlefield, then shuffle."
+}
