@@ -1,0 +1,13 @@
+{
+  "name": "Avacyn, Angel of Hope",
+  "manaCost": "{5}{W}{W}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Flying, vigilance, indestructible\nOther permanents you control have indestructible.",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Indestructible"
+  ]
+}

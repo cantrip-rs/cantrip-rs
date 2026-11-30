@@ -1,0 +1,122 @@
+# Avacyn, Angel of Hope: "Flying, vigilance, indestructible. Other permanents you control have indestructible."
+# (CR 702.9, 702.20, 702.12). Turn 1 Bot1 sets out a land (Island), artifacts (four Moxen), a planeswalker (Kiora) and an enchantment
+# (Bad Moon); turn 5 it casts Avacyn off exactly {5}{W}{W}{W} (Black Lotus for three white, five other mana), so the pool is
+# empty after. Turn 6 Bot2's Vindicate on Kiora and Beast Within on Bad Moon leave both (CR 702.12b), and Bot1 makes the
+# Beast. Turn 7 Avacyn attacks beside the Beast: Bot2's Grizzly Bears can block the Beast but not the flier (CR 702.9b), and
+# Avacyn stays untapped (CR 702.20b). Turn 8 Bot2's Jokulhaups destroys every artifact, creature and land: all of Bot1's
+# stay - Avacyn by her printed keyword, the rest by her grant, the new Beast token too - while Bot2's own lands and Moxen,
+# not "you control", are destroyed.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Kiora, Behemoth Beckoner
+Bad Moon
+Black Lotus
+Avacyn, Angel of Hope
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Mountain
+Mountain
+Vindicate
+Beast Within
+Jokulhaups
+Mountain x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kiora, Behemoth Beckoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bad Moon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Avacyn, Angel of Hope.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Avacyn, Angel of Hope.Keywords = Flying; Indestructible; Vigilance
+? Bot1.Battlefield.Avacyn, Angel of Hope.Power = 8
+? Bot1.Battlefield.Avacyn, Angel of Hope.Toughness = 8
+? Bot1.Battlefield.Island.Keywords = Indestructible
+? Bot1.Battlefield.Mox Jet.Keywords = Indestructible
+? Bot1.Battlefield.Kiora, Behemoth Beckoner.Keywords = Indestructible
+? Bot1.Battlefield.Bad Moon.Keywords = Indestructible
+? Bot2.Battlefield.Mox Jet.Keywords = (absent)
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Vindicate.Cast(Bot1.Battlefield.Kiora, Behemoth Beckoner)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Kiora, Behemoth Beckoner.Tapped = false
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Beast Within.Cast(Bot1.Battlefield.Bad Moon)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Bad Moon.Tapped = false
+? Bot1.Battlefield.Beast Token.Keywords = Indestructible
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Avacyn, Angel of Hope; Beast Token > Bot2)
+! Bot2.Block(Grizzly Bears > Avacyn, Angel of Hope)
+Bot2.Block(Grizzly Bears > Beast Token)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Avacyn, Angel of Hope.Tapped = false
+? Bot1.Battlefield.Beast Token.Tapped = true
+? Bot2.Life = 12
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Jokulhaups.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Avacyn, Angel of Hope; Bad Moon; Beast Token; Island; Kiora, Behemoth Beckoner; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield =
+Bot2.Graveyard.Count = 11

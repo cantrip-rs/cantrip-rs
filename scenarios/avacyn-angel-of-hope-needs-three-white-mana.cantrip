@@ -1,0 +1,34 @@
+# Avacyn, Angel of Hope costs {5}{W}{W}{W}: nine mana with only two white cannot cast her. Turn 2 Bot2 has Black Lotus's
+# three blue in its pool and Plains, Mox Pearl and four other Moxen untapped - two white of nine - and the cast is refused.
+# The exact payment is in avacyn-angel-of-hope-that-loses-all-abilities-grants-nothing.
+
+[Bot1 Deck]
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Avacyn, Angel of Hope
+Plains x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot2.Hand.Avacyn, Angel of Hope.Cast(Mana: short)
+
+[Expect]
+Bot2.Mana = {U}{U}{U}

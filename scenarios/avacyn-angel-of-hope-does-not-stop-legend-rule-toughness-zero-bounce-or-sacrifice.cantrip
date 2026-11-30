@@ -1,0 +1,84 @@
+# Avacyn, Angel of Hope: indestructible stops only destruction (CR 702.12b). With Avacyn out, Bot1's second Isamaru still
+# goes to the graveyard by the legend rule (CR 704.5j); on turn 6 Bot2's Stab gives the other Isamaru -2/-2 and it dies with
+# toughness 0 (CR 704.5f), Boomerang returns Bot1's indestructible Mox Ruby to its hand, and Diabolic Edict makes Bot1
+# sacrifice Avacyn herself (CR 701.21a).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Avacyn, Angel of Hope
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Plains x10
+
+[Bot2 Deck]
+Swamp
+Swamp
+Island
+Mox Jet
+Mox Sapphire
+Stab
+Boomerang
+Diabolic Edict
+Swamp x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Avacyn, Angel of Hope.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Isamaru, Hound of Konda#2)
+? Bot1.Graveyard = Isamaru, Hound of Konda; Black Lotus
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Indestructible
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Hand.Stab.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda = (absent)
+? Bot1.Battlefield.Mox Ruby.Keywords = Indestructible
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diabolic Edict.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Mox Ruby
+Bot1.Graveyard = Avacyn, Angel of Hope; Isamaru, Hound of Konda; Isamaru, Hound of Konda; Black Lotus
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Plains
