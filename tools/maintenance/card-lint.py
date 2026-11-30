@@ -69,6 +69,49 @@ ONE_AT_A_TIME = r"\.(?:damage|deal_damage|destroy|exile|sacrifice|lose_life|retu
 TYPE_USE = r"(?<!\.subtype\()(?<!\.color\()(?<!sub\()\b(?:Subtype|Color)::(\w+)"
 
 
+_readers = None
+
+
+def word_readers():
+    """The shared functions (`cantrip-mechanics`) that read a type or colour word through an object's words themselves:
+    a printed constant handed to one of them is right as written (`effects::becomes_subtype_until_end_of_turn(..,
+    Subtype::Warrior)` reads it through the source's words). Found by their bodies, not listed by hand, so a new
+    helper that reads words is known at once and one that does not (`lands::controls_land_type`) still flags."""
+    global _readers
+    if _readers is None:
+        spec = importlib.util.spec_from_file_location("card_dupes", os.path.join(os.path.dirname(__file__), "card-dupes.py"))
+        dupes = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(dupes)
+        mechanics = os.path.join(ROOT, "crates", "cantrip-mechanics", "src")
+        _readers = set()
+        for file in os.listdir(mechanics):
+            if file.endswith(".rs"):
+                for name, body, _ in dupes.functions(os.path.join(mechanics, file)):
+                    if re.search(r"\bwords?\(", body):
+                        _readers.add(name)
+    return _readers
+
+
+def read_through_words(code, at):
+    """Whether the constant at `at` is handed to something that reads it through an object's words: a const-generic
+    argument (`::<{ lands::sub(Subtype::Elf) }>`, read by the shared function it parameterises) or an argument of a
+    shared function that reads words itself."""
+    before = code[:at]
+    if before.count("<{") > before.count("}>"):
+        return True
+    depth = 0
+    for i in range(len(before) - 1, -1, -1):
+        if before[i] == ")":
+            depth += 1
+        elif before[i] == "(":
+            if depth:
+                depth -= 1
+                continue
+            callee = re.search(r"([\w:]+)\s*(?:::<[^(]*>)?\s*$", before[:i])
+            return bool(callee) and callee.group(1).split("::")[-1] in word_readers()
+    return False
+
+
 def _words_rules():
     """The words a text-changing effect can change (CR 612.1): the colors, the creature types and the basic land types."""
     creature = cr.rule("205.3m") or ""
@@ -94,7 +137,8 @@ def lint_file(path, oracle_text):
         # A color word or creature or basic land type its rules text uses, read without the object's words (CR 612).
         for m in re.finditer(TYPE_USE, code):
             word = m.group(1)
-            if word in changeable and re.search(r"\b" + word + r"s?\b", oracle_text, re.I):
+            if (word in changeable and re.search(r"\b" + word + r"s?\b", oracle_text, re.I)
+                    and not read_through_words(code, m.start())):
                 findings.append((LOOK, i, line.strip(),
                                  f"'{word}' is a word of the card's rules text: read it through the object's words"
                                  f" (`g.words(item.object).subtype(..)`), so a text-changing effect changes it (CR 612)"))
