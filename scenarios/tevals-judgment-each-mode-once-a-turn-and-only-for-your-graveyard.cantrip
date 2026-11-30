@@ -1,0 +1,118 @@
+# Teval's Judgment: "choose one that hasn't been chosen this turn" (CR 700.2b, 603.3c), and "your graveyard". Turn 1: Jet,
+# Emerald and Ruby pay for it. Turn 2: Bot2 Bolts Bot1. Turn 3: Bot1 loots two Islands away, casts a Scavenging Ooze and sacrifices
+# a Black Lotus for green (the Lotus goes to Bot1's graveyard). The Ooze exiles Bot2's Lightning Bolt first - no trigger, Bot2's
+# graveyard is not Bot1's. Then each of Bot1's own cards: an Island (draw - the Lightning Bolt), the other Island (draw refused;
+# a Treasure), the Looting (one mode left, so no question: a 2/2 black Zombie Druid), and - with the Treasure sacrificed for the
+# green - the Black Lotus, whose trigger has no mode left and is removed (nothing more is made or drawn). Turn 5: Bot1 Bolts Bot2
+# and the Ooze exiles that Bolt: a new turn, so "draw a card" may be chosen again.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Teval's Judgment
+Black Lotus
+Scavenging Ooze
+Faithless Looting
+Forest
+Island
+Island
+Lightning Bolt
+Island
+Plains
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Teval's Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scavenging Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Scavenging Ooze.Activate(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Draw a card)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Lightning Bolt
+Bot1.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(Draw a card)
+Bot1.Modes(Create a Treasure token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Faithless Looting)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token.Activate(Color: Green)
+Bot1.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand = Lightning Bolt
+? Bot1.Battlefield.Treasure Token = (absent)
+? Bot1.Battlefield.Zombie Druid Token.Power = 2
+? Bot1.Battlefield.Zombie Druid Token.Toughness = 2
+? Bot1.Battlefield.Zombie Druid Token.Colors = Black
+? Bot1.Battlefield.Zombie Druid Token.Subtypes = Druid; Zombie
+? Bot1.Battlefield.Zombie Druid Token.Types = Creature
+? Bot1.Battlefield.Count = 7
+? Exile.Count = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Draw a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Plains
+Bot1.Life = 17
+Bot2.Life = 17
+Exile.Count = 6
+Stack.Count = 0

@@ -1,0 +1,58 @@
+# Teval's Judgment: its cost, and "whenever one or more cards leave your graveyard" is one trigger for a batch (CR 603.2c).
+# With Mox Pearl, Mox Sapphire and Mox Ruby out and Mox Jet still in hand there is no black source, so {2}{B} is refused; Jet,
+# Pearl and Sapphire then pay it exactly, leaving the pool empty. Mox Ruby pays Faithless Looting (two Islands discarded), and a
+# Tormod's Crypt sacrificed to exile Bot1's graveyard takes the Looting, both Islands and the Crypt itself at once: one trigger,
+# one mode - Bot1 draws the Plains, and no Treasure or Zombie Druid is made.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Teval's Judgment
+Faithless Looting
+Tormod's Crypt
+Island
+Island
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Teval's Judgment.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Teval's Judgment.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Island; Island)
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Modes(Draw a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Graveyard.Count = 0
+Exile.Count = 4
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Teval's Judgment.Types = Enchantment
+Stack.Count = 0

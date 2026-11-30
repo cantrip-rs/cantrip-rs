@@ -1,0 +1,58 @@
+# Teval's Judgment: a card cast from your graveyard leaves it too, moved to the stack (CR 601.2a). Faithless Looting is cast (two Islands
+# discarded), then flashed back with Black Lotus's floating red: as it moves to the stack the Judgment triggers above it,
+# Bot1 creates a Treasure - untapped (CR 111.10a) - and only then does the Looting resolve and go to exile.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Teval's Judgment
+Faithless Looting
+Island
+Island
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Teval's Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Island; Island)
+? Bot1.Graveyard = Faithless Looting; Island; Island; Black Lotus
+? Bot1.Mana = {R}{R}{R}
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+Bot1.Modes(Create a Treasure token)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Stack = Faithless Looting
+Bot1.Pass
+Bot1.Choose(Plains; Forest)
+
+[Expect]
+Bot1.Hand.Count = 0
+Exile = Faithless Looting
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Count = 6
+Stack.Count = 0
