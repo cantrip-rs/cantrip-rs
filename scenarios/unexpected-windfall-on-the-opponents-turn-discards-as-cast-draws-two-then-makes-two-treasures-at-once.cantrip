@@ -1,0 +1,78 @@
+# Unexpected Windfall: "As an additional cost to cast this spell, discard a card. Draw two cards and create two Treasure
+# tokens." On turn 3, four untapped mana with one red among them (Mox Pearl, Mox Jet, Wastes, Mox Ruby) can't pay {2}{R}{R}
+# (a {3}{R} would be paid). It is an instant: Bot1 casts it in Bot2's turn 6 upkeep off exactly {C}{B}{R}{R} (the pool is
+# empty after), and the discard is a cost paid as it is cast (CR 601.2b, 601.2h, 118.8): with the spell still on the stack,
+# Life from the Loam, which Bot1 chose over Ornithopter, is in its graveyard. On resolution the draws come first (CR 608.2c):
+# Life from the Loam's dredge is offered for each draw, declined, with no Treasure made yet; Bot1 draws exactly the Forest
+# and the Plains, not the Island under them. Then the two Treasures (CR 111.10a) enter together, as one event: Kambal,
+# Profiteering Mayor's "whenever one or more tokens you control enter" triggers once (CR 603.2c), so Bot2 loses 1 life and
+# Bot1 gains 1. The Treasures enter untapped: one is tapped and sacrificed that same turn for one green mana.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Wastes
+Kambal, Profiteering Mayor
+Mox Ruby
+Unexpected Windfall
+Ornithopter
+Mountain
+Life from the Loam
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Kambal, Profiteering Mayor.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand = Mountain; Ornithopter; Unexpected Windfall
+! Bot1.Hand.Unexpected Windfall.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Unexpected Windfall.Cast
+Bot1.Choose(Life from the Loam)
+? Bot1.Mana =
+? Bot1.Graveyard = Life from the Loam
+? Bot1.Hand = Ornithopter
+? Stack.Count = 1
+? Turn = 6
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Decline
+? Bot1.Battlefield.Treasure Token = (absent)
+? Bot1.Hand = Forest; Ornithopter
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token#1.Activate(Color: Green)
+? Bot1.Mana = {G}
+? Turn = 6
+
+[Expect]
+Bot1.Hand = Forest; Ornithopter; Plains
+Bot1.Library.Count = 10
+Bot1.Graveyard = Unexpected Windfall; Life from the Loam
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield.Treasure Token = (absent)
+Bot1.Life = 21
+Bot2.Life = 19

@@ -1,0 +1,57 @@
+# Unexpected Windfall's additional cost, "discard a card" (CR 601.2b, 118.8), can't be paid with the spell itself, which has
+# left the hand as it is cast (CR 601.2a), and a cost that can't be paid can't be begun (CR 601.2h): on turn 1 Bot1's hand
+# is Unexpected Windfall alone and it is refused, though {R}{R}{B}{W} is untapped to pay {2}{R}{R}. On turn 3 it draws a
+# Forest and casts it, discarding the Forest. Bot2 counters it: the discard was a cost, paid as the spell was cast, so the
+# Forest stays in the graveyard, and the countered spell draws nothing and creates no Treasure.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Unexpected Windfall
+Memnite
+Ornithopter
+Forest
+Island x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+? Bot1.Hand = Unexpected Windfall
+! Bot1.Hand.Unexpected Windfall.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unexpected Windfall.Cast
+Bot1.Choose(Forest)
+? Bot1.Hand.Count = 0
+? Bot1.Graveyard = Forest
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Unexpected Windfall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 12
+Bot1.Graveyard = Unexpected Windfall; Forest
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Graveyard = Counterspell
