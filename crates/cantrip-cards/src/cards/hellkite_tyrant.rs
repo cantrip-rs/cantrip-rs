@@ -4,16 +4,13 @@ use cantrip_oracle as oracle;
 
 /// "Gain control of all artifacts that player controls." (CR 613.1b, 611.2a, 611.2c): "that player" is the player the
 /// Tyrant dealt combat damage to (the trigger's subject), and the artifacts are the ones they control as the ability
-/// resolves, artifact creatures and artifact lands among them. One instruction, so one control effect begins on all of
-/// them at once; it states no duration, so it lasts after the Tyrant has left the battlefield.
+/// resolves, artifact creatures and artifact lands among them. One action, so one control effect begins on all of them
+/// and they change hands at once (`gain_control_of_all`, CR 603.2c); it states no duration, so it lasts after the Tyrant
+/// has left the battlefield.
 fn take_their_artifacts(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Player(that_player) = item.subject else { return Ok(()) };
     let artifacts: Vec<ObjectId> = g.permanents_of(that_player).into_iter().filter(|&id| g.chars(id).is(CardType::Artifact)).collect();
-    instruction(g, |g| {
-        for &artifact in &artifacts {
-            g.gain_control(item.object, artifact, item.controller, Duration::Indefinite);
-        }
-    });
+    g.gain_control_of_all(item.object, &artifacts, item.controller, Duration::Indefinite);
     Ok(())
 }
 

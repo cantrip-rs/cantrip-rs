@@ -156,6 +156,65 @@ fn unsaid_loops(source: &str) -> Vec<usize> {
     lines
 }
 
+/// The word `w` at `at` changes control of one permanent: a call of `gain_control` or of a shared mechanic named for it
+/// (`gain_control_untap_haste`), or an `EffectKind::Control` effect - not `gain_control_of_all`, which changes its
+/// permanents at once.
+fn changes_control(code: &[u8], at: usize, w: &str) -> bool {
+    ((w.starts_with("gain_control") && w != "gain_control_of_all") || w == "Control") && called(code, at + w.len())
+}
+
+/// The places in `source` that change control of one permanent after another with neither an instruction ending between
+/// them nor settling held around them (`settle_once`): their line numbers. A `for` loop changing control each pass, or an
+/// instruction (`instruction`, `one_instruction`) changing it more than once outside such a loop, is one action on a set
+/// ("gain control of all ...", "of target creature and target artifact"), whose permanents change hands at once (CR 603.2c,
+/// 603.10d): `Game::gain_control_of_all`, or `settle_once` around them where each goes to its own player.
+fn unsettled_control_loops(source: &str) -> Vec<usize> {
+    let code = code_only(source);
+    let all = words(&code, 0, code.len());
+    // The closure's block (`instruction(g, |g| { .. })`); a closure with no block ends at a `;` before any `{`.
+    let block = |names: &[&str]| -> Vec<(usize, usize)> {
+        all.iter()
+            .filter(|(at, w)| names.contains(w) && called(&code, at + w.len()))
+            .filter_map(|(at, _)| code[*at..].iter().position(|&c| c == b'{' || c == b';').map(|p| at + p))
+            .filter(|&open| code[open] == b'{')
+            .map(|open| (open, block_end(&code, open)))
+            .collect()
+    };
+    let settled = block(&["settle_once"]);
+    let settled_at = |from: usize, end: usize| settled.iter().any(|&(f, t)| f <= from && end <= t);
+    let mut loops: Vec<(usize, usize)> = Vec::new();
+    let mut lines = Vec::new();
+    for &(at, w) in &all {
+        if w != "for" {
+            continue;
+        }
+        let Some(open) = code[at..].iter().position(|&c| c == b'{' || c == b';').map(|p| at + p) else { continue };
+        if code[open] != b'{' || !words(&code, at, open).iter().any(|(_, w)| *w == "in") {
+            continue;
+        }
+        let end = block_end(&code, open);
+        loops.push((at, end));
+        let body = words(&code, open, end);
+        let control = body.iter().any(|&(b, w)| changes_control(&code, b, w));
+        let ends_each = body.iter().any(|(_, w)| *w == "end_sentence");
+        if control && !ends_each && !settled_at(at, end) {
+            lines.push(source[..at].matches('\n').count() + 1);
+        }
+    }
+    for (at, end) in block(&["instruction", "one_instruction"]) {
+        let body = words(&code, at, end);
+        let changes = body
+            .iter()
+            .filter(|&&(b, w)| changes_control(&code, b, w) && !settled_at(b, b) && !loops.iter().any(|&(f, t)| f <= b && b <= t))
+            .count();
+        let ends = body.iter().any(|(_, w)| *w == "end_sentence");
+        if changes > 1 && !ends && !settled_at(at, end) {
+            lines.push(source[..at].matches('\n').count() + 1);
+        }
+    }
+    lines
+}
+
 fn rust_files(dir: &Path, into: &mut Vec<PathBuf>) {
     for entry in fs::read_dir(dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())).flatten() {
         let path = entry.path();
@@ -186,6 +245,48 @@ fn every_loop_of_changes_with_no_event_says_whether_it_is_one_instruction() {
          (`cantrip_api::instruction`) nor that each pass ends one (`Game::end_sentence`; CR 603.8, 608.2c, 611.2c):\n{}",
         unsaid.join("\n")
     );
+}
+
+#[test]
+fn every_loop_that_changes_control_of_several_permanents_changes_it_at_once() {
+    let mut files = Vec::new();
+    rust_files(&root().join("cantrip-cards/src/cards"), &mut files);
+    rust_files(&root().join("cantrip-mechanics/src"), &mut files);
+    let mut unsettled = Vec::new();
+    for file in &files {
+        let source = fs::read_to_string(file).unwrap_or_else(|e| panic!("{}: {e}", file.display()));
+        for line in unsettled_control_loops(&source) {
+            unsettled.push(format!("{}:{line}", file.display()));
+        }
+    }
+    assert!(
+        unsettled.is_empty(),
+        "these loops and instructions change control of one permanent after another; one action on several permanents changes their \
+         control at once (`Game::gain_control_of_all`, or `settle_once` around the loop; CR 603.2c, 603.10d):\n{}",
+        unsettled.join("\n")
+    );
+}
+
+#[test]
+fn the_control_check_finds_a_loop_and_passes_one_settled_at_once() {
+    let one_by_one = "fn f(g: &mut dyn Game) {\n    instruction(g, |g| {\n        for id in ids {\n            g.gain_control(s, id, p, d);\n        }\n    });\n}\n";
+    assert_eq!(unsettled_control_loops(one_by_one), vec![3]);
+    let effects = "fn f(g: &mut dyn Game) {\n    instruction(g, |g| {\n        for id in ids {\n            g.add_effect(s, id, EffectKind::Control(p), d);\n        }\n    });\n}\n";
+    assert_eq!(unsettled_control_loops(effects), vec![3]);
+    let settled = "fn f(g: &mut dyn Game) {\n    g.settle_once(&mut |g| {\n        for (id, p) in gains {\n            g.gain_control(s, id, p, d);\n        }\n    });\n}\n";
+    assert!(unsettled_control_loops(settled).is_empty());
+    let each = "fn f(g: &mut dyn Game) {\n    for id in ids {\n        g.gain_control(s, id, p, d);\n        g.end_sentence();\n    }\n}\n";
+    assert!(unsettled_control_loops(each).is_empty());
+    let helper = "fn f(g: &mut dyn Game) {\n    instruction(g, |g| {\n        for id in ids {\n            effects::gain_control_untap_haste(g, id);\n        }\n    });\n}\n";
+    assert_eq!(unsettled_control_loops(helper), vec![3]);
+    let two = "fn f(g: &mut dyn Game) {\n    instruction(g, |g| {\n        g.gain_control(s, a, p, d);\n        g.gain_control(s, b, p, d);\n    });\n}\n";
+    assert_eq!(unsettled_control_loops(two), vec![2]);
+    let one_and_more = "fn f(g: &mut dyn Game) {\n    instruction(g, |g| {\n        g.gain_control(s, a, p, d);\n        g.add_counters(a, k, 1);\n    });\n}\n";
+    assert!(unsettled_control_loops(one_and_more).is_empty());
+    let all = "fn f(g: &mut dyn Game) {\n    g.gain_control_of_all(s, &[a, b], p, d);\n}\n";
+    assert!(unsettled_control_loops(all).is_empty());
+    let held = "fn f(g: &mut dyn Game) {\n    instruction(g, |g| {\n        g.settle_once(&mut |g| {\n            g.gain_control(s, a, p, d);\n            g.gain_control(s, b, q, d);\n        });\n    });\n}\n";
+    assert!(unsettled_control_loops(held).is_empty());
 }
 
 #[test]

@@ -14,12 +14,8 @@ fn gain_control_all_creatures_blocking(
             .filter(|&id| q.chars(id).is(CardType::Creature))
             .collect::<Vec<ObjectId>>()
     };
-    let duration = Duration::WhileSourceControlled;
-    instruction(g, |g| {
-        for &object in &objects {
-            g.add_effect(item.object, object, EffectKind::Control(item.controller), duration);
-        }
-    });
+    // They change hands at once (CR 603.2c).
+    g.gain_control_of_all(item.object, &objects, item.controller, Duration::WhileSourceControlled);
     Ok(())
 }
 

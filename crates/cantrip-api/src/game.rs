@@ -2133,10 +2133,35 @@ pub trait Game: Query {
     fn cant_gain_control(&self, player: PlayerId, permanent: ObjectId) -> bool;
     /// `player` gains control of a permanent (CR 108.4, 613.1b) for `duration`, by `source`'s spell or ability. Whether they
     /// control it now ("if they do", CR 608.2c): not if it has left the battlefield (CR 400.7), they have left the game
-    /// (CR 800.4b), or they can't gain control of it (`cant_gain_control`, CR 101.2).
+    /// (CR 800.4b), or they can't gain control of it (`cant_gain_control`, CR 101.2). Several permanents changing hands by
+    /// one action are `gain_control_of_all`, never a loop of these.
     fn gain_control(&mut self, source: ObjectId, permanent: ObjectId, player: PlayerId, duration: Duration) -> bool {
         self.add_effect(source, permanent, EffectKind::Control(player), duration);
         self.obj(permanent).became.is_none() && self.is_on_battlefield(permanent) && self.controller(permanent) == player
+    }
+    /// `player` gains control of each of `permanents` for `duration`, by `source`'s spell or ability: one action on a set of
+    /// permanents ("gain control of all artifacts that player controls", "of up to two target creatures", "an opponent gains
+    /// control of them"), so they change hands at once (CR 611.2c, 613.1b) - one simultaneous event (CR 603.2c) whose triggers
+    /// are looked for once, and an ability that triggers on a player losing control of one looks back to the game just
+    /// before all of them (CR 603.10d; Zidane, Tantalus Thief taken with another permanent triggers for both) - never one
+    /// after another, as a loop of `gain_control` calls would make them. One instruction (`one_instruction`): its effects
+    /// are one continuous effect, at one timestamp (CR 613.6, 613.7b). A permanent `gain_control` would pass over is passed
+    /// over. Those of them `player` controls once it is done ("each one they gained control of this way", CR 608.2c), in
+    /// the order given.
+    fn gain_control_of_all(&mut self, source: ObjectId, permanents: &[ObjectId], player: PlayerId, duration: Duration) -> Vec<ObjectId> {
+        let _ = self.one_instruction(&mut |g| {
+            g.settle_once(&mut |g| {
+                for &permanent in permanents {
+                    g.add_effect(source, permanent, EffectKind::Control(player), duration);
+                }
+            });
+            Ok(())
+        });
+        permanents
+            .iter()
+            .copied()
+            .filter(|&permanent| self.obj(permanent).became.is_none() && self.is_on_battlefield(permanent) && self.controller(permanent) == player)
+            .collect()
     }
     /// The controllers of two permanents exchange control of them (CR 701.12a), with no end. The exchange is all or nothing:
     /// if either is not on the battlefield, both are controlled by one player (CR 701.12b), or either player can't gain

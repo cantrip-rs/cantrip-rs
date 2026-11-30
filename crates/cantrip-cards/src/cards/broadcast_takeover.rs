@@ -15,11 +15,8 @@ fn take_over(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         .copied()
         .filter(|&id| g.chars(id).is(CardType::Artifact) && opponents.contains(&g.controller(id)))
         .collect();
-    instruction(g, |g| {
-        for &artifact in &artifacts {
-            g.gain_control(item.object, artifact, item.controller, Duration::EndOfTurn);
-        }
-    });
+    // They change hands at once (CR 603.2c).
+    g.gain_control_of_all(item.object, &artifacts, item.controller, Duration::EndOfTurn);
     g.end_sentence();
     g.untap_together(&artifacts);
     g.end_sentence();

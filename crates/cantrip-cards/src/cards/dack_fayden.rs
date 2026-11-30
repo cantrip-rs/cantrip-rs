@@ -41,11 +41,8 @@ fn you_cast_a_spell_that_targets_a_permanent(q: &dyn Query, source: ObjectId, ev
 fn seize(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(spell) = item.subject else { return Ok(()) };
     let permanents = targets::permanents_targeted_as_cast(g, spell);
-    instruction(g, |g| {
-        for permanent in permanents {
-            g.gain_control(item.object, permanent, item.controller, Duration::Indefinite);
-        }
-    });
+    // They change hands at once (CR 603.2c).
+    g.gain_control_of_all(item.object, &permanents, item.controller, Duration::Indefinite);
     Ok(())
 }
 

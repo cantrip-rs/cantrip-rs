@@ -386,7 +386,9 @@ searches only the values those players have. An activated ability's defined X is
   question ("power greater than its base power").
 - **Control-changing effects (613.1b, layer 2)** set the permanent's stored controller (`Obj::controller`, with
   `marks.control_base` the one it had before any applied). They are resolved `EffectKind::Control(player)` effects
-  (`Game::gain_control`, `exchange_control`) and static abilities of `Layer::Control` made with `control_changing(affects,
+  (`Game::gain_control`, `exchange_control`, and `gain_control_of_all` for one action on several permanents, which change
+  hands at once: settling is held over it as over an exchange, `ops::as_one_instruction`, so one batch of `ControlChanged`
+  events is looked at once, CR 603.2c, 603.10d) and static abilities of `Layer::Control` made with `control_changing(affects,
   text)` ("You control enchanted creature": Mind Control, Treachery), whose source's controller gains what they affect,
   judged on what layer 1 made it, at the source's timestamp (an Aura's is when it became attached, 613.7e). Layer 2 is
   ordered as every layer is (`layers::control_order`): one control-changing effect depends on another if applying the other

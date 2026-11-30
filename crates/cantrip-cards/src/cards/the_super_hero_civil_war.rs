@@ -8,12 +8,8 @@ use cantrip_oracle as oracle;
 /// 608.2b); a Saga that has already left the battlefield gives control for no time at all.
 fn steal(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures = targets::legal_objects(g, item);
-    // One instruction for all of them (CR 608.2c).
-    instruction(g, |g| {
-        for creature in creatures {
-            g.gain_control(item.object, creature, item.controller, Duration::WhileSourceOnBattlefield);
-        }
-    });
+    // One action on all of them, which change hands at once (CR 608.2c, 603.2c).
+    g.gain_control_of_all(item.object, &creatures, item.controller, Duration::WhileSourceOnBattlefield);
     Ok(())
 }
 

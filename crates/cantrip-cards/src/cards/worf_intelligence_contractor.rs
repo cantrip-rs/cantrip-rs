@@ -30,12 +30,8 @@ fn become_warriors_with_haste(g: &mut dyn Game, item: &StackItem, creatures: &[O
 /// each target still legal is taken, all at once, then untapped together, then given the types and haste.
 fn take_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures = targets::legal_objects(g, item);
-    // One instruction (CR 611.2c): the same effect takes every creature the ability chose, not one instruction each.
-    instruction(g, |g| {
-        for &creature in &creatures {
-            g.gain_control(item.object, creature, item.controller, Duration::EndOfTurn);
-        }
-    });
+    // One action (CR 611.2c): the same effect takes every creature the ability chose, all at once (CR 603.2c).
+    g.gain_control_of_all(item.object, &creatures, item.controller, Duration::EndOfTurn);
     g.end_sentence();
     for &creature in &creatures {
         g.untap(creature);

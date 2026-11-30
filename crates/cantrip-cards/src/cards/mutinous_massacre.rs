@@ -14,11 +14,8 @@ fn massacre(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.destroy_all(&doomed);
     g.end_sentence();
     let creatures: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
-    instruction(g, |g| {
-        for &creature in &creatures {
-            g.gain_control(item.object, creature, item.controller, Duration::EndOfTurn);
-        }
-    });
+    // They change hands at once (CR 603.2c): Zidane, Tantalus Thief taken with another creature triggers for both.
+    g.gain_control_of_all(item.object, &creatures, item.controller, Duration::EndOfTurn);
     g.end_sentence();
     for &creature in &creatures {
         g.untap(creature);

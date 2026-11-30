@@ -20,15 +20,9 @@ fn take_back(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// change hands, in one draw. An opponent who is no longer a legal target gains nothing, so nothing is drawn.
 fn hand_over_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = targets::player(g, item, 0) else { return Ok(()) };
-    let mut gained = 0;
-    instruction(g, |g| {
-        for permanent in targets::legal_objects(g, item) {
-            if g.gain_control(item.object, permanent, opponent, Duration::Indefinite) {
-                gained += 1;
-            }
-        }
-    });
-    effects::draw(g, item, gained)
+    let permanents = targets::legal_objects(g, item);
+    let gained = g.gain_control_of_all(item.object, &permanents, opponent, Duration::Indefinite).len();
+    effects::draw(g, item, gained as u32)
 }
 
 pub static CARD: CardDef = CardDef {

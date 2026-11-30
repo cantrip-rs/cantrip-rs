@@ -243,7 +243,8 @@ its own code decides. The report gives that `status` output in place of a retell
    Where a resolution makes more than one change with no event (effects beginning, copy effects, control), say between
    each two whether they are one instruction (`instruction(g, |g| ..)`: "gets +2/+2 and gains trample", "each creature
    you control ...") or an instruction ends there (`g.end_sentence()`, at a sentence's end or a "then"; CR 608.2c,
-   603.8): `CANTRIP_VERIFY` refuses a resolution that says neither. The boundary is the rules' too: the effects one
+   603.8): `CANTRIP_VERIFY` refuses a resolution that says neither. Several permanents changing hands by one action are
+   `g.gain_control_of_all(..)`, which changes them at once (CR 603.2c, 603.10d), never a loop of `gain_control`. The boundary is the rules' too: the effects one
    instruction begins from one source are one continuous effect, at one timestamp, that an effect depending on it
    waits for whole (CR 613.6, 613.8b) - so one sentence is one instruction ("loses all abilities and becomes a green
    Elk creature"), and two sentences are never one. If

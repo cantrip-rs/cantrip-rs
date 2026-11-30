@@ -15,11 +15,8 @@ fn upkeep(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.end_sentence();
     let opponents = g.state().opponents(item.controller).collect();
     let Some(player) = choose::player(g, item.controller, item.object, opponents, "gains control of those permanents", 0)? else { return Ok(()) };
-    instruction(g, |g| {
-        for &creature in &creatures {
-            g.add_effect(item.object, creature, EffectKind::Control(player), Duration::Indefinite);
-        }
-    });
+    // They change hands at once (CR 603.2c).
+    g.gain_control_of_all(item.object, &creatures, player, Duration::Indefinite);
     Ok(())
 }
 

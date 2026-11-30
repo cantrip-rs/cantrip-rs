@@ -93,6 +93,56 @@ fn taken(game: &mut Game, thief: ObjectId, affected: &[ObjectId]) -> Vec<(Object
     game.state.triggers.iter().map(|t| (t.source, t.controller)).collect()
 }
 
+/// Their one action takes each of `affected` (`Game::gain_control_of_all`): the triggers that waited, as (source, controller).
+fn taken_by_one_action(game: &mut Game, thief: ObjectId, affected: &[ObjectId]) -> Vec<(ObjectId, PlayerId)> {
+    let mut cx = cx(game);
+    let gained = Rules::gain_control_of_all(&mut cx, thief, affected, THEM, Duration::EndOfTurn);
+    assert_eq!(gained, affected);
+    game.state.triggers.iter().map(|t| (t.source, t.controller)).collect()
+}
+
+/// "Gain control of all creatures" takes the watcher and then your Bear in one action: they change hands at once, and the
+/// watcher, looking back to just before (CR 603.10d, 603.2c), triggers for both - though it is listed first, and taken one
+/// after the other it would already be theirs as the Bear changed hands (Zidane, Tantalus Thief's ruling).
+#[test]
+fn one_action_taking_the_watcher_first_and_another_permanent_triggers_for_both() {
+    let (mut game, table) = game();
+    let watcher = put(&mut game, table, &LOSS_WATCHER, YOU);
+    let bear = put(&mut game, table, &BEAR, YOU);
+    let thief = put(&mut game, table, &BEAR, THEM);
+    assert_eq!(taken_by_one_action(&mut game, thief, &[watcher, bear]), vec![(watcher, YOU), (watcher, YOU)]);
+    assert_eq!((game.state.obj(watcher).controller, game.state.obj(bear).controller), (THEM, THEM));
+}
+
+/// Two sentences, "Gain control of [the watcher]. Gain control of [your Bear].", are two actions one after the other (CR
+/// 608.2c): by the second the watcher is theirs, and the Bear leaving you is no change "from" its controller.
+#[test]
+fn two_instructions_taking_the_watcher_then_another_permanent_trigger_once() {
+    let (mut game, table) = game();
+    let watcher = put(&mut game, table, &LOSS_WATCHER, YOU);
+    let bear = put(&mut game, table, &BEAR, YOU);
+    let thief = put(&mut game, table, &BEAR, THEM);
+    let mut cx = cx(&mut game);
+    for id in [watcher, bear] {
+        assert!(Rules::gain_control(&mut cx, thief, id, THEM, Duration::EndOfTurn));
+        Rules::end_sentence(&mut cx);
+    }
+    assert_eq!(game.state.triggers.iter().map(|t| (t.source, t.controller)).collect::<Vec<_>>(), vec![(watcher, YOU)]);
+}
+
+/// One action reports the permanents it gave: one that has left the battlefield is passed over (CR 400.7).
+#[test]
+fn one_action_passes_over_a_permanent_that_has_left() {
+    let (mut game, table) = game();
+    let bear = put(&mut game, table, &BEAR, YOU);
+    let gone = put(&mut game, table, &BEAR, YOU);
+    let thief = put(&mut game, table, &BEAR, THEM);
+    let mut cx = cx(&mut game);
+    crate::ops::move_to(&mut cx, gone, Zone::graveyard(YOU));
+    assert_eq!(Rules::gain_control_of_all(&mut cx, thief, &[bear, gone], THEM, Duration::EndOfTurn), vec![bear]);
+    assert_eq!(cx.s().obj(bear).controller, THEM);
+}
+
 /// The watcher itself is taken: it triggers, under you - the controller it had just before the change (CR 603.10d) - though it is
 /// theirs by the time the trigger is looked for.
 #[test]

@@ -52,10 +52,13 @@ fn enters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         unchosen.retain(|&p| p != opponent);
         assignments.push((permanent, opponent));
     }
+    // One action: each opponent gains control of theirs at the same moment (CR 603.2c, 603.10d), settled once it is done.
     instruction(g, |g| {
-        for (permanent, opponent) in assignments {
-            g.gain_control(item.object, permanent, opponent, Duration::Indefinite);
-        }
+        g.settle_once(&mut |g| {
+            for &(permanent, opponent) in &assignments {
+                g.gain_control(item.object, permanent, opponent, Duration::Indefinite);
+            }
+        });
     });
     Ok(())
 }
