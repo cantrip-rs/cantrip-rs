@@ -1,0 +1,44 @@
+# Dragon's Hoard with no gold counter can't activate its draw ability (CR 118.3: the counter is part of the cost). Dragon
+# Trainer, a Human, enters and makes a 4/4 Dragon token: the token is a Dragon you control entering (CR 603.6a, 111.1) and
+# puts one gold counter on the Hoard; the Human does not.
+# Dragon's Hoard {3}: Artifact
+#   Whenever a Dragon you control enters, put a gold counter on this artifact.
+#   {T}, Remove a gold counter from this artifact: Draw a card.
+#   {T}: Add one mana of any color.
+
+[Bot1 Deck]
+Black Lotus
+Dragon's Hoard
+Black Lotus
+Mox Ruby
+Mox Pearl
+Dragon Trainer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dragon's Hoard.Cast
+Bot1.Pass
+! Bot1.Battlefield.Dragon's Hoard.Activate(Ability: Draw)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Trainer.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Dragon's Hoard.Counters.Gold = 1
+Bot1.Battlefield.Dragon Token.Power = 4
+Bot1.Battlefield.Dragon Trainer.Power = 1

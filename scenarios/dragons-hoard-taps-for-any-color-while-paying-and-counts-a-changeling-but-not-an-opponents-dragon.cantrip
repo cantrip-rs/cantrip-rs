@@ -1,0 +1,50 @@
+# Dragon's Hoard, cast for exactly {3} (the pool checked empty after), pays the {G} of Woodland Changeling while that spell's
+# cost is being paid: a mana ability (CR 605.1a, 605.3a) that needs no gold counter, adding one mana (the pool empty after
+# the Mox pays the {1}) of the color chosen. The changeling is every creature type (CR 702.73a), so it is a Dragon you
+# control entering: one gold counter (CR 603.6a). The opponent's Dragon Engine entering on turn 2 adds none - "you control".
+# Dragon's Hoard {3}: Artifact
+#   Whenever a Dragon you control enters, put a gold counter on this artifact.
+#   {T}, Remove a gold counter from this artifact: Draw a card.
+#   {T}: Add one mana of any color.
+
+[Bot1 Deck]
+Dragon's Hoard
+Black Lotus
+Mox Pearl
+Woodland Changeling
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Engine
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dragon's Hoard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Battlefield.Dragon's Hoard.Activate(Ability: Add; Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Dragon's Hoard.Counters.Gold = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Dragon Engine.Cast
+Bot2.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield.Dragon's Hoard.Counters.Gold = 1
+Bot1.Battlefield.Dragon's Hoard.Tapped = true
+Bot1.Battlefield.Dragon's Hoard.Types = Artifact
+Bot1.Battlefield.Woodland Changeling.Power = 2
+Bot2.Battlefield.Dragon Engine.Power = 1
