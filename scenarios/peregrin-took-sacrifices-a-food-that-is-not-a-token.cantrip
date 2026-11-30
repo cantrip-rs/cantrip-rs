@@ -1,0 +1,48 @@
+# Peregrin Took: "Sacrifice three Foods" means any Food artifact, not only a Food token (ruling 2024-11-08, CR 205.3g,
+# 701.21a). Gilded Goose's Food is made with Peregrin's Food (two tokens), and Bagel and Schmear is a Food that is no
+# token: the three of them pay the cost, and Bot1 draws the Plains on top.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Peregrin Took
+Mox Emerald
+Gilded Goose
+Bagel and Schmear
+Island
+Plains
+Forest x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Peregrin Took.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bagel and Schmear.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Bagel and Schmear; Food Token; Food Token; Forest; Gilded Goose; Mox Emerald; Peregrin Took
+? Bot1.Hand = Island
+Bot1.Battlefield.Peregrin Took.Activate
+Bot1.Choose(Bagel and Schmear; Food Token#1; Food Token#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Gilded Goose; Mox Emerald; Peregrin Took
+Bot1.Graveyard = Bagel and Schmear; Black Lotus
+Bot1.Hand = Island; Plains

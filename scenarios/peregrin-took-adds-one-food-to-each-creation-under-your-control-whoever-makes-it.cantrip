@@ -1,0 +1,105 @@
+# Peregrin Took: "If one or more tokens would be created under your control, those tokens plus an additional Food token
+# are created instead." (CR 614.1a.) One Food per creation event, however many tokens it makes; tokens of every kind;
+# tokens created under Bot1's control whoever's spell makes them; none for Bot2's own tokens (rulings 2023-06-16).
+# - Turn 1: Frontline Rush makes two Goblins at once: two Goblins and ONE Food (not one per token).
+#   Gilded Goose's trigger makes one Food: two Foods. The added Food is not met by the effect again (CR 614.5), so it
+#   brings no third.
+# - Turn 2: Bot2's Frontline Rush makes Bot2 two Goblins and Gilded Goose a Food: no extra Food for either player.
+#   Bot2's Beast Within destroys a Goblin of Bot1's and Bot1 creates the Beast: Bot1 gets a Food with it.
+# - Still on Bot2's turn 2, outside Bot1's main phase (the ability has no timing restriction, CR 117.1b), Bot1 pays
+#   "Sacrifice three Foods" with four Foods out: Bot1's Goblin and Beast tokens, its Moxen (artifacts but not
+#   Foods), its Goose and Bot2's Food are none of them offered (Foods only, Bot1's only, CR 701.21a), exactly three Foods go, one stays, and Bot1 draws the Plains on top.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Peregrin Took
+Mox Ruby
+Mox Pearl
+Frontline Rush
+Gilded Goose
+Plains
+Forest x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Frontline Rush
+Black Lotus
+Beast Within
+Mox Emerald
+Gilded Goose
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Peregrin Took.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Forest; Goblin Token; Goblin Token; Mox Pearl; Mox Ruby; Peregrin Took
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Food Token; Food Token; Forest; Gilded Goose; Goblin Token; Goblin Token; Mox Pearl; Mox Ruby; Peregrin Took
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Frontline Rush.Cast
+Bot2.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Gilded Goose.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Food Token; Gilded Goose; Goblin Token; Goblin Token; Mox Emerald; Mox Pearl; Mox Ruby
+? Bot1.Battlefield.Count = 10
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Beast Within.Cast(Bot1.Battlefield.Goblin Token)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Beast Token; Food Token; Food Token; Food Token; Food Token; Forest; Gilded Goose; Goblin Token; Mox Pearl; Mox Ruby; Peregrin Took
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Peregrin Took.Activate
+! Bot1.Choose(Goblin Token; Beast Token; Mox Pearl)
+! Bot1.Choose(Bot2.Battlefield.Food Token; Mox Ruby; Gilded Goose)
+Bot1.Choose(Food Token#1; Food Token#2; Food Token#3)
+? Turn = 2
+? Step = Main1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Beast Token; Food Token; Forest; Gilded Goose; Goblin Token; Peregrin Took; Mox Pearl; Mox Ruby
+Bot1.Battlefield.Peregrin Took.Power = 2
+Bot1.Battlefield.Peregrin Took.Toughness = 3
+Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.Food Token.Subtypes = Food
+Bot1.Hand = Plains
+Bot2.Battlefield = Food Token; Gilded Goose; Goblin Token; Goblin Token; Mox Emerald; Mox Pearl; Mox Ruby

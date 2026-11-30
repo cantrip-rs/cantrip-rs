@@ -1,0 +1,47 @@
+# Peregrin Took adds one Food to the creation event however many kinds of token it holds (CR 614.1a, 614.5). Bot1's
+# Frontline Rush makes two Goblins; Bot1 applies Quina, Qu Gourmet first (CR 616.1), so the event is two Goblins and a
+# Frog - two groups - when Peregrin meets it (CR 616.1f): it adds one Food, not one per kind of token.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Peregrin Took
+Quina, Qu Gourmet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Frontline Rush
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Peregrin Took.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Quina, Qu Gourmet.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frontline Rush.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Quina, Qu Gourmet)
+
+[Expect]
+Bot1.Battlefield = Food Token; Forest; Frog Token; Goblin Token; Goblin Token; Mox Emerald; Mox Pearl; Mox Ruby; Peregrin Took; Quina, Qu Gourmet
