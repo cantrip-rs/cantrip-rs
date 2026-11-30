@@ -280,25 +280,53 @@ pub fn remove(cx: &mut Cx, id: ObjectId, kind: CounterKind, n: i32) {
     cx.emit(Event::CountersRemoved { object: id, kind, amount: before - total, total, by });
 }
 
-/// "Move" up to `n` counters of one kind from `from` onto `to` (CR 122.5): taken off `from` and put onto `to` by the player doing it
-/// (CR 122.6a). If either action isn't possible - the same object, none of the kind on `from`, `to` can't have counters of the
-/// kind put on it (CR 101.2: `counters_banned`), or either has left its zone (CR 400.7) or phased out (CR 702.26b) - none is
-/// removed or put. How many came off `from`.
+/// "Move" up to `n` counters of one kind from `from` onto `to` (CR 122.5): `move_together` with that one kind. How many came
+/// off `from`.
 pub fn mv(cx: &mut Cx, from: ObjectId, to: ObjectId, kind: CounterKind, n: i32) -> i32 {
+    let mut up_to = [0; CounterKind::COUNT];
+    up_to[kind as usize] = n;
+    move_together(cx, from, to, up_to)
+}
+
+/// "Move all counters from `from` onto `to`" (CR 122.5): `move_together` with every counter `from` has. How many came off it.
+pub fn move_all(cx: &mut Cx, from: ObjectId, to: ObjectId) -> i32 {
+    let up_to = cx.s().obj(from).counter_array();
+    move_together(cx, from, to, up_to)
+}
+
+/// "Move" counters from `from` onto `to` by one instruction (CR 122.5): of each kind, up to `up_to` of it taken off `from`
+/// (each kind its own `CountersRemoved`), and all that came off put onto `to` by the player doing it (CR 122.6a) as one
+/// placement - the replacement effects of counters being put apply to it once (CR 614.1a), and "whenever one or more counters
+/// are put" sees it once (CR 603.2c). A move is both a removal and a putting, and each kind is judged on its own before any
+/// counter moves: a kind none of which is on `from`, or that `to` can't have put on it (CR 101.2: `counters_banned`), stays
+/// where it is while the others move. Nothing moves onto the same object, or if either has left its zone (CR 400.7) or phased
+/// out (CR 702.26b). How many came off `from`, every kind together.
+pub fn move_together(cx: &mut Cx, from: ObjectId, to: ObjectId, up_to: [i32; CounterKind::COUNT]) -> i32 {
     let here = |cx: &Cx, id: ObjectId| live(cx.s(), id) && !cx.s().obj(id).zone.is(ZoneKind::PhasedOut);
-    if n <= 0 || from == to || !here(cx, from) || !here(cx, to) || cx.s().obj(from).counters(kind) <= 0 {
+    if from == to || !here(cx, from) || !here(cx, to) {
         return 0;
     }
     let controller = cx.s().obj(to).controller;
-    if crate::static_rules::counters_banned(cx, cx.cards(), to, controller, kind) {
+    let movable: Vec<CounterKind> = CounterKind::ALL
+        .into_iter()
+        .filter(|&kind| {
+            up_to[kind as usize] > 0
+                && cx.s().obj(from).counters(kind) > 0
+                && !crate::static_rules::counters_banned(cx, cx.cards(), to, controller, kind)
+        })
+        .collect();
+    if movable.is_empty() {
         return 0;
     }
-    let before = cx.s().obj(from).counters(kind);
-    remove(cx, from, kind, n);
-    let moved = before - cx.s().obj(from).counters(kind);
+    let mut moved = [0; CounterKind::COUNT];
+    for kind in movable {
+        let before = cx.s().obj(from).counters(kind);
+        remove(cx, from, kind, up_to[kind as usize]);
+        moved[kind as usize] = before - cx.s().obj(from).counters(kind);
+    }
     let by = cx.doer();
-    put(cx, to, kind, moved, by, How::Effect);
-    moved
+    put_all(cx, to, moved, by, How::Effect);
+    moved.iter().sum()
 }
 
 /// "Remove up to `maximum` counters from target creature" as an effect resolves (CR 608.2d, 122.1): `player` chooses
@@ -586,12 +614,40 @@ mod tests {
         assert!(matches!(context.g.log.last().unwrap().event, Event::CountersPut { object, amount: 2, total: 4, by: THEM, .. } if object == bear));
     }
 
+    fn no_minus_one_counters(_: &dyn Query, _: &Asker, _: ObjectId, _: PlayerId, kind: CounterKind) -> bool {
+        kind == CounterKind::MinusOne
+    }
+
+    static NO_MINUS: CardDef = CardDef {
+        name: "Counter Move Test Ban", types: TypeSet::of(&[CardType::Enchantment]),
+        counter_bans: &[no_minus_one_counters],
+        ..CardDef::BLANK
+    };
+
+    fn effect_counters(_: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
+        matches!(proposal, Proposal::Counters(c) if c.effect)
+    }
+
+    fn one_more_charge(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+        if let Proposal::Counters(c) = proposal {
+            c.counts[CounterKind::Charge as usize] += 1;
+        }
+    }
+
+    static ONE_MORE: CardDef = CardDef {
+        name: "Counter Move Test One More", types: TypeSet::of(&[CardType::Enchantment]),
+        replacements: &[replacement(ReplacementKind::Counters, effect_counters, one_more_charge, "one more charge counter on each placement")],
+        ..CardDef::BLANK
+    };
+
     /// CR 122.5: a counter moves only if it can come off the first object and go onto a second, other one that is still in
     /// play: the same object, a first with none, a phased-out second, and one that can't be put on by Solemnity-like rules
-    /// (the scenario) move nothing; an ordinary move takes them off and puts them on, up to what is there.
+    /// move nothing; an ordinary move takes them off and puts them on, up to what is there. Moving several kinds judges each
+    /// kind alone - one the second can't have stays, the rest move - and puts what moved as one placement, which a
+    /// replacement of counters being put applies to once, each kind taken off its own removal.
     #[test]
     fn counters_move_only_when_both_halves_are_possible() {
-        let table = Box::leak(Box::new(CardTable::new([&BEAR])));
+        let table = Box::leak(Box::new(CardTable::new([&BEAR, &NO_MINUS, &ONE_MORE])));
         let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
         let bear = |game: &mut Game| {
             let id = game.state.push_obj(Obj::new(table.id_of(&BEAR), YOU, Zone::BATTLEFIELD));
@@ -611,6 +667,30 @@ mod tests {
         assert_eq!(mv(&mut context, a, b, CounterKind::PlusOne, 5), 3, "as many as it has");
         assert_eq!(context.s().obj(a).counters(CounterKind::PlusOne), 0);
         assert_eq!(context.s().obj(b).counters(CounterKind::PlusOne), 3);
+
+        let mut counts = [0; CounterKind::COUNT];
+        counts[CounterKind::PlusOne as usize] = 2;
+        counts[CounterKind::MinusOne as usize] = 1;
+        counts[CounterKind::Charge as usize] = 1;
+        put_all(&mut context, a, counts, YOU, How::Effect);
+        let ban = context.g.state.push_obj(Obj::new(table.id_of(&NO_MINUS), YOU, Zone::BATTLEFIELD));
+        context.g.state.zone_push(Zone::BATTLEFIELD, ban);
+        assert_eq!(mv(&mut context, a, b, CounterKind::MinusOne, 1), 0, "a kind the second can't have");
+        assert_eq!(move_all(&mut context, a, a), 0, "all onto itself");
+        assert_eq!(move_all(&mut context, a, c), 0, "all onto a phased-out permanent");
+        assert_eq!(context.s().obj(a).counter_array(), counts);
+        let more = context.g.state.push_obj(Obj::new(table.id_of(&ONE_MORE), YOU, Zone::BATTLEFIELD));
+        context.g.state.zone_push(Zone::BATTLEFIELD, more);
+        let events = context.g.log.len();
+        assert_eq!(move_all(&mut context, a, b), 3, "every kind but the banned one");
+        assert_eq!(context.s().obj(a).counters(CounterKind::MinusOne), 1, "the banned kind stays");
+        assert_eq!(context.s().obj(a).counters(CounterKind::PlusOne), 0);
+        assert_eq!(context.s().obj(a).counters(CounterKind::Charge), 0);
+        assert_eq!(context.s().obj(b).counters(CounterKind::MinusOne), 0);
+        assert_eq!(context.s().obj(b).counters(CounterKind::PlusOne), 5);
+        assert_eq!(context.s().obj(b).counters(CounterKind::Charge), 2, "one placement, replaced once");
+        let removed = context.g.log[events..].iter().filter(|r| matches!(r.event, Event::CountersRemoved { object, .. } if object == a)).count();
+        assert_eq!(removed, 2, "each kind taken off is its own removal");
     }
 
     fn phase_recipient(g: &mut dyn cantrip_api::Game, _: &Asker, _: &Proposal, after: &Proposal) {

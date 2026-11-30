@@ -2076,8 +2076,15 @@ pub trait Game: Query {
     /// action isn't possible - the objects are the same, `from` has none of the kind, `to` can't have counters of that kind put on
     /// it (Solemnity, Melira, Sylvok Outcast), or either is no longer where it was (CR 400.7) or has phased out - no counter is
     /// removed from or put onto anything. Says how many came off `from`: none when nothing could be moved. Tester of the
-    /// Tangential, Nesting Grounds, Bioshift, Fate Transfer, Daghatar the Adamant.
+    /// Tangential, Costume Closet, Explorer's Cache, Nesting Grounds, Bioshift, Daghatar the Adamant.
     fn move_counters(&mut self, from: ObjectId, to: ObjectId, kind: CounterKind, amount: i32) -> i32;
+    /// "Move all counters from `from` onto `to`" (CR 122.5): every counter of every kind on `from` removed from it (each kind
+    /// its own removal) and put onto `to` as one instruction - one placement of every kind together, which the replacement
+    /// effects of counters being put apply to once (CR 614.1a) and "whenever one or more counters are put" sees once
+    /// (CR 603.2c). Each kind is judged as `move_counters` judges its one: a kind `to` can't have put on it stays on `from`
+    /// while the rest move, and nothing moves onto the same object or if either is no longer where it was (CR 400.7) or has
+    /// phased out. Says how many came off `from`, every kind together. The Ozolith, Fate Transfer, Nexus Mentality.
+    fn move_all_counters(&mut self, from: ObjectId, to: ObjectId) -> i32;
     /// Removes up to `amount` counters of one kind from an object (CR 122.1) and says how many came off: none from an
     /// object that has changed zones (CR 400.7). It answers "if you do" and "for each counter removed this way", as Dawn of a
     /// New Age and Coalition Relic ask.
