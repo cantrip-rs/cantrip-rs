@@ -1,0 +1,77 @@
+# Shamanic Revelation (CR 121.2, 119.3): Bot1 controls Rumbling Baloth (power 4, exactly the ferocious limit), Ferocious Zheng
+# (4) and Hill Giant (power 3, just under it): it draws a card for each of the three creatures and gains 4 life for each of the
+# two big ones (8, not 4 or 12). Bot2's own Rumbling Baloth counts for neither, and Bot1's one Island plus four Gleemoxes pay
+# the {3}{G}{G}. The creatures are cast over turns 1, 3 and 5 and the Revelation on turn 7.
+
+[Bot1 Deck]
+Gleemox x4
+Rumbling Baloth
+Hill Giant
+Island
+Ferocious Zheng
+Shamanic Revelation
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Rumbling Baloth
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Hand.Rumbling Baloth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Hand.Rumbling Baloth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: R)
+Bot1.Battlefield.Gleemox.Activate(Color: R)
+Bot1.Battlefield.Gleemox.Activate(Color: R)
+Bot1.Battlefield.Gleemox.Activate(Color: R)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Hand.Ferocious Zheng.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shamanic Revelation.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 28
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Count = 8
+Bot2.Life = 20

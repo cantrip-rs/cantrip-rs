@@ -1,0 +1,50 @@
+# With no creature to count (CR 121.2, 119.3) Shamanic Revelation draws nothing and gains no life: the ferocious sentence has no
+# condition of its own, so it gains 4 times zero. Bot2's Rumbling Baloth, cast on turn 2, is not Bot1's to count.
+
+[Bot1 Deck]
+Gleemox x5
+Shamanic Revelation
+Island
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Rumbling Baloth
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Hand.Rumbling Baloth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Hand.Shamanic Revelation.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 1

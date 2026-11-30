@@ -1,0 +1,61 @@
+# "Each creature you control" follows control (CR 109.5, 613.1b): Bot2's Rumbling Baloth, stolen by Control Magic, is Bot1's
+# on turn 5, so Bot1's Shamanic Revelation draws one card and gains 4 life for it (the only creature, power 4). Bot2 owns the
+# Baloth but controls nothing else. Before the theft Bot1 controlled no creature.
+
+[Bot1 Deck]
+Gleemox x5
+Island
+Control Magic
+Shamanic Revelation
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Rumbling Baloth
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Battlefield.Gleemox.Activate(Color: G)
+Bot2.Hand.Rumbling Baloth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: U)
+Bot1.Battlefield.Gleemox.Activate(Color: U)
+Bot1.Battlefield.Gleemox.Activate(Color: U)
+Bot1.Battlefield.Gleemox.Activate(Color: U)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Rumbling Baloth)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Hand.Shamanic Revelation.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Hand.Count = 2
+Bot2.Life = 20

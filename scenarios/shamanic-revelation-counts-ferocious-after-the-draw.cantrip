@@ -1,0 +1,50 @@
+# Shamanic Revelation's two sentences are done in order (CR 608.2c), and the ferocious count is read as the life is gained
+# (CR 608.2h), after the draw: Bot1's Psychosis Crawler is a 3/3 with three cards left in hand once the Revelation is cast,
+# and the Revelation's draw (one card, for the one creature) makes it a 4/4, so Bot1 gains 4 life. Counted before the draw it
+# would gain none. Each card Bot1 draws once the Crawler is out (turns 5 and 7, and the Revelation's) drains Bot2 for 1.
+
+[Bot1 Deck]
+Gleemox x4
+Island
+Psychosis Crawler
+Shamanic Revelation
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Psychosis Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: G)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shamanic Revelation.Cast
+? Bot1.Battlefield.Psychosis Crawler.Power = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Psychosis Crawler.Power = 4
+Bot1.Life = 24
+Bot2.Life = 17
