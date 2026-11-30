@@ -1,0 +1,47 @@
+# Dawn returns creature cards only: Voyager Glidecar (a Vehicle, power 2, not a creature card) in the graveyard is not
+# returned, and with no creature card there it returns nothing. Dusk // Dawn reaches the graveyard by being discarded to
+# Faithless Looting, and Dawn is cast from there for exactly {3}{W}{W} (aftermath, CR 702.127a), then exiled.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Faithless Looting
+Dusk // Dawn
+Voyager Glidecar
+Mox Jet
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dusk // Dawn; Voyager Glidecar)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Dusk // Dawn.Cast(Ability: Dawn)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Faithless Looting; Voyager Glidecar
+Exile = Dusk // Dawn
+Bot1.Hand.Count = 2

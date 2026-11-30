@@ -1,0 +1,47 @@
+# Dawn reads a creature card's power in the graveyard, where its characteristic-defining ability still applies
+# (CR 604.3): Psychosis Crawler's power is the number of cards in its owner's hand. As Dawn resolves Bot1 holds three
+# cards, so the Crawler in the graveyard has power 3 and stays. Read as its printed * (0), it would come back.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Faithless Looting
+Dusk // Dawn
+Psychosis Crawler
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dusk // Dawn; Psychosis Crawler)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Dusk // Dawn.Cast(Ability: Dawn)
+? Bot1.Hand.Count = 3
+? Bot1.Graveyard.Psychosis Crawler.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Faithless Looting; Psychosis Crawler
+Bot1.Hand.Count = 3
+Exile = Dusk // Dawn

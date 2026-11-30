@@ -1,0 +1,19 @@
+{
+  "name": "Dusk // Dawn",
+  "oracleText": "",
+  "halves": [
+    {
+      "name": "Dusk",
+      "manaCost": "{2}{W}{W}",
+      "type": "Sorcery",
+      "oracleText": "Destroy all creatures with power 3 or greater."
+    },
+    {
+      "name": "Dawn",
+      "manaCost": "{3}{W}{W}",
+      "type": "Sorcery",
+      "oracleText": "Aftermath (Cast this spell only from your graveyard. Then exile it.)\nReturn all creature cards with power 2 or less from your graveyard to your hand.",
+      "aftermath": true
+    }
+  ]
+}

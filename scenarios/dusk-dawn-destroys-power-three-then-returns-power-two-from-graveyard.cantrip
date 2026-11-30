@@ -1,0 +1,100 @@
+# Dusk destroys every creature with power 3 or greater, whoever controls it (Blade of the Sixth Pride, 3/1, on each side), and
+# spares power 2 (Savannah Lions). Dusk // Dawn then sits in the graveyard, and Dawn, cast only from there (aftermath), returns
+# the creature cards in Bot1's own graveyard with power 2 or less, together: Grizzly Bears (exactly 2) and Savannah Lions (2)
+# return; the Blade Dusk destroyed (3) and Faithless Looting (no power) stay; Bot2's Runeclaw Bear (2) stays in Bot2's graveyard.
+# CR 701.8a, 101.4, 400.3, 702.127a.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Faithless Looting
+Grizzly Bears
+Blade of the Sixth Pride
+Dusk // Dawn
+Mox Jet
+Savannah Lions
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Faithless Looting
+Blade of the Sixth Pride
+Savannah Lions
+Runeclaw Bear
+Mox Jet
+Plains
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Grizzly Bears; Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blade of the Sixth Pride.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Runeclaw Bear; Plains)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blade of the Sixth Pride.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Dusk // Dawn.Cast(Ability: Dawn)
+Bot1.Hand.Dusk // Dawn.Cast(Ability: Dusk)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blade of the Sixth Pride = (absent)
+? Bot2.Battlefield.Blade of the Sixth Pride = (absent)
+? Bot2.Battlefield.Savannah Lions.Power = 2
+! Bot1.Graveyard.Dusk // Dawn.Cast(Ability: Dawn; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Dusk // Dawn.Cast(Ability: Dusk)
+Bot1.Graveyard.Dusk // Dawn.Cast(Ability: Dawn)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Savannah Lions
+Bot1.Graveyard = Blade of the Sixth Pride; Faithless Looting
+Bot2.Graveyard = Blade of the Sixth Pride; Faithless Looting; Plains; Runeclaw Bear
+Bot2.Battlefield.Savannah Lions.Power = 2
+Exile = Dusk // Dawn

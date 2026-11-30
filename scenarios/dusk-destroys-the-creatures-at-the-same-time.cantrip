@@ -1,0 +1,60 @@
+# Dusk destroys every creature with power 3 or greater at once (CR 701.8a, 101.4): Syr Konrad (5/4), which Bot1 controls, and
+# Bot2's Blade of the Sixth Pride (3/1) die together, so Konrad sees the Blade die (CR 603.10a) and deals 1 damage to Bot2.
+# Konrad is on the battlefield before the Blade, so destroying them one at a time, in that order, would miss the Blade's death.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Black Lotus
+Syr Konrad, the Grim
+Mox Ruby
+Dusk // Dawn
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Blade of the Sixth Pride
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Syr Konrad, the Grim.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Blade of the Sixth Pride.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dusk // Dawn.Cast(Ability: Dusk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Syr Konrad, the Grim = (absent)
+Bot2.Battlefield.Blade of the Sixth Pride = (absent)
+Bot2.Life = 19

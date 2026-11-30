@@ -1,0 +1,54 @@
+# Dusk reads each creature's power as it resolves (CR 608.2h), not as it was when cast: Savannah Lions (power 2, printed) is
+# pumped by Giant Growth in response to Dusk, so it has power 5 when Dusk resolves and is destroyed. Air Response Unit, a
+# Vehicle with power 3 that is not a creature, is not among "creatures" and stays.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Savannah Lions
+Air Response Unit
+Dusk // Dawn
+Giant Growth
+Plains
+Mox Emerald
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Air Response Unit.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dusk // Dawn.Cast(Ability: Dusk)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions = (absent)
+
+[Expect]
+Bot1.Battlefield = Air Response Unit; Mox Emerald; Mox Jet; Mox Pearl; Plains; Plains
+Bot1.Graveyard = Dusk // Dawn; Savannah Lions; Giant Growth
