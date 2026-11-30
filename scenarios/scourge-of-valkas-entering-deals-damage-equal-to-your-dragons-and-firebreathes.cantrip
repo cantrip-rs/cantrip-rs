@@ -1,0 +1,100 @@
+# Scourge of Valkas costs {2}{R}{R}{R}: on turn 1 five sources with only two red ones can't cast it; on turn 3 {R}{R}{R} from
+# Black Lotus and {B}{U} pay it exactly. Entering, it triggers its own ability once (CR 603.6a): "this creature" enters, and it
+# deals X damage to any target, X the number of Dragons Bot1 controls as it resolves - 1, the Scourge alone: Bot2's Dragon
+# Engine, a Dragon too, is not one Bot1 controls. The target is chosen as the trigger is put on the stack (CR 603.3d): Bot1
+# itself, one of its own, is accepted; a Mox, neither a creature, a planeswalker, a battle nor a player, is not (CR 115.4).
+# Bot1 takes 1.
+# Then the firebreathing, "{R}: This creature gets +1/+0 until end of turn." (CR 602.1, 611.2a): two Mountains make {R}{R},
+# one activation leaves {R} (a cost of one more or one less would not), and three make it 7/4, its toughness unchanged. With
+# only Mox Pearl's {W} left, the ability can't be activated: the cost wants red. On Bot2's turn the Scourge is 4/4 again
+# (CR 514.2). It has flying (CR 702.9).
+# Scourge of Valkas {2}{R}{R}{R}: Creature - Dragon 4/4
+#   Flying
+#   Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of
+#   Dragons you control.
+#   {R}: This creature gets +1/+0 until end of turn.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Scourge of Valkas
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Dragon Engine
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+! Bot1.Hand.Scourge of Valkas.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Engine.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Scourge of Valkas.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot2.Life = 20
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Scourge of Valkas.Activate
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Pass
+? Bot1.Battlefield.Scourge of Valkas.Power = 5
+Bot1.Battlefield.Scourge of Valkas.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Scourge of Valkas.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scourge of Valkas.Power = 7
+? Bot1.Battlefield.Scourge of Valkas.Toughness = 4
+! Bot1.Battlefield.Scourge of Valkas.Activate(Mana: short)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Battlefield.Dragon Engine.Damage = 0
+Bot1.Battlefield.Scourge of Valkas.Power = 4
+Bot1.Battlefield.Scourge of Valkas.Toughness = 4
+Bot1.Battlefield.Scourge of Valkas.Keywords = Flying

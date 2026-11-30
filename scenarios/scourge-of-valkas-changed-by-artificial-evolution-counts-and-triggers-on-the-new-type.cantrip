@@ -1,0 +1,64 @@
+# Artificial Evolution replaces the creature type Dragon with Elf in Scourge of Valkas's text (CR 612.1, indefinitely), its
+# type line too: "whenever this creature or another Elf you control enters, it deals X damage to any target, where X is the
+# number of Elves you control". Llanowar Elves entering triggers it, and X counts Bot1's Elves as it resolves - 2, the Scourge
+# (now an Elf) and the Llanowar Elves - not its Dragons (none now): the Elves deal Bot2 2. As printed, an Elf entering would do
+# nothing, and with Dragon read as printed X would be 0.
+# Scourge of Valkas {2}{R}{R}{R}: Creature - Dragon 4/4
+#   Flying
+#   Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of
+#   Dragons you control.
+#   {R}: This creature gets +1/+0 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Scourge of Valkas
+Artificial Evolution
+Llanowar Elves
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scourge of Valkas.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Scourge of Valkas)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Scourge of Valkas.Subtypes = Elf
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Stack.Count = 0

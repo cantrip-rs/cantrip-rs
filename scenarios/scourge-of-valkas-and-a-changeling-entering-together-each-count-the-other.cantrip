@@ -1,0 +1,77 @@
+# Scourge of Valkas and Universal Automaton (changeling: every creature type, a Dragon too - CR 702.73a, 205.3m) enter
+# together under Living Death, with Bot2's Dragon Engine. Each sees the other enter (CR 603.6a, the newcomers are checked too): the Scourge
+# triggers twice, for itself and for the Automaton, another Dragon Bot1 controls, and not for Bot2's Engine. Each ability
+# counts both of Bot1's Dragons as it resolves (X = 2) and none of Bot2's: Bot2 takes 2 from the Scourge and 2 from the
+# Automaton, 4 in all.
+# Scourge of Valkas {2}{R}{R}{R}: Creature - Dragon 4/4
+#   Flying
+#   Whenever this creature or another Dragon you control enters, it deals X damage to any target, where X is the number of
+#   Dragons you control.
+#   {R}: This creature gets +1/+0 until end of turn.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Buried Alive
+Living Death
+Scourge of Valkas
+Universal Automaton
+Swamp x14
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Buried Alive
+Island
+Island
+Island
+Island
+Island
+Dragon Engine
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Scourge of Valkas; Universal Automaton)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Buried Alive.Cast
+Bot2.Search(Dragon Engine)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Pearl; Scourge of Valkas; Swamp; Universal Automaton
+Bot2.Battlefield = Dragon Engine; Swamp
+Bot2.Battlefield.Dragon Engine.Damage = 0
+Stack.Count = 0
