@@ -1,0 +1,40 @@
+# Malakir Rebirth with its only target illegal as it tries to resolve does not resolve (CR 608.2b, the ruling of 2020-09-25):
+# "You don't lose 2 life." Bot1 casts it on Bot2's Ornithopter and, holding priority, kills the Ornithopter with Lightning
+# Bolt in response. The Rebirth is countered on resolution: Bot1 stays at 20 and the Ornithopter, which never gained the
+# ability, stays in Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Malakir Rebirth
+Lightning Bolt
+Island x2
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Malakir Rebirth.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Malakir Rebirth; Lightning Bolt

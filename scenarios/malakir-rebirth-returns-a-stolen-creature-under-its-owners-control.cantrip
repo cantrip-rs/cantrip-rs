@@ -1,0 +1,46 @@
+# Malakir Rebirth's granted ability returns the creature "under its owner's control" (CR 110.2a, 108.3), not its
+# controller's. Bot1 takes Bot2's Ornithopter with Act of Treason, gives it the ability with Malakir Rebirth and kills it
+# with Lightning Bolt: the trigger is Bot1's (it controlled the creature as it died), but the Ornithopter comes back tapped
+# on Bot2's side.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Act of Treason
+Malakir Rebirth
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Malakir Rebirth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot2.Graveyard =

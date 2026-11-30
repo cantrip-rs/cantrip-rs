@@ -1,0 +1,52 @@
+# Malakir Rebirth, {B}: "Choose target creature. You lose 2 life. Until end of turn, that creature gains 'When this creature
+# dies, return it to the battlefield tapped under its owner's control.'" On turn 3 Bot1's Mox Pearl and Mox Ruby make no black:
+# the cast is refused as short of mana. With Mox Jet cast, it still cannot target the Mox Ruby (not a creature). Jet and Pearl
+# put {W}{B} in the pool and the cast leaves exactly {W} (CR 601.2h). It targets Bot2's Ornithopter: Bot1, the caster, loses 2
+# life (CR 119.3), Bot2 none. Lightning Bolt kills the Ornithopter and its granted ability returns it to the battlefield tapped
+# under Bot2's control (CR 603.6c, 400.7) - a new object, untapped no longer.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Malakir Rebirth
+Lightning Bolt
+Island x2
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Malakir Rebirth.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Malakir Rebirth.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Malakir Rebirth.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Graveyard =
+Bot1.Graveyard = Lightning Bolt; Malakir Rebirth

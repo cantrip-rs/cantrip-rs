@@ -1,0 +1,42 @@
+# Malakir Rebirth's effect works only once (the ruling of 2020-09-25): the creature that returns is a new object (CR 400.7)
+# without the granted ability, though the turn has not ended. Bot1 gives its Ornithopter the ability and Lightning Bolts it:
+# it returns tapped. A second Lightning Bolt the same turn kills the returned Ornithopter, and it stays in the graveyard.
+
+[Bot1 Deck]
+Ornithopter
+Mox Jet
+Mox Ruby
+Black Lotus
+Malakir Rebirth
+Lightning Bolt x2
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Malakir Rebirth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot1.Graveyard = Ornithopter; Lightning Bolt; Black Lotus; Lightning Bolt; Malakir Rebirth

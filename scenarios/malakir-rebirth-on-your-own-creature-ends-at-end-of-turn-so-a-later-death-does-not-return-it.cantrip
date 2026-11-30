@@ -1,0 +1,36 @@
+# Malakir Rebirth's granted ability lasts "until end of turn" (CR 514.2, 611.2a). On turn 1 Bot1 targets its own Ornithopter
+# and loses 2 life; nothing dies that turn. On turn 3 Lightning Bolt kills the Ornithopter, which no longer has the ability,
+# so it stays in the graveyard.
+
+[Bot1 Deck]
+Ornithopter
+Mox Jet
+Mox Ruby
+Malakir Rebirth
+Lightning Bolt
+Island x2
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Malakir Rebirth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot1.Graveyard = Ornithopter; Lightning Bolt; Malakir Rebirth
