@@ -1,0 +1,51 @@
+# Bot2 answers Bedevil by giving its Grizzly Bears hexproof (Snakeskin Veil): its only target illegal as it resolves,
+# Bedevil does nothing (CR 608.2b) and the Bears stay, with the Veil's +1/+1 counter.
+# Bedevil {B}{B}{R}: Instant
+#   Destroy target artifact, creature, or planeswalker.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Ruby
+Bedevil
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Emerald
+Grizzly Bears
+Snakeskin Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Bedevil.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Snakeskin Veil.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Bedevil

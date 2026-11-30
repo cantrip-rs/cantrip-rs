@@ -1,0 +1,65 @@
+# Bedevil's target is an artifact, a creature or a planeswalker (CR 115.1): Bot2's Forest (a land), Bot2's Glorious
+# Anthem (an enchantment), Bot1's own Invasion of Ixalan (a battle) and either player are refused while legal targets
+# exist; Bot1's own Mox Sapphire, a noncreature artifact, is accepted and destroyed (CR 701.8a).
+# Bedevil {B}{B}{R}: Instant
+#   Destroy target artifact, creature, or planeswalker.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Invasion of Ixalan
+Bedevil
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Mox Pearl
+Glorious Anthem
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Invasion of Ixalan.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Bedevil.Cast(Bot2.Battlefield.Forest)
+! Bot1.Hand.Bedevil.Cast(Bot2.Battlefield.Glorious Anthem)
+! Bot1.Hand.Bedevil.Cast(Bot1.Battlefield.Invasion of Ixalan)
+! Bot1.Hand.Bedevil.Cast(Bot2)
+! Bot1.Hand.Bedevil.Cast(Bot1)
+Bot1.Hand.Bedevil.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Sapphire = (absent)
+Bot1.Graveyard = Bedevil; Mox Sapphire
+Bot2.Battlefield.Count = 4

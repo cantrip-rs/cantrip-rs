@@ -1,0 +1,6 @@
+{
+  "name": "Bedevil",
+  "manaCost": "{B}{B}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact, creature, or planeswalker."
+}

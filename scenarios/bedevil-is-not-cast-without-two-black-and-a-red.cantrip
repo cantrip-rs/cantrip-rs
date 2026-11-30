@@ -1,0 +1,38 @@
+# Bedevil costs {B}{B}{R} (CR 202.1a): with only Mox Jet and two Mox Rubies untapped ({B}{R}{R}) it is not offered, and
+# with only three Mox Jets untapped ({B}{B}{B}; the Rubies tapped in the upkeep, their mana gone) it is not offered
+# either. Each refusal is judged again with mana to spare, so it is the cost that refuses it.
+# Bedevil {B}{B}{R}: Instant
+#   Destroy target artifact, creature, or planeswalker.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Jet
+Bedevil
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Hand.Bedevil.Cast(Bot1.Battlefield.Mox Jet; Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Bedevil.Cast(Bot1.Battlefield.Mox Ruby#1; Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 3
