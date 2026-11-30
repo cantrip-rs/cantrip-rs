@@ -1,0 +1,88 @@
+# All Is Dust sacrifices every player's colored permanents at the same time (the ruling; CR 101.4, 701.21a), so every
+# leaves-the-battlefield ability sees all of them go, its own source among them (CR 603.10a). The opponent's Blood Artist
+# entered before two Crimson Kobolds (red by their color indicator, though they cost {0}) and dies with them: it triggers
+# for each of the three, so its controller gains 3 and the caster loses 3. The caster's Blood Spatter Analysis (black and
+# red) is sacrificed with them and triggers once for the one event, milling one card (the Plains). Sacrificed one at a
+# time, the first permanent of each player gone, neither would see the rest. The caster's Forsaken Monument gains 2 life as
+# All Is Dust is cast: it is a colorless spell (CR 105.2c). The colorless permanents stay: Wastes, Moxen, the Monument and
+# the opponent's Ornithopter.
+
+[Bot1 Deck]
+Wastes
+Black Lotus
+Mox Jet
+Mox Ruby
+Forsaken Monument
+Blood Spatter Analysis
+All Is Dust
+Wastes
+Wastes
+Plains
+Island x10
+
+[Bot2 Deck]
+Swamp
+Swamp
+Blood Artist
+Crimson Kobolds
+Crimson Kobolds
+Ornithopter
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Forsaken Monument.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Blood Spatter Analysis.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Blood Artist.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.All Is Dust.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot2.Target(Bot1)
+Bot2.Target(Bot1)
+Bot2.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forsaken Monument; Mox Jet; Mox Ruby; Wastes; Wastes; Wastes
+Bot1.Graveyard = Plains; All Is Dust; Blood Spatter Analysis; Black Lotus
+Bot1.Life = 19
+Bot2.Battlefield = Ornithopter; Swamp; Swamp
+Bot2.Graveyard = Crimson Kobolds; Crimson Kobolds; Blood Artist
+Bot2.Life = 23

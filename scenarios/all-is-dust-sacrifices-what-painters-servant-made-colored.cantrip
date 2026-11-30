@@ -1,0 +1,68 @@
+# All Is Dust reads each permanent's colors as it resolves, through the layers (CR 105.2, 613.1e): Painter's Servant makes
+# every permanent blue in addition to its other colors, so the basic lands, the Moxen and the opponent's Memnite, all
+# colorless as printed, are one or more colors and are sacrificed with the Servant itself - all at once, so the Servant
+# leaving does not make the rest colorless first. Hithlain Rope is blue too but "can't be sacrificed" (CR 101.2), and
+# stays: All Is Dust sacrifices, it does not move what it cannot sacrifice.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Black Lotus
+Painter's Servant
+Hithlain Rope
+All Is Dust
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island
+Island
+Memnite
+Island x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot1.Colors(Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Hithlain Rope.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot2.Battlefield.Memnite.Colors = Blue
+? Bot1.Battlefield.Hithlain Rope.Colors = Blue
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.All Is Dust.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Hithlain Rope
+Bot1.Graveyard = All Is Dust; Swamp; Swamp; Painter's Servant; Mox Jet; Mox Jet; Swamp; Black Lotus
+Bot2.Battlefield =
+Bot2.Graveyard = Island; Memnite; Island

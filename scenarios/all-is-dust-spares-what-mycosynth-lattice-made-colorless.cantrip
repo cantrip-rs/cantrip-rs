@@ -1,0 +1,81 @@
+# All Is Dust reads each permanent's colors as it resolves, through the layers (CR 105.2, 613.1e): under Mycosynth Lattice
+# every permanent is colorless, so the caster's Crimson Kobolds (red by its color indicator) and the opponent's Tarmogoyf
+# (green by its mana cost) are not one or more colors and stay. All Is Dust is a sorcery - not castable on the opponent's
+# turn (CR 307.1) - and a kindred one (CR 308.1): once it is in the graveyard beside the two Black Lotuses, Tarmogoyf counts
+# three card types, artifact, kindred and sorcery, and is 3/4 (1/2 before, with the Lotus alone).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Black Lotus
+Crimson Kobolds
+All Is Dust
+Swamp
+Island x10
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mycosynth Lattice
+Tarmogoyf
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mycosynth Lattice.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot2.Hand.Tarmogoyf.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot2.Pass
+! Bot1.Hand.All Is Dust.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Battlefield.Crimson Kobolds.Colors = (absent)
+? Bot2.Battlefield.Tarmogoyf.Colors = (absent)
+? Bot2.Battlefield.Tarmogoyf.Power = 1
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.All Is Dust.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Crimson Kobolds; Mox Jet; Mox Jet; Swamp; Swamp
+Bot1.Graveyard = All Is Dust; Black Lotus
+Bot2.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Mycosynth Lattice; Tarmogoyf
+Bot2.Battlefield.Tarmogoyf.Power = 3
+Bot2.Battlefield.Tarmogoyf.Toughness = 4

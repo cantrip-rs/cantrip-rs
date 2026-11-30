@@ -1,0 +1,91 @@
+# All Is Dust {7}: Kindred Sorcery — Eldrazi. "Each player sacrifices all permanents they control that are one or more
+# colors." Both players hold colored permanents of every kind and colorless ones beside them: the caster a black artifact
+# creature (Monoist Sentry) and a black enchantment (Bad Moon); the opponent an indestructible red creature (Hazoret), a
+# red-green planeswalker (Wrenn and Six) and a green land (Dryad Arbor, a land with a color indicator). Every one of those
+# is sacrificed (CR 105.2, 701.21a); sacrifice is not destruction, so indestructible saves nothing (the ruling). The
+# colorless ones stay: basic lands and Moxen (lands have no color, the rulings), a colorless artifact creature (Memnite)
+# and a face-down manifested creature (CR 708.2a: no mana cost, so colorless). All Is Dust is paid from eight black mana:
+# one is left, so it costs seven; on the stack it is an Eldrazi (CR 308.2).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Black Lotus
+Monoist Sentry
+Bad Moon
+All Is Dust
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Dryad Arbor
+Forest
+Mox Ruby
+Mox Emerald
+Hazoret, Godseeker
+Wrenn and Six
+Memnite
+Manifest Dread
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Monoist Sentry.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot1.Hand.Bad Moon.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Hazoret, Godseeker.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot2.Hand.Manifest Dread.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Dryad Arbor.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.All Is Dust.Cast
+? Bot1.Mana = {B}
+? Stack.All Is Dust.Subtypes = Eldrazi
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Jet; Swamp; Swamp; Swamp
+Bot1.Graveyard = All Is Dust; Bad Moon; Monoist Sentry; Black Lotus
+Bot2.Battlefield = ; Forest; Memnite; Mox Emerald; Mox Ruby
+Bot2.Battlefield..FaceDown = true
+Bot2.Graveyard = Wrenn and Six; Hazoret, Godseeker; Dryad Arbor; Manifest Dread; Island
