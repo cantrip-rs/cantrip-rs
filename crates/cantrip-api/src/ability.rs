@@ -1551,6 +1551,19 @@ mod tests {
         assert!(c.tap && c.mana == generic(1));
     }
 
+    /// Devotion's measure (CR 700.5): each symbol that is one of the colors once - hybrid of two of them, Phyrexian and {2/C}
+    /// included - numeric, colorless and other colors' symbols not.
+    #[test]
+    fn symbols_among_colors_count_each_symbol_once() {
+        let c = mana("{3}{W/B}{W}{B}{2/B}{B/P}{R/G}{C/W}{C}");
+        let white_and_black = ColorSet::of(Color::White).with(Color::Black);
+        assert_eq!(c.symbols_among(white_and_black), 6);
+        assert_eq!(c.symbols_of(Color::White), 3);
+        assert_eq!(c.symbols_of(Color::Black), 4);
+        assert_eq!(c.symbols_among(ColorSet::of(Color::Red).with(Color::Green)), 1);
+        assert_eq!(c.symbols_of(Color::Blue), 0);
+    }
+
     #[test]
     fn costs_join() {
         let c = TAP.and(life(1)).and(SACRIFICE_THIS);

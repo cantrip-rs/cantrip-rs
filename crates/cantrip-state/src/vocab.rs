@@ -535,11 +535,16 @@ impl ManaCost {
     /// Its mana symbols of `color` (CR 107.4, 202.2): hybrid ({U/R}, {2/U}, {C/U}) and Phyrexian symbols of the color each
     /// count once, numeric and other colors' symbols not.
     pub fn symbols_of(&self, color: Color) -> u32 {
-        let mana = color.mana();
-        self.symbols[mana as usize]
-            + self.hybrid.iter().flatten().filter(|(a, b)| *a == mana || *b == mana).count() as u32
-            + self.phyrexian[mana as usize]
-            + self.twobrid[mana as usize]
+        self.symbols_among(ColorSet::of(color))
+    }
+
+    /// Its mana symbols that are any of `colors` (CR 107.4, 202.2), what "devotion to [color 1] and [color 2]" counts (CR
+    /// 700.5: symbols that are "[color 1], [color 2], or both colors"): a hybrid symbol of two of them ({W/B}) once, numeric
+    /// symbols and other colors' not.
+    pub fn symbols_among(&self, colors: ColorSet) -> u32 {
+        let among = |mana: Mana| colors.iter().any(|c| c.mana() == mana);
+        colors.iter().map(|c| c.mana() as usize).map(|i| self.symbols[i] + self.phyrexian[i] + self.twobrid[i]).sum::<u32>()
+            + self.hybrid.iter().flatten().filter(|(a, b)| among(*a) || among(*b)).count() as u32
     }
 
     pub fn mana_value(&self) -> u32 {
