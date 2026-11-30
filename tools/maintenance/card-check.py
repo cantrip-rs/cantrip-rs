@@ -423,7 +423,8 @@ def rebreak_of(args, dirty, marker):
 
 def cmd_note(args):
     ledger, current = load(args.card), inputs(args.card)
-    if args.replace:
+    if args.replace is not None:  # `note "Card" --replace "text"` and `note "Card" "text" --replace` both
+        args.text = args.text or args.replace
         # A note is about the files it was written on; once they change it is read again and either still holds
         # (written afresh here) or does not (left out). The ledger is never edited by hand to be rid of one.
         gone = [n for n in ledger["notes"] if stale(n, current, ("impl", "scen"))]
@@ -525,8 +526,8 @@ def main():
     p = sub.add_parser("note", help="record something checked by reading")
     p.add_argument("card")
     p.add_argument("text", nargs="?", default="")
-    p.add_argument("--replace", action="store_true", help="drop the DIRTY notes (written before an edit); the text, "
-                   "if given, is what still holds of them")
+    p.add_argument("--replace", nargs="?", const="", default=None, metavar="TEXT",
+                   help="drop the DIRTY notes (written before an edit); the text, if given, is what still holds of them")
     args = parser.parse_args()
     return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "breaks": cmd_breaks, "rebreak": cmd_rebreak,
             "wait": cmd_wait,
