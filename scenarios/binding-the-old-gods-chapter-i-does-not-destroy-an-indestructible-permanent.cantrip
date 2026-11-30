@@ -1,0 +1,62 @@
+# Binding the Old Gods' chapter I destroys (CR 701.8): its target, Bot2's Vibranium Energy Daggers (an indestructible
+# Equipment, a noncreature artifact), is chosen over Bot2's Mox Ruby and is not destroyed (CR 702.12b); nothing goes to a
+# graveyard or to exile, and the Saga stays with its lore counter. Bot2's Darksteel Citadel, an artifact that is also a
+# land, is refused as a target: "nonland" excludes every land, whatever its other types (CR 300.2, 115.1).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Binding the Old Gods
+Island x2
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Vibranium Energy Daggers
+Darksteel Citadel
+Island x4
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Vibranium Energy Daggers.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Binding the Old Gods.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Target(Bot2.Battlefield.Vibranium Energy Daggers)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Darksteel Citadel; Mox Ruby; Vibranium Energy Daggers
+Bot2.Graveyard =
+Exile =
+Bot1.Battlefield.Binding the Old Gods.Counters.Lore = 1

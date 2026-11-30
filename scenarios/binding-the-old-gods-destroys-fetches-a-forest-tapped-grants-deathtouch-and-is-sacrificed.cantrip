@@ -1,0 +1,119 @@
+# Binding the Old Gods, cast on turn 3. Its cost {2}{B}{G}: refused with four untapped Moxen and no black one (Emerald, Pearl,
+# Sapphire, Ruby), then paid exactly from Jet, Emerald, Pearl and Sapphire - the pool left empty and the Ruby untapped.
+# I (as it enters, turn 3): destroy target nonland permanent an opponent controls - Bot1's own Memnite and Bot2's Island
+# are refused, Bot2's Crimson Kobolds (a creature, not an artifact) are chosen and destroyed, Bot2's Mox Sapphire and Memnite
+# stay (CR 701.8).
+# II (after Bot1's draw step on turn 5, CR 714.3c): search for a Forest card - a Plains is refused, the nonbasic Stomping
+# Ground (a Forest) is found and put onto the battlefield tapped though its 2 life is paid, before the shuffle (the shuffle
+# count still 0 at its question); Bot2's Forest stays in Bot2's library (CR 701.23, 205.3i).
+# III (turn 7): creatures Bot1 controls gain deathtouch until end of turn - Bot1's Memnite has it, Bot2's Memnite does not,
+# an Ornithopter cast after it resolved does not (the set fixed as it resolves, CR 611.2c), and on Bot2's turn 8 Memnite
+# has it no longer. The Saga is still on the battlefield while III is on the stack and sacrificed once it has resolved
+# (CR 714.4).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Binding the Old Gods
+Memnite
+Ornithopter
+Island x3
+Plains
+Stomping Ground
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Memnite
+Crimson Kobolds
+Island x4
+Island x6
+Forest
+Island x6
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Binding the Old Gods.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Binding the Old Gods.Cast
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Crimson Kobolds)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Crimson Kobolds
+? Bot2.Battlefield = Island; Memnite; Mox Sapphire
+? Bot1.Battlefield.Binding the Old Gods.Counters.Lore = 1
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Binding the Old Gods.Counters.Lore = 1
+? Bot1.Battlefield.Stomping Ground = (absent)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Binding the Old Gods.Counters.Lore = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains)
+Bot1.Search(Stomping Ground)
+? Bot1.Shuffles = 0
+Bot1.PayCost
+? Bot1.Battlefield.Stomping Ground.Tapped = true
+? Bot1.Shuffles = 1
+? Bot1.Life = 18
+[T7 Bot1.Main1]
+? Stack.Count = 1
+? Bot1.Battlefield.Binding the Old Gods.Counters.Lore = 3
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Graveyard = Binding the Old Gods
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T8 Bot2.Upkeep]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Binding the Old Gods
+Bot2.Library.Forest.Colors =
+Bot1.Battlefield.Memnite.Keywords = (absent)
