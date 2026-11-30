@@ -1,0 +1,35 @@
+# Tainted Wood's "Activate only if you control a Swamp" names a land type, which Magical Hack changes (CR 612.2): once its
+# Swamp is Island, Bot1's own Swamp (turn 3) no longer enables {B} or {G}, and an Island (turn 5) does.
+
+[Bot1 Deck]
+Tainted Wood
+Mox Sapphire
+Magical Hack
+Swamp
+Island
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Tainted Wood.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Tainted Wood)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Black)
+! Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Green)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Tainted Wood.Tapped = true
+Bot1.Graveyard = Magical Hack

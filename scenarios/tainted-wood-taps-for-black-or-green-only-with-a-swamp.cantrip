@@ -1,0 +1,27 @@
+# Tainted Wood: "{T}: Add {C}." always; "{T}: Add {B} or {G}. Activate only if you control a Swamp." Alone it makes only
+# {C} (black and green refused); with a Swamp it makes {B} and no other color. ({G} with a Swamp: the other scenario.)
+
+[Bot1 Deck]
+Tainted Wood
+Swamp
+Plains x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Tainted Wood.Play
+! Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Black)
+! Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Green)
+Bot1.Battlefield.Tainted Wood.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: White)
+! Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Red)
+! Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Blue)
+Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Tainted Wood.Tapped = true

@@ -1,0 +1,24 @@
+# "You control": Bot2's Swamp (turn 2) does not enable Bot1's {B} or {G}; Bot1's own Swamp does, and it makes {G}.
+
+[Bot1 Deck]
+Tainted Wood
+Swamp
+Plains x18
+
+[Bot2 Deck]
+Swamp
+Plains x19
+
+[Actions]
+Bot1.Hand.Tainted Wood.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Black)
+! Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Green)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Tainted Wood.Activate(Ability: {B} or {G}; Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Tainted Wood.Tapped = true

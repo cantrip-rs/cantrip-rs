@@ -1,0 +1,5 @@
+{
+  "name": "Tainted Wood",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Add {B} or {G}. Activate only if you control a Swamp."
+}
