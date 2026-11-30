@@ -293,6 +293,17 @@ pub fn this_while_you_celebrate(q: &dyn LayerQuery, source: ObjectId, affected: 
     source == affected && celebration(q.history(), q.state().obj(source).controller)
 }
 
+/// "If you created a token this turn" (CR 111.2, 701.7a): `player` created a token this turn - its creator is its owner - whatever
+/// has happened to it since: one that has since left the battlefield, or was created before the permanent that asks entered, still
+/// counts. A copy of a permanent spell that becomes a token as it resolves was not created (CR 608.3f, 111.13). Idol of Oblivion
+/// and Bennie Bracks, Zoologist ask it; Mirrormind Crown and Moonlit Meditation ("the first time you would create one or more
+/// tokens each turn") ask whether there was none.
+pub fn created_a_token_this_turn(q: &dyn Query, player: PlayerId) -> bool {
+    q.history()
+        .select(EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield).reason(ZoneReason::Created).this_turn())
+        .any(|r| crate::triggers::created_by(q, player, &r.event).is_some())
+}
+
 /// The number of permanents `player` has sacrificed this turn (CR 701.21a): every permanent that went from the battlefield to a
 /// graveyard as a sacrifice this turn, token or not, under that player's control as it left. Asked of the history (CR 603.10a).
 /// Obsessive Pursuit counts them; Phoenix Fleet Airship asks whether there was one ("if you sacrificed a permanent this turn").

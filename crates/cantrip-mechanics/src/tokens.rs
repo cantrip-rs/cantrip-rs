@@ -1152,6 +1152,15 @@ pub fn create_a_3_3_elephant(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     Ok(())
 }
 
+/// The 10/10 colorless Eldrazi creature token. Idol of Oblivion, Desolation Twin and Ulamog's Dreadsire make it.
+pub static ELDRAZI_10_10: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(10),
+    toughness: Some(10),
+    ..token!(Eldrazi)
+};
+
 /// The 2/2 red Mutant creature token. Jennika, Bad Apple Big Sister, Mighty Mutanimals, Sally Pride, Slash, Turtle Blimp, Wooden
 /// Cane, Old Hob and Splinter & Leo make it.
 pub static MUTANT: CardDef = CardDef {
