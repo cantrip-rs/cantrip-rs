@@ -1,0 +1,62 @@
+# Browser
+# Borne Upon a Wind lets its caster cast spells as though they had flash this turn, and nothing else (the 2023-06-16
+# ruling; CR 702.8a, 514.2). Bot1 casts it in its own upkeep on turn 5, where sorcery timing is out of reach (CR 307.5),
+# and draws a Mountain. In that upkeep it casts Boltwave (a sorcery: the permission is there), but cannot play the
+# Mountain (a land is played, never cast, CR 305.1), activate Paradise Mantle's equip ability or Wrenn and Six's loyalty
+# ability: abilities that may be activated only as a sorcery stay so (CR 702.6a, 606.3). On Bot2's turn 6 the effect has
+# ended with turn 5's cleanup step: the second Boltwave, drawn on turn 5, cannot be cast. The permission sits on no
+# object, so Bot1's page says it beside its life total from the resolution to the turn's end, and nothing before or after.
+
+[Bot1 Deck]
+Tropical Island
+Mox Ruby
+Ornithopter
+Paradise Mantle
+Wrenn and Six
+Island
+Boltwave
+Borne Upon a Wind
+Mountain
+Boltwave
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Battlefield.Tropical Island.Activate(Ability: {G})
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Upkeep]
+? Client.Bot1.Facts =
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Tropical Island.Activate(Ability: {U})
+Bot1.Hand.Borne Upon a Wind.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Boltwave; Mountain
+? Client.Bot1.Facts = You may cast spells as though they had flash this turn
+! Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Paradise Mantle.Activate
+! Bot1.Battlefield.Wrenn and Six.Activate(Ability: +1)
+Bot1.Hand.Boltwave.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T6 Bot2.Upkeep]
+! Bot1.Hand.Boltwave.Cast
+? Client.Bot1.Facts =
+
+[Expect]
+Turn = 6
+Bot2.Life = 17
+Bot1.Hand = Boltwave; Mountain
+Client.Bot1.Facts =

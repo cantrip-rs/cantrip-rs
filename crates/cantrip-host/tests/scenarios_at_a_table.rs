@@ -1054,6 +1054,21 @@ fn teferis_sorcery_flash_permission_is_shown_to_both_seats() {
     );
 }
 
+/// Borne Upon a Wind's "you may cast spells this turn as though they had flash" is said beside Bot1's life total - "You" to
+/// Bot1, "They" to Bot2 - from its resolution on turn 5 to that turn's end, and gone on turn 6.
+#[test]
+fn borne_upon_a_winds_flash_permission_is_shown_to_both_seats_for_the_turn() {
+    let both = (
+        Some("You may cast spells as though they had flash this turn.".to_string()),
+        Some("They may cast spells as though they had flash this turn.".to_string()),
+    );
+    assert_eq!(
+        flash_permission_lines("borne-upon-a-wind-gives-spells-only-and-ends-with-the-turn"),
+        [(None, None), both, (None, None)],
+        "the permission was shown from Borne's resolution to the turn's end"
+    );
+}
+
 /// A delayed ability waiting for a step of its controller's next turn (Kav Landseeker's) is said for where things stand: from
 /// turn 3, when it is made, through the turn Bot1 skips with Time Vault (turn 5, not taken, CR 614.10a), Bot1 is told "on your
 /// next turn" and Bot2 "on their next turn"; during turn 6, the turn it waits for, both are told "this turn's end step", not

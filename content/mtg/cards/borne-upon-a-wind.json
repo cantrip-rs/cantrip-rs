@@ -1,0 +1,6 @@
+{
+  "name": "Borne Upon a Wind",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "You may cast spells this turn as though they had flash.\nDraw a card."
+}

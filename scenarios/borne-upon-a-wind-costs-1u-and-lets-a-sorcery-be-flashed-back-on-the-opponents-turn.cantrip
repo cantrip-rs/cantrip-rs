@@ -1,0 +1,57 @@
+# Borne Upon a Wind costs {1}{U}, and its permission reaches a spell cast from wherever something else lets it be cast
+# (CR 601.3, 702.34a). On turn 1, with only Mox Sapphire untapped (one mana short), it cannot be cast. On Bot2's upkeep
+# (turn 2) Bot1 taps Mox Sapphire and Mox Jet first and casts it from that {U}{B}: the pool is empty after, so the cost
+# is two mana with one generic. It resolves (Bot1 draws the Island), and in the next step, Bot2's draw step - the
+# permission lasts the turn, not the step it began in - Bot1 casts Duel Tactics, a sorcery in its graveyard, by flashback,
+# off Black Lotus; it deals 1 damage to Ornithopter and is exiled.
+
+[Bot1 Deck]
+Mountain
+Ornithopter
+Duel Tactics
+Mox Sapphire
+Borne Upon a Wind
+Mox Jet
+Black Lotus
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Duel Tactics.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Borne Upon a Wind.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Borne Upon a Wind.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island
+[T2 Bot2.Draw]
+Bot1.Graveyard.Duel Tactics.Cast(Bot1.Battlefield.Ornithopter; Ability: Flashback)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Step = Draw
+Stack.Count = 0
+Exile = Duel Tactics
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Graveyard = Black Lotus; Borne Upon a Wind

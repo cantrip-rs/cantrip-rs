@@ -1,0 +1,57 @@
+# Borne Upon a Wind: "You may cast spells this turn as though they had flash. Draw a card." Bot1 casts it on Bot2's upkeep
+# (turn 2) from a pool of exactly {U}{U} - Island and Mox Sapphire tapped first - and the pool is empty after the cast: the
+# cost is two mana, one of them blue (a red or black symbol could not be paid from it). While it is still on the stack
+# Llanowar Elves cannot be cast (the permission begins only as it resolves). It resolves: Bot1 draws Duress, the next card
+# of the library, and nothing more. Bot2, on its own upkeep, still cannot cast its sorcery: the permission is Bot1's alone.
+# Then Bot1 casts, on the opponent's turn, a sorcery (Duress), a creature (Llanowar Elves) on top of it while it waits on
+# the stack, and an artifact (Mox Pearl) on top of both (CR 702.8a, 304.5, 601.3); all three resolve, Duress taking
+# Bot2's Lightning Bolt.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Borne Upon a Wind
+Llanowar Elves
+Mox Pearl
+Duress
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Boltwave
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Borne Upon a Wind.Cast
+? Bot1.Mana =
+! Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Duress; Llanowar Elves; Mox Pearl
+! Bot2.Hand.Boltwave.Cast
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 3
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Turn = 2
+Step = Upkeep
+Stack.Count = 0
+Bot1.Hand =
+Bot1.Battlefield.Llanowar Elves.Types = Creature
+Bot1.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Graveyard = Duress; Borne Upon a Wind
+Bot2.Graveyard = Lightning Bolt
