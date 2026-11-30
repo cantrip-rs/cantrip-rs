@@ -1,0 +1,83 @@
+# Vanquisher's Banner chooses Goblin as it enters (CR 614.12a), cast on turn one from six colorless mana (Sol Ring's one left
+# after Mana Vault, Mana Vault's three, Ancient Tomb's two), so its {5} leaves exactly {C} and a colored cost could not be paid.
+# Bot1's Raging Goblin, cast after it, draws exactly one card (CR 603.2) and is a 2/2 (CR 613.4c); Bot1's Memnite, a
+# creature spell of another type, draws nothing and stays 1/1; Bot2's Raging Goblin, a Goblin creature spell Bot1 did not
+# cast, draws Bot1 nothing and stays 1/1, a creature of the type Bot1 does not control; and Bot1's Tarfire on turn three,
+# a Goblin spell that is not a creature spell (Kindred Instant - Goblin, CR 308.1), draws nothing. Bot1's library starts
+# at 14 (Memnite, Tarfire, then Islands): one card for the Raging Goblin, one for the turn-three draw step.
+# Vanquisher's Banner {5}: Artifact
+#   As this artifact enters, choose a creature type.
+#   Creatures you control of the chosen type get +1/+1.
+#   Whenever you cast a creature spell of the chosen type, draw a card.
+
+[Bot1 Deck]
+Vanquisher's Banner
+Ancient Tomb
+Mox Jet
+Sol Ring
+Mana Vault
+Mox Ruby
+Raging Goblin
+Memnite
+Tarfire
+Island x12
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x18
+
+[Actions]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Ancient Tomb.Activate
+Bot1.Hand.Vanquisher's Banner.Cast
+? Bot1.Mana = {C}
+Bot1.Modes(Goblin)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+? Bot1.Library.Count = 14
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Library.Count = 13
+? Bot1.Hand = Memnite
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 13
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 13
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tarfire.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Raging Goblin.Toughness = 1
