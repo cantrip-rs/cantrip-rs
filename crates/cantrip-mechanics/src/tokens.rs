@@ -1718,6 +1718,18 @@ pub static FAERIE_BLUE_BLACK: CardDef = CardDef {
     ..token!(Faerie)
 };
 
+/// The 1/1 black Faerie Rogue creature token with flying (CR 111.1, 111.4). Bitterblossom, Alela, Cunning Conqueror and
+/// Violet Pall make it.
+pub static FAERIE_ROGUE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Faerie Rogue)
+};
+
 /// The 1/1 blue Merfolk creature token. Namora, the Sea Queen, Namor, the Sub-Mariner and A Killer Among Us make it.
 pub static MERFOLK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Blue)),
