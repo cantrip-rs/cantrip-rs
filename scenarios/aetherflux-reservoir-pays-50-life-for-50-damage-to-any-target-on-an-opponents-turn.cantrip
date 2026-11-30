@@ -1,0 +1,65 @@
+# Aetherflux Reservoir: "Pay 50 life: This artifact deals 50 damage to any target" (CR 119.4, 602.2, 115.4, 120.3). The
+# ability has no {T} and no timing restriction (CR 117.1b), so Bot1 activates it three times in Bot2's end step: at
+# Liliana of the Veil (loyalty 3, put into the graveyard with no loyalty left, CR 704.5i), at Memnite (lethal damage,
+# CR 704.5g) and at Bot2 itself, 60 - 50 = 10 (49 or 51 damage would leave 11 or 9). Each activation pays exactly 50 life,
+# 199 - 150 = 49. At 49 life it can no longer be activated: a player can't pay more life than they have (CR 119.4).
+# Bot2's own spells - Black Lotus, Memnite, Liliana - leave Bot1's life alone: they are not Bot1's casts.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Aetherflux Reservoir
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Liliana of the Veil
+Island x20
+
+[Life]
+Bot1: 199
+Bot2: 60
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aetherflux Reservoir.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+[T2 Bot2.End]
+? Bot1.Life = 199
+Bot1.Battlefield.Aetherflux Reservoir.Activate(Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Liliana of the Veil = (absent)
+? Bot1.Life = 149
+Bot1.Battlefield.Aetherflux Reservoir.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 99
+Bot1.Battlefield.Aetherflux Reservoir.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 49
+? Bot2.Life = 10
+! Bot1.Battlefield.Aetherflux Reservoir.Activate(Bot2)
+? Turn = 2
+? Step = End
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 49
+Bot2.Life = 10
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Memnite; Liliana of the Veil; Black Lotus

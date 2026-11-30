@@ -1,0 +1,46 @@
+# Aetherflux Reservoir: a copy of a spell is not cast (CR 707.10, 702.40a), so a storm copy neither triggers "whenever you
+# cast a spell" nor counts among "each spell you've cast this turn". Turn 1 casts Black Lotus and the Reservoir off Lotus
+# and an Island. Turn 3: Memnite (+1) and Ornithopter (+2), then Brain Freeze, the third spell, at Bot2. Its storm trigger
+# is put on the stack over the Reservoir's, so the two copies are made before the Reservoir's trigger resolves, and that
+# trigger still counts three spells: 20 + 1 + 2 + 3 = 26 (copies that triggered would make it 32; copies counted as cast,
+# 28). The three Brain Freezes mill Bot2 nine cards: library 30 - 7 - 1 - 9 = 13.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Aetherflux Reservoir
+Memnite
+Ornithopter
+Brain Freeze
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aetherflux Reservoir.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Brain Freeze.Cast(Bot2)
+Bot1.Triggers(Aetherflux Reservoir; Brain Freeze)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot2.Library.Count = 13

@@ -1,0 +1,55 @@
+# Aetherflux Reservoir: "Whenever you cast a spell, you gain 1 life for each spell you've cast this turn" (CR 601.2i, 603.2,
+# 119.3). Turn 1: Black Lotus and Mox Pearl are cast before it is on the battlefield, and it is cast itself (the third
+# spell) without triggering for its own cast (rulings); Memnite, the fourth spell, gains 4 - the spells cast before the
+# Reservoir entered, and the Reservoir, count: 24. Its cost {4} is paid exactly by Lotus's three and the Mox's one.
+# Turn 3 starts the count over: Ornithopter is the first spell (+1); Bot2 casts Opt in response, whose cast neither
+# triggers Bot1's Reservoir nor counts for it - "you" are its controller - so the trigger still gains 1; Mox Ruby the
+# second (+2) and Mox Jet the third (+3): 24 + 1 + 2 + 3 = 30. Counting every player's spells would make it 33, a trigger
+# on Opt 31, and a count over the whole game 24 + 5 + 6 + 7.
+
+[Bot1 Deck]
+Aetherflux Reservoir
+Black Lotus
+Mox Pearl
+Memnite
+Ornithopter
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Opt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aetherflux Reservoir.Cast
+? Bot1.Mana =
+Bot1.Pass
+? Bot1.Life = 20
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+? Bot1.Life = 24
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+? Stack.Count = 3
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 27
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 30
+Bot2.Life = 20

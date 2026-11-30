@@ -1,0 +1,37 @@
+# Aetherflux Reservoir counts the spells you've cast as its trigger resolves, not as it triggers (CR 608.2h; the ruling's
+# own example: "if you cast a spell, then respond to the triggered ability with a second spell, you'll gain 4 life total").
+# Turn 1 casts Black Lotus and the Reservoir off Lotus and an Island. Turn 3: Memnite is the first spell and triggers;
+# Bot1 holds priority and casts Opt over that trigger, the second spell, which triggers again. The second trigger
+# resolves first and gains 2; then Opt; then the first trigger, which also sees two spells: 20 + 2 + 2 = 24. A count
+# taken as each triggered would give 23.
+
+[Bot1 Deck]
+Aetherflux Reservoir
+Black Lotus
+Island
+Memnite
+Opt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aetherflux Reservoir.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+? Stack.Count = 4
+? Bot1.Life = 20
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
