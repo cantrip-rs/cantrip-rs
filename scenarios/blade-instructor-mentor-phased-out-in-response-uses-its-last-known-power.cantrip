@@ -1,0 +1,84 @@
+# Mentor when the creature with mentor phases out in response: a phased-out permanent is treated as though it does not exist
+# (CR 702.26b, 702.26d), so the target is judged on resolution against the mentor's power as it last existed phased in (CR 113.7a,
+# 608.2b, 608.2h; the mentor ruling for a creature that has left) - not as it would be were it phased in now.
+# Bot1 casts Crusade and Blade Instructor (3/1, 4/2 with Crusade) on turn 1 and Kalonian Tusker (3/3, green) on turn 3. On turn 5
+# both attack; mentor targets the Tusker (3 < 4). With the trigger on the stack Bot2 puts Talon Gates of Madara onto the
+# battlefield from its hand for {4}; its trigger phases Blade Instructor out while Crusade still pumps it (still 4/2 as the
+# dump reads it, Crusade's static applying to it phased out); then, with mentor still on the stack, Bot2 destroys Crusade with
+# Disenchant, which would leave the Instructor 3/1 were it phased in. As mentor resolves, the Tusker's power 3 is less than the
+# Instructor's last known power 4: the target is legal and the Tusker gets the counter.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Crusade
+Blade Instructor
+Kalonian Tusker
+Plains x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Talon Gates of Madara
+Disenchant
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Crusade.Cast
+Bot1.Hand.Blade Instructor.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Kalonian Tusker.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Blade Instructor > Bot2; Kalonian Tusker > Bot2)
+Bot2.Hand.Talon Gates of Madara.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Target(Bot1.Battlefield.Blade Instructor)
+Bot2.Pass
+? Bot1.PhasedOut.Blade Instructor.Power = 4
+? Bot1.Graveyard.Count = 1
+? Stack = Blade Instructor
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Crusade)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+? Stack = Disenchant; Blade Instructor
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.PhasedOut.Count = 1
+Bot1.PhasedOut.Blade Instructor.Power = 3
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard.Crusade.Colors = White
+Bot1.Battlefield.Kalonian Tusker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kalonian Tusker.Power = 4

@@ -514,8 +514,11 @@ impl Query for Reader<'_> {
         self.cards.get(id)
     }
 
+    /// As the game's own queries read it (`Game`, `Cx`): a phased-out permanent as it last existed phased in, which is
+    /// what a target's filter re-checked on resolution reads of a source that has phased out (CR 608.2b, 608.2h, 113.7a,
+    /// 702.26b) - not the live projection, which other permanents' static abilities still change.
     fn chars(&self, id: ObjectId) -> Chars {
-        layers::chars(self.cards, self.state, self.events, id)
+        layers::source_chars(self.cards, self.state, self.events, id)
     }
 
     fn token_chars(&self, card: CardId, copy: Option<Copiable>) -> Chars {
