@@ -1,0 +1,44 @@
+# Silence stops casting from every zone, not only the hand (CR 101.2, 601.2a), and a player who can't cast a spell can't
+# suspend a card (ruling 2021-03-19; CR 702.62a, the special action is taken only when the card could be cast). Bot2 sends
+# Lava Dart at Bot1 in turn 2; Bot1 casts Silence in Bot2's upkeep in turn 4, and in that main phase Bot2 is refused Lava
+# Dart's flashback from the graveyard (sacrificing a Mountain) and the suspending of Lotus Bloom. In turn 6, the effect
+# gone, Bot2 does both, the controls: Bot1 takes 1 + 1 and both cards are in exile.
+
+[Bot1 Deck]
+Plains
+Silence
+Plains x5
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lava Dart
+Lotus Bloom
+Mountain x4
+Mountain x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lava Dart.Cast(Bot1)
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Silence.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+! Bot2.Graveyard.Lava Dart.Cast
+! Bot2.Hand.Lotus Bloom.Suspend
+? Bot1.Life = 19
+[T6 Bot2.Main1]
+Bot2.Graveyard.Lava Dart.Cast(Bot1; Ability: Flashback)
+Bot2.Hand.Lotus Bloom.Suspend
+
+[Expect]
+Turn = 6
+Bot1.Life = 18
+Exile = Lava Dart; Lotus Bloom
+Bot1.Graveyard = Silence

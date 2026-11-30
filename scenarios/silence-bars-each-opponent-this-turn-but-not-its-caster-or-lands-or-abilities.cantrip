@@ -1,0 +1,62 @@
+# "Your opponents can't cast spells this turn" (CR 101.2, 102.3): in a three-player game Bot1 casts Silence in turn 3, in
+# Bot3's upkeep. Bot2 (holding an untapped Mountain) is refused Lightning Bolt in Bot3's turn and Bot3 is refused its own
+# in its main phase, yet Bot3 still plays a land and Bot2 still cycles Desert Cerodon (an ability, not a spell). Bot1, the
+# caster, is no opponent and casts its Lightning Bolt (Black Lotus's red) at Bot3: 20 - 3. The effect lasts the turn only:
+# in turn 5 Bot2 and in turn 6 Bot3 cast their Bolts, the controls.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Silence
+Lightning Bolt
+Plains x3
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Desert Cerodon
+Mountain x4
+Mountain x10
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Mountain x5
+Mountain x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot3.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Silence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+! Bot3.Hand.Lightning Bolt.Cast
+! Bot2.Hand.Lightning Bolt.Cast
+Bot2.Hand.Desert Cerodon.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+[T3 Bot3.Main2]
+? Bot3.Life = 17
+? Bot2.Graveyard = Desert Cerodon
+[T5 Bot2.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+[T6 Bot3.Main1]
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+
+[Expect]
+Turn = 6
+Bot1.Life = 14
+Bot2.Graveyard = Lightning Bolt; Desert Cerodon

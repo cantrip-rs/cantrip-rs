@@ -1,0 +1,6 @@
+{
+  "name": "Silence",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Your opponents can't cast spells this turn."
+}

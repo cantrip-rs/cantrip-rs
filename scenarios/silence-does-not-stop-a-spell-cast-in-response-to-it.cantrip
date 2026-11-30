@@ -1,0 +1,52 @@
+# Silence only stops spells cast after it resolves (ruling 2021-03-19): Bot1 casts it in Bot2's main phase with Bot2's
+# Mountain untapped; Bot2 responds with Lightning Bolt (3 damage to Bot1), which is allowed and resolves first. Once Silence
+# has resolved Bot2 is refused a second Bolt (Mox Ruby, cast earlier, pays). "This turn": in turn 3, at a three-player table,
+# Bot3 casts its Bolt at Bot1 (17 - 3 = 14), the effect long gone.
+
+[Bot1 Deck]
+Plains
+Silence
+Plains x5
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Mountain x3
+Mountain x10
+
+[Bot3 Deck]
+Mountain
+Lightning Bolt
+Mountain x5
+Mountain x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Silence.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Hand.Lightning Bolt.Cast
+[T2 Bot2.Main2]
+? Bot1.Life = 17
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+
+[Expect]
+Turn = 3
+Bot1.Life = 14
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Lightning Bolt.Colors = Red
