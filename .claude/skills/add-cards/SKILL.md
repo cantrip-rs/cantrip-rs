@@ -152,8 +152,11 @@ author. Every check and every break in the loop below goes through it:
 - `card-check.py breaks "Card Name" <file.json>` makes several breaks in one call - the usual way, since a card owes
   six to fifteen and each call is a turn. The file (written with the Write tool, in your own temp folder) is a list
   of `{"in": "<file from the repository's top>", "old": "<text>", "new": "<text>", "what": "<the decision broken>"}`;
-  quotes need no care there. It stops short of three minutes and says how many are left: run the same command again
-  (those already made are passed over). One that SURVIVED is the work: fix the scenario, then run it again.
+  quotes need no care there. It makes them all, however long that takes; when the harness moves the call to the
+  background at three minutes (it will, on a busy machine), follow it with `card-check.py wait "Card Name" breaks`,
+  again and again until it returns the status - never by ending your turn. Running the same command again passes
+  over those already made. One that SURVIVED is the work: fix the scenario, then run it again. Breaks of the content
+  JSON go last in the file: each rebuilds the generated card data and takes minutes.
 - `card-check.py rebreak "Card Name"` makes the DIRTY breaks again as recorded, three a call, after an edit to the
   card or a scenario - never retype them. One whose text is no longer in the file is dropped and named: make it afresh
   if the code still decides that.

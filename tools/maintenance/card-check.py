@@ -268,11 +268,23 @@ def cmd_breaks(args):
     """Several breaks in one call, from a JSON file: a list of {"in": file, "old": text, "new": text, "what": text}
     (`in` relative to the repository's top). Each is one build and one run, a quarter of a minute; made one call
     apiece they cost an agent a turn each. Those already recorded as made on these files are passed over, so the
-    same file is run again until it says nothing is left: a call stops after `--seconds`, short of the three minutes
-    at which the harness moves it to the background."""
+    same file can be run again. The call makes them all: on a busy machine one break alone can pass the three minutes
+    at which the harness moves a command to the background, so the batch does not try to stay under it - it holds a
+    marker from first break to last, and `wait "Card" breaks` waits on that, in the foreground, until it is done."""
     todo = json.load(open(args.file, encoding="utf-8"))
+    marker = ledger_path(args.card) + ".breaking"
+    os.makedirs(os.path.dirname(marker), exist_ok=True)
+    try:
+        return breaks_of(args, todo, marker)
+    finally:
+        if os.path.exists(marker):
+            os.remove(marker)
+
+
+def breaks_of(args, todo, marker):
     started, worst, left = time.time(), 0, 0
     for i, b in enumerate(todo, 1):
+        open(marker, "w").close()  # held between breaks too, and its time renewed: `wait` reads a stale one as dead
         for key in ("in", "old", "new", "what"):
             if not isinstance(b.get(key), str):
                 raise SystemExit(f"break {i} has no \"{key}\": each is {{\"in\", \"old\", \"new\", \"what\"}}")
@@ -284,7 +296,7 @@ def cmd_breaks(args):
         if any((x["file"], x["old"], x["new"]) == (rel, b["old"], b["new"]) and not stale(x, current, BREAK_DEPS)
                for x in ledger["breaks"]):
             continue
-        if time.time() - started > args.seconds:
+        if args.seconds and time.time() - started > args.seconds:
             left += 1
             continue
         count = open(path, encoding="utf-8").read().count(b["old"])
@@ -293,12 +305,12 @@ def cmd_breaks(args):
                   flush=True)
             worst = max(worst, 1)
             continue
-        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"]))
+        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"], batch=True))
     print(f"{left} more to make: run the same command again" if left else "every break in the file is made", flush=True)
     return 3 if left else worst
 
 
-def make_break(card, path, old, new, what):
+def make_break(card, path, old, new, what, batch=False):
     """Makes one break, runs the card's scenarios on it, records the outcome and restores the file."""
     original = open(path, "rb").read()
     before = inputs(card)
@@ -312,7 +324,7 @@ def make_break(card, path, old, new, what):
     finally:
         with open(path, "wb") as f:
             f.write(original)
-        if os.path.exists(marker):
+        if not batch and os.path.exists(marker):
             os.remove(marker)
     if result is None:
         print("the break did not build - not recorded (a break has to be a card that compiles and is wrong):\n"
@@ -415,7 +427,9 @@ def cmd_wait(args):
     while True:
         if breaking and os.path.exists(marker) and time.time() - os.path.getmtime(marker) < 1800:
             if time.time() >= deadline:
-                print(f"a break is still running after {args.max} s - run `wait` again", flush=True)
+                made = sum(1 for b in load(args.card)["breaks"] if not stale(b, inputs(args.card), BREAK_DEPS))
+                print(f"breaks are still being made after {args.max} s ({made} made so far on these files) - run "
+                      "`wait` again", flush=True)
                 return 3
             time.sleep(3)
             continue
@@ -453,7 +467,7 @@ def main():
     p = sub.add_parser("breaks", help="make several breaks in one call, from a JSON file")
     p.add_argument("card")
     p.add_argument("file", help='a JSON list of {"in": file, "old": text, "new": text, "what": text}')
-    p.add_argument("--seconds", type=int, default=95, help="start no new break after this long (a break is up to a minute)")
+    p.add_argument("--seconds", type=int, default=0, help="start no new break after this long (default: make them all)")
     p = sub.add_parser("wait", help="wait in the foreground for a run that was moved to the background")
     p.add_argument("card")
     p.add_argument("checks", nargs="*", help="the checks the run was asked for (default: all)")
