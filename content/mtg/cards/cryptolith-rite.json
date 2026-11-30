@@ -1,0 +1,6 @@
+{
+  "name": "Cryptolith Rite",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have \"{T}: Add one mana of any color.\""
+}

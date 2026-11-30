@@ -1,0 +1,76 @@
+# Cryptolith Rite's granted "{T}: Add one mana of any color." is each creature's own while its controller controls the Rite
+# (CR 613.1f). Bot2's Act of Treason takes Bot1's Ornithopter with haste (CR 702.10): under Bot2 it has no such ability, though
+# it can attack. Turn to Frog makes Crimson Kobolds lose all abilities, the granted one too (CR 613.7: its timestamp is later).
+# Then Disenchant, paid while it is cast by the Ornithopter (back with Bot1) and Memnite each tapping for one mana (CR 605.3a),
+# leaves nothing floating; once the Rite is gone Phyrexian Walker, which had the ability as Memnite did, has none (CR 611.3a).
+
+[Bot1 Deck]
+Black Lotus
+Cryptolith Rite
+Ornithopter
+Memnite
+Phyrexian Walker
+Crimson Kobolds
+Disenchant
+Plains x15
+
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Act of Treason
+Turn to Frog
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cryptolith Rite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Tapped = false
+! Bot2.Battlefield.Ornithopter.Activate
+Bot2.Attack(Ornithopter > Bot1)
+[T3 Bot1.Main1]
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Crimson Kobolds)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot1.Battlefield.Crimson Kobolds.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Cryptolith Rite)
+Bot1.Battlefield.Ornithopter.Activate(Color: White)
+Bot1.Battlefield.Memnite.Activate(Color: Green)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Phyrexian Walker.Activate
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Phyrexian Walker.Tapped = false
+Bot1.Battlefield.Crimson Kobolds.Tapped = false
+Bot1.Graveyard = Disenchant; Cryptolith Rite; Black Lotus

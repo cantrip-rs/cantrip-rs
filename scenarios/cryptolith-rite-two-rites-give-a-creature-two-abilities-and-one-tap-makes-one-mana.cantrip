@@ -1,0 +1,41 @@
+# Two Cryptolith Rites give Ornithopter two "{T}: Add one mana of any color." abilities, but tapping it pays the cost of only
+# one (the 2016-04-08 ruling; CR 107.5): a third Rite ({1}{G}) is not castable with Ornithopter its only source, one tap
+# of its second such ability adds exactly one mana, and the tapped Ornithopter cannot activate the first.
+
+[Bot1 Deck]
+Black Lotus
+Cryptolith Rite
+Black Lotus
+Cryptolith Rite
+Ornithopter
+Cryptolith Rite
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cryptolith Rite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cryptolith Rite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Cryptolith Rite.Cast(Mana: short)
+Bot1.Battlefield.Ornithopter.Activate(Ability: #2; Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Ornithopter.Activate(Ability: #1)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Hand = Cryptolith Rite; Plains; Plains

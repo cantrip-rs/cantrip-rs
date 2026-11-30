@@ -1,0 +1,72 @@
+# Cryptolith Rite ({1}{G}): "Creatures you control have "{T}: Add one mana of any color."" (CR 613.1f, layer 6; CR 605.1a).
+# Its cost: with only {R}{R}{R} floating (no green anywhere) it cannot be cast, then Mox Emerald's {G} joins the pool and the
+# Rite leaves exactly {R}{R} - the Dragon Fodder that makes two Goblin tokens spends that. The creatures cast on turn 1 cannot
+# tap yet (CR 302.6). On turn 3 the land Mutavault is no creature and taps for no colour, and the granted ability adds no
+# colourless; once Mutavault becomes a creature it taps for {G}, and the two Ornithopters and two Goblin tokens each tap for one
+# mana of a colour chosen, so the pool is exactly one of each of the five. Bot2's Ornithopter, not summoning sick on turn 4, is
+# not a creature Bot1 controls: it has no such ability.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Cryptolith Rite
+Dragon Fodder
+Ornithopter
+Ornithopter
+Mutavault
+Plains x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Cryptolith Rite.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cryptolith Rite.Cast
+Bot1.Pass
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mutavault.Play
+! Bot1.Battlefield.Ornithopter.Activate
+! Bot1.Battlefield.Goblin Token.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Mutavault.Activate(Color: Green)
+! Bot1.Battlefield.Ornithopter.Activate(Color: C)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mutavault.Activate(Ability: any color; Color: Green)
+Bot1.Battlefield.Ornithopter.Activate(Color: White)
+Bot1.Battlefield.Ornithopter.Activate(Color: Blue)
+Bot1.Battlefield.Goblin Token.Activate(Color: Black)
+Bot1.Battlefield.Goblin Token.Activate(Color: Red)
+? Bot1.Mana = {W}{U}{B}{R}{G}
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Ornithopter.Activate
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Cryptolith Rite.Types = Enchantment
+Bot1.Battlefield.Mutavault.Tapped = true
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#2.Tapped = true
+Bot1.Battlefield.Goblin Token#1.Tapped = true
+Bot1.Battlefield.Goblin Token#2.Tapped = true
+Bot2.Battlefield.Ornithopter.Tapped = false
