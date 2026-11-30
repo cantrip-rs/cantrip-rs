@@ -169,12 +169,22 @@ def scenario_digest(name):
     return digest([open(path, "rb").read()]) if os.path.exists(path) else None
 
 
+def file_digest(rel):
+    """The hash of one file of the tree by its path from the top, or None when it is gone."""
+    path = os.path.join(ROOT, rel)
+    return digest([open(path, "rb").read()]) if os.path.exists(path) else None
+
+
 def break_stale(entry, current):
     """What changed under a recorded break. A break a scenario caught stays caught while the card's files and that
     scenario are as they were: a scenario added or edited elsewhere cannot un-catch it, so it does not make the break
     DIRTY (a reviewer who adds one scenario no longer replays every break). A break that SURVIVED is stale as soon as
     any scenario changes - the new one may be what catches it - and so is an entry made before this was recorded."""
     if entry["inputs"].get("impl") != current["impl"]:
+        return ["impl"]
+    # A break made in a shared file (a mechanic the card leaves a decision to) is about that file as it was: once
+    # the file changes, the text broken may be gone or mean something else, whatever the card's own files say.
+    if entry.get("target") and file_digest(entry["file"]) != entry["target"]:
         return ["impl"]
     caught = entry.get("caught")
     if entry.get("result") == "caught" and caught:
@@ -374,7 +384,8 @@ def make_break(card, path, old, new, what, batch=False):
     verdict = "caught" if failed else "SURVIVED"
     entry = {"what": what, "file": os.path.relpath(path, ROOT).replace("\\", "/"), "old": old,
              "new": new, "result": verdict, "red": red, "line": line, "at": now(), "inputs": before,
-             "caught": {n: h for n in red for h in [scenario_digest(n)] if h}}
+             "caught": {n: h for n in red for h in [scenario_digest(n)] if h},
+             "target": digest([original])}
     ledger = load(card)
     ledger["breaks"] = [b for b in ledger["breaks"] if (b["file"], b["old"], b["new"]) !=
                         (entry["file"], entry["old"], entry["new"])] + [entry]
