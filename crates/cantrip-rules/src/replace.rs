@@ -473,7 +473,10 @@ fn graveyard_replaces_draws(cx: &Cx, player: PlayerId) -> bool {
 /// can't win the game" - which still replaces the draw, the ruling): it applies to every one of those draws in turn until
 /// it has replaced it, so none is ever attempted. K "draw two cards instead" make one draw 2^K (CR 614.5); from an empty
 /// library all but the first attempt are these, and Mathemagics's 2^X draws from one under Platinum Angel all but the first.
-/// Once the game has ended no draw is made at all (CR 104.1, `ops::draw_cards`).
+/// Only where those effects are one, or copies of one (`identical_printed`): not making a draw skips the questions that
+/// would order them at it (CR 616.1), which the owner's ruling lets go unasked between identical effects alone - with
+/// different ones (a doubler and the skip) the draws are made and every order asked. Once the game has ended no draw is
+/// made at all (CR 104.1, `ops::draw_cards`).
 pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: PlayerId) -> bool {
     if cx.s().library_top(player).is_some() {
         return false;
@@ -485,14 +488,41 @@ pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: Playe
         return attempted;
     }
     let draw = Proposal::Draw(CardDraw { player, replaced: false });
+    let found = candidates(cx, &draw, &cx.lineage, None, [None; 8]);
+    // Not making the draws left skips the questions that order the effects at each of them (CR 616.1). The owner's ruling
+    // (2026-11-29): identical replacement effects with no choice in them may be ordered without asking. Different effects
+    // - Thought Reflection's and Alhammarret's Archive's, a doubler and Living Conundrum's skip - are the player's to order
+    // at each draw, so the draws are made and the questions asked. When identical effects are offered as one option in the
+    // question itself (#3448), this is that mechanism's judgment of the same thing.
+    if let [first, rest @ ..] = &found[..]
+        && !rest.iter().all(|c| identical_printed(cx, first, c, &draw))
+    {
+        return false;
+    }
     let mut skips = false;
-    for c in candidates(cx, &draw, &cx.lineage, None, [None; 8]) {
+    for c in found {
         match only_redraws(cx, &c, &draw) {
             Some(skip) => skips |= skip,
             None => return false,
         }
     }
     attempted || skips
+}
+
+/// Whether two effects that would replace `proposal` are identical, so that the order they apply in is no choice (the owner's
+/// ruling, 2026-11-29): the same printed effect of the same card (copies of one card, Extravagant Replication's of Thought
+/// Reflection), read through the same words (no text change on one alone), on no merged permanent's other component, with
+/// the same controller and no choice in it. Kept narrow: the same text printed on two different cards is not judged here.
+fn identical_printed(cx: &Cx, a: &Candidate, b: &Candidate, proposal: &Proposal) -> bool {
+    a.origin == Origin::Printed
+        && b.origin == Origin::Printed
+        && a.index == b.index
+        && source_card(cx, a.source) == source_card(cx, b.source)
+        && printed_link(cx, a.source, a.index).is_none()
+        && printed_link(cx, b.source, b.index).is_none()
+        && Query::words(cx, a.source) == Query::words(cx, b.source)
+        && printed_replacement(cx, a.source, a.index).optional.is_none()
+        && printed_controller(cx, a.source, a.index, proposal) == printed_controller(cx, b.source, b.index, proposal)
 }
 
 /// What an effect that would replace `draw` makes of it, where that is only draws of the same player's: `Some(true)` where
