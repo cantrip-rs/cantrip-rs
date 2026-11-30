@@ -1,0 +1,74 @@
+# Apex Altisaur's enters ability fights Bot2's Hill Giant (each deals damage equal to its power to the other, CR 701.14a): the
+# Giant's 3 damage triggers enrage, whose fight with Bot2's Grizzly Bears deals it 2 more, and that triggers enrage again with no
+# creature left that Bot1 doesn't control, so the chain stops there (ruling 2019-08-23: it may fight several times in a row). Both
+# abilities refuse Bot1's own Grizzly Bears as a target ("you don't control"). The cost is paid exactly from three Lotuses' nine mana,
+# three of it green.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Apex Altisaur
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Mountain
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Apex Altisaur.Cast
+? Bot1.Mana =
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Battlefield.Apex Altisaur.Damage = 3
+? Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Apex Altisaur.Damage = 5
+Bot1.Battlefield.Apex Altisaur.Power = 10
+Bot1.Battlefield.Apex Altisaur.Toughness = 10
+Bot1.Battlefield.Apex Altisaur.Types = Creature
+Bot1.Battlefield.Apex Altisaur.Subtypes = Dinosaur
+Bot1.Battlefield.Apex Altisaur.Colors = Green
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Graveyard = Grizzly Bears; Hill Giant; Black Lotus
+Stack.Count = 0

@@ -1,0 +1,32 @@
+# Apex Altisaur costs {7}{G}{G}: nine mana with only one green in it - two red Lotuses and three Moxen, every source already
+# tapped - does not cast it (each green symbol needs green mana). The exact payment is in apex-altisaur-enters-and-fights-in-a-chain.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Apex Altisaur
+Forest
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}{R}{R}{R}{R}{R}{R}{R}{G}
+! Bot1.Hand.Apex Altisaur.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand = Apex Altisaur; Forest

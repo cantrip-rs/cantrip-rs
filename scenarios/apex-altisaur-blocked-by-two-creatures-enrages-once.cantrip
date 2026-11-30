@@ -1,0 +1,56 @@
+# Apex Altisaur attacks and Bot2 blocks it with two Grizzly Bears: their combat damage is dealt to it simultaneously (CR 510.2), one
+# event of being dealt 4 damage, so enrage triggers once (CR 603.2c) - one target question, answered with one of Bot2's two
+# Ornithopters, and none for a second trigger. The Ornithopter dies to the fight and, with 0 power, deals the Altisaur nothing more.
+# On turn 1 its enters ability had no creature to fight.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Apex Altisaur
+Forest
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Grizzly Bears
+Ornithopter
+Ornithopter
+Mountain
+Mountain x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Apex Altisaur.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Apex Altisaur > Bot2)
+Bot2.Block(Grizzly Bears#1 > Apex Altisaur; Grizzly Bears#2 > Apex Altisaur)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Ornithopter)
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Apex Altisaur.Damage = 4
+Bot2.Battlefield = Mox Emerald; Ornithopter
+Bot2.Life = 20

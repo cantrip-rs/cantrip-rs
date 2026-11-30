@@ -1,0 +1,71 @@
+# "Up to one target": Apex Altisaur's enters ability is put on the stack with no target though Bot2's Hill Giant could be one
+# (CR 603.3d, 601.2c), and fights nothing - neither creature is dealt damage, so enrage does not trigger. Then Bot1 gives the
+# Altisaur Indestructible Aura's shield and Lightning Bolts it: the damage is prevented, so it is not dealt and enrage does not
+# trigger (CR 603.2g) - no target question comes for it. On turn 5 a second Bolt is dealt: enrage triggers, and it too may be put on
+# the stack with no target, the Giant a legal one, and then fights nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Apex Altisaur
+Mox Pearl
+Mox Ruby
+Indestructible Aura
+Lightning Bolt
+Lightning Bolt
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Mountain x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Apex Altisaur.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Damage = 0
+? Bot1.Battlefield.Apex Altisaur.Damage = 0
+! Bot1.Target
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Indestructible Aura.Cast(Bot1.Battlefield.Apex Altisaur)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Apex Altisaur)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Bot1.Battlefield.Apex Altisaur.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Apex Altisaur)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield.Apex Altisaur.Damage = 3
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Indestructible Aura; Black Lotus; Black Lotus; Black Lotus

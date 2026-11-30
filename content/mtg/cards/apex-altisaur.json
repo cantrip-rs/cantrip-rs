@@ -1,0 +1,8 @@
+{
+  "name": "Apex Altisaur",
+  "manaCost": "{7}{G}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "When this creature enters, it fights up to one target creature you don't control.\nEnrage — Whenever this creature is dealt damage, it fights up to one target creature you don't control."
+}

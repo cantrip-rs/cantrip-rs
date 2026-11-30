@@ -1,0 +1,56 @@
+# Apex Altisaur's enters ability fights Bot2's indestructible Darksteel Myr: the Myr is dealt the Altisaur's whole power, 10, and
+# survives it; the Myr's power is 0, so the Altisaur is dealt no damage (CR 701.14a, 120.8) and enrage does not trigger - no target
+# question for it comes, though Bot2's Hill Giant would be a legal target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Apex Altisaur
+Forest
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Darksteel Myr
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Apex Altisaur.Cast
+Bot1.Target(Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Damage = 10
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield.Apex Altisaur.Damage = 0

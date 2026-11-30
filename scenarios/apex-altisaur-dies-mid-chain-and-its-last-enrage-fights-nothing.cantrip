@@ -1,0 +1,63 @@
+# Bot1 Lightning Bolts its own Apex Altisaur: damage from a spell triggers enrage, which fights Bot2's Primordial Wurm. The Wurm's 7
+# brings the Altisaur to 10 damage and it dies, but being dealt that damage triggered enrage again, and the trigger is put on the
+# stack targeting Bot2's Grizzly Bears. As it resolves the Altisaur is no longer on the battlefield, so the Bears neither deal nor
+# are dealt damage (CR 701.14b; ruling 2019-08-23). On turn 1 its enters ability had no creature to fight.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Apex Altisaur
+Mox Ruby
+Lightning Bolt
+Forest
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Primordial Wurm
+Grizzly Bears
+Mountain
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Apex Altisaur.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Primordial Wurm.Cast
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Apex Altisaur)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Primordial Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+? Bot1.Graveyard = Apex Altisaur; Lightning Bolt; Black Lotus; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Apex Altisaur; Lightning Bolt; Black Lotus; Black Lotus; Black Lotus
+Bot2.Graveyard = Primordial Wurm; Black Lotus; Black Lotus
+Bot2.Battlefield.Grizzly Bears.Damage = 0
