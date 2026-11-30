@@ -1,0 +1,76 @@
+# Exquisite Blood in a three-player game. Its cost: on turn 1 Bot1 has five non-black mana (Plains and four Moxen, every
+# source tapped, Mox Jet still in hand) and cannot cast it; on turn 4 Mox Jet and the four Moxen pay {4}{B} exactly and
+# leave the pool empty. Turn 7: Earthquake for 2 deals 2 damage to each player at once, a loss of 2 life each (CR 120.3a): each opponent's loss
+# triggers Exquisite Blood once with that loss's amount (CR 119.3, 603.2), and Bot1's own loss does not. Bot1:
+# 20 - 2 + 2 + 2 = 22 (one trigger for both opponents would leave 20, a trigger on Bot1's own loss 24).
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Exquisite Blood
+Earthquake
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Exquisite Blood.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exquisite Blood.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Earthquake.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 18
+? Bot2.Life = 18
+? Bot3.Life = 18
+Bot1.Triggers(Exquisite Blood; Exquisite Blood)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Exquisite Blood.Types = Enchantment

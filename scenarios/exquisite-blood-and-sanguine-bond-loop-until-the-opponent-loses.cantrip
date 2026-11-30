@@ -1,0 +1,64 @@
+# Exquisite Blood with Sanguine Bond is a mandatory loop: Bot2 loses life -> Bot1 gains that much -> Bot2 loses that
+# much -> ... The engine shortcuts and caps nothing (docs/rules-exceptions.md RX-4): every trigger is put on the stack and
+# resolves, and the loop ends when Bot2 reaches 0 life and loses (CR 704.5a). Bot2 starts at 10. Turn 5: Lightning Bolt
+# at Bot2 (10 -> 7), then Blood +3 (23), Bond -3 (4), Blood +3 (26), Bond -3 (1), Blood +3 (29), Bond -3 (-2): Bot2
+# loses with that last Blood trigger still waiting, so Bot1 ends at 29.
+
+[Life]
+Bot2: 10
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Exquisite Blood
+Sanguine Bond
+Lightning Bolt
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Exquisite Blood.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sanguine Bond.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 7
+? Bot1.Life = 20
+
+[Expect]
+Result = Bot1 won
+Bot2.Status = Lost
+Bot2.LostTo = Life
+Bot2.Life = -2
+Bot1.Life = 29

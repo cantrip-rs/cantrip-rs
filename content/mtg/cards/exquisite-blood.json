@@ -1,0 +1,6 @@
+{
+  "name": "Exquisite Blood",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent loses life, you gain that much life."
+}
