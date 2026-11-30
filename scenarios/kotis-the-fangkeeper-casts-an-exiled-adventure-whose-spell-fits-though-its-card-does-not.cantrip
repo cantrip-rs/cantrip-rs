@@ -1,0 +1,44 @@
+# Kotis, the Fangkeeper: "You may cast any number of spells with mana value X or less from among them" judges the spell, the way the
+# card would be cast (CR 601.3e, 715.3a). Kotis deals 2, exiling Bonecrusher Giant (a card of mana value 3) and an Island: the Giant
+# cannot be cast as the creature, but its Adventure Stomp ({1}{R}, mana value 2) is a spell of mana value 2, so Bot1 casts Stomp free at
+# Bot2 (2 combat damage and 2 from Stomp) and the card goes on an adventure in exile (CR 715.3d).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Kotis, the Fangkeeper
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island
+Bonecrusher Giant
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kotis, the Fangkeeper.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kotis, the Fangkeeper > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonecrusher Giant)
+Bot1.Target(Bot2)
+
+[Expect]
+Bot2.Life = 16
+Exile = Bonecrusher Giant; Island
+Bot1.Battlefield.Bonecrusher Giant = (absent)
+Stack.Count = 0

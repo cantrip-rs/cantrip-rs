@@ -1,0 +1,44 @@
+# Kotis, the Fangkeeper: "spells with mana value X or less" judges the face the card would be cast as (CR 601.3e, 712.11c). Kotis
+# deals 2, exiling Valki, God of Lies (front {1}{B}, mana value 2) and an Island. Bot1 casts Valki free, but its back face Tibalt,
+# Cosmic Impostor ({5}{B}{R}, mana value 7) is a spell over X: Bot1 is never asked which face to cast, and Valki enters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Kotis, the Fangkeeper
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island
+Valki, God of Lies
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kotis, the Fangkeeper.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kotis, the Fangkeeper > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Valki, God of Lies)
+! Bot1.Modes
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Valki, God of Lies.Power = 2
+Bot1.Battlefield.Tibalt, Cosmic Impostor = (absent)
+Exile = Island
