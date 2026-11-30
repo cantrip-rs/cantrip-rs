@@ -1,0 +1,54 @@
+# Leyline of Anticipation: "If this card is in your opening hand, you may begin the game with it on the battlefield" (CR 103.6a), and "You may
+# cast spells as though they had flash" (CR 702.8a). Bot1 accepts, so the Leyline starts on the battlefield. In Bot2's upkeep on turn 2 Bot1
+# casts an artifact (Mox Ruby), an enchantment (Flood), a creature (Ornithopter) and, in response to that creature, a sorcery (Boltwave, three
+# to Bot2): all at instant speed. A land is not a spell (CR 305.1): the Island stays unplayable there. Only Bot1's spells: in Bot1's upkeep on
+# turn 3 Bot2's Memnite is still refused.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Mox Sapphire
+Mox Ruby
+Flood
+Ornithopter
+Boltwave
+Island
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Mountain x15
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+! Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Boltwave.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Step = Upkeep
+? Bot2.Life = 17
+[T3 Bot1.Upkeep]
+! Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Flood; Leyline of Anticipation; Mox Ruby; Mox Sapphire; Ornithopter
+Bot1.Graveyard = Boltwave
+Bot2.Life = 17
+Bot2.Hand.Memnite.Power = 1

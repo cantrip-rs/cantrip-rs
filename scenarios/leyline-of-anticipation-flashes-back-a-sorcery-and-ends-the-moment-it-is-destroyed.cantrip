@@ -1,0 +1,72 @@
+# Leyline of Anticipation: "You may cast spells as though they had flash" (CR 702.8a) holds for a spell cast from any zone, and only
+# while the Leyline is on the battlefield (CR 113.6, 611.3a). In Bot2's upkeep on turn 2 Bot1 casts Faithless Looting from hand and then by
+# flashback from the graveyard (CR 702.34a; it is exiled). In Bot2's main phase Bot2 casts Disenchant on the Leyline: in response Bot1 still
+# casts Ornithopter, but once the Leyline is destroyed, Memnite is refused at once, on the same turn.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Mox Ruby
+Black Lotus
+Faithless Looting
+Ornithopter
+Memnite
+Island
+Plains
+Swamp
+Forest
+Wastes
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Disenchant
+Mountain x15
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Swamp)
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Wastes)
+? Turn = 2
+? Step = Upkeep
+? Exile = Faithless Looting
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Leyline of Anticipation)
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+! Bot1.Hand.Memnite.Cast
+? Turn = 2
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Ornithopter
+Bot1.Graveyard.Leyline of Anticipation.Colors = Blue
+Bot1.Hand = Island; Memnite
+Exile = Faithless Looting
