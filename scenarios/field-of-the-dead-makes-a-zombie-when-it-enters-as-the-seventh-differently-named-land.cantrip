@@ -1,0 +1,42 @@
+# Field of the Dead ("Whenever this land or another land you control enters, if you control seven or more lands with different
+# names, create a 2/2 black Zombie creature token."): Bot1 plays six lands with six different names, then Field of the Dead as the
+# seventh. Field itself counts (ruling 2019-07-12): exactly seven names, so one Zombie and no earlier ones. It enters tapped (CR 614.1d).
+
+[Bot1 Deck]
+Plains
+Island
+Swamp
+Mountain
+Forest
+Badlands
+Field of the Dead
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+? Bot1.Battlefield.Zombie Token = (absent)
+[T13 Bot1.Main1]
+Bot1.Hand.Field of the Dead.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield = Badlands; Field of the Dead; Forest; Island; Mountain; Plains; Swamp; Zombie Token
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield.Field of the Dead.Tapped = true

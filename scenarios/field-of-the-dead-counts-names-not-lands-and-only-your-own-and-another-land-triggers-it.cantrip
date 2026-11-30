@@ -1,0 +1,70 @@
+# Field of the Dead on the battlefield from turn 1 (it enters tapped and taps for {C}). Bot1 then plays Plains, Island, Swamp,
+# Mountain and Forest, so six lands with six names; a second Forest makes seven lands but still six names, so no Zombie (ruling
+# 2019-07-12: lands with the same name count once). Bot2 has six lands with six other names by then, which would make twelve if the
+# count read every player's lands ("you control"), and its lands entering make no token for Bot1. Badlands, another land, is the
+# seventh name and makes the one Zombie; Bot2's Island entering after that, with Bot1 at seven names, makes no second one
+# ("another land you control").
+
+[Bot1 Deck]
+Field of the Dead
+Plains
+Island
+Swamp
+Mountain
+Forest
+Forest
+Badlands
+Island x14
+
+[Bot2 Deck]
+Savannah
+Bayou
+Plateau
+Scrubland
+Tundra
+Taiga
+Island x14
+
+[Actions]
+Bot1.Hand.Field of the Dead.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Savannah.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Field of the Dead.Activate
+? Bot1.Mana = {C}
+[T4 Bot2.Main1]
+Bot2.Hand.Bayou.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Plateau.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Scrubland.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T12 Bot2.Main1]
+Bot2.Hand.Taiga.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+[T15 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+Bot1.Pass
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Badlands; Field of the Dead; Forest; Forest; Island; Mountain; Plains; Swamp; Zombie Token
+Bot2.Battlefield.Count = 7
