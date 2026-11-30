@@ -4388,6 +4388,20 @@ pub fn first_target_gets_and_gains_reach_until_end_of_turn_then_untap<const P: i
     Ok(())
 }
 
+/// "You may cast spells this turn as though they had flash" (CR 702.8a, 601.3, 514.2): until the turn's cleanup step, the resolving
+/// spell's or ability's controller may cast any spell whenever they could cast an instant (CR 304.5) - from whatever zone something
+/// lets them cast it, judged on the spell it would be (CR 601.3b); only spells, so abilities that may be activated only as a sorcery
+/// stay so (the rulings), and what forbids a cast at such a time (Teferi, Time Raveler) still does (CR 101.2). A rule of the game
+/// about the player, not an object's characteristic, so it reaches cards drawn after it begins and outlives the source (CR 611.2c).
+/// "Spells" is every spell, here every card type a spell can have (CR 205.2a): every card has one, and a face-down spell is a
+/// creature (CR 702.37c). This is how the fact is kept, decided once for every card that prints it: Borne Upon a Wind, Alchemist's
+/// Refuge and Emergence Zone (an ability whose source was sacrificed to pay for it).
+pub fn cast_spells_as_though_flash_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    const SPELLS: TypeSet = TypeSet::of(&CardType::ALL);
+    g.add_player_effect(item.controller, item.object, EffectKind::CastAsThoughFlash(SPELLS), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "Lock or unlock a door of [a Room]" (CR 709.5f, 709.5g): `player` chooses either door, named as the halves are, and an unlocked
 /// one is locked while a locked one is unlocked by `player` (so "when you unlock this door" sees them, CR 709.5h). Choosing the door
 /// is the same as choosing to lock or to unlock and then a door of that kind, for the Room always has one door of each kind or two
