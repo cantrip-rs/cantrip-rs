@@ -1,0 +1,47 @@
+# Cabal Coffers: "{2}, {T}: Add {B} for each Swamp you control" (CR 605.1a, 106.4, 205.3). On turn 3 Bot1 has
+# tapped its only other land for {B}, so the {2} is one short and Cabal Coffers cannot be activated. On turn 7 Bot1
+# controls Swamp, Swamp, Bayou (a Swamp by its type line, not its name - the card's ruling) and Cabal Coffers, a land
+# but no Swamp; all three Swamps are tapped for {B}{B}{B} first. Cabal Coffers spends two of them on its {2} and adds
+# {B}{B}{B} - the tapped Swamps still count - leaving exactly {B}{B}{B}{B}: a cost of {1} or {3} would leave one more or
+# one less, and counting every land, or Bot2's three Swamps too, would add more.
+
+[Bot1 Deck]
+Cabal Coffers
+Swamp
+Bayou
+Swamp
+Island
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Cabal Coffers.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Cabal Coffers.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Bayou.Activate(Ability: {B})
+? Bot1.Mana = {B}{B}{B}
+Bot1.Battlefield.Cabal Coffers.Activate
+? Bot1.Mana = {B}{B}{B}{B}
+
+[Expect]
+Bot1.Battlefield.Cabal Coffers.Tapped = true
+Bot2.Battlefield = Swamp; Swamp; Swamp

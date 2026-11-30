@@ -60,7 +60,8 @@ pub fn add_blue_for_each_artifact(g: &mut dyn Game, asker: &Asker, _: Option<Col
 /// resolves (the source among them if it has the subtype, a changeling for any creature type), possibly none; an opponent's do
 /// not count. The subtype is read through the source's words (CR 612.2), so a text change that rewrites it changes what is
 /// counted; a mana symbol is no word, so the mana stays the same. A mana ability's `add_by`: Elvish Archdruid ({G}, Elves),
-/// Rofellos, Llanowar Emissary ({G}, Forests), Howlsquad Heavy ({R}, Goblins) and The Notary Hobbits ({C}, Halflings).
+/// Rofellos, Llanowar Emissary ({G}, Forests), Howlsquad Heavy ({R}, Goblins), The Notary Hobbits ({C}, Halflings) and Cabal
+/// Coffers ({B}, Swamps, its cost {2}, {T}).
 pub fn add_for_each_subtype_you_control<const M: u8, const SUBTYPE: u16>(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
     let subtype = crate::lands::word(g, asker.source, SUBTYPE);
     let count = crate::permanents_with_subtype_you_control(g, asker.controller, subtype);

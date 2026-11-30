@@ -1,0 +1,35 @@
+# Cabal Coffers with Urborg, Tomb of Yawgmoth: each land is a Swamp in addition to its other types (CR 305.7, 613.1d),
+# Cabal Coffers and Urborg among them, and Cabal Coffers counts Swamps by subtype as its ability resolves (CR 205.3; the
+# card's ruling), itself included. On turn 5 Bot1 pays the {2} with Urborg's {B} and the Island's {U}, emptying the pool,
+# and Cabal Coffers adds {B}{B}{B} for Cabal Coffers, Urborg and the Island - none of them printed a Swamp; Bot2's two
+# Forests, Swamps too, are not Bot1's.
+
+[Bot1 Deck]
+Cabal Coffers
+Urborg, Tomb of Yawgmoth
+Island
+Plains x17
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Cabal Coffers.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Urborg, Tomb of Yawgmoth.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Urborg, Tomb of Yawgmoth.Activate
+Bot1.Battlefield.Island.Activate(Ability: {U})
+Bot1.Battlefield.Cabal Coffers.Activate(Ability: for each Swamp)
+? Bot1.Mana = {B}{B}{B}
+
+[Expect]
+Bot1.Battlefield.Cabal Coffers.Subtypes = Swamp
+Bot1.Battlefield.Cabal Coffers.Tapped = true
+Bot2.Battlefield = Forest; Forest
+Bot2.Battlefield.Forest#1.Subtypes = Forest; Swamp
