@@ -1,0 +1,55 @@
+# A text-changing effect changes the creature type a way names for the spell it casts (CR 612.1, 612.2): Artificial
+# Evolution replaces Vampire with Zombie in The Tomb of Aclazotz's text before its ability is activated, so the
+# permission the ability gives says "is a Zombie in addition to its other types". Grizzly Bears, cast from the graveyard
+# with it, are a Bear Zombie on the stack and as the creature they become - not a Vampire.
+
+[Bot1 Deck]
+Tarrian's Journal
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Memnite
+Artificial Evolution
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tarrian's Journal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tarrian's Journal.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(The Tomb of Aclazotz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Zombie)
+Bot1.Battlefield.The Tomb of Aclazotz.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Grizzly Bears.Cast(Ability: You may cast)
+? Stack.Grizzly Bears.Subtypes = Bear; Zombie
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Zombie
+Bot1.Battlefield.Grizzly Bears.Counters.Finality = 1

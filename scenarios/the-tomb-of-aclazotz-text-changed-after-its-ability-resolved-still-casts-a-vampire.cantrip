@@ -1,0 +1,66 @@
+# A text change on The Tomb of Aclazotz after its ability has resolved changes nothing the ability did: the permission
+# was made by the resolved ability, with the words its text had then (CR 113.7a, 608.2h, 611.2c, 612.1), and the spell
+# cast by it is a Vampire as that text said. Artificial Evolution replaces Vampire with Zombie in the Tomb's text once
+# the ability has resolved and before Grizzly Bears are cast with it, and a second one replaces Zombie with Elf while the
+# Bears are on the stack: they are a Bear Vampire on the stack and as the creature they become.
+
+[Bot1 Deck]
+Tarrian's Journal
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island
+Artificial Evolution
+Artificial Evolution
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tarrian's Journal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tarrian's Journal.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Grizzly Bears
+[T5 Bot1.Main1]
+Bot1.Battlefield.The Tomb of Aclazotz.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(The Tomb of Aclazotz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Zombie)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Grizzly Bears.Cast(Ability: You may cast)
+? Stack.Grizzly Bears.Subtypes = Bear; Vampire
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(The Tomb of Aclazotz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+? Stack.Grizzly Bears.Subtypes = Bear; Vampire
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Artificial Evolution; Artificial Evolution
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
+Bot1.Battlefield.Grizzly Bears.Counters.Finality = 1

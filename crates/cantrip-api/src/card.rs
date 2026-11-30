@@ -2784,7 +2784,9 @@ pub struct GrantedWay {
     /// effects the core puts on the spell as it is cast by the way, for as long as it is that object and on the permanent it
     /// becomes (CR 400.7a, `carry_effects`) - "the creature spell will be a Vampire in addition to its other types while on the
     /// stack. The resulting creature will be a Vampire" (The Tomb of Aclazotz's ruling). A rule of how the spell was cast, as
-    /// `spell_replacement` is: it applies though the permanent that gave the way is gone. Empty for none.
+    /// `spell_replacement` is: it applies though the permanent that gave the way is gone. Each is written with the printed
+    /// words; the core reads them through the words of the text that gives the way (CR 612.2, `EffectKind::worded`). Empty
+    /// for none.
     pub spell_effects: &'static [EffectKind],
 }
 

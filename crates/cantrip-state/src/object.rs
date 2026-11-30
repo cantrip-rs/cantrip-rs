@@ -2124,6 +2124,42 @@ pub enum EffectKind {
 }
 
 impl EffectKind {
+    /// This effect as the text that makes it reads under `words` (CR 612.1, 612.2): each color word and each land or
+    /// creature type it names - a subtype it gives or sets, a color it gives or sets, a protection or hexproof from a
+    /// color or a subtype, a basic landwalk - the word that text has now. A kind written in a card's static data (the
+    /// effects a way gives the spell it casts, `GrantedWay::spell_effects`) names the printed words; the effect made from
+    /// it is this. Unchanged for printed text, and for a kind that names no word.
+    pub fn worded(self, words: Words) -> EffectKind {
+        if words.is_printed() {
+            return self;
+        }
+        match self {
+            EffectKind::AddSubtype(s) => EffectKind::AddSubtype(words.subtype(s)),
+            EffectKind::SetLandType(s) => EffectKind::SetLandType(words.subtype(s)),
+            EffectKind::SetCreatureType(s) => EffectKind::SetCreatureType(words.subtype(s)),
+            EffectKind::ProtectionFromSubtype(s) => EffectKind::ProtectionFromSubtype(words.subtype(s)),
+            EffectKind::Protection(colors) => EffectKind::Protection(words.colors(colors)),
+            EffectKind::SetColors(colors) => EffectKind::SetColors(words.colors(colors)),
+            EffectKind::AddColors(colors) => EffectKind::AddColors(words.colors(colors)),
+            EffectKind::HexproofFrom(h) => EffectKind::HexproofFrom(h.with_colors(words.colors(h.colors()))),
+            // "Islandwalk" names a basic land type (CR 612.2): its keyword is the landwalk of the type the text says now, each
+            // read from the kind as written, never from one already rewritten.
+            EffectKind::AddKeywords(keywords) => {
+                let (mut gone, mut new) = (0, 0);
+                for &(walk, land) in &Keyword::LANDWALKS {
+                    if keywords.has(walk)
+                        && let Some(now) = Keyword::landwalk(words.subtype(land))
+                    {
+                        gone |= Keywords::of(&[walk]).0;
+                        new |= Keywords::of(&[now]).0;
+                    }
+                }
+                EffectKind::AddKeywords(Keywords(keywords.0 & !gone | new))
+            }
+            other => other,
+        }
+    }
+
     /// Whether the effect is about a player or a rule, not its `affected` object: it goes on when that object is gone
     /// (CR 611.2c).
     pub fn outlives_affected(self) -> bool {
@@ -3994,6 +4030,25 @@ impl Rng {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// An effect written with the printed words names those a text change made of them (CR 612.2): its subtypes, its colors
+    /// and its basic landwalks. A kind that names no word, and printed text, leave it as it is.
+    #[test]
+    fn an_effect_names_the_words_its_text_has_now() {
+        let words = Words::NONE.changed(Word::Subtype(Subtype::Vampire), Word::Subtype(Subtype::Zombie));
+        assert_eq!(EffectKind::AddSubtype(Subtype::Vampire).worded(words), EffectKind::AddSubtype(Subtype::Zombie));
+        assert_eq!(EffectKind::AddSubtype(Subtype::Elf).worded(words), EffectKind::AddSubtype(Subtype::Elf));
+        assert_eq!(EffectKind::AddSubtype(Subtype::Vampire).worded(Words::NONE), EffectKind::AddSubtype(Subtype::Vampire));
+        assert_eq!(EffectKind::Pump(1, 1).worded(words), EffectKind::Pump(1, 1));
+        let red = Words::NONE.changed(Word::Color(Color::Blue), Word::Color(Color::Red));
+        assert_eq!(EffectKind::AddColors(ColorSet::of(Color::Blue).with(Color::White)).worded(red), EffectKind::AddColors(ColorSet::of(Color::Red).with(Color::White)));
+        assert_eq!(EffectKind::Protection(ColorSet::of(Color::Blue)).worded(red), EffectKind::Protection(ColorSet::of(Color::Red)));
+        let swamp = Words::NONE.changed(Word::Subtype(Subtype::Island), Word::Subtype(Subtype::Swamp));
+        let walks = EffectKind::AddKeywords(Keywords::of(&[Keyword::Islandwalk, Keyword::Flying]));
+        assert_eq!(walks.worded(swamp), EffectKind::AddKeywords(Keywords::of(&[Keyword::Swampwalk, Keyword::Flying])));
+        let both = EffectKind::AddKeywords(Keywords::of(&[Keyword::Islandwalk, Keyword::Swampwalk]));
+        assert_eq!(both.worded(swamp), EffectKind::AddKeywords(Keywords::of(&[Keyword::Swampwalk])));
+    }
 
     /// "The chosen creature" refers to the object chosen as the permanent entered only from an ability linked to the one that
     /// chose it (CR 607.2d, 607.5): of the same text, which the permanent has as its own. One of another text, or one it

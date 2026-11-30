@@ -10163,11 +10163,21 @@ fn way_with_spell_effects(s: &GameState, cards: &CardTable, by: Option<Grant>, p
 /// carried to the permanent it becomes (CR 400.7a), whether or not the permanent that gave the way is still there. Put on
 /// it as it is cast (`cast`), and on the spell it would be as it is judged before (`ops::as_cast`), so the offer, the cost
 /// changes it reads (CR 601.2f: Herald's Horn) and the spell cast agree. Whether there were any.
+///
+/// Each names the words of the text that gives the way (CR 612.1, 612.2, `EffectKind::worded`): a way a resolved ability
+/// gave, that ability's as it resolved (`Given::words`: a text change on the Tomb of Aclazotz before it is activated
+/// changes the Vampire it names, one after changes nothing the ability did, CR 113.7a, 611.2c); a static ability's, its
+/// source's as the spell is cast. Made as it is cast, the effect then names the type it names for good.
 pub(crate) fn give_way_spell_effects(cx: &mut Cx, by: Option<Grant>, player: PlayerId, spell: ObjectId) -> bool {
     let Some(g) = by else { return false };
     let Some(way) = named_way(cx.s(), cx.cards(), g, player) else { return false };
+    if way.what.spell_effects.is_empty() {
+        return false;
+    }
+    let words = way.words.unwrap_or_else(|| cantrip_api::words(cx.s(), g.object));
     for &kind in way.what.spell_effects {
         let timestamp = cx.st().timestamp();
+        let kind = kind.worded(words);
         cx.st().effect_push(ContinuousEffect { source: g.object, controller: player, timestamp, affected: spell, kind, duration: Duration::Indefinite, words: Words::NONE });
     }
     !way.what.spell_effects.is_empty()
