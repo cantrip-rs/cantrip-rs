@@ -1,0 +1,77 @@
+# Pantlaza, Sun-Favored {2}{R}{G}{W}, a legendary 4/4 Dinosaur: "Whenever Pantlaza or another Dinosaur you control enters, you
+# may discover X, where X is that creature's toughness." Its cost first: each of its colors is needed, with five other mana -
+# turn 1 has no red source (Mox Ruby is still in hand), turn 3 no green (Mox Emerald was tapped in the upkeep) and turn 5 no white
+# (Mox Pearl tapped in the upkeep), and each time the cast is refused for want of mana (a colored symbol printed as {1} would be
+# paid). On turn 7 five Moxen pay it exactly, the pool left empty and the second Mox Jet untapped. Pantlaza entering triggers its
+# own ability (CR 603.6a), and Bot1 discovers 4, its toughness (CR 701.57a): Plains (a land) and Ancient Carp (mana value 5) are
+# exiled and passed over, and Barbarian Horde (mana value 4, exactly X) is cast without paying its mana cost; the two passed over
+# go to the bottom of the library in a random order, so its top is still an Island.
+
+[Bot1 Deck]
+Pantlaza, Sun-Favored
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Jet
+Island
+Island
+Island
+Plains
+Ancient Carp
+Barbarian Horde
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Pantlaza, Sun-Favored.Cast(Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Hand.Pantlaza, Sun-Favored.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Pantlaza, Sun-Favored.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Pantlaza, Sun-Favored.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet#2.Tapped = false
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Pantlaza, Sun-Favored.Power = 4
+Bot1.Battlefield.Pantlaza, Sun-Favored.Toughness = 4
+Bot1.Battlefield.Pantlaza, Sun-Favored.Supertypes = Legendary
+Bot1.Battlefield.Pantlaza, Sun-Favored.Types = Creature
+Bot1.Battlefield.Pantlaza, Sun-Favored.Subtypes = Dinosaur
+Bot1.Battlefield.Barbarian Horde.Tapped = false
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Library.Top = Island

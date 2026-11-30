@@ -1,0 +1,120 @@
+# Pantlaza, Sun-Favored: "Whenever Pantlaza or another Dinosaur you control enters, you may discover X, where X is that creature's
+# toughness. Do this only once each turn." Turn 1: Pantlaza enters and discovers 4, passing over Ancient Carp (mana value 5) and
+# putting Raptor Companion into Bot1's hand (CR 701.57a). Turn 2 is Bot2's: Bot2's own Dinosaur, Huatli's Snubhorn, entering
+# triggers nothing ("you control"); Bot1 then flashes in Mischievous Sneakling, a Dinosaur only by changeling (CR 702.73a), and
+# since "once each turn" counts each turn apart, Pantlaza triggers again (CR 603.2h): discover 2, the Sneakling's toughness, not
+# Pantlaza's, passes over Alpine Grizzly (mana value 3) and puts Balduvian Bears into the hand. Turn 3: the Bears, no Dinosaur,
+# trigger nothing; Raptor Companion (3/1) does, and in response Bot2 makes it 6/4 with Giant Growth and then destroys it with
+# Murder. X is its toughness as it last existed on the battlefield (CR 608.2h, the ruling): 4, so Ancient Carp is passed over
+# and Barbarian Horde (mana value 4) is found - not Devoted Hero below it, which X read as the trigger fired (1) would find.
+
+[Bot1 Deck]
+Pantlaza, Sun-Favored
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mischievous Sneakling
+Ancient Carp
+Raptor Companion
+Alpine Grizzly
+Balduvian Bears
+Island
+Ancient Carp
+Barbarian Horde
+Devoted Hero
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Black Lotus
+Giant Growth
+Murder
+Island
+Huatli's Snubhorn
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pantlaza, Sun-Favored.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+? Bot1.Hand = Mischievous Sneakling; Raptor Companion
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Huatli's Snubhorn.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mischievous Sneakling.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Accept
+Bot1.Decline
+? Bot1.Hand = Balduvian Bears; Raptor Companion
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Raptor Companion)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Raptor Companion.Toughness = 4
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Raptor Companion)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Raptor Companion; Black Lotus
+Bot1.Accept
+Bot1.Decline
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Huatli's Snubhorn.Toughness = 2
+Bot1.Battlefield.Mischievous Sneakling.Toughness = 2
+Bot1.Battlefield.Balduvian Bears.Toughness = 2
+Bot1.Graveyard = Raptor Companion; Black Lotus
+Bot1.Hand = Barbarian Horde; Island
+Bot1.Library.Count = 14
+Bot1.Library.Top = Devoted Hero

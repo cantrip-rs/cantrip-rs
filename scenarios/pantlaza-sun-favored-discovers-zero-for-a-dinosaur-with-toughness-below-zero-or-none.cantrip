@@ -1,0 +1,91 @@
+# Pantlaza, Sun-Favored: "you may discover X, where X is that creature's toughness." Turn 1: Pantlaza enters and Bot1 declines its
+# own trigger. Turn 3: Raptor Companion (3/1) enters and triggers it; in response Bot1 gives it -2/-2 with Stab, and it dies as a
+# 1/-1. Its toughness as it last existed on the battlefield is -1 (CR 608.2h), and a calculation that would determine an effect's
+# result as a negative number uses zero instead (CR 107.1b): discover 0 passes over Devoted Hero (mana value 1) and finds
+# Ornithopter (mana value 0), cast for free (CR 701.57a). Turn 5: a second Raptor Companion triggers it, and in response Bot2
+# flashes Swift Reconfiguration onto it: it is a Vehicle artifact and no creature, so it has no toughness (CR 208.3) and X is 0
+# again - the next Devoted Hero is passed over for Memnite (its printed toughness, 1, would take the Hero).
+
+[Bot1 Deck]
+Pantlaza, Sun-Favored
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Raptor Companion
+Stab
+Devoted Hero
+Ornithopter
+Raptor Companion
+Devoted Hero
+Memnite
+Island x10
+
+[Bot2 Deck]
+Swift Reconfiguration
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pantlaza, Sun-Favored.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stab.Cast(Bot1.Battlefield.Raptor Companion)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Raptor Companion; Stab; Black Lotus
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Raptor Companion)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Raptor Companion.Types = Artifact
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 12
+Bot1.Library.Top = Island

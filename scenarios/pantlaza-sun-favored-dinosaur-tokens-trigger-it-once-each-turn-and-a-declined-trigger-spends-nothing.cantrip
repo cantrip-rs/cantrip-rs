@@ -1,0 +1,102 @@
+# Pantlaza, Sun-Favored: "Whenever Pantlaza or another Dinosaur you control enters, you may discover X, where X is that creature's
+# toughness. Do this only once each turn." Turn 1: Pantlaza enters and Bot1 declines to discover ("you may"), so nothing is
+# exiled. Turn 3: Palani's Hatcher (a 5/3 Dinosaur) enters; Pantlaza's trigger for it is put on the stack under the Hatcher's
+# own, which makes two 0/1 Dinosaur Egg tokens at once, each triggering Pantlaza (tokens are Dinosaurs too). Bot1 declines the
+# first, which spends nothing, and accepts the second: discover 1, the Egg's toughness, passes over Balduvian Bears (mana value
+# 2; the Hatcher's 3 or Pantlaza's 4 would take it) and Devoted Hero (mana value 1) is put into Bot1's hand instead of cast (CR
+# 701.57a). The Hatcher's trigger, already on the stack, then does nothing: Bot1 has discovered with this ability this turn. At
+# turn 3's beginning of combat an Egg is sacrificed for a 3/3 Dinosaur token, which does not trigger Pantlaza at all (CR 603.2h).
+# Turn 5 is a new turn: the next Egg's Dinosaur token triggers it again, and discover 3 passes over Barbarian Horde (mana value
+# 4) for Alpine Grizzly (mana value 3), cast for free.
+
+[Bot1 Deck]
+Pantlaza, Sun-Favored
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Palani's Hatcher
+Island
+Balduvian Bears
+Devoted Hero
+Island
+Barbarian Horde
+Alpine Grizzly
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pantlaza, Sun-Favored.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Decline
+? Exile.Count = 0
+? Bot1.Library.Count = 16
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Palani's Hatcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Pantlaza, Sun-Favored; Palani's Hatcher)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Pantlaza, Sun-Favored; Pantlaza, Sun-Favored)
+? Stack.Count = 3
+Bot1.Decline
+Bot1.Accept
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+? Bot1.Hand = Devoted Hero; Island
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dinosaur Egg Token#1)
+? Bot1.Battlefield.Dinosaur Token.Power = 3
+? Stack.Count = 0
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Dinosaur Token#1.Toughness = 3
+Bot1.Battlefield.Dinosaur Token#2.Toughness = 3
+Bot1.Battlefield.Dinosaur Egg Token = (absent)
+Bot1.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Hand = Devoted Hero; Island; Island
+Bot1.Library.Count = 12
+Bot1.Library.Top = Island

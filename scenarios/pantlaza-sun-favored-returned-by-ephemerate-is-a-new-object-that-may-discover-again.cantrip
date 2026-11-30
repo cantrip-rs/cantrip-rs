@@ -1,0 +1,56 @@
+# Pantlaza, Sun-Favored: "Whenever Pantlaza or another Dinosaur you control enters, you may discover X, where X is that creature's
+# toughness. Do this only once each turn." Pantlaza enters and Bot1 discovers 4, passing over a Plains and putting Devoted Hero
+# into its hand. Ephemerate then exiles Pantlaza and returns it the same turn: the Pantlaza that returns is a new object with no
+# memory of the old one (CR 400.7), so its ability has not been done this turn (CR 603.2h) and triggers for its own entering -
+# discover 4 again passes over the next Plains and puts Memnite into the hand. A limit kept for the card instead of the object
+# would leave the stack empty.
+
+[Bot1 Deck]
+Pantlaza, Sun-Favored
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Ephemerate
+Island
+Plains
+Devoted Hero
+Plains
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pantlaza, Sun-Favored.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Accept
+Bot1.Decline
+? Bot1.Hand = Devoted Hero; Ephemerate; Island
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Pantlaza, Sun-Favored)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Accept
+Bot1.Decline
+
+[Expect]
+Bot1.Hand = Devoted Hero; Memnite; Island
+Exile = Ephemerate
+Bot1.Library.Count = 12
+Bot1.Library.Top = Island
