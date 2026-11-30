@@ -1,0 +1,63 @@
+# "Blue" in "blue mana symbols" is a color word of Namor's text (CR 612.1), as Drought's "black mana symbols" is. Sleight of
+# Mind, itself a blue spell (one Merfolk), changes it to "red": Lightning Bolt's {R} then makes a Merfolk - a red one, the
+# token's color word changed with the rest (CR 612.4) - and Namor is 3 (CR 604.3); Ancestral Recall's {U} makes none after.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Namor the Sub-Mariner
+Sleight of Mind
+Lightning Bolt
+Ancestral Recall
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Namor the Sub-Mariner.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Namor the Sub-Mariner)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Namor the Sub-Mariner.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Namor the Sub-Mariner.Power = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Namor the Sub-Mariner.Power = 3
+Bot1.Battlefield.Merfolk Token#1.Colors = Blue
+Bot1.Battlefield.Merfolk Token#2.Colors = Red
+Bot2.Life = 17
+Bot1.Graveyard = Ancestral Recall; Black Lotus; Lightning Bolt; Sleight of Mind

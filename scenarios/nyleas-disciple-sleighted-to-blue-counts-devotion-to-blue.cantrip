@@ -1,0 +1,48 @@
+# "Green" in the Disciple's text is a color word (CR 612.1): Sleight of Mind changes it to "blue" while the Disciple is a
+# spell, the permanent keeps the change, and its enters trigger gains life equal to Bot1's devotion to blue - Fugitive
+# Wizard's {U}, 1 - not to green, the Disciple's own {G}{G} (its mana cost is not text the Sleight changed). Bot1 gains 1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Fugitive Wizard
+Nylea's Disciple
+Sleight of Mind
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nylea's Disciple.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Nylea's Disciple)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

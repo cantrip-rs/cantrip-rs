@@ -11,12 +11,13 @@ fn power_is_merfolk_you_control(q: &dyn LayerQuery, source: ObjectId, chars: &mu
 }
 
 /// "Whenever you cast a noncreature spell with one or more blue mana symbols in its mana cost" (CR 601.2i, 202.2): the spell
-/// as it is cast, its blue mana symbols (hybrid and Phyrexian ones among them) counted in its mana cost; the number is what
-/// "that many" means (`Fired::data`).
+/// as it is cast, its blue mana symbols (hybrid and Phyrexian ones among them) counted in its mana cost - blue read through
+/// the words of Namor's text (CR 612), as Drought reads its "black mana symbols"; the number is what "that many" means
+/// (`Fired::data`).
 fn noncreature_spell_with_blue_symbols(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::SpellCast { spell, player, .. } if *player == me.controller && !q.chars(*spell).is(CardType::Creature) => {
-            let blue = symbols_of(q, *spell, Color::Blue);
+            let blue = symbols_of(q, *spell, q.words(me.source).color(Color::Blue));
             (blue > 0).then_some(Fired { subject: Target::None, data: [blue, 0] })
         }
         _ => None,

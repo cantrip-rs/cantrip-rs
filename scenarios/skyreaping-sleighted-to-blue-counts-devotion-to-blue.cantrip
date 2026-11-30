@@ -1,0 +1,57 @@
+# "Green" in Skyreaping's text is a color word (CR 612.1): Sleight of Mind changes it to "blue" while Skyreaping is on the
+# stack, and it deals damage equal to Bot1's devotion to blue - Fugitive Wizard's {U}, 1 - not to green, Llanowar Elves'
+# {G} and Grizzly Bears' {G}, 2. Bot2's Ornithopter takes 1 and lives.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Fugitive Wizard
+Llanowar Elves
+Grizzly Bears
+Skyreaping
+Sleight of Mind
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Skyreaping.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Skyreaping)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Llanowar Elves.Damage = 0
+Bot1.Graveyard = Skyreaping; Sleight of Mind; Black Lotus
