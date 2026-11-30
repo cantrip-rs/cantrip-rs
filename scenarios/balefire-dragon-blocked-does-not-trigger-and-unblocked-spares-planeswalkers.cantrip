@@ -1,0 +1,100 @@
+# Balefire Dragon costs {5}{R}{R}: seven mana with one red in the pool cannot cast it (refused); a second Black Lotus for
+# red can. On turn 3, blocked by Serra Angel, the Dragon deals its combat damage to the Angel, not to a player, so the ability
+# does not trigger (CR 510.2, 603.2): nothing goes on the stack in the combat damage step, and Bot2's Darksteel Myr is dealt
+# nothing. On turn 5 it hits Bot2 unblocked and deals 6 to each creature Bot2 controls - the Myr - but not to Bot2's
+# planeswalker, Ajani Resolute, which keeps its 2 loyalty: "each creature" only. On turn 7 it attacks Ajani Resolute: combat
+# damage to a planeswalker is not damage to a player (CR 120.3c, 306.8), so again nothing triggers - Ajani dies of the 6 and
+# Bot2's Myr is dealt nothing.
+
+[Bot1 Deck]
+Balefire Dragon
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Serra Angel
+Darksteel Myr
+Ajani Resolute
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Balefire Dragon.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Balefire Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Balefire Dragon > Bot2)
+Bot2.Block(Serra Angel > Balefire Dragon)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Graveyard = Serra Angel; Black Lotus
+? Bot2.Battlefield.Darksteel Myr.Damage = 0
+? Bot1.Battlefield.Balefire Dragon.Damage = 4
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Balefire Dragon > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+? Bot2.Battlefield.Darksteel Myr.Damage = 6
+? Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 2
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Balefire Dragon > Ajani Resolute)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield.Darksteel Myr.Damage = 0
+Bot2.Graveyard = Ajani Resolute; Serra Angel; Black Lotus

@@ -1,0 +1,101 @@
+# Balefire Dragon's trigger after the Dragon has gone. Lotusguard Disciple gives the Dragon lifelink; it hits Bot2 for 6
+# (Bot1 gains 6, one life gain: Ajani's Pridemate gets a counter). With the trigger on the stack Bot2 flashes in Ashcoat
+# Bear and bounces the Dragon with Unsummon. The trigger resolves anyway (CR 113.7a): the Dragon deals the 6 it dealt
+# (CR 120.4b) as it last existed (CR 608.2h) to each creature Bot2 controls as it resolves - the Myr (indestructible, 6
+# marked) and the Bear that was not there when it triggered (it dies). Its lifelink last known (CR 702.15b, 702.15c), Bot1
+# gains 12 more in one life gain event, since the damage is dealt at once: one more counter on the Pridemate, not two
+# (CR 702.15e, 119.9). Bot1's own creatures are dealt nothing.
+
+[Bot1 Deck]
+Balefire Dragon
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Ajani's Pridemate
+Lotusguard Disciple
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Darksteel Myr
+Ashcoat Bear
+Unsummon
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ajani's Pridemate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balefire Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lotusguard Disciple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Balefire Dragon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Balefire Dragon.Keywords = Flying; Indestructible; Lifelink
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Balefire Dragon > Bot2)
+Bot1.Triggers(Balefire Dragon; Ajani's Pridemate)
+? Bot2.Life = 14
+? Bot1.Life = 26
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani's Pridemate.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ashcoat Bear.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Balefire Dragon)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Balefire Dragon.Colors = Red
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 38
+Bot2.Life = 14
+Bot2.Battlefield.Darksteel Myr.Damage = 6
+Bot2.Graveyard = Ashcoat Bear; Unsummon; Black Lotus
+Bot1.Battlefield.Ajani's Pridemate.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ajani's Pridemate.Damage = 0
+Bot1.Battlefield.Lotusguard Disciple.Damage = 0
+Bot1.Battlefield.Balefire Dragon = (absent)

@@ -1,0 +1,93 @@
+# Balefire Dragon: "Whenever this creature deals combat damage to a player, it deals that much damage to each creature that
+# player controls." A game of three. Bot1 casts the Dragon off exactly seven mana ({5}{R}{R}, the pool empty after). On
+# turn 4 it attacks Bot2, whose Darksteel Myr cannot block it (flying, CR 702.9b). Bot2 prevents the next 3 damage to
+# themself with Healing Salve, so the Dragon deals 3 of its 6 (CR 615.7): "that much" is the damage dealt, 3, not its power
+# (CR 120.4b). Bot2's indestructible Myr is dealt 3; Bot2's Silver Knight has protection from red, so the red
+# Dragon's damage to it is prevented (CR 702.16e) - the Dragon is the source. Bot3, the other opponent, keeps its Myr
+# undamaged: only creatures "that player" controls are dealt damage.
+
+[Bot1 Deck]
+Balefire Dragon
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Silver Knight
+Darksteel Myr
+Healing Salve
+Plains x10
+
+[Bot3 Deck]
+Black Lotus
+Darksteel Myr
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Balefire Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Silver Knight.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Darksteel Myr.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Balefire Dragon > Bot2)
+! Bot2.Block(Darksteel Myr > Balefire Dragon)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 20
+Bot2.Battlefield.Darksteel Myr.Damage = 3
+Bot2.Battlefield.Silver Knight.Damage = 0
+Bot3.Battlefield.Darksteel Myr.Damage = 0
+Bot1.Battlefield.Balefire Dragon.Keywords = Flying
+Bot1.Battlefield.Balefire Dragon.Power = 6
+Bot1.Battlefield.Balefire Dragon.Toughness = 6
+Bot1.Battlefield.Balefire Dragon.Types = Creature
+Bot1.Battlefield.Balefire Dragon.Subtypes = Dragon
+Bot1.Battlefield.Balefire Dragon.Colors = Red

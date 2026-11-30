@@ -1,0 +1,85 @@
+# Balefire Dragon with double strike (Fireshrieker) under Furnace of Rath. In the first-strike damage step it deals Bot2
+# 12 (6 doubled, CR 614.1a), and its ability deals that much, 12, to each creature Bot2 controls - doubled again, 24 to the
+# indestructible Darksteel Myr. In the regular damage step it deals 12 more and triggers again for its own 12: 48 marked in
+# all, Bot2 at 40 - 24 = 16. Each damage step is its own trigger with its own amount (CR 510.4, 603.2).
+
+[Life]
+Bot2: 40
+
+[Bot1 Deck]
+Balefire Dragon
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Fireshrieker
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Furnace of Rath
+Darksteel Myr
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Balefire Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Furnace of Rath.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fireshrieker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fireshrieker.Activate(Ability: Equip; Balefire Dragon)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Balefire Dragon > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 28
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Darksteel Myr.Damage = 24
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Darksteel Myr.Damage = 48
