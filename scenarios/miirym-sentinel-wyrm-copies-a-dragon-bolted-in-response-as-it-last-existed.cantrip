@@ -1,0 +1,60 @@
+# Miirym, Sentinel Wyrm's trigger copies the Dragon that entered even when it has left the battlefield before the trigger resolves:
+# the copy uses its copiable values as it last existed (CR 608.2h, 707.2). Bot1 casts Rapacious Dragon on turn 3; with Miirym's
+# trigger and the Dragon's own on the stack Bot2 Bolts it, and it dies. The trigger still makes a Rapacious Dragon token, whose own
+# enters ability triggers and makes two Treasures beside the original's two (CR 603.6a). Treasures are not Dragons: no copies.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Miirym, Sentinel Wyrm
+Black Lotus
+Island
+Rapacious Dragon
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Miirym, Sentinel Wyrm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rapacious Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rapacious Dragon)
+Bot2.Battlefield.Mox Ruby.Activate
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Rapacious Dragon; Black Lotus; Black Lotus
+? Bot1.Battlefield.Rapacious Dragon = (absent)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Rapacious Dragon; Black Lotus; Black Lotus
+Bot1.Battlefield =Miirym, Sentinel Wyrm; Mox Emerald; Mox Ruby; Mox Sapphire; Rapacious Dragon; Treasure Token; Treasure Token; Treasure Token; Treasure Token
+Bot1.Battlefield.Rapacious Dragon.Token = true
+Bot1.Battlefield.Rapacious Dragon.Power = 3
+Bot2.Graveyard = Lightning Bolt

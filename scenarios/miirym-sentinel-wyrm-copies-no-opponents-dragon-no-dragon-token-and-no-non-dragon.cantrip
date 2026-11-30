@@ -1,0 +1,61 @@
+# Miirym, Sentinel Wyrm copies only another nontoken Dragon its controller controls (CR 603.6a): Bot2's Dragon Whelp entering on
+# turn 2 makes Bot1 no token ("you control"). On turn 3 Bot1's Dragon Trainer, a nontoken Human, enters and makes a 4/4 Dragon
+# token: neither is copied - the Trainer is not a Dragon, the Dragon is a token ("nontoken").
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Miirym, Sentinel Wyrm
+Black Lotus
+Mountain
+Dragon Trainer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Dragon Whelp
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Miirym, Sentinel Wyrm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Whelp.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Stack.Count = 0
+? Bot2.Battlefield = Dragon Whelp; Mox Ruby
+? Bot1.Battlefield = Miirym, Sentinel Wyrm; Mountain; Mox Emerald; Mox Ruby; Mox Sapphire
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Trainer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Dragon Token; Dragon Trainer; Miirym, Sentinel Wyrm; Mountain; Mox Emerald; Mox Ruby; Mox Sapphire
+Bot2.Battlefield = Dragon Whelp; Mox Ruby

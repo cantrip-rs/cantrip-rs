@@ -1,0 +1,55 @@
+# Miirym, Sentinel Wyrm: "Whenever another nontoken Dragon you control enters, create a token that's a copy of it, except the
+# token isn't legendary." (CR 603.6a, 707.2, 707.9b, 111.1.) Miirym, a nontoken Dragon herself, makes no token as she enters
+# ("another"). On turn 3 Bot1 casts Grendel, Spawn of Knull, a legendary Dragon: one token copy of it, with Grendel's name, power
+# and keywords but not legendary, so the legend rule (CR 704.5j) leaves both. The token is a Dragon entering too, but not a
+# nontoken one, so it copies nothing. Miirym has flying.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Black Lotus
+Miirym, Sentinel Wyrm
+Black Lotus
+Grendel, Spawn of Knull
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Miirym, Sentinel Wyrm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Miirym, Sentinel Wyrm; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+? Bot1.Battlefield.Miirym, Sentinel Wyrm.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grendel, Spawn of Knull.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Grendel, Spawn of Knull; Grendel, Spawn of Knull; Miirym, Sentinel Wyrm; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Grendel, Spawn of Knull#1.Supertypes = Legendary
+Bot1.Battlefield.Grendel, Spawn of Knull#1.Token = (absent)
+Bot1.Battlefield.Grendel, Spawn of Knull#2.Token = true
+Bot1.Battlefield.Grendel, Spawn of Knull#2.Supertypes = (absent)
+Bot1.Battlefield.Grendel, Spawn of Knull#2.Power = 3
+Bot1.Battlefield.Grendel, Spawn of Knull#2.Keywords = Deathtouch; Flying

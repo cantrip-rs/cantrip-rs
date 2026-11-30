@@ -1,0 +1,11 @@
+{
+  "name": "Miirym, Sentinel Wyrm",
+  "manaCost": "{3}{G}{U}{R}",
+  "type": "Legendary Creature — Dragon Spirit",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying, ward {2}\nWhenever another nontoken Dragon you control enters, create a token that's a copy of it, except the token isn't legendary.",
+  "keywords": [
+    "Flying"
+  ]
+}

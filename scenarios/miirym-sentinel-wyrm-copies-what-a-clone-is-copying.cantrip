@@ -1,0 +1,64 @@
+# Miirym, Sentinel Wyrm's ruling: a Dragon that is copying something else is copied as what it copies (CR 707.3, 707.2). Bot2
+# casts Grendel, Spawn of Knull on turn 2; on turn 3 Bot1's Clone enters as a copy of it - a nontoken legendary Dragon Bot1
+# controls - and Miirym makes a token that is a Grendel too (its name, 3/3, flying and deathtouch), not legendary, so the legend
+# rule (CR 704.5j) leaves Bot1 both.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Miirym, Sentinel Wyrm
+Black Lotus
+Island
+Clone
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Grendel, Spawn of Knull
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Miirym, Sentinel Wyrm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grendel, Spawn of Knull.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Grendel, Spawn of Knull)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Grendel, Spawn of Knull; Grendel, Spawn of Knull; Miirym, Sentinel Wyrm; Mox Emerald; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Grendel, Spawn of Knull#1.Supertypes = Legendary
+Bot1.Battlefield.Grendel, Spawn of Knull#1.Token = (absent)
+Bot1.Battlefield.Grendel, Spawn of Knull#2.Token = true
+Bot1.Battlefield.Grendel, Spawn of Knull#2.Supertypes = (absent)
+Bot1.Battlefield.Grendel, Spawn of Knull#2.Power = 3
+Bot1.Battlefield.Grendel, Spawn of Knull#2.Keywords = Deathtouch; Flying
+Bot2.Battlefield = Grendel, Spawn of Knull; Mox Jet
