@@ -433,6 +433,9 @@ pub static SHAPESHIFTER: CardDef = CardDef {
     ..token!(Shapeshifter)
 };
 
+/// A 2/2 blue Shapeshifter creature token with changeling (CR 702.73a). Maskwood Nexus and The Bears of Littjara make it.
+pub static SHAPESHIFTER_2_2_BLUE: CardDef = CardDef { colors: Some(ColorSet::of(Color::Blue)), power: Some(2), toughness: Some(2), ..SHAPESHIFTER };
+
 /// A 1/1 white Monk creature token with prowess. Cori-Steel Cutter's flurry and Monastery Mentor make it.
 pub static MONK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
