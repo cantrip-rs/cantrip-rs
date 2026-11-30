@@ -150,7 +150,7 @@ author. Every check and every break in the loop below goes through it:
   - or that it SURVIVED - and restores the file. Never edit a file by hand to break it: a hand-made break is recorded
   nowhere and the next agent makes it again.
 - `card-check.py breaks "Card Name" <file.json>` makes several breaks in one call - the usual way, since a card owes
-  six to fifteen and each call is a turn. The file (written with the Write tool, in your own temp folder) is a list
+  six to fifteen and each call is a turn. The file (written with the Write tool, in your worktree's `.agent-scratch\` folder) is a list
   of `{"in": "<file from the repository's top>", "old": "<text>", "new": "<text>", "what": "<the decision broken>"}`;
   quotes need no care there. It makes them all, however long that takes; when the harness moves the call to the
   background at three minutes (it will, on a busy machine), follow it with `card-check.py wait "Card Name" breaks`,
@@ -168,8 +168,11 @@ author. Every check and every break in the loop below goes through it:
   Never pipe a run through `Select-Object` or `Out-String` (its output is held back until the end), and never write a
   scenario with `Set-Content` (it adds a byte-order mark the parser refuses) or with `[IO.File]` and a relative path
   (.NET resolves it against the process's folder, the main checkout, not the folder you `cd`'d into - three stray
-  files reached `main`'s `scenarios/` that way): files are changed with the Edit and Write tools. Scratch files go in
-  a temp folder, never in the main checkout.
+  files reached `main`'s `scenarios/` that way): files are changed with the Edit and Write tools. Scratch files you write with
+  the Write tool (a break list, a commit message, a probe scenario) go in `.agent-scratch\` at the top of your
+  worktree: git ignores it, the slot's release empties it, and - unlike the system temp folder or anything under
+  `target\`, which is a link to another drive - it is inside the working directory, so the write asks the user
+  nothing. Never anywhere else, and never in the main checkout. Command output is redirected there too.
 - `card-check.py note "Card Name" "<text>"` records something settled by reading (a mutant that survived because it
   means the same, and why). A note shows DIRTY once the files it was written on change: read it again, then
   `note "Card Name" --replace "<what still holds>"` drops the DIRTY ones and records that (with no text, it only

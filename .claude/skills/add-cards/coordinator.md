@@ -59,8 +59,9 @@ core-feature agents and review agents run on Opus. Agents read only what their w
    changed with the Edit and Write tools, never rewritten by a PowerShell `Get-Content`/`Set-Content`/`[IO.File]` pass
    (it re-encodes non-ASCII text such as "−" and "Dáin", and a relative `[IO.File]` path lands in the main checkout);
    every shell command `cd`s
-   into its worktree first (the session's working directory is shared, and moves); scratch files (patches, probes) go
-   in a scratchpad subfolder named for its agent id, never at the top, where another slot's agent can overwrite them; and a short
+   into its worktree first (the session's working directory is shared, and moves); scratch files (patches, probes, break lists, commit messages) go
+   in `.agent-scratch\` at the top of its worktree - ignored by git, emptied on release, and inside the working
+   directory, so writing one never prompts the user (the system temp folder and `target\` both do); and a short
    report when committed - its commits, its own scenarios' pass line run on the commit as it stands (again after each
    round of fixes; a report without it is not sent to review), coverage, each test point with the line that catches it and what it
    broke, client needs, anything odd in the core, and what in `new-card.py`'s

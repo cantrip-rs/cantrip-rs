@@ -77,6 +77,10 @@ ai/**/*.onnx
 ai/spike/rs/target/
 ai/spike/web/node_modules/
 
+# An agent's scratch files in its worktree (break lists, commit messages, probes): inside the working directory, so
+# writing them asks nobody's permission; emptied when the slot is released.
+/.agent-scratch/
+
 # llvm-cov raw profiles
 *.profraw
 

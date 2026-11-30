@@ -55,6 +55,7 @@ import json
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -258,6 +259,9 @@ class Pool:
     def reset(self, slot):
         path = self.path(slot)
         git(path, "checkout", "--quiet", "-B", slot, "origin/main")
+        # The last agents' scratch files (break lists, commit messages, probes): git ignores the folder, so nothing
+        # else would ever remove them.
+        shutil.rmtree(os.path.join(path, ".agent-scratch"), ignore_errors=True)
 
     def target_root(self):
         """Where this machine keeps the slots' build output, or None for each slot's own directory: the one line of
