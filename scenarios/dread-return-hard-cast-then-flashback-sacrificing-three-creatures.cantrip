@@ -1,0 +1,89 @@
+# Dread Return returns target creature card from YOUR graveyard (Bot2's dead Ornithopter and a non-creature card are
+# refused, CR 115.1a), hard-cast for exactly {2}{B}{B} (Lotus BBB + Ruby R). Later its flashback (sacrifice three
+# creatures, no mana) returns another Ornithopter that was not among the sacrificed three (the target is chosen
+# first), and the card is exiled (CR 702.34a). Bot1's three remaining Ornithopters (exactly three) are all sacrificed. The
+# flashback is not offered while no creature card is in the graveyard (the creatures it would sacrifice don't count,
+# CR 601.2c before 601.2h), nor at instant speed in the end step.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Ornithopter
+Ornithopter
+Ornithopter
+Shock
+Dread Return
+Ornithopter
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Ornithopter
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter#1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Dread Return.Cast(Bot2.Graveyard.Ornithopter)
+! Bot1.Hand.Dread Return.Cast(Bot1.Graveyard.Shock)
+Bot1.Hand.Dread Return.Cast(Bot1.Graveyard.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Ruby; Ornithopter; Ornithopter; Ornithopter; Ornithopter
+[T5 Bot1.Main1]
+# No creature card is in the graveyard: the four Ornithopters that could be sacrificed are still on the battlefield as the
+# target is chosen (CR 601.2c before 601.2h; ruling 2022-12-08), so the flashback is not offered.
+! Bot1.Graveyard.Dread Return.Cast(Ability: Flashback)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+# A sorcery's flashback keeps sorcery timing (CR 307.1, ruling 2021-03-19): not in the end step.
+! Bot1.Graveyard.Dread Return.Cast(Ability: Flashback)
+[T7 Bot1.Main1]
+Bot1.Graveyard.Dread Return.Cast(Bot1.Graveyard.Ornithopter; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Ornithopter
+Bot1.Graveyard.Count = 6
+Bot2.Graveyard = Ornithopter; Shock
+Exile = Dread Return
