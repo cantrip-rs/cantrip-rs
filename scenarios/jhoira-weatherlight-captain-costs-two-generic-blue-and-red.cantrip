@@ -1,0 +1,53 @@
+# Jhoira, Weatherlight Captain costs {2}{U}{R}. Five Moxen come down on turn 1. On turn 3 Mox Ruby is tapped in the upkeep,
+# so its mana is gone by the main phase: the other four Moxen make four mana with no red, and Jhoira can't be cast. On turn
+# 5 Mox Sapphire is taken out the same way: four mana with no blue, refused again. On turn 7 Mox Emerald is tapped in the
+# upkeep and the other four pay Jhoira exactly, leaving nothing in the pool (CR 202.1, 601.2f-h).
+# Jhoira, Weatherlight Captain {2}{U}{R}: Legendary Creature — Human Artificer 3/3
+#   Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)
+
+[Bot1 Deck]
+Jhoira, Weatherlight Captain
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Jhoira, Weatherlight Captain.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Jhoira, Weatherlight Captain.Cast(Mana: short)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jhoira, Weatherlight Captain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jhoira, Weatherlight Captain.Power = 3
+Bot1.Battlefield.Jhoira, Weatherlight Captain.Toughness = 3

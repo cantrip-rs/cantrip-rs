@@ -1,0 +1,8 @@
+{
+  "name": "Jhoira, Weatherlight Captain",
+  "manaCost": "{2}{U}{R}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)"
+}

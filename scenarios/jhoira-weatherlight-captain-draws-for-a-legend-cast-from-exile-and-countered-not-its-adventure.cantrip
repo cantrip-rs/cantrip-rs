@@ -1,0 +1,72 @@
+# Jhoira, Weatherlight Captain judges a spell by the face that was cast (CR 715.3b, 715.4, 700.6) and triggers on the cast,
+# from any zone (CR 601.2i, 603.2): Journey On, the Adventure of Kellan, Daring Traveler, is a sorcery and not historic, so
+# casting it from the hand draws nothing. Kellan, a legendary creature, cast from exile later is historic: the trigger goes
+# on the stack above it, Bot2 counters Kellan with Counterspell on top of that, and the trigger still resolves and draws
+# (Jhoira's ruling: it resolves even if that spell is countered).
+# Jhoira, Weatherlight Captain {2}{U}{R}: Legendary Creature — Human Artificer 3/3
+#   Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)
+
+[Bot1 Deck]
+Jhoira, Weatherlight Captain
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Kellan, Daring Traveler
+Island x20
+
+[Bot2 Deck]
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jhoira, Weatherlight Captain.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kellan, Daring Traveler.Cast(Ability: Adventure)
+Bot1.Pass
+Bot2.Pass
+? Exile = Kellan, Daring Traveler
+? Bot1.Hand.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Kellan, Daring Traveler.Cast
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Kellan, Daring Traveler)
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Kellan, Daring Traveler
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 17
+Bot1.Graveyard = Kellan, Daring Traveler
+Bot2.Graveyard = Counterspell

@@ -1,0 +1,65 @@
+# Jhoira, Weatherlight Captain's trigger is on a spell cast, and a copy of a spell is not cast (CR 707.10, 601.2i): Bot1
+# casts Urza's Ruinous Blast, a legendary sorcery (historic, CR 700.6), and draws the Swamp; then copies it with Fork. The
+# copy is a historic spell Bot1 controls, but nobody cast it, so no second card (an Island) is drawn; Fork itself is not
+# historic. The Moxen pay for Jhoira on turn 1, before it is on the battlefield, so they draw nothing.
+# Jhoira, Weatherlight Captain {2}{U}{R}: Legendary Creature — Human Artificer 3/3
+#   Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)
+
+[Bot1 Deck]
+Jhoira, Weatherlight Captain
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Urza's Ruinous Blast
+Fork
+Mountain x3
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jhoira, Weatherlight Captain.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Urza's Ruinous Blast.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Fork.Cast(Stack.Urza's Ruinous Blast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp
+Bot1.Library.Count = 20
+Exile = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire

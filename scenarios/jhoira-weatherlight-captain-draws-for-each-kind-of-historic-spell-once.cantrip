@@ -1,0 +1,94 @@
+# Jhoira, Weatherlight Captain draws one card for each historic spell its controller casts, and for nothing else (CR 700.6,
+# 603.2, 601.2i). Jhoira's own cast does not draw (it is on the stack, not the battlefield). The opponent's Ornithopter, an
+# artifact spell, draws nobody a card. On Bot1's next turn the artifact land Seat of the Synod is played, not cast: no card.
+# Then each spell's trigger draws the next spell to cast, so each draw is seen: Ornithopter (an artifact) draws Mox Amber;
+# Mox Amber (a legendary artifact, two kinds at once) draws only The Misty Mountains Cold, not Fugitive Wizard as well;
+# the Saga draws Fugitive Wizard; Isamaru (a legendary creature) draws a Swamp; Fugitive Wizard (none of the three) draws
+# nothing. The hand is counted after each.
+# Jhoira, Weatherlight Captain {2}{U}{R}: Legendary Creature — Human Artificer 3/3
+#   Whenever you cast a historic spell, draw a card. (Artifacts, legendaries, and Sagas are historic.)
+
+[Bot1 Deck]
+Jhoira, Weatherlight Captain
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Ornithopter
+Isamaru, Hound of Konda
+Seat of the Synod
+Mox Amber
+The Misty Mountains Cold
+Fugitive Wizard
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jhoira, Weatherlight Captain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jhoira, Weatherlight Captain.Power = 3
+? Bot1.Hand.Count = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 1
+? Bot1.Hand.Count = 2
+? Bot2.Hand.Count = 7
+[T3 Bot1.Main1]
+Bot1.Hand.Seat of the Synod.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Hand.Mox Amber.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Misty Mountains Cold.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Seat of the Synod.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Swamp
+Bot1.Library.Count = 20
+Bot1.Battlefield.Jhoira, Weatherlight Captain.Toughness = 3
+Bot1.Battlefield.Jhoira, Weatherlight Captain.Supertypes = Legendary
+Bot1.Battlefield.Jhoira, Weatherlight Captain.Subtypes = Artificer; Human
+Bot1.Battlefield.Jhoira, Weatherlight Captain.Types = Creature
+Bot1.Battlefield.Fugitive Wizard.Types = Creature
+Bot2.Hand.Count = 7
