@@ -1,0 +1,43 @@
+# Bitterblossom: "you lose 1 life and create a 1/1 black Faerie Rogue creature token with flying". The life loss is not a
+# payment (ruling 2008-04-01): the token comes whether or not life was lost. Bitterblossom is cast on turn 1; in Bot1's
+# turn-3 upkeep, with its trigger on the stack, Bot1 casts Teferi's Protection ("your life total can't change"),
+# which also phases Bitterblossom and the mana sources out. The trigger still resolves (CR 113.7a): no life is lost (20),
+# and the token is made - a 1/1 black Faerie Rogue with flying (CR 111.4: its name is its subtypes, Faerie Rogue).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Bitterblossom
+Teferi's Protection
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bitterblossom.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Teferi's Protection.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Faerie Rogue Token
+Bot1.Battlefield.Faerie Rogue Token.Colors = Black
+Bot1.Battlefield.Faerie Rogue Token.Types = Creature
+Bot1.Battlefield.Faerie Rogue Token.Subtypes = Faerie; Rogue
+Bot1.Battlefield.Faerie Rogue Token.Power = 1
+Bot1.Battlefield.Faerie Rogue Token.Toughness = 1
+Bot1.Battlefield.Faerie Rogue Token.Keywords = Flying

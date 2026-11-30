@@ -1,0 +1,47 @@
+# Bitterblossom {1}{B}, Kindred Enchantment - Faerie: "At the beginning of your upkeep, you lose 1 life and create a 1/1
+# black Faerie Rogue creature token with flying" (CR 503.1a, 119.3, 111.4). Its cost: on turn 1 a pool of {U}{R} (Mox
+# Sapphire and Mox Ruby) cannot pay it - the {B} is black mana - and on turn 3 Mox Sapphire and Mox Jet pay it exactly, the
+# pool empty after and Mox Ruby untapped. It is an enchantment with the Faerie type, not a creature (CR 205.3m kindred).
+# Bot2's turn-4 upkeep does nothing; Bot1's turn-5 upkeep costs 1 life (19) and makes a Faerie Rogue, turn 7's another
+# (18) and a second one. Bot2's life and board never change.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Bitterblossom
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Bitterblossom.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Battlefield.Bitterblossom.Types = Kindred; Enchantment
+? Bot1.Battlefield.Bitterblossom.Subtypes = Faerie
+[T4 Bot2.Main1]
+? Bot1.Life = 20
+? Bot1.Battlefield = Bitterblossom; Mox Jet; Mox Ruby; Mox Sapphire
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+? Bot1.Battlefield = Bitterblossom; Faerie Rogue Token; Mox Jet; Mox Ruby; Mox Sapphire
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield = Bitterblossom; Faerie Rogue Token; Faerie Rogue Token; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Battlefield.Count = 0

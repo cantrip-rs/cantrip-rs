@@ -1,0 +1,34 @@
+# Bitterblossom: "you lose 1 life" is loss of life, not damage (CR 119.3, 120.1): in Bot1's turn-3 upkeep, with its
+# trigger on the stack, Bot1 casts Heal on itself ("prevent the next 1 damage that would be dealt to any target this
+# turn", CR 615.7). Heal's shield has no damage to prevent: Bot1 still loses the 1 life (19) and gets its Faerie Rogue.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Bitterblossom
+Heal
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bitterblossom.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heal.Cast(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Bitterblossom; Faerie Rogue Token; Mox Jet; Mox Pearl; Swamp
