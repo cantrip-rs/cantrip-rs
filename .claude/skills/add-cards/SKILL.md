@@ -182,6 +182,11 @@ author. Every check and every break in the loop below goes through it:
   it are unchanged - adding a scenario, or editing another one, replays no break; one that SURVIVED goes DIRTY with
   any scenario change, since the new one may catch it. DIRTY entries are run again; CLEAN ones are left alone.
 
+A card whose file is declarations alone (a shared trigger and a shared effect, a land of a cycle) has no line for
+coverage to measure and nothing `card-mutate` can change: both record "not run", and every break is yours to write -
+the numbers too (draw 1 as 2, a cost one more and one less), the ones `card-mutate` would have made. Put them in the
+breaks file from the start. A decision the card leaves to a shared function is broken in that function's file.
+
 A card is ready for review when `status` shows every check CLEAN and a caught break for each test point and each thing
 its own code decides. The report gives that `status` output in place of a retelling of it.
 
