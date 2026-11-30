@@ -1,0 +1,56 @@
+# Ophidian Eye's "you" and "an opponent" are its own controller's, not the enchanted creature's (the ruling: it triggers when
+# the creature deals damage to an opponent of the player who controls the Aura). Bot1 enchants Bot2's Brothers of Fire. Bot2
+# pings the Brothers itself: 1 damage to a creature and 1 to Bot2, Bot1's opponent - Bot1, not Bot2, is asked, and draws.
+# Then the Brothers' combat damage to Bot1, its controller's opponent but the Aura's controller, triggers nothing.
+# "Whenever enchanted creature deals damage to an opponent, you may draw a card." (CR 603.2, 120.2, 109.5.)
+# Ophidian Eye {2}{U}: Enchantment - Aura
+#   Flash
+#   Enchant creature
+#   Whenever enchanted creature deals damage to an opponent, you may draw a card.
+
+[Bot1 Deck]
+Black Lotus
+Ophidian Eye
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Brothers of Fire
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Brothers of Fire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ophidian Eye.Cast(Bot2.Battlefield.Brothers of Fire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Brothers of Fire.Activate(Bot2.Battlefield.Brothers of Fire)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 7
+Bot2.Attack(Brothers of Fire > Bot1)
+[T4 Bot2.CombatDamage]
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Life = 18
+Bot2.Life = 19
+Bot1.Battlefield.Ophidian Eye.AttachedTo = Brothers of Fire

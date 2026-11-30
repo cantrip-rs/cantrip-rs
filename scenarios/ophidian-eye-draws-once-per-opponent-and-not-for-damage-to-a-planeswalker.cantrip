@@ -1,0 +1,78 @@
+# Ophidian Eye in a three-player game, on Bot1's Guttersnipe. Bot1's Lightning Bolt makes Guttersnipe deal 2 damage to each
+# opponent at once: Bot2 and Bot3 are each an opponent dealt damage, so the Aura triggers twice (CR 603.2c, 120.3), and both
+# draws are taken. Then Guttersnipe attacks Bot2's Jace, the Mind Sculptor: damage to a planeswalker an opponent controls is
+# not damage to an opponent (CR 120.3c, 306.8), and nothing triggers.
+# "Whenever enchanted creature deals damage to an opponent, you may draw a card." (CR 603.2, 120.3, 303.4.)
+# Ophidian Eye {2}{U}: Enchantment - Aura
+#   Flash
+#   Enchant creature
+#   Whenever enchanted creature deals damage to an opponent, you may draw a card.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Guttersnipe
+Ophidian Eye
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Jace, the Mind Sculptor
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Guttersnipe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ophidian Eye.Cast(Bot1.Battlefield.Guttersnipe)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+Bot1.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 3
+? Stack.Count = 2
+Bot1.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 4
+? Stack = Lightning Bolt
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+[T4 Bot1.Attackers]
+Bot1.Attack(Guttersnipe > Jace, the Mind Sculptor)
+[T4 Bot1.CombatDamage]
+? Bot2.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 1
+? Stack.Count = 0
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Battlefield.Jace, the Mind Sculptor.Counters.Loyalty = 1
+Bot2.Life = 18
+Bot3.Life = 15
+Bot1.Battlefield.Ophidian Eye.AttachedTo = Guttersnipe

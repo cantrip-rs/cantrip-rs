@@ -1,0 +1,78 @@
+# Ophidian Eye on its controller's own Brothers of Fire. It has flash: Bot1 casts it in Bot2's turn 2 upkeep (a sorcery-speed
+# cast would not be offered), paying {2}{U} with a red Black Lotus and a Mox Sapphire, one {R} left. The Aura enchants only
+# a creature (the Mox is no legal choice). On turn 3 Brothers' ping at Bot2 also deals 1 to Bot1: one trigger, for the
+# opponent only, accepted - a draw (Island). Its ping at itself deals damage to a creature and to Bot1, no opponent: no
+# trigger. Then Brothers and Memnite deal Bot2 combat damage: one trigger, the Brothers' (any damage counts, combat or
+# not, but only the enchanted creature's), and the draw is declined.
+# "Whenever enchanted creature deals damage to an opponent, you may draw a card." (CR 603.2, 120.2, 303.4.)
+# Ophidian Eye {2}{U}: Enchantment - Aura
+#   Flash
+#   Enchant creature
+#   Whenever enchanted creature deals damage to an opponent, you may draw a card.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Brothers of Fire
+Ophidian Eye
+Memnite
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Brothers of Fire.Cast
+Bot1.Pass
+! Bot1.Hand.Ophidian Eye.Cast(Bot1.Battlefield.Mox Sapphire)
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Ophidian Eye.Cast(Bot1.Battlefield.Brothers of Fire)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Step = Upkeep
+? Bot1.Battlefield.Ophidian Eye.AttachedTo = Brothers of Fire
+? Bot1.Hand.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Brothers of Fire.Activate(Bot2)
+Bot1.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Brothers of Fire.Activate(Bot1.Battlefield.Brothers of Fire)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Life = 18
+? Bot1.Hand.Count = 1
+Bot1.Attack(Brothers of Fire > Bot2; Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Life = 18
+Bot2.Life = 16
+Bot1.Battlefield.Ophidian Eye.AttachedTo = Brothers of Fire
