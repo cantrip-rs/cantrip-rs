@@ -354,7 +354,18 @@ def cmd_rebreak(args):
     if not dirty:
         print("no break is DIRTY")
         return 0
+    marker = ledger_path(args.card) + ".breaking"  # held throughout, as `breaks` holds it: `wait "Card" breaks`
+    try:
+        return rebreak_of(args, dirty, marker)
+    finally:
+        if os.path.exists(marker):
+            os.remove(marker)
+
+
+def rebreak_of(args, dirty, marker):
+    worst = 0
     for b in dirty[: args.max] if args.max else dirty:
+        open(marker, "w").close()
         path = os.path.join(ROOT, b["file"])
         if not os.path.exists(path) or open(path, encoding="utf-8").read().count(b["old"]) != 1:
             ledger = load(args.card)
@@ -364,7 +375,7 @@ def cmd_rebreak(args):
             print(f"DROPPED: {b['what']} - {b['old']!r} is no longer in {b['file']} exactly once; make it afresh if "
                   "the code still decides this", flush=True)
             continue
-        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"]))
+        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"], batch=True))
     left = len(dirty) - (args.max or len(dirty))
     if left > 0:
         print(f"{left} more DIRTY: run it again")
@@ -462,8 +473,8 @@ def main():
     p.add_argument("--what", required=True, help="the decision this breaks, e.g. \"target widened to any permanent\"")
     p = sub.add_parser("rebreak", help="make every DIRTY break again as recorded; drop those that no longer apply")
     p.add_argument("card")
-    p.add_argument("--max", type=int, default=3, help="how many to make in this call (each is a build and a run; "
-                   "a call that runs past three minutes is moved to the background). 0 for all")
+    p.add_argument("--max", type=int, default=0, help="how many to make in this call (default: all of them; when "
+                   "the call is moved to the background, `wait \"Card\" breaks` follows it)")
     p = sub.add_parser("breaks", help="make several breaks in one call, from a JSON file")
     p.add_argument("card")
     p.add_argument("file", help='a JSON list of {"in": file, "old": text, "new": text, "what": text}')

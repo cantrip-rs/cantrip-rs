@@ -157,7 +157,8 @@ author. Every check and every break in the loop below goes through it:
   again and again until it returns the status - never by ending your turn. Running the same command again passes
   over those already made. One that SURVIVED is the work: fix the scenario, then run it again. Breaks of the content
   JSON go last in the file: each rebuilds the generated card data and takes minutes.
-- `card-check.py rebreak "Card Name"` makes the DIRTY breaks again as recorded, three a call, after an edit to the
+- `card-check.py rebreak "Card Name"` makes every DIRTY break again as recorded (followed with `wait "Card Name" breaks`
+  when the call is moved to the background), after an edit to the
   card or a scenario - never retype them. One whose text is no longer in the file is dropped and named: make it afresh
   if the code still decides that.
 - **Searching the scenarios** is `git grep -l -i -F "<text>" -- scenarios` in a shell: the folder holds 29,000 files,
