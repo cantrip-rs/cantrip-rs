@@ -1,0 +1,50 @@
+# Entish Restoration costs {2}{G}, and "Sacrifice a land." and the search are separate instructions, not "if you do"
+# (CR 202.1, 701.21a, 608.2c). With three Moxen of other colours it is not castable: green is needed. Bot1 then casts Mox
+# Emerald, taps its Mox Jet in the upkeep so its mana is gone, and pays with Emerald, Pearl and Sapphire exactly - the pool is
+# empty after the cast. Bot1 controls no land, so nothing is sacrificed (no Mox in place of a land), and it still finds two
+# basic lands.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Entish Restoration
+Elvish Mystic
+Elvish Mystic
+Elvish Mystic
+Plains
+Forest
+Elvish Mystic x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Entish Restoration.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Entish Restoration.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains; Forest)
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.Battlefield.Forest.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+Bot1.Graveyard = Entish Restoration

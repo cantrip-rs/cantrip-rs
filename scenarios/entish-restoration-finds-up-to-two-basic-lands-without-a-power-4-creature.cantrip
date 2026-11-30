@@ -1,0 +1,78 @@
+# Entish Restoration: "Sacrifice a land. Search your library for up to two basic land cards, put them onto the battlefield
+# tapped, then shuffle." (CR 701.21a, 701.23, 701.24). Bot1 controls Kalonian Tusker, power 3 (one short of 4), and Bot2
+# controls Alpine Grizzly, power 4, which is not "you control": the search is for up to two. Bot1 chooses one land of its
+# Forest and Island to sacrifice as the spell resolves (a Mox is not a land, two are not one), then finds a basic snow land
+# and a Mountain, both tapped; a nonbasic land and a third basic land are refused, and Bot2's library is not searched.
+# The three Moxen pay {2}{G} exactly: the pool is empty after the cast.
+
+[Bot1 Deck]
+Forest
+Island
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Kalonian Tusker
+Entish Restoration
+Plains
+Snow-Covered Forest
+Mountain
+Savannah
+Swamp
+Elvish Mystic x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Alpine Grizzly
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kalonian Tusker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Entish Restoration.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mox Emerald)
+! Bot1.Choose(Forest; Island)
+Bot1.Choose(Island)
+! Bot1.Search(Savannah)
+! Bot1.Search(Snow-Covered Forest; Mountain; Swamp)
+Bot1.Search(Snow-Covered Forest; Mountain)
+? Bot1.Battlefield.Snow-Covered Forest.Tapped = true
+? Bot1.Battlefield.Mountain.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Kalonian Tusker; Mountain; Mox Emerald; Mox Pearl; Mox Sapphire; Snow-Covered Forest
+Bot1.Graveyard = Entish Restoration; Island
+Bot1.Library.Count = 12
+Bot2.Battlefield = Alpine Grizzly; Mox Emerald; Mox Jet; Mox Ruby
+Bot2.Library.Count = 16

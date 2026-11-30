@@ -1,0 +1,55 @@
+# Entish Restoration is an instant, and whether its controller controls a creature with power 4 or greater is asked as it
+# resolves, through the layers (CR 608.2c, 613.4c): Bot1 casts it on Bot2's turn with Kalonian Tusker, power 3, and in
+# response gives the Tusker +3/+3 with Giant Growth. By the time Entish Restoration resolves the Tusker has power 6, so Bot1
+# finds three basic lands, not two. Of its tapped Forest and its Island, Bot1 sacrifices the Island.
+
+[Bot1 Deck]
+Forest
+Island
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Kalonian Tusker
+Giant Growth
+Entish Restoration
+Plains
+Swamp
+Mountain
+Elvish Mystic x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kalonian Tusker.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Entish Restoration.Cast
+? Turn = 4
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Kalonian Tusker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kalonian Tusker.Power = 6
+Bot1.Choose(Island)
+Bot1.Search(Plains; Swamp; Mountain)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Kalonian Tusker; Mountain; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Swamp
+Bot1.Battlefield.Kalonian Tusker.Power = 6
+Bot1.Graveyard = Entish Restoration; Island; Giant Growth

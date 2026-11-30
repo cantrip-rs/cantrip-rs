@@ -1,0 +1,54 @@
+# Entish Restoration: "If you control a creature with power 4 or greater, instead search your library for up to three basic
+# land cards, put them onto the battlefield tapped, then shuffle." (CR 608.2c, 701.23). Bot1 controls Alpine Grizzly, power
+# exactly 4, so the search is for up to three, not two: four basic lands are refused and three are found, all tapped. Its
+# Forest, its only land, is sacrificed without a question and is not searched for again (it is in the graveyard).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Alpine Grizzly
+Entish Restoration
+Elvish Mystic
+Elvish Mystic
+Plains
+Island
+Swamp
+Mountain
+Elvish Mystic x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Entish Restoration.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains; Island; Swamp; Mountain)
+Bot1.Search(Plains; Island; Mountain)
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.Battlefield.Mountain.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Alpine Grizzly; Island; Mountain; Mox Emerald; Mox Pearl; Mox Sapphire; Plains
+Bot1.Graveyard = Entish Restoration; Forest
+Bot1.Library.Count = 9
