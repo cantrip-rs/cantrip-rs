@@ -91,7 +91,6 @@ static NOVELIST: CardDef = CardDef {
     power: Some(1),
     toughness: Some(3),
     abilities: &[triggered(when_asked(EventMask::ZONE_CHANGE, you_sacrifice_an_artifact), add_red, "Whenever you sacrifice an artifact, add {R}.")
-        .on_sacrifice()
         .mana_ability(TriggeredMana::One(Mana::R))],
     ..CardDef::BLANK
 };
