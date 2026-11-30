@@ -757,6 +757,14 @@ pub fn create(g: &mut dyn Game, controller: PlayerId, def: &'static CardDef, cou
     g.create_tokens(def, controller, count, false)
 }
 
+/// "Create `count` tapped [token]" (CR 111.1, 110.5b): `create`, the tokens entering tapped, their colors and creature
+/// types the words of the text making them (CR 612.2a, 612.4). Arnim Zola, Bio-Fanatic, Gisa, the Hellraiser, HYDRA
+/// Troopers, Infinite Guideline Station, The Final Days and Zahur, Glory's Past print it.
+pub fn create_tapped(g: &mut dyn Game, controller: PlayerId, def: &'static CardDef, count: u32) -> Result<Vec<ObjectId>, Suspend> {
+    let def = g.card_id(def);
+    g.create_tokens(def, controller, count, true)
+}
+
 /// "Create a number of `def` tokens equal to its power" (CR 111.1, 608.2h): the power the source creature has as the ability
 /// resolves, or as it last existed on the battlefield if it has left (CR 113.7a, 608.2h); none if that is 0 or less
 /// (CR 107.1b). The card file lists `def` in its `EXTRA`. Jacked Rabbit and Threefold Thunderhulk print it.
@@ -789,11 +797,13 @@ pub fn create_klingons(g: &mut dyn Game, controller: PlayerId, count: u32) -> Re
 /// "create X [tokens], where X is its power" (CR 608.2h, 107.1b): `count` tokens of `def` made together (CR 101.4) under
 /// the ability's controller, `count` being the power the object the ability came from had as it last existed on the
 /// battlefield - its counters, pumps and everything else it had as it left - and none for a power of 0 or less, since a
-/// negative number of tokens is none (CR 107.1b). `tapped` as the card prints it. Goldvein Hydra and Stratagem Emulator call it.
+/// negative number of tokens is none (CR 107.1b). `tapped` as the card prints it. The tokens are what the card's text says,
+/// so a text change of it changes their color words and creature types (CR 612.2a, 612.4). Goldvein Hydra calls it.
 pub fn create_equal_to_last_known_power(g: &mut dyn Game, item: &StackItem, def: &'static CardDef, tapped: bool) -> Result<(), Suspend> {
     let power = crate::targets::power_or_last_known(g, item.object);
     if power > 0 {
-        create_by_rule(g, item.controller, def, power as u32, tapped)?;
+        let def = g.card_id(def);
+        g.create_tokens(def, item.controller, power as u32, tapped)?;
     }
     Ok(())
 }
@@ -846,7 +856,9 @@ pub fn create_sized(
 /// Soldier, a gift's Fish), or one created by name, whose characteristics are the Oracle card's of that name (CR 111.11:
 /// Ginger, Queen of Sweets's Gingerbrute, made of Gingerbrute's own definition). A text change of the text making
 /// it changes nothing of it (CR 612.2): its color words and creature types are not that text's, and a keyword's
-/// reminder text is no rules text (CR 207.2a). Created together (CR 101.4), `tapped` as given.
+/// reminder text is no rules text (CR 207.2a). Created together (CR 101.4), `tapped` as given. Only for such tokens: a
+/// token whose color or creature type a card's own text names ("create a tapped 2/2 black Zombie creature token") is made
+/// with `create` or `create_tapped`, which keep the words of that text (CR 612.2a, 612.4).
 pub fn create_by_rule(g: &mut dyn Game, controller: PlayerId, def: &'static CardDef, count: u32, tapped: bool) -> Result<Vec<ObjectId>, Suspend> {
     let def = g.card_id(def);
     // By count, never as a list made here: the core makes the list no longer than a creation makes a player (RX-11).
