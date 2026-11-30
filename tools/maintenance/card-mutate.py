@@ -197,14 +197,31 @@ def played(card):
     return stems
 
 
+RUN_LIMIT = 240  # seconds a card's own scenarios may run on a broken card before it is taken to loop
+
+
 def run_scenarios(card, few=False):
-    """'caught', 'survived' or 'no build', with the command's output; 'cards missing' if a build of few cards lacks one."""
-    proc = subprocess.run(
-        ["cargo", "run", "--profile", PROFILE if few else "cards", "-q", "-p", "cantrip-script", "--bin", "corpus", "--", "--card", card, "--brief"],
-        cwd=ROOT, env=corpus_env(few), capture_output=True, text=True, encoding="utf-8", errors="replace")
-    out = proc.stdout + proc.stderr
-    if "error[" in out or "could not compile" in out:
+    """'caught', 'survived' or 'no build', with the command's output; 'cards missing' if a build of few cards lacks one.
+    The runner is built first and then run on a clock: a break can make a card loop for ever (a trigger that sets
+    itself off again), and a run that does not finish is that break caught, not a run to wait out."""
+    profile = PROFILE if few else "cards"
+    build = subprocess.run(["cargo", "build", "--profile", profile, "-q", "-p", "cantrip-script", "--bin", "corpus"],
+                           cwd=ROOT, env=corpus_env(few), capture_output=True, text=True, encoding="utf-8",
+                           errors="replace")
+    out = build.stdout + build.stderr
+    if build.returncode or "error[" in out or "could not compile" in out:
         return "no build", out
+    exe = os.path.join(ROOT, "target", profile, "corpus.exe" if os.name == "nt" else "corpus")
+    proc = subprocess.Popen([exe, "--card", card, "--brief"], cwd=ROOT, env=corpus_env(few), stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+    try:
+        ran, _ = proc.communicate(timeout=RUN_LIMIT)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        ran, _ = proc.communicate()
+        return "caught", (out + (ran or "")[-2000:] +
+                          f"\n  FAIL (did-not-finish): the scenarios did not finish in {RUN_LIMIT} s - the card loops")
+    out += ran or ""
     if re.search(r"\b0 pass, 0 fail\b", out):
         return "no scenarios", out
     if few and not re.search(r"\b0 need cards", out):

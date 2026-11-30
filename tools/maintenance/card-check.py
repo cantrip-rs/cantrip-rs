@@ -215,6 +215,8 @@ def play_few(name):
     if verdict in ("cards missing", "no scenarios"):
         return play(name)
     summary = re.search(r"(\d+) pass, (\d+) fail[^\n]*", out)
+    if verdict == "caught" and "(did-not-finish)" in out:  # the broken card loops: that is the break caught
+        return (0, 1, ["(did-not-finish)"], f"the scenarios did not finish in {mutate.RUN_LIMIT} s: the card loops"), out
     if verdict == "no build" or not summary:
         return None, out
     red = sorted({r.rstrip(":") for r in re.findall(r"^\s*FAIL\s+(\S+)", out, re.M)})
@@ -522,7 +524,8 @@ def main():
     p = sub.add_parser("wait", help="wait in the foreground for a run that was moved to the background")
     p.add_argument("card")
     p.add_argument("checks", nargs="*", help="the checks the run was asked for (default: all)")
-    p.add_argument("--max", type=int, default=165, help="seconds to wait in this call (under the three minutes)")
+    p.add_argument("--max", type=int, default=120, help="seconds to wait in this call (well under the three minutes: "
+                   "starting up and reading the ledger take a quarter of a minute on a busy machine)")
     p = sub.add_parser("note", help="record something checked by reading")
     p.add_argument("card")
     p.add_argument("text", nargs="?", default="")
