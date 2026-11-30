@@ -3126,6 +3126,12 @@ pub(crate) fn trigger_rules_given_possible(cards: &CardTable, state: &GameState)
     cards.any_granted_additional_triggers && given_possible(cards, state, &cards.grants_additional_triggers, |a| matches!(a, AbilityDef::TriggersAgain(_)))
 }
 
+/// Whether an object could now have a way of casting cards it was given (`AbilityDef::GrantedWay`, CR 613.1f). The guard of
+/// `actions::granted_ways_of`'s look at what each permanent has: with none, only printed ways are read.
+pub(crate) fn ways_given_possible(cards: &CardTable, state: &GameState) -> bool {
+    cards.any_granted_ways && given_possible(cards, state, &cards.grants_ways, |a| matches!(a, AbilityDef::GrantedWay(_)))
+}
+
 /// Whether an ability in the game could now trigger on a triggered ability being put on the stack (`Event::TriggerOnStack`,
 /// CR 603.2, 603.3b): the guard of that event, which is emitted and recorded only while one could, so a game with none (nearly
 /// every one) neither records it nor looks for what it triggers. Read of the game state as it is, so it follows undo and redo

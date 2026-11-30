@@ -2312,6 +2312,15 @@ pub enum AbilityDef {
     /// object as its source and its controller as the rule's "you": a later "loses all abilities" takes it (CR 613.7). A
     /// holder leaving the battlefield with the event still has it for an ability that looks back (CR 603.10a).
     TriggersAgain(TriggersAgainDef),
+    /// A way of casting cards an object is given (CR 613.1f, 601.3, 604.1): a static ability of the kind a card prints in its
+    /// `granted_ways`, one of a card's `delayed` list (`granted_way`) - Exploration Broodship's 8+ striation's "Once during each
+    /// of your turns, you may cast a permanent spell from your graveyard by sacrificing a land in addition to paying its other
+    /// costs" (CR 721.2b). An effect gives it with `EffectKind::AddAbility`, or a static ability gives it as it gives any
+    /// ability; the object has it among its abilities from layer 6 on, so a later "loses all abilities" takes it and one
+    /// older leaves it (CR 613.7, 613.6), and it ends with the effect. While a permanent has it, it gives the way as a printed
+    /// one does (`actions::granted_ways_of`), named by this `AbilityRef::delayed` (`Grant`); the indices it holds
+    /// (`gains`, `end_step_rider`, `spell_replacement`) are of the same card's lists.
+    GrantedWay(GrantedWay),
 }
 
 /// The named quality of "bands with other [quality]". The quality describes
@@ -2375,6 +2384,7 @@ impl AbilityDef {
             AbilityDef::BlockAllowance(allowance) => allowance.text,
             AbilityDef::BandsWithOthers(bands) => bands.text,
             AbilityDef::TriggersAgain(again) => again.text,
+            AbilityDef::GrantedWay(way) => way.text,
         }
     }
 }
@@ -3495,6 +3505,7 @@ const fn ability_text(def: &AbilityDef) -> &'static str {
         AbilityDef::BlockAllowance(allowance) => allowance.text,
         AbilityDef::BandsWithOthers(bands) => bands.text,
         AbilityDef::TriggersAgain(again) => again.text,
+        AbilityDef::GrantedWay(way) => way.text,
     }
 }
 
@@ -5147,6 +5158,19 @@ impl CardDef {
         }
         keywords
     }
+
+    /// The way of casting cards a permanent gives (CR 601.3, 604.1) that `ability` of this card names: one of its printed
+    /// `granted_ways`, or one of its `delayed` abilities that is a way to give an object (`AbilityDef::GrantedWay`). None
+    /// for any other ability.
+    pub fn permanent_way(&self, ability: AbilityRef) -> Option<&GrantedWay> {
+        if ability.is_delayed() {
+            return match self.delayed.get(usize::from(ability.index - AbilityRef::DELAYED)) {
+                Some(AbilityDef::GrantedWay(way)) => Some(way),
+                _ => None,
+            };
+        }
+        self.granted_ways.get(ability.as_granted_way()?)
+    }
 }
 
 impl CardDef {
@@ -5220,6 +5244,10 @@ pub struct CardTable {
     /// any does: what objects were given is looked for only when one might have been.
     pub grants_additional_triggers: Vec<bool>,
     pub any_granted_additional_triggers: bool,
+    /// Which cards list a way of casting cards to give (`AbilityDef::GrantedWay` in `delayed`), and whether any does: what
+    /// objects were given is looked for only when one might have been.
+    pub grants_ways: Vec<bool>,
+    pub any_granted_ways: bool,
     /// Per card, the zones one of its printed triggered abilities that listens for a triggered ability being put on the stack
     /// (`Event::TriggerOnStack`) functions in (`TriggeredDef::functions`); which cards list one to give (in `delayed`); the zones
     /// other than the battlefield any card's functions in; and whether any card prints or gives one. Only what the guard on the
@@ -5883,7 +5911,9 @@ impl CardTable {
         let any_granted_play_rules = grants_play_rules.iter().any(|&g| g);
         let grants_additional_triggers: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::TriggersAgain(_)))).collect();
         let any_granted_additional_triggers = grants_additional_triggers.iter().any(|&g| g);
-        let on_stack = |a: &AbilityDef| match a {
+        let grants_ways: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::GrantedWay(_)))).collect();
+        let any_granted_ways = grants_ways.iter().any(|&g| g);
+        let on_stack =|a: &AbilityDef| match a {
             AbilityDef::Triggered(t) if t.listens.intersects(EventMask::TRIGGER_ON_STACK) => t.functions,
             _ => ZoneKinds::NONE,
         };
@@ -5998,6 +6028,8 @@ impl CardTable {
             any_granted_play_rules,
             grants_additional_triggers,
             any_granted_additional_triggers,
+            grants_ways,
+            any_granted_ways,
             listens_trigger_on_stack,
             grants_trigger_on_stack,
             trigger_on_stack_elsewhere,
@@ -6424,18 +6456,17 @@ impl CardTable {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.modal,
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) => None,
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
         }
     }
 
-    /// The way of casting cards a `Grant`'s ability names: a permanent's static `granted_ways` entry or a resolved ability's
-    /// `lasting_ways` entry.
+    /// The way of casting cards a `Grant`'s ability names: a permanent's static way, printed or given
+    /// (`CardDef::permanent_way`), or a resolved ability's `lasting_ways` entry.
     pub fn way_of(&self, way: AbilityRef) -> Option<&'static GrantedWay> {
         let def = self.get(way.card);
-        match (way.as_granted_way(), way.as_lasting_way()) {
-            (Some(k), _) => def.granted_ways.get(k),
-            (_, Some(k)) => def.lasting_ways.get(k),
-            _ => None,
+        match way.as_lasting_way() {
+            Some(k) => def.lasting_ways.get(k),
+            None => def.permanent_way(way),
         }
     }
 
@@ -6444,7 +6475,7 @@ impl CardTable {
     pub fn cost_choice_of(&self, ability: AbilityRef) -> &'static [ExtraCost] {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.cost_choice,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) => &[],
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
         }
     }
 

@@ -65,7 +65,7 @@ pub fn cast_of(q: &dyn Query, id: ObjectId) -> Option<Cast> {
 /// permission.
 pub fn way_kind_of(q: &dyn Query, cast: Cast) -> Option<WayKind> {
     match cast.granted_by() {
-        Some(grant) => grant.ability.as_granted_way().and_then(|k| q.card(grant.ability.card).granted_ways.get(k)).map(|w| w.kind),
+        Some(grant) => q.card(grant.ability.card).permanent_way(grant.ability).map(|w| w.kind),
         None => (cast.way > 0).then(|| q.card(q.obj(cast.spell).card).ways.get(cast.way as usize - 1)).flatten().map(|w| w.kind),
     }
 }

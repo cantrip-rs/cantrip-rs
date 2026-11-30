@@ -712,7 +712,7 @@ fn has_split_second(cx: &Cx, spell: ObjectId) -> bool {
 fn activated(cx: &Cx, ability: AbilityRef) -> Option<&'static ActivatedDef> {
     match cx.cards().ability(ability) {
         AbilityDef::Activated(a) => Some(a),
-        AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) => None,
+        AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
     }
 }
 
@@ -10061,11 +10061,28 @@ pub(crate) fn has_granted_way(q: &dyn Query, cards: &CardTable, card: ObjectId) 
         .any(|w| !w.what.permission && w.what.from == zone && (w.what.cost)(q, &w.asker(), card, obj.owner).is_some())
 }
 
-/// The ways the permanents on the battlefield give cards in graveyards and hands to be cast (CR 604, 118.9), and those a
-/// resolved spell or ability gave a player for a duration (`EffectKind::LastingWay`, CR 611.2a): the latter belong to the
-/// player, whatever has become of their source.
+/// The ways the permanents on the battlefield give cards in graveyards and hands to be cast (CR 604, 118.9): those their
+/// cards print, and those they were given (`AbilityDef::GrantedWay`, CR 613.1f) - each one a permanent has among its
+/// abilities once layer 6 is done, so one a later "loses all abilities" took is gone and one given after an older loss stays
+/// (CR 613.7; Exploration Broodship's 8+ striation under an older Dress Down, CR 613.6, 721.2b), looked for only while one
+/// might have been given (`layers::ways_given_possible`). Then those a resolved spell or ability gave a player for a duration
+/// (`EffectKind::LastingWay`, CR 611.2a): the latter belong to the player, whatever has become of their source.
 fn granted_ways_of(cards: &CardTable, s: &GameState, log: &[Record]) -> Vec<Given<GrantedWay>> {
     let mut all = given(cards, s, log, |d| d.granted_ways, AbilityRef::granted_way);
+    if layers::ways_given_possible(cards, s) {
+        for &id in s.battlefield() {
+            for ability in layers::chars(cards, s, log, id).abilities.into_iter().flatten().filter(|a| a.is_delayed()) {
+                let Some(what) = cards.get(ability.card).permanent_way(ability) else { continue };
+                let grant = Grant { object: id, ability };
+                // A way is offered once by the `Grant` that names it: the same way of the same card given to one permanent by two
+                // effects would be two instances (CR 113.2c), which no printed card makes - a way is given only by its own card's
+                // static ability to its own permanent.
+                if !all.iter().any(|w| w.grant == grant) {
+                    all.push(Given { source: id, controller: s.obj(id).controller, grant, what, by: None, words: None });
+                }
+            }
+        }
+    }
     for e in &s.effects {
         if let EffectKind::LastingWay { card, index, player, words, .. } = e.kind {
             let ability = AbilityRef::lasting_way(card, index as usize);
@@ -10149,6 +10166,11 @@ fn named_way(s: &GameState, cards: &CardTable, g: Grant, player: PlayerId) -> Op
             _ => None,
         })?;
         return Some(Given { source: g.object, controller: player, grant: g, what, by: None, words: Some(words) });
+    }
+    // One the permanent was given (`AbilityDef::GrantedWay`): of the card that lists it, linked to nothing of a component's.
+    if g.ability.is_delayed() {
+        let what = cards.get(g.ability.card).permanent_way(g.ability)?;
+        return Some(Given { source: g.object, controller: s.obj(g.object).controller, grant: g, what, by: None, words: None });
     }
     named(s, cards, g, |d| d.granted_ways, g.ability.as_granted_way())
 }
@@ -11813,9 +11835,14 @@ fn permission_name(cards: &CardTable, state: &GameState, g: Grant) -> String {
 /// then the way's own words, which say which permission the row casts by, and so which type the card is cast as: two rows
 /// that differ only in that read apart ("Impending 4—{1}{G}{G} (... an enchantment spell from your graveyard.)").
 fn permission_label(cards: &CardTable, state: &GameState, g: Grant) -> String {
+    let def = cards.get(g.ability.card);
+    let given = def.delayed.iter().filter_map(|a| match a {
+        AbilityDef::GrantedWay(w) => Some(w),
+        _ => None,
+    });
     if let Some(way) = cards.way_of(g.ability)
         && way.permission
-        && cards.get(g.ability.card).granted_ways.iter().filter(|w| w.permission && w.from == way.from).count() > 1
+        && def.granted_ways.iter().chain(given).filter(|w| w.permission && w.from == way.from).count() > 1
     {
         return way.text.to_string();
     }
@@ -11827,7 +11854,7 @@ fn permission_label(cards: &CardTable, state: &GameState, g: Grant) -> String {
 /// played or cast too, so the rows read apart.
 fn permission_named(cards: &CardTable, state: &GameState, source: ObjectId, g: Grant) -> bool {
     play_rule_at(cards, g.ability).is_some()
-        || g.ability.as_granted_way().is_some()
+        || cards.get(g.ability.card).permanent_way(g.ability).is_some()
         || g.ability.is_retrace()
         || !state.permissions.iter().any(|p| p.by == g && state.permission_covers(p, source))
         || state.permissions.iter().filter(|p| state.permission_covers(p, source)).count() > 1

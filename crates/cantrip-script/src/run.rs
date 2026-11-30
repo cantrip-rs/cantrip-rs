@@ -3102,7 +3102,7 @@ impl<'s> Run<'s> {
         } else if kind == ActionKind::CastSpell && !every_cost {
             // A cast named without its way is the card's for its mana cost: by the rules or a permission, not for an
             // alternative cost another object gives nor by a way a permanent gives (which say themselves).
-            offered.retain(|o| o.index == 0 && o.paid_by.is_none() && !o.granted_by.is_some_and(|g| g.ability.as_granted_way().is_some()));
+            offered.retain(|o| o.index == 0 && o.paid_by.is_none() && !o.granted_by.is_some_and(|by| g.cards.get(by.ability.card).permanent_way(by.ability).is_some()));
         }
         // A refused `Activate(Color: Green)` is offered only where green is among the colors the ability may add; a
         // refused `Activate(Color: Colorless)`, only where colorless is among the mana it may add.

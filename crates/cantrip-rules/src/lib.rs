@@ -237,6 +237,8 @@ mod trigger_on_stack_tests;
 #[cfg(test)]
 mod given_play_rule_tests;
 #[cfg(test)]
+mod given_way_tests;
+#[cfg(test)]
 mod exiled_with_permission_tests;
 #[cfg(test)]
 mod emblem_maker_tests;

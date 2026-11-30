@@ -2372,6 +2372,15 @@ cast. An emblem gives ways and alternative costs as a permanent does (CR 114.4: 
 zone), so Tamiyo, Field Researcher's "You may cast spells from your hand without paying their mana costs" is a
 `SpellAlternative` on its emblem; nothing else in the command zone gives any (CR 113.6).
 
+A way a permanent is given rather than prints is a `GrantedWay` held as an ability: `AbilityDef::GrantedWay` in its card's
+`delayed` list (`granted_way`), given by a static ability or an `EffectKind::AddAbility` as any ability is, as a given play
+rule is (`AbilityDef::PlayRule`). `granted_ways_of` reads it from each permanent's abilities once layer 6 is done, so a
+"loses all abilities" effect newer than the grant takes it and one older leaves it (CR 613.7) - where a printed way, like
+every printed static ability, is gone to any such effect (CR 613.1f) - looked for only while one might have been given
+(`layers::ways_given_possible`). Its `Grant` is its `AbilityRef::delayed`, read back by `CardDef::permanent_way` (and so
+`CardTable::way_of`) as a printed one is by its band. Exploration Broodship's 8+ striation gives its graveyard permission
+so (CR 721.2b): the striation's effect began in layer 4, so it still gives the way under an older Dress Down (CR 613.6).
+
 "If you cast a spell this way, ..." (CR 614.1a, 614.1c) is the way's `spell_replacement`: the index of one of the granting
 card's `granted_replacements`, which the core makes as the spell is put on the stack (`actions.rs`, beside the way's
 `gains`) - an `EffectKind::Replacement` about the spell, from the granting permanent, controlled by its controller then,
