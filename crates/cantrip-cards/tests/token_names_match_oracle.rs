@@ -78,6 +78,17 @@ fn makes_unnamed(text: &str, words: &str) -> bool {
         while let Some(next) = TYPE_WORDS.iter().find_map(|w| rest.strip_prefix(' ').and_then(|r| r.strip_prefix(w))) {
             rest = next;
         }
+        // A list of kinds shares the one "token": "a Clue, Food, or Treasure token" names each of the three.
+        while let Some(next) = [", or ", ", and ", ", ", " or ", " and "].iter().find_map(|sep| rest.strip_prefix(sep)) {
+            let word = next.find(|c: char| !c.is_alphabetic()).unwrap_or(next.len());
+            if word == 0 {
+                break;
+            }
+            rest = &next[word..];
+            while let Some(next) = TYPE_WORDS.iter().find_map(|w| rest.strip_prefix(' ').and_then(|r| r.strip_prefix(w))) {
+                rest = next;
+            }
+        }
         if let Some(after) = rest.strip_prefix(" token") {
             let after = after.strip_prefix('s').unwrap_or(after);
             if !after.starts_with(" named ") && !after.starts_with(char::is_alphanumeric) {
@@ -130,6 +141,19 @@ fn token_names_are_what_the_creating_text_says() {
     }
     assert!(checked > 100, "only {checked} token definitions found");
     assert!(wrong.is_empty(), "token names that differ from the text making them (CR 111.4):\n{}", wrong.join("\n"));
+}
+
+#[test]
+fn a_list_of_kinds_before_one_token_names_each_of_them() {
+    let text = "If you would create a Clue, Food, or Treasure token, instead create one of each.";
+    for kind in ["Clue", "Food", "Treasure"] {
+        assert!(makes_unnamed(text, kind), "{kind}");
+    }
+    assert!(!makes_unnamed(text, "Blood"));
+    assert!(makes_unnamed("Create a Food or Treasure artifact token.", "Food"));
+    // A kind in a list that never reaches "token" names nothing, and neither does one whose token is then named.
+    assert!(!makes_unnamed("Sacrifice a Clue, Food, or Treasure.", "Clue"));
+    assert!(!makes_unnamed("Create a Clue or Food token named Lunch.", "Clue"));
 }
 
 #[test]
