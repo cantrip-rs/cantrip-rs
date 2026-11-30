@@ -1,0 +1,31 @@
+# Wonder is in Bot1's graveyard by turn 7, but Bot1 controls only a Swamp - Bot2's Island does not count - so the
+# Muck Rats has no flying. Bot1 plays an Island on turn 9 and the Rats has flying at once.
+
+[Bot1 Deck]
+Swamp
+Muck Rats
+Wonder
+Swamp x4
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Muck Rats.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Discard(Wonder)
+[T8 Bot2.Main1]
+? Bot1.Graveyard = Wonder
+? Bot1.Battlefield.Muck Rats.Keywords = (absent)
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Muck Rats.Keywords = Flying
+
+[Expect]
+Bot1.Graveyard = Wonder

@@ -1,0 +1,37 @@
+# Wonder: "As long as this card is in your graveyard and you control an Island, creatures you control have flying."
+# With Wonder in Bot1's hand the Fugitive Wizard has no flying although Bot1 controls an Island; discarded to hand size
+# on turn 7, Wonder is in the graveyard and the Wizard has flying. Bot2's Aegis Turtle, under Bot2's own Island, never
+# has it: only creatures its owner controls.
+
+[Bot1 Deck]
+Island
+Fugitive Wizard
+Wonder
+Swamp x4
+Swamp x10
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Fugitive Wizard.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+[T7 Bot1.Main1]
+Bot1.Discard(Wonder)
+[T8 Bot2.Main1]
+? Bot1.Graveyard = Wonder
+? Bot1.Battlefield.Fugitive Wizard.Keywords = Flying
+? Bot2.Battlefield.Aegis Turtle.Keywords = (absent)
+? Bot1.Battlefield.Island.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Wonder

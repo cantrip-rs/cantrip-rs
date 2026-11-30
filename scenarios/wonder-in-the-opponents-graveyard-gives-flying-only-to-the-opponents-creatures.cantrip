@@ -1,0 +1,31 @@
+# Bot2's Wonder is discarded to hand size on turn 6. Bot2 controls an Island and its Aegis Turtle has flying; Bot1
+# controls an Island and a Fugitive Wizard, which does not: Wonder is in no graveyard of Bot1's.
+
+[Bot1 Deck]
+Island
+Fugitive Wizard
+Island x18
+
+[Bot2 Deck]
+Island
+Aegis Turtle
+Wonder
+Swamp x4
+Swamp x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Discard(Wonder)
+[T7 Bot1.Main1]
+? Bot2.Graveyard = Wonder
+? Bot2.Battlefield.Aegis Turtle.Keywords = Flying
+? Bot1.Battlefield.Fugitive Wizard.Keywords = (absent)
+
+[Expect]
+Bot2.Graveyard = Wonder

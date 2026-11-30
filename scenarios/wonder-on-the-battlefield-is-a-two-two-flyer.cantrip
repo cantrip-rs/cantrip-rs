@@ -1,0 +1,28 @@
+# Wonder cast for {3}{U} (Black Lotus and Mox Sapphire) is a 2/2 Incarnation with flying (its printed keyword, CR 702.9).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Wonder
+Island x4
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Wonder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wonder.Keywords = Flying
+? Bot1.Battlefield.Wonder.Power = 2
+? Bot1.Battlefield.Wonder.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Wonder.Keywords = Flying

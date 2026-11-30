@@ -1,0 +1,11 @@
+{
+  "name": "Wonder",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Incarnation",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nAs long as this card is in your graveyard and you control an Island, creatures you control have flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
