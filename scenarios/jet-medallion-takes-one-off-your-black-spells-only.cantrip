@@ -1,0 +1,60 @@
+# Jet Medallion (CR 601.2f, 118.7): "Black spells you cast cost {1} less to cast". Turn 1: Swamp and three Moxen; Mox Pearl and Mox Ruby pay for the
+# Medallion. Turn 3: Bot1's black Walking Corpse ({1}{B}) is paid with the one Swamp - nothing is left in the pool - but the colorless Mind Stone ({2})
+# is not reduced: Mox Jet and the second Swamp pay all of it (a reduced Stone would leave {B}). Turn 4: Bot2's own black Walking Corpse is not
+# reduced - the Medallion is Bot1's - so both of its Swamps pay it in full (a reduced Corpse would leave {B}).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Jet Medallion
+Mind Stone
+Walking Corpse
+Swamp
+Island x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Walking Corpse
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jet Medallion.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Walking Corpse.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Mind Stone.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Walking Corpse.Cast
+? Bot2.Mana =
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Walking Corpse.Power = 2
+Bot1.Battlefield.Mind Stone.Tapped = false
+Bot2.Battlefield.Walking Corpse.Power = 2

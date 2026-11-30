@@ -1,0 +1,50 @@
+# Jet Medallion reduces only the generic part of a cost (CR 118.7a) and a multicolored spell that is black is a black spell (CR 105.2). Turn 3: Mox Jet pays
+# Dark Ritual ({B}, no generic mana): the pool is empty afterwards (a Ritual reduced to nothing would leave {B}); it resolves and adds {B}{B}{B}.
+# Maelstrom Pulse ({1}{B}{G}, black-green) then costs {B}{G}: the Ritual's mana and Mox Emerald pay it and {B}{B} is left (unreduced it would leave {B}).
+
+[Bot1 Deck]
+Jet Medallion
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Dark Ritual
+Maelstrom Pulse
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jet Medallion.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}{B}
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Maelstrom Pulse.Cast(Bot2.Battlefield.Mox Jet)
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Mox Jet = (absent)

@@ -1,0 +1,55 @@
+# Jet Medallion reads its color word through its own text (CR 612): Bot1's Mind Bend replaces black with red in it, so it takes {1} off red spells and
+# no longer off black ones. Turn 3: Immolation Shaman ({1}{R}, red) is paid with Mox Ruby alone and the pool is empty; Walking Corpse ({1}{B}, black)
+# then costs its full {1}{B}, paid exactly by Mox Jet and Mox Pearl (a still-reduced Corpse would leave one mana).
+
+[Bot1 Deck]
+Jet Medallion
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mind Bend
+Immolation Shaman
+Walking Corpse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jet Medallion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mind Bend.Cast(Bot1.Battlefield.Jet Medallion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a color word)
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Immolation Shaman.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Corpse.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Immolation Shaman.Power = 1
+Bot1.Battlefield.Walking Corpse.Power = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Jet Medallion",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Black spells you cast cost {1} less to cast."
+}

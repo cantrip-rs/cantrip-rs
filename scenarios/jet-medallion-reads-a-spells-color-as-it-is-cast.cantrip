@@ -1,0 +1,70 @@
+# Jet Medallion reads a spell's color as it is cast (CR 105.2, 601.2f), not the symbols of its mana cost. Turn 1: the Moxen pay for the Medallion;
+# Culling Drone ({1}{B}, devoid: colorless, CR 702.114a) is not reduced - Mox Jet and Mox Emerald pay all of it (a reduced Drone would leave one).
+# Turn 3: Krumar Bond-Kin cast face down is a colorless spell (CR 708.2) costing {3}, paid in full by three Moxen. Turn 5: Painter's Servant chooses
+# black. Turn 7: Immolation Shaman ({1}{R}) is a black spell now and costs {R}: Mox Ruby and Mox Jet make {R}{B} and the {B} is left.
+
+[Bot1 Deck]
+Jet Medallion
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Culling Drone
+Krumar Bond-Kin
+Mox Ruby
+Painter's Servant
+Immolation Shaman
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jet Medallion.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Culling Drone.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Krumar Bond-Kin.Cast(Ability: Morph)
+? Stack..FaceDown = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Immolation Shaman.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Painter's Servant.ChosenColor = Black
+Bot1.Battlefield.Culling Drone.Power = 2
+Bot1.Battlefield.Immolation Shaman.Power = 1

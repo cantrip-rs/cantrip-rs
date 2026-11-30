@@ -1,0 +1,48 @@
+# Two Jet Medallions each apply (CR 601.2f): Bot1's Exsanguinate with X = 2 totals {2}{B}{B} and costs {2} less, {B}{B}. Turn 1: Swamp and three
+# Moxen pay for both Medallions. Turn 3: both Swamps and Mox Pearl make {B}{B}{W}; the Exsanguinate leaves the {W} in the pool (with one Medallion
+# applied, {1}{B}{B} would take all three). Bot2 loses 2 (18) and Bot1 gains 2 (22).
+
+[Bot1 Deck]
+Jet Medallion
+Jet Medallion
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Swamp
+Swamp
+Exsanguinate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jet Medallion.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Jet Medallion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Exsanguinate.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22

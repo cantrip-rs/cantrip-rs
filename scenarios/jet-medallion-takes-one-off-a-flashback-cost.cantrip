@@ -1,0 +1,49 @@
+# Jet Medallion applies to alternative costs such as flashback (ruling 2023-07-28): Ruthless Negotiation is black, so its flashback {4}{B} costs {3}{B}.
+# Turn 3: Mox Jet pays {B} for the spell from hand. Then the Swamp, Mox Pearl, Mox Sapphire and Mox Ruby - exactly four mana, with nothing else untapped -
+# pay the flashback (an unreduced {4}{B} could not be paid, so it would not be offered), and the cast from the graveyard draws a card.
+
+[Bot1 Deck]
+Jet Medallion
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ruthless Negotiation
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jet Medallion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ruthless Negotiation.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Ruthless Negotiation.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 2
+Exile = Island; Island; Ruthless Negotiation

@@ -1,0 +1,44 @@
+# Jet Medallion with an X spell (CR 601.2f, ruling 2023-07-28): X is chosen first, then the total {X}{B}{B} is reduced. Bot1 casts Exsanguinate for
+# X=2: the total {2}{B}{B} costs {1} less, so Swamp, Mox Jet and Mox Ruby (three mana, {B}{B} and one other) pay it all and nothing is left. Bot2 loses 2
+# (18) and Bot1 gains 2 (22).
+
+[Bot1 Deck]
+Jet Medallion
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Exsanguinate
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jet Medallion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Exsanguinate.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
