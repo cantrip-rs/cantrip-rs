@@ -1,0 +1,89 @@
+# Archfiend of Ifnir: "Whenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents
+# control." Bot1 casts it turn 1 (Black Lotus BBB, Mox Jet B, Mox Ruby). On turn 2 Bot2 discards two cards to Faithless
+# Looting: its own discards are not Bot1's, so nothing is shrunk. On turn 3 Bot1 cycles Intimidation Tactics: the cycled
+# card is discarded too, yet it triggers once (CR 702.29d), so each of Bot2's two creatures gets one counter and
+# Bot1's own Archfiend none. Faithless Looting then discards two cards, two triggers: three counters in all.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Archfiend of Ifnir
+Intimidation Tactics
+Faithless Looting
+Mox Pearl
+Swamp x12
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Kraken Hatchling
+Tasseled Dromedary
+Faithless Looting
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Archfiend of Ifnir.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Tasseled Dromedary.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 3
+? Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = (absent)
+? Bot2.Battlefield.Tasseled Dromedary.Counters.MinusOneMinusOne = (absent)
+? Bot1.Battlefield.Archfiend of Ifnir.Counters.MinusOneMinusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Intimidation Tactics.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 1
+? Bot2.Battlefield.Tasseled Dromedary.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Archfiend of Ifnir.Counters.MinusOneMinusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Archfiend of Ifnir > Bot2)
+! Bot2.Block(Kraken Hatchling > Archfiend of Ifnir)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield.Mox Sapphire.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 3
+Bot2.Battlefield.Kraken Hatchling.Toughness = 1
+Bot2.Battlefield.Tasseled Dromedary.Counters.MinusOneMinusOne = 3
+Bot1.Battlefield.Archfiend of Ifnir.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Archfiend of Ifnir.Power = 5

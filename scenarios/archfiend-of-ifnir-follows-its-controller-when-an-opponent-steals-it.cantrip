@@ -1,0 +1,63 @@
+# Archfiend of Ifnir: "you" is the permanent's controller (CR 109.5), and "your opponents" are that controller's. Bot1 owns
+# it and has a Phyrexian Walker. Bot2 takes the Archfiend with Act of Treason and cycles Intimidation Tactics: the
+# trigger is Bot2's, so Bot1's Walker gets the counter while the Archfiend, now Bot2's own creature, gets none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Archfiend of Ifnir
+Phyrexian Walker
+Mox Pearl
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Act of Treason
+Intimidation Tactics
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Archfiend of Ifnir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Archfiend of Ifnir)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Archfiend of Ifnir.Power = 5
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Intimidation Tactics.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Archfiend of Ifnir.Counters.MinusOneMinusOne = (absent)
+Bot2.Graveyard = Intimidation Tactics; Act of Treason

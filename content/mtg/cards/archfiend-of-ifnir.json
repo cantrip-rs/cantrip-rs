@@ -1,0 +1,11 @@
+{
+  "name": "Archfiend of Ifnir",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cycle or discard another card, put a -1/-1 counter on each creature your opponents control.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "keywords": [
+    "Flying"
+  ]
+}
