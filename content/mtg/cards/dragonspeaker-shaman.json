@@ -1,0 +1,8 @@
+{
+  "name": "Dragonspeaker Shaman",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Human Barbarian Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Dragon spells you cast cost {2} less to cast."
+}

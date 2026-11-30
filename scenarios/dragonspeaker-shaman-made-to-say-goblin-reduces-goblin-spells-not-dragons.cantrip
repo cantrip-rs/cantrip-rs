@@ -1,0 +1,45 @@
+# Dragonspeaker Shaman's "Dragon" is a word of its text (CR 612.2): Artificial Evolution changes it to Goblin, so Goblin Hero
+# ({2}{R}) costs {R} and Dragon Engine ({3}) is full price. Bot1 taps three Moxes: Goblin Hero takes one, and the two left
+# cannot pay Dragon Engine (every other source is spent).
+
+[Bot1 Deck]
+Mox Ruby x3
+Dragonspeaker Shaman
+Black Lotus
+Artificial Evolution
+Goblin Hero
+Dragon Engine
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Dragonspeaker Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Dragonspeaker Shaman)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Goblin Hero.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Dragon Engine.Cast(Mana: short)
+[Expect]
+Bot1.Battlefield.Goblin Hero.Power = 2
+Bot1.Hand = Dragon Engine

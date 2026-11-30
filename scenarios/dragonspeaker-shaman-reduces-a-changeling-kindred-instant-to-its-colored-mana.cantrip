@@ -1,0 +1,34 @@
+# Dragonspeaker Shaman: "Dragon spells you cast cost {2} less to cast." Nameless Inversion ({1}{B}) is a Kindred instant with
+# changeling, so on the stack it is every creature type (CR 702.73a, 604.3), a Dragon among them, and the Shaman reduces it. The
+# reduction takes only generic mana (CR 118.7a): {1}{B} less {2} is {B}, so Mox Jet's {B} pays it exactly and nothing is left
+# over. The Inversion, aimed at the Shaman itself, leaves it a 5/-1 that is put into the graveyard (CR 704.5f).
+
+[Bot1 Deck]
+Mox Ruby x3
+Mox Jet
+Dragonspeaker Shaman
+Nameless Inversion
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Dragonspeaker Shaman.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Dragonspeaker Shaman)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard = Dragonspeaker Shaman; Nameless Inversion
