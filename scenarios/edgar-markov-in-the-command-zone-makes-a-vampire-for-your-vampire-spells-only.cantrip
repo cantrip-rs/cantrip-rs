@@ -1,0 +1,61 @@
+# Edgar Markov's eminence (CR 113.6b, 603.2): with Edgar in the command zone, Bot1's Vampire spell makes a 1/1 black Vampire token for Bot1
+# (the Soldier cast on turn 1), a non-Vampire spell (Memnite) makes none, and Bot2's own Vampire spell (turn 2) makes nothing for Bot1 or Bot2.
+# Memnite goes first so the token count shows it made none; the trigger resolves before the Soldier does.
+[Format]
+Commander
+[Bot1 Commander]
+Edgar Markov
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Memnite
+Queen's Bay Soldier
+Swamp x30
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Queen's Bay Soldier
+Swamp x30
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 3
+? Stack.Count = 0
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Count = 4
+? Bot1.Battlefield.Vampire Token.Colors = Black
+? Bot1.Battlefield.Vampire Token.Power = 1
+? Bot1.Battlefield.Vampire Token.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Queen's Bay Soldier.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 3
+Stack.Count = 0
+Bot1.Command = Edgar Markov

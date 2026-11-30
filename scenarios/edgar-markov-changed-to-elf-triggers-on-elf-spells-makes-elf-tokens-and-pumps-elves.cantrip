@@ -1,0 +1,80 @@
+# CR 612.1, 612.2: Artificial Evolution (turn 3, on Edgar Markov on the battlefield) replaces the creature type Vampire with Elf in his text and type
+# line, indefinitely. His eminence now triggers on Elf spells and not on Vampire ones: Queen's Bay Soldier (turn 3, after the change) makes nothing,
+# Llanowar Elves (turn 5) makes a token - an Elf, the words of the text that made it changed too. His attack trigger now puts a counter on each Elf Bot1
+# controls: Edgar (an Elf Knight now), the token and Llanowar Elves, and none on the Soldier, a Vampire that is no Elf.
+[Format]
+Commander
+[Bot1 Commander]
+Edgar Markov
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Queen's Bay Soldier
+Artificial Evolution
+Llanowar Elves
+Swamp x30
+[Bot2 Deck]
+Swamp x35
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Command.Edgar Markov.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Artificial Evolution.Cast(Edgar Markov)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Elf)
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Edgar Markov.Subtypes = Elf; Knight
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 7
+[T5 Bot1.Main1]
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Token.Colors = Black
+? Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Edgar Markov > Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Edgar Markov.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Elf Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Queen's Bay Soldier.Counters.PlusOnePlusOne = (absent)

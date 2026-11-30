@@ -1,0 +1,12 @@
+{
+  "name": "Edgar Markov",
+  "manaCost": "{3}{R}{W}{B}",
+  "type": "Legendary Creature — Vampire Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Eminence — Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.\nFirst strike, haste\nWhenever Edgar attacks, put a +1/+1 counter on each Vampire you control.",
+  "keywords": [
+    "FirstStrike",
+    "Haste"
+  ]
+}

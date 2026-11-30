@@ -1,0 +1,71 @@
+# Edgar Markov, all on turn 1 with free mana. Casting Edgar himself from the command zone makes no token (he is not "another" Vampire, and he is a new
+# object, CR 400.7): the battlefield holds only the three Moxen (the Lotus is spent) and him. With him on the battlefield, a Vampire spell (Queen's Bay Soldier) makes a token
+# (CR 603.2, 113.6b: it functions on the battlefield too). Haste (CR 702.10): he attacks the turn he is cast; his attack puts one +1/+1 counter on each
+# Vampire Bot1 controls - Edgar himself, the Soldier and the token.
+[Format]
+Commander
+[Bot1 Commander]
+Edgar Markov
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Mox Emerald
+Queen's Bay Soldier
+Swamp x30
+[Bot2 Deck]
+Island x35
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Command.Edgar Markov.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 4
+? Bot1.Command.Count = 0
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Token.Colors = Black
+? Bot1.Battlefield.Vampire Token.Power = 1
+? Bot1.Battlefield.Vampire Token.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+? Bot1.Battlefield.Edgar Markov.SummoningSick = false
+? Bot1.Battlefield.Edgar Markov.Tapped = false
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Edgar Markov > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Edgar Markov.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Queen's Bay Soldier.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Vampire Token.Counters.PlusOnePlusOne = 1
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Edgar Markov.Power = 5
+Bot1.Battlefield.Queen's Bay Soldier.Power = 3
+Bot1.Battlefield.Vampire Token.Power = 2
+Bot2.Life = 35

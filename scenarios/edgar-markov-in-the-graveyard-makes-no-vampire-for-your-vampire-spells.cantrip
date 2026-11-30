@@ -1,0 +1,70 @@
+# CR 113.6, 113.6b: Edgar Markov's eminence functions only in the command zone and on the battlefield. Bot2's Go for the Throat destroys him on turn 2
+# and Bot1 declines to return him to the command zone (CR 903.9a), so he stays in the graveyard; a Vampire spell Bot1 casts on turn 3 makes no token.
+[Format]
+Commander
+[Bot1 Commander]
+Edgar Markov
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Swamp
+Swamp
+Queen's Bay Soldier
+Swamp x30
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Go for the Throat
+Swamp x35
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Command.Edgar Markov.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Edgar Markov)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot1.Graveyard = Edgar Markov; Black Lotus
+? Bot1.Command.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Edgar Markov; Black Lotus
+Bot1.Command.Count = 0
+Stack.Count = 0

@@ -1,0 +1,99 @@
+# CR 613.1b, 603.2, 109.5: "you" in Edgar Markov's abilities is his controller. Turn 1: Bot1 casts Edgar and then a Soldier, which makes a token (Bot1 now has
+# Edgar, a Soldier and a token). Turn 2: Bot2's Act of Treason takes Edgar (untapped, haste); Bot2's own Soldier then makes a token for Bot2, the
+# new controller, none for Bot1. Edgar attacks: each Vampire Bot2 controls - Edgar, its Soldier, its token - gets a counter, and Bot1's Soldier and
+# token do not.
+[Format]
+Commander
+[Bot1 Commander]
+Edgar Markov
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Mox Emerald
+Swamp
+Queen's Bay Soldier
+Swamp x30
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Act of Treason
+Queen's Bay Soldier
+Swamp x30
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Command.Edgar Markov.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Token.Colors = Black
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Edgar Markov)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Edgar Markov.Types = Creature
+Bot2.Hand.Queen's Bay Soldier.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Vampire Token.Colors = Black
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Edgar Markov > Bot1)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Battlefield.Edgar Markov.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Queen's Bay Soldier.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Vampire Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Queen's Bay Soldier.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vampire Token.Counters.PlusOnePlusOne = (absent)

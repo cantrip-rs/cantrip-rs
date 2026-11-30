@@ -1,0 +1,61 @@
+# CR 603.4, 400.7 (the 2025-01-24 rulings): Edgar Markov's eminence has an intervening "if": he must be in the command zone or on the battlefield as
+# the ability triggers and as it resolves. On turn 3 Bot1 casts Queen's Bay Soldier with Edgar in the command zone, so the eminence triggers (stack,
+# bottom to top: Soldier, eminence). Leyline of Anticipation lets Bot1 cast Edgar from the command zone in response (stack: Soldier, eminence,
+# Edgar). He resolves onto the battlefield as a new object, so when the eminence resolves he is not the Edgar it came from: it makes no token.
+[Format]
+Commander
+[Bot1 Commander]
+Edgar Markov
+[Bot1 Deck]
+Leyline of Anticipation
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Swamp
+Queen's Bay Soldier
+Swamp x30
+[Bot2 Deck]
+Swamp x35
+[Actions]
+Bot1.Accept
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+? Stack.Count = 2
+Bot1.Command.Edgar Markov.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Battlefield.Edgar Markov.Types = Creature
+? Bot1.Command.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Count = 7
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Queen's Bay Soldier.Types = Creature
+Stack.Count = 0

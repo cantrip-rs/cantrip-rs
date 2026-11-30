@@ -1,0 +1,54 @@
+# Edgar Markov's eminence, "another Vampire spell" (CR 603.2, 400.7): a second Edgar Markov card cast from the hand is another object than the
+# Edgar on the battlefield, so the first Edgar's eminence triggers for it and makes a token; Edgar's own cast (turn 1) makes none, since the
+# card in hand is in no zone the ability functions in. Edgar #1 is cast on turn 1 with the Moxen and the Lotus; on turn 5 the three Swamps played so far and the
+# untapped Moxen pay for Edgar #2, whose cast puts the eminence on the stack above it. The legend rule (CR 704.5j) then keeps one Edgar.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Lotus
+Edgar Markov
+Edgar Markov
+Swamp x30
+[Bot2 Deck]
+Island x35
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Edgar Markov.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Edgar Markov.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Vampire Token.Colors = Black
+? Bot1.Battlefield.Vampire Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Battlefield = Edgar Markov; Mox Jet; Mox Pearl; Mox Ruby; Swamp; Swamp; Swamp; Vampire Token
+Bot1.Graveyard = Edgar Markov; Black Lotus
+Stack.Count = 0
