@@ -1,0 +1,62 @@
+# Kitesail Larcenist makes Bot1's Mox Ruby a Treasure artifact that has lost all other card types (CR 205.1a, 613.1d); then
+# Donatello, Mutant Mechanic's "{T}: Put three +1/+1 counters on target artifact you control. If it isn't a creature, it
+# becomes a 0/0 Robot creature in addition to its other types" targets it - a later effect in layer 4. The Larcenist's effect
+# takes the card types it took whatever came before it: it does not depend on Donatello's (CR 613.8a), so the two apply in
+# timestamp order (CR 613.7) and the later one stands - an artifact creature, Robot Treasure, 0/0 with three +1/+1 counters.
+# Donatello is cast on turn 1 with the four Moxen so it can tap on turn 3; the Larcenist is cast in the first main phase and
+# Donatello activates in the second. Bot2 controls nothing, so the Larcenist asks only for Bot1's choice.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Donatello, Mutant Mechanic
+Kitesail Larcenist
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Donatello, Mutant Mechanic.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kitesail Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Types = Artifact
+? Bot1.Battlefield.Mox Ruby.Subtypes = Treasure
+[T3 Bot1.Main2]
+Bot1.Battlefield.Donatello, Mutant Mechanic.Activate(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Types = Artifact; Creature
+Bot1.Battlefield.Mox Ruby.Subtypes = Robot; Treasure
+Bot1.Battlefield.Mox Ruby.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mox Ruby.Power = 3
+Bot1.Battlefield.Mox Ruby.Toughness = 3
+Bot1.Battlefield.Kitesail Larcenist.Types = Creature

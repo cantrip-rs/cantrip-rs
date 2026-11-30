@@ -1,0 +1,69 @@
+# Origin of Spider-Man II makes a crewed Smuggler's Copter "a legendary Spider Hero in addition to its other types". An
+# object can't gain a subtype that doesn't correspond to one of its types (CR 205.3d), and Spider and Hero are creature
+# types (CR 205.3m): once the crew ends at the cleanup step the Copter is an artifact alone - legendary (a supertype
+# stays, CR 205.4b), a Vehicle, no Spider, no Hero. Crewed again on turn 5, the effect that makes it a Spider Hero
+# depends on the newer crew effect (CR 613.8a: applying the crew changes what it does) and applies after it: a Spider
+# Hero again.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Sol Ring
+Smuggler's Copter
+Origin of Spider-Man
+Plains
+Plains x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Origin of Spider-Man.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spider Token.Power = 2
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+[T3 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Supertypes = Legendary
+? Bot1.Battlefield.Smuggler's Copter.Subtypes = Hero; Spider; Vehicle
+? Bot1.Battlefield.Smuggler's Copter.Power = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact
+? Bot1.Battlefield.Smuggler's Copter.Supertypes = Legendary
+? Bot1.Battlefield.Smuggler's Copter.Subtypes = Vehicle
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Subtypes = Vehicle
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+Bot1.Battlefield.Smuggler's Copter.Supertypes = Legendary
+Bot1.Battlefield.Smuggler's Copter.Subtypes = Hero; Spider; Vehicle
+Bot1.Battlefield.Smuggler's Copter.Power = 4
+Bot1.Graveyard = Origin of Spider-Man

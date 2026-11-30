@@ -1,0 +1,77 @@
+# Three effects in layer 4 on Memnite (Artifact Creature - Construct): Origin of Spider-Man II's "It becomes a legendary
+# Spider Hero in addition to its other types", then Kitesail Larcenist's Treasure artifact that has lost all other card
+# types, then Donatello, Mutant Mechanic's "0/0 Robot creature in addition to its other types". An object can't gain a
+# subtype that doesn't correspond to one of its types (CR 205.3d), so the Spider Hero effect depends on the Larcenist's,
+# which takes the creature type (CR 613.8a(b): applying it changes what the Spider Hero effect does), and waits for it (CR
+# 613.8b); once the Larcenist's has applied, it depends on Donatello's, which gives the creature type back (CR 613.8c). The
+# Larcenist's depends on neither (it takes the card types whatever came before it). So: the Larcenist's (Treasure, the
+# Construct gone with the creature type, CR 205.1a), Donatello's (Robot creature), then the Spider Hero: a legendary
+# artifact creature, Hero Robot Spider Treasure, 4/4 with four +1/+1 counters.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Memnite
+Donatello, Mutant Mechanic
+Origin of Spider-Man
+Kitesail Larcenist
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Donatello, Mutant Mechanic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Origin of Spider-Man.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Supertypes = Legendary
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Hero; Spider
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kitesail Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Types = Artifact
+? Bot1.Battlefield.Memnite.Supertypes = Legendary
+? Bot1.Battlefield.Memnite.Subtypes = Treasure
+[T3 Bot1.Main2]
+Bot1.Battlefield.Donatello, Mutant Mechanic.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Battlefield.Memnite.Supertypes = Legendary
+Bot1.Battlefield.Memnite.Subtypes = Hero; Robot; Spider; Treasure
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4

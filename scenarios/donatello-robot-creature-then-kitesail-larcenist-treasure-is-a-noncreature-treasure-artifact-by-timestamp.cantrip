@@ -1,0 +1,60 @@
+# Donatello, Mutant Mechanic's "If it isn't a creature, it becomes a 0/0 Robot creature in addition to its other types" makes
+# Bot1's Mox Ruby a Robot artifact creature; then Kitesail Larcenist makes it a Treasure artifact that has lost all other card
+# types (CR 205.1a, 613.1d), a later effect in layer 4. Neither depends on the other (CR 613.8a: Donatello's gives the Robot
+# with the creature type it gives, and the Larcenist's takes the card types whatever came before it), so they apply in
+# timestamp order (CR 613.7) and the later one stands: a noncreature Treasure artifact, the Robot gone with the creature type
+# (CR 205.1a), with its three +1/+1 counters and no power. The order reversed of Kitesail Larcenist's Treasure then
+# Donatello's Robot creature. Donatello is cast on turn 1 with the four Moxen so it can tap on turn 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Donatello, Mutant Mechanic
+Kitesail Larcenist
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Donatello, Mutant Mechanic.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Donatello, Mutant Mechanic.Activate(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Types = Artifact; Creature
+? Bot1.Battlefield.Mox Ruby.Subtypes = Robot
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kitesail Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Types = Artifact
+Bot1.Battlefield.Mox Ruby.Subtypes = Treasure
+Bot1.Battlefield.Mox Ruby.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mox Ruby.Power = (absent)

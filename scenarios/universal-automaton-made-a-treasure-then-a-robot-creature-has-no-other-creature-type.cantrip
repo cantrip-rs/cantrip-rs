@@ -1,0 +1,64 @@
+# Universal Automaton (Artifact Creature - Shapeshifter) has changeling, a characteristic-defining ability that makes it every
+# creature type, applied first in layer 4 (CR 702.73a, 613.3). Kitesail Larcenist makes it a Treasure artifact that has lost
+# all other card types: its creature types go with the creature type (CR 205.1a). Donatello, Mutant Mechanic's "0/0 Robot
+# creature in addition to its other types", later, makes it a creature again and gives it the Robot type alone: no creature
+# type the Larcenist's effect took comes back (Captain Rex Nebula's ruling: "becoming crewed will not cause it to regain
+# those subtypes") - an artifact creature, Robot Treasure, 3/3 with three +1/+1 counters.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Universal Automaton
+Donatello, Mutant Mechanic
+Kitesail Larcenist
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Donatello, Mutant Mechanic.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Universal Automaton.Subtypes = (every creature type)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kitesail Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Universal Automaton.Types = Artifact
+? Bot1.Battlefield.Universal Automaton.Subtypes = Treasure
+[T3 Bot1.Main2]
+Bot1.Battlefield.Donatello, Mutant Mechanic.Activate(Bot1.Battlefield.Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Universal Automaton.Types = Artifact; Creature
+Bot1.Battlefield.Universal Automaton.Subtypes = Robot; Treasure
+Bot1.Battlefield.Universal Automaton.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Universal Automaton.Power = 3
+Bot1.Battlefield.Universal Automaton.Toughness = 3

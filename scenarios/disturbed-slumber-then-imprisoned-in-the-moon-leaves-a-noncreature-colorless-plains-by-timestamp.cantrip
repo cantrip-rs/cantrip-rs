@@ -1,0 +1,48 @@
+# Disturbed Slumber makes Bot1's Plains "a 4/4 Dinosaur creature with reach and haste. It's still a land"; then Imprisoned
+# in the Moon, a later effect: "Enchanted permanent is a colorless land with '{T}: Add {C}' and loses all other card types
+# and abilities" (CR 613.1d). Neither depends on the other (CR 613.8a), so they apply in timestamp order (CR 613.7) in each
+# layer and the Aura's stands: a land alone, its Dinosaur type gone with the creature type (CR 205.1a), its Plains type kept
+# (the Aura's ruling), no power, and no reach or haste (layer 6). The order reversed of Imprisoned in the Moon then
+# Disturbed Slumber. Mox Emerald and Mox Jet pay for the instant, Black Lotus for the Aura.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Imprisoned in the Moon
+Disturbed Slumber
+Mox Emerald
+Mox Jet
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disturbed Slumber.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Plains.Types = Land; Creature
+? Bot1.Battlefield.Plains.Subtypes = Dinosaur; Plains
+? Bot1.Battlefield.Plains.Keywords = Haste; Reach
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Imprisoned in the Moon.Cast(Bot1.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Plains.Types = Land
+Bot1.Battlefield.Plains.Subtypes = Plains
+Bot1.Battlefield.Plains.Power = (absent)
+Bot1.Battlefield.Plains.Keywords = (absent)
+Bot1.Battlefield.Plains.Colors = (absent)

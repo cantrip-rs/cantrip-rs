@@ -333,12 +333,10 @@ pub fn attacks_each_combat_if_able(_: &dyn LayerQuery, _: ObjectId, chars: &mut 
 }
 
 /// "... is all creature types" (CR 205.3m, 613.1d, layer 4) as a static ability's `StaticDef::apply`: every creature type in
-/// addition to the types it has. "All creature types" names no creature type, so no text-changing effect changes it
-/// (CR 612.2). Undercover Skrull and Stalactite Dagger print it.
+/// addition to the types it has; the core keeps them only on a creature or a Kindred (CR 205.3d). "All creature types" names
+/// no creature type, so no text-changing effect changes it (CR 612.2). Undercover Skrull and Stalactite Dagger print it.
 pub fn all_creature_types(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    if chars.is(CardType::Creature) {
-        chars.subtypes = chars.subtypes.union(SubtypeSet::CREATURE_TYPES);
-    }
+    chars.subtypes = chars.subtypes.union(SubtypeSet::CREATURE_TYPES);
 }
 
 /// "... has haste" (CR 702.10, layer 6) as a static ability's `StaticDef::apply`. Anger, Samut, Lavaspur Boots, Skateboard

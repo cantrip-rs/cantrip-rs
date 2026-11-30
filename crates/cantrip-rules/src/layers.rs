@@ -1170,6 +1170,10 @@ fn own_statics(cx: &Ctx, o: &ObjCtx, layer: Layer, chars: &mut Chars) {
                 chars.power = Some(power);
                 chars.toughness = Some(toughness);
             }
+        } else if layer == Layer::Type {
+            let (types, subtypes) = (chars.types, chars.subtypes);
+            (st.apply)(&view.as_text(by), o.id, chars);
+            subtypes_follow_types(types, subtypes, chars);
         } else {
             (st.apply)(&view.as_text(by), o.id, chars);
         }
@@ -1451,17 +1455,18 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
     // card's; an instant or sorcery stays one, with its spell types. Changeling, which defines the subtypes it replaced,
     // is not copied (CR 707.9d), though an exception may give it again.
     let stated = copy.is_some_and(|c| c.types_stated());
-    let (types, subtypes) = if stated {
+    let (types, kept) = if stated {
         let spell = TypeSet(def.types.0 & TypeSet::of(&[CardType::Instant, CardType::Sorcery]).0);
         let spell_types = if spell.0 != 0 {
             def.subtypes.iter().filter(|s| !s.is_creature_type()).fold(SubtypeSet::NONE, SubtypeSet::with)
         } else {
             SubtypeSet::NONE
         };
-        (TypeSet(spell.0 | extra_types.0), spell_types.union(extra_subtypes))
+        (TypeSet(spell.0 | extra_types.0), spell_types)
     } else {
-        (TypeSet(def.types.0 | extra_types.0), words.subtypes(def.subtypes).union(extra_subtypes))
+        (TypeSet(def.types.0 | extra_types.0), words.subtypes(def.subtypes))
     };
+    let subtypes = kept.union(extra_subtypes);
     let printed_keywords = def.printed_keywords();
     let printed_keywords = if copy.is_some_and(|c| c.excluded_cdas().contains(CdaExclusions::TYPES)) {
         Keywords(printed_keywords.0 & !Keywords::of(&[Keyword::Changeling]).0)
@@ -1522,6 +1527,10 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         lost_all: false,
         text_lost: false,
     };
+    // CR 205.3d, 707.9b: an exception's subtype that corresponds to none of the copy's card types is not gained, and is
+    // not part of its copiable values: a Glasspool Mimic that copies a crewed Vehicle is no Shapeshifter Rogue, even once
+    // it is crewed itself (its ruling).
+    subtypes_follow_types(types, kept, &mut chars);
     changeling(&mut chars);
     chars
 }
@@ -1779,8 +1788,10 @@ fn one_effect(a: &ContinuousEffect, b: &ContinuousEffect) -> bool {
 }
 
 /// Whether a resolved effect's change of `kind` does something to an object with `chars`: a text change only where its word
-/// is (CR 612.1, 612.2), "all creature types" and a set creature type only on a creature or a Kindred (CR 205.3d), a set land
-/// type only on a land (CR 305.7). Every other change does what it says to whatever it is applied to.
+/// is (CR 612.1, 612.2), "all creature types" and a set creature type only on a creature or a Kindred, an added subtype only
+/// on an object with a card type it corresponds to (CR 205.3d: a "Spider Hero in addition to its other types" only while
+/// it is a creature or a Kindred), a set land type only on a land (CR 305.7). Every other change does what it says to
+/// whatever it is applied to.
 fn part_applies(kind: &EffectKind, chars: &Chars) -> bool {
     match *kind {
         EffectKind::ChangeText { from: Word::Subtype(from), .. } => {
@@ -1789,6 +1800,7 @@ fn part_applies(kind: &EffectKind, chars: &Chars) -> bool {
         }
         EffectKind::ChangeText { from: Word::Color(from), .. } => chars.hexproof_from.colors().has(from) || chars.protection.has(from),
         EffectKind::AddAllCreatureTypes | EffectKind::SetCreatureType(_) => chars.is(CardType::Creature) || chars.is(CardType::Kindred),
+        EffectKind::AddSubtype(s) => s.card_types().0 & chars.types.0 != 0,
         EffectKind::SetLandType(_) => chars.is(CardType::Land),
         _ => true,
     }
@@ -1798,7 +1810,11 @@ fn part_applies(kind: &EffectKind, chars: &Chars) -> bool {
 fn guarded(kind: &EffectKind) -> bool {
     matches!(
         kind,
-        EffectKind::ChangeText { .. } | EffectKind::AddAllCreatureTypes | EffectKind::SetCreatureType(_) | EffectKind::SetLandType(_)
+        EffectKind::ChangeText { .. }
+            | EffectKind::AddAllCreatureTypes
+            | EffectKind::SetCreatureType(_)
+            | EffectKind::AddSubtype(_)
+            | EffectKind::SetLandType(_)
     )
 }
 
@@ -1909,11 +1925,12 @@ impl GEntry {
     /// Whether another effect could change whether it applies to an object or what it does there (CR 613.8a(b)), which is
     /// what the dependency system judges: a static ability's reach and effect ("other creatures", "each land", "+1/+1 for
     /// each artifact"), and the resolved effects that do something only to an object that has something - a text change,
-    /// only where its word is (CR 612.1); "all creature types" and a creature type set, only to a creature or Kindred (CR
-    /// 205.3d). Every other resolved effect names the objects it applies to (CR 611.2c) and does the same to each whatever
-    /// was done before it. Every static ability is judged - a later part of an effect too, which applies to the set its first
-    /// part did (CR 613.6) but may do what other objects decide, and an ability granted an object, to it alone. A resolved
-    /// effect of several parts in the layer is judged if any part is (`Parts::guarded`).
+    /// only where its word is (CR 612.1); "all creature types", a creature type set and a subtype added, only to an object
+    /// of a card type it corresponds to (CR 205.3d). Every other resolved effect names the objects it applies to (CR
+    /// 611.2c) and does the same to each whatever was done before it. Every static ability is judged - a later part of an
+    /// effect too, which applies to the set its first part did (CR 613.6) but may do what other objects decide, and an
+    /// ability granted an object, to it alone. A resolved effect of several parts in the layer is judged if any part is
+    /// (`Parts::guarded`).
     fn dependent(&self) -> bool {
         match self.kind {
             // A later part applies to the set its first part did (CR 613.6), but what it does may still depend on others.
@@ -2233,8 +2250,64 @@ fn strippers_present(cards: &CardTable, state: &GameState) -> bool {
         || (state.statics_seen && abilities_may_be_lost(cards, state))
 }
 
-/// What `entry` does to the object, which it applies to.
+/// What `entry` does to the object, which it applies to: what it says (`apply_written`), and in layer 4 what that leaves of
+/// the object's subtypes (`subtypes_follow_types`).
 fn apply_raw(view: &View, layer: Layer, o: &ObjCtx, entry: &GEntry, chars: &mut Chars) {
+    if layer != Layer::Type {
+        return apply_written(view, layer, o, entry, chars);
+    }
+    let (types, subtypes) = (chars.types, chars.subtypes);
+    apply_written(view, layer, o, entry, chars);
+    subtypes_follow_types(types, subtypes, chars);
+}
+
+/// The subtypes an object's card types allow, the one place the layers decide it (CR 205.3d, 205.1a), asked after each
+/// change of layer 4 (`apply_raw`, `own_statics`) and of a copy effect's exceptions (`initial`), with `types` and
+/// `subtypes` what the object had before the change. CR 205.3d: "An object can't gain a subtype that doesn't correspond
+/// to one of that object's types": a subtype the change gave that no card type of the object's corresponds to is not
+/// gained. CR 205.1a: "If an object's card type is removed, the subtypes correlated with that card type will remain if
+/// they are also the subtypes of a card type the object currently has; otherwise, they are also removed for the entire
+/// time the object's card type is removed": the change that takes a card type takes those subtypes. What the change left
+/// alone stays. Kept step by step as the layer applies, the layer-4 result keeps it whatever the order of the effects; a
+/// later effect that gives the card type back does not give back what was removed, and an effect that adds a subtype
+/// waits for one that gives it the card type, by dependency (CR 613.8a: `part_applies`, `Judge::depends`). An effect that
+/// takes a card type waits for nothing by it: what it takes with the type, it takes from whatever came before it (CR 613.7).
+fn subtypes_follow_types(types: TypeSet, subtypes: SubtypeSet, chars: &mut Chars) {
+    let lost = TypeSet(types.0 & !chars.types.0);
+    let gained = chars.subtypes.minus(subtypes);
+    if lost.0 == 0 && gained.is_empty() {
+        return;
+    }
+    let lost_with = if lost.0 == 0 { SubtypeSet::NONE } else { subtypes_of(lost) };
+    chars.subtypes = chars.subtypes.minus(gained.union(lost_with).minus(subtypes_of(chars.types)));
+}
+
+/// Every subtype that corresponds to one of `types` (CR 205.3d, 205.3g-q), by `Subtype::card_types`, gathered once per card
+/// type.
+fn subtypes_of(types: TypeSet) -> SubtypeSet {
+    static OF: std::sync::OnceLock<[SubtypeSet; 16]> = std::sync::OnceLock::new();
+    let of = OF.get_or_init(|| {
+        let mut of = [SubtypeSet::NONE; 16];
+        for s in Subtype::ALL {
+            for t in CardType::ALL {
+                if s.card_types().has(t) {
+                    of[t as usize] = of[t as usize].with(s);
+                }
+            }
+        }
+        of
+    });
+    let mut all = SubtypeSet::NONE;
+    let mut bits = types.0;
+    while bits != 0 {
+        all = all.union(of[bits.trailing_zeros() as usize]);
+        bits &= bits - 1;
+    }
+    all
+}
+
+/// What `entry` says it does to the object, which it applies to.
+fn apply_written(view: &View, layer: Layer, o: &ObjCtx, entry: &GEntry, chars: &mut Chars) {
     let id = o.id;
     match entry.kind {
         GKind::Retained { effect, st, binding, .. } => apply_static(st, &view.as_text(binding.by), effect.source, id, chars),
@@ -2701,6 +2774,23 @@ impl<'a> Judge<'a> {
                 }
                 if does != v.did {
                     return true;
+                }
+                // CR 613.8a, 205.3d: a subtype a change of layer 4 gives is gained only by an object of a card type it
+                // corresponds to (`subtypes_follow_types`), which `b` can change: `a` depends on `b` if, applied to the
+                // object as `b` leaves it, it would gain a subtype that it cannot gain here, or the other way round
+                // ("equipped creature is a Wizard" on a Vehicle that a crew effect makes a creature) - what it does
+                // there. The subtypes `a` takes with a card type it takes (CR 205.1a) are no such question: `a` takes the
+                // type whatever `b` gave, and that the object as `b` leaves it has more to lose is `a` overwriting `b`,
+                // which timestamps order (CR 613.7: Kitesail Larcenist's Treasure, then Donatello's Robot creature).
+                if layer == Layer::Type && on_it && there.chars.types != v.here.chars.types {
+                    let not_gained = |c: &Chars| {
+                        let mut written = *c;
+                        apply_written(&view_b, layer, &o, entry, &mut written);
+                        written.subtypes.minus(c.subtypes).minus(subtypes_of(written.types))
+                    };
+                    if not_gained(&v.here.chars) != not_gained(&there.chars) {
+                        return true;
+                    }
                 }
             }
         }
@@ -3466,27 +3556,20 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Type, EffectKind::LoseAllCreatureTypes) => {
                 chars.subtypes = chars.subtypes.iter().filter(|t| !t.is_creature_type()).fold(SubtypeSet::NONE, SubtypeSet::with);
             }
-            // CR 205.3d: creature types belong to creatures and Kindreds.
-            (Layer::Type, EffectKind::AddAllCreatureTypes) => {
-                if chars.is(CardType::Creature) || chars.is(CardType::Kindred) {
-                    chars.subtypes = chars.subtypes.union(SubtypeSet::CREATURE_TYPES);
-                }
-            }
+            // CR 205.3d: creature types belong to creatures and Kindreds, which `part_applies` and `subtypes_follow_types` see to.
+            (Layer::Type, EffectKind::AddAllCreatureTypes) => chars.subtypes = chars.subtypes.union(SubtypeSet::CREATURE_TYPES),
             // CR 205.1a: a creature type that is set replaces every creature type, and no other subtype.
             // CR 205.3d: the type set is had only by a creature or a Kindred (Turn to Frog's ruling: a God that stops being a
-            // creature is a blue enchantment, no Frog).
+            // creature is a blue enchantment, no Frog), which `part_applies` and `subtypes_follow_types` see to.
             (Layer::Type, EffectKind::SetCreatureType(s)) => {
                 let kept = chars.subtypes.iter().filter(|t| !t.is_creature_type()).fold(SubtypeSet::NONE, SubtypeSet::with);
-                let creature = chars.is(CardType::Creature) || chars.is(CardType::Kindred);
-                chars.subtypes = if creature { kept.with(s) } else { kept };
+                chars.subtypes = kept.with(s);
             }
-            // CR 205.1a, 613.1d: set types replace every card type but an instant's or sorcery's, which it keeps; a subtype
-            // stays if it belongs to a card type the object still has, and goes with the types it lost.
+            // CR 205.1a, 613.1d: set types replace every card type but an instant's or sorcery's, which it keeps; the
+            // subtypes of the types it took go with them unless a type it kept shares them (`subtypes_follow_types`).
             (Layer::Type, EffectKind::SetTypes(types)) => {
                 let spell = TypeSet(chars.types.0 & TypeSet::of(&[CardType::Instant, CardType::Sorcery]).0);
                 chars.types = TypeSet(types.0 | spell.0);
-                let kept = chars.types;
-                chars.subtypes = chars.subtypes.iter().filter(|s| s.card_types().0 & kept.0 != 0).fold(SubtypeSet::NONE, SubtypeSet::with);
             }
             // CR 205.1a: the subtypes of one card type's set go, to be replaced.
             (Layer::Type, EffectKind::LoseSubtypesOf(t)) => {
@@ -4604,6 +4687,128 @@ mod tests {
         let woods = chars(&cards, &state, &[], ids[0]);
         assert_eq!(woods.types, types(&[CardType::Land]));
         assert_eq!(woods.subtypes, SubtypeSet::NONE);
+    }
+
+    // --- An object's subtypes follow its card types (CR 205.3d, 205.1a: `subtypes_follow_types`).
+
+    fn any_other(_: &dyn LayerQuery, source: ObjectId, id: ObjectId, _: &Chars) -> bool {
+        id != source
+    }
+    fn add_wizard(_: &dyn LayerQuery, _: ObjectId, c: &mut Chars) {
+        c.subtypes = c.subtypes.with(Subtype::Wizard);
+    }
+    fn not_a_creature(_: &dyn LayerQuery, _: ObjectId, c: &mut Chars) {
+        c.types = TypeSet(c.types.0 & !TypeSet::of(&[CardType::Creature]).0);
+    }
+    /// "Other permanents are Wizards in addition to their other types", what it reaches judged on no card type.
+    static WIZARDS: CardDef = CardDef {
+        name: "Wizards",
+        types: TypeSet::of(&[CardType::Enchantment]),
+        statics: &[static_ability(Layer::Type, any_other, add_wizard, "")],
+        ..CardDef::BLANK
+    };
+    /// "Other permanents aren't creatures": it takes the card type alone, and leaves the subtypes to the rules.
+    static UNMAKER: CardDef = CardDef {
+        name: "Unmaker",
+        types: TypeSet::of(&[CardType::Enchantment]),
+        statics: &[static_ability(Layer::Type, any_other, not_a_creature, "")],
+        ..CardDef::BLANK
+    };
+    static ELF: CardDef =
+        CardDef { name: "Elf", types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::of(&[Subtype::Elf]), ..CardDef::BLANK };
+    static KINDRED_ELF: CardDef = CardDef {
+        name: "Kindred Elf",
+        types: TypeSet::of(&[CardType::Kindred, CardType::Creature]),
+        subtypes: SubtypeSet::of(&[Subtype::Elf]),
+        ..CardDef::BLANK
+    };
+
+    /// `object`'s characteristics on a battlefield of `names` (in that timestamp order), once each resolved effect of
+    /// `effects`, an effect of its own and later than them all, applies to it in turn.
+    fn after_effects(cards: &CardTable, names: &[&str], object: usize, effects: &[EffectKind]) -> Chars {
+        let (mut state, ids) = battlefield(cards, names);
+        for (k, &kind) in effects.iter().enumerate() {
+            state.effect_push(ContinuousEffect { affected: ids[object], timestamp: 100 + k as u32, ..effect(0, kind) });
+        }
+        chars(cards, &state, &[], ids[object])
+    }
+
+    /// CR 205.3d, 613.8a: "becomes a Spider Hero in addition to its other types" gives a noncreature artifact nothing; it
+    /// waits for a later effect that makes it a creature (a Vehicle crewed again) and gives it then; a later effect that
+    /// sets its card types to artifact takes them (CR 205.1a). An artifact type is gained by an artifact.
+    #[test]
+    fn a_subtype_is_gained_only_by_an_object_of_a_card_type_it_belongs_to() {
+        let cards = CardTable::new([&RELIC]);
+        let creature = EffectKind::AddTypes(types(&[CardType::Creature]));
+        let (spider, hero) = (EffectKind::AddSubtype(Subtype::Spider), EffectKind::AddSubtype(Subtype::Hero));
+        assert_eq!(after_effects(&cards, &["Relic"], 0, &[spider, hero]).subtypes, SubtypeSet::NONE);
+        let crewed = after_effects(&cards, &["Relic"], 0, &[spider, hero, creature]);
+        assert_eq!(crewed.subtypes, SubtypeSet::of(&[Subtype::Spider, Subtype::Hero]));
+        let set = after_effects(&cards, &["Relic"], 0, &[creature, spider, EffectKind::SetTypes(types(&[CardType::Artifact]))]);
+        assert_eq!((set.types, set.subtypes), (types(&[CardType::Artifact]), SubtypeSet::NONE));
+        let equipment = after_effects(&cards, &["Relic"], 0, &[EffectKind::AddSubtype(Subtype::Equipment)]);
+        assert_eq!(equipment.subtypes, SubtypeSet::of(&[Subtype::Equipment]));
+    }
+
+    /// CR 205.1a: a creature that stops being one loses its creature types, unless a card type it still has shares them
+    /// (a Kindred keeps them). A later effect that makes it a creature again gives back no creature type the earlier one
+    /// took (Rex Nebula's ruling: "becoming crewed will not cause it to regain those subtypes").
+    #[test]
+    fn a_card_type_lost_takes_its_subtypes_unless_another_type_has_them() {
+        let cards = CardTable::new([&UNMAKER, &ELF, &KINDRED_ELF]);
+        let elf = after_effects(&cards, &["Elf", "Unmaker"], 0, &[]);
+        assert_eq!((elf.types, elf.subtypes), (TypeSet::NONE, SubtypeSet::NONE));
+        let kindred = after_effects(&cards, &["Kindred Elf", "Unmaker"], 0, &[]);
+        assert_eq!((kindred.types, kindred.subtypes), (types(&[CardType::Kindred]), SubtypeSet::of(&[Subtype::Elf])));
+        let again = after_effects(&cards, &["Elf", "Unmaker"], 0, &[EffectKind::AddTypes(types(&[CardType::Creature]))]);
+        assert_eq!((again.types, again.subtypes), (types(&[CardType::Creature]), SubtypeSet::NONE));
+    }
+
+    /// "This artifact is a Wizard": a characteristic-defining ability that gives a subtype of no card type it has.
+    static WIZARD_RELIC: CardDef = CardDef {
+        name: "Wizard Relic",
+        types: TypeSet::of(&[CardType::Artifact]),
+        statics: &[characteristic_defining(Layer::Type, add_wizard, "")],
+        ..CardDef::BLANK
+    };
+
+    /// CR 205.3d, 613.8a: a static ability that makes other permanents Wizards, whatever their card types, gives a
+    /// noncreature artifact nothing, and depends on a later effect that makes it a creature - applying that effect changes
+    /// what the ability does to it - so it waits for it, and the artifact creature is a Wizard. A characteristic-defining
+    /// ability (CR 604.3, 613.3) gives a noncreature artifact no Wizard either.
+    #[test]
+    fn a_static_ability_that_adds_a_subtype_waits_for_the_effect_that_gives_its_card_type() {
+        let cards = CardTable::new([&WIZARDS, &RELIC, &WIZARD_RELIC]);
+        assert_eq!(after_effects(&cards, &["Relic", "Wizards"], 0, &[]).subtypes, SubtypeSet::NONE);
+        let crewed = after_effects(&cards, &["Relic", "Wizards"], 0, &[EffectKind::AddTypes(types(&[CardType::Creature]))]);
+        assert_eq!(crewed.subtypes, SubtypeSet::of(&[Subtype::Wizard]));
+        assert_eq!(after_effects(&cards, &["Wizard Relic"], 0, &[]).subtypes, SubtypeSet::NONE);
+    }
+
+    /// CR 613.7, 613.8a, 205.1a: an effect that takes a card type does not depend on a later effect that gives the object
+    /// that type and a subtype of it - it takes the type whatever came before it, and that there is then more to take is it
+    /// overwriting the later effect, not depending on it - so they apply in timestamp order, and the later one stands. "Other
+    /// permanents aren't creatures", then "becomes a Robot creature in addition to its other types" (Donatello's), make an
+    /// artifact a Robot artifact creature; "becomes a Treasure artifact and loses all other card types" (Kitesail
+    /// Larcenist's) on an Elf, then the Robot creature, an artifact creature, Robot Treasure, with no Elf (CR 205.1a: the
+    /// later effect that gives the creature type back gives back no creature type the earlier took).
+    #[test]
+    fn an_effect_that_takes_a_card_type_and_a_later_one_that_gives_it_with_a_subtype_apply_in_timestamp_order() {
+        let cards = CardTable::new([&UNMAKER, &RELIC, &ELF]);
+        let robot = [EffectKind::AddTypes(types(&[CardType::Creature])), EffectKind::AddSubtype(Subtype::Robot)];
+        let relic = after_one_effect(&cards, &["Relic", "Unmaker"], 0, &robot, &[]);
+        assert_eq!((relic.types, relic.subtypes), (types(&[CardType::Artifact, CardType::Creature]), SubtypeSet::of(&[Subtype::Robot])));
+        let (mut state, ids) = battlefield(&cards, &["Elf"]);
+        let treasure =
+            [EffectKind::SetTypes(types(&[CardType::Artifact])), EffectKind::LoseSubtypesOf(CardType::Artifact), EffectKind::AddSubtype(Subtype::Treasure)];
+        for (timestamp, parts) in [(100, &treasure[..]), (200, &robot[..])] {
+            for &kind in parts {
+                state.effect_push(ContinuousEffect { affected: ids[0], timestamp, ..effect(0, kind) });
+            }
+        }
+        let elf = chars(&cards, &state, &[], ids[0]);
+        assert_eq!(elf.types, types(&[CardType::Artifact, CardType::Creature]));
+        assert_eq!(elf.subtypes, SubtypeSet::of(&[Subtype::Robot, Subtype::Treasure]));
     }
 
     // --- The contract of `apply` (what it does is judged on the object as it stands), and its check.

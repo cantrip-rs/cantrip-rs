@@ -27,18 +27,13 @@ fn has_time_counter(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _:
     source == affected && q.state().obj(source).counters(CounterKind::Time) > 0
 }
 
-/// "Isn't a creature until the last is removed" (CR 613.1d): it loses the creature type and the creature types with it
-/// (CR 205.1b), and a noncreature permanent has no power or toughness (CR 208.3).
+/// "Isn't a creature until the last is removed" (CR 613.1d): it loses the creature type, and the core takes the creature
+/// types with it (CR 205.1a); a noncreature permanent has no power or toughness (CR 208.3).
 pub fn not_a_creature(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     if !chars.is(CardType::Creature) {
         return;
     }
     chars.types = TypeSet(chars.types.0 & !(1 << CardType::Creature as u8));
-    let mut kept = SubtypeSet::NONE;
-    for s in chars.subtypes.iter().filter(|s| !s.is_creature_type()) {
-        kept = kept.with(s);
-    }
-    chars.subtypes = kept;
     chars.power = None;
     chars.toughness = None;
 }

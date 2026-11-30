@@ -385,6 +385,8 @@ fn source_enchantment_uses_layered_aura_subtypes_at_departure() {
     let (mut g, h, a) = position();
     let equipment = g.cards.id_of(&EQUIPMENT);
     g.state.update_obj(a, |o| o.copy = Some(Copiable::of(equipment)));
+    // An Aura is an enchantment type: an artifact gains it only as an enchantment too (CR 205.3d).
+    Rules::add_effect(&mut cx(&mut g), a, a, EffectKind::AddTypes(TypeSet::of(&[CardType::Enchantment])), Duration::Indefinite);
     Rules::add_effect(&mut cx(&mut g), a, a, EffectKind::AddSubtype(Subtype::Aura), Duration::Indefinite);
     assert!(cx(&mut g).battlefield_source_is_enchanted(h));
     moved(&mut g, &[h], Zone::graveyard(YOU), ZoneReason::Other);

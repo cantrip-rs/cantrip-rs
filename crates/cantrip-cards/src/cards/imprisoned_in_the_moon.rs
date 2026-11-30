@@ -10,12 +10,11 @@ fn creature_land_or_planeswalker(q: &dyn Query, _: &Asker, t: Target) -> bool {
     })
 }
 
-/// "Enchanted permanent is a ... land ... and loses all other card types" (CR 205.1a, 613.1d, layer 4): its card types become
-/// land alone, and the subtypes of the types it lost go with them; its land types stay (the ruling) and so do its supertypes.
+/// "Enchanted permanent is a ... land ... and loses all other card types" (CR 613.1d, layer 4): its card types become land
+/// alone. The core takes the subtypes of the types it lost with them (CR 205.1a); its land types stay (the ruling) and so do
+/// its supertypes.
 fn land_and_no_other_card_type(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    let kept = TypeSet::of(&[CardType::Land]);
-    chars.types = kept;
-    chars.subtypes = chars.subtypes.iter().filter(|s| s.card_types().0 & kept.0 != 0).fold(SubtypeSet::NONE, SubtypeSet::with);
+    chars.types = TypeSet::of(&[CardType::Land]);
 }
 
 pub static CARD: CardDef = CardDef {

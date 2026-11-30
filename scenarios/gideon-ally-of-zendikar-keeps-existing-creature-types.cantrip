@@ -1,5 +1,7 @@
-# A Glasspool Mimic copying animated Gideon has copiable Rogue and Shapeshifter types (CR 707.9).
-# Its own animation keeps those types while adding Human, Soldier and Ally (CR 205.1b).
+# A Glasspool Mimic copying animated Gideon copies no animation (CR 707.2): it is a noncreature planeswalker, and its
+# exception's Shapeshifter and Rogue are creature types it can't gain (CR 205.3d, 707.9b; the Mimic's ruling: "it won't
+# be a Shapeshifter Rogue, even if it becomes a creature later"). Its own animation keeps its other types and subtypes,
+# the planeswalker type Gideon, while adding Human, Soldier and Ally (CR 205.1b).
 [Bot1 Deck]
 Black Lotus
 Black Lotus
@@ -34,4 +36,4 @@ Bot2.Pass
 Bot1.Battlefield.Gideon, Ally of Zendikar.Power = 5
 Bot1.Battlefield.Gideon, Ally of Zendikar.Toughness = 5
 Bot1.Battlefield.Gideon, Ally of Zendikar.Types = Planeswalker; Creature
-Bot1.Battlefield.Gideon, Ally of Zendikar.Subtypes = Ally; Gideon; Human; Rogue; Shapeshifter; Soldier
+Bot1.Battlefield.Gideon, Ally of Zendikar.Subtypes = Ally; Gideon; Human; Soldier

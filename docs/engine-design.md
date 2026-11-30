@@ -503,6 +503,16 @@ searches only the values those players have. An activated ability's defined X is
 - **Type-changing effects (613.1d, layer 4)**: `AddTypes`, `SetTypes`, `AddSubtype`,
   `SetCreatureType`, `AddAllCreatureTypes` ("with all creature types", only to a creature or Kindred, 205.3d) and
   `LoseAllCreatureTypes`. Changeling's every creature type is a characteristic-defining ability applied first (613.3).
+  An object's subtypes follow its card types in one place, `subtypes_follow_types`, asked after each layer-4 entry, each
+  layer-4 characteristic-defining ability and a copy effect's exceptions: a subtype the change gave that corresponds to
+  none of the object's card types is not gained (205.3d), and a card type the change took takes the subtypes correlated
+  with it that no remaining card type shares (205.1a) - removed, not hidden: a later effect that gives the card type back
+  gives none of them back (Captain Rex Nebula's ruling). An effect that adds a subtype depends on one that gives the
+  object the card type it needs, or takes it (613.8a: `part_applies`, `Judge::depends` - the subtype it could not gain
+  is what it does). An effect that takes a card type depends on no effect for the subtypes it takes with it: it takes the
+  type whatever came before it, and a later effect that gives the type and a subtype back stands, in timestamp order
+  (613.7: Kitesail Larcenist's Treasure, then Donatello's Robot creature, is a Robot Treasure artifact creature). Effects
+  leave the subtypes to that rule and filter none by hand.
 - **Static abilities given to objects (613.1f, 613.7a)** are `granted_static` entries (`AbilityDef::Static`) of a card's
   `delayed` list, given with `EffectKind::AddAbility` or by a static ability that gives abilities (Rune of Flight's shape).
   One of layer 6 comes into being in layer 6 itself, once the entry that gives it has applied, and joins the entries still

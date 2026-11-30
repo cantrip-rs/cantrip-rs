@@ -1,0 +1,88 @@
+# Overlord of the Mistmoors (Enchantment Creature - Avatar Horror) cast for its impending cost isn't a creature while it has a
+# time counter (CR 702.176a); Mycosynth Lattice, older, makes it an artifact as well. Kitesail Larcenist then makes it a
+# Treasure artifact that has lost all other card types, and Donatello, Mutant Mechanic's "If it isn't a creature, it becomes
+# a 0/0 Robot creature in addition to its other types" is later still. Neither the impending effect nor the Larcenist's,
+# which take card types whatever came before them, depends on Donatello's (CR 613.8a): all apply in timestamp order (CR
+# 613.7), and the latest stands - an artifact creature, Robot Treasure, 0/0 with three +1/+1 counters, its Avatar Horror
+# types gone with the creature type the impending effect took (CR 205.1a). Donatello is cast on turn 1, the Lattice on
+# turn 3, the Overlord on turn 5 and the Larcenist on turn 7, whose second main phase Donatello activates in; Bot2 controls
+# nothing, so the Larcenist asks only for Bot1's choice.
+
+[Bot1 Deck]
+Donatello, Mutant Mechanic
+Kitesail Larcenist
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Plains
+Mycosynth Lattice
+Overlord of the Mistmoors
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Donatello, Mutant Mechanic.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mycosynth Lattice.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Overlord of the Mistmoors.Cast(Ability: Impending)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Overlord of the Mistmoors.Counters.Time = 4
+? Bot1.Battlefield.Overlord of the Mistmoors.Types = Enchantment; Artifact
+? Bot1.Battlefield.Overlord of the Mistmoors.Subtypes = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kitesail Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Overlord of the Mistmoors)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Overlord of the Mistmoors.Types = Artifact
+? Bot1.Battlefield.Overlord of the Mistmoors.Subtypes = Treasure
+[T7 Bot1.Main2]
+Bot1.Battlefield.Donatello, Mutant Mechanic.Activate(Bot1.Battlefield.Overlord of the Mistmoors)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Overlord of the Mistmoors.Counters.Time = 3
+Bot1.Battlefield.Overlord of the Mistmoors.Types = Creature; Artifact
+Bot1.Battlefield.Overlord of the Mistmoors.Subtypes = Robot; Treasure
+Bot1.Battlefield.Overlord of the Mistmoors.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Overlord of the Mistmoors.Power = 3
+Bot1.Battlefield.Overlord of the Mistmoors.Toughness = 3

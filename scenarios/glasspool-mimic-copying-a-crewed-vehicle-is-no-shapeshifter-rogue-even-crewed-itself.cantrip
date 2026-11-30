@@ -1,0 +1,54 @@
+# Glasspool Mimic enters as a copy of a crewed Smuggler's Copter "except it's a Shapeshifter Rogue in addition to its other
+# types". The copy effect copies no crew effect (CR 707.2), so the Mimic is a noncreature artifact Vehicle, and an object
+# can't gain a subtype that doesn't correspond to one of its types (CR 205.3d): Shapeshifter and Rogue are creature types
+# (CR 205.3m), not part of its copiable values (CR 707.9b). Crewed itself on turn 5, it is an artifact creature and still
+# no Shapeshifter Rogue (the card's ruling: "it won't be a Shapeshifter Rogue, even if it becomes a creature later").
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sol Ring
+Smuggler's Copter
+Memnite
+Glasspool Mimic
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glasspool Mimic.Cast
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Smuggler's Copter)
+? Bot1.Battlefield.Smuggler's Copter#2.Types = Artifact
+? Bot1.Battlefield.Smuggler's Copter#2.Subtypes = Vehicle
+[T5 Bot1.Main1]
+Bot1.Battlefield.Smuggler's Copter#2.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Island; Island; Memnite; Mox Sapphire; Smuggler's Copter; Smuggler's Copter; Sol Ring
+Bot1.Battlefield.Smuggler's Copter#1.Types = Artifact
+Bot1.Battlefield.Smuggler's Copter#2.Types = Artifact; Creature
+Bot1.Battlefield.Smuggler's Copter#2.Subtypes = Vehicle
+Bot1.Battlefield.Smuggler's Copter#2.Power = 3

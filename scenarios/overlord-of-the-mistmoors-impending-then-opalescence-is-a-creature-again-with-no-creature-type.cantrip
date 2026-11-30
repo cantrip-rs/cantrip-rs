@@ -1,0 +1,51 @@
+# Overlord of the Mistmoors (Enchantment Creature - Avatar Horror) cast for its impending cost isn't a creature while it
+# has a time counter (CR 702.176a), and with the creature card type it loses the creature types correlated with it (CR
+# 205.1a: "they are also removed for the entire time the object's card type is removed"). Opalescence, newer, makes it a
+# creature again - "Each other non-Aura enchantment is a creature in addition to its other types" - and its base power and
+# toughness 7/7, its mana value; neither effect depends on the other (CR 613.8a), so they apply in timestamp order (CR
+# 613.7). Becoming a creature again gives back no creature type the earlier effect took (Captain Rex Nebula's ruling:
+# "becoming crewed will not cause it to regain those subtypes"; the Theros Gods': "If a God stops being a creature, it
+# loses the type creature and the creature type God"): it is a 7/7 Enchantment Creature with no subtype.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Plains
+Overlord of the Mistmoors
+Opalescence
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Overlord of the Mistmoors.Cast(Ability: Impending)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Overlord of the Mistmoors.Counters.Time = 4
+? Bot1.Battlefield.Overlord of the Mistmoors.Types = Enchantment
+? Bot1.Battlefield.Overlord of the Mistmoors.Subtypes = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Insect Token; Insect Token; Mox Pearl; Opalescence; Overlord of the Mistmoors; Plains
+Bot1.Battlefield.Overlord of the Mistmoors.Counters.Time = 4
+Bot1.Battlefield.Overlord of the Mistmoors.Types = Enchantment; Creature
+Bot1.Battlefield.Overlord of the Mistmoors.Subtypes = (absent)
+Bot1.Battlefield.Overlord of the Mistmoors.Power = 7
+Bot1.Battlefield.Overlord of the Mistmoors.Toughness = 7
