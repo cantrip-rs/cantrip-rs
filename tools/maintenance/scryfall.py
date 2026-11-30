@@ -34,9 +34,10 @@ import urllib.request
 
 HEADERS = {"User-Agent": "cantrip-maintenance/1.0", "Accept": "application/json"}
 SKIPPED_LAYOUTS = {"token", "double_faced_token", "emblem", "art_series", "vanguard", "scheme", "planar"}
-# What by-name.json keeps of each face; FORMAT changes whenever it does, so an older cache is rebuilt.
+# What by-name.json keeps of each face, and which card a shared name goes to; FORMAT changes whenever either does,
+# so an older cache is rebuilt.
 FACE_KEYS = ("mana_cost", "type_line", "power", "toughness", "loyalty", "defense", "color_indicator")
-FORMAT = 2
+FORMAT = 3
 
 
 def _main_checkout():
@@ -142,7 +143,8 @@ def _load(write=False):
     if rulings:
         for r in _lines(rulings):
             by_oracle.setdefault(r["oracle_id"], []).append({"date": r["published_at"], "text": r["comment"]})
-    # A paper card wins a name over a playtest, Alchemy or un-set card of the same name.
+    # A paper card wins a name over a playtest, Alchemy or un-set card of the same name. A card's own name wins over
+    # another card's face of that name: Sign in Blood the sorcery, not the prepare face of Scheming Silvertongue.
     lesser = {"funny": 1, "playtest": 2, "memorabilia": 3, "alchemy": 4}
     cards, rank = {}, {}
     for d in _lines(oracle):
@@ -150,9 +152,9 @@ def _load(write=False):
             continue
         faces = d.get("card_faces") or [d]
         card = _normalize(d, by_oracle.get(d.get("oracle_id") or faces[0].get("oracle_id"), []))
-        order = lesser.get(d.get("set_type"), 0)
+        set_order = lesser.get(d.get("set_type"), 0)
         for name in {d["name"]} | {f["name"] for f in faces}:
-            key = name.lower()
+            key, order = name.lower(), (name != d["name"], set_order)
             if key not in cards or order < rank[key]:
                 cards[key], rank[key] = card, order
     if write:
