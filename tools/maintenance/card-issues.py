@@ -571,8 +571,15 @@ def take(repo, issues, me, name, branch_ok=False):
 
 
 def claimant(args):
-    """This claimant: the signed-in account and this checkout's name."""
-    tag = getattr(args, "claimant", None) or os.environ.get("CANTRIP_CLAIMANT") or os.path.basename(ROOT)
+    """This claimant: the signed-in account and this checkout's name. The default name carries a mark of the machine
+    (four hex digits of a hash of its host name, never the name itself: claims are public), because two machines
+    under one account both have a `pool-3`, and each would otherwise take the other's claim for its own."""
+    tag = getattr(args, "claimant", None) or os.environ.get("CANTRIP_CLAIMANT")
+    if not tag:
+        import hashlib
+        import socket
+        machine = hashlib.sha1(socket.gethostname().lower().encode()).hexdigest()[:4]
+        tag = f"{os.path.basename(ROOT)}-{machine}"
     return identity(gh("api", "user")["login"], re.sub(r"[^\w.-]", "-", tag))
 
 
