@@ -1,0 +1,16 @@
+# War Room: its first ability is {T}: Add {C}, exactly one colorless and nothing else; the land is tapped for it.
+
+[Bot1 Deck]
+War Room
+Plains x35
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Battlefield.War Room.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.War Room.Tapped = true

@@ -1,0 +1,28 @@
+# War Room: a player with no commander can't activate its draw ability at all, even with the mana for it and life to spare (official ruling); the opponent's commander is no help. The same activation succeeds with a commander in the sibling scenarios.
+
+[Format]
+Commander
+[Bot2 Commander]
+Kenrith, the Returned King
+
+[Bot1 Deck]
+War Room
+Black Lotus
+Plains x5
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}
+! Bot1.Battlefield.War Room.Activate(Ability: {3})
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Life = 40

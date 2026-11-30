@@ -1,0 +1,41 @@
+# War Room: with a five-color commander the draw costs 5 life, and a player at 4 life can't pay it (CR 119.4, 118.3): the
+# activation is taken back once its total cost is determined (CR 601.2f by way of 602.2b), though the {3} is in the pool -
+# the land stays untapped, the mana and the life unspent, and no card is drawn. The sibling scenario at exactly 5 life
+# pays it.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kenrith, the Returned King
+[Bot2 Commander]
+Kytheon, Hero of Akros
+
+[Life]
+Bot1: 4
+
+[Bot1 Deck]
+War Room
+Black Lotus
+Plains x5
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}
+Bot1.Battlefield.War Room.Activate(Ability: {3})
+? Bot1.Mana = {W}{W}{W}
+? Bot1.Battlefield.War Room.Tapped = false
+? Stack.Count = 0
+? Bot1.Life = 4
+
+[Expect]
+Bot1.Battlefield.War Room.Tapped = false
+Bot1.Life = 4
+Bot1.Hand.Count = 5

@@ -1,0 +1,5 @@
+{
+  "name": "War Room",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{3}, {T}, Pay life equal to the number of colors in your commanders' color identity: Draw a card."
+}

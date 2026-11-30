@@ -1,0 +1,38 @@
+# War Room: with a five-color commander a player at exactly 5 life may pay the draw's 5 life (CR 119.4: a life total equal
+# to the payment is enough), going to 0 and losing the game as state-based actions are checked (CR 704.5a) before the draw
+# resolves. The sibling scenario at 4 life can't activate it.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kenrith, the Returned King
+[Bot2 Commander]
+Kytheon, Hero of Akros
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+War Room
+Black Lotus
+Plains x5
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}
+Bot1.Battlefield.War Room.Activate(Ability: {3})
+? Bot1.Mana =
+? Bot1.Life = 0
+
+[Expect]
+Bot1.Life = 0
+Bot1.Status = Lost
+Bot1.Hand.Count = 5

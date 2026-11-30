@@ -1,0 +1,37 @@
+# War Room: a five-color identity costs 5 life, the most the cost can be (CR 903.4a); an opponent's one-color commander does not count.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kenrith, the Returned King
+[Bot2 Commander]
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+War Room
+Black Lotus
+Plains x5
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}
+Bot1.Battlefield.War Room.Activate(Ability: {3})
+? Bot1.Mana =
+? Bot1.Life = 35
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+? Bot1.Life = 35
+
+[Expect]
+Bot1.Battlefield.War Room.Tapped = true
+Bot1.Life = 35
+Bot1.Hand.Count = 6

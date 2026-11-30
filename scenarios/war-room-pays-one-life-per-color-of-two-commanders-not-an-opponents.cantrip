@@ -1,0 +1,38 @@
+# War Room: Bot1's partner commanders are white and red, so the draw costs exactly 2 life (CR 903.4a); Bot2's five-color commander is not Bot1's (CR 903.4f). The three mana comes from Black Lotus and the pool is empty right after.
+
+[Format]
+Commander
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+Kytheon, Hero of Akros
+[Bot2 Commander]
+Kenrith, the Returned King
+
+[Bot1 Deck]
+War Room
+Black Lotus
+Plains x5
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}
+Bot1.Battlefield.War Room.Activate(Ability: {3})
+? Bot1.Mana =
+? Bot1.Life = 38
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+? Bot1.Life = 38
+
+[Expect]
+Bot1.Battlefield.War Room.Tapped = true
+Bot1.Life = 38
+Bot1.Hand.Count = 6

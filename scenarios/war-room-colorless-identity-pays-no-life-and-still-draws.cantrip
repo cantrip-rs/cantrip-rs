@@ -1,0 +1,37 @@
+# War Room: a commander with no colors in its color identity makes the life part of the cost zero, yet the ability is still activated and draws (official ruling, CR 903.4a).
+
+[Format]
+Commander
+[Bot1 Commander]
+Ulamog, the Defiler
+[Bot2 Commander]
+Kenrith, the Returned King
+
+[Bot1 Deck]
+War Room
+Black Lotus
+Plains x5
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}
+Bot1.Battlefield.War Room.Activate(Ability: {3})
+? Bot1.Mana =
+? Bot1.Life = 40
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+? Bot1.Life = 40
+
+[Expect]
+Bot1.Battlefield.War Room.Tapped = true
+Bot1.Life = 40
+Bot1.Hand.Count = 6
