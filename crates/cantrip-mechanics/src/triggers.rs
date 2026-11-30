@@ -2814,7 +2814,7 @@ pub fn this_or_another_creature_or_artifact_you_control_dies(q: &dyn Query, me: 
         Event::ZoneChange { old, from, to, .. }
             if from.is(ZoneKind::Battlefield)
                 && to.is(ZoneKind::Graveyard)
-                && q.obj(*old).controller == me.controller
+                && q.controller(*old) == me.controller
                 && (q.chars(*old).is(CardType::Creature) || q.chars(*old).is(CardType::Artifact)) =>
         {
             Fired::PLAIN
@@ -2824,7 +2824,8 @@ pub fn this_or_another_creature_or_artifact_you_control_dies(q: &dyn Query, me: 
 }
 
 /// "Whenever another creature or artifact you control dies" (CR 700.4, 603.10a): `this_or_another_creature_or_artifact_you_control_dies`
-/// without the source itself. G'raha Tia prints it ("one or more", with `once_per_batch`).
+/// without the source itself ("dies" is "put into a graveyard from the battlefield", CR 700.4). G'raha Tia prints it ("one or more", with
+/// `once_per_batch`); Judge Magister Gabranth, Marionette Apprentice, Charforger, Forgehammer Centurion and Necrosquito print it one by one.
 pub fn another_creature_or_artifact_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { old, .. } if *old == me.source => None,

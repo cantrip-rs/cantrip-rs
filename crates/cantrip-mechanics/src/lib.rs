@@ -74,6 +74,7 @@ pub mod endure;
 pub mod enduring;
 pub mod enlist;
 pub mod escalate;
+pub mod fabricate;
 pub mod fading;
 pub mod ferocious;
 pub mod fight;
