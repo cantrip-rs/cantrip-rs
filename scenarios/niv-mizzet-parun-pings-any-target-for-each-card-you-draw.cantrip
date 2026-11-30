@@ -1,0 +1,127 @@
+# Niv-Mizzet, Parun's first ability: "Whenever you draw a card, Niv-Mizzet deals 1 damage to any target" triggers once for
+# each card its controller draws (CR 121.2, 603.2c; the ruling: told to draw several, it triggers that many times), the
+# draw-step draw included (CR 504.1), and never for an opponent's draws: Bot2's turn-4 draw step and the three cards Bot2
+# draws from Ancestral Recall make nothing. The targets are any target (CR 115.4): Bot2's planeswalker (loyalty 3 to 2,
+# CR 120.3c), Bot2's creature (1 damage marked, CR 120.3e), Bot1 itself and Bot2 (1 life each, CR 120.3a); a noncreature
+# artifact is refused. The second ability chains into the first: each instant or sorcery Bot1 casts draws a card, and that
+# draw pings. Brainstorm's three draws make three triggers, whose targets are chosen once all three are drawn, as the
+# triggers go on the stack the next time a player would receive priority (the ruling; CR 603.3, 603.3d). The cost {U}{U}{U}{R}{R}{R}: refused on {U}{U}{U}{U}{R}{R} with every source tapped (three red
+# needed), and paid from {U}{U}{U}{U}{R}{R}{R} leaving exactly {U}.
+
+[Bot1 Deck]
+Niv-Mizzet, Parun
+Mox Sapphire x4
+Mox Ruby x2
+Mox Ruby
+Ancestral Recall
+Brainstorm
+Island x20
+
+[Bot2 Deck]
+Wrenn and Six
+Grizzly Bears
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {U}{U}{U}{U}{R}{R}
+! Bot1.Hand.Niv-Mizzet, Parun.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Niv-Mizzet, Parun.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Life = 20
+? Bot2.Life = 20
+? Bot2.Battlefield.Wrenn and Six.Counters.Loyalty = 3
+[T5 Bot1.Upkeep]
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Wrenn and Six)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Wrenn and Six.Counters.Loyalty = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 6
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brainstorm.Cast
+Bot1.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 17
+Bot2.Battlefield.Wrenn and Six.Counters.Loyalty = 2
+Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Battlefield.Niv-Mizzet, Parun.Keywords = CantBeCountered; Flying
+Bot1.Battlefield.Niv-Mizzet, Parun.Supertypes = Legendary
+Bot1.Battlefield.Niv-Mizzet, Parun.Types = Creature
+Bot1.Battlefield.Niv-Mizzet, Parun.Subtypes = Dragon; Wizard
+Bot1.Battlefield.Niv-Mizzet, Parun.Colors = Blue; Red
+Bot1.Battlefield.Niv-Mizzet, Parun.Power = 5
+Bot1.Battlefield.Niv-Mizzet, Parun.Toughness = 5
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 18
+Stack.Count = 0

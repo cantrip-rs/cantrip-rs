@@ -1,0 +1,118 @@
+# Niv-Mizzet, Parun under Bot2's Notion Thief ("If an opponent would draw a card except the first one they draw in each of
+# their draw steps, instead that player skips that draw and you draw a card", CR 614.1a, 614.6). Bot2's Think Twice cast from
+# its hand triggers "Whenever a player casts an instant or sorcery spell, you draw a card", and that draw is replaced: Bot2
+# draws instead, Bot1's draw never happens (CR 614.6), so "Whenever you draw a card" does not trigger - no ping goes on the
+# stack. Bot1's draw-step draw is the first of its draw step, drawn as usual,
+# and pings Bot2. Think Twice cast again by flashback from Bot2's graveyard is still a spell cast (CR 601.2, 702.34a) and
+# triggers Niv-Mizzet; Bot1's Counterspell (an instant, another trigger) counters it, and the trigger it made still resolves
+# after it is countered (the ruling): Bot2 draws for both.
+
+[Bot1 Deck]
+Niv-Mizzet, Parun
+Mox Sapphire x3
+Mox Ruby x3
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Notion Thief
+Think Twice
+Mox Jet
+Mox Pearl
+Mox Sapphire x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Niv-Mizzet, Parun.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Niv-Mizzet, Parun.Power = 5
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Notion Thief.Cast
+Bot2.Pass
+? Bot2.Hand.Count = 1
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Think Twice.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 0
+? Bot2.Hand.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 2
+? Bot2.Graveyard = Think Twice
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Target(Bot2)
+[T3 Bot1.Main1]
+? Bot2.Life = 19
+? Bot1.Hand.Count = 1
+[T4 Bot2.Main1]
+? Bot2.Hand.Count = 3
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Think Twice)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+? Bot2.Hand.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Exile = Think Twice
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Think Twice
+Bot1.Graveyard = Counterspell
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 20
+Bot2.Hand.Count = 5
+Bot2.Library.Count = 14
+Bot1.Life = 20
+Bot2.Life = 19

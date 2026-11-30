@@ -1,0 +1,137 @@
+# Niv-Mizzet, Parun's second ability: "Whenever a player casts an instant or sorcery spell, you draw a card" triggers for
+# either player's instant or sorcery (CR 603.2, 601.2i): Bot2's Lightning Bolt and Fork, Bot1's own Boltwave - and not
+# for Bot2's artifact spell (Mox Ruby) or creature spell (Ornithopter), nor for the copy Fork makes, which is not cast
+# (CR 707.10). Each time Niv-Mizzet's controller draws exactly one card, and that draw triggers the first ability, both
+# resolving above the spell that caused them (the rulings): with Lightning Bolt still on the stack Bot1 holds the card
+# and Bot2 has taken the 1 damage. "This spell can't be countered" (CR 101.2, 701.6a): Bot2's Counterspell can target
+# Niv-Mizzet on the stack, resolves, and does nothing to it. The cost: refused on {U}{U}{R}{R}{R}{R} with every source tapped (three
+# blue needed) and paid from {U}{U}{U}{R}{R}{R}{R}, leaving exactly {R}.
+
+[Bot1 Deck]
+Niv-Mizzet, Parun
+Mox Sapphire x2
+Mox Ruby x4
+Mox Sapphire
+Island x2
+Boltwave
+Island x20
+
+[Bot2 Deck]
+Counterspell
+Lightning Bolt
+Fork
+Ornithopter
+Mox Sapphire x2
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {U}{U}{R}{R}{R}{R}
+! Bot1.Hand.Niv-Mizzet, Parun.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Niv-Mizzet, Parun.Cast
+? Bot1.Mana = {R}
+Bot2.Hand.Counterspell.Cast(Stack.Niv-Mizzet, Parun)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Counterspell
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Niv-Mizzet, Parun.Power = 5
+? Bot1.Hand.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 1
+? Bot1.Life = 20
+? Bot2.Life = 19
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+? Bot1.Hand.Count = 2
+? Bot2.Life = 18
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Life = 14
+? Bot1.Hand.Count = 2
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 14
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 19
+Bot2.Graveyard.Count = 3
+Stack.Count = 0
