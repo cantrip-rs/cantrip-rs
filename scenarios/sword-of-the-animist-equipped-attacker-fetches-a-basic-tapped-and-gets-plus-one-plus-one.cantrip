@@ -1,0 +1,63 @@
+# Sword of the Animist: cast for {2} off a Black Lotus's {B}{B}{B} ({B} is left), equipped for {2} off that {B} and a Mox Jet (nothing
+# is left) to one of two Ornithopters, which becomes 1/3 while the other stays 0/2. On turn 3 both attack: only the equipped one
+# triggers the Sword (one ability on the stack, CR 603.2). Bot1 accepts; a Bayou (Forest Swamp, but not basic) may not be found, a
+# Wastes (basic, with no basic land type) is (CR 205.4c: "basic" is the supertype). It enters tapped, Bot2's library (which holds a
+# Wastes too) is untouched, and the land drop is still free: Bot1 plays the Island it drew in the second main phase (CR 305.2, 305.4).
+# The equipped Ornithopter deals 1 to Bot2, the other 0.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ornithopter
+Ornithopter
+Sword of the Animist
+Swamp
+Swamp
+Island
+Bayou
+Wastes
+Swamp x10
+
+[Bot2 Deck]
+Island x9
+Wastes
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sword of the Animist.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sword of the Animist.Activate(Bot1.Battlefield.Ornithopter#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Power = 1
+? Bot1.Battlefield.Ornithopter#1.Toughness = 3
+? Bot1.Battlefield.Ornithopter#2.Power = 0
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter#1; Ornithopter#2 > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Bayou)
+Bot1.Search(Wastes)
+[T3 Bot1.Main2]
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Sword of the Animist.AttachedTo = Ornithopter
+Bot1.Battlefield.Wastes.Tapped = true
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Library.Count = 11
+Bot2.Library.Count = 12
+Bot2.Battlefield =

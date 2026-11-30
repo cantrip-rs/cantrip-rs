@@ -1,0 +1,65 @@
+# Sword of the Animist's "whenever equipped creature attacks, you may search": on turn 3 only the unequipped Ornithopter attacks and
+# nothing triggers (the stack is empty). On turn 5 the equipped one attacks and Bot1 declines: no search, no shuffle (CR 701.23), so
+# the library is the same cards in the same order and no land enters. On turn 7 Bot1 accepts and finds nothing although basics are
+# there (a search for a card with a stated quality may find nothing, CR 701.23b); still no land, the library one card smaller only
+# for the draw. The equipped Ornithopter deals 1 on each of turns 5 and 7, the unequipped one 0 on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ornithopter
+Ornithopter
+Sword of the Animist
+Swamp
+Swamp
+Plains
+Island
+Mountain
+Forest
+Wastes
+Plains
+Swamp
+Island
+Snow-Covered Forest
+Forest
+Swamp
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sword of the Animist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sword of the Animist.Activate(Bot1.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter#2 > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Ornithopter#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Library = Mountain; Forest; Wastes; Plains; Swamp; Island; Snow-Covered Forest; Forest; Swamp; Island
+? Bot1.Battlefield = Mox Jet; Ornithopter; Ornithopter; Sword of the Animist
+[T7 Bot1.Main1]
+Bot1.Attack(Ornithopter#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Mox Jet; Ornithopter; Ornithopter; Sword of the Animist
+Bot1.Library.Count = 9

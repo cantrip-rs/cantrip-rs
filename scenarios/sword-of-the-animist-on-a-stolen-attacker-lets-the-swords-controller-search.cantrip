@@ -1,0 +1,68 @@
+# Sword of the Animist's "you" is the Sword's controller (CR 113.8): Bot2 takes the equipped Ornithopter with Act of Treason and
+# attacks Bot1 with it. The Sword stays attached and stays Bot1's (CR 301.5d), so the ability triggers and is Bot1's: Bot1 is asked,
+# and searches Bot1's own library, finding a Snow-Covered Forest (a basic land: snow is a supertype beside basic, CR 205.4a, 205.4c), which
+# enters tapped under Bot1's control. Bot2's library, which holds a Snow-Covered Forest as well, is untouched. The stolen 1/3 deals 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Ornithopter
+Sword of the Animist
+Swamp
+Swamp
+Swamp
+Snow-Covered Forest
+Swamp x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Act of Treason
+Island
+Island
+Island
+Island
+Snow-Covered Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sword of the Animist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sword of the Animist.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Snow-Covered Forest)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Sword of the Animist.AttachedTo = Ornithopter
+Bot1.Battlefield.Snow-Covered Forest.Tapped = true
+Bot2.Battlefield.Snow-Covered Forest = (absent)
+Bot1.Library.Count = 10
+Bot2.Library.Count = 11
