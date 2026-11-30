@@ -1,0 +1,63 @@
+# Omnath, Locus of Rage: Bot1's Woodland Changeling is every creature type (CR 702.73a, 205.3m), so it is an Elemental, and
+# when it dies alone with Omnath still there, Omnath deals exactly 3 damage to the target: Bot2's 0/4 Kraken Hatchling
+# survives with 3 damage marked (CR 120.3). A land is not "any target" (CR 115.4) and is refused.
+# Omnath, Locus of Rage {3}{R}{R}{G}{G}: Legendary Creature — Elemental
+#   Landfall — Whenever a land you control enters, create a 5/5 red and green Elemental creature token.
+#   Whenever Omnath or another Elemental you control dies, Omnath deals 3 damage to any target.
+
+[Bot1 Deck]
+Omnath, Locus of Rage
+Black Lotus
+Black Lotus
+Mox Emerald
+Mountain
+Woodland Changeling
+Lightning Bolt
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Omnath, Locus of Rage.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Woodland Changeling)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Damage = 3
+Bot2.Life = 20
+Bot1.Life = 20

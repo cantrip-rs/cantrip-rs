@@ -1,0 +1,45 @@
+# Omnath, Locus of Rage: exiled by Swords to Plowshares, Omnath leaves the battlefield without dying (CR 700.4), so its
+# "Whenever Omnath ... dies" ability does not trigger: nobody is dealt 3 damage, and Bot1 only gains 5 life for its power.
+# Omnath, Locus of Rage {3}{R}{R}{G}{G}: Legendary Creature — Elemental
+#   Landfall — Whenever a land you control enters, create a 5/5 red and green Elemental creature token.
+#   Whenever Omnath or another Elemental you control dies, Omnath deals 3 damage to any target.
+
+[Bot1 Deck]
+Omnath, Locus of Rage
+Black Lotus
+Black Lotus
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Omnath, Locus of Rage.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Omnath, Locus of Rage)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Omnath, Locus of Rage
+Bot1.Life = 25
+Bot2.Life = 20
+Stack.Count = 0

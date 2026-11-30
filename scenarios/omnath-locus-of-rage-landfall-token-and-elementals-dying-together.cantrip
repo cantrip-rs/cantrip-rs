@@ -1,0 +1,98 @@
+# Omnath, Locus of Rage: each of Bot1's two lands makes one 5/5 red and green Elemental creature token, Bot2's land none
+# (CR 603.2, 111.4). Then Bot2's Wrath of God kills Omnath, both Elemental tokens, Bot1's Grizzly Bears and Bot2's Terrain
+# Elemental at once: Omnath's leaves-the-battlefield ability looks back (CR 603.10a), so it triggers once for itself and once
+# for each token (ruling 2015-08-25) - three times - not for the Bears (not an Elemental), not for Bot2's Elemental (not
+# Bot1's), and not twice for Omnath ("another"). Omnath, gone, is the source of each 3 damage (CR 113.7a); one targets Bot1
+# itself and two Bot2. Two tokens and one Bears tell "Elemental" from "Bear" by the count of triggers.
+# Omnath, Locus of Rage {3}{R}{R}{G}{G}: Legendary Creature — Elemental
+#   Landfall — Whenever a land you control enters, create a 5/5 red and green Elemental creature token.
+#   Whenever Omnath or another Elemental you control dies, Omnath deals 3 damage to any target.
+
+[Bot1 Deck]
+Omnath, Locus of Rage
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mountain
+Mountain
+Grizzly Bears
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Terrain Elemental
+Mox Emerald
+Wrath of God
+Plains
+Mox Pearl
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Omnath, Locus of Rage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 5
+? Bot1.Battlefield.Elemental Token.Toughness = 5
+? Bot1.Battlefield.Elemental Token.Colors = Green; Red
+? Bot1.Battlefield.Elemental Token.Types = Creature
+? Bot1.Battlefield.Elemental Token.Subtypes = Elemental
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Terrain Elemental.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 4
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Count = 8
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 14
+Bot1.Battlefield.Count = 4
