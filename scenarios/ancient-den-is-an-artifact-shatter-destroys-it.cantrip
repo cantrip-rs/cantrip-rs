@@ -1,0 +1,29 @@
+# Ancient Den is an artifact as well as a land (CR 205.2a, 300.2), so Shatter ("Destroy target artifact.") can target
+# it and destroys it: it goes to its owner's graveyard. Bot1 plays it on turn 1; Bot2 casts Shatter on turn 4 off two
+# Mountains.
+
+[Bot1 Deck]
+Ancient Den
+Island x20
+
+[Bot2 Deck]
+Shatter
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Ancient Den.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shatter.Cast(Ancient Den)
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+
+[Expect]
+Turn = 4
+Bot1.Battlefield =
+Bot1.Graveyard = Ancient Den
+Bot2.Graveyard = Shatter

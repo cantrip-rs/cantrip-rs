@@ -1,0 +1,31 @@
+# Ancient Den is an Artifact Land whose {T} ability adds exactly {W} (CR 605.1a, 106.4). A land card is played, never
+# cast (CR 305.1, 305.9), and playing it uses the turn's one land play (CR 305.2): on turn 1 Bot1 cannot cast it, plays
+# it, and then cannot play a Plains; on turn 3 the Plains takes the land play, so the second Ancient Den cannot be played.
+# Tapped for mana, the pool holds {W} and nothing else, the land is tapped (the {T} cost was paid), and it cannot be
+# activated again. Bot1's other cards are Islands, so no other source could have made the {W}.
+
+[Bot1 Deck]
+Ancient Den
+Ancient Den
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+! Bot1.Hand.Ancient Den.Cast
+Bot1.Hand.Ancient Den.Play
+! Bot1.Hand.Plains.Play
+Bot1.Battlefield.Ancient Den.Activate
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Ancient Den.Tapped = true
+! Bot1.Battlefield.Ancient Den.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Ancient Den.Play
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Ancient Den; Plains
+Bot1.Battlefield.Ancient Den.Types = Artifact; Land
