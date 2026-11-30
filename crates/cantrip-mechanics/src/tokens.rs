@@ -1827,6 +1827,17 @@ pub static DRAGON_5_5: CardDef = CardDef {
     ..token!(Dragon)
 };
 
+/// A 6/6 red Dragon creature token with flying. Utvara Hellkite, Mega Flare (kicked) and The Misty Mountains Cold make it.
+pub static DRAGON_6_6: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(6),
+    toughness: Some(6),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Dragon)
+};
+
 /// The 1/1 red Officer creature token (CR 111.1, 111.4). Academy Instructor, Captain Benjamin Sisko, Captain James T. Kirk,
 /// Captain Jean-Luc Picard, Excalbian Gamemaster, Georgiou, Terran Emperor, Impossible Choice, Kobayashi Maru Scenario, MACO
 /// Strike Team and Make It So make it.
