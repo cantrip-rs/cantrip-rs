@@ -1,0 +1,102 @@
+# Morbid Opportunist: "Whenever one or more other creatures die, draw a card. This ability triggers only once each turn."
+# Turn 2 (Bot2's): Bot2 bolts one of Bot1's Goblin tokens from Dragon Fodder - one creature, a token, Bot1's own, on an
+# opponent's turn - and Bot1 draws the Plains; Bot2 then bolts its own Memnite the same turn and the ability does not
+# trigger again (CR 700.4). Turn 3: Bot1 bolts Bot2's other Memnite - an opponent's creature, on a new turn - and draws
+# again (after the Mox Ruby of its draw step, the Forest). Turn 4: Bot2 bolts the Opportunist alone; it is not an "other"
+# creature, so nothing is drawn (the Mountain stays on top).
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Black Lotus
+Morbid Opportunist
+Dragon Fodder
+Lightning Bolt
+Plains
+Mox Ruby
+Forest
+Mountain
+Swamp x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Memnite
+Memnite
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Morbid Opportunist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Hand = Lightning Bolt; Plains
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Hand = Lightning Bolt; Plains
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Forest; Plains
+? Bot1.Battlefield.Morbid Opportunist.Power = 1
+? Bot1.Battlefield.Morbid Opportunist.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Morbid Opportunist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Morbid Opportunist; Lightning Bolt; Dragon Fodder; Black Lotus
+Bot1.Battlefield.Count = 5
+Bot2.Graveyard.Count = 5
+Bot1.Hand = Forest; Plains
+Bot1.Library.Top = Mountain
