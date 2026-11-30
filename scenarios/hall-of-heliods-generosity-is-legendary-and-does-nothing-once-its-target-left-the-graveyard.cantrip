@@ -1,0 +1,65 @@
+# Hall of Heliod's Generosity, a Legendary Land (CR 205.4d, 704.5j), puts target enchantment card from your graveyard on top
+# of your library (CR 115.1, 400.3). On turn 3 it puts Holy Strength, a plain enchantment card Faithless Looting discarded,
+# on top, and Bot1 draws it on turn 5. On turn 5 a second Hall meets the legend rule and one goes to the graveyard; the one
+# left targets Unholy Strength, and in response Bot2's Tormod's Crypt exiles Bot1's graveyard: the ability's only target is
+# gone, so it does nothing (CR 608.2b) and Bot1's library keeps its count.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Faithless Looting
+Hall of Heliod's Generosity
+Hall of Heliod's Generosity
+Island
+Island
+Holy Strength
+Unholy Strength
+Island x12
+
+[Bot2 Deck]
+Island
+Tormod's Crypt
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Holy Strength; Unholy Strength)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Hall of Heliod's Generosity.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hall of Heliod's Generosity.Activate(Ability: Put target; Bot1.Graveyard.Holy Strength)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 12
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Hand.Hall of Heliod's Generosity.Play
+Bot1.Choose(Hall of Heliod's Generosity#1)
+? Bot1.Battlefield.Count = 3
+? Bot1.Battlefield.Hall of Heliod's Generosity.Supertypes = Legendary
+? Bot1.Battlefield.Hall of Heliod's Generosity.Types = Land
+? Bot1.Graveyard = Hall of Heliod's Generosity; Faithless Looting; Unholy Strength
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hall of Heliod's Generosity.Activate(Ability: Put target; Bot1.Graveyard.Unholy Strength)
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Hall of Heliod's Generosity.Tapped = true
+Bot1.Hand = Holy Strength; Island; Island; Island
+Bot1.Library.Count = 11
+Bot1.Graveyard =
+Exile.Count = 3

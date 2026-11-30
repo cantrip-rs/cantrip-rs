@@ -1,0 +1,70 @@
+# Hall of Heliod's Generosity prints "{T}: Add {C}." and "{1}{W}, {T}: Put target enchantment card from your graveyard on
+# top of your library." (CR 605.1a, 602.1a, 115.1, 400.3). On turn 1 it taps for exactly one colorless mana - the ability
+# takes no color. Faithless Looting discards Fang of Shigeki (an enchantment creature card: an enchantment card that is also
+# another type) and Ornithopter (an artifact creature card), and Bot2 discards Holy Strength to its hand size on turn 2. On
+# turn 3 the ability is not offered with {B}{R} (no {W}) nor with a lone {W} (no {1}), every other source tapped or in hand.
+# On turn 5, with Mox Jet tapped in the upkeep, Ornithopter, Faithless Looting and Bot2's Holy Strength are no targets, and
+# Fang of Shigeki goes on top of Bot1's own library for exactly {W}{R}, the pool empty afterwards and the Hall tapped.
+
+[Bot1 Deck]
+Hall of Heliod's Generosity
+Mox Ruby
+Mox Jet
+Faithless Looting
+Mountain
+Plains
+Island
+Fang of Shigeki
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x7
+Holy Strength
+Island x10
+
+[Actions]
+Bot1.Hand.Hall of Heliod's Generosity.Play
+! Bot1.Battlefield.Hall of Heliod's Generosity.Activate(Color: White)
+Bot1.Battlefield.Hall of Heliod's Generosity.Activate
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Hall of Heliod's Generosity.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Fang of Shigeki; Ornithopter)
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Holy Strength
+? Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}{R}
+! Bot1.Battlefield.Hall of Heliod's Generosity.Activate(Ability: Put target; Bot1.Graveyard.Fang of Shigeki; Mana: short)
+[T3 Bot1.Main2]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Hall of Heliod's Generosity.Activate(Ability: Put target; Bot1.Graveyard.Fang of Shigeki; Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Hall of Heliod's Generosity.Activate(Ability: Put target; Bot1.Graveyard.Ornithopter)
+! Bot1.Battlefield.Hall of Heliod's Generosity.Activate(Ability: Put target; Bot1.Graveyard.Faithless Looting)
+! Bot1.Battlefield.Hall of Heliod's Generosity.Activate(Ability: Put target; Bot2.Graveyard.Holy Strength)
+Bot1.Battlefield.Hall of Heliod's Generosity.Activate(Ability: Put target; Bot1.Graveyard.Fang of Shigeki)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Hall of Heliod's Generosity.Tapped = true
+Bot1.Library = Fang of Shigeki; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Holy Strength
+Bot2.Library.Count = 9

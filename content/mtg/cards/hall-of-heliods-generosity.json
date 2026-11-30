@@ -1,0 +1,5 @@
+{
+  "name": "Hall of Heliod's Generosity",
+  "type": "Legendary Land",
+  "oracleText": "{T}: Add {C}.\n{1}{W}, {T}: Put target enchantment card from your graveyard on top of your library."
+}
