@@ -68,12 +68,33 @@ def main():
 
     # Landings that change shared code gate one at a time: two gating side by side each compile the workspace, and
     # whichever lands second finds shared code moved under it and gates all over again.
+    warming = warm(args) if args.workspace else None
     wide = take_lock("cantrip-land-wide.lock", stale=3600, patience=7200) if args.workspace else None
     try:
+        if warming:
+            warming.wait()
         return gate_and_land(args)
     finally:
         if wide:
             os.remove(wide)
+
+
+def warm(args):
+    """While a shared-code landing waits its turn, its slot type-checks the workspace as it stands: the turn itself
+    then checks only what moved on `main` meanwhile. Five landings in line each took seven or eight minutes of
+    type-check with the lock held; warmed beforehand, in parallel, the same checks took six in all."""
+    synced = pool("sync", args.lease)
+    m = re.search(r"(pool-\d+) is rebased onto origin/main", synced.stdout)
+    if not m:
+        return None  # the turn's own sync reports what is wrong
+    slot = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
+    try:
+        room(slot, 80)
+    except SystemExit:
+        return None
+    return subprocess.Popen(["cargo", "check", "--profile", "checked", "--workspace", "--tests"], cwd=slot,
+                            env=dict(os.environ, CANTRIP_VERIFY="1"), stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL)
 
 
 def conflict(synced):
