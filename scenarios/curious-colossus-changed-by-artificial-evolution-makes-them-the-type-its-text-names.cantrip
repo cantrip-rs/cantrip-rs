@@ -1,0 +1,69 @@
+# Artificial Evolution replaces the creature type Coward with Goblin in Curious Colossus's text while it is a spell (CR 612.1,
+# 400.7a). Its enters ability then says "each creature target opponent controls loses all abilities, becomes a Goblin in
+# addition to its other types, and has base power and toughness 1/1": Bot2's Grizzly Bears becomes a 1/1 Bear Goblin, not a
+# Bear Coward (CR 612.2: the word is used as a creature type).
+# Curious Colossus {5}{W}{W} 7/7: "When this creature enters, each creature target opponent controls loses all abilities,
+# becomes a Coward in addition to its other types, and has base power and toughness 1/1."
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Curious Colossus
+Artificial Evolution
+Island x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curious Colossus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Curious Colossus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Coward)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Curious Colossus.Subtypes = Giant; Warrior
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Subtypes = Bear; Goblin
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
