@@ -72,7 +72,18 @@ def impl_files(name):
     return files
 
 
+_FILES, _ENGINE = {}, []  # found once a call: on a busy machine each lookup is seconds, and a batch asks it per break
+
+
 def scenario_files(name):
+    """The scenario files whose decks name the card. Which files they are is settled once a call; what is in them
+    is read each time it is hashed."""
+    if name not in _FILES:
+        _FILES[name] = find_scenario_files(name)
+    return [f for f in _FILES[name] if os.path.exists(f)]
+
+
+def find_scenario_files(name):
     found = git("grep", "-l", "-i", "-F", "--untracked", "-e", name, "--", "scenarios/*.cantrip", cwd=ROOT)
     deck_line = re.compile(r"^\s*(?:\d+\s+)?" + re.escape(name) + r"(?:\s+x\d+)?\s*$", re.M | re.I)
     files = []
@@ -98,6 +109,14 @@ def inputs(name):
 
 
 def engine_trees():
+    """The engine's hash, worked out once a call (see `engine_trees_now`): a break made in a shared file while the
+    call runs is put back before anything else reads it."""
+    if not _ENGINE:
+        _ENGINE.append(engine_trees_now())
+    return _ENGINE[0]
+
+
+def engine_trees_now():
     """The engine crates as they are on disk, committed or not: their tree ids from a throwaway index holding the
     working files. Committing an edit therefore changes nothing here - only the files' contents do."""
     index = os.path.join(COMMON, f"cantrip-card-check-index-{os.getpid()}")
