@@ -1,0 +1,77 @@
+# Storm-Kiln Artist gets +1/+0 for each artifact its controller controls, and its magecraft makes a Treasure for casting
+# Chain Lightning and again for the copy Bot1 makes of it (CR 707.10; the copy is not cast, but magecraft also triggers on
+# copying). On turn 1 Bot1 controls three Moxen: 2+3 = 5/2. Bot2's Mox Pearl on turn 2 is not Bot1's and adds nothing. On
+# turn 3 Bot1's Mox Sapphire, a noncreature spell that is no instant or sorcery, makes no Treasure but pumps: 6/2. Then
+# Bot1 aims Chain Lightning at itself, pays {R}{R} to copy it and sends the copy at Bot2: two Treasures, six artifacts,
+# 8/2. Each Treasure is made while the spell that triggered it is still on the stack, its trigger above it (CR 603.3, 405.5):
+# 7/2 before Chain Lightning resolves, 8/2 before the copy does. Lives: 20 - 3 = 17 each. (CR 613.4c, 207.2c, 603.2,
+# 111.10a)
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Emerald
+Mox Ruby
+Storm-Kiln Artist
+Chain Lightning
+Mountain
+Mox Sapphire
+Mountain x15
+[Bot2 Deck]
+Mox Pearl
+Mountain x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Storm-Kiln Artist.Cast
+Bot1.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Storm-Kiln Artist.Power = 5
+? Bot1.Battlefield.Storm-Kiln Artist.Toughness = 2
+? Bot1.Battlefield.Treasure Token = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Storm-Kiln Artist.Power = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Treasure Token = (absent)
+? Bot1.Battlefield.Storm-Kiln Artist.Power = 6
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chain Lightning.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Life = 20
+? Bot1.Battlefield.Storm-Kiln Artist.Power = 7
+Bot1.PayCost
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Life = 20
+? Bot1.Battlefield.Storm-Kiln Artist.Power = 8
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Treasure Token#2.Types = Artifact
+Bot1.Battlefield.Storm-Kiln Artist.Power = 8
+Bot1.Battlefield.Storm-Kiln Artist.Toughness = 2

@@ -1,0 +1,8 @@
+{
+  "name": "Storm-Kiln Artist",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Dwarf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This creature gets +1/+0 for each artifact you control.\nMagecraft — Whenever you cast or copy an instant or sorcery spell, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
