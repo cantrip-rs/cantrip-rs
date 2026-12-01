@@ -37,14 +37,14 @@ Bot1.Battlefield.Mountain.Activate
 Bot1.Hand.Goblin Bombardment.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Ornithopter#2)
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Ornithopter#2; Sacrifice: Ornithopter#1)
 Bot1.Pass
 Bot2.Pass
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Battlefield.Ornithopter.Damage = 1
 ? Bot1.Battlefield.Aegis Turtle.Power = -5
-Bot1.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Aegis Turtle)
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot1.Battlefield.Aegis Turtle; Sacrifice: Ornithopter)
 Bot1.Pass
 Bot2.Pass
 

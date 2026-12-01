@@ -22,11 +22,11 @@ Bot2.Hand.Island.Play
 Bot1.Hand.Plains.Play
 [T5 Bot1.Main1]
 Bot1.Hand.Plains.Play
-Bot1.Battlefield.Zuran Orb.Activate
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Plains)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Life = 22
-Bot1.Battlefield.Zuran Orb.Activate
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Plains)
 Bot1.Pass
 Bot2.Pass
 
