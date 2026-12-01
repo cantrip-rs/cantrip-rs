@@ -7,7 +7,7 @@ mod view;
 use std::collections::HashMap;
 use std::io::{self, BufRead, Write};
 
-use cantrip_host::protocol::{PlayerView, ViewHandle, ZoneKindView};
+use cantrip_host::protocol::{ActionKindView, PlayerView, ViewHandle, ZoneKindView};
 use cantrip_host::session::{Deal, Rejection, SeatVariantSpec, Session};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -306,11 +306,15 @@ impl Game {
 
     fn draft(&self, seat: usize) -> Option<Value> {
         let view = &self.seats[seat];
-        if self.request.as_ref()?.seat == view.native.viewer
-            && let Stage::ActionTargets(action) = &self.stage
-            && action.is_cast()
-        {
-            return view.stack_entry(action.source(), true);
+        let request = self
+            .request
+            .as_ref()
+            .filter(|r| r.seat == view.native.viewer)?;
+        if let Stage::ActionTargets(action) = &self.stage {
+            let option = action.option(request);
+            if option.kind == ActionKindView::CastSpell {
+                return view.stack_entry(option.source, true);
+            }
         }
         None
     }

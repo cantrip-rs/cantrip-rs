@@ -35,25 +35,27 @@ pub enum Reply {
     Stage(Stage),
 }
 
+#[derive(Clone, Copy)]
 pub struct Action {
-    option: ActionOptionMessage,
+    index: usize,
     color: Option<ColorView>,
 }
 
 impl Action {
-    fn answer(&self, targets: Vec<TargetMessage>) -> AnswerPayload {
-        let mut answer = TakeActionAnswer::take(&self.option);
+    pub fn option<'a>(&self, request: &'a Request) -> &'a ActionOptionMessage {
+        let options = match &request.prompt {
+            PromptPayload::PriorityPromptMessage(p) => &p.options,
+            PromptPayload::PayCostsPromptMessage(p) => &p.options,
+            _ => unreachable!("offered action belongs to an action prompt"),
+        };
+        &options[self.index]
+    }
+
+    fn answer(&self, request: &Request, targets: Vec<TargetMessage>) -> AnswerPayload {
+        let mut answer = TakeActionAnswer::take(self.option(request));
         answer.color = self.color;
         answer.targets = targets;
         AnswerPayload::TakeActionAnswer(answer)
-    }
-
-    pub fn source(&self) -> ViewHandle {
-        self.option.source
-    }
-
-    pub fn is_cast(&self) -> bool {
-        self.option.kind == ActionKindView::CastSpell
     }
 }
 
@@ -80,7 +82,7 @@ pub fn offer(
     prompt_id: u32,
 ) -> Result<Offer, String> {
     if let Stage::ActionTargets(action) = stage {
-        let option = &action.option;
+        let option = action.option(req);
         let min = if option.targets_optional {
             0
         } else {
@@ -314,15 +316,12 @@ fn action_offer(
     use ActionKindView as K;
     let mut actions = Vec::new();
     let mut shown = Vec::new();
-    for option in native {
+    for (index, option) in native.iter().enumerate() {
         let card_id = view.id(option.source);
         let mut add = |mut entry: Value, color| {
             entry["id"] = json!(format!("{prompt_id}-{}", actions.len()));
             shown.push(entry);
-            actions.push(Action {
-                option: option.clone(),
-                color,
-            });
+            actions.push(Action { index, color });
         };
         match option.kind {
             K::PlayLand | K::CastSpell if payment.is_none() => add(
@@ -519,14 +518,11 @@ pub fn answer(
                 .iter()
                 .position(|entry| entry["id"] == action_id)
                 .ok_or(("unknownActionId", "action is not in this offer"))?;
-            let action = &offer.actions[i];
-            if action.option.targets_required > 0 {
-                return Ok(Reply::Stage(Stage::ActionTargets(Action {
-                    option: action.option.clone(),
-                    color: action.color,
-                })));
+            let action = offer.actions[i];
+            if action.option(req).targets_required > 0 {
+                return Ok(Reply::Stage(Stage::ActionTargets(action)));
             }
-            action.answer(Vec::new())
+            action.answer(req, Vec::new())
         }
         ("chooseBoardTargets", _, Stage::ActionTargets(_), O::Cancel) => {
             return Ok(Reply::Stage(Stage::Native));
@@ -547,12 +543,13 @@ pub fn answer(
             }
         }
         ("chooseBoardTargets", _, Stage::ActionTargets(action), O::BoardTargets { chosen }) => {
-            action.answer(selected_targets(
+            let targets = selected_targets(
                 view,
-                &action.option.target_candidates,
+                &action.option(req).target_candidates,
                 &offer.input,
                 &chosen,
-            )?)
+            )?;
+            action.answer(req, targets)
         }
         ("chooseBoardTargets", P::ChooseTargetPromptMessage(p), _, O::BoardTargets { chosen }) => {
             AnswerPayload::TargetsChosenAnswer(TargetsChosenAnswer {
