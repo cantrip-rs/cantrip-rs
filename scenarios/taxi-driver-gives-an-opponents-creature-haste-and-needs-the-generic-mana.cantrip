@@ -18,8 +18,6 @@ Bot1.Hand.Mox Ruby.Cast
 Bot1.Pass
 Bot1.Hand.Mox Jet.Cast
 Bot1.Pass
-Bot1.Hand.Mox Emerald.Cast
-Bot1.Pass
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Taxi Driver.Cast
@@ -28,8 +26,23 @@ Bot1.Pass
 Bot2.Hand.Memnite.Cast
 Bot2.Pass
 Bot1.Pass
-[T3 Bot1.Main1]
+[T3 Bot1.Upkeep]
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Jet.Activate
-Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+? Bot1.Mana =
+? Bot1.Battlefield.Taxi Driver.Tapped = false
+! Bot1.Battlefield.Taxi Driver.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
 Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Taxi Driver.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Haste
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Taxi Driver.Tapped = true
+Bot2.Battlefield.Memnite.Keywords = (absent)
