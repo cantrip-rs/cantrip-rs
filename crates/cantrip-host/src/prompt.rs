@@ -605,7 +605,7 @@ fn purpose_view(purpose: Purpose, opening: bool) -> CardChoicePurposeView {
         Purpose::TakeFromHand => V::Discard,
         Purpose::Sacrifice | Purpose::SacrificeCost => V::Sacrifice,
         Purpose::ReturnToHand => V::ReturnToHand,
-        Purpose::PutOnLibrary | Purpose::PutOnTop => V::PutOnTop,
+        Purpose::PutOnLibrary | Purpose::PutOnTop | Purpose::PutOnTopLastChosenFirst => V::PutOnTop,
         Purpose::PutOntoBattlefield => V::PutOntoBattlefield,
         Purpose::KeepLegend => V::KeepLegend,
         Purpose::Exile => V::Exile,
@@ -1188,6 +1188,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                     _ => Vec::new(),
                 },
                 verdict,
+                last_chosen_on_top: *purpose == Purpose::PutOnTopLastChosenFirst,
                 life: match purpose {
                     Purpose::PayLifeOrPutOnTop(n) => i32::from(*n),
                     _ => 0,
@@ -1485,6 +1486,14 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 }
                 _ => (String::new(), ViewHandle::NONE),
             };
+            let damage = match purpose {
+                Purpose::AskDamage(_, packet) => target_message(handles, packet.to).map(|affected| DamagePromptContext {
+                    source: source_handle(game, handles, packet.source),
+                    affected,
+                    amount: packet.amount,
+                }),
+                _ => None,
+            };
             PromptPayload::MayPromptMessage(MayPrompt {
                 player,
                 source: source_handle(game, handles, *source),
@@ -1497,6 +1506,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 no_default: !question.yes_is_default,
                 event,
                 subject,
+                damage,
             })
         }
         RequestKind::May { source, purpose: purpose @ (Purpose::RevealForMiracle(_) | Purpose::CastForMiracleCost(_)) } => {
@@ -2736,12 +2746,16 @@ mod tests {
         let (asked, handle) = ask(&game, me, Purpose::AskDamage(&REDIRECT, damage));
         assert_eq!(asked.event, "3 damage from Lightning Bolt to your Llanowar Elves");
         assert_eq!(asked.subject, handle);
+        let packet = asked.damage.as_ref().expect("a typed packet");
+        assert_eq!((packet.source, packet.affected.clone(), packet.amount), (asked.source, TargetMessage::object(handle), 3));
         assert_eq!((asked.question.as_str(), asked.yes.as_str(), asked.no_default), ("have that damage dealt to you instead?", "Redirect", true));
         assert_eq!(ask(&game, them, Purpose::AskDamage(&REDIRECT, damage)).0.event, "3 damage from Lightning Bolt to your opponent's Llanowar Elves");
         let to_player = ask(&game, me, Purpose::AskDamage(&REDIRECT, DamageAbout { to: Target::Player(them), ..damage })).0;
         assert_eq!((to_player.event.as_str(), to_player.subject), ("3 damage from Lightning Bolt to your opponent", ViewHandle::NONE));
+        assert_eq!(to_player.damage.unwrap().affected, TargetMessage::player(seat(them)));
         let plain = ask(&game, me, Purpose::Ask(&REDIRECT)).0;
         assert_eq!((plain.event.as_str(), plain.subject), ("", ViewHandle::NONE));
+        assert!(plain.damage.is_none());
     }
 
     /// An optional replacement of a move, asked once for each card one discard discards (Library of Leng), names the card

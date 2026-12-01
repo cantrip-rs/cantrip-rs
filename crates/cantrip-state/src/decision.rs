@@ -1759,6 +1759,8 @@ pub enum Purpose {
     EndTurn,
     /// The rest of the C# engine's purposes (CardChoicePurpose), one for one.
     PutOnTop,
+    /// A selection also orders the return. The final card selected ends up on top.
+    PutOnTopLastChosenFirst,
     KeepLegend,
     Exile,
     Untap,

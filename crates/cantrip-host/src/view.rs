@@ -2129,8 +2129,10 @@ impl<'a> Projector<'a> {
             }
             if let Some(modal) = def.modal {
                 for (i, mode) in modal.modes.iter().enumerate() {
-                    if modal.times(item.modes, i) > 0 {
+                    let copies = modal.times(item.modes, i);
+                    if copies > 0 {
                         view.chosen_modes.push(mode.text.to_string());
+                        view.announced_mode_indices.extend(std::iter::repeat_n(i as i32, usize::from(copies)));
                     }
                 }
             }

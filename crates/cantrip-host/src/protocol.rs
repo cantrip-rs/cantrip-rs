@@ -606,6 +606,9 @@ pub struct ObjectView {
     pub copying_card: Option<Box<ObjectView>>,
     pub prepare_spell: Option<Box<ObjectView>>,
     pub chosen_modes: Vec<String>,
+    /// Printed mode indices, zero based, with repetitions.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub announced_mode_indices: Vec<i32>,
     pub class_level: i32,
     pub protector: i32,
     pub halves: Vec<ObjectView>,
@@ -1418,6 +1421,9 @@ pub struct ChooseCardsPrompt {
     pub without_banding: Vec<ViewHandle>,
     /// For `PayLifeOrPutOnTop`, the life each chosen card costs to keep.
     pub life: i32,
+    /// The answer selects and orders the returned cards. Its final card ends up on top.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub last_chosen_on_top: bool,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -1538,6 +1544,17 @@ pub struct MayPrompt {
     /// The object that damage would be dealt to, or the object a move would move, or no handle (a player, or neither).
     #[serde(default, skip_serializing_if = "no_handle")]
     pub subject: ViewHandle,
+    /// The damage packet, as object handles and seats in the answering player's view.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub damage: Option<DamagePromptContext>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(rename_all = "PascalCase")]
+pub struct DamagePromptContext {
+    pub source: ViewHandle,
+    pub affected: TargetMessage,
+    pub amount: u32,
 }
 
 fn no_handle(handle: &ViewHandle) -> bool {

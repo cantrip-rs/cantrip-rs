@@ -63,6 +63,7 @@ pub struct Session {
     faces: Vec<HashSet<ObjectId>>,
     /// The view each seat was last sent: what a seat other than the one answering keeps while a run is in progress.
     sent: Vec<Option<PlayerView>>,
+    opening_hands_sent: bool,
     /// The mana abilities that can still be taken back (`cantrip_engine::undo`).
     undoable: Undo<Told>,
     /// A scenario being played at this table (`Session::scenario`), or none for a game dealt from decks.
@@ -301,6 +302,7 @@ impl Session {
             extra: vec![HashSet::new(); seats],
             faces: vec![HashSet::new(); seats],
             sent: vec![None; seats],
+            opening_hands_sent: false,
             undoable: Undo::default(),
             scenario: None,
             public: None,
@@ -357,6 +359,7 @@ impl Session {
             extra: vec![HashSet::new(); seats],
             faces: vec![HashSet::new(); seats],
             sent: vec![None; seats],
+            opening_hands_sent: false,
             undoable: Undo::default(),
             scenario: Some(Scenario {
                 scripted,
@@ -395,6 +398,7 @@ impl Session {
             extra: vec![HashSet::new(); seats],
             faces: vec![HashSet::new(); seats],
             sent: vec![None; seats],
+            opening_hands_sent: false,
             undoable: Undo::default(),
             scenario: None,
             public: None,
@@ -554,9 +558,9 @@ impl Session {
         if self.game.is_over() { None } else { self.game.pending().cloned() }
     }
 
-    fn view_for(&mut self, p: PlayerId, mentioned: &HashSet<ObjectId>) -> PlayerView {
+    fn view_for(&mut self, p: PlayerId, mentioned: &HashSet<ObjectId>, initial_deal: bool) -> PlayerView {
         // A run in progress is the answering player's alone (see the module doc).
-        if deferred(&self.game, p)
+        if !initial_deal && deferred(&self.game, p)
             && let Some(sent) = &self.sent[p.index()]
         {
             return sent.clone();
@@ -570,7 +574,7 @@ impl Session {
 
     pub fn view(&mut self, seat_number: i32) -> Result<PlayerView, Rejection> {
         let p = player_at(seat_number).filter(|p| p.index() < self.names.len()).ok_or_else(|| Rejection::new("InvalidSetup", "no such seat"))?;
-        Ok(self.view_for(p, &HashSet::new()))
+        Ok(self.view_for(p, &HashSet::new(), false))
     }
 
     /// Everything one advance of the game produced: the events since the last step as each seat hears them, each seat's
@@ -585,6 +589,11 @@ impl Session {
         protos.extend(self.tracker.collect(&self.game, &records, next));
 
         let pending = self.pending();
+        // Every opening hand has been dealt when the first mulligan is asked. Publish the
+        // new position with its normal visibility even though the opening frame is still running.
+        let initial_deal = !self.opening_hands_sent
+            && pending.as_ref().is_some_and(|request| matches!(request.kind, RequestKind::Mulligan { .. }));
+        self.opening_hands_sent |= initial_deal;
         let revealed: HashSet<ObjectId> = protos
             .iter()
             .flat_map(|p| match p {
@@ -630,9 +639,9 @@ impl Session {
             }
             let mentioned = teller.mentioned;
             seat_events.insert(seat(p).to_string(), numbered);
-            views.insert(seat(p).to_string(), self.view_for(p, &mentioned));
+            views.insert(seat(p).to_string(), self.view_for(p, &mentioned, initial_deal));
         }
-        let public = self.public_step(&protos, &revealed, base);
+        let public = self.public_step(&protos, &revealed, base, initial_deal);
         self.sequence = base + protos.len() as u64;
 
         let mut requests = Vec::new();
@@ -687,7 +696,7 @@ impl Session {
     /// every seat's copy is), its view - the one it was last sent while any seat's run is in progress, as no run is its to
     /// see - and, by seat, each of its handles for an object that seat names by a handle of its own now, with that handle.
     /// It is shown what was revealed (`revealed`) and nothing else: no look, no request names anything to it.
-    fn public_step(&mut self, protos: &[Proto], revealed: &HashSet<ObjectId>, base: u64) -> Option<Value> {
+    fn public_step(&mut self, protos: &[Proto], revealed: &HashSet<ObjectId>, base: u64, initial_deal: bool) -> Option<Value> {
         let side = self.public.as_mut()?;
         let mut teller = Teller { game: &self.game, viewer: PUBLIC, handles: &mut side.handles, extra: revealed, mentioned: HashSet::new() };
         let mut events = Vec::new();
@@ -702,7 +711,7 @@ impl Session {
         }
         let mentioned = teller.mentioned;
         let view = match &side.sent {
-            Some(sent) if deferred(&self.game, PUBLIC) => sent.clone(),
+            Some(sent) if !initial_deal && deferred(&self.game, PUBLIC) => sent.clone(),
             _ => {
                 let view = player_view(&self.game, PUBLIC, &mut side.handles, &self.names, &self.conceded, revealed, revealed, &mentioned);
                 side.sent = Some(view.clone());
@@ -1069,6 +1078,32 @@ mod tests {
     fn deal(first: &[&str], filler: &str, count: usize) -> Deal {
         let deck = |top: &[&str]| top.iter().map(|c| c.to_string()).chain(std::iter::repeat_n(filler.to_string(), count)).collect::<Vec<_>>();
         Deal { seats: vec![("North".into(), deck(first), Vec::new()), ("South".into(), deck(&[]), Vec::new())], basic_lands_outside: Vec::new(), companions: Vec::new(), commanders: Vec::new(), commander: false, minimum_deck_size: 60, seed: 1, shuffle: false, first_player: Some(1), chooser: None, variant: Vec::new() }
+    }
+
+    #[test]
+    fn the_first_mulligan_shows_opening_counts_without_revealing_cards() {
+        let mut opening = deal(&[], "Forest", 60);
+        opening.first_player = None;
+        opening.chooser = Some(1);
+        let mut session = Session::new(opening).unwrap_or_else(|error| panic!("{}", error.detail));
+        session.show_public();
+        let start = session.step();
+        assert_eq!(start["Views"]["2"]["Players"][0]["HandCount"], 0);
+        let answer = AnswerPayload::PlayerChosenAnswer(PlayerChosenAnswer { player: 1 });
+        let step = session.answer(session.pending_request().unwrap().id, 1, &answer)
+            .unwrap_or_else(|error| panic!("{}", error.detail));
+        assert_eq!(step["Requests"][0]["Prompt"]["$type"], "MulliganPromptMessage");
+
+        for observer in [&step["Views"]["2"], &step["Public"]["View"]] {
+            let player = &observer["Players"][0];
+            assert_eq!(player["HandCount"], 7);
+            assert_eq!(player["LibraryCount"], 53);
+            let hand = observer["Zones"].as_array().unwrap().iter()
+                .find(|zone| zone["Kind"] == "Hand" && zone["Owner"] == 1).unwrap();
+            assert_eq!(hand["Contents"], json!([]));
+        }
+        let reconnected = session.view(2).unwrap_or_else(|error| panic!("{}", error.detail));
+        assert_eq!(reconnected.players[0].hand_count, 7);
     }
 
     /// A game whose South is controlled by North during South's next turn (CR 723.1): the effect put in place before the

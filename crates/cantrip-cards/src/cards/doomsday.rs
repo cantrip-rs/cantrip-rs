@@ -25,7 +25,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         g.searched(who, who);
     }
     if !all.is_empty() {
-        let chosen = choose::cards(g, who, item.object, Purpose::PutOnTop, all[unsearched..].to_vec(), 5, false)?;
+        let chosen = choose::cards(g, who, item.object, Purpose::PutOnTopLastChosenFirst, all[unsearched..].to_vec(), 5, false)?;
         let rest: Vec<ObjectId> = all.iter().copied().filter(|c| !chosen.contains(c)).collect();
         g.exile_all(&rest);
 

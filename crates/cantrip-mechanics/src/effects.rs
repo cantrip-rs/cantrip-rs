@@ -1123,7 +1123,7 @@ pub fn draw_then_put_two_back(g: &mut dyn Game, item: &StackItem, n: u32) -> Res
 /// Growth (three, for the player it targets) print it.
 pub fn put_cards_from_hand_on_top(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u32) -> Result<(), Suspend> {
     let hand = g.state().zone(Zone::hand(player)).to_vec();
-    let cards = crate::choose::select(g, player, source, Purpose::PutOnTop, hand, crate::select::cards(crate::select::as_many_as_can(n)))?;
+    let cards = crate::choose::select(g, player, source, Purpose::PutOnTopLastChosenFirst, hand, crate::select::cards(crate::select::as_many_as_can(n)))?;
     // The last card chosen ends up on top.
     let order: Vec<ObjectId> = cards.iter().rev().copied().collect();
     g.put_into_library(&order, LibraryPlace::Top);
