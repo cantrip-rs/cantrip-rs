@@ -983,6 +983,15 @@ fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Co
     false
 }
 
+/// Whether `player` could pay `life` life for a cost paid for `paid` when it is paid (CR 119.4, 601.2h), after the mana
+/// abilities activated before it (CR 601.2g): payable now, or possibly by then where one of those abilities does more than
+/// its listing says (`fed` gives `ManaFeed::opaque`: The Great Henge gains life as it adds mana), which is left to the
+/// payment. Asked alike of the life a cost prints (`can_pay_other_judged`) and of the life cost changes add to a total
+/// (CR 118.8, 601.2f: War Room's own, Terror of the Peaks's), so neither is refused where the other would be offered.
+fn life_payable_fed(cx: &Cx, player: PlayerId, life: u32, paid: Option<CostFor>, fed: impl FnOnce() -> ManaFeed) -> bool {
+    can_pay_life_for(cx, player, life, paid) || fed().opaque
+}
+
 /// `can_pay_other_fed` as the cost stands, its life and energy already paid where `life_paid` (`payable_after_life`).
 #[allow(clippy::too_many_arguments)]
 fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cost, judged: Judged, paid: Option<CostFor>, by: Option<Linked>, feeds: bool, life_paid: bool) -> bool {
@@ -1048,7 +1057,7 @@ fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &
     }
     // Energy is paid from the payer's counters (CR 107.14, 118.3): payable only with at least that many. Both are judged
     // again once the mana is paid (`rest_payable`).
-    if !life_paid && (cx.s().player(controller).energy() < u32::from(cost.energy) || !can_pay_life_for(cx, controller, cost.life, paid)) && !fed().opaque {
+    if !life_paid && (cx.s().player(controller).energy() < u32::from(cost.energy) && !fed().opaque || !life_payable_fed(cx, controller, cost.life, paid, &fed)) {
         return false;
     }
     // CR 101.2, 701.21a: a permanent a static ability says can't be sacrificed for this cost can't pay "sacrifice this".
@@ -6378,14 +6387,16 @@ fn change_any(
     announced: Option<&Obj>,
     covered: &mut dyn FnMut(ManaCost, u8) -> bool,
 ) -> bool {
-    change_any_announced(cx, sources, player, costed, cost, face, targets, announced, &ManaCost::ZERO, covered)
+    let d = deltas_as(cx, sources, player, costed, face, targets, announced);
+    change_any_announced(cx, &d, sources, player, costed, cost, face, targets, announced, &ManaCost::ZERO, covered)
 }
 
 /// `change_any` for a cost that holds, as announced, the symbols `own` the ability's own change adds
-/// (`change_parts_announced`).
+/// (`change_parts_announced`), with `d`, what the changes come to (`deltas_as`), already found.
 #[allow(clippy::too_many_arguments)]
 fn change_any_announced(
     cx: &Cx,
+    d: &Deltas,
     sources: &[ObjectId],
     player: PlayerId,
     costed: Costed,
@@ -6396,7 +6407,6 @@ fn change_any_announced(
     own: &ManaCost,
     covered: &mut dyn FnMut(ManaCost, u8) -> bool,
 ) -> bool {
-    let d = deltas_as(cx, sources, player, costed, face, targets, announced);
     let cost = cost.plus(&without_announced(d.more, own));
     // Each effect's reduction, where the order the player applies them in may change the total (CR 601.2f).
     let effects = if d.ordered { reduction_effects(cx, sources, player, costed, face, targets, announced) } else { Vec::new() };
@@ -9119,6 +9129,9 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
     // Whether a permanent on the battlefield changes costs (`cost_change_sources`), found once, when an ability whose printed
     // cost has no mana is first judged: nearly never.
     let changing = std::cell::OnceCell::new();
+    // What the mana abilities could do before a cost is paid (`ManaFeed`), found once, when life a cost change adds is first
+    // more than the life total covers: nearly never.
+    let feed = std::cell::OnceCell::new();
     // Abilities of permanents, then abilities that function from the hand (cycling) and the graveyard (unearth), then the
     // exile zone's granted ones.
     let given = layers::acquisition_possible(cx.cards(), cx.s());
@@ -9285,12 +9298,21 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                     // (`own_ways_of_paying`) - each paid with life where the life total allows, as `activate` would have them:
                     // a reduction and its floor ("can't reduce the mana in that cost to less than one mana") meet the cost as
                     // announced. Each way the hybrid symbols a reduction meets could be announced (CR 601.2b): covered if any is.
+                    // The life its cost changes add to the total (CR 118.8, 601.2f) - its own (War Room's) and a permanent's -
+                    // is judged with the rest of its life as printed life is (`life_payable_fed`): it is paid after the mana
+                    // abilities, which may gain life first (CR 601.2g-h, 119.4), and the payment refuses it if it still can't
+                    // be. Its Phyrexian symbols are paid with what is left.
+                    let d = deltas(cx, &a.changers, player, costed, None, targets);
+                    if d.life > 0 && !life_payable_fed(cx, player, life + d.life, activating(def), || *feed.get_or_init(|| mana_feed(cx, player))) {
+                        return false;
+                    }
+                    let life = life + d.life;
                     let own = own_ways_of_paying(cx, player, id, ability, by, def, targets);
                     let proposed = owed.plus(&own);
                     let announced = phyrexian_with_life(cx, player, proposed, life, activating(def));
                     let with_color = announced.symbols.iter().sum::<u32>() - proposed.symbols.iter().sum::<u32>();
                     let life = life + 2 * (proposed.phyrexian.iter().sum::<u32>() - with_color);
-                    change_any_announced(cx, &a.changers, player, Costed::Ability(id, ability, by), announced, None, targets, None, &own, &mut |c, least| judge(at_least(c, least), life))
+                    change_any_announced(cx, &d, &a.changers, player, costed, announced, None, targets, None, &own, &mut |c, least| judge(at_least(c, least), life))
                 }
             };
             // The total cost is determined once the targets are announced (CR 601.2c, 601.2f, 602.2b), so a change that reads
@@ -15358,8 +15380,10 @@ fn activate(
     }
     // CR 601.2f by way of 602.2b: the total cost, with what increases or reduces it, once the targets are announced: a
     // change may read them ("equip abilities you activate that target this creature cost {2} less"). It is locked in
-    // here, so nothing that happens to a target later changes what is paid. Life a change adds (CR 118.8) is payable only
-    // with that much life, the rest of the cost's included (CR 119.4, 118.3), or the activation is taken back.
+    // here, so nothing that happens to a target later changes what is paid. Life a change adds (CR 118.8) is paid with the
+    // rest of the cost's (CR 601.2h), after the mana abilities that may gain life first (CR 601.2g): the activation is
+    // taken back now where none of them could make the whole of it payable (CR 119.4, 118.3) - the offer's question
+    // (`life_payable_fed`) - and otherwise the payment refuses it where the life total then can't cover it.
     announce_hybrids(cx, player, source, Costed::Ability(source, ability, by), &mut mana, &targets, AnyMana::No)?;
     let split = announce_reduction(cx, player, source, Costed::Ability(source, ability, by), &mana, &targets, AnyMana::No)?;
     let added_life;
@@ -15369,10 +15393,10 @@ fn activate(
         let (cost, life, least) = change_parts_announced(cx, &changers, player, Costed::Ability(source, ability, by), mana, None, &targets, &split, &own_ways, 0);
         (at_least(cost, least), life)
     };
-    let life = life + added_life;
-    if added_life > 0 && i64::from(payable_life_for(cx, player, paid)) < i64::from(life) + i64::from(whole.life) {
+    if added_life > 0 && !life_payable_fed(cx, player, life + added_life + whole.life, paid, || mana_feed(cx, player)) {
         return Err(Stop::Cancel);
     }
+    let life = life + added_life;
     // CR 118.8: the additional costs static abilities apply to it are part of the total, determined and locked in with it
     // (CR 601.2f, 602.2b), and paid with the rest of it.
     let imposed = cost_additions(cx, &changers, player, Costed::Ability(source, ability, by));

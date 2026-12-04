@@ -1,0 +1,62 @@
+# War Room: with a five-color commander the draw costs {3} and 5 life (CR 118.8, 601.2f by way of 602.2b), and Bot1 is at
+# 2. The Great Henge's "{T}: Add {G}{G}. You gain 2 life." could gain life before the cost is paid (CR 601.2g), so the
+# ability is offered; but at 4 life the 5 can't be paid (CR 119.4, 118.3, 601.2h), so the activation is taken back with
+# the mana abilities activated for it (CR 733.1): Bot1 is at 2 again, nothing spent, War Room and Henge untapped. The
+# sibling at 4 life pays it.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kenrith, the Returned King
+[Bot2 Commander]
+Kytheon, Hero of Akros
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+War Room
+The Great Henge
+Black Lotus x3
+Mox Emerald
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Great Henge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 2
+Bot1.Battlefield.War Room.Activate(Ability: {3})
+Bot1.Battlefield.The Great Henge.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Life = 2
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Battlefield.War Room.Tapped = false
+? Bot1.Battlefield.The Great Henge.Tapped = false
+
+[Expect]
+Bot1.Life = 2
+Result = InProgress
+Bot1.Battlefield.War Room.Tapped = false
+Bot1.Hand.Count = 1

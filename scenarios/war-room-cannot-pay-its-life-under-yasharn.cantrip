@@ -1,5 +1,5 @@
 # War Room beside Yasharn, Implacable Earth: "Players can't pay life ... to cast spells or activate abilities" forbids the
-# draw ability's life payment, so with a five-color commander the activation is taken back (CR 101.2, 118.3, 602.2b),
+# draw ability's life payment, so with a five-color commander the ability is not offered (CR 101.2, 118.3, 602.2b),
 # though Bot1 has 40 life and the {3} in the pool: the land stays untapped, the mana and the life unspent, and no card is
 # drawn.
 
@@ -54,10 +54,8 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 ? Bot1.Mana = {U}{B}{R}
 ? Bot1.Hand.Count = 0
-Bot1.Battlefield.War Room.Activate(Ability: {3})
+! Bot1.Battlefield.War Room.Activate(Ability: {3})
 ? Bot1.Mana = {U}{B}{R}
-? Bot1.Battlefield.War Room.Tapped = false
-? Stack.Count = 0
 ? Bot1.Life = 40
 
 [Expect]

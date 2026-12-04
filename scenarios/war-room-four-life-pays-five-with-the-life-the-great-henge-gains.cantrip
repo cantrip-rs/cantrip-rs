@@ -1,0 +1,60 @@
+# War Room: with a five-color commander the draw costs {3} and 5 life (CR 118.8, 601.2f by way of 602.2b), and Bot1 is at
+# 4. The life is paid with the rest of the total (CR 601.2h), after the mana abilities (CR 601.2g): The Great Henge's
+# "{T}: Add {G}{G}. You gain 2 life." takes Bot1 to 6 as it pays {G}{G} of the {3}, Mox Emerald the last {G}, and the 5
+# life is then payable (CR 119.4), leaving 1. So the ability is offered and activated. Without Henge the sibling at 4 life
+# is not offered at all; at exactly 5 life it is paid outright.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kenrith, the Returned King
+[Bot2 Commander]
+Kytheon, Hero of Akros
+
+[Life]
+Bot1: 4
+
+[Bot1 Deck]
+War Room
+The Great Henge
+Black Lotus x3
+Mox Emerald
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Great Henge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 4
+Bot1.Battlefield.War Room.Activate(Ability: {3})
+Bot1.Battlefield.The Great Henge.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Life = 1
+? Bot1.Battlefield.War Room.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 1
+Bot1.Battlefield.War Room.Tapped = true
+Bot1.Hand.Count = 2
