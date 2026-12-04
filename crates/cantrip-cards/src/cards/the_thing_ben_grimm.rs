@@ -7,9 +7,9 @@ use cantrip_oracle as oracle;
 /// type of this card's text (CR 612) - so a Hero that has since left or changed still counts. One trigger for each player the batch
 /// damaged, however many Heroes dealt it (`sums_per_subject`).
 fn heroes_you_control_deal_damage_to_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let Event::Damage { source, target: Target::Player(player), amount, kind, controller, known, .. } = *event else { return None };
-    if amount == 0 || controller != me.controller { return None; }
-    let dealt = cantrip_api::history::DamageDealt { source, target: Target::Player(player), amount, combat: kind.is_combat(), controller, known };
+    let dealt = DamageDealt::of(event)?;
+    let Target::Player(player) = dealt.target else { return None };
+    if dealt.amount == 0 || dealt.controller != me.controller { return None; }
     let hero = q.words(me.source).subtype(Subtype::Hero);
     if dealt.chars(q).has_subtype(hero) { Fired::about(Target::Player(player)) } else { None }
 }

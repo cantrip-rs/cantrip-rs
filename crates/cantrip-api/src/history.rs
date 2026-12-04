@@ -147,9 +147,22 @@ pub struct DamageDealt {
     /// Its controller as it dealt the damage (CR 120.3, 609.7).
     pub controller: PlayerId,
     pub known: u32,
+    /// The excess damage the recipient was dealt by every source of the same simultaneous event together (CR 120.10,
+    /// `Event::Damage::recipient_excess`): the recipient's, never this source's alone.
+    pub recipient_excess: u32,
 }
 
 impl DamageDealt {
+    /// The damage an `Event::Damage` is; None for any other event.
+    pub fn of(event: &Event) -> Option<DamageDealt> {
+        match *event {
+            Event::Damage { source, target, amount, kind, controller, known, recipient_excess } => {
+                Some(DamageDealt { source, target, amount, combat: kind.is_combat(), controller, known, recipient_excess })
+            }
+            _ => None,
+        }
+    }
+
     /// The source's characteristics as it dealt the damage: "a creature that, at the time it dealt that damage, was an
     /// Assassin creature" (freerunning, CR 702.173a) asks what it was then, whatever it has become, wherever it has gone and
     /// whoever controls it since (the ruling). The rest - its card - is this object's.
@@ -713,12 +726,7 @@ impl<'a> History<'a> {
 
     /// The damage dealt this turn, in order, each source's to each recipient (CR 120.3).
     pub fn damage_dealt(&self) -> impl Iterator<Item = DamageDealt> + 'a {
-        self.this_turn().iter().filter_map(|r| match r.event {
-            Event::Damage { source, target, amount, kind, controller, known, .. } => {
-                Some(DamageDealt { source, target, amount, combat: kind.is_combat(), controller, known })
-            }
-            _ => None,
-        })
+        self.this_turn().iter().filter_map(|r| DamageDealt::of(&r.event))
     }
 
     /// The times the commander `identity` (`Obj::commander_id`) has been cast from the command zone this game (CR 903.8): a

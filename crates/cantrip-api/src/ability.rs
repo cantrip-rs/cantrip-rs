@@ -323,11 +323,27 @@ pub struct Trigger {
     /// The zones the trigger condition functions in (CR 113.6, 113.6k; `TriggeredDef::functions`): the battlefield, unless
     /// the condition can't trigger from there.
     pub functions: ZoneKinds,
+    /// An "is dealt damage" condition, made only by `when_dealt_damage` (`TriggeredDef::dealt`).
+    pub dealt: Option<DealtDamageFilter>,
 }
 
 /// The trigger of a triggered ability: `when(EventMask::ZONE_CHANGE, this_enters)`. It functions on the battlefield (CR 113.6).
+/// Never for "is dealt damage", which is `when_dealt_damage`.
 pub const fn when(listens: EventMask, matches: TriggerMatch) -> Trigger {
-    Trigger { listens, matches, asked: None, functions: ON_THE_BATTLEFIELD }
+    Trigger { listens, matches, asked: None, functions: ON_THE_BATTLEFIELD, dealt: None }
+}
+
+/// "Whenever [a creature or player] is dealt damage" - "this creature is dealt damage", "you're dealt damage", "enchanted
+/// creature is dealt damage", "an opponent is dealt noncombat damage" (CR 120.2, 603.2c): the one way to write a trigger
+/// condition whose event is something's being dealt damage rather than a source's dealing it. `filter` says which
+/// recipient the text names, and what else it says of the damage (`DealtDamageFilter`); the engine asks it of each damage
+/// of more than 0 (CR 120.8), makes the recipient the trigger's subject ("it", "that player") with the amount `data[0]`
+/// (`.damage_amount()` for "that much"), and adds up the damage dealt to one recipient at once as one trigger event, however
+/// many sources dealt it (the enrage ruling of Ripjaw Raptor: "If multiple sources deal damage to Ripjaw Raptor at once, its
+/// ability triggers only once"; CR 510.2), where "whenever a source deals damage to ..." (`when`) is one for each source.
+/// The rules decide that from the words, so no card states it; two recipients dealt damage at once are two events.
+pub const fn when_dealt_damage(filter: DealtDamageFilter) -> Trigger {
+    Trigger { listens: EventMask::DAMAGE, matches: crate::card::no_match, asked: None, functions: ON_THE_BATTLEFIELD, dealt: Some(filter) }
 }
 
 /// "When you cast this spell" (CR 601.2i, 603.2): the trigger of the spell's own casting, which `matches` is asked of (the
@@ -336,7 +352,7 @@ pub const fn when(listens: EventMask, matches: TriggerMatch) -> Trigger {
 /// is made here, so none can be left functioning where its spell never is. Storm, cascade, replicate, ripple and casualty
 /// (CR 702.40a, 702.85a, 702.56a, 702.60a, 702.153a) and Emrakul, the Promised End's "When you cast this spell" use it.
 pub const fn when_this_spell_is_cast(matches: TriggerMatch) -> Trigger {
-    Trigger { listens: EventMask::SPELL_CAST, matches, asked: None, functions: ON_THE_STACK }
+    Trigger { listens: EventMask::SPELL_CAST, matches, asked: None, functions: ON_THE_STACK, dealt: None }
 }
 
 /// Where a triggered ability functions unless its trigger condition or its text says otherwise (CR 113.6).
@@ -363,12 +379,21 @@ impl Trigger {
     pub const fn functions_in(self, zones: ZoneKinds) -> Trigger {
         Trigger { functions: zones, ..self }
     }
+
+    /// "Is dealt damage or [another event]" (CR 603.2): an "is dealt damage" condition (`when_dealt_damage`) that also
+    /// triggers on the events `listens` names, where `matches` says (Cryoshatter's "becomes tapped or is dealt damage").
+    /// `matches` is asked only of those events, never of damage; a triggering on one of them is its own trigger event,
+    /// never added to the damage (CR 603.2c).
+    pub const fn or_when(self, listens: EventMask, matches: TriggerMatch) -> Trigger {
+        assert!(self.dealt.is_some() && listens.0 & EventMask::DAMAGE.0 == 0,"or_when adds events other than damage to an \"is dealt damage\" condition");
+        Trigger { listens: EventMask(self.listens.0 | listens.0), matches, ..self }
+    }
 }
 
 /// The trigger of a triggered ability whose trigger event says "you": `matches` is told the ability's controller
 /// (`AskedMatch`), which a delayed triggered ability keeps from the spell or ability that created it (CR 603.7d-e).
 pub const fn when_asked(listens: EventMask, matches: AskedMatch) -> Trigger {
-    Trigger { listens, matches: crate::card::no_match, asked: Some(matches), functions: ON_THE_BATTLEFIELD }
+    Trigger { listens, matches: crate::card::no_match, asked: Some(matches), functions: ON_THE_BATTLEFIELD, dealt: None }
 }
 
 /// A triggered ability (CR 603): when `trigger` triggers, `effect` as it resolves.
@@ -379,6 +404,7 @@ pub const fn triggered(trigger: Trigger, effect: Effect, text: &'static str) -> 
         matches: trigger.matches,
         asked: trigger.asked,
         functions: trigger.functions,
+        dealt: trigger.dealt,
         effect,
         ..TriggeredDef::BLANK
     })
@@ -392,7 +418,7 @@ pub const fn triggered_mana_combination(trigger: Trigger,
     prepare: fn(&mut dyn Game, &StackItem) -> Result<u32, Suspend>, colors: ColorSet, text: &'static str) -> AbilityDef {
     assert!(colors.0 > 0 && colors.0 & !0b11111 == 0, "a combination needs at least one color");
     AbilityDef::Triggered(TriggeredDef { text, listens: trigger.listens, matches: trigger.matches,
-        asked: trigger.asked, functions: trigger.functions, produces_mana: true,
+        asked: trigger.asked, functions: trigger.functions, dealt: trigger.dealt, produces_mana: true,
         mana_combination: Some(ManaCombinationEffect { prepare, colors }), ..TriggeredDef::BLANK })
 }
 
@@ -420,7 +446,15 @@ pub const fn modal_ability(cost: Cost, modes: &'static ModalDef, text: &'static 
 /// A modal triggered ability (CR 700.2): when `trigger` triggers, its modes are chosen as it is put on the stack
 /// (CR 603.3c).
 pub const fn modal_triggered(trigger: Trigger, modes: &'static ModalDef, text: &'static str) -> AbilityDef {
-    AbilityDef::Triggered(TriggeredDef { text, listens: trigger.listens, matches: trigger.matches, asked: trigger.asked, modal: Some(modes), ..TriggeredDef::BLANK })
+    AbilityDef::Triggered(TriggeredDef {
+        text,
+        listens: trigger.listens,
+        matches: trigger.matches,
+        asked: trigger.asked,
+        dealt: trigger.dealt,
+        modal: Some(modes),
+        ..TriggeredDef::BLANK
+    })
 }
 
 /// An optional cost to attack and the triggered ability linked to it (CR 508.1g, 607.2h): "As this creature attacks, you
@@ -889,9 +923,14 @@ impl AbilityDef {
         })
     }
 
-    /// Events of one batch about the same subject trigger it once, their amounts added up (CR 120.2, 603.2c).
+    /// Events of one batch about the same subject trigger it once, their amounts added up (CR 120.2, 603.2c), where the text
+    /// makes them one: "one or more creatures you control deal combat damage to a player" (one for each player), "whenever
+    /// this creature deals damage" (all it deals at once). Never for "is dealt damage", which `when_dealt_damage` adds up by
+    /// itself: written beside one, the card table does not build.
     pub const fn sums_per_subject(self) -> AbilityDef {
-        AbilityDef::Triggered(TriggeredDef { sums_per_subject: true, ..triggered_def(self, "only a triggered ability sums its events") })
+        let t = triggered_def(self, "only a triggered ability sums its events");
+        assert!(t.dealt.is_none(), "an \"is dealt damage\" condition (when_dealt_damage) adds up its damage itself");
+        AbilityDef::Triggered(TriggeredDef { sums_per_subject: true, ..t })
     }
 
 
@@ -903,10 +942,11 @@ impl AbilityDef {
         AbilityDef::Triggered(TriggeredDef { damage_amount: true, ..triggered_def(self, "only a triggered ability captures matched damage") })
     }
 
-    /// "Deals N or more damage" (CR 603.2c): `sums_per_subject`, triggering only if the amounts add up to at least `n`.
+    /// "Deals N or more damage" (`sums_per_subject`) or "is dealt N or more damage" (`when_dealt_damage`, which adds up by
+    /// itself) (CR 603.2c): triggering only if the amounts added up come to at least `n`.
     pub const fn sums_at_least(self, n: u32) -> AbilityDef {
-        AbilityDef::Triggered(TriggeredDef { sums_per_subject: true, sums_at_least: n, ..triggered_def(self, "only a triggered ability sums its events") })
-
+        let t = triggered_def(self, "only a triggered ability sums its events");
+        AbilityDef::Triggered(TriggeredDef { sums_per_subject: t.dealt.is_none(), sums_at_least: n, ..t })
     }
 
     /// "This ability triggers only N times each turn" (no numbered rule; CR 603.2h is "do this only once each turn").

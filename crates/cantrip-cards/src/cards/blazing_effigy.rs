@@ -7,10 +7,9 @@ use cantrip_oracle as oracle;
 fn death_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(target) = targets::object(g, item, 0) else { return Ok(()) };
     let amount = g.history().this_turn().iter().filter_map(|record| {
-        let Event::Damage { source, target, amount, kind, controller, known, .. } = record.event else { return None };
-        let dealt = DamageDealt { source, target, amount, combat: kind.is_combat(), controller, known };
-        (source != item.object && target == Target::Object(item.object) && dealt.chars(g).name == "Blazing Effigy")
-            .then_some(amount)
+        let dealt = DamageDealt::of(&record.event)?;
+        (dealt.source != item.object && dealt.target == Target::Object(item.object) && dealt.chars(g).name == "Blazing Effigy")
+            .then_some(dealt.amount)
     }).sum::<u32>() + 3;
     g.damage(item.object, Target::Object(target), amount);
     Ok(())

@@ -24,6 +24,13 @@ pub type TriggerMatch = fn(&dyn Query, ObjectId, &Event) -> Option<Fired>;
 /// its source now and wherever the source has gone. Any matcher a delayed ability can use that says "you" is written so.
 pub type AskedMatch = fn(&dyn Query, &Asker, &Event) -> Option<Fired>;
 
+/// Which damage an "is dealt damage" trigger condition is about (`when_dealt_damage`): asked of every damage of more than 0
+/// (CR 120.2, 120.8), the recipient `DamageDealt::target`, with the ability's source and controller. It says which recipient
+/// the text names ("this creature", "you", "enchanted creature", "an opponent") and anything else it says of the damage
+/// ("noncombat", "by an attacking creature"); the engine makes the recipient the subject and adds up the damage dealt to it
+/// at once.
+pub type DealtDamageFilter = fn(&dyn Query, &Asker, &crate::history::DamageDealt) -> bool;
+
 /// The objects a trigger carries to its resolution (`Query::event_objects`), found as it triggers from the trigger event's
 /// subject (`Fired::subject`): "those creatures" of a cast trigger, fixed at the cast (CR 603.2, 608.2h).
 pub type TriggerMembers = fn(&dyn Query, Target) -> Vec<ObjectId>;
@@ -2045,10 +2052,31 @@ impl TriggeredDef {
         {
             return None;
         }
+        self.condition_matches(q, asker, event)
+    }
+
+    /// Its trigger condition asked of `event`, without "this ability triggers only if" (`only_if`, which `fires` asks
+    /// first). An "is dealt damage" condition (`dealt`) is the engine's own over a damage event: the recipient its filter
+    /// accepts is the subject and the amount `data[0]`; damage of 0 is not dealt (CR 120.8).
+    #[inline]
+    pub fn condition_matches(&self, q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+        if let Some(filter) = self.dealt
+            && let Some(dealt) = crate::history::DamageDealt::of(event)
+        {
+            return (dealt.amount > 0 && filter(q, asker, &dealt)).then_some(Fired { subject: dealt.target, data: [dealt.amount, 0] });
+        }
         match self.asked {
             Some(asked) => asked(q, asker, event),
             None => (self.matches)(q, asker.source, event),
         }
+    }
+
+    /// Whether a triggering of this ability on an event of kind `kind` (`EventMask::bit`, `TriggerCause::kind`) is added up
+    /// with the others of its batch about the same subject (CR 603.2c): one stated so (`sums_per_subject`), or an "is dealt damage"
+    /// condition's triggering on damage - the damage dealt to one recipient at once is one event, however many sources dealt
+    /// it (the enrage ruling of Ripjaw Raptor), where "whenever a source deals damage to ..." is one for each source.
+    pub fn sums(&self, kind: Option<u8>) -> bool {
+        self.sums_per_subject || (self.dealt.is_some() && kind == Some(EventMask::DAMAGE.bit()))
     }
 
     /// Whether it could look back on some event (`CardTable::looks_back`): it listens for one that can. What `CardTable::look_back` and
@@ -2063,6 +2091,7 @@ impl TriggeredDef {
         listens: EventMask(0),
         matches: no_match,
         asked: None,
+        dealt: None,
         targets: &[],
         effect: no_effect,
         functions: crate::ability::ON_THE_BATTLEFIELD,
@@ -2172,6 +2201,10 @@ pub struct TriggeredDef {
     pub matches: TriggerMatch,
     /// The trigger event asked with the ability's controller (`AskedMatch`), in place of `matches` when set.
     pub asked: Option<AskedMatch>,
+    /// An "is dealt damage" trigger condition (`when_dealt_damage`): asked of a damage event in place of `matches` and
+    /// `asked`, which then answer only the other events it listens for (`Trigger::or_when`). Its triggerings on damage are
+    /// added up per recipient (`TriggeredDef::sums`).
+    pub dealt: Option<DealtDamageFilter>,
     pub targets: &'static [TargetSpec],
     pub effect: Effect,
     /// The zones it functions in (CR 113.6): the battlefield, unless its trigger condition can't trigger from there and
@@ -2208,7 +2241,10 @@ pub struct TriggeredDef {
     pub mana_combination: Option<ManaCombinationEffect>,
     /// Events of one batch that are about the same subject trigger it once, with their `data[0]` added up (CR 120.2,
     /// 603.2c): damage dealt to one creature at once is one event, however many sources dealt it. "Whenever a creature
-    /// you control is dealt damage ... that much damage" (The Sensational She-Hulk, Screaming Nemesis).
+    /// you control is dealt damage ... that much damage" (The Sensational She-Hulk, Screaming Nemesis). An "is dealt damage"
+    /// condition (`dealt`) is added up so without it (`TriggeredDef::sums`), and never states it: this is for what the text
+    /// makes one event otherwise - "one or more creatures deal combat damage to a player" (one per player), "whenever this
+    /// deals damage" (all it deals at once), the counters put on one creature at once.
     pub sums_per_subject: bool,
 
     /// Capture the exact amount of an already-matched Damage event in the core

@@ -1812,7 +1812,7 @@ pub(crate) fn delayed_fires(q: &dyn Query, d: &cantrip_state::Delayed, t: &Trigg
         let source_text = crate::resolve::Given { text: d.words.map(|w| (d.source, w)), ..own };
         if t.only_if.is_some_and(|c| !c(&source_text, &source_asker))
             || t.condition.is_some_and(|c| !c(&source_text, &source_asker)) { return None; }
-        if let Some(asked) = t.asked { asked(&own, asker, event) } else { (t.matches)(&own, asker.source, event) }
+        t.condition_matches(&own, asker, event)
     } else {
         let fired = t.fires(&own, asker, event)?;
         t.condition.is_none_or(|c| c(&own, asker)).then_some(fired)
@@ -2202,9 +2202,12 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
             add_again(&mut existing.3, again);
             continue;
         }
-        if def.sums_per_subject
+        // Events about one subject added up (CR 603.2c): those its text makes one, and the damage an "is dealt damage"
+        // condition's recipient is dealt at once (`TriggeredDef::sums`).
+        let kind = |t: &PendingTrigger| t.cause.map(|c| c.kind);
+        if def.sums(kind(&trigger))
             && let Some(existing) = kept.iter_mut().find(|(k, d, _, _)| {
-                d.sums_per_subject && k.source == trigger.source && k.ability == trigger.ability && k.subject == trigger.subject
+                d.sums(kind(k)) && k.source == trigger.source && k.ability == trigger.ability && k.subject == trigger.subject
             })
         {
             if def.damage_amount {
