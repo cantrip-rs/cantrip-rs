@@ -1,0 +1,72 @@
+# "Equipped creature can't be blocked and has shroud. Equip {2}" (CR 509.1b, 702.18a, 702.6a). Turn one: the Cloak is
+# equipped to Memnite from three {B} - one is left, so Equip costs exactly {2}. Turn two: Bot2's Lightning Bolt may not
+# target the shrouded Memnite (Phyrexian Walker is still a legal target, so the Bolt itself is offered). Turn three: both
+# creatures attack, and Bot2's Ornithopter may block the unequipped Walker but not Memnite, which deals Bot2 1. With
+# {B}{B}{B} floating, the Cloak's own Equip may not target the shrouded Memnite (its "target creature you control",
+# CR 702.6a, 115.1); it then moves to the Walker for {2} again, and on turn four the Walker is the one Bolt can't target,
+# while Memnite - no longer equipped - is Bolted.
+
+[Bot1 Deck]
+Black Lotus
+Whispersilk Cloak
+Memnite
+Phyrexian Walker
+Mox Jet
+Mox Jet
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Lightning Bolt
+Mountain x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whispersilk Cloak.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Whispersilk Cloak.Activate(Memnite)
+Bot1.Pass
+? Bot1.Mana = {B}
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Whispersilk Cloak.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Keywords = Shroud
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite; Phyrexian Walker > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Ornithopter > Phyrexian Walker)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+! Bot1.Battlefield.Whispersilk Cloak.Activate(Memnite)
+Bot1.Battlefield.Whispersilk Cloak.Activate(Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana = {B}
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Whispersilk Cloak.AttachedTo = Phyrexian Walker
+Bot1.Battlefield.Phyrexian Walker.Keywords = Shroud
+Bot2.Battlefield.Ornithopter.Keywords = Flying

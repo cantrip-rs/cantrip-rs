@@ -1,0 +1,54 @@
+# Whispersilk Cloak's "equipped creature can't be blocked" has no "has": it is the Equipment's rule, not an ability the
+# creature gains (CR 113.1a, 509.1b); its shroud is an ability the creature has (CR 702.18a). Humility, entering after the
+# Cloak was attached (a later timestamp, CR 613.7), takes every ability from the equipped Memnite in layer 6 (CR 613.1f) -
+# its shroud included - but not the Cloak's restriction: Bot2's Ornithopter, a 1/1 with no flying now, still may not
+# block Memnite, which deals Bot2 1.
+
+[Bot1 Deck]
+Black Lotus
+Whispersilk Cloak
+Memnite
+Mox Ruby
+Mox Ruby
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Humility
+Ornithopter
+Swamp x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Whispersilk Cloak.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Whispersilk Cloak.Activate(Memnite)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = Shroud
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Humility.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Ornithopter.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Whispersilk Cloak.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Keywords = (absent)
