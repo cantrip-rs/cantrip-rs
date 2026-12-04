@@ -1617,6 +1617,16 @@ pub fn an_opponent_casts_a_spell(q: &dyn Query, me: &Asker, event: &Event) -> Op
     }
 }
 
+/// "Whenever an opponent casts a noncreature spell" (CR 603.2, 601.2i): `an_opponent_casts_a_spell` of a spell that is not a
+/// creature as it stands on the stack, so an artifact creature spell is not one (the 2016-09-20 Kambal ruling). The trigger is
+/// about the player who cast it ("that player", `StackItem::subject`). Mystic Remora and Kambal, Consul of Allocation print it.
+pub fn an_opponent_casts_a_noncreature_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, .. } if !q.chars(*spell).is(CardType::Creature) => an_opponent_casts_a_spell(q, me, event),
+        _ => None,
+    }
+}
+
 /// "Whenever a player casts a spell, if it's not their turn" (CR 601.2i, 603.2, 603.4): any player's spell cast (not a copy,
 /// CR 707.10), the ability's controller included, judged by whose turn it is as it is cast. The condition is the intervening
 /// "if" (CR 603.4); a turn cannot change while the ability waits on the stack, so the check as it resolves (CR 603.4) holds
