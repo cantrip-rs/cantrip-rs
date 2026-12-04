@@ -2928,7 +2928,10 @@ Watch's "spells from exile", Heartwood Crafter's "can't be spent to cast spells 
 `Subtypes(SubtypeSpells)` only for casting a spell with one of up to two subtypes, a creature spell where it says so,
 uncounterable where it says so, and where it says so also for activating an ability of a source with one of them
 (`SubtypeSpells::abilities`: Flamebraider's Elementals, Eclipsed Realms' chosen type; `ManaPayment::Ability` carries the
-source's subtypes) (Desolation of Smaug and Sarkhan, Fireblood's Dragon spells, Maelstrom of the Spirit
+source's subtypes), and where it says so only a colorless spell and an ability of a colorless source (`SubtypeSpells::colorless`,
+CR 105.2c: Eldrazi Temple's "colorless Eldrazi"; `ManaPayment::Spell` and `ManaPayment::Ability` carry the layers' colors,
+the spell's on the stack - a devoid card's none, an effect's color counted - and the source's as the ability is activated)
+(Desolation of Smaug and Sarkhan, Fireblood's Dragon spells, Maelstrom of the Spirit
 Dragon's Dragon or Omen spells, Unclaimed Territory, Pillar of Origins and Cavern of Souls' creature spell of the chosen
 type), `NonSpells(types)` only for casting a spell with none of the card types (Chandra, Chill of Compliance and Narset
 of the Ancient Way's "a noncreature spell": an artifact creature spell is a creature spell), `ManaValue(ManaValueSpells)`

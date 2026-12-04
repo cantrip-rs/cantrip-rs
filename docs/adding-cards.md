@@ -496,7 +496,9 @@ asked at sorcery speed (it may be paid anyway) and owed without asking when the 
   `ManaRestriction::Subtypes(..)` "spend this mana only to cast [subtype] [creature] spells" (`SubtypeSpells::of(Dragon)`,
   `::either(Dragon, Omen)`, `SubtypeSpells::CHOSEN_TYPE_CREATURE` for "a creature spell of the chosen type",
   `.uncounterable()` for Cavern of Souls, `.or_abilities()` for "or activate abilities of [subtype] sources",
-  `.or_abilities_of_permanents()` for "or activate abilities of [subtype]s" (Smokebraider),
+  `.or_abilities_of_permanents()` for "or activate abilities of [subtype]s" (Smokebraider), `.colorless()` for "colorless
+  [subtype] spells ... abilities of colorless [subtype]s" (Eldrazi Temple:
+  `SubtypeSpells::of(Subtype::Eldrazi).colorless().or_abilities_of_permanents()`),
   `SubtypeSpells::CHOSEN_TYPE_SPELLS_OR_ABILITIES` for Eclipsed Realms, `CHOSEN_TYPE_CREATURE_SPELLS_OR_ABILITIES` for Secluded
   Courtyard), `ManaRestriction::NONCREATURE_SPELLS` "spend this mana only to cast a noncreature
   spell", `ManaRestriction::mana_value_at_least(4)` "spells with mana value 4 or greater" (and `mana_value_at_least_or_x(5)`

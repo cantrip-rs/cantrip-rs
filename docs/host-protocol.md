@@ -276,6 +276,14 @@ to turn a creature face up (`TurningCreaturesFaceUp`: the permanent is a creatur
 `ManaSpendFilterView` of that name; "an enchantment spell, unlock a door, or turn a permanent face up" (Creeping Peeper) is the
 one union `EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp`. Mana that may be spent only to cast face-down spells (`FaceDownSpells`, CR 708.4) is that filter, and "cast a face-down spell or turn a creature face up" (Tin Street Gossip) the union `FaceDownSpellsOrTurningCreaturesFaceUp`; mana that may be spent only to cast creature spells with a least mana value, or with {X} in their mana costs (Helga, Skittish Seer), is `CreatureManaValueOrXSpells` with the number in `spend_mana_value`, as `ManaValueSpells` and `ManaValueOrXSpells` have it. Version 245.
 
+**Mana for colorless spells of a subtype.** Mana that may be spent only to cast colorless spells of a subtype or activate
+abilities of colorless permanents of it (CR 106.6, 105.2c, 109.2: Eldrazi Temple's "Spend this mana only to cast colorless
+Eldrazi spells or activate abilities of colorless Eldrazi") is the `ManaSpendFilterView`
+`ColorlessSubtypeSpellsOrAbilitiesOfPermanents`, with the subtypes beside it as for `SubtypeSpells`. The spell is colorless
+as it is on the stack, an ability's source as the ability is activated - the layers' colors, an effect's color counted. The
+pool chip reads "colorless eldrazi spells & battlefield abilities", its tooltip "Spend this mana only to cast colorless
+Eldrazi spells or activate abilities of colorless Eldrazi permanents on the battlefield." Version 249.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -454,3 +462,5 @@ Protocol 243 adds `Pawprints` (key 14) to `ChooseModesPromptMessage` (see **Pawp
 Protocol 244 adds the Room-spells-and-unlocking-doors mana spend filter (`SubtypeSpellsOrUnlockingDoors`, CR 106.6, 709.5e); prior filter values are unchanged.
 
 Protocol 245 adds the `EnchantmentSpells`, `UnlockingDoors`, `TurningFaceUp`, `TurningCreaturesFaceUp`, `EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp`, `FaceDownSpells`, `FaceDownSpellsOrTurningCreaturesFaceUp` and `CreatureManaValueOrXSpells` mana spend filters (CR 106.6, 116.2, 702.37e, 708.4, 709.5e); prior filter values are unchanged.
+
+Protocol 249 adds the colorless-spells-of-a-subtype mana spend filter (`ColorlessSubtypeSpellsOrAbilitiesOfPermanents`, CR 106.6, 105.2c, 109.2); prior filter values are unchanged.

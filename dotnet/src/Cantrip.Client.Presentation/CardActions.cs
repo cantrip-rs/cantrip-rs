@@ -707,6 +707,8 @@ public sealed class CardActions
         ManaSpendFilterView.SubtypeCreatureSpells => $"{Subtypes(subtypes)} creature spells",
         ManaSpendFilterView.SubtypeSpellsOrAbilities => $"{Subtypes(subtypes)} spells and abilities of {Subtypes(subtypes)} sources",
         ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents => $"{Subtypes(subtypes)} spells and abilities of {Subtypes(subtypes)} permanents",
+        ManaSpendFilterView.ColorlessSubtypeSpellsOrAbilitiesOfPermanents =>
+            $"colorless {Subtypes(subtypes)} spells and abilities of colorless {Subtypes(subtypes)} permanents",
         ManaSpendFilterView.SubtypeSpellsOrEquipAbilities => $"{Subtypes(subtypes)} spells and equip abilities",
         ManaSpendFilterView.SubtypeSpellsOrUnlockingDoors => $"{Subtypes(subtypes)} spells and unlocking doors",
         ManaSpendFilterView.EnchantmentSpells => "enchantment spells",

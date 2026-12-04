@@ -407,6 +407,9 @@ pub enum ManaSpendFilterView {
     /// Creature spells with the mana value named beside it or greater, or with {X} in their mana costs: "creature spells with
     /// mana value 4 or greater or creature spells with {X} in their mana costs" (Helga, Skittish Seer).
     CreatureManaValueOrXSpells,
+    /// Colorless spells with one of the subtypes named beside it, or abilities of colorless permanents with one (CR 105.2c,
+    /// 109.2): "colorless Eldrazi spells or ... abilities of colorless Eldrazi" (Eldrazi Temple).
+    ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

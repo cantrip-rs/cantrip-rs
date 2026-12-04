@@ -133,6 +133,15 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             }
         }
         r if r == ManaRestriction::NONCREATURE_SPELLS => ManaSpendFilterView::NoncreatureSpells,
+        // Colorless spells of the subtypes, or abilities of colorless permanents of them (Eldrazi Temple's), the one colorless
+        // form a card prints (`ManaRestriction::is_known`).
+        ManaRestriction::Subtypes(s) if s.colorless => {
+            subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
+            match (s.creature, s.abilities, s.equip, s.unlock) {
+                (false, Some(AbilitiesOf::Permanents), false, false) => ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
+                _ => panic!("a mana restriction the wire has no word for: {}", restriction.name()),
+            }
+        }
         // Equipment spells or equip abilities: the equip abilities come with no other kind of ability or creature limit.
         ManaRestriction::Subtypes(s) if s.equip && !s.creature && s.abilities.is_none() => {
             subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
@@ -253,6 +262,7 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             | ManaSpendFilterView::SubtypeSpellsOrAbilitiesOfPermanents
             | ManaSpendFilterView::SubtypeSpellsOrEquipAbilities
             | ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors
+            | ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents
     ) {
         let mut named = SubtypeSet::NONE;
         for name in subtypes {
@@ -262,12 +272,15 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             subtypes: named,
             chosen: false,
             creature: matches!(filter, ManaSpendFilterView::SubtypeCreatureSpells | ManaSpendFilterView::SubtypeCreatureSpellsOrAbilities),
+            colorless: filter == ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
             uncounterable: effect == ManaSpendEffectView::CantBeCountered,
             equip: filter == ManaSpendFilterView::SubtypeSpellsOrEquipAbilities,
             unlock: filter == ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors,
             abilities: match filter {
                 ManaSpendFilterView::SubtypeSpellsOrAbilities | ManaSpendFilterView::SubtypeCreatureSpellsOrAbilities => Some(AbilitiesOf::Sources),
-                ManaSpendFilterView::SubtypeSpellsOrAbilitiesOfPermanents => Some(AbilitiesOf::Permanents),
+                ManaSpendFilterView::SubtypeSpellsOrAbilitiesOfPermanents | ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents => {
+                    Some(AbilitiesOf::Permanents)
+                }
                 _ => None,
             },
         }));

@@ -743,6 +743,8 @@ public sealed partial class MainPage
         (ManaSpendFilterView.SubtypeSpellsOrUnlockingDoors, _) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells & unlocking doors",
         (ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents, _) =>
             $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells & battlefield {CardActions.Subtypes(subtypes).ToLowerInvariant()} abilities",
+        (ManaSpendFilterView.ColorlessSubtypeSpellsOrAbilitiesOfPermanents, _) =>
+            $"colorless {CardActions.Subtypes(subtypes).ToLowerInvariant()} spells & battlefield abilities",
         (ManaSpendFilterView.SubtypeSpells, ManaSpendEffectView.CantBeCountered) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells · uncounterable",
         (ManaSpendFilterView.SubtypeSpells, _) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells",
         (ManaSpendFilterView.SubtypeCreatureSpells, ManaSpendEffectView.CantBeCountered) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} creatures · uncounterable",
@@ -827,6 +829,9 @@ public sealed partial class MainPage
             ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents =>
                 $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} spells or activate abilities of {CardActions.Subtypes(subtypes)} "
                 + "permanents on the battlefield.",
+            ManaSpendFilterView.ColorlessSubtypeSpellsOrAbilitiesOfPermanents =>
+                $"Spend this mana only to cast colorless {CardActions.Subtypes(subtypes)} spells or activate abilities of colorless "
+                + $"{CardActions.Subtypes(subtypes)} permanents on the battlefield.",
             ManaSpendFilterView.CreatureSpells => "Spend this mana only to cast creature spells.",
             ManaSpendFilterView.InstantOrSorcerySpells => "Spend this mana only to cast instant or sorcery spells.",
             ManaSpendFilterView.ActivatedAbilities => "Spend this mana only to activate abilities.",

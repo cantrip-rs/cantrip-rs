@@ -22,7 +22,7 @@ namespace Cantrip.Protocol;
 public sealed class PlayerView
 {
     /// <summary>Protocol version, checked at the handshake so mismatched builds fail loudly.</summary>
-    public const int ProtocolVersion = 248;
+    public const int ProtocolVersion = 249;
 
     [Key(0)]
     public int Version { get; set; } = ProtocolVersion;
@@ -224,7 +224,8 @@ public sealed class RestrictedManaView
     /// <summary>
     /// For <see cref="ManaSpendFilterView.SubtypeSpells"/>, <see cref="ManaSpendFilterView.SubtypeCreatureSpells"/>,
     /// <see cref="ManaSpendFilterView.SubtypeSpellsOrAbilities"/>, <see cref="ManaSpendFilterView.SubtypeCreatureSpellsOrAbilities"/>
-    /// <see cref="ManaSpendFilterView.SubtypeSpellsOrEquipAbilities"/> and <see cref="ManaSpendFilterView.SubtypeSpellsOrUnlockingDoors"/>:
+    /// <see cref="ManaSpendFilterView.SubtypeSpellsOrEquipAbilities"/>, <see cref="ManaSpendFilterView.SubtypeSpellsOrUnlockingDoors"/>
+    /// and <see cref="ManaSpendFilterView.ColorlessSubtypeSpellsOrAbilitiesOfPermanents"/>:
     /// the subtypes, any one of which the spell (or the ability's source) must have ("Dragon", "Omen"). Empty for a chosen
     /// type never chosen, which nothing has.
     /// </summary>

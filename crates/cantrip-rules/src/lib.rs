@@ -36,6 +36,8 @@ mod repeated_option_tests;
 #[cfg(test)]
 mod legendary_mana_tests;
 #[cfg(test)]
+mod colorless_eldrazi_mana_tests;
+#[cfg(test)]
 mod as_transforms_tests;
 #[cfg(test)]
 mod daybound_copy_tests;

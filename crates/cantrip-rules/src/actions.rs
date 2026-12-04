@@ -4312,7 +4312,7 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
             };
             if def.cost.mana.x == 0 && judged != Judged::Nested && (cost.mana != ManaCost::ZERO || ways().any(|m| m != ManaCost::ZERO)) {
                 let a = available_without(cx, player, def.cost.tap.then_some(id), ManaWindow::Payment);
-                let payer = ability_payment(cx, id, chars.types, chars.subtypes, false);
+                let payer = ability_payment(cx, id, &chars, false);
                 let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating(payer));
                 let covers = |way: ManaCost| change_any(cx, &changers, player, costed, def.cost.mana.plus(&way), None, &[], None, &mut |cost, least| {
                     let cost = at_least(cost, least);
@@ -4425,7 +4425,7 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
             if cost.mana.x == 0 && cost.mana != ManaCost::ZERO && judged != Judged::Nested {
                 let available = available_without(cx, player, None, ManaWindow::Payment);
                 let chars = cx.chars(id);
-                let payer = ability_payment(cx, id, chars.types, chars.subtypes, false);
+                let payer = ability_payment(cx, id, &chars, false);
                 let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating(payer));
                 if !change_any(cx, &changers, player, costed, a.cost.mana, None, &[], None, &mut |cost, least| {
                     let cost = at_least(cost, least);
@@ -7230,7 +7230,7 @@ fn affordable_with(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, c
         let (on_any, on) = if any_type_part(mana_cost) { mana_cost_share_judged(cx, player, source, cx.card(cx.s().obj(source).card), mana_cost) } else { (AnyMana::No, ManaCost::ZERO) };
         a.covers_for(&as_paid_on(any, on_any, &on, cost), &spell_payment(cx, player, source, a.names_subtypes()))
     } else {
-        a.covers_for(cost, &ability_payment(cx, source, chars.types, chars.subtypes, false))
+        a.covers_for(cost, &ability_payment(cx, source, &chars, false))
     }
 }
 
@@ -7676,7 +7676,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
                 combination: one_color > 1 && !def.any_color && def.mana_capability.is_none(),
                 restriction: def.restricted.filter(|r| r.limits()).map(|r| restriction_from(cx, id, r, by)),
                 cost: ManaCost { x: 0, ..cost.mana },
-                source: ability_payment(cx, id, chars.types, chars.subtypes, false),
+                source: ability_payment(cx, id, &chars, false),
                 extra: [0; 6],
                 produced: 0,
                 tapped: false,
@@ -8171,21 +8171,37 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     let from = cx.s().obj(card).zone.kind();
     let commander = cx.s().obj(card).commander && cx.s().obj(card).owner == player;
     if !a.names_subtypes() {
-        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, legendary, mana_value, x, from, commander, card, face_down };
+        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, commander, card, face_down };
     }
     let mut subtypes = def.subtypes;
     // Those of the spell it would be on the stack, where they could be other than the card's where it is (`SpellsAsCast`):
     // Cavern of Souls's "a creature spell of the chosen type" finds a Vampire in the creature The Tomb of Aclazotz casts.
+    // Its colors likewise (CR 105.2, 202.2): the spell's, else the card's where it is as the face it is cast as, judged face up
+    // (`chars_as_cast`'s), an effect's color counted (Painter's Servant's) - else the face's own.
     let itself = std::ptr::eq(def, whole);
-    match spell_chars(cx, card, if itself { None } else { face_of(cx, card, def) }) {
-        Some(spell) => subtypes = subtypes.union(spell.subtypes),
-        None if itself => subtypes = subtypes.union(cx.chars(card).subtypes),
-        None => {}
-    }
+    let face = if itself { None } else { face_of(cx, card, def) };
+    let colors = match spell_chars(cx, card, face) {
+        Some(spell) => {
+            subtypes = subtypes.union(spell.subtypes);
+            spell.colors
+        }
+        None => {
+            let _face_up = layers::judged_face_up(cx.s(), card);
+            match face {
+                None if itself => {
+                    let chars = cx.chars(card);
+                    subtypes = subtypes.union(chars.subtypes);
+                    chars.colors
+                }
+                Some(face) => layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, face).colors,
+                None => def.colors(),
+            }
+        }
+    };
     if def.keywords.has(Keyword::Changeling) && (def.types.has(CardType::Creature) || def.types.has(CardType::Kindred)) {
         subtypes = Subtype::CREATURE_TYPES.into_iter().fold(subtypes, SubtypeSet::with);
     }
-    ManaPayment::Spell { types, subtypes, legendary, mana_value, x, from, commander, card, face_down }
+    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, commander, card, face_down }
 }
 
 /// What a static ability lets `player` spend as though it were mana of another kind to cast `card` as `def` (CR 609.4b:
@@ -8253,7 +8269,7 @@ impl Available {
         // A spell whose X is still to be announced (CR 601.2b) has the larger mana value the larger X is (CR 202.3e):
         // mana for spells of a mana value or greater may pay for it at an X that brings it there (Ashling, Rimebound's
         // mana and a {X}{R} spell), each X costing its {X} symbols more.
-        let ManaPayment::Spell { types, subtypes, legendary, mana_value, x, from, commander, card, face_down } = *payment else { return false };
+        let ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, commander, card, face_down } = *payment else { return false };
         let complex = self.complex.iter().flat_map(|(alternatives, _)| alternatives).filter_map(|a| a.restriction);
         let Some(most) = self.restricted.iter().map(|&(r, ..)| r).chain(complex).filter_map(|r| r.least_mana_value()).max() else { return false };
         if cost.x == 0 || mana_value >= most as u32 {
@@ -8265,7 +8281,7 @@ impl Available {
             let more = cost.plus_x(n * per, cost.x_mana);
             self.covers_as(
                 &more,
-                &ManaPayment::Spell { types, subtypes, legendary, mana_value: mana_value + n * per, x, from, commander, card, face_down },
+                &ManaPayment::Spell { types, subtypes, colors, legendary, mana_value: mana_value + n * per, x, from, commander, card, face_down },
             )
         })
     }
@@ -9274,7 +9290,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 .flatten();
             let a = judged.then(|| own.as_ref().unwrap_or_else(|| available.get_or_init(|| self::available(cx, player))));
             // A special action is no ability, so mana limited to activating abilities can't pay for it (CR 116.2, 106.6).
-            let payment = if def.special_action { payment_for(cx, player, id, special_action_paying(cx, ability)) } else { ability_payment(cx, id, chars.types, chars.subtypes, def.equip) };
+            let payment = if def.special_action { payment_for(cx, player, id, special_action_paying(cx, ability)) } else { ability_payment(cx, id, &chars, def.equip) };
             // `life`: what the cost pays in life beside its mana, which its Phyrexian symbols paid with life are judged with.
             let covered = |a: &Available, owed: ManaCost, life: u32, targets: &[Target]| {
                 let owed = at_least_x(with_defined_x(cx, &asker, def, x_mana, owed, targets), def.x_cant_be_zero);
@@ -15348,7 +15364,7 @@ fn activate(
     // the stack (CR 602.2a, 113.7a), before any cost is paid - a cost that sacrifices or exiles it, or a mana ability
     // activated while paying that does (CR 601.2g-h), leaves it the source it was.
     let chars = cx.chars(source);
-    let paying = ability_payment(cx, source, chars.types, chars.subtypes, def.equip);
+    let paying = ability_payment(cx, source, &chars, def.equip);
     // CR 602.2a, 701.27f: put on the stack now, before its costs are paid; a slot counted by X reads the X announced.
     item.counted = item.x;
     item.since = cx.g.log.len() as u32;
@@ -15920,7 +15936,7 @@ fn activate_mana_as(
     // And what mana paying its own mana cost pays for: the source as it is activated, before {T} or "exile this" is paid
     // (CR 602.2a, 113.7a, 601.2h: those costs may be paid in any order).
     let chars = cx.chars(source);
-    let paying = ability_payment(cx, source, chars.types, chars.subtypes, false);
+    let paying = ability_payment(cx, source, &chars, false);
 
     // CR 601.2b by way of 602.2b, 605.3a: the way of paying a cost that names a choice ("{T}, Forage") is chosen first, as
     // for any activated ability; its mana joins the total below and its other parts are paid with the rest of the cost.
@@ -18004,11 +18020,13 @@ fn record_spent(cx: &mut Cx, player: PlayerId, on: ObjectId, cast: bool, taken: 
     }
 }
 
-/// Activating an ability of `source`, which has these card types and subtypes as it is activated (CR 602.2b, 605.3a), as
-/// far as restricted mana is concerned: and whether it is a permanent, for "abilities of [type]s" (CR 109.2), or a card in
-/// another zone, which only "abilities of [type] sources" reads (CR 109.2c); and whether it is an equip ability (CR 702.6a).
-fn ability_payment(cx: &Cx, source: ObjectId, types: TypeSet, subtypes: SubtypeSet, equip: bool) -> ManaPayment {
-    ManaPayment::Ability { source: types, subtypes, on_battlefield: cx.s().obj(source).zone.is(ZoneKind::Battlefield), equip }
+/// Activating an ability of `source`, which has these characteristics as it is activated (CR 602.2b, 605.3a), as far as
+/// restricted mana is concerned: its card types, subtypes and colors ("abilities of colorless Eldrazi", CR 105.2c); and
+/// whether it is a permanent, for "abilities of [type]s" (CR 109.2), or a card in another zone, which only "abilities of
+/// [type] sources" reads (CR 109.2c); and whether it is an equip ability (CR 702.6a).
+fn ability_payment(cx: &Cx, source: ObjectId, chars: &Chars, equip: bool) -> ManaPayment {
+    let on_battlefield = cx.s().obj(source).zone.is(ZoneKind::Battlefield);
+    ManaPayment::Ability { source: chars.types, subtypes: chars.subtypes, colors: chars.colors, on_battlefield, equip }
 }
 
 /// What paying for `source` is, as far as restricted mana is concerned (CR 106.6): casting it, when it is a spell on the
@@ -18045,14 +18063,16 @@ fn spending_for(cx: &Cx, source: ObjectId, purpose: Paying) -> SpendingFor {
 
 /// Casting `spell`, a spell on the stack, as it is there (CR 601.2g): its card types, supertypes, mana value with X as
 /// announced (CR 202.3e: 0 for a copy with no mana cost or of a back face, CR 707.9b, 202.3b, and for a face-down spell,
-/// CR 708.4; the cast half's alone, CR 709.3b), whether its mana cost has {X} and the zone it was cast from (CR 601.2a); its
-/// subtypes only `with_subtypes`, where some mana at hand is limited by them.
+/// CR 708.4; the cast half's alone, CR 709.3b), whether its mana cost has {X} and the zone it was cast from (CR 601.2a), its
+/// colors (CR 105.2: a face-down spell's none, CR 708.2); its subtypes only `with_subtypes`, where some mana at hand is
+/// limited by them.
 fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subtypes: bool) -> ManaPayment {
     let chars = cx.chars(spell);
     let subtypes = if with_subtypes { chars.subtypes } else { SubtypeSet::NONE };
     ManaPayment::Spell {
         types: chars.types,
         subtypes,
+        colors: chars.colors,
         legendary: chars.supertypes.legendary,
         mana_value: cx.mana_value(spell),
         x: cx.mana_cost(spell).x > 0,
@@ -20508,6 +20528,7 @@ mod tests {
     const CREATURE_SPELL: ManaPayment = ManaPayment::Spell {
         types: TypeSet::of(&[CardType::Creature]),
         subtypes: SubtypeSet::NONE,
+        colors: ColorSet::NONE,
         legendary: false,
         mana_value: 2,
         x: false,
