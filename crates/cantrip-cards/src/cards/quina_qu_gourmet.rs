@@ -1,15 +1,14 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects;
-use cantrip_mechanics::replacements::tokens_under_your_control;
+use cantrip_mechanics::replacements::{plus_one, tokens_under_your_control};
 use cantrip_oracle as oracle;
 
 /// "... those tokens plus a 1/1 green Frog creature token are created instead" (CR 614.1a): one Frog more in the same
-/// event, however many kinds of token it makes (`Plus::one`). It is created as they are, so what the effect
+/// event, however many kinds of token it makes (`replacements::plus_one`). It is created as they are, so what the effect
 /// says of them - tapped, attacking, exiled later - says it of the Frog too, but it has none of their abilities
 /// (ruling 2025-06-06). The Frog is what Quina's text says now (CR 612.4, 612.2a): Artificial Evolution's Goblin.
 fn plus_a_frog(q: &dyn Query, me: &Asker, _: &TokenCreation) -> Vec<Plus> {
-    let frog = q.card_id(&FROG);
-    vec![Plus::one(frog, q.token_copy(frog, me.source))]
+    vec![plus_one(q, me, &FROG)]
 }
 
 /// "Sacrifice a Frog" (CR 701.21a, 205.3m): the creature type read through Quina's words (CR 612). Only a permanent its

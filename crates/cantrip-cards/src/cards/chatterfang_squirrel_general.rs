@@ -1,14 +1,13 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::tokens_under_your_control;
+use cantrip_mechanics::replacements::{plus_that_many, tokens_under_your_control};
 use cantrip_mechanics::{targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "... those tokens plus that many 1/1 green Squirrel creature tokens are created instead" (CR 614.1a): as many Squirrels as
-/// the group it applied to makes (`Plus::that_many`), created as the others are (tapped, attacking), without their abilities
-/// (rulings 2021-06-18). The Squirrel is what Chatterfang's text says now (CR 612.4, 612.2a).
+/// the group it applied to makes (`replacements::plus_that_many`), created as the others are (tapped, attacking), without their
+/// abilities (rulings 2021-06-18). The Squirrel is what Chatterfang's text says now (CR 612.4, 612.2a).
 fn plus_that_many_squirrels(q: &dyn Query, me: &Asker, t: &TokenCreation) -> Vec<Plus> {
-    let squirrel = q.card_id(&tokens::SQUIRREL);
-    vec![Plus::that_many(squirrel, q.token_copy(squirrel, me.source), t.count)]
+    vec![plus_that_many(q, me, &tokens::SQUIRREL, t.count)]
 }
 
 /// "Sacrifice X Squirrels" (CR 701.21a): the creature type read through Chatterfang's words (CR 612).

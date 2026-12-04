@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::tokens_under_your_control;
+use cantrip_mechanics::replacements::{plus_that_many, tokens_under_your_control};
 use cantrip_mechanics::tokens;
 use cantrip_oracle as oracle;
 
@@ -26,18 +26,12 @@ fn a_clue_instead(q: &dyn Query, me: &Asker, p: &mut Proposal) {
 }
 
 /// "... one of each": with each Clue, a predefined Food and a predefined Treasure (CR 111.10b, 111.10a) in the same event
-/// (`Plus::that_many`), so N tokens become N of each (the rulings) - a token of two of the kinds (a Food Clue) is still one
+/// (`plus_that_many`), so N tokens become N of each (the rulings) - a token of two of the kinds (a Food Clue) is still one
 /// token, so one of each. They meet the other replacement effects not yet applied (CR 616.1f), a second Manufactor among
 /// them - three times as many of each - but never this one again (CR 614.5). Making a Clue this way is not investigating
 /// (the rulings): the tokens are only created.
 fn and_a_food_and_a_treasure(q: &dyn Query, me: &Asker, t: &TokenCreation) -> Vec<Plus> {
-    [&tokens::FOOD, &tokens::TREASURE]
-        .into_iter()
-        .map(|def| {
-            let id = q.card_id(def);
-            Plus::that_many(id, q.token_copy(id, me.source), t.count)
-        })
-        .collect()
+    vec![plus_that_many(q, me, &tokens::FOOD, t.count), plus_that_many(q, me, &tokens::TREASURE, t.count)]
 }
 
 pub static CARD: CardDef = CardDef {

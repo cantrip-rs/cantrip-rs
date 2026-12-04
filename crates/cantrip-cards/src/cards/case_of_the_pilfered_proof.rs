@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{lands, replacements::tokens_under_your_control, solved, targets, tokens, triggers};
+use cantrip_mechanics::{lands, replacements::{plus_one, tokens_under_your_control}, solved, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever a Detective you control enters or is turned face up" (CR 603.6a, 708.8, 205.3): a Detective under your control as it
@@ -33,10 +33,9 @@ fn tokens_under_your_control_while_solved(q: &dyn Query, me: &Asker, proposal: &
 }
 
 /// "... those tokens plus a Clue token are created instead" (CR 614.1a): one Clue more in the same event, however many kinds of token it
-/// makes (`Plus::one`).
+/// makes (`replacements::plus_one`).
 fn plus_a_clue(q: &dyn Query, me: &Asker, _: &TokenCreation) -> Vec<Plus> {
-    let clue = q.card_id(&tokens::CLUE);
-    vec![Plus::one(clue, q.token_copy(clue, me.source))]
+    vec![plus_one(q, me, &tokens::CLUE)]
 }
 
 pub static CARD: CardDef = CardDef {

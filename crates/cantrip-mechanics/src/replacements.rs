@@ -97,6 +97,26 @@ pub fn artifact_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Artifact))
 }
 
+/// "... those tokens plus a [token] are created instead" (CR 614.1a): one `token` for the event (`Plus::one`), the token
+/// the text of the replacement's source names now. "A token's subtypes and rules text are defined by the spell or ability
+/// that created the token. A text-changing effect that affects a token can change these characteristics" (CR 612.4), and
+/// the creature type that names a token is a word such an effect changes (CR 612.2a): Artificial Evolution turns Quina's
+/// Frog into a Goblin. Its copy values are decided here, once (`Query::token_copy`), so no card can leave them out.
+/// Peregrin Took, Quina, Qu Gourmet, Case of the Pilfered Proof and Worldwalker Helm print it.
+pub fn plus_one(q: &dyn Query, me: &Asker, token: &'static CardDef) -> Plus {
+    let id = q.card_id(token);
+    Plus::one(id, q.token_copy(id, me.source))
+}
+
+/// "... those tokens plus that many [tokens] are created instead" (CR 614.1a): `count` of `token` for the group the effect
+/// applied to (`Plus::that_many`), the token the text of the replacement's source names now (CR 612.4, 612.2a), as
+/// `plus_one`. Chatterfang, Squirrel General (its Squirrels) and Academy Manufactor (a Food and a Treasure for each Clue)
+/// print it.
+pub fn plus_that_many(q: &dyn Query, me: &Asker, token: &'static CardDef, count: u32) -> Plus {
+    let id = q.card_id(token);
+    Plus::that_many(id, q.token_copy(id, me.source), count)
+}
+
 /// "... twice that many of those tokens are created instead." Plain arithmetic: the core hands an effect no more tokens than a
 /// creation makes a player (`MOST_TOKENS_A_PLAYER_CONTROLS`, RX-11).
 fn twice_that_many_tokens(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {

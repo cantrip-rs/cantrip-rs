@@ -1,16 +1,15 @@
 use cantrip_api::*;
 use cantrip_mechanics::copy::create_token_copy_of_target;
-use cantrip_mechanics::replacements::artifact_tokens_under_your_control;
+use cantrip_mechanics::replacements::{artifact_tokens_under_your_control, plus_one};
 use cantrip_mechanics::targets;
 use cantrip_mechanics::tokens::MAP;
 use cantrip_oracle as oracle;
 
 /// "... instead create those tokens plus an additional Map token" (CR 614.1a): one Map more in the same event, however many
-/// kinds of artifact token it makes (`Plus::one`). The Map is created as they are, so what the effect says of them
+/// kinds of artifact token it makes (`replacements::plus_one`). The Map is created as they are, so what the effect says of them
 /// says it of the Map too. It is the Map token Worldwalker Helm's text names now (CR 612.4, 612.2a).
 fn plus_a_map(q: &dyn Query, me: &Asker, _: &TokenCreation) -> Vec<Plus> {
-    let map = q.card_id(&MAP);
-    vec![Plus::one(map, q.token_copy(map, me.source))]
+    vec![plus_one(q, me, &MAP)]
 }
 
 pub static CARD: CardDef = CardDef {
