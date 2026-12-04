@@ -1,5 +1,4 @@
-# With no nonland card among the top three (two Islands and a Forest) there is nothing to choose, so the choice is empty (the player
-# is asked only so as to see the cards): nothing is plotted and all three cards go into hand.
+# The top three cards are lands, so none can be plotted and all three go into hand.
 
 [Bot1 Deck]
 Mox Ruby
@@ -32,6 +31,6 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Make Your Own Luck.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Choose()
-? Exile.Count = 0
-? Bot1.Hand = Forest; Forest; Island; Island
+[Expect]
+Exile.Count = 0
+Bot1.Hand = Forest; Forest; Island; Island
