@@ -1,0 +1,37 @@
+# Guardian Angel with X=0 makes no shield (CR 615.7: a shield of 0 prevents nothing), so when Shock would deal damage to
+# Bot1 only Healing Salve's shield applies, and Bot1 is not asked which of two applies first (CR 616.1).
+[Bot1 Deck]
+Guardian Angel
+Healing Salve
+Shock
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Guardian Angel.Cast(Bot1; X: 0)
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Prevent the next 3 damage)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+! Bot1.Replace
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20

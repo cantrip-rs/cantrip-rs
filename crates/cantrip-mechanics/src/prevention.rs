@@ -131,6 +131,9 @@ pub fn prevent_damage_by_target_then_toughness_equal_to_mana_value(g: &mut dyn G
 /// Makes the prevention effect the resolving spell or ability's card lists `index`th in its `granted_preventions`, of damage
 /// to `to` (`Target::None` for damage to anyone), until end of turn: all of it, or the next N (CR 615.7).
 pub fn this_turn(g: &mut dyn Game, item: &StackItem, to: Target, index: u8, shield: Shield) {
+    if shield == Shield::Next(0) {
+        return;
+    }
     let affected = to.object().unwrap_or(item.object);
     // The definition is the card's whose spell or ability this is: the face that is up, if it is a permanent's.
     let card = item.ability.card;
