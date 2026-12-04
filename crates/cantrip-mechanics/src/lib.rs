@@ -724,6 +724,29 @@ pub fn connive_n(g: &mut dyn Game, creature: ObjectId, source: ObjectId, count: 
     Ok(())
 }
 
+/// Several permanents instructed to connive at the same time (CR 701.50c): the first player in APNAP order who controls one
+/// or more of those still to connive - or last controlled, for one no longer on the battlefield (CR 701.50b) - chooses one
+/// of them and it connives (`connive`), then again for the rest, one at a time, until every one has. A player who controls
+/// only one is not asked. One that has left the battlefield is offered too, as it last existed: it still connives. Lethal
+/// Scheme ("each creature that convoked this spell connives") and Change of Plans ("each of X target creatures you control
+/// connive") print it.
+pub fn connive_each(g: &mut dyn Game, permanents: &[ObjectId], source: ObjectId) -> Result<(), Suspend> {
+    const NEXT: select::Selection = select::Selection::new(select::Count::Exactly(1)).called("creature to connive next");
+    let mut left = permanents.to_vec();
+    while let Some(player) = g.state().apnap().find(|&p| left.iter().any(|&c| g.obj(c).controller == p)) {
+        let theirs: Vec<ObjectId> = left.iter().copied().filter(|&c| g.obj(c).controller == player).collect();
+        let next = if let [only] = theirs[..] {
+            only
+        } else {
+            let Some(&chosen) = choose::select(g, player, source, Purpose::Choose, theirs, NEXT)?.first() else { return Ok(()) };
+            chosen
+        };
+        left.retain(|&c| c != next);
+        connive(g, next, source)?;
+    }
+    Ok(())
+}
+
 /// "Exile [it], then return it to the battlefield transformed under [a player's] control" (CR 712.14a): Ajani,
 /// Nacatl Pariah, Fable of the Mirror-Breaker and The Legend of Roku print it. Nothing if the permanent has left the
 /// battlefield already, since the new object is not the one the ability means (CR 400.7).
