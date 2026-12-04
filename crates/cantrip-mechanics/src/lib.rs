@@ -22,6 +22,7 @@ pub mod dash;
 pub mod discover;
 pub mod combat;
 pub mod companion;
+pub mod compleated;
 pub mod conspire;
 pub mod copy;
 pub mod counters;

@@ -131,6 +131,8 @@ mod paid_alternative_tests;
 #[cfg(test)]
 mod phyrexian_life_tests;
 #[cfg(test)]
+mod compleated_tests;
+#[cfg(test)]
 mod spell_replacement_tests;
 #[cfg(test)]
 mod assist_tests;

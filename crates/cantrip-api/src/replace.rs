@@ -561,7 +561,9 @@ pub struct ReplacementDef {
     pub hint: &'static str,
     pub kind: ReplacementKind,
     /// It functions in every zone, on the move of its own card only: "if this card would be put into a graveyard from
-    /// anywhere" (CR 113.6b). Otherwise it functions while its source is on the battlefield (CR 604.1).
+    /// anywhere" (CR 113.6b). Otherwise it functions while its source is on the battlefield (CR 604.1). So does one that
+    /// changes only how its own permanent enters, judged as it would exist (CR 614.12): it is asked of the spell or card about
+    /// to become it, wherever that is - compleated's of the loyalty counters it enters with (`cantrip_mechanics::compleated`).
     pub own_everywhere: bool,
     pub applies: ReplacementApplies,
     pub apply: ReplacementApply,
