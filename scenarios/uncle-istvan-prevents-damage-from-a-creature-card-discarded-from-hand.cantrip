@@ -1,5 +1,4 @@
-# Trumpeting Carnosaur's "Discard this card: It deals 3 damage" is dealt by a creature card in the graveyard, not by a creature
-# (CR 109.2), so Uncle Istvan's prevention of damage by creatures does not apply and the 3 damage kills him.
+# Trumpeting Carnosaur remains a creature source for Uncle Istvan's static prevention after it is discarded (CR 609.7c).
 [Bot1 Deck]
 Black Lotus
 Mox Jet
@@ -22,5 +21,5 @@ Bot2.Hand.Trumpeting Carnosaur.Activate(Bot1.Battlefield.Uncle Istvan)
 Bot2.Pass
 Bot1.Pass
 [Expect]
-Bot1.Battlefield.Uncle Istvan = (absent)
+Bot1.Battlefield.Uncle Istvan.Damage = 0
 Bot2.Graveyard.Trumpeting Carnosaur.Power = 7

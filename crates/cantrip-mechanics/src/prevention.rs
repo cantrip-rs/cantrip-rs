@@ -34,7 +34,8 @@ pub const COMBAT_DAMAGE: GrantedPreventionDef = GrantedPreventionDef { hint: "pr
 /// one there as it last existed (a sacrificed Mogg Fanatic). A creature card in a hand or a graveyard is not a creature (a
 /// discarded Trumpeting Carnosaur), nor is a creature spell on the stack. A departed object's row keeps the zone it left from,
 /// and `Query::chars` reads it as it last existed there, or as it last existed phased in (CR 702.26b).
-/// Uncle Istvan and Eerie Interference print it.
+/// This is a resolved effect's reading (Eerie Interference); a static ability's prevention also applies to a creature card or
+/// spell off the battlefield (CR 609.7c), so Uncle Istvan asks the source's characteristics alone.
 pub fn damage_by_a_creature(q: &dyn Query, d: &DamageEvent) -> bool {
     let zone = q.state().obj(d.source).zone;
     (zone.is(ZoneKind::Battlefield) || zone.is(ZoneKind::PhasedOut)) && q.chars(d.source).is(CardType::Creature)
