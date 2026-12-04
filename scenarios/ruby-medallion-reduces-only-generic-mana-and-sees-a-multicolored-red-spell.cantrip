@@ -1,0 +1,52 @@
+# Ruby Medallion reduces only the generic part of a cost (CR 118.7a, ruling 2023-07-28), and a red-green spell is a red spell (CR 105.2).
+# Turn 3: Mox Ruby pays Lightning Bolt ({R}, no generic mana) and the pool is empty afterwards (a Bolt reduced to nothing would leave {R}); Bot2 is
+# at 17. Rhox Brute ({2}{R}{G}, red and green) then costs {1}{R}{G}: the Mountain, Mox Emerald and Mox Pearl pay it and nothing is left (unreduced
+# it could not be paid).
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Ruby Medallion
+Lightning Bolt
+Rhox Brute
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ruby Medallion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rhox Brute.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Rhox Brute.Power = 4
+Bot2.Life = 17

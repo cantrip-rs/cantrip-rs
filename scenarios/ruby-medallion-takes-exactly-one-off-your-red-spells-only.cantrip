@@ -1,0 +1,64 @@
+# Ruby Medallion (CR 601.2f, 118.7a): "Red spells you cast cost {1} less to cast". Turn 1: Mox Pearl and Mox Sapphire pay exactly its {2}.
+# Turn 3: Bot1's red Hill Giant ({3}{R}) costs {2}{R}: the Mountain, Mox Pearl and Mox Sapphire pay it and nothing is left (unreduced it could not
+# be paid; {2} off would leave one mana). The black Walking Corpse ({1}{B}) is not reduced: Mox Jet and Mox Emerald pay all of it (a reduced Corpse
+# would leave one). Turn 4: Bot2's own red Goblin Piker ({1}{R}) is not reduced - the Medallion is Bot1's - so both Mountains pay it in full.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Ruby Medallion
+Hill Giant
+Walking Corpse
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Goblin Piker
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ruby Medallion.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Corpse.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+? Bot2.Mana =
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Walking Corpse.Power = 2
+Bot2.Battlefield.Goblin Piker.Power = 2

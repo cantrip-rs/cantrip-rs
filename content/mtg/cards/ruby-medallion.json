@@ -1,0 +1,6 @@
+{
+  "name": "Ruby Medallion",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Red spells you cast cost {1} less to cast."
+}
