@@ -1,0 +1,11 @@
+{
+  "name": "Ornithopter of Paradise",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Thopter",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Flying\n{T}: Add one mana of any color.",
+  "keywords": [
+    "Flying"
+  ]
+}
