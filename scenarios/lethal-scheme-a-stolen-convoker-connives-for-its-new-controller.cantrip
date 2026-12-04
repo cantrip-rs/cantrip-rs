@@ -1,0 +1,60 @@
+# Lethal Scheme is cast with Memnite and Phyrexian Walker tapped for convoke (CR 702.51a), targeting Bot2's Ornithopter. In
+# response Bot2's Caught Red-Handed takes Memnite. Both convokers connive as Lethal Scheme resolves, one at a time in APNAP
+# order of their controllers (CR 701.50c), each by its own controller (CR 701.50a): Bot1's Walker draws an Island, which Bot1
+# discards, so it gets no counter; then Bot2 draws Lightning Bolt for Memnite and discards it, a nonland card, so Memnite -
+# under Bot2's control - gets the +1/+1 counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Memnite
+Phyrexian Walker
+Lethal Scheme
+Swamp
+Swamp
+Swamp
+Island
+Swamp x11
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Ornithopter
+Caught Red-Handed
+Island
+Island
+Island
+Lightning Bolt
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Lethal Scheme.Cast(Ornithopter; Convoke: Memnite, Phyrexian Walker)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Caught Red-Handed.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Choose(Island)
+Bot2.Choose(Lightning Bolt)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Lethal Scheme; Island
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Lightning Bolt; Ornithopter; Caught Red-Handed; Black Lotus

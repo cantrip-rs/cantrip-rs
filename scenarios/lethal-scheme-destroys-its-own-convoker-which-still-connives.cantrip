@@ -1,0 +1,52 @@
+# Browser
+# Lethal Scheme is cast with Memnite and Phyrexian Walker tapped for convoke (CR 702.51a) and targets one of Bot1's own
+# creatures, the convoker Memnite (Bot2's Ornithopter was a legal target too), which is destroyed (CR 701.8). Memnite
+# still connives as it last existed (the rulings, CR 701.50b): Bot1 chooses it first (CR 701.50c), draws Lightning Bolt and
+# discards it - a nonland card, but Memnite has left the battlefield, so no counter goes on anything. Then the Walker
+# connives, draws Dark Ritual and discards it, and gets the +1/+1 counter. Two cards are drawn in all. In the browser, Bot1's
+# page asks which creature connives next and offers both convokers in its choice window - the destroyed Memnite as it last
+# existed beside the Walker still on the battlefield - and Memnite is picked there by a click.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Memnite
+Phyrexian Walker
+Lethal Scheme
+Island
+Island
+Swamp
+Lightning Bolt
+Dark Ritual
+Swamp x10
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Lethal Scheme.Cast(Bot1.Battlefield.Memnite; Convoke: Phyrexian Walker, Memnite)
+Bot1.Pass
+? Bot1.Library.Count = 12
+? Client.Bot1.Prompt.Title = Lethal Scheme: choose a creature to connive next
+? Client.Bot1.Choices = Memnite; Phyrexian Walker
+Bot1.Choose(Memnite)
+Bot1.Choose(Lightning Bolt)
+? Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+Bot1.Choose(Dark Ritual)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Library.Count = 10
+Bot1.Graveyard = Lethal Scheme; Dark Ritual; Lightning Bolt; Memnite
+Bot1.Battlefield = Mox Jet; Mox Jet; Phyrexian Walker
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = 1

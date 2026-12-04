@@ -1,0 +1,76 @@
+# Bot2's March of the Machines makes Bot1's Sol Ring a 1/1 and Mind Stone a 2/2 artifact creature. Lethal Scheme is cast
+# with both tapped for convoke (CR 702.51a), paying its {2}, targeting Bot2's Memnite. In response Bot2 destroys March, then
+# Mind Stone, now a noncreature artifact. As Lethal Scheme resolves Memnite is destroyed, but "each creature that convoked
+# this spell" is judged as each convoker is now if it is still on the battlefield and as it last existed if not (CR 608.2h):
+# Sol Ring is on the battlefield and no longer a creature (CR 109.2), and Mind Stone left the battlefield as a noncreature,
+# so neither connives (CR 701.50a) - Bot1 draws nothing and discards nothing.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Mind Stone
+Lethal Scheme
+Swamp
+Swamp
+Island
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Memnite
+Sol Ring
+March of the Machines
+Plains
+Disenchant
+Plains
+Disenchant
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mind Stone.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.March of the Machines.Cast
+Bot2.Hand.Plains.Play
+Bot1.Hand.Swamp.Play
+Bot2.Hand.Plains.Play
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Mind Stone.Power = 2
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Lethal Scheme.Cast(Bot2.Battlefield.Memnite; Convoke: Sol Ring, Mind Stone)
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Hand.Disenchant.Cast(March of the Machines)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Mind Stone)
+? Bot1.Battlefield.Sol Ring.Types = Artifact
+? Bot1.Library.Count = 10
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Plains; Plains; Sol Ring
+Bot1.Graveyard = Lethal Scheme; Mind Stone
+Bot1.Battlefield.Sol Ring.Types = Artifact
+Bot1.Battlefield.Sol Ring.Counters.PlusOnePlusOne = (absent)
+Bot1.Library.Count = 10
+Bot1.Hand.Count = 4

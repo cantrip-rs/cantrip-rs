@@ -1,0 +1,7 @@
+{
+  "name": "Lethal Scheme",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDestroy target creature or planeswalker. Each creature that convoked this spell connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on that creature.)",
+  "convoke": true
+}

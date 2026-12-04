@@ -1,0 +1,58 @@
+# Lethal Scheme ({2}{B}{B}, convoke) is cast with Memnite and Phyrexian Walker tapped for convoke (CR 702.51a), paying
+# the {2}, and two Moxen paying {B}{B}: the pool is empty right after the cast. It can't target Bot2's Mox Pearl (not a
+# creature or planeswalker) and targets Bot2's Kobolds of Kher Keep, which is destroyed (CR 701.8). Then each creature
+# that convoked it connives (CR 701.50a): both are Bot1's, so Bot1 chooses the order (CR 701.50c) and puts Phyrexian
+# Walker first though Memnite was tapped first. The Walker's connive draws Lightning Bolt and discards it, a nonland card,
+# so the Walker gets the +1/+1 counter; Memnite's then draws an Island and discards it, so Memnite gets none. Bot1's
+# Ornithopter did not convoke and Bot2's Crimson Kobolds could not: neither connives, so Bot1 draws exactly two cards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Memnite
+Phyrexian Walker
+Ornithopter
+Lethal Scheme
+Swamp
+Swamp
+Lightning Bolt
+Island
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Kobolds of Kher Keep
+Crimson Kobolds
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Lethal Scheme.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Lethal Scheme.Cast(Kobolds of Kher Keep; Convoke: Memnite, Phyrexian Walker)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Library.Count = 12
+Bot1.Choose(Phyrexian Walker)
+Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Kobolds of Kher Keep
+Bot2.Battlefield = Crimson Kobolds; Mox Pearl
+Bot1.Library.Count = 10
+Bot1.Graveyard = Lethal Scheme; Island; Lightning Bolt
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phyrexian Walker.Toughness = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
