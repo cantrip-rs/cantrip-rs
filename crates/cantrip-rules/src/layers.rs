@@ -3303,20 +3303,40 @@ enum Control {
 /// (`Marks::control_base`). A source whose controller has left the game gives them nothing (CR 800.4a), and none applies to
 /// its own source.
 pub fn control_order(cards: &CardTable, state: &GameState, log: &[Record]) -> Vec<(ObjectId, PlayerId, bool)> {
-    control_order_holding(cards, state, log, &[])
+    control_order_waiting(cards, state, log, &|_, _| false).order
 }
 
-/// `control_order` with the permanents of `held` kept by the player beside each, whom no effect moves them from (CR 101.2: a
-/// change of control that can't happen, `ops::control_settled`): each is controlled by that player from the start, no
-/// effect applies to it, and what reads its controller - an effect whose source it is - reads that player. Each is reported
-/// as it stands, with the mark of an effect's control it has now.
-pub fn control_order_holding(cards: &CardTable, state: &GameState, log: &[Record], held: &[(ObjectId, PlayerId)]) -> Vec<(ObjectId, PlayerId, bool)> {
+/// Layer 2 as `control_order_waiting` leaves it.
+pub struct ControlOrder {
+    /// Each permanent, the player who controls it, and whether a control-changing effect applies to it.
+    pub order: Vec<(ObjectId, PlayerId, bool)>,
+    /// Each permanent whose `Marks::control_applied` moves on, and to what: the latest timestamp up to which every effect
+    /// that reached it applied.
+    pub applied: Vec<(ObjectId, u32)>,
+    /// Whether an effect waits that `waits` stopped.
+    pub waiting: bool,
+}
+
+/// `control_order`, with each control-changing effect that has never applied to a permanent (CR 101.2, 613.1b) - one later
+/// than its `Marks::control_applied` - left out of it while `waits` says the player it would give control to can't gain
+/// control of it (`ops::control_settled`): it waits, unapplied, and what reads that permanent's controller - an effect
+/// whose source it is - reads it as the effects that do apply leave it. An effect at or before the mark has applied to the
+/// permanent, and goes on applying whatever forbids a player gaining control: the prohibition stops an effect being
+/// applied, never one that applies (Guardian Beast, the owner's ruling of 2026-12-04). Which is read of the effects as
+/// layer 2 has them: their timestamps (CR 613.7), against the one mark on the permanent.
+pub fn control_order_waiting(
+    cards: &CardTable,
+    state: &GameState,
+    log: &[Record],
+    waits: &dyn Fn(ObjectId, PlayerId) -> bool,
+) -> ControlOrder {
     let objects: Vec<ObjectId> =
         state.battlefield().iter().chain(state.zone(Zone::PHASED_OUT)).copied().filter(|&id| live(state, id)).collect();
-    let holder = |id: ObjectId| held.iter().find(|&&(of, _)| of == id).map(|&(_, by)| by);
+    let fresh = |id: ObjectId, timestamp: u32| timestamp > state.obj(id).marks.control_applied;
+    let stopped = |id: ObjectId, who: PlayerId, timestamp: u32| fresh(id, timestamp) && waits(id, who);
     let base = |id: ObjectId| {
         let o = state.obj(id);
-        holder(id).unwrap_or(o.marks.control_base.unwrap_or(o.controller))
+        o.marks.control_base.unwrap_or(o.controller)
     };
     let mut entries: Vec<(u32, u8, Control)> = Vec::new();
     if state.statics_seen {
@@ -3344,11 +3364,11 @@ pub fn control_order_holding(cards: &CardTable, state: &GameState, log: &[Record
     } else {
         Default::default()
     };
-    // What an effect does with the controllers as they stand: each object it applies to, and who gets it.
-    let reach = |c: &Control, controllers: &std::collections::HashMap<ObjectId, PlayerId, Quick>| -> Vec<(ObjectId, PlayerId)> {
+    // What an effect does with the controllers as they stand: each object it would apply to, who would get it, and whether
+    // it waits there (`stopped`).
+    let reach_all = |c: &Control, timestamp: u32, controllers: &std::collections::HashMap<ObjectId, PlayerId, Quick>| -> Vec<(ObjectId, PlayerId, bool)> {
         match *c {
-            Control::Effect { affected, .. } if holder(affected).is_some() => Vec::new(),
-            Control::Effect { affected, to } => vec![(affected, to)],
+            Control::Effect { affected, to } => vec![(affected, to, stopped(affected, to, timestamp))],
             Control::Static { source, st, by } => {
                 let who = controllers.get(&source).copied().unwrap_or(state.obj(source).controller);
                 if !state.in_game(who) {
@@ -3362,19 +3382,25 @@ pub fn control_order_holding(cards: &CardTable, state: &GameState, log: &[Record
                     // reaches it; it keeps its controller and the resolved effects on it.
                     .filter(|&id| {
                         id != source
-                            && holder(id).is_none()
                             && state.obj(id).zone.is(ZoneKind::Battlefield)
                             && firsts.get(&id).is_some_and(|first| (st.affects)(&view, source, id, first))
                     })
-                    .map(|id| (id, who))
+                    .map(|id| (id, who, stopped(id, who, timestamp)))
                     .collect()
             }
         }
     };
+    // What it does: the objects it applies to, and who gets each.
+    let reach = |k: usize, controllers: &std::collections::HashMap<ObjectId, PlayerId, Quick>| -> Vec<(ObjectId, PlayerId)> {
+        reach_all(&entries[k].2, entries[k].0, controllers).into_iter().filter(|&(_, _, waits)| !waits).map(|(id, who, _)| (id, who)).collect()
+    };
+    // Each fresh effect that applied to an object, at its timestamp; and for each object, the earliest that waits.
+    let mut fresh_applied: Vec<(ObjectId, u32)> = Vec::new();
+    let mut fresh_waiting: std::collections::HashMap<ObjectId, u32, Quick> = Default::default();
     let mut remaining: Vec<usize> = (0..entries.len()).collect();
     while !remaining.is_empty() {
         let m = remaining.len();
-        let now: Vec<Vec<(ObjectId, PlayerId)>> = remaining.iter().map(|&k| reach(&entries[k].2, &controllers)).collect();
+        let now: Vec<Vec<(ObjectId, PlayerId)>> = remaining.iter().map(|&k| reach(k, &controllers)).collect();
         // direct[a][b]: applying b changes what a applies to or whom it gives control to.
         let mut direct = vec![vec![false; m]; m];
         for b in 0..m {
@@ -3387,7 +3413,7 @@ pub fn control_order_holding(cards: &CardTable, state: &GameState, log: &[Record
             }
             for a in 0..m {
                 if a != b && matches!(entries[remaining[a]].2, Control::Static { .. }) {
-                    direct[a][b] = reach(&entries[remaining[a]].2, &after) != now[a];
+                    direct[a][b] = reach(remaining[a], &after) != now[a];
                 }
             }
         }
@@ -3403,6 +3429,15 @@ pub fn control_order_holding(cards: &CardTable, state: &GameState, log: &[Record
             }
         }
         let next = (0..m).find(|&a| (0..m).all(|b| !direct[a][b] || through[b][a])).unwrap_or(0);
+        let timestamp = entries[remaining[next]].0;
+        for (id, _, waits) in reach_all(&entries[remaining[next]].2, timestamp, &controllers) {
+            if waits {
+                let at = fresh_waiting.entry(id).or_insert(timestamp);
+                *at = (*at).min(timestamp);
+            } else if fresh(id, timestamp) {
+                fresh_applied.push((id, timestamp));
+            }
+        }
         for &(id, who) in &now[next] {
             controllers.insert(id, who);
             if !affected.contains(&id) {
@@ -3411,13 +3446,24 @@ pub fn control_order_holding(cards: &CardTable, state: &GameState, log: &[Record
         }
         remaining.remove(next);
     }
-    objects
-        .iter()
-        .map(|&id| match holder(id) {
-            Some(by) => (id, by, state.obj(id).marks.control_base.is_some()),
-            None => (id, controllers[&id], affected.contains(&id)),
-        })
-        .collect()
+    // The mark moves on to the latest fresh effect that applied, short of the earliest that waits: every one up to it has
+    // applied. A fresh effect that applied after one that waits gives control to whoever it may (`waits` let it), and goes
+    // on applying while it does.
+    let mut applied: Vec<(ObjectId, u32)> = Vec::new();
+    for (id, timestamp) in fresh_applied {
+        if fresh_waiting.get(&id).is_some_and(|&waits| timestamp >= waits) {
+            continue;
+        }
+        match applied.iter_mut().find(|(of, _)| *of == id) {
+            Some((_, at)) => *at = (*at).max(timestamp),
+            None => applied.push((id, timestamp)),
+        }
+    }
+    ControlOrder {
+        order: objects.iter().map(|&id| (id, controllers[&id], affected.contains(&id))).collect(),
+        applied,
+        waiting: !fresh_waiting.is_empty(),
+    }
 }
 
 /// The layer a resolved effect of this kind applies in (CR 613.1), as `apply_effect` applies it; none for an effect that

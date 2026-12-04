@@ -227,6 +227,11 @@ pub struct Marks {
     /// Who controlled it before the control-changing effects that apply to it now (CR 613.1b): it goes back to them
     /// when the last of those ends. `None` while no such effect applies.
     pub control_base: Option<PlayerId>,
+    /// The timestamp up to which every control-changing effect that has reached it has applied to it (CR 613.1b, 613.7):
+    /// one later than this has never applied, and a "can't gain control" (CR 101.2) keeps it from applying, as
+    /// `cantrip_rules::layers::control_order_waiting` reads it; one at or before it applies however it is forbidden. Moved
+    /// on by layer 2 as effects apply (`cantrip_rules::ops::settle_control`). Zero for none.
+    pub control_applied: u32,
     /// Phased out (CR 110.5, 702.26b), and how: what says when it phases in. `None` while it is phased in. The object is in
     /// `Zone::PHASED_OUT` exactly while this is set.
     pub phased: Option<Phased>,
@@ -776,6 +781,7 @@ impl Obj {
             saddled_turn: _,
             choices,
             control_base: _,
+            control_applied: _,
             phased,
             face_down_as: _,
         } = marks;

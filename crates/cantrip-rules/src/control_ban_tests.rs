@@ -1,10 +1,12 @@
 //! "As long as this creature is untapped, ... other players can't gain control of [noncreature artifacts you control]"
-//! (Guardian Beast): `CardDef::control_bans` (CR 101.2: the "can't" wins over an effect that gives control, CR 613.1b). The
-//! change of control is what is forbidden, judged on the game before it: a refused change doesn't happen, the permanent
-//! stays with its controller, and `gain_control` says so; the effect that would have made it - resolved or static - waits and
-//! applies once nothing forbids it. An artifact another player already controls is not protected, and control coming back
-//! to the protecting player is allowed. An exchange one half of which can't happen doesn't happen at all (CR 701.12a). Over
-//! test cards shaped like Guardian Beast.
+//! (Guardian Beast): `CardDef::control_bans` (CR 101.2: the "can't" wins over an effect that gives control, CR 613.1b). What
+//! is forbidden is a control-changing effect being applied, judged on the game before it: one that would give such an
+//! artifact to another player doesn't apply, the permanent stays with its controller, and `gain_control` says so; the
+//! effect - resolved or static - waits and applies once nothing forbids it. An effect that applies goes on applying: one
+//! ending gives the artifact to whoever the effects still applying leave it with, its owner or an older effect's player
+//! (the owner's ruling of 2026-12-04). An artifact another player already controls is not protected, and control coming
+//! back to the protecting player is allowed. An exchange one half of which can't happen doesn't happen at all (CR
+//! 701.12a). Over test cards shaped like Guardian Beast.
 
 use crate::{Cx, Game, Setup};
 use cantrip_api::*;
@@ -96,6 +98,12 @@ fn end_steals(g: &mut Game) {
     crate::ops::settle_at_once(&mut cx(g));
 }
 
+/// Ends the resolved control effects that last until end of turn, and settles control: the cleanup step's (CR 514.2).
+fn end_turn_steals(g: &mut Game) {
+    g.state.effects_retain(|e| !(matches!(e.kind, EffectKind::Control(_)) && e.duration == Duration::EndOfTurn));
+    crate::ops::settle_at_once(&mut cx(g));
+}
+
 /// While the guardian is untapped, another player's steal of a noncreature artifact its controller controls doesn't happen,
 /// and `gain_control` says so ("if you do", CR 608.2c); an artifact creature is not protected.
 #[test]
@@ -131,7 +139,8 @@ fn stolen_while_tapped_it_stays_stolen_and_comes_back_as_the_steal_ends() {
 }
 
 /// A refused steal is not ended: the effect began, and it takes hold once the guardian becomes tapped (the reading
-/// `static_rules::cant_gain_control` names); untapping the guardian later doesn't bring the artifact back.
+/// `static_rules::cant_gain_control` names); untapping the guardian later doesn't bring the artifact back - the effect
+/// applies, and the artifact is another player's.
 #[test]
 fn a_refused_steal_takes_hold_once_the_guardian_is_tapped() {
     let mut g = game();
@@ -184,20 +193,87 @@ fn an_exchange_with_a_forbidden_half_does_not_happen() {
     assert_eq!((controller(&g, yours), controller(&g, theirs)), (THEM, YOU));
 }
 
-/// The guardian's controller holding another player's artifact by an effect: the effect ending would give it back to its
-/// owner, another player, so that change is held too (the reading `static_rules::cant_gain_control` names) until the
-/// guardian is tapped.
+/// An effect ending is no effect being applied: the guardian untapped, an artifact its controller holds by an effect goes
+/// back to its owner as the effect ends (CR 611.2a; the owner's ruling of 2026-12-04).
 #[test]
-fn control_going_back_to_another_player_is_held() {
+fn a_control_effect_ending_returns_an_artifact_to_its_base_controller() {
     let mut g = game();
     let guardian = put(&mut g, &GUARDIAN, YOU);
     let relic = put(&mut g, &RELIC, THEM);
     let thief = put(&mut g, &THIEF, YOU);
     assert!(steal(&mut g, thief, relic, YOU, Duration::EndOfTurn), "its owner's artifact is not protected");
+    assert_eq!(controller(&g, relic), YOU);
     end_steals(&mut g);
-    assert_eq!(controller(&g, relic), YOU, "the change back to its owner is held");
-    tap(&mut g, guardian, true);
     assert_eq!(controller(&g, relic), THEM);
+    assert!(!g.state.obj(guardian).tapped);
+}
+
+/// The effect ending is no effect being applied, under an older one too: the artifact goes to the player an older effect
+/// that still applies gives it to (CR 613.7, 611.2a), the guardian untapped. Their artifact, stolen for good (Dack Fayden's
+/// -2), taken back for good (Gruul Charm's "gain control of all permanents you own"), stolen until end of turn (Magus of the
+/// Unseen) while the guardian is tapped; the guardian untaps, and the turn's steal ends: back to them, as the older effect
+/// leaves it - the same as with no older effect (`a_control_effect_ending_returns_an_artifact_to_its_base_controller`).
+#[test]
+fn a_control_effect_ending_returns_an_artifact_to_an_older_effects_player() {
+    let mut g = game();
+    let guardian = put(&mut g, &GUARDIAN, YOU);
+    let relic = put(&mut g, &RELIC, THEM);
+    let yours = put(&mut g, &THIEF, YOU);
+    let theirs = put(&mut g, &THIEF, THEM);
+    tap(&mut g, guardian, true);
+    assert!(steal(&mut g, yours, relic, YOU, Duration::Indefinite));
+    assert!(steal(&mut g, theirs, relic, THEM, Duration::Indefinite));
+    assert!(steal(&mut g, yours, relic, YOU, Duration::EndOfTurn));
+    tap(&mut g, guardian, false);
+    assert!(cantrip_api::Game::cant_gain_control(&cx(&mut g), THEM, relic), "protected now");
+    end_turn_steals(&mut g);
+    assert_eq!(controller(&g, relic), THEM, "the older effect still applies");
+    assert!(!g.state.obj(guardian).tapped);
+}
+
+/// An effect that begins while the guardian is untapped is still held, though an older effect has given the artifact to
+/// its controller - and one ending later doesn't let it apply: it never applied. Their artifact stolen back for good while
+/// the guardian is tapped; untapped, the guardian's controller steals it until end of turn (theirs to gain), the other
+/// player again for good: held. The turn's steal ends: the artifact goes to the older steal's player, not by the newer one.
+#[test]
+fn an_effect_begun_while_the_guardian_is_untapped_is_held_over_an_older_one() {
+    let mut g = game();
+    let guardian = put(&mut g, &GUARDIAN, YOU);
+    let relic = put(&mut g, &RELIC, YOU);
+    let yours = put(&mut g, &THIEF, YOU);
+    let theirs = put(&mut g, &THIEF, THEM);
+    tap(&mut g, guardian, true);
+    assert!(steal(&mut g, theirs, relic, THEM, Duration::Indefinite));
+    tap(&mut g, guardian, false);
+    assert!(steal(&mut g, yours, relic, YOU, Duration::EndOfTurn), "its controller's own steal back");
+    assert!(!steal(&mut g, theirs, relic, THEM, Duration::Indefinite), "a new steal is held (CR 101.2)");
+    assert_eq!(controller(&g, relic), YOU);
+    end_turn_steals(&mut g);
+    assert_eq!(controller(&g, relic), THEM, "the older steal applies; the newer waits");
+}
+
+/// A held effect under a later effect that gives the artifact to its controller: the later one ending doesn't let the held
+/// one apply while the guardian is untapped. Once the guardian has been tapped the held one has applied (under the later
+/// one, which still decides), and goes on applying: the later one ending then gives the artifact to the thief.
+#[test]
+fn a_held_effect_applies_only_once_nothing_has_forbidden_it() {
+    let mut g = game();
+    let guardian = put(&mut g, &GUARDIAN, YOU);
+    let relic = put(&mut g, &RELIC, YOU);
+    let yours = put(&mut g, &THIEF, YOU);
+    let theirs = put(&mut g, &THIEF, THEM);
+    assert!(!steal(&mut g, theirs, relic, THEM, Duration::Indefinite));
+    assert!(steal(&mut g, yours, relic, YOU, Duration::EndOfTurn));
+    assert!(!steal(&mut g, theirs, relic, THEM, Duration::Indefinite), "a later steal is held too");
+    end_turn_steals(&mut g);
+    assert_eq!(controller(&g, relic), YOU, "neither held steal ever applied");
+
+    assert!(steal(&mut g, yours, relic, YOU, Duration::EndOfTurn));
+    tap(&mut g, guardian, true);
+    assert_eq!(controller(&g, relic), YOU, "the later effect decides (CR 613.7)");
+    tap(&mut g, guardian, false);
+    end_turn_steals(&mut g);
+    assert_eq!(controller(&g, relic), THEM, "the steal applied while the guardian was tapped");
 }
 
 /// The protection is the guardian's controller's, whoever that is (CR 109.5): the guardian stolen, its new controller's

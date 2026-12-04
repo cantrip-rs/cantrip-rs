@@ -500,11 +500,13 @@ pub fn cant_gain_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId
 /// controller has left the game protects nothing: that player's control effects end and what they still control leaves
 /// (CR 800.4a), "you" being no one in the game.
 ///
-/// What a refused change does is layer 2's (`ops::control_settled`): the change doesn't happen, and the permanent stays
-/// with the player who controls it; the control-changing effect that would have made it - a static ability, or a resolved
-/// effect, which began - is not ended, and applies as soon as nothing forbids it. That a resolved effect begins and waits,
-/// rather than never beginning, is the reading the owner is asked about (Guardian Beast, #3075): the rules do not say.
-/// Asked only as a permanent's controller would change, so the battlefield is searched then.
+/// What it forbids is layer 2's (`ops::control_settled`): a control-changing effect being applied - a static ability, or a
+/// resolved effect, which began - that would give the permanent to `player`. That effect waits, unapplied, and applies as
+/// soon as nothing forbids it; the permanent stays with the player who controls it. An effect that has applied is not
+/// stopped, and one ending is no effect being applied: control goes back to whoever the effects still applying leave the
+/// permanent with, the protecting player's or not (Guardian Beast, the owner's ruling of 2026-12-04; that a resolved effect
+/// begins and waits, rather than never beginning, is the reading of #3075). Asked only of an effect that has never applied
+/// to the permanent, as it would change its controller, so the battlefield is searched then.
 pub fn cant_gain_control(q: &dyn Query, cards: &'static CardTable, permanent: ObjectId, player: PlayerId) -> bool {
     any_static(q, cards, |d| d.control_bans, |rule, asker| q.state().in_game(asker.controller) && rule(q, asker, permanent, player))
 }

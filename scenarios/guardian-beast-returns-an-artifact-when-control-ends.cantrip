@@ -1,7 +1,7 @@
 # Guardian Beast: "other players" can't gain control, its controller can (CR 101.2). T3 Bot1 puts Steal Artifact on Bot2's
-# Mox Emerald: Bot1, the Beast's controller, gains control. T4 Bot2 destroys the Aura with Disenchant; control would pass
-# back to Bot2, but the Emerald is now an artifact Bot1 controls and the Beast is untapped, so it stays with Bot1 (the Aura
-# gone). T5 the Beast taps to attack and the Emerald goes back to Bot2.
+# Mox Emerald: Bot1, the Beast's controller, gains control. T4 Bot2 destroys the Aura with Disenchant: its control effect
+# ends (CR 611.3b), and ending is no effect being applied, so the Emerald goes back to Bot2 though it was an artifact Bot1
+# controlled and the Beast is untapped (the owner's ruling of 2026-12-04).
 [Bot1 Deck]
 Mox Jet
 Black Lotus
@@ -49,10 +49,6 @@ Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Steal Artifact)
 Bot2.Pass
 Bot1.Pass
 ? Bot1.Graveyard = Steal Artifact; Black Lotus
-? Bot1.Battlefield.Mox Emerald.Tapped = false
-[T5 Bot1.Main1]
-Bot1.Attack(Guardian Beast > Bot2)
-[T5 Bot1.Main2]
-[Expect]
-Bot1.Battlefield.Mox Emerald = (absent)
-Bot2.Battlefield.Mox Emerald.Tapped = false
+? Bot1.Battlefield.Guardian Beast.Tapped = false
+? Bot2.Battlefield.Mox Emerald.Tapped = false
+? Bot1.Battlefield.Mox Emerald = (absent)
