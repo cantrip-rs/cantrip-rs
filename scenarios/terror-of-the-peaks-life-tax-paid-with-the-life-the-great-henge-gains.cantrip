@@ -1,0 +1,43 @@
+# Terror of the Peaks makes a spell Bot2 casts at it cost an additional 3 life (CR 118.8, 601.2f), and Bot2 is at 2. The
+# life is paid with the rest of the total (CR 601.2h), after the mana abilities (CR 601.2g): The Great Henge's "{T}: Add
+# {G}{G}. You gain 2 life." takes Bot2 to 4 as it pays {G}{G} of Beast Within's {2}{G}, Mox Emerald the last {G}, and the
+# 3 life is then payable (CR 119.4), leaving 1. So Beast Within is offered at Terror and cast. Without a mana ability that
+# gains life, the sibling at 2 life is not offered a spell at Terror at all.
+
+[Life]
+Bot2: 2
+
+[Bot1 Deck]
+Island
+Black Lotus
+Show and Tell
+Terror of the Peaks
+Island x10
+
+[Bot2 Deck]
+The Great Henge
+Mox Emerald
+Beast Within
+Forest x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Terror of the Peaks)
+Bot2.Choose(The Great Henge)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+? Bot2.Life = 2
+Bot2.Hand.Beast Within.Cast(Bot1.Battlefield.Terror of the Peaks)
+Bot2.Battlefield.The Great Henge.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+? Bot2.Life = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Life = 1
+Bot1.Graveyard = Terror of the Peaks; Show and Tell; Black Lotus

@@ -152,10 +152,36 @@ fn targeting_a_creature_costs_more(q: &dyn Query, _: ObjectId, _: PlayerId, cost
 
 static WARDEN: CardDef = CardDef { name: "X Mana Test Warden", types: TypeSet::of(&[CardType::Artifact]), cost_changes: &[targeting_a_creature_costs_more], ..CardDef::BLANK };
 
+/// "Sorcery spells cost an additional 3 life to cast" (CR 118.8, 601.2f): Terror of the Peaks's tax, near enough.
+fn sorceries_cost_three_life(q: &dyn Query, _: ObjectId, _: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    match costed {
+        Costed::Spell(spell) if q.chars(spell).is(CardType::Sorcery) => CostDelta::life(3),
+        _ => CostDelta::NONE,
+    }
+}
+
+static LIFE_TAXER: CardDef = CardDef { name: "X Mana Test Life Taxer", types: TypeSet::of(&[CardType::Artifact]), cost_changes: &[sorceries_cost_three_life], ..CardDef::BLANK };
+
+/// "{T}: Add {B}. You gain 2 life.", The Great Henge's kind of mana ability: the life is gained before the cost is paid.
+fn add_b_and_gain_two(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::B, 1);
+    g.gain_life(asker.controller, 2);
+    Ok(())
+}
+
+static GAINING_SWAMP: CardDef = CardDef {
+    name: "X Mana Test Gaining Swamp",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Land]),
+    abilities: &[mana_ability(TAP, add(Mana::B).by(add_b_and_gain_two), "{T}: Add {B}. You gain 2 life.")],
+    ..CardDef::BLANK
+};
+
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
         &SWAMP, &MOUNTAIN, &DRAIN, &RATS, &GOLEM, &REDUCER, &TAXER, &MARCH, &FODDER, &KICKED_RATS, &BEAR, &SAP, &WARDEN, &SOUL,
+        &LIFE_TAXER, &GAINING_SWAMP,
     ])));
     let deck = || vec![table.id_of(&SWAMP); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -506,6 +532,34 @@ fn the_most_x_counts_an_increase_the_targets_bring() {
     // Its one target is a creature, so {2} more (CR 601.2c, 601.2f): X 1, not 3.
     let r = announce(&mut g, sap);
     assert_eq!(most_x(&g, &r), Some(1), "the tax its target brings leaves X 1");
+}
+
+#[test]
+fn the_most_x_counts_life_a_mana_ability_gains_before_a_life_tax_is_paid() {
+    // At 2 life, a 3-life tax on Drain is paid after the mana abilities (CR 601.2g-h, 119.4): the gaining Swamp's 2 life
+    // makes it payable, so X is offered up to the mana there is - {B} and X's {1} from the two Swamps' black, the {1} the
+    // pool's black.
+    let mut g = game();
+    put(&mut g, &LIFE_TAXER, Zone::BATTLEFIELD);
+    put(&mut g, &GAINING_SWAMP, Zone::BATTLEFIELD);
+    put(&mut g, &SWAMP, Zone::BATTLEFIELD);
+    let drain = put(&mut g, &DRAIN, Zone::hand(YOU));
+    add_mana(&mut g, &[Mana::B]);
+    g.state.update_player(YOU, |p| p.life = 2);
+    let r = announce(&mut g, drain);
+    assert_eq!(most_x(&g, &r), Some(1), "the life the Swamp gains pays the tax");
+
+    // Without the gaining Swamp, nothing could make 3 life payable at 2: no X at all.
+    let mut g = game();
+    put(&mut g, &LIFE_TAXER, Zone::BATTLEFIELD);
+    put(&mut g, &SWAMP, Zone::BATTLEFIELD);
+    put(&mut g, &SWAMP, Zone::BATTLEFIELD);
+    let drain = put(&mut g, &DRAIN, Zone::hand(YOU));
+    add_mana(&mut g, &[Mana::B]);
+    g.state.update_player(YOU, |p| p.life = 2);
+    let r = next(&mut g);
+    let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+    assert!(!options.iter().any(|o| o.source == Some(drain)), "Drain is not offered");
 }
 
 static PROBE_FOREST: CardDef = CardDef {

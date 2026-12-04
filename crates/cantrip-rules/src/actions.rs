@@ -5536,14 +5536,15 @@ fn offer_costed(
 
 /// Whether the life the cost changes add to casting `card` as `def` with these targets (CR 118.8, 601.2f: "cost an
 /// additional 3 life") could be paid, with the life its own additional cost asks, from its caster's life total (CR 119.4,
-/// 118.3). Advice, as `least_cost` is.
+/// 118.3) by the time it is paid, after the mana abilities (CR 601.2g-h): judged as printed life is (`life_payable_fed`).
+/// Advice, as `least_cost` is.
 fn added_life_payable(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, targets: &[Target], earlier: &Earlier) -> bool {
     if a.changers.is_empty() && def.own_cost_changes.is_empty() && !lasting_changes(cx) {
         return true;
     }
     let added = deltas_as(cx, &a.changers, player, Costed::Spell(card), face_of(cx, card, def), targets, earlier.spell.as_ref()).life;
     added == 0
-        || i64::from(payable_life_for(cx, player, Some(CostFor::Spell))) >= i64::from(added) + i64::from(def.additional_cost.map_or(0, |c| c.life))
+        || life_payable_fed(cx, player, added + def.additional_cost.map_or(0, |c| c.life), Some(CostFor::Spell), || mana_feed(cx, player))
 }
 
 /// The face `def` is of the card `card`, where it is one of its faces rather than the card itself (an Adventure, an Omen, a
@@ -6109,7 +6110,8 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
         }
         if changes {
             let added = deltas_as(cx, &a.changers, player, costed, None, targets, earlier).life;
-            if added > 0 && i64::from(payable_life_for(cx, player, pays_for)) < i64::from(added) + i64::from(own_life) {
+            // Paid after the mana abilities, which may gain life first (CR 601.2g-h): judged as printed life is.
+            if added > 0 && !life_payable_fed(cx, player, added + own_life, pays_for, || mana_feed(cx, player)) {
                 return false;
             }
         }
@@ -12943,12 +12945,13 @@ fn cast(
     let announced = cost.mana;
     let (added_life, least);
     (cost.mana, added_life, least) = apply_cost_changes_before_least(cx, player, Costed::Spell(spell), cost.mana, &targets, &split, 0);
-    if added_life > 0 {
-        cost.life += added_life;
-        let owed = i64::from(cost.life) + i64::from(extra.life) + i64::from(life) + i64::from(x_life);
-        if i64::from(payable_life_for(cx, player, Some(CostFor::Spell))) < owed {
-            return Err(Stop::Cancel);
-        }
+    // Life a change adds (CR 118.8: Terror of the Peaks's "cost an additional 3 life") is paid with the rest of the cost's
+    // (CR 601.2h), after the mana abilities that may gain life first (CR 601.2g): the cast is taken back now where none
+    // of them could make the whole of it payable (CR 119.4, 118.3) - the offer's question (`life_payable_fed`) - and
+    // otherwise the payment refuses it where the life total then can't cover it.
+    cost.life += added_life;
+    if added_life > 0 && !life_payable_fed(cx, player, cost.life + extra.life + life + x_life, Some(CostFor::Spell), || mana_feed(cx, player)) {
+        return Err(Stop::Cancel);
     }
     // CR 702.180a, 601.2f: the total cost comes down by generic mana equal to the tapped creature's power, read as the total
     // cost is determined, after what raises it; colored mana never comes down.
