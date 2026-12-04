@@ -1,0 +1,71 @@
+# The Prismatic Bridge (Esika, God of the Tree's back face, {W}{U}{B}{R}{G}): "At the beginning of your upkeep, reveal cards
+# from the top of your library until you reveal a creature or planeswalker card. Put that card onto the battlefield and the
+# rest on the bottom of your library in a random order" (CR 701.20, 401.4). Cast as its back face off the five Moxen, the
+# pool checked empty right after. On turn 3 it reveals two Plains and stops at Ajani (a planeswalker card), which enters; on
+# turn 5 it reveals a Plains and stops at Grizzly Bears (a creature card). The revealed Plains go to the bottom, under the
+# Forests, so the Swamps under each hit are the cards drawn. Bot2's top card at Bot1's upkeep is a Grizzly Bears of its own,
+# which stays in its library ("your library") and is drawn on turn 4 (and discarded to hand size, so it ends in Bot2's graveyard).
+# Nothing has entered by Bot2's turn 2 (Bot1's upkeep, not an end step or Bot2's upkeep). Both hits enter untapped. On turn 7 Bot1's library holds lands alone: the whole of it is revealed, nothing enters, and it
+# all goes back (the ruling), so the turn's draw still finds a card.
+
+[Bot1 Deck]
+Esika, God of the Tree
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forest
+Plains
+Plains
+Ajani, Caller of the Pride
+Swamp
+Plains
+Grizzly Bears
+Swamp
+Forest x10
+
+[Bot2 Deck]
+Island x7
+Island
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Esika, God of the Tree.Cast(Ability: back face)
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; The Prismatic Bridge
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Ajani, Caller of the Pride; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; The Prismatic Bridge
+? Bot1.Battlefield.Ajani, Caller of the Pride.Tapped = false
+? Bot1.Hand = Forest; Swamp
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Ajani, Caller of the Pride; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; The Prismatic Bridge
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Hand = Forest; Swamp; Swamp
+? Bot1.Library = Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Forest; Plains; Plains; Plains
+? Bot2.Battlefield =
+? Bot2.Graveyard = Grizzly Bears; Island
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 4

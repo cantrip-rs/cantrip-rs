@@ -1,0 +1,61 @@
+# Esika, God of the Tree: "Vigilance. {T}: Add one mana of any color. Other legendary creatures you control have vigilance and
+# "{T}: Add one mana of any color."" (CR 702.20, 605.1a, 613.1f). Esika is cast off Black Lotus's three green, the pool checked
+# empty right after ({1}{G}{G}); Bot1 also has Isamaru (legendary), Ornithopter (not legendary) and Gaea's Cradle (legendary,
+# not a creature: given nothing), Bot2 its own Isamaru.
+# On turn 3 all three of Bot1's creatures attack: Esika and Isamaru stay untapped (vigilance), Ornithopter taps. Then Esika and
+# Isamaru each tap for one mana of a chosen color. Ornithopter is not given the mana ability (legendary only), Esika has its
+# own ability once, not twice ("other"), and Bot2's Isamaru gets no vigilance ("you control").
+
+[Bot1 Deck]
+Esika, God of the Tree
+Black Lotus
+Mox Pearl
+Isamaru, Hound of Konda
+Ornithopter
+Gaea's Cradle
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Island x20
+
+[Actions]
+Bot1.Hand.Gaea's Cradle.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Esika, God of the Tree.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Ornithopter.Activate
+! Bot1.Battlefield.Esika, God of the Tree.Activate(Ability: #2)
+Bot1.Attack(Esika, God of the Tree > Bot2; Isamaru, Hound of Konda > Bot2; Ornithopter > Bot2)
+? Bot1.Battlefield.Esika, God of the Tree.Tapped = false
+? Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = false
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Esika, God of the Tree.Activate(Color: Blue)
+Bot1.Battlefield.Isamaru, Hound of Konda.Activate(Color: Red)
+? Bot1.Mana = {U}{R}
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Vigilance
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Gaea's Cradle.Keywords = (absent)
+Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot2.Life = 17
