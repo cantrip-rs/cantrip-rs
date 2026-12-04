@@ -21,7 +21,9 @@ Bot1.Battlefield.Dream Coat.Activate
 Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Ornithopter)
 Bot1.Pass
 Bot2.Pass
-Bot1.Modes(Red)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes
 Bot1.Hand.Ornithopter.Cast
 [T1 Bot1.Main2]
 [Expect]
