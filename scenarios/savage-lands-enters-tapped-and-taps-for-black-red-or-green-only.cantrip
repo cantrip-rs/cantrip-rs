@@ -1,0 +1,32 @@
+# Savage Lands enters tapped (CR 614.1d) and "{T}: Add {B}, {R}, or {G}." is a mana ability (CR 605.1a) that adds
+# one mana of one of those three colors: Bot1 plays it on turn 1 and it is tapped; on turn 3 it untaps, the other
+# colors and colorless are refused, and it adds {B}; on turn 5 {R} and on turn 7 {G}, each the single mana its {T}
+# buys. Bot1 plays no other land, so the pool holds only what the Lands add.
+
+[Bot1 Deck]
+Savage Lands
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Savage Lands.Play
+? Bot1.Battlefield.Savage Lands.Tapped = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Savage Lands.Activate(Color: White)
+! Bot1.Battlefield.Savage Lands.Activate(Color: Blue)
+! Bot1.Battlefield.Savage Lands.Activate(Color: Colorless)
+Bot1.Battlefield.Savage Lands.Activate(Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Savage Lands.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Savage Lands.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Savage Lands.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Savage Lands.Tapped = true

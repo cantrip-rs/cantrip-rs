@@ -1,0 +1,5 @@
+{
+  "name": "Savage Lands",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {B}, {R}, or {G}."
+}
