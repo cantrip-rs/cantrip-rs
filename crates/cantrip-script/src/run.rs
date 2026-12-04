@@ -743,45 +743,6 @@ impl<'s> Run<'s> {
                 continue;
             }
 
-            // `Bot1.PayCost(X: 3)`: "you may pay {X}" with X chosen as it is paid (CR 107.3f) raises or lowers X to what the line
-            // says, one step at a time, and then pays it as `PayCost` does. `Bot1.PayCost(Times: 2)` does the same for a cost
-            // paid up to a number of times (CR 603.12a), and each says which of the two the question must be.
-            if let Some(ScriptStep::Action(step)) = self.current()
-                && step.verb == ScriptVerb::PayCost
-                && request.player == player_of(step.bot)
-                && let RequestKind::UnlessPays { x, times, .. } = &request.kind
-                && (x_of(step)?.is_some() || times_of(step)?.is_some())
-            {
-                let (line, text) = (step.line, step.text.clone());
-                if x.is_none() {
-                    return fail(format!("line {line}: {text}: the question does not choose {}", if step.named("Times").is_some() { "a number of times" } else { "X" }));
-                }
-                if step.named("Times").is_some() != times.is_some() {
-                    return fail(format!(
-                        "line {line}: {text}: the question chooses {}",
-                        if times.is_some() { "how many times the cost is paid, `Times:`" } else { "X, `X:`" }
-                    ));
-                }
-            }
-            if let Some(ScriptStep::Action(step)) = self.current()
-                && step.verb == ScriptVerb::PayCost
-                && request.player == player_of(step.bot)
-                && let RequestKind::UnlessPays { options, x: Some(x), .. } = &request.kind
-                && let Some(wanted) = x_of(step)?.or(times_of(step)?)
-                && wanted != *x
-            {
-                let (line, text) = (step.line, step.text.clone());
-                let kind = if wanted > *x { ActionKind::IncreaseX } else { ActionKind::DecreaseX };
-                match options.iter().find(|o| o.kind == kind) {
-                    Some(o) => {
-                        let answer = Answer::Act(Action::of(o));
-                        self.deliver(&request, answer, None)?;
-                    }
-                    None => return fail(format!("line {line}: {text}: X cannot be chosen as {wanted} (it stops at {x})")),
-                }
-                continue;
-            }
-
             // `! Bot1.PayCost(Times: 4)`: at the player's next question to pay a cost up to a number of times (CR 603.12a), that
             // number can't be chosen - it is past the most the question allows.
             if let Some(ScriptStep::Refused { action, line, text }) = self.current()
@@ -1272,6 +1233,33 @@ impl<'s> Run<'s> {
             let answer = self.auto_pay(request)?.ok_or_else(|| Fail("a covered mana window must be closable".into()))?;
             return Ok(Decision { intent: Intent::Answer(answer), line: None });
         }
+        // The X or Times in a PayCost line moves the stepper before paying. Yield each step to a driven seat,
+        // and keep the line under the cursor until the chosen amount is ready to pay.
+        if let Some(ScriptStep::Action(step)) = self.current()
+            && step.verb == ScriptVerb::PayCost
+            && request.player == player_of(step.bot)
+            && let RequestKind::UnlessPays { options, x, times, .. } = &request.kind
+            && let Some(wanted) = x_of(step)?.or(times_of(step)?)
+        {
+            let (line, text) = (step.line, &step.text);
+            let Some(x) = x else {
+                return fail(format!("line {line}: {text}: the question does not choose {}", if step.named("Times").is_some() { "a number of times" } else { "X" }));
+            };
+            if step.named("Times").is_some() != times.is_some() {
+                return fail(format!(
+                    "line {line}: {text}: the question chooses {}",
+                    if times.is_some() { "how many times the cost is paid, `Times:`" } else { "X, `X:`" }
+                ));
+            }
+            if wanted != *x {
+                let kind = if wanted > *x { ActionKind::IncreaseX } else { ActionKind::DecreaseX };
+                let Some(option) = options.iter().find(|option| option.kind == kind) else {
+                    return fail(format!("line {line}: {text}: X cannot be chosen as {wanted} (it stops at {x})"));
+                };
+                return Ok(Decision { intent: Intent::Answer(Answer::Act(Action::of(option))), line: None });
+            }
+        }
+
         // `Bot1.Undo`: the latest mana ability the player activated is taken back, and they are asked again.
         if let Some(ScriptStep::Action(step)) = self.current()
             && matches!(step.verb, ScriptVerb::Undo)

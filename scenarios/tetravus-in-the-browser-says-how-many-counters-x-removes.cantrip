@@ -1,7 +1,6 @@
 # Browser
-# Tetravus at a table, Bot1 a browser page: its upkeep payment's X is a number of +1/+1 counters removed from it (CR 118.3),
-# not mana, and the dock says so - "remove 2 +1/+1 counters from Tetravus" once Bot1 raises X to 2 with the stepper, never
-# "{0}". Bot1 pays: two counters come off and two Tetravites are made.
+# The dock gives Tetravus's upkeep payment in +1/+1 counters (CR 118.3) and starts at X = 0.
+# Bot1 raises X to 2 with the stepper, then pays. Two counters come off and two Tetravites are made.
 [Bot1 Deck]
 Black Lotus
 Black Lotus
@@ -22,7 +21,7 @@ Bot1.Pass
 Bot1.Decline
 Bot1.Pass
 ? Client.Bot1.Prompt.Title = remove counters from Tetravus?
-? Client.Bot1.Prompt.Detail = X = 2, so remove 2 +1/+1 counters from Tetravus  ·  − and + change X
+? Client.Bot1.Prompt.Detail = X = 0, so remove 0 +1/+1 counters from Tetravus  ·  − and + change X
 Bot1.PayCost(X: 2)
 [T3 Bot1.Draw]
 [Expect]

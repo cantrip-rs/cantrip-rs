@@ -1,8 +1,8 @@
 # Browser
 # Tranquil Frillback at a table, Bot1 a browser page: "you may pay {G} up to three times" is one payment whose number of times
 # the dock's stepper sets (CR 603.12a) - it says it goes up to three, and its pay button names the cost at the number shown.
-# The page is read as the line that pays is played, its + already clicked to twice: {G}{G} is paid. The reflexive ability's
-# dock then asks to "choose up to two" (CR 700.2b), and Bot1 destroys Bot2's Sol Ring and gains 4 life.
+# The dock starts at "once" with a Pay {G} button. Bot1 presses +, then pays {G}{G}. The reflexive ability's dock
+# asks to "choose up to two" (CR 700.2b), and Bot1 destroys Bot2's Sol Ring and gains 4 life.
 
 [Bot1 Deck]
 Mox Emerald
@@ -43,8 +43,8 @@ Bot1.Pass
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Pass
 ? Client.Bot1.Prompt.Title = Tranquil Frillback: pay {G} up to three times?
-? Client.Bot1.Prompt.Detail = When you do, choose up to that many: destroy target artifact or enchantment, exile target player's graveyard, you gain 4 life  ·  2 times, so {G}{G}  ·  − and + change how many times (up to three)  ·  {G}{G} is covered
-? Client.Bot1.Button.Pay {G}{G}.Enabled = true
+? Client.Bot1.Prompt.Detail = When you do, choose up to that many: destroy target artifact or enchantment, exile target player's graveyard, you gain 4 life  ·  once, so {G}  ·  − and + change how many times (up to three)  ·  {G} is covered
+? Client.Bot1.Button.Pay {G}.Enabled = true
 Bot1.PayCost(Times: 2)
 ? Client.Bot1.Prompt.Title = Tranquil Frillback: choose up to two
 Bot1.Modes(1; 3)
