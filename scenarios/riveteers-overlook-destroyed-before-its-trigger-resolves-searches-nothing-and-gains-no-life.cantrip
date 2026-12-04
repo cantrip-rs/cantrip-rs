@@ -1,0 +1,29 @@
+# Riveteers Overlook: "When this land enters, sacrifice it. When you do, search ... and you gain 1 life." The reflexive ability
+# exists only if the land really is sacrificed (CR 603.12, 701.21a): with its trigger on the stack Bot2's Strip Mine destroys
+# it, so the trigger sacrifices nothing - no search, and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Island x3
+Riveteers Overlook
+Island x3
+Swamp x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Riveteers Overlook.Play
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Riveteers Overlook)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard = Riveteers Overlook
+Bot1.Battlefield.Count = 0
+Bot2.Graveyard = Strip Mine

@@ -1,0 +1,58 @@
+# Riveteers Overlook: "When this land enters, sacrifice it. When you do, search your library for a basic Swamp, Mountain, or
+# Forest card, put it onto the battlefield tapped, then shuffle and you gain 1 life." (CR 603.12, 701.21a, 701.23). Played on
+# turns 1, 3, 5, 7 and 9, it is sacrificed each time and its reflexive ability searches Bot1's own library: the first search
+# refuses a Plains and an Island (not a listed type), a Badlands (Swamp and Mountain, but not basic) and two cards at once
+# (it finds at most one), and finds a Swamp;
+# the next find a Mountain, a Forest and a Snow-Covered Swamp (a basic Swamp too, CR 205.4a), each onto the battlefield
+# tapped; the last finds nothing and still gains the life. Each one gains exactly 1 life: 20 to 25. Bot2's library holds only
+# basic Snow-Covered Swamps, and stays whole: the Swamps found are Bot1's own.
+
+[Bot1 Deck]
+Riveteers Overlook x5
+Plains x2
+Plains x6
+Island x8
+Badlands x2
+Swamp x8
+Mountain x8
+Forest x8
+Snow-Covered Swamp x3
+
+[Bot2 Deck]
+Snow-Covered Swamp x20
+
+[Actions]
+Bot1.Hand.Riveteers Overlook.Play
+! Bot1.Search(Plains)
+! Bot1.Search(Island)
+! Bot1.Search(Badlands)
+! Bot1.Search(Swamp; Mountain)
+Bot1.Search(Swamp)
+? Bot1.Life = 21
+? Bot1.Graveyard = Riveteers Overlook
+? Bot1.Battlefield.Swamp.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Riveteers Overlook.Play
+Bot1.Search(Mountain)
+? Bot1.Life = 22
+? Bot1.Battlefield.Mountain.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Riveteers Overlook.Play
+Bot1.Search(Forest)
+? Bot1.Life = 23
+? Bot1.Battlefield.Forest.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Hand.Riveteers Overlook.Play
+Bot1.Search(Snow-Covered Swamp)
+? Bot1.Life = 24
+? Bot1.Battlefield.Snow-Covered Swamp.Tapped = true
+[T9 Bot1.Main1]
+Bot1.Hand.Riveteers Overlook.Play
+
+[Expect]
+Turn = 9
+Bot1.Life = 25
+Bot1.Graveyard = Riveteers Overlook; Riveteers Overlook; Riveteers Overlook; Riveteers Overlook; Riveteers Overlook
+Bot1.Battlefield = Forest; Mountain; Snow-Covered Swamp; Swamp
+Bot2.Battlefield.Count = 0
+Bot2.Library.Count = 9
