@@ -1,0 +1,69 @@
+# Magical Hack replaces Island with Swamp in Chasm Skulker's text. A token's subtypes and rules text are what the text that
+# made it says (CR 612.4), and the land type of a landwalk is a word of that text (CR 612.2, 702.14a): the dies trigger of
+# the changed Skulker makes three 1/1 blue Squids with swampwalk, not islandwalk. Their color is no land type word and stays
+# blue.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Chasm Skulker
+Magical Hack
+Ancestral Recall
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Terror
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chasm Skulker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Chasm Skulker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Swamp)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chasm Skulker.Counters.PlusOnePlusOne = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Chasm Skulker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire; Squid Token; Squid Token; Squid Token
+Bot1.Battlefield.Squid Token#1.Keywords = Swampwalk
+Bot1.Battlefield.Squid Token#3.Keywords = Swampwalk
+Bot1.Battlefield.Squid Token#1.Colors = Blue
+Bot1.Battlefield.Squid Token#1.Subtypes = Squid

@@ -1,0 +1,66 @@
+# Chasm Skulker with three +1/+1 counters gets four -1/-1 counters from Blight Rot: 0/0, it dies. The state-based actions that
+# put it into the graveyard and that remove the +1/+1 and -1/-1 pairs are performed together (CR 704.3, 704.5f, 704.5q), so
+# it dies with its three +1/+1 counters, and its dies trigger makes three Squids (its ruling 2014-07-18; CR 603.10a). A count
+# taken after the pairs cancelled would make none.
+
+[Bot1 Deck]
+Chasm Skulker
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Black Lotus
+Ancestral Recall
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Blight Rot
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chasm Skulker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chasm Skulker.Counters.PlusOnePlusOne = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Blight Rot.Cast(Bot1.Battlefield.Chasm Skulker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Chasm Skulker; Ancestral Recall; Black Lotus
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire; Squid Token; Squid Token; Squid Token

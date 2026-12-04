@@ -1,0 +1,86 @@
+# Chasm Skulker gets a +1/+1 counter for each card its controller draws: Ancestral Recall's three draws are three triggers
+# and three counters (CR 121.2, its ruling 2014-07-18), and the opponent's draw on turn 2 puts none ("you draw"). Terror
+# then destroys it, and its dies trigger makes one 1/1 blue Squid with islandwalk for each of the three +1/+1 counters it had
+# as it last existed on the battlefield (CR 603.10a, 608.2h), all for its controller. Mister Fantastic triggers once for
+# the three: the Squids are created together, as one event (CR 111.1, 603.2c).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Chasm Skulker
+Ancestral Recall
+Mister Fantastic, Reed Richards
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Terror
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chasm Skulker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chasm Skulker.Counters.PlusOnePlusOne = 3
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mister Fantastic, Reed Richards.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Mox Emerald
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Bot1.Battlefield.Chasm Skulker.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Chasm Skulker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Squid Token#3.Power = 1
+? Stack.Count = 1
+Bot1.Accept
+
+[Expect]
+Bot1.Hand = Island; Mox Emerald
+Bot1.Graveyard = Chasm Skulker; Ancestral Recall; Black Lotus
+Bot1.Battlefield = Island; Mister Fantastic, Reed Richards; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Squid Token; Squid Token; Squid Token
+Bot1.Battlefield.Squid Token#1.Power = 1
+Bot1.Battlefield.Squid Token#1.Toughness = 1
+Bot1.Battlefield.Squid Token#1.Colors = Blue
+Bot1.Battlefield.Squid Token#1.Subtypes = Squid
+Bot1.Battlefield.Squid Token#1.Keywords = Islandwalk
+Bot1.Battlefield.Squid Token#1.Types = Creature
