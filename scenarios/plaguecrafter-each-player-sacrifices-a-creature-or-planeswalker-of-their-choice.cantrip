@@ -1,0 +1,60 @@
+# Plaguecrafter's enter trigger makes each player sacrifice a creature or planeswalker of their choice (CR 701.21a, 101.4).
+# Bot1 controls Memnite and Plaguecrafter and keeps Plaguecrafter (it may be the one sacrificed, the ruling of 2018-10-05,
+# so both are offered); Bot2 controls Crimson Kobolds and Ajani Resolute and gives up the planeswalker. Each player
+# sacrificed one permanent, so nobody discards: both hands and graveyards show nothing else left. The pool is checked right
+# after the cast, so {2}{B} paid by exactly three Moxen leaves nothing.
+
+[Bot1 Deck]
+Plaguecrafter
+Memnite
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp x2
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Crimson Kobolds
+Ajani Resolute
+Island x3
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Plaguecrafter.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Choose(Memnite)
+Bot2.Choose(Ajani Resolute)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire; Plaguecrafter
+Bot1.Graveyard = Memnite
+Bot1.Hand.Count = 3
+Bot2.Battlefield = Crimson Kobolds; Mox Emerald; Mox Pearl
+Bot2.Graveyard = Ajani Resolute
+Bot2.Hand.Count = 4

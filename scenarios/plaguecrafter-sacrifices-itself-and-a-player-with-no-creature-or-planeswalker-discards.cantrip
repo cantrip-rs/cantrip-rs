@@ -1,0 +1,52 @@
+# Plaguecrafter's enter trigger: "Each player who can't discards a card" (CR 701.21a, 701.9, 101.2). Bot1's only creature
+# is Plaguecrafter, so Bot1 sacrifices it (the ruling of 2018-10-05) and discards nothing. Bot2 controls only Mox Pearl, an
+# artifact that is neither a creature nor a planeswalker, so Bot2 sacrifices nothing, keeps the Mox and discards one card
+# of their choice. The colour of the cost: three Moxen giving {W}{U}{G} can't cast it; with Mox Jet's {B} added it is cast,
+# leaving one mana.
+
+[Bot1 Deck]
+Plaguecrafter
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Swamp x2
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Island x3
+Mountain
+Island x2
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Plaguecrafter.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Plaguecrafter.Cast(Spend: B, W, U)
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Choose(Mountain)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Plaguecrafter
+Bot1.Hand.Count = 3
+Bot2.Battlefield = Mox Pearl
+Bot2.Graveyard = Mountain
+Bot2.Hand.Count = 6

@@ -1,0 +1,56 @@
+# Plaguecrafter: "Each player who can't discards a card" is each player who sacrificed nothing, not each player with no
+# creature or planeswalker (CR 101.2, 701.21a). March of the Machines makes Bot2's Hithlain Rope a 2/2 artifact creature,
+# its only creature, and the Rope can't be sacrificed: Bot2 controls a creature but can't sacrifice it, so Bot2 discards a
+# Forest and the Rope stays. Bot1's only creature is Plaguecrafter, which Bot1 sacrifices, so Bot1 keeps its Island.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Mox Sapphire
+March of the Machines
+Plaguecrafter
+Dark Ritual
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Hithlain Rope
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hithlain Rope.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.March of the Machines.Cast
+[T3 Bot1.Main2]
+? Bot2.Battlefield = Hithlain Rope
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Hand.Plaguecrafter.Cast
+Bot2.Choose(Forest)
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = March of the Machines; Swamp; Swamp
+Bot1.Graveyard.Count = 4
+Bot1.Hand = Island
+Bot2.Battlefield = Hithlain Rope
+# Seven and the turn-2 draw, less the two Moxen and the Rope, and the Forest discarded.
+Bot2.Hand.Count = 4
+Bot2.Graveyard.Count = 3
