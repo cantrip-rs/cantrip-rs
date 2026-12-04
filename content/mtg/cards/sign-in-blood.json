@@ -1,0 +1,6 @@
+{
+  "name": "Sign in Blood",
+  "manaCost": "{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player draws two cards and loses 2 life."
+}

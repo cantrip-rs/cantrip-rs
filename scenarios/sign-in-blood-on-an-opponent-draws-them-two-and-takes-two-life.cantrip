@@ -1,0 +1,40 @@
+# Sign in Blood aimed at the opponent: Bot2 draws two cards (library 13 to 11, hand 7 to 9) and loses 2 life (20 to 18); its
+# caster draws nothing and loses nothing. With a Mox Jet and a Mox Sapphire, {B}{U}, it can't be cast (a generic {1} in its cost
+# would be paid so); a second Mox Jet pays it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Jet
+Sign in Blood
+Island x3
+Island x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sign in Blood.Cast(Bot2; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sign in Blood.Cast(Bot2)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Hand.Count = 9
+Bot2.Library.Count = 11
+Bot1.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 13
+Bot1.Battlefield.Mox Sapphire.Tapped = false
