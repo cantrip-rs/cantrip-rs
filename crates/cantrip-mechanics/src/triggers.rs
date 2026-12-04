@@ -594,11 +594,13 @@ pub const fn annihilator<const N: u8>(text: &'static str) -> AbilityDef {
     triggered(ANNIHILATOR, annihilate::<N>, text)
 }
 
-/// Whether `player` has the most life or is tied for most life (CR 702.105a): no player still in the game has more (CR 800.4a
-/// leaves out a player who has left). Preacher of the Schism's two abilities and dethrone ask it.
+/// Whether `player` has the most life or is tied for most life (CR 702.105a): `player` is still in the game and no player
+/// still in the game has more (CR 800.4: the game goes on without a player who has left, who is no longer "the player with
+/// the most life", whatever their last life total, and does not count against another). Preacher of the Schism's two abilities, dethrone and Scourge of the
+/// Throne's intervening "if" (asked again as it resolves, CR 603.4, after the attacked player may have left) ask it.
 pub fn has_most_life(q: &dyn Query, player: PlayerId) -> bool {
     let state = q.state();
-    state.apnap().all(|other| state.player(other).life <= state.player(player).life)
+    state.in_game(player) && state.apnap().all(|other| state.player(other).life <= state.player(player).life)
 }
 
 /// "Whenever this creature attacks the player with the most life or tied for most life" (CR 508.1m, 702.105a): it attacks a
