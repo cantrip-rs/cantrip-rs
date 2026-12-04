@@ -13166,6 +13166,11 @@ fn cast(
     if let Some(by) = by.paid_by {
         cx.record(Event::PaidAlternative { spell, by });
     }
+    // The Phyrexian symbols its caster chose to pay 2 life for (CR 107.4f, 601.2b), each 2 of the life `announce_life`
+    // returned: what compleated reads (CR 702.150a), apart from any other life paid while casting it.
+    if life > 0 {
+        cx.record(Event::PaidPhyrexianLife { spell, symbols: life / 2 });
+    }
     cx.record(Event::Cast(Cast {
         spell,
         player,

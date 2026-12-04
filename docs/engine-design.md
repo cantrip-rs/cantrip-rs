@@ -2329,7 +2329,11 @@ recorded too, as `Event::PaidAlternative { spell, by }` just before its `Cast` -
 `Cast`, so the history's records stay small, and filed under `EventMask::CAST` - so the same question answers "once during
 each of your turns, you may cast ... from your hand without paying its mana cost" (Zaffai and the Tempests; Vision,
 Spectral Synthezoid; One with the Multiverse, whose casts from a library's top are permitted by one of its abilities and
-paid for by another, both recorded). Riders that outlive the cast are attached at cast from the action's grant (Serra Paragon's "it gains", a
+paid for by another, both recorded). So is how many Phyrexian mana symbols its caster chose to pay 2 life for (CR 107.4f,
+601.2b), as `Event::PaidPhyrexianLife { spell, symbols }` where there were any: compleated reads it (CR 702.150a,
+`cantrip_mechanics::compleated`), which no other record could answer: a life change can't tell those 2 life from life
+paid for an additional cost or a mana ability, and the mana spent can't tell a symbol paid with life from one a cost
+reduction took. Riders that outlive the cast are attached at cast from the action's grant (Serra Paragon's "it gains", a
 way's flashback). An activation is the same: `AbilityActivated { by }` records the object that gave the source the ability,
 where another did. The layers know the giving card of an ability (its `AbilityRef`), not the giving object, so
 `layers::ability_givers` works the object's characteristics out again watching each entry of layer 6 that puts an ability on
