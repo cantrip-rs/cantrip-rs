@@ -1,30 +1,55 @@
-# Three damage requires three nontoken sacrifices; with only Lich and Mox Jet, both are sacrificed and its controller loses (CR 609.3, 701.21a).
+# Five damage requires five nontoken sacrifices. Lich, Mox Sapphire, Steal Artifact, and the borrowed Ornithopter are all sacrificed before Bot1 loses (CR 609.3, 701.21a).
+# The sacrificed Ornithopter goes to its owner's graveyard, the winner's (CR 701.21a); the rest go to Bot1's, which stays in place: a two-player game simply ends (CR 104.1), and only a multiplayer game removes a departed player's cards (CR 800.4, 800.4a).
 [Bot1 Deck]
 Lich
 Black Lotus
-Mox Jet
+Black Lotus
+Dark Ritual
+Mox Sapphire
+Steal Artifact
 Swamp x20
 
 [Bot2 Deck]
 Mountain
-Lightning Bolt
+Mountain
+Black Lotus
+Ornithopter
+Mox Ruby
+Fireball
 Island x20
 
 [Actions]
 Bot1.Hand.Black Lotus.Cast
-Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
 Bot1.Battlefield.Black Lotus.Activate(Color: Black)
-Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
 Bot1.Hand.Lich.Cast
-? Bot1.Mana =
 [T2 Bot2.Main1]
 Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steal Artifact.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
 Bot2.Battlefield.Mountain.Activate
-Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Fireball.Cast(X: 5)
+Bot2.Target(Bot1)
 Bot2.Pass
 Bot1.Pass
 
 [Expect]
 Result = Bot2 won
-Bot1.Life = -3
-Bot1.Graveyard = Lich; Mox Jet; Black Lotus
+Bot1.Life = -5
+Bot1.Graveyard = Steal Artifact; Lich; Mox Sapphire; Black Lotus; Dark Ritual; Black Lotus
+Bot2.Graveyard = Ornithopter; Fireball; Black Lotus
