@@ -1,0 +1,48 @@
+# Reconnaissance's reminder text: activated during the end of combat step, the creature has already dealt its combat
+# damage and only untaps - Grizzly Bears hits Bot2 for 2, then untaps. Llanowar Elves, removed from combat in the declare
+# blockers step while unblocked, deals no combat damage and untaps (CR 506.4, 510.1, 511.1).
+[Bot1 Deck]
+Plains
+Reconnaissance
+Black Lotus
+Grizzly Bears
+Llanowar Elves
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Reconnaissance.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2; Llanowar Elves > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Reconnaissance.Activate(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Combat.Attackers = Grizzly Bears > Bot2
+[T3 Bot1.EndOfCombat]
+? Bot2.Life = 18
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Reconnaissance.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Step = EndCombat
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Tapped = false

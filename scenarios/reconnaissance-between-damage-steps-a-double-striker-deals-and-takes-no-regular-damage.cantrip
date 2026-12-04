@@ -1,0 +1,52 @@
+# Reconnaissance between the two combat damage steps: Bot1's Boros Swiftblade (1/2, double strike), blocked by Bot2's
+# Grizzly Bears, deals 1 first-strike damage; removed from combat and untapped then, it is not one of "the remaining
+# attackers" of the regular combat damage step (CR 506.4, 510.4), so it deals no second 1 and the Bears, blocking
+# nothing, deals it none (CR 510.1d).
+[Bot1 Deck]
+Plains
+Reconnaissance
+Mox Ruby
+Mox Pearl
+Boros Swiftblade
+Plains
+Plains
+Plains x20
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Reconnaissance.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boros Swiftblade.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Boros Swiftblade > Bot2)
+Bot2.Block(Grizzly Bears > Boros Swiftblade)
+[T3 Bot1.Damage]
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Bot1.Battlefield.Boros Swiftblade.Damage = 0
+Bot1.Battlefield.Reconnaissance.Activate(Boros Swiftblade)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boros Swiftblade.Tapped = false
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Grizzly Bears.Damage = 1
+? Bot1.Battlefield.Boros Swiftblade.Damage = 0
+[Expect]
+Bot1.Battlefield.Boros Swiftblade.Tapped = false
+Bot2.Life = 20
