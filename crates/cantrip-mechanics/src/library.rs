@@ -1721,10 +1721,10 @@ pub fn return_a_card_from_your_graveyard(g: &mut dyn Game, item: &StackItem, rul
 }
 
 /// "Mill `count` cards, then return a [kind of] card from your graveyard to the battlefield tapped" as a whole ability effect
-/// (CR 701.17a, 608.2c, 400.7): the graveyard is read after the mill, so a card just milled may be chosen. The card does not target
-/// and the return is not optional, so one is chosen, by `rule` (`select::land_cards(select::as_many_as_can(1))`), whenever the
-/// graveyard holds a card it allows; it comes back under its owner's control, tapped. Port of Karfell (four, a creature) and
-/// Blossoming Tortoise (three, a land) print it.
+/// (CR 701.17a, 608.2c, 400.7): the graveyard is read after the mill, so a card just milled may be chosen. The card does not target;
+/// one is chosen, by `rule` (`select::land_cards(select::as_many_as_can(1))`), whenever the graveyard holds a card it allows, unless
+/// `rule` lets none be chosen (an "up to one" for a "you may": Teval, the Balanced Scale); it comes back under its owner's control,
+/// tapped. Port of Karfell (four, a creature) and Blossoming Tortoise (three, a land) print it.
 pub fn mill_then_return_a_card_to_the_battlefield_tapped(g: &mut dyn Game, item: &StackItem, count: u32, rule: Selection) -> Result<(), Suspend> {
     let you = item.controller;
     g.mill(you, count);
