@@ -1,0 +1,8 @@
+{
+  "name": "Fate Unraveler",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment Creature — Hag",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Whenever an opponent draws a card, this creature deals 1 damage to that player."
+}

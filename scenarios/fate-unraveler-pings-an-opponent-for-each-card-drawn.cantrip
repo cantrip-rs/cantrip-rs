@@ -1,0 +1,52 @@
+# Fate Unraveler deals 1 damage to the opponent who drew, once for each card: Bot2's draw step and each of
+# Brainstorm's three draws (CR 121.2: each card drawn is a separate draw), with Bot3 untouched by Bot2's draws.
+# Bot3's own draw step costs Bot3 one life, and its controller's draws (Bot1's turn 4 draw) trigger nothing (CR 603.2).
+[Bot1 Deck]
+Fate Unraveler
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island
+Brainstorm
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fate Unraveler.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Brainstorm.Cast
+Bot2.Pass
+Bot2.Choose(Island; Island)
+[T2 Bot2.Main2]
+? Bot2.Life = 16
+? Bot3.Life = 20
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 19
+Stack.Count = 0

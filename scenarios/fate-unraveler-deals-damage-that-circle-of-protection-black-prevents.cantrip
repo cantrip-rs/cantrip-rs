@@ -1,0 +1,57 @@
+# Fate Unraveler deals damage, not loss of life, and is that damage's source: Bot2 shields itself from it with Circle of
+# Protection: Black in its turn 4 upkeep, and the draw step's trigger is prevented (CR 615.1, 120.3). Bot2's turn 2 draw,
+# before the Circle, was not, so Bot2 ends one life down.
+[Bot1 Deck]
+Fate Unraveler
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Circle of Protection: Black
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fate Unraveler.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Circle of Protection: Black.Cast
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Circle of Protection: Black.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Fate Unraveler)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Prevented = 1 Fate Unraveler > Bot2 by Circle of Protection: Black
