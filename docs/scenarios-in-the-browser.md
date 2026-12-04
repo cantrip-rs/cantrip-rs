@@ -87,7 +87,8 @@ fails is the page's.
   above all (that Bot2's page never shows Bot1's hand), want Bot2 driven too.
 - Things a player does that are not answers to a question - a concession, Pass Turn, a stop toggled - have no lines yet.
 - The driver clicks its way to priority actions (a card menu's row by the colour it adds or by `Ability:` text), payments
-  (a pool chip's menu row by its option, where the chip's mana may be spent as its own type or as though it were another), may,
+  (a pool chip's menu row by its option, where the chip's mana may be spent as its own type or as though it were another;
+  a creature tapped to help pay - convoke, improvise, waterbend - clicked on the board as a land tapped for mana is), may,
   card choices, library searches, modes, a choice of player (the button named for them), targets (and "No target"), attacks
   and blocks, and types a card name into the name
   box; other prompts fail as not driven yet.
