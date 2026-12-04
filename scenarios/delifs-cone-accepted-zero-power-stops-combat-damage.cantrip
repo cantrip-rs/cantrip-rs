@@ -1,4 +1,4 @@
-# Accepting with an unblocked 0/2 creature gains no life, so "if you do" is false and it still deals damage once pumped later (CR 608.2c, 119.10).
+# Accepting the optional life gain satisfies "if you do" at zero power (CR 118.12). Pumping the attacker later leaves it unable to assign combat damage.
 [Bot1 Deck]
 Delif's Cone
 Ornithopter
@@ -27,4 +27,4 @@ Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
 [T3 Bot1.Main2]
 [Expect]
 Bot1.Life = 20
-Bot2.Life = 17
+Bot2.Life = 20

@@ -2,9 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{delayed, effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "This turn, when target creature you control attacks and isn't blocked, you may gain life equal to its power." (CR 608.2, 611.2a, 119.3).
+/// "This turn, when target creature you control attacks and isn't blocked, you may gain life equal to its power." (CR 608.2, 611.2a, 119.3); a player who can't gain life can't pay that cost (CR 119.7).
 fn watch_2(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if !effects::ask_may(g, item.controller, item.object, Purpose::Optional)? {
+    if !g.can_gain_life(item.controller)
+        || !effects::ask_may(g, item.controller, item.object, Purpose::Optional)?
+    {
         g.end_sentence();
         return Ok(());
     }
@@ -15,19 +17,16 @@ fn watch_2(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             .map_or(0, |o: ObjectId| i64::from(q.chars(o).power.unwrap_or(0)))
             .max(0) as i32
     };
-    let before = g.history().life_gained(item.controller);
     g.gain_life(item.controller, amount);
     g.end_sentence();
-    // "If you do": life was actually gained (CR 608.2c, 119.10), which a prevented or zero gain is not.
-    if g.history().life_gained(item.controller) > before {
-        let objects = item.subject.object().into_iter().collect::<Vec<ObjectId>>();
-        instruction(g, |g| {
-            for &object in &objects {
-                g.add_effect(item.object, object, EffectKind::NoCombatDamageAssignment, Duration::EndOfTurn);
-            }
-        });
-        g.end_sentence();
-    }
+    // The accepted cost satisfies "if you do" even when zero life is gained (CR 118.12).
+    let objects = item.subject.object().into_iter().collect::<Vec<ObjectId>>();
+    instruction(g, |g| {
+        for &object in &objects {
+            g.add_effect(item.object, object, EffectKind::NoCombatDamageAssignment, Duration::EndOfTurn);
+        }
+    });
+    g.end_sentence();
     Ok(())
 }
 

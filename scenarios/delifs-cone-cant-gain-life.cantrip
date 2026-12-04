@@ -1,4 +1,4 @@
-# Probe: with Leyline of Punishment, accepting gains no life, so "if you do" is false and Memnite deals combat damage (CR 119.10, 608.2c).
+# Leyline of Punishment makes the optional life-gain cost unavailable (CR 119.7). Memnite still assigns combat damage.
 [Bot1 Deck]
 Black Lotus
 Leyline of Punishment
@@ -26,7 +26,11 @@ Bot1.Pass
 Bot2.Pass
 [T3 Bot1.DeclareAttackers]
 Bot1.Attack(Memnite > Bot2)
-Bot1.Accept
+[T3 Bot1.DeclareBlockers]
+? Stack = Delif's Cone
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
 [T3 Bot1.Main2]
 [Expect]
 Bot1.Battlefield.Leyline of Punishment.ManaValue = 4
