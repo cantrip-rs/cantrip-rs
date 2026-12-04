@@ -308,7 +308,7 @@ default declines, so a scenario that does not care about such a card need say no
 | `Bot1.PayCost(Convoke: Memnite, Ornithopter)` | the artifacts and creatures tapped to pay a waterbend cost (CR 701.67a-b) that is paid as a spell or ability resolves ("unless you waterbend {2}", ward--waterbend), one per question in the order given, as for a cast; what the cost still owes is paid from the pool |
 | `Bot1.Accept` · `Bot1.Decline` | a "you may" choice, such as Path to Exile's search (default: decline); `Accept` also pays a payment of life alone (a shockland's 2 life, ward's), which has no mana to make first |
 | `Bot1.Choose(Lightning Bolt; Island)` | Duress, Brainstorm (last chosen ends on top) |
-| `Bot1.Choose(Close mana window)` | close the pre-cost mana ability window without spending floating mana; subsequent `Choose` lines order the costs |
+| `Bot1.Choose(Close mana window)` | close the pre-cost mana ability window without spending floating mana; subsequent `Choose` lines order the costs. A window whose mana the pool already covers closes by itself, unless the cost also asks more life than the life total covers (a mana ability may gain it first, CR 601.2g-h): then an `Activate` line under the cursor for a mana ability it offers is activated in it (The Great Henge's), and otherwise it is closed |
 | `Bot1.Choose(Silverquill, the Disputant)` | choose a cost operation by a unique part of its label; the next `Choose` selects objects for that operation |
 | `Bot1.Choose(Cost: 1)` | choose the first cost operation when labels are identical; the number is one-based |
 | `Bot1.Choose(Assign mana)` | explicitly assign the next planned mana unit once the mana window is closed |

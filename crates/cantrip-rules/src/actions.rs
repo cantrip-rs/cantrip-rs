@@ -756,8 +756,9 @@ enum Judged {
 /// The parts the mana abilities activated before the costs are paid could make payable (CR 601.2g-h: a Lotus Petal sacrificed
 /// for mana is in the graveyard by the time an escape cost exiles from it) are refused only when those abilities could not
 /// change them (`ManaFeed`); otherwise they are left to the payment, which judges them once the mana is paid and takes the
-/// cast or activation back if they still can't be (CR 601.2h, 733.1). A mana ability's own cost, and one judged for what mana
-/// abilities could tap (`Judged::Nested`), are judged as they stand.
+/// cast or activation back if they still can't be (CR 601.2h, 733.1). A mana ability's own cost is judged so too where it
+/// includes mana, which the mana abilities pay first (CR 605.3a); one with none, and one judged for what mana abilities
+/// could tap (`Judged::Nested`), are judged as they stand.
 fn can_pay_other_as(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cost, judged: Judged, paid: Option<CostFor>, by: Option<Linked>) -> bool {
     can_pay_other_fed(cx, source, controller, cost, judged, paid, by, true)
 }
@@ -997,8 +998,11 @@ fn life_payable_fed(cx: &Cx, player: PlayerId, life: u32, paid: Option<CostFor>,
 fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cost, judged: Judged, paid: Option<CostFor>, by: Option<Linked>, feeds: bool, life_paid: bool) -> bool {
     let obj = cx.s().obj(source);
     let feed = std::cell::OnceCell::new();
+    // A mana ability's own cost is fed only where it includes mana: the mana abilities activated to pay that mana come before
+    // the rest of it is paid (CR 605.3a, 601.2g-h by way of 602.2b) - The Great Henge's life gain before Standing Stones's
+    // "Pay 1 life" - and with no mana to pay there are none (CR 601.2g).
     let fed = || -> ManaFeed {
-        if !feeds || judged == Judged::Nested || paid == Some(CostFor::ManaAbility) {
+        if !feeds || judged == Judged::Nested || paid == Some(CostFor::ManaAbility) && cost.mana.is_zero() && cost.mana.x == 0 {
             return ManaFeed::NONE;
         }
         *feed.get_or_init(|| mana_feed(cx, controller))
@@ -2037,7 +2041,8 @@ struct ManaFeed {
 }
 
 impl ManaFeed {
-    /// Nothing a mana ability could do changes a cost: what a mana ability's own cost is judged with.
+    /// Nothing a mana ability could do changes a cost: what a cost with no mana payment before it (CR 601.2g) - a mana
+    /// ability's that includes no mana - is judged with.
     const NONE: ManaFeed = ManaFeed { graveyard: 0, evidence: 0, hand: 0, life: 0, opaque: false };
 
     fn graveyard_may_grow(&self) -> bool {
@@ -15456,10 +15461,13 @@ fn activate(
     // CR 118.8: the additional costs static abilities apply to it are part of the total, determined and locked in with it
     // (CR 601.2f, 602.2b), and paid with the rest of it.
     let imposed = cost_additions(cx, &changers, player, Costed::Ability(source, ability, by));
+    let x_life = if whole.pay_x_life { u32::from(item.x) } else { 0 };
 
     // CR 601.2g: mana abilities precede every payment operation. Other source-specific operations still need to
     // join the same scheduler; the common object, mana, life, energy, counter, reveal and zone costs use it now.
     let mut helpers = Helpers {
+        // The life its total asks besides its mana, paid once the mana abilities are done (CR 601.2g-h).
+        life: life + whole.life + x_life + imposed.iter().map(|(_, part)| part.life).sum::<u32>(),
         // An alternative cost is paid rather than the waterbend cost (CR 118.9, 701.67a).
         waterbend: if def.waterbend && paid_by.is_none() { def.cost.mana.generic + u32::from(item.x) * u32::from(def.cost.mana.x) } else { 0 },
         waterbends: u32::from(def.waterbend && paid_by.is_none()),
@@ -15476,7 +15484,6 @@ fn activate(
     let mut extra: Vec<_> = chosen_cost.into_iter().map(|part| (CostOrigin::CastingWay, part)).collect();
     extra.extend(imposed);
     let extra_chosen = vec![Vec::new(); extra.len()];
-    let x_life = if whole.pay_x_life { u32::from(item.x) } else { 0 };
     let (chosen, symbol_exiles, attacking, _, _, _, _, _, _) = pay_scheduled_costs(cx, player, source, scope, &base, &[], &extra, &extra_chosen, &[], &[], &[], &[], None, life, x_life, mana, &helpers, None, u32::from(item.x), 0, false, None, &[], &mut later)?;
     // The activation is committed (CR 602.2b, 601.2h-i).
     commit(cx, &mut later)?;
@@ -16032,7 +16039,11 @@ fn activate_mana_as(
     let (total, added_life, least) = change_parts_split(cx, &changers, player, costed, mana, None, &[], &split, 0);
     mana = at_least(total, least);
     let life = life + added_life;
-    if !can_pay_life_for(cx, player, life + whole.life, paid) {
+    // Its life is paid with the rest of its cost (CR 601.2h by way of 602.2b, 605.3a), after the mana abilities activated
+    // to pay its mana, which may gain life first (CR 601.2g: The Great Henge's for Standing Stones's {1}): taken back now
+    // only where none of them could make it payable (CR 119.4, 118.3) - the offer's question (`life_payable_fed`) - and
+    // otherwise left to the payment, which refuses it where the life total then can't cover it.
+    if !life_payable_fed(cx, player, life + whole.life, paid, || if mana.is_zero() { ManaFeed::NONE } else { mana_feed(cx, player) }) {
         return Err(Stop::Cancel);
     }
     // CR 118.8, 605.3a: the additional costs static abilities apply to it, part of the total (CR 601.2f, 602.2b).
@@ -16045,7 +16056,10 @@ fn activate_mana_as(
     if whole.names_granter() && granter.is_none() { return Err(Stop::Cancel); }
     let colors = if def.colors_from_sacrifice && dynamic { color_component.map(|which| (which, color, colorless)) } else { None };
     let scope = PaymentScope::ManaAbility { linked: Linked { object: source, text: cx.g.cards.linked_card(ability.card), acquired }, by, granter, colors };
-    let mut helpers = Helpers { purpose: Paying::Activating(paying), mana_ability: true, ..Helpers::NONE };
+    // The life its total asks besides its mana, paid once the mana abilities that pay its mana are done (CR 601.2g-h).
+    // Its own cost's, the way chosen's and the additional costs' (`imposed` holds both).
+    let life_owed = life + def.cost.life + imposed.iter().map(|(_, part)| part.life).sum::<u32>();
+    let mut helpers = Helpers { purpose: Paying::Activating(paying), mana_ability: true, life: life_owed, ..Helpers::NONE };
     if !mana.is_zero() { crate::takeback::begin_paying(cx.g); }
     let payment = (|| -> R<_> {
         let mut script = if !mana.is_zero() && crate::takeback::replaying(cx.g) { crate::takeback::scripted_payment(cx.g).ok() } else { None };
@@ -16332,10 +16346,14 @@ fn activate_player_mana_effect(cx: &mut Cx, player: PlayerId, source: ObjectId, 
     }
     mana = at_least(total, least);
     let life = life + added_life;
-    if !can_pay_life_for(cx, player, life + def.cost.life, paid) { return Err(Stop::Cancel); }
+    // Paid after the mana abilities that pay its mana, which may gain life first (CR 601.2g-h, 605.3a): as `activate_mana_as`.
+    if !life_payable_fed(cx, player, life + def.cost.life, paid, || if mana.is_zero() { ManaFeed::NONE } else { mana_feed(cx, player) }) {
+        return Err(Stop::Cancel);
+    }
     // CR 118.8, 605.3a: the additional costs static abilities apply to it, part of the total (CR 601.2f, 602.2b).
     let imposed = cost_additions(cx, &changers, player, costed);
-    let mut helpers = Helpers { purpose: Paying::Activating(ManaPayment::PlayerAbility), mana_ability: true, ..Helpers::NONE };
+    let life_owed = life + def.cost.life + imposed.iter().map(|(_, part)| part.life).sum::<u32>();
+    let mut helpers = Helpers { purpose: Paying::Activating(ManaPayment::PlayerAbility), mana_ability: true, life: life_owed, ..Helpers::NONE };
     if !mana.is_zero() { crate::takeback::begin_paying(cx.g); }
     let payment = (|| -> R<_> {
         let mut script = if !mana.is_zero() && crate::takeback::replaying(cx.g) { crate::takeback::scripted_payment(cx.g).ok() } else { None };
@@ -18627,8 +18645,11 @@ fn mana_activation_window(cx: &mut Cx, player: PlayerId, source: ObjectId, total
             quality_uncovered(&with_as_though(quality_groups(cx, player, source, helpers.purpose, &[]), &as_though), &due)
         } else { uncovered_as(&spendable(cx, player, source, helpers.purpose), &due, &as_though) };
         // Once the mana the player has covers what is owed, the window closes by itself: activating more is the player's
-        // choice (CR 601.2g), and mana made then would only be left in the pool, so it is not asked.
-        if !helpers.no_mana && remaining.is_zero() { return Ok(()); }
+        // choice (CR 601.2g), and mana made then would only be left in the pool, so it is not asked - unless the life the
+        // cost asks besides is more than the life total covers now: it is paid after the mana abilities (CR 601.2h, 119.4),
+        // and one activated now may gain life first (The Great Henge's), so the window stays open until the player closes it.
+        let life_short = !can_pay_life(cx, player, helpers.life + life);
+        if !helpers.no_mana && remaining.is_zero() && !life_short { return Ok(()); }
         let mut options = mana_options_while_paying(cx, player, source, helpers.purpose);
         // Playing a card with the mana of lands alone (Word of Command), only a land's mana ability some of whose mana can go to
         // what is still owed may be activated (owner ruling 2026-11-27).
@@ -18637,8 +18658,9 @@ fn mana_activation_window(cx: &mut Cx, player: PlayerId, source: ObjectId, total
         }
         if options.is_empty() { return Ok(()); }
         // Closing the window with mana still owed is for paying the rest some other way (convoke, delve, improvise,
-        // waterbend: CR 601.2h); with none, there is nothing to close it for.
-        if helpers.any() {
+        // waterbend: CR 601.2h); with none, there is nothing to close it for. With the mana covered, it is kept open only
+        // for the life (`life_short`), and closed when the player is done.
+        if helpers.any() || !helpers.no_mana && remaining.is_zero() {
             options.push(ActionOption::simple(ActionKind::ConfirmCasting));
         }
         // An action whose payment has made hidden information known is not given up (`takeback::may_take_back`).

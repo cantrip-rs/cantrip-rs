@@ -1,0 +1,48 @@
+# Standing Stones ("{1}, {T}, Pay 1 life: Add one mana of any color.") at 0 life while Mind Stone's {2} is paid: the mana
+# abilities that could pay its {1} first (CR 605.3a, 601.2g) are Mox Ruby's and Mox Emerald's, which gain no life, so its
+# 1 life could never be paid (CR 119.4, 118.3) and it is not offered. Bot1 starts at 1 and reaches 0 by Mana Confluence's
+# "Pay 1 life" for the first {1}; Mox Ruby pays the second. Bot1 then loses to the state-based action at 0 life as it
+# next would receive priority (CR 704.5a, 117.5). The sibling with The Great Henge, whose mana gains 2 life, activates Stones.
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Mana Confluence
+Mox Ruby
+Mox Emerald
+Black Lotus
+Standing Stones
+Mind Stone
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.Mana Confluence.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Standing Stones.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mind Stone.Cast
+Bot1.Battlefield.Mana Confluence.Activate(Color: Red)
+? Bot1.Life = 0
+! Bot1.Battlefield.Standing Stones.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+
+[Expect]
+Bot1.Life = 0
+Result = Bot2 won
+Bot1.Battlefield.Standing Stones.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false

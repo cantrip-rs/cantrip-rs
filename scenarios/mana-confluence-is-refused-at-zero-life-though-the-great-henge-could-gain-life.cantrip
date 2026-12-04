@@ -1,0 +1,53 @@
+# A second Mana Confluence ("{T}, Pay 1 life: Add one mana of any color.") at 0 life while Mind Stone's {2} is paid: its
+# cost has no mana, so no mana ability is activated before its life is paid (CR 601.2g-h by way of 602.2b, 605.3a), and
+# The Great Henge's "{T}: Add {G}{G}. You gain 2 life." untapped beside it can't make the 1 life payable first (CR 119.4,
+# 118.3): it is not offered. Bot1 starts at 1 and reaches 0 by the first Confluence's "Pay 1 life"; Henge then pays the
+# rest of Mind Stone and takes Bot1 to 2. Standing Stones, whose cost has {1}, is offered beside Henge in its sibling
+# scenario.
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Mana Confluence
+The Great Henge
+Black Lotus x3
+Mana Confluence
+Mind Stone
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.Mana Confluence.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Great Henge.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mana Confluence.Play
+Bot1.Hand.Mind Stone.Cast
+Bot1.Battlefield.Mana Confluence#1.Activate(Color: Red)
+? Bot1.Life = 0
+! Bot1.Battlefield.Mana Confluence.Activate(Color: Red)
+Bot1.Battlefield.The Great Henge.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 2
+Result = InProgress
+Bot1.Battlefield.Mind Stone.Tapped = false
+Bot1.Battlefield.The Great Henge.Tapped = true
