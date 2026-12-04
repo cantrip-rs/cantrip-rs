@@ -411,6 +411,17 @@ pub static SNAKE_DEATHTOUCH: CardDef = CardDef {
     ..token!(Snake)
 };
 
+/// A 1/1 blue Squid creature token with islandwalk (CR 111.4, 702.14). Chasm Skulker and Coral Barrier make it.
+pub static SQUID_ISLANDWALK: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Islandwalk]),
+    text: "Islandwalk",
+    ..token!(Squid)
+};
+
 /// A 2/2 white Knight creature token (CR 111.4). Battle Menu and Dion, Bahamut's Dominant make it.
 pub static KNIGHT_2_2_WHITE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
