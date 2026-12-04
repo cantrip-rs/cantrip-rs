@@ -1,0 +1,44 @@
+# Blind Obedience's extort (CR 702.101a): Bot1 casts Blind Obedience ({1}{W}) off a Plains and Mox Pearl, then floats
+# Mox Jet's {B} and casts Mox Ruby. The extort ability triggers; as it resolves Bot1 pays {W/B} with the {B}, and Bot2
+# loses 1 life while Bot1 gains the 1 lost. The Moxen cast before Blind Obedience trigger nothing; the pool is empty
+# after the payment.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Blind Obedience
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blind Obedience.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 20
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
