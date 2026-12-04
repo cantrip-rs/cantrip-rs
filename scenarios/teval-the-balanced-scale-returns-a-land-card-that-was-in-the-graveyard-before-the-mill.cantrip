@@ -1,0 +1,60 @@
+# "Then you may return a land card from your graveyard" offers every land card in the graveyard after the mill, not only
+# the cards just milled (CR 608.2c, 701.17a): the Plains Bot1 discarded to Mox Diamond on turn 1 was there before Teval
+# attacked, the three milled cards are Grizzly Bears (no land card), and the Plains is returned tapped. Its leaving Bot1's
+# graveyard makes one Zombie Druid token; the Plains being discarded into the graveyard made none.
+# Teval, the Balanced Scale {1}{B}{G}{U}: Legendary Creature - Spirit Dragon
+#   Flying
+#   Whenever Teval attacks, mill three cards. Then you may return a land card from your graveyard to the battlefield tapped.
+#   Whenever one or more cards leave your graveyard, create a 2/2 black Zombie Druid creature token.
+
+[Bot1 Deck]
+Teval, the Balanced Scale
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Diamond
+Plains
+Swamp
+Grizzly Bears x3
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Diamond.Cast
+Bot1.Accept
+Bot1.Choose(Plains)
+? Bot1.Graveyard = Plains
+? Bot1.Battlefield.Zombie Druid Token = (absent)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Teval, the Balanced Scale.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Teval, the Balanced Scale > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Graveyard = Grizzly Bears; Grizzly Bears; Grizzly Bears
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Battlefield = Mox Diamond; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Plains; Teval, the Balanced Scale; Zombie Druid Token

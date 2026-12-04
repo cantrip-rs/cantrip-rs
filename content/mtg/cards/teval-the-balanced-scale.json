@@ -1,0 +1,11 @@
+{
+  "name": "Teval, the Balanced Scale",
+  "manaCost": "{1}{B}{G}{U}",
+  "type": "Legendary Creature — Spirit Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever Teval attacks, mill three cards. Then you may return a land card from your graveyard to the battlefield tapped.\nWhenever one or more cards leave your graveyard, create a 2/2 black Zombie Druid creature token.",
+  "keywords": [
+    "Flying"
+  ]
+}

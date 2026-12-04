@@ -1,0 +1,69 @@
+# Teval attacks: its trigger mills exactly three cards (the fourth, an Island, stays on top of the library), then Bot1 may
+# return a land card from its own graveyard to the battlefield tapped. The only land cards there are two just milled, so the
+# mill came first ("Then", CR 608.2c); the milled Grizzly Bears is no land card, and the Island Bot2 discarded to hand size
+# is in the other graveyard, so neither is offered; nor are both lands at once ("a land card"). Returning the Forest is one card leaving Bot1's graveyard - "one or more"
+# at its least - so the second ability makes one 2/2 black Zombie Druid token (CR 603.2c, 701.17a, 111.1). Teval has flying.
+# Teval, the Balanced Scale {1}{B}{G}{U}: Legendary Creature — Spirit Dragon
+#   Flying
+#   Whenever Teval attacks, mill three cards. Then you may return a land card from your graveyard to the battlefield tapped.
+#   Whenever one or more cards leave your graveyard, create a 2/2 black Zombie Druid creature token.
+
+[Bot1 Deck]
+Teval, the Balanced Scale
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Swamp
+Swamp
+Swamp
+Forest
+Grizzly Bears
+Plains
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Teval, the Balanced Scale.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Island
+Bot1.Attack(Teval, the Balanced Scale > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Island)
+! Bot1.Choose(Forest; Plains)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Teval, the Balanced Scale.Keywords = Flying
+Bot1.Library.Count = 11
+Bot1.Library.Top = Island
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Plains; Grizzly Bears
+Bot2.Graveyard = Island
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Teval, the Balanced Scale; Zombie Druid Token
+Bot1.Battlefield.Zombie Druid Token.Power = 2
+Bot1.Battlefield.Zombie Druid Token.Toughness = 2
+Bot1.Battlefield.Zombie Druid Token.Colors = Black
+Bot2.Life = 16

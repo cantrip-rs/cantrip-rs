@@ -1,0 +1,69 @@
+# Teval's "you may" declined: Bot1 chooses no land card, so the milled Forest stays in its graveyard, nothing leaves it,
+# and no token is made. Then two Tormod's Crypts: one exiles Bot2's graveyard (cards leaving another player's graveyard
+# trigger nothing), the other exiles Bot1's three milled cards at once - "one or more cards leave your graveyard" triggers
+# once for cards leaving together (CR 603.2c; the ruling), so exactly one Zombie Druid token is made.
+# Teval, the Balanced Scale {1}{B}{G}{U}: Legendary Creature — Spirit Dragon
+#   Flying
+#   Whenever Teval attacks, mill three cards. Then you may return a land card from your graveyard to the battlefield tapped.
+#   Whenever one or more cards leave your graveyard, create a 2/2 black Zombie Druid creature token.
+
+[Bot1 Deck]
+Teval, the Balanced Scale
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Tormod's Crypt
+Tormod's Crypt
+Swamp
+Forest
+Grizzly Bears
+Plains
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Teval, the Balanced Scale.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Teval, the Balanced Scale > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Graveyard.Count = 3
+? Bot2.Graveyard = Island
+Bot1.Battlefield.Tormod's Crypt#1.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard =
+? Stack.Count = 0
+? Bot1.Battlefield.Zombie Druid Token = (absent)
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard =
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Teval, the Balanced Scale; Zombie Druid Token
