@@ -1,0 +1,92 @@
+# Caesar, Legion's Emperor: "Whenever you attack, you may sacrifice another creature. When you do, choose two - create two
+# 1/1 red and white Soldier creature tokens with haste that are tapped and attacking; ...; Caesar deals damage equal to the
+# number of creature tokens you control to target opponent." A three-player game, so the target opponent and what each
+# Soldier attacks are choices. On turn 4 Bot1 holds a Rat token (Rat Out) and a Clue (Toxin Analysis, which also gives
+# Caesar lifelink, so what he deals is damage and not loss of life: CR 702.15b), Bot2 a Rat token of its own. Caesar
+# attacks Bot2; Caesar himself is not offered for the sacrifice ("another"), nor two creatures at once ("another creature":
+# one), and Memnite is sacrificed. The reflexive trigger takes the Soldiers and the damage, aimed at Bot3 (never at Bot1,
+# "target opponent"). The modes are done in the order written (CR 608.2c), so the count, taken as the damage mode resolves
+# (CR 608.2h), is three: Bot1's Rat and both new Soldiers - not Bot2's Rat ("you control"), not the Clue ("creature"), not
+# Caesar ("tokens"). One Soldier attacks Bot2, the other Bot3 (CR 508.4): combat then deals Bot2 Caesar's 4 and a Soldier's
+# 1, and Bot3 the other Soldier's 1; Bot1 gains 3 and then 4 by lifelink.
+
+[Bot1 Deck]
+Caesar, Legion's Emperor
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Memnite
+Rat Out
+Swamp
+Toxin Analysis
+Mountain x20
+
+[Bot2 Deck]
+Swamp
+Rat Out
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Caesar, Legion's Emperor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Rat Out.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rat Out.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Toxin Analysis.Cast(Caesar, Legion's Emperor)
+Bot1.Pass
+Bot1.Attack(Caesar, Legion's Emperor > Bot2)
+! Bot1.Choose(Caesar, Legion's Emperor)
+! Bot1.Choose(Memnite; Rat Token)
+Bot1.Choose(Memnite)
+Bot1.Modes(1; 3)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot3)
+? Bot3.Life = 17
+? Bot1.Life = 23
+? Bot2.Life = 20
+? Combat.Attackers.Count = 3
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite; Toxin Analysis; Rat Out
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Soldier Token#1.Colors = Red; White
+Bot1.Battlefield.Soldier Token#1.Keywords = Haste
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#1.Toughness = 1
+Bot1.Battlefield.Soldier Token#1.Subtypes = Soldier
+Bot1.Battlefield.Soldier Token#2.Colors = Red; White
+Bot1.Battlefield.Soldier Token#1.Tapped = true
+Bot1.Battlefield.Soldier Token#2.Tapped = true
+Bot1.Life = 27
+Bot2.Life = 15
+Bot3.Life = 16
