@@ -120,11 +120,37 @@ def _words_rules():
     return types | {"Forest", "Island", "Mountain", "Plains", "Swamp", "White", "Blue", "Black", "Red", "Green"}
 
 
+# A trigger condition written by hand over damage events (`when(EventMask::DAMAGE, ..)`, `when_asked(..DAMAGE..)`), and the
+# words of an "is dealt damage" condition: the condition of the ability's text, up to its first comma.
+HAND_DAMAGE_TRIGGER = r"\bwhen(?:_asked)?\(\s*EventMask\b[^,]*\bDAMAGE\b"
+IS_DEALT = r"\b(?:is|are|you're|you are)\s+dealt\b"
+STRING = r'"((?:[^"\\]|\\.)*)"'
+
+
+def dealt_damage_by_hand(text, lines):
+    """Each hand-written damage condition whose ability's text says "is dealt", "are dealt" or "you're dealt": the
+    recipient's being dealt damage, which `when_dealt_damage` alone writes (CR 603.2c, the enrage ruling) - by hand, the
+    recipient is not the subject or the damage several sources deal it at once is not one trigger, and nothing says so."""
+    found = []
+    for m in re.finditer(HAND_DAMAGE_TRIGGER, text):
+        literal = re.search(STRING, text[m.end():m.end() + 600])
+        if not literal:
+            continue
+        condition = literal.group(1).split(",", 1)[0]
+        if re.search(IS_DEALT, condition, re.I):
+            number = text.count("\n", 0, m.start()) + 1
+            found.append((NEVER, number, lines[number - 1].strip(),
+                          "an \"is dealt damage\" condition written by hand: `when_dealt_damage(filter)` (or"
+                          " `triggers::THIS_DEALT_DAMAGE`, `YOU_ARE_DEALT_DAMAGE`, `ENCHANTED_CREATURE_DEALT_DAMAGE`), which"
+                          " makes the recipient the subject and adds up what it is dealt at once (CR 603.2c)"))
+    return found
+
+
 def lint_file(path, oracle_text):
     """Every finding in one card file, as (severity, line number, line, message)."""
     lines = open(path, encoding="utf-8").read().split("\n")
     text = "\n".join(lines)
-    findings = []
+    findings = dealt_damage_by_hand(text, lines)
     changeable = _words_rules()
     for i, line in enumerate(lines, 1):
         code = line.split("//", 1)[0]

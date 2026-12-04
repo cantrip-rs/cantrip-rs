@@ -1085,6 +1085,15 @@ with the query and asker it matched with (`Triggering::condition`), and a condit
 sacrifice. It is asked only when a rule needs it. The sources are found from the board, once per batch and only once
 something has matched.
 
+"Whenever [a creature or player] is dealt damage" is one constructor, `when_dealt_damage(filter)`: the card's filter says
+which recipient its text names and what else it says of the damage (`DealtDamageFilter`, over `history::DamageDealt`), and
+the engine asks it of each damage of more than 0, makes the recipient the trigger's subject, and adds up the damage dealt
+to one recipient at once into one trigger (CR 603.2c; the enrage ruling of Ripjaw Raptor), where "whenever a source deals
+damage to ..." is one for each source and is written with `when` (`TriggeredDef::sums`). The same `Event::Damage` matches
+both, so the words decide, and the constructor is the only way to write them: `.sums_per_subject()` beside one does not
+build, and `card-lint.py` flags a damage condition written by hand whose text says "is", "are" or "you're dealt".
+`Trigger::or_when` adds other events to one ("becomes tapped or is dealt damage"), each its own trigger event.
+
 Objects that move together (`ops::move_together`, and the tokens of one `create_tokens_worded`) are planned before any of
 them moves (CR 614.12, 101.4): each one's copy and face (`prepare_entry`, done by the callers first), its own "as enters" choices and its zone-change
 and entering-counter replacements and the last-known information of a permanent leaving are all worked out against the
