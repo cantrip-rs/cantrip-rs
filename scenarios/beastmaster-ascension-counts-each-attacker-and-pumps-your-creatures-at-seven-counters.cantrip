@@ -1,0 +1,88 @@
+# Beastmaster Ascension: "Whenever a creature you control attacks, you may put a quest counter on this enchantment. As long
+# as this enchantment has seven or more quest counters on it, creatures you control get +5/+5." Five Ornithopters (0/2)
+# attack on turn 3: five triggers (the ruling; CR 603.2c), Bot1 puts a counter with four and declines one - four counters.
+# Bot2's Memnite attacks on turn 4: it is no creature Bot1 controls, so nothing triggers and the count stays four. On turn 5
+# the five attack again: after the sixth counter the Ornithopters are still 0/2, the seventh makes them 5/7 (CR 613.4c),
+# and with nine ("or more") they stay 5/7, while Bot2's Memnite stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Beastmaster Ascension
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Beastmaster Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter#1; Ornithopter#2; Ornithopter#3; Ornithopter#4; Ornithopter#5 > Bot2)
+Bot1.Accept
+? Stack.Count = 4
+Bot1.Decline
+Bot1.Accept
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Beastmaster Ascension.Counters.Quest = 4
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+[T4 Bot2.End]
+? Bot1.Battlefield.Beastmaster Ascension.Counters.Quest = 4
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter#1; Ornithopter#2; Ornithopter#3; Ornithopter#4; Ornithopter#5 > Bot2)
+Bot1.Accept
+Bot1.Accept
+? Bot1.Battlefield.Beastmaster Ascension.Counters.Quest = 6
+? Bot1.Battlefield.Ornithopter#1.Power = 0
+? Bot1.Battlefield.Ornithopter#1.Toughness = 2
+Bot1.Accept
+? Bot1.Battlefield.Beastmaster Ascension.Counters.Quest = 7
+? Bot1.Battlefield.Ornithopter#1.Power = 5
+? Bot1.Battlefield.Ornithopter#1.Toughness = 7
+Bot1.Accept
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Beastmaster Ascension.Counters.Quest = 9
+Bot1.Battlefield.Ornithopter#1.Power = 5
+Bot1.Battlefield.Ornithopter#1.Toughness = 7
+Bot1.Battlefield.Ornithopter#5.Power = 5
+Bot1.Battlefield.Ornithopter#5.Toughness = 7
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
