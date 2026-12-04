@@ -9312,13 +9312,13 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
             // way of 602.2b): the ability's own cost change (Merseine's "Pay enchanted creature's mana cost"), or a permanent
             // that changes costs (Skyseer's Chariot's tax on a crew ability, Anointed Peacekeeper's). So is one with a way of
             // paying it in mana (Bloodthorn Flail's "Equip—Pay {3} or discard a card").
-            let judged = (at_least_x(owed, def.x_cant_be_zero).mana_value() > 0
+            let judged = at_least_x(owed, def.x_cant_be_zero).mana_value() > 0
                 || def.cost_choice.iter().any(|way| !way.cost.mana.is_zero())
                 || def.x_defined.is_some()
                 || def.cost_change.is_some()
-                || *changing.get_or_init(|| !cost_change_sources(cx).is_empty()))
-                && !def.tap_creatures_for_mana;
-            // What pays for it (`activation_available`), its waterbend judged at the least X may be announced as.
+                || *changing.get_or_init(|| !cost_change_sources(cx).is_empty());
+            // What pays for it (`activation_available`), its waterbend judged at the least X may be announced as, and the
+            // creatures an ability that lets them pay its mana may tap (Heirloom Epic's).
             let own = judged
                 .then(|| {
                     let bend = at_least_x(def.cost.mana, def.x_cant_be_zero).generic;
@@ -9525,13 +9525,20 @@ pub const EXTRA_LOYALTY_ALLOWED: u8 = AbilityRef::EXTRA_LOYALTY_ALLOWED;
 /// What `player` has to pay for an activation of `def`, an ability of `id`, with, where that is not all they have to pay
 /// anything with (`plain`, `available`): `None` where it is. Waterbend (CR 701.67a-b): each untapped artifact or creature
 /// may be tapped to pay {1} of the waterbend cost's generic mana - `bend`, its {X} as announced - and together no more than
-/// that, whatever the total has besides (Anointed Peacekeeper's tax); one that could make mana is either (`TapFor`). The
-/// source of a {T} cost is tapped for it, so its own mana abilities cannot pay (CR 602.2b, 605.3b), nor may it be spent for
+/// that, whatever the total has besides (Anointed Peacekeeper's tax); one that could make mana is either (`TapFor`). So may
+/// each untapped creature pay {1} of the generic mana of an ability that says so (Heirloom Epic's). The source of a {T} cost is tapped for it, so its own mana abilities cannot pay (CR 602.2b, 605.3b), nor may it be spent for
 /// mana by another's ability (sacrificed to an altar, tapped by Urza) while paying it. The priority menu offers the
 /// activation by it, and the advice of how much X could be paid judges X by it (`x_available`), so they never part.
 fn activation_available<'a>(cx: &Cx, player: PlayerId, id: ObjectId, def: &ActivatedDef, bend: u32, plain: impl FnOnce() -> &'a Available) -> Option<Available> {
     if def.waterbend {
         let tap = TapFor::bending(bend);
+        return Some(available_as(cx, player, def.cost.tap.then_some(id), ManaWindow::Payment, false, Some(tap)));
+    }
+    // "For each mana in this ability's activation cost, you may tap an untapped creature you control rather than pay that
+    // mana" (Heirloom Epic): each untapped creature may be tapped to pay {1} of the generic mana, as the payment offers it
+    // (`pay_candidates`), or make mana instead where it could (`TapFor`).
+    if def.tap_creatures_for_mana {
+        let tap = TapFor { artifacts: false, creatures: true, convoke: false, bend: 0 };
         return Some(available_as(cx, player, def.cost.tap.then_some(id), ManaWindow::Payment, false, Some(tap)));
     }
     (def.cost.tap && (has_mana_source(cx, id, player) || plain().spent.contains(&id))).then(|| available_without(cx, player, Some(id), ManaWindow::Payment))

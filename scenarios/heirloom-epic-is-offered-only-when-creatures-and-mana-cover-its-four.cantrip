@@ -1,0 +1,45 @@
+# Heirloom Epic: "{4}, {T}: Draw a card. For each mana in this ability's activation cost, you may tap an untapped creature
+# you control rather than pay that mana. Activate only as a sorcery." An activation whose cost can't be paid is not
+# offered (CR 602.2b, 118.3): with two untapped Ornithopters and Mox Jet, three of the four, it is refused for want of
+# mana - and offered with mana to spare. Once Mox Ruby is out, the two Ornithopters and the two Moxen pay the four
+# exactly, and it is activated.
+
+[Bot1 Deck]
+Mox Pearl
+Heirloom Epic
+Ornithopter
+Ornithopter
+Mox Jet
+Mox Ruby
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heirloom Epic.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Heirloom Epic.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Heirloom Epic.Activate(Convoke: Ornithopter, Ornithopter)
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Heirloom Epic.Tapped = true
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#2.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Hand.Count = 2
