@@ -1,0 +1,96 @@
+# Scourge of the Throne's intervening "if it's attacking the player with the most life or tied for most life" (CR 603.4)
+# is false as it attacks in two ways. Bot1 starts on 19. On turn 3 the Scourge attacks Bot2's Wrenn and Six while Bot2
+# has the most life, and a Memnite attacks Bot2 itself: the Scourge is attacking a planeswalker, not a player (the
+# rulings), and another attacker on the player does not count, so nothing triggers - the Scourge stays tapped and that
+# combat is followed by the second main phase. On turn 5 Bot1 Bolts Bot2 (19 after the Memnite) to 16, below its own 19,
+# and attacks Bot2 with the Scourge and the Memnite: Bot2 does not have the most life, so again nothing. The Scourge has
+# flying (CR 702.9): Bot2's Phyrexian Walker cannot block it, and blocks the Memnite. Bot2 takes 5: 16 - 5 = 11.
+
+[Life]
+Bot1: 19
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Scourge of the Throne
+Mountain
+Memnite
+Lightning Bolt
+Mountain x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Phyrexian Walker
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scourge of the Throne.Cast
+? Bot1.Mana =
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Scourge of the Throne > Wrenn and Six; Memnite > Bot2)
+[T3 Bot1.EndCombat]
+? Bot1.Battlefield.Scourge of the Throne.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+? Bot2.Battlefield.Wrenn and Six = (absent)
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Attack(Scourge of the Throne; Memnite > Bot2)
+! Bot2.Block(Phyrexian Walker > Scourge of the Throne)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.EndCombat]
+? Bot1.Battlefield.Scourge of the Throne.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot2.Life = 11
+Bot1.Battlefield.Scourge of the Throne.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Scourge of the Throne.Tapped = true

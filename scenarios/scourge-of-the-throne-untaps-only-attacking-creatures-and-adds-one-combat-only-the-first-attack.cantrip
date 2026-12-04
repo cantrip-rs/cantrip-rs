@@ -1,0 +1,84 @@
+# Scourge of the Throne: "Whenever this creature attacks for the first time each turn, if it's attacking the player with
+# the most life or tied for most life, untap all attacking creatures. After this phase, there is an additional combat
+# phase" (CR 603.4, 701.26b, 500.8), and dethrone (CR 702.105a). Bot1 starts on 10 life, so Bot2 has the most all turn.
+# On turn 5 Bot1 taps its Llanowar Elves for mana and attacks Bot2 with the Scourge and a Memnite: the Scourge and the
+# Memnite untap, the Elves (not attacking) and Bot2's Fanatical Firebrand (tapped by its turn-4 attack) stay tapped, and
+# dethrone puts a counter on the Scourge. In the additional combat both attack again: dethrone triggers again (Bot2 still
+# has the most life), the Scourge's ability does not (not the first time this turn), so that combat is followed by the
+# second main phase. Bot2 takes 6 + 1, then 7 + 1: 20 - 15 = 5.
+
+[Life]
+Bot1: 10
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Mox Ruby
+Mox Pearl
+Scourge of the Throne
+Memnite
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Mountain
+Fanatical Firebrand
+Mountain x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fanatical Firebrand.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scourge of the Throne.Cast
+? Bot1.Mana =
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fanatical Firebrand > Bot1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Attack(Scourge of the Throne; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scourge of the Throne.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+? Bot2.Battlefield.Fanatical Firebrand.Tapped = true
+? Bot1.Battlefield.Scourge of the Throne.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Scourge of the Throne; Memnite > Bot2)
+[T5 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Turn = 5
+Bot1.Life = 9
+Bot2.Life = 5
+Bot1.Battlefield.Scourge of the Throne.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Scourge of the Throne.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true

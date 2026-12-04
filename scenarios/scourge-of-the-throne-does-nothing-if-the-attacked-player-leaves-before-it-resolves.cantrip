@@ -1,0 +1,62 @@
+# Scourge of the Throne's intervening "if it's attacking the player with the most life or tied for most life" is asked
+# again as the ability resolves (CR 603.4). In a game of three, Bot2 has the most life (25) and the Scourge attacks it on
+# turn 4: both its abilities trigger. Bot2 concedes with them on the stack. The game goes on without Bot2 (CR 800.4), and a
+# player who has left is not the player with the most life, whatever its last life total: the Scourge's ability does
+# nothing as it resolves - no untap, no additional combat phase - so the Scourge stays tapped.
+
+[Life]
+Bot2: 25
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Scourge of the Throne
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scourge of the Throne.Cast
+? Bot1.Mana =
+[T4 Bot1.Main1]
+Bot1.Attack(Scourge of the Throne > Bot2)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Concede
+Bot3.Pass
+Bot1.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Scourge of the Throne.Tapped = true
+
+[Expect]
+Bot2.Status = Lost
+Bot1.Battlefield.Scourge of the Throne.Tapped = true
