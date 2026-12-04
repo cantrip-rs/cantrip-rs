@@ -180,6 +180,26 @@ fn each_snow_land_type_changes_without_losing_the_snow_restriction() {
     }
 }
 
+/// CR 612.4, 612.2: a token's landwalk names the land type of the text that made it - Chasm Skulker's Squids, made by its
+/// ability under a Magical Hack that changed Island to Swamp, have swampwalk - and a snow landwalk keeps its snow. Printed
+/// text, or a change of a word the token's landwalk does not name, leaves it as it is.
+#[test]
+fn a_tokens_landwalk_names_the_land_type_of_the_text_that_made_it() {
+    let swamp = Words::NONE.changed(Word::Subtype(Subtype::Island), Word::Subtype(Subtype::Swamp));
+    for (walk, words, now, blocks) in [
+        (Keyword::Islandwalk, swamp, Keyword::Swampwalk, false),
+        (Keyword::SnowIslandwalk, swamp, Keyword::SnowSwampwalk, false),
+        (Keyword::Islandwalk, Words::NONE, Keyword::Islandwalk, true),
+        (Keyword::Forestwalk, swamp, Keyword::Forestwalk, true),
+    ] {
+        let (mut g, attacker, blocker, _) = position(walk, Some(Subtype::Swamp), supertype(true, false, true), THEM);
+        let card = g.state.obj(attacker).card;
+        let token = Rules::create_tokens_worded(&mut cx(&mut g), &[(card, YOU)], false, None, words).expect("nothing is asked")[0];
+        assert_eq!(cx(&mut g).chars(token).keywords, Keywords::of(&[now]), "{walk:?} under {words:?}");
+        assert_eq!(blockable(&mut g, token, blocker), blocks, "{walk:?} under {words:?}");
+    }
+}
+
 #[test]
 fn high_keyword_bits_survive_rollback_and_change_loop_identity() {
     let (mut g, a, _, _) = position(Keyword::SnowForestwalk, None, supertype(false, false, false), THEM);

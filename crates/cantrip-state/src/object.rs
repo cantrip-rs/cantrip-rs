@@ -2148,20 +2148,8 @@ impl EffectKind {
             EffectKind::SetColors(colors) => EffectKind::SetColors(words.colors(colors)),
             EffectKind::AddColors(colors) => EffectKind::AddColors(words.colors(colors)),
             EffectKind::HexproofFrom(h) => EffectKind::HexproofFrom(h.with_colors(words.colors(h.colors()))),
-            // "Islandwalk" names a basic land type (CR 612.2): its keyword is the landwalk of the type the text says now, each
-            // read from the kind as written, never from one already rewritten.
-            EffectKind::AddKeywords(keywords) => {
-                let (mut gone, mut new) = (0, 0);
-                for &(walk, land) in &Keyword::LANDWALKS {
-                    if keywords.has(walk)
-                        && let Some(now) = Keyword::landwalk(words.subtype(land))
-                    {
-                        gone |= Keywords::of(&[walk]).0;
-                        new |= Keywords::of(&[now]).0;
-                    }
-                }
-                EffectKind::AddKeywords(Keywords(keywords.0 & !gone | new))
-            }
+            // "Islandwalk" names a land type (CR 612.2): its keyword is the landwalk of the type the text says now.
+            EffectKind::AddKeywords(keywords) => EffectKind::AddKeywords(words.keywords(keywords)),
             other => other,
         }
     }

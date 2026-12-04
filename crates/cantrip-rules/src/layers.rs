@@ -1503,7 +1503,8 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         toughness: pt.map(|(_, t)| t).or(def.toughness),
         // Until layer 7c notes what 7a and 7b made it (`starting`), and for good on an object nothing acts on (`bare`).
         base_power: pt.map(|(p, _)| p).or(def.power),
-        keywords: Keywords(printed_keywords.0 | extra_keywords.0),
+        // CR 612.4: the land type of a token's landwalk is the text's that made it (CR 612.2).
+        keywords: Keywords(words.keywords(printed_keywords).0 | extra_keywords.0),
         // CR 612.4: a color word of a token's text is the text's that made it.
         protection: words.colors(def.protection),
         protection_spared: SparedProtection::NONE,
@@ -3515,13 +3516,7 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
                 }
                 // CR 612.2: the land type of a landwalk ability is a word of the text, "forestwalk" to "islandwalk"; only the
                 // printed abilities are there yet (what layer 6 grants comes after).
-                if let (Some(walk), Some(new)) = (Keyword::landwalk(from), Keyword::landwalk(to)) {
-                    for (old, new) in [(walk, new), (walk.snow_landwalk().unwrap(), new.snow_landwalk().unwrap())] {
-                        if chars.keywords.has(old) {
-                            chars.keywords = Keywords(chars.keywords.0 & !Keywords::of(&[old]).0 | Keywords::of(&[new]).0);
-                        }
-                    }
-                }
+                chars.keywords = Words::NONE.changed(Word::Subtype(from), Word::Subtype(to)).keywords(chars.keywords);
             }
             // CR 612.8: an effect that sets the name is a text-changing effect; the object loses every name it had.
             (Layer::Text, EffectKind::SetName(name)) => {

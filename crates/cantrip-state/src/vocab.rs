@@ -1302,6 +1302,36 @@ impl Words {
         }
         printed.iter().fold(SubtypeSet::NONE, |set, s| set.with(self.subtype(s)))
     }
+
+    /// `printed` with each landwalk that names a land type (CR 702.14a), "islandwalk" or "snow islandwalk", the landwalk of
+    /// the type the text says now (CR 612.2): a token's printed abilities, made by changed text (CR 612.4), an object's own
+    /// under a text change on it, or an effect's "gains islandwalk" (`EffectKind::worded`). Each is read from `printed`,
+    /// never from one already rewritten; every other keyword stays as printed.
+    pub fn keywords(&self, printed: Keywords) -> Keywords {
+        if self.is_printed() || !printed.has_landwalk() {
+            return printed;
+        }
+        let (mut gone, mut new) = (0, 0);
+        for &(walk, land) in &Keyword::LAND_TYPE_LANDWALKS {
+            let snow = Keyword::snow_landwalk_of(land);
+            if !printed.has(walk) && !snow.is_some_and(|s| printed.has(s)) {
+                continue;
+            }
+            let now = self.subtype(land);
+            if now == land {
+                continue;
+            }
+            for (old, reworded) in [(Some(walk), Keyword::landwalk_of(now)), (snow, Keyword::snow_landwalk_of(now))] {
+                if let (Some(old), Some(reworded)) = (old, reworded)
+                    && printed.has(old)
+                {
+                    gone |= Keywords::of(&[old]).0;
+                    new |= Keywords::of(&[reworded]).0;
+                }
+            }
+        }
+        Keywords(printed.0 & !gone | new)
+    }
 }
 
 impl std::hash::Hash for Words {
