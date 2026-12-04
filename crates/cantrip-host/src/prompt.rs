@@ -195,7 +195,7 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
     m.pays_nothing = o.pays_nothing;
     let candidates: Vec<TargetMessage> = o.target_candidates.iter().filter_map(|t| target_message(handles, *t)).collect();
 
-    // A player's own ability or action (CR 605.1a, 611.2a; CR 116.2c): Channel's mana ability, Guardian Angel's "pay {1}".
+    // A player's own ability or action (CR 605.1a, 611.2a; CR 116.2c): Channel's "pay 1 life", Guardian Angel's "pay {1}".
     // No object has it, so it names no card the page draws - the card that gave it may be in a graveyard, in exile, or gone
     // (a copy, CR 707.10a) - but the player, by the card that gave it (`granted_by`), with its cost and what it does.
     if o.kind == ActionKind::ActivateAbility

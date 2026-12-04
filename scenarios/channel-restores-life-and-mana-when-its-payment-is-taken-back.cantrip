@@ -1,0 +1,36 @@
+# Undoing the special action restores life and mana at priority, as does canceling the cast during a
+# payment that used the action. Channel's grant remains available in both cases.
+[Bot1 Deck]
+Black Lotus
+Channel
+Juggernaut
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Channel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Channel.Activate
+? Bot1.Life = 19
+Bot1.Undo
+? Bot1.Life = 20
+? Bot1.Mana = {G}
+Bot1.Hand.Juggernaut.Cast
+Bot1.Channel.Activate
+? Bot1.Life = 19
+Bot1.Cancel
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot1.Mana = {G}
+Bot1.Channel.Activate
+
+[Expect]
+Bot1.Life = 19
+Bot1.Mana = {G}{C}
+Bot1.ManaFrom = {G} Black Lotus; {C} Channel

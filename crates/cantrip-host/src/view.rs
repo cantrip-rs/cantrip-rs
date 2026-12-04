@@ -966,7 +966,7 @@ impl<'a> Projector<'a> {
             }
             // An action a resolved spell lets the player take at a later time, until the effect ends (CR 116.2c: Guardian
             // Angel's "until end of turn, you may pay {1}"): the other seat is told of it too, and what it is about.
-            if let EffectKind::PlayerSpecialAction { ability, about } = e.kind {
+            if let EffectKind::PlayerSpecialAction { ability, about, .. } = e.kind {
                 let name = game.cards.get(ability.card).name;
                 let text = crate::prompt::players_own_text(game, self.viewer, ability, about);
                 summary.pending_effects.push(if p == self.viewer { format!("{name}: {text}") } else { format!("Their {name}'s effect: {text}") });

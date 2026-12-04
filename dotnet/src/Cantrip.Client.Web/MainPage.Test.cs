@@ -482,7 +482,8 @@ public sealed partial class MainPage
                         json.WriteNumber("count", spec.Count);
                         json.WriteBoolean("clickable", spec.Click is not null);
                         json.WriteString("caption", spec.Caption ?? string.Empty);
-                        // A player's own mana ability the chip takes (CR 605.1a, 611.2a), by the index its answer names.
+                        // A player's own mana ability or mana-timed special action the chip takes (CR 611.2a; CR 116.2c),
+                        // by the index its answer names.
                         if (spec.Own is { } own)
                         {
                             json.WriteNumber("ability", own.AbilityIndex);

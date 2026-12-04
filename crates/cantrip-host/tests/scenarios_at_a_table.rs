@@ -39,9 +39,9 @@ fn at_a_table(name: &str, text: &str) -> Result<(), String> {
     Err("the scenario went on too long at the table".into())
 }
 
-/// A player's own ability or action (CR 605.1a, 611.2a: Channel's; CR 116.2c: Guardian Angel's "pay {1}") is offered on no
-/// card, named by the card that gave it, and taken by an answer naming no card - the card that gave it may be anywhere, or
-/// gone: the scenarios that take them pass at a table with Bot1 driven, and the option the step offers says so.
+/// A player's own ability or action (CR 605.1a, 611.2a; CR 116.2c: Channel's "pay 1 life", Guardian Angel's "pay {1}") is
+/// offered on no card, named by the card that gave it, and taken by an answer naming no card - the card that gave it may be
+/// anywhere, or gone: the scenarios that take them pass at a table with Bot1 driven, and the option the step offers says so.
 #[test]
 fn a_players_own_ability_or_action_is_offered_and_taken_on_no_card() {
     for name in [

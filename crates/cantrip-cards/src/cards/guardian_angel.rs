@@ -12,7 +12,7 @@ fn resolve(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.end_sentence();
     let about = g.state().target(item, 0);
     let card = g.obj(item.object).card;
-    g.add_effect(item.object, item.object, EffectKind::PlayerSpecialAction { ability: AbilityRef::delayed(card, 0), about }, Duration::EndOfTurn);
+    g.add_effect(item.object, item.object, EffectKind::PlayerSpecialAction { ability: AbilityRef::delayed(card, 0), about, timing: SpecialActionTiming::Priority }, Duration::EndOfTurn);
     Ok(())
 }
 

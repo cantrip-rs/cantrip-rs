@@ -1,6 +1,6 @@
 # The source of mana a spell produces is that spell (CR 106.3): Dark Ritual's {B}{B}{B} is Dark Ritual's, not the Swamp's that
-# paid for it (that {B} was spent). A mana ability a player has of their own has no source object (CR 605.1a): Channel's {C}
-# comes from no permanent. The pool, by source (`Bot1.ManaFrom`), says so.
+# paid for it (that {B} was spent). Channel's continuing spell effect supplies the {C} when its special action is taken
+# (CR 116.2c, 611.2a). The pool shows both spells as its sources.
 
 [Bot1 Deck]
 Swamp
@@ -27,7 +27,7 @@ Bot1.Battlefield.Swamp.Activate
 Bot1.Hand.Dark Ritual.Cast
 Bot1.Pass
 Bot1.Channel.Activate
-? Bot1.ManaFrom = {B}{B}{B} Dark Ritual; {C} none
+? Bot1.ManaFrom = {B}{B}{B} Dark Ritual; {C} Channel
 
 [Expect]
 Bot1.Mana = {B}{B}{B}{C}

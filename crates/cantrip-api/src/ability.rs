@@ -332,6 +332,13 @@ pub const fn mana_ability(cost: Cost, adds: Adds, text: &'static str) -> Ability
     })
 }
 
+/// A granted special action taken at mana-ability times (CR 116.2c, 117.1d): pay life and add fixed mana at once.
+/// Grant it with `SpecialActionTiming::ManaAbility`; its creating spell or ability supplies the mana's source.
+pub const fn life_for_mana_action(life_paid: u8, adds: ManaPool, text: &'static str) -> AbilityDef {
+    assert!(life_paid > 0, "a repeatable life-for-mana action must cost life");
+    AbilityDef::Activated(ActivatedDef { text, cost: life(life_paid), adds, special_action: true, ..ActivatedDef::BLANK })
+}
+
 /// When a triggered ability triggers (CR 603.2): the events it listens to, and whether one of them is its trigger event.
 #[derive(Clone, Copy)]
 pub struct Trigger {

@@ -1,0 +1,36 @@
+# Yasharn prohibits life payments to cast spells or activate abilities. Channel grants a special action
+# at mana-ability times (CR 116.2c), so Bot1 can pay life for {C} during Sol Ring's mana payment.
+[Bot1 Deck]
+Black Lotus x2
+Yasharn, Implacable Earth
+Channel
+Sol Ring
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yasharn, Implacable Earth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+Bot1.Hand.Channel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Sol Ring.Cast
+Bot1.Channel.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Mana =
+Bot1.Battlefield = Yasharn, Implacable Earth; Sol Ring

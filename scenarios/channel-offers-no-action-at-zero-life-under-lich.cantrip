@@ -1,0 +1,39 @@
+# Channel's ruling: "Once your life total is 0, you can't pay any more life, even if you've somehow not lost the game
+# yet" (CR 119.4). Lich has made Bot1's life total 0 without losing the game; Channel then resolves, and its action is
+# not offered.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dark Ritual
+Lich
+Channel
+Forest x15
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Hand.Lich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 0
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Channel.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Channel.Activate
+[Handover Bot1.Pass]
+
+[Expect]
+Bot1.Life = 0
+Bot1.Mana = {B}{G}
+Bot1.Battlefield = Lich
+Bot1.Graveyard = Channel; Black Lotus; Dark Ritual; Black Lotus

@@ -382,8 +382,8 @@ Display only.
 **Notes.** A mana ability a resolved spell gives a player of their own (CR 605.1a, 611.2a, `EffectKind::PlayerManaAbility`) is
 offered as an `ActivateAbility` option numbered `PLAYER_MANA_ABILITY + n`, up to 255: 56 of them. A player with more such
 effects at once is offered the first 56, and the later ones not at all - never another's, and never an index of an object's
-own abilities (before this, the 57th overflowed: a panic with overflow checks on, a wrapped index without). Each is one
-Channel (or a copy of one) resolved this turn: 57 in a turn, by hand on a clock, is out of reach.
+own abilities (before this, the 57th overflowed: a panic with overflow checks on, a wrapped index without). No card gives
+one now: Channel, which did, grants a special action instead (KI-165); 57 in a turn, by hand on a clock, is out of reach.
 
 **Scenarios.** None: no game played by hand reaches it.
 
@@ -396,8 +396,9 @@ Channel (or a copy of one) resolved this turn: 57 in a turn, by hand on a clock,
 **Notes.** An action an effect lets a player take at a later time (CR 116.2c, `EffectKind::PlayerSpecialAction`) is offered
 as an `ActivateAbility` option numbered `PLAYER_SPECIAL_ACTION + n`, below `PLAYER_MANA_ABILITY`: 136 of them. A player
 with more such effects at once is offered the first 136, and the later ones not at all - never another effect's action.
-Each is one Guardian Angel (or a copy of one) resolved this turn, since the effect lasts until end of turn: 137 in a turn,
-by hand on a clock, is out of reach.
+Each is one Guardian Angel or Channel (or a copy of one) resolved this turn, since the effect lasts until end of turn (a
+Channel's is offered in the mana-ability windows, under the same numbering): 137 in a turn, by hand on a clock, is out of
+reach.
 
 **Scenarios.** None: no game played by hand reaches it.
 

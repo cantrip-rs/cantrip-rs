@@ -1,7 +1,8 @@
-# Channel (CR 611.2a, 605.1a): once it has resolved, "any time you could activate a mana ability" the player may pay
-# 1 life to add {C} - including in the middle of paying for a spell (CR 601.2g), where mana abilities are activated.
-# Bot1 casts Channel on turn 3 with two Forests, then casts Sol Ring with no mana in the pool and pays its {1} by
-# activating the ability Channel gave Bot1 - the player's own, not the card's - at the pay prompt: one life, no land.
+# Channel (CR 116.2c, 611.2a): once it has resolved, "any time you could activate a mana ability" the player may pay
+# 1 life to add {C} - including in the middle of paying for a spell (CR 601.2g, 117.1d), where mana abilities are
+# activated. Bot1 casts Channel on turn 3 with two Forests, then casts Sol Ring with no mana in the pool and pays its {1}
+# by taking the special action Channel let Bot1 take - the player's own, not the card's - at the pay prompt: one life,
+# no land.
 
 [Bot1 Deck]
 Channel

@@ -1,4 +1,4 @@
-# Channel lasts "until end of turn" (CR 611.2a, 514.2): on the turn it resolves the ability is offered (the positive
+# Channel lasts "until end of turn" (CR 611.2a, 514.2): on the turn it resolves the action is offered (the positive
 # control, taken), and on Bot1's next turn it is gone, with Channel still in the graveyard.
 
 [Bot1 Deck]

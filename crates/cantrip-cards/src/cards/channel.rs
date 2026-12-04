@@ -1,18 +1,17 @@
 use cantrip_api::*;
 use cantrip_oracle as oracle;
 
-/// "Until end of turn, any time you could activate a mana ability, you may pay 1 life. If you do, add {C}." The player is
-/// given a mana ability (CR 611.2a, 605.1a) with no source permanent, whose cost is paying 1 life (CR 119.4): activated
-/// whenever they could activate any mana ability, including while paying for a spell, as often as they have life to pay. It
-/// is the player's, so it outlasts the card wherever that goes, and a copy that has ceased to exist.
+/// Channel grants a special action at mana-ability times (CR 116.2c, 117.1d), including during payment. The
+/// spell's continuing effect supplies the mana and survives the spell's departure (CR 106.3, 611.2a).
 fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let card = g.obj(item.object).card;
-    g.add_effect(item.object, item.object, EffectKind::PlayerManaAbility(AbilityRef::delayed(card, 0)), Duration::EndOfTurn);
+    let ability = AbilityRef::delayed(item.ability.card, 0);
+    let action = EffectKind::PlayerSpecialAction { ability, about: Target::None, timing: SpecialActionTiming::ManaAbility };
+    g.add_effect(item.object, item.object, action, Duration::EndOfTurn);
     Ok(())
 }
 
 pub static CARD: CardDef = CardDef {
     spell: spell(&[], grant),
-    delayed: &[mana_ability(life(1), add(Mana::C), "Pay 1 life: Add {C}.")],
+    delayed: &[life_for_mana_action(1, add(Mana::C).pool, "Pay 1 life to add {C}.")],
     ..oracle::CHANNEL
 };

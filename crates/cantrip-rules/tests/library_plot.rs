@@ -231,7 +231,7 @@ fn let_act(game: &mut RulesGame, controller: PlayerId, timestamp: u32) -> Object
         controller,
         timestamp,
         affected: actor,
-        kind: EffectKind::PlayerSpecialAction { ability: AbilityRef { card, index: 0 }, about: Target::None },
+        kind: EffectKind::PlayerSpecialAction { ability: AbilityRef { card, index: 0 }, about: Target::None, timing: SpecialActionTiming::Priority },
         duration: Duration::Indefinite,
         words: Words::NONE,
     });

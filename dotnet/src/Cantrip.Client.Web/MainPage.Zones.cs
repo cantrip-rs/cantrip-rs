@@ -671,8 +671,9 @@ public sealed partial class MainPage
                 spendCard: restricted.SpendCard));
         }
 
-        // The player's own mana abilities (CR 611.2a), which no card on the table offers: beside the pool they add to,
-        // one chip for each that reads differently, since two Channels give two abilities that do the same thing.
+        // What the player has of their own that adds mana, which no card on the table offers - a mana ability (CR 611.2a),
+        // Channel's special action at mana-ability times (CR 116.2c, 117.1d): beside the pool they add to, one chip for
+        // each that reads differently, since two Channels give two actions that do the same thing.
         if (player.Seat == client.Seat)
         {
             foreach (IGrouping<(string, string), ActionOptionMessage> own in _actions.Own.Where(CardActions.IsManaAbility).GroupBy(option => (option.GrantedBy, option.Description)))

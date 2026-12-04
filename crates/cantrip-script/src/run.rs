@@ -1943,8 +1943,8 @@ impl<'s> Run<'s> {
     }
 
     /// A mana ability the player has of their own (CR 605.1a, 611.2a), or an action an effect lets them take at a later time
-    /// (CR 116.2c), named by the card that gave it and no zone, `Bot1.Channel.Activate`: it has no source, so it is offered
-    /// wherever that card has gone.
+    /// (CR 116.2c: Channel's), named by the card that gave it and no zone, `Bot1.Channel.Activate`: it has no source, so it
+    /// is offered wherever that card has gone.
     fn is_players_ability(&self, step: &ActionStep, option: &ActionOption) -> bool {
         let (Some(source), Some(card)) = (option.source, &step.card) else { return false };
         option.index >= PLAYER_SPECIAL_ACTION

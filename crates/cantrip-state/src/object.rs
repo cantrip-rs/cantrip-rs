@@ -1679,6 +1679,13 @@ pub struct ContinuousEffect {
     pub words: Words,
 }
 
+/// When the effect lets its controller take a special action (CR 116.2c).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum SpecialActionTiming {
+    Priority,
+    ManaAbility,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum EffectKind {
     /// A static effect whose printed lifetime continues after its source leaves (CR 611.3a).
@@ -2022,7 +2029,7 @@ pub enum EffectKind {
     /// (Forgotten Cellar's "when you unlock this door, you may cast spells from your graveyard this turn").
     CastFromGraveyard,
     /// A mana ability the effect's controller has of their own until the effect ends (CR 605.1a, 611.2a): an ability of the
-    /// source card's `delayed` list. About the player, so it outlives its `affected` object, which is only the source (Channel).
+    /// source card's `delayed` list. About the player, so it outlives its `affected` object, which is only the source.
     PlayerManaAbility(AbilityRef),
     /// A play rule the effect's controller has of their own until the effect ends (CR 611.2a, 305.1, 601.3, 401.2): an
     /// `AbilityDef::PlayRule` of the source card's `delayed` list, read as one a permanent they control prints. About the
@@ -2031,13 +2038,13 @@ pub enum EffectKind {
     /// from the top of your library" (for life); The Belligerent's, for mana.
     PlayerPlayRule(AbilityRef),
     /// An action the effect lets its controller take at a later time, for as long as it lasts (CR 116.2c): a special action,
-    /// the `special_action` ability `ability` of the source card's `delayed` list, taken any time they have priority - paid
-    /// for and done at once, with no stack (CR 116.1). `about` is what the resolution that made the effect named for it to
+    /// the `special_action` ability `ability` of the source card's `delayed` list, paid for and done at once with no stack
+    /// (CR 116.1). `timing` gives the allowed windows. `about` is what the resolution that made the effect named for it to
     /// act on ("that permanent or player"), handed to the action's effect as its first target; `Target::None` for nothing.
     /// About the player, so it outlives its `affected` object, which is only the source. Guardian Angel's "until end of
     /// turn, you may pay {1} any time you could cast an instant. If you do, prevent the next 1 damage that would be dealt to
     /// that permanent or player this turn".
-    PlayerSpecialAction { ability: AbilityRef, about: Target },
+    PlayerSpecialAction { ability: AbilityRef, about: Target, timing: SpecialActionTiming },
     /// A copy effect (CR 707.2, layer 1) on the `affected` permanent, for its duration (CR 611.2b): it holds the copiable
     /// values it was applied over, put back when it ends (or handed to the next later copy effect on the permanent, CR
     /// 613.7: `GameState::effect_remove`). The copy the latest one makes is in `Obj::copy`.

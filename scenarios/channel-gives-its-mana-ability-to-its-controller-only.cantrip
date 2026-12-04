@@ -1,6 +1,6 @@
-# Channel: "any time YOU could activate a mana ability, you may pay 1 life": the ability belongs to Bot1, who cast it. With
+# Channel: "any time YOU could activate a mana ability, you may pay 1 life": the action is Bot1's, who cast it. With
 # Bot1's Sol Ring on the stack (paid for with Channel's mana, the control), Bot2 gets priority and is offered no such
-# ability (! Bot2.Channel.Activate), and loses no life.
+# action (! Bot2.Channel.Activate), and loses no life.
 
 [Bot1 Deck]
 Channel

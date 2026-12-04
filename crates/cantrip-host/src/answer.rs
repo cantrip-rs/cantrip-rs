@@ -163,7 +163,7 @@ pub fn translate(
                 action.targets.push(Target::Object(object(handles, game, s)?));
             }
             // A handle names an object and every earlier one it was (`HandleSpace::rebind`): the source is the one the
-            // offered option names - Channel's mana ability, offered from the card that granted it, which has moved since.
+            // offered option names - Channel's action, offered from the card that granted it, which has moved since.
             if let Some(source) = action.source
                 && let RequestKind::PayCosts { options, .. } | RequestKind::Priority { options } | RequestKind::ActivateManaAbility { options, .. } = &request.kind
                 && !options.iter().any(|o| o.kind == kind && o.index == action.index && o.source == Some(source))

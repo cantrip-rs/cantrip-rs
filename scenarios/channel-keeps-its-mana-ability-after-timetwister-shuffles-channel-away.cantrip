@@ -1,7 +1,5 @@
-# Channel gives the player a mana ability of their own (CR 611.2a, 605.1a), not the card: it lasts until end of turn
-# whatever becomes of Channel. Bot1 casts Channel, then Timetwister paying {2} with that ability, and Timetwister
-# shuffles Channel from the graveyard into the library. The ability is still offered - with no card as its source,
-# since the card is now hidden - and taken once more, and the game hands over at Bot1's priority with it still offered.
+# Channel grants a special action until end of turn (CR 116.2c, 611.2a). Bot1 pays life twice to cast Timetwister.
+# Timetwister shuffles Channel into the library, and the action still produces mana from the original spell.
 
 [Bot1 Deck]
 Channel
@@ -37,5 +35,6 @@ Bot1.Channel.Activate
 [Expect]
 Bot1.Life = 17
 Bot1.Mana = {C}
+Bot1.ManaFrom = {C} Channel
 Bot1.Graveyard = Timetwister
 Bot1.Hand.Count = 7

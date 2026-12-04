@@ -20,8 +20,8 @@
 
 use cantrip_engine::*;
 
-/// Whether priority option `option` activates a mana ability (CR 605.1a): an ability of its source whose definition adds
-/// mana, or a player's own mana ability.
+/// Whether priority option `option` produces mana immediately: a mana ability (CR 605.1a) or a special
+/// action taken at mana-ability times (CR 116.2c, 117.1d).
 pub fn is_mana_ability(game: &Game, option: &ActionOption) -> bool {
     if option.kind != ActionKind::ActivateAbility {
         return false;
@@ -32,6 +32,10 @@ pub fn is_mana_ability(game: &Game, option: &ActionOption) -> bool {
     let Some(source) = option.source else {
         return false;
     };
+    if option.index >= PLAYER_SPECIAL_ACTION {
+        let player = game.pending().map_or(game.state.turn.priority, |request| request.player);
+        return mana_special_action(&game.state, player, option.index).is_some_and(|grant| grant.source == source);
+    }
     game.chars(source)
         .abilities()
         .nth(option.index as usize)

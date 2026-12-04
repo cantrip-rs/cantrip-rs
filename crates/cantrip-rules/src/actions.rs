@@ -937,7 +937,8 @@ fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Co
     let life_mana = mana_owed && (feeds || paid == Some(CostFor::ManaAbility)) && (
         cx.s().battlefield().iter().any(|&id| {
             cx.s().obj(id).controller == controller && cx.cards().texts(cx.s(), cx.s().obj(id)).any(|c| cx.card(c).abilities.iter().any(pays_life))
-        }) || cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::AddAbility(_) | EffectKind::PlayerManaAbility(_))));
+        }) || cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::AddAbility(_) | EffectKind::PlayerManaAbility(_)
+            | EffectKind::PlayerSpecialAction { timing: SpecialActionTiming::ManaAbility, .. })));
     if required == 0 && energy == 0 && phyrexian == 0 && elsewhere == 0 && !life_mana {
         return false;
     }
@@ -2001,7 +2002,7 @@ fn tappable_for_mana(cx: &Cx, player: PlayerId) -> Vec<ObjectId> {
     let mut out = Vec::new();
     for o in &options {
         let Some(source) = o.source else { continue };
-        if o.index >= PLAYER_MANA_ABILITY {
+        if o.index >= PLAYER_SPECIAL_ACTION {
             continue;
         }
         let Some(def) = cx.chars(source).abilities().nth(o.index as usize).and_then(|a| activated(cx, a)) else { continue };
@@ -2083,6 +2084,11 @@ fn mana_feed(cx: &Cx, player: PlayerId) -> ManaFeed {
     let owned_permanents = || cx.permanents_of(player).into_iter();
     for o in &options {
         let Some(source) = o.source else { continue };
+        if (PLAYER_SPECIAL_ACTION..PLAYER_MANA_ABILITY).contains(&o.index) {
+            // The life-for-mana action is repeatable and offers no other cost or change to zones.
+            feed.life = u32::MAX;
+            continue;
+        }
         let def = if o.index >= PLAYER_MANA_ABILITY {
             cx.s()
                 .effects
@@ -4416,6 +4422,16 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
             && can_pay_other_as(cx, effect.source, player, &def.cost, judged, Some(CostFor::ManaAbility), None)
         {
             options.push(ActionOption::on(ActionKind::ActivateAbility, effect.source, index));
+        }
+    }
+    if !lands_only {
+        for (n, action) in granted_special_actions(cx.s(), player).take(SPECIAL_ACTION_LIMIT).enumerate() {
+            if action.timing == SpecialActionTiming::ManaAbility
+                && let Some(def) = activated(cx, action.ability)
+                && can_pay_life(cx, player, def.cost.life)
+            {
+                options.push(ActionOption::on(ActionKind::ActivateAbility, action.source, PLAYER_SPECIAL_ACTION + n as u8));
+            }
         }
     }
     // Mana abilities that function from the hand (CR 113.6, 605): Elvish Spirit Guide's exile-this-card - no land's.
@@ -7663,6 +7679,24 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
             for m in 0..6 {
                 fixed[m] = fixed[m].saturating_add(def.adds.0[m].saturating_mul(times));
             }
+        }
+    }
+    if !own_barred {
+        let mut from_actions = [0; 6];
+        for action in granted_special_actions(cx.s(), player).take(SPECIAL_ACTION_LIMIT) {
+            if action.timing == SpecialActionTiming::ManaAbility
+                && let Some(def) = activated(cx, action.ability)
+                && def.cost.life > 0
+            {
+                let times = payable_life(cx, player).max(0) as u32 / def.cost.life;
+                for (available, &adds) in from_actions.iter_mut().zip(&def.adds.0) {
+                    // Multiple grants compete for the same life total.
+                    *available = adds.saturating_mul(times).max(*available);
+                }
+            }
+        }
+        for (available, adds) in fixed.iter_mut().zip(from_actions) {
+            *available = available.saturating_add(adds);
         }
     }
     let forbidders = static_rules::activation_forbidders(cx);
@@ -12236,8 +12270,12 @@ pub fn act(cx: &mut Cx, player: PlayerId) -> R<Flow> {
             activate_mana(cx, player, source, action.index, action.color, false, &[])?;
         }
         ActionKind::ActivateAbility if action.index >= PLAYER_SPECIAL_ACTION => {
-            crate::library_visibility::hold(cx);
-            player_special_action(cx, player, action.index - PLAYER_SPECIAL_ACTION)?;
+            if mana_special_action(cx.s(), player, action.index).is_some() {
+                activate_mana(cx, player, source, action.index, None, false, &[])?;
+            } else {
+                crate::library_visibility::hold(cx);
+                player_special_action(cx, player, action.index - PLAYER_SPECIAL_ACTION)?;
+            }
         }
         ActionKind::ActivateAbility => {
             let ability = cx.chars(source).abilities().nth(action.index as usize).expect("ability");
@@ -15883,8 +15921,30 @@ pub struct OwnSpecialAction {
     pub ability: AbilityRef,
     /// What an effect that allows it named for it to act on (`EffectKind::PlayerSpecialAction`).
     pub about: Target,
+    pub timing: SpecialActionTiming,
     /// The effect that allows it, which taking it may end (CR 116.2c); none for one a rule gives (`PlayRule::LibraryTopPlot`).
     effect: Option<ContinuousEffect>,
+}
+
+const SPECIAL_ACTION_LIMIT: usize = (PLAYER_MANA_ABILITY - PLAYER_SPECIAL_ACTION) as usize;
+
+fn granted_special_actions(s: &GameState, player: PlayerId) -> impl Iterator<Item = OwnSpecialAction> + '_ {
+    s.effects.iter().filter(move |e| e.controller == player).filter_map(|&effect| match effect.kind {
+        EffectKind::PlayerSpecialAction { ability, about, timing } => {
+            Some(OwnSpecialAction { source: effect.source, ability, about, timing, effect: Some(effect) })
+        }
+        _ => None,
+    })
+}
+
+/// The granted special action that this option takes at mana-ability times (CR 116.2c, 117.1d).
+pub fn mana_special_action(s: &GameState, player: PlayerId, index: u8) -> Option<OwnSpecialAction> {
+    if !(PLAYER_SPECIAL_ACTION..PLAYER_MANA_ABILITY).contains(&index) {
+        return None;
+    }
+    granted_special_actions(s, player)
+        .nth(usize::from(index - PLAYER_SPECIAL_ACTION))
+        .filter(|action| action.timing == SpecialActionTiming::ManaAbility)
 }
 
 /// The actions `player` may take that no object of theirs has (CR 116.2c, 116.2k), in the order options number them: first
@@ -15893,15 +15953,7 @@ pub struct OwnSpecialAction {
 /// may plot nonland cards from the top of your library"), at sorcery timing, which no effect there gives its own timing.
 pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -> Vec<OwnSpecialAction> {
     let s = q.state();
-    let mut actions: Vec<OwnSpecialAction> = s
-        .effects
-        .iter()
-        .filter(|e| e.controller == player)
-        .filter_map(|&effect| match effect.kind {
-            EffectKind::PlayerSpecialAction { ability, about } => Some(OwnSpecialAction { source: effect.source, ability, about, effect: Some(effect) }),
-            _ => None,
-        })
-        .collect();
+    let mut actions: Vec<OwnSpecialAction> = granted_special_actions(s, player).collect();
     if cards.any_play_rules && s.turn.active == player && s.turn.step().is_main() && s.stack.is_empty() {
         let mut plots = false;
         each_play_rule(q, cards, player, false, |_, rule| plots |= matches!(rule, PlayRule::LibraryTopPlot));
@@ -15911,13 +15963,13 @@ pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -
             let def = cards.get(q.state().obj(top).card);
             if def.has_cost {
                 let ability = AbilityRef { card: cards.intrinsic, index: cantrip_api::intrinsic::PLOT_FROM_LIBRARY };
-                actions.push(OwnSpecialAction { source: top, ability, about: Target::None, effect: None });
+                actions.push(OwnSpecialAction { source: top, ability, about: Target::None, timing: SpecialActionTiming::Priority, effect: None });
             }
             // A card that has plot itself may be plotted for its own plot cost as well (the ruling on Fblthp): its plot ability
             // is the card's own in the hand only, so the library's action takes it up there, unless it asks what the rule's does.
             let printed = def.has_cost.then_some(ManaCost { x: 0, ..def.cost });
             for own in q.chars(top).abilities().filter(|&a| matches!(cards.ability(a), AbilityDef::Activated(d) if d.plot && Some(d.cost.mana) != printed)) {
-                actions.push(OwnSpecialAction { source: top, ability: own, about: Target::None, effect: None });
+                actions.push(OwnSpecialAction { source: top, ability: own, about: Target::None, timing: SpecialActionTiming::Priority, effect: None });
             }
         }
     }
@@ -15932,8 +15984,12 @@ pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -
 /// PLAYER_SPECIAL_ACTION`); a later one past them is not offered.
 fn player_special_action_options(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOption>) {
     let mut available = None;
-    for (n, action) in own_special_actions(cx, cx.cards(), player).into_iter().enumerate() {
-        let Some(index) = u8::try_from(n).ok().and_then(|n| PLAYER_SPECIAL_ACTION.checked_add(n)).filter(|&i| i < PLAYER_MANA_ABILITY) else { break };
+    for (n, action) in own_special_actions(cx, cx.cards(), player).into_iter().take(SPECIAL_ACTION_LIMIT).enumerate() {
+        // The actions at mana-ability times are already offered in that window, including at priority.
+        if action.timing == SpecialActionTiming::ManaAbility {
+            continue;
+        }
+        let index = PLAYER_SPECIAL_ACTION + n as u8;
         let OwnSpecialAction { source, ability, .. } = action;
         let Some(def) = activated(cx, ability) else { continue };
         let whole = special_action_whole_cost(cx, source, ability, def);
@@ -15956,7 +16012,7 @@ fn player_special_action_options(cx: &Cx, player: PlayerId, options: &mut Vec<Ac
 /// triggered ability from triggering (CR 116.2c, `Delayed::unless`) then does: that ability is gone, and the effect that
 /// allowed the action, having done what it allowed, ends with it.
 fn player_special_action(cx: &mut Cx, player: PlayerId, n: u8) -> R<()> {
-    let Some(&OwnSpecialAction { source, ability, about, effect }) = own_special_actions(cx, cx.cards(), player).get(usize::from(n)) else { return Err(Stop::Cancel) };
+    let Some(&OwnSpecialAction { source, ability, about, effect, timing: SpecialActionTiming::Priority }) = own_special_actions(cx, cx.cards(), player).get(usize::from(n)) else { return Err(Stop::Cancel) };
     let named = [about];
     special_action(cx, player, source, ability, None, if about == Target::None { &[] } else { &named })?;
     if let Some(effect) = effect
@@ -15972,26 +16028,46 @@ fn mana_activation_record(cx: &Cx, player: PlayerId, source: ObjectId, index: u8
     let player_grant = if index >= PLAYER_MANA_ABILITY {
         cx.s().effects.iter().filter(|e| matches!(e.kind, EffectKind::PlayerManaAbility(_)) && e.controller == player)
             .nth(usize::from(index - PLAYER_MANA_ABILITY)).copied()
-    } else { None };
+    } else {
+        mana_special_action(cx.s(), player, index).and_then(|a| a.effect)
+    };
     crate::takeback::Activation { player, source, index, color, colorless, targets, player_grant }
 }
 
 /// Replay the particular player grant even if another grant disappeared or returned before it.
 pub(crate) fn activate_recorded_mana(cx: &mut Cx, act: &crate::takeback::Activation) -> R<()> {
     let index = if let Some(grant) = act.player_grant {
-        let position = cx.s().effects.iter().filter(|e| matches!(e.kind, EffectKind::PlayerManaAbility(_)) && e.controller == act.player)
-            .position(|e| *e == grant);
+        let (position, offset) = match grant.kind {
+            EffectKind::PlayerManaAbility(_) => (
+                cx.s().effects.iter()
+                    .filter(|e| matches!(e.kind, EffectKind::PlayerManaAbility(_)) && e.controller == act.player)
+                    .position(|e| *e == grant),
+                PLAYER_MANA_ABILITY,
+            ),
+            EffectKind::PlayerSpecialAction { timing: SpecialActionTiming::ManaAbility, .. } => (
+                granted_special_actions(cx.s(), act.player).take(SPECIAL_ACTION_LIMIT)
+                    .position(|a| a.effect == Some(grant)),
+                PLAYER_SPECIAL_ACTION,
+            ),
+            _ => return Err(Stop::Cancel),
+        };
         let Some(position) = position else {
-            // A reversible action may have created the grant, while its activation was irreversible. The saved
-            // ability still has to be replayed even though the grant itself disappeared with that action.
+            // A reversible action may have created the grant, while the mana it supplied cannot be reversed.
             let run = crate::takeback::begin(cx.g, act.clone());
-            let done = cx.with_mana_interval(act.source, |cx| cx.own_text(false, |cx|
-                activate_player_mana_effect(cx, act.player, act.source, grant, false)));
+            let done = cx.with_mana_interval(act.source, |cx| cx.own_text(false, |cx| {
+                match grant.kind {
+                    EffectKind::PlayerManaAbility(_) => activate_player_mana_effect(cx, act.player, act.source, grant, false),
+                    EffectKind::PlayerSpecialAction { ability, timing: SpecialActionTiming::ManaAbility, .. } => {
+                        take_mana_special_action(cx, act.player, grant.source, ability, false)
+                    }
+                    _ => Err(Stop::Cancel),
+                }
+            }));
             crate::takeback::end(cx.g, run, done.is_ok());
             return done;
         };
         let position = u8::try_from(position).map_err(|_| Stop::Cancel)?;
-        PLAYER_MANA_ABILITY.checked_add(position).ok_or(Stop::Cancel)?
+        offset.checked_add(position).ok_or(Stop::Cancel)?
     } else { act.index };
     activate_mana(cx, act.player, act.source, index, act.color, act.colorless, &act.targets)
 }
@@ -16011,7 +16087,7 @@ pub fn activate_mana(
     let held = crate::library_visibility::hold(cx);
     // Asked as the ability it is (CR 607.5): one an effect gave the source reads only its own links - its colors, its
     // restriction, its costs and its effect.
-    let by = if index < PLAYER_MANA_ABILITY { cx.link_of_nth(source, index as usize) } else { None };
+    let by = if index < PLAYER_SPECIAL_ACTION { cx.link_of_nth(source, index as usize) } else { None };
     // Recorded for a take-back of the action it is activated during, which may not reverse it (`takeback`, CR 733.1).
     let act = mana_activation_record(cx, player, source, index, color, colorless, sacrifice.to_vec());
     let run = crate::takeback::begin(cx.g, act);
@@ -16055,6 +16131,12 @@ fn activate_mana_as(
 ) -> R<()> {
     if index >= PLAYER_MANA_ABILITY {
         return activate_player_mana(cx, player, source, index - PLAYER_MANA_ABILITY, held);
+    }
+    if index >= PLAYER_SPECIAL_ACTION {
+        let Some(action) = mana_special_action(cx.s(), player, index).filter(|action| action.source == source) else {
+            return Err(Stop::Cancel);
+        };
+        return take_mana_special_action(cx, player, action.source, action.ability, held);
     }
     // Where the history of this activation begins (`activation_triggers`): its interval's (`activate_mana`), which begins here.
     let since = cx.g.mana_interval.as_ref().map_or(cx.g.log.len() as u32, |i| i.since);
@@ -16497,6 +16579,28 @@ fn activate_player_mana_effect(cx: &mut Cx, player: PlayerId, source: ObjectId, 
     };
     cx.mana_source = outer;
     added?;
+    Ok(())
+}
+
+/// Take a life-for-mana special action in the current mana window (CR 116.2c, 117.1d). Its payment
+/// uses the ordinary life rules, and its mana uses the grant's original source (CR 106.3).
+fn take_mana_special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: AbilityRef, held: bool) -> R<()> {
+    if static_rules::land_mana_only(cx, player) {
+        return Err(Stop::Cancel);
+    }
+    let Some(def) = activated(cx, ability).filter(|def| def.special_action && def.cost.life > 0) else {
+        return Err(Stop::Cancel);
+    };
+    if !can_pay_life(cx, player, def.cost.life) {
+        return Err(Stop::Cancel);
+    }
+    ops::pay_life(cx, player, life_paid(def.cost.life));
+    if held {
+        crate::library_visibility::release(cx);
+    }
+    let outer = cx.mana_source.replace(source);
+    add_listed(cx, player, def, None);
+    cx.mana_source = outer;
     Ok(())
 }
 
@@ -19634,7 +19738,7 @@ pub fn activate_mana_ability_of(cx: &mut Cx, player: PlayerId, source: ObjectId,
     loop {
         let mut options = Vec::new();
         mana_ability_options(cx, player, ManaWindow::Payment, &mut options);
-        options.retain(|o| o.index < PLAYER_MANA_ABILITY && o.source.is_some_and(|s| of.contains(&s)) && !refused.contains(o));
+        options.retain(|o| o.index < PLAYER_SPECIAL_ACTION && o.source.is_some_and(|s| of.contains(&s)) && !refused.contains(o));
         if options.is_empty() {
             return Ok(None);
         }

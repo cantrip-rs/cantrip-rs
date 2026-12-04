@@ -1,0 +1,32 @@
+# Fork's Channel copy resolves and leaves the stack. Its action produces mana while the original is still on the stack.
+[Bot1 Deck]
+Black Lotus x2
+Fork
+Channel
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Channel.Cast
+Bot1.Hand.Fork.Cast(Stack.Channel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack = Channel
+Bot1.Channel.Activate
+? Stack = Channel
+[Handover Bot1.Pass]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Mana = {R}{G}{C}
+Bot1.ManaFrom = {R} Black Lotus; {G} Black Lotus; {C} Channel

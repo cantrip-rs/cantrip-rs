@@ -1,5 +1,5 @@
 # Browser
-# Channel's mana ability is the player's own, no card's (CR 605.1a, 611.2a): once Channel has resolved, the page shows it
+# Channel grants its caster a special action (CR 116.2c): once Channel has resolved, the page shows it
 # beside Bot1's pool as a chip naming the card and its cost, and a click on it pays 1 life and adds {C}. Twice, then the
 # {C}{C} casts Mind Stone.
 [Bot1 Deck]

@@ -1,5 +1,5 @@
-# Channel: the ability can be activated as often as the player can pay, any time they could activate a mana ability,
-# so with priority in the main phase three activations pay 3 life and add {C}{C}{C}.
+# Channel: its special action (CR 116.2c) can be taken as often as the player can pay, any time they could activate a mana
+# ability (CR 117.1d), so with priority in the main phase three of them pay 3 life and add {C}{C}{C}.
 
 [Bot1 Deck]
 Channel

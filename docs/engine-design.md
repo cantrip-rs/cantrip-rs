@@ -2228,8 +2228,13 @@ time you could cast an instant. If you do, ...") belongs to the player, not to a
 `EffectKind::PlayerSpecialAction` naming a `special_action` ability of its card's `delayed` list and what it is about ("that
 permanent or player"), and while the effect lasts the player is offered it any time they have priority, a spell with split
 second on the stack included (CR 702.61b), as an `ActivateAbility` option numbered from `PLAYER_SPECIAL_ACTION` and offered
-from the card, wherever it has gone - as Channel's mana ability is (`EffectKind::PlayerManaAbility`). Taking it is the same
-`special_action` any other is, its effect handed the effect's subject as its first target. An action that stops a delayed
+from the card, wherever it has gone. Taking it is the same `special_action` any other is, its effect handed the effect's
+subject as its first target. The effect's `SpecialActionTiming` says when: `Priority` (CR 116.2c's default), or
+`ManaAbility` where the effect specifies "any time you could activate a mana ability" (Channel; CR 117.1d): that one is
+offered in every mana-ability window instead (`mana_ability_options_as`), a payment's included, never as an activation -
+no stack, no `AbilityActivated`, so Yasharn's "can't pay life ... to activate abilities" does not reach it - and its mana's
+source is the spell that made the effect (CR 106.3), a copy that has ceased to exist included
+(`take_mana_special_action`). An action that stops a delayed
 triggered ability from triggering (CR 116.2c: Nafs Asp's "that player loses 1 life at the beginning of their next draw step
 unless they pay {1} before that draw step") is made with it by `Game::delayed_trigger_unless`: the `Delayed` names the
 effect by its timestamp (`Delayed::unless`), and taking the action takes away that ability and ends the effect, which allowed
@@ -3286,7 +3291,8 @@ us. Within the noise.
 
 Every unit of mana has a source (CR 106.3): the source of the ability that produced it - a mana ability's own source, a
 triggered mana ability's source (Mana Flare's additional mana is Mana Flare's, not the land's), the spell or ability
-resolving - or none for a player's own mana ability (CR 605.1a, `ObjectId::NONE`). The pools keep it beside the counts:
+resolving, the spell whose effect allowed a special action that adds mana (Channel's) - or none for a player's own mana
+ability (CR 605.1a, `ObjectId::NONE`). The pools keep it beside the counts:
 `GameState::mana_from` breaks each player's pool and restricted mana down by source (and by restriction, and whether it
 lasts until end of combat), written only by the state's mana methods (`add_mana`, `spend_mana`, `empty_mana` and `empty_mana_keeping`),
 which write the counts too, so the two cannot disagree; each entry is undone on its own (`Undo::ManaFromSet` and its

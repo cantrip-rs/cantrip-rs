@@ -8,21 +8,21 @@ use cantrip_engine::*;
 
 pub use cantrip_engine::pay::{PayPlan, Spend, auto_pay, pays};
 
-/// The mana types an object's mana ability adds of fixed kinds (`ActivatedDef::adds`): what an option the engine offers
-/// with no `mana` of its own (a basic land's, each of Plateau's two) yields. Empty where the ability is not found.
+/// The definition behind a mana-producing option, including a player's timed special action.
+fn producing_def(game: &Game, option: &ActionOption) -> Option<&'static ActivatedDef> {
+    let source = option.source?;
+    let ability = if option.index >= PLAYER_SPECIAL_ACTION {
+        let player = game.pending().map_or(game.state.turn.priority, |request| request.player);
+        mana_special_action(&game.state, player, option.index).filter(|grant| grant.source == source)?.ability
+    } else {
+        game.chars(source).abilities().nth(option.index as usize)?
+    };
+    game.activated_ability(ability)
+}
+
+/// The fixed mana types the option produces when it names none of its own.
 fn fixed_yield(game: &Game, option: &ActionOption) -> Vec<Mana> {
-    let Some(source) = option.source else {
-        return Vec::new();
-    };
-    if option.index >= PLAYER_MANA_ABILITY {
-        return Vec::new();
-    }
-    let Some(ability) = game.chars(source).abilities().nth(option.index as usize) else {
-        return Vec::new();
-    };
-    let Some(def) = game.activated_ability(ability) else {
-        return Vec::new();
-    };
+    let Some(def) = producing_def(game, option) else { return Vec::new() };
     Mana::ALL
         .iter()
         .copied()
@@ -190,12 +190,7 @@ pub fn option_cost(game: &Game, option: &ActionOption) -> Option<ManaCost> {
 /// the ordering breaks ties within that choice, and with no plan to go on the colors the hand needs come last.
 fn keep_score(game: &Game, option: &ActionOption, kinds: &[Mana]) -> (u8, u8, u8, usize) {
     let source = option.source;
-    let def = source.and_then(|s| {
-        game.chars(s)
-            .abilities()
-            .nth(option.index as usize)
-            .and_then(|a| game.activated_ability(a))
-    });
+    let def = producing_def(game, option);
     let costly = def.is_some_and(|d| {
         let c = &d.cost;
         c.life > 0
@@ -211,7 +206,7 @@ fn keep_score(game: &Game, option: &ActionOption, kinds: &[Mana]) -> (u8, u8, u8
         // A mana cost the cost changes in play give it (CR 601.2f by way of 602.2b, 605.3: Gloom's {3} on a white
         // enchantment's free tap): it costs mana now, as a filter land's does.
         || source.is_some_and(|s| {
-            option.index < PLAYER_MANA_ABILITY
+            option.index < PLAYER_SPECIAL_ACTION
                 && activation_costs(game, game.state.obj(s).controller, s, option.index, &[Target::None], option.paid_by)
                     .first()
                     .is_some_and(|&(c, life)| !c.is_zero() || life > 0)
@@ -244,14 +239,7 @@ fn hand_needs(game: &Game, player: PlayerId) -> [u32; 6] {
 
 /// How much mana one activation of the option adds: its ability's stated yield, else one.
 fn amount(game: &Game, option: &ActionOption) -> u32 {
-    let Some(source) = option.source else { return 1 };
-    if option.index >= PLAYER_MANA_ABILITY {
-        return 1;
-    }
-    game.chars(source)
-        .abilities()
-        .nth(option.index as usize)
-        .and_then(|a| game.activated_ability(a))
+    producing_def(game, option)
         .map(|d| d.adds.0.iter().map(|&n| u32::from(n)).sum::<u32>())
         .filter(|&n| n > 0)
         .unwrap_or(1)

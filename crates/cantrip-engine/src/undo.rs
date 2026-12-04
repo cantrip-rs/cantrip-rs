@@ -58,7 +58,7 @@ impl<T> Undo<T> {
     pub fn before(game: &Game, player: PlayerId, answer: &Answer) -> Before {
         Before {
             player,
-            source: mana_activation(game, answer),
+            source: mana_activation(game, player, answer),
             node: game.checkpoint(),
             log_from: game.log.len(),
             triggers: game.state.triggers.len(),
@@ -213,12 +213,14 @@ fn activation_count(game: &Game, before: &Before) -> usize {
         Event::AbilityActivated { source, player, .. } if Some(source) == before.source && player == before.player)).count()
 }
 
-/// The source of a mana ability `answer` activates (CR 605.1a), if it activates one that could be taken back: not one
-/// whose cost discards, which shows what was in the hand.
-fn mana_activation(game: &Game, answer: &Answer) -> Option<ObjectId> {
+/// The source of a mana ability or mana special action `answer` takes, if it could be taken back. Discard costs show
+/// hidden information and cannot be taken back.
+fn mana_activation(game: &Game, player: PlayerId, answer: &Answer) -> Option<ObjectId> {
     let Answer::Act(action) = answer else { return None };
     let source = action.source.filter(|_| action.kind == ActionKind::ActivateAbility)?;
-    if action.index >= PLAYER_MANA_ABILITY {
+    if action.index >= PLAYER_MANA_ABILITY
+        || cantrip_rules::mana_special_action(&game.state, player, action.index).is_some_and(|grant| grant.source == source)
+    {
         return Some(source);
     }
     match game.chars(source).abilities().nth(action.index as usize).map(|a| game.cards.ability(a)) {
