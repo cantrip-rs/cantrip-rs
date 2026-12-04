@@ -1810,6 +1810,18 @@ pub static SPIRIT_2_2_RED_WHITE: CardDef = CardDef {
     ..token!(Spirit)
 };
 
+/// The 1/1 red and white Soldier creature token with haste (CR 111.1, 111.4). Caesar, Legion's Emperor, Assemble the Legion,
+/// Blaze Commando and Sunhome Guildmage make it.
+pub static SOLDIER_RED_WHITE_HASTE: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::White).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Haste]),
+    text: "Haste",
+    ..token!(Soldier)
+};
+
 /// "Create a Treasure token" as an effect (CR 111.10a): one Treasure under the controller of the resolving spell or ability. Bejeweled
 /// Warg, Fable of the Mirror-Breaker's Reflection, Fountainport, Magda, Brazen Outlaw, Monument to Endurance, Sanar, Unfinished
 /// Genius and Smaug the Magnificent print it.
