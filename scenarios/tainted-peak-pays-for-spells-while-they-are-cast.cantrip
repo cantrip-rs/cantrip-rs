@@ -1,0 +1,36 @@
+# Both of Tainted Peak's abilities are mana abilities (CR 605.1a), activated while a cost is paid (CR 601.2g): its {C}
+# pays for Sol Ring on turn 1. On turn 3, with no Swamp, Lightning Bolt ({R}) is not offered: the Peak's {R} is closed
+# and Sol Ring makes only {C} - payment planning counts the {B} or {R} only while the restriction holds. Once Bot1
+# controls a Swamp the Peak's {R} pays for Lightning Bolt, which the Swamp cannot.
+
+[Bot1 Deck]
+Tainted Peak
+Sol Ring
+Lightning Bolt
+Swamp
+Plains x16
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Tainted Peak.Play
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Tainted Peak.Activate(Ability: Add {C})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Tapped = false
+[T3 Bot1.Main1]
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Tainted Peak.Activate(Ability: {B} or {R}; Color: Red)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tainted Peak.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Graveyard = Lightning Bolt
+Bot2.Life = 17

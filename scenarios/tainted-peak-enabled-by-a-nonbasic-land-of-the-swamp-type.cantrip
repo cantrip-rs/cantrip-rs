@@ -1,0 +1,21 @@
+# "A Swamp" is the land type (CR 205.3i), not the name: Badlands, a Swamp Mountain named otherwise, enables Tainted
+# Peak's {B} or {R} with no basic Swamp anywhere.
+
+[Bot1 Deck]
+Badlands
+Tainted Peak
+Plains x18
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Badlands.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Tainted Peak.Play
+Bot1.Battlefield.Tainted Peak.Activate(Ability: {B} or {R}; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Tainted Peak.Tapped = true
+Bot1.Battlefield.Badlands.Tapped = false

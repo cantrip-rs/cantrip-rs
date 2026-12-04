@@ -1,0 +1,26 @@
+# Bot2's Urborg, Tomb of Yawgmoth makes every land a Swamp (layer 4, CR 613.1d), Tainted Peak included: then Bot1
+# controls a Swamp - Tainted Peak itself - and its {B} or {R} is open with no other land on Bot1's side. Urborg is
+# Bot2's, so it is Tainted Peak's own type that counts (CR 205.3i). Refused on turn 1, before Urborg. Red is the
+# color made, which the Swamp's intrinsic {T}: Add {B} (CR 305.6) cannot stand in for.
+
+[Bot1 Deck]
+Tainted Peak
+Plains x19
+
+[Bot2 Deck]
+Urborg, Tomb of Yawgmoth
+Plains x19
+
+[Actions]
+Bot1.Hand.Tainted Peak.Play
+! Bot1.Battlefield.Tainted Peak.Activate(Ability: {B} or {R}; Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Urborg, Tomb of Yawgmoth.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Tainted Peak.Activate(Ability: {B} or {R}; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Tainted Peak.Tapped = true
+Bot1.Battlefield.Tainted Peak.Subtypes = Swamp
