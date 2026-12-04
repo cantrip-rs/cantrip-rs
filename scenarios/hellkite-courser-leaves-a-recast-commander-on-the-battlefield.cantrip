@@ -1,0 +1,64 @@
+# Hellkite Courser's delayed return touches only the permanent it put there (CR 603.7c, 400.7; the ruling: a commander no
+# longer on the battlefield stays where it is). On turn 3 Rograkh enters off the trigger, Bot1 bolts it, puts it into the
+# command zone (CR 903.9a) and casts it again for its tax of {2} off Sol Ring. At the end step the new Rograkh is a new
+# object: it stays on the battlefield, and has no haste. Black Lotus, two Moxen and a Mountain pay the Courser, the other
+# Mountain the Bolt.
+
+[Format]
+Commander
+[Bot1 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Hellkite Courser
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Lightning Bolt
+Mountain x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hellkite Courser.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Rograkh, Son of Rohgahh)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Command = Rograkh, Son of Rohgahh
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Command.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Command.Count = 0
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Keywords = FirstStrike; Menace; Trample
+Bot1.Command.Count = 0
+Bot1.Commander.Rograkh, Son of Rohgahh.CastCount = 1

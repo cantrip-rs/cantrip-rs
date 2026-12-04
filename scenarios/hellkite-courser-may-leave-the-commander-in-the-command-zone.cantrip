@@ -1,0 +1,45 @@
+# Hellkite Courser's "you may" declined (CR 603.5): Bot1 chooses no commander, and Kytheon stays in the command zone while
+# the Courser stays on the battlefield. The Courser is cast on turn 1 off Black Lotus and three Moxen.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Hellkite Courser
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hellkite Courser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Command = Kytheon, Hero of Akros
+[T2 Bot2.Upkeep]
+
+[Expect]
+Bot1.Command = Kytheon, Hero of Akros
+Bot1.Battlefield.Kytheon, Hero of Akros = (absent)
+Bot1.Battlefield.Hellkite Courser.Keywords = Flying

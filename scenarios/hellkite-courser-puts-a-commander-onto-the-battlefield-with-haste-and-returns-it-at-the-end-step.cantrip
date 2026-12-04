@@ -1,0 +1,62 @@
+# Hellkite Courser's enters trigger (CR 903.3, 611.2a, 603.7): of the command zone's objects, only a commander Bot1 owns may
+# be chosen - not Bot2's commander, and not Bot1's emblem, which is no commander. Kytheon enters, attacks the turn it entered
+# (the haste), is still there in the second main phase, and goes back to the command zone at the end step. It was put onto the
+# battlefield, never cast, so its commander tax is untouched (the ruling, CR 903.8). The Courser is cast on turn 1 off Black
+# Lotus and three Moxen; the pool is empty after the cast.
+
+[Format]
+Commander
+[Variant]
+Bot1: emblem Chandra, Awakened Inferno emblem
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Hellkite Courser
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hellkite Courser.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Raging Goblin)
+! Bot1.Choose(Chandra, Awakened Inferno emblem)
+Bot1.Choose(Kytheon, Hero of Akros)
+? Bot1.Command.Count = 0
+Bot1.Attack(Kytheon, Hero of Akros > Bot2)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Kytheon, Hero of Akros.Keywords = Haste
+? Bot2.Life = 38
+[T2 Bot2.Upkeep]
+
+[Expect]
+Bot1.Command = Kytheon, Hero of Akros
+Bot1.Battlefield.Kytheon, Hero of Akros = (absent)
+Bot1.Commander.Kytheon, Hero of Akros.CastCount = 0
+Bot1.Battlefield.Hellkite Courser.Keywords = Flying
+Bot2.Command = Raging Goblin
+Bot2.Life = 38

@@ -1,0 +1,60 @@
+# Hellkite Courser's "it" is the permanent the commander became (CR 400.7, 603.7c): under Containment Priest, Kytheon, put
+# onto the battlefield without being cast, is exiled instead (CR 614.1a), and Bot1 leaves it in exile (CR 903.9a declined).
+# It never became a permanent, so nothing returns it from exile at the end step. Turn 3, with Mox Emerald drawn: Black Lotus
+# and three Moxen pay the Courser, Mox Pearl and Mox Emerald the Priest.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Hellkite Courser
+Containment Priest
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mountain x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Containment Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hellkite Courser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kytheon, Hero of Akros)
+Bot1.Decline
+? Exile = Kytheon, Hero of Akros
+[T4 Bot2.Upkeep]
+
+[Expect]
+Exile = Kytheon, Hero of Akros
+Bot1.Command.Count = 0
+Bot1.Battlefield.Kytheon, Hero of Akros = (absent)

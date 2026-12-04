@@ -1,0 +1,47 @@
+# Hellkite Courser put onto the battlefield in turn 1's end step by Sneak Attack, whose beginning has passed: Kytheon enters
+# off the trigger and stays until the beginning of the NEXT end step, turn 2's (CR 603.7). "It gains haste" states no
+# duration, so it lasts as long as Kytheon is that permanent (CR 611.2a), not until end of turn: it still has haste in turn 2.
+# At turn 2's end step it returns to the command zone, and Sneak Attack sacrifices the Courser. Black Lotus and a Mountain
+# pay Sneak Attack, Mox Ruby its activation.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Sneak Attack
+Mox Ruby
+Hellkite Courser
+Mountain x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+[T1 Bot1.End]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Choose(Hellkite Courser)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kytheon, Hero of Akros)
+? Bot1.Command.Count = 0
+[T2 Bot2.Main2]
+? Bot1.Battlefield.Kytheon, Hero of Akros.Keywords = Haste
+[T3 Bot1.Upkeep]
+
+[Expect]
+Bot1.Command = Kytheon, Hero of Akros
+Bot1.Battlefield.Kytheon, Hero of Akros = (absent)
+Bot1.Battlefield.Hellkite Courser = (absent)
+Bot1.Graveyard = Hellkite Courser; Black Lotus
