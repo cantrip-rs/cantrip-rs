@@ -1,0 +1,6 @@
+{
+  "name": "Decanter of Endless Water",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "You have no maximum hand size.\n{T}: Add one mana of any color."
+}

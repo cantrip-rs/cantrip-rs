@@ -1,0 +1,46 @@
+# Decanter of Endless Water: "{T}: Add one mana of any color" (CR 605.1a) and "You have no maximum hand size" (CR 402.2,
+# 514.1). Cast off Black Lotus on turn 1, the Decanter taps at once (an artifact, not a creature: CR 302.6) for exactly one
+# blue, which casts Ancestral Recall; tapped, it cannot be activated again. On turn 3 it adds one red instead. Bot1 plays
+# nothing more, so its hand grows to eight on turn 3 and nine on turn 5 and its cleanup steps discard nothing; Bot2, with
+# no Decanter, discards down to seven in each of its cleanup steps.
+
+[Bot1 Deck]
+Decanter of Endless Water
+Black Lotus
+Ancestral Recall
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Decanter of Endless Water.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Decanter of Endless Water.Activate(Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Decanter of Endless Water.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Battlefield.Decanter of Endless Water.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 8
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 9
+Bot1.Graveyard = Ancestral Recall; Black Lotus
+Bot2.Hand.Count = 8
+Bot2.Graveyard.Count = 2
