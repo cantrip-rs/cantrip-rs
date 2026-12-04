@@ -1,0 +1,63 @@
+# Kambal, Consul of Allocation {1}{W}{B}: Legendary Creature — Human Advisor
+#   Whenever an opponent casts a noncreature spell, that player loses 2 life and you gain 2 life.
+# Kambal is cast off the Moxen (its pool checked empty right after). Its controller's own noncreature spell (Mox Emerald)
+# puts nothing on the stack: only an opponent's spells count. On turn 2 the opponent casts an artifact creature
+# (Ornithopter: not a noncreature spell, the 2016-09-20 ruling), which triggers nothing, then a noncreature artifact (Mox
+# Ruby) and an instant (Lightning Bolt at Kambal's controller): each drains 2. The Bolt's trigger resolves before the Bolt
+# (the second ruling), so its controller is at 24 with the Bolt still on the stack, and ends at 21 (CR 603.2, 603.3, 119.3).
+
+[Bot1 Deck]
+Kambal, Consul of Allocation
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kambal, Consul of Allocation.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Life = 24
+? Bot2.Life = 16
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 16
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature
