@@ -1,0 +1,60 @@
+# Massacre Girl, Most Wanted: "Whenever an opponent is dealt noncombat damage, put a +1/+1 counter on Massacre Girl." The
+# trigger event is the opponent's being dealt damage: the damage several sources deal one player at once is one event, however
+# many sources dealt it (CR 603.2c, 120.4; the enrage ruling of Ripjaw Raptor). Bot1 casts her in turn 1; Bot2 casts two
+# Memnites. In turn 3 Bot1's Rakdos Charm has each creature deal 1 damage to its controller, all at once: the two Memnites deal
+# Bot2 1 each (18) - one trigger, one counter (a 5/5) - and Massacre Girl deals Bot1 1 (19), no opponent. One trigger for each
+# source would make her a 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Massacre Girl, Most Wanted
+Rakdos Charm
+Island
+Island x15
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Massacre Girl, Most Wanted.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rakdos Charm.Cast
+Bot1.Modes(Each creature deals 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 18
+Bot1.Battlefield.Massacre Girl, Most Wanted.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Massacre Girl, Most Wanted.Power = 5

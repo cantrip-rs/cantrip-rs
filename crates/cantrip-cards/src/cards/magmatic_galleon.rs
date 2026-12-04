@@ -6,19 +6,12 @@ use cantrip_oracle as oracle;
 /// of an opponent of the Galleon's controller was dealt noncombat damage beyond what was lethal to it (CR 120.10: lethal damage
 /// counting damage it already had, deathtouch not counting). Excess is the creature's own: the batch's total for it
 /// (`recipient_excess`). Damage dealt together is one event, so the ability is `.once_per_batch()`: however many creatures,
-/// however many sources, it triggers once for the batch (the card's ruling).
-fn opponents_creatures_are_dealt_excess_noncombat_damage(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { target: Target::Object(id), kind, recipient_excess, .. }
-            if !kind.is_combat()
-                && *recipient_excess > 0
-                && q.chars(*id).is(CardType::Creature)
-                && q.state().opponents(asker.controller).any(|p| p == q.controller(*id)) =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
+/// however many sources, it triggers once for the batch (the card's ruling; `when_dealt_damage`).
+fn excess_noncombat_damage_to_an_opponents_creature(q: &dyn Query, asker: &Asker, dealt: &DamageDealt) -> bool {
+    !dealt.combat
+        && dealt.recipient_excess > 0
+        && matches!(dealt.target, Target::Object(id)
+            if q.chars(id).is(CardType::Creature) && q.state().opponents(asker.controller).any(|p| p == q.controller(id)))
 }
 
 pub static CARD: CardDef = CardDef {
@@ -30,7 +23,7 @@ pub static CARD: CardDef = CardDef {
         )
         .targets(&[targets::CREATURE_AN_OPPONENT_CONTROLS]),
         triggered(
-            when_asked(EventMask::DAMAGE, opponents_creatures_are_dealt_excess_noncombat_damage),
+            when_dealt_damage(excess_noncombat_damage_to_an_opponents_creature),
             tokens::create_a_treasure,
             "Whenever one or more creatures your opponents control are dealt excess noncombat damage, create a Treasure token.",
         )

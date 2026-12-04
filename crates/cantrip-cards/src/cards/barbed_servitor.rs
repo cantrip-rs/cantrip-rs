@@ -31,8 +31,7 @@ pub static CARD: CardDef = CardDef {
             "Whenever this creature is dealt damage, target opponent loses that much life.",
         )
         .targets(&[targets::OPPONENT])
-        .damage_amount()
-        .sums_per_subject(),
+        .damage_amount(),
     ],
     ..oracle::BARBED_SERVITOR
 };

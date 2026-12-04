@@ -25,8 +25,7 @@ pub static CARD: CardDef = CardDef {
             "When this Aura enters, target player sacrifices a creature of their choice other than enchanted creature.",
         )
         .targets(&[targets::PLAYER]),
-        // Damage dealt to it by several sources at once is one batch (CR 603.2c): the one trigger.
-        triggered(ENCHANTED_CREATURE_DEALT_DAMAGE, effects::destroy_subject, "When enchanted creature is dealt damage, destroy it.").sums_per_subject(),
+        triggered(ENCHANTED_CREATURE_DEALT_DAMAGE, effects::destroy_subject, "When enchanted creature is dealt damage, destroy it."),
     ],
     ..oracle::SPOROGENIC_INFECTION
 };

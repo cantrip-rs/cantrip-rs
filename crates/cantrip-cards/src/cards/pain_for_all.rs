@@ -48,7 +48,7 @@ pub static CARD: CardDef = CardDef {
             it_deals_that_much_damage_to_each_opponent,
             "Whenever enchanted creature is dealt damage, it deals that much damage to each opponent.",
         )
-        .sums_per_subject().damage_amount(),
+        .damage_amount(),
     ],
     enchant: Some(targets::CREATURE_YOU_CONTROL),
     ..oracle::PAIN_FOR_ALL

@@ -92,6 +92,8 @@ fn game() -> Game {
         &QUANTITY_PROBE,
         &FILTERED_PROBE,
         &THRESHOLD_PROBE,
+        &DEALT_DAMAGE_PROBE,
+        &SOURCE_DEALS_DAMAGE_PROBE,
         &ENCHANTED_DAMAGE_PROBE,
         &SHARED_DAMAGE_PROBE,
         &CANT_POISON,
@@ -1928,6 +1930,40 @@ fn exact_damage_threshold_uses_the_matched_batch_sum() {
     }
 }
 
+// "Whenever this creature is dealt damage" and "whenever a source deals damage to this creature", written with nothing
+// but the shared condition: the first sums the damage two sources deal it at once into one trigger (the enrage ruling,
+// CR 603.2c), the second triggers once for each source.
+static DEALT_DAMAGE_PROBE: CardDef = CardDef {
+    name: "Dealt damage probe",
+    abilities: &[triggered(cantrip_mechanics::triggers::THIS_DEALT_DAMAGE, gain_quantity, "Whenever this creature is dealt damage, gain that much life.").damage_amount()],
+    ..BEAR
+};
+static SOURCE_DEALS_DAMAGE_PROBE: CardDef = CardDef {
+    name: "Source deals damage probe",
+    abilities: &[triggered(cantrip_mechanics::triggers::A_SOURCE_DEALS_DAMAGE_TO_THIS, gain_quantity, "Whenever a source deals damage to this creature, gain 1 life.")],
+    ..BEAR
+};
+
+#[test]
+fn a_dealt_damage_condition_sums_simultaneous_sources_and_a_source_deals_condition_does_not() {
+    for (probe, expected) in [(&DEALT_DAMAGE_PROBE, 1), (&SOURCE_DEALS_DAMAGE_PROBE, 2)] {
+        let mut g = game();
+        let first = put(&mut g, &SOURCE, YOU);
+        let second = put(&mut g, &SOURCE, THEM);
+        let hurt = put(&mut g, probe, YOU);
+        let damage = |source, amount| Event::Damage {
+            source, target: Target::Object(hurt), amount, kind: DamageKind::new(true, ColorSet::of(Color::Red)),
+            controller: YOU, recipient_excess: 0, known: u32::MAX,
+        };
+        cx(&mut g, first).emit_batch(&[damage(first, 1), damage(second, 2)], None);
+        let seen: Vec<_> = g.state.triggers.iter().filter(|t| t.source == hurt).map(|t| t.event_amount).collect();
+        assert_eq!(seen.len(), expected, "{}", probe.name);
+        if expected == 1 {
+            assert_eq!(seen, [Some(3)], "the total of what both sources dealt");
+        }
+    }
+}
+
 // Shared enchanted-damage matcher keeps legacy data representable while exact capture remains independent.
 static ENCHANTED_DAMAGE_PROBE: CardDef = CardDef {
     name: "Enchanted damage amount probe", types: TypeSet::of(&[CardType::Enchantment]),
@@ -1962,7 +1998,8 @@ static SHARED_DAMAGE_PROBE: CardDef = CardDef {
 
 #[test]
 fn shared_damage_matchers_preserve_legacy_payload_and_exact_channel() {
-    use cantrip_mechanics::triggers::{this_dealt_damage, equipped_creature_deals_combat_damage_to_player, deals_combat_damage_to_player_subject};
+    use cantrip_mechanics::triggers::{THIS_DEALT_DAMAGE, equipped_creature_deals_combat_damage_to_player, deals_combat_damage_to_player_subject};
+    let AbilityDef::Triggered(this_dealt_damage) = triggered(THIS_DEALT_DAMAGE, gain_quantity, "Whenever this creature is dealt damage, gain that much life.") else { unreachable!() };
     let mut g = game();
     let source = put(&mut g, &SHARED_DAMAGE_PROBE, YOU);
     let equipment = put(&mut g, &ENCHANTED_DAMAGE_PROBE, YOU);
@@ -1974,7 +2011,8 @@ fn shared_damage_matchers_preserve_legacy_payload_and_exact_channel() {
             kind: DamageKind::new(true, ColorSet::of(Color::Red)), controller: YOU, recipient_excess: 0, known: u32::MAX };
         let view = cx(&mut g, source);
         let expected = amount;
-        assert_eq!(this_dealt_damage(&view, source, &hurt).unwrap().data[0], expected);
+        let fired = this_dealt_damage.fires(&view, &Asker::new(source, YOU), &hurt).unwrap();
+        assert_eq!((fired.subject, fired.data[0]), (Target::Object(source), expected));
         assert_eq!(deals_combat_damage_to_player_subject(&view, source, &combat).unwrap().data[0], expected);
         assert_eq!(equipped_creature_deals_combat_damage_to_player(&view, equipment, &combat).unwrap().data[0], expected);
         drop(view);

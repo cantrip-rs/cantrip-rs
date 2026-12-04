@@ -33,8 +33,7 @@ pub static CARD: CardDef = CardDef {
                 put_many_vitality_counters_aura,
                 "Whenever you're dealt damage, put that many vitality counters on this Aura.",
             )
-            .damage_amount()
-            .sums_per_subject(),
+            .damage_amount(),
         triggered(
             triggers::YOUR_UPKEEP,
             remove_vitality_counter_aura_if,

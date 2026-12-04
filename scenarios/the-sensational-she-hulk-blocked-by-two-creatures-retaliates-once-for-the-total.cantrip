@@ -1,0 +1,57 @@
+# The Sensational She-Hulk: "Whenever a creature you control is dealt damage, you may have The Sensational She-Hulk deal
+# that much damage to any target. Do this only once each turn." Bot1 casts her as the back face on turn 1 (as in the
+# two-creatures scenario); on turn 3 she attacks (6/6 trample) and both of Bot2's Memnites block, 1 to each and 4 trampling
+# over. The Memnites' 1 + 1 is dealt to her at the same moment (CR 510.2): one trigger event for the total (CR 603.2c; the
+# enrage ruling of Ripjaw Raptor), so one trigger waits on the stack and she deals Bot2 all 2 of it (20 - 4 - 2 = 14). One
+# trigger for each Memnite would put two on the stack, each carrying only 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Sol Ring
+Black Lotus
+Jennifer Walters
+Island x2
+Island x14
+
+[Bot2 Deck]
+Memnite
+Memnite
+Swamp x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jennifer Walters.Cast(Ability: back face)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Sensational She-Hulk > Bot2)
+Bot2.Block(Memnite#1 > The Sensational She-Hulk; Memnite#2 > The Sensational She-Hulk)
+[T3 Bot1.CombatDamage]
+Bot1.AssignDamage(The Sensational She-Hulk > Memnite#1: 1; The Sensational She-Hulk > Memnite#2: 1; The Sensational She-Hulk > Bot2: 4)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.The Sensational She-Hulk.Damage = 2
+Bot2.Graveyard = Memnite; Memnite

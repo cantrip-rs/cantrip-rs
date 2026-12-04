@@ -1,0 +1,51 @@
+# Living Artifact's "Whenever you're dealt damage, put that many vitality counters on this Aura" written with nothing but the
+# shared "you're dealt damage" condition: the damage several sources deal its controller at once is one trigger event, for
+# the total (CR 603.2c, 510.2). Bot1 enchants its own Mox Emerald in turn 1. In turn 2 Bot2's two Raging Goblins (haste)
+# attack and go unblocked: their 1 + 1 is dealt at once, so one trigger waits on the stack, and it puts both counters on.
+
+[Bot1 Deck]
+Mox Emerald
+Living Artifact
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Raging Goblin
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Living Artifact.Cast(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Living Artifact.AttachedTo = Mox Emerald
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin#1; Raging Goblin#2 > Bot1)
+[T2 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Living Artifact.Counters.Vitality = 2

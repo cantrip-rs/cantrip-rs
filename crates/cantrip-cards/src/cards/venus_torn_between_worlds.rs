@@ -16,8 +16,7 @@ pub static CARD: CardDef = CardDef {
             triggers::THIS_TAKES_DAMAGE,
             counters_for_the_damage,
             "Whenever Venus is dealt damage, put that many +1/+1 counters on her. (She must survive the damage to get the counters.)",
-        ).damage_amount()
-        .sums_per_subject(),
+        ).damage_amount(),
         triggered(
             when_asked(EventMask::DAMAGE, creature_you_control_with_a_counter_deals_combat_damage_to_player),
             |g, item| effects::may_pay_to_draw(g, item, cost("{U}")),

@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 /// "Whenever Red Hulk is dealt damage, put a +1/+1 counter on him. When you do, he deals damage equal to the number of +1/+1
 /// counters on him to any other target." (CR 120.2, 122.1, 603.12): the counter goes on him if he is still the object that was
 /// dealt the damage (CR 400.7), and the reflexive ability exists only if it was put on (CR 603.12). Damage dealt by several sources
-/// at once triggers it once (`sums_per_subject`).
+/// at once triggers it once (CR 603.2c).
 fn counter_then_reflex(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let before = g.obj(item.object).counters(CounterKind::PlusOne);
     g.add_counters(item.object, CounterKind::PlusOne, 1);
@@ -30,8 +30,7 @@ pub static CARD: CardDef = CardDef {
         triggers::THIS_TAKES_DAMAGE,
         counter_then_reflex,
         "Enrage \u{2014} Whenever Red Hulk is dealt damage, put a +1/+1 counter on him. When you do, he deals damage equal to the number of +1/+1 counters on him to any other target.",
-    ).damage_amount()
-    .sums_per_subject()],
+    ).damage_amount()],
     delayed: &[delayed_trigger(
         damage_for_counters,
         "When you do, he deals damage equal to the number of +1/+1 counters on him to any other target.",

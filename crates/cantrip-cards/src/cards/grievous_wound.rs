@@ -7,23 +7,19 @@ fn enchanted_player_cant_gain_life(q: &dyn Query, asker: &Asker, player: PlayerI
     q.obj(asker.source).attached_player == Some(player)
 }
 
-/// "Whenever enchanted player is dealt damage" (CR 120.2, 603.2): damage (never of 0, CR 120.8) to the player this Aura is attached to,
-/// who is the trigger's subject ("they"). The ability is `.sums_per_subject()`: damage dealt all at once triggers it once.
-fn enchanted_player_dealt_damage(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { target: Target::Player(p), .. } if q.obj(source).attached_player == Some(*p) => Fired::about(Target::Player(*p)),
-        _ => None,
-    }
+/// "Whenever enchanted player is dealt damage" (CR 120.2, 603.2c): damage to the player this Aura is attached to, who is the
+/// trigger's subject ("they"); damage dealt all at once triggers it once (`when_dealt_damage`).
+fn to_the_enchanted_player(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    matches!(dealt.target, Target::Player(p) if q.obj(me.source).attached_player == Some(p))
 }
 
 pub static CARD: CardDef = CardDef {
     cant_gain_life: &[enchanted_player_cant_gain_life],
     abilities: &[triggered(
-        when(EventMask::DAMAGE, enchanted_player_dealt_damage),
+        when_dealt_damage(to_the_enchanted_player),
         effects::subject_player_loses_half_their_life,
         "Whenever enchanted player is dealt damage, they lose half their life, rounded up.",
-    )
-    .sums_per_subject()],
+    )],
     enchant: Some(targets::PLAYER),
     ..oracle::GRIEVOUS_WOUND
 };

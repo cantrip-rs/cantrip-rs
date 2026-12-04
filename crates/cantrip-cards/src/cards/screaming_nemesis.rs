@@ -21,7 +21,6 @@ fn retaliate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(triggers::THIS_DEALT_DAMAGE, retaliate, "Whenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.").damage_amount()
-        .targets(&[targets::ANY_OTHER_TARGET])
-        .sums_per_subject()],
+        .targets(&[targets::ANY_OTHER_TARGET])],
     ..oracle::SCREAMING_NEMESIS
 };

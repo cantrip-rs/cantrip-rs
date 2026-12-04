@@ -1,0 +1,59 @@
+# Cryoshatter: "When enchanted creature becomes tapped or is dealt damage, destroy it." Bot1 puts it on its own Maned Serval
+# (1/4 vigilance, so -4/4), which attacks on turn 3 without tapping. Both of Bot2's Memnites block it and deal it 1 each at
+# the same moment (CR 510.2): it is dealt damage once, one trigger event however many sources dealt it (CR 603.2c; the
+# enrage ruling of Ripjaw Raptor), so one trigger waits on the stack, and it destroys the Serval, which 2 damage would not
+# kill. The Serval deals no damage (its power is below 0, CR 510.1a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Maned Serval
+Cryoshatter
+Island x15
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Maned Serval.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cryoshatter.Cast(Bot1.Battlefield.Maned Serval)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maned Serval.Power = -4
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Maned Serval > Bot2)
+Bot2.Block(Memnite#1 > Maned Serval; Memnite#2 > Maned Serval)
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Maned Serval.Tapped = false
+? Bot1.Battlefield.Maned Serval.Damage = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Cryoshatter; Maned Serval
+Bot2.Battlefield.Count = 2
+Bot2.Life = 20

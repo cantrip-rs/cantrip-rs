@@ -25,7 +25,6 @@ pub static CARD: CardDef = CardDef {
         triggers::THIS_TAKES_DAMAGE,
         search,
         "Whenever this creature is dealt damage, you may search your library for up to that many land cards, put them onto the battlefield tapped, then shuffle.",
-    ).damage_amount()
-    .sums_per_subject()],
+    ).damage_amount()],
     ..oracle::HEXHAVEN_INVIGORATOR
 };

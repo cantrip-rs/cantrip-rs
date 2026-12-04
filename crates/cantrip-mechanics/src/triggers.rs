@@ -648,22 +648,14 @@ pub fn this_attacks_while_saddled(q: &dyn Query, source: ObjectId, event: &Event
 
 pub const THIS_ATTACKS_WHILE_SADDLED: Trigger = when(EventMask::ATTACKS, this_attacks_while_saddled);
 
-/// "Whenever this creature is dealt damage" (CR 120.2, 603.2c): the damage it is dealt at once, even if it is lethal, as
-/// `data[0]` bounded to u32, or the bounded frozen payload with `.damage_amount()` ("that much"); damage of zero is not dealt. The ability is `.sums_per_subject()`, which adds up
-/// the events of one combat that hurt it from several sources. Screaming Nemesis and Hexhaven Invigorator print it. The
-/// `listens` mask is `EventMask::DAMAGE`.
-pub fn this_dealt_damage(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { target: Target::Object(hurt), amount, .. } if *hurt == source && *amount > 0 => {
-            Some(Fired { subject: Target::None, data: [*amount, 0] })
-        }
-        _ => None,
-    }
-}
+/// "Whenever this creature is dealt damage" (CR 120.2, 603.2c): the damage it is dealt at once, even if it is lethal, the
+/// creature the subject, `.damage_amount()` for "that much"; what several sources deal it at once - the blockers of one
+/// combat - is one trigger for the total (`when_dealt_damage`, the enrage ruling). Screaming Nemesis and Hexhaven
+/// Invigorator print it.
+pub const THIS_DEALT_DAMAGE: Trigger = when_dealt_damage(to_this);
 
-/// Compatibility name for `this_dealt_damage`; `.damage_amount()` carries the bounded matched damage quantity.
-pub fn this_takes_damage(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    this_dealt_damage(q, source, event)
+fn to_this(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    dealt.target == Target::Object(me.source)
 }
 
 /// "Whenever a source deals damage to this [permanent]" (CR 120.2, 603.2): any source, creature or not, whoever controls it,
@@ -676,19 +668,14 @@ pub fn a_source_deals_damage_to_this(_: &dyn Query, source: ObjectId, event: &Ev
     }
 }
 
-/// "Whenever you're dealt damage" (CR 120.8, 603.2): damage of more than 0 dealt to `asker.controller`, the player the subject and
-/// the damage `data[0]` (or the bounded frozen payload with `.damage_amount()`, "that much"). The ability is `.sums_per_subject()`.
-/// Lich and Living Artifact print it. The `listens` mask is `EventMask::DAMAGE`.
-pub fn you_are_dealt_damage(_: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { target: Target::Player(p), amount, .. } if *p == asker.controller && *amount > 0 => {
-            Some(Fired { subject: Target::Player(*p), data: [*amount, 0] })
-        }
-        _ => None,
-    }
-}
+/// "Whenever you're dealt damage" (CR 120.8, 603.2c): damage dealt to the ability's controller, the player the subject,
+/// `.damage_amount()` for "that much"; what several sources deal them at once is one trigger for the total
+/// (`when_dealt_damage`). Lich and Living Artifact print it.
+pub const YOU_ARE_DEALT_DAMAGE: Trigger = when_dealt_damage(to_you);
 
-pub const YOU_ARE_DEALT_DAMAGE: Trigger = when_asked(EventMask::DAMAGE, you_are_dealt_damage);
+fn to_you(_: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    dealt.target == Target::Player(me.controller)
+}
 
 /// "Whenever a source you control deals noncombat damage to an opponent" (CR 120.3, 603.2): any source its controller controls as it
 /// dealt the damage (a spell, an ability's source or a permanent, even one that has since left; `Event::Damage::controller`), to an
@@ -3314,8 +3301,8 @@ pub const MAGECRAFT: Trigger = when_asked(EventMask(EventMask::SPELL_CAST.0 | Ev
 pub const THIS_ATTACKS_OR_BLOCKS: Trigger = when(EventMask(EventMask::ATTACKS.0 | EventMask::BLOCKS.0), this_attacks_or_blocks);
 pub const ENCHANTED_CREATURE_ATTACKS_OR_BLOCKS: Trigger = when(EventMask(EventMask::ATTACKS.0 | EventMask::BLOCKS.0), enchanted_creature_attacks_or_blocks);
 pub const A_SOURCE_DEALS_DAMAGE_TO_THIS: Trigger = when(EventMask::DAMAGE, a_source_deals_damage_to_this);
-pub const THIS_TAKES_DAMAGE: Trigger = when(EventMask::DAMAGE, this_takes_damage);
-pub const THIS_DEALT_DAMAGE: Trigger = THIS_TAKES_DAMAGE;
+/// `THIS_DEALT_DAMAGE` by another name.
+pub const THIS_TAKES_DAMAGE: Trigger = THIS_DEALT_DAMAGE;
 pub const DEALS_COMBAT_DAMAGE_TO_A_CREATURE: Trigger = when(EventMask::DAMAGE, deals_combat_damage_to_a_creature);
 pub const THIS_DEALS_COMBAT_DAMAGE: Trigger = when(EventMask::DAMAGE, this_deals_combat_damage);
 pub const THIS_ATTACKS: Trigger = when(EventMask::ATTACKS, this_attacks);
@@ -3644,17 +3631,15 @@ pub fn enchanted_creature_died(q: &dyn Query, source: ObjectId, event: &Event) -
     }
 }
 
-/// The enchanted creature when damage is dealt. Legacy data carries the amount bounded to its u32 domain;
-/// `.damage_amount()` independently captures the bounded matched amount for an effect that needs it.
-pub fn enchanted_creature_dealt_damage(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { target: Target::Object(hurt), amount, .. } if q.obj(source).attached_to == Some(*hurt) => {
-            Some(Fired { subject: Target::Object(*hurt), data: [u32::try_from((*amount).max(0)).unwrap_or(u32::MAX), 0] })
-        },
-        _ => None,
-    }
+/// "When enchanted creature is dealt damage" (CR 603.2c): the creature this Aura enchants as the damage is dealt, the
+/// subject, `.damage_amount()` for "that much"; what several sources deal it at once is one trigger for the total
+/// (`when_dealt_damage`). Pain for All, Cracked Skull, Sleep Magic, Sporogenic Infection and Cryoshatter (with
+/// `Trigger::or_when`) print it.
+pub const ENCHANTED_CREATURE_DEALT_DAMAGE: Trigger = when_dealt_damage(to_the_enchanted_creature);
+
+fn to_the_enchanted_creature(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    matches!(dealt.target, Target::Object(hurt) if q.attached_to(me.source) == Some(hurt))
 }
-pub const ENCHANTED_CREATURE_DEALT_DAMAGE: Trigger = when(EventMask::DAMAGE, enchanted_creature_dealt_damage);
 
 
 

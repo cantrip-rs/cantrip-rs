@@ -8,21 +8,12 @@ const ASK: Question = Question::new("DealDamage", "deal that much damage to the 
 
 // --- The Sensational She-Hulk -----------------------------------------------------------------------------------
 
-/// "Whenever a creature you control is dealt damage" (CR 120.2): once for each creature dealt some, however many
-/// sources dealt it at once (`sums_per_subject`), carrying that much. Not at all once her controller has done the
+/// "Whenever a creature you control is dealt damage" (CR 120.2, 603.2c): once for each creature dealt some, however many
+/// sources dealt it at once (`when_dealt_damage`), carrying that much. Not at all once her controller has done the
 /// "do this only once each turn" (CR 603.2h).
-fn creature_you_control_is_dealt_damage(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { target: target @ Target::Object(id), amount, .. }
-            if *amount > 0
-                && q.controller(*id) == me.controller
-                && q.chars(*id).is(CardType::Creature)
-                && !done_this_turn(q, me) =>
-        {
-            Some(Fired { subject: *target, data: [0, 0] })
-        }
-        _ => None,
-    }
+fn to_a_creature_you_control(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    matches!(dealt.target, Target::Object(id) if q.controller(id) == me.controller && q.chars(id).is(CardType::Creature))
+        && !done_this_turn(q, me)
 }
 
 /// "You may have The Sensational She-Hulk deal that much damage to any target. Do this only once each turn." The
@@ -45,9 +36,8 @@ fn retaliate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static BACK: CardDef = CardDef {
-    abilities: &[triggered(when_asked(EventMask::DAMAGE, creature_you_control_is_dealt_damage), retaliate, "Whenever a creature you control is dealt damage, you may have The Sensational She-Hulk deal that much damage to any target. Do this only once each turn.").damage_amount()
-        .targets(&[targets::ANY])
-        .sums_per_subject()],
+    abilities: &[triggered(when_dealt_damage(to_a_creature_you_control), retaliate, "Whenever a creature you control is dealt damage, you may have The Sensational She-Hulk deal that much damage to any target. Do this only once each turn.").damage_amount()
+        .targets(&[targets::ANY])],
     cast_rules: &[statics::opponents_cant_cast_spells_during_your_turn],
     ..oracle::THE_SENSATIONAL_SHE_HULK
 };

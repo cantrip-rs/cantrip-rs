@@ -76,8 +76,7 @@ pub static CARD: CardDef = CardDef {
                 triggers::YOU_ARE_DEALT_DAMAGE,
                 sacrifice_many_nontoken_permanents_if,
                 "Whenever you're dealt damage, sacrifice that many nontoken permanents. If you can't, you lose the game.",
-            ).damage_amount()
-            .sums_per_subject(),
+            ).damage_amount(),
         triggered(
             triggers::THIS_DIES,
             lose_game,

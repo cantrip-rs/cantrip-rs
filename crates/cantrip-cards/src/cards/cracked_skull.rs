@@ -27,8 +27,7 @@ pub static CARD: CardDef = CardDef {
             "When this Aura enters, look at target player's hand. You may choose a nonland card from it. That player discards that card.",
         )
         .targets(&[targets::PLAYER]),
-        // Damage dealt to it by several sources at once is one batch (CR 603.2c): the one trigger.
-        triggered(ENCHANTED_CREATURE_DEALT_DAMAGE, effects::destroy_subject, "When enchanted creature is dealt damage, destroy it.").sums_per_subject(),
+        triggered(ENCHANTED_CREATURE_DEALT_DAMAGE, effects::destroy_subject, "When enchanted creature is dealt damage, destroy it."),
     ],
     ..oracle::CRACKED_SKULL
 };

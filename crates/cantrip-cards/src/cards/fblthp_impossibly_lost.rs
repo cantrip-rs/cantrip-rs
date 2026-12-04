@@ -2,16 +2,10 @@ use cantrip_api::*;
 use cantrip_mechanics::your_turn;
 use cantrip_oracle as oracle;
 
-/// Combat damage to opponents during your turn; `.once_per_batch()` groups simultaneous hits (CR 603.2c).
-fn opponents_dealt_combat_damage(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { target: Target::Player(p), amount, kind, .. }
-            if kind.is_combat() && *amount > 0 && your_turn(q, me) && q.state().opponents(me.controller).any(|o| o == *p) =>
-        {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
+/// Combat damage to opponents during your turn (`when_dealt_damage`); `.once_per_batch()` makes the hits of one batch, to
+/// one opponent or several, one trigger: "one or more of your opponents" (CR 603.2c).
+fn combat_damage_to_an_opponent_during_your_turn(q: &dyn Query, me: &Asker, dealt: &DamageDealt) -> bool {
+    dealt.combat && your_turn(q, me) && matches!(dealt.target, Target::Player(p) if q.state().opponents(me.controller).any(|o| o == p))
 }
 
 /// "Draw two cards. If your library has no cards in it, you win the game. Fblthp's owner shuffles him into their library."
@@ -33,7 +27,7 @@ fn draw_win_and_shuffle(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when_asked(EventMask::DAMAGE, opponents_dealt_combat_damage),
+        when_dealt_damage(combat_damage_to_an_opponent_during_your_turn),
         draw_win_and_shuffle,
         "When one or more of your opponents are dealt combat damage during your turn, draw two cards. If your library has no cards in it, you win the game. Fblthp's owner shuffles him into their library. (If you draw from an empty library this way, you still win the game.)",
     )

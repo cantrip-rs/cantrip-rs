@@ -1,0 +1,49 @@
+# Massacre Girl, Most Wanted: "Whenever an opponent is dealt noncombat damage, put a +1/+1 counter on Massacre Girl." Each
+# opponent's being dealt damage is its own trigger event, even when one source deals them all at once (CR 603.2c: one event
+# with several occurrences triggers once for each). In a three-player game Bot1 casts her in turn 1, then Boltwave ("deals 3
+# damage to each opponent"): Bot2 and Bot3 are dealt 3 each (17), so she triggers twice and gets two counters (a 6/6), not one
+# for the whole spell.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Massacre Girl, Most Wanted
+Boltwave
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Massacre Girl, Most Wanted.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwave.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Battlefield.Massacre Girl, Most Wanted.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Massacre Girl, Most Wanted.Power = 6

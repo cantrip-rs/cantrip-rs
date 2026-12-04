@@ -1,0 +1,89 @@
+# The Incredible Hulk's enrage ("Whenever The Incredible Hulk is dealt damage, put a +1/+1 counter on him. If he's attacking,
+# untap him and there is an additional combat phase after this phase") written with nothing but the shared "is dealt damage"
+# condition: the damage several sources deal him at once is one trigger event (CR 603.2c, 510.2; the enrage ruling of Ripjaw
+# Raptor). Bot1 transforms Bruce Banner in turn 3 as in the one-blocker scenario; the 8/8 trampler attacks and both of Bot2's
+# Grizzly Bears block, 2 to each and 4 tramples over (16). Their 2 + 2 is dealt at once: one trigger on the stack, one
+# counter (a 9/9) and one additional combat, in which the unblocked Hulk hits for 9 (7). Per source it would be two counters
+# and two more combats.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Bruce Banner
+Black Lotus
+Mox Emerald
+Mox Pearl
+Island
+Island x13
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Grizzly Bears
+Grizzly Bears
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bruce Banner.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bruce Banner.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Incredible Hulk.Power = 8
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Incredible Hulk > Bot2)
+Bot2.Block(Grizzly Bears#1 > The Incredible Hulk; Grizzly Bears#2 > The Incredible Hulk)
+[T3 Bot1.CombatDamage]
+Bot1.AssignDamage(The Incredible Hulk > Grizzly Bears#1: 2; The Incredible Hulk > Grizzly Bears#2: 2; The Incredible Hulk > Bot2: 4)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Battlefield.The Incredible Hulk.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.The Incredible Hulk.Tapped = false
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(The Incredible Hulk > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.The Incredible Hulk.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.The Incredible Hulk.Power = 9
+Bot1.Battlefield.The Incredible Hulk.Tapped = true
+Bot2.Life = 7
+Bot2.Graveyard = Grizzly Bears; Grizzly Bears

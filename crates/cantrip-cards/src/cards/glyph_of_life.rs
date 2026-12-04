@@ -2,26 +2,15 @@ use cantrip_api::*;
 use cantrip_mechanics::{delayed, effects, targets};
 use cantrip_oracle as oracle;
 
-/// "Whenever that creature is dealt damage by an attacking creature this turn" (CR 603.2). The subject is the Wall dealt the
-/// damage, so what several attackers deal it at once is one event for the total (`sums_per_subject`: CR 120.2, 603.2c).
-fn watch_1_event(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let Event::Damage { source, target, .. } = event else { return None };
-    let source = *source;
-    let subject = Target::Object(asker.source);
-    let data = [
-        0,
-        match target {
-            Target::Object(o) => o.0,
-            _ => u32::MAX,
-        },
-    ];
-    if !q.state().obj(source).zone.is(ZoneKind::Stack)
-        && ((q.is_attacking(source) || q.was_attacking(source)) && q.chars(source).is(CardType::Creature))
-        && matches!(* target, Target::Object(o) if asker.source == o)
-    {
-        return Some(Fired { subject, data });
-    }
-    None
+/// "Whenever that creature is dealt damage by an attacking creature this turn" (CR 603.2): the watched Wall dealt damage by a
+/// creature that is attacking, or was as it dealt it, and is no spell. The Wall is the subject, and what several attackers
+/// deal it at once is one event for the total (`when_dealt_damage`: CR 120.2, 603.2c).
+fn by_an_attacking_creature_to_that_creature(q: &dyn Query, asker: &Asker, dealt: &DamageDealt) -> bool {
+    let source = dealt.source;
+    dealt.target == Target::Object(asker.source)
+        && !q.state().obj(source).zone.is(ZoneKind::Stack)
+        && (q.is_attacking(source) || q.was_attacking(source))
+        && q.chars(source).is(CardType::Creature)
 }
 
 /// Set up the delayed ability for the chosen Wall (CR 603.7b).
@@ -39,12 +28,11 @@ pub static CARD: CardDef = CardDef {
     ),
     delayed: &[
         triggered(
-            when_asked(EventMask::DAMAGE, watch_1_event),
+            when_dealt_damage(by_an_attacking_creature_to_that_creature),
             effects::gain_matched_damage_life,
             "Whenever that creature is dealt damage by an attacking creature this turn, you gain that much life.",
         )
-        .damage_amount()
-        .sums_per_subject(),
+        .damage_amount(),
     ],
     ..oracle::GLYPH_OF_LIFE
 };

@@ -35,6 +35,6 @@ pub static CARD: CardDef = CardDef {
     abilities: &[ability(TAP, grant_and_ping, "{T}: Until end of turn, target creature gains \"Whenever this creature is dealt damage, you draw that many cards and lose that much life.\" That creature's controller may have this artifact deal 1 damage to it. Activate only as a sorcery.")
         .sorcery_speed()
         .targets(&[targets::CREATURE])],
-    delayed: &[triggered(triggers::THIS_DEALT_DAMAGE, draw_that_many_and_lose_that_much, "Whenever this creature is dealt damage, you draw that many cards and lose that much life.").sums_per_subject().damage_amount()],
+    delayed: &[triggered(triggers::THIS_DEALT_DAMAGE, draw_that_many_and_lose_that_much, "Whenever this creature is dealt damage, you draw that many cards and lose that much life.").damage_amount()],
     ..oracle::REQUIEM_MONOLITH
 };

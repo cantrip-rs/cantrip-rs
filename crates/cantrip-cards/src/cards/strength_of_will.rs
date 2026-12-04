@@ -31,6 +31,6 @@ pub static CARD: CardDef = CardDef {
         counters_equal_to_damage,
         "Whenever this creature is dealt damage, put that many +1/+1 counters on it.",
     )
-    .sums_per_subject().damage_amount()],
+    .damage_amount()],
     ..oracle::STRENGTH_OF_WILL
 };
