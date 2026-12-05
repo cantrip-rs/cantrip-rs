@@ -1602,7 +1602,7 @@ public sealed class Decisions
             CardChoicePurposeView.Blight => $"{source}: choose a creature you control to put the -1/-1 counter(s) of the cost on. It shrinks, and dies if its toughness reaches 0, so choose the creature you can best spare, not your best.",
             CardChoicePurposeView.ChooseAsEnters => $"{source}: {(prompt.UpTo ? "you may choose" : "choose")} one{(kind.Length > 0 ? kind : " permanent")} as {source} enters. It is not a target and nothing happens to it now: {source}'s own text refers to it as \"the chosen{kind}\" from then on, so read that text and choose the one it serves best.",
             CardChoicePurposeView.Choose => $"{source}: choose {(prompt.UpTo ? "up to " : "")}{many}{(kind.Length > 0 ? kind : " object(s)")}, as it resolves or as a cost of casting it. They are not targets and nothing happens to them yet: {source}'s own text says what the chosen ones get or do, so read it and choose the ones it serves best.",
-            CardChoicePurposeView.PutCounters => $"{source}: choose one{(kind.Length > 0 ? kind : " permanent")} you control to put {CardChoicePresentation.Counters(prompt)} on. It is not a target: the one chosen gets the counters, {(prompt.Counter is "-1/-1" or "stun" ? "which harm it, so choose the one you can best spare" : "so choose the one they help most")}.",
+            CardChoicePurposeView.PutCounters => PutCounters(client, prompt, source, kind),
             CardChoicePurposeView.TapToReduce => $"{source}: choose up to one untapped creature you control to tap as part of casting this with harmonize. Its power comes off the generic mana of the cost (never colored mana), but a tapped creature cannot attack or block until it untaps, so choose none unless you need the mana, and then a creature you cannot use anyway (summoning sick, or not worth a block).",
             CardChoicePurposeView.KeepLegend => "You control more than one legend with the same name. Choose the one to keep; the rest go to the graveyard.",
             CardChoicePurposeView.Keep => $"{source}: choose the{kind} one to keep. The rest are sacrificed.",
@@ -1627,6 +1627,31 @@ public sealed class Decisions
             CardChoicePurposeView.Pair => $"{source} has soulbond: you may pair it with one of these unpaired creatures you control, or choose none. The creature chosen is not targeted, tapped or sacrificed: the two become paired as this ability resolves, and what {source}'s own text gives each of the paired creatures applies to both at once, for as long as they stay paired - while you control both and both are creatures on the battlefield. Read that text and pair it with the creature it helps most; choose none only if pairing would help nothing.",
             _ => $"{source}: choose {many}{kind} card(s).",
         };
+    }
+
+    /// <summary>
+    /// The permanent that gets counters, said with whose the ones offered are: any player's may be (Crashing Wave's stun
+    /// counters go on creatures its controller's opponents control, Forgotten Ancient moves its counters onto anyone's), and
+    /// whether counters that harm or help should go on the one that matters most or least turns on whose it is.
+    /// </summary>
+    private static string PutCounters(GameClient client, ChooseCardsPromptMessage prompt, string source, string kind)
+    {
+        List<int> controllers = [.. prompt.Verdict.Addable.Select(client.Object).OfType<ObjectView>()
+            .Select(card => card.Controller).Distinct()];
+        bool mine = controllers.Count > 0 && controllers.TrueForAll(seat => seat == client.Seat);
+        bool theirs = controllers.Count > 0 && !controllers.Contains(client.Seat);
+        string whose = mine ? " you control"
+            : theirs ? controllers.Count == 1 ? $" {GameText.Seat(client, controllers[0])} controls" : " your opponents control"
+            : " any player controls (the board says whose each is)";
+        bool harm = prompt.Counter is "-1/-1" or "stun";
+        string hint = harm
+            ? mine ? "which harm it, so choose the one you can best spare"
+                : theirs ? "which harm it, so choose the one you most want weakened"
+                : "which harm it, so choose an opponent's you most want weakened, or else the one of yours you can best spare"
+            : mine ? "so choose the one they help most"
+                : theirs ? "which help it, so choose the one they help least"
+                : "so choose one of yours they help most, or else an opponent's they help least";
+        return $"{source}: choose one{(kind.Length > 0 ? kind : " permanent")}{whose} to put {CardChoicePresentation.Counters(prompt)} on. It is not a target: the one chosen gets the counters, {hint}.";
     }
 
     /// <summary>The zones the cards of a choice are in, as " from your graveyard", " from Alice's hand", " from the battlefield".</summary>

@@ -88,6 +88,48 @@ public sealed class WordingTests
         Assert.DoesNotContain("Nothing happens", heading, StringComparison.Ordinal);
     }
 
+    private static string CountersHeading(string counter, params ObjectView[] offered)
+    {
+        var chooser = new ScriptedChooser([0]);
+        new Decisions(chooser).Answer(Seated(offered), new ChooseCardsPromptMessage
+        {
+            Player = Me, Source = Handle(9), Purpose = CardChoicePurposeView.PutCounters,
+            Cards = [.. offered.Select(card => card.Handle)],
+            Verdict = new() { Addable = [.. offered.Select(card => card.Handle)] },
+            Count = 1, Kind = "creature", Counter = counter, CounterCount = 1,
+        });
+        return chooser.Asked[0].Heading;
+    }
+
+    [Fact]
+    public void Counters_put_on_an_opponents_creature_are_not_said_to_go_on_ones_you_control()
+    {
+        // Crashing Wave distributes stun counters among tapped creatures its controller's opponents control: the creatures
+        // offered are the opponent's, and a counter that harms goes on the one most worth weakening, not the one to spare.
+        string stun = CountersHeading("stun", Creature(3, "Llanowar Elves", 1, 1, Them), Creature(4, "Grizzly Bears", 2, 2, Them));
+        Assert.Contains("choose one creature Opponent controls to put a stun counter on", stun, StringComparison.Ordinal);
+        Assert.Contains("which harm it, so choose the one you most want weakened", stun, StringComparison.Ordinal);
+        Assert.DoesNotContain("you control", stun, StringComparison.Ordinal);
+        Assert.DoesNotContain("best spare", stun, StringComparison.Ordinal);
+
+        // Forgotten Ancient moves +1/+1 counters onto other creatures of any player's.
+        string mixed = CountersHeading("+1/+1", Creature(3, "Llanowar Elves", 1, 1, Me), Creature(4, "Grizzly Bears", 2, 2, Them));
+        Assert.Contains("choose one creature any player controls (the board says whose each is) to put a +1/+1 counter on", mixed, StringComparison.Ordinal);
+        Assert.Contains("one of yours they help most, or else an opponent's they help least", mixed, StringComparison.Ordinal);
+        Assert.DoesNotContain("you control", mixed, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Counters_put_on_your_own_creature_keep_their_harm_or_help_hint()
+    {
+        string help = CountersHeading("+1/+1", Creature(3, "Llanowar Elves", 1, 1, Me), Creature(4, "Grizzly Bears", 2, 2, Me));
+        Assert.Contains("choose one creature you control to put a +1/+1 counter on", help, StringComparison.Ordinal);
+        Assert.Contains("so choose the one they help most", help, StringComparison.Ordinal);
+
+        string harm = CountersHeading("-1/-1", Creature(3, "Llanowar Elves", 1, 1, Me), Creature(4, "Grizzly Bears", 2, 2, Me));
+        Assert.Contains("which harm it, so choose the one you can best spare", harm, StringComparison.Ordinal);
+    }
+
     private static ObjectView In(ObjectView card, ZoneKindView zone, int owner)
     {
         card.Zone = zone;
