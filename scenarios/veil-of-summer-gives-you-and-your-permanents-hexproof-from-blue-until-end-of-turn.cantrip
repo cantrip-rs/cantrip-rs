@@ -1,0 +1,87 @@
+# After Veil of Summer resolves on turn 3, Bot2's blue spells can't target Bot1 (Ancestral Recall) or Bot1's Llanowar Elves,
+# there as it resolved (Unsummon) - hexproof from blue (CR 702.11c-d). The Fyndhorn Elves Bot1 casts after it is not among the
+# permanents it gave hexproof to (CR 611.2c: an effect that gives an ability affects the objects there as it began), so
+# Unsummon returns it. A red spell of Bot2's (Lightning Bolt) can target Bot1, Bot1's own blue Ancestral Recall can target
+# Bot1, and Bot1's Unsummon can target Bot2's Llanowar Elves (only Bot1's permanents have it). On turn 4 the hexproof has
+# ended: Bot2's Ancestral Recall targets Bot1 and its second Unsummon Bot1's Llanowar Elves.
+[Bot1 Deck]
+Llanowar Elves
+Mox Emerald
+Mox Sapphire
+Mox Sapphire
+Veil of Summer
+Fyndhorn Elves
+Ancestral Recall
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Unsummon
+Lightning Bolt
+Ancestral Recall
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Veil of Summer.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fyndhorn Elves.Cast
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot2.Hand.Ancestral Recall.Cast(Bot1)
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Fyndhorn Elves)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+? Bot1.Life = 17
+? Bot1.Battlefield = Llanowar Elves; Mox Emerald; Mox Sapphire; Mox Sapphire
+? Bot1.Hand.Count = 4
+? Bot2.Battlefield = Mox Emerald; Mox Ruby; Mox Sapphire; Mox Sapphire
+[T4 Bot2.Main1]
+Bot2.Hand.Ancestral Recall.Cast(Bot1)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Mox Sapphire

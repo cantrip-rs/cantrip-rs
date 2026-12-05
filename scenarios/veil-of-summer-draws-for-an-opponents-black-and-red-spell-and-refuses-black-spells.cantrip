@@ -1,0 +1,65 @@
+# Bot2's Terminate, a black and red spell, destroys Bot1's Fyndhorn Elves on turn 3 before Veil of Summer: an opponent has
+# cast a black spell this turn (one of two colors is enough), so the Veil draws the Forest. Then Bot2's black spells can't
+# target Bot1's Llanowar Elves (a second Terminate) nor Bot1 (Duress) - hexproof from black (CR 702.11c-d, 702.11f). On turn 4
+# it has ended: the Terminate destroys the Llanowar Elves and Duress targets Bot1.
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Llanowar Elves
+Fyndhorn Elves
+Veil of Summer
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Ruby
+Terminate
+Terminate
+Duress
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Fyndhorn Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Fyndhorn Elves)
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Veil of Summer.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Island; Island; Island
+! Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Llanowar Elves)
+! Bot2.Hand.Duress.Cast(Bot1)
+[T4 Bot2.Main1]
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Emerald
+Bot1.Graveyard = Llanowar Elves; Veil of Summer; Fyndhorn Elves
+Bot2.Graveyard = Duress; Terminate; Terminate

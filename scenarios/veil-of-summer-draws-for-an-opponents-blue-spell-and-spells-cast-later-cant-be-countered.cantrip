@@ -1,0 +1,84 @@
+# Veil of Summer, cast on turn 3 in response to Bot2's Ancestral Recall (a blue spell an opponent cast this turn, still on the
+# stack), draws a card (the Forest). Bot1's Opt, cast after the Veil resolved, can't be countered (CR 611.2c: "spells you control can't be countered this
+# turn" is a rule about spells, so it reaches a spell cast later): Bot2's Remand resolves but Opt stays on the stack (not
+# countered, so not returned to Bot1's hand "this way") and draws the Plains, while Remand still draws Bot2 a card (the
+# ruling: the countering spell's other effects still happen). Bot2's Brainstorm is not Bot1's, and Bot1's Counterspell
+# counters it. On turn 5 the effect has ended: Bot1's second Opt is countered, and draws nothing.
+[Bot1 Deck]
+Veil of Summer
+Mox Emerald
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Opt
+Counterspell
+Opt
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Ancestral Recall
+Remand
+Brainstorm
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Veil of Summer.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack = Ancestral Recall
+? Bot1.Hand = Counterspell; Forest; Opt; Opt
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Remand.Cast(Stack.Opt)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack = Opt
+? Bot2.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Counterspell; Forest; Opt; Plains
+Bot2.Hand.Brainstorm.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Brainstorm)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack =
+? Bot2.Graveyard = Brainstorm; Remand; Ancestral Recall
+[T5 Bot1.Main1]
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Opt)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Island; Plains
+Bot1.Graveyard = Opt; Counterspell; Opt; Veil of Summer

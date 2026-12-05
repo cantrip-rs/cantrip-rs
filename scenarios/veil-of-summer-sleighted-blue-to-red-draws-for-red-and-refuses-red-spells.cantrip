@@ -1,0 +1,70 @@
+# Sleight of Mind changes Veil of Summer's "blue" to "red" on the stack (CR 612.2): every color word of its text is read so. The
+# Lightning Bolt Bot2 cast at Bot1 earlier this turn is now a spell of a named color, so the Veil draws the Forest; then Bot2's
+# second Lightning Bolt can't target Bot1 or Bot1's Llanowar Elves (hexproof from red and from black), while Bot2's blue spells
+# can - Unsummon returns the Elves and Ancestral Recall targets Bot1.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Llanowar Elves
+Veil of Summer
+Sleight of Mind
+Island
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Lightning Bolt
+Lightning Bolt
+Unsummon
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Veil of Summer.Cast
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Veil of Summer)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Island; Island; Island
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Hand.Ancestral Recall.Cast(Bot1)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand.Count = 8
+Bot1.Battlefield = Mox Emerald; Mox Sapphire
