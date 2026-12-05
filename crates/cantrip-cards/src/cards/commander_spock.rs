@@ -9,7 +9,9 @@ use cantrip_oracle as oracle;
 ///
 /// The card is revealed and stays where it is until the ability's steps take it (CR 701.20a, 608.2c). The cast is made while the
 /// ability resolves, for nothing, and only a face whose mana value the differently named lands you control reach may be cast
-/// (CR 608.2g, 118.9, 601.2b); a land has no such cast, so it is only ever put onto the battlefield tapped (CR 305.1). The draw
+/// (CR 608.2g, 118.9, 601.2b); a land has no such cast, so it is only ever put onto the battlefield tapped (CR 305.1). The
+/// "you may cast" is asked whatever the card is, a card in a library counting as hidden from the other players
+/// (`choose::may_cast_free_card`), and a yes to one that can't be cast casts nothing. The draw
 /// comes last and only when the card is still the top card of the library: cast, put onto the battlefield, or gone otherwise (a
 /// card a replacement effect moved), nothing is drawn.
 fn strange_new_worlds(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

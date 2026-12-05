@@ -1,6 +1,7 @@
 # Commander Spock: "You may cast that card ... if that spell's mana value is equal to or less than the number of differently
 # named lands you control." Bot1 has one differently named land, so the Grizzly Bears (mana value 2) on top of its own library
-# is never offered; it is not a land either, so it is still the top card of the library and Bot1 draws it. Bot2's own Grizzly
+# can't be cast: Bot1 says yes to the "you may cast" (asked whatever the card is, a card in a library counting as hidden, CR
+# 400.2) and nothing is cast; it is not a land either, so it is still the top card of the library and Bot1 draws it. Bot2's own Grizzly
 # Bears is in Bot2's hand and stays there: the reveal is of "your library" only.
 
 [Bot1 Deck]
@@ -30,6 +31,7 @@ Bot1.Battlefield.Forest.Activate
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Commander Spock.Cast
 Bot1.Pass
+Bot1.Accept
 Bot1.Pass
 Bot2.Pass
 Bot1.Pass

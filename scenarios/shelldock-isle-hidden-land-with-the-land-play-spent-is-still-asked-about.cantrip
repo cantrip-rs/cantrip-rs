@@ -1,0 +1,33 @@
+# Shelldock Isle: "You may play the exiled card without paying its mana cost if a library has twenty or fewer cards in it."
+# The card is exiled face down (CR 702.75a, 406.3), hidden from Bot2. With the turn's land play spent (CR 305.2), the Forest
+# hidden under it can't be played at all, but Bot1 is asked even so: asking only when the card could be played would tell
+# Bot2 what it is (CR 400.2). Bot1 says yes, nothing is played, and the Forest stays in exile, face down. Bot2's library holds
+# exactly twenty cards on turn 3 (28 cards, seven in its hand, one drawn on turn 2), so the condition holds.
+[Bot1 Deck]
+Shelldock Isle
+Mox Sapphire
+Island x5
+Forest
+Island x3
+Island x30
+
+[Bot2 Deck]
+Island x28
+
+[Actions]
+Bot1.Hand.Shelldock Isle.Play
+Bot1.Arrange(Forest | Island; Island; Island)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Shelldock Isle.Activate(Ability: {U}, {T}: You may play)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Exile = (face down)
+Exile.Count = 1
+Bot1.LandsPlayed = 1
+Bot1.Battlefield = Island; Mox Sapphire; Shelldock Isle

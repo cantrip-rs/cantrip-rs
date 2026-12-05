@@ -88,10 +88,10 @@ pub fn cards_from_kind(
     select(g, player, source, purpose, shown, rule)
 }
 
-/// A choice with nothing `shown` that may be chosen. An optional one (`up_to`) over a card in a hidden zone - a hand, the
-/// cards looked at in a library - is asked all the same, and nothing can be chosen: the other seats see a seat being asked, so
-/// asking only when such a card is there would tell them it is (CR 400.2). A choice that must be made, or one over public
-/// cards only, asks nothing: what it does shows the same.
+/// A choice with nothing `shown` that may be chosen. An optional one (`up_to`) over a card hidden from another player - in a
+/// hand, among the cards looked at in a library, exiled face down (`hidden_from_others`) - is asked all the same, and nothing
+/// can be chosen: the other seats see a seat being asked, so asking only when such a card is there would tell them it is (CR
+/// 400.2, 406.3). A choice that must be made, or one over public cards only, asks nothing: what it does shows the same.
 fn none_eligible(
     g: &mut dyn Game,
     player: PlayerId,
@@ -102,7 +102,7 @@ fn none_eligible(
     count: Count,
     up_to: bool,
 ) -> Result<Vec<ObjectId>, Suspend> {
-    if !up_to || !shown.iter().any(|&card| g.obj(card).zone.kind().is_hidden()) {
+    if !up_to || !shown.iter().any(|&card| hidden_from_others(g, player, card)) {
         return Ok(Vec::new());
     }
     let rule = Selection::listed(count, &shown, Vec::new()).called(kind);
@@ -459,13 +459,29 @@ pub fn may_cast_from_hand_free(
     may_cast_from_hand_free_spell(g, player, source, kind, fits).map(|_| ())
 }
 
+/// Whether `card` is hidden now from some player other than `player`, so that asking `player` about it only when it qualifies
+/// would tell that player what it is: the other seats see a seat being asked (CR 400.2, 406.3). A card in a library, a hand or a
+/// sideboard is, and so is a card exiled face down that a player in the game other than `player` may not look at
+/// (`Obj::seen_by`, CR 406.3); a face-up card in a public zone is seen by all. A card revealed in a hidden zone counts as
+/// hidden too: what every player sees now is not asked of the API, so a question about it is asked whatever it is, which
+/// the rules allow of any card.
+pub fn hidden_from_others(q: &dyn Query, player: PlayerId, card: ObjectId) -> bool {
+    let obj = q.obj(card);
+    if obj.zone.kind().is_hidden() {
+        return true;
+    }
+    obj.face_down_card() && q.state().apnap().any(|p| p != player && obj.seen_by & (1 << p.0) == 0)
+}
+
 /// "You may cast `card` without paying its mana cost if the resulting spell's mana value is `most` or less" (CR 608.2g, 118.9,
-/// 601.2b), as an effect resolves: asked only when a face of the card can be cast at that mana value, the face picked when it has
-/// several, and cast for {0}; `source` is what the question names it by and `purpose` how it words the answer. Whether it was cast;
-/// a cast given up (CR 733.1) leaves the card where it was. `player` casts it, who need not be the effect's controller ("that
-/// player discovers", Zoyowa's Justice): they announce it, choose its targets and control it, and its ways are judged for them
-/// (CR 608.2g, 601.2, `CastTerms::caster`). Discover ("cast or put into hand", `CastFoundOrHand`) and Commander Spock ("cast ...
-/// if that card is still on top of your library, draw", `CastFree`) print it.
+/// 601.2b), as an effect resolves: the face picked when it has several, and cast for {0}; `source` is what the question names it
+/// by and `purpose` how it words the answer. A card every player sees is asked about only when a face of it can be cast at that
+/// mana value; one hidden from another player (`hidden_from_others`: exiled face down, in a library) is asked about whatever it
+/// is, and a yes to one with no such face casts nothing, as a no does. Whether it was cast; a cast given up (CR 733.1) leaves the
+/// card where it was. `player` casts it, who need not be the effect's controller ("that player discovers", Zoyowa's Justice):
+/// they announce it, choose its targets and control it, and its ways are judged for them (CR 608.2g, 601.2, `CastTerms::caster`).
+/// Discover ("cast or put into hand", `CastFoundOrHand`), Beseech the Mirror (face down) and Commander Spock ("cast ... if that
+/// card is still on top of your library, draw", `CastFree`) print it.
 pub fn may_cast_free_card(
     g: &mut dyn Game,
     player: PlayerId,
@@ -475,12 +491,11 @@ pub fn may_cast_free_card(
     purpose: Purpose,
 ) -> Result<bool, Suspend> {
     let ways: Vec<CastWay> = g.cast_ways_during_resolution_by(card, player).into_iter().filter(|w| u32::from(w.mana_value) <= most).collect();
-    if !ways.is_empty() && crate::effects::ask_may(g, player, source, purpose)?
-        && let Some(way) = cast_way(g, player, card, ways)?
-    {
-        return g.cast_during_resolution_as(card, CastTerms { instead: Some(ManaCost::ZERO), way: Some(way.way), caster: Some(player), ..CastTerms::default() });
+    if (ways.is_empty() && !hidden_from_others(g, player, card)) || !crate::effects::ask_may(g, player, source, purpose)? {
+        return Ok(false);
     }
-    Ok(false)
+    let Some(way) = cast_way(g, player, card, ways)? else { return Ok(false) };
+    g.cast_during_resolution_as(card, CastTerms { instead: Some(ManaCost::ZERO), way: Some(way.way), caster: Some(player), ..CastTerms::default() })
 }
 
 /// "You may cast any number of spells from among [these cards] without paying their mana costs" (CR 608.2g, 118.9): the

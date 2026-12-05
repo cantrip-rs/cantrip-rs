@@ -9,9 +9,9 @@ use crate::{choose, library};
 use cantrip_api::*;
 
 /// "You may cast that card without paying its mana cost if the resulting spell's mana value is less than or equal to `n`.
-/// If you don't cast it, put that card into your hand" (CR 701.57a, 601.2b), for the `card` just exiled: the player is asked
-/// only when a face of it can be cast at that mana value, and the card goes to the hand when not cast. `discover` and Bre of
-/// Clan Stoutarm (`n` the life gained this turn) print it.
+/// If you don't cast it, put that card into your hand" (CR 701.57a, 601.2b), for the `card` just exiled face up: the player
+/// is asked only when a face of it can be cast at that mana value (`may_cast_free`), and the card goes to the hand when not
+/// cast. `discover` and Bre of Clan Stoutarm (`n` the life gained this turn) print it.
 pub fn cast_free_if_at_most_else_hand(g: &mut dyn Game, player: PlayerId, card: ObjectId, n: u32) -> Result<(), Suspend> {
     if !may_cast_free(g, player, card, n)? {
         g.return_to_hand(&[card]);
@@ -20,8 +20,9 @@ pub fn cast_free_if_at_most_else_hand(g: &mut dyn Game, player: PlayerId, card: 
 }
 
 /// "You may cast that card without paying its mana cost if the resulting spell's mana value is `most` or less" (CR 608.2g,
-/// 118.9, 601.2b), as the effect resolves: the player is asked only when a face of `card` can be cast (at that mana value),
-/// picks the face when it has several, and casts it for {0}. Whether it was cast; a cast given up (CR 733.1)
+/// 118.9, 601.2b), as the effect resolves: the player is asked only when a face of `card` can be cast (at that mana value) -
+/// or whatever it is, when it is hidden from another player (exiled face down: Beseech the Mirror; `choose::may_cast_free_card`)
+/// - picks the face when it has several, and casts it for {0}. Whether it was cast; a cast given up (CR 733.1)
 /// leaves the card where it was. Asked as "cast or put into hand" (`CastFoundOrHand`): the card goes to the hand when not cast. Discover, Bre of Clan Stoutarm and Beseech the Mirror print it.
 pub fn may_cast_free(g: &mut dyn Game, player: PlayerId, card: ObjectId, most: u32) -> Result<bool, Suspend> {
     choose::may_cast_free_card(g, player, card, card, most, Purpose::CastFoundOrHand)

@@ -1,6 +1,8 @@
 # Commander Spock: "If it's a land card, you may put it onto the battlefield tapped. If that card is still on top of your
 # library, draw a card." A land is not cast (CR 305.1), so the Wasteland on top is only ever put onto the battlefield, tapped;
-# it is no longer the top card of the library, so nothing is drawn.
+# it is no longer the top card of the library, so nothing is drawn. The "you may cast" is asked first all the same: a card in a
+# library counts as hidden from the other players (`choose::hidden_from_others`, CR 400.2), so it is asked whatever the card is,
+# and Bot1 declines it.
 
 [Bot1 Deck]
 Forest
@@ -28,6 +30,7 @@ Bot1.Battlefield.Forest.Activate
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Commander Spock.Cast
 Bot1.Pass
+Bot1.Decline
 Bot1.Accept
 Bot1.Pass
 Bot2.Pass

@@ -42,14 +42,18 @@ fn cast_ways(g: &mut dyn Game, card: ObjectId, terms: CastTerms) -> Vec<(Label, 
 /// then or not at all. A cast that can't be made or that the player gives up is reversed to the moment before it was begun
 /// (CR 733.1), so they are asked again, offered the ways not yet tried: nothing has changed since, so a way reversed as
 /// illegal would be again, and giving a cast up promises no second try of it. Each pass offers one way fewer, so the
-/// questions end with the ways, whatever the player answers. Whether the card was played. The hideaway lands' "play the
-/// exiled card" and `effects::may_cast_without_paying` ask it.
+/// questions end with the ways, whatever the player answers. A card every player sees is not asked about when it has no
+/// way; one hidden from another player (`choose::hidden_from_others`: the hideaway lands' face-down card) is asked about
+/// the first time whatever it is (CR 400.2, 406.3), and a yes with no way plays nothing, as a no does. Once a cast of it
+/// has been tried, it was turned face up to be announced (CR 406.3a), so no way left asks nothing more. Whether the card
+/// was played. The hideaway lands' "play the exiled card" and `effects::may_cast_without_paying` ask it.
 pub fn may_play(g: &mut dyn Game, player: PlayerId, card: ObjectId, terms: CastTerms, lands: bool, purpose: Purpose) -> Result<bool, Suspend> {
+    let hidden = crate::choose::hidden_from_others(g, player, card);
     let mut tried: Vec<Play> = Vec::new();
     loop {
         let mut plays = if lands { ways(g, card, player, terms) } else { cast_ways(g, card, terms) };
         plays.retain(|(_, play)| !tried.contains(play));
-        if plays.is_empty() || !crate::effects::ask_may(g, player, card, purpose)? {
+        if (plays.is_empty() && (!hidden || !tried.is_empty())) || !crate::effects::ask_may(g, player, card, purpose)? {
             return Ok(false);
         }
         let Some(play) = choose(g, player, card, &plays)? else { return Ok(false) };

@@ -6,8 +6,10 @@ use cantrip_api::*;
 /// "You may play the exiled card without paying its mana cost" as the ability `item` resolves (CR 118.9, 305.1, 608.2g): the
 /// card found by the exile link off the ability's source as it was, by its text (CR 607.2a). A land is played then or not at all; a spell is cast with its timing
 /// waived. To play a modal double-faced card is to cast its front or play its land back face, the player's choice (CR 712.11b,
-/// 712.12; `play_during_resolution::ways`). The controller is asked first, and nothing is asked when the card could not be
-/// played at all. Windbrisk Heights, Shelldock Isle, Mosswort Bridge, Collector's Cage and Clive's Hideaway print it.
+/// 712.12; `play_during_resolution::ways`). The controller is asked first. The card is exiled face down, hidden from the other
+/// players (CR 406.3), so they are asked whatever it is - a land with no land play left, a spell with no legal target - and a
+/// yes to one that can't be played plays nothing (CR 400.2; `choose::hidden_from_others`). Windbrisk Heights, Shelldock Isle,
+/// Mosswort Bridge, Collector's Cage and Clive's Hideaway print it.
 pub fn play_exiled_card(g: &mut dyn Game, item: &StackItem, you: PlayerId) -> Result<(), Suspend> {
     let Some(&card) = g.exiled_with(g.linked(item)).first() else { return Ok(()) };
     if g.land_ways_during_resolution_by(card, you).is_empty() {
