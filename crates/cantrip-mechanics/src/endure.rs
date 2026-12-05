@@ -4,7 +4,8 @@
 
 use cantrip_api::*;
 
-const ENDURE: Question = Question::new("PutCounters", "put the +1/+1 counters on it instead of creating a Spirit token?", "", "Put counters", "Create a token");
+/// In endure's words, not the enduring card's (`Question::by_rule`): a text change to that card leaves the token a Spirit.
+const ENDURE: Question = Question::new("PutCounters", "put the +1/+1 counters on it instead of creating a Spirit token?", "", "Put counters", "Create a token").by_rule();
 
 /// The white Spirit creature token endure makes (CR 701.63a): the generic definition, its size N/N given as it is made
 /// (`endure`). A card that endures lists it in its `EXTRA`, as do Abzan Monument and Severance Priest (their X/Xs), Great Arashin City and Revival

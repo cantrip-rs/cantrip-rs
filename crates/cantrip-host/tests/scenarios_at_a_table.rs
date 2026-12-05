@@ -1286,7 +1286,7 @@ fn an_empty_card_name_is_refused() {
     let mut scripted = cantrip_script::Scripted::deal(GameScript::parse(&text, name).unwrap()).map_err(|f| f.report).unwrap();
     let game = scripted.game().clone();
     let kind = RequestKind::ChooseName { source: ObjectId(0), looked_at: Vec::new(), suggestion: None, kind: NameKind::ANY };
-    let request = Request { id: 1, player: PlayerId(0), kind, may_cancel: false };
+    let request = Request { id: 1, player: PlayerId(0), kind, may_cancel: false, words: None };
     let none: AnswerPayload = serde_json::from_value(serde_json::json!({"$type": "CardNamedAnswer", "Name": ""})).unwrap();
     let read = cantrip_host::answer::translate(&none, &request, &cantrip_host::handles::HandleSpace::new(), &game);
     let read = read.map_err(|e| match e {

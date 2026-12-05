@@ -498,6 +498,7 @@ mod guard_tests {
                 ],
             },
             may_cancel: false,
+            words: None,
         };
         let filtered = payment.guard.filtered_at(&game, &request, board);
         let RequestKind::Priority { options } = filtered.kind else {
@@ -524,6 +525,7 @@ mod guard_tests {
                 ],
             },
             may_cancel: false,
+            words: None,
         };
         let knowledge = Knowledge::of(&game, PlayerId(0));
         let mut payment = Payment::default();
@@ -597,6 +599,7 @@ mod guard_tests {
                 evidence: false,
             },
             may_cancel: false,
+            words: None,
         };
         let filtered = payment
             .guard

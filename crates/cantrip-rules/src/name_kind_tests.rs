@@ -105,7 +105,7 @@ fn naming_nothing_is_refused() {
     let game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     for kind in [NameKind::ANY, NameKind::NONLAND, NameKind::LAND, NameKind::OTHER_THAN_BASIC_LAND] {
         let ask = RequestKind::ChooseName { source: ObjectId(0), looked_at: Vec::new(), suggestion: None, kind };
-        let request = Request { id: 1, player: PlayerId(0), kind: ask, may_cancel: false };
+        let request = Request { id: 1, player: PlayerId(0), kind: ask, may_cancel: false, words: None };
         assert!(check_answer(&game, &request, &Answer::Name(None)).is_err(), "{} was answered with no name", kind.words());
         let named = default_name(table, kind, None).expect("some test card's name is allowed");
         assert!(check_answer(&game, &request, &Answer::Name(Some(named))).is_ok(), "{} refused its default name", kind.words());

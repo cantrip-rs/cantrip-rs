@@ -22,8 +22,9 @@ pub struct Frame {
     /// every replay of the run leaves the game for them at that point, after the work done before it (`Game::concede`).
     pub conceded: Vec<(u32, PlayerId)>,
     /// For a staged frame whose question was asked of a player who has left the game, while the controller of the object it
-    /// is for chooses who makes it instead (CR 800.4g): the stage the question continues at, and the question.
-    pub stand_in: Option<Box<(u16, RequestKind)>>,
+    /// is for chooses who makes it instead (CR 800.4g): the stage the question continues at, the question, and the words of
+    /// the text asking it (`Request::words`).
+    pub stand_in: Option<Box<(u16, RequestKind, Option<Box<Words>>)>>,
     /// The question it is waiting on.
     pub pending: Option<Request>,
     /// Where the journal stood when this run of the frame began: what an answer rolls back to before the re-run.
@@ -92,7 +93,7 @@ impl Frame {
     #[allow(clippy::type_complexity)]
     fn position(
         &self,
-    ) -> (&FrameKind, (&Vec<(Option<PlayerId>, Answer)>, &Vec<(u32, PlayerId)>, &Option<Box<(u16, RequestKind)>>), Option<(&PlayerId, &RequestKind)>, u16, u16, (bool, bool), &[u32; 4]) {
+    ) -> (&FrameKind, (&Vec<(Option<PlayerId>, Answer)>, &Vec<(u32, PlayerId)>, &Option<Box<(u16, RequestKind, Option<Box<Words>>)>>),Option<(&PlayerId, &RequestKind)>, u16, u16, (bool, bool), &[u32; 4]) {
         (
             &self.kind,
             (&self.answers, &self.conceded, &self.stand_in),
@@ -156,6 +157,20 @@ pub struct Request {
     pub kind: RequestKind,
     /// Asked while a spell or ability is still being announced, so the player may give it up (CR 733.1).
     pub may_cancel: bool,
+    /// The words of the text asking it (CR 612), for a question its card words (`RequestKind::worded_by`): what that text
+    /// reads now, as the engine read it where it asked - a resolving ability's text as it was put on the stack (CR 113.7a).
+    /// The question's caption is read through them where it is shown, so it names what the changed text does: "create a
+    /// 1/1 green Goblin Warrior token?" once Artificial Evolution made Lys Alana Huntmaster's Elf a Goblin. The core
+    /// fills it in as it asks; `None` for printed words and every other question, so a question costs a pointer for it and
+    /// allocates nothing unless a text change is in effect (`Request::words` reads it).
+    pub words: Option<Box<Words>>,
+}
+
+impl Request {
+    /// The words of the text asking it (the field `words`): printed where none were captured.
+    pub fn words(&self) -> Words {
+        self.words.as_deref().copied().unwrap_or(Words::NONE)
+    }
 }
 
 /// The kinds of action an option can be, as the C# engine numbers them.
@@ -764,6 +779,22 @@ impl RequestKind {
         let count = if up_to { Count::UpTo(count) } else { Count::Exactly(count) };
         let rule = Selection::listed(count, &cards, eligible).called(kind);
         RequestKind::ChooseCards { source, purpose, cards, rule: Box::new(rule) }
+    }
+
+    /// The object whose rules text words this question (`Question`), where a text-changing effect on it changes what the
+    /// question says (CR 612.1): a "you may" or a payment its card words, asked with its source. None for any other, and for
+    /// a question in a rule's own words (`Question::by_rule`). The core captures that text's words as it asks
+    /// (`Request::words`).
+    pub fn worded_by(&self) -> Option<ObjectId> {
+        match self {
+            RequestKind::May { source, purpose: Purpose::Ask(q) | Purpose::AskDamage(q, _) | Purpose::AskMove(q, _) }
+            | RequestKind::UnlessPays { source, question: q, .. }
+                if !q.by_rule =>
+            {
+                Some(*source)
+            }
+            _ => None,
+        }
     }
 
     /// The object a question is for: the spell, ability or permanent whose text asks it. None for a choice the rules
@@ -1683,12 +1714,21 @@ pub struct Question {
     /// Whether accepting is the default a player passing through prompts takes. False for a choice that costs or risks
     /// something, so passing never pays it by accident.
     pub yes_is_default: bool,
+    /// Whether its words are a rule's - a keyword action's or ability's own (CR 701, 702) - and not the rules text of the
+    /// card that asks it: a text-changing effect on that card changes none of them (CR 612.1), so its caption is never read
+    /// through the card's words (`Request::words`). Endure's "instead of creating a Spirit token" stays a Spirit.
+    pub by_rule: bool,
 }
 
 impl Question {
-    /// A question whose answer yes is the default, with no amount.
+    /// A question whose answer yes is the default, with no amount, in the words of the card that asks it.
     pub const fn new(verb: &'static str, ask: &'static str, detail: &'static str, yes: &'static str, no: &'static str) -> Self {
-        Question { verb, ask, detail, yes, no, amount: 0, yes_is_default: true }
+        Question { verb, ask, detail, yes, no, amount: 0, yes_is_default: true, by_rule: false }
+    }
+
+    /// The same question, in a rule's words and not the asking card's (`by_rule`): a keyword's own question.
+    pub const fn by_rule(self) -> Self {
+        Question { by_rule: true, ..self }
     }
 
     /// The same question, with an amount for its verb.
@@ -2051,5 +2091,31 @@ mod word_use_tests {
         assert_eq!(WordUse::Replacing as u8, 2);
         assert_eq!(WordUse::FirstChosen as u8, 3);
         assert_eq!(WordUse::SecondChosen as u8, 4);
+    }
+}
+
+#[cfg(test)]
+mod size_tests {
+    use super::*;
+
+    /// A question is copied into the journal with its frame on every change to the frame (`GameState::update_frame`), so
+    /// what it carries is paid on every decision of a search: the words of a worded question (`Request::words`) are a
+    /// pointer, allocated only under a text change. Box what grows, rather than raise these.
+    #[test]
+    fn a_request_and_a_frame_keep_their_size() {
+        assert_eq!(std::mem::size_of::<RequestKind>(), 440);
+        assert_eq!(std::mem::size_of::<Request>(), 456);
+        assert_eq!(std::mem::size_of::<Frame>(), 608);
+    }
+
+    /// A question its card words captures the words of its source's text, and only that question.
+    #[test]
+    fn only_a_question_its_card_words_reads_its_sources_words() {
+        static CARDS: Question = Question::new("Create", "create a 1/1 green Elf Warrior token?", "", "Create", "Don't");
+        static RULES: Question = CARDS.by_rule();
+        let source = ObjectId(7);
+        assert_eq!(RequestKind::May { source, purpose: Purpose::Ask(&CARDS) }.worded_by(), Some(source));
+        assert_eq!(RequestKind::May { source, purpose: Purpose::Ask(&RULES) }.worded_by(), None);
+        assert_eq!(RequestKind::May { source, purpose: Purpose::Optional }.worded_by(), None);
     }
 }

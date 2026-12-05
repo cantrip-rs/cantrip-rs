@@ -396,7 +396,7 @@ fn an_announcement_past_its_question_goes_on() {
 fn resolving(mut game: Game) -> Game {
     let mut stop = Frame::new(FrameKind::Settle);
     let id = game.state.request_id();
-    stop.pending = Some(Request { id, player: THEM, kind: RequestKind::May { source: ObjectId::NONE, purpose: Purpose::Band }, may_cancel: false });
+    stop.pending = Some(Request { id, player: THEM, kind: RequestKind::May { source: ObjectId::NONE, purpose: Purpose::Band }, may_cancel: false, words: None });
     game.state.frame_push(stop);
     let card = game.cards.id_of(&DRAW_TWO);
     let spell = game.state.push_obj(Obj::new(card, ME, Zone::STACK));

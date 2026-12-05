@@ -130,7 +130,7 @@ mod worded_label_tests {
         game.state.zone_push(Zone::BATTLEFIELD, object);
         let mut occurrences = vec![ReplacementOccurrence::Life { player: PlayerId(1), amount: -2, occurrence: 0 }; 300];
         occurrences[299] = ReplacementOccurrence::Object { object, reason: ZoneReason::Destroy, component: true, occurrence: 299 };
-        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, kind: RequestKind::OrderReplacementOccurrences { occurrences } };
+        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None, kind: RequestKind::OrderReplacementOccurrences { occurrences } };
         let knowledge = crate::knowledge::Knowledge::of(&game, request.player);
         let (observation, index) = crate::observe::observe_indexed(&game, &knowledge, request.player, InfoMode::Full).unwrap();
         let answering = crate::answer::Answering::new(&game, &request, &observation, &index);
@@ -155,7 +155,7 @@ mod worded_label_tests {
         let source = game.state.push_obj(Obj::new(cards.id_of(&DEF), PlayerId(0), Zone::BATTLEFIELD));
         game.state.zone_push(Zone::BATTLEFIELD, source);
         let choice = CostPaymentChoice { label: "Pay 3 life".into(), objects: vec![source], kind: CostPaymentKind::Life };
-        let request = Request { id: 1, player: PlayerId(0), may_cancel: false,
+        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::ChooseCostPayment { source, choices: vec![choice; 65_538] } };
         let knowledge = crate::knowledge::Knowledge::of(&game, request.player);
         let (observation, index) = crate::observe::observe_indexed(&game, &knowledge, request.player, InfoMode::Full).unwrap();
@@ -181,7 +181,7 @@ mod worded_label_tests {
         let cards = Box::leak(Box::new(CardTable::new([&DEF])));
         let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
         let source = game.state.push_obj(Obj::new(cards.id_of(&DEF), PlayerId(0), Zone::BATTLEFIELD));
-        let request = Request { id: 1, player: PlayerId(0), may_cancel: false,
+        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::ChooseNumber { source, least: 0, most: u32::MAX, heading: "Put counters" } };
         let (ask, _) = ask_of(&game, &request, &HashMap::from([(source, 0)]));
         assert!(serde_json::to_string(&ask).unwrap().len() < 512);
@@ -195,7 +195,7 @@ mod worded_label_tests {
         while !game.state.agenda.is_empty() { game.state.frame_remove(0); }
         let source = game.state.push_obj(Obj::new(cards.id_of(&DEF), PlayerId(0), Zone::BATTLEFIELD));
         game.state.zone_push(Zone::BATTLEFIELD, source);
-        let request = Request { id: 1, player: PlayerId(0), may_cancel: false,
+        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::ChooseNumber { source, least: 7, most: u32::MAX, heading: "Put counters" } };
         let knowledge = crate::knowledge::Knowledge::of(&game, request.player);
         let (observation, index) = crate::observe::observe_indexed(&game, &knowledge, request.player, InfoMode::Full).unwrap();
@@ -222,7 +222,7 @@ mod worded_label_tests {
         let knowledge = crate::knowledge::Knowledge::of(&game, PlayerId(0));
         let (mut observation, index) = crate::observe::observe_indexed(&game, &knowledge, PlayerId(0), InfoMode::Full).unwrap();
         for (least, most) in [(u32::MAX - 1, u32::MAX), (i32::MAX as u32 - 1, i32::MAX as u32 + 1)] {
-            let request = Request { id: 1, player: PlayerId(0), may_cancel: false,
+            let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
                 kind: RequestKind::ChooseNumber { source, least, most, heading: "Put counters" } };
             let answering = crate::answer::Answering::new(&game, &request, &observation, &index);
             assert_eq!(answering.ask.kind, AskKind::ChooseNumber { least, most });
@@ -258,7 +258,7 @@ mod worded_label_tests {
         let words = Words::NONE.changed(Word::Subtype(Subtype::Wall), Word::Subtype(Subtype::Elf));
         let changed = words.changed(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Shapeshifter));
         let labels = vec![Label::Card(card, 1), Label::Option(card, 0), Label::Option(card, 0).with_words(words), Label::Option(card, 0).with_words(changed)];
-        let request = Request { id: 1, player: PlayerId(0), may_cancel: false,
+        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::ChooseModes { source, modes: labels, eligible: vec![0, 2, 3], count: 1,
                 at_most: 0, affordable: vec![3, 0], additional_cost: false, repeat: false, pawprints: Vec::new() } };
         let (ask, _) = ask_of(&game, &request, &HashMap::from([(source, 0)]));

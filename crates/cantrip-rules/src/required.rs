@@ -294,7 +294,7 @@ fn each_answer(kind: &RequestKind, f: &mut dyn FnMut(Answer) -> bool) -> Option<
 /// Whether `kind`, asked of `player`, has an answer the game accepts (`validate::check`) that is not one of `dead`. A question
 /// no step of casting asks (`each_answer` None) is never recorded, so no answer of it is ever dead: it has its own.
 fn alive(g: &Game, player: PlayerId, kind: &RequestKind, dead: &[&Answer]) -> bool {
-    let request = Request { id: 0, player, kind: kind.clone(), may_cancel: false };
+    let request = Request { id: 0, player, kind: kind.clone(), may_cancel: false, words: None };
     let mut found = false;
     let decided = each_answer(kind, &mut |a| {
         if crate::validate::check(g, &request, &a).is_err() {

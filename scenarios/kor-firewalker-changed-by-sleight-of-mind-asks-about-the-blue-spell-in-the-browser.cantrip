@@ -1,0 +1,51 @@
+# Browser
+# Kor Firewalker changed by Sleight of Mind, red to blue (CR 612.1): "Whenever a player casts a blue spell, you may gain 1
+# life." Bot1's own Ancestral Recall, a blue spell, triggers it, and the question its card words reads the changed text
+# (#3736): Bot1's page says "A blue spell was cast", not red. Bot1 takes the life: 21.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Kor Firewalker
+Mox Sapphire
+Sleight of Mind
+Island
+Ancestral Recall
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kor Firewalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Kor Firewalker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Client.Bot1.Prompt.Title = Kor Firewalker: gain 1 life?
+? Client.Bot1.Prompt.Detail = A blue spell was cast
+Bot1.Accept
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Kor Firewalker.ProtectionFrom = Blue
+Bot1.Graveyard = Ancestral Recall; Sleight of Mind

@@ -1085,7 +1085,7 @@ impl Game {
         let frame = &self.state.agenda[at];
         if frame.staged && let Some(waiting) = frame.stand_in.clone() {
             // The controller has chosen who makes the choice a player who left was asked (CR 800.4g): it is asked of them.
-            let (next, kind) = *waiting;
+            let (next, kind, words) = *waiting;
             let chosen = match answer {
                 Answer::Player(p) => p,
                 _ => pending.player,
@@ -1095,7 +1095,7 @@ impl Game {
             self.state.update_frame(at, |f| {
                 f.stand_in = None;
                 f.next_stage = next;
-                f.pending = Some(Request { id, player: chosen, kind, may_cancel: false });
+                f.pending = Some(Request { id, player: chosen, kind, may_cancel: false, words });
             });
         } else if frame.staged {
             let next = frame.next_stage;
@@ -1270,8 +1270,8 @@ impl Game {
                     let next = self.state.agenda[at].next_stage;
                     let ask = RequestKind::ChoosePlayer { source, candidates, verb: "makes the choice", amount: 0, subject: None };
                     self.state.update_frame(at, |f| {
-                        f.stand_in = Some(Box::new((next, pending.kind)));
-                        f.pending = Some(Request { id, player: controller, kind: ask, may_cancel: false });
+                        f.stand_in = Some(Box::new((next, pending.kind, pending.words)));
+                        f.pending = Some(Request { id, player: controller, kind: ask, may_cancel: false, words: None });
                     });
                 }
             }
@@ -1878,7 +1878,7 @@ impl<'a> Cx<'a> {
                 .get(self.cursor)
                 .filter(|(by, _)| by.is_none_or(|by| by == player))
                 .map(|(_, answer)| answer)
-                .filter(|answer| !changed || validate::check(&*self.g, &Request { id: 0, player, kind: kind.clone(), may_cancel }, answer).is_ok())
+                .filter(|answer| !changed || validate::check(&*self.g, &Request { id: 0, player, kind: kind.clone(), may_cancel, words: None }, answer).is_ok())
                 .cloned()
         };
         if replay.is_none() && self.cursor < self.g.state.agenda[self.frame].answers.len() {
@@ -1904,11 +1904,12 @@ impl<'a> Cx<'a> {
             return Err(Stop::Suspend);
         }
         settle::verify_control(self);
+        let words = self.asking_words(&kind);
         let id = self.g.state.request_id();
         let at = self.frame;
         let kept = self.log_kept();
         self.g.state.update_frame(at, |f| {
-            f.pending = Some(Request { id, player, kind, may_cancel });
+            f.pending = Some(Request { id, player, kind, may_cancel, words });
             f.log_kept = kept;
         });
         // The position the question is asked in: a run that goes on past it is wound back to here (`Game::run`).
@@ -2530,6 +2531,15 @@ impl<'a> Cx<'a> {
         } else { Words::NONE }
     }
 
+    /// The words of the text asking `kind` (`Request::words`): its source's, as this run reads them where it asks - a
+    /// resolving ability's own text as it was put on the stack (CR 113.7a), a resolved effect's as it was created - for a
+    /// question its card words (`RequestKind::worded_by`). None where they are printed, and for any other question, so no
+    /// other question pays for them and only a text change in effect allocates.
+    fn asking_words(&self, kind: &RequestKind) -> Option<Box<Words>> {
+        let words = Query::words(self, kind.worded_by()?);
+        (!words.is_printed()).then(|| Box::new(words))
+    }
+
     /// `own_text(false, ..)` for a question asked of a shared `Cx`: the other abilities' text is read until the guard drops.
     pub(crate) fn others_text(&self) -> OthersText<'_> {
         OthersText { own: &self.g.own_text, outer: self.g.own_text.replace(false) }
@@ -2977,6 +2987,7 @@ impl cantrip_api::Game for Cx<'_> {
         // run goes on at the next stage with nothing given - and anything else is asked of the player who makes it instead,
         // once the object's controller has chosen them where they choose.
         let mut player = player;
+        let words = self.asking_words(&kind);
         if self.g.state.player(player).lost {
             match cantrip_state::stand_in(&self.g.state, &kind, player) {
                 cantrip_state::StandIn::Unpaid | cantrip_state::StandIn::NotAsked => {
@@ -2998,8 +3009,8 @@ impl cantrip_api::Game for Cx<'_> {
                     let kept = self.log_kept();
                     self.g.state.update_frame(at, |f| {
                         f.staged = true;
-                        f.stand_in = Some(Box::new((next, kind)));
-                        f.pending = Some(Request { id, player: controller, kind: ask, may_cancel: false });
+                        f.stand_in = Some(Box::new((next, kind, words)));
+                        f.pending = Some(Request { id, player: controller, kind: ask, may_cancel: false, words: None });
                         f.log_kept = kept;
                     });
                     return Suspend;
@@ -3014,7 +3025,7 @@ impl cantrip_api::Game for Cx<'_> {
         self.g.state.update_frame(at, |f| {
             f.staged = true;
             f.next_stage = next;
-            f.pending = Some(Request { id, player, kind, may_cancel: false });
+            f.pending = Some(Request { id, player, kind, may_cancel: false, words });
             f.log_kept = kept;
         });
         Suspend

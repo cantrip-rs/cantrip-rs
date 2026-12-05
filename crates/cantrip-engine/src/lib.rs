@@ -223,7 +223,7 @@ pub fn label_text(label: &Label) -> Cow<'static, str> {
 pub fn label_text_in(table: &'static CardTable, label: &Label) -> Cow<'static, str> {
     match *label {
         Label::WordedCard(card, _, words) | Label::WordedOption(card, _, words) => {
-            Cow::Owned(text::changed_text(printed_label_text_in(table, label), table.get(card).name, words))
+            Cow::Owned(text::changed_text(printed_label_text_in(table, label), table.get(card), table, words))
         }
         // An order of the cost reductions, by what it leaves to pay (CR 601.2f).
         Label::ReductionOrder(total, false) => Cow::Owned(format!("Apply the cost reductions so {total} is left to pay")),

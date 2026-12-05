@@ -41,32 +41,15 @@ fn destroy_enchantment_unless_sacrifice_two(
     g: &mut dyn Game,
     item: &StackItem,
 ) -> Result<(), Suspend> {
-    let land = g.words(item.object).subtype(Subtype::Island);
-    if !g.may_pay(item.controller, item.object, item.object, sacrifice(2, island), pay_question(land))? {
+    if !g.may_pay(item.controller, item.object, item.object, sacrifice(2, island), &PAY)? {
         g.destroy(item.object);
     }
     Ok(())
 }
 
-fn pay_question(land: Subtype) -> &'static Question {
-    macro_rules! question {
-        ($name:ident, $ask:literal, $yes:literal) => {
-            static $name: Question = Question::new("Pay", $ask, "", $yes, "Destroy {subject}").no_default();
-        };
-    }
-    question!(PLAINS, "sacrifice two Plains, or destroy {subject}?", "Sacrifice two Plains");
-    question!(ISLANDS, "sacrifice two Islands, or destroy {subject}?", "Sacrifice two Islands");
-    question!(SWAMPS, "sacrifice two Swamps, or destroy {subject}?", "Sacrifice two Swamps");
-    question!(MOUNTAINS, "sacrifice two Mountains, or destroy {subject}?", "Sacrifice two Mountains");
-    question!(FORESTS, "sacrifice two Forests, or destroy {subject}?", "Sacrifice two Forests");
-    match land {
-        Subtype::Plains => &PLAINS,
-        Subtype::Swamp => &SWAMPS,
-        Subtype::Mountain => &MOUNTAINS,
-        Subtype::Forest => &FORESTS,
-        _ => &ISLANDS,
-    }
-}
+/// Its "Islands" is read through this enchantment's words where it is shown (`Request::words`, CR 612).
+static PAY: Question =
+    Question::new("Pay", "sacrifice two Islands, or destroy {subject}?", "", "Sacrifice two Islands", "Destroy {subject}").no_default();
 
 pub static CARD: CardDef = CardDef {
     abilities: &[

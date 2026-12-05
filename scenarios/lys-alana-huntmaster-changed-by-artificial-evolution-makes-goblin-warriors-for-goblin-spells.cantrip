@@ -1,7 +1,9 @@
+# Browser
 # Lys Alana Huntmaster changed by Artificial Evolution, Elf to Goblin (CR 612.1, 612.4): every Elf in its rules text becomes
 # Goblin, so "whenever you cast a Goblin spell, you may create a 1/1 green Goblin Warrior creature token". Mons's Goblin
-# Raiders, a Goblin spell, triggers it and the token is a Goblin Warrior, not an Elf; Elvish Mystic, an Elf spell, no
-# longer triggers it (the stack holds the Mystic alone).
+# Raiders, a Goblin spell, triggers it, Bot1's page asks to create a Goblin Warrior (#3736: the question reads the changed
+# text), and the token is a Goblin Warrior, not an Elf; Elvish Mystic, an Elf spell, no longer triggers it (the stack holds
+# the Mystic alone).
 
 [Bot1 Deck]
 Forest
@@ -44,6 +46,9 @@ Bot1.Hand.Mons's Goblin Raiders.Cast
 ? Stack.Count = 2
 Bot1.Pass
 Bot2.Pass
+? Client.Bot1.Prompt.Title = Lys Alana Huntmaster: create a 1/1 green Goblin Warrior token?
+? Client.Bot1.Prompt.Detail = A 1/1 green Goblin Warrior creature token
+? Client.Bot1.Dock = Create a Goblin Warrior; Don't
 Bot1.Accept
 Bot1.Pass
 Bot2.Pass

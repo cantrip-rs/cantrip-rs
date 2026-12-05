@@ -676,6 +676,7 @@ mod tests {
                 ],
             },
             may_cancel: false,
+            words: None,
         };
         let mut guard = CancelGuard::default();
         guard.pending = Some((before, Some(a), "Guard Test A"));

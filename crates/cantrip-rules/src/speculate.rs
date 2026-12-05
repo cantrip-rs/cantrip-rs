@@ -364,7 +364,7 @@ fn explore(game: &Game, serial: u32, settled: &dyn Fn(&Speculated<'_>) -> bool, 
         // The sentinel waits on a question no one answers: the copy's run stops there once the resolution is done.
         let mut stop = Frame::new(FrameKind::Settle);
         let id = copy.state.request_id();
-        stop.pending = Some(Request { id, player: PlayerId(0), kind: RequestKind::May { source: ObjectId::NONE, purpose: Purpose::Band }, may_cancel: false });
+        stop.pending = Some(Request { id, player: PlayerId(0), kind: RequestKind::May { source: ObjectId::NONE, purpose: Purpose::Band }, may_cancel: false, words: None });
         copy.state.frame_push(stop);
         copy.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
         copy.hypothetical_chance = Some(HypotheticalChance::probing(branch.route.clone(), Probing { places: branch.places.clone(), ..Probing::default() }));

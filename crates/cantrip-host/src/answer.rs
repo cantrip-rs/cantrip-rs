@@ -483,7 +483,7 @@ mod option_id_tests {
         let handle = handles.handle(source);
         let first = ActionOption::on(ActionKind::CastSpell, source, 0);
         let second = ActionOption { granted_by: Some(Grant { object: ObjectId(1), ability: AbilityRef::default() }), ..first.clone() };
-        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, kind: RequestKind::Priority { options: vec![first, second] } };
+        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None, kind: RequestKind::Priority { options: vec![first, second] } };
         (game, request, handles, handle)
     }
 

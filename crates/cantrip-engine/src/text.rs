@@ -1,12 +1,78 @@
 //! Rules text as it reads now (CR 109.3, 612): the printed text with the words a text-changing effect replaced. The
-//! engine reads a card's words through `Query::words`; this is the same change made to the text a player reads. The card's
-//! name is never changed (CR 612.2), and nor is reminder text, which is no rules text.
+//! engine reads a card's words through `Query::words`; this is the same change made to the text a player reads. A name is
+//! never changed (CR 612.2) - the card's, each of its faces', and every name its text gives a card or a token (`names`) -
+//! and nor is reminder text, which is no rules text.
 
 use cantrip_api::*;
 
-/// `text` as `words` have it: every color word, basic land type and creature type they change, singular or plural, in
-/// the case it was printed in, outside the card's `name` and parenthesized reminder text.
-pub fn changed_text(text: &str, name: &str, words: Words) -> String {
+/// `text`, a text of `card` (its rules text, an ability's, a question its card words), as `words` have it: every color
+/// word, basic land type and creature type they change, singular or plural, in the case it was printed in, outside every
+/// name `card`'s text has (`names`, read in `cards`) and parenthesized reminder text.
+pub fn changed_text(text: &str, card: &CardDef, cards: &CardTable, words: Words) -> String {
+    if words.is_printed() {
+        return text.to_string();
+    }
+    let names = names(card, cards);
+    changed_outside(text, &names, words)
+}
+
+/// The names in `card`'s text that a text-changing effect never changes (CR 612.2, which changes words used as color words,
+/// basic land types or creature types, and the 2004-10-04 Sleight of Mind ruling: "You can't Sleight proper nouns"): the
+/// name of the card and of each of its faces (a back face, an adventure, an omen, a prepare spell, split halves), each
+/// with its short form before a comma ("Hades" for Hades, Sorcerer of Eld), and every name its faces' text gives - a card
+/// or token "named [name]", a token made by name ("create Scion of the Deep, a legendary 8/8 ... token"), and a Role
+/// token by its Role (CR 111.10j-r: "a Young Hero Role token", "a Sorcerer Role token", where "Sorcerer" is the Role's
+/// name and not the creature type). The names of other cards and tokens are those `cards` knows: what a card's text
+/// names is a card or a token the game has. Read only where a text change is in effect, never on a printed text.
+pub fn names(card: &CardDef, cards: &CardTable) -> Vec<String> {
+    let mut faces = vec![card];
+    faces.extend(card.back.into_iter().chain(card.adventure).chain(card.omen).chain(card.prepare));
+    if let Some((left, right)) = card.split {
+        faces.extend([left, right]);
+    }
+    let mut names: Vec<String> = faces.iter().map(|f| f.name.to_string()).collect();
+    for text in faces.iter().map(|f| f.text) {
+        // "named [name]" and "create [name], a ... token": the longest name the game has that the text goes on with there.
+        for (at, prefix) in text.match_indices("named ").chain(text.match_indices("create ")).chain(text.match_indices("Create ")) {
+            let rest = &text[at + prefix.len()..];
+            if !rest.starts_with(char::is_uppercase) {
+                continue;
+            }
+            let created = prefix != "named ";
+            let found = cards
+                .cards
+                .iter()
+                .map(|def| def.name)
+                .filter(|name| !name.is_empty() && rest.starts_with(name))
+                .filter(|name| {
+                    let after = &rest[name.len()..];
+                    if created { after.starts_with(',') } else { !after.starts_with(char::is_alphanumeric) }
+                })
+                .max_by_key(|name| name.len());
+            names.extend(found.map(str::to_string));
+        }
+        // "a [Role] Role token": the Role's name, with the word Role after it, as the text says it.
+        for (at, _) in text.match_indices(" Role token") {
+            let before = &text[..at];
+            let role = cards.cards.iter().filter(|def| def.subtypes.has(Subtype::Role)).map(|def| def.name).filter(|name| {
+                !name.is_empty()
+                    && before.ends_with(name)
+                    && !before[..before.len() - name.len()].ends_with(char::is_alphanumeric)
+            });
+            names.extend(role.max_by_key(|name| name.len()).map(|name| format!("{name} Role")));
+        }
+    }
+    let shorts: Vec<String> =
+        names.iter().filter_map(|name| name.split_once(", ").map(|(short, _)| short.to_string())).collect();
+    names.extend(shorts);
+    names.retain(|name| !name.is_empty());
+    names.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b)));
+    names.dedup();
+    names
+}
+
+/// `text` as `words` have it, outside each of `names` (the longest first) and parenthesized reminder text.
+fn changed_outside(text: &str, names: &[String], words: Words) -> String {
     if words.is_printed() {
         return text.to_string();
     }
@@ -14,23 +80,19 @@ pub fn changed_text(text: &str, name: &str, words: Words) -> String {
         .into_iter()
         .filter(|&s| words.subtype(s) != s)
         .collect();
-    let short = name.split(',').next().unwrap_or(name);
     let mut out = String::with_capacity(text.len());
     let mut depth = 0usize;
     let mut i = 0;
     while i < text.len() {
         let rest = &text[i..];
+        // A name starts a word: what comes before it is no letter.
+        let starts_word = !text[..i].ends_with(char::is_alphanumeric);
         if depth == 0
-            && !name.is_empty()
-            && (rest.starts_with(name) || (!short.is_empty() && rest.starts_with(short)))
+            && starts_word
+            && let Some(name) = names.iter().find(|name| rest.starts_with(name.as_str()))
         {
-            let skip = if rest.starts_with(name) {
-                name.len()
-            } else {
-                short.len()
-            };
-            out.push_str(&rest[..skip]);
-            i += skip;
+            out.push_str(name);
+            i += name.len();
             continue;
         }
         let c = rest.chars().next().unwrap();
@@ -57,7 +119,10 @@ pub fn changed_text(text: &str, name: &str, words: Words) -> String {
             .then(|| replaced(word, words, &changed))
             .flatten()
         {
-            Some(new) => out.push_str(&new),
+            Some(new) => {
+                agree_article(&mut out, &new);
+                out.push_str(&new);
+            }
             None => out.push_str(word),
         }
         i += len.max(1);
@@ -99,6 +164,24 @@ fn replaced(word: &str, words: Words, changed: &[Subtype]) -> Option<String> {
         }
     }
     None
+}
+
+/// The article "a" or "an" written just before a word that was replaced, made to agree with the word it is now: "an Elf"
+/// reads "a Goblin", and "a Mountain" reads "an Island".
+fn agree_article(out: &mut String, new: &str) {
+    let Some(before) = out.strip_suffix(' ') else { return };
+    let start = before.char_indices().rev().take_while(|&(_, c)| c.is_alphabetic()).last().map_or(before.len(), |(at, _)| at);
+    let vowel = new.starts_with(['A', 'E', 'I', 'O', 'a', 'e', 'i', 'o'])
+        || (new.starts_with(['U', 'u']) && !new.get(1..3).is_some_and(|s| s.eq_ignore_ascii_case("ni")));
+    let article = match (&before[start..], vowel) {
+        ("a", true) => "an",
+        ("an", false) => "a",
+        ("A", true) => "An",
+        ("An", false) => "A",
+        _ => return,
+    };
+    let end = before.len();
+    out.replace_range(start..end, article);
 }
 
 /// `new` written as `old` was: lower case for a color word mid-sentence, capitalized at its start.
@@ -147,6 +230,70 @@ mod tests {
 
     fn change(from: Word, to: Word) -> Words {
         Words::NONE.changed(from, to)
+    }
+
+    /// The text outside the one card name `name` (and its short form), as for a card whose text names no other.
+    fn changed_text(text: &str, name: &str, words: Words) -> String {
+        let mut names = vec![name.to_string()];
+        names.extend(name.split_once(", ").map(|(short, _)| short.to_string()));
+        names.retain(|n| !n.is_empty());
+        changed_outside(text, &names, words)
+    }
+
+    static SCION: CardDef = CardDef { name: "Scion of the Deep", types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::of(&[Subtype::Octopus]), ..CardDef::BLANK };
+    static SORCERER_ROLE: CardDef = CardDef { name: "Sorcerer", types: TypeSet::of(&[CardType::Enchantment]), subtypes: SubtypeSet::of(&[Subtype::Aura, Subtype::Role]), ..CardDef::BLANK };
+    static YOUNG_HERO_ROLE: CardDef = CardDef { name: "Young Hero", types: TypeSet::of(&[CardType::Enchantment]), subtypes: SubtypeSet::of(&[Subtype::Aura, Subtype::Role]), ..CardDef::BLANK };
+    static GOBLIN_TOKEN: CardDef = CardDef { name: "Goblin", types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::of(&[Subtype::Goblin]), ..CardDef::BLANK };
+    static KIORA: CardDef = CardDef {
+        name: "Kiora, the Rising Tide",
+        text: "Whenever Kiora attacks, you may create Scion of the Deep, a legendary 8/8 blue Octopus creature token. Scions get +1/+1.",
+        ..CardDef::BLANK
+    };
+    static VENDOR: CardDef = CardDef {
+        name: "Role Vendor",
+        text: "Create a Sorcerer Role token attached to target Sorcerer. Create a Young Hero Role token. Create a Goblin token.",
+        ..CardDef::BLANK
+    };
+    static HADES: CardDef = CardDef { name: "Hades, Sorcerer of Eld", text: "Sorcerers you control have vigilance.", ..CardDef::BLANK };
+    static EMET: CardDef = CardDef { name: "Emet-Selch, Unsundered", text: "You may transform Emet-Selch.", back: Some(&HADES), ..CardDef::BLANK };
+    static SEEKER: CardDef = CardDef { name: "Scion Seeker", text: "Search your library for a card named Scion of the Deep or a Scion card.", ..CardDef::BLANK };
+
+    fn table() -> &'static CardTable {
+        Box::leak(Box::new(CardTable::new([&SCION, &SORCERER_ROLE, &YOUNG_HERO_ROLE, &GOBLIN_TOKEN, &KIORA, &VENDOR, &HADES, &EMET, &SEEKER])))
+    }
+
+    /// #3827: a name is never changed (CR 612.2) - a token the text creates by name, a Role's name, a face's name, a card
+    /// "named" - while the same word used as a creature type is, in the card's own text and in a caption of the card.
+    #[test]
+    fn the_names_a_cards_text_gives_are_never_changed() {
+        let cards = table();
+        let scion = change(Word::Subtype(Subtype::Scion), Word::Subtype(Subtype::Goblin));
+        assert_eq!(
+            super::changed_text(KIORA.text, &KIORA, cards, scion),
+            "Whenever Kiora attacks, you may create Scion of the Deep, a legendary 8/8 blue Octopus creature token. Goblins get +1/+1."
+        );
+        assert_eq!(super::changed_text("create Scion of the Deep?", &KIORA, cards, scion), "create Scion of the Deep?");
+        assert_eq!(
+            super::changed_text(SEEKER.text, &SEEKER, cards, scion),
+            "Search your library for a card named Scion of the Deep or a Goblin card."
+        );
+
+        let sorcerer = change(Word::Subtype(Subtype::Sorcerer), Word::Subtype(Subtype::Elf));
+        assert_eq!(
+            super::changed_text(VENDOR.text, &VENDOR, cards, sorcerer),
+            "Create a Sorcerer Role token attached to target Elf. Create a Young Hero Role token. Create a Goblin token."
+        );
+        assert_eq!(super::changed_text("pay {cost} to create a Sorcerer Role token?", &VENDOR, cards, sorcerer), "pay {cost} to create a Sorcerer Role token?");
+        let hero = change(Word::Subtype(Subtype::Hero), Word::Subtype(Subtype::Goblin));
+        assert_eq!(super::changed_text("create a Young Hero Role token?", &VENDOR, cards, hero), "create a Young Hero Role token?");
+        // A token named for its creature type is no name the text gives: "a Goblin token" is the creature type.
+        let goblin = change(Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Elf));
+        assert_eq!(super::changed_text("Create a Goblin token.", &VENDOR, cards, goblin), "Create an Elf token.");
+
+        // The back face's name, from the front face's caption; the back face's own text still changes.
+        assert_eq!(super::changed_text("It becomes Hades, Sorcerer of Eld", &EMET, cards, sorcerer), "It becomes Hades, Sorcerer of Eld");
+        assert_eq!(super::changed_text(HADES.text, &HADES, cards, sorcerer), "Elves you control have vigilance.");
+        assert!(names(&EMET, cards).iter().any(|n| n == "Hades"), "a face's short name");
     }
 
     #[test]
@@ -208,8 +355,23 @@ mod tests {
                 "Arid Mesa",
                 w
             ),
-            "Search your library for a Island or Plains card. Sacrifice Arid Mesa."
+            "Search your library for an Island or Plains card. Sacrifice Arid Mesa."
         );
+    }
+
+    #[test]
+    fn an_article_agrees_with_the_word_that_replaced_the_one_after_it() {
+        let goblin = change(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin));
+        assert_eq!(
+            changed_text("Create an Elf Warrior. An Elf attacks; a lone Elf.", "Huntmaster", goblin),
+            "Create a Goblin Warrior. A Goblin attacks; a lone Goblin."
+        );
+        let elf = change(Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Elf));
+        assert_eq!(changed_text("Create a Goblin. A Goblin.", "Krenko", elf), "Create an Elf. An Elf.");
+        let unicorn = change(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Unicorn));
+        assert_eq!(changed_text("Create an Elf.", "Huntmaster", unicorn), "Create a Unicorn.");
+        // A word ending in "a" is no article: "Banana" is left as it is.
+        assert_eq!(changed_text("Banana Elf", "Huntmaster", goblin), "Banana Goblin");
     }
 
     #[test]

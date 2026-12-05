@@ -372,7 +372,7 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
                     // The action reads the ability's current words just as the card view does (CR 612.1). Protect the
                     // ability's own card name from word replacement, including when another object granted it.
                     if let Some(a) = ability_ref {
-                        m.description = crate::text::changed_text(&m.description, game.cards.get(a.card).name, Query::words(game, src));
+                        m.description = crate::text::changed_text(&m.description, game.cards.get(a.card), game.cards, Query::words(game, src));
                     }
                     // What it adds as the replacement effects on a tap for mana leave it (CR 106.12b), where any would change
                     // it and the row can say it; else what it lists.
@@ -892,6 +892,18 @@ fn face_text(game: &Game, face: CardId) -> String {
     if def.has_cost { format!("{} {}", def.name, def.cost) } else { def.name.to_string() }
 }
 
+/// A part of a question its card words (`Question`: the question, its detail, its two buttons) as the text asking it reads
+/// now (CR 612.1): every color word, basic land type and creature type in it read through the words that text had where
+/// the engine asked (`Request::words`), the source's name never changed (CR 612.2) - so every card's caption follows a
+/// text change with nothing in the card. As printed for nearly every question. The words are those of text-changing
+/// effects, which are public, on the object the prompt already names: nothing hidden is in them.
+fn worded(game: &Game, source: ObjectId, words: Words, text: &str) -> String {
+    if words.is_printed() {
+        return text.to_string();
+    }
+    crate::text::changed_text(text, game.cards.get(game.chars(source).card), game.cards, words)
+}
+
 /// Damage that replacement effects are about to change, in words for the player who orders them (CR 616.1): how much,
 /// from what and to whom as the effects applied so far have left it ("3 damage from Lightning Bolt to you").
 fn damage_words(game: &Game, asked: PlayerId, d: DamageAbout) -> String {
@@ -1155,10 +1167,10 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             life: i32::try_from(*life).unwrap_or(i32::MAX),
             life_short: !*life_payable,
             amount: question.amount as i32,
-            question: question.ask.into(),
-            detail: question.detail.into(),
-            yes: question.yes.into(),
-            no: question.no.into(),
+            question: worded(game, *source, request.words(), question.ask),
+            detail: worded(game, *source, request.words(), question.detail),
+            yes: worded(game, *source, request.words(), question.yes),
+            no: worded(game, *source, request.words(), question.no),
             // "You may pay {X}" (CR 107.3f): X is chosen as it is paid, raised and lowered by the options.
             choosing_x: x.is_some() && times.is_none(),
             x: x.map_or(0, |x| x as i32),
@@ -1403,7 +1415,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                                 EffectKind::SpellAlternative { card: c, index: i, player: p, words } if c == *card && i == *index && p == request.player => Some(words),
                                 _ => None,
                             })
-                            .map_or_else(|| label_text_in(game.cards, l).to_string(), |words| crate::text::changed_text(&label_text_in(game.cards, l), game.cards.get(*card).name, words)),
+                            .map_or_else(|| label_text_in(game.cards, l).to_string(), |words| crate::text::changed_text(&label_text_in(game.cards, l), game.cards.get(*card), game.cards, words)),
                         // The face-down pile's cards are not the chooser's to see, only how many there are (CR 700.3).
                         Label::FaceDownPile { count } if *count > 0 => format!("{}: {count} {}", label_text(l), if *count == 1 { "card" } else { "cards" }),
                         Label::Pile { cards, .. } | Label::FaceUpPile { cards } if !cards.is_empty() => format!("{}: {}", label_text(l), cards.iter()
@@ -1558,10 +1570,10 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 source: source_handle(game, handles, *source),
                 verb: question.verb.into(),
                 amount: i32::from(question.amount),
-                question: question.ask.into(),
-                detail: question.detail.into(),
-                yes: question.yes.into(),
-                no: question.no.into(),
+                question: worded(game, *source, request.words(), question.ask),
+                detail: worded(game, *source, request.words(), question.detail),
+                yes: worded(game, *source, request.words(), question.yes),
+                no: worded(game, *source, request.words(), question.no),
                 no_default: !question.yes_is_default,
                 event,
                 subject,
@@ -1602,14 +1614,14 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             // object has, the ability in the words its item announces (a granted ability, a text-changing effect). A triggered
             // ability is put on the stack only once its targets are chosen (CR 603.3d), so the request carries it, with the
             // words it will have there.
-            let name = game.cards.get(game.chars(*source).card).name;
+            let card = game.cards.get(game.chars(*source).card);
             let text = match (game.state.stack.last(), trigger) {
-                (_, Some((ability, words))) => crate::text::changed_text(game.cards.ability(*ability).text(), name, *words),
+                (_, Some((ability, words))) => crate::text::changed_text(game.cards.ability(*ability).text(), card, game.cards, *words),
                 (Some(item), None) if item.object == *source && item.kind == StackKind::Spell => {
-                    crate::text::changed_text(game.cards.get(game.chars(*source).card).text, name, Query::words(game, *source))
+                    crate::text::changed_text(card.text, card, game.cards, Query::words(game, *source))
                 }
                 (Some(item), None) if item.object == *source && item.kind == StackKind::Activated => {
-                    crate::text::changed_text(game.cards.ability(item.ability).text(), name, item.words)
+                    crate::text::changed_text(game.cards.ability(item.ability).text(), card, game.cards, item.words)
                 }
                 _ => String::new(),
             };
@@ -2179,7 +2191,7 @@ mod tests {
         assert_eq!(resolving(&mut game, 7, bolt), "", "an older object on the stack is not the one proposed");
         // The face-down permanent's real name is in no wire field of the prompt: `spell` is its handle, and every seat's view
         // of it is what that seat may see.
-        let request = Request { id: 1, player: me, may_cancel: true, kind: RequestKind::PayCosts {
+        let request = Request { id: 1, player: me, may_cancel: true, words: None, kind: RequestKind::PayCosts {
             source: bears, total: ManaCost::ZERO, remaining: ManaCost::ZERO, options: Vec::new(), mana_abilities: true, announcing: false,
             x: 0, most: 0, least: 0, loyalty: false, attackers: Vec::new(), blockers: None, life: 0, governs: "", assist: AssistStep::None, x_cost: None } };
         let mut frame = Frame::new(FrameKind::Act { player: me });
@@ -2194,7 +2206,7 @@ mod tests {
     #[test]
     fn wide_number_range_projects_without_enumerating_values() {
         let (game, hand) = game_with(&["Forest"]);
-        let request = Request { id: 1, player: PlayerId(0), may_cancel: false,
+        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::ChooseNumber { source: hand[0], least: 1, most: u32::MAX, heading: "Put counters" } };
         let (payload, _) = prompt(&game, &request, &mut HandleSpace::new()).expect("a bounded numeric prompt");
         let json = serde_json::to_value(payload).unwrap();
@@ -2208,7 +2220,7 @@ mod tests {
         // chosen; an X the text defines (CR 107.3c) is no choice, and no bound is sent.
         static ASK: Question = Question::new("Pay", "pay {cost}?", "", "Pay {cost}", "Don't pay");
         let (game, hand) = game_with(&["Forest"]);
-        let unless = |x: Option<u32>, x_most: Option<u32>, total: u32| Request { id: 1, player: PlayerId(0), may_cancel: false,
+        let unless = |x: Option<u32>, x_most: Option<u32>, total: u32| Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::UnlessPays { source: hand[0], subject: hand[0], total: ManaCost { generic: total, ..ManaCost::ZERO },
                 remaining: ManaCost::ZERO, life: 0, life_payable: true, question: &ASK, payment: &ASK, options: Vec::new(), x, x_most, times: None,
                 removes: None, evidence: false } };
@@ -2230,7 +2242,7 @@ mod tests {
         let (game, hand) = game_with(&["Forest"]);
         let seat = game.state.seats().next().expect("a seat");
         let zones_of = |zones: ZoneKinds| {
-            let request = Request { id: 1, player: seat, may_cancel: false,
+            let request = Request { id: 1, player: seat, may_cancel: false, words: None,
                 kind: RequestKind::SearchLibrary { source: hand[0], library: hand.clone(), rule: Box::new(Selection::new(Count::UpTo(1))),
                     destination: SearchDestination::Exile, zones } };
             let (payload, _) = prompt(&game, &request, &mut HandleSpace::new()).unwrap();
@@ -2252,7 +2264,7 @@ mod tests {
     #[test]
     fn wide_number_small_range_control_retains_the_modes_wire_shape() {
         let (game, hand) = game_with(&["Forest"]);
-        let request = Request { id: 1, player: PlayerId(0), may_cancel: false,
+        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::ChooseNumber { source: hand[0], least: 5, most: 7, heading: "Put counters" } };
         let (payload, _) = prompt(&game, &request, &mut HandleSpace::new()).unwrap();
         let PromptPayload::ChooseModesPromptMessage(p) = payload else { panic!("legacy modes") };
@@ -2262,7 +2274,7 @@ mod tests {
     #[test]
     fn wide_number_answers_roundtrip_exact_values_and_reject_invalid_values_without_clamping() {
         let (game, hand) = game_with(&["Forest"]); let mut handles = HandleSpace::new();
-        let request = Request { id: 1, player: PlayerId(0), may_cancel: false,
+        let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::ChooseNumber { source: hand[0], least: 300, most: u32::MAX, heading: "Put counters" } };
         for value in [300, 65535, u32::MAX] {
             let native = Answer::Announce(value);
@@ -2280,7 +2292,7 @@ mod tests {
     fn wide_number_small_high_range_retains_modes_and_exact_native_answer_values() {
         let (game, hand) = game_with(&["Forest"]); let mut handles = HandleSpace::new();
         for (least, most) in [(u32::MAX - 1, u32::MAX), (i32::MAX as u32 - 1, i32::MAX as u32 + 1)] {
-            let request = Request { id: 1, player: PlayerId(0), may_cancel: false,
+            let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None,
                 kind: RequestKind::ChooseNumber { source: hand[0], least, most, heading: "Put counters" } };
             let (payload, _) = prompt(&game, &request, &mut handles).unwrap();
             let PromptPayload::ChooseModesPromptMessage(p) = payload else { panic!("small ranges retain modes") };
@@ -2309,7 +2321,7 @@ mod tests {
                 id: 1,
                 player: seat,
                 kind: RequestKind::choose_cards(hand[0], Purpose::Exile, hand.clone(), creatures.clone(), 1, false, kind),
-                may_cancel: false,
+                may_cancel: false, words: None,
             };
             match prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt").0 {
                 PromptPayload::ChooseCardsPromptMessage(p) => p.kind,
@@ -2330,7 +2342,7 @@ mod tests {
         let seat = game.state.seats().next().expect("a seat");
         let library = game.state.zone(Zone::library(seat)).to_vec();
         let maximum = |cards: &[ObjectId], count: u32| {
-            let request = Request { id: 1, player: seat, kind: RequestKind::DiscardToHandSize { count, hand: cards.to_vec() }, may_cancel: false };
+            let request = Request { id: 1, player: seat, kind: RequestKind::DiscardToHandSize { count, hand: cards.to_vec() }, may_cancel: false, words: None };
             match prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt").0 {
                 PromptPayload::DiscardPromptMessage(p) => (p.count, p.maximum_hand_size),
                 other => panic!("{other:?}"),
@@ -2364,7 +2376,7 @@ mod tests {
                 any_number: false, label: "Choose a new target or none to keep the current one.",
                 slot_player: None, together: None, ability: None,
             },
-            may_cancel: false,
+            may_cancel: false, words: None,
         };
         let mut handles = HandleSpace::new();
         let PromptPayload::ChooseTargetPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("targets") };
@@ -2398,7 +2410,7 @@ mod tests {
                     any_number: false, label: "Choose a new target for the copy, or none to keep the one it copied.",
                     slot_player: None, together: None, ability: None,
                 },
-                may_cancel: false,
+                may_cancel: false, words: None,
             };
             let mut handles = HandleSpace::new();
             let PromptPayload::ChooseTargetPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("targets") };
@@ -2425,7 +2437,7 @@ mod tests {
                 any_number: false, label: "Choose a new target or none to keep the current one.",
                 slot_player: None, together: None, ability: Some(7),
             },
-            may_cancel: false,
+            may_cancel: false, words: None,
         };
         let mut handles = HandleSpace::new();
         let PromptPayload::ChooseTargetPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("targets") };
@@ -2448,7 +2460,7 @@ mod tests {
             id: 1,
             player: seat,
             kind: RequestKind::ChooseCards { source: hand[0], purpose: Purpose::PutOntoBattlefield, cards: hand.clone(), rule: Box::new(rule) },
-            may_cancel: false,
+            may_cancel: false, words: None,
         };
         let mut handles = HandleSpace::new();
         let PromptPayload::ChooseCardsPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("cards") };
@@ -2472,7 +2484,7 @@ mod tests {
             id: 1,
             player: seat,
             kind: RequestKind::ChooseCards { source: hand[0], purpose: Purpose::PutOntoBattlefield, cards: hand.clone(), rule: Box::new(rule) },
-            may_cancel: false,
+            may_cancel: false, words: None,
         };
         let mut handles = HandleSpace::new();
         let PromptPayload::ChooseCardsPromptMessage(one) = prompt(&game, &ask(Selection::listed(Count::Exactly(1), &hand, hand[..2].to_vec())), &mut handles).expect("a prompt").0 else { panic!("cards") };
@@ -2521,7 +2533,7 @@ mod tests {
                     slot_player: None,
                     together,
                 },
-                may_cancel: false,
+                may_cancel: false, words: None,
             };
             match prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt").0 {
                 PromptPayload::ChooseTargetPromptMessage(p) => p,
@@ -2564,7 +2576,7 @@ mod tests {
                 slot_player: None,
                 together: Some(part(&(different_mana_values as SelectFn), 0, "with different mana values")),
             },
-            may_cancel: false,
+            may_cancel: false, words: None,
         };
         let mut handles = HandleSpace::new();
         let PromptPayload::ChooseTargetPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("targets") };
@@ -2589,7 +2601,7 @@ mod tests {
                 id: 1,
                 player: seat,
                 kind: RequestKind::ChooseModes { source: hand[0], modes, eligible: vec![0, 1], count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() },
-                may_cancel: false,
+                may_cancel: false, words: None,
             };
             match prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt").0 {
                 PromptPayload::ChooseModesPromptMessage(p) => (p.heading, p.modes),
@@ -2606,7 +2618,7 @@ mod tests {
     fn choice_captions_do_not_promise_targets_for_counter_kinds() {
         let (game, hand) = game_with(&["Llanowar Elves"]);
         let request = Request {
-            id: 1, player: PlayerId(0), may_cancel: false,
+            id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::ChooseModes { source: hand[0],
                 modes: vec![Label::Counter(CounterKind::PlusOne), Label::Counter(CounterKind::MinusOne)],
                 eligible: vec![0, 1], count: 1, at_most: 1, affordable: Vec::new(),
@@ -2624,7 +2636,7 @@ mod tests {
         for (choices, heading) in [(vec![Subtype::Plains, Subtype::Island], "Choose a basic land type"),
                                    (vec![Subtype::Elf, Subtype::Goblin], "Choose a creature type")] {
             let request = Request {
-                id: 1, player: PlayerId(0), may_cancel: false,
+                id: 1, player: PlayerId(0), may_cancel: false, words: None,
                 kind: RequestKind::ChooseSubtype { source: hand[0], choices, purpose: WordUse::Chosen },
             };
             let PromptPayload::ChooseModesPromptMessage(p) = prompt(&game, &request, &mut HandleSpace::new()).unwrap().0
@@ -2647,7 +2659,7 @@ mod tests {
         let words = Words::NONE.changed(Word::Subtype(Subtype::Wall), Word::Subtype(Subtype::Elf))
             .changed(Word::Subtype(Subtype::Swamp), Word::Subtype(Subtype::Island));
         let request = Request {
-            id: 1, player: PlayerId(0), may_cancel: false,
+            id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::ChooseModes { source,
                 modes: vec![Label::Option(card, 0).with_words(words), Label::Option(card, 1).with_words(words)],
                 eligible: vec![0, 1], count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() },
@@ -2680,7 +2692,7 @@ mod tests {
                 repeat: false,
                 pawprints: Vec::new(),
             },
-            may_cancel: false,
+            may_cancel: false, words: None,
         };
         let PromptPayload::ChooseModesPromptMessage(p) = prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt").0 else { panic!("a choice of modes") };
         assert_eq!(p.heading, "Choose which permission you cast it by");
@@ -2706,7 +2718,7 @@ mod tests {
                 source, purpose: Purpose::SeparatePiles, cards: hand[1..3].to_vec(),
                 rule: Box::new(Selection::new(Count::AnyNumber)),
             },
-            may_cancel: false,
+            may_cancel: false, words: None,
         };
         let mut handles = HandleSpace::new();
         let PromptPayload::ChooseTargetPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("a compatible choice") };
@@ -2731,7 +2743,7 @@ mod tests {
         }
 
         let ask = |first: Vec<ObjectId>, second: Vec<ObjectId>| Request {
-            id: 2, player: seat, may_cancel: false,
+            id: 2, player: seat, may_cancel: false, words: None,
             kind: RequestKind::ChooseModes {
                 source, modes: vec![Label::Pile { first: true, cards: first }, Label::Pile { first: false, cards: second }],
                 eligible: vec![0, 1], count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new(),
@@ -2777,12 +2789,12 @@ mod tests {
         let rule = Selection::new(Count::AnyNumber);
         let kind = RequestKind::ChooseCards { source, purpose: Purpose::SeparateFaceDown, cards: hand[1..4].to_vec(), rule: Box::new(rule) };
         assert!(pile_selection(&kind), "an unrestricted face-down pile choice is shown as the non-targeted set choice");
-        let request = Request { id: 1, player: seat, may_cancel: false, kind };
+        let request = Request { id: 1, player: seat, may_cancel: false, words: None, kind };
         let PromptPayload::ChooseTargetPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("separation") };
         assert!(p.text.contains("face-down pile") && p.text.contains("face-up pile"), "{}", p.text);
 
         let ask = |face_up: Vec<ObjectId>, face_down: u16| Request {
-            id: 2, player: seat, may_cancel: false,
+            id: 2, player: seat, may_cancel: false, words: None,
             kind: RequestKind::ChooseModes {
                 source, modes: vec![Label::FaceUpPile { cards: face_up }, Label::FaceDownPile { count: face_down }],
                 eligible: vec![0, 1], count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new(),
@@ -2812,7 +2824,7 @@ mod tests {
         game.state.update_obj(renamed, |o| o.copy = Some(Copiable::of(printed).named("Renamed permanent")));
         let mut handles = HandleSpace::new();
         let modes = |source, modes: Vec<Label>| Request {
-            id: 1, player: seat, may_cancel: false,
+            id: 1, player: seat, may_cancel: false, words: None,
             kind: RequestKind::ChooseModes {
                 source, eligible: (0..modes.len() as u8).collect(), modes,
                 count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new(),
@@ -2825,7 +2837,7 @@ mod tests {
         assert_eq!(p.heading, "Choose which target to change to Renamed permanent");
 
         let request = Request {
-            id: 2, player: seat, may_cancel: false,
+            id: 2, player: seat, may_cancel: false, words: None,
             kind: RequestKind::ChooseSubtype { source: renamed, choices: vec![Subtype::Goblin, Subtype::Zombie], purpose: WordUse::Replaced },
         };
         let PromptPayload::ChooseModesPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("subtypes") };
@@ -2899,7 +2911,7 @@ mod tests {
     fn replacement_occurrence_prompt_identifies_life_and_object_events() {
         let (game, hand) = game_with(&["Llanowar Elves"]);
         let player = PlayerId(0);
-        let request = Request { id: 1, player, may_cancel: false, kind: RequestKind::OrderReplacementOccurrences {
+        let request = Request { id: 1, player, may_cancel: false, words: None, kind: RequestKind::OrderReplacementOccurrences {
             occurrences: vec![
                 cantrip_engine::ReplacementOccurrence::Life { player, amount: -2, occurrence: 0 },
                 cantrip_engine::ReplacementOccurrence::Object { object: hand[0], reason: cantrip_engine::ZoneReason::Destroy, component: false, occurrence: 1 },
@@ -2924,7 +2936,7 @@ mod tests {
         let mut shown = Vec::new();
         kind.objects(&mut |id| shown.push(id));
         assert!(!shown.contains(&hand[0]), "ordering a replacement does not reveal the hidden card");
-        let request = Request { id: 1, player: viewer, may_cancel: false, kind };
+        let request = Request { id: 1, player: viewer, may_cancel: false, words: None, kind };
         let (payload, _) = prompt(&game, &request, &mut HandleSpace::new()).unwrap();
         let PromptPayload::ChooseReplacementPromptMessage(p) = payload else { panic!("occurrence ordering prompt") };
         assert_eq!(p.source_names, ["Hidden object 1"]);
@@ -2935,7 +2947,7 @@ mod tests {
     fn replacement_hints_and_indexes_survive_json_serialization() {
         let (game, hand) = game_with(&["Llanowar Elves"]);
         let player = game.state.seats().next().unwrap();
-        let request = Request { id: 1, player, may_cancel: false, kind: RequestKind::ChooseReplacement {
+        let request = Request { id: 1, player, may_cancel: false, words: None, kind: RequestKind::ChooseReplacement {
             subject: None, life: None, sources: vec![hand[0], hand[0]],
             hints: vec!["draw instead (value: 1)".into(), "draw instead (value: 3)".into()],
             damage: None, turn: false, counters: Vec::new(), draw: true, mana: false,
@@ -2971,7 +2983,7 @@ mod tests {
                     draw: false,
                     mana: false,
                 },
-                may_cancel: false,
+                may_cancel: false, words: None,
             };
             match prompt(game, &request, &mut HandleSpace::new()).expect("a prompt").0 {
                 PromptPayload::ChooseReplacementPromptMessage(p) => p,
@@ -3007,7 +3019,7 @@ mod tests {
         let (elves, bolt) = (hand[0], hand[1]);
         game.state.objects[elves.index()].zone = Zone::BATTLEFIELD;
         let ask = |game: &Game, player: PlayerId, purpose: Purpose| {
-            let request = Request { id: 1, player, kind: RequestKind::May { source: bolt, purpose }, may_cancel: false };
+            let request = Request { id: 1, player, kind: RequestKind::May { source: bolt, purpose }, may_cancel: false, words: None };
             let mut handles = HandleSpace::new();
             match prompt(game, &request, &mut handles).expect("a prompt").0 {
                 PromptPayload::MayPromptMessage(p) => (p, handles.handle(elves)),
@@ -3037,7 +3049,7 @@ mod tests {
         let (me, them) = (seats.next().expect("a seat"), seats.next().expect("a seat"));
         let (elves, bolt) = (hand[0], hand[1]);
         let ask = |player: PlayerId| {
-            let request = Request { id: 1, player, kind: RequestKind::May { source: elves, purpose: Purpose::AskMove(&ON_TOP, bolt) }, may_cancel: false };
+            let request = Request { id: 1, player, kind: RequestKind::May { source: elves, purpose: Purpose::AskMove(&ON_TOP, bolt) }, may_cancel: false, words: None };
             let mut handles = HandleSpace::new();
             match prompt(&game, &request, &mut handles).expect("a prompt").0 {
                 PromptPayload::MayPromptMessage(p) => (p, handles.handle(bolt)),
@@ -3048,6 +3060,80 @@ mod tests {
         assert_eq!((mine.event.as_str(), mine.subject, mine.question.as_str()), ("Lightning Bolt", handle, "put the discarded card on top of your library?"));
         let (theirs, _) = ask(them);
         assert_eq!((theirs.event.as_str(), theirs.subject), ("", ViewHandle::NONE), "a card in another's hand is not named");
+    }
+
+    /// #3736: a question its card words reads through the words the asking text had (`Request::words`, CR 612.1) - its
+    /// question, detail and both buttons, a creature type singular and plural with the article before it, a color word -
+    /// and the source's name never changes (CR 612.2). Printed words leave it as printed.
+    #[test]
+    fn a_worded_question_reads_through_the_words_of_the_text_asking_it() {
+        static MAY: Question = Question::new("CreateToken", "untap Llanowar Elves and create a 1/1 green Elf Warrior token?", "For each Elf or other Elves", "Create an Elf Warrior", "Don't");
+        static PAY: Question = Question::new("CreateToken", "pay {cost} to create two 1/1 white Dog creature tokens?", "", "Pay {cost}", "Don't pay");
+        let (game, hand) = game_with(&["Llanowar Elves"]);
+        let elves = hand[0];
+        let may = |words: Words| {
+            let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: Some(Box::new(words)), kind: RequestKind::May { source: elves, purpose: Purpose::Ask(&MAY) } };
+            match prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt").0 {
+                PromptPayload::MayPromptMessage(p) => (p.question, p.detail, p.yes, p.no),
+                other => panic!("{other:?}"),
+            }
+        };
+        let goblins = Words::NONE.changed(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin));
+        assert_eq!(
+            may(goblins),
+            (
+                "untap Llanowar Elves and create a 1/1 green Goblin Warrior token?".to_string(),
+                "For each Goblin or other Goblins".to_string(),
+                "Create a Goblin Warrior".to_string(),
+                "Don't".to_string()
+            )
+        );
+        assert_eq!(may(Words::NONE).0, MAY.ask, "printed words leave it as printed");
+
+        let blue = Words::NONE.changed(Word::Color(Color::White), Word::Color(Color::Blue));
+        let pay = |words: Words| {
+            let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: Some(Box::new(words)),
+                kind: RequestKind::UnlessPays { source: elves, subject: elves, total: ManaCost { generic: 1, ..ManaCost::ZERO },
+                    remaining: ManaCost::ZERO, life: 0, life_payable: true, question: &PAY, payment: &PAY, options: Vec::new(), x: None, x_most: None,
+                    times: None, removes: None, evidence: false } };
+            let PromptPayload::UnlessPaysPromptMessage(p) = prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt").0 else { panic!("a payment") };
+            p.question
+        };
+        assert_eq!(pay(blue), "pay {cost} to create two 1/1 blue Dog creature tokens?");
+        assert_eq!(pay(Words::NONE), PAY.ask);
+    }
+
+    /// #3827: a name in a card's caption or Oracle text is never changed (CR 612.2), though the same word as a creature
+    /// type would be - a token the text makes by name, a Role's name (CR 111.10), the card's back face - while the
+    /// creature types the text uses as such still change.
+    #[test]
+    fn a_worded_caption_and_the_oracle_text_keep_every_name_the_card_gives() {
+        let cards = ["Kiora, the Rising Tide", "Merry Bards", "Spellbook Vendor", "Unassuming Sage", "Emet-Selch, Unsundered"];
+        let (game, hand) = game_with(&cards);
+        let to_goblin = |from: Subtype| Words::NONE.changed(Word::Subtype(from), Word::Subtype(Subtype::Goblin));
+        let caption = |at: usize, from: Subtype, text: &str| worded(&game, hand[at], to_goblin(from), text);
+        let oracle = |at: usize, from: Subtype| {
+            let def = game.cards.get(game.chars(hand[at]).card);
+            crate::text::changed_text(def.text, def, game.cards, to_goblin(from))
+        };
+        assert_eq!(caption(0, Subtype::Scion, "create Scion of the Deep?"), "create Scion of the Deep?");
+        assert_eq!(caption(0, Subtype::Scion, "Create Scion of the Deep"), "Create Scion of the Deep");
+        assert!(oracle(0, Subtype::Scion).contains("create Scion of the Deep, a legendary 8/8 blue Octopus creature token"));
+        // The Octopus, a creature type the text uses as one, still changes.
+        assert!(oracle(0, Subtype::Octopus).contains("create Scion of the Deep, a legendary 8/8 blue Goblin creature token"));
+        let young_hero = "pay {cost} to create a Young Hero Role token attached to target creature you control?";
+        assert_eq!(caption(1, Subtype::Hero, young_hero), young_hero);
+        assert!(oracle(1, Subtype::Hero).contains("create a Young Hero Role token"));
+        let sorcerer = "pay {cost} to create a Sorcerer Role token attached to target creature you control?";
+        assert_eq!(caption(2, Subtype::Sorcerer, sorcerer), sorcerer);
+        assert!(oracle(2, Subtype::Sorcerer).contains("a Sorcerer Role token"));
+        let sage = "pay {cost} to create a Sorcerer Role token attached to this creature?";
+        assert_eq!(caption(3, Subtype::Sorcerer, sage), sage);
+        assert!(oracle(3, Subtype::Sorcerer).contains("a Sorcerer Role token"));
+        assert_eq!(caption(4, Subtype::Sorcerer, "It becomes Hades, Sorcerer of Eld"), "It becomes Hades, Sorcerer of Eld");
+        // A creature type of the front face's own text still changes: Emet-Selch is an Elder Wizard, and nothing in its
+        // text is one; Lys Alana's Elf is (`a_worded_question_reads_through_the_words_of_the_text_asking_it`).
+        assert_eq!(caption(4, Subtype::Wizard, "transform Emet-Selch?"), "transform Emet-Selch?");
     }
 }
 

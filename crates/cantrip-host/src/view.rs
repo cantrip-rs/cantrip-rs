@@ -917,7 +917,7 @@ impl<'a> Projector<'a> {
             {
                 let def = game.cards.get(card);
                 // Read through the words the effect was made with ("red or green" as the Saga had it then, CR 612.1).
-                let text = crate::text::changed_text(def.lasting_spell_alternatives[index as usize].text, def.name, words);
+                let text = crate::text::changed_text(def.lasting_spell_alternatives[index as usize].text, def, game.cards, words);
                 summary.pending_effects.push(if p == self.viewer {
                     format!("{}: {text}", def.name)
                 } else {
@@ -937,7 +937,7 @@ impl<'a> Projector<'a> {
                 })
             {
                 let name = game.cards.get(card).name;
-                let text = crate::text::changed_text(rule.text, name, e.words);
+                let text = crate::text::changed_text(rule.text, game.cards.get(card), game.cards, e.words);
                 summary.pending_effects.push(if p == self.viewer { format!("{name}: {text}") } else { format!("Their {name}'s effect: {text}") });
             }
             // A replacement of the declaration of blockers (CR 614.1a, 509.1: Camouflage's "this turn, instead of declaring
@@ -1340,7 +1340,7 @@ impl<'a> Projector<'a> {
         let source = game.state.obj(item.object);
         let def = game.cards.get(game.chars(item.object).card);
         // The words it kept as it was put on the stack, whatever has changed its source's text since (CR 113.7a, 612.1).
-        let text = crate::text::changed_text(game.cards.ability(item.ability).text(), def.name, item.words);
+        let text = crate::text::changed_text(game.cards.ability(item.ability).text(), def, game.cards, item.words);
         let mut view = ObjectView {
             handle,
             zone: Some(ZoneKindView::Stack),
@@ -1623,7 +1623,7 @@ impl<'a> Projector<'a> {
                 && game.lasting_rule_applies(e, id)
             {
                 let name = game.cards.get(card).name;
-                let text = crate::text::changed_text(rule.text, name, e.words);
+                let text = crate::text::changed_text(rule.text, game.cards.get(card), game.cards, e.words);
                 view.granted_abilities.push(AbilityTextView { text: format!("{text} ({name})"), spent: false });
             }
         }
@@ -1736,7 +1736,7 @@ impl<'a> Projector<'a> {
             name: def.name.to_string(),
             mana_cost: cost_text(def),
             mana_value: Query::mana_value(game, id) as i32,
-            oracle_text: crate::text::changed_text(def.text, def.name, if phased_out { current_words(s, id) } else { Query::words(game, id) }),
+            oracle_text: crate::text::changed_text(def.text, def, game.cards, if phased_out { current_words(s, id) } else { Query::words(game, id) }),
             supertypes: supertypes_view(c.supertypes),
             card_types: types_view(c.types),
             subtypes: subtypes_view(c.subtypes),
@@ -1829,7 +1829,7 @@ impl<'a> Projector<'a> {
         // Warrior's token's "This Equipment's equip abilities cost {2} less to activate."
         if let Some(copy) = obj.copiable() {
             for card in copy.extra_texts() {
-                let text = crate::text::changed_text(self.game.cards.get(card).text, def.name, Query::words(game, id));
+                let text = crate::text::changed_text(self.game.cards.get(card).text, def, game.cards, Query::words(game, id));
                 view.oracle_text = if view.oracle_text.is_empty() { text } else { format!("{}\n{text}", view.oracle_text) };
             }
         }
@@ -1843,7 +1843,7 @@ impl<'a> Projector<'a> {
             // The doors' text, read through the words it has now (CR 612).
             let text = def.unlocked_doors(doors).map(|half| half.text).collect::<Vec<_>>().join("
 ");
-            view.oracle_text = crate::text::changed_text(&text, def.name, Query::words(game, id));
+            view.oracle_text = crate::text::changed_text(&text, def, game.cards, Query::words(game, id));
             view.unlocked_doors = vec![doors & DOOR_LEFT != 0, doors & DOOR_RIGHT != 0];
         }
 
@@ -1915,7 +1915,7 @@ impl<'a> Projector<'a> {
                 let ability_card = game.cards.get(d.ability.card);
                 let source = game.cards.get(game.chars(d.source).card).name;
                 let words = d.words.unwrap_or_else(|| Query::words(game, d.source));
-                let text = crate::text::changed_text(game.cards.ability(d.ability).text(), ability_card.name, words);
+                let text = crate::text::changed_text(game.cards.ability(d.ability).text(), ability_card, game.cards, words);
                 view.granted_abilities.push(AbilityTextView {
                     text: format!("Pending delayed ability from {source} (this turn): {text}"), spent: false,
                 });
@@ -1930,7 +1930,7 @@ impl<'a> Projector<'a> {
                 let source = game.cards.get(game.chars(d.source).card).name;
                 let text = game.cards.ability(d.ability).text();
                 let words = d.words.unwrap_or_else(|| Query::words(game, d.source));
-                let text = crate::text::changed_text(text, ability_card.name, words);
+                let text = crate::text::changed_text(text, ability_card, game.cards, words);
                 let turn = match on_turn_of {
                     Some(p) if p == self.viewer => " during your turn".to_string(),
                     Some(p) => format!(" during {}'s turn", self.player_name(p)),
@@ -1950,7 +1950,7 @@ impl<'a> Projector<'a> {
                 // Some stack items use sentinel ability indices; only a listed delayed ability has text here.
                 if ability_card.delayed.get((item.ability.index - AbilityRef::DELAYED) as usize).is_none() { continue; }
                 let source = game.cards.get(game.chars(item.object).card).name;
-                let text = crate::text::changed_text(game.cards.ability(item.ability).text(), ability_card.name, item.words);
+                let text = crate::text::changed_text(game.cards.ability(item.ability).text(), ability_card, game.cards, item.words);
                 view.granted_abilities.push(AbilityTextView {
                     text: format!("Delayed ability on the stack from {source}: {text}"),
                     spent: false,
@@ -1970,7 +1970,7 @@ impl<'a> Projector<'a> {
                     // haste this turn."
                     EffectKind::BlockRestriction { card, index } => {
                         if let Some(rule) = game.cards.get(card).lasting_block_rules.get(index as usize) {
-                            let text = crate::text::changed_text(rule.text, game.cards.get(card).name, e.words);
+                            let text = crate::text::changed_text(rule.text, game.cards.get(card), game.cards, e.words);
                             view.granted_abilities.push(AbilityTextView { text: format!("{text}{}.", self.effect_until_text(e)), spent: false });
                         }
                         continue;
@@ -2046,7 +2046,7 @@ impl<'a> Projector<'a> {
                         let text = if rule.text.is_empty() {
                             format!("{}{}", rule.hint, self.effect_until_text(e))
                         } else {
-                            crate::text::changed_text(rule.text, def.name, e.words)
+                            crate::text::changed_text(rule.text, def, game.cards, e.words)
                         };
                         view.granted_abilities.push(AbilityTextView {
                             text: format!("{} ({}).", text.trim_end_matches('.'), def.name), spent: false,

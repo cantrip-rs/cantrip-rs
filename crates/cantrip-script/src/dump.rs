@@ -849,7 +849,7 @@ impl StateDump {
                         .filter_map(|e| match e.kind {
                             EffectKind::BlockRestriction { card, index } if e.affected == id => {
                                 game.cards.get(card).lasting_block_rules.get(index as usize)
-                                    .map(|r| cantrip_engine::text::changed_text(r.text, game.cards.get(card).name, e.words))
+                                    .map(|r| cantrip_engine::text::changed_text(r.text, game.cards.get(card), game.cards, e.words))
                             }
                             _ => None,
                         })
@@ -875,7 +875,7 @@ impl StateDump {
                                 .lasting_rules
                                 .get(index as usize)
                                 .filter(|_| game.lasting_rule_applies(e, id))
-                                .map(|r| cantrip_engine::text::changed_text(r.text, game.cards.get(card).name, e.words)),
+                                .map(|r| cantrip_engine::text::changed_text(r.text, game.cards.get(card), game.cards, e.words)),
                             _ => None,
                         })
                         .collect();

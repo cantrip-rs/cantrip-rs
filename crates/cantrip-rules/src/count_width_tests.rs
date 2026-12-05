@@ -116,7 +116,7 @@ fn a_discard_to_hand_size_of_263_cards_is_asked_and_made() {
 #[test]
 fn an_answer_past_255_is_judged_at_its_whole_length() {
     let g = game(&FILLER, 0);
-    let ask = |kind: RequestKind| Request { id: 1, player: P0, kind, may_cancel: false };
+    let ask = |kind: RequestKind| Request { id: 1, player: P0, kind, may_cancel: false, words: None };
     let sources: Vec<ObjectId> = (0..300).map(ObjectId).collect();
     let abilities = vec![AbilityRef { card: CardId(0), index: 0 }; 300];
     let order = ask(RequestKind::OrderTriggers { sources, abilities });

@@ -420,7 +420,7 @@ mod tests {
         let island = cantrip_engine::card("Island").unwrap();
         let game = Game::new(cantrip_engine::cards(), &Setup { decks: vec![vec![island; 20]; 2], ..Setup::default() });
         let request = Request {
-            id: 1, player: PlayerId(0), may_cancel: false,
+            id: 1, player: PlayerId(0), may_cancel: false, words: None,
             kind: RequestKind::OrderReplacementOccurrences {
                 occurrences: (0..300).map(|i| ReplacementOccurrence::Life { player: PlayerId(0), amount: -1, occurrence: i }).collect(),
             },
