@@ -1,0 +1,114 @@
+# Captivating Vampire gives only Bot1's other Vampire creatures +1/+1, not itself, Bot2's Vampire of the Dire Moon or
+# Bot1's Ornithopter. Its cost taps five untapped Vampires Bot1 controls (CR 118.3): with four of them, Ornithopter and Bot2's
+# Vampire on the battlefield it can't be activated; with a fifth it can, the Vampire itself and the fifth one cast this very
+# turn among them (the cost has no {T}, so CR 302.6 doesn't stop them; the ruling). Bot2's Mox Ruby is no creature to target.
+# Bot2's Grizzly Bears changes hands (CR 613.1b) and becomes a Vampire (CR 205.1b, 613.1d), so the lord gives it +1/+1 too.
+# Neither effect has a duration (the ruling): after the turn ends and Lightning Bolt kills the Vampire on Bot2's turn, Bot1
+# still controls the Bears, still a Vampire, now 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Captivating Vampire
+Vampire of the Dire Moon
+Vampire of the Dire Moon
+Vampire of the Dire Moon
+Ornithopter
+Mox Jet
+Vampire of the Dire Moon
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Grizzly Bears
+Vampire of the Dire Moon
+Mox Ruby
+Lightning Bolt
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Captivating Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Captivating Vampire.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire of the Dire Moon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Captivating Vampire.Power = 2
+? Bot1.Battlefield.Captivating Vampire.Toughness = 2
+? Bot1.Battlefield.Vampire of the Dire Moon#1.Power = 2
+? Bot1.Battlefield.Vampire of the Dire Moon#1.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Vampire of the Dire Moon.Power = 1
+! Bot1.Battlefield.Captivating Vampire.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Captivating Vampire.Activate(Bot2.Battlefield.Mox Ruby)
+Bot1.Battlefield.Captivating Vampire.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
+? Bot1.Battlefield.Captivating Vampire.Tapped = true
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Captivating Vampire)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Captivating Vampire; Black Lotus; Black Lotus
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Vampire
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Vampire of the Dire Moon#1.Tapped = true
+Bot1.Battlefield.Vampire of the Dire Moon#2.Tapped = true
+Bot1.Battlefield.Vampire of the Dire Moon#3.Tapped = true
+Bot1.Battlefield.Vampire of the Dire Moon#4.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = false

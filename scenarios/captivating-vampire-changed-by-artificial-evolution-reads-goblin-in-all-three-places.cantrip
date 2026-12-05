@@ -1,0 +1,81 @@
+# Artificial Evolution replaces Vampire with Goblin in Captivating Vampire's text (CR 612.1-2, its type line too), so every
+# creature-type word of its text now says Goblin: the lord gives Bot1's two Dragon Fodder's four Goblin tokens +1/+1 and Bot2's
+# Vampire of the Dire Moon nothing, its cost taps five Goblins (itself and the four tokens, made this turn) - read as printed
+# it would find no Vampire at all - and the creature it targets becomes a Goblin, not a Vampire. The target is Bot1's own
+# Ornithopter (CR 115.1: "target creature" is anyone's), which then gets +1/+1 as a Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Captivating Vampire
+Artificial Evolution
+Ornithopter
+Black Lotus
+Mox Ruby
+Dragon Fodder
+Dragon Fodder
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Vampire of the Dire Moon
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Captivating Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Captivating Vampire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire of the Dire Moon.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Captivating Vampire.Subtypes = Goblin
+? Bot1.Battlefield.Captivating Vampire.Power = 2
+? Bot1.Battlefield.Goblin Token#1.Power = 2
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Vampire of the Dire Moon.Power = 1
+Bot1.Battlefield.Captivating Vampire.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Subtypes = Goblin; Thopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Captivating Vampire.Tapped = true
+Bot1.Battlefield.Goblin Token#4.Tapped = true
