@@ -1,0 +1,65 @@
+# Browser
+# The menu row of a commander's cast from the command zone says what the cast costs (CR 601.2f, 903.8). Cast the first time,
+# Valki, God of Lies and its back face Tibalt, Cosmic Impostor say nothing beside their mana costs: nothing changes them.
+# Exiled by Swords to Plowshares and put into the command zone instead (CR 903.9a), Valki costs its {1}{B} and {2} of
+# commander tax, {3}{B}, and Tibalt its {5}{B}{R} and the same {2}, {7}{B}{R} - the totals the casts pay. The second cast
+# pays {3}{B} and empties the pool.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Valki, God of Lies
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Sol Ring
+Black Lotus
+Mountain
+Swamp x19
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Plains x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Command.Valki, God of Lies.Cast
+? Client.Bot1.Menu = Cast Valki, God of Lies; Cast Valki, God of Lies — Tibalt, Cosmic Impostor
+? Bot1.Mana =
+? Bot1.Commander.Valki, God of Lies.CastCount = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Valki, God of Lies)
+Bot1.Accept
+? Bot1.Command = Valki, God of Lies
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Command.Valki, God of Lies.Cast
+? Client.Bot1.Menu = Cast Valki, God of Lies — costs {3}{B}; Cast Valki, God of Lies — Tibalt, Cosmic Impostor (costs {7}{B}{R})
+? Bot1.Commander.Valki, God of Lies.CastCount = 2
+? Bot1.Mana =
+
+[Expect]
+Bot1.Command =
+Bot1.Commander.Valki, God of Lies.CastCount = 2
+Bot1.Battlefield.Valki, God of Lies.Power = 2
+Bot1.Mana =

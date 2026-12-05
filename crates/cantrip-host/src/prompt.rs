@@ -2042,6 +2042,32 @@ mod tests {
         (game, hand)
     }
 
+    /// A cast's row says the total the cost changes make wherever the card is cast from (CR 601.2f), as a hand's does: from a
+    /// graveyard by the card's own flashback (CR 702.34a), and from exile by the permission an Adventure leaves (CR 715.3d),
+    /// Sphere of Resistance's {1} included.
+    #[test]
+    fn a_cast_row_from_a_graveyard_or_exile_says_its_total() {
+        let (mut game, _) = game_with(&[]);
+        let (cards, me) = (game.cards, PlayerId(0));
+        let mut put = |name: &str, zone: Zone| {
+            let id = game.state.push_obj(Obj::new(cards.find(name).expect(name), me, zone));
+            game.state.zone_push(zone, id);
+            id
+        };
+        let think = put("Think Twice", Zone::graveyard(me));
+        let giant = put("Bonecrusher Giant", Zone::exile(me));
+        game.state.update_obj(giant, |o| o.on_adventure = Some(me));
+        let row = |game: &Game, card: ObjectId, index: u8| option_message(game, &mut HandleSpace::new(), &ActionOption::on(ActionKind::CastSpell, card, index)).description;
+        // Nothing changes either cost: no total said.
+        assert!(!row(&game, think, 1).contains("costs"), "{}", row(&game, think, 1));
+        assert!(!row(&game, giant, 0).contains("costs"), "{}", row(&game, giant, 0));
+        let sphere = game.state.push_obj(Obj::new(cards.find("Sphere of Resistance").unwrap(), me, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, sphere);
+        game.state.see_statics();
+        assert!(row(&game, think, 1).contains("costs {3}{U}"), "{}", row(&game, think, 1));
+        assert!(row(&game, giant, 0).contains("costs {3}{R}"), "{}", row(&game, giant, 0));
+    }
+
     #[test]
     fn wide_number_range_projects_without_enumerating_values() {
         let (game, hand) = game_with(&["Forest"]);

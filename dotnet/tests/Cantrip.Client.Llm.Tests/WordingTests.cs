@@ -160,6 +160,26 @@ public sealed class WordingTests
     }
 
     [Fact]
+    public void A_commanders_cast_names_the_command_zone_and_the_total_the_tax_makes()
+    {
+        // A commander cast from the command zone before costs {2} more for each time (CR 903.8): the engine's row says the
+        // total, and the model is told it beside the printed cost.
+        var chooser = new ScriptedChooser([0]);
+        ObjectView valki = In(Card(2, "Valki, God of Lies", "{1}{B}"), ZoneKindView.Command, Me);
+
+        new Decisions(chooser).Answer(
+            Seated(valki),
+            new PriorityPromptMessage
+            {
+                Player = Me,
+                Options = [new() { Kind = ActionKindView.CastSpell, Source = Handle(2), Affordable = true, Description = "costs {3}{B}" }],
+            });
+
+        string row = chooser.Asked[0].Choices[0];
+        Assert.Contains("from the command zone for {1}{B} (costs {3}{B})", row, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void An_alternative_cost_is_named_by_its_own_text()
     {
         var chooser = new ScriptedChooser([0]);

@@ -353,7 +353,10 @@ public sealed class Decisions
     /// <summary>Whether a face-down cast is by disguise (CR 702.168a), whose face-down spell and permanent have ward {2}.</summary>
     private static bool Disguised(ActionOptionMessage option) => option.Description.StartsWith("Disguise", StringComparison.Ordinal);
 
-    /// <summary>The zone a card is cast from when it is not the hand: a graveyard, exile, the top of a library (CR 601.2a).</summary>
+    /// <summary>
+    /// The zone a card is cast from when it is not the hand: a graveyard, exile, the top of a library (CR 601.2a), the command
+    /// zone (CR 903.8, where the commander tax is part of what the engine says it costs).
+    /// </summary>
     private static string CastFrom(GameClient client, ObjectView? card)
     {
         if (card is null)
@@ -368,6 +371,7 @@ public sealed class Decisions
             ZoneKindView.Graveyard => $" from {whose} graveyard",
             ZoneKindView.Exile => " from exile",
             ZoneKindView.Library => $" from the top of {whose} library",
+            ZoneKindView.Command => " from the command zone",
             _ => string.Empty,
         };
     }

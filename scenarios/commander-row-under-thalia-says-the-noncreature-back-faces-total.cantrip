@@ -1,0 +1,64 @@
+# Browser
+# Under the opponent's Thalia, Guardian of Thraben ("Noncreature spells cost {1} more to cast"), the menu row of a cast from
+# the command zone says what the cast costs (CR 601.2f): Valki, God of Lies, a creature spell, nothing beside its {1}{B};
+# its back face Tibalt, Cosmic Impostor, a planeswalker spell (CR 712.8a: only the face cast), {5}{B}{R} and Thalia's {1},
+# {6}{B}{R} - the total the cast pays, with all eight mana in the pool.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Valki, God of Lies
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Sol Ring
+Black Lotus
+Mountain
+Swamp x19
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Thalia, Guardian of Thraben
+Plains x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Thalia, Guardian of Thraben.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Thalia, Guardian of Thraben.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Command.Valki, God of Lies.Cast(Ability: back face)
+? Client.Bot1.Menu = Cast Valki, God of Lies; Cast Valki, God of Lies — Tibalt, Cosmic Impostor (costs {6}{B}{R})
+? Bot1.Mana =
+? Bot1.Commander.Valki, God of Lies.CastCount = 1
+
+[Expect]
+Bot1.Command =
+Bot1.Commander.Valki, God of Lies.CastCount = 1
+Bot1.Battlefield.Tibalt, Cosmic Impostor.Counters.Loyalty = 5
+Bot1.Mana =
