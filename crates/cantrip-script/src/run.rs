@@ -70,11 +70,56 @@ struct Casting<'s> {
     /// that source's questions, in the order written (`Run::carried_sacrifice`) - not those of a mana ability activated
     /// while paying, whose go with its own activation (`Run::match_option`).
     sacrifice: Option<(&'s ActionStep, Option<ObjectId>, VecDeque<&'s str>)>,
+    /// The line whose keys made the plan, every part of which but `Spend:` must be used by the time the cast or activation
+    /// is over (`Casting::unused`); none for a payment no line began. (A `Spend:` unit the payment pays without asking,
+    /// the pool paying it one way only, is not yet a failure.)
+    step: Option<&'s ActionStep>,
+    /// Whether an X or a kicker count has been announced from the plan.
+    announced: bool,
+    /// Whether its player took the cast or activation back (CR 733.1: `Bot1.Cancel`): over, though no priority has come yet.
+    cancelled: bool,
 }
 
-impl Casting<'_> {
+impl<'s> Casting<'s> {
     fn new(player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>) -> Self {
-        Casting { player, plan: PayPlan::new(x, spend), delving: false, sacrifice: None }
+        Casting { player, plan: PayPlan::new(x, spend), delving: false, sacrifice: None, step: None, announced: false, cancelled: false }
+    }
+
+    /// `new`, for the payment a line's keys plan.
+    fn of(step: &'s ActionStep, player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>) -> Self {
+        Casting { step: Some(step), ..Casting::new(player, x, spend) }
+    }
+
+    /// What the line named that no question took, once the cast or activation is over: an answer to a question never
+    /// asked, which would otherwise be dropped without a word.
+    fn unused(&self) -> Option<String> {
+        if let Some((step, _, names)) = &self.sacrifice
+            && let Some(name) = names.front()
+        {
+            return Some(format!("line {}: {} names Sacrifice: {name}, but its cost asked for no more permanents to sacrifice", step.line, step.text));
+        }
+        let step = self.step?;
+        let (line, text) = (step.line, &step.text);
+        if self.plan.x.is_some() && !self.announced {
+            let key = if step.named("X").is_some() { "X" } else { "Kicked" };
+            return Some(format!(
+                "line {line}: {text} names {key}: {}, but no {} was announced",
+                step.named(key).unwrap_or_default(),
+                if key == "X" { "X" } else { "number of kicks" }
+            ));
+        }
+        if !self.plan.convoke.is_empty() {
+            let names: Vec<&str> = self.plan.convoke.iter().map(String::as_str).collect();
+            return Some(format!("line {line}: {text} names Convoke: {}, but the payment never offered to tap {}", step.named("Convoke").unwrap_or_default(), names.join(", ")));
+        }
+        if self.plan.delve > 0 {
+            return Some(format!(
+                "line {line}: {text} names Delve: {}, but the payment offered {} fewer graveyard cards to exile",
+                step.named("Delve").unwrap_or_default(),
+                self.plan.delve
+            ));
+        }
+        None
     }
 }
 
@@ -113,8 +158,8 @@ struct Run<'s> {
     trace: Vec<String>,
     handed_over: bool,
     /// The colors an activation line named (`Colors: Red, Red, Green`) for the "any combination" question its mana
-    /// ability asks next, as the C# runner takes them.
-    colors: Option<Vec<Color>>,
+    /// ability asks next, as the C# runner takes them, and that line: they must be taken before the activation is over.
+    colors: Option<(&'s ActionStep, Vec<Color>)>,
     /// The mana abilities that can be taken back (`Bot1.Undo`), as the host offers them.
     undo: Undo<()>,
     /// A driven player's question, and what the script means them to answer, until they do.
@@ -544,6 +589,13 @@ impl<'s> Run<'s> {
             Ok(()) => {
                 let kept = noted.is_mana().then_some(());
                 self.undo.track(&self.game, noted, kept);
+                // Taken back (CR 733.1): the cast or activation under way is over, though its player's priority is still to come.
+                if (answer == Answer::Cancel || matches!(&answer, Answer::Act(a) if a.kind == ActionKind::CancelCasting))
+                    && let Some(casting) = self.casting.as_mut()
+                    && casting.player == request.player
+                {
+                    casting.cancelled = true;
+                }
                 Ok(())
             }
             // Refused, and for the reason a `~` line is about - a required cast's search refusing an answer an attempt has
@@ -605,6 +657,7 @@ impl<'s> Run<'s> {
                 if let Some(step) = self.current() {
                     return fail(format!("the game ended before line {}: {}", step.line(), step.text()));
                 }
+                self.end_casting()?;
                 return Ok(Stop::Done);
             }
             asks += 1;
@@ -618,6 +671,7 @@ impl<'s> Run<'s> {
             let stack_empty = self.game.state.stack.is_empty();
             if self.current().is_none()
                 && self.casting.is_none()
+                && self.colors.is_none()
                 && stack_empty
                 && matches!(request.kind, RequestKind::Priority { .. })
             {
@@ -639,7 +693,12 @@ impl<'s> Run<'s> {
                 && self.waiting(h, &request)
             {
                 self.handed_over = true;
+                let at = h.line;
                 self.next();
+                // The script stops here: a line after the handover would never be played, nor a check after it judged.
+                if let Some(step) = self.current() {
+                    return fail(format!("line {}: {} is never played: the script hands the position over at line {at}", step.line(), step.text()));
+                }
                 return Ok(Stop::Done);
             }
 
@@ -730,15 +789,36 @@ impl<'s> Run<'s> {
                 && matches!(action.verb, ScriptVerb::Cast | ScriptVerb::Activate)
                 && let Some(wanted) = action.named("X").or_else(|| action.named("Kicked"))
                 && request.player == player_of(action.bot)
-                && let RequestKind::PayCosts { announcing: true, source, most, least, .. } = &request.kind
+                && let RequestKind::PayCosts { announcing: true, source, most, least, x_cost, loyalty, governs, .. } = &request.kind
             {
                 let Ok(wanted) = wanted.trim().parse::<u32>() else { return fail(format!("line {line}: {wanted} is not a number")) };
                 if !action.card.as_deref().is_some_and(|card| self.game.known_name(*source).eq_ignore_ascii_case(card)) {
                     return fail(format!("line {line}: {text} proves nothing: {} is the one announcing X", self.game.known_name(*source)));
                 }
                 if check_answer(&self.game, &request, &Answer::Announce(wanted)).is_ok() {
-                    return fail(format!("line {line} says {text} must not be allowed, but X could be announced from {least} to {most}"));
+                    // An X paid in mana, a loyalty cost's or one that governs something else; else how many times a kicker
+                    // (multikicker, replicate) cost is paid (`announce_x`).
+                    let counted = if x_cost.is_some() || *loyalty || !governs.is_empty() { "X" } else { "the number of times its kicker or replicate cost is paid" };
+                    return fail(format!("line {line} says {text} must not be allowed, but {counted} could be announced from {least} to {most}"));
                 }
+                self.next();
+                continue;
+            }
+
+            // The same refusal after a cast or activation that announces nothing at all (CR 107.3b: X is 0 for a spell cast
+            // without paying its mana cost; a kicker its cost has no way to pay; a cost with no {X}): its player's next
+            // priority comes with the line that began it still under way - not taken back - and nothing announced, so that
+            // number can't have been. Written there and naming the same cast (its card, zone, copy and `Ability:`), it is about
+            // that cast's number, not another copy of the card that may still be cast; one that differs is an ordinary refusal.
+            if let Some(ScriptStep::Refused { action, .. }) = self.current()
+                && matches!(action.verb, ScriptVerb::Cast | ScriptVerb::Activate)
+                && action.named("X").or_else(|| action.named("Kicked")).is_some()
+                && request.player == player_of(action.bot)
+                && matches!(request.kind, RequestKind::Priority { .. })
+                && let Some(Casting { player, step: Some(began), announced: false, cancelled: false, .. }) = &self.casting
+                && *player == request.player
+                && same_cast(began, action)
+            {
                 self.next();
                 continue;
             }
@@ -813,12 +893,32 @@ impl<'s> Run<'s> {
                 && let Some(casting) = &self.casting
                 && casting.player == request.player
                 && casting.plan.delve == 0
+                // After a cast that names none, not in the window for mana abilities or the announcement before it.
+                && (casting.delving || !matches!(request.kind, RequestKind::PayCosts { mana_abilities: true, .. } | RequestKind::PayCosts { announcing: true, .. }))
             {
                 if !matches!(count.trim().parse::<u32>(), Ok(n) if n >= 1) {
                     return fail(format!("line {line}: {text}: `Delve: {count}` is not a number of cards of one or more"));
                 }
-                if !casting.delving {
-                    return fail(format!("line {line}: {text} proves nothing: the cast before it names no `Delve:` cards"));
+                // After a cast that names no `Delve:` cards, it says the payment offers no graveyard card to exile at all (an
+                // opponent's spell, which a "spells you cast have delve" does not reach): judged where the mana is paid, after
+                // the window for mana abilities (CR 601.2g-h), which offers none in any case.
+                if !casting.delving && matches!(request.kind, RequestKind::Priority { .. }) {
+                    return fail(format!(
+                        "line {line}: {text} proves nothing: the cast before it names no `Delve:` cards, and its payment asked nothing after the window for mana abilities; give its player mana to choose among"
+                    ));
+                }
+                // Delve could have nothing to offer there anyway: no card in the graveyard but the spell itself, or no generic
+                // mana owed (CR 702.66a), which says nothing of whether the spell has delve.
+                if !casting.delving
+                    && let RequestKind::PayCosts { source, remaining, .. } = &request.kind
+                {
+                    let graveyard = self.game.state.zone(Zone::graveyard(request.player)).iter().any(|&id| id != *source);
+                    if !graveyard || remaining.generic == 0 {
+                        return fail(format!(
+                            "line {line}: {text} proves nothing: {}, so delve would offer nothing to exile either way",
+                            if graveyard { "the payment owes no generic mana" } else { "the player's graveyard holds no card to exile" }
+                        ));
+                    }
                 }
                 if let RequestKind::PayCosts { options, .. } = &request.kind
                     && options.iter().any(|o| o.kind == ActionKind::ExileToPay)
@@ -1306,17 +1406,7 @@ impl<'s> Run<'s> {
             && matches!(request.kind, RequestKind::PayCosts { .. });
         if !paying {
             if matches!(request.kind, RequestKind::Priority { .. }) {
-                // The activation is over: a permanent its line named that its cost never took was not sacrificed.
-                if let Some(Casting { sacrifice: Some((step, _, names)), .. }) = &self.casting
-                    && let Some(name) = names.front()
-                {
-                    return fail(format!(
-                        "line {}: {} names Sacrifice: {name}, but its cost asked for no more permanents to sacrifice",
-                        step.line, step.text
-                    ));
-                }
-                self.casting = None;
-                self.assisting = None;
+                self.end_casting()?;
             }
         } else {
             // Explicitly finish the planned X announcement before a following state check. Intermediate increments are
@@ -1474,9 +1564,9 @@ impl<'s> Run<'s> {
         };
         match (&request.kind, act) {
             (RequestKind::Priority { .. }, Some(ActionKind::CastSpell | ActionKind::ActivateAbility | ActionKind::TakeCompanion)) => {
-                self.colors = colors_of(step)?;
+                self.colors = colors_of(step)?.map(|colors| (step, colors));
                 let x = x_of(step)?;
-                let mut casting = Casting::new(request.player, x, spend_of(step)?);
+                let mut casting = Casting::of(step, request.player, x, spend_of(step)?);
                 casting.plan.convoke = names_of(step, "Convoke");
                 casting.plan.delve = match step.named("Delve") {
                     None => 0,
@@ -1499,28 +1589,40 @@ impl<'s> Run<'s> {
             // `Bot1.Accept(X: 5)`: a cast the "may" makes as it resolves announces that X (CR 107.3a), as a miracle cost that
             // includes {X} does.
             (RequestKind::May { .. }, None) if answer == Answer::Yes && step.named("X").is_some() => {
-                self.casting = Some(Casting::new(request.player, x_of(step)?, spend_of(step)?));
+                self.end_casting()?;
+                self.casting = Some(Casting::of(step, request.player, x_of(step)?, spend_of(step)?));
             }
             // `Bot1.Choose(Burst Lightning; Kicked: 1)`: the card chosen to be cast as an effect resolves ("you may cast a
             // spell from your hand without paying its mana cost") announces that X or those kicks (CR 107.3a, 118.9d, 601.2b).
             (RequestKind::ChooseCards { purpose: Purpose::CastFree, .. }, None) if step.named("X").or_else(|| step.named("Kicked")).is_some() => {
-                self.casting = Some(Casting::new(request.player, x_of(step)?, spend_of(step)?));
+                self.end_casting()?;
+                self.casting = Some(Casting::of(step, request.player, x_of(step)?, spend_of(step)?));
             }
             // `Bot2.PayCost(X: 2; Spend: G)`: the player assisting with a spell pays that much of its generic mana (CR
             // 702.132a), with that pool mana.
             (RequestKind::PayCosts { assist: AssistStep::HelperAnnounces, .. }, None) => {
-                self.assisting = Some(Casting::new(request.player, None, spend_of(step)?));
+                self.assisting = Some(Casting::of(step, request.player, None, spend_of(step)?));
             }
             // `Bot1.PayCost(Convoke: Memnite, Ornithopter)`: the artifacts and creatures tapped to pay a waterbend cost (CR 701.67a).
             (RequestKind::UnlessPays { .. }, Some(ActionKind::PayCost)) => {
-                let mut casting = Casting::new(request.player, None, spend_of(step)?);
+                self.end_casting()?;
+                let mut casting = Casting::of(step, request.player, None, spend_of(step)?);
                 casting.plan.convoke = names_of(step, "Convoke");
                 self.casting = Some(casting);
             }
+            // A mana ability activated while paying, or as an effect has the player activate it (CR 117.2e): its `Spend:`
+            // joins the payment in progress, and its `Colors:` answer the "any combination" question it asks next.
             (_, Some(ActionKind::ActivateAbility)) => {
-                if self.casting.is_some() {
-                    let more = spend_of(step)?;
-                    self.casting.as_mut().unwrap().plan.spend.extend(more);
+                let more = spend_of(step)?;
+                match self.casting.as_mut() {
+                    Some(casting) => casting.plan.spend.extend(more),
+                    None if !more.is_empty() => {
+                        return fail(format!("line {}: {} names Spend:, but no payment is under way for it to pay", step.line, step.text));
+                    }
+                    None => {}
+                }
+                if let Some(colors) = colors_of(step)? {
+                    self.colors = Some((step, colors));
                 }
             }
             _ => {}
@@ -1536,7 +1638,35 @@ impl<'s> Run<'s> {
             Some(casting) => &mut casting.plan,
             None => &mut none,
         };
-        cantrip_engine::pay::auto_pay(&self.game, request, plan).map_err(Fail)
+        let answer = cantrip_engine::pay::auto_pay(&self.game, request, plan).map_err(Fail)?;
+        if matches!(answer, Some(Answer::Announce(_)))
+            && let Some(casting) = self.casting.as_mut()
+            && casting.player == request.player
+        {
+            casting.announced = true;
+        }
+        Ok(answer)
+    }
+
+    /// The cast or activation in progress is over (its player's next priority, or the end of the game): what its line
+    /// pre-supplied for its questions - `X:`, `Kicked:`, `Convoke:`, `Delve:`, `Sacrifice:`, `Colors:` - must all have
+    /// been taken by them. An answer left over was for a question the engine never asked, and fails its line.
+    fn end_casting(&mut self) -> R<()> {
+        let casting = self.casting.take();
+        let assisting = self.assisting.take();
+        let colors = self.colors.take();
+        if let Some(message) = casting.iter().chain(assisting.iter()).find_map(Casting::unused) {
+            return fail(message);
+        }
+        if let Some((step, _)) = colors {
+            return fail(format!(
+                "line {}: {} names Colors: {}, but no question asked for colors",
+                step.line,
+                step.text,
+                step.named("Colors").unwrap_or_default()
+            ));
+        }
+        Ok(())
     }
 
     fn default(&mut self, request: &Request) -> R<Answer> {
@@ -1554,9 +1684,9 @@ impl<'s> Run<'s> {
             }
             RequestKind::PayCosts { assist: AssistStep::HelperAnnounces, .. } => Answer::Announce(0),
             RequestKind::PayCosts { assist: AssistStep::HelperPays, source, remaining, .. } => {
-                let mut plan = self.assisting.take().filter(|a| a.player == request.player).map_or_else(PayPlan::default, |a| a.plan);
-                let answer = cantrip_engine::pay::auto_pay(&self.game, request, &mut plan).map_err(Fail)?;
-                self.assisting = Some(Casting { player: request.player, plan, delving: false, sacrifice: None });
+                let mut assisting = self.assisting.take().filter(|a| a.player == request.player).unwrap_or_else(|| Casting::new(request.player, None, VecDeque::new()));
+                let answer = cantrip_engine::pay::auto_pay(&self.game, request, &mut assisting.plan).map_err(Fail)?;
+                self.assisting = Some(assisting);
                 return match answer {
                     Some(answer) => Ok(answer),
                     None => fail(format!("{} is assisting with {} with {remaining} still owed, and their pool does not pay it", bot(request.player), self.game.known_name(*source))),
@@ -1685,9 +1815,19 @@ impl<'s> Run<'s> {
                 }
                 Answer::Counters(taken)
             }
-            RequestKind::ChooseColors { choices, count, .. } => match self.colors.take() {
-                Some(named) if named.len() == *count as usize && named.iter().all(|&c| choices.has(c)) => Answer::Colors(named),
-                _ => Answer::Colors(choices.iter().collect::<Vec<_>>().into_iter().cycle().take(*count as usize).collect()),
+            // The colors the activation line named, which must be an answer to it; else the first on offer.
+            RequestKind::ChooseColors { choices, count, .. } => match self.colors.take_if(|(step, _)| player_of(step.bot) == request.player) {
+                Some((_, named)) if named.len() == *count as usize && named.iter().all(|&c| choices.has(c)) => Answer::Colors(named),
+                Some((step, named)) => {
+                    return fail(format!(
+                        "line {}: {} names Colors: {}, but the question asks for {count} of {:?}",
+                        step.line,
+                        step.text,
+                        named.iter().map(|c| c.name()).collect::<Vec<_>>().join(", "),
+                        choices.iter().map(|c| c.name()).collect::<Vec<_>>()
+                    ));
+                }
+                None => Answer::Colors(choices.iter().collect::<Vec<_>>().into_iter().cycle().take(*count as usize).collect()),
             },
             RequestKind::ChooseStartingPlayer { .. } => Answer::Player(request.player),
             RequestKind::Mulligan { .. } => Answer::No,
@@ -3307,6 +3447,17 @@ fn times_of(step: &ActionStep) -> R<Option<u32>> {
             Err(_) => fail(format!("line {}: {text} is not a number", step.line)),
         },
     }
+}
+
+/// Whether two lines name the same cast or activation: the verb, the card, its zone, which copy of it and the `Ability:`
+/// way it is cast or activated (the X, kicks and targets aside).
+fn same_cast(a: &ActionStep, b: &ActionStep) -> bool {
+    let same = |x: Option<&str>, y: Option<&str>| match (x, y) {
+        (Some(x), Some(y)) => x.trim().eq_ignore_ascii_case(y.trim()),
+        (None, None) => true,
+        _ => false,
+    };
+    a.verb == b.verb && a.zone == b.zone && a.copy == b.copy && same(a.card.as_deref(), b.card.as_deref()) && same(a.named("Ability"), b.named("Ability"))
 }
 
 fn x_of(step: &ActionStep) -> R<Option<u32>> {

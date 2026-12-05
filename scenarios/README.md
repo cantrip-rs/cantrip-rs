@@ -245,6 +245,18 @@ A `? Key = Value` check runs at the next prompt after the line before it. Right 
 the stack, so check the battlefield after a later line or a wait. A cast with `X:` or `Kicked:` stops at its pay
 prompt first, where the spell is still in hand and the stack empty, so check it after a wait.
 
+Every answer a line gives must be taken by a question. A line under the cursor that is never asked fails once it has waited
+four turns, or when the game ends first. What a cast or activation line names for the questions it brings - `X:`, `Kicked:`,
+`Convoke:`, `Delve:`, `Sacrifice:`, `Colors:` - fails the line if any of it is still untaken when that cast or activation is
+over (its player's next priority, or the end of the game): an `X:` on a spell that announces no X, a `Kicked:` its cost offers
+no kicker for, a `Delve:` of more cards than the payment offers, `Colors:` on a mana ability that asks none, or a `Bot1.Cancel`
+that takes the cast back at its announcement, before the X the line names (write `Bot1.Choose(Confirm X)` before the
+`Cancel` to cancel at the payment). `Colors:` answers the "any combination of colors" question of the mana ability the line
+activates, at priority or while paying (`Bot1.Battlefield.Orcish Lumberjack.Activate(Sacrifice: Forest; Colors: R,R,G)`), and
+fails the line where it is no answer to it: more or fewer colors than the mana it adds, or a color it cannot add. A line
+after a handover is never played, and fails too. To show that a question is not
+asked, refuse it (`! Bot1.Hand.Walking Ballista.Cast(X: 1)` after the cast, see [Refusals](#refusals)); never answer it.
+
 A cast an effect makes as it resolves — cascade's, Etali's — has no `Cast` line to say an X or a kicker on, so it is
 announced with X of 0 and unkicked, and paid out of the pool; its other questions (a target, teamwork's creatures)
 are answered by lines as usual. Where a "you may" makes the cast, `Bot1.Accept(X: 5)` announces that X (a miracle cost
@@ -309,7 +321,7 @@ default declines, so a scenario that does not care about such a card need say no
 | `Bot1.Pass` · `Bot1.PayCost` · `Bot1.Decline` · `Bot1.Undo` · `Bot1.Cancel` | priority, unless-costs, mana undo, cancel a spell or ability at any question before it is on the stack |
 | `Bot1.PayCost(X: 3)` | "you may pay {X}" with X chosen as it is paid (CR 107.3f): X is raised (or lowered) to the number one step at a time, then paid from the pool like any `PayCost`. Where the text bounds X ("X can't be greater than the life you gained"), an X past the bound fails the line ("X cannot be chosen as 4"), and `! Bot1.PayCost(X: 4)` says it can't be chosen; an X the text defines ("where X is the number of +1/+1 counters on it", CR 107.3c) is no choice at all: a bare `Bot1.PayCost` pays it, and any `X:` on it fails |
 | `Bot1.PayCost(Times: 2)` | "you may pay {G} up to three times" / "any number of times" (CR 603.12a): the number of times is raised (or lowered) from 1 to the number one step at a time, then the cost that many times over is paid like any `PayCost`; `Times:` on an X question, or `X:` on a number of times, fails |
-| `! Bot1.PayCost(Delve: 1)` | written after a cast that names `Delve:` (`Cast(X: 1; Delve: 2)`): once those cards are exiled, the payment offers no further graveyard card to exile - the spell's generic mana is paid, or the graveyard is empty (CR 702.66a, 601.2f-h). Judged at the player's next payment or priority; fails if a card is offered, and proves nothing after a cast with no `Delve:` |
+| `! Bot1.PayCost(Delve: 1)` | written after a cast that names `Delve:` (`Cast(X: 1; Delve: 2)`): once those cards are exiled, the payment offers no further graveyard card to exile - the spell's generic mana is paid, or the graveyard is empty (CR 702.66a, 601.2f-h). Judged at the player's next payment or priority; fails if a card is offered. After a cast with no `Delve:` it says the payment offers no graveyard card at all (an opponent's spell, which Teval's "spells you cast have delve" does not reach), judged at the first payment question after the window for mana abilities: give the player mana to choose among, so that the payment is asked; one that reaches priority unasked proves nothing, and so does one whose payment owes no generic mana or whose player's graveyard holds no card but the spell, where delve would offer nothing either way |
 | `Bot1.PayCost(Convoke: Memnite, Ornithopter)` | the artifacts and creatures tapped to pay a waterbend cost (CR 701.67a-b) that is paid as a spell or ability resolves ("unless you waterbend {2}", ward--waterbend), one per question in the order given, as for a cast; what the cost still owes is paid from the pool |
 | `Bot1.Accept` · `Bot1.Decline` | a "you may" choice, such as Path to Exile's search (default: decline); `Accept` also pays a payment of life alone (a shockland's 2 life, ward's), which has no mana to make first |
 | `Bot1.Choose(Lightning Bolt; Island)` | Duress, Brainstorm (last chosen ends on top) |
@@ -437,8 +449,13 @@ nothing: a player who has left the game is given no priority and no choice (CR 8
 A refusal with `X:`, `! Bot1.Hand.Fire Covenant.Cast(X: 21)`, written right after the cast or activation that announces X,
 says X cannot be announced that high (life to pay, creatures to sacrifice); with `Kicked:`, `! Bot1.Hand.Ruthless Radrat.Cast(Kicked: 3)`,
 that the spell cannot be kicked that many times (cards to exile for a squad cost): it is judged there, by the most the announcement
-allows, and holds if that is short of the number and fails if it reaches it. The card announcing must be the one named. Written where
-nothing is announcing, it is an ordinary refusal of the action (the `X:` is only part of the line).
+allows, and holds if that is short of the number and fails if it reaches it. The card announcing must be the one named. Written
+right after a cast or activation of that card that announces nothing at all - a spell cast without paying its mana cost, whose X
+can only be 0 (CR 107.3b: `Bot1.Exile.Walking Ballista.Cast` then `! Bot1.Exile.Walking Ballista.Cast(X: 1)`), a spell with
+no kicker or replicate to announce, an ability with no {X} - it holds at the player's next priority, that cast or activation still the one under
+way and not taken back (`Bot1.Cancel`): the way to show a number is not asked for, since an `X:` on the cast line itself fails
+there (see Actions). It must name that same cast - the card, its zone, its copy number and its `Ability:`, as the cast line does.
+Written anywhere else, or naming another cast, it is an ordinary refusal of the action (the `X:` is only part of the line).
 
 A block, `! Bot2.Block(Blocker > Attacker)`, is checked the next time that player declares blockers, and fails if
 that pair is allowed. Both creatures must be in the question (an untapped blocker, an attacker attacking that
@@ -803,7 +820,8 @@ Anywhere else a missing key fails.
 ## Handing a position over
 
 `[Handover Bot1.AssignDamage]` stops the script with that question outstanding instead of answering it. Named by the
-verb that would otherwise have answered it, and by the player being asked.
+verb that would otherwise have answered it, and by the player being asked. It is the last line of `[Actions]`: a line or a
+check after it would never be played, and fails the script.
 
 A script that ends this way is two things at once. Run as a test it plays to the handover and checks its `[Expect]`
 block, which is how it proves it reached the position it describes. It was also a position to deal to a real session for
