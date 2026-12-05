@@ -8,6 +8,17 @@ pub fn colors(q: &dyn Query, asker: &Asker) -> ColorSet {
     q.commander_color_identity(asker.controller).unwrap_or(ColorSet::NONE)
 }
 
+/// "If you control your commander" (CR 903.3, 903.3d): a permanent on the battlefield, under your control, that is
+/// your commander - a card designated as a commander that you own (the deck's commander is its owner's), or the
+/// merged permanent one is part of (CR 903.3c, `Obj::commander`). Another player's commander you control does not
+/// count, nor yours another player controls, nor a copy of a commander (CR 903.3's example); one of two commanders is
+/// enough (the lieutenant rulings, 2018-07-13). The lieutenant cycle - Loyal Apprentice, Loyal Drake, Loyal Guardian,
+/// Loyal Subordinate, Loyal Unicorn, Ironwill Forger, Siege-Gang Lieutenant - prints it as an intervening "if" (CR
+/// 603.4), Fight for the Throne in a delayed trigger, T'Chaka, Venerable King as an activation restriction.
+pub fn you_control_your_commander(q: &dyn Query, asker: &Asker) -> bool {
+    q.permanents_of(asker.controller).into_iter().any(|id| q.obj(id).commander && q.obj(id).owner == asker.controller)
+}
+
 pub const MANA: AbilityDef = mana_ability(
     TAP,
     add_any_color(1),
