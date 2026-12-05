@@ -1,0 +1,46 @@
+# Kederekt Parasite triggers only "if you control a red permanent" (CR 603.4). Bot1 controls the Parasite (black) and
+# Llanowar Elves (green), none of them red; Bot2 controls a red Raging Goblin, which is not Bot1's. So Bot2's turn-4
+# draw does not trigger it: Bot1 is never asked, and Bot2 takes no damage. The Parasite's {B} is refused off the
+# Mox's {G} alone and paid by the Swamp.
+# Kederekt Parasite {B}: Creature — Horror
+#   Whenever an opponent draws a card, if you control a red permanent, you may have this creature deal 1 damage to that player.
+
+[Bot1 Deck]
+Kederekt Parasite
+Llanowar Elves
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Kederekt Parasite.Cast(Mana: short)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kederekt Parasite.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+[T4 Bot2.Draw]
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Raging Goblin.Colors = Red
+Stack.Count = 0

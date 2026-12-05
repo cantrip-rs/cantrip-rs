@@ -1,0 +1,43 @@
+# Kederekt Parasite's controller also controls Goblin Deathraiders, a black and red creature - a red permanent, so the
+# intervening "if" holds (CR 603.4) and each of Bot2's draws triggers it. Bot1 accepts the first (Bot2's turn-2 draw
+# step) and Bot2 takes exactly 1 damage; Bot1 declines the second (the turn-4 draw step) and Bot2 takes none
+# ("you may", CR 603.5).
+# Kederekt Parasite {B}: Creature — Horror
+#   Whenever an opponent draws a card, if you control a red permanent, you may have this creature deal 1 damage to that player.
+
+[Bot1 Deck]
+Kederekt Parasite
+Goblin Deathraiders
+Mox Jet
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kederekt Parasite.Cast
+Bot1.Pass
+Bot1.Hand.Goblin Deathraiders.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Draw]
+Bot1.Accept
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+[T4 Bot2.Draw]
+Bot1.Decline
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Stack.Count = 0

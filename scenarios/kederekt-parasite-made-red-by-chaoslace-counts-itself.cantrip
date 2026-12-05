@@ -1,0 +1,38 @@
+# Kederekt Parasite counts itself once it is red: Chaoslace makes it red (CR 105.3, its colour through the layers, CR
+# 613.1e), and it is then a red permanent Bot1 controls - the only one, the Moxen being colourless. So Bot2's turn-2 draw
+# triggers it (CR 603.4) and Bot1 has it deal 1 damage to Bot2.
+# Kederekt Parasite {B}: Creature — Horror
+#   Whenever an opponent draws a card, if you control a red permanent, you may have this creature deal 1 damage to that player.
+
+[Bot1 Deck]
+Kederekt Parasite
+Chaoslace
+Mox Jet
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kederekt Parasite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chaoslace.Cast(Bot1.Battlefield.Kederekt Parasite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kederekt Parasite.Colors = Red
+[T2 Bot2.Draw]
+Bot1.Accept
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Battlefield.Kederekt Parasite.Colors = Red
+Stack.Count = 0

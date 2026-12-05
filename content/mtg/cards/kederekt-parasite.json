@@ -1,0 +1,8 @@
+{
+  "name": "Kederekt Parasite",
+  "manaCost": "{B}",
+  "type": "Creature — Horror",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever an opponent draws a card, if you control a red permanent, you may have this creature deal 1 damage to that player."
+}

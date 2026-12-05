@@ -1,0 +1,50 @@
+# Kederekt Parasite's intervening "if" is checked again as the ability resolves (CR 603.4, and its 2009-02-01 ruling).
+# Bot1's Raging Goblin is its only red permanent (Mox Ruby is colorless). Bot2's turn-2 draw triggers it and Bot1 has
+# it deal 1 damage. On turn 4 Bot2's draw triggers it again, and in response Bot2 bolts the Goblin: as the ability
+# resolves Bot1 controls no red permanent, so it does nothing - Bot1 is not even asked.
+# Kederekt Parasite {B}: Creature — Horror
+#   Whenever an opponent draws a card, if you control a red permanent, you may have this creature deal 1 damage to that player.
+
+[Bot1 Deck]
+Kederekt Parasite
+Raging Goblin
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kederekt Parasite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+[T2 Bot2.Draw]
+Bot1.Accept
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Draw]
+? Stack.Count = 1
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Raging Goblin
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Graveyard = Raging Goblin
+Stack.Count = 0
