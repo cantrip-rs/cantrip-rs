@@ -1,0 +1,47 @@
+# Grapeshot: "Grapeshot deals 1 damage to any target." "Any target" is a creature, player, planeswalker or battle; a
+# noncreature artifact can't be chosen (CR 115.4). Its cost is {1}{R}: with {U}{U} floating and no red source (the
+# Mountain still in hand) it can't be cast; once the Mountain is played and tapped, with {U}{U}{R} Bot2's Mox Jet is refused as its target, Bot2 is accepted, and one {U} is left. Cast on turn 3 as the first
+# spell of the turn (Mox Sapphire and Bot2's Mox Jet were cast on earlier turns, the lands are not spells), storm
+# triggers and copies it zero times (CR 702.40a): Bot2 loses exactly 1 life.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mountain
+Grapeshot
+Mountain x3
+Mountain x12
+
+[Bot2 Deck]
+Mox Jet
+Island x6
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Grapeshot.Cast(Bot2; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Grapeshot.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Grapeshot.Cast(Bot2)
+? Bot1.Mana = {U}
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Graveyard = Grapeshot
+Bot2.Battlefield = Mox Jet
