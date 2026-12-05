@@ -1,0 +1,67 @@
+# Jodah, the Unifier's "lesser mana value" is the triggering spell's mana value, its X included (CR 202.3e, and the ruling), read
+# as the ability resolves - as the spell last was on the stack once it has left it (CR 608.2h; the ruling: the trigger resolves
+# even if the spell was countered in response). Bot1 casts Dyadrine, Synthesis Amalgam ({X}{G}{W}) from hand with X = 2: mana
+# value 4. Bot2 counters it in response, above the trigger. The trigger then exiles from the top of Bot1's library and stops on
+# Ragnar, a legend of mana value 3 - lesser than 4, though not than 2, Dyadrine's mana value without its X - and Bot1 casts it
+# free, so Rograkh under it stays on top of the library.
+
+[Bot1 Deck]
+Jodah, the Unifier
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Dyadrine, Synthesis Amalgam
+Island
+Ragnar
+Rograkh, Son of Rohgahh
+Island x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jodah, the Unifier.Cast(Spend: W, U, B, R, G)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dyadrine, Synthesis Amalgam.Cast(X: 2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Dyadrine, Synthesis Amalgam)
+? Stack.Count = 3
+Bot1.Choose(Ragnar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ragnar.Power = 4
+Bot1.Battlefield.Jodah, the Unifier.Power = 7
+Bot1.Graveyard = Dyadrine, Synthesis Amalgam
+Bot1.Library.Top = Rograkh, Son of Rohgahh
+Bot1.Library.Count = 13
+Exile.Count = 0

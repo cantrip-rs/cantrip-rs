@@ -1,0 +1,73 @@
+# Jodah, the Unifier's cast trigger (CR 701.13a, 608.2g, 118.9, 401.4): Bot1 casts Ragnar (a legend of mana value 3) from hand.
+# Exiling from the top of Bot1's library, Tolarian Academy (legendary, but a land), Llanowar Elves (lesser, but not legendary)
+# and Wraith, Vicious Vigilante (legendary, but mana value 3 is not lesser) are passed over, and the walk stops on Rofellos
+# (legendary, mana value 2). Bot1 casts it without paying its mana cost; cast from exile, it triggers nothing, so Isamaru deeper
+# in the library stays there. The three passed over go to the bottom: the Island that was under Rofellos is on top and nothing
+# is left in exile. Bot2's library, with Rograkh (a legend of mana value 0) on top, is untouched ("your library"). Jodah counts
+# itself, Ragnar and Rofellos: 8/8.
+
+[Bot1 Deck]
+Jodah, the Unifier
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ragnar
+Island
+Tolarian Academy
+Llanowar Elves
+Wraith, Vicious Vigilante
+Rofellos, Llanowar Emissary
+Island
+Island
+Isamaru, Hound of Konda
+Island x8
+
+[Bot2 Deck]
+Island x8
+Rograkh, Son of Rohgahh
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jodah, the Unifier.Cast(Spend: W, U, B, R, G)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Library.Top = Rograkh, Son of Rohgahh
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ragnar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Rofellos, Llanowar Emissary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Jodah, the Unifier; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ragnar; Rofellos, Llanowar Emissary
+Bot1.Battlefield.Jodah, the Unifier.Power = 8
+Bot1.Battlefield.Rofellos, Llanowar Emissary.Power = 5
+Exile.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Library.Top = Island
+Bot1.Library.Count = 14
+Bot1.Library.Isamaru, Hound of Konda.Power = 2
+Bot1.Library.Llanowar Elves.Power = 1
+Bot1.Library.Wraith, Vicious Vigilante.Power = 1
+Bot2.Library.Top = Rograkh, Son of Rohgahh
+Bot2.Library.Count = 13

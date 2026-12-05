@@ -1,0 +1,108 @@
+# Jodah, the Unifier: "Legendary creatures you control get +X/+X, where X is the number of legendary creatures you control"
+# (CR 613.4c, layer 7c, 205.4a), the supertype read through the layers. On turn 1 Bot1 has Jodah and Mox Amber (a legendary
+# artifact, not a creature: not counted), so X is 1 and Jodah is 6/6. On turn 2 Bot2 casts Rofellos, a legend of the
+# opponent's from the opponent's own hand: it neither counts nor is pumped, and Jodah's cast trigger ("you") does not fire,
+# so Bot1's library keeps Isamaru (mana value 1, a legend it would find). On turn 3 Isamaru is cast from Bot1's hand: the
+# trigger exiles Rograkh (mana value 0) and Bot1 casts it free - from exile, so it triggers nothing ("from your hand"); with
+# Jodah, Isamaru and Rograkh X is 3. On turn 5 Llanowar Elves (not legendary, no trigger) stays 1/1; on turn 9 the Ring tempts
+# Bot1 (Call of the Ring) and Elves, chosen as Ring-bearer, becomes legendary (CR 701.54a, layer 4): X is 4 and Elves is 5/5.
+
+[Bot1 Deck]
+Jodah, the Unifier
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Amber
+Isamaru, Hound of Konda
+Rograkh, Son of Rohgahh
+Llanowar Elves
+Call of the Ring
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Rofellos, Llanowar Emissary
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Amber.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jodah, the Unifier.Cast(Spend: W, U, B, R, G)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jodah, the Unifier.Power = 6
+? Bot1.Battlefield.Jodah, the Unifier.Toughness = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Rofellos, Llanowar Emissary.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Rofellos, Llanowar Emissary.Power = 2
+? Bot2.Battlefield.Rofellos, Llanowar Emissary.Toughness = 1
+? Bot1.Battlefield.Jodah, the Unifier.Power = 6
+? Exile.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jodah, the Unifier.Power = 8
+? Bot1.Battlefield.Jodah, the Unifier.Toughness = 8
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+? Bot1.Battlefield.Rograkh, Son of Rohgahh.Toughness = 4
+? Bot2.Battlefield.Rofellos, Llanowar Emissary.Power = 2
+? Bot1.Library.Count = 12
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Jodah, the Unifier.Power = 8
+? Bot1.Library.Count = 11
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Call of the Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 5
+Bot1.Battlefield.Llanowar Elves.Toughness = 5
+Bot1.Battlefield.Jodah, the Unifier.Power = 9
+Bot1.Battlefield.Jodah, the Unifier.Toughness = 9
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Power = 4
+Bot2.Battlefield.Rofellos, Llanowar Emissary.Power = 2
+Bot2.Battlefield.Rofellos, Llanowar Emissary.Toughness = 1

@@ -1,0 +1,61 @@
+# Jodah, the Unifier's free cast is optional, and only the rest go to the bottom (CR 608.2g, 401.4, and the rulings). Bot1
+# casts Isamaru (mana value 1) from hand: Memnite (mana value 0, not legendary) is passed over and the walk stops on Mox Amber,
+# a legendary artifact of mana value 0 - a legendary nonland card need not be a creature. Bot1 declines: Mox Amber stays in
+# exile ("if you choose not to cast the card, it remains in exile"), and Memnite alone goes to the bottom, under the Islands.
+# Then Bot1 casts Rograkh (mana value 0) from hand: no card has a lesser mana value, so the whole library is exiled and becomes
+# the library again in a random order (the ruling): the same thirteen cards, and nothing more in exile.
+
+[Bot1 Deck]
+Jodah, the Unifier
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Isamaru, Hound of Konda
+Rograkh, Son of Rohgahh
+Memnite
+Mox Amber
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jodah, the Unifier.Cast(Spend: W, U, B, R, G)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Exile = Mox Amber
+? Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Memnite
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Mox Amber
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Power = 3
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+Bot1.Library.Count = 13
+Bot1.Library.Memnite.Power = 1
+Bot1.Hand.Count = 0

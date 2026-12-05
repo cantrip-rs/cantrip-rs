@@ -1,0 +1,55 @@
+# Jodah, the Unifier's cast trigger reads "from your hand" (CR 601.2a, 903.8): Bot1's commander Isamaru, a legend of mana value 1,
+# cast from the command zone is a legendary spell Bot1 cast, but not from Bot1's hand, so nothing is exiled - Rograkh (a legend
+# of mana value 0, which the trigger would stop on) stays on top of Bot1's library. Isamaru is still pumped: Jodah and Isamaru
+# make X 2, so it is 4/4.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Jodah, the Unifier
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Island
+Rograkh, Son of Rohgahh
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jodah, the Unifier.Cast(Spend: W, U, B, R, G)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Rograkh, Son of Rohgahh
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Command =
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+Bot1.Battlefield.Jodah, the Unifier.Power = 7
+Bot1.Library.Top = Rograkh, Son of Rohgahh
+Bot1.Library.Count = 13
+Exile.Count = 0
