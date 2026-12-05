@@ -1,0 +1,92 @@
+# Crux of Fate's second mode destroys every non-Dragon creature on the battlefield, whoever controls it, at once, judged
+# as the spell resolves through the layers (CR 700.2a, 701.8a, 608.2c, 613.1d): Bot1's Ornithopter and Bot2's Memnite
+# die; Bot2's Dragon Engine and Universal Automaton - a changeling, so a Dragon (CR 702.73a) - live. With the Crux on the
+# stack Bot2 casts Turn to Frog on Bot1's Dragon Engine, which becomes a Frog and no longer a Dragon (CR 205.1a), so it
+# dies too. The cost's two black symbols: with a Lotus's red, a Mox Ruby and one Swamp - five mana, one of it black - the
+# Crux can't be cast; once a second Swamp is played it is, and one red is left over.
+
+[Bot1 Deck]
+Crux of Fate
+Black Lotus
+Black Lotus
+Dragon Engine
+Ornithopter
+Swamp
+Mox Ruby
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Dragon Engine
+Universal Automaton
+Memnite
+Mox Sapphire
+Turn to Frog
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Dragon Engine.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Crux of Fate.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crux of Fate.Cast
+Bot1.Modes(2)
+? Bot1.Mana = {R}
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Dragon Engine)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dragon Engine.Subtypes = Frog
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Ruby; Swamp; Swamp
+Bot2.Battlefield = Dragon Engine; Island; Mox Pearl; Mox Sapphire; Universal Automaton
+Bot1.Graveyard = Crux of Fate; Dragon Engine; Ornithopter; Black Lotus; Black Lotus
+Bot2.Graveyard = Memnite; Turn to Frog; Black Lotus

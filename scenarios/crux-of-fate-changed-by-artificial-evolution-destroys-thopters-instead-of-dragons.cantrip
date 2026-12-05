@@ -1,0 +1,70 @@
+# Crux of Fate reads "Dragon" through its own words (CR 612.1, 612.2): with its first mode chosen, Bot1 casts Artificial
+# Evolution on the Crux on the stack, replacing Dragon with Thopter, so it destroys all Thopter creatures - Bot2's
+# Ornithopter - and Bot2's Dragon Engine and Memnite live. As printed, the Dragon Engine would die and the Ornithopter
+# live. Bot2 sets up on turn 2; Bot1 casts the Crux on turn 3 off a Black Lotus and two Swamps, and the Evolution off a
+# Mox Sapphire.
+
+[Bot1 Deck]
+Crux of Fate
+Artificial Evolution
+Black Lotus
+Mox Sapphire
+Swamp
+Island
+Island
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Engine
+Ornithopter
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Dragon Engine.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crux of Fate.Cast
+Bot1.Modes(1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Crux of Fate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Thopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Dragon Engine; Memnite
+Bot2.Graveyard = Ornithopter; Black Lotus
+Bot1.Graveyard = Crux of Fate; Artificial Evolution; Black Lotus

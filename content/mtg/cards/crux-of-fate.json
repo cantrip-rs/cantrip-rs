@@ -1,0 +1,6 @@
+{
+  "name": "Crux of Fate",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Destroy all Dragon creatures.\n• Destroy all non-Dragon creatures."
+}

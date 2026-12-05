@@ -1,0 +1,79 @@
+# Crux of Fate's first mode destroys every Dragon creature on the battlefield, whoever controls it, at once (CR 700.2a,
+# 701.8a): Bot1's Dragon Engine, and Bot2's Dragon Engine and Universal Automaton - a changeling, every creature type and
+# so a Dragon (CR 702.73a) - die, while both players' non-Dragon creatures, Bot1's Ornithopter and Bot2's Memnite, live.
+# Bot1 sets up on turn 1, Bot2 on turn 2; Bot1 casts the Crux on turn 3 off two Swamps and a Black Lotus for red,
+# exactly {3}{B}{B}, and the pool is checked empty right after. A sorcery: with the Lotus on the stack in Bot1's own main
+# phase, the Crux can't be cast (CR 307.1).
+
+[Bot1 Deck]
+Crux of Fate
+Black Lotus
+Black Lotus
+Dragon Engine
+Ornithopter
+Swamp
+Island
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Dragon Engine
+Universal Automaton
+Memnite
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Dragon Engine.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+! Bot1.Hand.Crux of Fate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Crux of Fate.Cast
+Bot1.Modes(1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Ornithopter; Swamp; Swamp
+Bot2.Battlefield = Memnite; Mox Pearl
+Bot1.Graveyard = Crux of Fate; Dragon Engine; Black Lotus; Black Lotus
+Bot2.Graveyard = Universal Automaton; Dragon Engine; Black Lotus
