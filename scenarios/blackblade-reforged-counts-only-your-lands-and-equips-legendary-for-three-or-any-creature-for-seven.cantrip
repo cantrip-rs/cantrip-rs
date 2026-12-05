@@ -1,0 +1,90 @@
+# Blackblade Reforged (CR 702.6a, 702.6c, 613.4c): cast for exactly {2} (the pool checked empty after), its "Equip legendary
+# creature {3}" refuses Bot1's nonlegendary Memnite and Bot2's legendary Isamaru with three mana up, then puts it on Bot1's
+# Isamaru for exactly {3} (Mox Jet is tapped away in the upkeep, so a dearer cost could not be paid and a cheaper one would leave
+# mana). Neither equip is offered on Bot2's turn (sorcery timing). The bonus is +1/+1 for each land Bot1 controls, read at once:
+# 2 lands make Isamaru 4/4 though Bot1 has four artifacts and Bot2 lands too, and playing a third land on turn 5 makes it 5/5
+# straight away. "Equip {7}" refuses Bot2's Memnite with seven mana up, then moves the Equipment to Bot1's Memnite for exactly
+# {7}: Memnite is 4/4 and Isamaru 2/2 again, Bot2's Memnite untouched.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Isamaru, Hound of Konda
+Memnite
+Blackblade Reforged
+Black Lotus
+Plains x12
+
+[Bot2 Deck]
+Plains
+Isamaru, Hound of Konda
+Memnite
+Plains x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blackblade Reforged.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Blackblade Reforged.Activate(Bot1.Battlefield.Memnite; Ability: Equip legendary creature)
+! Bot1.Battlefield.Blackblade Reforged.Activate(Bot2.Battlefield.Isamaru, Hound of Konda; Ability: Equip legendary creature)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Blackblade Reforged.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Equip legendary creature)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+! Bot1.Battlefield.Blackblade Reforged.Activate(Bot1.Battlefield.Memnite; Ability: Equip {7})
+! Bot1.Battlefield.Blackblade Reforged.Activate(Ability: Equip legendary creature)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+! Bot1.Battlefield.Blackblade Reforged.Activate(Bot2.Battlefield.Memnite; Ability: Equip {7})
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Blackblade Reforged.Activate(Bot1.Battlefield.Memnite; Ability: Equip {7})
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Blackblade Reforged.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Blackblade Reforged.ManaValue = 2
+Bot1.Battlefield.Blackblade Reforged.Supertypes = Legendary
+Bot1.Battlefield.Blackblade Reforged.Types = Artifact
+Bot1.Battlefield.Blackblade Reforged.Subtypes = Equipment
