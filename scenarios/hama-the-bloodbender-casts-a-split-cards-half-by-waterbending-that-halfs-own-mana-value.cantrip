@@ -1,0 +1,57 @@
+# Hama, the Bloodbender, on the owner's ruling of 2026-12-05 (issue #3813): "where X is its mana value" is read of the spell as it is
+# cast, not of the card in exile. In exile Wear // Tear has both halves' mana value, 3 (CR 709.4b); cast as Wear it has only Wear's,
+# {1}{R} = 2 (CR 709.3b, 202.3d), and its total cost is determined after that (CR 601.2b, 601.2f), so Wear costs waterbend {2}. Turn 1, Hama
+# just resolved with the Moxen tapped for it: Hama alone (one tap) cannot pay {2}, and Wear is not offered. Turn 3: Mox Sapphire's
+# {U} and a tap of Hama (CR 701.67a) pay it exactly - the pool is empty and Mox Jet is still untapped - and Wear destroys Bot2's Mox
+# Emerald. Fuse is cast only from a hand (CR 702.102a), so the fused card is never offered from exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Hama, the Bloodbender
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Island x6
+Island
+Island
+Wear // Tear
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hama, the Bloodbender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wear // Tear)
+? Exile = Wear // Tear
+! Bot1.Exile.Wear // Tear.Cast(Bot1.Battlefield.Mox Jet; Ability: Wear; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+! Bot1.Exile.Wear // Tear.Cast(Ability: Fuse)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Exile.Wear // Tear.Cast(Bot2.Battlefield.Mox Emerald; Ability: Wear: cast by waterbending {2} instead; Convoke: Hama, the Bloodbender)
+? Stack.Wear.ManaValue = 2
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Jet.Tapped = false
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot2.Battlefield.Mox Emerald = (absent)
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Hama, the Bloodbender.Tapped = true

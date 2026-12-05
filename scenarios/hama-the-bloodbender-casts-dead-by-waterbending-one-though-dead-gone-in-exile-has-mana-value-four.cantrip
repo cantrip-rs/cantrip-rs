@@ -1,0 +1,56 @@
+# Hama, the Bloodbender, on the owner's ruling of 2026-12-05 (issue #3813): "where X is its mana value" is the mana value of the half
+# being cast (CR 709.3b, 202.3d, 601.2f), not the split card's in exile, which is both halves' together: Dead // Gone, {R} and {2}{R}, is 4
+# there (CR 709.4b). Bot2 casts an Ornithopter on turn 2. On turn 3 Bot1 taps both Moxen in its upkeep, their mana gone by the main
+# phase, so one tap of Hama is all it has: Gone (waterbend {3}) is not offered, and Dead (waterbend {1}) is, paid by tapping Hama (CR
+# 701.67a), and kills the Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Hama, the Bloodbender
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island
+Island
+Dead // Gone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hama, the Bloodbender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dead // Gone)
+? Exile = Dead // Gone
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+? Bot1.Mana =
+! Bot1.Exile.Dead // Gone.Cast(Bot2.Battlefield.Ornithopter; Ability: Gone; Mana: short)
+Bot1.Exile.Dead // Gone.Cast(Bot2.Battlefield.Ornithopter; Ability: Dead: cast by waterbending {1} instead; Convoke: Hama, the Bloodbender)
+? Stack.Dead.ManaValue = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Hama, the Bloodbender.Tapped = true
