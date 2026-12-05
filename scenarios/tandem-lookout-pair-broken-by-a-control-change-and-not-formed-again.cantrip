@@ -1,0 +1,52 @@
+# Tandem Lookout pairs with Memnite as it enters. On turn 2 Bot2 gains control of Memnite with Act of Treason: the pair
+# is broken (CR 702.95e), and neither creature has the ability "as long as Tandem Lookout is paired" gives (CR 702.95b,
+# 611.3a) - Memnite, Bot2's now, hits Bot1, an opponent of Bot2's, and Bot2 draws nothing. Memnite goes back to Bot1 as
+# the turn ends (CR 514.2), and the two are not paired again: soulbond pairs only as a creature enters (CR 702.95a), so
+# on turn 3 both hit Bot2 and Bot1 draws nothing. Bot1's hand: 7, three played, its turn-3 draw = 5; Bot2's: 7, two
+# played, its turn-2 draw = 6.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Tandem Lookout
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tandem Lookout.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Tandem Lookout.PairedWith = Memnite
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.PairedWith = (absent)
+? Bot1.Battlefield.Tandem Lookout.PairedWith = (absent)
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T2 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Hand.Count = 6
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tandem Lookout > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Tandem Lookout.PairedWith = (absent)
+Bot1.Battlefield.Memnite.PairedWith = (absent)

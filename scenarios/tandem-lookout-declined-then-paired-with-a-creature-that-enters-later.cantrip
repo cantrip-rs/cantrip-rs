@@ -1,0 +1,49 @@
+# Tandem Lookout enters beside Memnite and Bot1 declines its first soulbond ability ("you may pair"): nothing is paired.
+# Grizzly Bears then enter, and its second ability - "whenever another creature you control enters", both unpaired -
+# pairs the Bears with it (CR 702.95a-b). On turn 3 all three attack Bot2: the Lookout and the Bears, the pair, each
+# draw a card for their damage; Memnite, which the Lookout passed over, draws nothing (CR 702.95b, "each of those
+# creatures"). Bot1's hand: 7, six played (Island kept), its turn-3 draw, and two drawn = 4.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Tandem Lookout
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tandem Lookout.Cast
+Bot1.Pass
+Bot1.Choose()
+? Bot1.Battlefield.Tandem Lookout.PairedWith = (absent)
+? Bot1.Battlefield.Memnite.PairedWith = (absent)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.PairedWith = Tandem Lookout
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tandem Lookout > Bot2; Memnite > Bot2; Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Tandem Lookout.PairedWith = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.PairedWith = Tandem Lookout
+Bot1.Battlefield.Memnite.PairedWith = (absent)

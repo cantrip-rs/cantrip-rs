@@ -1,0 +1,57 @@
+# Browser
+# What a player sees of soulbond (CR 702.95a-b), clicked through on Bot1's page. Two Memnites enter and share a pile;
+# Tandem Lookout enters and its soulbond asks which of them to pair it with - a choice, not a target - and Bot1 pairs it
+# with one ("Pair them"). Each creature of the pair then says over its art what it is paired with, and the paired Memnite
+# no longer piles with its unpaired twin. A second Tandem Lookout enters: the first, paired, does not trigger, and the
+# second's soulbond offers the one unpaired creature, Memnite, by name; Bot1 declines ("Don't pair").
+
+[Bot1 Deck]
+Memnite
+Memnite
+Black Lotus
+Tandem Lookout
+Black Lotus
+Tandem Lookout
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+? Client.Bot1.Battlefield.Memnite#1.Pile = 2
+? Client.Bot1.Battlefield.Memnite#2.Pile = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tandem Lookout.Cast
+Bot1.Pass
+Bot1.Pass
+? Client.Bot1.Prompt.Title = Tandem Lookout has soulbond: you may pair it with another unpaired creature you control
+Bot1.Choose(Memnite)
+? Client.Bot1.Confirm = Pair them
+? Bot1.Battlefield.Memnite#1.PairedWith = Tandem Lookout
+? Client.Bot1.Battlefield.Tandem Lookout.Annotation = Paired with Memnite
+? Client.Bot1.Battlefield.Memnite#1.Annotation = Paired with Tandem Lookout
+? Client.Bot1.Battlefield.Memnite#2.Annotation =
+? Client.Bot1.Battlefield.Memnite#1.Pile = 1
+? Client.Bot1.Battlefield.Memnite#2.Pile = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tandem Lookout.Cast
+Bot1.Pass
+Bot1.Pass
+? Client.Bot1.Prompt.Title = Tandem Lookout has soulbond: you may pair it with Memnite
+Bot1.Choose()
+? Client.Bot1.Confirm = Don't pair
+
+[Expect]
+Bot1.Battlefield.Tandem Lookout#1.PairedWith = Memnite
+Bot1.Battlefield.Tandem Lookout#2.PairedWith = (absent)
+Bot1.Battlefield.Memnite#2.PairedWith = (absent)
+Client.Bot1.Battlefield.Tandem Lookout#2.Annotation =
+Client.Bot1.Battlefield.Tandem Lookout#2.Pile = 1

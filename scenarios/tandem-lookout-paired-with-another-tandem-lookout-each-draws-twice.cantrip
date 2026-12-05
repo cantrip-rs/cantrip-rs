@@ -1,0 +1,37 @@
+# Two Tandem Lookouts paired with each other: each one's static ability gives both creatures of its pair the draw
+# ability (CR 702.95b), so each Lookout has it twice, and each instance triggers on its own (CR 113.2c, 603.2). Both
+# attack Bot2: four cards are drawn. The second Lookout enters and both its first soulbond ability and the first one's
+# second ability trigger; the first to resolve pairs them, and the other then finds both paired and does nothing
+# (CR 603.4, 702.95d). Bot1's hand: 7, four played, its turn-3 draw and four drawn = 8.
+
+[Bot1 Deck]
+Black Lotus
+Tandem Lookout
+Black Lotus
+Tandem Lookout
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tandem Lookout.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tandem Lookout.Cast
+Bot1.Pass
+Bot1.Choose(Tandem Lookout)
+? Bot1.Battlefield.Tandem Lookout#1.PairedWith = Tandem Lookout
+? Bot1.Battlefield.Tandem Lookout#2.PairedWith = Tandem Lookout
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tandem Lookout#1 > Bot2; Tandem Lookout#2 > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 8

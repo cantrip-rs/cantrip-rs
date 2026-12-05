@@ -1,0 +1,8 @@
+{
+  "name": "Tandem Lookout",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Scout",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Soulbond (You may pair this creature with another unpaired creature when either enters. They remain paired for as long as you control both of them.)\nAs long as Tandem Lookout is paired with another creature, each of those creatures has \"Whenever this creature deals damage to an opponent, draw a card.\""
+}

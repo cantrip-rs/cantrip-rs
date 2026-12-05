@@ -1,0 +1,39 @@
+# Tandem Lookout pairs with Brothers of Fire as it enters. The Brothers' ability deals 1 damage to Bot2 and 1 to Bot1,
+# its controller: damage, combat or not, to an opponent triggers the ability the pair gives the Brothers (CR 702.95b,
+# 120.2), and the damage to Bot1 - a player but no opponent - does not. One card is drawn. Bot1's hand: 7, five played
+# (three Black Lotus, the Brothers, the Lookout), and one drawn = 3.
+
+[Bot1 Deck]
+Black Lotus
+Brothers of Fire
+Black Lotus
+Tandem Lookout
+Black Lotus
+Island x22
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brothers of Fire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tandem Lookout.Cast
+Bot1.Pass
+Bot1.Choose(Brothers of Fire)
+? Bot1.Battlefield.Brothers of Fire.PairedWith = Tandem Lookout
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Brothers of Fire.Activate(Bot2)
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Hand.Count = 3

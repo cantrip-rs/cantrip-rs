@@ -1,0 +1,67 @@
+# Tandem Lookout enters with Memnite and Grizzly Bears on the battlefield; its soulbond pairs it with Memnite, the one
+# chosen of the two (CR 702.95a-b). On turn 3 the three attack: the Lookout hits Bot2 and draws, Memnite - paired, so it
+# has the ability too - hits Ajani Resolute, a planeswalker, and draws nothing, and the unpaired Bears hit Bot2 and draw
+# nothing ("deals damage to an opponent", CR 120.2; "each of those creatures", CR 702.95b). On turn 4 Bot2's Savannah
+# Lions hit Bot1, an opponent of Bot2's: Bot2 draws nothing, the ability being only the pair's. The pool is checked
+# right after the Lookout's cast off Black Lotus's three blue: {2}{U} takes all of it.
+# Bot1's hand: 7, six played (Island kept), its turn-3 draw, and the Lookout's one card = 3.
+
+[Bot1 Deck]
+Memnite
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Black Lotus
+Tandem Lookout
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ajani Resolute
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tandem Lookout.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Tandem Lookout.PairedWith = Memnite
+? Bot1.Battlefield.Memnite.PairedWith = Tandem Lookout
+? Bot1.Battlefield.Grizzly Bears.PairedWith = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tandem Lookout > Bot2; Memnite > Ajani Resolute; Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 3
+? Bot2.Life = 16
+? Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Tandem Lookout.PairedWith = Memnite

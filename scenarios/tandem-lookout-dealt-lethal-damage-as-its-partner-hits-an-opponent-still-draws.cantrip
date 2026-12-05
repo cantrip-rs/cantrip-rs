@@ -1,0 +1,49 @@
+# The ruling: if Tandem Lookout or its partner is dealt lethal damage at the same time either deals damage to an
+# opponent, the ability triggers, and the card is drawn though the creature no longer has it. The Lookout, paired with
+# Memnite, attacks beside it; Bot2's Grizzly Bears block the Lookout and kill it while Memnite hits Bot2. Memnite had the
+# ability as the damage was dealt (CR 603.2, 603.3, 510.2); the Lookout dies, the pair is broken (CR 702.95e) and
+# Memnite loses the ability, and its trigger still draws a card. The Lookout's own damage went to the Bears, a creature,
+# and draws nothing (CR 120.2). Bot1's hand: 7, three played, its turn-3 draw and one drawn = 6.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Tandem Lookout
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tandem Lookout.Cast
+Bot1.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Memnite.PairedWith = Tandem Lookout
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tandem Lookout > Bot2; Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Tandem Lookout)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Life = 19
+Bot1.Graveyard = Tandem Lookout; Black Lotus
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Memnite.PairedWith = (absent)
