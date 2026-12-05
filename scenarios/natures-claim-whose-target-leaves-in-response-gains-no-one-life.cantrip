@@ -1,0 +1,34 @@
+# Nature's Claim targets Bot2's Black Lotus, and Bot2 sacrifices it for mana in response: the only target is illegal as
+# the spell resolves, so the spell doesn't resolve and no player gains the 4 life (CR 608.2b; the 2021-03-19 ruling).
+# Nature's Claim {G}: Instant
+#   Destroy target artifact or enchantment. Its controller gains 4 life.
+
+[Bot1 Deck]
+Nature's Claim
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nature's Claim.Cast(Bot2.Battlefield.Black Lotus)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+? Step = End
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Black Lotus
+Bot1.Graveyard = Nature's Claim

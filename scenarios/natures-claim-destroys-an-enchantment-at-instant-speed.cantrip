@@ -1,0 +1,43 @@
+# Nature's Claim is an instant that destroys an enchantment as well as an artifact: Bot1 casts it in Bot2's end step on
+# Bot2's Glorious Anthem, which goes to the graveyard, and Bot2, its controller, gains 4 life (CR 304.1, 701.8, 119.3).
+# Bot2's Ornithopter is a second legal target, so the target is a choice.
+# Nature's Claim {G}: Instant
+#   Destroy target artifact or enchantment. Its controller gains 4 life.
+
+[Bot1 Deck]
+Nature's Claim
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Glorious Anthem
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nature's Claim.Cast(Bot2.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Step = End
+
+[Expect]
+Bot2.Life = 24
+Bot1.Life = 20
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Glorious Anthem; Black Lotus
+Bot2.Battlefield.Ornithopter.Power = 0

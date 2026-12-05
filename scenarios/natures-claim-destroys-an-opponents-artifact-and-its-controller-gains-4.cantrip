@@ -1,0 +1,41 @@
+# Nature's Claim destroys the opponent's Ornithopter and that player, its controller, gains exactly 4 life while the
+# caster gains none (CR 701.8, 119.3). Bot1's own Mox Ruby is a second legal target, so the target is a choice; Bot2's
+# Mountain, a permanent that is neither artifact nor enchantment, is refused. On turn 1 only the red Mox is untapped, so
+# the cast is refused for want of green; on turn 3 the pool is {R}{G} and {R} is left after the cast: the cost is {G}.
+# Nature's Claim {G}: Instant
+#   Destroy target artifact or enchantment. Its controller gains 4 life.
+
+[Bot1 Deck]
+Mox Ruby
+Nature's Claim
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Nature's Claim.Cast(Mana: short)
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Nature's Claim.Cast(Bot2.Battlefield.Mountain)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nature's Claim.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana = {R}
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 24
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Nature's Claim
+Bot1.Battlefield.Mox Ruby.Tapped = true

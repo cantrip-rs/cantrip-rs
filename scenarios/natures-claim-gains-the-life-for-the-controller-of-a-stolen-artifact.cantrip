@@ -1,0 +1,42 @@
+# Nature's Claim's "its controller" is the player who controls the permanent as the spell resolves (CR 608.2h), not its
+# owner: Bot1 takes Bot2's Ornithopter with Act of Treason, then destroys it with Nature's Claim, and Bot1 - its
+# controller then - gains the 4 life, while Bot2, its owner (into whose graveyard it goes), gains none. Bot2's Darksteel
+# Citadel is a second legal target, so the target is a choice.
+# Nature's Claim {G}: Instant
+#   Destroy target artifact or enchantment. Its controller gains 4 life.
+
+[Bot1 Deck]
+Black Lotus
+Act of Treason
+Nature's Claim
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Darksteel Citadel
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; Ornithopter
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nature's Claim.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Nature's Claim; Act of Treason; Black Lotus

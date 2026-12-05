@@ -1,0 +1,32 @@
+# Nature's Claim targets the caster's own Darksteel Citadel, which is indestructible: it is not destroyed, and its
+# controller - the caster - still gains 4 life, since the life does not depend on the destruction (the 2021-03-19
+# ruling; CR 702.12b, 119.3). Bot2's Ornithopter is a second legal target, so the target is a choice; Bot2 gains nothing.
+# Nature's Claim {G}: Instant
+#   Destroy target artifact or enchantment. Its controller gains 4 life.
+
+[Bot1 Deck]
+Darksteel Citadel
+Nature's Claim
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Darksteel Citadel.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nature's Claim.Cast(Bot1.Battlefield.Darksteel Citadel)
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Darksteel Citadel.Tapped = false
+Bot1.Graveyard = Nature's Claim

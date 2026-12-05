@@ -1,0 +1,49 @@
+# Nature's Claim targets Bot1's Clay Statue, and Bot1 regenerates it in response: the shield replaces the destruction
+# (CR 701.19a, 701.8c), so the Statue stays on the battlefield, tapped, and Bot1, its controller, still gains the 4 life,
+# which does not depend on the destruction (the 2021-03-19 ruling; CR 119.3). Bot2, the caster, gains none.
+# Nature's Claim {G}: Instant
+#   Destroy target artifact or enchantment. Its controller gains 4 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Clay Statue
+Island x15
+
+[Bot2 Deck]
+Forest
+Nature's Claim
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clay Statue.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Nature's Claim.Cast(Bot1.Battlefield.Clay Statue)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Clay Statue.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clay Statue.Tapped = false
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Clay Statue.Tapped = true
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Nature's Claim
