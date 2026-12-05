@@ -19,14 +19,11 @@ fn your_creatures_at_level_two(q: &dyn LayerQuery, source: ObjectId, affected: O
     q.state().obj(source).class_level >= 2 && your_creatures(q, source, affected, so_far)
 }
 
-/// Level 3 (CR 716.2a): "creature cards in your graveyard" that you cast, as the creature spell they are cast as (a creature
-/// card with an Adventure is cast as a creature spell only through its creature face, CR 715.3).
+/// Level 3 (CR 716.2a): "creature cards in your graveyard" that you cast, as the creature spell they are cast as: only the
+/// characteristics of the face cast are evaluated to see whether it may be cast (`q` reads it as that face; CR 601.3e,
+/// 715.3a), so a creature card with an Adventure is cast this way only as its creature face.
 fn sneak_castable(q: &dyn Query, asker: &Asker, card: ObjectId, caster: PlayerId) -> bool {
-    class::level(q, asker.source) >= 3
-        && caster == asker.controller
-        && q.obj(card).owner == asker.controller
-        && q.card(q.obj(card).card).is(CardType::Creature)
-        && q.chars(card).is(CardType::Creature)
+    class::level(q, asker.source) >= 3 && caster == asker.controller && q.obj(card).owner == asker.controller && q.chars(card).is(CardType::Creature)
 }
 
 /// "Creature cards in your graveyard have sneak {3}{B}."

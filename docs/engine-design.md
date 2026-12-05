@@ -3365,8 +3365,12 @@ choice of new targets for it read too (CR 715.3c, 720.3c). As it resolves, an Ad
 library and ceases to exist. Countered, or with every target gone, either goes to the graveyard. The host sends the face as
 `ObjectView::inset_spell`, printed beside the card. A land card with an Adventure (Lindblum, Industrial Regency) is cast
 only as the Adventure, never as itself (CR 305.9), and exiled on its adventure it is played from exile as a land play (CR
-715.3d). A static ability about "each X card in your graveyard" (Iroh, Underworld Breach) judges the card, which has only
-its normal characteristics there (CR 715.4), and takes the cost from the face cast. From the top of a library a permission offers each face it allows as it offers the
+715.3d). A static ability that gives a way to cast "each X card in your graveyard" (Lier, Iroh, Underworld Breach, Green
+Goblin's mayhem) judges the card as the face it would be cast as: only that face's characteristics are evaluated to see
+whether it may be cast, the continuous effects that would apply to them included (CR 601.3e, 715.3a, 709.3a, 712.11c;
+Lier, Disciple of the Drowned's ruling of 2025-10-02: Stomp is flashed back, Bonecrusher Giant is not), so Lindblum's Mage
+Siege escapes by Underworld Breach; the cost is the face's. What is not a cast - a target, a card put into a hand - still
+sees the card as it is there, with only its normal characteristics (CR 715.4). From the top of a library a permission offers each face it allows as it offers the
 card (`Offer::by_route`): Bolas's Citadel casts Stomp for Stomp's mana value in life, and a filter
 (`PlayRule::LibraryTopSpells`) judges the face, not the card.
 

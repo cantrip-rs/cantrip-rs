@@ -1,5 +1,4 @@
 use cantrip_api::*;
-use cantrip_mechanics::graveyards::{card_is, instant_or_sorcery};
 use cantrip_mechanics::firebending;
 use cantrip_oracle as oracle;
 
@@ -9,23 +8,23 @@ fn yours_on_your_turn(q: &dyn Query, asker: &Asker, card: ObjectId, caster: Play
     caster == you && q.state().turn.active == you && q.obj(card).owner == you
 }
 
-fn lesson(def: &CardDef) -> bool {
-    def.subtypes.has(Subtype::Lesson)
-}
-
 /// "During your turn, each non-Lesson instant and sorcery card in your graveyard has flashback. The flashback cost is
 /// equal to that card's mana cost" (CR 702.34a, 113.6, 604). A card with no mana cost has a flashback cost that can't be
-/// paid (CR 118.6), so it is not cast this way.
-/// The cost is the mana cost of the face cast (a split card's half, CR 709.3a), which `q` reads the spell as.
+/// paid (CR 118.6), so it is not cast this way. The card is judged as the spell it would be cast as (`q` reads it as that
+/// face, a split card's half or an Adventure): only those characteristics are evaluated to see whether it may be cast, the
+/// continuous effects that would apply to them included (CR 601.3e, 715.3a, 709.3a; Lier, Disciple of the Drowned's ruling:
+/// Stomp is flashed back, Bonecrusher Giant is not). The cost is that face's.
 fn flashback_for_its_mana_cost(q: &dyn Query, asker: &Asker, card: ObjectId, caster: PlayerId) -> Option<Cost> {
-    let def = q.card(q.chars(card).card);
-    (yours_on_your_turn(q, asker, card, caster) && card_is(q, card, instant_or_sorcery) && !card_is(q, card, lesson) && def.has_cost)
+    let c = q.chars(card);
+    let def = q.card(c.card);
+    (yours_on_your_turn(q, asker, card, caster) && (c.is(CardType::Instant) || c.is(CardType::Sorcery)) && !c.has_subtype(Subtype::Lesson) && def.has_cost)
         .then(|| Cost::mana(def.cost))
 }
 
-/// "During your turn, each Lesson card in your graveyard has flashback {1}" (CR 702.34a).
+/// "During your turn, each Lesson card in your graveyard has flashback {1}" (CR 702.34a), judged as the spell it would be
+/// cast as (CR 601.3e).
 fn flashback_for_one(q: &dyn Query, asker: &Asker, card: ObjectId, caster: PlayerId) -> Option<Cost> {
-    (yours_on_your_turn(q, asker, card, caster) && card_is(q, card, lesson)).then(|| Cost::mana(ManaCost { generic: 1, ..ManaCost::ZERO }))
+    (yours_on_your_turn(q, asker, card, caster) && q.chars(card).has_subtype(Subtype::Lesson)).then(|| Cost::mana(ManaCost { generic: 1, ..ManaCost::ZERO }))
 }
 
 pub static CARD: CardDef = CardDef {

@@ -1,0 +1,57 @@
+# Lier gives flashback to instant and sorcery cards in the graveyard. A card cast as an Adventure is judged only by the
+# Adventure's characteristics, the continuous effects that would apply to them included (CR 601.3e, 715.3a), so - Lier's own
+# ruling - with Bonecrusher Giant in the graveyard Stomp may be cast with flashback, the Giant may not. Bot1 mills Bonecrusher
+# Giant and Leave // Chance with Faithless Looting; in turn 3 the Giant itself is not offered flashback, the split card (an
+# instant and sorcery card, CR 709.4) is flashed back as Leave, bouncing Mox Emerald, and Stomp is flashed back for its {1}{R}
+# at Bot2. Both are exiled. Mana: Black Lotus and the Moxen.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Lier, Disciple of the Drowned
+Faithless Looting
+Bonecrusher Giant
+Leave // Chance
+Plains
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lier, Disciple of the Drowned.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Bonecrusher Giant; Leave // Chance)
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Bonecrusher Giant.Cast(Ability: Bonecrusher Giant: Flashback)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Leave // Chance.Cast(Ability: Leave: Flashback)
+Bot1.Target(Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Bonecrusher Giant.Cast(Bot2; Ability: Stomp: Flashback)
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 18
+Exile = Bonecrusher Giant; Leave // Chance
+Bot1.Hand = Mox Emerald
+Bot1.Graveyard = Faithless Looting; Black Lotus
