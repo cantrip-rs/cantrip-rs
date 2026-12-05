@@ -612,7 +612,15 @@ public static class GameText
             return card.FaceDownName.Length > 0 ? $"{card.Name} (really {card.FaceDownName})" : card.Name;
         }
 
-        return card.FaceDownName.Length > 0 ? $"a face-down card (really {card.FaceDownName})" : "a face-down card";
+        // A face-down object is a spell on the stack (CR 708.4: a morph or disguise card cast face down) and a permanent on
+        // the battlefield; anywhere else it is a card (CR 406.3).
+        string what = card.Zone switch
+        {
+            ZoneKindView.Stack => "a face-down spell",
+            ZoneKindView.Battlefield => "a face-down permanent",
+            _ => "a face-down card",
+        };
+        return card.FaceDownName.Length > 0 ? $"{what} (really {card.FaceDownName})" : what;
     }
 
     private static string Types(ObjectView card)

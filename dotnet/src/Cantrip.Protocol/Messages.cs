@@ -2999,6 +2999,33 @@ public sealed class PayCostsPromptMessage : PromptPayload
     /// </summary>
     [Key(36)]
     public List<ViewHandle> Blockers { get; set; } = [];
+
+    /// <summary>
+    /// What this pays for - its cost, or the X its cost announces (<see cref="PaysForKinds"/>): a spell being cast (CR 601.2),
+    /// an activated ability being activated (CR 602.2), a face-down permanent being turned face up (CR 116.2b) or another
+    /// special action (CR 116.2); empty for anything else (a cost to attack or block says so by <see cref="Attackers"/> and
+    /// <see cref="Blockers"/>). <see cref="Spell"/> is the ability's source, or what the action is taken with. A client words
+    /// the payment by it: "cast with X = 2", "activated with X = 2", "turned face up with X = 1", and what giving it up takes
+    /// back.
+    /// </summary>
+    [Key(37)]
+    public string PaysFor { get; set; } = string.Empty;
+}
+
+/// <summary>What a payment is for, as <see cref="PayCostsPromptMessage.PaysFor"/> names it.</summary>
+public static class PaysForKinds
+{
+    /// <summary>A spell being cast (CR 601.2).</summary>
+    public const string Cast = "Cast";
+
+    /// <summary>An activated ability being activated (CR 602.2).</summary>
+    public const string Activation = "Activation";
+
+    /// <summary>A face-down permanent being turned face up, a special action (CR 116.2b).</summary>
+    public const string TurnFaceUp = "TurnFaceUp";
+
+    /// <summary>Another special action (CR 116.2): unlocking a door, plotting, taking a companion.</summary>
+    public const string SpecialAction = "SpecialAction";
 }
 
 /// <summary>The steps of a payment with assist (CR 702.132a), as <see cref="PayCostsPromptMessage.AssistStep"/> names them.</summary>

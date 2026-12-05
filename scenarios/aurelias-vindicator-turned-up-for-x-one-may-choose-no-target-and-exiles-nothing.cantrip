@@ -1,5 +1,8 @@
+# Browser
 # Aurelia's Vindicator: "exile up to X other target creatures ..." (CR 702.168e, 107.3d, 601.2c). "Up to" lets the player choose none of the possible targets: turned up for
 # X = 1 with a Memnite on the battlefield and one in the graveyard to choose from, Bot1 chooses neither and nothing is exiled.
+# Browser: X is announced as the face-down permanent is turned face up, a special action (CR 116.2b, 702.168d): the dock,
+# which a table may be shown, names it as what it is to everyone - a face-down permanent - and never what it really is.
 
 [Bot1 Deck]
 Black Lotus
@@ -52,6 +55,7 @@ Bot1.Battlefield.Mox Jet#2.Activate
 Bot1.Battlefield.Mox Jet#3.Activate
 Bot1.Battlefield.Mox Ruby#1.Activate
 Bot1.Battlefield.#1.Activate(Ability: disguise cost; X: 1)
+? Client.Bot1.Prompt.Title = Choose X for the face-down permanent
 Bot1.Choose(Confirm X)
 ? Bot1.Mana =
 Bot1.Pass

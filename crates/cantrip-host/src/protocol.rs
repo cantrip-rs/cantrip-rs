@@ -1394,7 +1394,24 @@ pub struct PayCostsPrompt {
     /// cost something. Giving it up takes the declaration of blockers back, to be made again. Empty for any other payment.
     #[serde(default)]
     pub blockers: Vec<ViewHandle>,
+    /// What this pays for - its cost, or the X its cost announces: `PAYS_FOR_CAST` a spell being cast (CR 601.2),
+    /// `PAYS_FOR_ACTIVATION` an activated ability being activated (CR 602.2), `PAYS_FOR_TURN_FACE_UP` a face-down permanent
+    /// being turned face up (CR 116.2b), `PAYS_FOR_SPECIAL_ACTION` another special action (CR 116.2); empty for anything
+    /// else (a cost to attack or block says so by its `attackers` and `blockers`). `spell` is the ability's source, or the
+    /// permanent or card the action is taken with. A client words the payment by it: "cast with X = 2", "activated with
+    /// X = 2", "turned face up with X = 1", and what giving it up takes back.
+    #[serde(default)]
+    pub pays_for: String,
 }
+
+/// `PayCostsPrompt::pays_for`: a spell being cast (CR 601.2).
+pub const PAYS_FOR_CAST: &str = "Cast";
+/// `PayCostsPrompt::pays_for`: an activated ability being activated (CR 602.2).
+pub const PAYS_FOR_ACTIVATION: &str = "Activation";
+/// `PayCostsPrompt::pays_for`: a face-down permanent being turned face up, a special action (CR 116.2b).
+pub const PAYS_FOR_TURN_FACE_UP: &str = "TurnFaceUp";
+/// `PayCostsPrompt::pays_for`: another special action (CR 116.2): unlocking a door, plotting, taking a companion.
+pub const PAYS_FOR_SPECIAL_ACTION: &str = "SpecialAction";
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "PascalCase")]

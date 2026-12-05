@@ -179,6 +179,54 @@ public sealed class WordingTests
         Assert.Contains("from the command zone for {1}{B} (costs {3}{B})", row, StringComparison.Ordinal);
     }
 
+    /// <summary>The question an X announcement asks of <paramref name="card"/>, paying for what <paramref name="paysFor"/> says.</summary>
+    private static string XHeading(ObjectView card, string paysFor)
+    {
+        var chooser = new ScriptedChooser([0]);
+        new Decisions(chooser).Answer(Seated(card), new PayCostsPromptMessage
+        {
+            Player = Me, Spell = card.Handle, Total = "{X}{B}", HasX = true, AnnouncesXOrKicks = true,
+            MostAffordable = 2, MostAnnounced = 2, PaysFor = paysFor,
+            Options = [new() { Kind = ActionKindView.ConfirmCasting }, new() { Kind = ActionKindView.CancelCasting }],
+        });
+        return chooser.Asked[0].Heading;
+    }
+
+    [Fact]
+    public void An_abilitys_x_is_asked_of_an_activation_not_a_cast()
+    {
+        // Krumar Initiate's "{X}{B}, {T}, Pay X life" (CR 602.2b): X is announced as the ability is activated.
+        ObjectView krumar = In(Card(2, "Krumar Initiate", "{1}{B}"), ZoneKindView.Battlefield, Me);
+
+        Assert.StartsWith("You are activating an ability of Krumar Initiate", XHeading(krumar, PaysForKinds.Activation), StringComparison.Ordinal);
+        Assert.EndsWith("How large is X?", XHeading(krumar, PaysForKinds.Activation), StringComparison.Ordinal);
+        Assert.StartsWith("You are casting Krumar Initiate", XHeading(krumar, PaysForKinds.Cast), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_disguise_x_is_asked_of_turning_it_face_up_not_a_cast()
+    {
+        // Aurelia's Vindicator's "Disguise {X}{3}{W}" (CR 116.2b, 702.168d): X is announced as it is turned face up, a special
+        // action; nothing is cast. The seat turning it up knows what it is, and only that seat is asked.
+        ObjectView vindicator = In(Card(2, "Aurelia's Vindicator", "{3}{W}{W}"), ZoneKindView.Battlefield, Me);
+        vindicator.Name = string.Empty;
+        vindicator.FaceDown = true;
+        vindicator.FaceDownName = "Aurelia's Vindicator";
+
+        string heading = XHeading(vindicator, PaysForKinds.TurnFaceUp);
+
+        Assert.StartsWith("You are turning a face-down permanent (really Aurelia's Vindicator)", heading, StringComparison.Ordinal);
+        Assert.EndsWith("face up. How large is X?", heading, StringComparison.Ordinal);
+        Assert.DoesNotContain("casting", heading, StringComparison.Ordinal);
+
+        // Cast face down, the same card is a spell on the stack (CR 708.4), and named so.
+        ObjectView spell = In(Card(3, "Aurelia's Vindicator", "{3}{W}{W}"), ZoneKindView.Stack, Me);
+        spell.Name = string.Empty;
+        spell.FaceDown = true;
+        spell.FaceDownName = "Aurelia's Vindicator";
+        Assert.StartsWith("You are casting a face-down spell (really Aurelia's Vindicator)", XHeading(spell, PaysForKinds.Cast), StringComparison.Ordinal);
+    }
+
     [Fact]
     public void An_alternative_cost_is_named_by_its_own_text()
     {

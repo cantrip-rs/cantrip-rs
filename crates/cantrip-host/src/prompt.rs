@@ -1003,6 +1003,59 @@ pub fn blocks_verdict_of(request: &Request, blocks: &[(ObjectId, ObjectId)], han
     }
 }
 
+/// What the payment asked now for `source` pays for (`PayCostsPrompt::pays_for`, `PAYS_FOR_*`), from what the frame asking it
+/// is doing. A spell being cast: the frame's action casts a card, or the frame is resolving an effect that casts one (CR
+/// 608.2g), and `source` is the spell that cast put on the stack - the newest object there, moved before anything else is
+/// proposed (CR 601.2a), so its X is announced there too (CR 601.2b) - and not the object resolving, whose own payments
+/// ("counter it unless its controller pays") are no cast. Otherwise what the frame's action does with `source`: activate an
+/// ability of it (CR 602.2), turn it face up (CR 116.2b, 702.37e, 702.168d), or take another special action (CR 116.2:
+/// unlocking a door, plotting, taking a companion, a player's own action that is no ability). Empty for anything else: a cost
+/// to attack or block (asked by the declaration's frame), or a mana ability's cost paid while another cost is (it has no
+/// frame of its own, and the frame's action is that other one).
+fn pays_for(game: &Game, source: ObjectId) -> &'static str {
+    let Some(frame) = game.state.agenda.last() else { return "" };
+    // The spell a cast moved to the stack is a new object (CR 400.7), so it is told by being the newest object there.
+    let proposed = game.state.zone(Zone::STACK).last() == Some(&source);
+    let action = match (frame.kind, frame.answers.first()) {
+        (FrameKind::Act { player }, Some((_, Answer::Act(action)))) => Some((player, action)),
+        _ => None,
+    };
+    match (frame.kind, action) {
+        (FrameKind::Act { .. }, Some((_, action))) if action.kind == ActionKind::CastSpell => {
+            return if proposed { PAYS_FOR_CAST } else { "" };
+        }
+        (FrameKind::Resolve { serial }, _) => {
+            let resolving = game.state.stack.iter().any(|item| item.serial == serial && item.object == source);
+            return if proposed && !resolving { PAYS_FOR_CAST } else { "" };
+        }
+        _ => {}
+    }
+    let Some((player, action)) = action else { return "" };
+    if action.source != Some(source) {
+        return "";
+    }
+    match action.kind {
+        ActionKind::TakeCompanion => PAYS_FOR_SPECIAL_ACTION,
+        ActionKind::ActivateAbility => {
+            let ability = if action.index >= PLAYER_SPECIAL_ACTION {
+                players_own(game, player, action.index).map(|(ability, _)| ability)
+            } else {
+                game.chars(source).abilities().nth(action.index as usize)
+            };
+            match ability {
+                Some(a) if game.cards.turn_up(a).is_some() => PAYS_FOR_TURN_FACE_UP,
+                Some(a) => match game.cards.ability(a) {
+                    AbilityDef::Activated(d) if d.special_action => PAYS_FOR_SPECIAL_ACTION,
+                    AbilityDef::Activated(_) => PAYS_FOR_ACTIVATION,
+                    _ => "",
+                },
+                None => "",
+            }
+        }
+        _ => "",
+    }
+}
+
 /// The prompt a request is, and whether the seat may give the announcement up.
 pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Result<(PromptPayload, bool), String> {
     let player = seat(request.player);
@@ -1083,6 +1136,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 assist_step: assist_step_view(*assist).into(),
                 // Only a payment with assist has another player's mana in it: no other reads the log.
                 assisted: if *assist == AssistStep::None { 0 } else { assisted_mana(game, *source, request.player) },
+                pays_for: pays_for(game, *source).into(),
                 ..Default::default()
             })
         }
@@ -2066,6 +2120,75 @@ mod tests {
         game.state.see_statics();
         assert!(row(&game, think, 1).contains("costs {3}{U}"), "{}", row(&game, think, 1));
         assert!(row(&game, giant, 0).contains("costs {3}{R}"), "{}", row(&game, giant, 0));
+    }
+
+    /// A payment says what it pays for: a spell being cast (CR 601.2a: on the stack from the start), an activated ability of
+    /// the source being activated (CR 602.2: Krumar Initiate's "{X}{B}, {T}, Pay X life"), a face-down permanent being turned
+    /// face up (CR 116.2b) or another special action (CR 116.2g: taking a companion) - and nothing for a payment of another
+    /// object than the action's (a mana ability activated while that other cost is paid).
+    #[test]
+    fn a_payment_says_what_it_pays_for() {
+        let (mut game, hand) = game_with(&["Lightning Bolt"]);
+        let (cards, me) = (game.cards, PlayerId(0));
+        let put = |game: &mut Game, name: &str, zone: Zone| {
+            let id = game.state.push_obj(Obj::new(cards.find(name).expect(name), me, zone));
+            game.state.zone_push(zone, id);
+            id
+        };
+        let krumar = put(&mut game, "Krumar Initiate", Zone::BATTLEFIELD);
+        let bolt = put(&mut game, "Lightning Bolt", Zone::STACK);
+        let bears = put(&mut game, "Grizzly Bears", Zone::BATTLEFIELD);
+        let manifested = cards.face_down_values(FaceDown::Manifested);
+        game.state.update_obj(bears, |o| { o.face_down = true; o.marks.face_down_as = Some(manifested); });
+        game.state.see_statics();
+        let turn_up = game.chars(bears).abilities().position(|a| cards.turn_up(a).is_some()).expect("a manifested creature card turns face up") as u8;
+        let paying = |game: &mut Game, kind: ActionKind, source: ObjectId, index: u8, asked: ObjectId| {
+            let mut frame = Frame::new(FrameKind::Act { player: me });
+            frame.answers.push((Some(me), Answer::Act(Action::of(&ActionOption::on(kind, source, index)))));
+            game.state.frame_push(frame);
+            let what = pays_for(game, asked);
+            game.state.frame_remove(game.state.agenda.len() - 1);
+            what
+        };
+        assert_eq!(paying(&mut game, ActionKind::ActivateAbility, krumar, 0, krumar), PAYS_FOR_ACTIVATION, "Krumar Initiate's ability is activated");
+        assert_eq!(paying(&mut game, ActionKind::CastSpell, hand[0], 0, bolt), PAYS_FOR_CAST, "a spell on the stack is being cast");
+        assert_eq!(paying(&mut game, ActionKind::ActivateAbility, bears, turn_up, bears), PAYS_FOR_TURN_FACE_UP, "turning it face up");
+        assert_eq!(paying(&mut game, ActionKind::TakeCompanion, hand[0], 0, hand[0]), PAYS_FOR_SPECIAL_ACTION, "taking a companion");
+        assert_eq!(paying(&mut game, ActionKind::ActivateAbility, krumar, 0, hand[0]), "", "a payment for another object");
+        assert_eq!(paying(&mut game, ActionKind::ActivateAbility, krumar, 0, bolt), "", "a spell on the stack, but no cast under way");
+        assert_eq!(pays_for(&game, krumar), "", "no action under way");
+        // An effect that casts a spell as it resolves (CR 608.2g): the spell it put on the stack, the newest object there, is
+        // being cast; the object resolving, paying for its own "unless" (a payment it asks of a player), is not.
+        let resolving = |game: &mut Game, serial: u32, asked: ObjectId| {
+            game.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
+            let what = pays_for(game, asked);
+            game.state.frame_remove(game.state.agenda.len() - 1);
+            what
+        };
+        let item = StackItem { chosen: None, event_amount: None, kind: StackKind::Spell, object: bolt,
+            ability: AbilityRef { card: game.chars(bolt).card, index: 0 }, controller: me, inline_targets: [Target::None; 16],
+            target_count: 0, inline_spec_of: [0; 16], x: 0, kicked: 0, counted: 0, paid: 0, way: 0, modes: 0, choice: 0,
+            subject: Target::None, data: [0; 2], members: Default::default(), serial: 7, gift: None, shares: StackItem::NO_SHARES,
+            opponent_choosing: None, spill: 0, exile_instead: ExileInsteads::NONE, flashback: false, attacking: false, since: 0,
+            tapped_since: 0, copied: false, cast_known: u32::MAX, acquired: Acquired::OWN, instance: AbilityAcquisition::OWN,
+            words: Words::NONE };
+        game.state.stack_push(item);
+        assert_eq!(resolving(&mut game, 7, bolt), "", "the spell resolving pays for no cast of its own");
+        let cast = put(&mut game, "Lightning Bolt", Zone::STACK);
+        assert_eq!(resolving(&mut game, 7, cast), PAYS_FOR_CAST, "a spell the resolving one casts");
+        assert_eq!(resolving(&mut game, 7, bolt), "", "an older object on the stack is not the one proposed");
+        // The face-down permanent's real name is in no wire field of the prompt: `spell` is its handle, and every seat's view
+        // of it is what that seat may see.
+        let request = Request { id: 1, player: me, may_cancel: true, kind: RequestKind::PayCosts {
+            source: bears, total: ManaCost::ZERO, remaining: ManaCost::ZERO, options: Vec::new(), mana_abilities: true, announcing: false,
+            x: 0, most: 0, least: 0, loyalty: false, attackers: Vec::new(), blockers: None, life: 0, governs: "", assist: AssistStep::None, x_cost: None } };
+        let mut frame = Frame::new(FrameKind::Act { player: me });
+        frame.answers.push((Some(me), Answer::Act(Action::of(&ActionOption::on(ActionKind::ActivateAbility, bears, turn_up)))));
+        game.state.frame_push(frame);
+        let (payload, _) = prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt");
+        let PromptPayload::PayCostsPromptMessage(p) = payload else { panic!("a payment") };
+        assert_eq!(p.pays_for, PAYS_FOR_TURN_FACE_UP);
+        assert!(!serde_json::to_string(&p).unwrap().contains("Grizzly Bears"));
     }
 
     #[test]

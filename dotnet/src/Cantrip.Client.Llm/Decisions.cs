@@ -453,7 +453,7 @@ public sealed class Decisions
 
         return One(new Question
         {
-            Heading = prompt.XRemovesLoyalty ? $"You are activating −X of {spell}. How large is X?" : $"You are casting {spell}. How large is X?",
+            Heading = prompt.XRemovesLoyalty ? $"You are activating −X of {spell}. How large is X?" : $"{PaymentWords.Doing(prompt, spell)}. How large is X?",
             Note = prompt.XGoverns.Length > 0
                 ? "X is " + prompt.XGoverns + "; no mana is spent on it."
                 : prompt.XRemovesLoyalty

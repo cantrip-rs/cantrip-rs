@@ -129,7 +129,14 @@ X up to `MostAnnounced`), with the cost increases and reductions applied as the 
 choice of the targets still to come - never more than could be paid - and -1 where the engine can't say. `XMana` is what mana may be spent on X ("Spend only black mana on
 X", CR 107.3, 601.2h), empty where any may; `XManaOneEach` is Emblazoned Golem's "no more than one mana of each color", and
 `RemainingX` how much of `RemainingGeneric` is X's, which only `XMana` pays. Set for the announcement and the payment alike.
-Version 230.
+Version 230. `PaysFor` says what the payment - the announcement of X or the cost - is for (`PaysForKinds`): `Cast`, a spell
+being cast (CR 601.2) - by the action under way or an effect resolving, never a payment a resolving spell asks of its own;
+`Activation`, an activated ability being activated (CR 602.2), `Spell` then its source;
+`TurnFaceUp`, a face-down permanent being turned face up (CR 116.2b), `Spell` then the permanent; `SpecialAction`, another
+special action (CR 116.2); and empty for anything else (a cost to attack or block says so by `Attackers` and `Blockers`). A
+client words the payment by it - "cast with X = 2", "activated with X = 2", "turned face up with X = 1", and what Done takes
+back - never "cast" for what is not cast. It names no card: a face-down permanent's real name reaches only the seats whose
+view of it says it (`FaceDownName`). Version 257.
 
 **Choosing a number.** A resolving number choice with at most 256 values retains its existing modes prompt and answer.
 A wider range uses `ChooseNumberPromptMessage`: `Player`, `Source`, inclusive `Least` and `Most`, and `Heading`, answered

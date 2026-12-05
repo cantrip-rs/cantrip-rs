@@ -337,10 +337,8 @@ public sealed partial class MainPage
     private void FillLifeShort(GameClient client, PayCostsPromptMessage prompt, string name)
     {
         int have = client.View?.Players.FirstOrDefault(player => player.Seat == client.ActingSeat)?.Life ?? 0;
-        string shortOf = have < prompt.Life
-            ? $"the {prompt.Life} life is more than your {have}"
-            : $"you can't pay the {prompt.Life} life now";
-        const string gain = "activate a mana ability that gains life first";
+        string shortOf = PaymentWords.LifeShortOf(prompt, have);
+        const string gain = PaymentWords.GainLifeFirst;
 
         // What Done leads to: the payment refuses the life, and what it pays for is taken back (CR 601.2h, 733.1) - a cost to
         // attack or block takes the declaration back, which is made again (CR 508.1j, 509.1f).
@@ -358,16 +356,11 @@ public sealed partial class MainPage
         }
         else
         {
-            // An X spell's mana is paid at the X it was cast with (CR 601.2b, 107.3): the one this page announced for it.
-            string x = !prompt.HasX
-                ? string.Empty
-                : _announcedX is { } announced && announced.Spell == prompt.Spell
-                    ? $"  ·  cast with X = {announced.X}"
-                    : "  ·  cast with the X announced";
-            undone = $"{name} is taken back";
-            Prompt(
-                $"Pay for {name}",
-                $"your pool covers {prompt.Total}{x}  ·  {shortOf}  ·  {gain}  ·  Done takes {name} back");
+            // An X cost's mana is paid at the X the spell was cast or the ability activated with (CR 601.2b, 602.2b, 107.3): the
+            // one this page announced for it.
+            int? x = _announcedX is { } announced && announced.Spell == prompt.Spell ? announced.X : null;
+            (string title, string detail, undone) = PaymentWords.LifeShort(prompt, name, have, x);
+            Prompt(title, detail);
         }
 
         if (_actions.Confirm is { } done)
@@ -396,7 +389,7 @@ public sealed partial class MainPage
 
     private void FillPayment(GameClient client, PayCostsPromptMessage prompt)
     {
-        string name = client.Object(prompt.Spell)?.Name ?? "the spell";
+        string name = PaymentWords.Subject(client.Object(prompt.Spell));
         bool owing = AutoPlay.Owing(prompt);
 
         // A {C} still owed (CR 107.4c) is paid only with colorless mana.
@@ -596,7 +589,7 @@ public sealed partial class MainPage
         {
             _pass = () => Send(client, AnswerFor(confirm));
             AddButton("Okay", () => Send(client, AnswerFor(confirm)), primary: true).Tooltip =
-                (kicker ? $"Cast {Paid(prompt, prompt.X, prompt.KickerPaid)}" : $"Cast with X = {prompt.X}") + Suffix(PassKey);
+                (kicker ? $"Cast {Paid(prompt, prompt.X, prompt.KickerPaid)}" : PaymentWords.ConfirmX(prompt)) + Suffix(PassKey);
         }
         else
         {
