@@ -21,11 +21,13 @@ Bot1.Hand.Show and Tell.Cast
 Bot1.Choose(Primal Prayers)
 Bot1.Pass
 Bot2.Pass
-Bot1.Hand.Walking Ballista.Cast(X: 2; Ability: Pay {E})
+Bot1.Hand.Walking Ballista.Cast(Ability: Pay {E})
+! Bot1.Hand.Walking Ballista.Cast(X: 2; Ability: Pay {E})
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Energy = 1
-Bot1.Hand.Walking Ballista.Cast(X: 1; Ability: Pay {E})
+Bot1.Hand.Walking Ballista.Cast(Ability: Pay {E})
+! Bot1.Hand.Walking Ballista.Cast(X: 1; Ability: Pay {E})
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Energy = 0

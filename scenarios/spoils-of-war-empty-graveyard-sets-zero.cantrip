@@ -15,7 +15,8 @@ Bot1.Pass
 Bot1.Hand.Mox Jet.Cast
 Bot1.Pass
 Bot1.Battlefield.Mox Jet.Activate
-Bot1.Hand.Spoils of War.Cast(X: 0)
+Bot1.Hand.Spoils of War.Cast
+! Bot1.Hand.Spoils of War.Cast(X: 1)
 ? Bot1.Mana =
 Bot1.Pass
 Bot2.Pass

@@ -31,7 +31,8 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
 Bot1.Hand.Mystic Forge.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Library.Walking Ballista.Cast(X: 2; Ability: Pay {E})
+Bot1.Library.Walking Ballista.Cast(Ability: Pay {E})
+! Bot1.Library.Walking Ballista.Cast(X: 2; Ability: Pay {E})
 Bot1.Pass
 Bot2.Pass
 ! Bot1.Library.Mishra's Bauble.Cast(Ability: Pay {E})

@@ -33,6 +33,7 @@ Bot1.Battlefield.Gleemox.Activate(Color: Green)
 Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Hand.Soul Burn.Cast(Bot2; X: 2)
+Bot1.Choose(Confirm X)
 Bot1.Cancel
 Bot1.Hand.Soul Burn.Cast(Bot2; X: 1; Spend: B, R, G, G)
 Bot1.Pass

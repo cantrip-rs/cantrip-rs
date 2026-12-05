@@ -1,7 +1,7 @@
 # Omniscience: "You may cast spells from your hand without paying their mana costs" (CR 118.9). Bot1 puts it onto the
 # battlefield with Show and Tell on turn 1 and keeps {U}{B} floating (Mox Jet's black, the Island's blue). Walking Ballista
-# cast without paying its mana cost has X 0, the only legal choice (CR 107.3b): no X is announced, though the {U}{B} in the
-# pool could have paid X = 1 if the line's "X: 1" had been asked for, so it enters with no counters and dies (CR 704.5f),
+# cast without paying its mana cost has X 0, the only legal choice (CR 107.3b): no X is announced, so it can't be 1 (the
+# refusal), though the {U}{B} in the pool could have paid X = 1; it enters with no counters and dies (CR 704.5f),
 # and the pool is untouched. Bonecrusher Giant's Adventure, Stomp, is cast the same way, as that face (CR 715.3a), for nothing:
 # 2 damage to Bot2, and the card goes on its adventure. The pool still holds {U}{B} at the end: nothing was paid for either.
 
@@ -28,7 +28,8 @@ Bot1.Choose(Omniscience)
 Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Mox Jet.Activate
 ? Bot1.Mana = {U}{B}
-Bot1.Hand.Walking Ballista.Cast(X: 1; Ability: Without paying)
+Bot1.Hand.Walking Ballista.Cast(Ability: Without paying)
+! Bot1.Hand.Walking Ballista.Cast(X: 1; Ability: Without paying)
 ? Bot1.Mana = {U}{B}
 Bot1.Pass
 Bot2.Pass

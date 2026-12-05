@@ -54,6 +54,7 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Exile.Sowing Mycospawn.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
 Bot1.Cancel
 ? Exile = Sowing Mycospawn
 ? Bot1.Mana = {W}{U}{B}{B}{R}{R}

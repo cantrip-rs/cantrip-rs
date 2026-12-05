@@ -32,7 +32,8 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
 Bot1.Hand.Mind's Desire.Cast
 Bot1.Pass
 Bot2.Pass
-Bot1.Exile.Walking Ballista.Cast(X: 1)
+Bot1.Exile.Walking Ballista.Cast
+! Bot1.Exile.Walking Ballista.Cast(X: 1)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Battlefield.Walking Ballista = (absent)

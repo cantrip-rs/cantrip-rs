@@ -1,4 +1,4 @@
-# Rona's transform ability has no {X}: an X given with the activation changes nothing, so {5}{B} of the seven mana is paid ({B}, not 2 life) and one {U} stays in the pool. Transformed, Rona then puts the land Bot2 exiles at random onto Bot1's battlefield (CR 602.2b, 601.2f, 701.27a).
+# Rona's transform ability has no {X}: no X is announced with the activation (an X of 1 is refused), so {5}{B} of the seven mana is paid ({B}, not 2 life) and one {U} stays in the pool. Transformed, Rona then puts the land Bot2 exiles at random onto Bot1's battlefield (CR 602.2b, 601.2f, 701.27a).
 [Bot1 Deck]
 Black Lotus
 Mox Sapphire
@@ -31,7 +31,8 @@ Bot1.Battlefield.Mox Sapphire#1.Activate
 Bot1.Battlefield.Mox Sapphire#2.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Sapphire#3.Activate
-Bot1.Battlefield.Rona, Herald of Invasion.Activate(Ability: Transform; X: 1)
+Bot1.Battlefield.Rona, Herald of Invasion.Activate(Ability: Transform)
+! Bot1.Battlefield.Rona, Herald of Invasion.Activate(Ability: Transform; X: 1)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Mana = {U}

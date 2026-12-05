@@ -40,6 +40,7 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 ! Bot1.Hand.Into the Roil.Cast(Bot2.Battlefield.Island)
 Bot1.Hand.Into the Roil.Cast(Bot2.Battlefield.Ornithopter; Kicked: 1)
+Bot1.Choose(Confirm X)
 Bot1.Cancel
 Bot1.Hand.Into the Roil.Cast(Bot2.Battlefield.Ornithopter)
 Bot1.Pass
