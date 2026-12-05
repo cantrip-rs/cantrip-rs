@@ -9,6 +9,7 @@ import http.server
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -1132,11 +1133,13 @@ class MinedTargetsTest(unittest.TestCase):
             self.assertEqual([m for m, dry in served if not dry], [[str(root / "champions" / "gen0")]])
             self.assertEqual(generation.champion(root), (root / "champions" / "gen0").resolve())
         with tempfile.TemporaryDirectory() as tmp:
-            # An interrupted bootstrap: champions/gen0 copied, champions/current never made. `bootstrap` keeps that copy
-            # and serves it, so the preflight checks it, not models/gen0.
+            # A bootstrap that stopped after its copy, before making it current: champions/gen0 a whole copy of gen0's
+            # model, champions/current never made. `bootstrap` keeps that copy and serves it, so the preflight checks
+            # it, not models/gen0.
             root = root_with(Path(tmp), gens=())
-            (root / "champions" / "gen0").mkdir(parents=True)
-            (root / "champions" / "gen0" / "manifest.json").write_text("{}")
+            (root / "models" / "gen0" / "model.onnx").write_bytes(b"onnx")
+            (root / "champions").mkdir()
+            shutil.copytree(root / "models" / "gen0", root / "champions" / "gen0")
             served.clear()
             quietly(["--root", str(root), *gpu, "--preflight"], run=lambda *a, **k: "", InferenceServer=Server)
             self.assertEqual([m for m, dry in served if not dry], [[str(root / "champions" / "gen0")]])
@@ -1144,15 +1147,32 @@ class MinedTargetsTest(unittest.TestCase):
             served.clear()
             quietly(["--root", str(root), *gpu, "--stop-after", "build"], run=lambda *a, **k: "", InferenceServer=Server)
             self.assertEqual([m for m, dry in served if not dry], [[str(root / "champions" / "gen0")]])
-        with tempfile.TemporaryDirectory() as tmp:
-            # ... and a copy that never got its manifest is no model, whatever models/gen0 holds.
-            root = root_with(Path(tmp), gens=())
-            (root / "champions" / "gen0").mkdir(parents=True)
-            served.clear()
-            with self.assertRaises(SystemExit) as caught:
-                quietly(["--root", str(root), *gpu, "--preflight"], run=lambda *a, **k: "", InferenceServer=Server)
-            self.assertIn(f"the champion {root / 'champions' / 'gen0'} has no model", str(caught.exception.code))
-            self.assertEqual([m for m, dry in served if not dry], [])
+        for partial in ((), ("manifest.json",)):
+            with tempfile.TemporaryDirectory() as tmp:
+                # Issue #3811: a copy cut short by the code before it (no manifest, or a manifest and no model) is not
+                # the champion, whatever it holds: the preflight fails as the real run's bootstrap does, in its words,
+                # serving nothing, and neither removes it or makes anything current.
+                root = root_with(Path(tmp), gens=())
+                (root / "models" / "gen0" / "model.onnx").write_bytes(b"onnx")
+                (root / "champions" / "gen0").mkdir(parents=True)
+                for name in partial:
+                    shutil.copy2(root / "models" / "gen0" / name, root / "champions" / "gen0" / name)
+                refused = (f"{root / 'champions' / 'gen0'} is not a whole copy of {root / 'models' / 'gen0'}: an "
+                           "interrupted bootstrap's copy")
+                served.clear()
+                with self.assertRaises(SystemExit) as caught:
+                    quietly(["--root", str(root), *gpu, "--preflight"], run=lambda *a, **k: "", InferenceServer=Server)
+                why = str(caught.exception.code)
+                self.assertIn("preflight failed; nothing was run", why)
+                self.assertIn(refused, why)
+                self.assertNotIn("has no model", why)
+                self.assertEqual([m for m, dry in served if not dry], [])
+                with self.assertRaises(SystemExit) as caught:
+                    quietly(["--root", str(root), *gpu, "--stop-after", "build"], run=lambda *a, **k: "", InferenceServer=Server)
+                self.assertIn(refused, str(caught.exception.code))
+                self.assertEqual([m for m, dry in served if not dry], [])
+                self.assertEqual(sorted(p.name for p in (root / "champions" / "gen0").iterdir()), list(partial), "kept as it was")
+                self.assertFalse((root / "champions" / "current").exists())
         with tempfile.TemporaryDirectory() as tmp:
             # No champion and no gen0 to make one of: the preflight fails, as the real run would at its bootstrap - with
             # an interrupted bootstrap's copy too (`bootstrap` wants gen0's model before it looks at the copy), and

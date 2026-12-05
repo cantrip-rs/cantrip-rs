@@ -125,6 +125,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import filecmp
 import json
 import os
 import random
@@ -490,16 +491,60 @@ def seat_name(mode: str, budget) -> str:
     return f"{base}@{budget}" if budget not in (None, "", 0, "0") else base
 
 
-def bootstrap(root: Path, log=print) -> Path:
-    """The first champion: gen0's model, frozen under champions/ (pinned: champions are never retired)."""
-    if (c := champion(root)) is not None:
-        return c
+def copy_whole(src: Path, dest: Path, files: dict[str, str] | None = None):
+    """`src` copied to `dest` (which must not exist), with `files` (name: text) written in it: copied to a sibling
+    `DEST.tmp` (one left by an earlier copy removed first) and renamed into place, a rename being atomic on one volume,
+    so `dest` is never there half made, whenever the copy is interrupted."""
+    tmp = dest.with_name(dest.name + ".tmp")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    shutil.copytree(src, tmp)
+    for name, text in (files or {}).items():
+        (tmp / name).write_text(text, encoding="utf-8")
+    os.rename(tmp, dest)
+
+
+def same_tree(a: Path, b: Path) -> bool:
+    """Whether `b` holds what `a` does: the same files and directories, each file the same (`filecmp`: a copy's size
+    and time are its source's, as `copytree` keeps them, else its bytes are compared)."""
+    def entries(d: Path) -> dict[Path, bool]:
+        return {p.relative_to(d): p.is_dir() for p in d.rglob("*")}
+
+    ea, eb = entries(a), entries(b)
+    return ea == eb and all(is_dir or filecmp.cmp(a / rel, b / rel, shallow=True) for rel, is_dir in ea.items())
+
+
+def first_champion(root: Path) -> Path:
+    """The model `bootstrap` makes the first champion on a root with none, decided as it decides it and writing
+    nothing: `champions/gen0` where it is there already and is a whole copy of `models/gen0` (a bootstrap that stopped
+    after the copy, before making it current), else `models/gen0`, to be copied. A `champions/gen0` that is not a whole
+    copy is refused, never removed: no bootstrap of this code leaves one (it copies by a rename), so it is an older
+    bootstrap's copy cut short, or a root whose `current` was lost and whose gen0 changed since; a person decides which."""
     model = root / "models" / "gen0"
     if not (model / "manifest.json").exists():
         raise SystemExit(f"no champion and no {model}: train gen0 first (docs/ai-player-plan.md, 'Phase 2')")
     dest = root / "champions" / "gen0"
     if not dest.exists():
-        shutil.copytree(model, dest)
+        return model
+    if not same_tree(model, dest):
+        raise SystemExit(f"no champion (no {root / 'champions' / 'current'}), and {dest} is not a whole copy of {model}: "
+                         "an interrupted bootstrap's copy (from before #3811), or gen0's model changed since it was "
+                         f"copied. Nothing was changed; if it is not a champion to keep, remove {dest} and run again to "
+                         "bootstrap from gen0's model, else make champions/current name the champion")
+    return dest
+
+
+def bootstrap(root: Path, log=print) -> Path:
+    """The first champion: gen0's model, frozen under champions/ (pinned: champions are never retired). The copy is
+    renamed into place whole (`copy_whole`), so an interrupted bootstrap leaves at most a `champions/gen0.tmp`, removed
+    and copied again by the next."""
+    if (c := champion(root)) is not None:
+        return c
+    model = root / "models" / "gen0"
+    dest = root / "champions" / "gen0"
+    if first_champion(root) == model:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        copy_whole(model, dest)
     set_current(root, "gen0")
     history(root, dict(generation=0, accepted=True, verdict="bootstrap", note="gen0, the imitation model, is the first champion", at=now()))
     log(f"champion: gen0 (bootstrapped from {model})")
@@ -1609,11 +1654,17 @@ def main(argv=None):
     rec.data["mode"] = args.mode
     champ = root / "champions" / rec.data["champion"]
     # The model the champion's checks judge. A dry run (and `--preflight`) bootstraps nothing, so on a root with no
-    # champion yet it judges the one a real run's `bootstrap` would make, as `bootstrap` makes it: champions/gen0 if
-    # it is there already (an interrupted bootstrap's copy, which `bootstrap` keeps), else gen0's model, copied whole
-    # under the same name - where it is, never writing it under champions/.
+    # champion yet it judges the one a real run's `bootstrap` would make, as `bootstrap` decides it (`first_champion`):
+    # champions/gen0 if a whole copy of gen0's model is there already (a bootstrap that stopped before making it
+    # current), else gen0's model, copied whole under the same name - where it is, never writing it under champions/.
+    # What `bootstrap` would refuse, the preflight fails with, in its words.
     bootstrapping = args.dry_run and champion(root) is None and champ.name == "gen0"
-    judged = root / "models" / "gen0" if bootstrapping and not champ.exists() else champ
+    judged, unbootstrappable = champ, None
+    if bootstrapping:
+        try:
+            judged = first_champion(root)
+        except SystemExit as e:
+            unbootstrappable = str(e.code)
     log(f"generation {gen} in {gen_dir}; champion {champ.name}; {args.mode} mode")
     model_dir = root / "models" / f"gen{gen}"
     seed = gen * 10_000_000
@@ -1926,15 +1977,14 @@ def main(argv=None):
                 reanalyse_model(check=real)
             except SystemExit as e:
                 problems.append(str(e))
-        # The real run would stop at its bootstrap, which wants gen0's model even beside an earlier copy of it.
-        unbootstrappable = real and bootstrapping and not (root / "models" / "gen0" / "manifest.json").exists()
-        if unbootstrappable:
-            problems.append(f"no champion and no {root / 'models' / 'gen0'}: train gen0 first (docs/ai-training.md)")
+        # The real run would stop at its bootstrap: no gen0 model to make the first champion of, or a champions/gen0
+        # that is not a whole copy of it. Then there is no champion to serve.
+        if real and unbootstrappable:
+            problems.append(unbootstrappable)
         made = rec.data.setdefault("serving", {})
-        if real and server and "start" not in made and not rec.done("selfplay"):
+        if real and server and "start" not in made and not rec.done("selfplay") and not unbootstrappable:
             if not (judged / "manifest.json").exists():
-                if not unbootstrappable:
-                    problems.append(f"the champion {judged} has no model")
+                problems.append(f"the champion {judged} has no model")
             else:
                 try:
                     made["start"], _ = serving_check([judged], "start")
@@ -2990,11 +3040,14 @@ def main(argv=None):
                      mode=args.mode, at=now())
         if ok:
             dest = root / "champions" / f"gen{gen}"
-            if dest.exists():
-                shutil.rmtree(dest)
-            shutil.copytree(model_dir, dest)
-            (dest / "CHAMPION.json").write_text(json.dumps(entry, indent=1))
-            set_current(root, dest.name)
+            # Named current already (the driver stopped after that, before the stage was recorded): that copy was whole
+            # before it was named, and it is the champion served - never removed to be copied again. Otherwise a copy
+            # there is an interrupted promotion's, which nothing serves; the new one is renamed into place whole.
+            if champion(root) != dest.resolve():
+                if dest.exists():
+                    shutil.rmtree(dest)
+                copy_whole(model_dir, dest, {"CHAMPION.json": json.dumps(entry, indent=1)})
+                set_current(root, dest.name)
         history(root, entry)
         log(f"  {'accepted: gen' + str(gen) + ' is the champion' if ok else 'rejected: ' + champ.name + ' stays'}")
         return dict(accepted=ok, champion=f"gen{gen}" if ok else champ.name, rule=args.accept)

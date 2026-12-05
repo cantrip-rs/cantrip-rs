@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -309,42 +310,156 @@ class GenerationTest(unittest.TestCase):
             (root / "gen3" / "generation.json").write_text(json.dumps(dict(generation=3, stages={}, finished="then")))
             self.assertEqual(generation.next_generation(root), 4)
 
+    def gated_root(self, tmp: Path) -> Path:
+        """gen2 trained, exported and gated (its gate finished in the log, not recorded), against the champion gen0."""
+        root = root_with(tmp, gens=(1,))
+        champion = root / "champions" / "gen0"
+        (champion / "train").mkdir(parents=True)
+        (champion / "train" / "checkpoint.pt").write_bytes(b"x")
+        (champion / "manifest.json").write_text("{}")
+        (root / "champions" / "current").symlink_to("gen0")
+        model = root / "models" / "gen2"
+        (model / "train").mkdir(parents=True)
+        (model / "train" / "checkpoint.pt").write_bytes(b"x")
+        (model / "manifest.json").write_text("{}")
+        stages = {n: dict(done=True, seconds=1.0) for n in ("build", "selfplay", "train", "export", "parity")}
+        stages["selfplay"].update(games=4, simulations=8, lanes=1, games_per_hour=4.0, samples=40, visit_samples=8,
+                                  capped=0, dropped=0, fallbacks=0, first_player=0.5, seeds="1..5")
+        stages["train"].update(steps=10, seen=2560, init="gen0", window=[], value_mix=0.0, held_out=dict(value_mse=0.5))
+        stages["export"].update(model="models/gen2")
+        stages["parity"].update(summary="ok")
+        rec = generation.Record(root / "gen2", 2, False)
+        rec.data.update(stages=stages, champion="gen0")
+        rec.save()
+        (root / "gen2" / "logs").mkdir()
+        (root / "gen2" / "logs" / "gate.log").write_text(
+            "neural@64 against neural@64, 1200 games, rw-aggro vs ub-reanimator, shuffles from 20000001.\n" + GATE +
+            "\nneural@64/gen0: the network's 1 answers\nneural@64/gen2: the network's 1 answers\n")
+        return root
+
+    def promote_gen2(self, root: Path) -> str:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            generation.main(["--root", str(root), "--generation", "2", "--no-build", "--decks-dir", "", "--accept", "sprt",
+                             "--no-mine"])
+        return out.getvalue()
+
     def test_a_finished_gate_in_the_log_is_recorded_and_promoted(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = root_with(Path(tmp), gens=(1,))
-            champion = root / "champions" / "gen0"
-            (champion / "train").mkdir(parents=True)
-            (champion / "train" / "checkpoint.pt").write_bytes(b"x")
-            (champion / "manifest.json").write_text("{}")
-            (root / "champions" / "current").symlink_to("gen0")
-            model = root / "models" / "gen2"
-            (model / "train").mkdir(parents=True)
-            (model / "train" / "checkpoint.pt").write_bytes(b"x")
-            (model / "manifest.json").write_text("{}")
-            stages = {n: dict(done=True, seconds=1.0) for n in ("build", "selfplay", "train", "export", "parity")}
-            stages["selfplay"].update(games=4, simulations=8, lanes=1, games_per_hour=4.0, samples=40, visit_samples=8,
-                                      capped=0, dropped=0, fallbacks=0, first_player=0.5, seeds="1..5")
-            stages["train"].update(steps=10, seen=2560, init="gen0", window=[], value_mix=0.0, held_out=dict(value_mse=0.5))
-            stages["export"].update(model="models/gen2")
-            stages["parity"].update(summary="ok")
-            rec = generation.Record(root / "gen2", 2, False)
-            rec.data.update(stages=stages, champion="gen0")
-            rec.save()
-            (root / "gen2" / "logs").mkdir()
-            (root / "gen2" / "logs" / "gate.log").write_text(
-                "neural@64 against neural@64, 1200 games, rw-aggro vs ub-reanimator, shuffles from 20000001.\n" + GATE +
-                "\nneural@64/gen0: the network's 1 answers\nneural@64/gen2: the network's 1 answers\n")
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out):
-                generation.main(["--root", str(root), "--generation", "2", "--no-build", "--decks-dir", "", "--accept", "sprt",
-                                 "--no-mine"])
+            root = self.gated_root(Path(tmp))
+            out = self.promote_gen2(root)
             record = json.loads((root / "gen2" / "generation.json").read_text())
             self.assertTrue(record["stages"]["gate"]["done"])
             self.assertEqual((record["stages"]["gate"]["wins"], record["stages"]["gate"]["losses"]), (240, 188))
             self.assertTrue(record["stages"]["promote"]["accepted"])
-            self.assertIn("reusing the finished gate", out.getvalue())
+            self.assertIn("reusing the finished gate", out)
             self.assertEqual((root / "champions" / "current").resolve().name, "gen2")
             self.assertTrue((root / "champions" / "gen2" / "CHAMPION.json").exists())
+
+    def test_a_promotion_run_again_never_leaves_the_champion_half_copied(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # A promotion interrupted in its copy by the code before #3811: champions/gen2 half there, gen0 still
+            # current. Run again, the copy is replaced by a whole one, renamed into place.
+            root = self.gated_root(Path(tmp))
+            (root / "champions" / "gen2").mkdir()
+            (root / "champions" / "gen2" / "manifest.json").write_text("{}")
+            self.promote_gen2(root)
+            gen2 = root / "champions" / "gen2"
+            self.assertEqual(generation.champion(root), gen2.resolve())
+            self.assertEqual(sorted(p.name for p in gen2.iterdir()), ["CHAMPION.json", "manifest.json", "train"])
+            self.assertFalse(gen2.with_name("gen2.tmp").exists())
+        with tempfile.TemporaryDirectory() as tmp:
+            # A promotion that named its copy current and stopped before the stage was recorded: run again, the
+            # champion being served is kept as it is, never removed to be copied again.
+            root = self.gated_root(Path(tmp))
+            shutil.copytree(root / "models" / "gen2", root / "champions" / "gen2")
+            (root / "champions" / "gen2" / "CHAMPION.json").write_text("the first run's")
+            generation.set_current(root, "gen2")
+            with unittest.mock.patch.object(generation, "copy_whole", side_effect=AssertionError("copied again")):
+                self.promote_gen2(root)
+            self.assertTrue(json.loads((root / "gen2" / "generation.json").read_text())["stages"]["promote"]["accepted"])
+            self.assertEqual(generation.champion(root), (root / "champions" / "gen2").resolve())
+            self.assertEqual((root / "champions" / "gen2" / "CHAMPION.json").read_text(), "the first run's")
+
+    def bootstrap_root(self, tmp: Path) -> Path:
+        """gen0 trained and exported, nothing under champions/."""
+        root = root_with(tmp, gens=())
+        model = root / "models" / "gen0"
+        (model / "model.onnx").write_bytes(b"onnx" * 1000)
+        (model / "train").mkdir()
+        (model / "train" / "checkpoint.pt").write_bytes(b"pt" * 1000)
+        return root
+
+    def test_an_interrupted_bootstrap_leaves_nothing_that_passes_for_the_champion(self):
+        # Issue #3811. Killed inside its copy (Ctrl-C after some files): no champions/gen0 at all, only the
+        # temporary copy, which the next run removes and copies again.
+        copytree = shutil.copytree
+
+        def killed(src, dst, **kw):
+            def copy(s, d, **k):
+                if Path(s).name == "model.onnx":
+                    raise KeyboardInterrupt
+                return shutil.copy2(s, d, **k)
+
+            return copytree(src, dst, copy_function=copy, **kw)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.bootstrap_root(Path(tmp))
+            model, dest = root / "models" / "gen0", root / "champions" / "gen0"
+            with unittest.mock.patch.object(generation.shutil, "copytree", killed), self.assertRaises(KeyboardInterrupt):
+                generation.bootstrap(root, log=lambda *_: None)
+            self.assertFalse(dest.exists(), "no champions/gen0 half made")
+            self.assertTrue(dest.with_name("gen0.tmp").exists())
+            self.assertIsNone(generation.champion(root))
+            self.assertEqual(generation.first_champion(root), model, "the preflight judges gen0's model, to be copied")
+            self.assertEqual(generation.bootstrap(root, log=lambda *_: None), dest.resolve())
+            self.assertTrue(generation.same_tree(model, dest))
+            self.assertFalse(dest.with_name("gen0.tmp").exists(), "the leftover is gone")
+            self.assertEqual([r["verdict"] for r in json.loads((root / "champions" / "history.json").read_text())], ["bootstrap"])
+        with tempfile.TemporaryDirectory() as tmp:
+            # Stopped after the rename, before champions/current: the copy is whole, and the next run makes it current
+            # as it is.
+            root = self.bootstrap_root(Path(tmp))
+            model, dest = root / "models" / "gen0", root / "champions" / "gen0"
+            with unittest.mock.patch.object(generation, "set_current", side_effect=KeyboardInterrupt), \
+                    self.assertRaises(KeyboardInterrupt):
+                generation.bootstrap(root, log=lambda *_: None)
+            self.assertTrue(generation.same_tree(model, dest))
+            self.assertIsNone(generation.champion(root))
+            self.assertEqual(generation.first_champion(root), dest)
+            with unittest.mock.patch.object(generation, "copy_whole", side_effect=AssertionError("copied again")):
+                self.assertEqual(generation.bootstrap(root, log=lambda *_: None), dest.resolve())
+        for cut in ({"manifest.json"}, {"manifest.json", "model.onnx", "train"}):
+            with tempfile.TemporaryDirectory() as tmp:
+                # The code before #3811 copied in place: a copy it left half made, with no champions/current (here
+                # with no model, or with the model cut short and no checkpoint), is refused, and kept as it is.
+                root = self.bootstrap_root(Path(tmp))
+                model, dest = root / "models" / "gen0", root / "champions" / "gen0"
+                dest.mkdir(parents=True)
+                shutil.copy2(model / "manifest.json", dest / "manifest.json")
+                if "model.onnx" in cut:
+                    (dest / "model.onnx").write_bytes(b"onnx" * 10)
+                    (dest / "train").mkdir()
+                before = sorted((str(p.relative_to(dest)), p.is_dir() or p.read_bytes()) for p in dest.rglob("*"))
+                for check in (generation.first_champion, generation.bootstrap):
+                    with self.assertRaises(SystemExit) as caught:
+                        check(root)
+                    self.assertIn(f"{dest} is not a whole copy of {model}", str(caught.exception.code))
+                self.assertEqual(sorted((str(p.relative_to(dest)), p.is_dir() or p.read_bytes()) for p in dest.rglob("*")), before)
+                self.assertIsNone(generation.champion(root))
+                self.assertFalse((root / "champions" / "history.json").exists())
+
+    def test_a_root_with_a_champion_is_bootstrapped_as_before(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # champions/current names the champion: kept, whatever models/gen0 or champions/gen0 holds.
+            root = self.bootstrap_root(Path(tmp))
+            (root / "champions" / "gen0").mkdir(parents=True)
+            (root / "champions" / "gen0" / "manifest.json").write_text("{}")
+            generation.set_current(root, "gen0")
+            with unittest.mock.patch.object(generation, "copy_whole", side_effect=AssertionError("copied")):
+                self.assertEqual(generation.bootstrap(root, log=lambda *_: None), (root / "champions" / "gen0").resolve())
+            self.assertEqual(sorted(p.name for p in (root / "champions" / "gen0").iterdir()), ["manifest.json"])
+            self.assertFalse((root / "champions" / "history.json").exists())
 
     def test_current_moves_from_champion_to_champion(self):
         with tempfile.TemporaryDirectory() as tmp:

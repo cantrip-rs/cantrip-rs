@@ -224,7 +224,11 @@ python -m cantrip_ai.export --checkpoint ../../ai-data/models/gen0/train/checkpo
 
 `python ai/shards.py --check DIR` checks that every recorded answer is legal. One epoch of 12,000 games is about 3.8 M
 samples: about 2.5 hours on 10 CPU threads, and under an hour on a GPU. The first generation copies `models/gen0` to
-`champions/gen0` and makes it current.
+`champions/gen0` and makes it current. A champion (this one, and each one a gate promotes) is copied to
+`champions/NAME.tmp` and renamed into place, so an interrupted copy leaves only the `.tmp`, which the next run removes
+and copies again. A `champions/gen0` with no `champions/current` is made current only if it is a whole copy of
+`models/gen0`; one that is not (a bootstrap interrupted before this was so) stops the run, naming it, and nothing is
+removed: delete it to bootstrap again.
 
 ## Running generations
 
@@ -492,8 +496,9 @@ After the build, before anything is played, the driver checks (`--no-preflight` 
 - **the champion's parity**, with the GPU server: the champion served with the serving options, falling back as the
   parity stage does ("Parity, and what a generation serves with"); self-play serves with what passed. On a root
   with no champion yet, `--preflight` (which bootstraps nothing) checks the model the real run then makes the first
-  champion: `champions/gen0` if an interrupted bootstrap left it there, else gen0's model in `models/gen0`; with
-  no gen0 model, it fails as that run would.
+  champion: `champions/gen0` if an interrupted bootstrap left a whole copy there, else gen0's model in
+  `models/gen0`; with no gen0 model, or a `champions/gen0` that is not a whole copy of it, it fails as that run
+  would.
 
 - **the mined targets** the mining window should hold ("When a stage fails"): an earlier generation whose mine or
   mined stage failed under this driver refuses here, unless `--allow-data-failure`.
