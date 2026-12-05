@@ -1,0 +1,76 @@
+# Kaalia of the Vast attacks Bot2, and its trigger puts Segovian Angel from Bot1's hand onto the battlefield tapped and
+# attacking Bot2: the Angel deals its combat damage, though it came this turn. Only an Angel, Demon or Dragon creature card is
+# offered: not Grizzly Bears (a creature card of none of the three types), and not Crib Swap, a Kindred instant whose
+# changeling makes it every creature type, an Angel among them (CR 702.73a) - but it is no creature card. Bot2's Serra Angel
+# stays in Bot2's hand: the card comes from "your hand". Curse of Predation on Bot2 shows the Angel was never declared as an
+# attacker (CR 508.4, the rulings): Kaalia's attack puts a +1/+1 counter on Kaalia, and the Angel gets none.
+# Kaalia's cost is pinned by an exact pool (Mox Emerald's {G} paying its {1}) and its colors, its stats, flying and its type
+# line by the dump.
+# Kaalia of the Vast {1}{R}{W}{B}: Legendary Creature - Human Cleric 2/2
+#   Flying
+#   Whenever Kaalia attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.
+
+[Bot1 Deck]
+Kaalia of the Vast
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Curse of Predation
+Grizzly Bears
+Crib Swap
+Segovian Angel
+Mountain x20
+
+[Bot2 Deck]
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kaalia of the Vast.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Curse of Predation.Cast(Bot2)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Kaalia of the Vast > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Crib Swap)
+! Bot1.Choose(Bot2.Hand.Serra Angel)
+Bot1.Choose(Segovian Angel)
+? Combat.Attackers = Kaalia of the Vast > Bot2; Segovian Angel > Bot2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Serra Angel.Power = 4
+Bot1.Hand = Crib Swap; Grizzly Bears
+Bot1.Battlefield.Segovian Angel.Tapped = true
+Bot1.Battlefield.Segovian Angel.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Kaalia of the Vast.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kaalia of the Vast.Power = 3
+Bot1.Battlefield.Kaalia of the Vast.Toughness = 3
+Bot1.Battlefield.Kaalia of the Vast.Keywords = Flying
+Bot1.Battlefield.Kaalia of the Vast.Colors = Black; Red; White
+Bot1.Battlefield.Kaalia of the Vast.ManaValue = 4
+Bot1.Battlefield.Kaalia of the Vast.Types = Creature
+Bot1.Battlefield.Kaalia of the Vast.Supertypes = Legendary
+Bot1.Battlefield.Kaalia of the Vast.Subtypes = Cleric; Human

@@ -1,0 +1,59 @@
+# In a game of three, the card Kaalia of the Vast's trigger puts onto the battlefield attacks "that opponent", the one
+# Kaalia attacked (CR 508.4): on turn 4 Kaalia attacks Bot3, and Renegade Demon enters attacking Bot3, not Bot2, and deals
+# Bot3 its 5. On turn 7 Kaalia attacks Bot3 again and Bot3 leaves the game with the trigger on the stack: Bot1 may still put
+# Scion of Ugin onto the battlefield, tapped, but it is no attacking creature: the player it would attack is no longer in
+# the game (CR 506.3c, 508.4a; the 2020-08-07 ruling). Kaalia, declared as an attacker of Bot3, is still listed attacking.
+# Kaalia of the Vast {1}{R}{W}{B}: Legendary Creature - Human Cleric 2/2
+#   Flying
+#   Whenever Kaalia attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.
+
+[Bot1 Deck]
+Kaalia of the Vast
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Renegade Demon
+Scion of Ugin
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kaalia of the Vast.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Kaalia of the Vast > Bot3)
+Bot1.Choose(Renegade Demon)
+? Combat.Attackers = Kaalia of the Vast > Bot3; Renegade Demon > Bot3
+[T4 Bot1.Main2]
+? Bot3.Life = 13
+? Bot2.Life = 20
+[T7 Bot1.Main1]
+Bot1.Attack(Kaalia of the Vast > Bot3)
+Bot1.Pass
+Bot3.Concede
+Bot1.Choose(Scion of Ugin)
+? Combat.Attackers = Kaalia of the Vast > Bot3
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Scion of Ugin.Tapped = true
+Bot1.Hand = Mountain; Mountain; Mountain

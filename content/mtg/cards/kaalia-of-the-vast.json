@@ -1,0 +1,11 @@
+{
+  "name": "Kaalia of the Vast",
+  "manaCost": "{1}{R}{W}{B}",
+  "type": "Legendary Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever Kaalia attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,55 @@
+# Kaalia of the Vast's "you may" is answered both ways. On turn 3 Bot1 holds Segovian Angel and chooses no card: the Angel
+# stays in hand and Kaalia attacks alone. On turn 5 Bot1's hand holds no Angel, Demon or Dragon creature card (Grizzly Bears
+# and a Mountain), and Bot1 is still asked: being asked tells the other players nothing of the hand (CR 400.2), so the
+# question is never skipped for want of a card to choose.
+# Kaalia of the Vast {1}{R}{W}{B}: Legendary Creature - Human Cleric 2/2
+#   Flying
+#   Whenever Kaalia attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.
+
+[Bot1 Deck]
+Kaalia of the Vast
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Segovian Angel
+Grizzly Bears
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kaalia of the Vast.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kaalia of the Vast > Bot2)
+Bot1.Choose()
+? Combat.Attackers = Kaalia of the Vast > Bot2
+? Bot1.Hand = Grizzly Bears; Mountain; Segovian Angel
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Segovian Angel.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand = Grizzly Bears; Mountain; Mountain
+Bot1.Attack(Kaalia of the Vast > Bot2)
+Bot1.Choose()
+? Combat.Attackers = Kaalia of the Vast > Bot2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand = Grizzly Bears; Mountain; Mountain
