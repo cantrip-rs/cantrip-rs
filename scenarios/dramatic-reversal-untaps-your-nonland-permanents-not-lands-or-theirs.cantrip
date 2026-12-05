@@ -1,0 +1,67 @@
+# Dramatic Reversal: "Untap all nonland permanents you control." On turn 3 Bot1 has Muck Rats (a creature, not an artifact)
+# tapped from attacking, Mox Jet and Island tapped in the first main phase, and Seat of the Synod (an artifact land) and Mox
+# Sapphire tapped to pay {1}{U} exactly (the pool is empty after the cast). Cast as an instant in the declare attackers step,
+# it untaps the creature and both Moxen together - the Mox that paid for it included - and neither the Island nor Seat of the
+# Synod: an artifact land is a land, so not a nonland permanent, though it is also an artifact (CR 701.26b); the untapped Rats
+# still deal their damage. Bot2's Mox Ruby, tapped on Bot2's own turn, stays tapped: the spell reads only what its caster
+# controls.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Muck Rats
+Dramatic Reversal
+Seat of the Synod
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Muck Rats.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Seat of the Synod.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Attack(Muck Rats > Bot2)
+Bot1.Battlefield.Seat of the Synod.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Battlefield.Muck Rats.Tapped = true
+? Bot1.Battlefield.Mox Jet.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot1.Hand.Dramatic Reversal.Cast
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+? Bot1.Battlefield.Seat of the Synod.Tapped = true
+? Step = Attackers
+Bot1.Pass
+Bot2.Pass
+? Step = Attackers
+? Bot1.Battlefield.Muck Rats.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Dramatic Reversal
+Bot1.Battlefield.Muck Rats.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Seat of the Synod.Tapped = true
+Bot2.Battlefield.Mox Ruby.Tapped = true
+Bot2.Life = 19

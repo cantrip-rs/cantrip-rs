@@ -1,0 +1,6 @@
+{
+  "name": "Dramatic Reversal",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Untap all nonland permanents you control."
+}
