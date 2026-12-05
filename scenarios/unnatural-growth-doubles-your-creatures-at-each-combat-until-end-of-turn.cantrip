@@ -1,0 +1,75 @@
+# Unnatural Growth {1}{G}{G}{G}{G}: "At the beginning of each combat, double the power and toughness of each creature you
+# control until end of turn" (CR 701.10a-b, 603.2, 611.2a). On turn 1 five mana with only three green, {G}{G}{G}{W}{U}, does not
+# cast it; with a fourth {G} it is cast, the {W} paying the generic and the {U} left. At Bot1's combat its
+# Memnite becomes 2/2. The Ornithopter cast in the second main phase is not one the ability doubled, and stays 0/2; the
+# doubling ends with the turn. At Bot2's own combat on turn 2 it triggers again ("each combat"): Bot1's Memnite 2/2 and
+# Ornithopter 0/4, while Bot2's Memnite, which Bot1 does not control, stays 1/1. On turn 3 everything is back as printed.
+
+[Bot1 Deck]
+Unnatural Growth
+Black Lotus
+Mox Emerald
+Mox Pearl
+Memnite
+Ornithopter
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Unnatural Growth.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Unnatural Growth.Cast
+Bot1.Pass
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Memnite.Power = 1
+[T1 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T1 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,51 @@
+# Unnatural Growth: "At the beginning of each combat, double the power and toughness of each creature you control until end of
+# turn." The ruling: with two Unnatural Growths each ability applies on its own, so a 1/1 Memnite becomes 2/2 when the first
+# resolves and 4/4 when the second does - each reads the power and toughness the creature has as it resolves (CR 701.10a-b,
+# 608.2h). Both are cast on turn 1 off three Black Lotuses and a Mox Pearl.
+
+[Bot1 Deck]
+Unnatural Growth
+Unnatural Growth
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unnatural Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Unnatural Growth.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4

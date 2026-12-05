@@ -1,0 +1,6 @@
+{
+  "name": "Unnatural Growth",
+  "manaCost": "{1}{G}{G}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each combat, double the power and toughness of each creature you control until end of turn."
+}

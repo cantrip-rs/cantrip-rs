@@ -1,0 +1,48 @@
+# Unnatural Growth: "At the beginning of each combat, double the power and toughness of each creature you control until end of
+# turn." A creature whose power is below 0 when it is doubled gets -X/-0 for the difference between 0 and its power (CR
+# 701.10c): at Bot1's combat on turn 1 it answers the trigger with Marsh Gas, so its Memnite is -1/1 when the ability resolves
+# and becomes -2/2 - not left at -1 as though a negative power doubled to nothing, while its toughness of 1 is doubled up.
+
+[Bot1 Deck]
+Unnatural Growth
+Black Lotus
+Mox Emerald
+Mox Jet
+Memnite
+Marsh Gas
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Unnatural Growth.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marsh Gas.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = -1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = -2
+Bot1.Battlefield.Memnite.Toughness = 2
