@@ -1,0 +1,42 @@
+# Fleshbag Marauder: a player with no creature sacrifices nothing, and nothing else happens to them (unlike Plaguecrafter,
+# the text has no "each player who can't"; CR 701.21a, 101.3). Bot1's only creature is the Marauder, so Bot1 must
+# sacrifice it (the ruling of 2020-11-10) and keeps its Moxen. Bot2 controls only Mox Pearl, an artifact, which stays;
+# Bot2's hand keeps every card: seven and the turn-2 draw, less the Mox.
+
+[Bot1 Deck]
+Fleshbag Marauder
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp x3
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Island x6
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fleshbag Marauder.Cast
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Fleshbag Marauder
+Bot2.Battlefield = Mox Pearl
+Bot2.Graveyard =
+Bot2.Hand.Count = 7

@@ -1,0 +1,8 @@
+{
+  "name": "Fleshbag Marauder",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature enters, each player sacrifices a creature of their choice."
+}

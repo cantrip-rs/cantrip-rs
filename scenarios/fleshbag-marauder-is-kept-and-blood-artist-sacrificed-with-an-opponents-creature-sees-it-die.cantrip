@@ -1,0 +1,56 @@
+# Fleshbag Marauder's enter trigger: Bot1 keeps the Marauder and sacrifices Blood Artist instead, and Bot2 sacrifices Memnite,
+# keeping Ornithopter. The choices are made in turn order and then all the creatures are sacrificed at once (CR 101.4, 701.21a,
+# the ruling of 2020-11-10), so Blood Artist, dying with Memnite, looks back (CR 603.10a) and triggers for itself and for
+# Memnite: two triggers, each targeting Bot2, who loses 2 while Bot1 gains 2.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Blood Artist
+Fleshbag Marauder
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Artist.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fleshbag Marauder.Cast
+Bot1.Pass
+Bot1.Choose(Blood Artist)
+Bot2.Choose(Memnite)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Fleshbag Marauder; Mox Jet; Swamp; Swamp
+Bot1.Graveyard = Blood Artist
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Memnite
+Bot2.Life = 18
+Bot1.Life = 22
