@@ -1,0 +1,70 @@
+# Artisan of Kozilek: the cast trigger's "you may", asked as it resolves (CR 603.5), declined leaves Memnite, its only
+# target, in Bot1's graveyard. On turn 5 Artisan attacks: "Annihilator 2 (Whenever this creature attacks, defending player sacrifices two
+# permanents of their choice.)" (CR 702.86a) - Bot2, the defending player, picks two of its four permanents, Island and
+# Mox Sapphire, before blockers (the ruling), and takes 10.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Entomb
+Black Lotus
+Black Lotus
+Artisan of Kozilek
+Memnite
+Swamp x10
+
+[Bot2 Deck]
+Island
+Island
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Artisan of Kozilek.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus; Black Lotus; Entomb; Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Artisan of Kozilek > Bot2)
+Bot2.Choose(Island#1; Mox Sapphire)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Island; Mox Pearl
+Bot2.Life = 10
+Bot1.Battlefield.Artisan of Kozilek.Power = 10
+Bot1.Battlefield.Artisan of Kozilek.Toughness = 9
+Bot1.Battlefield.Memnite = (absent)
