@@ -36,4 +36,28 @@ public sealed class ManaCostTests
         Assert.True(cost.Hybrid[0].PaidWithColorless);
         Assert.Null(cost.Hybrid[0].GenericCost);
     }
+
+    /// <summary>
+    /// Tamiyo, Compleated Sage's {2}{G}{G/U/P}{U} (CR 107.4f): the hybrid Phyrexian symbol is paid with one green or one blue
+    /// mana or 2 life, counts 1 toward the mana value (CR 202.3g) and is both its colors; written back as printed, and kept
+    /// with its life way when mana of any type may pay it.
+    /// </summary>
+    [Fact]
+    public void HybridPhyrexianIsEitherColorOrTwoLife()
+    {
+        ManaCost cost = ManaCost.Parse("{2}{G}{G/U/P}{U}");
+
+        Assert.Equal(5, cost.ManaValue);
+        Assert.Equal([ManaColor.Blue, ManaColor.Green], cost.Colors);
+        Assert.Equal("{2}{G}{U}{G/U/P}", cost.ToString());
+        ManaSymbol symbol = Assert.Single(cost.Hybrid);
+        Assert.Equal(ManaSymbol.HybridPhyrexian(ManaColor.Green, ManaColor.Blue), symbol);
+        Assert.NotEqual(ManaSymbol.Hybrid(ManaColor.Green, ManaColor.Blue), symbol);
+        Assert.Equal(2, symbol.LifeCost);
+        Assert.True(symbol.Accepts(ManaColor.Green));
+        Assert.True(symbol.Accepts(ManaColor.Blue));
+        Assert.False(symbol.Accepts(ManaColor.Red));
+        Assert.Equal(2, Assert.Single(cost.AnyType().Hybrid).LifeCost);
+        Assert.Throws<ManaCostFormatException>(() => ManaCost.Parse("{G/G/P}"));
+    }
 }

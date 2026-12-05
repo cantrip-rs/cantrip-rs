@@ -284,7 +284,7 @@ public static class Announcement
 
         /// <summary>
         /// As the server writes a cost: each {X}, the generic mana (or {0} for nothing at all), hybrid symbols, then two-generic
-        /// hybrids, Phyrexian symbols, and the coloured and colorless ones in WUBRGC order.
+        /// hybrids, Phyrexian symbols, hybrid Phyrexian ones, and the coloured and colorless ones in WUBRGC order.
         /// </summary>
         public override string ToString()
         {
@@ -305,8 +305,9 @@ public static class Announcement
 
         private static int Rank(string symbol) =>
             symbol.StartsWith("2/", StringComparison.Ordinal) ? 1
+            : symbol.Length == 5 && symbol.EndsWith("/P", StringComparison.Ordinal) ? 3
             : symbol.EndsWith("/P", StringComparison.Ordinal) ? 2
             : symbol.Contains('/', StringComparison.Ordinal) ? 0
-            : 3 + Math.Max(0, "WUBRGC".IndexOf(symbol[0], StringComparison.Ordinal));
+            : 4 + Math.Max(0, "WUBRGC".IndexOf(symbol[0], StringComparison.Ordinal));
     }
 }

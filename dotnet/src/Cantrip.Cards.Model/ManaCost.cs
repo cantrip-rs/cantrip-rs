@@ -21,7 +21,8 @@ public enum ManaColor
 /// round-tripping imported data, but it is never the source of truth.
 /// </para>
 /// <para>
-/// Generic, single-color, colorless, hybrid (two-color and monocolored, {2/W} and {C/W}), Phyrexian, and {X} symbols are
+/// Generic, single-color, colorless, hybrid (two-color and monocolored, {2/W} and {C/W}), Phyrexian (and hybrid Phyrexian,
+/// {G/U/P}), and {X} symbols are
 /// modelled so far. Snow slots in as another symbol kind without disturbing callers that ask for
 /// <see cref="ManaValue"/> or <see cref="Colors"/>.
 /// </para>
@@ -313,6 +314,19 @@ public sealed class ManaCost
             return;
         }
 
+        // A hybrid Phyrexian mana symbol, {G/U/P} (CR 107.4f): one mana of either of its colors, or 2 life, pays it.
+        if (symbol.Length == 5 && symbol[1] == '/' && symbol[3] == '/' && symbol[4] == 'P'
+            && ColorOf(symbol[0]) is { } one && ColorOf(symbol[2]) is { } other)
+        {
+            if (one == other)
+            {
+                throw new ManaCostFormatException(input, position, $"'{{{symbol}}}' names the same color twice.");
+            }
+
+            cost.Hybrid.Add(ManaSymbol.HybridPhyrexian(one, other));
+            return;
+        }
+
         // A monocolored hybrid symbol, {2/W} or {C/W} (CR 107.4e): one mana of its color, or two generic mana or one
         // colorless mana.
         if (symbol.Length == 3 && symbol[1] == '/' && symbol[0] is ('2' or 'C') && ColorOf(symbol[2]) is { } mono)
@@ -499,6 +513,19 @@ public readonly record struct ManaSymbol(ManaWay First, ManaWay Second)
         new(ManaWay.Colored(color), ManaWay.Life(2));
 
     /// <summary>
+    /// A hybrid Phyrexian mana symbol, {G/U/P} (CR 107.4f): one mana of either of its colors, or 2 life, pays it, and it is
+    /// both colors. A two-color hybrid symbol with a third way, <see cref="Third"/>, its life. Printed colors first.
+    /// </summary>
+    public static ManaSymbol HybridPhyrexian(ManaColor first, ManaColor second) =>
+        new(ManaWay.Colored(first), ManaWay.Colored(second)) { Third = ManaWay.Life(2) };
+
+    /// <summary>
+    /// A third printed way to pay it, after <see cref="First"/> and <see cref="Second"/>: a hybrid Phyrexian symbol's life
+    /// (CR 107.4f). None for every other symbol, which has two.
+    /// </summary>
+    public ManaWay? Third { get; init; }
+
+    /// <summary>
     /// A monocolored hybrid symbol, {2/W} (CR 107.4e): one mana of its color, or two generic mana, pays it. It is its
     /// color, and counts 2 toward mana value (CR 202.3f). Printed generic half first.
     /// </summary>
@@ -562,9 +589,12 @@ public readonly record struct ManaSymbol(ManaWay First, ManaWay Second)
     }
 
     /// <summary>The life that pays this symbol instead of mana (CR 107.4f), or null when it has no such way.</summary>
-    public int? LifeCost => First.Kind == ManaWayKind.Life ? First.Amount : Second.Kind == ManaWayKind.Life ? Second.Amount : null;
+    public int? LifeCost => First.Kind == ManaWayKind.Life ? First.Amount
+        : Second.Kind == ManaWayKind.Life ? Second.Amount
+        : Third is { Kind: ManaWayKind.Life } third ? third.Amount
+        : null;
 
-    public override string ToString() => $"{First}/{Second}";
+    public override string ToString() => Third is { } third ? $"{First}/{Second}/{third}" : $"{First}/{Second}";
 }
 
 /// <summary>A mana cost string could not be parsed.</summary>

@@ -107,6 +107,16 @@ public static class ManaSymbols
             return;
         }
 
+        // A hybrid Phyrexian symbol (CR 107.4f), {G/U/P}: the disc split between its two colours as a hybrid symbol's is,
+        // with the Phyrexian mark across the middle.
+        if (symbol.Length == 5 && symbol[1] == '/' && symbol[3] == '/' && symbol[4] == 'P'
+            && "WUBRG".Contains(symbol[0], StringComparison.Ordinal) && "WUBRG".Contains(symbol[2], StringComparison.Ordinal))
+        {
+            DrawSplitDisc(canvas, centre, diameter, symbol[..1], symbol[2..3]);
+            DrawGlyph(canvas, centre, Glyphs["P"], Math.Max(4, (int)MathF.Round(diameter * 0.62f)), Ink);
+            return;
+        }
+
         using (var disc = new SKPaint { Color = Fill(symbol), IsAntialias = true })
         {
             canvas.DrawCircle(centre, radius, disc);
@@ -146,6 +156,17 @@ public static class ManaSymbols
 
     private static void DrawHybrid(SKCanvas canvas, SKPoint centre, float diameter, string first, string second)
     {
+        DrawSplitDisc(canvas, centre, diameter, first, second);
+
+        int size = Math.Max(3, (int)MathF.Round(diameter * 0.4f));
+        float apart = diameter * 0.2f;
+        DrawGlyph(canvas, new SKPoint(centre.X - apart, centre.Y - apart), Glyphs[first], size, Ink);
+        DrawGlyph(canvas, new SKPoint(centre.X + apart, centre.Y + apart), Glyphs[second], size, Ink);
+    }
+
+    /// <summary>A disc of the first colour with its lower-right half the second, split corner to corner.</summary>
+    private static void DrawSplitDisc(SKCanvas canvas, SKPoint centre, float diameter, string first, string second)
+    {
         float radius = diameter / 2f;
 
         using (var disc = new SKPaint { Color = Fill(first), IsAntialias = true })
@@ -175,11 +196,6 @@ public static class ManaSymbols
             using var half = new SKPaint { Color = Fill(second), IsAntialias = true };
             canvas.DrawPath(path, half);
         }
-
-        int size = Math.Max(3, (int)MathF.Round(diameter * 0.4f));
-        float apart = diameter * 0.2f;
-        DrawGlyph(canvas, new SKPoint(centre.X - apart, centre.Y - apart), Glyphs[first], size, Ink);
-        DrawGlyph(canvas, new SKPoint(centre.X + apart, centre.Y + apart), Glyphs[second], size, Ink);
     }
 
     /// <summary>The loyalty shields (ms-loyalty-up, -down, -zero and -start upstream): a cost's, and the loyalty a planeswalker has.</summary>
