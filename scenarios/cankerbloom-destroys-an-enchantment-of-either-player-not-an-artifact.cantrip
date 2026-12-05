@@ -1,0 +1,58 @@
+# Cankerbloom, second mode: "Destroy target enchantment." Bot1 controls Fastbond and Bot2 controls Flood (both
+# enchantments, so the target is asked) and Mox Sapphire (an artifact): the Mox is refused, and Bot1 takes its own Fastbond,
+# which is destroyed (CR 701.8a) while Bot2's Flood stays. On turn 5 a second Cankerbloom destroys Bot2's Flood, the one
+# enchantment left: "target enchantment" is any player's.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Cankerbloom
+Fastbond
+Cankerbloom
+Plains x14
+
+[Bot2 Deck]
+Mox Sapphire
+Flood
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cankerbloom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cankerbloom.Activate
+Bot1.Modes(2)
+! Bot1.Target(Mox Sapphire)
+Bot1.Target(Fastbond)
+Bot2.Pass
+? Bot2.Battlefield = Flood; Mox Sapphire
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cankerbloom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cankerbloom.Activate
+Bot1.Modes(2)
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Cankerbloom; Fastbond; Cankerbloom
+Bot2.Graveyard = Flood
+Bot2.Battlefield = Mox Sapphire

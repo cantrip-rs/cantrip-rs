@@ -1,0 +1,8 @@
+{
+  "name": "Cankerbloom",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Phyrexian Fungus",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{1}, Sacrifice this creature: Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+}

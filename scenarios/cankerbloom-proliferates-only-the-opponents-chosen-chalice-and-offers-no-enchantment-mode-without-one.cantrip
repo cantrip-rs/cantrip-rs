@@ -1,0 +1,54 @@
+# Cankerbloom, third mode: "Proliferate." Bot1 and Bot2 each control an Everflowing Chalice with one charge counter, and
+# no enchantment is on the battlefield, so the second mode can't be chosen (CR 700.2a, 601.2c: no legal target) while the
+# third, which targets nothing, can. As it resolves Bot1 proliferates (CR 701.34a), choosing only Bot2's Chalice: it gets
+# one more charge counter, and Bot1's, not chosen, keeps one.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Cankerbloom
+Everflowing Chalice
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Everflowing Chalice
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cankerbloom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cankerbloom.Activate
+! Bot1.Modes(2)
+Bot1.Modes(3)
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Everflowing Chalice)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Cankerbloom
+Bot1.Graveyard.Cankerbloom.Power = 3
+Bot1.Graveyard.Cankerbloom.Toughness = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 2

@@ -1,0 +1,69 @@
+# Cankerbloom: "{1}, Sacrifice this creature: Choose one - Destroy target artifact. ..." On turn 1 Bot1 has {B}{R} in its
+# pool and its Mox Emerald still in hand, and can't cast the {1}{G} Cankerbloom; on turn 3 Mox Emerald and Mox Jet cast it,
+# leaving the pool empty. Its ability needs no tap, so it is activated at once with only Mox Ruby's {R}: the pool is
+# empty after it and the Cankerbloom is already in the graveyard while the ability waits on the stack (sacrificed as a
+# cost, CR 602.2b, 601.2h). The first mode refuses Bot2's Llanowar Elves (not an artifact) and takes its Ornithopter (an
+# artifact creature), which is destroyed (CR 701.8a). On turn 5 a second Cankerbloom takes Bot1's own Mox Jet: "target
+# artifact" is any player's.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Cankerbloom
+Mox Emerald
+Cankerbloom
+Plains x15
+
+[Bot2 Deck]
+Mox Emerald
+Ornithopter
+Llanowar Elves
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Cankerbloom.Cast(Mana: short)
+[Bot1.Main2]
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cankerbloom.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cankerbloom.Activate
+Bot1.Modes(1)
+! Bot1.Target(Llanowar Elves)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Graveyard = Cankerbloom
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cankerbloom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Cankerbloom.Activate
+Bot1.Modes(1)
+Bot1.Target(Mox Jet)
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Mox Jet; Cankerbloom; Cankerbloom
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Llanowar Elves; Mox Emerald
