@@ -40,11 +40,7 @@ pub fn pays(owed: &ManaCost, mana: Mana) -> bool {
     owed.plain_generic() > 0
         || owed.x_part() > 0 && owed.x_mana.may_pay(mana)
         || owed.symbols[mana as usize] > 0
-        || owed
-            .hybrid
-            .iter()
-            .flatten()
-            .any(|(a, b)| *a == mana || *b == mana)
+        || owed.hybrid.find(|(a, b)| a == mana || b == mana).is_some()
 }
 
 /// One answer towards paying a `PayCosts` request from the pool, as `plan` says (`AutoPay`): the X announced, then

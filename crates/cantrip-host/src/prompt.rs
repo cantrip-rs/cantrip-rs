@@ -579,7 +579,7 @@ fn x_mana_view(x_mana: XMana) -> Vec<ManaTypeView> {
 
 fn remaining_hybrid(cost: &ManaCost) -> Vec<HybridSymbolView> {
     let mut out = Vec::new();
-    for (a, b) in cost.hybrid.iter().flatten() {
+    for (a, b) in cost.hybrid.iter() {
         out.push(HybridSymbolView { colors: [a, b].iter().filter_map(|m| m.color()).map(color_view).collect(), life_cost: 0 });
     }
     for (i, &n) in cost.phyrexian.iter().enumerate() {

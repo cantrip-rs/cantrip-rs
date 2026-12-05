@@ -9,7 +9,7 @@ use cantrip_engine::*;
 
 fn less_u_or_r(_: &dyn Query, _: ObjectId, _: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
     match costed {
-        Costed::Spell(_) => CostDelta::less_mana(ManaCost { hybrid: [Some((Mana::U, Mana::R)), None, None, None, None, None], ..ManaCost::ZERO }),
+        Costed::Spell(_) => CostDelta::less_mana(ManaCost { hybrid: Hybrids::of(&[(Mana::U, Mana::R)]), ..ManaCost::ZERO }),
         _ => CostDelta::NONE,
     }
 }

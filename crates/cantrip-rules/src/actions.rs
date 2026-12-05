@@ -5433,7 +5433,7 @@ fn some_cast(
                             for &c in order {
                                 let spliced = cx.card(cx.s().obj(c).card);
                                 segments.push(spliced.spell.map_or(Vec::new(), |s| s.targets.to_vec()));
-                                splice = add_cost(splice, spliced.splice.unwrap_or(ManaCost::ZERO));
+                                splice = splice.plus(&spliced.splice.unwrap_or(ManaCost::ZERO));
                             }
                             let earlier = Earlier { modes: mask, x, kicks, paid, splice, spell: Some(obj) };
                             some_announcement(
@@ -6159,7 +6159,7 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
             if !can_pay_other(cx, source, player, &added) {
                 return false;
             }
-            cost = add_cost(cost, added.mana);
+            cost = cost.plus(&added.mana);
         }
         if changes {
             let added = deltas_as(cx, &a.changers, player, costed, None, targets, earlier).life;
@@ -6202,7 +6202,10 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
     let mut budget = ANNOUNCEMENT_BUDGET;
     for mask in masks {
         let cost = match (mask, modal) {
-            (Some(mask), Some(modal)) => modal_cost(modal, mask, pre),
+            (Some(mask), Some(modal)) => match modal_cost(modal, mask, pre) {
+                Some(cost) => cost,
+                None => continue,
+            },
             _ => pre,
         };
         // Targets the action announced, or none to choose: the total is judged once.
@@ -6261,8 +6264,7 @@ pub fn cast_total(game: &crate::Game, player: PlayerId, option: &ActionOption) -
         _ => face.cost,
     };
     let extra = face.additional_cost.map_or(ManaCost::ZERO, |extra| extra.total_mana());
-    let mut base = add_cost(base, extra);
-    base.x += extra.x;
+    let base = base.plus(&extra);
     if base.x > 0 {
         return None;
     }
@@ -6485,7 +6487,7 @@ fn change_any_announced(
 
 /// How many symbols of a reduction the payer splits as it is applied (CR 118.7e): its hybrid symbols, two-color and {2/C}.
 fn reduction_choices(less: &ManaCost) -> usize {
-    less.hybrid.iter().flatten().count() + less.twobrid.iter().map(|&n| n as usize).sum::<usize>()
+    less.hybrid.len() as usize + less.twobrid.iter().map(|&n| n as usize).sum::<usize>()
 }
 
 /// A reduction with each of its hybrid symbols split into the half the payer chose (CR 118.7e): `split[i]`, for the `i`th of
@@ -6495,10 +6497,10 @@ fn split_reduction(less: &ManaCost, split: &[bool]) -> ManaCost {
     if reduction_choices(less) == 0 {
         return *less;
     }
-    let mut out = ManaCost { hybrid: [None; 6], twobrid: [0; 5], ..*less };
+    let mut out = ManaCost { hybrid: Hybrids::NONE, twobrid: [0; 5], ..*less };
     let mut at = 0;
-    for (a, b) in less.hybrid.iter().flatten() {
-        let half = if split.get(at).copied().unwrap_or(false) { *b } else { *a };
+    for (a, b) in less.hybrid.iter() {
+        let half = if split.get(at).copied().unwrap_or(false) { b } else { a };
         out.symbols[half as usize] += 1;
         at += 1;
     }
@@ -6519,10 +6521,10 @@ fn split_reduction(less: &ManaCost, split: &[bool]) -> ManaCost {
 /// What a reduction could take off of each type, its hybrid symbols counted at both halves: the types whose hybrid
 /// symbols in the cost it could meet, however the payer splits it (`announce_hybrids`).
 fn reduction_reach(less: &ManaCost) -> ManaCost {
-    let mut out = ManaCost { hybrid: [None; 6], twobrid: [0; 5], ..*less };
-    for (a, b) in less.hybrid.iter().flatten() {
-        out.symbols[*a as usize] += 1;
-        out.symbols[*b as usize] += 1;
+    let mut out = ManaCost { hybrid: Hybrids::NONE, twobrid: [0; 5], ..*less };
+    for ((a, b), n) in less.hybrid.kinds() {
+        out.symbols[a as usize] += n;
+        out.symbols[b as usize] += n;
     }
     for (i, &n) in less.twobrid.iter().enumerate() {
         let m = Color::ALL[i].mana() as usize;
@@ -6535,7 +6537,7 @@ fn reduction_reach(less: &ManaCost) -> ManaCost {
 /// announcement it depends on: a hybrid, monocolored hybrid or Phyrexian symbol.
 fn any_announcement(cost: &ManaCost, less: &ManaCost, colored: &[u32; 5], f: &mut dyn FnMut(ManaCost) -> bool) -> bool {
     let typed = less.symbols.iter().chain(&less.phyrexian).chain(colored).any(|&n| n > 0);
-    let met = typed && (cost.hybrid.iter().any(Option::is_some) || cost.has_phyrexian())
+    let met = typed && (!cost.hybrid.is_empty() || cost.has_phyrexian())
         || (typed || less.generic > 0) && cost.twobrid != [0; 5];
     if !met {
         return f(*cost);
@@ -6772,7 +6774,7 @@ fn deltas_each(
 /// 118.7e-f): a colored, hybrid with a colored half, monocolored hybrid or Phyrexian symbol.
 fn spills_colored(less: &ManaCost) -> bool {
     less.symbols[..5].iter().chain(&less.phyrexian).chain(&less.twobrid).any(|&n| n > 0)
-        || less.hybrid.iter().flatten().any(|&(a, b)| a != Mana::C || b != Mana::C)
+        || less.hybrid.find(|(a, b)| a != Mana::C || b != Mana::C).is_some()
 }
 
 /// What the cost changes come to (CR 601.2f, `CostDelta`, summed): the mana they add, the mana they take off, the colored
@@ -6816,15 +6818,22 @@ fn order_losses(cost: &ManaCost, effects: &[CostDelta], split: &[bool]) -> Vec<u
     let symbols: [u32; 5] = std::array::from_fn(|c| cost.symbols[Color::ALL[c].mana() as usize]);
     let colored_symbols: u32 = symbols.iter().sum();
     // Each effect's colored reduction, split as the summed reduction is (`split_reduction`): two-color hybrid symbols in the
-    // order the effects were added, then {2/C} symbols color by color, each color's in the order of the effects.
-    let hybrids: usize = effects.iter().map(|e| e.less.hybrid.iter().flatten().count()).sum();
+    // summed reduction's order - by kind, in the order the kinds came, each kind's in the order of the effects - then {2/C}
+    // symbols color by color, each color's in the order of the effects.
+    let summed = effects.iter().fold(Hybrids::NONE, |h, e| h.plus(&e.less.hybrid));
+    let mut kind_at: Vec<((Mana, Mana), usize)> = Vec::new();
+    let mut start = 0usize;
+    for (pair, n) in summed.kinds() {
+        kind_at.push((pair, start));
+        start += n as usize;
+    }
+    let hybrids = start;
     let mut twobrid_at = [0usize; 5];
     let mut start = hybrids;
     for (c, at) in twobrid_at.iter_mut().enumerate() {
         *at = start;
         start += effects.iter().map(|e| e.less.twobrid[c] as usize).sum::<usize>();
     }
-    let mut hybrid_at = 0usize;
     // (colored only, the amount of each color it takes off at most), the amounts capped at the cost's symbols.
     let mut kinds: Vec<(bool, [u32; 5], u32)> = Vec::new();
     let mut put = |only: bool, amounts: [u32; 5]| {
@@ -6839,9 +6848,12 @@ fn order_losses(cost: &ManaCost, effects: &[CostDelta], split: &[bool]) -> Vec<u
     };
     for e in effects {
         let mut bits = Vec::new();
-        for _ in e.less.hybrid.iter().flatten() {
-            bits.push(split.get(hybrid_at).copied().unwrap_or(false));
-            hybrid_at += 1;
+        for (pair, n) in e.less.hybrid.kinds() {
+            let Some((_, at)) = kind_at.iter_mut().find(|(p, _)| *p == pair) else { continue };
+            for _ in 0..n {
+                bits.push(split.get(*at).copied().unwrap_or(false));
+                *at += 1;
+            }
         }
         for c in 0..5 {
             for _ in 0..e.less.twobrid[c] {
@@ -6897,18 +6909,16 @@ fn order_losses(cost: &ManaCost, effects: &[CostDelta], split: &[bool]) -> Vec<u
 }
 
 /// The two-color hybrid symbols of `cost` a reduction `less` meets: a symbol with a half of a type whose reduction the
-/// cost's plain symbols of that type do not absorb (CR 118.7c), by slot, with the types of its halves so met. How such a
-/// symbol was announced (CR 601.2b) decides whether the reduction takes it off or takes generic mana instead (or, a
-/// reduction of colored mana only, nothing: `reach_with_colored` counts those in `less`).
-fn met_hybrids(cost: &ManaCost, less: &ManaCost) -> Vec<(usize, Vec<Mana>)> {
+/// cost's plain symbols of that type do not absorb (CR 118.7c), by kind - how many of it the cost has - with the types of
+/// its halves so met. How such a symbol was announced (CR 601.2b) decides whether the reduction takes it off or takes
+/// generic mana instead (or, a reduction of colored mana only, nothing: `reach_with_colored` counts those in `less`).
+fn met_hybrids(cost: &ManaCost, less: &ManaCost) -> Vec<((Mana, Mana), u32, Vec<Mana>)> {
     let left = |m: Mana| reduction_of_type(less, m).saturating_sub(cost.symbols[m as usize]);
     cost.hybrid
-        .iter()
-        .enumerate()
-        .filter_map(|(slot, h)| {
-            let (a, b) = (*h)?;
+        .kinds()
+        .filter_map(|((a, b), n)| {
             let halves: Vec<Mana> = [a, b].into_iter().filter(|&m| left(m) > 0).collect();
-            (!halves.is_empty()).then_some((slot, halves))
+            (!halves.is_empty()).then_some(((a, b), n, halves))
         })
         .collect()
 }
@@ -7048,8 +7058,7 @@ fn announced_phyrexian(cost: ManaCost, reach: &ManaCost) -> Vec<ManaCost> {
 }
 
 /// `announcements`' hybrid Phyrexian symbols of `cost`: per pair, each number of them up to what `reach` could still take
-/// off of either of its colors announced as mana - its two-color hybrid symbol - the most first, and the rest left. A way
-/// whose symbols would not fit the cost's hybrid slots is none (`ManaCost::add_hybrid`).
+/// off of either of its colors announced as mana - its two-color hybrid symbol - the most first, and the rest left.
 fn announced_hybrid_phyrexian(cost: ManaCost, reach: &ManaCost) -> Vec<ManaCost> {
     let mut out = vec![cost];
     for i in 0..10 {
@@ -7062,10 +7071,11 @@ fn announced_hybrid_phyrexian(cost: ManaCost, reach: &ManaCost) -> Vec<ManaCost>
             .into_iter()
             .flat_map(|now| {
                 let most = k.min(u8::try_from(room_for(&now, reach, a) + room_for(&now, reach, b)).unwrap_or(u8::MAX));
-                (0..=most).rev().filter_map(move |j| {
+                (0..=most).rev().map(move |j| {
                     let mut way = now;
                     way.hybrid_phyrexian[i] -= j;
-                    (0..j).all(|_| way.add_hybrid((a, b))).then_some(way)
+                    way.hybrid.add((a, b), u32::from(j));
+                    way
                 })
             })
             .collect();
@@ -7073,30 +7083,36 @@ fn announced_hybrid_phyrexian(cost: ManaCost, reach: &ManaCost) -> Vec<ManaCost>
     out
 }
 
-/// `announcements`' two-color hybrid symbols of `cost` a reduction `less` meets (`met_hybrids`).
+/// `announcements`' two-color hybrid symbols of `cost` a reduction `less` meets (`met_hybrids`): of each kind met, each
+/// number announced as each half the reduction still has room for, the most first (of the first half, then the second),
+/// and the rest left. Symbols of a kind are alike, so each way is listed once, however many of them there are.
 fn announced_hybrids(cost: &ManaCost, less: &ManaCost) -> Vec<ManaCost> {
     let met = met_hybrids(cost, less);
     if met.is_empty() {
         return vec![*cost];
     }
-    fn go(less: &ManaCost, met: &[(usize, Vec<Mana>)], at: usize, now: ManaCost, out: &mut Vec<ManaCost>) {
-        let Some((slot, halves)) = met.get(at) else {
-            let mut done = now;
-            let kept: Vec<Option<(Mana, Mana)>> = done.hybrid.iter().copied().filter(Option::is_some).collect();
-            done.hybrid = [None; 6];
-            done.hybrid[..kept.len()].copy_from_slice(&kept);
-            out.push(done);
+    fn go(less: &ManaCost, met: &[((Mana, Mana), u32, Vec<Mana>)], at: usize, now: ManaCost, out: &mut Vec<ManaCost>) {
+        let Some((pair, n, halves)) = met.get(at) else {
+            out.push(now);
             return;
         };
-        for &m in halves {
-            if now.symbols[m as usize] < reduction_of_type(less, m) {
-                let mut next = now;
-                next.hybrid[*slot] = None;
-                next.symbols[m as usize] += 1;
+        let room = |cost: &ManaCost, m: Mana| reduction_of_type(less, m).saturating_sub(cost.symbols[m as usize]);
+        let first = halves[0];
+        for j in (0..=(*n).min(room(&now, first))).rev() {
+            let mut as_first = now;
+            as_first.hybrid.remove_n(*pair, j);
+            as_first.symbols[first as usize] += j;
+            let Some(&second) = halves.get(1) else {
+                go(less, met, at + 1, as_first, out);
+                continue;
+            };
+            for k in (0..=(n - j).min(room(&as_first, second))).rev() {
+                let mut next = as_first;
+                next.hybrid.remove_n(*pair, k);
+                next.symbols[second as usize] += k;
                 go(less, met, at + 1, next, out);
             }
         }
-        go(less, met, at + 1, now, out);
     }
     let mut out = Vec::new();
     go(less, &met, 0, *cost, &mut out);
@@ -7192,14 +7208,15 @@ fn least_cost_parts(
     cost.add_generic(more_x * u32::from(def.additional_cost.map_or(0, |c| c.waterbend.x)));
     // The kicker, the optional additional cost and the cards spliced onto it, where they are announced (CR 601.2b, 601.2f).
     if let Some(k) = def.kicker.filter(|_| earlier.kicks > 0) {
-        cost = kicker_total(cost, k, earlier.kicks);
+        let Some(kicked) = kicker_total(cost, k, earlier.kicks) else { return false };
+        cost = kicked;
     }
     if let Some(optional) = def.optional_cost.filter(|_| earlier.paid) {
-        cost = add_cost(cost, optional.cost.mana);
+        cost = cost.plus(&optional.cost.mana);
     }
-    cost = add_cost(cost, earlier.splice);
+    cost = cost.plus(&earlier.splice);
     if let Some(extra) = def.additional_cost {
-        cost = add_cost(cost, extra.mana);
+        cost = cost.plus(&extra.mana);
         // A waterbend cost (CR 701.67a-b) is mana too, its X at the least X announced (CR 107.3a).
         cost.add_generic(extra.waterbend.generic + u32::from(extra.waterbend.x) * least_x(def.x_cant_be_zero));
     }
@@ -7212,11 +7229,12 @@ fn least_cost_parts(
         .map(|c| c.cost.mana)
         .min_by_key(|m| m.mana_value())
     {
-        cost = add_cost(cost, cheapest);
+        cost = cost.plus(&cheapest);
     }
     if let (Some(modal), Some(mask)) = (def.modal, earlier.modes) {
         // The modes announced, with their costs (CR 601.2b, 702.172a, 702.120a).
-        cost = modal_cost(modal, mask, cost);
+        let Some(moded) = modal_cost(modal, mask, cost) else { return false };
+        cost = moded;
     } else if let Some(modal) = def.modal {
         let mut costs: Vec<ManaCost> = modal.modes.iter().map(|m| m.cost).collect();
         costs.sort_by_key(|c| c.mana_value());
@@ -7224,13 +7242,13 @@ fn least_cost_parts(
         // a second blue.
         if modal.min <= 1
             && let Some(i) = costs.iter().position(|&c| {
-                finish(cx, available, player, card, def, add_cost(cost, c), targets, earlier.spell.as_ref(), &mut |total, least| spell_covers(cx, available, player, card, def, &at_least(total, least), share))
+                finish(cx, available, player, card, def, cost.plus(&c), targets, earlier.spell.as_ref(), &mut |total, least| spell_covers(cx, available, player, card, def, &at_least(total, least), share))
             })
         {
             costs.swap(0, i);
         }
         for c in costs.into_iter().take(modal.min.max(1) as usize) {
-            cost = add_cost(cost, c);
+            cost = cost.plus(&c);
         }
     }
     // "Costs {1} less for each permanent sacrificed this way": as little as sacrificing every permanent that could be.
@@ -7288,9 +7306,8 @@ fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u3
     let with_life = (life.max(0) / 2).min(i64::from(total)) as u32;
     // How many symbols of each kind: the five colors' Phyrexian symbols, then the ten pairs' hybrid ones.
     let counts: [u32; 15] = std::array::from_fn(|k| if k < 5 { cost.phyrexian[k] } else { u32::from(cost.hybrid_phyrexian[k - 5]) });
-    // The cost once `life_of` of each kind are paid with life and the rest with mana; none where the hybrid symbols they
-    // become would not fit its slots (`ManaCost::add_hybrid`).
-    let announced = |life_of: &[u32; 15]| -> Option<ManaCost> {
+    // The cost once `life_of` of each kind are paid with life and the rest with mana.
+    let announced = |life_of: &[u32; 15]| -> ManaCost {
         let mut out = cost;
         for c in 0..5 {
             out.symbols[Color::ALL[c].mana() as usize] += counts[c] - life_of[c];
@@ -7298,18 +7315,14 @@ fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u3
         out.phyrexian = [0; 5];
         out.hybrid_phyrexian = [0; 10];
         for i in 0..10 {
-            for _ in 0..counts[5 + i] - life_of[5 + i] {
-                if !out.add_hybrid(ManaCost::hybrid_phyrexian_pair(i)) {
-                    return None;
-                }
-            }
+            out.hybrid.add(ManaCost::hybrid_phyrexian_pair(i), counts[5 + i] - life_of[5 + i]);
         }
-        Some(out)
+        out
     };
     let kinds = counts.iter().filter(|&&n| n > 0).count();
     if with_life == 0 || with_life == total || kinds == 1 {
         let life_of: [u32; 15] = std::array::from_fn(|k| if with_life == 0 { 0 } else { counts[k].min(with_life) });
-        return announced(&life_of).is_some_and(|c| f(c, 2 * with_life));
+        return f(announced(&life_of), 2 * with_life);
     }
     // Each split of `left` symbols paid with life among the kinds from `k` on.
     fn split(counts: &[u32; 15], k: usize, left: u32, life_of: &mut [u32; 15], each: &mut dyn FnMut(&[u32; 15]) -> bool) -> bool {
@@ -7323,7 +7336,7 @@ fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u3
             split(counts, k + 1, left - here, life_of, each)
         })
     }
-    split(&counts, 0, with_life, &mut [0; 15], &mut |life_of| announced(life_of).is_some_and(|c| f(c, 2 * with_life)))
+    split(&counts, 0, with_life, &mut [0; 15], &mut |life_of| f(announced(life_of), 2 * with_life))
 }
 
 /// Whether `player` could pay `cost` from the mana pool and what the mana abilities they could activate add (advice,
@@ -8519,10 +8532,10 @@ impl Available {
     fn exact(&self, cost: &ManaCost, payment: Option<&ManaPayment>) -> bool {
         // The types some symbol asks for by name: mana of any other type pays only generic mana, so of the types a source
         // may choose that none asks for, one stands for them all.
-        let mut named = cost.hybrid.iter().flatten().fold(0u8, |t, &(a, b)| t | 1 << a as usize | 1 << b as usize);
+        let mut named = cost.hybrid.types();
         for (alternatives, _) in &self.complex {
             for a in alternatives {
-                named |= a.cost.hybrid.iter().flatten().fold(0u8, |t, &(a, b)| t | 1 << a as usize | 1 << b as usize);
+                named |= a.cost.hybrid.types();
                 named |= (0..6).filter(|&m| a.cost.symbols[m] > 0).fold(0u8, |t, m| t | 1 << m);
             }
         }
@@ -8698,7 +8711,7 @@ impl Available {
     fn covers_with(&self, cost: &ManaCost, fixed: [u32; 6]) -> bool {
         // A hybrid symbol may be paid by either of two types: which mana pays which symbol is found as a flow (a symbol paid
         // greedily may take the mana another needed - Leyline of the Guildpact off a Forest, Plains, Island and Mountain).
-        if cost.snow > 0 || !self.snow.is_empty() || cost.hybrid.iter().any(Option::is_some) || self.as_though != [0; 6] {
+        if cost.snow > 0 || !self.snow.is_empty() || !cost.hybrid.is_empty() || self.as_though != [0; 6] {
             let mut supply: Vec<Supply> = (0..6).map(|m| Supply { snow: false, stage: 0, types: 1 << m, restriction: None, n: fixed[m] }).collect();
             supply.extend(self.flex.iter().enumerate().filter(|&(_, &n)| n > 0).map(|(types, &n)| Supply { snow: false, stage: 0, types: types as u8, restriction: None, n }));
             supply.extend_from_slice(&self.snow);
@@ -8727,15 +8740,13 @@ impl Available {
                 flex_needed += need - used;
             }
         }
-        for (a, b) in cost.hybrid.iter().flatten() {
-            if left[*a as usize] > 0 {
-                left[*a as usize] -= 1;
-            } else if left[*b as usize] > 0 {
-                left[*b as usize] -= 1;
-            } else {
-                unpaid[(1 << *a as usize) | (1 << *b as usize)] += 1;
-                flex_needed += 1;
-            }
+        for ((a, b), n) in cost.hybrid.kinds() {
+            let by_a = n.min(left[a as usize]);
+            left[a as usize] -= by_a;
+            let by_b = (n - by_a).min(left[b as usize]);
+            left[b as usize] -= by_b;
+            unpaid[(1 << a as usize) | (1 << b as usize)] += n - by_a - by_b;
+            flex_needed += n - by_a - by_b;
         }
         if flex_needed > 0 && !flex_pays(&unpaid, &self.flex) {
             return false;
@@ -8766,7 +8777,7 @@ fn demand_by_types(cost: &ManaCost) -> [u32; 64] {
     let mut demand = [0u32; 64];
     for (types, demand) in demand.iter_mut().enumerate() {
         let mut n: u32 = (0..6).filter(|&m| types & (1 << m) != 0).map(|m| cost.symbols[m]).sum();
-        n += cost.hybrid.iter().flatten().filter(|&&(a, b)| types & (1 << a as usize) != 0 && types & (1 << b as usize) != 0).count() as u32;
+        n += cost.hybrid.kinds().filter(|&((a, b), _)| types & (1 << a as usize) != 0 && types & (1 << b as usize) != 0).map(|(_, k)| k).sum::<u32>();
         if types == 63 {
             n += cost.generic;
         }
@@ -9095,13 +9106,15 @@ struct Demand {
 }
 
 impl Demand {
-    /// The symbols of `cost` (its X at 0): each colored one paid by its type, a hybrid one by either, the generic by any.
+    /// The symbols of `cost` (its X at 0): each colored one paid by its type, a hybrid one by either, the generic by any. One
+    /// demand for each type, then one for each kind of hybrid symbol (in its order, `Hybrids::kinds`), then the generic and
+    /// the snow mana.
     fn of(cost: &ManaCost, stage: u32, payment: Option<ManaPayment>, out: &mut Vec<Demand>) {
         for m in 0..6 {
             out.push(Demand { snow: false, stage, types: 1 << m, payment, n: cost.symbols[m] });
         }
-        for (a, b) in cost.hybrid.iter().flatten() {
-            out.push(Demand { snow: false, stage, types: (1 << *a as usize) | (1 << *b as usize), payment, n: 1 });
+        for ((a, b), n) in cost.hybrid.kinds() {
+            out.push(Demand { snow: false, stage, types: (1 << a as usize) | (1 << b as usize), payment, n });
         }
         out.push(Demand { snow: false, stage, types: 0b11_1111, payment, n: cost.generic });
         out.push(Demand { snow: true, stage, types: 0b11_1111, payment, n: cost.snow });
@@ -11102,7 +11115,7 @@ impl<'a> Offer<'a> {
         let share = if pays_mana_cost && self.mana_cost_rules { mana_cost_share_judged(cx, player, card, face, &face.cost) } else { NO_SHARE };
         let mut base = base;
         base.generic += u32::from(route.terms.more);
-        let base = add_cost(base, route.additional.mana);
+        let base = base.plus(&route.additional.mana);
         let covered = |targets: &[Target], earlier: &Earlier| {
             // The permission that casts it says what mana may pay it (CR 609.4b).
             (if route.terms.harmonize {
@@ -12705,7 +12718,7 @@ fn cast(
     extra_parts.push((CostOrigin::PermissionAdditional, by.additional));
     let mut extra = add_extra_totals(def.additional_cost.unwrap_or(Cost::NONE), by.additional);
     extra.waterbend.generic += bent_generic;
-    cost.mana = add_cost(cost.mana, extra.mana);
+    cost.mana = cost.mana.plus(&extra.mana);
     // CR 701.67a-b: a waterbend cost is mana paid with the rest, its taps helping with its generic mana (below); its {X} is
     // announced with the spell's own (CR 107.3a).
     cost.mana.generic += extra.waterbend.generic;
@@ -12730,7 +12743,7 @@ fn cast(
         extra_parts.push((CostOrigin::AdditionalChoice(picked), pick));
         // With what is owed already (a permission's additional cost, CR 118.8), not instead of it.
         extra = add_extra_totals(extra, pick);
-        cost.mana = add_cost(cost.mana, pick.mana);
+        cost.mana = cost.mana.plus(&pick.mana);
     }
     // The same for what a way of casting it adds (CR 118.8): Osteomancer Adept's forage.
     if let (false, Some(grant)) = (by.additional_choice.is_empty(), by.by) {
@@ -12738,7 +12751,7 @@ fn cast(
         let (picked, pick) = choose_one_additional(cx, player, spell, by.additional_choice, &labels)?;
         extra_parts.push((CostOrigin::AdditionalChoice(picked), pick));
         extra = add_extra_totals(extra, pick);
-        cost.mana = add_cost(cost.mana, pick.mana);
+        cost.mana = cost.mana.plus(&pick.mana);
     }
 
     // CR 601.2b: an optional cost that is not mana (teamwork) is announced like a kicker: paid or not, before any target.
@@ -12747,7 +12760,7 @@ fn cast(
     {
         extra_parts.push((CostOrigin::Optional, optional.cost));
         extra = add_extra_totals(extra, optional.cost);
-        cost.mana = add_cost(cost.mana, optional.cost.mana);
+        cost.mana = cost.mana.plus(&optional.cost.mana);
         if optional.kicker {
             // Kicker with a cost that is not mana (CR 702.33a): paying it is kicking the spell, once (CR 702.33d).
             item.kicked = 1;
@@ -12777,7 +12790,8 @@ fn cast(
             option_origins.push(CostOrigin::GrantedOptional(option_index));
         }
         if times > 0 {
-            cost.mana = add_cost(cost.mana, repeated_total(optional.cost.mana, times));
+            // Each payment every symbol (`ManaCost::times`); one past what a count holds is taken back, never cheaper.
+            cost.mana = cost.mana.plus(&optional.cost.mana.times(times).ok_or(Stop::Cancel)?);
             paid_instances.push((ability, giver, times));
         }
     }
@@ -12860,7 +12874,9 @@ fn cast(
             // what the mana abilities activated before the costs are paid could add (CR 601.2g-h, `can_pay_other`); the payment
             // refuses a count that still can't be.
             let paid_with = extra;
-            (1..=more.most_times()).take_while(|&n| can_pay_other(cx, spell, player, &paid_with.and(more.times(n as u8)))).count() as u32
+            (1..=more.most_times())
+                .take_while(|&n| u8::try_from(n).ok().and_then(|n| more.times(n)).is_some_and(|kicked| can_pay_other(cx, spell, player, &paid_with.and(kicked))))
+                .count() as u32
         } else {
             // X paid in mana, a kicker paid any number of times, or permanents sacrificed for {1} less each: no bound play
             // can reach (CR 107.3, 601.2b), only what the total's 32-bit count holds (`most_x`).
@@ -12870,7 +12886,7 @@ fn cast(
                 None if less_each > 0 => u32::from(less_each),
                 None => u32::from(x_symbols),
             };
-            let most = most_x(def.kicker.map_or(base, |k| add_cost(base, ManaCost { x: 0, ..k.cost })), per);
+            let most = most_x(def.kicker.map_or(base, |k| base.plus(&ManaCost { x: 0, ..k.cost })), per);
             // A required cast's X paid in mana is no more than all that could pay it (`x_bound`), which no completed payment
             // passes: its search (`required`) has as many X to try as could be paid. One sacrificing permanents for {1} less
             // each is bounded by the permanents (`x_bound` counts them).
@@ -12914,7 +12930,7 @@ fn cast(
         if let Some(k) = def.kicker {
             if k.cost.x > 0 {
                 // Kicker {X} (CR 702.33a, 107.3): X is the number announced, and kicked when it is not 0.
-                cost.mana = paid.as_ref().map_or_else(|| kicker_total(cost.mana, k, n), |c| x_total(c, n));
+                cost.mana = paid.as_ref().map_or_else(|| kicker_total(cost.mana, k, n), |c| Some(x_total(c, n))).ok_or(Stop::Cancel)?;
                 item.kicked = u32::from(n > 0);
                 item.x = n;
                 cx.st().update_obj(spell, |o| {
@@ -12922,12 +12938,14 @@ fn cast(
                     o.x = n;
                 });
             } else {
-                cost.mana = kicker_total(cost.mana, k, n);
+                // Every symbol of the kicker once for each time it is kicked (CR 601.2f, 702.33c): one past what a count holds is
+                // taken back, never cheaper.
+                cost.mana = kicker_total(cost.mana, k, n).ok_or(Stop::Cancel)?;
                 // What the kicker's cost is beside mana, once for each time it is kicked (Squad--Exile four cards, CR 702.157a),
                 // chosen and paid with the rest of the additional costs.
                 if let Some(more) = k.extra {
                     // No more times than `Cost::most_times`, which bounds this announcement: it fits `Cost::times`'s count.
-                    let kicked = more.times(n as u8);
+                    let kicked = u8::try_from(n).ok().and_then(|n| more.times(n)).ok_or(Stop::Cancel)?;
                     for i in 0..usize::try_from(n).map_err(|_| Stop::Cancel)? { extra_parts.push((CostOrigin::Kicker(i), more)); }
                     extra = add_extra_totals(extra, kicked);
                 }
@@ -12985,7 +13003,7 @@ fn cast(
             }
             for &c in &spliced {
                 let splice_card = cx.s().obj(c).card;
-                cost.mana = add_cost(cost.mana, cx.card(splice_card).splice.expect("a splice card"));
+                cost.mana = cost.mana.plus(&cx.card(splice_card).splice.expect("a splice card"));
             }
         }
     }
@@ -13094,7 +13112,7 @@ fn cast(
         // The scheduler checks it at payment and rolls back the whole cast if it cannot be paid.
         extra_parts.push((CostOrigin::Targets, added));
         extra = add_extra_totals(extra, added);
-        cost.mana = add_cost(cost.mana, added.mana);
+        cost.mana = cost.mana.plus(&added.mana);
     }
     // CR 118.8, 601.2f: an additional cost a static ability applies to the spell ("spells cost an additional 'Sacrifice a
     // Swamp' to cast", Drought) joins the total as one of its own parts, its permanents chosen as it is paid (CR 601.2h); a
@@ -14391,19 +14409,6 @@ fn set_item_shares(cx: &mut Cx, shares: &[u32]) {
     cx.st().stack_set(at, with);
 }
 
-fn add_cost(a: ManaCost, b: ManaCost) -> ManaCost {
-    let mut c = a;
-    c.add_generic(b.generic);
-    c.snow += b.snow;
-    for i in 0..6 {
-        c.symbols[i] += b.symbols[i];
-    }
-    for i in 0..5 {
-        c.twobrid[i] += b.twobrid[i];
-    }
-    c
-}
-
 /// Records the targets chosen for the item being announced, the top of the stack, each with the spec it was chosen for
 /// (`StackItem::spec_of`; none given is the first, a lone slot's).
 fn set_item_targets(cx: &mut Cx, targets: &[Target], of: &[u8]) {
@@ -14441,22 +14446,21 @@ fn add_extra_totals(mut a: Cost, mut b: Cost) -> Cost {
 }
 
 /// The cost of choosing these modes on top of `base` (CR 601.2f): each mode's own cost (spree, CR 702.172a), and the
-/// escalate cost once for each mode beyond the first (CR 702.120a).
-fn modal_cost(modal: &ModalDef, mask: u32, base: ManaCost) -> ManaCost {
+/// escalate cost once for each mode beyond the first (CR 702.120a). `None` where a count kept in a byte would pass it
+/// (`ManaCost::times`), which no printed mode or escalate cost comes to: never a smaller cost.
+fn modal_cost(modal: &ModalDef, mask: u32, base: ManaCost) -> Option<ManaCost> {
     let mut cost = base;
     for (i, mode) in modal.modes.iter().enumerate() {
-        for _ in 0..modal.times(mask, i) {
-            cost = add_cost(cost, mode.cost);
-        }
+        cost = cost.plus(&mode.cost.times(u32::from(modal.times(mask, i)))?);
     }
-    add_cost(cost, escalate_cost(modal, mask).mana)
+    Some(cost.plus(&escalate_cost(modal, mask)?.mana))
 }
 
-/// The escalate cost of a choice of modes (CR 702.120a): paid once for each mode beyond the first.
-fn escalate_cost(modal: &ModalDef, mask: u32) -> Cost {
+/// The escalate cost of a choice of modes (CR 702.120a): paid once for each mode beyond the first. `None` as `Cost::times`.
+fn escalate_cost(modal: &ModalDef, mask: u32) -> Option<Cost> {
     match modal.escalate {
         Some(escalate) => escalate.times(modal.chosen(mask).saturating_sub(1)),
-        None => Cost::NONE,
+        None => Some(Cost::NONE),
     }
 }
 
@@ -14475,10 +14479,10 @@ fn cast_modes(
     any: AnyMana,
 ) -> R<u32> {
     let mask = choose_modes(cx, player, spell, None, item.ability, modal, range, cost.mana, None, any)?;
-    cost.mana = modal_cost(modal, mask, cost.mana);
+    cost.mana = modal_cost(modal, mask, cost.mana).ok_or(Stop::Cancel)?;
     item.modes = mask;
     // CR 702.120a: the rest of the escalate cost (a discard) is an additional cost, chosen and paid with the others.
-    let mut escalate = escalate_cost(modal, mask);
+    let mut escalate = escalate_cost(modal, mask).ok_or(Stop::Cancel)?;
     escalate.mana = ManaCost::ZERO;
     *extra = add_extra_totals(*extra, escalate);
     Ok(mask)
@@ -14495,7 +14499,7 @@ fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, acquisition: Op
     let eligible = eligible_modes(cx, &asker, modal);
     let costed = modal.modes.iter().any(|m| m.cost.mana_value() > 0);
     let affordable: Vec<u8> = if costed {
-        eligible.iter().copied().filter(|&i| can_afford(cx, player, source, &any.view(&add_cost(base, modal.modes[i as usize].cost)))).collect()
+        eligible.iter().copied().filter(|&i| can_afford(cx, player, source, &any.view(&base.plus(&modal.modes[i as usize].cost)))).collect()
     } else {
         Vec::new()
     };
@@ -14510,7 +14514,7 @@ fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, acquisition: Op
     if modal.escalate.is_some() {
         let payable = |cx: &Cx, n: u8| {
             let first_n = (0..usize::from(n)).fold(0u32, |mask, i| modal.with(mask, i));
-            can_pay_other(cx, source, player, &escalate_cost(modal, first_n))
+            escalate_cost(modal, first_n).is_some_and(|escalate| can_pay_other(cx, source, player, &escalate))
         };
         while most > least.max(1) && !payable(cx, most) {
             most -= 1;
@@ -14635,7 +14639,7 @@ fn announce_reduction(cx: &mut Cx, player: PlayerId, source: ObjectId, costed: C
     if n == 0 {
         return Ok(Vec::new());
     }
-    let mut modes: Vec<Label> = whole.hybrid.iter().flatten().map(|&(a, b)| Label::ReduceAs(a, b, b)).collect();
+    let mut modes: Vec<Label> = whole.hybrid.iter().map(|(a, b)| Label::ReduceAs(a, b, b)).collect();
     for (i, &k) in whole.twobrid.iter().enumerate() {
         modes.extend(std::iter::repeat_n(Label::ReduceGeneric(Color::ALL[i]), k as usize));
     }
@@ -14740,66 +14744,73 @@ fn announce_hybrids(cx: &mut Cx, player: PlayerId, source: ObjectId, costed: Cos
 
 /// `announce_hybrids`, saying which symbols were announced as which half: each symbol, and the half it is paid with.
 fn announce_hybrids_as(cx: &mut Cx, player: PlayerId, source: ObjectId, costed: Costed, cost: &mut ManaCost, targets: &[Target], any: AnyMana) -> R<Vec<((Mana, Mana), Mana)>> {
-    if cost.hybrid.iter().all(Option::is_none) {
+    /// The most symbols one choice of modes holds (its indices are a byte).
+    const PAGE: usize = u8::MAX as usize;
+    /// The most symbols the advice tries every choice of: as many as a choice of reductions' is (`announce_reduction`).
+    const ADVISED: usize = 8;
+    if cost.hybrid.is_empty() {
         return Ok(Vec::new());
     }
     let Deltas { more, less: whole, colored, .. } = deltas(cx, &cost_change_sources(cx), player, costed, None, targets);
     // A reduction by hybrid mana is split after this (CR 118.7e): a cost symbol either half could meet is asked about.
     let less = reduction_reach(&whole);
     // Increases come first (CR 601.2f): a colored one ("{B} more") absorbs a reduction of its type before a hybrid symbol does.
-    // Only the cost's own hybrid symbols are announced here, as its slots hold them.
-    let mut met = met_hybrids(&cost.plus(&more), &reach_with_colored(&less, &colored));
-    met.retain(|(slot, _)| cost.hybrid[*slot].is_some());
+    // Only the cost's own hybrid symbols are announced here: of each kind met, as many as the cost has.
+    let reach = reach_with_colored(&less, &colored);
+    let with_more = cost.plus(&more);
+    let met: Vec<((Mana, Mana), u32, Vec<Mana>)> =
+        met_hybrids(&with_more, &reach).into_iter().map(|(pair, _, halves)| (pair, cost.hybrid.count(pair), halves)).filter(|(_, n, _)| *n > 0).collect();
     if met.is_empty() {
         return Ok(Vec::new());
     }
-    // Each met symbol: its slot, the half it is announced as unless chosen otherwise, and its other half. That half is one the
-    // reductions still have room for after the symbols before it, where it has one: {W/U}{W/U} under {W}{U} less is {W}{U}.
-    let reach = reach_with_colored(&less, &colored);
-    let with_more = cost.plus(&more);
     let mut room: [u32; 6] = std::array::from_fn(|m| room_for(&with_more, &reach, Mana::ALL[m]));
-    let symbols: Vec<(usize, Mana, Mana)> = met
-        .iter()
-        .map(|(slot, halves)| {
-            let (a, b) = cost.hybrid[*slot].expect("a hybrid symbol");
+    // More met symbols than one choice holds (a multikicker paid over): of each kind, as many as the reductions could take
+    // off of its halves are asked about, and the rest left hybrid, paid with either half as the cost is paid. Symbols of a
+    // kind are alike and a reduction meets no more of them than that, so nothing the payer could announce is lost.
+    let total: usize = met.iter().map(|(_, n, _)| *n as usize).sum();
+    let asked = |(a, b): (Mana, Mana), n: u32| if total > PAGE { n.min(room[a as usize] + room[b as usize]) } else { n };
+    let asked: Vec<u32> = met.iter().map(|&(pair, n, _)| asked(pair, n)).collect();
+    // Each met symbol asked about: its kind, the half it is announced as unless chosen otherwise, and its other half. That
+    // half is one the reductions still have room for after the symbols before it, where it has one: {W/U}{W/U} under {W}{U}
+    // less is {W}{U}.
+    let mut symbols: Vec<((Mana, Mana), Mana, Mana)> = Vec::new();
+    for ((pair, _, halves), &k) in met.iter().zip(&asked) {
+        for _ in 0..k {
             let taken = halves.iter().copied().find(|&m| room[m as usize] > 0).unwrap_or(halves[0]);
             room[taken as usize] = room[taken as usize].saturating_sub(1);
-            (*slot, taken, if taken == a { b } else { a })
-        })
-        .collect();
+            symbols.push((*pair, taken, if taken == pair.0 { pair.1 } else { pair.0 }));
+        }
+    }
+    // What the reductions could take off is a few symbols, never more than a choice holds; were it more, the symbols past
+    // it are left hybrid as above.
+    symbols.truncate(PAGE);
     let announced = |chosen: &[bool]| {
         let mut out = *cost;
-        for (i, &(slot, taken, other)) in symbols.iter().enumerate() {
-            out.hybrid[slot] = None;
+        for (i, &(pair, taken, other)) in symbols.iter().enumerate() {
+            out.hybrid.remove(pair);
             let half = if chosen[i] { other } else { taken };
             out.symbols[half as usize] += 1;
         }
-        let kept: Vec<Option<(Mana, Mana)>> = out.hybrid.iter().copied().filter(Option::is_some).collect();
-        out.hybrid = [None; 6];
-        out.hybrid[..kept.len()].copy_from_slice(&kept);
         out
     };
     let n = symbols.len();
-    // Advice: the fewest symbols announced as their other half that leave a total the player could pay.
-    let affordable: Vec<u8> = {
+    let fits = |chosen: &[bool]| can_afford(cx, player, source, &any.view(&reduced(announced(chosen).plus(&more), &less, &colored, 0)));
+    // Advice: the fewest symbols announced as their other half that leave a total the player could pay - every choice
+    // tried where there are few, else none of them where that is paid.
+    let affordable: Vec<u8> = if n <= ADVISED {
         let mut masks: Vec<u32> = (0u32..1 << n).collect();
         masks.sort_by_key(|m| (m.count_ones(), *m));
         masks
             .into_iter()
-            .find(|&mask| {
-                let chosen: Vec<bool> = (0..n).map(|i| mask & (1 << i) != 0).collect();
-                let total = reduced(announced(&chosen).plus(&more), &less, &colored, 0);
-                can_afford(cx, player, source, &any.view(&total))
-            })
+            .find(|&mask| fits(&(0..n).map(|i| mask & (1 << i) != 0).collect::<Vec<bool>>()))
             .map(|mask| (0..n as u8).filter(|&i| mask & (1 << i) != 0).collect())
             .unwrap_or_default()
+    } else {
+        Vec::new()
     };
     let ask = RequestKind::ChooseModes {
         source,
-        modes: symbols.iter().map(|&(slot, _, other)| {
-            let (a, b) = cost.hybrid[slot].expect("a hybrid symbol");
-            Label::PayHybridAs(a, b, other)
-        }).collect(),
+        modes: symbols.iter().map(|&((a, b), _, other)| Label::PayHybridAs(a, b, other)).collect(),
         eligible: (0..n as u8).collect(),
         count: 0,
         at_most: n as u8,
@@ -14813,11 +14824,7 @@ fn announce_hybrids_as(cx: &mut Cx, player: PlayerId, source: ObjectId, costed: 
         _ => return Err(Stop::Cancel),
     };
     let chosen: Vec<bool> = (0..n as u8).map(|i| chosen.contains(&i)).collect();
-    let halves = symbols
-        .iter()
-        .zip(&chosen)
-        .map(|(&(slot, taken, other), &chose)| (cost.hybrid[slot].expect("a hybrid symbol"), if chose { other } else { taken }))
-        .collect();
+    let halves = symbols.iter().zip(&chosen).map(|(&(pair, taken, other), &chose)| (pair, if chose { other } else { taken })).collect();
     *cost = announced(&chosen);
     Ok(halves)
 }
@@ -14840,19 +14847,15 @@ fn on_announced(on: &mut ManaCost, before: &ManaCost, after: &ManaCost, halves: 
         on.phyrexian[c] -= phyrexian;
     }
     // A hybrid Phyrexian symbol announced as mana is its two-color hybrid symbol of `on`'s (CR 107.4f).
-    let count = |cost: &ManaCost, pair: (Mana, Mana)| cost.hybrid.iter().filter(|h| **h == Some(pair)).count() as u32;
     for i in 0..10 {
         let announced = on.hybrid_phyrexian[i].min(before.hybrid_phyrexian[i] - after.hybrid_phyrexian[i]);
         let pair = ManaCost::hybrid_phyrexian_pair(i);
-        let gained = count(after, pair).saturating_sub(count(before, pair));
-        for _ in 0..gained.min(u32::from(announced)) {
-            on.add_hybrid(pair);
-        }
+        let gained = after.hybrid.count(pair).saturating_sub(before.hybrid.count(pair));
+        on.hybrid.add(pair, gained.min(u32::from(announced)));
         on.hybrid_phyrexian[i] -= announced;
     }
     for &(pair, half) in halves {
-        if let Some(slot) = on.hybrid.iter().position(|h| *h == Some(pair)) {
-            on.hybrid[slot] = None;
+        if on.hybrid.remove(pair) {
             on.symbols[half as usize] += 1;
         }
     }
@@ -14889,24 +14892,19 @@ fn announce_life_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut
         }
     }
     // The cost with the symbols not paid with life as mana (CR 107.4f): a Phyrexian symbol its color's, a hybrid one either
-    // of its colors' - the two-color hybrid symbol, paid as any other is. None where those would not fit the cost's six
-    // hybrid slots (`ManaCost::add_hybrid`, more than any printed cost comes to): such an announcement can't be paid.
-    let with_colors = |with_life: &[bool]| -> Option<ManaCost> {
+    // of its colors' - the two-color hybrid symbol, paid as any other is.
+    let with_colors = |with_life: &[bool]| -> ManaCost {
         let mut rest = *cost;
         rest.phyrexian = [0; 5];
         rest.hybrid_phyrexian = [0; 10];
         for (label, _) in symbols.iter().zip(with_life).filter(|(_, life)| !**life) {
             match *label {
                 Label::PayLife(c) => rest.symbols[c.mana() as usize] += 1,
-                Label::PayLifeHybrid(a, b) => {
-                    if !rest.add_hybrid((a.mana(), b.mana())) {
-                        return None;
-                    }
-                }
+                Label::PayLifeHybrid(a, b) => rest.add_hybrid((a.mana(), b.mana())),
                 _ => {}
             }
         }
-        Some(rest)
+        rest
     };
     let have = payable_life_for(cx, player, paid).max(0) as u32;
     let mut with_life = vec![false; symbols.len()];
@@ -14923,7 +14921,7 @@ fn announce_life_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut
             .find(|&k| {
                 let mut trial = with_life.clone();
                 trial[page.start..page.start + k as usize].fill(true);
-                with_colors(&trial).is_some_and(|rest| announcement_affordable(cx, player, source, &any.view(&rest), purpose))
+                announcement_affordable(cx, player, source, &any.view(&with_colors(&trial)), purpose)
             })
             .map(|k| (0..k).collect())
             .unwrap_or_default();
@@ -14947,9 +14945,7 @@ fn announce_life_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut
             life += 2;
         }
     }
-    // Hybrid Phyrexian symbols announced as mana past the cost's six hybrid slots can't be paid: the announcement is taken
-    // back (KI-181; no printed cost comes to it).
-    *cost = with_colors(&with_life).ok_or(Stop::Cancel)?;
+    *cost = with_colors(&with_life);
     Ok(life)
 }
 
@@ -14959,7 +14955,7 @@ fn kicker_x_total(base: ManaCost, rest: ManaCost, per: u32, n: u32) -> ManaCost 
     if n == 0 {
         return base;
     }
-    let total = add_cost(base, rest);
+    let total = base.plus(&rest);
     // The kicker's X, which what restricts the spell's X restricts (`ManaCost::x_mana`: Emblazoned Golem's).
     total.plus_x(n * per, total.x_mana)
 }
@@ -14978,17 +14974,15 @@ pub fn x_total(c: &XCost, n: u32) -> ManaCost {
     }
 }
 
-/// A cost with its kicker paid `n` times (CR 702.33); a kicker with {X} in it is paid once for the X announced, which
-/// is `n`, so it adds that much generic mana (and its other symbols once, when n is not 0).
-fn kicker_total(base: ManaCost, k: Kicker, n: u32) -> ManaCost {
-    let mut total = base;
+/// A cost with its kicker paid `n` times (CR 702.33, 601.2f): every symbol of the kicker `n` times over - hybrid, Phyrexian and
+/// the rest alike, any number of them (`ManaCost::times`, `plus`). A kicker with {X} in it is paid once for the X announced,
+/// which is `n`, so it adds that much generic mana (and its other symbols once, when n is not 0). `None` where a count kept
+/// in a byte would pass it (`ManaCost::times`), which no printed kicker comes to: never a smaller cost.
+fn kicker_total(base: ManaCost, k: Kicker, n: u32) -> Option<ManaCost> {
     if k.cost.x > 0 {
-        return kicker_x_total(base, ManaCost { x: 0, ..k.cost }, u32::from(k.cost.x), n);
+        return Some(kicker_x_total(base, ManaCost { x: 0, ..k.cost }, u32::from(k.cost.x), n));
     }
-    for _ in 0..n {
-        total = add_cost(total, k.cost);
-    }
-    total
+    Some(base.plus(&k.cost.times(n)?))
 }
 
 /// The optional costs to cast `spell` that its abilities offer (`TriggeredDef::cast_option`), in the order it has them, each
@@ -15071,18 +15065,9 @@ fn announce_cast_option(cx: &mut Cx, player: PlayerId, spell: ObjectId, card: Ca
 /// stays a number a cost holds: tens of millions of payments of a {2}{U}, more mana than a game played by hand makes
 /// (`docs/known-issues.md`, KI-160).
 fn repeatable_payments(one: ManaCost) -> u32 {
-    let largest = [one.generic, one.snow].into_iter().chain(one.symbols).chain(one.twobrid).max().unwrap_or(0);
+    let hybrid = one.hybrid.kinds().map(|(_, n)| n);
+    let largest = [one.generic, one.snow].into_iter().chain(one.symbols).chain(one.twobrid).chain(one.phyrexian).chain(hybrid).max().unwrap_or(0);
     u32::MAX / (2 * MAX_ABILITIES as u32) / largest.max(1)
-}
-
-/// `one` paid `n` times over (CR 601.2f), as `add_cost` adds each payment to the last.
-fn repeated_total(one: ManaCost, n: u32) -> ManaCost {
-    let mut total = ManaCost::ZERO;
-    total.add_generic(one.generic * n);
-    total.snow = one.snow * n;
-    total.symbols = one.symbols.map(|s| s * n);
-    total.twobrid = one.twobrid.map(|s| s * n);
-    total
 }
 
 /// How many times a cost that may be paid any number of times is paid (CR 702.56a), announced before any target as a
@@ -15330,7 +15315,8 @@ fn announce_x(cx: &mut Cx, player: PlayerId, spell: ObjectId, base: ManaCost, ki
                 total = x_total(c, n);
                 total.generic = total.generic.saturating_sub(c.reduced);
             }
-            (None, Some(k)) => total = kicker_total(total, k, n),
+            // A count no total holds (`kicker_total`) shows the cost without it: the cast refuses it as it is confirmed.
+            (None, Some(k)) => total = kicker_total(total, k, n).unwrap_or(total),
             // A reduction past the generic mana there is takes it all, so the most it is matters, never the rest (CR 118.7a).
             (None, None) => total.generic = total.generic.saturating_sub(n * u32::from(less_each)),
         }
@@ -17577,8 +17563,8 @@ fn delayed_mana_abilities(cx: &mut Cx, event: &Event, statics: &mut crate::settl
 fn spend(owed: &mut ManaCost, mana: Mana) {
     if owed.symbols[mana as usize] > 0 {
         owed.symbols[mana as usize] -= 1;
-    } else if let Some(slot) = owed.hybrid.iter().position(|h| matches!(h, Some((a, b)) if *a == mana || *b == mana)) {
-        owed.hybrid[slot] = None;
+    } else if let Some(pair) = owed.hybrid.find(|(a, b)| a == mana || b == mana) {
+        owed.hybrid.remove(pair);
     } else {
         // X's part where the mana may pay it, else the rest (CR 107.3, 601.2h: "Spend only black mana on X").
         owed.spend_generic(mana);
@@ -17628,7 +17614,7 @@ fn x_paid_one_way(due: &ManaCost, pays: impl Fn(&ManaCost) -> bool) -> Option<[u
 /// `spend`, where a unit may also pay a symbol of another type (`any`, CR 609.4b): its own symbol first, then another it may
 /// pay, the generic mana last, which leaves what pays only generic mana (delve, improvise) the most to pay.
 fn spend_as(any: AnyMana, owed: &mut ManaCost, mana: Mana) {
-    let own = owed.symbols[mana as usize] > 0 || owed.hybrid.iter().flatten().any(|&(a, b)| a == mana || b == mana);
+    let own = owed.symbols[mana as usize] > 0 || owed.hybrid.find(|(a, b)| a == mana || b == mana).is_some();
     if any == AnyMana::No || own {
         return spend(owed, mana);
     }
@@ -17636,8 +17622,8 @@ fn spend_as(any: AnyMana, owed: &mut ManaCost, mana: Mana) {
     let types = if any == AnyMana::Type { 6 } else { 5 };
     if let Some(i) = (0..types).find(|&i| owed.symbols[i] > 0) {
         owed.symbols[i] -= 1;
-    } else if let Some(slot) = owed.hybrid.iter().position(Option::is_some) {
-        owed.hybrid[slot] = None;
+    } else if let Some(pair) = owed.hybrid.find(|_| true) {
+        owed.hybrid.remove(pair);
     } else if !owed.spend_x_as_any(mana) {
         // X's part as though it were mana that may pay it (CR 609.4b), else the rest.
         owed.spend_generic(mana);
@@ -17684,7 +17670,7 @@ fn mana_cost_spending(q: &dyn Query, cx: &Cx, player: PlayerId, spell: ObjectId)
 /// a type of mana is asked for by - a Phyrexian one too, which is one mana of its color once it is announced as paid with
 /// mana rather than 2 life (CR 107.4f, 601.2b; `on_announced` follows it) - or an {X} whose mana may be restricted.
 fn any_type_part(on: &ManaCost) -> bool {
-    on.symbols != [0; 6] || on.hybrid.iter().any(Option::is_some) || on.twobrid != [0; 5] || on.has_phyrexian() || on.x > 0
+    on.symbols != [0; 6] || !on.hybrid.is_empty() || on.twobrid != [0; 5] || on.has_phyrexian() || on.x > 0
 }
 
 /// A face's mana cost `cost` as the share of a total such a rule reaches is judged by the advice (CR 609.4b): a Phyrexian
@@ -17728,22 +17714,18 @@ fn spend_on(any: AnyMana, on_any: AnyMana, on: &mut ManaCost, owed: &mut ManaCos
         return spend_as(any, owed, mana);
     }
     let m = mana as usize;
-    let count = |cost: &ManaCost, pair: (Mana, Mana)| cost.hybrid.iter().filter(|h| **h == Some(pair)).count();
+    let count = |cost: &ManaCost, pair: (Mana, Mana)| cost.hybrid.count(pair);
     // How many of `owed`'s symbols of each kind are `on`'s that such mana pays: no more than it has of them, and no {C}
     // where mana as though it were of any color pays it (no color stands for colorless).
     let flex = |on: &ManaCost, owed: &ManaCost, i: usize| if i == Mana::C as usize && on_any != AnyMana::Type { 0 } else { on.symbols[i].min(owed.symbols[i]) };
     let rigid_pair = |on: &ManaCost, owed: &ManaCost, pair: (Mana, Mana)| count(owed, pair) > count(on, pair).min(count(owed, pair));
     let flex_pair = |on: &ManaCost, owed: &ManaCost, pair: (Mana, Mana)| count(on, pair).min(count(owed, pair)) > 0;
-    let pairs: Vec<(Mana, Mana)> = owed.hybrid.iter().flatten().copied().collect();
+    let pairs: Vec<(Mana, Mana)> = owed.hybrid.kinds().map(|(pair, _)| pair).collect();
     let take_pair = |owed: &mut ManaCost, pair: (Mana, Mana)| {
-        if let Some(slot) = owed.hybrid.iter().position(|h| *h == Some(pair)) {
-            owed.hybrid[slot] = None;
-        }
+        owed.hybrid.remove(pair);
     };
     let take_on_pair = |on: &mut ManaCost, pair: (Mana, Mana)| {
-        if let Some(slot) = on.hybrid.iter().position(|h| *h == Some(pair)) {
-            on.hybrid[slot] = None;
-        }
+        on.hybrid.remove(pair);
     };
     let has = |(a, b): (Mana, Mana)| a == mana || b == mana;
     // A symbol `on` does not cover: of its own type, a hybrid one with a half of it, then one `any` lets it pay.
@@ -17825,7 +17807,7 @@ fn paid_with(any: AnyMana, on_any: AnyMana, on: &ManaCost, total: &ManaCost, pai
     supply.retain(|s| s.n > 0);
     let demand = |n: u32, types: u8, snow: bool| Demand { snow, stage: 1, types, payment: None, n };
     let mut base: Vec<Demand> = (0..6).map(|m| demand(cost.symbols[m], 1 << m, false)).collect();
-    base.extend(cost.hybrid.iter().flatten().map(|&(a, b)| demand(1, (1 << a as usize) | (1 << b as usize), false)));
+    base.extend(cost.hybrid.kinds().map(|((a, b), n)| demand(n, (1 << a as usize) | (1 << b as usize), false)));
     base.push(demand(cost.plain_generic(), 0b0011_1111 | CREATURE, false));
     base.push(demand(cost.snow, 0b0011_1111, true));
     let part = cost.x_part();
@@ -17893,7 +17875,7 @@ fn pays(owed: &ManaCost, mana: Mana) -> bool {
     owed.plain_generic() > 0
         || owed.x_part() > 0 && owed.x_mana.may_pay(mana)
         || owed.symbols[mana as usize] > 0
-        || owed.hybrid.iter().flatten().any(|(a, b)| *a == mana || *b == mana)
+        || owed.hybrid.find(|(a, b)| a == mana || b == mana).is_some()
 }
 
 /// How the pool would pay `owed`: none (it cannot), exactly one way, or more than one.
@@ -17915,13 +17897,14 @@ fn uncovered(pool: &ManaPool, owed: &ManaCost) -> ManaCost {
         left[i] -= take;
         out.symbols[i] -= take;
     }
-    for slot in out.hybrid.iter_mut() {
-        if let Some((a, b)) = *slot {
-            if let Some(m) = [a, b].into_iter().find(|&m| left[m as usize] > 0) {
-                left[m as usize] -= 1;
-                *slot = None;
-            }
-        }
+    // A hybrid symbol by its first half while the pool has that, then by its second.
+    out.hybrid = Hybrids::NONE;
+    for ((a, b), n) in owed.hybrid.kinds() {
+        let by_a = n.min(left[a as usize]);
+        left[a as usize] -= by_a;
+        let by_b = (n - by_a).min(left[b as usize]);
+        left[b as usize] -= by_b;
+        out.hybrid.add((a, b), n - by_a - by_b);
     }
     for (i, n) in out.phyrexian.iter_mut().enumerate() {
         let take = left[i].min(*n);
@@ -17975,11 +17958,8 @@ pub(crate) fn ways(pool: &ManaPool, owed: &ManaCost) -> Ways {
         let mana = &mut owed.symbols[Color::ALL[color].mana() as usize];
         *mana += n;
     }
-    // A hybrid Phyrexian symbol only with either of its colors (CR 107.4f), as its hybrid symbol; one past the cost's hybrid
-    // slots is left to the payer to pay.
-    if owed.hybrid_phyrexian != [0; 10] && !owed.hybrid_phyrexian_as_mana() {
-        return Ways::Many;
-    }
+    // A hybrid Phyrexian symbol only with either of its colors (CR 107.4f), as its hybrid symbol.
+    owed.hybrid_phyrexian_as_mana();
     if owed.twobrid != [0; 5] {
         return if pool_pays(pool, &owed, 0, AnyMana::No) { Ways::Many } else { Ways::None };
     }
@@ -17995,19 +17975,19 @@ pub(crate) fn ways(pool: &ManaPool, owed: &ManaCost) -> Ways {
         spent[mana as usize] += need;
     }
     // A hybrid symbol is paid one way when only one of its colors is in the pool, and is a choice when both are.
-    for (a, b) in owed.hybrid.iter().flatten() {
-        match (left[*a as usize] > 0, left[*b as usize] > 0) {
-            (true, false) => {
-                left[*a as usize] -= 1;
-                spent[*a as usize] += 1;
-            }
-            (false, true) => {
-                left[*b as usize] -= 1;
-                spent[*b as usize] += 1;
-            }
+    for ((a, b), n) in owed.hybrid.kinds() {
+        let only = match (left[a as usize] > 0, left[b as usize] > 0) {
+            (true, false) => a,
+            (false, true) => b,
             (true, true) => return Ways::Many,
             (false, false) => return Ways::None,
+        };
+        // Symbols of the kind one by one: once that color runs out, the next has neither.
+        if left[only as usize] < n {
+            return Ways::None;
         }
+        left[only as usize] -= n;
+        spent[only as usize] += n;
     }
     let generic = owed.generic;
     let spare: u32 = left.iter().sum();
@@ -18062,7 +18042,7 @@ fn pool_groups(pool: &ManaPool, as_though: &[u8; 6]) -> Vec<ManaGroup> {
 /// and `mana` may not. What both pay (generic mana) it pays as its own.
 fn pays_only_as(owed: &ManaCost, mana: Mana, spent_as: Mana) -> bool {
     owed.symbols[spent_as as usize] > 0
-        || owed.hybrid.iter().flatten().any(|&(a, b)| (a == spent_as || b == spent_as) && a != mana && b != mana)
+        || owed.hybrid.find(|(a, b)| (a == spent_as || b == spent_as) && a != mana && b != mana).is_some()
         || owed.x_part() > 0 && owed.x_mana.may_pay(spent_as) && !owed.x_mana.may_pay(mana)
 }
 
@@ -18123,12 +18103,12 @@ fn quality_uncovered(groups: &[ManaGroup], owed: &ManaCost) -> ManaCost {
     let (first, sink) = (1 + supply.len(), residual.len() - 1);
     let mut out = *owed;
     for m in 0..6 { out.symbols[m] = residual[first + m][sink] as u32; }
+    // A demand for each kind of hybrid symbol after the types' (`Demand::of`): what of it is still unpaid.
     let mut at = 6;
-    for h in &mut out.hybrid {
-        if h.is_some() {
-            if residual[first + at][sink] == 0 { *h = None; }
-            at += 1;
-        }
+    out.hybrid = Hybrids::NONE;
+    for (pair, _) in owed.hybrid.kinds() {
+        out.hybrid.add(pair, residual[first + at][sink] as u32);
+        at += 1;
     }
     out.generic = residual[first + at][sink] as u32;
     out.snow = residual[first + at + 1][sink] as u32;
@@ -18217,7 +18197,7 @@ fn take_group(cx: &mut Cx, player: PlayerId, group: ManaGroup, n: u32, told: &[M
 /// each source with its mana, CR 106.3) is offered as that source's, after the ordinary mana of its kind no rule tells apart.
 fn assign_options(pool: &ManaPool, restricted: &[(ManaRestriction, ManaPool)], told: &[(ManaPart, ManaPool)], owed: &ManaCost) -> Vec<ActionOption> {
     let named = |mana: Mana| {
-        owed.symbols[mana as usize] > 0 || owed.hybrid.iter().flatten().any(|(a, b)| *a == mana || *b == mana)
+        owed.symbols[mana as usize] > 0 || owed.hybrid.find(|(a, b)| a == mana || b == mana).is_some()
     };
     let order = [Mana::C, Mana::W, Mana::U, Mana::B, Mana::R, Mana::G];
     let mut out = Vec::new();
@@ -18563,8 +18543,8 @@ fn convoke_pips(cost: &ManaCost) -> Vec<[Option<Mana>; 2]> {
             pips.push([Some(mana), None]);
         }
     }
-    for (a, b) in cost.hybrid.iter().flatten() {
-        pips.push([Some(*a), Some(*b)]);
+    for (a, b) in cost.hybrid.iter() {
+        pips.push([Some(a), Some(b)]);
     }
     pips
 }
@@ -18619,13 +18599,13 @@ fn convoked(cost: &ManaCost, creatures: &[ColorSet]) -> ManaCost {
         }
         left.symbols[mana as usize] = kept;
     }
-    for slot in 0..4 {
-        if cost.hybrid[slot].is_some() {
-            if paid_by[at].is_some() {
-                left.hybrid[slot] = None;
-            }
-            at += 1;
+    // Each hybrid symbol a creature did not pay is left.
+    left.hybrid = Hybrids::NONE;
+    for pair in cost.hybrid.iter() {
+        if paid_by[at].is_none() {
+            left.hybrid.add(pair, 1);
         }
+        at += 1;
     }
     left
 }
@@ -19552,7 +19532,7 @@ fn pay_during_resolution_inner(
     // ({1} each, only for its generic mana, `Helpers::waterbend`): its mana joins the total, and it stays named for the payment.
     let folded;
     let cost = if cost.waterbend.generic > 0 {
-        folded = Cost { mana: add_cost(cost.mana, cost.waterbend), ..*cost };
+        folded = Cost { mana: cost.total_mana(), ..*cost };
         &folded
     } else {
         cost
@@ -19824,7 +19804,8 @@ fn pool_announcements_pay(owed: &ManaCost, life_room: i32, any: AnyMana, pays: &
             let mut next = rest;
             next.hybrid_phyrexian[pair] = 0;
             let room = life_room - 2 * life as i32;
-            room >= 0 && (0..n - life).all(|_| next.add_hybrid(ManaCost::hybrid_phyrexian_pair(pair))) && go_hybrid(next, room, any, pair + 1, pays)
+            next.hybrid.add(ManaCost::hybrid_phyrexian_pair(pair), u32::from(n - life));
+            room >= 0 && go_hybrid(next, room, any, pair + 1, pays)
         })
     }
     go(*owed, life_room, any, 0, pays)
@@ -20538,7 +20519,7 @@ mod tests {
         // A hybrid symbol of the increase is paid before the share's of the same pair.
         let (mut share, mut owed) = (mana("{G/W}"), mana("{G/W}{G/W}"));
         spend_on(AnyMana::No, AnyMana::Type, &mut share, &mut owed, Mana::G);
-        let pairs = |c: &ManaCost| c.hybrid.iter().flatten().count();
+        let pairs = |c: &ManaCost| c.hybrid.len();
         assert_eq!((pairs(&owed), pairs(&share)), (1, 1));
         spend_on(AnyMana::No, AnyMana::Type, &mut share, &mut owed, Mana::U);
         assert_eq!((owed, share), (ManaCost::ZERO, ManaCost::ZERO));
@@ -20750,10 +20731,17 @@ mod tests {
         assert_eq!(order_losses(&mana("{6}{W}"), &[morophon, generic], &[]), [0]);
         assert_eq!(order_losses(&mana("{6}{C}"), &[morophon, aang], &[]), [0]);
         assert_eq!(order_losses(&mana("{6}{G}"), &[edgewalker, aang], &[]), [0]);
-        // A reduction by hybrid mana is split by the payer (CR 118.7e): {U/W} split as {W} meets Morophon on {W}.
-        let hybrid = CostDelta::less_mana(mana("{U/W}"));
-        assert_eq!(order_losses(&mana("{6}{W}"), &[morophon, hybrid], &[false]), [0]);
-        assert_eq!(order_losses(&mana("{6}{W}"), &[morophon, hybrid], &[true]), [0, 1]);
+        // A reduction by hybrid mana is split by the payer (CR 118.7e): {W/U} split as {W}, its first half, meets Morophon on
+        // {W}; as {U}, it doesn't.
+        let hybrid = CostDelta::less_mana(mana("{W/U}"));
+        assert_eq!(order_losses(&mana("{6}{W}"), &[morophon, hybrid], &[true]), [0]);
+        assert_eq!(order_losses(&mana("{6}{W}"), &[morophon, hybrid], &[false]), [0, 1]);
+        // Hybrid reductions of two kinds from three effects are split as the summed reduction lists them: by kind, in the
+        // order the kinds came ({W/U}{W/U}{B/G}), the first {W/U} the first effect's.
+        let other = CostDelta::less_mana(mana("{B/G}"));
+        assert_eq!(order_losses(&mana("{6}{W}"), &[hybrid, other, hybrid, morophon], &[false, true, true]), [0, 1]);
+        assert_eq!(order_losses(&mana("{6}{W}"), &[hybrid, other, hybrid, morophon], &[true, false, true]), [0, 1]);
+        assert_eq!(order_losses(&mana("{6}{W}"), &[hybrid, other, hybrid, morophon], &[true, true, true]), [0]);
     }
 
     /// The totals a cost could come to under the reductions `less` and `colored`, each announcement reduced.
@@ -21047,6 +21035,18 @@ mod tests {
         let pools: Vec<_> = counter_pools(&c, grown, ME, cost.remove_counters_among.expect("a removal"), None).iter().map(|p| (p.object, p.kind)).collect();
         assert_eq!(pools.len(), 3);
         assert!(pools.contains(&(shrunk, CounterKind::MinusOne)) && pools.contains(&(shrunk, CounterKind::Stun)) && pools.contains(&(grown, CounterKind::PlusOne)));
+    }
+
+    /// CR 702.51a: each creature tapped for convoke pays a hybrid symbol of a color it has, whichever of the cost's symbols
+    /// it is - the fifth and sixth too (Oversoul of Dusk's {G/W}{G/W}{G/W}{G/W}{G/W}, convoke granted by Wand of the
+    /// Worldsoul, and a kicker's {W/U} beside it); only what no creature paid is left.
+    #[test]
+    fn convoke_pays_every_hybrid_symbol_of_a_cost() {
+        let white = ColorSet::NONE.with(Color::White);
+        let cost = mana("{G/W}{G/W}{G/W}{G/W}{G/W}{W/U}");
+        assert_eq!(convoked(&cost, &[white; 6]), ManaCost::ZERO);
+        let left = convoked(&cost, &[white; 5]);
+        assert_eq!((left.hybrid.len(), left.mana_value()), (1, 1));
     }
 
 }

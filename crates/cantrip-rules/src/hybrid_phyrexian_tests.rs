@@ -152,7 +152,7 @@ fn the_symbol_is_parsed_written_and_added_as_its_pair() {
     let at = hybrid_phyrexian_index(Color::Green, Color::Blue).expect("a symbol");
     assert_eq!(HYBRID_PHYREXIAN[at], (Color::Green, Color::Blue));
     assert_eq!(tamiyo.hybrid_phyrexian[at], 1);
-    assert_eq!((tamiyo.generic, tamiyo.symbols, tamiyo.phyrexian, tamiyo.hybrid), (2, [0, 1, 0, 0, 1, 0], [0; 5], [None; 6]));
+    assert_eq!((tamiyo.generic, tamiyo.symbols, tamiyo.phyrexian, tamiyo.hybrid), (2, [0, 1, 0, 0, 1, 0], [0; 5], Hybrids::NONE));
     // Either order of its colors is the same symbol, written as the rules list it.
     assert_eq!(mana("{U/G/P}"), mana("{G/U/P}"));
     assert_eq!(tamiyo.to_string(), "{2}{G/U/P}{U}{G}");

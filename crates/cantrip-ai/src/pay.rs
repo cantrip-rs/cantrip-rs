@@ -266,7 +266,7 @@ fn owed_symbols(owed: &ManaCost) -> (Vec<Vec<Mana>>, u32) {
             symbols.push(vec![m]);
         }
     }
-    symbols.extend(owed.hybrid.iter().flatten().map(|&(a, b)| vec![a, b]));
+    symbols.extend(owed.hybrid.iter().map(|(a, b)| vec![a, b]));
     let colors = [Mana::W, Mana::U, Mana::B, Mana::R, Mana::G];
     for (i, &n) in owed.twobrid.iter().enumerate().chain(owed.phyrexian.iter().enumerate()) {
         for _ in 0..n {
@@ -633,7 +633,7 @@ fn tap_classic(game: &Game, options: &[ActionOption], owed: &ManaCost) -> Option
             symbols.push(vec![m]);
         }
     }
-    symbols.extend(owed.hybrid.iter().flatten().map(|&(a, b)| vec![a, b]));
+    symbols.extend(owed.hybrid.iter().map(|(a, b)| vec![a, b]));
     let sources: Vec<Vec<Mana>> = candidates.iter().map(|(_, k)| k.clone()).collect();
     if !symbols.is_empty()
         && let Some(plan) = cover(&symbols, &sources, &mut vec![false; sources.len()])

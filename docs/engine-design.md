@@ -4265,6 +4265,17 @@ as any hybrid symbol's is - as the mana pays it, or announced where a reduction 
 `Event::PaidPhyrexianLife` with the rest. The advice pays as many Phyrexian symbols of either kind with life as the life
 total covers, trying each choice of which where it covers some but not all (`phyrexian_with_life`).
 
+A total cost is the mana cost plus every additional cost and increase (CR 601.2f), and every such sum is one function,
+`ManaCost::plus` (a kicker's, a splice's, an additional cost's, a mode's, `Cost::and`, `Cost::total_mana`), every
+multiple one, `ManaCost::times` (a multikicker kicked `n` times, escalate, squad, replicate, cumulative upkeep). Both
+destructure the whole struct, so a field added to `ManaCost` does not compile until it is added and multiplied too. A
+cost's two-color and {C/x} hybrid symbols are `Hybrids`: a 32-bit count of each of the fifteen kinds (`HYBRID`, CR 107.4
+order), kept in the order the kinds first came so a printed cost reads, pays and is asked about as it always was
+(Leyline of the Guildpact's {G/W}{G/U}{B/G}{R/G}); its words (`Debug`, which a label's name carries) are the six slots it
+once was wherever it has six or fewer. Zethi, Arcane Blademaster's multikicker {W/U} kicked any number of times is that
+many symbols. Only the byte counts - {X} symbols and hybrid Phyrexian ones of a pair - can be passed by `times`, which then
+answers `None` and the announcement is taken back: never a cheaper total (KI-181).
+
 A reduction that "reduces only the amount of colored mana you pay" (Morophon, Bard Class, Edgewalker, Ragemonger, the
 Defilers: `CostDelta::less_colored`) takes up to its count of each color off that color's mana of the total cost and
 nothing else - never generic mana, so what the cost lacks of a color is lost - and meets a symbol announced as its color

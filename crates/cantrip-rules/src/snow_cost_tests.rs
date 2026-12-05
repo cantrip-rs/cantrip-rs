@@ -269,8 +269,8 @@ fn generic_reduction_never_reduces_snow_and_hybrid_additional_x_costs_keep_it() 
 #[test]
 fn snow_cost_composition_and_partial_resolution_advice_are_not_generic() {
     assert_eq!(Cost::mana(mana("{S}")).and(Cost::mana(mana("{S}"))).mana.snow, 2);
-    assert_eq!(Cost::mana(mana("{S}")).times(3).mana.snow, 3);
-    assert_eq!(Cost::mana(mana("{S}")).times(0).mana.snow, 0);
+    assert_eq!(Cost::mana(mana("{S}")).times(3).expect("fits").mana.snow, 3);
+    assert_eq!(Cost::mana(mana("{S}")).times(0).expect("fits").mana.snow, 0);
     static QUESTION: Question = Question::new("Draw", "pay {cost}?", "", "Pay", "Decline");
     for snow in [false, true] {
         let (mut g, source) = position(snow);

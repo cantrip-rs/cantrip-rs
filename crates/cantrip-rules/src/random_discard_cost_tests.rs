@@ -41,7 +41,7 @@ fn a_random_discard_printed_first_waits_for_the_life_printed_after_it() {
 }
 #[test]
 fn random_discard_is_exact_without_replacement_and_rolls_back_its_random_choice() {
-    let (mut g,source,_)=board(3);let cost=Cost {discard_at_random:1,..Cost::NONE}.times(2);
+    let (mut g,source,_)=board(3);let cost=Cost {discard_at_random:1,..Cost::NONE}.times(2).expect("fits");
     let mark=g.state.mark();let log=g.log.len();
     let first=choose_discards_apart(&mut cx(&mut g),YOU,source,&cost,None,&[]).unwrap();
     assert_eq!(first.cards.len(),2);assert_ne!(first.cards[0],first.cards[1]);

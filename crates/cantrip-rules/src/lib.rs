@@ -142,6 +142,8 @@ mod compleated_tests;
 #[cfg(test)]
 mod hybrid_phyrexian_tests;
 #[cfg(test)]
+mod hybrid_kicker_tests;
+#[cfg(test)]
 mod spell_replacement_tests;
 #[cfg(test)]
 mod assist_tests;

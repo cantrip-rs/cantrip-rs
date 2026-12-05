@@ -93,11 +93,11 @@ fn affordable(game: &Game, player: PlayerId, options: &[ActionOption], cost: &Ma
         }
         any -= short;
     }
-    for (a, b) in cost.hybrid.iter().flatten() {
-        if have[*a as usize] > 0 {
-            have[*a as usize] -= 1;
-        } else if have[*b as usize] > 0 {
-            have[*b as usize] -= 1;
+    for (a, b) in cost.hybrid.iter() {
+        if have[a as usize] > 0 {
+            have[a as usize] -= 1;
+        } else if have[b as usize] > 0 {
+            have[b as usize] -= 1;
         } else if any > 0 {
             any -= 1;
         } else {
@@ -123,7 +123,7 @@ fn fill(random: &mut Random, option: &ActionOption) -> Action {
 }
 
 fn pays(owed: &ManaCost, mana: Mana) -> bool {
-    owed.plain_generic() > 0 || owed.x_part() > 0 && owed.x_mana.may_pay(mana) || owed.symbols[mana as usize] > 0 || owed.hybrid.iter().flatten().any(|(a, b)| *a == mana || *b == mana)
+    owed.plain_generic() > 0 || owed.x_part() > 0 && owed.x_mana.may_pay(mana) || owed.symbols[mana as usize] > 0 || owed.hybrid.find(|(a, b)| a == mana || b == mana).is_some()
 }
 
 /// Pays as the C# AutoPlay does: pool mana that pays something, then a mana ability that makes something owed,

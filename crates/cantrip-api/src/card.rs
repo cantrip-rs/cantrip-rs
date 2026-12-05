@@ -1450,26 +1450,16 @@ impl Cost {
             && !forage
     }
 
-    /// This cost paid `n` times over (escalate, CR 702.120a, once for each mode beyond the first): its mana, life,
-    /// discards, permanents and graveyard exiles each multiplied. The parts that can only be paid once are left as
-    /// they are.
-    pub fn times(self, n: u8) -> Cost {
+    /// This cost paid `n` times over (escalate, CR 702.120a, once for each mode beyond the first; squad's, CR 702.157a): its
+    /// mana (every symbol, `ManaCost::times`), life, discards, permanents and graveyard exiles each multiplied. The parts that
+    /// can only be paid once are left as they are. `None` where the mana paid over would pass a count kept in a byte
+    /// (`ManaCost::times`): never a smaller cost than `n` payments.
+    pub fn times(self, n: u8) -> Option<Cost> {
         // Paid over, each exile from a single graveyard would choose its own graveyard: not one exile of more cards.
         debug_assert!(n <= 1 || !self.exile_from_a_graveyard, "an exile from a single graveyard can't be paid over");
         let mut c = self;
-        for _ in 1..n {
-            c.mana.generic += self.mana.generic;
-            c.mana.snow += self.mana.snow;
-            for i in 0..6 {
-                c.mana.symbols[i] += self.mana.symbols[i];
-            }
-            c.waterbend.generic += self.waterbend.generic;
-            c.waterbend.x += self.waterbend.x;
-        }
-        if n == 0 {
-            c.mana = ManaCost::ZERO;
-            c.waterbend = ManaCost::ZERO;
-        }
+        c.mana = self.mana.times(u32::from(n))?;
+        c.waterbend = self.waterbend.times(u32::from(n))?;
         c.life = self.life * u32::from(n);
         c.energy = self.energy.saturating_mul(n);
         c.exile_from_graveyard = self.exile_from_graveyard.saturating_mul(n);
@@ -1479,7 +1469,7 @@ impl Cost {
         c.discard = self.discard.times(n);
         c.discard_at_random = self.discard_at_random * n;
         c.permanents = self.permanents.map(|p| PermanentCost { count: p.count * u32::from(n), ..p }).filter(|_| n > 0);
-        c
+        Some(c)
     }
 
     /// The most times this cost can be paid over before a count of it, held in a byte, is full (`Cost::times`): a cost that
@@ -1530,34 +1520,9 @@ impl Cost {
     /// escalate cost's discard are discards of one choice). A card writes "{1}, {T}" as `cost("{1}").and(TAP)`.
     pub const fn and(self, other: Cost) -> Cost {
         let mut c = self;
-        c.mana.generic += other.mana.generic;
-        c.mana.snow += other.mana.snow;
-        let mut i = 0;
-        while i < 6 {
-            c.mana.symbols[i] += other.mana.symbols[i];
-            i += 1;
-        }
-        let mut i = 0;
-        while i < 6 {
-            if c.mana.hybrid[i].is_none() {
-                c.mana.hybrid[i] = other.mana.hybrid[i];
-            }
-            i += 1;
-        }
-        let mut i = 0;
-        while i < 5 {
-            c.mana.phyrexian[i] += other.mana.phyrexian[i];
-            c.mana.twobrid[i] += other.mana.twobrid[i];
-            i += 1;
-        }
-        let mut i = 0;
-        while i < 10 {
-            c.mana.hybrid_phyrexian[i] += other.mana.hybrid_phyrexian[i];
-            i += 1;
-        }
-        c.mana.x += other.mana.x;
-        c.waterbend.generic += other.waterbend.generic;
-        c.waterbend.x += other.waterbend.x;
+        // The mana added symbol by symbol, every kind (`ManaCost::plus`, CR 601.2f).
+        c.mana = self.mana.plus(&other.mana);
+        c.waterbend = self.waterbend.plus(&other.waterbend);
         c.tap |= other.tap;
         c.sacrifice_self |= other.sacrifice_self;
         c.sacrifice_granter |= other.sacrifice_granter;
@@ -1738,10 +1703,7 @@ impl Cost {
     /// The mana the whole cost asks for: `mana` and the waterbend cost's generic mana, which are paid together (CR 701.67b).
     /// {X} is the number of X symbols, announced as the spell's own are.
     pub const fn total_mana(&self) -> ManaCost {
-        let mut m = self.mana;
-        m.generic += self.waterbend.generic;
-        m.x += self.waterbend.x;
-        m
+        self.mana.plus(&self.waterbend)
     }
 
     pub const fn sacrifice(count: u32, filter: ObjectFilter) -> Cost {

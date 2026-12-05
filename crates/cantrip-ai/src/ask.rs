@@ -21,7 +21,8 @@ pub struct Perms {
 /// A cost as the observation has it. A hybrid Phyrexian symbol (CR 107.4f), which only a cost not yet announced has (an
 /// "unless pays" of a spell's mana cost), has no field of its own - the observation's shape is unchanged - and is listed
 /// after the two-color hybrid symbols as the hybrid symbol of its colors: one mana of either pays it, its life the
-/// announcement's other answer, as a Phyrexian symbol is listed by its color.
+/// announcement's other answer, as a Phyrexian symbol is listed by its color. Each hybrid symbol is listed once, in the
+/// cost's order, however many there are (a multikicker paid over): six or fewer as they always were.
 pub(crate) fn cost_obs(c: &ManaCost) -> CostObs {
     CostObs {
         generic: c.generic,
@@ -30,8 +31,7 @@ pub(crate) fn cost_obs(c: &ManaCost) -> CostObs {
         hybrid: c
             .hybrid
             .iter()
-            .flatten()
-            .map(|&(a, b)| (a as u8, b as u8))
+            .map(|(a, b)| (a as u8, b as u8))
             .chain(
                 HYBRID_PHYREXIAN
                     .iter()

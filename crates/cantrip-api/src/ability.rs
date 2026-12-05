@@ -184,7 +184,6 @@ const fn parse_symbols(symbols: &str) -> (ManaCost, bool) {
     let b = symbols.as_bytes();
     let mut c = ManaCost::ZERO;
     let mut tap = false;
-    let mut hybrid = 0;
     let mut i = 0;
     while i < b.len() {
         match b[i] {
@@ -228,9 +227,7 @@ const fn parse_symbols(symbols: &str) -> (ManaCost, bool) {
                     assert!(!matches!(first, Mana::C), "Phyrexian colorless mana is not a symbol");
                     c.phyrexian[first as usize] += 1;
                 } else {
-                    assert!(hybrid < 6, "more hybrid symbols than a cost holds");
-                    c.hybrid[hybrid] = Some((first, mana_of(b[inner.0 + 2])));
-                    hybrid += 1;
+                    assert!(c.hybrid.add((first, mana_of(b[inner.0 + 2])), 1), "a hybrid symbol is two types");
                 }
             }
             5 => {
@@ -1618,9 +1615,11 @@ mod tests {
         assert_eq!(cost("{0}").mana, ManaCost::ZERO);
         assert_eq!(cost("{12}").mana.generic, 12);
         assert_eq!(cost("{X}{R}").mana, ManaCost { x: 1, symbols: [0, 0, 0, 1, 0, 0], ..ManaCost::ZERO });
-        assert_eq!(cost("{1}{G/W}{G/W}").mana, ManaCost { hybrid: [Some((Mana::G, Mana::W)), Some((Mana::G, Mana::W)), None, None, None, None], generic: 1, ..ManaCost::ZERO });
+        assert_eq!(cost("{1}{G/W}{G/W}").mana, ManaCost { hybrid: Hybrids::of(&[(Mana::G, Mana::W), (Mana::G, Mana::W)]), generic: 1, ..ManaCost::ZERO });
         assert_eq!(cost("{9}{G/P}").mana, ManaCost { generic: 9, phyrexian: [0, 0, 0, 0, 1], ..ManaCost::ZERO });
-        assert_eq!(cost("{2/W}{C/U}").mana, ManaCost { twobrid: [1, 0, 0, 0, 0], hybrid: [Some((Mana::C, Mana::U)), None, None, None, None, None], ..ManaCost::ZERO });
+        assert_eq!(cost("{2/W}{C/U}").mana, ManaCost { twobrid: [1, 0, 0, 0, 0], hybrid: Hybrids::of(&[(Mana::C, Mana::U)]), ..ManaCost::ZERO });
+        // Seven hybrid symbols, past the six a cost once held (a kicker's paid over is any number, CR 702.33c).
+        assert_eq!(cost("{W/U}{W/U}{W/U}{W/U}{W/U}{W/U}{W/U}").mana.hybrid.count((Mana::W, Mana::U)), 7);
         assert_eq!(cost("{C}").mana.symbols, [0, 0, 0, 0, 0, 1]);
         assert_eq!(mana("{2}{G}"), cost("{2}{G}").mana);
         let c = cost("{1}, {T}");
@@ -1647,15 +1646,32 @@ mod tests {
         assert_eq!(cost("{1}").and(cost("{U}")).mana, ManaCost { generic: 1, symbols: [0, 1, 0, 0, 0, 0], ..ManaCost::ZERO });
     }
 
+    /// CR 601.2f: two costs paid together add every kind of mana symbol - hybrid, monocolored hybrid, Phyrexian and hybrid
+    /// Phyrexian ones too, and any number of hybrid symbols - and a waterbend cost's mana with the other's.
+    #[test]
+    fn costs_join_every_kind_of_mana_symbol() {
+        let both = cost("{W/U}{2/G}{B/P}{G/U/P}{X}").and(cost("{W/U}{C/R}{2/G}{B/P}{G/U/P}{S}"));
+        assert_eq!(both.mana, mana("{X}{W/U}{W/U}{C/R}{2/G}{2/G}{B/P}{B/P}{G/U/P}{G/U/P}{S}"));
+        assert_eq!(both.mana.mana_value(), 12);
+        let seven = (0..6).fold(cost("{W/U}"), |c, _| c.and(cost("{W/U}")));
+        assert_eq!(seven.mana.hybrid.count((Mana::W, Mana::U)), 7, "past the six a cost once held");
+        let bent = Cost::waterbend(2, 1).and(Cost::waterbend(3, 0));
+        assert_eq!((bent.waterbend.generic, bent.waterbend.x), (5, 1));
+        assert_eq!(cost("{W/U}").and(Cost::waterbend(2, 1)).total_mana(), mana("{X}{2}{W/U}"));
+        // Paid over (escalate, squad): each symbol that many times.
+        assert_eq!(cost("{W/U}{B/P}{2/G}").times(3).map(|c| c.mana), Some(mana("{W/U}{W/U}{W/U}{B/P}{B/P}{B/P}{2/G}{2/G}{2/G}")));
+        assert_eq!(Cost::waterbend(2, 1).times(2).map(|c| (c.waterbend.generic, c.waterbend.x)), Some((4, 2)));
+    }
+
     #[test]
     fn energy_is_paid_in_additional_and_repeated_costs() {
         let energy = Cost { energy: 1, ..Cost::NONE };
-        let total = TAP.and(energy).and(energy.times(3));
+        let total = TAP.and(energy).and(energy.times(3).expect("fits"));
         assert_eq!(total.energy, 4);
         assert!(total.tap);
         assert!(!total.is_tap_only(), "a mana ability with an energy cost is not a plain land tap");
-        assert_eq!(energy.times(0).energy, 0);
-        assert!(TAP.and(energy.times(0)).is_tap_only());
+        assert_eq!(energy.times(0).expect("fits").energy, 0);
+        assert!(TAP.and(energy.times(0).expect("fits")).is_tap_only());
     }
 
     #[test]

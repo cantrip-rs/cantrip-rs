@@ -318,16 +318,13 @@ fn cost(text: &str) -> Result<String, String> {
             return Err(format!("mana symbol {{{sym}}}"));
         }
     }
-    if hybrid.len() > 6 {
-        return Err("more than six hybrid symbols".into());
-    }
-    let mut slots: Vec<String> = hybrid.iter().map(|(a, b)| format!("Some((Mana::{a}, Mana::{b}))")).collect();
-    slots.resize(6, "None".into());
+    // The hybrid symbols in the printed order (`Hybrids::of`), any number of them.
+    let hybrid: Vec<String> = hybrid.iter().map(|(a, b)| format!("(Mana::{a}, Mana::{b})")).collect();
     // Written only where the cost has one, so every other cost's generated line stays as it was.
     let hybrid_phyrexian = if hybrid_phyrexian == [0; 10] { String::new() } else { format!("hybrid_phyrexian: {hybrid_phyrexian:?}, ") };
     Ok(format!(
-        "ManaCost {{ generic: {generic}, snow: {snow}, symbols: {symbols:?}, hybrid: [{}], twobrid: {twobrid:?}, phyrexian: {phyrexian:?}, {hybrid_phyrexian}x: {x}, ..ManaCost::ZERO }}",
-        slots.join(", ")
+        "ManaCost {{ generic: {generic}, snow: {snow}, symbols: {symbols:?}, hybrid: Hybrids::of(&[{}]), twobrid: {twobrid:?}, phyrexian: {phyrexian:?}, {hybrid_phyrexian}x: {x}, ..ManaCost::ZERO }}",
+        hybrid.join(", ")
     ))
 }
 

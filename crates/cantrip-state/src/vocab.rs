@@ -405,6 +405,223 @@ pub const fn hybrid_phyrexian_index(a: Color, b: Color) -> Option<usize> {
     None
 }
 
+/// The fifteen hybrid symbols each paid with one mana of either of two types (CR 107.4, 107.4e), by those types, in the
+/// order the rules list them: the ten two-color symbols {W/U} {W/B} {U/B} {U/R} {B/R} {B/G} {R/G} {R/W} {G/W} {G/U}, then
+/// the monocolored hybrid symbols with a colorless half {C/W} {C/U} {C/B} {C/R} {C/G}. A two-color symbol's place is that of
+/// the hybrid Phyrexian symbol of its colors (`HYBRID_PHYREXIAN`).
+pub const HYBRID: [(Mana, Mana); 15] = [
+    (Mana::W, Mana::U),
+    (Mana::W, Mana::B),
+    (Mana::U, Mana::B),
+    (Mana::U, Mana::R),
+    (Mana::B, Mana::R),
+    (Mana::B, Mana::G),
+    (Mana::R, Mana::G),
+    (Mana::R, Mana::W),
+    (Mana::G, Mana::W),
+    (Mana::G, Mana::U),
+    (Mana::C, Mana::W),
+    (Mana::C, Mana::U),
+    (Mana::C, Mana::B),
+    (Mana::C, Mana::R),
+    (Mana::C, Mana::G),
+];
+
+/// The place in `HYBRID` of the hybrid symbol paid with either of these two types, in either order; none for one type twice.
+pub const fn hybrid_index(a: Mana, b: Mana) -> Option<usize> {
+    let mut i = 0;
+    while i < HYBRID.len() {
+        let (x, y) = HYBRID[i];
+        if (x as u8 == a as u8 && y as u8 == b as u8) || (x as u8 == b as u8 && y as u8 == a as u8) {
+            return Some(i);
+        }
+        i += 1;
+    }
+    None
+}
+
+/// A cost's hybrid symbols each paid with one mana of either of two types (CR 107.4e, `HYBRID`): how many of each kind, in
+/// the order the kinds first came - a printed cost's own order, Leyline of the Guildpact's {G/W}{G/U}{B/G}{R/G} - each with
+/// its types as the rules write them. Exact at any count: a multikicker {W/U} kicked any number of times (CR 702.33c) is
+/// that many symbols, each a 32-bit count. There are fifteen kinds, so fifteen places hold every cost. Equal where they have
+/// as many of each kind in the same order.
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Hybrids {
+    /// The kinds it has, by their places in `HYBRID`, in the order they came: the first `kinds`, the rest 0.
+    order: [u8; 15],
+    kinds: u8,
+    /// How many of each kind `order` lists, at the same place: never 0 below `kinds`, always 0 past it.
+    counts: [u32; 15],
+}
+
+impl Hybrids {
+    pub const NONE: Hybrids = Hybrids { order: [0; 15], kinds: 0, counts: [0; 15] };
+
+    /// These symbols, in this order: `{G/W}{G/U}` is `of(&[(Mana::G, Mana::W), (Mana::G, Mana::U)])`. Each is a hybrid
+    /// symbol of two types (`HYBRID`).
+    pub const fn of(symbols: &[(Mana, Mana)]) -> Hybrids {
+        let mut out = Hybrids::NONE;
+        let mut i = 0;
+        while i < symbols.len() {
+            assert!(out.add(symbols[i], 1), "a hybrid symbol is paid with either of two types");
+            i += 1;
+        }
+        out
+    }
+
+    /// `n` more symbols of the kind at `kind` in `HYBRID`: after those of its kind, which keeps its place, or last.
+    const fn add_kind(&mut self, kind: usize, n: u32) {
+        if n == 0 {
+            return;
+        }
+        let mut i = 0;
+        while i < self.kinds as usize {
+            if self.order[i] as usize == kind {
+                self.counts[i] += n;
+                return;
+            }
+            i += 1;
+        }
+        // Fifteen places hold every kind: `i` is one.
+        self.order[i] = kind as u8;
+        self.counts[i] = n;
+        self.kinds += 1;
+    }
+
+    /// `n` more of the symbol paid with either of `a` and `b`. False, adding nothing, where they are one type, which is no
+    /// hybrid symbol (`ManaCost::add_hybrid` counts that as its type's).
+    pub const fn add(&mut self, (a, b): (Mana, Mana), n: u32) -> bool {
+        match hybrid_index(a, b) {
+            Some(kind) => {
+                self.add_kind(kind, n);
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// These symbols and `other`'s: each kind of `other`'s with this one's, those it has not after its own.
+    pub const fn plus(mut self, other: &Hybrids) -> Hybrids {
+        let mut i = 0;
+        while i < other.kinds as usize {
+            self.add_kind(other.order[i] as usize, other.counts[i]);
+            i += 1;
+        }
+        self
+    }
+
+    /// Each symbol `n` times over.
+    pub const fn times(mut self, n: u32) -> Hybrids {
+        if n == 0 {
+            return Hybrids::NONE;
+        }
+        let mut i = 0;
+        while i < self.kinds as usize {
+            self.counts[i] *= n;
+            i += 1;
+        }
+        self
+    }
+
+    /// How many symbols it has.
+    pub const fn len(&self) -> u32 {
+        let mut n = 0;
+        let mut i = 0;
+        while i < self.kinds as usize {
+            n += self.counts[i];
+            i += 1;
+        }
+        n
+    }
+
+    pub const fn is_empty(&self) -> bool {
+        self.kinds == 0
+    }
+
+    /// Each kind it has, in its order, with how many: a kind as the two types that pay it, as `HYBRID` writes them.
+    pub fn kinds(&self) -> impl Iterator<Item = ((Mana, Mana), u32)> + '_ {
+        (0..self.kinds as usize).map(|i| (HYBRID[self.order[i] as usize], self.counts[i]))
+    }
+
+    /// Each symbol, in its order: the symbols of a kind together.
+    pub fn iter(&self) -> impl Iterator<Item = (Mana, Mana)> + '_ {
+        self.kinds().flat_map(|(pair, n)| std::iter::repeat_n(pair, n as usize))
+    }
+
+    /// The `i`th symbol, in its order (`iter`).
+    pub fn get(&self, mut i: u32) -> Option<(Mana, Mana)> {
+        for (pair, n) in self.kinds() {
+            if i < n {
+                return Some(pair);
+            }
+            i -= n;
+        }
+        None
+    }
+
+    /// Where the kind paid with either of `a` and `b` is in `order`, if it has one.
+    fn place(&self, (a, b): (Mana, Mana)) -> Option<usize> {
+        let kind = hybrid_index(a, b)?;
+        (0..self.kinds as usize).find(|&i| usize::from(self.order[i]) == kind)
+    }
+
+    /// How many symbols paid with either of `a` and `b` it has.
+    pub fn count(&self, pair: (Mana, Mana)) -> u32 {
+        self.place(pair).map_or(0, |i| self.counts[i])
+    }
+
+    /// One symbol paid with either of `a` and `b` taken away; whether it had one.
+    pub fn remove(&mut self, pair: (Mana, Mana)) -> bool {
+        self.remove_n(pair, 1) == 1
+    }
+
+    /// Up to `n` symbols paid with either of `a` and `b` taken away: how many were. A kind with none left loses its place,
+    /// the kinds after it keeping their order.
+    pub fn remove_n(&mut self, pair: (Mana, Mana), n: u32) -> u32 {
+        let Some(i) = self.place(pair) else { return 0 };
+        let taken = n.min(self.counts[i]);
+        self.counts[i] -= taken;
+        if self.counts[i] == 0 {
+            let k = usize::from(self.kinds);
+            self.order.copy_within(i + 1..k, i);
+            self.counts.copy_within(i + 1..k, i);
+            self.order[k - 1] = 0;
+            self.counts[k - 1] = 0;
+            self.kinds -= 1;
+        }
+        taken
+    }
+
+    /// The first kind, in its order, `f` holds for, as the two types that pay it.
+    pub fn find(&self, f: impl Fn((Mana, Mana)) -> bool) -> Option<(Mana, Mana)> {
+        self.kinds().map(|(pair, _)| pair).find(|&pair| f(pair))
+    }
+
+    /// The types some symbol of it is paid with, a bit for each `Mana`.
+    pub fn types(&self) -> u8 {
+        self.kinds().fold(0u8, |t, ((a, b), _)| t | 1 << a as usize | 1 << b as usize)
+    }
+}
+
+impl Default for Hybrids {
+    fn default() -> Hybrids {
+        Hybrids::NONE
+    }
+}
+
+/// As a cost's six hybrid slots were written - `[Some((G, W)), Some((G, U)), None, None, None, None]` - where it has six
+/// symbols or fewer, so every cost's words (a label's name the AI reads, a log) read as they always have; past six, every
+/// symbol in its order.
+impl fmt::Debug for Hybrids {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let mut slots: Vec<Option<(Mana, Mana)>> = self.iter().map(Some).collect();
+        if slots.len() < 6 {
+            slots.resize(6, None);
+        }
+        slots.fmt(f)
+    }
+}
+
 /// A mana cost (CR 202): generic, and a count of each colored symbol; hybrid, monocolored hybrid, Phyrexian, hybrid
 /// Phyrexian and {X} symbols, and snow-source requirements ({S}, CR 107.4h), which are not mana types.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]
@@ -415,8 +632,8 @@ pub struct ManaCost {
     /// W U B R G C, as `Mana` orders them.
     pub symbols: [u32; 6],
     /// Hybrid symbols (CR 107.4e): each paid with either of two types of mana. Two colors ({W/U}), or a color and
-    /// colorless ({C/W}, a monocolored hybrid symbol whose other half is {C}).
-    pub hybrid: [Option<(Mana, Mana)>; 6],
+    /// colorless ({C/W}, a monocolored hybrid symbol whose other half is {C}). Counted by kind, any number of them.
+    pub hybrid: Hybrids,
     /// Monocolored hybrid symbols with a generic half (CR 107.4e), {2/W} of each color, W U B R G: each paid with one mana
     /// of that color or two generic mana, chosen as the cost is announced (CR 601.2b, 118.13a); each counts 2 toward the
     /// mana value (CR 202.3f) and is its color (CR 202.2d).
@@ -464,7 +681,7 @@ impl fmt::Debug for ManaCost {
 
 impl ManaCost {
     pub const ZERO: ManaCost =
-        ManaCost { generic: 0, snow: 0, symbols: [0; 6], hybrid: [None; 6], twobrid: [0; 5], phyrexian: [0; 5], x: 0, x_mana: XMana::ANY, not_x: 0, hybrid_phyrexian: [0; 10] };
+        ManaCost { generic: 0, snow: 0, symbols: [0; 6], hybrid: Hybrids::NONE, twobrid: [0; 5], phyrexian: [0; 5], x: 0, x_mana: XMana::ANY, not_x: 0, hybrid_phyrexian: [0; 10] };
 
     /// How many Phyrexian symbols it has (CR 107.4f, 107.4g: any of the fifteen), each paid with mana or 2 life: of one
     /// color and hybrid ones alike.
@@ -484,29 +701,20 @@ impl ManaCost {
         (a.mana(), b.mana())
     }
 
-    /// A two-color hybrid symbol added in the first free slot (CR 107.4e): a hybrid Phyrexian symbol announced as mana.
-    /// Whether it fit: a cost holds six hybrid symbols, more than any printed cost with a hybrid Phyrexian symbol comes to
-    /// (none of them has another hybrid symbol, and no cost change adds one to them; KI-181).
-    pub fn add_hybrid(&mut self, pair: (Mana, Mana)) -> bool {
-        match self.hybrid.iter().position(Option::is_none) {
-            Some(slot) => {
-                self.hybrid[slot] = Some(pair);
-                true
-            }
-            None => false,
+    /// One hybrid symbol paid with either of the two types added, after those it has (CR 107.4e): a symbol of a cost being
+    /// read, or a hybrid Phyrexian symbol announced as mana. "Either" of one type twice is that type's symbol.
+    pub const fn add_hybrid(&mut self, pair: (Mana, Mana)) {
+        if !self.hybrid.add(pair, 1) {
+            self.symbols[pair.0 as usize] += 1;
         }
     }
 
     /// The cost with its hybrid Phyrexian symbols paid with mana (CR 107.4f): each the two-color hybrid symbol of its
-    /// colors. Whether they all fit (`add_hybrid`).
-    pub fn hybrid_phyrexian_as_mana(&mut self) -> bool {
-        let mut fit = true;
+    /// colors.
+    pub fn hybrid_phyrexian_as_mana(&mut self) {
         for (i, n) in std::mem::take(&mut self.hybrid_phyrexian).into_iter().enumerate() {
-            for _ in 0..n {
-                fit &= self.add_hybrid(ManaCost::hybrid_phyrexian_pair(i));
-            }
+            self.hybrid.add(ManaCost::hybrid_phyrexian_pair(i), u32::from(n));
         }
-        fit
     }
 
     /// The cost with `x_mana` restricting what pays its X, once announced (`plus_x`): what generic mana it has now is not X's.
@@ -645,7 +853,7 @@ impl ManaCost {
     pub fn symbols_among(&self, colors: ColorSet) -> u32 {
         let among = |mana: Mana| colors.iter().any(|c| c.mana() == mana);
         colors.iter().map(|c| c.mana() as usize).map(|i| self.symbols[i] + self.phyrexian[i] + self.twobrid[i]).sum::<u32>()
-            + self.hybrid.iter().flatten().filter(|(a, b)| among(*a) || among(*b)).count() as u32
+            + self.hybrid.kinds().filter(|&((a, b), _)| among(a) || among(b)).map(|(_, n)| n).sum::<u32>()
             + HYBRID_PHYREXIAN.iter().zip(self.hybrid_phyrexian).filter(|((a, b), _)| colors.has(*a) || colors.has(*b)).map(|(_, n)| u32::from(n)).sum::<u32>()
     }
 
@@ -654,7 +862,7 @@ impl ManaCost {
         self.generic
             + self.snow
             + self.symbols.iter().sum::<u32>()
-            + self.hybrid.iter().flatten().count() as u32
+            + self.hybrid.len()
             + 2 * self.twobrid.iter().sum::<u32>()
             + self.phyrexian.iter().sum::<u32>()
             + self.hybrid_phyrexian.iter().map(|&n| u32::from(n)).sum::<u32>()
@@ -702,8 +910,8 @@ impl ManaCost {
             paid.symbols[i] = 0;
         }
         // A hybrid symbol has a colored half, which any mana may now pay.
-        generic += paid.hybrid.iter().flatten().count() as u32 + self.twobrids();
-        paid.hybrid = [None; 6];
+        generic += paid.hybrid.len() + self.twobrids();
+        paid.hybrid = Hybrids::NONE;
         paid.twobrid = [0; 5];
         paid.generic = generic;
         // Mana spent on X as though it were black is black mana spent on X (Celestial Dawn's ruling: white mana spent as
@@ -737,9 +945,9 @@ impl ManaCost {
     pub fn paid_with_any_type(&self) -> ManaCost {
         let mut paid = *self;
         let symbols: u32 = self.symbols.iter().sum();
-        let hybrid = self.hybrid.iter().flatten().count() as u32 + self.twobrids();
+        let hybrid = self.hybrid.len() + self.twobrids();
         paid.symbols = [0; 6];
-        paid.hybrid = [None; 6];
+        paid.hybrid = Hybrids::NONE;
         paid.twobrid = [0; 5];
         paid.generic = self.generic + symbols + hybrid;
         paid.lift_x(self);
@@ -761,16 +969,8 @@ impl ManaCost {
             paid.symbols[m] -= n;
             moved += n;
         }
-        for pair in part.hybrid.iter().flatten() {
-            if let Some(slot) = paid.hybrid.iter().position(|h| *h == Some(*pair)) {
-                paid.hybrid[slot] = None;
-                moved += 1;
-            }
-        }
-        if moved > 0 {
-            let kept: Vec<Option<(Mana, Mana)>> = paid.hybrid.iter().copied().filter(Option::is_some).collect();
-            paid.hybrid = [None; 6];
-            paid.hybrid[..kept.len()].copy_from_slice(&kept);
+        for (pair, n) in part.hybrid.kinds() {
+            moved += paid.hybrid.remove_n(pair, n);
         }
         for c in 0..5 {
             let n = part.twobrid[c].min(self.twobrid[c]);
@@ -786,59 +986,70 @@ impl ManaCost {
         paid
     }
 
-    /// The two costs added symbol by symbol (CR 709.4b: a split card's mana cost is its halves' combined; a Room's
-    /// is that of its unlocked doors, CR 709.5).
-    pub fn plus(&self, other: &ManaCost) -> ManaCost {
+    /// `plain_generic`, for a constant.
+    const fn plain(&self) -> u32 {
+        if !self.x_mana.is_any() && self.not_x < self.generic { self.not_x } else { self.generic }
+    }
+
+    /// The two costs added, every symbol of each (CR 601.2f: the total cost is the mana cost or alternative cost plus all
+    /// additional costs and cost increases; CR 709.4b: a split card's mana cost is its halves' combined, a Room's that of
+    /// its unlocked doors, CR 709.5). The one addition of costs - a kicker's, a splice's, an additional cost's, a mode's, an
+    /// increase - so every field is named here: a field added later is added too, or this does not compile. Exact at every
+    /// count a game reaches: 32-bit counts, plain arithmetic; the bytes (X symbols, hybrid Phyrexian ones) only printed mana
+    /// costs and the {X} of a cost add to (KI-181).
+    pub const fn plus(&self, other: &ManaCost) -> ManaCost {
+        let ManaCost { generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x: _, hybrid_phyrexian } = *other;
         let mut sum = *self;
-        sum.generic += other.generic;
+        sum.generic += generic;
         // X's part stays X's, whichever side has it; the rest of the generic mana is not X's.
-        if !other.x_mana.is_any() && self.x_mana.is_any() {
-            sum.x_mana = other.x_mana;
-            sum.not_x = self.generic + other.plain_generic();
+        if !x_mana.is_any() && self.x_mana.is_any() {
+            sum.x_mana = x_mana;
+            sum.not_x = self.generic + other.plain();
         } else if !self.x_mana.is_any() {
-            sum.not_x = self.plain_generic() + other.plain_generic();
+            sum.not_x = self.plain() + other.plain();
         }
-        sum.snow += other.snow;
-        sum.x += other.x;
-        for i in 0..6 {
-            sum.symbols[i] += other.symbols[i];
+        sum.snow += snow;
+        sum.x += x;
+        let mut i = 0;
+        while i < 6 {
+            sum.symbols[i] += symbols[i];
+            i += 1;
         }
-        for i in 0..5 {
-            sum.phyrexian[i] += other.phyrexian[i];
-            sum.twobrid[i] += other.twobrid[i];
+        let mut i = 0;
+        while i < 5 {
+            sum.twobrid[i] += twobrid[i];
+            sum.phyrexian[i] += phyrexian[i];
+            i += 1;
         }
-        for i in 0..10 {
-            sum.hybrid_phyrexian[i] += other.hybrid_phyrexian[i];
+        let mut i = 0;
+        while i < 10 {
+            sum.hybrid_phyrexian[i] += hybrid_phyrexian[i];
+            i += 1;
         }
-        for pair in other.hybrid.iter().flatten() {
-            if let Some(slot) = sum.hybrid.iter().position(|h| h.is_none()) {
-                sum.hybrid[slot] = Some(*pair);
-            }
-        }
+        sum.hybrid = sum.hybrid.plus(&hybrid);
         sum
     }
 
     /// The cost paid `n` times over, each symbol `n` times (CR 603.12a: "you may pay {G} up to three times" is {G}{G} paid
-    /// twice). `None` when the result does not fit the cost's shape: more {X} symbols, or hybrid Phyrexian symbols of one
-    /// pair, than a byte counts, or more hybrid symbols than its slots hold. Never a smaller cost than `n` payments.
+    /// twice; a multikicker kicked `n` times, CR 702.33c; escalate's, replicate's). The one multiplication of a cost, every
+    /// field named as in `plus`. `None` where a count kept in a byte would pass it - {X} symbols, or hybrid Phyrexian ones
+    /// of one pair - which no printed cost paid over comes to (KI-181): never a smaller cost than `n` payments.
     pub fn times(&self, n: u32) -> Option<ManaCost> {
-        let mut out = ManaCost { generic: self.generic * n, snow: self.snow * n, not_x: self.not_x * n, x: u8::try_from(u32::from(self.x) * n).ok()?, hybrid: [None; 6], ..*self };
-        for i in 0..6 {
-            out.symbols[i] = self.symbols[i] * n;
-        }
-        for i in 0..5 {
-            out.phyrexian[i] = self.phyrexian[i] * n;
-            out.twobrid[i] = self.twobrid[i] * n;
-        }
-        for i in 0..10 {
-            out.hybrid_phyrexian[i] = u8::try_from(u32::from(self.hybrid_phyrexian[i]) * n).ok()?;
-        }
-        let mut slot = 0;
-        for _ in 0..n {
-            for pair in self.hybrid.iter().flatten() {
-                *out.hybrid.get_mut(slot)? = Some(*pair);
-                slot += 1;
-            }
+        let ManaCost { generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x, hybrid_phyrexian } = *self;
+        let mut out = ManaCost {
+            generic: generic * n,
+            snow: snow * n,
+            symbols: symbols.map(|s| s * n),
+            hybrid: hybrid.times(n),
+            twobrid: twobrid.map(|s| s * n),
+            phyrexian: phyrexian.map(|s| s * n),
+            x: u8::try_from(u32::from(x) * n).ok()?,
+            x_mana,
+            not_x: not_x * n,
+            hybrid_phyrexian: [0; 10],
+        };
+        for (out, &k) in out.hybrid_phyrexian.iter_mut().zip(&hybrid_phyrexian) {
+            *out = u8::try_from(u32::from(k) * n).ok()?;
         }
         Some(out)
     }
@@ -850,7 +1061,7 @@ impl ManaCost {
                 set = set.with(color);
             }
         }
-        for (a, b) in self.hybrid.iter().flatten() {
+        for ((a, b), _) in self.hybrid.kinds() {
             for m in [a, b] {
                 if let Some(c) = m.color() {
                     set = set.with(c);
@@ -881,7 +1092,7 @@ impl fmt::Display for ManaCost {
         if self.generic > 0 || self.mana_value() == 0 && self.x == 0 {
             write!(f, "{{{}}}", self.generic)?;
         }
-        for (a, b) in self.hybrid.iter().flatten() {
+        for (a, b) in self.hybrid.iter() {
             write!(f, "{{{}/{}}}", a.symbol(), b.symbol())?;
         }
         for (i, &n) in self.twobrid.iter().enumerate() {
@@ -2522,19 +2733,114 @@ impl AbilityRef {
 mod tests {
     use super::*;
 
-    /// A cost paid `n` times over (CR 603.12a): each symbol `n` times, none past what the cost's shape holds.
+    /// A cost with one of every kind of symbol and part: {X}{2}{S}{W}{U}{B}{R}{G}{C}{W/U}{C/G}{2/W}{2/G}{W/P}{G/P}{G/U/P},
+    /// every field of `ManaCost` not zero but X's restriction.
+    fn every_kind() -> ManaCost {
+        let mut c = ManaCost { generic: 2, snow: 1, symbols: [1; 6], twobrid: [1, 0, 0, 0, 1], phyrexian: [1, 0, 0, 0, 1], x: 1, ..ManaCost::ZERO };
+        c.hybrid = Hybrids::of(&[(Mana::W, Mana::U), (Mana::C, Mana::G)]);
+        c.hybrid_phyrexian[9] = 1;
+        c
+    }
+
+    /// CR 601.2f: a total is every symbol of each cost added - colored, generic, snow, {X}, hybrid, monocolored hybrid,
+    /// Phyrexian and hybrid Phyrexian alike - whatever the cost; `plus` and `times` name every field, so this covers each.
     #[test]
-    fn a_mana_cost_times_n_holds_each_symbol_n_times_or_nothing() {
-        let mut one = ManaCost { generic: 1, ..ManaCost::ZERO };
-        one.symbols[Mana::G as usize] = 1;
-        one.hybrid[0] = Some((Mana::W, Mana::U));
-        let three = one.times(3).expect("fits");
-        assert_eq!((three.generic, three.symbols[Mana::G as usize], three.hybrid.iter().flatten().count()), (3, 3, 3));
-        assert_eq!(three.mana_value(), 9);
-        assert_eq!(one.times(0).expect("fits").mana_value(), 0);
-        assert!(one.times(7).is_none(), "seven hybrid symbols don't fit six slots");
+    fn a_cost_added_or_paid_over_keeps_every_kind_of_symbol() {
+        let one = every_kind();
+        let two = one.plus(&one);
+        assert_eq!(
+            (two.generic, two.snow, two.symbols, two.twobrid, two.phyrexian, two.x, two.hybrid_phyrexian[9]),
+            (4, 2, [2; 6], [2, 0, 0, 0, 2], [2, 0, 0, 0, 2], 2, 2)
+        );
+        assert_eq!((two.hybrid.count((Mana::W, Mana::U)), two.hybrid.count((Mana::C, Mana::G)), two.hybrid.len()), (2, 2, 4));
+        assert_eq!(two.mana_value(), 2 * one.mana_value());
+        assert_eq!(one.times(2), Some(two), "paid twice is added to itself");
+        assert_eq!(one.times(1), Some(one));
+        assert_eq!(one.times(0).map(|c| c.mana_value()), Some(0));
+        assert_eq!(ManaCost::ZERO.plus(&one), one);
+        assert_eq!(one.plus(&ManaCost::ZERO), one);
+        // Each part alone, added to nothing, is itself: no field is dropped.
+        let parts = [
+            ManaCost { generic: 1, ..ManaCost::ZERO },
+            ManaCost { snow: 1, ..ManaCost::ZERO },
+            ManaCost { symbols: [0, 0, 0, 0, 0, 1], ..ManaCost::ZERO },
+            ManaCost { hybrid: Hybrids::of(&[(Mana::B, Mana::R)]), ..ManaCost::ZERO },
+            ManaCost { twobrid: [0, 1, 0, 0, 0], ..ManaCost::ZERO },
+            ManaCost { phyrexian: [0, 0, 1, 0, 0], ..ManaCost::ZERO },
+            ManaCost { x: 1, ..ManaCost::ZERO },
+            ManaCost { hybrid_phyrexian: [0, 0, 0, 1, 0, 0, 0, 0, 0, 0], ..ManaCost::ZERO },
+        ];
+        for part in parts {
+            assert_eq!(ManaCost::ZERO.plus(&part), part, "{part:?}");
+            assert_eq!(part.plus(&part), part.times(2).expect("fits"), "{part:?}");
+        }
+        // X's part restricted stays X's, the other cost's generic mana not (CR 107.3, 601.2f).
+        let black_x = ManaCost::ZERO.plus_x(3, XMana::only(Mana::B));
+        let total = black_x.plus(&ManaCost { generic: 2, ..ManaCost::ZERO });
+        assert_eq!((total.generic, total.x_part(), total.plain_generic()), (5, 3, 2));
+        let total = ManaCost { generic: 2, ..ManaCost::ZERO }.plus(&black_x);
+        assert_eq!((total.generic, total.x_part(), total.plain_generic()), (5, 3, 2));
+    }
+
+    /// CR 702.33c: a multikicker {W/U} kicked any number of times is that many hybrid symbols, each payable with either color -
+    /// seven, past the six a cost once held, and three hundred, past a byte. Only a count kept in a byte past 255 is refused,
+    /// never cut down.
+    #[test]
+    fn a_hybrid_symbol_paid_over_is_counted_whatever_the_number() {
+        let kicker = ManaCost { hybrid: Hybrids::of(&[(Mana::W, Mana::U)]), ..ManaCost::ZERO };
+        let base = ManaCost { generic: 1, symbols: [1, 1, 0, 0, 0, 0], ..ManaCost::ZERO };
+        for n in [0, 1, 2, 6, 7, 300] {
+            let total = base.plus(&kicker.times(n).expect("fits"));
+            assert_eq!(total.hybrid.len(), n, "kicked {n} times");
+            assert_eq!(total.mana_value(), 3 + n);
+            assert_eq!(total.symbols_of(Color::White), 1 + n, "each is white and blue (CR 107.4e)");
+            assert_eq!((0..n).fold(base, |t, _| t.plus(&kicker)), total, "added one by one");
+        }
+        let seven = kicker.times(7).expect("fits");
+        assert_eq!(seven.to_string(), "{W/U}{W/U}{W/U}{W/U}{W/U}{W/U}{W/U}");
+        assert_eq!(format!("{:?}", seven.hybrid), format!("{:?}", vec![Some((Mana::W, Mana::U)); 7]));
         let g = ManaCost { symbols: [0, 0, 0, 0, 1, 0], ..ManaCost::ZERO };
         assert_eq!(g.times(300).map(|c| c.symbols[Mana::G as usize]), Some(300), "past a byte");
+        assert!(ManaCost { x: 2, ..ManaCost::ZERO }.times(128).is_none(), "256 {{X}} symbols don't fit their byte");
+        assert!(ManaCost { hybrid_phyrexian: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], ..ManaCost::ZERO }.times(256).is_none());
+    }
+
+    /// The hybrid symbols keep the order their kinds came in (a printed cost's: Leyline of the Guildpact's
+    /// {G/W}{G/U}{B/G}{R/G}), and a cost of six or fewer is written as its six slots always were.
+    #[test]
+    fn hybrid_symbols_keep_their_order_and_their_words() {
+        let leyline = Hybrids::of(&[(Mana::G, Mana::W), (Mana::G, Mana::U), (Mana::B, Mana::G), (Mana::R, Mana::G)]);
+        assert_eq!(leyline.iter().collect::<Vec<_>>(), [(Mana::G, Mana::W), (Mana::G, Mana::U), (Mana::B, Mana::G), (Mana::R, Mana::G)]);
+        assert_eq!(
+            format!("{leyline:?}"),
+            format!("{:?}", [Some((Mana::G, Mana::W)), Some((Mana::G, Mana::U)), Some((Mana::B, Mana::G)), Some((Mana::R, Mana::G)), None, None])
+        );
+        assert_eq!(format!("{:?}", Hybrids::NONE), format!("{:?}", [None::<(Mana, Mana)>; 6]));
+        // Either order of a pair is the one kind, written as the rules write it.
+        assert_eq!(Hybrids::of(&[(Mana::U, Mana::W)]), Hybrids::of(&[(Mana::W, Mana::U)]));
+        let mut h = leyline;
+        assert!(h.remove((Mana::B, Mana::G)));
+        assert!(!h.remove((Mana::B, Mana::G)));
+        assert_eq!(h.iter().collect::<Vec<_>>(), [(Mana::G, Mana::W), (Mana::G, Mana::U), (Mana::R, Mana::G)]);
+        assert_eq!(h.get(2), Some((Mana::R, Mana::G)));
+        assert_eq!(h.get(3), None);
+        // A cost of every kind holds them all.
+        let all = Hybrids::of(&HYBRID);
+        assert_eq!((all.len(), all.plus(&all).len()), (15, 30));
+        assert!(HYBRID.iter().all(|&pair| all.plus(&all).count(pair) == 2));
+        let mut cost = ManaCost::ZERO;
+        cost.add_hybrid((Mana::G, Mana::G));
+        assert_eq!((cost.symbols[Mana::G as usize], cost.hybrid.len()), (1, 0), "either of one type is that type's");
+    }
+
+    /// The words of a whole cost with hybrid symbols - what a label holding one (`Label::ReductionOrder`) carries to the
+    /// AI by its name - written out as the six slots wrote them before #3718, so the trained model reads the same words.
+    #[test]
+    fn a_hybrid_cost_is_written_in_the_words_its_six_slots_had() {
+        let finks = ManaCost { generic: 1, hybrid: Hybrids::of(&[(Mana::G, Mana::W), (Mana::G, Mana::W)]), ..ManaCost::ZERO };
+        assert!(format!("{finks:?}").contains("symbols: [0, 0, 0, 0, 0, 0], hybrid: [Some((G, W)), Some((G, W)), None, None, None, None], twobrid: [0, 0, 0, 0, 0],"), "{finks:?}");
+        let leyline = ManaCost { hybrid: Hybrids::of(&[(Mana::G, Mana::W), (Mana::G, Mana::U), (Mana::B, Mana::G), (Mana::R, Mana::G)]), ..ManaCost::ZERO };
+        assert!(format!("{leyline:?}").contains("hybrid: [Some((G, W)), Some((G, U)), Some((B, G)), Some((R, G)), None, None],"), "{leyline:?}");
     }
 
     /// CR 613.7, 613.8a(b): text changes chain whichever order they came in; a loop of two changes of one word applies the
@@ -2608,11 +2914,11 @@ mod tests {
         let mut cost = ManaCost { generic: 1, x: 1, ..ManaCost::ZERO };
         cost.symbols[Mana::R as usize] = 1;
         cost.symbols[Mana::C as usize] = 1;
-        cost.hybrid[0] = Some((Mana::R, Mana::G));
+        cost.hybrid = Hybrids::of(&[(Mana::R, Mana::G)]);
         let paid = cost.paid_with_any_color();
         assert_eq!(paid.generic, 3);
         assert_eq!(paid.symbols, [0, 0, 0, 0, 0, 1]);
-        assert!(paid.hybrid.iter().all(Option::is_none));
+        assert!(paid.hybrid.is_empty());
         assert_eq!(paid.x, 1);
         assert_eq!(paid.mana_value(), cost.mana_value());
     }
@@ -2624,12 +2930,12 @@ mod tests {
         let mut cost = ManaCost { generic: 1, x: 1, ..ManaCost::ZERO };
         cost.symbols[Mana::R as usize] = 1;
         cost.symbols[Mana::C as usize] = 1;
-        cost.hybrid[0] = Some((Mana::R, Mana::G));
+        cost.hybrid = Hybrids::of(&[(Mana::R, Mana::G)]);
         cost.phyrexian[Color::Black as usize] = 1;
         let paid = cost.paid_with_any_type();
         assert_eq!(paid.generic, 4);
         assert_eq!(paid.symbols, [0; 6]);
-        assert!(paid.hybrid.iter().all(Option::is_none));
+        assert!(paid.hybrid.is_empty());
         assert_eq!((paid.x, paid.phyrexian), (1, cost.phyrexian));
         assert_eq!(paid.mana_value(), cost.mana_value());
     }
@@ -2652,7 +2958,7 @@ mod tests {
         assert_eq!(cost.with_twobrids_paid(&[false, true, false]), paid);
         assert_eq!(cost.paid_with_any_type(), ManaCost { generic: 3, ..ManaCost::ZERO });
         assert_eq!(cost.paid_with_any_color(), ManaCost { generic: 3, ..ManaCost::ZERO });
-        let colorless_white = ManaCost { hybrid: [Some((Mana::C, Mana::W)), None, None, None, None, None], ..ManaCost::ZERO };
+        let colorless_white = ManaCost { hybrid: Hybrids::of(&[(Mana::C, Mana::W)]), ..ManaCost::ZERO };
         assert_eq!((colorless_white.mana_value(), colorless_white.colors()), (1, ColorSet::NONE.with(Color::White)));
         assert_eq!(colorless_white.to_string(), "{C/W}");
     }

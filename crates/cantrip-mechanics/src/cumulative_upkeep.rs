@@ -136,7 +136,7 @@ fn pay(g: &mut dyn Game, item: &StackItem, payment: Payment, age: u32) -> Result
     let (payer, this) = (item.controller, item.object);
     let may = |g: &mut dyn Game, question: &'static Question| Ok(matches!(g.ask(payer, RequestKind::May { source: this, purpose: Purpose::Ask(question) })?, Answer::Yes));
     match payment {
-        // A total with more hybrid symbols than a cost holds is not offered (`ManaCost::times`).
+        // A total past what a count kept in a byte holds ({X}, hybrid Phyrexian symbols) is not offered (`ManaCost::times`).
         Payment::Mana(mana) => paid_if(g, mana.times(age), |g, total| g.may_pay_cumulative_upkeep(payer, this, this, Cost::mana(total), &PAY)),
         Payment::ManaAndLife(mana, life) => {
             let total = mana.times(age).map(|mana| (mana, u32::from(life) * age));

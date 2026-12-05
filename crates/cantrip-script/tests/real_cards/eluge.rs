@@ -81,7 +81,7 @@ static SPRING: CardDef = CardDef {
 /// Expansion's {U/R}{U/R}.
 static EXPANSION: CardDef = CardDef {
     name: "Probe Expansion",
-    cost: ManaCost { hybrid: [Some((Mana::U, Mana::R)), Some((Mana::U, Mana::R)), None, None, None, None], ..ManaCost::ZERO },
+    cost: ManaCost { hybrid: Hybrids::of(&[(Mana::U, Mana::R), (Mana::U, Mana::R)]), ..ManaCost::ZERO },
     types: TypeSet::of(&[CardType::Instant]),
     spell: spell(&[], |_, _| Ok(())),
     ..CardDef::BLANK
@@ -90,7 +90,7 @@ static EXPANSION: CardDef = CardDef {
 /// Unnerving Assault's {U/R} alone: an instant costing one hybrid symbol.
 static ASSAULT: CardDef = CardDef {
     name: "Probe Assault",
-    cost: ManaCost { hybrid: [Some((Mana::U, Mana::R)), None, None, None, None, None], ..ManaCost::ZERO },
+    cost: ManaCost { hybrid: Hybrids::of(&[(Mana::U, Mana::R)]), ..ManaCost::ZERO },
     types: TypeSet::of(&[CardType::Instant]),
     spell: spell(&[], |_, _| Ok(())),
     ..CardDef::BLANK
@@ -98,7 +98,7 @@ static ASSAULT: CardDef = CardDef {
 /// {U/R}{U/B}: two hybrid symbols of different pairs, each with a blue half.
 static MIXED: CardDef = CardDef {
     name: "Probe Mixed",
-    cost: ManaCost { hybrid: [Some((Mana::U, Mana::R)), Some((Mana::U, Mana::B)), None, None, None, None], ..ManaCost::ZERO },
+    cost: ManaCost { hybrid: Hybrids::of(&[(Mana::U, Mana::R), (Mana::U, Mana::B)]), ..ManaCost::ZERO },
     types: TypeSet::of(&[CardType::Instant]),
     spell: spell(&[], |_, _| Ok(())),
     ..CardDef::BLANK

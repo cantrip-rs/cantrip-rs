@@ -107,32 +107,32 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-175](#ki-175-the-x-announcement-never-says-when-x-is-paid-in-life) | The X announcement never says when X is paid in life | Pri-2 | Open |
 | [KI-178](#ki-178-a-hideaway-cards-play-question-says-it-uses-a-land-play-when-the-card-may-instead-be-cast) | A hideaway card's "Play?" question says it uses a land play when the card may instead be cast | Pri-2 | Open |
 | [KI-180](#ki-180-a-creation-makes-a-player-no-more-tokens-than-bring-them-to-512-tokens) | A creation makes a player no more tokens than bring them to 512 tokens | Pri-3 | Allowed exception (RX-11) |
-| [KI-181](#ki-181-a-cost-holds-at-most-six-hybrid-symbols-its-hybrid-phyrexian-ones-paid-with-mana-among-them) | A cost holds at most six hybrid symbols, its hybrid Phyrexian ones paid with mana among them | Pri-3 | Won't fix: beyond practical scale |
+| [KI-181](#ki-181-a-costs-x-symbols-and-hybrid-phyrexian-symbols-of-one-pair-are-counted-to-255) | A cost's {X} symbols, and hybrid Phyrexian symbols of one pair, are counted to 255 | Pri-3 | Won't fix: beyond practical scale |
 
 ## Issues
 
-### KI-181: A cost holds at most six hybrid symbols, its hybrid Phyrexian ones paid with mana among them
+### KI-181: A cost's {X} symbols, and hybrid Phyrexian symbols of one pair, are counted to 255
 
 | Priority | Status | Area | Found |
 | --- | --- | --- | --- |
-| Pri-3 | Won't fix: beyond practical scale | engine (`cantrip_state::ManaCost::hybrid`, `add_hybrid`; `cantrip-rules/src/actions.rs`, `announce_life_for`) | 2026-12-04, #3668 (hybrid Phyrexian symbols) |
+| Pri-3 | Won't fix: beyond practical scale | engine (`cantrip_state::ManaCost::x`, `hybrid_phyrexian`, `plus`, `times`; `cantrip_api::Cost::times`) | 2026-12-04, #3668 (hybrid Phyrexian symbols); #3718 |
 
-**Notes.** A mana cost keeps its two-color hybrid symbols in six slots, and a hybrid Phyrexian symbol announced as paid
-with mana (CR 107.4f, 601.2b) becomes the hybrid symbol of its colors in one of them. Past six, an announcement that pays
-such a symbol with mana can't be paid and is taken back (`Stop::Cancel`), paying it with 2 life still can, and the advice
-offers no cast that would need it: never a cheaper payment. Only the four printed mana costs with a hybrid Phyrexian
-symbol have one (below), none of them has another hybrid symbol, and nothing adds hybrid symbols to their costs: no
-Oracle text increases a cost by a hybrid symbol (Scryfall), and the one printed additional cost with one, Zethi, Arcane
-Blademaster's multikicker {W/U}, is Zethi's own. So play cannot reach it. (Zethi itself can pass six hybrid symbols,
-kicked seven times; that bound, which play can reach, is #3718, not this entry.)
+**Notes.** Every other count of a cost is 32 bits, the two-color and {C/x} hybrid symbols among them (`Hybrids`, a count
+of each kind since #3718: Zethi, Arcane Blademaster's multikicker {W/U} kicked any number of times is that many). Two
+counts stay a byte each, which keeps the cost - copied on every judgement of a payment - small: how many {X} symbols it has
+(`ManaCost::x`), and how many hybrid Phyrexian symbols of each pair (`ManaCost::hybrid_phyrexian`). A cost paid many times
+over (`ManaCost::times`: a multikicker, escalate, squad, replicate, a repeated optional cost, cumulative upkeep) whose count
+of either would pass 255 is `None`: the announcement is taken back and the advice offers no such payment - never a cheaper
+cost. Costs added together (`ManaCost::plus`, `Cost::and`) past 255 of either would overflow the byte: the count wraps
+past 255 - a wrong, smaller cost - in the release, cards and checked profiles, and a debug build, which checks overflow, panics.
 
-The hybrid Phyrexian symbols of each pair are counted in a byte (`ManaCost::hybrid_phyrexian`), which keeps the cost - copied
-on every judgement of a payment - small: a cost paid many times over (`ManaCost::times`) that would count more than 255
-of one pair does not fit (`None`: a payment that many times over is not offered), as one with too many hybrid symbols
-does not; costs added together (`ManaCost::plus`, `Cost::and`) past 255 of one pair would overflow the byte. Only the
-four printed mana costs with one have them (Tamiyo, Compleated Sage; Ajani, Sleeper Agent; Lukka, Bound to Ruin; Nahiri,
-the Unforgiving), one each, and no cost is paid many times over, added to itself or increased by one (an "unless pays its
-mana cost", Essence Leak's, pays it once), so play cannot reach it either.
+Play cannot reach either. {X} symbols are printed - two or three at most on a cost - and come only from a mana cost, an
+alternative cost or a waterbend {X} additional cost; the one cost paid over with an {X} (a kicker {X}) is paid once for the
+X announced (`kicker_x_total`). Hybrid Phyrexian symbols are on four printed mana costs (Tamiyo, Compleated Sage; Ajani,
+Sleeper Agent; Lukka, Bound to Ruin; Nahiri, the Unforgiving), one each, and no printed additional cost, cost increase or
+cost paid over has one (Scryfall: kicker, multikicker, splice, buyback, replicate, entwine, escalate, strive, squad,
+offspring, conspire, "costs ... more" and "as an additional cost" - Zethi's {W/U} is the only hybrid symbol among them, and
+no Phyrexian one), so a total adds at most a handful.
 
 **Scenarios.** None: no printed card reaches it.
 
