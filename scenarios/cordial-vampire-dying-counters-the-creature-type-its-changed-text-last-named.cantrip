@@ -1,0 +1,59 @@
+# Artificial Evolution replaces Vampire with Elf in Cordial Vampire's text (CR 612.1, 612.2), then Shock kills it: "this
+# creature ... dies" triggers it (CR 700.4, 603.10a), and the ability, independent of its source, reads the words that
+# source's text last had on the battlefield (CR 113.7a, 608.2h) - "Elf" - though the text-changing effect ended with
+# the object that left (CR 400.7). Llanowar Elves gets the +1/+1 counter, and Vampire Neonate, a Vampire, gets none.
+
+[Bot1 Deck]
+Cordial Vampire
+Vampire Neonate
+Llanowar Elves
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Artificial Evolution
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cordial Vampire.Cast
+Bot1.Pass
+Bot1.Hand.Vampire Neonate.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Cordial Vampire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Cordial Vampire.Subtypes = Elf
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Cordial Vampire)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Cordial Vampire = (absent)
+Stack.Count = 0

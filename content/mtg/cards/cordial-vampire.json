@@ -1,0 +1,8 @@
+{
+  "name": "Cordial Vampire",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever this creature or another creature dies, put a +1/+1 counter on each Vampire you control."
+}

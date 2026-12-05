@@ -1,0 +1,91 @@
+# Bot1's Shock kills Bot2's Grizzly Bears: another creature, an opponent's, dies, and each Vampire Bot1 controls - Cordial
+# Vampire itself, alive, and Vampire Neonate - gets a +1/+1 counter; Llanowar Elves gets none. Then Artificial Evolution
+# replaces Vampire with Elf in Cordial Vampire's text (CR 612.1, 612.2), its type line included, and a second Shock kills
+# Bot1's own Memnite: the counter now goes on each Elf Bot1 controls - Llanowar Elves and Cordial Vampire, an Elf now -
+# and Vampire Neonate, still a Vampire, gets no second one. On turn 1 a pool of {B}{G} cannot cast it and {B}{B}{B}{B}
+# leaves {B}{B} after it: its cost is {B}{B}.
+
+[Bot1 Deck]
+Cordial Vampire
+Vampire Neonate
+Llanowar Elves
+Memnite
+Black Lotus
+Gleemox
+Gleemox
+Shock
+Artificial Evolution
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Gleemox
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+? Bot1.Mana = {B}{G}
+! Bot1.Hand.Cordial Vampire.Cast(Mana: short)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cordial Vampire.Cast
+Bot1.Pass
+? Bot1.Mana = {B}{B}
+Bot1.Hand.Vampire Neonate.Cast
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cordial Vampire.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Cordial Vampire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Elf)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Cordial Vampire.Subtypes = Elf
+Bot1.Battlefield.Cordial Vampire.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Cordial Vampire.Power = 3
+Bot1.Battlefield.Cordial Vampire.Toughness = 3
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Grizzly Bears

@@ -1,0 +1,80 @@
+# Pyroclasm kills Cordial Vampire, Bot1's Memnite and Bot2's Grizzly Bears at once. "Whenever this creature or another
+# creature dies" looks back (CR 603.10a): Cordial Vampire sees itself and both others die, whoever controlled them, and
+# triggers once for each (the ruling) - three triggers. Each puts one +1/+1 counter on each Vampire Bot1 controls as it
+# resolves (CR 608.2h): Bot1's Vampire Neonate, which survived the 2 damage, gets three. Bot2's Vampire Neonate is not
+# Bot1's and gets none, nor does Bot1's Druid of the Cowl, which is no Vampire; Cordial Vampire died beside the others
+# and gets none (the ruling).
+
+[Bot1 Deck]
+Cordial Vampire
+Vampire Neonate
+Druid of the Cowl
+Memnite
+Black Lotus
+Gleemox
+Gleemox
+Pyroclasm
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Vampire Neonate
+Gleemox
+Gleemox
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cordial Vampire.Cast
+Bot1.Pass
+Bot1.Hand.Vampire Neonate.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Druid of the Cowl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Hand.Vampire Neonate.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Cordial Vampire; Cordial Vampire; Cordial Vampire)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Druid of the Cowl.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Cordial Vampire = (absent)
+Bot2.Graveyard = Grizzly Bears
