@@ -1,0 +1,56 @@
+# Browser
+# Deflecting Swat: "You may choose new targets for target spell or ability." Bot2's Ornithopter enters under its Blasting
+# Station, whose "Whenever a creature enters, you may untap this artifact" triggers; with that trigger on the stack Bot2
+# sacrifices the Ornithopter to the Station's "{T}, Sacrifice a creature: This artifact deals 1 damage to any target", at
+# Bot1. Bot1 Swats the activated ability. Two abilities of Blasting Station are on the stack, but only one is activated: the
+# prompt names it "the activated ability of Blasting Station" with no count of the two, which would say that both are
+# activated (CR 115.7d). Bot1 sends it at Bot2.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Deflecting Swat
+Mountain x6
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Blasting Station
+Mountain x6
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Blasting Station.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Blasting Station.Activate(Bot1)
+# The activated ability over the trigger.
+? Stack.Count = 2
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deflecting Swat.Cast(Stack.Blasting Station)
+Bot1.Pass
+? Client.Bot1.Prompt.Title = Choose a new target for the activated ability of Blasting Station
+Bot1.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Graveyard = Deflecting Swat
+Bot2.Graveyard = Ornithopter; Black Lotus

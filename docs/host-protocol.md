@@ -430,7 +430,7 @@ rather than an ordinary symbol. Use `OptionId` and the exact flags/type/restrict
 `PayCostsPromptMessage` and `UnlessPaysPromptMessage` append `RemainingSnow` as an unsigned count. The oracle-form
 `Total` and `Remaining` strings display {S} directly. Ordinary pool/cost behavior keeps false/zero defaults.
 
-When choosing new targets for a spell or ability, protocol 230 sets `ChooseTargetPrompt.KeepOriginal` on the per-target prompt. An empty target answer keeps the identified original target, including one that has become illegal; it is never sent as a candidate solely to represent keeping it (CR 115.7d, 707.10c). The prompt text identifies the original occurrence, and the client labels the empty answer “Keep current target.” For an activated or triggered ability on the stack - choosing its new targets, or changing its target (CR 115.7a) - `Ability` is the handle of that ability's stack entry (the one a "target spell or ability" candidate names it by) and `Source` its source, so a client names and points at that ability apart from another of its source's on the stack and from a source that has left (CR 113.7a). For a spell `Ability` is `Source`, the spell; for an ability's copy whose targets are chosen as it is made (CR 707.10c), which is on no stack yet, it is `Source` too, and the text says the targets are the copy's.
+When choosing new targets for a spell or ability, protocol 230 sets `ChooseTargetPrompt.KeepOriginal` on the per-target prompt. An empty target answer keeps the identified original target, including one that has become illegal; it is never sent as a candidate solely to represent keeping it (CR 115.7d, 707.10c). The prompt text identifies the original occurrence, and the client labels the empty answer “Keep current target.” For an activated or triggered ability on the stack - choosing its new targets, or changing its target (CR 115.7a) - `Ability` is the handle of that ability's stack entry (the one a "target spell or ability" candidate names it by) and `Source` its source, so a client names and points at that ability apart from another of its source's on the stack and from a source that has left (CR 113.7a). For a spell `Ability` is `Source`, the spell; for a copy of a spell or ability whose targets are chosen as it is made (CR 707.10c), which is on no stack yet, it is `Source` too, and `CopyOf` and the text say the targets are the copy's (protocol 255, below).
 
 For a mana activation, `ColorChoices` names the colors the answer may choose independently of the resulting yield.
 `Produces` is fixed mana and `ProducesOfAnyOneColor` is the additional amount of the chosen color. A replacement can
@@ -505,3 +505,11 @@ Protocol 253 adds the colorless-spells mana spend filter (`ColorlessSpells`, 41;
 **Mana for costs that contain {X}.** Protocol 254 adds the spend filter `XCosts` (42): "Spend this mana only on costs that
 contain {X}" (Rosheen Meanderer, CR 106.6, 107.3) - any part of a spell's total cost, an activation cost, a special action's
 cost, a cost paid as a spell or ability resolves or a cost to attack, whatever X is. Prior filter values are unchanged.
+
+**New targets for a copy being made.** Protocol 255 adds `CopyOf` (key 16) to `ChooseTargetPromptMessage`, a `CopyOfView`:
+when new targets are chosen for a copy as it is made (CR 707.10c), what it copies - `Spell` (Fork, Twincast, storm),
+`ActivatedAbility` or `TriggeredAbility` (Rings of Brighthearth, Strionic Resonator) - and `None` for every other question.
+The copy is on no stack yet and is not what `Source` names (the spell copied, or the ability's source; `Ability` is `Source`),
+so a client words the targets as the copy's: "Choose a new target for the copy of Lightning Bolt", "the copy of the
+activated ability of Goblin Bombardment", never as the original's. The text says so too: "Choose a new target for the copy,
+or none to keep the one it copied."

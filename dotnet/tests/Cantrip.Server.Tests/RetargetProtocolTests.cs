@@ -21,4 +21,22 @@ public sealed class RetargetProtocolTests
         Assert.True(packed.KeepOriginal);
         Assert.Equal(json.Text, packed.Text);
     }
+
+    /// <summary>
+    /// What a copy being made copies (CR 707.10c) reaches the client from the host's JSON, by its name, and through the
+    /// client's MessagePack, so a page words the targets as the copy's.
+    /// </summary>
+    [Theory]
+    [InlineData("Spell", CopyOfView.Spell)]
+    [InlineData("ActivatedAbility", CopyOfView.ActivatedAbility)]
+    [InlineData("TriggeredAbility", CopyOfView.TriggeredAbility)]
+    public void What_a_copy_copies_survives_both_wire_encodings(string sent, CopyOfView copyOf)
+    {
+        string host = $$"""{"$type":"ChooseTargetPromptMessage","Player":1,"Ability":7,"Source":7,"Text":"","Candidates":[],"Optional":true,"Count":1,"Targeted":true,"Minimum":0,"AnyNumber":false,"ForPlayer":0,"MaximumTotalManaValue":null,"ManaValues":[],"Words":[],"Verdict":null,"KeepOriginal":true,"CopyOf":"{{sent}}"}""";
+        var json = Assert.IsType<ChooseTargetPromptMessage>(ProtocolJson.Deserialize<PromptPayload>(host));
+        var packed = Assert.IsType<ChooseTargetPromptMessage>(MessagePackSerializer.Deserialize<PromptPayload>(MessagePackSerializer.Serialize<PromptPayload>(json)));
+        Assert.Equal(copyOf, json.CopyOf);
+        Assert.Equal(copyOf, packed.CopyOf);
+        Assert.Equal(CopyOfView.None, new ChooseTargetPromptMessage().CopyOf);
+    }
 }

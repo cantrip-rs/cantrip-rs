@@ -938,8 +938,8 @@ public sealed partial class MainPage
 
     /// <summary>
     /// The ability on the stack a target prompt is about, when the prompt names one apart from its source: choosing new targets
-    /// for it, or changing its target (CR 115.7). Null for a spell, and for an ability's copy whose targets are chosen as it is
-    /// made (CR 707.10c), which is on no stack yet and which the prompt's text calls the copy.
+    /// for it, or changing its target (CR 115.7). Null for a spell, and for a copy whose targets are chosen as it is made (CR
+    /// 707.10c, <see cref="ChooseTargetPromptMessage.CopyOf"/>), which is on no stack yet.
     /// </summary>
     private static ObjectView? AskedAbility(GameClient client, ChooseTargetPromptMessage prompt) =>
         prompt.Ability != prompt.Source && client.Object(prompt.Ability) is { Kind: ObjectKindView.AbilityOnStack, Zone: ZoneKindView.Stack } ability
@@ -948,21 +948,41 @@ public sealed partial class MainPage
 
     /// <summary>
     /// An ability on the stack as a prompt names it: "the activated ability of Goblin Bombardment", and, when another ability
-    /// of that name is there too, which of them it is counted from the top of the stack - "(2nd of 2 from the top of the
-    /// stack)" - so that the words alone say which it is.
+    /// of that kind and name is there too, which of them it is counted from the top of the stack - "(2nd of 2 from the top of
+    /// the stack)" - so that the words alone say which it is. Only abilities the phrase could name are counted: a triggered
+    /// ability of the same source beside an activated one is not "the activated ability of" it. One whose kind this page was
+    /// not told (it joined after the ability was put there) might be either, so it is counted with both.
     /// </summary>
     private string AbilityPhrase(GameClient client, ObjectView ability)
     {
-        string kind = AbilityKind(ability).ToLowerInvariant();
-        string phrase = ability.Name.Length > 0 ? $"the {kind} of {ability.Name}" : $"the {kind}";
+        string kind = AbilityKind(ability);
+        string phrase = ability.Name.Length > 0 ? $"the {kind.ToLowerInvariant()} of {ability.Name}" : $"the {kind.ToLowerInvariant()}";
 
         // Top first, as a player counts down the stack.
         List<ViewHandle> alike = [.. client.Zone(ZoneKindView.Stack, 0)
-            .Where(each => each.Kind == ObjectKindView.AbilityOnStack && each.Name == ability.Name)
+            .Where(each => each.Kind == ObjectKindView.AbilityOnStack && each.Name == ability.Name && SameKind(AbilityKind(each), kind))
             .Select(each => each.Handle)
             .Reverse()];
         int at = alike.IndexOf(ability.Handle);
         return alike.Count < 2 || at < 0 ? phrase : $"{phrase} ({Ordinal(at + 1)} of {alike.Count} from the top of the stack)";
+
+        static bool SameKind(string one, string other) => one == other || one == "Ability" || other == "Ability";
+    }
+
+    /// <summary>
+    /// A copy whose new targets are chosen as it is made (CR 707.10c), as a prompt names it: "the copy of Lightning Bolt", "the
+    /// copy of the triggered ability of Ral, Crackling Wit". It is not the spell or ability it copies, which the prompt's source
+    /// names, and it is on no stack yet.
+    /// </summary>
+    private static string CopyPhrase(GameClient client, ChooseTargetPromptMessage prompt)
+    {
+        string? name = client.Object(prompt.Source)?.Name is { Length: > 0 } named ? named : null;
+        return prompt.CopyOf switch
+        {
+            CopyOfView.Spell => name is null ? "the copy of a spell" : $"the copy of {name}",
+            CopyOfView.ActivatedAbility => name is null ? "the copy of an activated ability" : $"the copy of the activated ability of {name}",
+            _ => name is null ? "the copy of a triggered ability" : $"the copy of the triggered ability of {name}",
+        };
     }
 
     /// <summary>"1st", "2nd", "11th", "23rd".</summary>
@@ -988,8 +1008,10 @@ public sealed partial class MainPage
         }
 
         // The ability on the stack whose targets are being changed is named for itself, not for its source: two of a source's
-        // abilities may be there, and its source may have left (CR 115.7, 113.7a).
+        // abilities may be there, and its source may have left (CR 115.7, 113.7a). A copy being made is named as the copy, not
+        // as what it copies (CR 707.10c).
         string source = AskedAbility(client, prompt) is { } asked ? AbilityPhrase(client, asked)
+            : prompt.CopyOf != CopyOfView.None ? CopyPhrase(client, prompt)
             : client.Object(prompt.Source)?.Name ?? client.Object(prompt.Ability)?.Name ?? "An ability";
         int count = prompt.Candidates.Count;
 

@@ -341,8 +341,8 @@ fn a_copy_keeps_the_division_and_its_new_targets_take_the_shares_in_turn() {
     let mut r = next(&mut g);
     loop {
         match &r.kind {
-            RequestKind::ChooseTarget { replacing: Some((index, original)), .. } => {
-                let choices = match (*index, *original) {
+            RequestKind::ChooseTarget { replacing: Some(replacing), .. } => {
+                let choices = match (replacing.index, replacing.current) {
                     (0, Target::Object(id)) if id == theirs => vec![Target::Object(yours)],
                     (1, Target::Player(player)) if player == THEM => Vec::new(),
                     other => panic!("unexpected retarget occurrence {other:?}"),

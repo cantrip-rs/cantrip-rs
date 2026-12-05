@@ -1168,14 +1168,23 @@ public sealed class Decisions
 
         // New targets for a spell or an ability on the stack (CR 115.7d): the one asked about, by its own tag - an ability apart
         // from another of its source's beside it, and from a source that has left (CR 113.7a) - and choosing nothing keeps the
-        // target it has. For a copy being made (CR 707.10c) the slot's own words say the targets are the copy's.
+        // target it has. A copy being made (CR 707.10c) is not the spell or ability it copies, which the prompt names: the
+        // targets are said to be the copy's.
+        bool known = prompt.Source != ViewHandle.None;
+        string retargeted = prompt.CopyOf switch
+        {
+            CopyOfView.Spell => known ? $"the copy of {GameText.Named(client, prompt.Source)}" : "the copy of a spell",
+            CopyOfView.ActivatedAbility => known ? $"the copy of the activated ability of {GameText.Named(client, prompt.Source)}" : "the copy of an activated ability",
+            CopyOfView.TriggeredAbility => known ? $"the copy of the triggered ability of {GameText.Named(client, prompt.Source)}" : "the copy of a triggered ability",
+            _ => GameText.Named(client, prompt.Ability),
+        };
         List<TargetMessage> chosen = prompt.KeepOriginal
             ? Aim(
                 client,
                 prompt.Candidates,
                 prompt.Count,
                 least: 0,
-                what: $"New targets for {GameText.Named(client, prompt.Ability)}: {Slot(client, prompt)}",
+                what: $"New targets for {retargeted}: {Slot(client, prompt)}",
                 none: "Keep its current target.")
             : Aim(
                 client,

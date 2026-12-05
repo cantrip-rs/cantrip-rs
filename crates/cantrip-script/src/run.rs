@@ -1826,8 +1826,8 @@ impl<'s> Run<'s> {
                 // A script may name the original target to keep it. The wire answer is
                 // empty, so the old target is never offered as a new candidate (115.7d).
                 let named: Vec<&str> = step.positional().collect();
-                if let (Some((_, original)), [spec]) = (replacing, named.as_slice())
-                    && self.target(step, spec, &[*original])?.is_some()
+                if let (Some(replacing), [spec]) = (replacing, named.as_slice())
+                    && self.target(step, spec, &[replacing.current])?.is_some()
                 {
                     Some(Answer::Targets(Vec::new()))
                 } else {

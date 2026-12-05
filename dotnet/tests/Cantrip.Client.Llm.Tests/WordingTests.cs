@@ -473,6 +473,36 @@ public sealed class WordingTests
         Assert.Empty(Assert.IsType<TargetsChosenAnswer>(answer).Targets);
     }
 
+    [Theory]
+    [InlineData(CopyOfView.Spell, "New targets for the copy of Lightning Bolt #11")]
+    [InlineData(CopyOfView.ActivatedAbility, "New targets for the copy of the activated ability of Lightning Bolt #11")]
+    [InlineData(CopyOfView.TriggeredAbility, "New targets for the copy of the triggered ability of Lightning Bolt #11")]
+    public void New_targets_for_a_copy_being_made_are_the_copys_not_the_originals(CopyOfView copyOf, string heading)
+    {
+        // Twincast copying a Lightning Bolt (CR 707.10c): the prompt names the Bolt it copies, and the targets chosen are the
+        // copy's, which is on no stack yet - never "New targets for Lightning Bolt #11".
+        var chooser = new ScriptedChooser([1]);
+        ObjectView bolt = In(Card(11, "Lightning Bolt"), ZoneKindView.Stack, 0);
+        ObjectView ornithopter = Creature(4, "Ornithopter", 0, 2, Them);
+
+        new Decisions(chooser).Answer(
+            Seated(bolt, ornithopter),
+            new ChooseTargetPromptMessage
+            {
+                Player = Me,
+                Source = Handle(11),
+                Ability = Handle(11),
+                Candidates = [new() { Object = Handle(4) }],
+                Optional = true,
+                Count = 1,
+                KeepOriginal = true,
+                CopyOf = copyOf,
+                Text = "Target 1 (Bot 2). Choose a new target for the copy, or none to keep the one it copied.",
+            });
+
+        Assert.Contains(heading, chooser.Asked[0].Heading, StringComparison.Ordinal);
+    }
+
     [Fact]
     public void A_choice_of_faces_is_asked_as_faces_with_the_costs_the_engine_lists()
     {

@@ -3829,8 +3829,8 @@ pub fn copy_ability(cx: &mut Cx, ability: Target, copier: PlayerId, new_targets:
 /// "You may choose new targets" (CR 115.7d-e, 707.10c): for each target occurrence, either keep its original
 /// identity or choose a different target. The completed set, not an intermediate set, must be legal; an original
 /// target that was already illegal may remain unchanged. `asked_about` names the original object in the prompt (a spell, or
-/// an ability's source); an ability on the stack is named by its serial too (`RequestKind::ChooseTarget::ability`), and an
-/// ability copy being made is asked about as the copy. Copies are not put on the stack until this returns; an existing
+/// an ability's source); an ability on the stack is named by its serial too (`RequestKind::ChooseTarget::ability`), and a
+/// copy of a spell or ability being made is asked about as the copy (`Retargeting::copy`). Copies are not put on the stack until this returns; an existing
 /// spell or ability is updated only after it returns.
 fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: PlayerId) -> R<StackItem> {
     let specs = crate::resolve::spell_specs(cx.cards(), cx.s(), &item);
@@ -3844,10 +3844,15 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
     let (of, shares) = (cx.s().spec_of(&item).to_vec(), cx.s().shares(&item).to_vec());
     // Which ability the question is about, when it is one on the stack (CR 115.7d): its source alone does not say, since two
     // of its abilities may be there and it may have left (CR 113.7a). An ability copy whose targets are chosen as it is made
-    // is on no stack yet (CR 707.10c), and is not the ability it copies: its question says the targets are the copy's.
+    // is on no stack yet (CR 707.10c), and is not the ability it copies: its question says the targets are the copy's. So
+    // does a spell copy's, whose object is on no stack yet either and is not the spell `asked_about` names.
     let ability = (item.kind != StackKind::Spell && cx.s().stack.iter().any(|i| i.kind != StackKind::Spell && i.serial == item.serial))
         .then_some(item.serial);
-    let copy = item.kind != StackKind::Spell && ability.is_none();
+    let copy = if item.kind == StackKind::Spell {
+        !cx.s().stack.iter().any(|i| i.kind == StackKind::Spell && i.object == item.object)
+    } else {
+        ability.is_none()
+    };
     // Each empty answer retains that occurrence, including an illegal or gone
     // object. Never put such an object into a target-candidate UI (CR 115.7d).
     let mut retry = false;
@@ -3874,7 +3879,8 @@ fn retarget(cx: &mut Cx, mut item: StackItem, asked_about: ObjectId, chooser: Pl
                         (true, true) => "Those targets can't be chosen together. Choose a new target for the copy, or none to keep the one it copied.",
                         (false, true) => "Choose a new target for the copy, or none to keep the one it copied.",
                     };
-                    let ask = RequestKind::ChooseTarget { replacing: Some((index as u32, current)), label, slot_player, source: asked_about,
+                    let replacing = Retargeting { index: index as u32, current, copy: copy.then_some(item.kind) };
+                    let ask = RequestKind::ChooseTarget { replacing: Some(replacing), label, slot_player, source: asked_about,
                         purpose: Purpose::Targets, candidates, optional: true, least: 0, count: 1,
                         any_number: false, together: None, ability };
                     if let Answer::Targets(chosen) = cx.ask_core(chooser, ask, false)?

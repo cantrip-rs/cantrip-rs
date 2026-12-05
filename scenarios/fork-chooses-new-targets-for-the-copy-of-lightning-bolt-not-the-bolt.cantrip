@@ -1,0 +1,44 @@
+# Browser
+# Fork: "Copy target instant or sorcery spell, except that the copy is red. You may choose new targets for the copy." Bot2
+# casts Lightning Bolt at Bot1, and Bot1 Forks it. As Fork resolves Bot1 chooses a new target for the copy as it is made
+# (CR 707.10c) - the copy, not the Bolt it copies, which keeps its target: the page names it "the copy of Lightning Bolt",
+# never as the Bolt itself. Bot1 sends the copy at Bot2: the copy deals 3 to Bot2, then the Bolt 3 to Bot1.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Fork
+Mountain x6
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x6
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+? Client.Bot1.Prompt.Title = Choose a new target for the copy of Lightning Bolt
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+# The copy, on top, resolves first and hits Bot2.
+? Bot2.Life = 17
+? Bot1.Life = 20
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Graveyard = Fork
+Bot2.Graveyard = Lightning Bolt

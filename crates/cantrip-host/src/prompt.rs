@@ -1280,12 +1280,19 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 ability: ability_handle,
                 source: source_handle,
                 text: match replacing {
-                    Some((index, target)) => {
-                        let named = target_words(game, *target);
+                    Some(replacing) => {
+                        let named = target_words(game, replacing.current);
                         let named = if named.is_empty() { "an ability or unavailable target" } else { &named };
-                        format!("Target {} ({named}). {label}", index + 1)
+                        format!("Target {} ({named}). {label}", replacing.index + 1)
                     }
                     None => (*label).to_string(),
+                },
+                // A copy being made is not what `Source` names (CR 707.10c): the client words its targets as the copy's.
+                copy_of: match replacing.and_then(|r| r.copy) {
+                    None => CopyOfView::None,
+                    Some(StackKind::Spell) => CopyOfView::Spell,
+                    Some(StackKind::Activated) => CopyOfView::ActivatedAbility,
+                    Some(StackKind::Triggered) => CopyOfView::TriggeredAbility,
                 },
                 // "With total mana value X or less" (CR 601.2c, 202.3): each candidate's mana value, index for index, and the
                 // most the targets chosen may add up to.
@@ -2159,7 +2166,7 @@ mod tests {
             id: 1,
             player: seat,
             kind: RequestKind::ChooseTarget {
-                replacing: Some((1, Target::Object(hand[0]))),
+                replacing: Some(Retargeting { index: 1, current: Target::Object(hand[0]), copy: None }),
                 source: hand[0], purpose: Purpose::Targets,
                 candidates: vec![Target::Object(hand[1])], optional: true, least: 0, count: 1,
                 any_number: false, label: "Choose a new target or none to keep the current one.",
@@ -2173,8 +2180,40 @@ mod tests {
         assert!(p.optional && p.keep_original);
         assert_eq!(p.candidates.len(), 1);
         assert_eq!(p.candidates[0].object, handles.handle(hand[1]));
-        // A spell is what it is about: no ability is named apart from it.
+        // A spell is what it is about: no ability is named apart from it, and it is no copy.
         assert_eq!(p.ability, p.source);
+        assert_eq!(p.copy_of, CopyOfView::None);
+    }
+
+    /// New targets chosen for a copy as it is made (CR 707.10c) say what the copy copies: the copy is neither the spell, nor
+    /// the ability's source, that the prompt names, so a client words the targets as the copy's.
+    #[test]
+    fn retarget_prompt_for_a_copy_being_made_says_what_it_copies() {
+        let (game, hand) = game_with(&["Llanowar Elves", "Ornithopter"]);
+        let seat = game.state.seats().next().expect("a seat");
+        for (copy, view) in [
+            (StackKind::Spell, CopyOfView::Spell),
+            (StackKind::Activated, CopyOfView::ActivatedAbility),
+            (StackKind::Triggered, CopyOfView::TriggeredAbility),
+        ] {
+            let request = Request {
+                id: 1,
+                player: seat,
+                kind: RequestKind::ChooseTarget {
+                    replacing: Some(Retargeting { index: 0, current: Target::Object(hand[1]), copy: Some(copy) }),
+                    source: hand[0], purpose: Purpose::Targets,
+                    candidates: vec![Target::Player(seat)], optional: true, least: 0, count: 1,
+                    any_number: false, label: "Choose a new target for the copy, or none to keep the one it copied.",
+                    slot_player: None, together: None, ability: None,
+                },
+                may_cancel: false,
+            };
+            let mut handles = HandleSpace::new();
+            let PromptPayload::ChooseTargetPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("targets") };
+            assert_eq!(p.copy_of, view);
+            assert_eq!(p.ability, p.source, "the copy is on no stack: no ability of it is named");
+            assert_eq!(p.text, "Target 1 (Ornithopter). Choose a new target for the copy, or none to keep the one it copied.");
+        }
     }
 
     /// New targets for an ability on the stack (CR 115.7d) name that ability by its stack entry's handle - the one the view's
@@ -2188,7 +2227,7 @@ mod tests {
             id: 1,
             player: seat,
             kind: RequestKind::ChooseTarget {
-                replacing: Some((0, Target::Object(hand[1]))),
+                replacing: Some(Retargeting { index: 0, current: Target::Object(hand[1]), copy: None }),
                 source: hand[0], purpose: Purpose::Targets,
                 candidates: vec![Target::Player(seat)], optional: true, least: 0, count: 1,
                 any_number: false, label: "Choose a new target or none to keep the current one.",

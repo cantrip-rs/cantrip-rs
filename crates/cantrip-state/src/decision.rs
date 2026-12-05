@@ -471,6 +471,19 @@ pub enum ReplacementOccurrence {
     Object { object: ObjectId, reason: ZoneReason, component: bool, occurrence: usize },
 }
 
+/// The target occurrence a "you may choose new targets" question is about (CR 115.7d, 707.10c): the `index`th target of the
+/// spell or ability and the `current` target it has, which an empty answer keeps even if it is illegal. It is display
+/// context, not a candidate or a newly chosen target.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct Retargeting {
+    pub index: u32,
+    pub current: Target,
+    /// The kind of thing copied, when the targets are a copy's chosen as it is made (CR 707.10c): a copy of a spell
+    /// (Twincast, storm) or of an activated or triggered ability (Rings of Brighthearth, Strionic Resonator), on no stack yet
+    /// and not the spell or ability it copies, which the question's `source` names. None for a spell or ability on the stack.
+    pub copy: Option<StackKind>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum RequestKind {
     /// Choose which currently payable operation of a cost to pay next (CR 601.2h).
@@ -590,16 +603,15 @@ pub enum RequestKind {
         source: ObjectId, purpose: Purpose, candidates: Vec<Target>, optional: bool,
         least: u32, count: u32, any_number: bool, label: &'static str,
         slot_player: Option<PlayerId>, together: Option<Part>,
-        /// The original target occurrence; an empty answer keeps it, even if illegal (CR 115.7d).
-        /// It is display context, not a candidate or a newly chosen target.
-        replacing: Option<(u32, Target)>,
+        /// The original target occurrence when new targets are chosen; an empty answer keeps it, even if illegal (CR 115.7d).
+        replacing: Option<Retargeting>,
         /// The activated or triggered ability on the stack whose targets are being changed, by its serial (`Target::Ability`),
         /// when the question is about one (CR 115.7: "choose new targets for target spell or ability", "change the target of
         /// target spell or ability"): `source` is only its source, which two abilities on the stack may share and which may
         /// have left (CR 113.7a), so a player is told which ability it is by this. None for a spell (`source` is the spell),
         /// for a question whose `source` is what does the changing (Spellskite's "to this creature", CR 115.7b), and for any
         /// question not about something on the stack - nor for a copy whose targets are chosen as it is made (CR 707.10c),
-        /// which is on no stack yet: the question's `label` says the targets are the copy's.
+        /// which is on no stack yet: `replacing`'s `copy` and the question's `label` say the targets are the copy's.
         ability: Option<u32>,
     },
     /// One or more of these labelled options (a pile, a mode), by index.

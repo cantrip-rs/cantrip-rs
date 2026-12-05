@@ -1532,6 +1532,21 @@ pub struct ChooseTargetPrompt {
     /// An empty answer keeps the named original target (CR 115.7d).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub keep_original: bool,
+    /// What the targets' copy copies, when new targets are chosen for a copy as it is made (CR 707.10c): a spell (Twincast),
+    /// an activated or a triggered ability (Rings of Brighthearth, Strionic Resonator). `Source` is then what it copies - the
+    /// spell, or the ability's source - and the copy is neither it nor on the stack yet. `None` otherwise.
+    #[serde(default)]
+    pub copy_of: CopyOfView,
+}
+
+/// What a copy whose new targets are being chosen as it is made copies (CR 707.10c), or `None` for no copy.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum CopyOfView {
+    #[default]
+    None,
+    Spell,
+    ActivatedAbility,
+    TriggeredAbility,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]

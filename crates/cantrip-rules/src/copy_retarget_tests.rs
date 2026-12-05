@@ -68,11 +68,15 @@ fn copying_may_keep_an_illegal_original_target_even_when_other_targets_exist() {
     let original = on_stack(&mut g, &SPELL, YOU, protected);
     let _ = ops::copy_spell(&mut cx(&mut g), original, THEM, true);
     let request = g.state.agenda[0].pending.as_ref().expect("the copier can choose");
-    let RequestKind::ChooseTarget { candidates, least, optional, replacing, .. } = &request.kind else { panic!("unexpected prompt {:?}", request.kind) };
+    let RequestKind::ChooseTarget { candidates, least, optional, replacing, source, ability, label, .. } = &request.kind else { panic!("unexpected prompt {:?}", request.kind) };
     assert!(candidates.contains(&Target::Object(legal)));
     assert!(!candidates.contains(&Target::Object(protected)), "an illegal original is not a new target candidate");
-    assert_eq!(*replacing, Some((0, Target::Object(protected))));
     assert!(*optional && *least == 0, "keeping the illegal original must be an available answer");
+    // The copy is not the spell it copies (CR 707.10c): the question names the original, and says the targets are a spell
+    // copy's.
+    assert_eq!(*replacing, Some(Retargeting { index: 0, current: Target::Object(protected), copy: Some(StackKind::Spell) }));
+    assert_eq!((*ability, *source), (None, original));
+    assert_eq!(*label, "Choose a new target for the copy, or none to keep the one it copied.");
 }
 #[test]
 fn choosing_player_does_not_replace_the_spells_controller_for_target_legality() {
@@ -105,12 +109,13 @@ fn ability_copy_is_not_on_stack_or_an_option_while_targets_are_chosen() {
     let original_serial = g.state.stack[1].serial;
     let _ = ops::copy_ability(&mut cx(&mut g), Target::Ability(original_serial), YOU, true);
     let request = g.state.agenda[0].pending.as_ref().expect("other abilities offer a choice");
-    let RequestKind::ChooseTarget { candidates, ability, source: named, label, .. } = &request.kind else { panic!("unexpected prompt") };
+    let RequestKind::ChooseTarget { candidates, ability, source: named, label, replacing, .. } = &request.kind else { panic!("unexpected prompt") };
     assert!(candidates.contains(&Target::Ability(original_serial)));
     assert_eq!(g.state.stack.len(), 2, "a copy is put on the stack after its targets are chosen");
     // The copy is not the ability it copies (CR 707.10c): the question names no ability on the stack, and says the targets
-    // are the copy's.
+    // are an activated ability's copy's.
     assert_eq!((*ability, *named), (None, source));
+    assert_eq!(replacing.and_then(|r| r.copy), Some(StackKind::Activated));
     assert_eq!(*label, "Choose a new target for the copy, or none to keep the one it copied.");
 }
 
@@ -321,7 +326,7 @@ fn an_activated_abilitys_target_may_be_changed_judged_as_its_own_controllers() {
     let request = g.state.agenda[0].pending.as_ref().expect("the chooser has a choice");
     assert_eq!(request.player, THEM);
     let RequestKind::ChooseTarget { candidates, replacing, optional, least, source: named, ability, label, .. } = &request.kind else { panic!("unexpected prompt {:?}", request.kind) };
-    assert_eq!(*replacing, Some((0, Target::Object(current))));
+    assert_eq!(*replacing, Some(Retargeting { index: 0, current: Target::Object(current), copy: None }), "no copy: the ability on the stack");
     assert!(*optional && *least == 0, "the current target may be kept");
     assert_eq!(*named, source, "the prompt names the ability's source");
     assert_eq!(*ability, Some(serial), "and the ability itself, apart from any other of its source's");

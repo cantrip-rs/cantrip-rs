@@ -1528,6 +1528,22 @@ public interface ISelectionPrompt
     bool Judged => true;
 }
 
+/// <summary>What a copy whose new targets are being chosen as it is made copies (CR 707.10c), or nothing for no copy.</summary>
+public enum CopyOfView
+{
+    /// <summary>No copy: the spell or ability the prompt names is the one whose targets are chosen.</summary>
+    None = 0,
+
+    /// <summary>A copy of a spell.</summary>
+    Spell = 1,
+
+    /// <summary>A copy of an activated ability.</summary>
+    ActivatedAbility = 2,
+
+    /// <summary>A copy of a triggered ability.</summary>
+    TriggeredAbility = 3,
+}
+
 /// <summary>How a choice of cards counts them: what its caption says of <c>Count</c>.</summary>
 public enum CountKindView
 {
@@ -1705,8 +1721,8 @@ public sealed class ChooseTargetPromptMessage : PromptPayload, ISelectionPrompt
     /// <summary>
     /// The ability, already on the stack; or the modal spell being cast, still in hand. When new targets are chosen for an
     /// ability on the stack, or its target is changed (CR 115.7), it is that ability's own handle, the one its stack entry has,
-    /// apart from <see cref="Source"/>; for a spell, and for an ability's copy whose targets are chosen as it is made (CR
-    /// 707.10c), it is <see cref="Source"/>.
+    /// apart from <see cref="Source"/>; for a spell, and for a copy of a spell or ability whose targets are chosen as it is made
+    /// (CR 707.10c, <see cref="CopyOf"/>), it is <see cref="Source"/>.
     /// </summary>
     [Key(1)]
     public ViewHandle Ability { get; set; }
@@ -1795,6 +1811,15 @@ public sealed class ChooseTargetPromptMessage : PromptPayload, ISelectionPrompt
     /// <summary>Choosing none keeps this target unchanged (CR 115.7d), even if it is illegal.</summary>
     [Key(15)]
     public bool KeepOriginal { get; set; }
+
+    /// <summary>
+    /// What the copy whose new targets these are copies, when they are chosen as the copy is made (CR 707.10c): a spell
+    /// (Twincast, storm), or an activated or triggered ability (Rings of Brighthearth, Strionic Resonator). <see cref="Source"/>
+    /// is then what it copies - the spell, or the ability's source - and the copy is neither it nor on the stack yet, so the
+    /// targets are worded as the copy's. <see cref="CopyOfView.None"/> otherwise.
+    /// </summary>
+    [Key(16)]
+    public CopyOfView CopyOf { get; set; }
 
     /// <summary>The object candidates, in order: what the rule of the targets together judges (a player is no card to it).</summary>
     IReadOnlyList<ViewHandle> ISelectionPrompt.Candidates => [.. Candidates.Where(candidate => !candidate.IsPlayer).Select(candidate => candidate.Object)];
