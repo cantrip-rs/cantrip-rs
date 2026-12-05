@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::COUNTERED_UNLESS_PAID;
+use cantrip_mechanics::countered_unless_paid;
 use cantrip_oracle as oracle;
 
 /// "Whenever a player casts an instant spell" (CR 603.2).
@@ -27,7 +27,7 @@ fn counter_unless_player_pays_x(
     // {X} at X its mana value (CR 107.3c): a cost that contains {X}.
     let x = g.mana_value(spell);
     let caster = PlayerId(item.data[0] as u8);
-    if g.may_pay_x(caster, item.object, spell, cost("{X}"), PayX::Is(x), &COUNTERED_UNLESS_PAID)?.is_none() {
+    if g.may_pay_x_worded(caster, item.object, spell, cost("{X}"), PayX::Is(x), countered_unless_paid(item.subject))?.is_none() {
         g.counter(spell);
     }
     Ok(())

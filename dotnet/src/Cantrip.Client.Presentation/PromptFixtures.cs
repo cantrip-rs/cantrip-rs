@@ -232,6 +232,7 @@ public static class PromptFixtures
         "choose-any-number",
         "choose-any-number-one",
         "unless-pays",
+        "unless-pays-uncounterable",
         "unless-pays-short",
         "unless-pays-copy",
         "unless-pays-untap",
@@ -1357,6 +1358,31 @@ public static class PromptFixtures
                     Question = "pay {cost}, or {subject} is countered?",
                     Yes = "Pay {cost}",
                     No = "Let it be countered",
+                    Total = "{3}",
+                    Remaining = "{0}",
+                    Options =
+                    [
+                        new ActionOptionMessage { Kind = ActionKindView.PayCost, Source = new ViewHandle(TheirHandCard) },
+                        new ActionOptionMessage { Kind = ActionKindView.DeclineCost, Source = new ViewHandle(TheirHandCard) },
+                    ],
+                };
+
+            case "unless-pays-uncounterable":
+                // Mana Leak on a spell that can't be countered (CR 101.2): the payment is still offered (CR 118.12a), in the
+                // engine's words for what declining does.
+                Announce(view, "Abrupt Decay", "{B}{G}", "This spell can't be countered.\nDestroy target nonland permanent with mana value 3 or less.", Viewer, CardTypeView.Instant);
+                Counter(view, "Mana Leak");
+                Float(view, ManaTypeView.Black, 3);
+                return new UnlessPaysPromptMessage
+                {
+                    Player = Viewer,
+                    Source = new ViewHandle(TheirHandCard),
+                    Subject = new ViewHandle(OnStack),
+                    Verb = "Countered",
+                    Question = "pay {cost}? {subject} can't be countered",
+                    Detail = "Declining counters nothing",
+                    Yes = "Pay {cost}",
+                    No = "Don't pay",
                     Total = "{3}",
                     Remaining = "{0}",
                     Options =

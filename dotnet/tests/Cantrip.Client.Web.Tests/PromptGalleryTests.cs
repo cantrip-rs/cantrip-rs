@@ -241,6 +241,25 @@ public sealed class PromptGalleryTests(WebClient web)
     }
 
     [Fact]
+    public async Task A_counter_payment_for_a_spell_that_cant_be_countered_says_so_and_declines_by_not_paying()
+    {
+        // Mana Leak on Abrupt Decay (CR 101.2, 118.12a): the engine's words say the spell can't be countered and declining
+        // counters nothing; the ordinary question beside it still says the spell is countered.
+        await using TablePage table = await TablePage.OpenAsync(
+            web, "prompt=unless-pays-uncounterable", WebClient.Pictures(nameof(PromptGalleryTests)));
+        TableState opened = await table.SettledAsync(state => state.Fixture == "unless-pays-uncounterable");
+        Assert.Equal("Mana Leak: pay {3}? Abrupt Decay can't be countered", opened.Title);
+        Assert.StartsWith("Declining counters nothing", opened.Detail, StringComparison.Ordinal);
+        Assert.Contains(opened.Controls, control => control.Kind == "button" && control.Label == "Don't pay");
+        Assert.DoesNotContain(opened.Controls, control => control.Kind == "button" && control.Label.Contains("countered", StringComparison.Ordinal));
+
+        await table.Page.EvaluateAsync("name => location.hash = name", "unless-pays");
+        TableState ordinary = await table.SettledAsync(state => state.Fixture == "unless-pays");
+        Assert.Equal("Mana Leak: pay {3}, or Gurmag Angler is countered?", ordinary.Title);
+        Assert.Empty(table.Errors);
+    }
+
+    [Fact]
     public async Task Memories_Returning_says_what_the_opponent_chosen_does()
     {
         await using TablePage table = await TablePage.OpenAsync(

@@ -1,0 +1,61 @@
+# Browser
+# Mana Leak's "unless its controller pays {3}" is asked in words true to what declining does (CR 118.12a, 101.2). Of Abrupt
+# Decay, which can't be countered, the question says so and declining is "Don't pay": Bot1 declines, and the Decay still
+# destroys the Ornithopter. Of Memnite, declining lets it be countered, and it is.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Emerald
+Abrupt Decay
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Ornithopter
+Mana Leak
+Mana Leak
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abrupt Decay.Cast(Ornithopter)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mana Leak.Cast(Stack.Abrupt Decay)
+Bot2.Pass
+Bot1.Pass
+? Client.Bot1.Prompt.Title = Mana Leak: pay {3}? Abrupt Decay can't be countered
+? Client.Bot1.Button.Don't pay = shown
+? Client.Bot1.Button.Let it be countered = absent
+! Bot1.PayCost
+Bot1.Decline
+? Stack = Abrupt Decay
+Bot1.Hand.Memnite.Cast
+? Bot1.Graveyard = Abrupt Decay
+? Bot2.Battlefield = Mox Sapphire
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mana Leak.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Client.Bot1.Prompt.Title = Mana Leak: pay {3}, or Memnite is countered?
+? Client.Bot1.Button.Let it be countered = shown
+! Bot1.PayCost
+Bot1.Decline
+? Bot1.Graveyard = Memnite; Abrupt Decay
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire
+Bot1.Graveyard = Memnite; Abrupt Decay
+Bot1.Battlefield.Island.Tapped = false

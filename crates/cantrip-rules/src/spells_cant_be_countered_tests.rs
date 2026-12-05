@@ -53,9 +53,22 @@ static DETERMINED: CardDef = CardDef {
 static GAIN: CardDef = instant("Uncounterable Test Gain", &[], gain_one);
 static COUNTER: CardDef = instant("Uncounterable Test Counter", &[targets::SPELL], counter_then_draw);
 static FILLER: CardDef = CardDef { name: "Uncounterable Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
+/// "This spell can't be countered" (Abrupt Decay's shape).
+static PRINTED: CardDef = CardDef { keywords: Keywords::of(&[Keyword::CantBeCountered]), ..instant("Uncounterable Test Printed", &[], gain_one) };
+/// "Spells and abilities you control can't be countered" for abilities (Spider-Punk's shape): every ability.
+fn every_ability(_: &dyn Query, _: &Asker, _: &StackItem) -> bool {
+    true
+}
+static SHIELD: CardDef = CardDef {
+    name: "Uncounterable Test Shield",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Artifact]),
+    uncounterable_abilities: &[every_ability],
+    ..CardDef::BLANK
+};
 
 fn table() -> &'static CardTable {
-    Box::leak(Box::new(CardTable::new([&VEIL, &DETERMINED, &GAIN, &COUNTER, &FILLER])))
+    Box::leak(Box::new(CardTable::new([&VEIL, &DETERMINED, &GAIN, &COUNTER, &FILLER, &PRINTED, &SHIELD])))
 }
 
 /// A game of two, each deck starting with `spells` (P0's, then P1's), which are in the opening hands.
@@ -233,6 +246,61 @@ fn other_spells_leaves_out_the_source() {
     let items = [(determined, at(&cx, determined)), (gain, at(&cx, gain)), (theirs, at(&cx, theirs))];
     assert_eq!(crate::resolve::counter_items(&mut cx, &items), 2, "its source and the opponent's spell are countered");
     assert_eq!(cx.s().stack.iter().map(|i| i.object).collect::<Vec<_>>(), vec![gain], "the other spell P0 controls stays");
+}
+
+/// What a "counter it unless [they pay]" question says declining does (`intrinsic::counter_unless_question`) is the engine's
+/// answer as it is asked (`Game::can_be_countered`, CR 101.2, 118.12a): countered for a spell that can be; "can't be countered"
+/// for one that can't by its own text, by its cast's mark (Mistrise Village) or by a resolved rule (Veil of Summer); its
+/// ability's words for an ability, and "can't be countered" for one a static ability keeps from being countered (Spider-Punk);
+/// nothing left to counter once it has left the stack.
+#[test]
+fn a_counter_unless_question_says_what_declining_does() {
+    use cantrip_api::intrinsic::*;
+    use cantrip_api::Game as _;
+    let mut g = game([&[], &[]]);
+    let plain = on_stack(&mut g, &GAIN, P1);
+    let printed = on_stack(&mut g, &PRINTED, P1);
+    let marked = on_stack(&mut g, &GAIN, P1);
+    g.state.update_obj(marked, |o| o.marks.cant_be_countered = true);
+    let veiled = on_stack(&mut g, &GAIN, P0);
+    let timestamp = g.state.timestamp();
+    let kind = EffectKind::LastingRule { card: g.cards.id_of(&VEIL), index: 0, about: Target::None };
+    g.state.effect_push(ContinuousEffect { source: veiled, controller: P0, timestamp, affected: veiled, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+    let card = g.cards.id_of(&FILLER);
+    let land = g.state.push_obj(Obj::new(card, P1, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, land);
+    g.state.stack_push(crate::actions::stack_item(StackKind::Activated, land, AbilityRef { card, index: 0 }, P1, &[]));
+    let ability = g.state.stack.last().unwrap().serial;
+
+    let mut cx = cx(&mut g);
+    // The words the payment would ask with now (`Wording::words`); the payment's own question stays `COUNTERED_UNLESS_PAID`.
+    let countered_unless_paid = |cx: &Cx, countered: Target| {
+        let wording = cantrip_api::intrinsic::countered_unless_paid(countered);
+        assert!(std::ptr::eq(wording.question, cantrip_api::intrinsic::countered_unless_paid(Target::None).question) && wording.question.ask == COUNTERED_UNLESS_PAID.ask);
+        wording.words(cx)
+    };
+    let asked = |cx: &Cx, countered: Target| counter_unless_wording(countered, &cantrip_mechanics::COUNTERED_AND_EXILED_UNLESS_PAID).words(cx).ask;
+    assert_eq!(countered_unless_paid(&cx, Target::Object(plain)).ask, "pay {cost}, or {subject} is countered?");
+    assert_eq!(asked(&cx, Target::Object(plain)), "pay {cost}, or {subject} is countered and exiled?");
+    for uncounterable in [printed, marked, veiled] {
+        assert!(!cx.can_be_countered(Target::Object(uncounterable)));
+        assert_eq!(countered_unless_paid(&cx, Target::Object(uncounterable)).ask, "pay {cost}? {subject} can't be countered");
+        assert_eq!(asked(&cx, Target::Object(uncounterable)), "pay {cost}? {subject} can't be countered", "nothing is exiled either");
+    }
+    assert_eq!(countered_unless_paid(&cx, Target::Ability(ability)).ask, "pay {cost}, or {subject}'s ability is countered?");
+
+    let shield = cx.cards().id_of(&SHIELD);
+    let id = cx.st().push_obj(Obj::new(shield, P1, Zone::BATTLEFIELD));
+    cx.st().zone_push(Zone::BATTLEFIELD, id);
+    assert!(!cx.can_be_countered(Target::Ability(ability)));
+    assert_eq!(countered_unless_paid(&cx, Target::Ability(ability)).ask, "pay {cost}? {subject}'s ability can't be countered");
+
+    crate::resolve::counter(&mut cx, plain);
+    assert!(!cx.can_be_countered(Target::Object(plain)), "it has left the stack");
+    assert_eq!(countered_unless_paid(&cx, Target::Object(plain)).ask, "pay {cost}? There is nothing left to counter");
+    let at = cx.s().stack.iter().position(|i| i.serial == ability).unwrap();
+    cx.st().stack_remove(at);
+    assert_eq!(countered_unless_paid(&cx, Target::Ability(ability)).ask, "pay {cost}? There is nothing left to counter");
 }
 
 /// A rule about spells is shown on the spells it takes in and on nothing else (`Game::lasting_rule_applies`): not on a card

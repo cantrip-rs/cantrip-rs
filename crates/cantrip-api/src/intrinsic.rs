@@ -6,7 +6,7 @@ use cantrip_state::*;
 
 use crate::ability::*;
 use crate::card::*;
-use crate::game::{Game, Query, Suspend};
+use crate::game::{Game, Query, Suspend, Wording};
 use crate::{Event, EventMask};
 
 fn draw_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -439,9 +439,63 @@ pub static DISGUISED: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
-/// "Pay {cost}, or it is countered?": the question a "counter it unless that player pays" asks (CR 118.12).
+/// "Pay {cost}, or it is countered?": the question a "counter it unless that player pays" asks (CR 118.12) of a spell that
+/// can be countered, chosen by `countered_unless_paid`.
 pub const COUNTERED_UNLESS_PAID: Question =
     Question::new("Countered", "pay {cost}, or {subject} is countered?", "", "Pay {cost}", "Let it be countered");
+
+/// `COUNTERED_UNLESS_PAID` of an ability that can be countered (ward's, CR 702.21a): the ability, named by its source.
+pub const ABILITY_COUNTERED_UNLESS_PAID: Question =
+    Question::new("Countered", "pay {cost}, or {subject}'s ability is countered?", "", "Pay {cost}", "Let it be countered");
+
+/// `COUNTERED_UNLESS_PAID` of a spell that can't be countered (CR 101.2): the payment is still offered (CR 118.12a), and
+/// declining counters nothing.
+pub const UNCOUNTERABLE_UNLESS_PAID: Question =
+    Question::new("Countered", "pay {cost}? {subject} can't be countered", "Declining counters nothing", "Pay {cost}", "Don't pay");
+
+/// `UNCOUNTERABLE_UNLESS_PAID` of an ability that can't be countered (CR 101.2, Spider-Punk's).
+pub const UNCOUNTERABLE_ABILITY_UNLESS_PAID: Question =
+    Question::new("Countered", "pay {cost}? {subject}'s ability can't be countered", "Declining counters nothing", "Pay {cost}", "Don't pay");
+
+/// `COUNTERED_UNLESS_PAID` once what it would counter has left the stack (a second ward on a spell the first countered, a
+/// trigger's spell countered in response): the payment is still offered (CR 118.12a), and there is nothing to counter.
+pub const NOTHING_TO_COUNTER_UNLESS_PAID: Question =
+    Question::new("Countered", "pay {cost}? There is nothing left to counter", "Declining counters nothing", "Pay {cost}", "Don't pay");
+
+/// The question "counter [it] unless [that player] pays [cost]" asks (CR 118.12a) of what `countered` names - a spell by its
+/// object, an ability by its stack serial (ward's subject) - worded for what declining does as it is asked:
+/// `COUNTERED_UNLESS_PAID`, its ability's words for an ability, the can't-be-countered words for one the engine says can't
+/// be (`Game::can_be_countered`, CR 101.2), and the nothing-left words once it has left the stack. The payment is offered
+/// all the same; only its words change. They are chosen at every ask (`Wording`, `Game::may_pay_worded`): a mana ability
+/// activated while it is paid may change them (Frenzied Baloth sacrificed to Ashnod's Altar).
+pub fn countered_unless_paid(countered: Target) -> Wording {
+    counter_unless_wording(countered, &COUNTERED_UNLESS_PAID)
+}
+
+/// `countered_unless_paid` with `spell`, the counterspell's own words, for a spell that can be countered: "pay {cost}, or
+/// {subject} is countered and exiled?" (No More Lies, Syncopate). Its words for an ability, a spell that can't be countered
+/// or one that has left the stack are `countered_unless_paid`'s - nothing is countered, so nothing goes anywhere instead.
+pub fn counter_unless_wording(countered: Target, spell: &'static Question) -> Wording {
+    Wording::chosen(spell, countered, counter_unless_question)
+}
+
+/// The words a `counter_unless_wording` payment asks with now, `spell` its words for a spell that can be countered.
+pub fn counter_unless_question(g: &dyn Game, countered: Target, spell: &'static Question) -> &'static Question {
+    let on_stack = g.state().stack.iter().any(|i| match countered {
+        Target::Object(object) => i.kind == StackKind::Spell && i.object == object,
+        Target::Ability(serial) => i.kind != StackKind::Spell && i.serial == serial,
+        _ => false,
+    });
+    if !on_stack {
+        return &NOTHING_TO_COUNTER_UNLESS_PAID;
+    }
+    match (countered, g.can_be_countered(countered)) {
+        (Target::Ability(_), true) => &ABILITY_COUNTERED_UNLESS_PAID,
+        (Target::Ability(_), false) => &UNCOUNTERABLE_ABILITY_UNLESS_PAID,
+        (_, true) => spell,
+        (_, false) => &UNCOUNTERABLE_UNLESS_PAID,
+    }
+}
 
 /// Ward's trigger event (CR 702.21a): this permanent became the target of a spell or ability an opponent controls. Its
 /// subject is "that spell or ability", the very one that targeted it: a spell by its object, an ability by its stack serial
@@ -486,7 +540,8 @@ pub fn ward_counter(g: &mut dyn Game, item: &StackItem) {
 
 fn ward_effect<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let payer = PlayerId(item.data[0] as u8);
-    if !g.may_pay(payer, item.object, ward_targeted_by(item), Cost { mana: generic(N as u32), ..Cost::NONE }, &COUNTERED_UNLESS_PAID)? {
+    let wording = countered_unless_paid(item.subject);
+    if !g.may_pay_worded(payer, item.object, ward_targeted_by(item), Cost { mana: generic(N as u32), ..Cost::NONE }, wording)? {
         ward_counter(g, item);
     }
     Ok(())

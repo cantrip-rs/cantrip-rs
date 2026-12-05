@@ -653,6 +653,38 @@ public sealed class DecisionTests
     }
 
     [Fact]
+    public void Asks_a_counter_payment_for_a_spell_that_cant_be_countered_in_words_that_say_so()
+    {
+        // Mana Leak on Abrupt Decay, which can't be countered (CR 101.2): the payment is still offered (CR 118.12a), and the
+        // engine's words say declining counters nothing - never that the spell is countered.
+        var chooser = new ScriptedChooser([1]);
+
+        AnswerPayload answer = new Decisions(chooser).Answer(
+            Seated(Card(1, "Mana Leak"), Card(2, "Abrupt Decay")),
+            new UnlessPaysPromptMessage
+            {
+                Player = Me,
+                Source = Handle(1),
+                Subject = Handle(2),
+                Verb = "Countered",
+                Question = "pay {cost}? {subject} can't be countered",
+                Detail = "Declining counters nothing",
+                Yes = "Pay {cost}",
+                No = "Don't pay",
+                Total = "{3}",
+                Remaining = "{0}",
+                Options = [new() { Kind = ActionKindView.PayCost }, new() { Kind = ActionKindView.DeclineCost }],
+            });
+
+        Assert.Equal(ActionKindView.DeclineCost, Assert.IsType<TakeActionAnswer>(answer).Kind);
+        string heading = chooser.Asked[0].Heading;
+        Assert.Contains("Mana Leak #1: pay {3}? Abrupt Decay #2 can't be countered", heading, StringComparison.Ordinal);
+        Assert.Contains("Declining counters nothing", heading, StringComparison.Ordinal);
+        Assert.Contains("Declining: Don't pay.", heading, StringComparison.Ordinal);
+        Assert.DoesNotContain("is countered", heading, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Asks_who_chooses_a_target_of_an_opponents_choice_in_the_rules_words()
     {
         // Cuombajj Witches with more than one player to leave its target to (CR 601.7a, 602.3a): the engine's verb says what

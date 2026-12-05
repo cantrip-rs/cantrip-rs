@@ -1,0 +1,74 @@
+# Humility, a creature under Opalescence, takes Frenzied Baloth's abilities (CR 613.1f), so Memnite can be countered and
+# Mana Leak's payment first says declining counters it (CR 118.12a). While asked, Bot1 sacrifices Humility to Ashnod's
+# Altar (CR 605.3a): the Baloth's "creature spells you control can't be countered" is back, the question asked again says
+# Memnite can't be countered (CR 101.2), and declining leaves it on the stack to resolve.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Black Lotus
+Frenzied Baloth
+Humility
+Ashnod's Altar
+Plains
+Opalescence
+Memnite
+Forest x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mana Leak
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Frenzied Baloth.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Humility.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Humility.Types = Enchantment; Creature
+Bot1.Hand.Memnite.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mana Leak.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+! Bot1.PayCost
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Humility)
+! Bot1.PayCost
+Bot1.Decline
+? Stack = Memnite
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Graveyard = Humility; Black Lotus
+Bot2.Graveyard = Mana Leak; Island

@@ -850,8 +850,9 @@ pub fn counter_target_spell_or_ability(g: &mut dyn Game, item: &StackItem, slot:
 }
 
 /// What "counter [it] unless [its controller] pays [cost]" asks the payer (CR 118.12a): ward's (CR 702.21a) and the
-/// counterspells' that leave it to the spell's controller (Mana Leak, No More Lies).
-pub use cantrip_api::intrinsic::COUNTERED_UNLESS_PAID;
+/// counterspells' that leave it to the spell's controller (Mana Leak, No More Lies), worded for what declining does as it is
+/// asked - countered, can't be countered, or nothing left to counter - at every ask (`countered_unless_paid`, a `Wording`).
+pub use cantrip_api::intrinsic::{counter_unless_question, counter_unless_wording, countered_unless_paid, COUNTERED_UNLESS_PAID};
 
 /// "Counter target spell unless its controller pays `cost`" (CR 118.12, 701.6): the spell's controller is asked, and may
 /// make mana for it while asked; the cost is judged as the effect resolves, so a card whose cost depends on the board
@@ -867,7 +868,7 @@ pub fn counter_unless_pays(g: &mut dyn Game, item: &StackItem, slot: usize, cost
 pub fn counter_unless_pays_reporting(g: &mut dyn Game, item: &StackItem, slot: usize, cost: ManaCost) -> Result<Option<(ObjectId, bool)>, Suspend> {
     let Some(spell) = targets::object(g, item, slot) else { return Ok(None) };
     let payer = g.controller(spell);
-    let paid = g.may_pay(payer, item.object, spell, Cost { mana: cost, ..Cost::NONE }, &COUNTERED_UNLESS_PAID)?;
+    let paid = g.may_pay_worded(payer, item.object, spell, Cost { mana: cost, ..Cost::NONE }, countered_unless_paid(Target::Object(spell)))?;
     if !paid {
         g.counter(spell);
     }
@@ -882,7 +883,7 @@ pub fn counter_unless_pays_reporting(g: &mut dyn Game, item: &StackItem, slot: u
 pub fn counter_unless_pays_x(g: &mut dyn Game, item: &StackItem, slot: usize, x: u32) -> Result<Option<(ObjectId, bool)>, Suspend> {
     let Some(spell) = targets::object(g, item, slot) else { return Ok(None) };
     let payer = g.controller(spell);
-    let paid = g.may_pay_x(payer, item.object, spell, cost("{X}"), PayX::Is(x), &COUNTERED_UNLESS_PAID)?.is_some();
+    let paid = g.may_pay_x_worded(payer, item.object, spell, cost("{X}"), PayX::Is(x), countered_unless_paid(Target::Object(spell)))?.is_some();
     if !paid {
         g.counter(spell);
     }
@@ -890,7 +891,8 @@ pub fn counter_unless_pays_x(g: &mut dyn Game, item: &StackItem, slot: usize, x:
 }
 
 /// What "counter target spell unless its controller pays [cost]. If that spell is countered this way, exile it instead"
-/// asks the payer (CR 118.12a): the refusal says where the spell goes.
+/// asks the payer (CR 118.12a) of a spell that can be countered: the refusal says where the spell goes. Asked through
+/// `counter_unless_wording`, which words it otherwise for a spell that can't be countered or has left the stack.
 pub const COUNTERED_AND_EXILED_UNLESS_PAID: Question =
     Question::new("Countered", "pay {cost}, or {subject} is countered and exiled?", "", "Pay {cost}", "Let it be countered");
 
@@ -900,7 +902,8 @@ pub const COUNTERED_AND_EXILED_UNLESS_PAID: Question =
 pub fn counter_unless_pays_else_exile(g: &mut dyn Game, item: &StackItem, slot: usize, cost: ManaCost) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, slot) else { return Ok(()) };
     let payer = g.controller(spell);
-    if !g.may_pay(payer, item.object, spell, Cost { mana: cost, ..Cost::NONE }, &COUNTERED_AND_EXILED_UNLESS_PAID)? {
+    let wording = counter_unless_wording(Target::Object(spell), &COUNTERED_AND_EXILED_UNLESS_PAID);
+    if !g.may_pay_worded(payer, item.object, spell, Cost { mana: cost, ..Cost::NONE }, wording)? {
         g.counter_to(spell, CounterTo::Exile);
     }
     Ok(())

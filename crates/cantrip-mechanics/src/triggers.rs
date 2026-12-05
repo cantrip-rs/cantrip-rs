@@ -1270,7 +1270,7 @@ pub use cantrip_api::intrinsic::ward;
 fn ward_pay_mana_and_life(g: &mut dyn Game, item: &StackItem, mana: u32, life: u32) -> Result<(), Suspend> {
     let payer = PlayerId(item.data[0] as u8);
     let paid = g.state().player(payer).life >= life as i32
-        && g.may_pay(payer, item.object, ward_targeted_by(item), Cost { mana: generic(mana), life, ..Cost::NONE }, &crate::COUNTERED_UNLESS_PAID)?;
+        && g.may_pay_worded(payer, item.object, ward_targeted_by(item), Cost { mana: generic(mana), life, ..Cost::NONE }, crate::countered_unless_paid(item.subject))?;
     if !paid {
         ward_counter(g, item);
     }
@@ -1350,7 +1350,7 @@ pub const fn ward_collect_evidence<const N: u32>(text: &'static str) -> AbilityD
 fn ward_waterbend_effect<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let payer = PlayerId(item.data[0] as u8);
     // The payer pays {N} and may tap their untapped artifacts and creatures, each for one generic mana of it (CR 701.67a-b).
-    if !g.may_pay(payer, item.object, ward_targeted_by(item), Cost::waterbend(u32::from(N), 0), &crate::COUNTERED_UNLESS_PAID)? {
+    if !g.may_pay_worded(payer, item.object, ward_targeted_by(item), Cost::waterbend(u32::from(N), 0), crate::countered_unless_paid(item.subject))? {
         ward_counter(g, item);
     }
     Ok(())

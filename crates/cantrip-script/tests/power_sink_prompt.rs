@@ -11,9 +11,11 @@ fn payment_explains_both_consequences() {
     assert_ne!(subject, source);
     assert!(game.state.stack.iter().any(|item| item.object == *subject && item.kind == StackKind::Spell));
     assert_eq!(question.ask, "pay {cost}?");
-    assert_eq!(question.detail, "If you decline, {subject} is countered if able; tap all lands with mana abilities you control and lose all unspent mana");
+    assert_eq!(question.detail, "If you decline, {subject} is countered; tap all lands with mana abilities you control and lose all unspent mana");
 }
 
+/// Dovin's Veto can't be countered (CR 101.2): declining still taps the lands and empties the pool, and the question says
+/// that and that the Veto stays.
 #[test]
 fn uncounterable_spell_has_truthful_payment_question() {
     let source = include_str!("../../../scenarios/power-sink-uncounterable.cantrip")
@@ -24,5 +26,5 @@ fn uncounterable_spell_has_truthful_payment_question() {
     let sink = game.state.stack.iter().find(|item| item.object == *source).unwrap();
     assert_eq!(game.state.target(sink, 0), Target::Object(*subject));
     assert_eq!(question.ask, "pay {cost}?");
-    assert_eq!(question.detail, "If you decline, {subject} is countered if able; tap all lands with mana abilities you control and lose all unspent mana");
+    assert_eq!(question.detail, "If you decline, tap all lands with mana abilities you control and lose all unspent mana; {subject} can't be countered");
 }

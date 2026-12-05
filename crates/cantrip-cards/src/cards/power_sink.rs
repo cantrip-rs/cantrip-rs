@@ -7,7 +7,8 @@ use cantrip_oracle as oracle;
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, 0) else { return Ok(()) };
     let payer = g.controller(spell);
-    let paid = g.may_pay_x(payer, item.object, spell, cost("{X}"), PayX::Is(item.x as u32), &PAY_QUESTION)?.is_some();
+    let wording = Wording::chosen(&PAY_QUESTION, Target::Object(spell), words);
+    let paid = g.may_pay_x_worded(payer, item.object, spell, cost("{X}"), PayX::Is(item.x as u32), wording)?.is_some();
     if !paid {
         g.counter(spell);
     }
@@ -27,10 +28,24 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+/// What declining does as the payment asks, each time (a mana ability may change it while it is paid): a spell that can't be
+/// countered stays (CR 101.2), and the rest still happens.
+fn words(g: &dyn Game, spell: Target, question: &'static Question) -> &'static Question {
+    if g.can_be_countered(spell) { question } else { &PAY_QUESTION_UNCOUNTERABLE }
+}
+
 static PAY_QUESTION: Question = Question::new(
     "Countered",
     "pay {cost}?",
-    "If you decline, {subject} is countered if able; tap all lands with mana abilities you control and lose all unspent mana",
+    "If you decline, {subject} is countered; tap all lands with mana abilities you control and lose all unspent mana",
+    "Pay {cost}",
+    "Decline",
+);
+
+static PAY_QUESTION_UNCOUNTERABLE: Question = Question::new(
+    "Countered",
+    "pay {cost}?",
+    "If you decline, tap all lands with mana abilities you control and lose all unspent mana; {subject} can't be countered",
     "Pay {cost}",
     "Decline",
 );

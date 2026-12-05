@@ -1,0 +1,43 @@
+# Thrull Wizard's "counter target black spell unless that spell's controller pays {B} or {3}" on Abrupt Decay, which can't be
+# countered (CR 101.2): Bot2 is still asked both payments (CR 118.12a), declines both, and the Decay is not countered - it
+# destroys the Thrull Wizard.
+[Bot1 Deck]
+Black Lotus
+Thrull Wizard
+Mox Jet
+Mox Pearl
+Island x16
+[Bot2 Deck]
+Island
+Mox Jet
+Mox Emerald
+Abrupt Decay
+Island x16
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thrull Wizard.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Abrupt Decay.Cast(Thrull Wizard)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Thrull Wizard.Activate(Stack.Abrupt Decay)
+Bot1.Pass
+Bot2.Pass
+! Bot2.PayCost
+Bot2.Decline
+! Bot2.PayCost
+Bot2.Decline
+? Stack = Abrupt Decay
+[T2 Bot2.Main2]
+[Expect]
+Bot2.Graveyard = Abrupt Decay
+Bot1.Graveyard = Thrull Wizard; Black Lotus
+Bot2.Battlefield.Island.Tapped = false

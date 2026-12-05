@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::COUNTERED_UNLESS_PAID;
+use cantrip_mechanics::countered_unless_paid;
 use cantrip_oracle as oracle;
 
 /// Check the spell and creatures as the spell is cast (CR 603.2).
@@ -22,7 +22,7 @@ fn opposing_unmatched_creature(q: &dyn Query, asker: &Asker, event: &Event) -> O
 fn counter_unless_paid(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = item.subject.object() else { return Ok(()) };
     let x = g.mana_value(spell);
-    if g.may_pay_x(PlayerId(item.data[0] as u8), item.object, spell, cost("{X}"), PayX::Is(x), &COUNTERED_UNLESS_PAID)?.is_none() {
+    if g.may_pay_x_worded(PlayerId(item.data[0] as u8), item.object, spell, cost("{X}"), PayX::Is(x), countered_unless_paid(item.subject))?.is_none() {
         g.counter(spell);
     }
     Ok(())
