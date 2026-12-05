@@ -1714,7 +1714,11 @@ mod tests {
             let waiter = scope.spawn(|| g.admit(1, || {
                 idled.fetch_add(1, Ordering::SeqCst);
             }).map(|t| t.lane));
-            std::thread::sleep(Duration::from_millis(50));
+            // Once the waiter has been turned away (its admission deferred, and it idled), however long the machine
+            // takes to get it there; a waiter let in at once, or never idled, is caught by the asserts below.
+            while idled.load(Ordering::SeqCst) == 0 && g.lock().deferred == 0 && !waiter.is_finished() {
+                std::thread::yield_now();
+            }
             a.finish(true);
             assert_eq!(waiter.join().unwrap(), Some(1));
         });
@@ -1879,12 +1883,14 @@ mod tests {
     fn a_lease_not_renewed_stops_admission() {
         let path = stop_path("lease").with_file_name("heartbeat");
         std::fs::write(&path, "").unwrap();
-        let cfg = Govern { lease: Some((path.clone(), Duration::from_millis(300))), ..governed(fake(1.0, 40.0, 40.0), None) };
+        // The heartbeat's modified time is the lease's clock: set, never waited for.
+        let cfg = Govern { lease: Some((path.clone(), Duration::from_secs(3600))), ..governed(fake(1.0, 40.0, 40.0), None) };
         let g = Governor::new(cfg, 2, None);
         let a = g.try_admit(0).unwrap().unwrap();
         g.tick(Instant::now());
         assert!(g.stopped().is_none(), "a fresh lease");
-        std::thread::sleep(Duration::from_millis(400));
+        let renewed = std::time::SystemTime::now() - Duration::from_secs(7200);
+        std::fs::File::options().write(true).open(&path).unwrap().set_modified(renewed).unwrap();
         g.tick(Instant::now());
         assert!(g.stopped().unwrap().contains("not renewed"));
         assert!(!a.abort().load(Ordering::SeqCst), "the game in flight goes on");

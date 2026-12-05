@@ -11,6 +11,10 @@
 //! - games split between runs by grant files are the reference's games, each once, and a run waits for its grant to
 //!   grow until it says `end`;
 //! - `recover` closes a killed run's `.part`s and plays nothing.
+//!
+//! No test here waits against a deadline. One that waits for a run to get somewhere (`until`) waits for that event
+//! and fails only once the run has ended without it, so a loaded machine makes it slower, never a failure; a lease's
+//! age is the heartbeat's modified time, which the test sets.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -118,6 +122,36 @@ fn parts(dir: &Path) -> usize {
     std::fs::read_dir(dir).unwrap().filter(|e| e.as_ref().unwrap().file_name().to_string_lossy().ends_with(".part")).count()
 }
 
+/// Whether a lane has written a game into `dir`: its shard's `.part` is made with its first game.
+fn written(dir: &Path) -> bool {
+    std::fs::read_dir(dir).is_ok_and(|d| {
+        d.filter_map(Result::ok).any(|e| {
+            let n = e.file_name().to_string_lossy().into_owned();
+            n.ends_with(".part") || n.ends_with(".shard.zst")
+        })
+    })
+}
+
+/// `path` read as JSON, if it is there and whole.
+fn json(path: &Path) -> Option<Value> {
+    std::fs::read_to_string(path).ok().and_then(|t| serde_json::from_str(&t).ok())
+}
+
+/// Waits for `reached` to say what a run has got to, however long the machine takes to get it there; fails once
+/// `ended` says the run is over (why) and it has not. No deadline: what fails the wait is the run, never the clock.
+fn until<T>(mut reached: impl FnMut() -> Option<T>, mut ended: impl FnMut() -> Option<String>) -> T {
+    loop {
+        if let Some(t) = reached() {
+            return t;
+        }
+        if let Some(why) = ended() {
+            // Got there just as it ended, or never.
+            return reached().unwrap_or_else(|| panic!("{why}"));
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+}
+
 /// The reference: the games played one at a time, ungoverned.
 fn reference() -> BTreeMap<u64, Vec<u8>> {
     static REFERENCE: Mutex<Option<BTreeMap<u64, Vec<u8>>>> = Mutex::new(None);
@@ -188,12 +222,7 @@ struct StopAfterFirst {
 
 impl Probe for StopAfterFirst {
     fn memory(&self) -> Option<Memory> {
-        let written = std::fs::read_dir(&self.dir).is_ok_and(|d| {
-            d.filter_map(Result::ok).any(|e| {
-                let n = e.file_name().to_string_lossy().into_owned();
-                n.ends_with(".part") || n.ends_with(".shard.zst")
-            })
-        });
+        let written = written(&self.dir);
         let low = written && self.interrupt.is_none();
         if written && let Some(i) = &self.interrupt {
             i.store(1, Ordering::SeqCst);
@@ -372,23 +401,20 @@ fn the_stop_file_stops_the_binary_gracefully_and_one_there_at_the_start_plays_no
             .args(["--model", &tiny().display().to_string(), "--out", &dir.display().to_string(), "--resume"])
             .args(["--backend", "tract", "--games", "500", "--lanes", "2", "--simulations", "8", "--max-turns", "2"])
             .args(["--shard-games", "2", "--memory-reserve", "0", "--commit-reserve", "0", "--host", "here"])
+            // No floor: what memory the machine has free is no part of this.
+            .args(["--memory-floor", "0"])
             .stdout(std::process::Stdio::null())
             .stderr(std::process::Stdio::null())
             .spawn()
             .unwrap()
     };
     let mut child = run(&dir);
-    // Until the status file says a game is done (it is rewritten every few seconds).
+    // Until a game is written, however long the machine takes to play it.
+    until(
+        || written(&dir).then_some(()),
+        || child.try_wait().unwrap().map(|s| format!("the binary ended ({s}) before it wrote a game")),
+    );
     let status = dir.join(selfplay::STATUS);
-    let deadline = std::time::Instant::now() + Duration::from_secs(120);
-    loop {
-        let games = std::fs::read_to_string(&status).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).and_then(|v| v["Games"].as_u64());
-        if games.is_some_and(|g| g >= 1) {
-            break;
-        }
-        assert!(std::time::Instant::now() < deadline, "no game in two minutes");
-        std::thread::sleep(Duration::from_millis(200));
-    }
     std::fs::write(dir.join(selfplay::STOP_FILE), "").unwrap();
     assert_eq!(child.wait().unwrap().code(), Some(3));
     let report: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("selfplay-report.json")).unwrap()).unwrap();
@@ -452,17 +478,14 @@ fn a_run_waits_for_its_grant_to_grow_until_it_says_end() {
             .spawn(move || try_run_granted(&dir, 2, Govern::default(), false, 5, &options(), Some(grant)).unwrap())
             .unwrap()
     };
+    // Until the status file (rewritten every few seconds) counts the granted games, however long they take.
     let status = dir.join(selfplay::STATUS);
-    let deadline = std::time::Instant::now() + Duration::from_secs(120);
-    loop {
-        let v = std::fs::read_to_string(&status).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok());
-        if let Some(v) = v.filter(|v| v["Games"] == 2) {
-            assert_eq!(v["Granted"], 2, "the cut line is not granted");
-            break;
-        }
-        assert!(std::time::Instant::now() < deadline, "the two granted games were not played");
-        std::thread::sleep(Duration::from_millis(200));
-    }
+    let v = until(
+        || json(&status).filter(|v| v["Games"].as_u64().is_some_and(|g| g >= 2)),
+        || handle.is_finished().then(|| "the run ended with its grant open".to_string()),
+    );
+    assert_eq!(v["Games"], 2, "the two granted games and no more: {v}");
+    assert_eq!(v["Granted"], 2, "the cut line is not granted: {v}");
     assert!(!handle.is_finished(), "the run waits while its grant is open");
     std::fs::write(&grant, "0..2\n2\nend\n").unwrap();
     let report = handle.join().unwrap();
@@ -528,30 +551,38 @@ fn print_header_names_what_the_shards_will_carry_and_a_lapsed_lease_stops_the_bi
         let mut c = std::process::Command::new(env!("CARGO_BIN_EXE_cantrip-selfplay"));
         c.args(["--model", &tiny().display().to_string(), "--out", &dir.display().to_string(), "--resume"])
             .args(["--backend", "tract", "--games", "500", "--lanes", "1", "--simulations", "8", "--max-turns", "2", "--seed", "7"])
-            .args(["--shard-games", "1", "--memory-reserve", "0", "--commit-reserve", "0"]);
+            // No floor: what memory the machine has free is no part of this.
+            .args(["--shard-games", "1", "--memory-reserve", "0", "--commit-reserve", "0", "--memory-floor", "0"])
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null());
         c
     };
-    let printed = base(&dir).arg("--print-header").output().unwrap();
+    let printed = base(&dir).stdout(std::process::Stdio::piped()).arg("--print-header").output().unwrap();
     assert!(printed.status.success());
     let header: Value = serde_json::from_slice(&printed.stdout).unwrap();
     assert_eq!(header["seeds"], "7..507");
     assert!(header["producer"].as_str().unwrap().starts_with("selfplay:tiny:"));
     assert!(!dir.join("selfplay-run.json").exists(), "nothing played or written");
-    // A lease that is never renewed: the run stops gracefully once it lapses, its finished games in closed shards.
+    // A lease that lapses while the run plays: the run stops gracefully, its finished games in closed shards, each
+    // carrying the header printed. The heartbeat's modified time is the lease's clock: an hour's lease, fresh until a
+    // game is written, then set two hours back rather than waited for.
     std::fs::create_dir_all(&dir).unwrap();
     let heartbeat = dir.join("heartbeat");
     std::fs::write(&heartbeat, "").unwrap();
-    let status = base(&dir)
-        .args(["--lease", &heartbeat.display().to_string(), "--lease-seconds", "3"])
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::null())
-        .status()
-        .unwrap();
-    assert_eq!(status.code(), Some(3));
+    let mut child = base(&dir).args(["--lease", &heartbeat.display().to_string(), "--lease-seconds", "3600"]).spawn().unwrap();
+    until(
+        || written(&dir).then_some(()),
+        || child.try_wait().unwrap().map(|s| format!("the binary ended ({s}) before it wrote a game")),
+    );
+    let lapsed = std::time::SystemTime::now() - Duration::from_secs(7200);
+    std::fs::File::options().write(true).open(&heartbeat).unwrap().set_modified(lapsed).unwrap();
+    assert_eq!(child.wait().unwrap().code(), Some(3));
     let report: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("selfplay-report.json")).unwrap()).unwrap();
     assert!(report["Stopped"]["Reason"].as_str().unwrap().contains("not renewed"), "{report}");
     assert_eq!(parts(&dir), 0);
-    for path in shard::shards(&dir).unwrap() {
+    let shards = shard::shards(&dir).unwrap();
+    assert!(!shards.is_empty(), "the games finished before the lapse are kept");
+    for path in shards {
         let (h, _) = shard::read(&path).unwrap();
         assert_eq!(h.producer, header["producer"].as_str().unwrap());
         assert_eq!(h.text_hash, header["text_hash"].as_str().unwrap());
