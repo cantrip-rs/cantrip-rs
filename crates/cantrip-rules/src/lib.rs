@@ -80,6 +80,8 @@ mod designations;
 mod pairing;
 #[cfg(test)]
 mod pairing_tests;
+#[cfg(test)]
+mod soulbond_tests;
 mod layers;
 mod library_visibility;
 #[cfg(test)]

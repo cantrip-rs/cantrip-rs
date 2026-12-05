@@ -145,6 +145,7 @@ pub mod regenerate;
 pub mod saddle;
 pub mod seek_out;
 pub mod select;
+pub mod soulbond;
 pub mod replicate;
 pub mod retrace;
 pub mod ripple;

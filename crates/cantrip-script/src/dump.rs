@@ -778,6 +778,10 @@ impl StateDump {
                     if game.is_ring_bearer(id) {
                         d.set(format!("{key}.RingBearer"), true);
                     }
+                    // The creature it is paired with by soulbond (CR 702.95b), by name, while it is paired.
+                    if let Some(partner) = game.paired_with(id) {
+                        d.set(format!("{key}.PairedWith"), game.known_name(partner));
+                    }
                     if game.is_saddled(id) {
                         d.set(format!("{key}.Saddled"), true);
                     }

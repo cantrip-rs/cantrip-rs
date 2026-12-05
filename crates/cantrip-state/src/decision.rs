@@ -1706,6 +1706,10 @@ pub enum Purpose {
     /// The creature an attacking creature's enlist ability taps (CR 702.154a, 508.1g), the request's source being that attacker:
     /// up to one, none chosen being the cost not paid.
     Enlist,
+    /// The creature the request's source, a creature with soulbond, is paired with as its soulbond ability resolves (CR
+    /// 702.95a): up to one unpaired creature its controller controls - the one that entered, for "whenever another creature
+    /// you control enters" - none chosen being no pair. Chosen, not targeted.
+    Pair,
     Discard,
     Sacrifice,
     /// A card chosen from a revealed hand (Duress).

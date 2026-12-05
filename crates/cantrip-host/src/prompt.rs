@@ -636,7 +636,7 @@ fn purpose_view(purpose: Purpose, opening: bool) -> CardChoicePurposeView {
         Purpose::Encode => V::Encode,
         Purpose::Behold => V::Behold,
         Purpose::ChooseAsEnters => V::ChooseAsEnters,
-        Purpose::Choose => V::Choose,
+        Purpose::Choose | Purpose::Pair => V::Choose,
         Purpose::Blight => V::Blight,
         Purpose::TapToReduce => V::TapToReduce,
         Purpose::Reveal => V::Reveal,

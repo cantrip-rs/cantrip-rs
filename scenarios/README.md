@@ -721,6 +721,10 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Battlefield.<Name>.Solved`, `true` for a solved permanent (a Case, CR 719.3b) and absent otherwise
 - `BotN.Battlefield.<Name>.Suspected`, `true` for a suspected permanent (CR 701.60b) and absent otherwise
 - `BotN.Battlefield.<Name>.RingBearer`, `true` for its controller's Ring-bearer (CR 701.54b) and absent otherwise
+- `BotN.Battlefield.<Name>.PairedWith` (`Grizzly Bears`), the creature a creature is paired with by soulbond (CR 702.95b),
+  absent for an unpaired one: the pair is broken the moment either changes controller, stops being a creature or leaves
+  the battlefield (CR 702.95e). A soulbond pairing is a choice of up to one creature, `Bot1.Choose(Grizzly Bears)`, or
+  none, `Bot1.Choose()` (default: no pair)
 - `BotN.Battlefield.<Name>.Saddled`, `true` for a permanent saddled this turn (CR 702.171b) and absent otherwise
 - `BotN.Battlefield.<Name>.Prepared`, `true` for a prepared permanent (CR 722.3a) and absent otherwise; while it is
   set, that permanent's preparation card is the copy in `Exile`

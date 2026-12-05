@@ -1610,6 +1610,8 @@ impl<'s> Run<'s> {
             RequestKind::DiscardToHandSize { count, hand } => Answer::Cards(hand[hand.len() - *count as usize..].to_vec()),
             // An optional cost to attack (CR 508.1g) is paid only where the script says so: enlist nothing.
             RequestKind::ChooseCards { purpose: Purpose::Enlist, .. } => Answer::Cards(Vec::new()),
+            // So is a soulbond pairing (CR 702.95a), a "you may": no pair unless the script names the creature.
+            RequestKind::ChooseCards { purpose: Purpose::Pair, .. } => Answer::Cards(Vec::new()),
             // The first cards offered, as many as the rule lets be taken one after another.
             RequestKind::ChooseCards { source, cards, rule, .. } => {
                 Answer::Cards(select::first_answer(&self.game, rule, request.player, *source, cards, true).unwrap_or_default())
