@@ -1,6 +1,7 @@
-# Stalwart Successor's "if" is checked again as the ability resolves (CR 603.4). The first Snakeskin Veil puts a counter on it
-# and triggers it; in response a second Veil puts another, so the counters are no longer the first this turn and the ability
-# does nothing: two counters, not three.
+# Stalwart Successor's "if it's the first time counters have been put on that creature this turn" (CR 603.4) is a fact about the
+# counters that triggered it, which nothing later changes (the owner's ruling on #3605): the first Snakeskin Veil puts a counter
+# on it and triggers it; in response a second Veil puts another, and the ability still resolves and puts its counter: three
+# counters. The second Veil's counter is not the first time and triggers nothing.
 
 [Bot1 Deck]
 Black Lotus
@@ -36,9 +37,10 @@ Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Stalwart Successor)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Battlefield.Stalwart Successor.Counters.PlusOnePlusOne = 2
+? Stack.Count = 1
 Bot1.Pass
 Bot2.Pass
 ? Stack.Count = 0
 
 [Expect]
-Bot1.Battlefield.Stalwart Successor.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Stalwart Successor.Counters.PlusOnePlusOne = 3

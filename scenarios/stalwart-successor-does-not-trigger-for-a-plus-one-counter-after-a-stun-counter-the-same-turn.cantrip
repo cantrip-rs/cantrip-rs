@@ -1,0 +1,48 @@
+# Stalwart Successor's "if it's the first time counters have been put on that creature this turn" (CR 603.4, 122.6) counts
+# counters of every kind, not only +1/+1 counters. On turn 3, before the Successor is on the battlefield, Rapier Wit puts a stun
+# counter on Bot1's Ornithopter; the Successor is cast, then Snakeskin Veil puts a +1/+1 counter on the Ornithopter: counters
+# were already put on it this turn, so nothing triggers and it has just the one +1/+1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Ornithopter
+Rapier Wit
+Stalwart Successor
+Snakeskin Veil
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rapier Wit.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.Stun = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stalwart Successor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stalwart Successor.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.Stun = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Stack.Count = 0

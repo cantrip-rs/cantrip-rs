@@ -1,8 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, history};
 use cantrip_oracle as oracle;
 
-/// "Whenever one or more +1/+1 counters are put on another permanent you control" (CR 603.2).
+/// "Whenever one or more +1/+1 counters are put on another permanent you control, if it's the first time +1/+1 counters have been
+/// put on that permanent this turn" (CR 603.2, 603.4): asked of the turn's history (`history::first_time_counters_put_on_this_turn`),
+/// whether or not this creature was on the battlefield then (its ruling). Being the first is a fact about the trigger event, so the
+/// ability resolves however many more are put on that permanent meanwhile.
 fn when_one_more_1_1_counters(
     q: &dyn Query,
     asker: &Asker,
@@ -10,12 +13,11 @@ fn when_one_more_1_1_counters(
 ) -> Option<Fired> {
     let Event::CountersPut { object, kind, amount, .. } = event else { return None };
     let id = *object;
-    let first_time_this_turn = !q
-        .history()
-        .this_turn()
-        .iter()
-        .any(|r| matches!(r.event, Event::CountersPut { object, kind: CounterKind::PlusOne, .. } if object == id));
-    if *kind == CounterKind::PlusOne && asker.source != id && asker.controller == q.controller(id) && first_time_this_turn {
+    if *kind == CounterKind::PlusOne
+        && asker.source != id
+        && asker.controller == q.controller(id)
+        && history::first_time_counters_put_on_this_turn(q.history(), id, Some(CounterKind::PlusOne))
+    {
         return Some(Fired { subject: Target::Object(id), data: [*amount as u32, id.0] });
     }
     None
