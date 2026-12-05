@@ -13,17 +13,16 @@ pub fn for_permanents(g: &mut dyn Game, source: ObjectId, first: PlayerId, candi
         votes[0] = voters.len() as u32;
         return Ok(votes);
     }
-    for voter in voters {
-        // A voter who has left the game by their turn to vote is no longer one of "each player" (CR 800.4a): no vote.
-        if !crate::players::reached(g, voter) {
-            continue;
-        }
+    // A voter who has left the game by their turn to vote is no longer one of "each player" (CR 800.4a): no vote. Each vote
+    // is told to every player as it is cast, before the next voter votes (CR 101.4b).
+    crate::players::each_in_turn(g, &voters, |g, voter| {
         if let Some(card) = crate::choose::card(g, voter, source, Purpose::Vote, candidates.to_vec())?
             && let Some(i) = candidates.iter().position(|&c| c == card)
         {
             votes[i] += 1;
         }
-    }
+        Ok(())
+    })?;
     Ok(votes)
 }
 

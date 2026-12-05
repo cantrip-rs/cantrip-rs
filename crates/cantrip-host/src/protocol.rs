@@ -2459,8 +2459,9 @@ pub struct SurveilledEvent {
     pub count: i32,
 }
 
-/// A choice `player` made as `source`'s spell or ability resolved (CR 608.2d), told to every seat as it is made: a player
-/// choosing after them in turn order knows it as they choose (CR 101.4b), before what was chosen is acted on. One question's
+/// A choice `player` made as one of several players `source`'s spell or ability asks in turn before acting on what they chose
+/// together (CR 101.4), told to every seat as it is made: a player choosing after them knows it as they choose (CR 101.4b).
+/// One player's own choice as their spell or ability resolves is not told, nor a choice made in secret. One question's
 /// answer: the `objects` chosen, each none to a seat that may not see which card it is (a card in a hand: it was chosen face
 /// down, CR 101.4a), for `purpose`; the `players` chosen; the `options` chosen of the card's own answers, by their text; the
 /// `number` chosen; with `paid`, whether a payment the resolution asked of the player was made or declined (CR 118.12); with

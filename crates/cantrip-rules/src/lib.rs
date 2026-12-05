@@ -507,6 +507,10 @@ pub struct Game {
     /// ability activated or resolving within the instruction (`Cx::with_mana_interval`) begin another. None outside an
     /// instruction. Bookkeeping of a call.
     pub(crate) effect_scope: Option<Option<u32>>,
+    /// Whether the choices asked now are those of several players asked in turn by one instruction before what they chose is
+    /// done together (CR 101.4), each told to every player as it is made (CR 101.4b, `Event::Chose`): set only inside
+    /// `Game::choosing_in_turn`, which restores it as it returns, and cleared as each frame begins. Bookkeeping of a call.
+    pub(crate) choices_announced: bool,
 }
 
 /// An immediate mana ability's own declaration, final {T} cost and resolution boundaries (CR 605.3, 611.2b).
@@ -594,7 +598,7 @@ impl Clone for Game {
             spells_as_cast: Default::default(),
             own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None,
             takeback: Default::default(),
-            effect_scope: None,
+            effect_scope: None, choices_announced: false,
         }
     }
 }
@@ -617,7 +621,7 @@ impl Game {
             own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None,
             effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None,
             takeback: Default::default(),
-            effect_scope: None,
+            effect_scope: None, choices_announced: false,
         }
     }
 }
@@ -796,7 +800,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None };
+        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None, choices_announced: false };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -910,6 +914,7 @@ impl Game {
             let kind = self.state.agenda[at].kind;
             // No instruction is open as a frame begins, even after a host caught a panic in one (`effect_scope`).
             self.effect_scope = None;
+            self.choices_announced = false;
             let (flow, asked_at) = {
                 let mut cx = Cx { g: self, frame: at, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
                 let flow = match kind {
@@ -1078,14 +1083,6 @@ impl Game {
             });
         } else if frame.staged {
             let next = frame.next_stage;
-            // The answer to a question asked in stages (`Game::ask_then`) is taken here, once: a choice it makes as a spell or
-            // ability resolves is published now, as `Game::ask` publishes one (CR 101.4b).
-            let mut cx = Cx { g: self, frame: at, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
-            if cx.publishes_choices_of(player)
-                && let Some(publishes) = publishes(&cx.g.state, &pending.kind)
-            {
-                cx.publish_choice(player, &publishes, &answer);
-            }
             self.state.update_frame(at, |f| {
                 f.pending = None;
                 f.answers = vec![(Some(player), answer)];
@@ -1294,7 +1291,7 @@ impl Game {
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
         let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None }
+        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, takeback: Default::default(), effect_scope: None, choices_announced: false }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll
@@ -1635,16 +1632,15 @@ pub(crate) struct Produced {
     pub snow: bool,
 }
 
-/// What the answer to a question an effect asks as it resolves is published as (`Event::Chose`, CR 101.4b), read from the
-/// question before it is put: its source, what an object chosen is for, and what kind of answer it takes - for labelled
-/// options the card label each one is (none for a label that is no card's words: a pile, a face, what the action that
-/// follows shows). Published are the objects and players chosen (nothing, of a choice that allowed none) and the cards a
-/// search found, a card's labelled options, a number and a "you may" answered: what a player chooses of what every player can
-/// name. Not published are where looked-at cards go (a scry's, `DistributeCards`: hidden, and no effect has players do it in
-/// turn before acting together), a color, a card name and a creature type chosen - no effect has players choose one in turn
-/// before acting together, and one may be chosen in secret ("secretly choose Human, Merfolk, or Goblin", A Killer Among Us) -
-/// and a "you may" about a card in a hidden zone, whose answer would say what the card is ("you may reveal it as you draw
-/// it", miracle; CR 101.4a). A payment is published by the payment (`actions::pay_during_resolution`).
+/// What the answer to a question asked of one of several players in turn (`Game::choosing_in_turn`, announced) is published
+/// as (`Event::Chose`, CR 101.4b), read from the question before it is put: its source, what an object chosen is for, and
+/// what kind of answer it takes - for labelled options the card label each one is (none for a label that is no card's words:
+/// a pile, a face, what the action that follows shows). Published are the objects and players chosen (nothing, of a choice
+/// that allowed none) and the cards a search found, a card's labelled options, a number and a "you may" answered. Not
+/// published are where looked-at cards go (`DistributeCards`: hidden), a color, a card name and a creature type (no effect
+/// has players choose one in turn before acting together), and a "you may" about a card in a hidden zone, whose answer would
+/// say what the card is (CR 101.4a); a question among the turns whose meaning rests on a hidden card is asked unannounced
+/// (`cantrip_mechanics::players::unannounced`). A payment is published by the payment (`actions::pay_during_resolution`).
 pub(crate) struct Publishes {
     source: ObjectId,
     to: ChosenTo,
@@ -1946,10 +1942,12 @@ impl<'a> Cx<'a> {
     }
 
     /// Whether a choice `player` is asked now is published as they make it (`Event::Chose`, CR 101.4b): one an effect asks
-    /// as a spell or ability resolves (CR 608.2d), outside a mana ability's (whose choices are its own and are not
-    /// announced), of a player still in the game - a choice made for one who left is another player's (CR 800.4g).
+    /// as a spell or ability resolves (CR 608.2d) of several players in turn before acting on their choices together (CR
+    /// 101.4: inside `Game::choosing_in_turn`, announced), outside a mana ability's (whose choices are its own), of a
+    /// player still in the game - a choice made for one who left is another player's (CR 800.4g).
     pub(crate) fn publishes_choices_of(&self, player: PlayerId) -> bool {
-        self.mana_source.is_none()
+        self.g.choices_announced
+            && self.mana_source.is_none()
             && self.g.state.agenda.get(self.frame).is_some_and(|f| matches!(f.kind, FrameKind::Resolve { .. }))
             && !self.g.state.player(player).lost
     }
@@ -2854,8 +2852,8 @@ impl cantrip_api::Game for Cx<'_> {
     fn ask(&mut self, player: PlayerId, kind: RequestKind) -> Result<Answer, Suspend> {
         match self.as_allowed(player, kind) {
             Ok(kind) => {
-                // A choice made as a spell or ability resolves is published as it is made (CR 101.4b): only an answer the
-                // player gave (the cursor moves past it), not one the rules gave for them.
+                // A choice made as one of several players in turn is published as it is made (CR 101.4b): only an answer
+                // the player gave (the cursor moves past it), not one the rules gave for them.
                 let publishes = if self.publishes_choices_of(player) { publishes(&self.g.state, &kind) } else { None };
                 let before = self.cursor;
                 let answer = self.ask_core(player, kind, false).map_err(|_| Suspend)?;
@@ -2905,6 +2903,13 @@ impl cantrip_api::Game for Cx<'_> {
         // before it (CR 104.3a).
         self.reached = Some(player);
         !self.g.state.player(player).lost
+    }
+
+    fn choosing_in_turn(&mut self, announced: bool, steps: &mut dyn FnMut(&mut dyn cantrip_api::Game) -> Result<(), Suspend>) -> Result<(), Suspend> {
+        let was = std::mem::replace(&mut self.g.choices_announced, announced);
+        let done = steps(self);
+        self.g.choices_announced = was;
+        done
     }
 
     fn ask_then(&mut self, next: u16, player: PlayerId, kind: RequestKind) -> Suspend {

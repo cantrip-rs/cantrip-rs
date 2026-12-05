@@ -92,7 +92,8 @@ fn divide_and_choose(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     let you = item.controller;
     let defenders: Vec<PlayerId> = g.state().apnap().filter(|&p| p != you).collect();
     let mut piles: [Vec<ObjectId>; 2] = [Vec::new(), Vec::new()];
-    for defender in defenders {
+    // Each defending player divides knowing how those before divided (CR 101.4b); the attacking player then labels theirs.
+    cantrip_mechanics::players::each_in_turn(g, &defenders, |g, defender| {
         let creatures: Vec<ObjectId> = g
             .permanents_of(defender)
             .into_iter()
@@ -102,7 +103,8 @@ fn divide_and_choose(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
         let left = choose::select(g, defender, item.object, Purpose::Choose, creatures.clone(), rule)?;
         piles[RIGHT as usize].extend(creatures.into_iter().filter(|c| !left.contains(c)));
         piles[LEFT as usize].extend(left);
-    }
+        Ok(())
+    })?;
     let attackers: Vec<ObjectId> = g
         .state()
         .battlefield()

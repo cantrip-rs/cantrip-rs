@@ -16,17 +16,19 @@ fn pox_plague(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let losses: Vec<(PlayerId, i32)> = players.iter().map(|&player| (player, g.state().player(player).life.max(0) / 2)).collect();
     g.lose_life_together(&losses);
     let mut discarding = Vec::new();
-    for &player in &players {
+    players::each_in_turn(g, &players, |g, player| {
         let half = g.state().zone(Zone::hand(player)).len() as u32 / 2;
         discarding.extend(choose_from_hand(g, player, item.object, half)?);
-    }
+        Ok(())
+    })?;
     g.discard_together(&discarding);
     let mut sacrificing = Vec::new();
-    for &player in &players {
+    players::each_in_turn(g, &players, |g, player| {
         let controlled = g.permanents_of(player);
         let chosen = half_chosen_to_sacrifice(g, player, item.object, controlled, false)?;
         sacrificing.extend(chosen.into_iter().map(|id| (player, id)));
-    }
+        Ok(())
+    })?;
     g.sacrifice_each(&sacrificing);
     Ok(())
 }

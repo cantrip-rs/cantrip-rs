@@ -342,20 +342,19 @@ fn searches_together(g: &mut dyn Game, searchers: &[(PlayerId, u32)], source: Ob
     let destination = if tapped { SearchDestination::BattlefieldTapped } else { SearchDestination::Battlefield };
     let mut lands: Vec<(ObjectId, PlayerId, bool)> = Vec::new();
     let mut searched: Vec<PlayerId> = Vec::new();
-    for &player in &order {
-        if !crate::players::reached(g, player) {
-            continue;
-        }
+    // Each finds theirs in turn knowing what those before found, face down (CR 101.4a-b, 701.23i), and the lands enter together.
+    crate::players::each_in_turn(g, &order, |g, player| {
         if let Some(question) = ask {
             if !ask_may_search(g, player, source, question)? {
-                continue;
+                return Ok(());
             }
         }
         let count: u32 = searchers.iter().filter(|&&(s, _)| s == player).map(|&(_, n)| n).sum();
         let found = crate::library::search(g, player, player, source, destination, select::basic_land_cards(select::up_to(count)))?;
         lands.extend(found.into_iter().map(|land| (land, player, tapped)));
         searched.push(player);
-    }
+        Ok(())
+    })?;
     g.put_all_onto_battlefield_as(&lands)?;
     for &player in &searched {
         g.shuffle(player);

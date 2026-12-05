@@ -469,15 +469,20 @@ Protocol 250 adds soulbond (CR 702.95): `PairedWith` (key 70) on `ObjectView`, t
 paired with (each of the two names the other; none for an unpaired creature), and the `Pair` card-choice purpose (39), the
 creature a soulbond ability pairs its source with as it resolves - up to one, none chosen being no pair.
 
-**A choice made as a spell or ability resolves.** Protocol 251 adds `ChoiceMadeEvent` (union key 32), sent to every seat
-as the choice is made (the engine's `Event::Chose`), so that a player choosing after another in turn order knows what was
-chosen before it is acted on (CR 101.4b: "each player sacrifices a creature" is each player's creature chosen in turn, then
-all of them sacrificed together). `Player` chose, as `Source` resolved; one question's answer is one event: the `Objects`
+**A choice made as one of several players in turn.** Protocol 251 adds `ChoiceMadeEvent` (union key 32), sent to every
+seat as the choice is made (the engine's `Event::Chose`), so that a player choosing after another in turn order knows what
+was chosen before it is acted on (CR 101.4, 101.4b: "each player sacrifices a creature" is each player's creature chosen in
+turn, then all of them sacrificed together). It is sent only for such choices - several players asked in turn by one
+instruction before what they chose is done together (the engine's `Game::choosing_in_turn`). One player's own choice as
+their spell or ability resolves is not sent (what it does shows it; a "yes" to Nissa, Steward of Elements' 0 with nothing
+entering would say what the top card is not), nor is a choice made in secret. `Player` chose, as `Source` resolved; one
+question's answer is one event: the `Objects`
 chosen, for `Purpose` (a `CardChoicePurposeView`, `Choose` where the question says nothing more), each `ViewHandle.None` to
 a seat that may not look at it (a card chosen in a hand is chosen face down, CR 101.4a: the seat learns that a card was
 chosen, not which); the `Players` chosen; the `Options` chosen of the card's own answers, by their text ("Lose 4 life"); the
 `Number` chosen; with `Paid` set, whether a payment the resolution asked of the player ("unless they pay {3}", CR 118.12)
 was made or declined; with `May` set, whether a "you may" was answered yes. All of them empty is a choice that allowed none
 and chose none ("you may put a card from your hand onto the battlefield"). Only choices a player was asked are sent: one the
-rules made for them (the only creature they control) is none. A color, card name or creature type chosen are not sent (one
-may be chosen in secret), nor the answer to a "you may" about a card in a hidden zone (it would say what the card is).
+rules made for them (the only creature they control) is none. Among the turns, a color, card name or creature type chosen
+is not sent, nor the answer to a question whose meaning rests on a hidden card (a "you may" about one, or an option offered
+whether or not the hand holds a card of the kind, CR 400.2): the cards then chosen are, face down.

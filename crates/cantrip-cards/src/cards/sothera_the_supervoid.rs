@@ -10,14 +10,15 @@ use cantrip_oracle as oracle;
 fn opponents_exile_a_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
     let mut chosen = Vec::new();
-    for who in opponents {
+    cantrip_mechanics::players::each_in_turn(g, &opponents, |g, who| {
         let creatures: Vec<ObjectId> = g.permanents_of(who).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
         if creatures.len() <= 1 {
             chosen.extend(creatures);
         } else if let Some(pick) = choose::select(g, who, item.object, Purpose::Exile, creatures, select::creature_cards(select::exactly(1)))?.first() {
             chosen.push(*pick);
         }
-    }
+        Ok(())
+    })?;
     g.exile_with(&chosen, g.linked(item), false);
     Ok(())
 }

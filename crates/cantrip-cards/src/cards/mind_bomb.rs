@@ -6,13 +6,11 @@ use cantrip_oracle as oracle;
 fn player_discard_up_three_cards(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     let mut chosen: Vec<ObjectId> = Vec::new();
-    for p in players {
-        if !players::reached(g, p) {
-            continue;
-        }
+    players::each_in_turn(g, &players, |g, p| {
         let hand = g.state().zone(Zone::hand(p)).to_vec();
         chosen.extend(choose::select(g, p, item.object, Purpose::Discard, hand, select::cards(select::up_to(3)))?);
-    }
+        Ok(())
+    })?;
     let discarded = g.discard_together(&chosen);
     g.end_sentence();
     let damage: Vec<(ObjectId, Target, u32)> = {

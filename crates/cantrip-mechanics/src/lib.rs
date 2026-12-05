@@ -315,12 +315,10 @@ pub fn each_discards_a_card(g: &mut dyn Game, players: &[PlayerId], source: Obje
 /// (two each) print it, and Liliana of the Veil and Aclazotz, Deepest Betrayal through `each_discards_a_card`.
 pub fn each_discards_cards(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, count: u32) -> Result<Vec<ObjectId>, Suspend> {
     let mut chosen = Vec::new();
-    for &player in players {
-        if !crate::players::reached(g, player) {
-            continue;
-        }
+    players::each_in_turn(g, players, |g, player| {
         chosen.extend(choose_from_hand(g, player, source, count)?);
-    }
+        Ok(())
+    })?;
     Ok(g.discard_together(&chosen))
 }
 
@@ -341,25 +339,25 @@ pub fn discard_two_unless_discarding(
     qualifies: fn(&Chars) -> bool,
 ) -> Result<Vec<ObjectId>, Suspend> {
     let (mut chosen, mut paying) = (Vec::new(), Vec::new());
-    for &player in players {
-        if !players::reached(g, player) {
-            continue;
-        }
+    players::each_in_turn(g, players, |g, player| {
         let hand = g.state().zone(Zone::hand(player)).to_vec();
         let qualifying: Vec<ObjectId> = hand.iter().copied().filter(|&c| qualifies(&g.chars(c))).collect();
         // Asked of any hand with a card, so as not to tell the other seats whether it holds one of the quality (CR 400.2): with
-        // none, the one card is not there to discard and the two are.
+        // none, the one card is not there to discard and the two are. Its answer is not told either, for the same reason
+        // (`players::unannounced`): the cards then chosen are, face down (CR 101.4a).
         if !hand.is_empty() {
             let card = g.obj(source).card;
-            if choose::one_of(g, player, source, vec![Label::Card(card, 0), Label::Card(card, 1)])? == 0 && !qualifying.is_empty() {
+            let one = players::unannounced(g, |g| choose::one_of(g, player, source, vec![Label::Card(card, 0), Label::Card(card, 1)]))? == 0;
+            if one && !qualifying.is_empty() {
                 let one = choose::cards_from(g, player, source, Purpose::Discard, hand, qualifying, 1, false)?;
                 paying.extend_from_slice(&one);
                 chosen.extend(one);
-                continue;
+                return Ok(());
             }
         }
         chosen.extend(choose_from_hand(g, player, source, 2)?);
-    }
+        Ok(())
+    })?;
     Ok(g.discard_paying(&chosen, &paying))
 }
 
@@ -475,10 +473,8 @@ pub fn each_opponent_keeps_one_of_each_type(
     among: fn(&Chars) -> bool,
 ) -> Result<(), Suspend> {
     let mut doomed = Vec::new();
-    for who in g.state().apnap().collect::<Vec<_>>() {
-        if who == controller || !crate::players::reached(g, who) {
-            continue;
-        }
+    let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != controller).collect();
+    players::each_in_turn(g, &opponents, |g, who| {
         let theirs: Vec<ObjectId> = g.permanents_of(who).into_iter().filter(|&id| among(&g.chars(id))).collect();
         let mut kept: Vec<ObjectId> = Vec::new();
         for &kind in kinds {
@@ -500,16 +496,17 @@ pub fn each_opponent_keeps_one_of_each_type(
             kept.extend(choose::cards_from_kind(g, who, source, Purpose::Keep, word, theirs.clone(), eligible, 1, false)?);
         }
         doomed.extend(theirs.into_iter().filter(|id| !kept.contains(id)).map(|id| (who, id)));
-    }
+        Ok(())
+    })?;
     g.sacrifice_each(&doomed);
     Ok(())
 }
 
 /// Each of `players` in the order given chooses what they sacrifice, all on the board as it is before anything is
 /// sacrificed, and then the choices are sacrificed at once (CR 101.4, 701.21a). Each choice is told to every player as it
-/// is made (the core's `Event::Chose`), so a later player chooses knowing the earlier choices (CR 101.4b); one the rules
-/// make for a player (no more permanents than they must sacrifice) asks nothing and is seen in the board. Returns the
-/// choices with who made them.
+/// is made (`players::each_in_turn`), so a later player chooses knowing the earlier choices (CR 101.4b); one the rules make
+/// for a player (no more permanents than they must sacrifice) asks nothing and is seen in the board. Returns the choices
+/// with who made them.
 fn sacrifice_together(
     g: &mut dyn Game,
     players: &[PlayerId],
@@ -518,13 +515,11 @@ fn sacrifice_together(
     kind: fn(&dyn Query, ObjectId) -> bool,
 ) -> Result<Vec<(PlayerId, ObjectId)>, Suspend> {
     let mut chosen = Vec::new();
-    for &who in players {
-        if !crate::players::reached(g, who) {
-            continue;
-        }
+    players::each_in_turn(g, players, |g, who| {
         let eligible: Vec<ObjectId> = g.permanents_of(who).into_iter().filter(|&id| kind(&*g, id)).collect();
         chosen.extend(chosen_to_sacrifice(g, who, source, count, eligible)?.into_iter().map(|id| (who, id)));
-    }
+        Ok(())
+    })?;
     g.sacrifice_each(&chosen);
     Ok(chosen)
 }
@@ -1486,17 +1481,19 @@ pub fn shuffle_hands_and_graveyards_in_and_draw_seven(g: &mut dyn Game, players:
 const SHUFFLE_IN: Question = Question::new("ShuffleIn", "shuffle your hand and graveyard into your library?", "Chosen as the spell resolves", "Shuffle", "Don't");
 
 /// "Each player may shuffle their hand and graveyard into their library. Each player who does draws seven cards": each player in turn
-/// order from the active player chooses, knowing the choices before theirs (CR 101.4); the hands and graveyards of those who said yes
+/// order from the active player still in the game chooses, knowing the choices before theirs (CR 101.4b,
+/// `players::each_in_turn`); the hands and graveyards of those who said yes
 /// move together (CR 701.24), their libraries are shuffled, and each of them draws seven in turn order. The spell is still on the
 /// stack, so it is in neither pile. Turtles in Time (after its creatures return) and Step Between Worlds print it.
 pub fn each_player_may_shuffle_hand_and_graveyard_in_and_draw_seven(g: &mut dyn Game, source: ObjectId) -> Result<(), Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     let mut shuffling: Vec<PlayerId> = Vec::new();
-    for &p in &players {
+    players::each_in_turn(g, &players, |g, p| {
         if effects::ask_may(g, p, source, Purpose::Ask(&SHUFFLE_IN))? {
             shuffling.push(p);
         }
-    }
+        Ok(())
+    })?;
     shuffle_hands_and_graveyards_in_and_draw_seven(g, &shuffling);
     Ok(())
 }

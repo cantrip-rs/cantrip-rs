@@ -1,0 +1,33 @@
+# Risen Reef looks at a nonland (Shock) and still asks whether to put it onto the battlefield, so that being asked tells Bot2
+# nothing (CR 400.2); Bot1's yes does nothing with it and the card goes to the hand. The yes is told to no one: it is Bot1's
+# own trigger resolving, no choice among several players in turn (CR 101.4b), and a yes with nothing entering would tell
+# Bot2 the card is no land.
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Risen Reef
+Island
+Island
+Island
+Shock
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Risen Reef.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Expect]
+Bot1.Hand.Shock.Colors = Red
+Bot1.Chose =
+Bot2.Chose =

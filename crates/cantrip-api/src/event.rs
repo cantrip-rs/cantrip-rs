@@ -636,17 +636,17 @@ pub enum Event {
     /// or an effect reselected what it attacks. Recorded only, never an attack trigger. Retains its defender after
     /// removal from combat, without making "whenever this creature attacks" see an undeclared attack.
     AttackAssigned { attacker: ObjectId, defender: Target, defending: PlayerId },
-    /// `player` made a choice as a spell or ability of `source` resolved (CR 608.2d), recorded the moment they made it: every
-    /// player knows it from then on, as a player choosing after them in turn order does (CR 101.4b) - "each player sacrifices a
-    /// creature" is each one's creature chosen in turn, then all of them sacrificed together (CR 101.4), and the later chooser
-    /// knows the earlier ones' choices as they choose. One record for each object, player, option or number chosen (`ChoiceMade`),
-    /// one for a choice that chose nothing, one for a "you may" answered, and one for each payment the resolution asked of a
-    /// player, made or declined (CR 118.12). A card in a hidden zone is named
-    /// as the object it is, which the players who may not look at it are told only as a face-down card (CR 101.4a): which
-    /// one, not what it is. The core records it, as each answer is taken (`Game::ask`, the payment), never card code; a
-    /// choice the rules made for a player (one permanent of the kind, a hand of one card) asks nothing and is no record.
-    /// Recorded only: nothing triggers on a choice, and it changes nothing (CR 101.4b is what players know, not a rule
-    /// of the game's state).
+    /// `player` made a choice as one of several players a spell or ability of `source` asks in turn before what they chose is
+    /// done together (CR 101.4: "each player sacrifices a creature" is each one's creature chosen in turn, then all of them
+    /// sacrificed together), recorded the moment they made it: every player knows it from then on, as the players choosing
+    /// after them do (CR 101.4b). Only inside `Game::choosing_in_turn`: one player's choice as their own spell or ability
+    /// resolves is announced by nothing but what it does, and a choice made in secret is never asked inside it. One record for
+    /// each object, player, option or number chosen (`ChoiceMade`), one for a choice that chose nothing, one for a "you may"
+    /// answered, and one for each payment asked, made or declined (CR 118.12). A card in a hidden zone is named as the object
+    /// it is, which the players who may not look at it are told only as a face-down card (CR 101.4a): which one, not what it
+    /// is. The core records it as each answer is taken (`Game::ask`, the payment), never card code; a choice the rules made
+    /// for a player (one permanent of the kind) asks nothing and is no record. Recorded only: nothing triggers on a choice,
+    /// and it changes nothing (CR 101.4b is what players know, not a rule of the game's state).
     Chose { player: PlayerId, source: ObjectId, choice: ChoiceMade, to: ChosenTo },
 }
 

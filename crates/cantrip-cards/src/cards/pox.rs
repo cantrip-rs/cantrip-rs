@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, select};
+use cantrip_mechanics::{choose, players, select};
 use cantrip_oracle as oracle;
 
 /// "A third of" `n`, rounded up (CR 107.1a).
@@ -11,7 +11,8 @@ fn third(n: usize) -> u32 {
 /// every player chooses on the board as it stands, then all are sacrificed together.
 fn each_player_sacrifices_third(g: &mut dyn Game, item: &StackItem, kind: CardType) -> Result<(), Suspend> {
     let mut picks: Vec<(PlayerId, ObjectId)> = Vec::new();
-    for player in g.state().apnap().collect::<Vec<_>>() {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    players::each_in_turn(g, &players, |g, player| {
         let controlled: Vec<ObjectId> = g.permanents_of(player).into_iter().filter(|&id| g.chars(id).is(kind)).collect();
         let count = third(controlled.len());
         let eligible: Vec<ObjectId> = controlled.into_iter().filter(|&id| g.can_sacrifice(player, id)).collect();
@@ -21,7 +22,8 @@ fn each_player_sacrifices_third(g: &mut dyn Game, item: &StackItem, kind: CardTy
             choose::select(g, player, item.object, Purpose::Sacrifice, eligible, select::Selection::of(select::Count::AsManyAsCan(count), &[]))?
         };
         picks.extend(taken.into_iter().map(|object| (player, object)));
-    }
+        Ok(())
+    })?;
     g.sacrifice_each(&picks);
     Ok(())
 }
@@ -37,12 +39,14 @@ fn player_loses_third_their_life(g: &mut dyn Game, item: &StackItem) -> Result<(
     g.end_sentence();
 
     let mut discards: Vec<ObjectId> = Vec::new();
-    for player in g.state().apnap().collect::<Vec<_>>() {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    players::each_in_turn(g, &players, |g, player| {
         // CR 111.6, 704.5d: a token or a card copy in hand is not a card, so it is neither counted nor offered.
         let hand: Vec<_> = g.state().zone(Zone::hand(player)).iter().copied().filter(|&id| !g.obj(id).token && !g.obj(id).card_copy).collect();
         let count = third(hand.len());
         discards.extend(choose::select(g, player, item.object, Purpose::Discard, hand, select::cards(select::exactly(count)))?);
-    }
+        Ok(())
+    })?;
     g.discard_together(&discards);
     g.end_sentence();
 

@@ -16,10 +16,10 @@ fn greatest(q: &dyn Query, choice: &Choice, artifact: u32) -> Verdict {
 fn exchange_greatest(g: &mut dyn Game, item: &StackItem, other: PlayerId, artifact: bool) -> Result<(), Suspend> {
     let players: Vec<_> = g.state().apnap().filter(|&p| p == item.controller || p == other).collect();
     let mut chosen = Vec::new();
-    for player in players {
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
         let kind = if artifact { CardType::Artifact } else { CardType::Creature };
         if !g.state().battlefield().iter().any(|&id| g.controller(id) == player && g.chars(id).is(kind)) {
-            continue;
+            return Ok(());
         }
         let rule = select::Selection::new(select::as_many_as_can(1))
             .called(if artifact { "artifact" } else { "creature" })
@@ -27,7 +27,8 @@ fn exchange_greatest(g: &mut dyn Game, item: &StackItem, other: PlayerId, artifa
         let cards = g.state().battlefield().to_vec();
         let selection = choose::select(g, player, item.object, Purpose::Choose, cards, rule)?;
         if let Some(&id) = selection.first() { chosen.push(id); }
-    }
+        Ok(())
+    })?;
     if chosen.len() == 2 {
         g.exchange_control(item.object, chosen[0], chosen[1]);
     }

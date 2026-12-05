@@ -12,16 +12,15 @@ fn eligible(q: &dyn Query, card: ObjectId) -> bool {
 /// that qualifies is not asked; then all the chosen cards enter at once, each under its chooser's control.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let mut entering = Vec::new();
-    for player in g.state().apnap().collect::<Vec<_>>() {
-        if !cantrip_mechanics::players::reached(g, player) {
-            continue;
-        }
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
         let hand = g.state().zone(Zone::hand(player)).to_vec();
         let can: Vec<ObjectId> = hand.iter().copied().filter(|&c| eligible(g, c)).collect();
         if let Some(&card) = choose::cards_from(g, player, item.object, Purpose::PutOntoBattlefield, hand, can, 1, true)?.first() {
             entering.push((card, player));
         }
-    }
+        Ok(())
+    })?;
     g.put_all_onto_battlefield_by(&entering.into_iter().map(|(card, player)| (card, player, false, player)).collect::<Vec<_>>(), &[])?;
     Ok(())
 }

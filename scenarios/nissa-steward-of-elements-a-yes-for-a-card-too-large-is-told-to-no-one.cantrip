@@ -1,0 +1,34 @@
+# Nissa's 0 with Hill Giant on top, too large for her loyalty: Bot1 is asked whether to put the card onto the battlefield
+# whatever it is, so that being asked tells Bot2 nothing (CR 400.2), says yes, and the Giant stays on top. The answer is told
+# to no one either: this is Bot1's own ability resolving, no choice among several players in turn (CR 101.4b), and a "yes"
+# with nothing entering would tell Bot2 the top card is neither a land nor a small enough creature. The history has no
+# choice of Bot1's.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Nissa, Steward of Elements
+Island
+Island
+Island
+Island
+Hill Giant
+Grizzly Bears
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nissa, Steward of Elements.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nissa, Steward of Elements.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Expect]
+Bot1.Library.Top = Hill Giant
+Bot1.Chose =
+Bot2.Chose =

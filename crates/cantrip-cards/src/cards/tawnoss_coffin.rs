@@ -69,14 +69,18 @@ fn return_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let mut others = library::still_exiled(g, &carried[1..]);
     others.sort_by_key(|&card| apnap.iter().position(|&p| p == g.obj(card).owner));
     let mut attaching = Vec::new();
-    for card in others {
-        let owner = g.obj(card).owner;
-        let able: Vec<ObjectId> = hosts.iter().copied().filter(|&h| g.could_enter_attached(card, owner, h)).collect();
-        // The one it may be attached to, its owner's pick of several, or - none being possible - any one for the move to judge.
-        let chosen =
-            if able.len() > 1 { choose::select(g, owner, card, Purpose::Attach, able, select::cards(select::exactly(1)))? } else { able };
-        attaching.push((card, owner, chosen.first().copied().unwrap_or(hosts[0])));
-    }
+    // Each owner chooses in turn knowing what those before chose (CR 101.4b), and the Auras enter together.
+    g.choosing_in_turn(true, &mut |g| {
+        for &card in &others {
+            let owner = g.obj(card).owner;
+            let able: Vec<ObjectId> = hosts.iter().copied().filter(|&h| g.could_enter_attached(card, owner, h)).collect();
+            // The one it may be attached to, its owner's pick of several, or - none being possible - any one for the move to judge.
+            let chosen =
+                if able.len() > 1 { choose::select(g, owner, card, Purpose::Attach, able, select::cards(select::exactly(1)))? } else { able };
+            attaching.push((card, owner, chosen.first().copied().unwrap_or(hosts[0])));
+        }
+        Ok(())
+    })?;
     g.put_all_onto_battlefield_attached(&attaching)?;
     Ok(())
 }

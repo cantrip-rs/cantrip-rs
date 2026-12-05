@@ -116,7 +116,7 @@ public static class LogWriter
 
             SurveilledEvent surveilled => $"{Does(surveilled.Player, "surveil", "surveils")} {surveilled.Count}.",
 
-            // CR 101.4b: a choice made as a spell or ability resolves is told as it is made, before what was chosen is acted
+            // CR 101.4b: a choice made as one of several players in turn is told as it is made, before what was chosen is acted
             // on, so a player choosing after another reads it first.
             ChoiceMadeEvent chose => Chose(chose),
 

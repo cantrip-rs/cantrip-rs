@@ -12,6 +12,43 @@ pub fn reached(g: &mut dyn Game, player: PlayerId) -> bool {
     g.still_in_game(player)
 }
 
+/// "Each [of `players`] chooses ..., then [what they chose is done together]" (CR 101.4): `step` for each player in the order
+/// given (turn order from the active player, `apnap()`, or from the player the effect names) who is still in the game as it
+/// reaches them (`reached`), each one's choices told to every player as they make them, so that each player after knows
+/// them as they choose (CR 101.4b; a card in a hidden zone only as a card, CR 101.4a; `Game::choosing_in_turn`). The caller
+/// does what was chosen once this returns. A question among the turns whose answer would say what a hidden card is goes
+/// through `unannounced`; a choice the card makes in secret ("each player secretly chooses") is a loop of its own, never
+/// this. Innocent Blood, Pox, Show and Tell and every "each player" mechanic print it.
+pub fn each_in_turn(
+    g: &mut dyn Game,
+    players: &[PlayerId],
+    mut step: impl FnMut(&mut dyn Game, PlayerId) -> Result<(), Suspend>,
+) -> Result<(), Suspend> {
+    g.choosing_in_turn(true, &mut |g| {
+        for &player in players {
+            if reached(g, player) {
+                step(g, player)?;
+            }
+        }
+        Ok(())
+    })
+}
+
+/// A question asked inside `each_in_turn` that is not told to the other players: one whose meaning rests on a hidden card
+/// (`discard_two_unless_discarding`'s "discard one card of the quality", offered with none in hand too so that being asked
+/// says nothing, CR 400.2): telling which was answered would say what the hand holds. What it leads to - the cards then
+/// chosen, face down (CR 101.4a) - is told as usual.
+pub fn unannounced<T>(g: &mut dyn Game, ask: impl FnOnce(&mut dyn Game) -> Result<T, Suspend>) -> Result<T, Suspend> {
+    let (mut ask, mut answer) = (Some(ask), None);
+    g.choosing_in_turn(false, &mut |g| {
+        if let Some(ask) = ask.take() {
+            answer = Some(ask(g)?);
+        }
+        Ok(())
+    })?;
+    answer.ok_or(Suspend)
+}
+
 /// The choices "[a player] loses N life unless they sacrifice a nonland permanent of their choice or discard a card" asks, in the
 /// order of the card's `labels`: "Sacrifice a nonland permanent", "Discard a card", and giving neither ("Lose N life").
 const SACRIFICE: u8 = 0;
@@ -33,16 +70,18 @@ pub fn each_opponent_loses_life_unless_sacrifices_or_discards(g: &mut dyn Game, 
     let card = g.card_id(card);
     let mut chosen = Chosen::default();
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| g.state().opponents(item.controller).any(|o| o == p)).collect();
-    for opponent in opponents {
-        for _ in 0..times {
-            if !reached(g, opponent) {
+    each_in_turn(g, &opponents, |g, opponent| {
+        for i in 0..times {
+            // A concession as one of their choices was asked leaves the rest unasked (CR 800.4a).
+            if i > 0 && !reached(g, opponent) {
                 break;
             }
             if !sacrifices_or_discards(g, item, card, opponent, sacrifice, &mut chosen)? {
                 chosen.losses.push((opponent, -life));
             }
         }
-    }
+        Ok(())
+    })?;
     chosen.happen(g);
     Ok(())
 }
@@ -59,11 +98,12 @@ pub fn each_opponent_may_sacrifice_or_discard(g: &mut dyn Game, item: &StackItem
     let mut chosen = Chosen::default();
     let mut neither = Vec::new();
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| g.state().opponents(item.controller).any(|o| o == p)).collect();
-    for opponent in opponents {
-        if reached(g, opponent) && !sacrifices_or_discards(g, item, card, opponent, sacrifice, &mut chosen)? {
+    each_in_turn(g, &opponents, |g, opponent| {
+        if !sacrifices_or_discards(g, item, card, opponent, sacrifice, &mut chosen)? {
             neither.push(opponent);
         }
-    }
+        Ok(())
+    })?;
     chosen.happen(g);
     Ok(neither)
 }

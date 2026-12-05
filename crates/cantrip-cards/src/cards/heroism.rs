@@ -22,14 +22,19 @@ fn prevent_unpaid(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     }).collect();
     let players: Vec<PlayerId> = g.state().apnap().collect();
     let mut unpaid = Vec::new();
-    for player in players {
+    // Each player's payments are told to the players after them as they make them (CR 101.4b); the shields come after.
+    let mut gave_up = false;
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
         let mut remaining: Vec<ObjectId> = creatures.iter().filter_map(|&(id, who)| (who == player).then_some(id)).collect();
-        while !remaining.is_empty() {
+        while !remaining.is_empty() && !gave_up {
             let creature = if remaining.len() == 1 {
                 remaining[0]
             } else {
                 let options = remaining.iter().copied().map(Target::Object).collect();
-                let Some(Target::Object(chosen)) = choose::one_target(g, player, item.object, options, "Choose the attacking creature to pay for next")? else { return Ok(()) };
+                let Some(Target::Object(chosen)) = choose::one_target(g, player, item.object, options, "Choose the attacking creature to pay for next")? else {
+                    gave_up = true;
+                    return Ok(());
+                };
                 chosen
             };
             remaining.retain(|&id| id != creature);
@@ -37,6 +42,10 @@ fn prevent_unpaid(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
                 unpaid.push(creature);
             }
         }
+        Ok(())
+    })?;
+    if gave_up {
+        return Ok(());
     }
     instruction(g, |g| {
         for creature in unpaid {

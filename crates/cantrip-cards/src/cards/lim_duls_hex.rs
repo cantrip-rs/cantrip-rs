@@ -6,16 +6,15 @@ use cantrip_oracle as oracle;
 fn player_enchantment_deals_1_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     let mut unpaid: Vec<(ObjectId, Target, u32)> = Vec::new();
-    for p in players {
-        if !players::reached(g, p) {
-            continue;
-        }
+    // Each player's payment, or not, is told to the players after them (CR 101.4b); the damage comes after, all at once.
+    players::each_in_turn(g, &players, |g, p| {
         let paid = g.may_pay(p, item.object, item.object, cost("{B}"), &PAY_BLACK)?
             || g.may_pay(p, item.object, item.object, cost("{3}"), &PAY_THREE)?;
         if !paid {
             unpaid.push((item.object, Target::Player(p), 1));
         }
-    }
+        Ok(())
+    })?;
     g.end_sentence();
     g.damage_together(&unpaid);
     Ok(())

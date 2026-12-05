@@ -1498,11 +1498,12 @@ const WHEEL: Question = Question::new(
 pub fn each_player_may_discard_hand_and_draw_seven(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     let mut willing = Vec::new();
-    for player in players {
+    crate::players::each_in_turn(g, &players, |g, player| {
         if !g.cant_draw(player, 7) && ask_may(g, player, item.object, Purpose::Ask(&WHEEL))? {
             willing.push(player);
         }
-    }
+        Ok(())
+    })?;
     players_discard_hands_then_draw_seven(g, &willing);
     Ok(())
 }

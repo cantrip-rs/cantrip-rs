@@ -13,11 +13,12 @@ fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let choosers: Vec<PlayerId> = g.state().turn_order_from(you).collect();
     let mut chosen: Vec<ObjectId> = Vec::new();
     let rule = select::cards(select::up_to(1)).with(select::mana_value_at_least(3));
-    for player in choosers {
+    // Each chooses knowing what those before chose (CR 101.4b); the permanents are exiled together after.
+    cantrip_mechanics::players::each_in_turn(g, &choosers, |g, player| {
         // A player who could choose none of them is asked nothing.
         let choice = cantrip_api::select::Choice { chooser: player, source: item.object, candidates: &candidates, selected: &[] };
         if !cantrip_api::select::judge(g, &rule, &choice).addable.any() {
-            continue;
+            return Ok(());
         }
         let picked = choose::select(g, player, item.object, Purpose::Exile, candidates.clone(), rule.clone())?;
         for id in picked {
@@ -25,7 +26,8 @@ fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
                 chosen.push(id);
             }
         }
-    }
+        Ok(())
+    })?;
     g.exile_all(&chosen);
     Ok(())
 }

@@ -31,7 +31,8 @@ fn any_player_may_sacrifice_two_lands_or_take_five(g: &mut dyn Game, item: &Stac
     let card = g.obj(item.object).card;
     let mut damage: Vec<(ObjectId, Target, u32)> = Vec::new();
     let mut sacrifices: Vec<(PlayerId, ObjectId)> = Vec::new();
-    for player in g.state().apnap().collect::<Vec<_>>() {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
         let lands: Vec<ObjectId> = g
             .permanents_of(player)
             .into_iter()
@@ -51,7 +52,8 @@ fn any_player_may_sacrifice_two_lands_or_take_five(g: &mut dyn Game, item: &Stac
             DAMAGE => damage.push((item.object, Target::Player(player), 5)),
             _ => {}
         }
-    }
+        Ok(())
+    })?;
     g.together(Together { sacrifices: &sacrifices, damage: &damage, ..Together::default() });
     let sacrificed = sacrifices.iter().any(|&(_, land)| !g.is_on_battlefield(land));
     if !damage.is_empty() || sacrificed {

@@ -47,10 +47,7 @@ fn player_tap_any_number_untapped(g: &mut dyn Game, item: &StackItem) -> Result<
     let land_kind = land_names.iter().find(|(kind, _)| *kind == land_type).map_or(land_type.name(), |(_, name)| *name);
     let mut chosen_by_player = Vec::new();
     let mut all_tapped = Vec::new();
-    for &player in &players {
-        if !cantrip_mechanics::players::reached(g, player) {
-            continue;
-        }
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
         let candidates = g.state().battlefield().to_vec();
         let rule = select::Selection::new(select::ANY_NUMBER)
             .with(select::part(&(untapped_creature_of_color as cantrip_api::select::SelectFn), color, "you control"))
@@ -58,22 +55,23 @@ fn player_tap_any_number_untapped(g: &mut dyn Game, item: &StackItem) -> Result<
         let chosen = choose::select(g, player, item.object, Purpose::Tap, candidates, rule)?;
         all_tapped.extend(chosen.iter().copied());
         chosen_by_player.push((player, chosen.len()));
-    }
+        Ok(())
+    })?;
     g.end_sentence();
     g.tap_together_by_controllers(&all_tapped);
     g.end_sentence();
     let mut saved = Vec::new();
-    for &(player, count) in &chosen_by_player {
-        if !cantrip_mechanics::players::reached(g, player) {
-            continue;
-        }
+    let choosers: Vec<PlayerId> = chosen_by_player.iter().map(|&(player, _)| player).collect();
+    cantrip_mechanics::players::each_in_turn(g, &choosers, |g, player| {
+        let count = chosen_by_player.iter().find(|&&(p, _)| p == player).map_or(0, |&(_, count)| count);
         let candidates = g.state().battlefield().to_vec();
         let limit = count as u32 * 2;
         let rule = select::Selection::new(select::up_to(limit))
             .with(select::part(&(has_land_subtype as cantrip_api::select::SelectFn), plains, ""))
             .called(land_kind);
         saved.extend(choose::select(g, player, item.object, Purpose::Choose, candidates, rule)?);
-    }
+        Ok(())
+    })?;
     g.end_sentence();
     let doomed: Vec<_> = g.state().battlefield().iter().copied()
         .filter(|&id| g.chars(id).has_subtype(Subtype::ALL[plains as usize]) && !saved.contains(&id))

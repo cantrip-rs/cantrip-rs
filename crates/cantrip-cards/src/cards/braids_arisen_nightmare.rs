@@ -47,12 +47,11 @@ fn sacrifice_to_punish(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
         .called("permanent");
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| g.state().opponents(you).any(|o| o == p)).collect();
     let mut chosen: Vec<(PlayerId, ObjectId)> = Vec::new();
-    for &opponent in &opponents {
-        if players::reached(g, opponent) {
-            let permanents = g.permanents_of(opponent);
-            chosen.extend(choose::select(g, opponent, item.object, Purpose::Sacrifice, permanents, rule.clone())?.into_iter().map(|id| (opponent, id)));
-        }
-    }
+    players::each_in_turn(g, &opponents, |g, opponent| {
+        let permanents = g.permanents_of(opponent);
+        chosen.extend(choose::select(g, opponent, item.object, Purpose::Sacrifice, permanents, rule.clone())?.into_iter().map(|id| (opponent, id)));
+        Ok(())
+    })?;
     let left = g.sacrifice_each(&chosen);
     let didnt: Vec<(PlayerId, i32)> = opponents
         .into_iter()

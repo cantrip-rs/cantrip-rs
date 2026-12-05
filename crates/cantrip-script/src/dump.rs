@@ -595,8 +595,8 @@ impl StateDump {
             if !crimes.is_empty() {
                 d.list(&format!("{b}.Crimes"), crimes, true);
             }
-            // The choices this player made as spells and abilities resolved, in order, as every player was told them as they
-            // were made (CR 101.4b), from the history (`Event::Chose`): an object by name (a card chosen in a hidden zone too,
+            // The choices this player made as one of several players asked in turn, in order, as every player was told them as
+            // they were made (CR 101.4b), from the history (`Event::Chose`): an object by name (a card chosen in a hidden zone too,
             // which the other seats were told only as a card, CR 101.4a), a player as `BotN`, an option by its text, a number,
             // a "you may" as `Yes` or `No`, a choice of nothing as `Nothing`, and a payment asked as `Paid` or `Declined`. A
             // check between two players' choices reads what the later one knows.
@@ -619,9 +619,8 @@ impl StateDump {
                     _ => None,
                 })
                 .collect();
-            if !chose.is_empty() {
-                d.list(&format!("{b}.Chose"), chose, true);
-            }
+            // Written when empty too, so that a check can say nothing was told (`Bot1.Chose =`).
+            d.list(&format!("{b}.Chose"), chose, true);
             d.list(&format!("{b}.Library"), names(s.zone(Zone::library(p))), true);
             // The card on top of the player's library, by name (CR 401.1): absent for an empty library.
             if let Some(&top) = s.zone(Zone::library(p)).first() {

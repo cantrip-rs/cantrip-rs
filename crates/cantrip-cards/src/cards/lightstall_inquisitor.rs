@@ -13,13 +13,11 @@ use cantrip_oracle as oracle;
 fn each_opponent_exiles(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != item.controller).collect();
     let mut chosen = Vec::new();
-    for opponent in opponents {
-        if !cantrip_mechanics::players::reached(g, opponent) {
-            continue;
-        }
+    cantrip_mechanics::players::each_in_turn(g, &opponents, |g, opponent| {
         let hand = g.state().zone(Zone::hand(opponent)).to_vec();
         chosen.extend(choose::card(g, opponent, item.object, Purpose::Exile, hand)?);
-    }
+        Ok(())
+    })?;
     // A card a replacement sent elsewhere than exile (CR 614.1a) was not exiled, and is no card "that remains exiled".
     for moved in g.exile_all(&chosen) {
         if g.obj(moved).zone.is(ZoneKind::Exile) {

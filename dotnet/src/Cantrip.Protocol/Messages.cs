@@ -253,9 +253,10 @@ public sealed class SurveilledEvent : GameEventView
 }
 
 /// <summary>
-/// A choice <see cref="Player"/> made as <see cref="Source"/>'s spell or ability resolved (CR 608.2d), told to every seat as
-/// it is made: a player choosing after them in turn order knows it as they choose (CR 101.4b), before what was chosen is
-/// acted on ("each player sacrifices a creature"). One question's answer: the <see cref="Objects"/> chosen, for
+/// A choice <see cref="Player"/> made as one of several players <see cref="Source"/>'s spell or ability asks in turn before
+/// acting on what they chose together ("each player sacrifices a creature", CR 101.4), told to every seat as it is made: a
+/// player choosing after them knows it as they choose (CR 101.4b). One player's own choice as their spell or ability
+/// resolves is not told, nor a choice made in secret. One question's answer: the <see cref="Objects"/> chosen, for
 /// <see cref="Purpose"/>, each none to a seat that may not see which card it is (a card in a hand, chosen face down,
 /// CR 101.4a); the <see cref="Players"/> chosen; the <see cref="Options"/> chosen of the card's own answers, by their text;
 /// the <see cref="Number"/> chosen; with <see cref="Paid"/>, whether a payment the resolution asked of the player was made

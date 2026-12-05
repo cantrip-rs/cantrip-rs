@@ -694,13 +694,14 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   not (CR 116.2)
 - `BotN.Crimes` (present once the player has committed a crime, CR 700.13): the spells, and the sources of the abilities,
   by which they committed one, in order, from the history - one per spell or ability however many of its targets were crimes
-- `BotN.Chose` (present once the player has made a choice as a spell or ability resolved): what they chose, in order, as
-  every player was told it the moment they chose it (CR 101.4b; `Event::Chose`) - an object by name (a card in a hidden zone
-  too, which the other seats were told only as a card, CR 101.4a), a player as `BotN`, a card's option by its text, a number,
-  a "you may" as `Yes` or `No`, a choice that allowed none and chose none as `Nothing`, and a payment the resolution asked of
-  them as `Paid` or `Declined`. A choice the rules made for them (the only creature
-  they control) was asked of no one and is not among them. Checked between two players' choices (`? Bot1.Chose = Memnite`
-  before `Bot2.Choose(..)`), it is what the later player knows as they choose
+- `BotN.Chose` (empty when nothing was told): the choices the player made as one of several players a spell or ability asks
+  in turn before acting on them together ("each player sacrifices a creature", CR 101.4), in order, as every player was told
+  each the moment it was made (CR 101.4b; `Event::Chose`) - an object by name (a card in a hidden zone too, which the other
+  seats were told only as a card, CR 101.4a), a player as `BotN`, a card's option by its text, a number, a "you may" as `Yes`
+  or `No`, a choice that allowed none and chose none as `Nothing`, and a payment asked of them as `Paid` or `Declined`. One
+  player's own choice as their spell or ability resolves is told to no one (what it does shows it), nor is a choice made in
+  secret, nor one the rules made for them (the only creature they control). Checked between two players' choices
+  (`? Bot1.Chose = Memnite` before `Bot2.Choose(..)`), it is what the later player knows as they choose
 - `BotN.PhasedOut` (with `.Count`): the phased-out permanents the player controlled as they phased out (CR 702.26b), apart
   from `BotN.Battlefield`, each with the same keys as a permanent there (`BotN.PhasedOut.<Name>.Tapped`, `.Counters...`,
   `.AttachedTo`)

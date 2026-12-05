@@ -32,23 +32,21 @@ pub fn among_creatures_you_control_where(q: &dyn Query, player: PlayerId, keep: 
 /// Gix's Command (each opponent) and Consumed by Greed (target opponent) ask it.
 pub fn sacrifice_one_with_the_greatest_power(g: &mut dyn Game, source: ObjectId, players: &[PlayerId]) -> Result<(), Suspend> {
     let mut doomed: Vec<(PlayerId, ObjectId)> = Vec::new();
-    for &who in players {
-        if !crate::players::reached(g, who) {
-            continue;
-        }
+    crate::players::each_in_turn(g, players, |g, who| {
         let mine: Vec<(ObjectId, i32)> = g
             .permanents_of(who)
             .into_iter()
             .filter(|&id| g.chars(id).is(CardType::Creature))
             .map(|id| (id, crate::targets::power_or_last_known(g, id)))
             .collect();
-        let Some(greatest) = mine.iter().map(|&(_, p)| p).max() else { continue };
+        let Some(greatest) = mine.iter().map(|&(_, p)| p).max() else { return Ok(()) };
         let eligible: Vec<ObjectId> = mine.iter().filter(|&&(_, p)| p == greatest).map(|&(id, _)| id).collect();
         let picked = crate::choose::select(g, who, source, Purpose::Sacrifice, eligible, crate::select::Selection::new(crate::select::Count::Exactly(1)))?;
         if let Some(&card) = picked.first() {
             doomed.push((who, card));
         }
-    }
+        Ok(())
+    })?;
     g.sacrifice_each(&doomed);
     Ok(())
 }

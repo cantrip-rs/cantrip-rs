@@ -14,15 +14,14 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
     let exiled = g.exile_all(&creatures);
     let mut entering = Vec::new();
-    for player in g.state().apnap().collect::<Vec<_>>() {
-        if !cantrip_mechanics::players::reached(g, player) {
-            continue;
-        }
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
         let hand = g.state().zone(Zone::hand(player)).to_vec();
         for card in choose::select(g, player, item.object, Purpose::PutOntoBattlefield, hand, select::creature_cards(select::ANY_NUMBER))? {
             entering.push((card, player));
         }
-    }
+        Ok(())
+    })?;
     g.put_all_onto_battlefield_by(&entering.into_iter().map(|(card, player)| (card, player, false, player)).collect::<Vec<_>>(), &[])?;
     g.return_to_hand(&exiled);
     g.exile(item.object);

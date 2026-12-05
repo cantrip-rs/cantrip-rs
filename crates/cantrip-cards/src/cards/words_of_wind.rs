@@ -21,13 +21,12 @@ fn each_returns(g: &mut dyn Game, asker: &Asker, _: ObjectId, _: &Proposal, _: &
 
 fn each_player_returns_a_permanent(g: &mut dyn Game, source: ObjectId) -> Result<(), Suspend> {
     let mut chosen = Vec::new();
-    for player in g.state().apnap().collect::<Vec<_>>() {
-        if !cantrip_mechanics::players::reached(g, player) {
-            continue;
-        }
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
         let theirs = g.permanents_of(player);
         chosen.extend(choose::card(g, player, source, Purpose::ReturnToHand, theirs)?);
-    }
+        Ok(())
+    })?;
     g.return_to_hand(&chosen);
     Ok(())
 }

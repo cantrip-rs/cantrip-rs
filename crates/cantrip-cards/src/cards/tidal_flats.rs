@@ -10,7 +10,9 @@ fn attacking_creature_without_flying_controller(
         .filter(|&id| g.chars(id).is(CardType::Creature) && !g.chars(id).keywords.has(Keyword::Flying))
         .collect();
     let mut unpaid = Vec::new();
-    for payer in g.state().apnap().collect::<Vec<_>>() {
+    // Each player's payments are told to the players after them (CR 101.4b); first strike is given after, together.
+    let payers: Vec<PlayerId> = g.state().apnap().collect();
+    cantrip_mechanics::players::each_in_turn(g, &payers, |g, payer| {
         let mut remaining: Vec<_> = attackers.iter().copied().filter(|&a| g.controller(a) == payer).collect();
         loop {
             // A creature that left the game with a player who conceded as another was asked is no longer one to pay for
@@ -33,7 +35,8 @@ fn attacking_creature_without_flying_controller(
                 unpaid.push(attacker);
             }
         }
-    }
+        Ok(())
+    })?;
     g.end_sentence();
     let blockers: Vec<ObjectId> = unpaid.iter().flat_map(|&a| g.creatures_blocking(a))
         .filter(|&b| g.controller(b) == item.controller && g.chars(b).is(CardType::Creature))

@@ -6,12 +6,11 @@ use cantrip_oracle as oracle;
 /// 101.4) and the cards are discarded together (CR 701.9).
 fn discard_and_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let mut chosen = Vec::new();
-    for opponent in g.state().opponents(item.controller).collect::<Vec<_>>() {
-        if !cantrip_mechanics::players::reached(g, opponent) {
-            continue;
-        }
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    cantrip_mechanics::players::each_in_turn(g, &opponents, |g, opponent| {
         chosen.extend(choose_from_hand(g, opponent, item.object, 1)?);
-    }
+        Ok(())
+    })?;
     g.discard_together(&chosen);
     g.add_counters(item.object, CounterKind::PlusOne, 1);
     Ok(())

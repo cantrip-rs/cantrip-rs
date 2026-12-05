@@ -10,11 +10,13 @@ use cantrip_oracle as oracle;
 fn each_player_sacrifices_half(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let mut doomed: Vec<(PlayerId, ObjectId)> = Vec::new();
     let god = g.words(item.object).subtype(Subtype::God);
-    for who in g.state().apnap().collect::<Vec<_>>() {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, who| {
         let creatures: Vec<ObjectId> = g.permanents_of(who).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && !g.chars(id).has_subtype(god)).collect();
         let chosen = half_chosen_to_sacrifice(g, who, item.object, creatures, false)?;
         doomed.extend(chosen.into_iter().map(|id| (who, id)));
-    }
+        Ok(())
+    })?;
     g.sacrifice_each(&doomed);
     Ok(())
 }

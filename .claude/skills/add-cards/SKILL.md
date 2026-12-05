@@ -61,6 +61,11 @@ Three layers, kept apart by the compiler (`cantrip-api` is all a card can see):
   "each opponent" is `opponents(p)`; both leave out players who have left (CR 800.4a), targeting refuses them, and a
   resolving ability's controller is always in the game. `seats()` is every seat, for walking zones by owner, never
   "each player". Only a player named another way (Fecundity's "that creature's controller") is asked `in_game(p)`;
+- loop over players by hand for "each player chooses ..., then [what they chose is done together]" (CR 101.4): that is
+  `players::each_in_turn`, which tells each choice to the players choosing after (CR 101.4b). Inside it, a question whose
+  answer would say something of a hidden card (a yes/no asked whatever the hand or library holds) goes through
+  `players::unannounced`; a choice the card makes in secret ("each player secretly chooses") is never asked inside it,
+  nor one player's choice as their own spell or ability resolves;
 - skip a "you may" question because a hidden zone holds nothing to choose ("you may reveal a Swamp card from your
   hand", "you may discard an artifact card"): the other seats see that a seat is being asked - a state goes to every
   seat, the asked seat's clock runs - so asking only when the hand holds such a card tells them it does (CR 400.2).

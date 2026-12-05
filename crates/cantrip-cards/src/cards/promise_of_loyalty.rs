@@ -9,13 +9,15 @@ use cantrip_oracle as oracle;
 fn promise(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let mut kept = Vec::new();
     let mut rest = Vec::new();
-    for player in g.state().apnap().collect::<Vec<_>>() {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
         let creatures: Vec<_> = g.state().battlefield().iter().copied()
             .filter(|&id| g.controller(id) == player && g.chars(id).is(CardType::Creature)).collect();
         let chosen = choose::select(g, player, item.object, Purpose::Choose, creatures.clone(), select::creature_cards(select::as_many_as_can(1)))?;
         rest.extend(creatures.into_iter().filter(|id| !chosen.contains(id)).map(|id| (player, id)));
         kept.extend(chosen.into_iter().map(|id| (player, id, CounterKind::Vow, 1)));
-    }
+        Ok(())
+    })?;
     g.add_counters_together_by(&kept);
     g.sacrifice_each(&rest);
     g.end_sentence();

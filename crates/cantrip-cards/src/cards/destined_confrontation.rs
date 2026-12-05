@@ -31,11 +31,13 @@ const TOTAL_POWER_AT_MOST_FOUR: select::Part = part(&(total_power as SelectFn), 
 fn each_player_keeps_creatures_of_total_power_four(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let rule = select::Selection::of(select::ANY_NUMBER, &[TOTAL_POWER_AT_MOST_FOUR]).called("creature");
     let mut doomed: Vec<(PlayerId, ObjectId)> = Vec::new();
-    for who in g.state().apnap().collect::<Vec<_>>() {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, who| {
         let creatures: Vec<ObjectId> = g.permanents_of(who).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
         let kept = choose::select(g, who, item.object, Purpose::Keep, creatures.clone(), rule.clone())?;
         doomed.extend(creatures.into_iter().filter(|id| !kept.contains(id)).map(|id| (who, id)));
-    }
+        Ok(())
+    })?;
     g.sacrifice_each(&doomed);
     Ok(())
 }

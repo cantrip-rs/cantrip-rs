@@ -9,14 +9,12 @@ use cantrip_oracle as oracle;
 fn each_player_discards_or_loses_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let order: Vec<PlayerId> = g.state().apnap().collect();
     let mut chosen = Vec::new();
-    for &player in &order {
-        if !players::reached(g, player) {
-            continue;
-        }
+    players::each_in_turn(g, &order, |g, player| {
         let hand = g.state().zone(Zone::hand(player)).to_vec();
         let card = choose::select(g, player, item.object, Purpose::Discard, hand, select::cards(select::up_to(1)))?;
         chosen.push((player, card));
-    }
+        Ok(())
+    })?;
     let all: Vec<ObjectId> = chosen.iter().flat_map(|(_, cards)| cards.iter().copied()).collect();
     let discarded = g.discard_together(&all);
     g.end_sentence();

@@ -81,7 +81,8 @@ pub enum Proto {
     Scried { player: PlayerId, count: i32 },
     /// `player` surveilled `count` (CR 701.25).
     Surveilled { player: PlayerId, count: i32 },
-    /// A choice `player` made as `source`'s spell or ability resolved (`Event::Chose`, CR 101.4b): the objects, players,
+    /// A choice `player` made as one of several players `source`'s spell or ability asks in turn (`Event::Chose`, CR 101.4b):
+    /// the objects, players,
     /// labelled options and number chosen, one record of the history each, those of one question together (none at all for
     /// a choice of nothing); or whether a "you may" was answered yes, or a payment asked of them was made.
     Chose { player: PlayerId, source: ObjectId, to: ChosenTo, objects: Vec<ObjectId>, players: Vec<PlayerId>, options: Vec<String>, number: Option<u32>, paid: Option<bool>, may: Option<bool> },
@@ -706,7 +707,7 @@ mod tests {
         assert_eq!((moved.from_owner, moved.to_owner), (2, 2));
     }
 
-    /// A choice made as a spell or ability resolves is told to every seat (CR 101.4b): a permanent chosen by name to both, a
+    /// A choice made as one of several players in turn is told to every seat (CR 101.4b): a permanent chosen by name to both, a
     /// card chosen in a hand by name to its owner and as none - a card was chosen, not which - to the other (CR 101.4a). The
     /// records of one answer are one event; a "you may" or a payment is its own.
     #[test]
@@ -752,6 +753,108 @@ mod tests {
         assert!(theirs[0].objects[1].is_none(), "the card in a hand is a card, face down");
         assert_eq!((theirs[1].may, theirs[1].paid), (Some(false), None));
         assert_eq!((theirs[2].may, theirs[2].paid), (None, Some(true)));
+    }
+
+    static FILLER: CardDef = CardDef { name: "Choice Told Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
+
+    /// "You may put the top card of your library onto the battlefield if it's a land": asked whatever the card is (CR 400.2),
+    /// as Nissa, Steward of Elements and Risen Reef ask. One player's own ability: its answer is told to no one.
+    fn may_put_the_top_card_in(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+        g.ask(item.controller, RequestKind::May { source: item.object, purpose: Purpose::Optional })?;
+        Ok(())
+    }
+
+    /// "Each player may [do something]", each in turn before anything is done: every answer is told as it is given.
+    fn each_player_may(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+        g.choosing_in_turn(true, &mut |g| {
+            for p in g.state().apnap().collect::<Vec<_>>() {
+                g.ask(p, RequestKind::May { source: item.object, purpose: Purpose::Optional })?;
+            }
+            Ok(())
+        })
+    }
+
+    static ASKER: CardDef = CardDef {
+        name: "Choice Told Asker",
+        types: TypeSet::of(&[CardType::Artifact]),
+        abilities: &[
+            ability(Cost::NONE, may_put_the_top_card_in, "{0}: You may put the top card of your library onto the battlefield if it's a land."),
+            ability(Cost::NONE, each_player_may, "{0}: Each player may do it."),
+        ],
+        ..CardDef::BLANK
+    };
+
+    /// A game with the asker on the first player's battlefield, in their main phase, and the request its ability `index`
+    /// asks first once activated and on its way to resolving.
+    fn asked(index: u8) -> (Game, Request) {
+        let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &ASKER])));
+        let deck = || vec![table.id_of(&FILLER); 20];
+        let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+        while !g.state.agenda.is_empty() {
+            g.state.frame_remove(0);
+        }
+        g.state.update_turn(|t| {
+            t.active = PlayerId(0);
+            t.priority = PlayerId(0);
+            t.set_step(Step::PrecombatMain);
+        });
+        g.state.frame_push(Frame::new(FrameKind::Priority));
+        let id = g.state.push_obj(Obj::new(table.id_of(&ASKER), PlayerId(0), Zone::BATTLEFIELD));
+        g.state.zone_push(Zone::BATTLEFIELD, id);
+        g.run();
+        let r = g.pending().cloned().expect("priority");
+        let RequestKind::Priority { options } = &r.kind else { panic!("priority") };
+        let option = options.iter().find(|o| o.source == Some(id) && o.kind == ActionKind::ActivateAbility && o.index == index).expect("offered");
+        g.answer(r.id, r.player, Answer::Act(Action::of(option))).expect("a legal answer");
+        loop {
+            g.run();
+            let r = g.pending().cloned().expect("a question");
+            match &r.kind {
+                RequestKind::Priority { .. } => g.answer(r.id, r.player, Answer::Pass).expect("a legal answer"),
+                RequestKind::PayCosts { options, .. } => {
+                    let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("free").clone();
+                    g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+                }
+                _ => return (g, r),
+            }
+        }
+    }
+
+    /// The choices each seat is told of the whole log.
+    fn choices_told(game: &Game, viewer: PlayerId) -> Vec<ChoiceMadeEvent> {
+        let protos = Tracker::new(game).collect(game, &game.log, 0);
+        let mut handles = HandleSpace::new();
+        let mut teller = Teller { game, viewer, handles: &mut handles, extra: &HashSet::new(), mentioned: HashSet::new() };
+        protos.iter().filter_map(|p| match teller.tell(p) {
+            Some(GameEventView::ChoiceMadeEvent(e)) => Some(e),
+            _ => None,
+        }).collect()
+    }
+
+    /// One player's own "you may" about a hidden card, answered yes with nothing done (Nissa's 0 with a card too large on
+    /// top), goes out to no seat: a yes would say what the card is not.
+    #[test]
+    fn a_single_players_you_may_is_told_to_no_seat() {
+        let (mut g, r) = asked(0);
+        assert!(matches!(r.kind, RequestKind::May { .. }));
+        g.answer(r.id, r.player, Answer::Yes).expect("a legal answer");
+        g.run();
+        for viewer in [PlayerId(0), PlayerId(1)] {
+            assert!(choices_told(&g, viewer).is_empty(), "told to {viewer:?}");
+        }
+    }
+
+    /// Several players answering in turn: the first's answer goes out to the second seat before the second answers.
+    #[test]
+    fn a_you_may_among_players_in_turn_is_told_to_the_next() {
+        let (mut g, r) = asked(1);
+        assert_eq!(r.player, PlayerId(0));
+        g.answer(r.id, r.player, Answer::No).expect("a legal answer");
+        g.run();
+        assert_eq!(g.pending().map(|r| r.player), Some(PlayerId(1)));
+        let told = choices_told(&g, PlayerId(1));
+        assert_eq!(told.len(), 1);
+        assert_eq!((told[0].player, told[0].may), (1, Some(false)));
     }
 
     #[test]
