@@ -1,0 +1,62 @@
+# Ghalta and Mavren, first mode with the greatest power among other attacking creatures below 0 (the ruling: "A similar
+# situation occurs if the greatest power among other attacking creatures is 0 or less"): Bot1 attacks with Ghalta and
+# Mavren and Willow Elf under Glorious Anthem, and with the trigger on the stack Bot2 Depowers the Elf to -2/2. X is 0 -
+# a negative result of the calculation counts as zero (CR 107.1b) - so the Dinosaur is made 0/0 and the Anthem makes it a
+# 1/1 that lives, attacks and deals 1 (a -2/-2 Dinosaur would be -1/-1 and die). Bot2 takes 13 + 0 + 1 = 14.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Glorious Anthem
+Ghalta and Mavren
+Willow Elf
+Forest x10
+
+[Bot2 Deck]
+Island
+Depower
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ghalta and Mavren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Ghalta and Mavren > Bot2; Willow Elf > Bot2)
+Bot1.Modes(Create a tapped and attacking)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Depower.Cast(Bot1.Battlefield.Willow Elf)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Willow Elf.Power = -2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 6
+Bot1.Battlefield.Dinosaur Token.Power = 1
+Bot1.Battlefield.Dinosaur Token.Toughness = 1
+Bot1.Battlefield.Dinosaur Token.Tapped = true

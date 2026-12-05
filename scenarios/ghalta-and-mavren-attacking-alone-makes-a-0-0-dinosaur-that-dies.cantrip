@@ -1,0 +1,45 @@
+# Ghalta and Mavren, first mode with no other attacking creature (the ruling): X, the greatest power among other attacking
+# creatures, is 0 - Ghalta's own 12 is not counted - so the Dinosaur token is 0/0 and goes to the graveyard as a state-based
+# action (CR 704.5f) before it can deal damage, and Bot2 takes only Ghalta's 12. Grizzly Bears stays home: a creature that is
+# not attacking is no part of X either.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ghalta and Mavren
+Grizzly Bears
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ghalta and Mavren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ghalta and Mavren > Bot2)
+Bot1.Modes(Create a tapped and attacking)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 8
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Dinosaur Token = (absent)

@@ -1,0 +1,67 @@
+# Ghalta and Mavren, second mode: "Whenever you attack, choose one - ... Create X 1/1 white Vampire creature tokens with
+# lifelink, where X is the number of other attacking creatures." On turn 5 Bot1 attacks with Ghalta and Mavren, Grizzly Bears
+# and Willow Elf; Kalonian Tusker, cast that turn, stays home. X counts the OTHER ATTACKING creatures: 2 - not Ghalta itself
+# ("other"), not the Tusker (not attacking). The Vampires are made untapped and outside combat (the text does not put them
+# into it), so Bot2 takes only 12 + 2 + 1 = 15.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ghalta and Mavren
+Grizzly Bears
+Forest
+Willow Elf
+Forest
+Kalonian Tusker
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ghalta and Mavren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Kalonian Tusker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ghalta and Mavren > Bot2; Grizzly Bears > Bot2; Willow Elf > Bot2)
+Bot1.Modes(Create X 1/1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 5
+Bot1.Life = 20
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Vampire Token#1.Power = 1
+Bot1.Battlefield.Vampire Token#1.Toughness = 1
+Bot1.Battlefield.Vampire Token#1.Colors = White
+Bot1.Battlefield.Vampire Token#1.Keywords = Lifelink
+Bot1.Battlefield.Vampire Token#1.Tapped = false
+Bot1.Battlefield.Vampire Token#2.Tapped = false
+Bot1.Battlefield.Dinosaur Token = (absent)

@@ -1,0 +1,11 @@
+{
+  "name": "Ghalta and Mavren",
+  "manaCost": "{3}{G}{G}{W}{W}",
+  "type": "Legendary Creature — Dinosaur Vampire",
+  "power": 12,
+  "toughness": 12,
+  "oracleText": "Trample\nWhenever you attack, choose one —\n• Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is the greatest power among other attacking creatures.\n• Create X 1/1 white Vampire creature tokens with lifelink, where X is the number of other attacking creatures.",
+  "keywords": [
+    "Trample"
+  ]
+}

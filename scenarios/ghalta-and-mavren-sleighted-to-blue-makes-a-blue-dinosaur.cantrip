@@ -1,0 +1,54 @@
+# Ghalta and Mavren's Dinosaur is what the ability's text says as it resolves (CR 612.4, 111.4): Sleight of Mind changes
+# "green" to "blue" in Ghalta's text on turn 1, so the tapped and attacking X/X token its first mode makes on turn 3 is a
+# blue Dinosaur - and still X/X, 2/2 for the attacking Grizzly Bears, dealing its 2 beside the Bears' 2. Ghalta itself
+# stays home: "whenever you attack" triggers when any creature of Bot1's attacks (CR 508.1m, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ghalta and Mavren
+Grizzly Bears
+Island
+Sleight of Mind
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ghalta and Mavren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Ghalta and Mavren)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+[T3 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Modes(Create a tapped and attacking)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Battlefield.Ghalta and Mavren.Tapped = false
+Bot1.Battlefield.Dinosaur Token.Power = 2
+Bot1.Battlefield.Dinosaur Token.Colors = Blue
+Bot1.Battlefield.Dinosaur Token.Subtypes = Dinosaur
