@@ -1,0 +1,11 @@
+{
+  "name": "Yahenni, Undying Partisan",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Aetherborn Vampire",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nWhenever a creature an opponent controls dies, put a +1/+1 counter on Yahenni.\nSacrifice another creature: Yahenni gains indestructible until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

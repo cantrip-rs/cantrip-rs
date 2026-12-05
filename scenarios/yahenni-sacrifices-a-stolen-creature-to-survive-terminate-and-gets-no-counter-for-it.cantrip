@@ -1,0 +1,80 @@
+# Yahenni, Undying Partisan: haste, "Whenever a creature an opponent controls dies, put a +1/+1 counter on Yahenni." and "Sacrifice
+# another creature: Yahenni gains indestructible until end of turn." Bot1 casts Yahenni on turn 1 and attacks with it at once
+# (haste, CR 702.10b): Bot2 is at 18. With no other creature Bot1 cannot activate it - Yahenni itself is no "another creature". On
+# turn 3 Bot1 steals Bot2's Memnite with Act of Treason; Bot2 Terminates Yahenni, and in response Bot1 sacrifices the Memnite to
+# make Yahenni indestructible (CR 702.12b), so Terminate does not destroy it. The Memnite dies under Bot1's control - it was not a
+# creature an opponent controlled as it died (CR 603.10a), though Bot2 owns it - so Yahenni gets no counter. Indestructible lasts
+# until end of turn (CR 514.2): on turn 4 Yahenni has only haste.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Yahenni, Undying Partisan
+Act of Treason
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Memnite
+Terminate
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yahenni, Undying Partisan.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Yahenni, Undying Partisan.Activate
+Bot1.Attack(Yahenni, Undying Partisan > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Yahenni, Undying Partisan)
+Bot2.Pass
+Bot1.Battlefield.Yahenni, Undying Partisan.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Yahenni, Undying Partisan.Keywords = Haste; Indestructible
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Terminate; Memnite
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Yahenni, Undying Partisan.Keywords = Haste
+Bot1.Battlefield.Yahenni, Undying Partisan.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Yahenni, Undying Partisan.Power = 2
+Bot2.Graveyard = Terminate; Memnite
+Bot2.Life = 18

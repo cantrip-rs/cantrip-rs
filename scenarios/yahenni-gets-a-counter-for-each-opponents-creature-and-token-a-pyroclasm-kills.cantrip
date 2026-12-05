@@ -1,0 +1,81 @@
+# Yahenni, Undying Partisan: "Whenever a creature an opponent controls dies, put a +1/+1 counter on Yahenni." Bot2 has two Goblin
+# tokens and an Ornithopter; Bot1 has Yahenni and two Memnites. Bot1 sacrifices one Memnite to make Yahenni indestructible, then
+# casts Pyroclasm: Bot2's three creatures and Bot1's other Memnite die at once. The ability triggers once for each of Bot2's
+# creatures, the tokens included (CR 700.4: a token dies when it is put into a graveyard, before it ceases to exist, CR 111.7) -
+# three triggers, one counter each - and not for Bot1's own Memnites. Yahenni, 2/2 with 2 damage marked, survives as a 5/5.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Yahenni, Undying Partisan
+Memnite
+Memnite
+Pyroclasm
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Dragon Fodder
+Ornithopter
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yahenni, Undying Partisan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Yahenni, Undying Partisan.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Yahenni; Yahenni; Yahenni)
+? Stack.Count = 3
+? Bot2.Battlefield.Count = 2
+? Bot1.Graveyard = Memnite; Pyroclasm; Memnite
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Yahenni, Undying Partisan.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Yahenni, Undying Partisan.Power = 5
+Bot1.Battlefield.Yahenni, Undying Partisan.Toughness = 5
+Bot1.Battlefield.Yahenni, Undying Partisan.Damage = 2
+Bot2.Graveyard = Ornithopter; Dragon Fodder
