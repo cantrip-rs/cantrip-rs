@@ -1866,6 +1866,16 @@ pub static GOBLIN_ARMY: CardDef = CardDef {
     ..token!(Goblin Army)
 };
 
+/// The 0/0 black Orc Army creature token amass Orcs makes when its controller has no Army (CR 701.47a). Orcish Bowmasters and
+/// Sauron, the Dark Lord amass Orcs.
+pub static ORC_ARMY: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(0),
+    ..token!(Orc Army)
+};
+
 /// A 4/4 red Dragon creature token with flying. Dragonback Assault and Dragon Trainer make it.
 pub static DRAGON_4_4: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),

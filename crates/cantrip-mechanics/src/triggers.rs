@@ -1630,6 +1630,35 @@ pub const fn ward_sacrifice_a_creature(text: &'static str) -> AbilityDef {
         .ward()
 }
 
+/// What ward's "sacrifice a legendary artifact or legendary creature" asks the player whose spell or ability targeted.
+const WARD_SACRIFICE_LEGENDARY_ARTIFACT_OR_CREATURE: Question = Question::new(
+    "SacrificeLegendaryUnlessCountered",
+    "Sacrifice a legendary artifact or legendary creature, or {source} is countered?",
+    "Ward: what it targeted can't be targeted for free",
+    "Sacrifice one",
+    "Let it be countered",
+)
+.no_default();
+
+/// "A legendary artifact or legendary creature" (CR 205.4a): a permanent with the legendary supertype that is an artifact, a
+/// creature or both, as the layers make it now.
+fn legendary_artifact_or_legendary_creature(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+    let c = q.chars(id);
+    c.supertypes.legendary && (c.is(CardType::Artifact) || c.is(CardType::Creature))
+}
+
+fn ward_sacrifice_a_legendary_artifact_or_legendary_creature_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    ward_sacrifice_among(g, item, 1, legendary_artifact_or_legendary_creature, &WARD_SACRIFICE_LEGENDARY_ARTIFACT_OR_CREATURE)
+}
+
+/// Ward--Sacrifice a legendary artifact or legendary creature (CR 702.21a, 118.12): "Whenever this becomes the target of a spell
+/// or ability an opponent controls, counter it unless that player sacrifices a legendary artifact or legendary creature." Sauron,
+/// the Dark Lord prints it.
+pub const fn ward_sacrifice_a_legendary_artifact_or_legendary_creature(text: &'static str) -> AbilityDef {
+    triggered(when(EventMask::BECAME_TARGET, ward_matches), ward_sacrifice_a_legendary_artifact_or_legendary_creature_effect, text)
+        .ward()
+}
+
 /// "Whenever you cast a spell" (CR 601.2i, 603.2): Paradox Engine, Showdown of the Skalds' chapter III, the emblems of Chandra, Torch of Defiance, Chandra, Chill
 /// of Compliance and Jace, Vryn's Prodigy print it.
 pub fn you_cast_a_spell(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {

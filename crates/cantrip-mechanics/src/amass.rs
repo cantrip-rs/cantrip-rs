@@ -1,6 +1,6 @@
 //! Amass [subtype] N (CR 701.47a): "Put N +1/+1 counters on an Army you control. If you don't control an Army, create a
 //! 0/0 black [subtype] Army creature token first. The Army becomes a [subtype] in addition to its other types."
-//! Orcish Bowmasters amasses Orcs 1.
+//! Orcish Bowmasters and Sauron, the Dark Lord amass Orcs 1.
 
 use crate::choose;
 use cantrip_api::*;
@@ -70,4 +70,10 @@ pub fn amass_army(
 /// their own `N`.
 pub fn amass_goblins<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     amass(g, item.controller, item.object, &crate::tokens::GOBLIN_ARMY, Subtype::Goblin, N)
+}
+
+/// "Amass Orcs N" as a whole ability or spell effect: the Orc Army token is `tokens::ORC_ARMY` (CR 701.47a). Sauron, the Dark
+/// Lord prints it with 1; Dunland Crebain and Warg Rider with 2.
+pub fn amass_orcs<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    amass(g, item.controller, item.object, &crate::tokens::ORC_ARMY, Subtype::Orc, N)
 }
