@@ -1,0 +1,6 @@
+{
+  "name": "Golgari Signet",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{1}, {T}: Add {B}{G}."
+}
