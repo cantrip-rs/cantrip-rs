@@ -1,0 +1,39 @@
+# Fabricate's {2}{U} needs blue: four colorless mana cannot cast it. With blue added, its search may find nothing
+# though its caster's library holds an artifact card - the library is a hidden zone (CR 701.23b) - and the library is
+# still shuffled, nothing revealed and nothing put into the hand (CR 701.23a, 701.24a).
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mana Crypt
+Mox Sapphire
+Fabricate
+Island x2
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+? Bot1.Mana = {C}{C}{C}{C}
+! Bot1.Hand.Fabricate.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fabricate.Cast
+? Bot1.Mana = {C}{C}
+Bot1.Search()
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
+Bot1.Graveyard = Fabricate
+Bot2.Shuffles = 0
