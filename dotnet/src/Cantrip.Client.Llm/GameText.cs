@@ -375,6 +375,9 @@ public static class GameText
 
             SurveilledEvent surveilled => $"{Seat(client, surveilled.Player)} surveilled {surveilled.Count}.",
 
+            // CR 101.4b: told as it is made, before what was chosen is acted on; a card the seat may not see is "a card".
+            ChoiceMadeEvent chose => Chose(client, chose),
+
             CoinFlippedEvent flip => flip.Called
                 ? $"{Seat(client, flip.Player)} flipped a coin and {(flip.Won ? "won" : "lost")} the flip."
                 : $"{Seat(client, flip.Player)} flipped a coin and it came up {(flip.Heads ? "heads" : "tails")}.",
@@ -401,6 +404,36 @@ public static class GameText
             // would bury the ones that are not.
             _ => null,
         };
+    }
+
+    /// <summary>A choice made as a spell or ability resolved (<see cref="ChoiceMadeEvent"/>).</summary>
+    private static string Chose(GameClient client, ChoiceMadeEvent chose)
+    {
+        string source = chose.Source == ViewHandle.None ? string.Empty : $" for {Named(client, chose.Source)}";
+        if (chose.Paid is { } paid)
+        {
+            return $"{Seat(client, chose.Player)} {(paid ? "paid" : "declined to pay")}{source}.";
+        }
+
+        List<string> chosen =
+        [
+            .. chose.Objects.Select(card => card == ViewHandle.None ? "a card" : Named(client, card)),
+            .. chose.Players.Select(player => Seat(client, player)),
+            .. chose.Options.Select(option => $"\"{option}\""),
+        ];
+        if (chose.Number is { } number)
+        {
+            chosen.Add($"{number}");
+        }
+
+        if (chose.May is { } yes)
+        {
+            chosen.Add(yes ? "yes" : "no");
+        }
+
+        return chosen.Count == 0
+            ? $"{Seat(client, chose.Player)} chose nothing{source}."
+            : $"{Seat(client, chose.Player)} chose {string.Join(", ", chosen)}{source} ({chose.Purpose}).";
     }
 
     private static string Moved(GameClient client, ObjectMovedEvent moved)

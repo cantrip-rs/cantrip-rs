@@ -28,6 +28,7 @@
 //! | `CoinFlipped`                                     | `CoinFlippedEvent`                                  |
 //! | `TurnEnded` (an effect ended the turn, CR 724.1)   | `TurnEndedEvent`                                    |
 //! | `Scried`, `Surveilled` (CR 701.22, 701.25)        | `ScriedEvent`, `SurveilledEvent` (the number)       |
+//! | `Chose` (one question's records together)          | `ChoiceMadeEvent`, a card the seat may not see as none (CR 101.4a-b) |
 //! | the answers to the opening's questions            | `StartingPlayerChosenEvent`, `MulliganTakenEvent`, `HandKeptEvent` |
 //!
 //! Not told, because the engine has no event or state for it: untaps, shuffles (`LibraryShuffledEvent`), where a scry
@@ -80,6 +81,10 @@ pub enum Proto {
     Scried { player: PlayerId, count: i32 },
     /// `player` surveilled `count` (CR 701.25).
     Surveilled { player: PlayerId, count: i32 },
+    /// A choice `player` made as `source`'s spell or ability resolved (`Event::Chose`, CR 101.4b): the objects, players,
+    /// labelled options and number chosen, one record of the history each, those of one question together (none at all for
+    /// a choice of nothing); or whether a "you may" was answered yes, or a payment asked of them was made.
+    Chose { player: PlayerId, source: ObjectId, to: ChosenTo, objects: Vec<ObjectId>, players: Vec<PlayerId>, options: Vec<String>, number: Option<u32>, paid: Option<bool>, may: Option<bool> },
 }
 
 /// The ability a stack item was put on the stack as, kept until it leaves.
@@ -233,6 +238,26 @@ impl Tracker {
             }
             Event::Scried { player, count, .. } => out.push(Proto::Scried { player, count: crate::prompt::wire(count) }),
             Event::Surveilled { player, count, .. } => out.push(Proto::Surveilled { player, count: crate::prompt::wire(count) }),
+            Event::Chose { player, source, choice, to } => {
+                // The records of one answer come one after another: an object, player or option chosen joins the line of the
+                // one before it from the same question; a number or a payment is a line of its own.
+                let joins = matches!(choice, ChoiceMade::Object(_) | ChoiceMade::Player(_) | ChoiceMade::Option(..))
+                    && matches!(out.last(), Some(Proto::Chose { player: p, source: s, to: t, objects, players, options, number: None, paid: None, may: None })
+                        if *p == player && *s == source && *t == to && !(objects.is_empty() && players.is_empty() && options.is_empty()));
+                if !joins {
+                    out.push(Proto::Chose { player, source, to, objects: Vec::new(), players: Vec::new(), options: Vec::new(), number: None, paid: None, may: None });
+                }
+                let Some(Proto::Chose { objects, players, options, number, paid, may, .. }) = out.last_mut() else { return };
+                match choice {
+                    ChoiceMade::Object(object) => objects.push(object),
+                    ChoiceMade::Player(p) => players.push(p),
+                    ChoiceMade::Option(card, index) => options.push(label_text_in(game.cards, &Label::Card(card, index)).into_owned()),
+                    ChoiceMade::Number(n) => *number = Some(n),
+                    ChoiceMade::Paid(made) => *paid = Some(made),
+                    ChoiceMade::May(yes) => *may = Some(yes),
+                    ChoiceMade::Nothing => {}
+                }
+            }
             _ => {}
         }
     }
@@ -371,6 +396,29 @@ fn reason_view(reason: ZoneReason, from: Zone, to: Zone) -> ZoneChangeReasonView
             (ZoneKind::Battlefield, _) => V::StateBasedAction,
             _ => V::Returned,
         },
+    }
+}
+
+/// What a chosen object was chosen for, as a choice prompt says it (`CardChoicePurposeView`).
+fn chosen_to_view(to: ChosenTo) -> CardChoicePurposeView {
+    use CardChoicePurposeView as V;
+    match to {
+        ChosenTo::Choose => V::Choose,
+        ChosenTo::Sacrifice => V::Sacrifice,
+        ChosenTo::Discard => V::Discard,
+        ChosenTo::Keep => V::Keep,
+        ChosenTo::Exile => V::Exile,
+        ChosenTo::Destroy => V::Destroy,
+        ChosenTo::ReturnToHand => V::ReturnToHand,
+        ChosenTo::PutIntoHand => V::PutIntoHand,
+        ChosenTo::PutOntoBattlefield => V::PutOntoBattlefield,
+        ChosenTo::PutOnTop => V::PutOnTop,
+        ChosenTo::PutOnBottom => V::PutOnBottom,
+        ChosenTo::PutIntoGraveyard => V::PutIntoGraveyard,
+        ChosenTo::Tap => V::Tap,
+        ChosenTo::Untap => V::Untap,
+        ChosenTo::Reveal => V::Reveal,
+        ChosenTo::Vote => V::Vote,
     }
 }
 
@@ -555,6 +603,23 @@ impl Teller<'_> {
             Proto::Surveilled { player, count } => {
                 Some(GameEventView::SurveilledEvent(SurveilledEvent { player: seat(*player), count: *count }))
             }
+            // Told to every seat (CR 101.4b), a chosen card each seat may not look at as none: that a card was chosen, and
+            // nothing of which (CR 101.4a).
+            Proto::Chose { player, source, to, objects, players, options, number, paid, may } => {
+                let source = self.handle_for(*source);
+                let objects = objects.iter().map(|&o| self.handle_for(o)).collect();
+                Some(GameEventView::ChoiceMadeEvent(ChoiceMadeEvent {
+                    player: seat(*player),
+                    source,
+                    objects,
+                    players: players.iter().map(|&p| seat(p)).collect(),
+                    options: options.clone(),
+                    number: number.map(crate::prompt::wire),
+                    paid: *paid,
+                    may: *may,
+                    purpose: chosen_to_view(*to),
+                }))
+            }
         }
     }
 }
@@ -639,6 +704,54 @@ mod tests {
         }).expect("movement event");
         let moved = match event { GameEventView::ObjectMovedEvent(moved) => moved, other => panic!("{other:?}") };
         assert_eq!((moved.from_owner, moved.to_owner), (2, 2));
+    }
+
+    /// A choice made as a spell or ability resolves is told to every seat (CR 101.4b): a permanent chosen by name to both, a
+    /// card chosen in a hand by name to its owner and as none - a card was chosen, not which - to the other (CR 101.4a). The
+    /// records of one answer are one event; a "you may" or a payment is its own.
+    #[test]
+    fn a_choice_is_told_to_every_seat_a_card_in_a_hand_face_down() {
+        let deck = vec!["Forest".to_string(); 20];
+        let mut game = deal(&[deck.clone(), deck], 1, false, None).expect("a game");
+        let (p1, p2) = (PlayerId(0), PlayerId(1));
+        let in_hand = game.state.zone(Zone::hand(p1))[0];
+        let mut forest = *game.state.obj(in_hand);
+        forest.zone = Zone::BATTLEFIELD;
+        let permanent = game.state.push_obj(forest);
+        game.state.zone_push(Zone::BATTLEFIELD, permanent);
+        let record = |serial: u32, choice: ChoiceMade, to: ChosenTo| Record {
+            serial,
+            turn: 3,
+            step: Step::PrecombatMain,
+            active: p1,
+            cause: Cause::Turn,
+            event: Event::Chose { player: p1, source: permanent, choice, to },
+        };
+        let records = [
+            record(0, ChoiceMade::Object(permanent), ChosenTo::Sacrifice),
+            record(1, ChoiceMade::Object(in_hand), ChosenTo::Sacrifice),
+            record(2, ChoiceMade::May(false), ChosenTo::Choose),
+            record(3, ChoiceMade::Paid(true), ChosenTo::Choose),
+        ];
+        let protos = Tracker::new(&game).collect(&game, &records, 0);
+        assert_eq!(protos.len(), 3, "the two objects of one answer together, the may and the payment apart: {protos:?}");
+
+        let told = |viewer: PlayerId| {
+            let mut handles = HandleSpace::new();
+            let mut teller = Teller { game: &game, viewer, handles: &mut handles, extra: &HashSet::new(), mentioned: HashSet::new() };
+            protos.iter().map(|p| match teller.tell(p) {
+                Some(GameEventView::ChoiceMadeEvent(e)) => e,
+                other => panic!("{other:?}"),
+            }).collect::<Vec<_>>()
+        };
+        let mine = told(p1);
+        assert!(mine[0].objects.iter().all(|h| !h.is_none()), "the chooser sees both");
+        let theirs = told(p2);
+        assert_eq!((theirs[0].player, theirs[0].purpose), (1, CardChoicePurposeView::Sacrifice));
+        assert!(!theirs[0].objects[0].is_none(), "the permanent is named");
+        assert!(theirs[0].objects[1].is_none(), "the card in a hand is a card, face down");
+        assert_eq!((theirs[1].may, theirs[1].paid), (Some(false), None));
+        assert_eq!((theirs[2].may, theirs[2].paid), (None, Some(true)));
     }
 
     #[test]

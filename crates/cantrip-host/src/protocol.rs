@@ -2213,7 +2213,7 @@ fn greedy_distribution(prompt: &DistributeCardsPrompt) -> Vec<Vec<ViewHandle>> {
 
 // --- Events (Messages.cs, GameEventView) ---
 
-/// Something that happened, as a viewer may be told it: one of 32 kinds, each the C# class of the
+/// Something that happened, as a viewer may be told it: one of 33 kinds, each the C# class of the
 /// same name.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(tag = "$type")]
@@ -2250,6 +2250,7 @@ pub enum GameEventView {
     CardsLookedAtEvent(CardsLookedAtEvent),
     ScriedEvent(ScriedEvent),
     SurveilledEvent(SurveilledEvent),
+    ChoiceMadeEvent(ChoiceMadeEvent),
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -2456,6 +2457,27 @@ pub struct ScriedEvent {
 pub struct SurveilledEvent {
     pub player: i32,
     pub count: i32,
+}
+
+/// A choice `player` made as `source`'s spell or ability resolved (CR 608.2d), told to every seat as it is made: a player
+/// choosing after them in turn order knows it as they choose (CR 101.4b), before what was chosen is acted on. One question's
+/// answer: the `objects` chosen, each none to a seat that may not see which card it is (a card in a hand: it was chosen face
+/// down, CR 101.4a), for `purpose`; the `players` chosen; the `options` chosen of the card's own answers, by their text; the
+/// `number` chosen; with `paid`, whether a payment the resolution asked of the player was made or declined (CR 118.12); with
+/// `may`, whether a "you may" was answered yes. All of them empty is a choice that chose nothing ("you may put a card from
+/// your hand onto the battlefield").
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+#[serde(rename_all = "PascalCase")]
+pub struct ChoiceMadeEvent {
+    pub player: i32,
+    pub source: ViewHandle,
+    pub objects: Vec<ViewHandle>,
+    pub players: Vec<i32>,
+    pub options: Vec<String>,
+    pub number: Option<i32>,
+    pub paid: Option<bool>,
+    pub purpose: CardChoicePurposeView,
+    pub may: Option<bool>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

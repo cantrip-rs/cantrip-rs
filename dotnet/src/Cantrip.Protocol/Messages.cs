@@ -164,6 +164,7 @@ public sealed class EventsMessage : ServerMessage
 [Union(29, typeof(CardsLookedAtEvent))]
 [Union(30, typeof(ScriedEvent))]
 [Union(31, typeof(SurveilledEvent))]
+[Union(32, typeof(ChoiceMadeEvent))]
 public abstract class GameEventView;
 
 /// <summary>The seat chosen at random decided who takes the first turn (CR 103.1).</summary>
@@ -249,6 +250,48 @@ public sealed class SurveilledEvent : GameEventView
 
     [Key(1)]
     public int Count { get; set; }
+}
+
+/// <summary>
+/// A choice <see cref="Player"/> made as <see cref="Source"/>'s spell or ability resolved (CR 608.2d), told to every seat as
+/// it is made: a player choosing after them in turn order knows it as they choose (CR 101.4b), before what was chosen is
+/// acted on ("each player sacrifices a creature"). One question's answer: the <see cref="Objects"/> chosen, for
+/// <see cref="Purpose"/>, each none to a seat that may not see which card it is (a card in a hand, chosen face down,
+/// CR 101.4a); the <see cref="Players"/> chosen; the <see cref="Options"/> chosen of the card's own answers, by their text;
+/// the <see cref="Number"/> chosen; with <see cref="Paid"/>, whether a payment the resolution asked of the player was made
+/// or declined (CR 118.12); with <see cref="May"/>, whether a "you may" was answered yes. All of them empty is a choice that
+/// chose nothing ("you may put a card from your hand onto the battlefield").
+/// </summary>
+[MessagePackObject]
+public sealed class ChoiceMadeEvent : GameEventView
+{
+    [Key(0)]
+    public int Player { get; set; }
+
+    [Key(1)]
+    public ViewHandle Source { get; set; }
+
+    [Key(2)]
+    public List<ViewHandle> Objects { get; set; } = [];
+
+    [Key(3)]
+    public List<int> Players { get; set; } = [];
+
+    [Key(4)]
+    public List<string> Options { get; set; } = [];
+
+    [Key(5)]
+    public int? Number { get; set; }
+
+    [Key(6)]
+    public bool? Paid { get; set; }
+
+    [Key(7)]
+    public CardChoicePurposeView Purpose { get; set; }
+
+    /// <summary>Whether a "you may" was answered yes; null for any other choice.</summary>
+    [Key(8)]
+    public bool? May { get; set; }
 }
 
 /// <summary>A seat kept its opening hand (CR 103.5), of this many cards.</summary>

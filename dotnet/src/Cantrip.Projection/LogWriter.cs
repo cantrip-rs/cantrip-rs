@@ -116,6 +116,10 @@ public static class LogWriter
 
             SurveilledEvent surveilled => $"{Does(surveilled.Player, "surveil", "surveils")} {surveilled.Count}.",
 
+            // CR 101.4b: a choice made as a spell or ability resolves is told as it is made, before what was chosen is acted
+            // on, so a player choosing after another reads it first.
+            ChoiceMadeEvent chose => Chose(chose),
+
             RandomPlayerChosenEvent chosen =>
                 $"{Does(chosen.Controller, "choose", "chooses")} {(chosen.SelectedPlayer == seat ? "you" : NameOf(chosen.SelectedPlayer))} at random" +
                 (chosen.Source.IsNone ? "." : $" for {Card(chosen.Source)}."),
@@ -263,6 +267,70 @@ public static class LogWriter
                 _ => $"{card} moves to {Zone(moved.To)}.",
             };
         }
+
+        /// <summary>
+        /// A choice made as a spell or ability resolved: "Bot 1 chooses [Memnite] to sacrifice.", "Bot 2 chooses a card to
+        /// discard." (a card in a hand the seat may not look at is named as none of them, CR 101.4a), "Bot 1 chooses "Lose
+        /// 4 life" for [Rottenmouth Viper].", "Bot 1 chooses yes for [Step Between Worlds].", "Bot 1 chooses nothing for [Show
+        /// and Tell].", "Bot 1 declines to pay for [Icy Prison]."
+        /// </summary>
+        private string Chose(ChoiceMadeEvent chose)
+        {
+            // Named only where the line says it, so the references are the cards the line names.
+            string For() => chose.Source.IsNone ? string.Empty : $" for {Card(chose.Source)}";
+            if (chose.Paid is { } paid)
+            {
+                return paid
+                    ? $"{Does(chose.Player, "pay", "pays")}{For()}."
+                    : $"{Does(chose.Player, "decline", "declines")} to pay{For()}.";
+            }
+
+            List<string> chosen = [.. chose.Objects.Where(Known).Select(Card)];
+            int unseen = chose.Objects.Count(handle => !Known(handle));
+            if (unseen > 0)
+            {
+                chosen.Add(unseen == 1 ? "a card" : Cards(unseen));
+            }
+
+            chosen.AddRange(chose.Players.Select(player => player == seat ? "you" : NameOf(player)));
+            chosen.AddRange(chose.Options.Select(option => $"\"{option.TrimEnd('.')}\""));
+            if (chose.Number is { } number)
+            {
+                chosen.Add($"{number}");
+            }
+
+            if (chose.May is { } yes)
+            {
+                chosen.Add(yes ? "yes" : "no");
+            }
+
+            // A choice that allowed none and chose none: the players after know it was nothing.
+            string what = $"{Does(chose.Player, "choose", "chooses")} {(chosen.Count == 0 ? "nothing" : string.Join(" and ", chosen))}";
+            return chose.Objects.Count > 0 && ChosenTo(chose.Purpose) is { } to ? $"{what} to {to}." : $"{what}{For()}.";
+        }
+
+        /// <summary>Whether the seat may know which card a handle is, and so read it by name.</summary>
+        private bool Known(ViewHandle handle) => !handle.IsNone && Object(handle) is { Known: true, Name.Length: > 0 };
+
+        private static string? ChosenTo(CardChoicePurposeView purpose) => purpose switch
+        {
+            CardChoicePurposeView.Sacrifice => "sacrifice",
+            CardChoicePurposeView.Discard => "discard",
+            CardChoicePurposeView.Keep => "keep",
+            CardChoicePurposeView.Exile => "exile",
+            CardChoicePurposeView.Destroy => "destroy",
+            CardChoicePurposeView.ReturnToHand => "return to its owner's hand",
+            CardChoicePurposeView.PutIntoHand => "put into a hand",
+            CardChoicePurposeView.PutOntoBattlefield => "put onto the battlefield",
+            CardChoicePurposeView.PutOnTop => "put on top of a library",
+            CardChoicePurposeView.PutOnBottom => "put on the bottom of a library",
+            CardChoicePurposeView.PutIntoGraveyard => "put into a graveyard",
+            CardChoicePurposeView.Tap => "tap",
+            CardChoicePurposeView.Untap => "untap",
+            CardChoicePurposeView.Reveal => "reveal",
+            CardChoicePurposeView.Vote => "vote for",
+            _ => null,
+        };
 
         private string Activated(AbilityActivatedEvent activated)
         {

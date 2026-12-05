@@ -152,6 +152,8 @@ public sealed class ProtocolJsonTests
         """{"$type":"TurnEndedEvent","Player":1}""",
         """{"$type":"ScriedEvent","Player":1,"Count":2}""",
         """{"$type":"SurveilledEvent","Player":2,"Count":1}""",
+        """{"$type":"ChoiceMadeEvent","Player":1,"Source":4,"Objects":[6,0],"Players":[],"Options":[],"Number":null,"Paid":null,"Purpose":"Sacrifice","May":null}""",
+        """{"$type":"ChoiceMadeEvent","Player":2,"Source":4,"Objects":[],"Players":[1],"Options":["Lose 4 life"],"Number":3,"Paid":false,"Purpose":"Choose","May":true}""",
         """{"$type":"AbilityResolvedEvent","Ability":8,"Source":3,"Controller":1,"First":40,"Targets":[{"Player":0,"Object":5}],"PowerToughness":[{"Object":5,"Power":2,"Toughness":2}]}""",
     ];
 

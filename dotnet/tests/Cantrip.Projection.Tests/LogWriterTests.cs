@@ -256,6 +256,39 @@ public sealed class LogWriterTests
         Assert.Equal("Alice looks at a card.", LogWriter.Write(Rival, View(Rival), new CardsLookedAtEvent { Player = Me, Cards = [Hidden] })!.Text);
     }
 
+    [Fact]
+    public void A_choice_made_as_a_spell_resolves_is_read_out_to_every_seat_a_hidden_card_as_a_card()
+    {
+        // CR 101.4b: Alice chose before Bot 2 does, and Bot 2 reads what she chose; a card she chose in her hand is chosen
+        // face down (CR 101.4a), so Bot 2 reads that a card was chosen and not which.
+        var sacrifice = new ChoiceMadeEvent { Player = Me, Source = Swamp, Objects = [Swamp], Purpose = CardChoicePurposeView.Sacrifice };
+        var discard = new ChoiceMadeEvent { Player = Me, Source = Swamp, Objects = [Hidden], Purpose = CardChoicePurposeView.Discard };
+
+        Assert.Equal("Alice chooses [Swamp] to sacrifice.", LogWriter.Write(Rival, View(Rival), sacrifice)!.Text);
+        Assert.Equal("You choose [Island] to discard.", LogWriter.Write(Me, View(Me), discard)!.Text);
+        LogWriter.Line hidden = LogWriter.Write(Rival, View(Rival), discard)!;
+        Assert.Equal("Alice chooses a card to discard.", hidden.Text);
+        Assert.Empty(hidden.References);
+        Assert.Equal(
+            [
+                "Bot 2 chooses \"Lose 4 life\" for [Swamp].",
+                "Bot 2 chooses you for [Swamp].",
+                "Bot 2 chooses 3 for [Swamp].",
+                "Bot 2 chooses no for [Swamp].",
+                "Bot 2 chooses nothing for [Swamp].",
+                "Bot 2 declines to pay for [Swamp].",
+                "You pay for [Swamp].",
+            ],
+            Lines(
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Options = ["Lose 4 life."] },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Players = [Me] },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Number = 3 },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, May = false },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp },
+                new ChoiceMadeEvent { Player = Rival, Source = Swamp, Paid = false },
+                new ChoiceMadeEvent { Player = Me, Source = Swamp, Paid = true }));
+    }
+
     private static List<string> Lines(params GameEventView[] events) =>
         [.. events.Select(entry => LogWriter.Write(Me, View(Me), entry)?.Text).OfType<string>()];
 
