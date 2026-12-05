@@ -1,0 +1,45 @@
+# Improvise may tap an artifact whose mana is restricted (CR 702.126a, 601.2g-h): Guidelight Optimizer's {U} may be spent
+# only on an artifact spell or an ability, so it pays nothing of Reverse Engineer, a sorcery, but tapped for improvise it
+# pays {1}. With two Islands for the {U}{U} and two Ornithopters beside it, the {3}{U}{U} is paid exactly: the cast must
+# be offered, though counting the Optimizer as a mana source alone leaves it one short. With one Ornithopter it is not
+# offered: the Optimizer taps for improvise or for its mana, never both.
+[Bot1 Deck]
+Island
+Ornithopter
+Guidelight Optimizer
+Island
+Ornithopter
+Ornithopter
+Reverse Engineer
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Guidelight Optimizer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Reverse Engineer.Cast(Mana: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Reverse Engineer.Cast(Convoke: Guidelight Optimizer, Ornithopter, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Guidelight Optimizer.Tapped = true
+Bot1.Graveyard.Count = 1
+Bot1.Hand.Count = 6
