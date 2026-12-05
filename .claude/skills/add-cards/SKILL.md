@@ -180,8 +180,12 @@ author. Every check and every break in the loop below goes through it:
   worktree: git ignores it, the slot's release empties it, and - unlike the system temp folder or anything under
   `target\`, which is a link to another drive - it is inside the working directory, so the write asks the user
   nothing. Never anywhere else, and never in the main checkout. Command output is redirected there too.
-- `card-check.py note "Card Name" "<text>"` records something settled by reading (a mutant that survived because it
-  means the same, and why). A note shows DIRTY once the files it was written on change: read it again, then
+- `card-check.py settle "Card Name" --mutant "<words of one survivor>" --why "<why nothing can observe it>" --by
+  reviewer` settles a card-mutate survivor that means the same as the code (`--why-file` for text with quotes): `mutate`
+  is CLEAN once every survivor of the recorded run is settled, and DIRTY again with them when the card or a scenario
+  changes. The author proposes (`--by author`, shown and not counted); the reviewer settles, after reading.
+- `card-check.py note "Card Name" "<text>"` records something else settled by reading. A note shows DIRTY once the
+  files it was written on change: read it again, then
   `note "Card Name" --replace "<what still holds>"` drops the DIRTY ones and records that (with no text, it only
   drops them). `card-check.py drop "Card Name" --break "<words>" --why "<reason>"` (or `--note "<words>"`) takes out
   one entry nothing else can: a break of code the card no longer calls, or a note that is wrong though its files have
@@ -264,7 +268,7 @@ its own code decides. The report gives that `status` output in place of a retell
    comparison and `&&`/`||` flipped, each `!` dropped, each call to the game left out - one build and run each, and
    lists the ones that SURVIVED; the breaks of meaning it cannot make (another filter, the other player's objects, an
    earlier turn) are still yours. A break no scenario catches is a missing expectation, or a change that means the
-   same (say which). The report lists each test point with the scenario line that catches it, and what you broke.
+   same (say which: a mutant that means the same is proposed with `card-check.py settle ... --by author`). The report lists each test point with the scenario line that catches it, and what you broke.
    A card that adds or grants a static ability also runs the layer contract check:
    `cargo test --profile checked -p cantrip-script --test layer_pass_cases`.
 

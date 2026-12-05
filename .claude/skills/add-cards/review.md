@@ -16,7 +16,9 @@ not the scenarios, not lint, citations, dupes, coverage or card-mutate, and not 
 review is what a tool cannot do: read the text against the code and the rules, judge whether the listed breaks cover
 every decision the card's code makes and every test point, and make only the ones that are missing
 (`card-check.py break ...`, which records them). Anything DIRTY, MISSING, NOT OK or SURVIVED is the work: run it
-(`card-check.py run ...`) or resolve it. An edit of yours to a scenario marks what it touches DIRTY; run those again
+(`card-check.py run ...`) or resolve it. A card-mutate survivor that means the same as the code is settled by the
+reviewer alone, once reading confirms nothing can observe it: `card-check.py settle "Card Name" --mutant "<words>"
+--why "<reason>" --by reviewer` (the author's proposal is shown beside it). An edit of yours to a scenario marks what it touches DIRTY; run those again
 before the verdict, so `status` is all CLEAN on the commit you pass. A ledger with nothing in it (an older card, a pull
 request) means the full loop below.
 

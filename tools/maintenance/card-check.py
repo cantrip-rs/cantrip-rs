@@ -4,6 +4,7 @@
     python tools/maintenance/card-check.py run "Card Name" scenarios lint citations dupes coverage mutate   (or: all)
     python tools/maintenance/card-check.py break "Card Name" --in <file> --old "<text>" --new "<text>" --what "<the decision broken>"
     python tools/maintenance/card-check.py note "Card Name" "<what was checked by reading, and the answer>"
+    python tools/maintenance/card-check.py settle "Card Name" --mutant "<words of a survivor>" --why "<why it means the same>" --by reviewer
 
 The ledger is `.git/cantrip-card-checks/<card>.json` - local, shared by every worktree, never committed - so it outlives
 the agent that wrote it: the author fills it, the reviewer starts from it, the coordinator reads it at landing. Nothing
@@ -14,6 +15,13 @@ Every entry is tied to the files it was made on - the card's implementation (its
 scenarios, and for results that play the game the engine's crates - by hash. Edit the implementation and every entry
 goes DIRTY; edit a scenario and the ones that read scenarios do (lint and dupes stay clean). `status` shows each entry
 as CLEAN, DIRTY (and what changed) or MISSING. A CLEAN entry is not done again by anyone; a DIRTY one is run again.
+
+A mutant card-mutate made that SURVIVED and means the same as the code (an `end_sentence` left out between two events,
+a token's base size the card always overwrites) is settled by name with the reason: `mutate` is CLEAN when a reviewer
+has settled every survivor of the recorded run. A settlement is tied to the card's files and scenarios as a SURVIVED
+break is - any change, and the mutant may be observable now - and to the survivor's whole text (file, line, mutation,
+the line before and after), so a re-run on the same files keeps it and another survivor never inherits it. An author's
+settlement (`--by author`) is a proposal: shown, not counted.
 """
 import argparse
 import datetime
@@ -291,6 +299,41 @@ def run_check(name, check):
     raise SystemExit(f"no check named {check}: {', '.join(ORDER)}")
 
 
+SETTLE_DEPS = ("impl", "scen")
+
+
+def survivors(summary):
+    """The survivors of a recorded card-mutate run, from its summary: each `SURVIVED file:line: what` with its `was:` and
+    `now:` lines. The whole text is the survivor's identity: the same mutation of the same line of the same text."""
+    found = []
+    for line in (summary or "").splitlines():
+        if line.startswith("SURVIVED "):
+            found.append([line[len("SURVIVED "):].strip()])
+        elif found and line.startswith("    "):
+            found[-1].append(line.strip())
+    return ["\n".join(s) for s in found]
+
+
+def unsettled(ledger, entry, current):
+    """The survivors of a recorded mutate run that no reviewer has settled on these files, or None when the summary
+    does not list as many survivors as its tally counts (nothing is then taken as settled)."""
+    found = survivors(entry["summary"])
+    tally = re.search(r"\d+ caught, (\d+) survived", entry["summary"] or "")
+    if not tally or int(tally.group(1)) != len(found):
+        return None
+    return [m for m in found if not any(s["mutant"] == m and s["by"] == "reviewer" and not stale(s, current, SETTLE_DEPS)
+                                        for s in ledger.get("settled", []))]
+
+
+def passed(ledger, check, entry, current):
+    """Whether a check's result is a pass: the tool said so, or it is a mutate run every survivor of which is settled."""
+    return entry["ok"] or (check == "mutate" and unsettled(ledger, entry, current) == [])
+
+
+def one_line(mutant):
+    return mutant.replace("\n", " | ")
+
+
 def cmd_run(args):
     checks = ORDER if args.checks == ["all"] else args.checks
     ledger, failed = load(args.card), False
@@ -299,15 +342,17 @@ def cmd_run(args):
             raise SystemExit(f"no check named {check}: {', '.join(ORDER)}")
         current = inputs(args.card)
         entry = ledger["checks"].get(check)
-        if entry and entry["ok"] and not stale(entry, current, DEPS[check]) and not args.again:
+        if entry and passed(ledger, check, entry, current) and not stale(entry, current, DEPS[check]) and not args.again:
             print(f"{check}: CLEAN since {entry['at']} - not run again ({entry['summary'].splitlines()[0]})", flush=True)
             continue
         ok, summary = run_check(args.card, check)
         # Hashed before the run: an edit made while it ran leaves the entry DIRTY, as it should be.
-        ledger["checks"][check] = {"ok": ok, "summary": summary, "at": now(), "inputs": current}
+        ledger["checks"][check] = entry = {"ok": ok, "summary": summary, "at": now(), "inputs": current}
         save(args.card, ledger)
-        failed |= not ok
-        print(f"{check}: {'ok' if ok else 'NOT OK'}\n" + "\n".join("  " + l for l in summary.splitlines()), flush=True)
+        settled = not ok and passed(ledger, check, entry, current)
+        failed |= not (ok or settled)
+        verdict = "ok" if ok else f"ok - every survivor settled" if settled else "NOT OK"
+        print(f"{check}: {verdict}\n" + "\n".join("  " + l for l in summary.splitlines()), flush=True)
     return 1 if failed else 0
 
 
@@ -475,6 +520,41 @@ def cmd_note(args):
     return 0
 
 
+def cmd_settle(args):
+    """Settles one survivor of the recorded mutate run as a change that means the same as the code, with the reason.
+    The words name exactly one survivor (its file:line, what was changed, or the text before or after). Settled again,
+    a survivor keeps the newest settlement; settlements made on files since changed are void and go."""
+    if args.why_file:  # text with quotes comes from a file, as `break`'s does
+        args.why = open(args.why_file, encoding="utf-8").read().strip()
+    if not args.why:
+        raise SystemExit("give --why or --why-file: why the mutant means the same as the code")
+    ledger, current = load(args.card), inputs(args.card)
+    entry = ledger["checks"].get("mutate")
+    if not entry or stale(entry, current, DEPS["mutate"]):
+        print(f"no mutate run is recorded on these files: `run \"{args.card}\" mutate` first")
+        return 2
+    listed = survivors(entry["summary"])
+    found = [m for m in listed if args.mutant.lower() in m.lower()]
+    if len(found) != 1:
+        print(f"{len(found)} survivors of the recorded mutate run match {args.mutant!r}; name exactly one:")
+        for m in found or listed:
+            print(f"  {one_line(m)}")
+        return 2
+    kept = []
+    for s in ledger.get("settled", []):
+        if stale(s, current, SETTLE_DEPS):
+            print(f"dropped (made before an edit): {one_line(s['mutant'])}")
+        elif s["mutant"] != found[0]:
+            kept.append(s)
+    ledger["settled"] = kept + [{"mutant": found[0], "why": args.why, "by": args.by, "at": now(), "inputs": current}]
+    save(args.card, ledger)
+    left = unsettled(ledger, entry, current)
+    print(f"{'settled' if args.by == 'reviewer' else 'proposed'} by {args.by}: {one_line(found[0])}"
+          + (f"\n{len(left)} survivor(s) not settled" if left else "\nevery survivor settled: mutate is CLEAN"
+             if left == [] else ""))
+    return 0
+
+
 def cmd_drop(args):
     """Takes one entry out of the ledger and says why: a break of code the card no longer calls (it can neither be
     replayed nor caught), or a note that was wrong though nothing it was written on has changed. The reason is kept,
@@ -507,9 +587,24 @@ def cmd_status(args):
             print(f"  MISSING  {check}")
             continue
         changed = stale(entry, current, DEPS[check])
-        state = "DIRTY  " if changed else ("CLEAN  " if entry["ok"] else "NOT OK ")
+        state = "DIRTY  " if changed else ("CLEAN  " if passed(ledger, check, entry, current) else "NOT OK ")
         why = f" - {'; '.join(WORDS[c] for c in changed)} since {entry['at']}" if changed else f" ({entry['at']})"
+        if check == "mutate" and not entry["ok"] and not changed:
+            left = unsettled(ledger, entry, current)
+            count = len(survivors(entry["summary"]))
+            why += (" - the survivors are not all listed: run it again" if left is None else
+                    f" - {count - len(left)} of {count} survivor(s) settled")
         print(f"  {state}  {check}: {entry['summary'].splitlines()[0] if entry['summary'] else ''}{why}")
+        if check == "mutate":
+            listed = survivors(entry["summary"])
+            for s in ledger.get("settled", []):
+                gone = stale(s, current, SETTLE_DEPS)
+                how = (f"DIRTY - {'; '.join(WORDS[c] for c in gone)}" if gone else
+                       "not a survivor of the recorded run" if s["mutant"] not in listed else
+                       "settled by reviewer" if s["by"] == "reviewer" else f"proposed by {s['by']}, not settled")
+                print(f"      {how}: {one_line(s['mutant'])} - {s['why']}")
+            for m in (unsettled(ledger, entry, current) or []) if not changed else []:
+                print(f"      SURVIVED, not settled: {one_line(m)}")
     print(f"  breaks made: {len(ledger['breaks'])}")
     for b in ledger["breaks"]:
         changed = break_stale(b, current)
@@ -556,7 +651,7 @@ def cmd_wait(args):
         time.sleep(5)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("status", help="what is clean, dirty and missing")
@@ -596,10 +691,18 @@ def main():
     p.add_argument("--break", dest="what", default="", metavar="WORDS", help="words of the break's description")
     p.add_argument("--note", default="", metavar="WORDS", help="words of the note")
     p.add_argument("--why", required=True, help="why it no longer belongs (kept in the ledger)")
-    args = parser.parse_args()
+    p = sub.add_parser("settle", help="settle one survivor of the recorded mutate run as meaning the same, with why")
+    p.add_argument("card")
+    p.add_argument("--mutant", required=True, metavar="WORDS",
+                   help="words of exactly one SURVIVED line or its was:/now: lines, e.g. \"lethal_scheme.rs:42:\"")
+    p.add_argument("--why", help="why nothing can observe the change (kept in the ledger)")
+    p.add_argument("--why-file", help="a file holding the --why text (text with quotes, which a shell mangles)")
+    p.add_argument("--by", required=True, choices=["reviewer", "author"],
+                   help="the reviewer settles, after reading; an author's is a proposal, shown and not counted")
+    args = parser.parse_args(argv)
     return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "breaks": cmd_breaks, "rebreak": cmd_rebreak,
             "wait": cmd_wait,
-            "note": cmd_note, "drop": cmd_drop}[args.command](args)
+            "note": cmd_note, "drop": cmd_drop, "settle": cmd_settle}[args.command](args)
 
 
 if __name__ == "__main__":
