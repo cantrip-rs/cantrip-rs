@@ -1,0 +1,57 @@
+# Transpose's "If this spell was cast from your hand" asks of the hand of the player who controls it as it resolves (CR 109.5),
+# and a card in a hand is in its owner's (CR 400.3). Bot2 casts Transpose from its own hand; Bot1 answers with Sudden
+# Substitution, exchanging control of it and Bot1's Ornithopter. Transpose now resolves under Bot1: Bot1 draws Memnite and
+# discards it, and Bot1 loses 1 life, but it was not cast from Bot1's hand, so no Wizard is made for anyone. Neither is it
+# rebound's (CR 702.88a, the same "your hand"): it goes to its owner's graveyard, not to exile.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Ornithopter
+Sudden Substitution
+Island
+Island
+Island
+Memnite
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Transpose
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Transpose.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sudden Substitution.Cast
+Bot1.Target(Stack.Transpose)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Exile =
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Graveyard = Memnite; Sudden Substitution; Black Lotus
+Bot2.Graveyard = Transpose; Black Lotus
+Bot1.Battlefield = Island
+Bot2.Battlefield = Ornithopter

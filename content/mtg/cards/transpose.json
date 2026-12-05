@@ -1,0 +1,6 @@
+{
+  "name": "Transpose",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Draw a card, then discard a card. You lose 1 life. If this spell was cast from your hand, create a 0/1 black Wizard creature token with \"Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.\"\nRebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)"
+}

@@ -1,0 +1,56 @@
+# Transpose: "Draw a card, then discard a card. You lose 1 life. If this spell was cast from your hand, create a 0/1 black
+# Wizard creature token with 'Whenever you cast a noncreature spell, this token deals 1 damage to each opponent.'" and
+# Rebound (CR 608.2c, 702.88a).
+#
+# Turn 1 Bot1 casts it from its hand off Black Lotus's three black mana ({2}{B}: a white or a fourth symbol could not be
+# paid, one fewer would leave mana in the pool): it draws Ornithopter and discards that
+# very card (the draw came first, CR 608.2c), loses 1 life (Bot2 none), makes a Wizard (cast from its hand), and is exiled by
+# rebound instead of going to the graveyard. At Bot1's next upkeep (turn 3) it is cast again from exile for nothing: the
+# Wizard sees a noncreature spell cast and deals Bot2 1 damage; Transpose draws Memnite and discards it, Bot1 loses 1 more
+# life, and no second Wizard is made, since this cast was not from a hand. It then goes to the graveyard, not exile.
+
+[Bot1 Deck]
+Transpose
+Black Lotus
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Ornithopter
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Transpose.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Choose(Ornithopter)
+[T1 Bot1.Main2]
+? Bot1.Life = 19
+? Bot2.Life = 20
+? Bot1.Graveyard = Ornithopter; Black Lotus
+? Exile = Transpose
+? Bot1.Battlefield.Wizard Token.Colors = Black
+? Bot1.Battlefield.Wizard Token.Power = 0
+? Bot1.Battlefield.Wizard Token.Toughness = 1
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile =
+Bot1.Graveyard = Transpose; Memnite; Ornithopter; Black Lotus
+Bot1.Life = 18
+Bot2.Life = 19
+Bot1.Battlefield = Wizard Token
