@@ -1,0 +1,49 @@
+# Altar of Dementia may target its own controller (CR 115.1c: "target player" is any player). Loot, the Anomaly is a
+# -2/4: a calculation that yields a negative number uses zero (CR 107.1b), so sacrificing it mills nothing. Memnite's
+# power of 1 then mills Bot1's top card, the Plains, and Bot2's library is untouched.
+
+[Bot1 Deck]
+Altar of Dementia
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Loot, the Anomaly
+Memnite
+Island
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Altar of Dementia.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Loot, the Anomaly.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Loot, the Anomaly.Power = -2
+Bot1.Battlefield.Altar of Dementia.Activate(Bot1; Sacrifice: Loot, the Anomaly)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 11
+? Bot1.Graveyard = Loot, the Anomaly; Black Lotus
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Altar of Dementia.Activate(Bot1; Sacrifice: Memnite)
+Bot1.Pass
+
+[Expect]
+Bot1.Library.Count = 10
+Bot1.Graveyard = Plains; Memnite; Loot, the Anomaly; Black Lotus
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 0

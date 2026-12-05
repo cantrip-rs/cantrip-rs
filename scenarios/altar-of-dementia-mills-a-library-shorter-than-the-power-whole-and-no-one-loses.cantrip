@@ -1,0 +1,38 @@
+# Altar of Dementia sacrificing a 2-power Grizzly Bears makes Bot2, with one card left in their library, mill it: a
+# player told to mill more cards than their library holds mills as many as possible (CR 701.17b), and does not lose
+# the game until they would draw from the empty library (CR 704.5b, the ruling).
+
+[Bot1 Deck]
+Altar of Dementia
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Altar of Dementia.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Altar of Dementia.Activate(Bot2)
+Bot1.Pass
+
+[Expect]
+Bot2.Library.Count = 0
+Bot2.Graveyard = Island
+Bot2.Status = (absent)
+Result = InProgress
+Bot1.Graveyard = Grizzly Bears; Black Lotus

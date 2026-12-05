@@ -1,0 +1,52 @@
+# Altar of Dementia mills its target player as many cards as the sacrificed creature's power as it last existed on the
+# battlefield (CR 608.2h, the ruling): Memnite, a 1/1 in the graveyard, was a 4/4 under Giant Growth when it was
+# sacrificed, so Bot2 mills exactly four and Bot1's own library is untouched. Its cost takes only a creature (a Mox is
+# refused), and its target is a player, never a creature (Ornithopter refused).
+
+[Bot1 Deck]
+Altar of Dementia
+Mox Pearl
+Mox Sapphire
+Memnite
+Ornithopter
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Altar of Dementia.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+! Bot1.Battlefield.Altar of Dementia.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Altar of Dementia.Activate(Bot2)
+! Bot1.Choose(Mox Pearl)
+Bot1.Choose(Memnite)
+Bot1.Pass
+
+[Expect]
+Bot2.Library.Count = 19
+Bot2.Graveyard.Count = 4
+Bot1.Library.Count = 20
+Bot1.Graveyard = Memnite; Giant Growth
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Altar of Dementia.Types = Artifact

@@ -1,0 +1,6 @@
+{
+  "name": "Altar of Dementia",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Sacrifice a creature: Target player mills cards equal to the sacrificed creature's power."
+}
