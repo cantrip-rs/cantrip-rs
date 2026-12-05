@@ -12,12 +12,7 @@ fn create_an_elephant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
 /// has as the chapter resolves, and each one's power and toughness is read once and fixed (CR 701.10a-b, 608.2h).
 fn double_each_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creatures: Vec<ObjectId> = g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
-    // "Double the power and toughness of each creature you control": one instruction (CR 608.2c).
-    instruction(g, |g| {
-        for creature in creatures {
-            double::power_and_toughness(g, item.object, creature);
-        }
-    });
+    double::power_and_toughness_of_each(g, item.object, &creatures);
     Ok(())
 }
 

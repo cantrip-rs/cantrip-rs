@@ -2,7 +2,8 @@
 //! it has (CR 701.10e, 122.8); to double a creature's power is to give it +X/+0 for the power X it has now, a negative
 //! power getting -X/-0 (CR 701.10a-c); to double a player's life total is to gain or lose life until it is twice what it
 //! was (CR 701.10d). Bristly Bill, Spine Sower, Court of Garenbrig and Scythecat Cub double +1/+1 counters; Legion
-//! Leadership doubles power; Epic Fight and World War Hulk double power and toughness; Live Long and Prosper doubles a
+//! Leadership doubles power; Epic Fight and World War Hulk double power and toughness, Roar of Endless Song and Unnatural
+//! Growth those of each creature you control; Live Long and Prosper doubles a
 //! life total.
 
 use cantrip_api::*;
@@ -71,4 +72,24 @@ pub fn power_and_toughness(g: &mut dyn Game, source: ObjectId, creature: ObjectI
     let chars = g.chars(creature);
     let (power, toughness) = (chars.power.unwrap_or(0), chars.toughness.unwrap_or(0));
     g.add_effect(source, creature, EffectKind::Pump(power, toughness), Duration::EndOfTurn);
+}
+
+/// "Double the power and toughness of each creature you control until end of turn" over `creatures` (CR 701.10a-b), one
+/// instruction (CR 608.2c): the doubling begins to apply to all of them at once, so every creature's power and toughness is
+/// read before any is doubled (CR 608.2h) - one creature's doubling never changes what another's is read as, where its
+/// power or toughness depends on the first one's. A negative value gives as much less (CR 701.10c). Roar of Endless Song,
+/// Unnatural Growth and Zopandrel, Hunger Dominus print it.
+pub fn power_and_toughness_of_each(g: &mut dyn Game, source: ObjectId, creatures: &[ObjectId]) {
+    let pumps: Vec<(ObjectId, i32, i32)> = creatures
+        .iter()
+        .map(|&id| {
+            let chars = g.chars(id);
+            (id, chars.power.unwrap_or(0), chars.toughness.unwrap_or(0))
+        })
+        .collect();
+    instruction(g, |g| {
+        for (creature, power, toughness) in pumps {
+            g.add_effect(source, creature, EffectKind::Pump(power, toughness), Duration::EndOfTurn);
+        }
+    });
 }
