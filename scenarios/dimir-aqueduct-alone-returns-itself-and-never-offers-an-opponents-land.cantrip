@@ -1,6 +1,6 @@
 # "Return a land you control to its owner's hand": with no other land the Aqueduct must return itself (the
-# trigger is not optional), and Bot2's Swamp is not a candidate, so no question is asked (`! Bot1.Choose`). Played on turn
-# one and again on turn three, it ends in hand both times; nothing of Bot1's is on the battlefield.
+# trigger is not optional): choosing no land is refused, Bot2's Swamp is no candidate, and the Aqueduct itself is chosen.
+# Played on turn one and again on turn three, it ends in hand both times; nothing of Bot1's is on the battlefield.
 
 [Bot1 Deck]
 Dimir Aqueduct
@@ -15,7 +15,9 @@ Bot1.Hand.Dimir Aqueduct.Play
 Bot2.Hand.Swamp.Play
 [T3 Bot1.Main1]
 Bot1.Hand.Dimir Aqueduct.Play
-! Bot1.Choose
+! Bot1.Choose()
+! Bot1.Choose(Bot2.Battlefield.Swamp)
+Bot1.Choose(Dimir Aqueduct)
 [T3 Bot1.Main2]
 
 [Expect]

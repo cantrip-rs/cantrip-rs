@@ -1,6 +1,6 @@
 # "Return a land you control to its owner's hand" is chosen as the trigger resolves and the Turf itself is a land you
-# control (CR 603.6a): played as Bot1's first land it is the only one, so it goes straight back to hand and Bot1 has
-# played a land this turn all the same. The land drop was spent: a Forest cannot be played too.
+# control (CR 603.6a): played as Bot1's first land it is the only one - choosing no land is refused - so it goes back to
+# hand and Bot1 has played a land this turn all the same. The land drop was spent: a Forest cannot be played too.
 
 [Bot1 Deck]
 Gruul Turf
@@ -13,6 +13,8 @@ Mountain x15
 
 [Actions]
 Bot1.Hand.Gruul Turf.Play
+! Bot1.Choose()
+Bot1.Choose(Gruul Turf)
 [T1 Bot1.Main2]
 ! Bot1.Hand.Forest.Play
 

@@ -1,6 +1,6 @@
 # "Return a land you control to its owner's hand" is not a target and not optional: with Boros Garrison as the only land
-# Bot1 controls, it must return itself (CR 603.3, 608.2d). Nothing is chosen (a single candidate asks no question),
-# and the Garrison is back in hand. The control, a choice among two lands, is boros-garrison-enters-tapped-and-returns-a-land-to-hand.
+# Bot1 controls, it must return itself (CR 603.3, 608.2d): the lone candidate is still asked, choosing no land is refused,
+# and the Garrison is chosen and back in hand. The control, a choice among two lands, is boros-garrison-enters-tapped-and-returns-a-land-to-hand.
 
 [Bot1 Deck]
 Boros Garrison
@@ -11,7 +11,8 @@ Plains x20
 
 [Actions]
 Bot1.Hand.Boros Garrison.Play
-! Bot1.Choose
+! Bot1.Choose()
+Bot1.Choose(Boros Garrison)
 [Bot1.Main2]
 
 [Expect]

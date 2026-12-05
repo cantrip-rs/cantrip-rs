@@ -1,6 +1,6 @@
 # Orzhov Basilica's "return a land you control to its owner's hand" is not optional and the land itself may be the one: played as
-# Bot1's first land (CR 603.6a, the trigger is put on the stack after it enters), it has no other land to return and goes back
-# to the hand, and the land drop of the turn is used. Played again on turn 3, it can then be kept: the Plains played in
+# Bot1's first land (CR 603.6a, the trigger is put on the stack after it enters), it has no other land to return (choosing no land is
+# refused) and goes back to the hand, and the land drop of the turn is used. Played again on turn 3, it can then be kept: the Plains played in
 # between returns.
 
 [Bot1 Deck]
@@ -16,6 +16,8 @@ Swamp x15
 Bot1.Hand.Orzhov Basilica.Play
 Bot1.Pass
 Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Orzhov Basilica)
 [T1 Bot1.Main2]
 ? Bot1.Battlefield.Count = 0
 ? Bot1.LandsPlayed = 1
