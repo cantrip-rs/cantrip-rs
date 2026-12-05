@@ -1464,6 +1464,12 @@ pub struct UnlessPaysPrompt {
     /// that X, and `IncreaseX` and `DecreaseX` among the options change it.
     pub choosing_x: bool,
     pub x: i32,
+    /// While `ChoosingX`, the most X may be where the text bounds it ("X can't be greater than the amount of life you gained
+    /// this turn", CR 107.3f): `IncreaseX` is not among the options once `X` is there. Absent where nothing bounds X but what
+    /// the payer can pay. An X the text defines (CR 107.3c) is not chosen at all: `ChoosingX` is false and `Total` is the
+    /// cost at it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub most_x: Option<i32>,
     /// "You may pay {G} up to three times", "any number of times" (CR 603.12a): the number of times is chosen as it is paid,
     /// `X` the number so far (from 1), `Total` the cost that many times over, and `IncreaseX` and `DecreaseX` among the
     /// options change it within 1 to `MostTimes` - 0 for any number of times.

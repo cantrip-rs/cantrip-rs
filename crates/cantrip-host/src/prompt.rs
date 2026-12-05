@@ -1092,7 +1092,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 ..Default::default()
             })
         }
-        RequestKind::UnlessPays { source, subject, total, remaining, life, life_payable, question, options, x, times, removes, evidence } => PromptPayload::UnlessPaysPromptMessage(UnlessPaysPrompt {
+        RequestKind::UnlessPays { source, subject, total, remaining, life, life_payable, question, options, x, x_most, times, removes, evidence } => PromptPayload::UnlessPaysPromptMessage(UnlessPaysPrompt {
             remaining_snow: remaining.snow,
             player,
             source: source_handle(game, handles, *source),
@@ -1114,6 +1114,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             // "You may pay {X}" (CR 107.3f): X is chosen as it is paid, raised and lowered by the options.
             choosing_x: x.is_some() && times.is_none(),
             x: x.map_or(0, |x| x as i32),
+            // "X can't be greater than N" (CR 107.3f): the most X may be chosen as; no raise is offered past it.
+            most_x: x_most.filter(|_| x.is_some() && times.is_none()).map(wire),
             // "You may pay [cost] up to N times" (CR 603.12a): the number of times is chosen as it is paid.
             choosing_times: times.is_some(),
             most_times: match times {
@@ -2032,6 +2034,27 @@ mod tests {
         assert_eq!(json["Least"], 1); assert_eq!(json["Most"], u32::MAX);
         assert_eq!(json["Heading"], "Put counters"); assert!(json.get("Modes").is_none());
         assert!(json.to_string().len() < 512);
+    }
+    #[test]
+    fn a_bounded_x_sends_its_bound_and_a_defined_x_chooses_nothing() {
+        // "You may pay {X}, where X is less than or equal to ..." (CR 107.3f): the bound goes out as `MostX` while X is
+        // chosen; an X the text defines (CR 107.3c) is no choice, and no bound is sent.
+        static ASK: Question = Question::new("Pay", "pay {cost}?", "", "Pay {cost}", "Don't pay");
+        let (game, hand) = game_with(&["Forest"]);
+        let unless = |x: Option<u32>, x_most: Option<u32>, total: u32| Request { id: 1, player: PlayerId(0), may_cancel: false,
+            kind: RequestKind::UnlessPays { source: hand[0], subject: hand[0], total: ManaCost { generic: total, ..ManaCost::ZERO },
+                remaining: ManaCost::ZERO, life: 0, life_payable: true, question: &ASK, options: Vec::new(), x, x_most, times: None,
+                removes: None, evidence: false } };
+        let (payload, _) = prompt(&game, &unless(Some(2), Some(3), 2), &mut HandleSpace::new()).unwrap();
+        let PromptPayload::UnlessPaysPromptMessage(p) = payload else { panic!("a payment") };
+        assert!(p.choosing_x);
+        assert_eq!((p.x, p.most_x), (2, Some(3)));
+        assert!(serde_json::to_string(&p).unwrap().contains(r#""MostX":3"#));
+        let (payload, _) = prompt(&game, &unless(None, None, 2), &mut HandleSpace::new()).unwrap();
+        let PromptPayload::UnlessPaysPromptMessage(p) = payload else { panic!("a payment") };
+        assert!(!p.choosing_x);
+        assert_eq!((p.most_x, p.total.as_str()), (None, "{2}"));
+        assert!(!serde_json::to_string(&p).unwrap().contains("MostX"));
     }
     #[test]
     fn wide_number_small_range_control_retains_the_modes_wire_shape() {

@@ -530,7 +530,13 @@ pub enum RequestKind {
     /// life (false once a mana ability has cost the life the payment needed). `x` is the X chosen so far when the cost is
     /// "{X}" and the payer chooses X as they pay it ("you may pay {X}", CR 107.3f): `total` is then the cost at that X (its
     /// {X} as that much generic mana), `IncreaseX` and
-    /// `DecreaseX` among the options change it, and paying pays that X. `None` for a cost with no X.
+    /// `DecreaseX` among the options change it, and paying pays that X. `None` for a cost with no X, and for an X the text
+    /// defines ("where X is the number of +1/+1 counters on it", CR 107.3c): the cost keeps its {X}, but there is nothing to
+    /// choose, and `total` is the cost at that X.
+    ///
+    /// `x_most` is the most the payer may choose X as where the text bounds it ("X can't be greater than the amount of life
+    /// you gained this turn", CR 107.3f): `IncreaseX` is not offered once X is there. `None` where nothing in the text bounds
+    /// X - it is then raised as far as the payer could pay it - and for a question that chooses no X.
     ///
     /// `times` is `Some(most)` for a cost the payer "may pay up to [most] times" or "any number of times"
     /// (`ANY_NUMBER_OF_TIMES`), as one payment whose number is chosen as it is paid (CR 603.12a): `x` is then the number of
@@ -553,6 +559,7 @@ pub enum RequestKind {
         question: &'static Question,
         options: Vec<ActionOption>,
         x: Option<u32>,
+        x_most: Option<u32>,
         times: Option<u32>,
         removes: Option<CounterKind>,
         evidence: bool,

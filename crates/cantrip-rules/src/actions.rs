@@ -19421,7 +19421,7 @@ pub fn payable_life(cx: &Cx, player: PlayerId) -> i32 {
 /// Whether it was paid.
 pub fn may_pay(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: &Cost, question: &'static Question) -> R<bool> {
     let x = (cost.mana.x > 0).then_some(0);
-    Ok(pay_during_resolution(cx, payer, source, subject, cost, question, x, None, Paying::Other)?.is_some())
+    Ok(pay_during_resolution(cx, payer, source, subject, cost, question, x, ANY_X, None, Paying::Other)?.is_some())
 }
 
 /// `may_pay` whose "exile it" (`Cost::exile_self`) exiles `with` together with `source`: every object a merged permanent
@@ -19430,7 +19430,7 @@ pub fn may_pay(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId
 pub fn may_pay_exiling(cx: &mut Cx, payer: PlayerId, source: ObjectId, with: &[ObjectId], cost: &Cost, question: &'static Question) -> R<bool> {
     let x = (cost.mana.x > 0).then_some(0);
     let before = cx.cursor;
-    let result = pay_during_resolution_inner(cx, payer, source, source, with, cost, question, x, None, Paying::Other);
+    let result = pay_during_resolution_inner(cx, payer, source, source, with, cost, question, x, ANY_X, None, Paying::Other);
     published_payment(cx, payer, source, before, &result);
     if result.is_ok() { cx.judge_if_due(); }
     Ok(result?.is_some())
@@ -19439,22 +19439,32 @@ pub fn may_pay_exiling(cx: &mut Cx, payer: PlayerId, source: ObjectId, with: &[O
 /// The cumulative upkeep keyword's payment (CR 702.24a), distinguishable for restricted mana (CR 106.6).
 pub fn may_pay_cumulative_upkeep(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: &Cost, question: &'static Question) -> R<bool> {
     let x = (cost.mana.x > 0).then_some(0);
-    Ok(pay_during_resolution(cx, payer, source, subject, cost, question, x, None, Paying::CumulativeUpkeep)?.is_some())
+    Ok(pay_during_resolution(cx, payer, source, subject, cost, question, x, ANY_X, None, Paying::CumulativeUpkeep)?.is_some())
 }
 
 /// `may_pay` for a cost whose variable part's size the payer sets as they pay it (`VariableCost::DiscardOneOrMore`): how many
 /// it took, or `None` declined.
 pub fn may_pay_counted(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: &Cost, question: &'static Question) -> R<Option<u32>> {
-    pay_during_resolution(cx, payer, source, subject, cost, question, None, None, Paying::Other)
+    pay_during_resolution(cx, payer, source, subject, cost, question, None, ANY_X, None, Paying::Other)
 }
 
-/// "You may pay {X}" as a spell or ability resolves (CR 118.12, 608.2d), X chosen by the payer as they pay it, since the
-/// text does not define it (CR 107.3f): one question (`RequestKind::UnlessPays` with its `x`) raises and lowers X, makes mana
-/// (CR 605.3a), and pays {X} once the pool covers it, or declines. Any X may be chosen, 0 included (paying {0} is still
-/// paying, CR 118.5). The X paid, or `None` when the payer declined: "when you do" (CR 603.12) asks whether it was paid, and
-/// "X" afterwards is the X paid. `cost` is the cost with its {X} (and any other mana or life beside it).
-pub fn may_pay_x(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: &Cost, question: &'static Question) -> R<Option<u32>> {
-    pay_during_resolution(cx, payer, source, subject, cost, question, Some(0), None, Paying::Other)
+/// "You may pay {X}" and "unless [payer] pays {X}" as a spell or ability resolves (CR 118.12, 608.2d), the cost keeping its
+/// {X} whatever X is (`PayX`): it is paid as the cost it is, so mana that may be spent only on costs that contain {X} may pay
+/// it (Rosheen Meanderer's ruling), and a number of generic mana is never put in its place.
+///
+/// Where the text leaves X to the payer (`PayX::Chosen`, CR 107.3f), one question (`RequestKind::UnlessPays` with its `x`)
+/// raises and lowers X, makes mana (CR 605.3a), and pays {X} once the pool covers it, or declines. Any X may be chosen from 0
+/// up (paying {0} is still paying, CR 118.5), no higher than the text's bound where it has one ("X can't be greater than
+/// ...": `x_most`, and no raise offered past it). Where the text defines X (`PayX::Is`, CR 107.3c), the X is that number and
+/// the payer chooses only whether to pay - as where the bound leaves X nothing to choose. The X paid, or `None` when the payer
+/// declined: "if you do" and "when you do" (CR 118.12, 603.12) ask whether it was paid, and "X" afterwards is the X paid.
+/// `cost` is the cost with its {X} (and any other mana or life beside it).
+pub fn may_pay_x(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: &Cost, x: PayX, question: &'static Question) -> R<Option<u32>> {
+    let range = match x {
+        PayX::Chosen { most } => (0, most),
+        PayX::Is(n) => (n, Some(n)),
+    };
+    pay_during_resolution(cx, payer, source, subject, cost, question, Some(range.0), range, None, Paying::Other)
 }
 
 /// "You may pay [mana] up to `most` times" (`ANY_NUMBER_OF_TIMES`: "any number of times") as a spell or ability resolves
@@ -19469,13 +19479,19 @@ pub fn may_pay_times(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: Ob
         return Ok(0);
     }
     let cost = Cost { mana, ..Cost::NONE };
-    Ok(pay_during_resolution(cx, payer, source, subject, &cost, question, Some(1), Some(most), Paying::Other)?.unwrap_or(0))
+    Ok(pay_during_resolution(cx, payer, source, subject, &cost, question, Some(1), ANY_X, Some(most), Paying::Other)?.unwrap_or(0))
 }
 
+/// The range of an X chosen as a resolving payment is paid (`x_range`) where the text says nothing of it: from 0, with no
+/// bound but what the payer can pay.
+const ANY_X: (u32, Option<u32>) = (0, None);
+
 /// The payment `may_pay`, `may_pay_x` and `may_pay_times` ask: with `x` the X chosen so far for a cost with an {X}, else
-/// none (a cost without one has an X of 0). With `times` (`Some(most)`), `x` is instead how many times the cost's mana is
-/// paid, 1 to `most`, and the mana paid is that many times over (`ManaCost::times`). What was paid: the X or the number of
-/// times (0 for a cost with neither), or `None` declined.
+/// none (a cost without one has an X of 0). `x_range` is the least X may be and the most, where the text bounds it (`PayX`):
+/// a least that is also the most leaves nothing to choose - an X the text defines (CR 107.3c) - and the payer is asked only
+/// whether to pay. With `times` (`Some(most)`), `x` is instead how many times the cost's mana is paid, 1 to `most`, and the
+/// mana paid is that many times over (`ManaCost::times`). What was paid: the X or the number of times (0 for a cost with
+/// neither), or `None` declined.
 ///
 /// Every part of the cost is paid as a cost is (CR 118.3, 118.12): mana abilities may be activated while the payer is asked
 /// (CR 605.3a), then the payer chooses what the other parts take - the permanents, cards and counters, tapped permanents
@@ -19490,11 +19506,12 @@ fn pay_during_resolution(
     cost: &Cost,
     question: &'static Question,
     x: Option<u32>,
+    x_range: (u32, Option<u32>),
     times: Option<u32>,
     purpose: Paying,
 ) -> R<Option<u32>> {
     let before = cx.cursor;
-    let result = pay_during_resolution_inner(cx, payer, source, subject, &[], cost, question, x, times, purpose);
+    let result = pay_during_resolution_inner(cx, payer, source, subject, &[], cost, question, x, x_range, times, purpose);
     published_payment(cx, payer, source, before, &result);
     // A completed payment procedure, including declining it, is a rules instruction boundary. Any non-event state
     // changes made while paying must be judged before the resolving effect continues (CR 603.8, 601.2g-h, 118.12).
@@ -19524,6 +19541,7 @@ fn pay_during_resolution_inner(
     cost: &Cost,
     question: &'static Question,
     mut x: Option<u32>,
+    (x_least, x_most): (u32, Option<u32>),
     times: Option<u32>,
     purpose: Paying,
 ) -> R<Option<u32>> {
@@ -19532,6 +19550,9 @@ fn pay_during_resolution_inner(
     if !resolution_parts(cost) {
         return Ok(None);
     }
+    // Where the least X may be is also the most - an X the text defines (CR 107.3c) - the payer chooses no X, and the
+    // question shows none: only whether to pay the cost at it.
+    let x_chosen = x.is_some() && (times.is_some() || x_most != Some(x_least));
     // CR 701.67a-b: a waterbend cost is mana paid with the rest, which the payer may tap untapped artifacts and creatures for
     // ({1} each, only for its generic mana, `Helpers::waterbend`): its mana joins the total, and it stays named for the payment.
     let folded;
@@ -19644,9 +19665,12 @@ fn pay_during_resolution_inner(
                 options.push(ActionOption::simple(ActionKind::DecreaseX));
             }
         } else if let Some(n) = x
+            && x_chosen
             && (may_become || cost.pay_x_life || cost.variable.is_some())
         {
-            let more = match counter_limit {
+            // X no higher than the text lets it be ("X can't be greater than ...", `PayX::Chosen`; CR 107.3f), and below
+            // that bound no higher than what pays it can reach:
+            let more = x_most.is_none_or(|most| n < most) && match counter_limit {
                 Some(Some(limit)) => n < limit,
                 Some(None) => false,
                 // Collect evidence X no further than the graveyard could pay (CR 701.59b), counted as collect evidence is.
@@ -19659,16 +19683,19 @@ fn pay_during_resolution_inner(
             if more {
                 options.push(ActionOption::simple(ActionKind::IncreaseX));
             }
-            if n > 0 {
+            if n > x_least {
                 options.push(ActionOption::simple(ActionKind::DecreaseX));
             }
         }
         options.push(ActionOption::simple(ActionKind::DeclineCost));
+        // The X the payer is choosing, if they are choosing one: an X the text defines is shown in the cost, not chosen.
+        let shown_x = x.filter(|_| x_chosen);
         // A counter count is X's when the X removes counters from the source: the payer reads what X removes, not mana.
-        let removes = match cost.variable { Some(VariableCost::RemoveAnyNumberOfCounters(kind)) if x.is_some() => Some(kind), _ => None };
+        let removes = match cost.variable { Some(VariableCost::RemoveAnyNumberOfCounters(kind)) if shown_x.is_some() => Some(kind), _ => None };
         // A collect evidence X is X's too: the payer reads the evidence X collects, not mana.
-        let evidence = cost.collect_evidence_x && x.is_some();
-        let ask = RequestKind::UnlessPays { source, subject, total, remaining, life, life_payable, question, options, x, times, removes, evidence };
+        let evidence = cost.collect_evidence_x && shown_x.is_some();
+        let shown_most = x_most.filter(|_| x_chosen && times.is_none());
+        let ask = RequestKind::UnlessPays { source, subject, total, remaining, life, life_payable, question, options, x: shown_x, x_most: shown_most, times, removes, evidence };
         let answer = cx.ask_core(payer, ask, false)?;
         let Answer::Act(action) = answer else { return Ok(None) };
         match action.kind {

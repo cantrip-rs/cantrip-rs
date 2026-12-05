@@ -15,8 +15,24 @@ fn fixed(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
 }
 fn variable(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
     g.add_mana(item.controller, Mana::C, 3);
-    if let Some(x) = g.may_pay_x(item.controller, item.object, item.object, of_mana(mana("{X}")), &ASK)? {
+    if let Some(x) = g.may_pay_x(item.controller, item.object, item.object, of_mana(mana("{X}")), PayX::ANY, &ASK)? {
         g.gain_life(item.controller, i32::try_from(x).expect("test payment fits life"));
+    }
+    Ok(())
+}
+/// "You may pay {X}, where X is less than or equal to 2" (CR 107.3f): the core's own bound, with three mana to pay more.
+fn at_most_two(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
+    g.add_mana(item.controller, Mana::C, 3);
+    if let Some(x) = g.may_pay_x(item.controller, item.object, item.object, of_mana(mana("{X}")), PayX::up_to(2), &ASK)? {
+        g.gain_life(item.controller, i32::try_from(x).expect("test payment fits life"));
+    }
+    Ok(())
+}
+/// "You may pay {X}, where X is 2" (CR 107.3c): nothing to choose; paying gains 2 more than X, declining nothing.
+fn exactly_two(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
+    g.add_mana(item.controller, Mana::C, 3);
+    if let Some(x) = g.may_pay_x(item.controller, item.object, item.object, of_mana(mana("{X}")), PayX::Is(2), &ASK)? {
+        g.gain_life(item.controller, 2 + i32::try_from(x).expect("test payment fits life"));
     }
     Ok(())
 }
@@ -36,7 +52,7 @@ fn bounded(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
         if x > 0 { options.push(ActionOption::simple(ActionKind::DecreaseX)); }
         let answer = g.ask(item.controller, RequestKind::UnlessPays {
             source: item.object, subject: item.object, total: ManaCost::ZERO, remaining: ManaCost::ZERO,
-            life: 0, life_payable: true, question: &ASK, options, x: Some(x), times: None, removes: None, evidence: false,
+            life: 0, life_payable: true, question: &ASK, options, x: Some(x), x_most: Some(2), times: None, removes: None, evidence: false,
         })?;
         match answer {
             Answer::Act(action) if action.kind == ActionKind::IncreaseX => x += 1,
@@ -54,11 +70,13 @@ static FIXED: CardDef = CardDef {
 static VARIABLE: CardDef = CardDef { name: "Variable Payment", spell: spell(&[], variable), ..FIXED };
 static TIMES: CardDef = CardDef { name: "Repeated Payment", spell: spell(&[], times), ..FIXED };
 static BOUNDED: CardDef = CardDef { name: "Bounded Payment", spell: spell(&[], bounded), ..FIXED };
+static AT_MOST_TWO: CardDef = CardDef { name: "At Most Two Payment", spell: spell(&[], at_most_two), ..FIXED };
+static EXACTLY_TWO: CardDef = CardDef { name: "Exactly Two Payment", spell: spell(&[], exactly_two), ..FIXED };
 static FILLER: CardDef = CardDef { name: "Payment Filler", oracle: true, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 
 fn play(name: &str, actions: &str, life: i32) -> Result<(), ScriptFailure> {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    let table = TABLE.get_or_init(|| CardTable::new([&FIXED, &VARIABLE, &TIMES, &BOUNDED, &FILLER]));
+    let table = TABLE.get_or_init(|| CardTable::new([&FIXED, &VARIABLE, &TIMES, &BOUNDED, &AT_MOST_TWO, &EXACTLY_TWO, &FILLER]));
     let text = format!("[Bot1 Deck]\n{name}\nPayment Filler x19\n[Bot2 Deck]\nPayment Filler x20\n[Actions]\nBot1.Hand.{name}.Cast\nBot1.Pass\nBot2.Pass\n{actions}\n[T1 Bot1.Main2]\n[Expect]\nBot1.Life = {life}\n");
     run_on(&GameScript::parse(&text, "payment-x-refusal").unwrap(), table).map(|_| ())
 }
@@ -100,6 +118,19 @@ fn a_malformed_refused_x_is_an_error() {
 fn an_explicit_x_cannot_be_silently_ignored_on_an_ordinary_payment() {
     let failure = play("Fixed Payment", "Bot1.PayCost(X: 1)", 21).expect_err("no X choice");
     assert!(failure.message.contains("does not choose X"), "{}", failure.report);
+}
+#[test]
+fn a_bounded_x_is_said_and_refused_past_its_bound() {
+    // "Pay X = 2" is said `PayCost(X: 2)`; X 3 is past the bound though three mana could pay it.
+    play("At Most Two Payment", "! Bot1.PayCost(X: 3)\nBot1.PayCost(X: 2)", 22).unwrap();
+    let failure = play("At Most Two Payment", "Bot1.PayCost(X: 3)", 23).expect_err("X stops at 2");
+    assert!(failure.message.contains("cannot be chosen as 3"), "{}", failure.report);
+    play("At Most Two Payment", "Bot1.PayCost", 20).unwrap();
+}
+#[test]
+fn a_defined_x_is_paid_with_a_bare_pay_cost_and_has_no_x_choice() {
+    play("Exactly Two Payment", "! Bot1.PayCost(X: 1)\n! Bot1.PayCost(X: 2)\nBot1.PayCost", 24).unwrap();
+    play("Exactly Two Payment", "Bot1.Decline", 20).unwrap();
 }
 #[test]
 fn a_bare_refusal_still_checks_the_payment_option_itself() {

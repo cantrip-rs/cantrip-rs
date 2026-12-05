@@ -20,7 +20,7 @@ const EXILE: Question = Question::new("ExileTokens", "exile tokens created with 
 /// The number removed is the cost paid, including zero (CR 118.11, 118.12).
 fn make_tokens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let cost = Cost { variable: Some(VariableCost::RemoveAnyNumberOfCounters(CounterKind::PlusOne)), ..Cost::NONE };
-    if let Some(n) = g.may_pay_x(item.controller, item.object, item.object, cost, &REMOVE)? {
+    if let Some(n) = g.may_pay_x(item.controller, item.object, item.object, cost, PayX::ANY, &REMOVE)? {
         g.end_sentence();
         let card = g.card_id(&TETRAVITE);
         // By count: the counters removed can be more than a creation makes (doubled counters), never a list that long.

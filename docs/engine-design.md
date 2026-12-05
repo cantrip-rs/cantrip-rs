@@ -1536,7 +1536,11 @@ and a choice given up is undone and the payer asked again. The parts only a spel
 craft's materials, a granted ability's "sacrifice the permanent that gives it") are never paid. The whole is paid together,
 and "if they do" asks whether they paid (CR 118.12). "You may pay {X}" where the text leaves X to the payer (CR 107.3f) is `Game::may_pay_x`
 (`actions::may_pay_x`): the same question with its `x`, raised and lowered (`IncreaseX`, `DecreaseX`) while mana is made, any
-X from 0 up, and the X paid is what it returns, for "when you do" to carry (Fire Lord Sozin). A variable source-counter
+X from 0 up, and the X paid is what it returns, for "when you do" to carry (Fire Lord Sozin). Its `PayX` says what the text
+says of X: `PayX::up_to(n)` stops the raise at the text's bound ("X can't be greater than ...", Well of Lost Dreams, Shanna,
+Purifying Blade; `UnlessPays::x_most`), and `PayX::Is(n)` is an X the text defines (CR 107.3c: Primordial Ooze's counters,
+Syncopate's X) - paid at it, no X to choose. Either way the cost stays `{X}`, a cost that contains {X} (Rosheen Meanderer's
+ruling), never `generic(n)`. A variable source-counter
 removal uses the available-counter bound shared with storage-land activations (`source_counter_x_limit`), including
 fixed removals and repeated components. Its count is not capped by the mana-X picker, and a counter-only payment
 offers no mana abilities. Paying zero still returns `Some(0)`; declining returns `None`. "You may pay {G} up to three

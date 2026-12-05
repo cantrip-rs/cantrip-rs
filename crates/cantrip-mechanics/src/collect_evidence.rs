@@ -24,7 +24,7 @@ pub fn may_collect_evidence<const N: u32>(g: &mut dyn Game, item: &StackItem) ->
 /// Guilty ruling). The X collected, or `None` when they declined: "when you do" (CR 603.12) is whether it is `Some`, and a
 /// reflexive ability that reads X is given it (`Game::reflexive_trigger_counted`). Incinerator of the Guilty prints it.
 pub fn may_collect_evidence_x(g: &mut dyn Game, item: &StackItem, question: &'static Question) -> Result<Option<u32>, Suspend> {
-    g.may_pay_x(item.controller, item.object, item.object, Cost { collect_evidence_x: true, ..Cost::NONE }, question)
+    g.may_pay_x(item.controller, item.object, item.object, Cost { collect_evidence_x: true, ..Cost::NONE }, PayX::ANY, question)
 }
 
 const COLLECT_EVIDENCE: Question = Question::new("CollectEvidence", "collect evidence?", "", "Collect evidence", "Don't collect evidence");

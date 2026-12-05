@@ -498,12 +498,14 @@ pub(crate) fn ask_of(
             question,
             options: os,
             x,
+            x_most: bound,
             ..
         } => {
             source = r(*s);
             let x_most = match x {
-                // `total` is the cost at the X so far, its {X} as generic mana: what is left over pays more X.
-                Some(n) => mana_available(game, request.player).saturating_sub(total.mana_value()) + *n,
+                // `total` is the cost at the X so far, its {X} as generic mana: what is left over pays more X - and no
+                // more than the card's text lets X be ("X can't be greater than ...").
+                Some(n) => (mana_available(game, request.player).saturating_sub(total.mana_value()) + *n).min(bound.unwrap_or(u32::MAX)),
                 None => 0,
             };
             AskKind::UnlessPays {

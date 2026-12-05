@@ -184,6 +184,8 @@ mod cost_parts_tests;
 #[cfg(test)]
 mod pay_times_tests;
 #[cfg(test)]
+mod resolution_x_bound_tests;
+#[cfg(test)]
 mod protection_qualities_tests;
 #[cfg(test)]
 mod aura_sparing_protection_tests;
@@ -4064,8 +4066,8 @@ impl cantrip_api::Game for Cx<'_> {
         actions::may_pay_cumulative_upkeep(self, payer, source, subject, &cost, question).map_err(|_| Suspend)
     }
 
-    fn may_pay_x(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: Cost, question: &'static Question) -> Result<Option<u32>, Suspend> {
-        actions::may_pay_x(self, payer, source, subject, &cost, question).map_err(|_| Suspend)
+    fn may_pay_x(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: Cost, x: PayX, question: &'static Question) -> Result<Option<u32>, Suspend> {
+        actions::may_pay_x(self, payer, source, subject, &cost, x, question).map_err(|_| Suspend)
     }
 
     fn may_pay_counted(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: Cost, question: &'static Question) -> Result<Option<u32>, Suspend> {

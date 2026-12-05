@@ -34,7 +34,7 @@ fn cx(g: &mut RulesGame) -> Cx<'_> {
 fn action(kind: ActionKind) -> Answer { Answer::Act(Action::of(&ActionOption::simple(kind))) }
 fn offered(amount: i32, chosen: u32, cost: &Cost) -> Vec<ActionOption> {
     let (mut g,source)=position(amount,vec![]);
-    assert_eq!(pay_during_resolution(&mut cx(&mut g),YOU,source,source,cost,&ASK,Some(chosen),None,Paying::Other),Err(crate::Stop::Suspend));
+    assert_eq!(pay_during_resolution(&mut cx(&mut g),YOU,source,source,cost,&ASK,Some(chosen),ANY_X,None,Paying::Other),Err(crate::Stop::Suspend));
     let RequestKind::UnlessPays { options, .. }=&g.pending().unwrap().kind else { panic!("payment question") };
     options.clone()
 }
@@ -56,7 +56,7 @@ fn resolving_counter_choice_ends_at_the_available_counters_including_fixed_costs
 fn fixed_removals_beyond_the_counters_leave_no_payment_to_ask() {
     let (mut g,source)=position(1,vec![]);
     let cost=COUNTERS.and(remove_counters(CounterKind::Charge,2));
-    assert_eq!(may_pay_x(&mut cx(&mut g),YOU,source,source,&cost,&ASK),Ok(None),"no X pays a cost of two fixed counters from one");
+    assert_eq!(may_pay_x(&mut cx(&mut g),YOU,source,source,&cost,PayX::ANY,&ASK),Ok(None),"no X pays a cost of two fixed counters from one");
     assert!(g.pending().is_none());
     assert_eq!(g.state.obj(source).counters(CounterKind::Charge),1);
     let cx=cx(&mut g);
@@ -76,7 +76,7 @@ fn available_counter_counts_are_not_limited_by_the_mana_x_picker() {
 fn chosen_counters_are_paid_and_returned_without_changing_the_sources_cast_x() {
     let mut answers=vec![action(ActionKind::IncreaseX);3];answers.push(action(ActionKind::PayCost));
     let (mut g,source)=position(3,answers);
-    assert_eq!(may_pay_x(&mut cx(&mut g),YOU,source,source,&COUNTERS,&ASK),Ok(Some(3)));
+    assert_eq!(may_pay_x(&mut cx(&mut g),YOU,source,source,&COUNTERS,PayX::ANY,&ASK),Ok(Some(3)));
     assert_eq!(g.state.obj(source).counters(CounterKind::Charge),0);
     assert_eq!(g.state.obj(source).x,9);
     assert!(g.log.iter().any(|r|matches!(r.event,Event::CountersRemoved { object, amount:3, .. } if object==source)));
@@ -85,7 +85,7 @@ fn chosen_counters_are_paid_and_returned_without_changing_the_sources_cast_x() {
 fn paying_zero_and_declining_are_distinct_and_remove_no_counters() {
     for (kind,result) in [(ActionKind::PayCost,Some(0)),(ActionKind::DeclineCost,None)] {
         let (mut g,source)=position(0,vec![action(kind)]);
-        assert_eq!(may_pay_x(&mut cx(&mut g),YOU,source,source,&COUNTERS,&ASK),Ok(result));
+        assert_eq!(may_pay_x(&mut cx(&mut g),YOU,source,source,&COUNTERS,PayX::ANY,&ASK),Ok(result));
         assert_eq!(g.state.obj(source).counters(CounterKind::Charge),0);
         assert!(!g.log.iter().any(|r|matches!(r.event,Event::CountersRemoved { .. })));
     }
@@ -97,7 +97,7 @@ fn departed_and_phased_out_sources_cannot_supply_their_old_counters() {
         let (mut g,source)=position(3,vec![]);
         if phased { crate::phasing::phase_out(&mut cx(&mut g),&[source],None,false); }
         else { crate::ops::move_to(&mut cx(&mut g),source,Zone::graveyard(YOU)); }
-        assert_eq!(pay_during_resolution(&mut cx(&mut g),YOU,source,source,&COUNTERS,&ASK,Some(0),None,Paying::Other),Err(crate::Stop::Suspend));
+        assert_eq!(pay_during_resolution(&mut cx(&mut g),YOU,source,source,&COUNTERS,&ASK,Some(0),ANY_X,None,Paying::Other),Err(crate::Stop::Suspend));
         let RequestKind::UnlessPays { options, .. }=&g.pending().unwrap().kind else { panic!("payment question") };
         assert!(!options.iter().any(|o|o.kind==ActionKind::IncreaseX),"last-known counters cannot be paid");
     }

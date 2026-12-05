@@ -2459,7 +2459,7 @@ pub fn sacrifice_this_unless_pay(g: &mut dyn Game, item: &StackItem, payment: Co
 /// Tester of the Tangential, Fire Lord Sozin and Wildborn Preserver print it; `question` is the card's own wording of the payment.
 pub fn may_pay_x_then_when_you_do(g: &mut dyn Game, item: &StackItem, card: &'static CardDef, question: &'static Question, subject: Target) -> Result<(), Suspend> {
     let you = item.controller;
-    if let Some(x) = g.may_pay_x(you, item.object, item.object, cost("{X}"), question)? {
+    if let Some(x) = g.may_pay_x(you, item.object, item.object, cost("{X}"), PayX::ANY, question)? {
         let this = g.card_id(card);
         g.reflexive_trigger_counted(item.object, you, AbilityRef::delayed(this, 0), subject, x);
     }

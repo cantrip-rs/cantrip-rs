@@ -590,6 +590,7 @@ mod guard_tests {
                     option(ActionKind::DeclineCost, a),
                 ],
                 x: None,
+                x_most: None,
                 times: None,
                 removes: None,
                 evidence: false,

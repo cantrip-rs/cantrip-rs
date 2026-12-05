@@ -2326,13 +2326,17 @@ pub trait Game: Query {
     fn may_pay_exiling(&mut self, payer: PlayerId, source: ObjectId, with: &[ObjectId], cost: crate::card::Cost, question: &'static Question) -> Result<bool, Suspend>;
     /// Pay the cumulative upkeep cost while its keyword ability resolves (CR 702.24a, 106.6).
     fn may_pay_cumulative_upkeep(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: crate::card::Cost, question: &'static Question) -> Result<bool, Suspend>;
-    /// "You may pay {X}" (CR 118.12, 608.2d) where the text leaves X to the payer (CR 107.3f): X chosen as it is paid, in one
-    /// question that raises and lowers it and makes mana, any X from 0 up. `cost` is the cost with its {X}
-    /// (`cost("{X}")`), and `question` what paying does, as for `may_pay`. The X paid, or `None` when the payer declined:
-    /// "when you do" asks whether it was paid (CR 603.12), and a reflexive ability that reads X is given it
-    /// (`reflexive_trigger_counted`). A variable source-counter removal chooses only counters actually available,
-    /// including fixed removals in the same cost; it asks for no mana abilities unless the cost also includes mana.
-    fn may_pay_x(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: crate::card::Cost, question: &'static Question) -> Result<Option<u32>, Suspend>;
+    /// "You may pay {X}" and "unless [payer] pays {X}" (CR 118.12, 608.2d), the cost keeping its {X} whatever X is (`PayX`).
+    /// Where the text leaves X to the payer (`PayX::Chosen`, CR 107.3f), X is chosen as it is paid, in one question that
+    /// raises and lowers it and makes mana: any X from 0 up, and no higher than the text's bound where it has one ("X can't
+    /// be greater than ..."). Where the text defines X (`PayX::Is`, CR 107.3c: "where X is the number of +1/+1 counters on
+    /// it"), the payer pays it at that X or declines. `cost` is the cost with its {X} (`cost("{X}")`), and `question` what
+    /// paying does, as for `may_pay`. The X paid - 0 included, which is still paying (CR 118.5) - or `None` when the payer
+    /// declined or could not pay: "if you do" and "when you do" ask whether it was paid (CR 118.12, 603.12), and a reflexive
+    /// ability that reads X is given it (`reflexive_trigger_counted`). A variable source-counter removal chooses only
+    /// counters actually available, including fixed removals in the same cost; it asks for no mana abilities unless the
+    /// cost also includes mana.
+    fn may_pay_x(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: crate::card::Cost, x: crate::card::PayX, question: &'static Question) -> Result<Option<u32>, Suspend>;
     /// `may_pay` for a cost with a part whose size the payer sets as they pay it ("you may discard one or more land cards",
     /// `VariableCost::DiscardOneOrMore`): how many that part took, or `None` when the payer declined - the "that many" of a
     /// reflexive "when you do" (CR 603.12, `reflexive_trigger_counted`).
