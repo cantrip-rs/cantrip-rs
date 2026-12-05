@@ -35,6 +35,7 @@ import re
 import subprocess
 import sys
 
+import cr
 import scryfall
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -57,6 +58,7 @@ CARDS = os.path.join(ROOT, "crates", "cantrip-cards", "src", "cards")
 MECHANICS = os.path.join(ROOT, "crates", "cantrip-mechanics", "src")
 API = os.path.join(ROOT, "crates", "cantrip-api", "src")
 SUBTYPES = os.path.join(ROOT, "crates", "cantrip-state", "src", "subtypes.rs")
+VOCAB = os.path.join(ROOT, "crates", "cantrip-state", "src", "vocab.rs")
 ORACLE_BUILD = os.path.join(ROOT, "crates", "cantrip-oracle", "build.rs")
 CONSTRUCTED = ["standard", "pioneer", "modern", "legacy", "vintage", "pauper", "commander"]
 LEVELS = ["exact", "numbers", "types"]
@@ -373,9 +375,97 @@ def _crate_sources():
     return _sources
 
 
-def mechanics_for(keyword):
-    """Where a keyword is defined: a cantrip-mechanics module named for it, else a public function, constant,
-    re-export or CardDef field of that name in cantrip-mechanics or cantrip-api ("ward", "equip", "convoke")."""
+def _read(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def _pascal(stem):
+    return "".join(w.capitalize() for w in stem.split("_"))
+
+
+def _camel(stem):
+    pascal = _pascal(stem)
+    return pascal[:1].lower() + pascal[1:]
+
+
+_built = {}
+
+
+def _oracle_build():
+    """What crates/cantrip-oracle/build.rs reads from a content JSON and writes into a card's definition: the
+    `flag("...")` keys (`"improvise": true`), the `.get("...")` keys (`"meld": {...}`), the CardDef fields it writes
+    (`    pay_with: ...`), the content keywords it turns into `Keyword::...` (KEYWORDS), and its source, for the string
+    literals it matches in the content's keywords ("Riot", "Toxic N")."""
+    if not _built:
+        src = _read(ORACLE_BUILD)
+        block = re.search(r"const KEYWORDS[^=]*=\s*\[(.*?)\];", src, re.S)
+        _built.update(src=src, flags=set(re.findall(r'flag\("(\w+)"\)', src)), gets=set(re.findall(r'\.get\("(\w+)"\)', src)),
+                      writes=set(re.findall(r'"    (\w+): ', src)),
+                      keywords=set(re.findall(r'"(\w+)"', block.group(1))) if block else set())
+    return _built
+
+
+def _core_keyword_variants():
+    """The variants of cantrip-state's `Keyword`, the keywords the core plays."""
+    block = re.search(r"pub enum Keyword \{(.*?)^\}", _read(VOCAB), re.S | re.M)
+    return set(re.findall(r"^\s*(\w+) = \d+,", block.group(1), re.M)) if block else set()
+
+
+_fields = {}
+
+
+def _card_def_fields():
+    """{field: (path, crate::module, type, doc)} of what a card's definition holds: CardDef's fields, and the fields of a
+    struct one of them holds (`pay_with: PayWith { improvise }`; `Cost { emerge }` when several fields hold it), each by
+    the path a card writes it at, with its doc comment (a nested field's struct's doc too)."""
+    if _fields:
+        return _fields
+    structs = {}
+    for (crate, module), src in _crate_sources().items():
+        for m in re.finditer(r"((?:^///[^\n]*\n)*)(?:^#\[[^\n]*\n)*^pub struct (\w+)(?:<[^>{]*>)? \{\n(.*?)^\}", src, re.M | re.S):
+            fields = {f: (kind, doc) for doc, f, kind in
+                      re.findall(r"((?:^[ \t]*///[^\n]*\n)*)^[ \t]*pub (\w+): (.*?),?[ \t]*(?://[^\n]*)?$", m.group(3), re.M)}
+            structs.setdefault(m.group(2), (f"{crate}::{module.rstrip(':')}", m.group(1), fields))
+    where, _, card = structs.get("CardDef", ("", "", {}))
+    holders = collections.defaultdict(list)
+    for field, (kind, _) in card.items():
+        held = re.fullmatch(r"(?:Option<)?(\w+)>?", kind)
+        if held and held.group(1) in structs and held.group(1) != "CardDef":
+            holders[held.group(1)].append(field)
+    for name, fields in holders.items():
+        inner_where, struct_doc, inner = structs[name]
+        for sub, (kind, doc) in inner.items():
+            # By the CardDef field that holds it only where the oracle build writes that field: a struct held by a
+            # field may be used elsewhere too (`Cost`, in a `ways` entry as much as in `additional_cost`).
+            held_at = [f for f in fields if f in _oracle_build()["writes"]]
+            path = f"{held_at[0]}: {name} {{ {sub} }}" if len(held_at) == 1 else f"{name} {{ {sub} }}"
+            _fields.setdefault(sub, (path, inner_where, kind, doc + struct_doc))
+    for field, (kind, doc) in card.items():  # CardDef's own fields win over a field of the same name inside one of them
+        _fields[field] = (field, where, kind, doc)
+    return _fields
+
+
+_card_sources = []
+
+
+def _card_setting(pattern):
+    """The first implemented card whose Rust file matches `pattern`, as its file name, or None."""
+    if not _card_sources:
+        _card_sources.extend((f, _read(os.path.join(CARDS, f))) for f in sorted(os.listdir(CARDS)) if f.endswith(".rs"))
+    return next((f for f, src in _card_sources if re.search(pattern, src)), None)
+
+
+def mechanics_for(keyword, fields=True):
+    """Where a keyword is defined, said the way a card gets it: a cantrip-mechanics module named for it, else a public
+    function, constant or re-export of that name in cantrip-mechanics or cantrip-api ("ward", "equip"), else a core
+    `Keyword` the oracle build reads from the content JSON's keywords, else a field of the card's definition whose doc
+    cites the keyword's rule - written by the oracle build from the content JSON ("improvise": true) or else set in the
+    card's Rust file (`rebound: true`) - else a core `Keyword` the card's Rust file lists (split second). A field of any
+    other struct (an attack's `defender`, a search's `reveal`) is not the keyword's home and is never named."""
     stem = file_stem(keyword)
     if not stem:
         return None
@@ -383,18 +473,63 @@ def mechanics_for(keyword):
         return f"cantrip_mechanics::{stem}"
     name = r"(" + stem.upper() + r"|" + stem + r")\b"
     item = re.compile(r"pub (?:(?:const )?fn|static|const|use [\w:]+::) ?" + name + r"(?!::)")
-    field = re.compile(r"^\s*pub " + stem + r": ", re.M)
     for (crate, module), src in _crate_sources().items():
         m = item.search(src)
         if m:
             return f"{crate}::{module}{m.group(1)}"
-    for (crate, module), src in _crate_sources().items():
-        if field.search(src):
-            return (f"the `{stem}` field ({crate}::{module.rstrip(':')}), set in the card's Rust file (`{stem}: Some(..)`, as an"
-                    f" implemented card with it does): the content JSON and the oracle build don't carry it")
-    if "_" in stem:  # "Empower Jace" is empower's
-        return mechanics_for(stem.split("_")[0])
+    if fields:
+        found = _card_home(keyword, stem)
+        if found:
+            return found
+    if "_" in stem:  # "Empower Jace" is empower's - its module or function, never a field that shares the first word
+        return mechanics_for(stem.split("_")[0], fields=False)  # ("Split Second" is not `split`, "Aura Swap" not `aura`)
     return None
+
+
+def _cites(doc, keyword):
+    """Whether a doc comment is about the keyword: it cites the keyword's rule (CR 702.126, never 702.12 for 702.126),
+    or, for a keyword the rules have no section of, names it."""
+    found = cr.section(keyword.replace("_", " "))
+    if found:
+        return re.search(r"(?<![\d.])" + re.escape(found[0]) + r"(?![\d])", doc) is not None
+    return re.search(r"\b" + re.escape(keyword.replace("_", " ")) + r"\b", doc, re.I) is not None
+
+
+def _card_home(keyword, stem):
+    """A keyword that is a field of a card's definition or a core `Keyword`, said where a card gets it, or None. A field
+    counts only when its doc cites the keyword's rule: `OpeningHandAction::counter` (a counter it enters with) is not
+    the keyword action counter, nor an attack's `defender` the keyword defender."""
+    build, pascal = _oracle_build(), _pascal(stem)
+    core = pascal in _core_keyword_variants()
+    if core and pascal in build["keywords"]:
+        return f"core keyword Keyword::{pascal} (\"{pascal}\" in the content JSON's keywords, which the oracle build reads; no code)"
+    found = _card_def_fields().get(stem)
+    if not found or not _cites(found[3], keyword):
+        if not core:
+            return None
+        example = _card_setting(r"\bKeyword::" + pascal + r"\b")
+        return (f"core keyword Keyword::{pascal}, which the oracle build does not read from the content JSON: the card's Rust "
+                f"file lists it (`keywords: Keywords::of(&[Keyword::{pascal}])`" +
+                (f", as {example} does)" if example else "; no implemented card does yet)"))
+    path, where, kind, _ = found
+    top = path.split(":")[0]
+    key = next((k for k in (stem, _camel(stem)) if k in build["flags"]), None)
+    if key:
+        return (f"\"{key}\": true in the content JSON, which the oracle build (crates/cantrip-oracle/build.rs) makes the "
+                f"card's `{path}` ({where}); no code")
+    if top in build["writes"]:
+        source = next((f"the content JSON's \"{k}\"" for k in (stem, _camel(stem)) if k in build["gets"]), None)
+        if source is None and f"\"{pascal} " in build["src"]:
+            source = f"\"{pascal} N\" in the content JSON's keywords"
+        elif source is None and f"\"{pascal}\"" in build["src"]:
+            source = f"\"{pascal}\" in the content JSON's keywords"
+        return (f"{source or 'the content JSON'}, which the oracle build (crates/cantrip-oracle/build.rs) makes the card's "
+                f"`{top}` field ({where}); no code")
+    value = "true" if kind == "bool" else "Some(..)" if kind.startswith("Option<") else ".."
+    example = _card_setting(r"\b" + stem + r": (?!false\b|None\b|0\b)")
+    return (f"the `{path}` field ({where}), set in the card's Rust file (`{stem}: {value}`" +
+            (f", as {example} does" if example else "; no implemented card sets it yet") +
+            "): the content JSON and the oracle build don't carry it")
 
 
 class Index:
