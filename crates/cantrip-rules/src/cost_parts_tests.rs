@@ -2035,7 +2035,7 @@ fn random_library_cost_is_paid_after_nonrandom_costs() {
     next(&mut g);
     let events = g.events();
     let life = events.iter().position(|r| matches!(r.event, Event::LifeChange { player, delta: -3, .. } if player == YOU)).expect("life was paid");
-    let shuffle = events.iter().position(|r| matches!(r.event, Event::Shuffled { player } if player == YOU)).expect("the library was shuffled");
+    let shuffle = events.iter().position(|r| matches!(r.event, Event::Shuffled { player, .. } if player == YOU)).expect("the library was shuffled");
     assert!(life < shuffle, "the nonrandom cost precedes the random library cost");
     let serial = g.state.stack.last().expect("the activation is on the stack").serial;
     assert_eq!(g.history().ability_cost_objects(serial, 0, CostPart::LibrarySelf).collect::<Vec<_>>(), vec![source]);
@@ -2064,7 +2064,7 @@ fn random_library_cost_waits_when_a_nonrandom_payment_becomes_impossible() {
     assert!(matches!(r.kind, RequestKind::Priority { .. }));
     assert_eq!(g.state.player(YOU).life, 20);
     assert!(g.state.zone(Zone::BATTLEFIELD).contains(&source) && g.state.zone(Zone::BATTLEFIELD).contains(&star));
-    assert!(!g.events()[before..].iter().any(|r| matches!(r.event, Event::Shuffled { player } if player == YOU)));
+    assert!(!g.events()[before..].iter().any(|r| matches!(r.event, Event::Shuffled { player, .. } if player == YOU)));
 }
 
 

@@ -281,7 +281,7 @@ impl Trail {
                 Event::Revealed { card, .. } => format!("revealed {}", name(card)),
                 Event::Looked { player, card } | Event::Shown { player, card } if player == seat => format!("shown {}", name(card)),
                 Event::Looked { player, .. } | Event::Shown { player, .. } => format!("shown to {}", player.0),
-                Event::Shuffled { player } => format!("shuffled {}", player.0),
+                Event::Shuffled { player, .. } => format!("shuffled {}", player.0),
                 Event::Randomized { player, .. } => format!("randomized {}", player.0),
                 Event::TurnedFaceUp { permanent, .. } => format!("face up {}", name(permanent)),
                 Event::ZoneChange { old, new, from, to, .. } => {

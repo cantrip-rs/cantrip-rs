@@ -2,8 +2,10 @@
 //! library it knows them to be, and how many of each card it has seen each opponent hold.
 //!
 //! Only the events say what a seat learnt: a reveal, a look, a question that showed it cards (`Event::Shown`), a card it
-//! saw go into a hidden zone. A shuffle loses the order (`Event::Shuffled`), a random bottom the place
-//! (`Event::Randomized`), a question that showed another player a card the place too (they may have moved it). The
+//! saw go into a hidden zone. A shuffle loses the order (`Event::Shuffled`), but for the cards the move it happened with
+//! put on an end of the library, which stay there (CR 701.24g). A random bottom loses the place (`Event::Randomized`), and
+//! so do a question that showed another player a card (they may have moved it) and an owner's unrevealed arranging of
+//! cards put on an end together (`ZoneChange::arranged`, CR 401.4). The
 //! seat follows a card out of a zone it cannot see only when it knows which one left: a library's card by its place.
 //! Otherwise it can no longer tell which of its cards there is gone, and forgets them; a card it sees leave is taken to
 //! be the one of that name it knew of. So what it knows depends on what it saw, never on which of two alike cards the
@@ -88,7 +90,7 @@ impl Knowledge {
         }
         let before = self.folded;
         for record in &log[self.folded..] {
-            self.fold(game, &record.event);
+            self.fold(game, record);
         }
         self.folded = log.len();
         self.last = log.last().copied();
@@ -126,7 +128,7 @@ impl Knowledge {
     fn of_scratch(game: &Game, seat: PlayerId) -> Knowledge {
         let mut k = Knowledge::new(seat);
         for record in &game.log {
-            k.fold(game, &record.event);
+            k.fold(game, record);
         }
         k.folded = game.log.len();
         k.last = game.log.last().copied();
@@ -161,9 +163,9 @@ impl Knowledge {
         knows_face_as(&game.state, id, |p| self.sees_as(p))
     }
 
-    fn fold(&mut self, game: &Game, event: &Event) {
+    fn fold(&mut self, game: &Game, record: &Record) {
         let s = &game.state;
-        match *event {
+        match record.event {
             // An ability activated from a hand or a library reveals its card too (CR 602.2a: ninjutsu, cycling), recorded
             // as its own reveal.
             Event::Revealed { card, .. } => self.learn(game, card),
@@ -180,16 +182,31 @@ impl Knowledge {
                     *placed = false;
                 }
             }
-            Event::Shuffled { player } => {
+            Event::Shuffled { player, with_move } => {
                 let library = Zone::library(player);
+                // A shuffle that happened with a move leaves the cards that move put on an end of the library where they
+                // were put (CR 701.24g): what was known of where they are still is. Those are the move's records before
+                // this one.
+                let at = |back: u32| (record.serial as usize).checked_sub(back as usize);
+                let moved = with_move.and_then(at).and_then(|at| game.log.get(at..record.serial as usize)).unwrap_or(&[]);
+                let kept = |id: ObjectId| {
+                    moved.iter().any(|r| matches!(r.event, Event::ZoneChange { new, to, shuffled_in: false, .. } if new == id && to == library))
+                };
                 for (&id, placed) in self.known.iter_mut() {
-                    if s.obj(id).zone == library {
+                    if *placed && s.obj(id).zone == library && !kept(id) {
                         *placed = false;
                     }
                 }
             }
             Event::TurnedFaceUp { permanent, .. } => self.see(game, permanent),
-            Event::ZoneChange { old, new, from, to, from_revealed_hand, to_revealed_hand, .. } => self.moved(game, old, new, from, to, from_revealed_hand, to_revealed_hand),
+            Event::ZoneChange { old, new, from, to, from_revealed_hand, to_revealed_hand, arranged, .. } => {
+                self.moved(game, old, new, from, to, from_revealed_hand, to_revealed_hand);
+                // Put on an end of a library with others, in an order its owner chose and didn't reveal (CR 401.4): where
+                // it is, only who sees what the owner sees knows.
+                if arranged && !self.sees_as(to.player) && let Some(placed) = self.known.get_mut(&new) {
+                    *placed = false;
+                }
+            }
             Event::PlayerControlled { player, controller } if controller == player => {
                 self.controllers.remove(&player);
             }

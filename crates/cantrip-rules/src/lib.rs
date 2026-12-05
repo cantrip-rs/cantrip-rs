@@ -2221,9 +2221,15 @@ impl<'a> Cx<'a> {
     /// ability triggers once. `before` is the battlefield before them and the journal's mark then, for look-back
     /// abilities (CR 603.10a).
     pub fn emit_batch(&mut self, events: &[Event], before: Option<settle::Before>) {
+        self.emit_batch_at(events, before);
+    }
+
+    /// `emit_batch`, returning the serial of the batch's first record.
+    pub(crate) fn emit_batch_at(&mut self, events: &[Event], before: Option<settle::Before>) -> usize {
         let start = self.record_batch(events);
         library_visibility::sync(self);
         settle::collect_batch(self, events, before, start);
+        start
     }
 
     /// `player` flips `n` coins together (CR 705.1), each made a result by `natural` from its face (the first face wins, or is

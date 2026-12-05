@@ -39,7 +39,7 @@ pub fn shuffle(state: &mut GameState, zone: Zone) {
 pub fn shuffle_library(cx: &mut Cx, player: PlayerId) {
     crate::library_visibility::conceal(cx, player);
     shuffle_in(cx, Zone::library(player));
-    cx.record(Event::Shuffled { player });
+    cx.record(Event::Shuffled { player, with_move: None });
     crate::library_visibility::sync(cx);
 }
 

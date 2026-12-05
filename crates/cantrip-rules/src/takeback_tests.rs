@@ -229,6 +229,28 @@ static LOT: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn this_to_a_graveyard(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Graveyard) && z.object == asker.source)
+}
+
+fn shuffled_into_library(q: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        z.to = Zone::library(q.obj(z.object).owner);
+        z.shuffle = true;
+    }
+}
+
+/// "{T}, Sacrifice this artifact: Add {R}." and "If this would be put into a graveyard from anywhere, shuffle it into its
+/// owner's library instead." (Blightsteel Colossus's replacement, sacrificed for mana as Phyrexian Altar does.)
+static SHUFFLING_SPHERE: CardDef = CardDef {
+    name: "Takeback Test Shuffling Sphere",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(TAP.and(SACRIFICE_THIS), add(Mana::R), "{T}, Sacrifice this artifact: Add {R}.")],
+    replacements: &[replacement(ReplacementKind::ZoneChange, this_to_a_graveyard, shuffled_into_library, "shuffles it into its owner's library")
+        .own_everywhere()],
+    ..CardDef::BLANK
+};
+
 fn any_creature(q: &dyn Query, _: &Asker, id: ObjectId) -> bool { q.chars(id).is(CardType::Creature) }
 fn giant_creature(q: &dyn Query, _: &Asker, id: ObjectId) -> bool { q.chars(id).name == "Takeback Test Giant" }
 static OVERLAP_OGRE: CardDef = CardDef {
@@ -249,7 +271,7 @@ static DISCARDING_OGRE: CardDef = CardDef {
 
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&FILLER, &MOUNTAIN, &FOREST, &OGRE, &COSTED_OGRE, &CONVOKE_OGRE, &OVERLAP_OGRE, &SPHERE, &LIFE_SPHERE, &PAID_SPHERE, &BOUNCER, &DIAMOND, &GUIDE, &SIGHT, &GIANT, &DEAR_SPHERE, &FILTER, &TITAN, &FICKLE_SPHERE, &DISCARDING_OGRE, &DIE, &COIN, &LOT])));
+        Box::leak(Box::new(CardTable::new([&FILLER, &MOUNTAIN, &FOREST, &OGRE, &COSTED_OGRE, &CONVOKE_OGRE, &OVERLAP_OGRE, &SPHERE, &LIFE_SPHERE, &PAID_SPHERE, &BOUNCER, &DIAMOND, &GUIDE, &SIGHT, &GIANT, &DEAR_SPHERE, &FILTER, &TITAN, &FICKLE_SPHERE, &DISCARDING_OGRE, &DIE, &COIN, &LOT, &SHUFFLING_SPHERE])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     g.verify = true;
@@ -804,6 +826,37 @@ fn a_mana_ability_that_rolled_a_die_is_not_taken_back_with_the_cast() {
     assert!(!g.state.obj(before).tapped && !g.state.obj(after).tapped, "the Mountains are reversed");
     assert_eq!(pool(&g, Mana::R), 1, "the Die's {{R}} stays in the pool");
     assert_eq!(random_results(&g), vec![Event::DieRolled { player: YOU, sides: 20, natural: 17, result: 17 }], "the roll stays, once");
+}
+
+/// A mana ability whose sacrifice a replacement turns into a shuffle into the library (Blightsteel Colossus sacrificed to
+/// Phyrexian Altar) shuffled a library, a random draw: it stays through the take-back, its replay recording what it recorded
+/// - the shuffle names the move it happened with relative to itself, so the replay's events are the original's wherever in
+/// the history they fall (`takeback::same_events`). The Mountains tapped before and after it are reversed.
+#[test]
+fn a_mana_ability_whose_move_shuffled_a_library_is_not_taken_back_with_the_cast() {
+    let mut g = game();
+    let titan = put(&mut g, &TITAN, Zone::hand(YOU));
+    let before = put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    let sphere = put(&mut g, &SHUFFLING_SPHERE, Zone::BATTLEFIELD);
+    let after = put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    put(&mut g, &MOUNTAIN, Zone::BATTLEFIELD);
+    let library = g.state.zone(Zone::library(YOU)).len();
+    cast(&mut g, titan);
+    tap(&mut g, before);
+    tap(&mut g, sphere);
+    tap(&mut g, after);
+    let shuffles = |g: &Game| g.log.iter().filter(|r| matches!(r.event, Event::Shuffled { player: YOU, with_move: Some(_) })).count();
+    assert_eq!(shuffles(&g), 1, "the Sphere's move shuffled the library");
+    cancel(&mut g);
+    assert_eq!(g.state.zone(Zone::hand(YOU)), &[titan], "the Titan is back in the hand");
+    assert!(g.state.stack.is_empty(), "nothing is cast");
+    assert_eq!(in_zone(&g, &SHUFFLING_SPHERE, Zone::BATTLEFIELD), 0, "the Sphere is not reversed");
+    assert_eq!(in_zone(&g, &SHUFFLING_SPHERE, Zone::library(YOU)), 1, "it stays shuffled into the library");
+    assert_eq!(g.state.zone(Zone::library(YOU)).len(), library + 1);
+    assert!(!g.state.obj(before).tapped && !g.state.obj(after).tapped, "the Mountains are reversed");
+    assert_eq!(pool(&g, Mana::R), 1, "the Sphere's {{R}} stays in the pool");
+    assert_eq!(shuffles(&g), 1, "the shuffle stays, once");
 }
 
 /// A coin flipped and a choice made at random for mana stay as they were, drawn again from the generator as the replay

@@ -199,6 +199,16 @@ pub enum Event {
         /// query of a revealing source that may have left. The old and new sides can differ in a simultaneous batch.
         from_revealed_hand: bool,
         to_revealed_hand: bool,
+        /// For a move into a library: the move shuffled it in (CR 701.24a: a replacement's "shuffle it into its owner's
+        /// library instead"), rather than putting it on an end of the library. The library is shuffled once the move is
+        /// done (`Event::Shuffled`, whose `with_move` names the move), and keeps on their ends the cards the same move put
+        /// there (CR 701.24g). False for a card an instruction puts in a library and then shuffles in, as its own act.
+        shuffled_in: bool,
+        /// For a move into a library: it is one of two or more cards the move put on the same end of it together, which
+        /// their owner arranges there in an order they don't reveal (CR 401.4, 730.3a) - before the move is recorded
+        /// (cards a replacement sent there, a merged permanent's) or by the instruction that asked for the move, after it
+        /// (`put_into_library`: on top, on the bottom, or at a depth; at random, `Event::Randomized` follows).
+        arranged: bool,
         /// The object whose replacement effect last changed where it went (CR 614.1a; `ZoneChange::sent_by`), or
         /// `ObjectId::NONE`: a card Kalitas, Traitor of Ghet exiles in place of a death was exiled by Kalitas, not by
         /// whatever destroyed the creature (the record's `cause`).
@@ -607,7 +617,11 @@ pub enum Event {
     /// is replayed, so the history says who has seen which hidden card.
     Shown { player: PlayerId, card: ObjectId },
     /// `player`'s library was shuffled (CR 701.24): whatever anyone knew of where its cards were is gone. Recorded only.
-    Shuffled { player: PlayerId },
+    /// `with_move` is a shuffle that happened at the same time as a move (CR 701.24g: a replacement shuffling a card in):
+    /// how many records before this one the move's records begin - relative, never a place in the history, so the same
+    /// action records the same event wherever it is recorded. The cards that move put on an end of the library
+    /// (`ZoneChange` into it, not `shuffled_in`) keep their place through it, and whatever was known of where they are.
+    Shuffled { player: PlayerId, with_move: Option<u32> },
     /// `card` was put on the bottom of `player`'s library in a random order (CR 401.4): nobody knows where among the
     /// others it went. Recorded only.
     Randomized { player: PlayerId, card: ObjectId },
@@ -822,7 +836,7 @@ impl Event {
             | Event::CrimeCommitted { player, .. }
             | Event::GameLost { player, .. }
             | Event::Shown { player, .. }
-            | Event::Shuffled { player }
+            | Event::Shuffled { player, .. }
             | Event::Randomized { player, .. }
             | Event::PlayerControlled { player, .. }
             | Event::RingBearerChosen { player, .. }
