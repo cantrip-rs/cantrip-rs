@@ -194,6 +194,17 @@ fn legendary_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// "Target legendary creature" (CR 115.1, 205.4a), whoever controls it. Karakas and Yoshimaru, Beloved Companion print it.
 pub const LEGENDARY_CREATURE: TargetSpec = target(legendary_creature_filter);
 
+fn legendary_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    legendary_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "Target legendary creature you control" (CR 115.1, 205.4a, 109.5): a creature on the battlefield, as the layers give it now,
+/// with the legendary supertype, under the ability's controller; checked again as the ability resolves (CR 608.2b), and only
+/// then (Blackblade Reforged's ruling: a creature that stops being legendary later keeps the Equipment). Mirkwood Spider and
+/// Mithril Coat's enters trigger print it, and so does "Equip legendary creature" (CR 702.6c): Wrecking Ball Arm and Blackblade
+/// Reforged.
+pub const LEGENDARY_CREATURE_YOU_CONTROL: TargetSpec = target(legendary_creature_you_control_filter);
+
 fn creature_with_toughness_four_or_greater_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).toughness.is_some_and(|v| v >= 4))
 }

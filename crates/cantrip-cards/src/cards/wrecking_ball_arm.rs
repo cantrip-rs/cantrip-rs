@@ -1,6 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::statics::base_pt;
 use cantrip_mechanics::attach::{attached_object, equip, equip_quality};
+use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
 /// The equipped creature: what the Equipment is attached to while it is still that creature (CR 301.5a).
@@ -15,16 +16,9 @@ fn evasion(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectI
     q.obj(source).attached_to != Some(attacker) || q.chars(blocker).power.is_some_and(|p| p > 2)
 }
 
-fn legendary_creature_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if q.is_on_battlefield(id) && q.controller(id) == asker.controller && {
-        let c = q.chars(id);
-        c.is(CardType::Creature) && c.supertypes.legendary
-    })
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        equip_quality(mana("{3}"), &[target(legendary_creature_you_control)], "Equip legendary creature {3}"),
+        equip_quality(mana("{3}"), &[targets::LEGENDARY_CREATURE_YOU_CONTROL], "Equip legendary creature {3}"),
         equip(mana("{7}"), "Equip {7}"),
     ],
     statics: &[
