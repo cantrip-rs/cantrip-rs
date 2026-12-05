@@ -1,0 +1,55 @@
+# Emergence Zone. On turn 1 Bot1 taps it for {C} (the pool holds exactly that, CR 605.1a), and then it cannot be activated
+# for its other ability with that {C} and two Moxen to pay: {T} is part of the cost, and a tapped land cannot pay it (CR 602.2b, 601.2h). On turn 3 Bot1 activates it
+# in its upkeep off Mox Pearl's {W} (the pool is empty after). The permission covers spells cast later that turn whatever was
+# in the hand when it began (CR 611.2c): Boltwave, a sorcery drawn in the draw step, is cast there (CR 702.8a, 601.3). It
+# covers spells only: the Island in hand still cannot be played in the upkeep (a land is played, never cast, CR 305.1).
+# It lasts for that turn only (CR 514.2): on Bot2's upkeep of turn 4 the sorcery Duress, in hand since turn 1, cannot be cast.
+
+[Bot1 Deck]
+Emergence Zone
+Mox Pearl
+Mox Ruby
+Mox Jet
+Duress
+Island
+Island
+Boltwave
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Emergence Zone.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Emergence Zone.Activate(Ability: Add)
+? Bot1.Mana = {C}
+! Bot1.Battlefield.Emergence Zone.Activate(Ability: Sacrifice)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Emergence Zone.Activate(Ability: Sacrifice)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Duress; Island; Island
+! Bot1.Hand.Island.Play
+[T3 Bot1.Draw]
+? Bot1.Hand = Boltwave; Duress; Island; Island
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boltwave.Cast
+? Step = Draw
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T4 Bot2.Upkeep]
+! Bot1.Hand.Duress.Cast(Bot2)
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Hand = Duress; Island; Island
+Bot1.Graveyard = Boltwave; Emergence Zone

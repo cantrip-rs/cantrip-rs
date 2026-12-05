@@ -1,0 +1,58 @@
+# Emergence Zone: "{1}, {T}, Sacrifice this land: You may cast spells this turn as though they had flash." On Bot2's upkeep
+# (turn 2) Bot1 cannot cast its sorcery Duress (CR 307.5). It taps Mox Pearl for exactly {W} and activates the Zone: the pool is
+# empty after the activation (the cost is one generic mana) and the Zone is in the graveyard (sacrificed as a cost, CR 602.2b,
+# 601.2h, 701.21) while the ability waits on the stack. As it resolves the permission begins (CR 702.8a, 601.3, 611.2c): it is Bot1's
+# alone, so Bot2, with the {R} of its Simian Spirit Guide in its pool to pay, still cannot cast its sorcery Boltwave on its own
+# upkeep. Bot1 then casts, on the opponent's upkeep, a sorcery
+# (Duress) and a creature (Llanowar Elves) on top of it while it waits on the stack; both resolve, Duress taking Bot2's
+# Lightning Bolt. The permission outlives the land sacrificed to pay for it.
+
+[Bot1 Deck]
+Emergence Zone
+Mox Pearl
+Mox Jet
+Mox Emerald
+Duress
+Llanowar Elves
+Island
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Boltwave
+Simian Spirit Guide
+Mountain x20
+
+[Actions]
+Bot1.Hand.Emergence Zone.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Upkeep]
+! Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Emergence Zone.Activate(Ability: Sacrifice)
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Graveyard = Emergence Zone
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Simian Spirit Guide.Activate
+? Bot2.Mana = {R}
+! Bot2.Hand.Boltwave.Cast
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 2
+? Step = Upkeep
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Turn = 2
+Step = Upkeep
+Stack.Count = 0
+Bot1.Hand = Island
+Bot1.Battlefield.Llanowar Elves.Types = Creature
+Bot1.Graveyard = Duress; Emergence Zone
+Bot2.Graveyard = Lightning Bolt
