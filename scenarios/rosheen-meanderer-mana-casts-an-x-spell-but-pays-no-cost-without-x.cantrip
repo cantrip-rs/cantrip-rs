@@ -1,0 +1,45 @@
+# Rosheen Meanderer: "{T}: Add {C}{C}{C}{C}. Spend this mana only on costs that contain {X}." (CR 605.1a, 106.6, 107.3).
+# Cast on turn 1 off Black Lotus's red and Lotus Petal's, Rosheen taps on turn 3 for four colorless mana limited to costs
+# with {X} - the pool holds exactly that, and Bot1 has no other mana. Sol Ring's {1} has no {X}, so it can't be cast with
+# that mana though there is plenty of it; Walking Ballista's {X}{X} does, and it is cast with X 2 for all four, the pool
+# then empty and the Ballista with two counters. On turn 5 Rosheen's mana again pays nothing without {X}: not Walking
+# Ballista's "{4}: Put a +1/+1 counter" (an activation cost with none) and not Sol Ring.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Rosheen Meanderer
+Sol Ring
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Rosheen Meanderer.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rosheen Meanderer.Activate
+? Bot1.Mana = {C}{C}{C}{C} (XCosts)
+! Bot1.Hand.Sol Ring.Cast(Mana: short)
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Rosheen Meanderer.Activate
+? Bot1.Mana = {C}{C}{C}{C} (XCosts)
+! Bot1.Battlefield.Walking Ballista.Activate(Ability: {4}; Mana: short)
+! Bot1.Hand.Sol Ring.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Rosheen Meanderer.Tapped = true
+Bot1.Battlefield = Rosheen Meanderer; Walking Ballista

@@ -1,0 +1,45 @@
+# Rosheen Meanderer's mana pays an activated ability's cost that contains {X} (CR 602.2b, 107.3): Shark Typhoon's cycling
+# {X}{1}{U} with X 0, the {1} paid with Rosheen's colorless mana - not the {X} part, which is nothing - and the {U} with the
+# Island's (the rulings: "even if you've chosen an X of 0", "any part of a cost that contains {X}"). Three of the four are
+# left, and two of them go to another cost, Walking Ballista's {X}{X} at X 1 ("You don't have to spend all four mana on the
+# same cost"), leaving one.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Rosheen Meanderer
+Island
+Shark Typhoon
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Rosheen Meanderer.Cast
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rosheen Meanderer.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shark Typhoon.Activate(Ability: Cycling; X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {C}{C}{C} (XCosts)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Shark Typhoon; Lotus Petal; Black Lotus
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {C} (XCosts)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Island.Tapped = true

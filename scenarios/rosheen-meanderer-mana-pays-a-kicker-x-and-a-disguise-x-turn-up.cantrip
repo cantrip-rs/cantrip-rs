@@ -1,0 +1,61 @@
+# Rosheen Meanderer's mana on two more costs that contain {X} (its rulings: "A spell's total cost includes ... any additional
+# costs (such as kicker)"; "costs for special actions (such as morph)"; CR 601.2f, 702.33a, 116.2b, 702.168d). On turn 3
+# Bot1 taps Rosheen and an Island and casts Thieving Skydiver kicked with X 1: its total {1}{U} and kicker {X} come to
+# {2}{U}, and kicked it contains {X}, so Rosheen's mana pays the {2} - two of its four are left - and the Skydiver takes Bot2's
+# Mox Pearl (mana value 0). On turn 5 Rosheen and Mox Pearl pay for turning Aurelia's Vindicator, cast face down on turn 1,
+# face up for its disguise {X}{3}{W} with X 1: Rosheen's four pay the {1} and the {3}, the Mox the {W}, and the pool is
+# empty; the Vindicator exiles Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Rosheen Meanderer
+Black Lotus
+Aurelia's Vindicator
+Island
+Thieving Skydiver
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Rosheen Meanderer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Aurelia's Vindicator.Cast(Ability: Disguise)
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rosheen Meanderer.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thieving Skydiver.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana = {C}{C} (XCosts)
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Types = Artifact
+[T5 Bot1.Main1]
+Bot1.Battlefield.Rosheen Meanderer.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: disguise cost; X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Aurelia's Vindicator.Power = 4
+Bot1.Battlefield.Thieving Skydiver.Power = 2

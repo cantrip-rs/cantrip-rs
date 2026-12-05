@@ -1,0 +1,69 @@
+# Rosheen Meanderer's mana pays "a cost you're asked to pay as part of the resolution of a spell or ability" when that cost
+# contains {X} (its ruling; CR 118.12, 107.3c). Bot1 casts Sol Ring off an Island; Bot2 answers with Mana Leak, "unless its
+# controller pays {3}": Bot1 taps Rosheen, but that {3} has no {X}, so its four mana can't pay it and Bot1 declines - Sol Ring
+# is countered. With two of the four Bot1 then casts Walking Ballista with X 1; Bot2 casts Power Sink with X 1 on it,
+# "unless its controller pays {X}" at that X: Rosheen's mana pays that {X}, and the Ballista resolves with one counter, one
+# of Rosheen's mana left.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Rosheen Meanderer
+Island
+Sol Ring
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Island
+Mana Leak
+Power Sink
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Rosheen Meanderer.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Mana Leak.Cast(Stack.Sol Ring)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Rosheen Meanderer.Activate
+? Bot1.Mana = {C}{C}{C}{C} (XCosts)
+! Bot1.PayCost
+Bot1.Decline
+? Bot1.Graveyard.Sol Ring.Colors =
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {C}{C} (XCosts)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Power Sink.Cast(Stack.Walking Ballista; X: 1)
+Bot2.Pass
+Bot1.Pass
+Bot1.PayCost
+? Bot1.Mana = {C} (XCosts)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Island.Tapped = true
+Bot2.Graveyard = Power Sink; Mana Leak

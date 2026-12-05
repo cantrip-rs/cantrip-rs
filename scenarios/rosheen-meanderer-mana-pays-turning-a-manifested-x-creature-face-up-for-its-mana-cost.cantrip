@@ -1,0 +1,47 @@
+# Rosheen Meanderer's mana pays for turning a manifested card face up for its mana cost when that mana cost has {X} (its
+# rulings: "costs for special actions (such as morph)", "even if you've chosen an X of 0"; CR 116.2b, 701.40b, 107.3h: the
+# {X} is 0 there, and still an {X} of the cost). On turn 1 Bot1 manifests Jacked Rabbit ({X}{1}{W}) with Manifest Dread. On
+# turn 3 it taps Rosheen for four colorless mana limited to costs that contain {X} and Mox Pearl for {W}, and turns the
+# Rabbit face up for {1}{W}: Rosheen's mana pays the {1} - nothing else in the pool can - the Mox the {W}, three of Rosheen's
+# are left, and the Rabbit is a 1/2 with no counters.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Rosheen Meanderer
+Mox Emerald
+Mox Pearl
+Manifest Dread
+Island
+Jacked Rabbit
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Rosheen Meanderer.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Manifest Dread.Cast
+Bot1.Arrange(Jacked Rabbit | Island)
+Bot1.Pass
+? Bot1.Battlefield..FaceDown = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rosheen Meanderer.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W} {C}{C}{C}{C} (XCosts)
+Bot1.Battlefield.#1.Activate
+? Bot1.Mana = {C}{C}{C} (XCosts)
+
+[Expect]
+Bot1.Battlefield.Jacked Rabbit.FaceDown = (absent)
+Bot1.Battlefield.Jacked Rabbit.Power = 1
+Bot1.Battlefield.Jacked Rabbit.Toughness = 2

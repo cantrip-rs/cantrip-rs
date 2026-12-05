@@ -1,0 +1,8 @@
+{
+  "name": "Rosheen Meanderer",
+  "manaCost": "{3}{R/G}",
+  "type": "Legendary Creature — Giant Shaman",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{T}: Add {C}{C}{C}{C}. Spend this mana only on costs that contain {X}."
+}
