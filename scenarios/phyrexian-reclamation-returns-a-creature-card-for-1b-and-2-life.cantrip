@@ -1,0 +1,83 @@
+# Phyrexian Reclamation {B}, an enchantment: "{1}{B}, Pay 2 life: Return target creature card from your graveyard to your
+# hand." Cast off a Lotus Petal sacrificed for {B}, which leaves an artifact card - a card of another kind - in Bot1's
+# graveyard. On turn 2 Bot2's Pyroclasm kills both of Bot1's Ornithopters and Bot2's own, so each graveyard holds a creature
+# card. Bot1 plays a Swamp on turn 3, and in Bot2's turn-4 upkeep (no timing restriction: CR 117.1b, activated at instant
+# speed) the Lotus Petal and Bot2's Ornithopter
+# are refused as targets (CR 115.1, the target filter: a creature card in your graveyard), then the ability is activated twice
+# in the one turn, each off a pool of exactly {W}{B} and {B}{B} checked empty right after (one less {1} would leave mana there),
+# each paying 2 life (CR 119.4: 20 - 2 - 2 = 16). Both Ornithopters return to Bot1's hand; the Petal and Bot2's Ornithopter stay.
+
+[Bot1 Deck]
+Phyrexian Reclamation
+Lotus Petal
+Ornithopter
+Ornithopter
+Mox Jet
+Mox Jet
+Mox Pearl
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Ornithopter
+Pyroclasm
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: B)
+Bot1.Hand.Phyrexian Reclamation.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Battlefield.Phyrexian Reclamation.Activate(Bot1.Graveyard.Lotus Petal)
+! Bot1.Battlefield.Phyrexian Reclamation.Activate(Bot2.Graveyard.Ornithopter)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Phyrexian Reclamation.Activate(Bot1.Graveyard.Ornithopter#1)
+? Bot1.Mana =
+? Bot1.Life = 18
+? Turn = 4
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Phyrexian Reclamation.Activate(Bot1.Graveyard.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 16
+Bot1.Hand = Ornithopter; Ornithopter
+Bot1.Graveyard = Lotus Petal
+Bot2.Graveyard = Ornithopter; Pyroclasm
+Bot1.Battlefield.Phyrexian Reclamation.Types = Enchantment
+Bot1.Battlefield.Phyrexian Reclamation.ManaValue = 1

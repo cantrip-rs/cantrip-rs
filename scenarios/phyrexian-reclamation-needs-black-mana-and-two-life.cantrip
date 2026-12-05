@@ -1,0 +1,77 @@
+# Phyrexian Reclamation's cost "{1}{B}, Pay 2 life" pinned from below. Bot1 starts on 3 life. Bot2's Pyroclasm puts both of
+# Bot1's Ornithopters in its graveyard on turn 2. In Bot2's end step Bot1's only black source, a Mox Jet, was tapped in the
+# upkeep (its mana long gone), so a Mox Pearl and a Mox Emerald - two mana, neither black - cannot pay {1}{B}: the ability is
+# not offered (`Mana: short`). On turn 3 it is paid with the Jet and the Pearl (the pool checked empty after), Bot1 goes to
+# 1 life and gets an Ornithopter back; then, with a Swamp and the Emerald untapped to pay {1}{B}, it is no longer offered:
+# 2 life cannot be paid from 1 (CR 119.4). The other Ornithopter stays in the graveyard.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Phyrexian Reclamation
+Lotus Petal
+Ornithopter
+Ornithopter
+Mox Jet
+Mox Pearl
+Mox Emerald
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Pyroclasm
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: B)
+Bot1.Hand.Phyrexian Reclamation.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+! Bot1.Battlefield.Phyrexian Reclamation.Activate(Bot1.Graveyard.Ornithopter; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Phyrexian Reclamation.Activate(Bot1.Graveyard.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 1
+! Bot1.Battlefield.Phyrexian Reclamation.Activate(Bot1.Graveyard.Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 1
+Bot1.Hand = Ornithopter
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard.Ornithopter.Power = 0
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false
