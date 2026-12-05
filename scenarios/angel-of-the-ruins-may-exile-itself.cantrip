@@ -1,0 +1,42 @@
+# Angel of the Ruins' "up to two target artifacts and/or enchantments" has no "other": the Angel, an artifact creature,
+# may target itself, and it and Mox Jet are exiled together (CR 115.1, 701.13a). One object may not fill both targets of
+# the one "target" (CR 601.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Ruby
+Mox Emerald
+Mox Jet
+Angel of the Ruins
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Angel of the Ruins.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Mox Jet; Mox Jet)
+Bot1.Target(Angel of the Ruins; Mox Jet)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Exile = Angel of the Ruins; Mox Jet
+Bot1.Battlefield = Mana Crypt; Mox Emerald; Mox Ruby

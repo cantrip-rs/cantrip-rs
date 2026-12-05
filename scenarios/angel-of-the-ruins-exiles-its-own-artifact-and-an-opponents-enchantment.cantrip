@@ -1,0 +1,75 @@
+# Angel of the Ruins, cast for exactly {5}{W}{W}, enters and exiles up to two target artifacts and/or enchantments
+# (CR 701.13a, 608.2b): its controller's own Mox Jet and Bot2's Flood go together, while Bot2's Savannah Lions, a
+# creature that is neither, may not be targeted, nor may a third target be added. On turn 1 seven mana with only one white source (Mox Pearl) cannot cast
+# it; on turn 3, with a Plains, the pool of exactly {C}{C}{W}{W}{U}{B}{G} pays it and is checked empty, with Mox Ruby
+# still untapped (a dearer cost would have tapped it). Bot2's Mox Sapphire, a legal target not chosen, stays. The Angel
+# has flying.
+
+[Bot1 Deck]
+Angel of the Ruins
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mana Crypt
+Plains x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Mox Sapphire
+Flood
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+! Bot1.Hand.Angel of the Ruins.Cast(Mana: short)
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Angel of the Ruins.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Target(Savannah Lions)
+! Bot1.Target(Mox Jet; Flood; Bot2.Battlefield.Mox Sapphire)
+Bot1.Target(Mox Jet; Flood)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Angel of the Ruins.Keywords = Flying
+Bot1.Battlefield.Angel of the Ruins.Types = Artifact; Creature
+Bot1.Battlefield.Angel of the Ruins.Subtypes = Angel
+Bot1.Battlefield.Angel of the Ruins.Power = 5
+Bot1.Battlefield.Angel of the Ruins.Toughness = 7
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Exile = Flood; Mox Jet
+Bot1.Battlefield = Angel of the Ruins; Mana Crypt; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Plains
+Bot2.Battlefield = Mox Sapphire; Plains; Savannah Lions

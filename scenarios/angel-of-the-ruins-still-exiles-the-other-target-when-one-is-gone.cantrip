@@ -1,0 +1,45 @@
+# Angel of the Ruins' enters ability targets Lotus Petal and Mox Jet; in response Bot1 sacrifices the Petal for mana, so
+# that target is illegal as the ability resolves and Mox Jet is still exiled (CR 608.2b). The Petal is in the
+# graveyard, sacrificed, not exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Mox Ruby
+Lotus Petal
+Angel of the Ruins
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Angel of the Ruins.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Lotus Petal; Mox Jet)
+Bot1.Battlefield.Lotus Petal.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Exile = Mox Jet
+Bot1.Graveyard = Lotus Petal; Black Lotus
+Bot1.Battlefield = Angel of the Ruins; Mana Crypt; Mox Ruby

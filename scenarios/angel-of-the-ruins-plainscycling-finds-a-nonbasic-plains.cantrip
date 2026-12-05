@@ -1,0 +1,36 @@
+# Angel of the Ruins' plainscycling {2} (CR 702.29e): from the hand, {2} and discarding it search the library for a card
+# with the subtype Plains - Tundra, a nonbasic land that is an Island Plains, is found; a basic Island, a land without
+# that type, may not be. With only Mox Jet's one mana the ability is not offered; Mana Crypt's {C}{C} pays it exactly,
+# the pool is checked empty right after, and Mox Jet is still untapped (a dearer cost would have tapped it).
+
+[Bot1 Deck]
+Angel of the Ruins
+Mox Jet
+Mana Crypt
+Island x4
+Island
+Tundra
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Angel of the Ruins.Activate(Ability: Plainscycling; Mana: short)
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Angel of the Ruins.Activate(Ability: Plainscycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Island)
+Bot1.Search(Tundra)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Angel of the Ruins
+Bot1.Hand = Island; Island; Island; Island; Tundra
+Bot1.Battlefield.Mox Jet.Tapped = false
