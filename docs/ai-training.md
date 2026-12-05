@@ -490,7 +490,10 @@ After the build, before anything is played, the driver checks (`--no-preflight` 
 - **the workers** `--workers` names: each leased and reached through `cantrip-workers`. One that is not is a
   warning (the stages are played without it) unless `--require-workers`;
 - **the champion's parity**, with the GPU server: the champion served with the serving options, falling back as the
-  parity stage does ("Parity, and what a generation serves with"); self-play serves with what passed.
+  parity stage does ("Parity, and what a generation serves with"); self-play serves with what passed. On a root
+  with no champion yet, `--preflight` (which bootstraps nothing) checks the model the real run then makes the first
+  champion: `champions/gen0` if an interrupted bootstrap left it there, else gen0's model in `models/gen0`; with
+  no gen0 model, it fails as that run would.
 
 - **the mined targets** the mining window should hold ("When a stage fails"): an earlier generation whose mine or
   mined stage failed under this driver refuses here, unless `--allow-data-failure`.

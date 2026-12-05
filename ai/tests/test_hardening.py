@@ -1095,6 +1095,83 @@ class MinedTargetsTest(unittest.TestCase):
             quietly(["--root", str(root), "--generation", "2", *BASE, "--preflight"], run=lambda *a, **k: "")
             self.assertEqual(sorted(str(p.relative_to(root)) for p in root.rglob("*")), before)
 
+    def test_a_preflight_on_a_fresh_root_judges_the_champion_bootstrap_would_make(self):
+        # Issue #3319: gen0 trained and exported, nothing under champions/ yet. The supervisor's preflight serves
+        # gen0's model where it is - the champion a real run's `bootstrap` freezes under the same name - and passes,
+        # writing nothing under champions/ (or anywhere under the root but ROOT/preflight, its logs).
+        served = []
+
+        class Server:
+            def __init__(self, models, log_path, device, extra, dry_run, log=print, **kw):
+                self.models, self.dry_run = models, dry_run
+                self.address = "127.0.0.1:1"
+
+            def __enter__(self):
+                served.append(([str(m) for m in self.models], self.dry_run))
+                return self
+
+            def __exit__(self, *_):
+                pass
+
+        gpu = ["--no-build", "--decks-dir", "", "--gpu-server", "on", "--device", "cpu", "--server-impl", "native",
+               "--server-args", "--precision fp16"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = root_with(Path(tmp), gens=())
+            before = sorted(str(p.relative_to(root)) for p in root.rglob("*"))
+            out = quietly(["--root", str(root), *gpu, "--preflight"], run=lambda *a, **k: "", InferenceServer=Server)
+            # (The plan's servers are printed, not started: `dry_run`.)
+            self.assertEqual([m for m, dry in served if not dry], [[str(root / "models" / "gen0")]], "gen0's model, really served")
+            self.assertIn("preflight passed", out)
+            self.assertIn("generation 1 in", out)
+            self.assertFalse((root / "champions").exists(), "nothing bootstrapped")
+            self.assertEqual(sorted(str(p.relative_to(root)) for p in root.rglob("*") if p.parts[len(root.parts)] != "preflight"),
+                             before)
+            # The real run after it bootstraps and serves the champion it froze; its own preflight checks that.
+            served.clear()
+            quietly(["--root", str(root), *gpu, "--stop-after", "build"], run=lambda *a, **k: "", InferenceServer=Server)
+            self.assertEqual([m for m, dry in served if not dry], [[str(root / "champions" / "gen0")]])
+            self.assertEqual(generation.champion(root), (root / "champions" / "gen0").resolve())
+        with tempfile.TemporaryDirectory() as tmp:
+            # An interrupted bootstrap: champions/gen0 copied, champions/current never made. `bootstrap` keeps that copy
+            # and serves it, so the preflight checks it, not models/gen0.
+            root = root_with(Path(tmp), gens=())
+            (root / "champions" / "gen0").mkdir(parents=True)
+            (root / "champions" / "gen0" / "manifest.json").write_text("{}")
+            served.clear()
+            quietly(["--root", str(root), *gpu, "--preflight"], run=lambda *a, **k: "", InferenceServer=Server)
+            self.assertEqual([m for m, dry in served if not dry], [[str(root / "champions" / "gen0")]])
+            self.assertFalse((root / "champions" / "current").exists(), "nothing bootstrapped")
+            served.clear()
+            quietly(["--root", str(root), *gpu, "--stop-after", "build"], run=lambda *a, **k: "", InferenceServer=Server)
+            self.assertEqual([m for m, dry in served if not dry], [[str(root / "champions" / "gen0")]])
+        with tempfile.TemporaryDirectory() as tmp:
+            # ... and a copy that never got its manifest is no model, whatever models/gen0 holds.
+            root = root_with(Path(tmp), gens=())
+            (root / "champions" / "gen0").mkdir(parents=True)
+            served.clear()
+            with self.assertRaises(SystemExit) as caught:
+                quietly(["--root", str(root), *gpu, "--preflight"], run=lambda *a, **k: "", InferenceServer=Server)
+            self.assertIn(f"the champion {root / 'champions' / 'gen0'} has no model", str(caught.exception.code))
+            self.assertEqual([m for m, dry in served if not dry], [])
+        with tempfile.TemporaryDirectory() as tmp:
+            # No champion and no gen0 to make one of: the preflight fails, as the real run would at its bootstrap - with
+            # an interrupted bootstrap's copy too (`bootstrap` wants gen0's model before it looks at the copy), and
+            # said once.
+            root = root_with(Path(tmp), gens=())
+            (root / "models" / "gen0" / "manifest.json").unlink()
+            for copied in (False, True):
+                if copied:
+                    (root / "champions" / "gen0").mkdir(parents=True)
+                for flags in (gpu, BASE):
+                    served.clear()
+                    with self.assertRaises(SystemExit) as caught:
+                        quietly(["--root", str(root), *flags, "--preflight"], run=lambda *a, **k: "", InferenceServer=Server)
+                    why = str(caught.exception.code)
+                    self.assertIn("preflight failed; nothing was run", why)
+                    self.assertIn(f"no champion and no {root / 'models' / 'gen0'}: train gen0 first", why)
+                    self.assertNotIn("has no model", why)
+                    self.assertEqual([m for m, dry in served if not dry], [])
+
 
 class ServingFailuresTest(unittest.TestCase):
     def test_a_server_that_does_not_start_for_another_reason_is_not_a_parity_failure(self):

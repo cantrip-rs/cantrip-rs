@@ -1608,6 +1608,12 @@ def main(argv=None):
     rec.data.setdefault("champion", champ.name)
     rec.data["mode"] = args.mode
     champ = root / "champions" / rec.data["champion"]
+    # The model the champion's checks judge. A dry run (and `--preflight`) bootstraps nothing, so on a root with no
+    # champion yet it judges the one a real run's `bootstrap` would make, as `bootstrap` makes it: champions/gen0 if
+    # it is there already (an interrupted bootstrap's copy, which `bootstrap` keeps), else gen0's model, copied whole
+    # under the same name - where it is, never writing it under champions/.
+    bootstrapping = args.dry_run and champion(root) is None and champ.name == "gen0"
+    judged = root / "models" / "gen0" if bootstrapping and not champ.exists() else champ
     log(f"generation {gen} in {gen_dir}; champion {champ.name}; {args.mode} mode")
     model_dir = root / "models" / f"gen{gen}"
     seed = gen * 10_000_000
@@ -1920,13 +1926,18 @@ def main(argv=None):
                 reanalyse_model(check=real)
             except SystemExit as e:
                 problems.append(str(e))
+        # The real run would stop at its bootstrap, which wants gen0's model even beside an earlier copy of it.
+        unbootstrappable = real and bootstrapping and not (root / "models" / "gen0" / "manifest.json").exists()
+        if unbootstrappable:
+            problems.append(f"no champion and no {root / 'models' / 'gen0'}: train gen0 first (docs/ai-training.md)")
         made = rec.data.setdefault("serving", {})
         if real and server and "start" not in made and not rec.done("selfplay"):
-            if not (champ / "manifest.json").exists():
-                problems.append(f"the champion {champ} has no model")
+            if not (judged / "manifest.json").exists():
+                if not unbootstrappable:
+                    problems.append(f"the champion {judged} has no model")
             else:
                 try:
-                    made["start"], _ = serving_check([champ], "start")
+                    made["start"], _ = serving_check([judged], "start")
                 except SystemExit as e:
                     if not PARITY_FAILED.search(str(e)) and "no serving option passes" not in str(e):
                         raise  # a server that did not start for another reason: that failure, as itself
