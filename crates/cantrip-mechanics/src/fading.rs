@@ -12,13 +12,6 @@ pub fn enters<const N: i32>(_: &mut dyn Game, entering: &mut Entering) -> Result
     Ok(())
 }
 
-fn your_upkeep(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::StepBegan { step: Step::Upkeep } if q.state().turn.active == q.controller(source) => Fired::PLAIN,
-        _ => None,
-    }
-}
-
 /// "Remove a fade counter from it. If you can't, sacrifice it": nothing if it is no longer on the battlefield. The
 /// ability's controller is who sacrifices it.
 fn fade(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -36,5 +29,5 @@ fn fade(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 /// `text` names the card.
 pub const fn upkeep(text: &'static str) -> AbilityDef {
-    triggered(when(EventMask::STEP_BEGAN, your_upkeep), fade, text)
+    triggered(crate::triggers::YOUR_UPKEEP, fade, text)
 }

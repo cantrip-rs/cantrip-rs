@@ -95,13 +95,6 @@ const BOTTOM_OF_LIBRARY: Question = Question::new(
 )
 .no_default();
 
-fn your_upkeep(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::StepBegan { step: Step::Upkeep } if q.state().turn.active == q.controller(source) => Fired::PLAIN,
-        _ => None,
-    }
-}
-
 /// The creatures of the opponents of `payer` that a +1/+1 counter can be put on: a creature one of them controls, except one
 /// that can't have counters put on it, since a cost that puts counters on a creature can't be paid while they can't be (CR
 /// 101.2, 118.3; Solemnity's ruling).
@@ -220,7 +213,7 @@ pub fn resolve(g: &mut dyn Game, item: &StackItem, payment: Payment) -> Result<(
 /// The triggered ability of cumulative upkeep, its effect `pay` being the card's `resolve` with its payment. Use
 /// `cumulative_upkeep!`.
 pub const fn ability(pay: Effect, text: &'static str) -> AbilityDef {
-    triggered(when(EventMask::STEP_BEGAN, your_upkeep), pay, text).keyword_family(KeywordFamily::CumulativeUpkeep)
+    triggered(crate::triggers::YOUR_UPKEEP, pay, text).keyword_family(KeywordFamily::CumulativeUpkeep)
 }
 
 /// Cumulative upkeep [cost] (CR 702.24a): `cumulative_upkeep!(payment, text)`; see the module.

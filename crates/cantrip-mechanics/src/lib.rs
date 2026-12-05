@@ -194,6 +194,7 @@ pub mod sunburst;
 pub mod spore;
 pub mod tide;
 pub mod untap;
+pub mod vanishing;
 pub mod vivid;
 pub mod vote;
 
