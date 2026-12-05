@@ -1,0 +1,129 @@
+# Moraug, Fury of Akoum: "Each creature you control gets +1/+0 for each time it has attacked this turn" (CR 613.4c, 508.1) and
+# "Landfall - Whenever a land you control enters, if it's your main phase, there's an additional combat phase after this phase. At
+# the beginning of that combat, untap all creatures you control" (CR 603.4, 500.8, 603.7).
+# Turn 3: Bot1's Memnite attacks before Moraug is cast in the second main phase; it still counts (the 2020-09-25 ruling: Moraug
+# counts attacks made before it was on the battlefield), so Memnite is 2/1 once Moraug resolves. Moraug's cost is pinned by a
+# refusal with one red source among six (a {5}{R} would be castable) and by the pool emptied exactly with RRRR CC.
+# Turn 4: Bot2's own Memnite attacks and gets nothing (not Bot1's), and Bot1's Memnite is back to 1/1 (this turn only); Bot2's
+# Memnite stays tapped into Bot1's turn 5.
+# Turn 5: Memnite has not attacked yet this turn: 1/1. Bot1 taps Llanowar Elves for mana and plays Evolving Wilds in the first
+# main phase: the added combat comes before the turn's own (the ruling), and at its beginning Bot1's Elves untap but Bot2's
+# Memnite does not. Memnite attacks there (2/1, 2 damage); the turn's own combat has no untap, so Memnite stays tapped. In the
+# second main phase the Wilds is sacrificed for a Mountain: another combat follows, untapping Memnite, which attacks again (3/1,
+# 3 damage), and the ending phase follows it with no main phase between (the ruling). Elves and Moraug never attack: 1/1 and 6/6.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Sol Ring
+Llanowar Elves
+Memnite
+Black Lotus
+Moraug, Fury of Akoum
+Evolving Wilds
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+! Bot1.Hand.Moraug, Fury of Akoum.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Moraug, Fury of Akoum.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moraug, Fury of Akoum.Power = 6
+? Bot1.Battlefield.Moraug, Fury of Akoum.Toughness = 6
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+[T4 Bot2.EndCombat]
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Step = Main1
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Attack(Memnite)
+[T5 Bot1.EndCombat]
+? Bot2.Life = 17
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main2]
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Step = Main2
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Attack(Memnite)
+[T5 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = End
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Moraug, Fury of Akoum.Power = 6
+Bot1.Battlefield.Moraug, Fury of Akoum.Types = Creature
+Bot1.Battlefield.Moraug, Fury of Akoum.Subtypes = Minotaur; Warrior
+Bot1.Battlefield.Moraug, Fury of Akoum.Supertypes = Legendary
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Tapped = true

@@ -1,0 +1,85 @@
+# Moraug, Fury of Akoum: "Landfall - Whenever a land you control enters, if it's your main phase, there's an additional combat
+# phase after this phase. At the beginning of that combat, untap all creatures you control" (CR 603.4, 500.8, 603.7).
+# Turn 3: Bot1 plays Evolving Wilds and sacrifices it for a Mountain in the first main phase - two landfall triggers, two combats
+# after that main phase, each with its own untap at its beginning. Memnite attacks in both (2 then 3 damage: +1/+0 per attack
+# this turn); Moraug attacks in the first (7 damage, 7/6 after: "each creature you control" counts Moraug's own attack). The
+# turn's own combat after them untaps nothing, so Memnite stays tapped; the postcombat main phase follows.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sol Ring
+Black Lotus
+Moraug, Fury of Akoum
+Memnite
+Island
+Evolving Wilds
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Moraug, Fury of Akoum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Step = Main1
+? Delayed.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite; Moraug, Fury of Akoum)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 11
+? Bot1.Battlefield.Moraug, Fury of Akoum.Power = 7
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Attack(Memnite)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 8
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Step = Main2
+Bot2.Life = 8
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Moraug, Fury of Akoum.Power = 7
+Bot1.Battlefield.Moraug, Fury of Akoum.Toughness = 6

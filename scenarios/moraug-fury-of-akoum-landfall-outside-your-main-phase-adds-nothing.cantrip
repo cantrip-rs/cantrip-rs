@@ -1,0 +1,69 @@
+# Moraug, Fury of Akoum: "Landfall - Whenever a land you control enters, if it's your main phase, ..." (CR 603.4): a land that
+# enters under Bot1's control outside Bot1's main phase does not trigger it - no ability on the stack, no combat or delayed
+# ability added. Turn 1: in Bot1's own beginning of combat step, Evolving Wilds fetches a Mountain. Turn 3: a second Evolving
+# Wilds played in Bot1's first main phase does trigger it (the control); turn 4: sacrificed in Bot2's first main phase - a main
+# phase, but not Bot1's - its Mountain triggers nothing.
+
+[Bot1 Deck]
+Evolving Wilds
+Evolving Wilds
+Mox Ruby
+Mox Jet
+Sol Ring
+Black Lotus
+Moraug, Fury of Akoum
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Moraug, Fury of Akoum.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+? Step = BeginCombat
+? Stack.Count = 0
+? Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Delayed.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Delayed.Count = 1
+[T4 Bot2.Main1]
+? Delayed.Count = 0
+Bot1.Battlefield.Evolving Wilds.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+? Turn = 4
+? Step = Main1
+? Stack.Count = 0
+? Bot1.Battlefield.Mountain#2.Tapped = true
+Bot2.Pass
+Bot1.Pass
+? Delayed.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Mountain#1.Tapped = false

@@ -476,6 +476,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the other creatures that share a creature type with the affected one, and the synthetic boards hold no two creatures that share one (a Grizzly Bears beside a Bloodghast and a White Knight); its scenarios show three Bears of both players at +2/+2, a lone Ape at nothing, two Human Soldiers counted once, a changeling, a creature with no creature types, a Kindred noncreature, and the count following a creature that leaves or becomes a Frog",
     ),
     (
+        "Moraug, Fury of Akoum",
+        "its effect counts the declarations of attackers the event history holds this turn for the affected creature, and a synthetic state has no history; its scenarios show +1/+0 after one attack and +2/+0 after two in one turn, an attack made before Moraug entered counted, none for a creature that did not attack or an opponent's attacker, and none on the next turn",
+    ),
+    (
         "Koh, the Face Stealer",
         "its effect grants the activated and triggered abilities of the last card chosen among those exiled with it, a chosen-object record and exile links no synthetic state holds; its scenarios show the tap ability and tapped trigger of the chosen card, a granted linked pair kept apart from Koh's own, the replacement by a later choice, and the loss when the card leaves exile",
     ),
