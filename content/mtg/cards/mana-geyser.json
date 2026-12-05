@@ -1,0 +1,6 @@
+{
+  "name": "Mana Geyser",
+  "manaCost": "{3}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Add {R} for each tapped land your opponents control."
+}

@@ -1,0 +1,54 @@
+# Mana Geyser adds nothing when its caster's opponents control no tapped land: an untapped land of theirs and a tapped
+# land of the caster's own do not count. It also pins the cost {3}{R}{R} (CR 202.1, 601.2f).
+# Mana Geyser {3}{R}{R}: Sorcery
+#   Add {R} for each tapped land your opponents control.
+# On turn 1 Bot1 holds all five Moxen, one red source among them: the spell is not offered, though five mana is. On turn
+# 3 two Mountains pay {R}{R} and three Moxen the {3}, the pool checked empty after the cast. Bot2's Island, played on
+# turn 2, is untapped; Bot1's two Mountains are tapped. The pool is still empty after the spell resolves.
+
+[Bot1 Deck]
+Mana Geyser
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Hand.Mana Geyser.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mana Geyser.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Mana Geyser
+Bot2.Battlefield.Island.Tapped = false

@@ -1,0 +1,60 @@
+# Mana Geyser counts the tapped lands its caster's opponents control, not own (CR 108.4): a land the caster owns but an
+# opponent controls counts.
+# Mana Geyser {3}{R}{R}: Sorcery
+#   Add {R} for each tapped land your opponents control.
+# On turn 1 Bot1 gives Bot2 its Mountain with Harmless Offering. Bot2 untaps it in its untap step and taps it on turn 2;
+# it stays tapped through Bot1's turn 3. On turn 3 Bot1 casts Mana Geyser off its second Mountain and four Moxen: Bot2
+# controls one tapped land, Bot1's Mountain, so {R} - counted by owner it would be nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain
+Mountain
+Harmless Offering
+Mana Geyser
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mountain
+[T2 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mana Geyser.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Graveyard = Mana Geyser; Harmless Offering
+Bot2.Battlefield.Mountain.Tapped = true

@@ -1,0 +1,81 @@
+# Mana Geyser adds {R} for each tapped land its caster's opponents control, counted as it resolves (CR 608.2h), and the
+# mana is spent in the same phase and gone once it ends (CR 106.4, 500.5).
+# Mana Geyser {3}{R}{R}: Sorcery
+#   Add {R} for each tapped land your opponents control.
+# Bot2 plays three Islands and taps one in its own main phase on turn 6 (it stays tapped through Bot1's turn 7). Its
+# Memnite (an artifact creature) attacks on turn 6 and is still tapped. On turn 7 Bot1 taps its Mountain and four Moxen
+# and casts Mana Geyser; in response Bot2 taps a second Island and its Mox Sapphire (an artifact). As the spell resolves
+# Bot2 controls two tapped lands, one untapped land, a tapped artifact and a tapped artifact creature; Bot1 controls a
+# tapped Mountain of its own. Only the two tapped Islands count: {R}{R}, the second counted only because the spell counts
+# as it resolves. Bot1 spends one {R} on Lightning Bolt, and the other is gone at the beginning of combat.
+
+[Bot1 Deck]
+Mana Geyser
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain
+Mountain
+Lightning Bolt
+Mountain x10
+
+[Bot2 Deck]
+Island
+Island
+Island
+Memnite
+Mox Sapphire
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Attack(Memnite > Bot1)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mana Geyser.Cast
+? Bot1.Mana =
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T7 Bot1.BeginCombat]
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt; Mana Geyser
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Life = 17

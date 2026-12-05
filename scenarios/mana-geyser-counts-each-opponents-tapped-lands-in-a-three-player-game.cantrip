@@ -1,0 +1,57 @@
+# Mana Geyser counts the tapped lands of every opponent of its caster (CR 102.2, 102.3), and is cast only when a sorcery
+# could be (CR 307.1).
+# Mana Geyser {3}{R}{R}: Sorcery
+#   Add {R} for each tapped land your opponents control.
+# A three-player game. Bot2 plays an Island on turn 2 and taps it, Bot3 does the same on turn 3; both stay tapped
+# through Bot1's turn 4, as they untap only in their own untap steps. On Bot2's turn Bot1 may not cast the sorcery (the
+# runner judges the refusal again with mana to spare). On turn 4 Bot1 casts it off two Mountains and three Moxen, the pool
+# checked empty after: a tapped land of each opponent, {R}{R} - one opponent's alone would give {R}.
+
+[Bot1 Deck]
+Mana Geyser
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+! Bot1.Hand.Mana Geyser.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Battlefield.Island.Activate
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mana Geyser.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Graveyard = Mana Geyser
