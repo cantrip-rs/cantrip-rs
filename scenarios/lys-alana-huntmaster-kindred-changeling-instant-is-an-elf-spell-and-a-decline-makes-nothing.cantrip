@@ -1,0 +1,68 @@
+# Lys Alana Huntmaster: "Whenever you cast an Elf spell, you may create ..." (CR 603.2, 601.2i, 702.73a, 603.5). Nameless
+# Inversion is a Kindred Instant - Shapeshifter with changeling, every creature type wherever it is, so on the stack it is an
+# Elf spell: casting it at Bot2's Llanowar Elves triggers the Huntmaster, and Bot1 accepts (one token). Then Bot1 casts its
+# own Llanowar Elves and declines: no second token ("you may").
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Lys Alana Huntmaster
+Mox Jet
+Mox Emerald
+Nameless Inversion
+Llanowar Elves
+Forest x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lys Alana Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nameless Inversion.Cast(Bot2.Battlefield.Llanowar Elves)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves = (absent)
+? Bot1.Battlefield.Elf Warrior Token.Power = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Llanowar Elves.Power = 1

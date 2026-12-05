@@ -1,0 +1,85 @@
+# Lys Alana Huntmaster: "Whenever you cast an Elf spell, you may create a 1/1 green Elf Warrior creature token." (CR 603.2,
+# 601.2i, 603.5, 111.1). Its cost is {2}{G}{G}: a pool of {W}{U}{B}{G} cannot cast it (one {G} short), and with Mox
+# Emerald's {G} added it does, leaving one mana ({B}: the payment's default spends {W} and {U} on the {2}). Its own
+# casting triggers nothing (it is a spell, not on the battlefield: the stack holds it alone), nor does Memnite, no Elf. Bot2's Llanowar Elves on turn 2 is an Elf spell Bot1 did not cast:
+# nothing triggers. On turn 3 Bot1's Elvish Mystic triggers it; Bot1 accepts and exactly one 1/1 green Elf Warrior is made
+# while the Mystic is still on the stack (the ruling: the ability resolves first).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Lys Alana Huntmaster
+Memnite
+Elvish Mystic
+Forest x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Lys Alana Huntmaster.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lys Alana Huntmaster.Cast
+? Stack.Count = 1
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot1.Battlefield.Count = 8
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Elf Warrior Token.Power = 1
+Bot1.Battlefield.Elf Warrior Token.Toughness = 1
+Bot1.Battlefield.Elf Warrior Token.Colors = Green
+Bot1.Battlefield.Elf Warrior Token.Types = Creature
+Bot1.Battlefield.Elf Warrior Token.Subtypes = Elf; Warrior
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Lys Alana Huntmaster.Power = 3
+Bot1.Battlefield.Lys Alana Huntmaster.Toughness = 3
+Bot1.Battlefield.Lys Alana Huntmaster.Subtypes = Elf; Warrior
+Bot1.Battlefield.Lys Alana Huntmaster.Colors = Green

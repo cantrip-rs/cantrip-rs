@@ -1,0 +1,8 @@
+{
+  "name": "Lys Alana Huntmaster",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Elf Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an Elf spell, you may create a 1/1 green Elf Warrior creature token."
+}

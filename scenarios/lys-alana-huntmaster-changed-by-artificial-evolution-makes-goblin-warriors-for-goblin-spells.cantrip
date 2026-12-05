@@ -1,0 +1,63 @@
+# Lys Alana Huntmaster changed by Artificial Evolution, Elf to Goblin (CR 612.1, 612.4): every Elf in its rules text becomes
+# Goblin, so "whenever you cast a Goblin spell, you may create a 1/1 green Goblin Warrior creature token". Mons's Goblin
+# Raiders, a Goblin spell, triggers it and the token is a Goblin Warrior, not an Elf; Elvish Mystic, an Elf spell, no
+# longer triggers it (the stack holds the Mystic alone).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Lys Alana Huntmaster
+Mox Sapphire
+Artificial Evolution
+Mox Ruby
+Mons's Goblin Raiders
+Elvish Mystic
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lys Alana Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Lys Alana Huntmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Goblin Warrior Token.Power = 1
+Bot1.Battlefield.Goblin Warrior Token.Colors = Green
+Bot1.Battlefield.Goblin Warrior Token.Subtypes = Goblin; Warrior
