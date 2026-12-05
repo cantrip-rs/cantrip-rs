@@ -301,6 +301,8 @@ mod effect_text_tests;
 #[cfg(test)]
 mod resolved_damage_rule_tests;
 #[cfg(test)]
+mod spells_cant_be_countered_tests;
+#[cfg(test)]
 mod mana_cost_change_tests;
 #[cfg(test)]
 mod mana_replacement_tests;
@@ -1421,10 +1423,14 @@ impl Game {
 
     /// Whether a resolved rule about an open set applies to `id` now (CR 611.2c): the same callback as the rules ask,
     /// through the words captured when the effect began. Projections and diagnostic dumps must not ask it through the
-    /// source's later text. Island Sanctuary's attack exception and Falter's blocking restriction use this interface.
+    /// source's later text. Island Sanctuary's attack exception and Falter's blocking restriction use this interface. A rule
+    /// about spells (`LastingRuleKind::about_spells`) takes in only a spell on the stack, the only object the rules ask it of.
     pub fn lasting_rule_applies(&self, effect: &ContinuousEffect, id: ObjectId) -> bool {
         let EffectKind::LastingRule { card, index, about } = effect.kind else { return false };
         self.cards.get(card).lasting_rules.get(index as usize).is_some_and(|rule| {
+            if rule.rule.about_spells() && !self.state.obj(id).zone.is(ZoneKind::Stack) {
+                return false;
+            }
             let reads = actions::WithWords::effect(self, effect);
             (rule.applies)(&reads, &Asker::new(effect.source, effect.controller), about, id)
         })

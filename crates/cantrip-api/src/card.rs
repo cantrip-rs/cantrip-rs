@@ -3261,6 +3261,23 @@ pub enum LastingRuleKind {
     /// `DamageCantBePrevented` is, as `CardDef::unredirectable_damage` reads it of a static ability. Whippoorwill's "damage that
     /// would be dealt to that creature this turn can't be ... dealt instead to another permanent or player".
     DamageCantBeRedirected,
+    /// "[Spells] can't be countered [this turn]" (CR 101.2, 701.6a, 611.2c): a spell the set takes in as a spell or ability
+    /// would counter it is not countered - that spell or ability still resolves and does the rest of what it says (the
+    /// rulings of Veil of Summer and Determined). A rule about spells (`about_spells`): the set is asked only of a spell on
+    /// the stack, as the counter would happen, so it takes in a spell on the stack as the effect began and one cast later
+    /// alike, and "spells you control" is judged on who controls the spell then. Only spells: an ability on the stack is no
+    /// object of a set. It is no ability of the spell, so the spell need not have it as it is cast; and it outlives the source
+    /// (CR 611.2a). Veil of Summer's "spells you control can't be countered this turn", Determined's "other spells you control
+    /// can't be countered this turn", Domri, Anarch of Bolas's "creature spells you cast this turn can't be countered".
+    CantBeCountered,
+}
+
+impl LastingRuleKind {
+    /// Whether the rule is about spells (CR 611.2c): read only of a spell on the stack, and taking in no permanent or card
+    /// elsewhere, whatever its set's words say of them (`CantBeCountered`).
+    pub const fn about_spells(self) -> bool {
+        matches!(self, LastingRuleKind::CantBeCountered)
+    }
 }
 
 /// A rule a resolving spell or ability gives an open set of objects for a duration (CR 611.2c): "creatures without flying

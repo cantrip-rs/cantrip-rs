@@ -1598,12 +1598,14 @@ impl<'a> Projector<'a> {
     }
 
     /// Each resolved rule about an open set that takes `id` in now (CR 611.2c), on its face in its card's words and named for
-    /// it: no ability of the object says so.
-    fn lasting_rules(&self, view: &mut ObjectView, id: ObjectId) {
+    /// it: no ability of the object says so. `spells` is for a spell on the stack, which shows only the rules about spells
+    /// (`LastingRuleKind::about_spells`); no other object is taken in by one.
+    fn lasting_rules(&self, view: &mut ObjectView, id: ObjectId, spells: bool) {
         let game = self.game;
         for e in game.state.effects.iter() {
             if let EffectKind::LastingRule { card, index, .. } = e.kind
                 && let Some(rule) = game.cards.get(card).lasting_rules.get(index as usize)
+                && rule.rule.about_spells() == spells
                 && game.lasting_rule_applies(e, id)
             {
                 let name = game.cards.get(card).name;
@@ -1882,7 +1884,12 @@ impl<'a> Projector<'a> {
         // A resolved rule about cards that takes in this card in a hand (CR 611.2c: Firestorm Phoenix's "that player plays with
         // that card revealed in their hand and can't play it"), in its card's words and named for it.
         if zone.is(ZoneKind::Hand) {
-            self.lasting_rules(&mut view, id);
+            self.lasting_rules(&mut view, id, false);
+        }
+        // A resolved rule about spells that takes in this spell (CR 611.2c: Veil of Summer's "spells you control can't be
+        // countered this turn"), likewise; a rule about permanents a spell would match (Falter's "creatures") is not about it.
+        if zone.is(ZoneKind::Stack) {
+            self.lasting_rules(&mut view, id, true);
         }
         // "Can't attack", "can't block", "can't be blocked [except by ...]" and "blocks if able" from a resolved effect (CR 508.1c, 509.1b-c), with how long they last: no ability
         // of the creature says so, so its face does.
@@ -2050,7 +2057,7 @@ impl<'a> Projector<'a> {
             }
             // A resolved rule about an open set that takes it in now (CR 611.2c: Falter's "creatures without flying can't block
             // this turn"), in its card's words and named for it: no ability of the permanent says so.
-            self.lasting_rules(&mut view, id);
+            self.lasting_rules(&mut view, id, false);
             // "Can't attack" from a static ability while its condition holds (CR 508.1c: Patchwork Beastie without delirium).
             if c.is(CardType::Creature) && !game.attack_rules_allow(id) {
                 view.granted_abilities.push(AbilityTextView { text: "Can't attack.".to_string(), spent: false });
@@ -2286,6 +2293,52 @@ mod tests {
                 if restricted { assert!(rules[0].text.contains("without swampwalk")); }
             }
         }
+    }
+
+    /// A resolved rule about spells (Veil of Summer's "spells you control can't be countered this turn") is on the face of each
+    /// spell it takes in and beside its controller's life, and on no permanent; a rule about creatures (Falter's) is on no
+    /// creature spell, though its set's words would take one in.
+    #[test]
+    fn a_rule_about_spells_is_shown_on_the_spells_it_takes_in() {
+        fn yours(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+            q.obj(id).controller == asker.controller
+        }
+        fn creatures(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
+            q.chars(id).is(CardType::Creature)
+        }
+        static SOURCE: CardDef = CardDef {
+            name: "Uncounterable Projection Source",
+            types: TypeSet::of(&[CardType::Instant]),
+            lasting_rules: &[
+                LastingRule { text: "Spells you control can't be countered this turn.", rule: LastingRuleKind::CantBeCountered, applies: yours },
+                LastingRule { text: "Creatures can't block this turn.", rule: LastingRuleKind::CantBlock, applies: creatures },
+            ],
+            ..CardDef::BLANK
+        };
+        static BEAR: CardDef = CardDef { name: "Uncounterable Projection Bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&SOURCE, &BEAR])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let permanent = game.state.push_obj(Obj::new(cards.id_of(&BEAR), PlayerId(0), Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, permanent);
+        let spell = game.state.push_obj(Obj::new(cards.id_of(&BEAR), PlayerId(0), Zone::STACK));
+        game.state.zone_push(Zone::STACK, spell);
+        for index in 0..2 {
+            let timestamp = game.state.timestamp();
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index, about: Target::None };
+            game.state.effect_push(ContinuousEffect { source: spell, controller: PlayerId(0), timestamp, affected: spell, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        }
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        let projector = Projector { game: &game, viewer: PlayerId(0), names: &names, conceded: &[false, false], faces: &faces };
+        let mut handles = HandleSpace::new();
+        let summary = projector.summarise(PlayerId(0), &mut handles);
+        assert!(summary.pending_effects.iter().any(|s| s == "Uncounterable Projection Source: Spells you control can't be countered this turn."), "{:?}", summary.pending_effects);
+        let handle = handles.handle(spell);
+        let on_spell: Vec<String> = projector.describe(spell, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
+        assert_eq!(on_spell, vec!["Spells you control can't be countered this turn. (Uncounterable Projection Source)".to_string()]);
+        let handle = handles.handle(permanent);
+        let on_permanent: Vec<String> = projector.describe(permanent, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
+        assert_eq!(on_permanent, vec!["Creatures can't block this turn. (Uncounterable Projection Source)".to_string()]);
     }
 
     #[test]

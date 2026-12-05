@@ -1016,9 +1016,13 @@ pub fn counter_items(cx: &mut Cx, items: &[(ObjectId, usize)]) -> u32 {
 }
 
 /// Whether a spell can be countered (CR 101.2, 701.6a): not one that "can't be countered", printed or given (Frenzied Baloth),
-/// nor the one a "the next spell you cast this turn can't be countered" effect marked as it was cast (Mistrise Village).
+/// nor the one a "the next spell you cast this turn can't be countered" effect marked as it was cast (Mistrise Village), nor
+/// one a resolved rule about spells takes in now (`LastingRuleKind::CantBeCountered`, CR 611.2c: Veil of Summer's "spells you
+/// control can't be countered this turn").
 fn can_be_countered(cx: &Cx, spell: ObjectId) -> bool {
-    !cx.chars(spell).keywords.has(Keyword::CantBeCountered) && !cx.s().obj(spell).marks.cant_be_countered
+    !cx.chars(spell).keywords.has(Keyword::CantBeCountered)
+        && !cx.s().obj(spell).marks.cant_be_countered
+        && crate::static_rules::lasting_rules_on(cx, cx.cards(), spell, LastingRuleKind::CantBeCountered).next().is_none()
 }
 
 /// Counters the items at `at` on the stack together (CR 701.6, 608.2c): what can't be countered stays (CR 101.2, 701.6a; a

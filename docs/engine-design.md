@@ -2664,6 +2664,14 @@ A static ability may say an activated or triggered ability can't be countered (C
 `CardDef::uncounterable_abilities`): `resolve::counter_at` leaves such an ability on the stack
 (`static_rules::ability_cant_be_countered`), as it leaves a spell that can't be countered.
 
+A resolved spell or ability that says spells can't be countered for a duration (Veil of Summer's "spells you control can't be
+countered this turn", Determined's "other spells you control") is a lasting rule about spells (`LastingRuleKind::CantBeCountered`,
+CR 611.2c, 101.2): `resolve::can_be_countered` asks its set of each spell as a counter would happen, so it takes in a spell on
+the stack as the effect began and one cast later alike, judged on who controls the spell then; the counterspell still resolves
+and does the rest. A rule about spells (`LastingRuleKind::about_spells`) takes in nothing off the stack, and the client shows
+it on the spells it takes in. "The next spell you cast this turn can't be countered" (Mistrise Village) is different - one
+spell, marked as it is cast and used up (`EffectKind::NextSpellCantBeCountered`).
+
 A static ability may forbid some payments of the costs to cast spells and activate abilities (CR 101.2, 118.3, 601.2h, 602.2b:
 `CardDef::cost_bans`, a `CostBan` asked of the payer, what the cost is for - `CostFor::Spell`, `Ability` or `ManaAbility` - and the
 payment, `CostPayment::Life` or `Sacrifice(permanent)`, through `static_rules::cost_banned`). Yasharn, Implacable Earth forbids life
