@@ -1,0 +1,48 @@
+# Eldrazi Temple's {C}{C} pays for abilities "of colorless Eldrazi" (CR 106.6): colorless as the ability is activated,
+# an effect's color counted (CR 105.3, 613.1e). Barkform Harvester is a colorless changeling (an Eldrazi, CR 702.73a), but
+# with Painter's Servant's blue chosen it is blue as well, so with only the Temple's {C}{C} in the pool (Black Lotus
+# gone, the Moxen tapped for the Servant) its "{2}: Put target card from your graveyard on the bottom of your library" is
+# not offered, though Black Lotus in the graveyard is a target for it. Without the Servant the same ability is paid for
+# with the same mana (eldrazi-temple-mana-activates-a-colorless-changelings-ability-...).
+
+[Bot1 Deck]
+Eldrazi Temple
+Black Lotus
+Mox Jet
+Mox Pearl
+Barkform Harvester
+Painter's Servant
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x7
+Swamp x10
+
+[Actions]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Barkform Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Barkform Harvester.Colors = Blue
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+! Bot1.Battlefield.Barkform Harvester.Activate(Bot1.Graveyard.Black Lotus; Mana: short)
+
+[Expect]
+Bot1.Graveyard = Black Lotus

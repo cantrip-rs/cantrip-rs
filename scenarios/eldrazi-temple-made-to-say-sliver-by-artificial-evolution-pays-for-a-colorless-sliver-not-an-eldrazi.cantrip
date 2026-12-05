@@ -1,0 +1,45 @@
+# Eldrazi Temple's "Eldrazi" is a word of its text (CR 612.2), read as its mana is added (CR 106.6): Artificial Evolution
+# changes Eldrazi to Sliver on the land, so its {C}{C} is then for colorless Sliver spells. With it and Mox Jet's {B} in
+# the pool, Culling Drone ({1}{B}, a devoid Eldrazi) can't be cast - only the {B} could pay - and Sliver Construct ({3},
+# a colorless Sliver) is cast with all three, the pool empty after.
+
+[Bot1 Deck]
+Eldrazi Temple
+Mox Sapphire
+Mox Jet
+Artificial Evolution
+Culling Drone
+Sliver Construct
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x7
+Swamp x10
+
+[Actions]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Eldrazi Temple)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eldrazi)
+Bot1.Modes(Sliver)
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Culling Drone.Cast(Mana: short)
+Bot1.Hand.Sliver Construct.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Eldrazi Temple; Mox Jet; Mox Sapphire; Sliver Construct
+Bot1.Hand = Culling Drone; Island
+Bot1.Graveyard = Artificial Evolution

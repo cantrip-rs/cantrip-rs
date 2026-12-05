@@ -1,0 +1,5 @@
+{
+  "name": "Eldrazi Temple",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Add {C}{C}. Spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi."
+}

@@ -1,0 +1,41 @@
+# Eldrazi Temple's {C}{C} is spent "only to cast colorless Eldrazi spells" (CR 106.6), colorless as the spell is (CR
+# 105.2c). With it and Mox Jet's {B} in the pool and no other source, Venomous Changeling ({2}{B}, black, every creature
+# type so an Eldrazi, CR 702.73a) can't be cast, nor Sliver Construct ({3}, colorless but no Eldrazi): only the {B} could
+# pay. Culling Drone ({1}{B}, devoid: colorless, CR 702.114a) is cast with the {B} and one {C}, and Universal Automaton
+# ({1}, a colorless changeling) with the other {C}: the pool goes {C}{C} {B}, then {C}, then empty.
+
+[Bot1 Deck]
+Eldrazi Temple
+Mox Jet
+Culling Drone
+Universal Automaton
+Venomous Changeling
+Sliver Construct
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x7
+Swamp x10
+
+[Actions]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Venomous Changeling.Cast(Mana: short)
+! Bot1.Hand.Sliver Construct.Cast(Mana: short)
+Bot1.Hand.Culling Drone.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.ManaFrom = {C} Eldrazi Temple
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Culling Drone; Eldrazi Temple; Mox Jet; Universal Automaton
+Bot1.Hand = Island; Sliver Construct; Venomous Changeling

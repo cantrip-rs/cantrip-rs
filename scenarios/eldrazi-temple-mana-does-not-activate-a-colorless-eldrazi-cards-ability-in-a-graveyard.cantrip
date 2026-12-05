@@ -1,0 +1,39 @@
+# Eldrazi Temple's ruling (2016-04-08): its {C}{C} "can't be spent to activate abilities of Eldrazi sources that aren't
+# on the battlefield" - "abilities of colorless Eldrazi" are those of permanents (CR 109.2, 106.6). World Breaker, put
+# into the graveyard by Entomb, is a colorless Eldrazi card (devoid, CR 702.114a) whose "{2}{C}, Sacrifice a land: Return
+# this card from your graveyard to your hand" works from there. With the Temple's {C}{C} and Mox Pearl's {W} in the pool -
+# three mana that would pay {2}{C}, and the Temple a land to sacrifice - it is not offered: only the {W} may pay.
+
+[Bot1 Deck]
+Eldrazi Temple
+Mox Jet
+Mox Pearl
+Entomb
+Island
+Island
+Island
+World Breaker
+Island x10
+
+[Bot2 Deck]
+Swamp x7
+Swamp x10
+
+[Actions]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(World Breaker)
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Graveyard.World Breaker.Activate(Mana: short)
+
+[Expect]
+Bot1.Graveyard = Entomb; World Breaker
+Bot1.Battlefield.Eldrazi Temple.Tapped = true

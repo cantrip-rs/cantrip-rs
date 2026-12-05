@@ -1,0 +1,62 @@
+# Eldrazi Temple: "{T}: Add {C}{C}. Spend this mana only to cast colorless Eldrazi spells or activate abilities of
+# colorless Eldrazi." (CR 106.6) Turn 1 the Temple's {C}{C} and six mana from Black Lotus and three Moxen pay exactly the
+# {8} of Eldrazi Devastator, a colorless Eldrazi spell (CR 105.2c): six alone would be two short, and the pool is empty
+# after. Turn 3 its other ability, "{T}: Add {C}.", adds one colorless mana with no restriction on it: it pays for Sol
+# Ring (colorless, no Eldrazi) drawn that turn, the Moxen left untapped.
+
+[Bot1 Deck]
+Eldrazi Temple
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Eldrazi Devastator
+Island
+Sol Ring
+Island x9
+
+[Bot2 Deck]
+Swamp x7
+Swamp x10
+
+[Actions]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+? Bot1.ManaFrom = {C}{C} Eldrazi Temple
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eldrazi Devastator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Eldrazi Devastator.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: Add {C}.)
+? Bot1.ManaFrom = {C} Eldrazi Temple
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Eldrazi Temple.Tapped = true
+Bot1.Battlefield.Eldrazi Devastator.Power = 8
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Hand = Island

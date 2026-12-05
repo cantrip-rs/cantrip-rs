@@ -1,0 +1,52 @@
+# Eldrazi Temple's {C}{C} is spent "only to ... activate abilities of colorless Eldrazi" (CR 106.6): permanents (CR 109.2)
+# colorless as the ability is activated (CR 105.2c). With only the Temple's {C}{C} in the pool (Black Lotus gone, the
+# Moxen tapped for Stalactite Dagger), the Dagger's equip {2} is refused - a colorless artifact, no Eldrazi - and Barkform
+# Harvester's "{2}: Put target card from your graveyard on the bottom of your library" is paid for: a colorless
+# changeling, so an Eldrazi (CR 702.73a). The pool is empty after, and Black Lotus at the bottom of the library.
+
+[Bot1 Deck]
+Eldrazi Temple
+Black Lotus
+Mox Jet
+Mox Pearl
+Barkform Harvester
+Stalactite Dagger
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp x7
+Swamp x10
+
+[Actions]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Barkform Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stalactite Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+! Bot1.Battlefield.Stalactite Dagger.Activate(Ability: Equip; Barkform Harvester; Mana: short)
+Bot1.Battlefield.Barkform Harvester.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard =
+Bot1.Library.Count = 11
