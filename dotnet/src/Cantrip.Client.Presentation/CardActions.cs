@@ -718,6 +718,7 @@ public sealed class CardActions
         ManaSpendFilterView.EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp => "enchantment spells, unlocking doors and turning permanents face up",
         ManaSpendFilterView.FaceDownSpells => "face-down spells",
         ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp => "face-down spells and turning creatures face up",
+        ManaSpendFilterView.ColorlessSpells => "colorless spells",
         ManaSpendFilterView.SubtypeCreatureSpellsOrAbilities =>
             $"{Subtypes(subtypes)} creature spells and abilities of {Subtypes(subtypes)} creature sources",
         ManaSpendFilterView.CreatureSpells => "creature spells",
