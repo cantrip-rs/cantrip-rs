@@ -374,6 +374,14 @@ public enum CardChoicePurposeView
 
     /// <summary>A copy of the chosen card is cast as the effect resolves without paying its mana cost (CR 707.12), the casts together limited to a total mana value left to spend, the prompt's <c>MaximumManaValue</c> (possibly 0): Uldaros Theorix. <see cref="CastCopyFree"/> has no such budget.</summary>
     CastCopyFreeWithin = 38,
+
+    /// <summary>
+    /// The creature the source, a creature with soulbond, is paired with as its soulbond ability resolves (CR 702.95a): up to
+    /// one unpaired creature you control - only the one that entered, when another creature entering triggered it. Chosen,
+    /// not targeted; choosing none pairs nothing. The two remain paired for as long as you control both of them and both are
+    /// creatures on the battlefield (CR 702.95e).
+    /// </summary>
+    Pair = 39,
 }
 
 /// <summary>Where cards found by a library search go (CR 701.23).</summary>

@@ -166,6 +166,11 @@ public sealed partial class MainPage
                 look = look with { Annotation = look.Annotation is null ? merged : $"{look.Annotation}\n{merged}" };
             }
 
+            if (PairedAnnotation(client, card) is { } paired)
+            {
+                look = look with { Annotation = look.Annotation is null ? paired : $"{look.Annotation}\n{paired}" };
+            }
+
             if (card.Commander && CommanderAnnotation(client, card) is { } commander)
             {
                 look = look with { Annotation = look.Annotation is null ? commander : $"{look.Annotation}\n{commander}" };
@@ -1155,6 +1160,16 @@ public sealed partial class MainPage
     private static string? MergedAnnotation(ObjectView card) =>
         card.Zone == ZoneKindView.Battlefield && card.MergedWith.Count > 0
             ? $"Merged with {string.Join(", ", card.MergedWith.Select(part => part.Known ? part.Name : "a face-down card"))}"
+            : null;
+
+    /// <summary>
+    /// What a creature paired by soulbond (CR 702.95b) says, written over its art as an attachment's "On" is: the creature
+    /// it is paired with, whose own face names this one. The two stay paired for as long as their controller controls both
+    /// and both are creatures on the battlefield (CR 702.95e). Null for an unpaired creature and anything else.
+    /// </summary>
+    private static string? PairedAnnotation(GameClient client, ObjectView card) =>
+        card.Zone == ZoneKindView.Battlefield && card.PairedWith != ViewHandle.None && client.Object(card.PairedWith) is { } partner
+            ? $"Paired with {partner.Name}"
             : null;
 
     /// <summary>Who owns a permanent or spell its controller does not (CR 108.3), or null for one controlled by its owner.</summary>

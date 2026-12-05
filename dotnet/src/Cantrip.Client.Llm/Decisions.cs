@@ -1621,6 +1621,7 @@ public sealed class Decisions
             CardChoicePurposeView.PutOnBottom => $"You kept a hand after mulliganing: choose {many} card(s) to put on the bottom of your library.",
             CardChoicePurposeView.Band => $"{source} is attacking: choose other attackers to band with it, or none. Only legal additions under banding or bands with other are offered. A band is blocked as one: a creature blocking any of it blocks all of it.",
             CardChoicePurposeView.Enlist => $"{source} has enlist and is attacking: you may tap one untapped creature you control that isn't attacking (and has haste or has been yours since the turn began), or none. If you tap one, {source} gets +X/+0 until end of turn, X that creature's power. The tapped creature can't block on your opponent's next turn if it stays tapped, so enlist with a creature that would not attack or block usefully anyway.",
+            CardChoicePurposeView.Pair => $"{source} has soulbond: you may pair it with one of these unpaired creatures you control, or choose none. Nothing happens to the creature chosen now; {source}'s own text says what each of the paired creatures gets for as long as they stay paired - while you control both and both are creatures on the battlefield. Read that text and pair it with the creature it helps most; choose none only if pairing would help nothing.",
             _ => $"{source}: choose {many}{kind} card(s).",
         };
     }

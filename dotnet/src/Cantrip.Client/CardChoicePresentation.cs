@@ -25,7 +25,7 @@ public sealed record CardChoicePresentation(string Title, string Detail, string 
             or CardChoicePurposeView.Tap or CardChoicePurposeView.Destroy or CardChoicePurposeView.Attach or CardChoicePurposeView.Encode
             or CardChoicePurposeView.Blight or CardChoicePurposeView.TapToReduce or CardChoicePurposeView.PutCounters
             or CardChoicePurposeView.PreventDamageFrom or CardChoicePurposeView.Band or CardChoicePurposeView.Enlist
-            or CardChoicePurposeView.ChooseAsEnters or CardChoicePurposeView.Choose;
+            or CardChoicePurposeView.ChooseAsEnters or CardChoicePurposeView.Choose or CardChoicePurposeView.Pair;
         // A mulligan's bottoming is asked by the rules and has no source; an effect's (Valakut Awakening) names its own.
         string source = legend ? "The legend rule"
             : client.Object(context?.Source ?? prompt.Source)?.Name
@@ -135,6 +135,12 @@ public sealed record CardChoicePresentation(string Title, string Detail, string 
             // Enlist (CR 702.154a, 508.1g): an optional cost of the attacker's, paid by tapping a creature that isn't attacking.
             : prompt.Purpose == CardChoicePurposeView.Enlist
                 ? $"{source} has enlist: you may tap a creature you control that isn't attacking, and {source} gets +X/+0 until end of turn, X its power"
+            // Soulbond (CR 702.95a): the creature it may be paired with - one of your unpaired creatures as it enters, or just the
+            // one that entered when another creature entering triggered it. Not a target; choosing none pairs nothing.
+            : prompt.Purpose == CardChoicePurposeView.Pair
+                ? prompt.Cards.Count == 1 && client.Object(prompt.Cards[0]) is { } other
+                    ? $"{source} has soulbond: you may pair it with {other.Name}"
+                    : $"{source} has soulbond: you may pair it with another unpaired creature you control"
             // Sylvan Library: the cards each later paid for or put back, not the ones that go back.
             : prompt.Purpose == CardChoicePurposeView.PayLifeOrPutOnTop
                 ? $"{source}: choose {prompt.Count} cards in your hand drawn this turn - for each, pay {prompt.Life} life or put it on top of your library"
@@ -159,6 +165,11 @@ public sealed record CardChoicePresentation(string Title, string Detail, string 
             ? picked.Count == 0
                 ? $"None tapped: {source} attacks without enlisting{where}"
                 : $"Tapping {Enlisted(client, picked)} gives {source} +X/+0 until end of turn, X its power as the bonus resolves{where}"
+            // Soulbond: what pairing does, and what ends it (CR 702.95b, 702.95e).
+            : prompt.Purpose == CardChoicePurposeView.Pair
+            ? picked.Count == 0
+                ? $"None chosen: {source} stays unpaired{where}"
+                : $"{source} and {Named(client, picked[0])} stay paired for as long as you control both of them and both are creatures on the battlefield{where}"
             // Plot (CR 702.170d): what becoming plotted lets its owner do, said before the card is chosen.
             : prompt.Purpose == CardChoicePurposeView.Plot
             ? $"{picked.Count} of {prompt.Count} chosen  ·  a plotted card may be cast as a sorcery on a later turn without paying its mana cost{where}"
@@ -218,6 +229,7 @@ public sealed record CardChoicePresentation(string Title, string Detail, string 
             CardChoicePurposeView.Plot => picked.Count == 0 ? "Plot nothing" : picked.Count == 1 ? "Exile and plot it" : $"Exile and plot {picked.Count}",
             CardChoicePurposeView.PreventDamageFrom => "Prevent its damage first",
             CardChoicePurposeView.Enlist => picked.Count == 0 ? "Don't enlist" : "Enlist it",
+            CardChoicePurposeView.Pair => picked.Count == 0 ? "Don't pair" : "Pair them",
             CardChoicePurposeView.Band => picked.Count == 0 ? "No band" : picked.Count == 1 ? "Band with it" : $"Band with {picked.Count}",
             CardChoicePurposeView.PayLifeOrPutOnTop => picked.Count == 1 ? "Choose it" : "Choose them",
             CardChoicePurposeView.ChooseAsEnters => picked.Count == 0 && prompt.UpTo ? "Choose nothing" : "Choose it",
@@ -370,6 +382,9 @@ public sealed record CardChoicePresentation(string Title, string Detail, string 
         ObjectView? creature = client.Object(new ViewHandle(picked[0]));
         return creature is null ? "it" : $"{creature.Name} (power {creature.Power ?? 0})";
     }
+
+    /// <summary>The name of the card picked, or "it" for one the client does not know.</summary>
+    private static string Named(GameClient client, int picked) => client.Object(new ViewHandle(picked))?.Name ?? "it";
 
     /// <summary>A material named by its quality, more than one: "artifacts", "creatures", "Caves".</summary>
     private static string Plural(string kind) => kind.EndsWith('y') ? kind[..^1] + "ies" : kind + "s";

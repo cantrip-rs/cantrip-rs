@@ -293,6 +293,11 @@ pub enum CardChoicePurposeView {
     /// (`MaximumManaValue`, possibly 0): Uldaros Theorix. `CastCopyFree` is a copy cast for free with no such budget
     /// (Baron Helmut Zemo limits the casts by count).
     CastCopyFreeWithin,
+    /// The creature `Source`, a creature with soulbond, is paired with as its soulbond ability resolves (CR 702.95a): up to
+    /// one unpaired creature its controller controls - just the one that entered, when another creature entering triggered
+    /// it. Chosen, not targeted; choosing none pairs nothing. Paired, the two remain so for as long as both are creatures on
+    /// the battlefield under their controller's control (CR 702.95e), each one's `PairedWith` the other.
+    Pair,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -645,6 +650,10 @@ pub struct ObjectView {
     /// abilities (CR 701.54c) are about it.
     #[serde(default)]
     pub ring_bearer: bool,
+    /// The creature a creature on the battlefield is paired with (CR 702.95b), by soulbond: that creature's `paired_with`
+    /// is this one. None for an unpaired creature and anything else.
+    #[serde(default)]
+    pub paired_with: ViewHandle,
     /// A phased-out permanent (CR 702.26b): still a permanent, known to the players, but treated as though it does not exist
     /// until it phases in.
     pub phased_out: bool,

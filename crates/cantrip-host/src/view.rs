@@ -2120,6 +2120,10 @@ impl<'a> Projector<'a> {
         if on_battlefield && let Some(host) = game.attached_to(id) {
             view.attached_to = handles.handle(host);
         }
+        // The creature it is paired with by soulbond (CR 702.95b): public, as the pair was made in front of everyone.
+        if on_battlefield && let Some(partner) = game.paired_with(id) {
+            view.paired_with = handles.handle(partner);
+        }
         // An Aura or Equipment that phased out with what it is attached to is still attached to it (CR 702.26g).
         if phased_out
             && let Some(host) = obj.attached_to
@@ -2942,6 +2946,40 @@ mod tests {
             let shown = projector.describe(ring, handle, None, &mut handles);
             assert_eq!(shown.oracle_text.split('\n').count(), 4);
             assert_eq!(shown.spent_lines, vec![2, 3], "two temptations, two abilities");
+        }
+    }
+
+    /// Two creatures paired by soulbond (CR 702.95b) each name the other, to every viewer; an unpaired one names none.
+    #[test]
+    fn paired_creatures_each_name_the_other() {
+        static BEAR: CardDef =
+            CardDef { name: "Pair view bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&BEAR])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let owner = PlayerId(0);
+        let bears: Vec<ObjectId> = (0..3)
+            .map(|_| {
+                let id = game.state.push_obj(Obj::new(cards.id_of(&BEAR), owner, Zone::BATTLEFIELD));
+                game.state.zone_push(Zone::BATTLEFIELD, id);
+                id
+            })
+            .collect();
+        game.state.set_pairs(vec![[bears[0], bears[1]]]);
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        for viewer in [owner, PlayerId(1), PUBLIC] {
+            let projector = Projector { game: &game, viewer, names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let shown: Vec<ObjectView> = bears
+                .iter()
+                .map(|&id| {
+                    let handle = handles.handle(id);
+                    projector.describe(id, handle, None, &mut handles)
+                })
+                .collect();
+            assert_eq!(shown[0].paired_with, shown[1].handle);
+            assert_eq!(shown[1].paired_with, shown[0].handle);
+            assert_eq!(shown[2].paired_with, ViewHandle::NONE, "unpaired");
         }
     }
 }

@@ -3891,6 +3891,22 @@ are asked of emblems in the command zone as of permanents (CR 114.4, `turn::bloc
 RING-BEARER on the creature (`ObjectView::ring_bearer`); the dump writes `BotN.Battlefield.<Name>.RingBearer` and
 `BotN.RingTempted`.
 
+### Soulbond and pairing
+
+Soulbond (CR 702.95) is two triggered abilities, `cantrip_mechanics::soulbond` (`SOULBOND`, a card's `abilities`): "when this
+creature enters" and "whenever another creature you control enters", each with its intervening "if" (both unpaired and
+yours, CR 603.4), each asking up to one creature to pair with as it resolves (`Purpose::Pair`; none is no pair). The pair
+itself is the core's: `GameState::pairs`, a journalled list kept apart from the object rows (empty in a game where nothing is
+paired, so free), made only by `Game::pair` (`pairing::pair`: two unpaired creatures on the battlefield under the soulbond
+ability's controller's control, CR 702.95c-d) and read with `Query::paired_with` (also on `LayerQuery`, for "as long as
+this creature is paired" statics over `soulbond::each_of_the_pair`). A pair is broken the moment CR 702.95e says, not at the
+state-based actions: another player gaining control of either is layer 2's write of the controller (`ops::write_controller`,
+as the Ring-bearer's), for good; one that stops being a creature, leaves the battlefield or phases out (CR 702.26f) is found
+where combat is settled for the same changes (`pairing::settle` beside `ops::settle_combat`, at every event, every effect
+begun and every change with no event), so a creature that stops being one partway through a resolution is unpaired before
+the resolution reads on. The host gives each creature of a pair the other (`ObjectView::paired_with`), the page writes
+"Paired with ..." over its art, and the dump writes `BotN.Battlefield.<Name>.PairedWith`.
+
 ### Preparation
 
 Prepared (CR 722.1) is a designation, `Obj::prepared`, given and removed by core procedures (`Game::become_prepared` /

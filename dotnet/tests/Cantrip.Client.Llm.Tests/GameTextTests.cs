@@ -70,6 +70,22 @@ public sealed class GameTextTests
     }
 
     [Fact]
+    public void Says_which_creature_each_of_a_soulbond_pair_is_paired_with()
+    {
+        // Soulbond (CR 702.95b): each creature of a pair names the other, and an unpaired one names none.
+        ObjectView mage = Creature(5, "Trusted Forcemage", 3, 3);
+        ObjectView bears = Creature(6, "Grizzly Bears", 3, 3);
+        ObjectView giant = Creature(7, "Hill Giant", 3, 3);
+        mage.PairedWith = Handle(6);
+        bears.PairedWith = Handle(5);
+        GameClient client = Seated(mage, bears, giant);
+
+        Assert.Contains("| paired with Grizzly Bears #6", GameText.Card(client, mage), StringComparison.Ordinal);
+        Assert.Contains("| paired with Trusted Forcemage #5", GameText.Card(client, bears), StringComparison.Ordinal);
+        Assert.DoesNotContain("paired with", GameText.Card(client, giant), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Tells_two_copies_of_one_card_apart()
     {
         // Answers are letters, never these tags — but a question about one of two Grizzly Bears has to be able to

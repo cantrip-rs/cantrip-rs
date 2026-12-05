@@ -464,3 +464,7 @@ Protocol 244 adds the Room-spells-and-unlocking-doors mana spend filter (`Subtyp
 Protocol 245 adds the `EnchantmentSpells`, `UnlockingDoors`, `TurningFaceUp`, `TurningCreaturesFaceUp`, `EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp`, `FaceDownSpells`, `FaceDownSpellsOrTurningCreaturesFaceUp` and `CreatureManaValueOrXSpells` mana spend filters (CR 106.6, 116.2, 702.37e, 708.4, 709.5e); prior filter values are unchanged.
 
 Protocol 249 adds the colorless-spells-of-a-subtype mana spend filter (`ColorlessSubtypeSpellsOrAbilitiesOfPermanents`, CR 106.6, 105.2c, 109.2); prior filter values are unchanged.
+
+Protocol 250 adds soulbond (CR 702.95): `PairedWith` (key 70) on `ObjectView`, the creature a creature on the battlefield is
+paired with (each of the two names the other; none for an unpaired creature), and the `Pair` card-choice purpose (39), the
+creature a soulbond ability pairs its source with as it resolves - up to one, none chosen being no pair.

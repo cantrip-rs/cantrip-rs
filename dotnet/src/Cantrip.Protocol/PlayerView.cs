@@ -22,7 +22,7 @@ namespace Cantrip.Protocol;
 public sealed class PlayerView
 {
     /// <summary>Protocol version, checked at the handshake so mismatched builds fail loudly.</summary>
-    public const int ProtocolVersion = 249;
+    public const int ProtocolVersion = 250;
 
     [Key(0)]
     public int Version { get; set; } = ProtocolVersion;
@@ -656,6 +656,14 @@ public sealed class ObjectView
     /// </summary>
     [Key(69)]
     public bool RingBearer { get; set; }
+
+    /// <summary>
+    /// The creature this creature is paired with (CR 702.95b), by soulbond: that creature's <c>PairedWith</c> is this one.
+    /// The two remain paired for as long as both are creatures on the battlefield under their controller's control (CR
+    /// 702.95e). None for an unpaired creature and for everything else.
+    /// </summary>
+    [Key(70)]
+    public ViewHandle PairedWith { get; set; }
 
     /// <summary>
     /// Whether this permanent is phased out (CR 702.26b): it is shown with the battlefield, but the game treats it as though

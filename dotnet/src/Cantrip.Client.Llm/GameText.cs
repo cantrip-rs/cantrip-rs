@@ -132,6 +132,12 @@ public static class GameText
             text.Append(" | attached to ").Append(Named(client, card.AttachedTo));
         }
 
+        // Soulbond (CR 702.95b): paired for as long as its controller controls both and both stay creatures on the battlefield.
+        if (card.PairedWith != ViewHandle.None)
+        {
+            text.Append(" | paired with ").Append(Named(client, card.PairedWith));
+        }
+
         if (card.Targets.Count > 0)
         {
             text.Append(" | targeting ").Append(string.Join(", ", card.Targets.Select(target => Aimed(client, target))));
