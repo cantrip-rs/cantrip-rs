@@ -1,0 +1,87 @@
+# Maelstrom Wanderer's two cascades (CR 702.85a, 702.85c; the rulings): each instance triggers separately, and the spell
+# the first casts goes on the stack above the second trigger and resolves before the second exiles anything. The first
+# exiles a Forest (a land, passed over) and Quick Study (mana value 3) and casts it; Quick Study draws the next two cards,
+# Grizzly Bears and Hill Giant - had the second cascade exiled first, it would have hit the Bears. The second exiles
+# another Maelstrom Wanderer (mana value 8, not less than the 8 of the spell, passed over) and Hexplate Golem (mana value
+# 7) and casts it. The cards exiled and not cast - one per cascade - go to the bottom, the first cascade's first.
+# "Creatures you control have haste" (CR 702.10b): the Wanderer itself and the Golem attack on the turn they entered,
+# Bot2's Grizzly Bears entering on turn 2 has no haste, and Bot1's Grizzly Bears cast on turn 3 attacks that turn.
+# The cost {5}{G}{U}{R} is paid from exactly eight mana of green, blue and red, leaving the pool empty.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mox Emerald
+Maelstrom Wanderer
+Forest x2
+Forest
+Quick Study
+Grizzly Bears
+Hill Giant
+Maelstrom Wanderer
+Hexplate Golem
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {U}{R}{R}{R}{G}{G}{G}{G}
+Bot1.Hand.Maelstrom Wanderer.Cast
+? Bot1.Mana =
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Forest; Grizzly Bears; Hill Giant
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maelstrom Wanderer.Keywords = Haste
+? Bot1.Battlefield.Hexplate Golem.Keywords = Haste
+Bot1.Hand.Forest.Play
+Bot1.Attack(Maelstrom Wanderer > Bot2; Hexplate Golem > Bot2)
+[T2 Bot2.Main1]
+? Bot2.Life = 8
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Bot1.Battlefield.Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Bot1.Battlefield = Forest; Forest; Grizzly Bears; Hexplate Golem; Maelstrom Wanderer; Mox Emerald; Mox Sapphire
+Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Graveyard = Quick Study; Black Lotus; Black Lotus
+Bot1.Hand = Hill Giant; Island
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Forest; Maelstrom Wanderer
+Exile =

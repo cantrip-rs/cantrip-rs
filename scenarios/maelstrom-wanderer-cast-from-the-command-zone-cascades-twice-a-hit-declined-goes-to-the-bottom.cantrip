@@ -1,0 +1,55 @@
+# Maelstrom Wanderer cast as a commander from the command zone (CR 903.8) still cascades twice: "when you cast this spell"
+# triggers wherever it was cast from (CR 702.85a, 702.85c). The first cascade exiles Grizzly Bears (mana value 2) and its
+# caster declines it ("you may cast"): it is put on the bottom of the library, not cast. The second exiles a Forest (a
+# land, passed over) and Hill Giant, which is cast; the Forest goes to the bottom, under the Bears. Nothing stays in exile.
+# The Wanderer is a 7/5 Legendary Creature - Elemental of mana value 8.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Maelstrom Wanderer
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Mox Emerald
+Island x3
+Grizzly Bears
+Forest
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Maelstrom Wanderer.Cast
+Bot1.Decline
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Command =
+Bot1.Battlefield = Hill Giant; Maelstrom Wanderer; Mox Emerald; Mox Sapphire
+Bot1.Battlefield.Maelstrom Wanderer.Power = 7
+Bot1.Battlefield.Maelstrom Wanderer.Toughness = 5
+Bot1.Battlefield.Maelstrom Wanderer.ManaValue = 8
+Bot1.Battlefield.Maelstrom Wanderer.Supertypes = Legendary
+Bot1.Battlefield.Maelstrom Wanderer.Types = Creature
+Bot1.Battlefield.Maelstrom Wanderer.Subtypes = Elemental
+Bot1.Battlefield.Maelstrom Wanderer.Colors = Blue; Green; Red
+Bot1.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Grizzly Bears; Forest
+Exile =
