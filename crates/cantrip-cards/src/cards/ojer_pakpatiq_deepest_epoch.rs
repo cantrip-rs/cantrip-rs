@@ -4,11 +4,12 @@ use cantrip_mechanics::effects;
 use cantrip_oracle as oracle;
 
 /// "Whenever you cast an instant spell from your hand" (CR 601.2a, 603.2, 109.5): a spell cast, not copied (CR 707.10), by this
-/// ability's controller, from a hand that is theirs (a hand belongs to the owner of the cards in it, CR 400.3), that is an
-/// instant as it stands on the stack. The spell rides along as the trigger's subject ("it").
+/// ability's controller, from a hand that is theirs (a hand belongs to the owner of the cards in it, CR 400.3, asked by
+/// `you_cast_an_instant_or_sorcery_from_your_hand`), that is an instant as it stands on the stack. The spell rides along as the
+/// trigger's subject ("it").
 fn you_cast_an_instant_from_your_hand(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let Event::SpellCast { spell, .. } = event else { return None };
-    if !q.chars(*spell).is(CardType::Instant) || q.obj(*spell).owner != me.controller {
+    if !q.chars(*spell).is(CardType::Instant) {
         return None;
     }
     you_cast_an_instant_or_sorcery_from_your_hand(q, me, event)

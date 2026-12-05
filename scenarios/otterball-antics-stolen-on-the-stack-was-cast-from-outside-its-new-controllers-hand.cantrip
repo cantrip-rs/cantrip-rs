@@ -1,0 +1,47 @@
+# Otterball Antics: "Create a 1/1 blue and red Otter creature token with prowess. If this spell was cast from anywhere other
+# than your hand, put a +1/+1 counter on that creature." "Your" is the spell's controller (CR 109.5), and a card in a hand is in
+# its owner's (CR 400.3). Bot2 casts Otterball Antics from its own hand; Bot1 answers with Sudden Substitution (split second),
+# trading its Llanowar Elves for the spell (CR 701.12). The spell resolves under Bot1, who gets the Otter - and it was cast from
+# Bot2's hand, somewhere other than Bot1's, so the Otter has the +1/+1 counter and is 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Sudden Substitution
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Otterball Antics
+Island x3
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Otterball Antics.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sudden Substitution.Cast
+Bot1.Target(Stack.Otterball Antics)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Otter Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Otter Token.Power = 2
+Bot1.Battlefield.Otter Token.Toughness = 2
+Bot2.Battlefield = Island; Llanowar Elves; Mox Sapphire
+Bot2.Graveyard = Otterball Antics

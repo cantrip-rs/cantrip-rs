@@ -1,15 +1,16 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, triggers, zone_cast_from};
+use cantrip_mechanics::{cast_from_outside_your_hand, choose, triggers};
 use cantrip_oracle as oracle;
 
-/// Spells you cast from anywhere other than your hand cost {1} less to cast (CR 601.2f): the zone a spell is in as its
-/// cost is worked out, or the one it was cast from once it is on the stack.
+/// Spells you cast from anywhere other than your hand cost {1} less to cast (CR 601.2f, 109.5): the zone a spell is in as its
+/// cost is worked out, or the one it was cast from once it is on the stack, being anywhere but your own hand
+/// (`cast_from_outside_your_hand`) - another player's hand among those places (CR 400.3).
 fn outside_hand_costs_one_less(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
     let Costed::Spell(spell) = costed else { return CostDelta::NONE };
     if player != q.controller(source) {
         return CostDelta::NONE;
     }
-    if zone_cast_from(q, spell).is_some_and(|z| z != ZoneKind::Hand) { CostDelta::less(1) } else { CostDelta::NONE }
+    if cast_from_outside_your_hand(q, spell, player) { CostDelta::less(1) } else { CostDelta::NONE }
 }
 
 /// Whenever Bilbo attacks, you may cast an artifact, instant, or sorcery spell from your graveyard. If an instant or

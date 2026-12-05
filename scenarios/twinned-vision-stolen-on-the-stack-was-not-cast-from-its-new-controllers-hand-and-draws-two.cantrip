@@ -1,0 +1,47 @@
+# Twinned Vision: "Draw a card. If this spell wasn't cast from your hand, draw two cards instead." "Your" is the spell's
+# controller (CR 109.5), and a card in a hand is in its owner's (CR 400.3). Bot2 casts Twinned Vision from its own hand; Bot1
+# answers with Sudden Substitution (split second), trading its Llanowar Elves for the spell (CR 701.12). Twinned Vision resolves
+# under Bot1, who did not cast it from Bot1's hand - it came from Bot2's - so Bot1 draws two: a hand of 2 after the Substitution
+# becomes 4 (one draw would leave 3). Bot2 draws nothing from it and the card goes to its owner's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Sudden Substitution
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Twinned Vision
+Island x3
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Twinned Vision.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sudden Substitution.Cast
+Bot1.Target(Stack.Twinned Vision)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+? Bot1.Hand.Count = 2
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Twinned Vision
+Bot2.Battlefield = Island; Llanowar Elves; Mox Sapphire

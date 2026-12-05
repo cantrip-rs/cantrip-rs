@@ -977,8 +977,12 @@ pub fn cards_in_hand(q: &dyn Query, player: PlayerId) -> usize {
 /// or the one it was cast from once it is on the stack. Bilbo, Thief in the Night, Norman Osborn and Aven Interrupter
 /// change what spells cast from certain zones cost.
 pub fn zone_cast_from(q: &dyn Query, spell: ObjectId) -> Option<ZoneKind> {
-    let obj = q.obj(spell);
-    if obj.zone.is(ZoneKind::Stack) { obj.cast_from } else { Some(obj.zone.kind()) }
+    obj_zone_cast_from(q.obj(spell))
+}
+
+/// `zone_cast_from` of the spell's object itself.
+fn obj_zone_cast_from(spell: &Obj) -> Option<ZoneKind> {
+    if spell.zone.is(ZoneKind::Stack) { spell.cast_from } else { Some(spell.zone.kind()) }
 }
 
 /// "Cast from your graveyard" (CR 601.2f, 404.1): the spell is cast from a graveyard (`zone_cast_from`), and that graveyard is
@@ -993,9 +997,26 @@ pub fn cast_from_your_graveyard(q: &dyn Query, spell: ObjectId, player: PlayerId
 /// which was not cast, was cast from no zone), and that hand is `player`'s. A card in a hand is in its owner's (CR 400.3), so it was
 /// `player`'s hand only if `player` owns the spell: one cast from an opponent's hand (Sen Triplets), or one whose control has
 /// changed since (Commandeer), was not cast from its controller's hand. Rebound's own check is the core's (CR 702.88a).
-/// Transpose, Apex of Power and Approach of the Second Sun ask it.
+/// Transpose, Apex of Power and Approach of the Second Sun ask it; Baron Helmut Zemo and `triggers::you_cast_an_instant_or_sorcery_from_your_hand`
+/// ask it of a spell as it is cast, and Twinned Vision ("wasn't cast from your hand") as it resolves.
 pub fn cast_from_your_hand(q: &dyn Query, spell: ObjectId, player: PlayerId) -> bool {
-    zone_cast_from(q, spell) == Some(ZoneKind::Hand) && q.obj(spell).owner == player
+    obj_cast_from_your_hand(q.obj(spell), player)
+}
+
+/// `cast_from_your_hand` of the spell's object itself, for a static ability's layer function, which reads the state
+/// (`LayerQuery::state`) rather than a `Query`: Quandrix, the Proof's "instant and sorcery spells you cast from your hand".
+pub fn obj_cast_from_your_hand(spell: &Obj, player: PlayerId) -> bool {
+    obj_zone_cast_from(spell) == Some(ZoneKind::Hand) && spell.owner == player
+}
+
+/// "Cast from anywhere other than your hand" (CR 601.2a, 109.5, 400.3): the spell was cast - a copy was not (CR 707.10), so it
+/// was cast from nowhere, and is not this - and not from `player`'s hand (`cast_from_your_hand`): from a graveyard, exile, a
+/// library or the command zone, from another player's hand (Sen Triplets, Silent-Blade Oni), or from its owner's hand when
+/// `player` is not that owner (a spell whose control has changed since). Spider-Verse and Kellan, the Kid
+/// (`triggers::you_cast_a_spell_from_outside_your_hand`), Shadow of the Goblin, Bilbo, Thief in the Night, Otterball Antics and
+/// Antiquities on the Loose ask it.
+pub fn cast_from_outside_your_hand(q: &dyn Query, spell: ObjectId, player: PlayerId) -> bool {
+    zone_cast_from(q, spell).is_some() && !cast_from_your_hand(q, spell, player)
 }
 
 /// "The number of creatures [player] controls": every creature on the battlefield they control, read through the layers.

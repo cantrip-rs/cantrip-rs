@@ -29,7 +29,25 @@ pub fn done_this_turn(q: &dyn Query, asker: &Asker) -> bool {
 /// while its controller has cast no spell this turn from their own hand, the card being theirs. A spell cast from a graveyard,
 /// exile or the library, from another player's hand, or by an opponent does not count. Canyon Crab and Emergent Haunting print it.
 pub fn you_havent_cast_a_spell_from_your_hand(q: &dyn Query, asker: &Asker) -> bool {
-    !q.history().casts_by(asker.controller).any(|cast| cast.from == ZoneKind::Hand && q.state().obj(cast.spell).owner == asker.controller)
+    !q.history().casts_by(asker.controller).any(|cast| from_your_hand(q, cast, asker.controller))
+}
+
+/// "Cast from your hand", asked of a cast the history holds (CR 601.2a, 109.5, 400.3): its zone was a hand, and that hand was
+/// `player`'s - a card in a hand is in its owner's, so only if `player` owns the card; one cast from another player's hand
+/// (Sen Triplets, Silent-Blade Oni) was cast from a hand, but not from its caster's. `crate::cast_from_your_hand` asks the same of
+/// a spell on the stack. Canyon Crab and Emergent Haunting (`you_havent_cast_a_spell_from_your_hand`) and Spider-Man 2099 ask it
+/// of the casts of a turn, Myojin of Night's Reach and Patched Plaything (`you_cast_it_from_your_hand`) of a permanent's.
+pub fn from_your_hand(q: &dyn Query, cast: &Cast, player: PlayerId) -> bool {
+    cast.from == ZoneKind::Hand && q.state().obj(cast.spell).owner == player
+}
+
+/// "If you cast it from your hand" (CR 601.2a, 109.5, 400.3), asked of a permanent as it enters or of the spell it is: `player`
+/// cast it (`cast_of`; a permanent put onto the battlefield was never cast, and a copy of a spell was not, CR 707.10), and from
+/// their own hand (`from_your_hand`). A spell cast by another player and then taken over (Sudden Substitution) was not cast by its new
+/// controller, and one cast from another player's hand was not cast from its caster's. Myojin of Night's Reach and Patched
+/// Plaything enter with counters if it holds, asked of the player they enter under the control of.
+pub fn you_cast_it_from_your_hand(q: &dyn Query, id: ObjectId, player: PlayerId) -> bool {
+    cast_of(q, id).is_some_and(|cast| cast.player == player && from_your_hand(q, &cast, player))
 }
 
 /// "If you've cast two or more spells this turn" (CR 601.2i): whether `player` has cast at least two spells this turn, whichever

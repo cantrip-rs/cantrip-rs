@@ -1,13 +1,13 @@
 use cantrip_api::*;
-use cantrip_mechanics::{boast, choose, effects};
+use cantrip_mechanics::{boast, cast_from_your_hand, choose, effects};
 use cantrip_oracle as oracle;
 
-/// "Whenever you cast a black spell from your hand" (CR 601.2a, 603.2): the spell is its controller's, black as it is on the stack
-/// (CR 601.2i), and the zone it was cast from, recorded on it, is the hand.
+/// "Whenever you cast a black spell from your hand" (CR 601.2a, 603.2, 109.5): the spell is its controller's, black as it is on the
+/// stack (CR 601.2i), and cast from their own hand (`cast_from_your_hand`), not another player's (CR 400.3). A copy was not cast.
 fn you_cast_a_black_spell_from_your_hand(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::SpellCast { spell, player, .. }
-            if *player == me.controller && q.obj(*spell).cast_from == Some(ZoneKind::Hand) && q.chars(*spell).colors.has(q.words(me.source).color(Color::Black)) =>
+            if *player == me.controller && cast_from_your_hand(q, *spell, me.controller) && q.chars(*spell).colors.has(q.words(me.source).color(Color::Black)) =>
         {
             Fired::PLAIN
         }

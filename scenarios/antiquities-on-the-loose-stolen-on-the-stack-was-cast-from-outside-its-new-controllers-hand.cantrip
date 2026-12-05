@@ -1,0 +1,51 @@
+# Antiquities on the Loose: "Create two 2/2 red and white Spirit creature tokens. Then if this spell was cast from anywhere
+# other than your hand, put a +1/+1 counter on each Spirit you control." "Your" and "you" are the spell's controller (CR 109.5),
+# and a card in a hand is in its owner's (CR 400.3). Bot2 casts it from its own hand; Bot1 answers with Sudden Substitution
+# (split second), trading its Llanowar Elves for the spell (CR 701.12). It resolves under Bot1, who gets the two Spirits - and it
+# was cast from Bot2's hand, somewhere other than Bot1's, so each Spirit gets a +1/+1 counter and is 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Sudden Substitution
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Antiquities on the Loose
+Plains x3
+Plains x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Island.Play
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Antiquities on the Loose.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sudden Substitution.Cast
+Bot1.Target(Stack.Antiquities on the Loose)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Spirit Token#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Spirit Token#1.Power = 3
+Bot1.Battlefield.Spirit Token#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Spirit Token#2.Power = 3
+Bot2.Battlefield = Llanowar Elves; Mox Pearl; Mox Pearl; Plains
+Bot2.Graveyard = Antiquities on the Loose

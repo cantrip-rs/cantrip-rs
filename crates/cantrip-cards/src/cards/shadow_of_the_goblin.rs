@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{discard_chosen, effects, triggers};
+use cantrip_mechanics::{cast_from_outside_your_hand, discard_chosen, effects, triggers};
 use cantrip_oracle as oracle;
 
 /// "Discard a card. If you do, draw a card" (CR 701.9, 608.2c): the controller chooses a card of their hand and discards it, an
@@ -12,12 +12,13 @@ fn discard_to_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 /// "Whenever you play a land or cast a spell from anywhere other than your hand" (CR 601.2a, 305.1, 603.2): a land its controller
-/// played (the zone change of CR 305.1's play, from any zone but their hand), or a spell they cast, from any zone but their hand - the graveyard, exile, the top of the library. A copy of a spell
-/// is not cast, so it does not trigger.
+/// played (the zone change of CR 305.1's play, from any zone but their hand), or a spell they cast, from anywhere but their own hand
+/// (`cast_from_outside_your_hand`) - the graveyard, exile, the top of the library, another player's hand (CR 400.3). A copy of a
+/// spell is not cast, so it does not trigger.
 fn you_play_a_land_or_cast_a_spell_from_outside_your_hand(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::SpellCast { spell, player, .. }
-            if *player == me.controller && q.obj(*spell).cast_from.is_some_and(|zone| zone != ZoneKind::Hand) =>
+            if *player == me.controller && cast_from_outside_your_hand(q, *spell, me.controller) =>
         {
             Fired::PLAIN
         }

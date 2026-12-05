@@ -1870,12 +1870,13 @@ pub fn you_cast_instant_or_sorcery(q: &dyn Query, me: &Asker, event: &Event) -> 
     }
 }
 
-/// "Whenever you cast an instant or sorcery spell from your hand" (CR 601.2a, 603.2): `you_cast_instant_or_sorcery`, of a spell cast
-/// from its controller's hand, which is still on the stack as the trigger is put there. Goliath Daydreamer and Lilah, Undefeated
-/// Slickshot (a multicolored one) print it.
+/// "Whenever you cast an instant or sorcery spell from your hand" (CR 601.2a, 603.2, 109.5): `you_cast_instant_or_sorcery`, of a
+/// spell cast from its caster's own hand (`cast_from_your_hand`: not from another player's, CR 400.3), which is still on the stack as
+/// the trigger is put there. Goliath Daydreamer, Lilah, Undefeated Slickshot (a multicolored one) and Ojer Pakpatiq, Deepest Epoch
+/// (an instant) print it.
 pub fn you_cast_an_instant_or_sorcery_from_your_hand(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match you_cast_instant_or_sorcery(q, me, event) {
-        Some(fired) if matches!(event, Event::SpellCast { spell, .. } if crate::zone_cast_from(q, *spell) == Some(ZoneKind::Hand)) => Some(fired),
+        Some(fired) if matches!(event, Event::SpellCast { spell, .. } if crate::cast_from_your_hand(q, *spell, me.controller)) => Some(fired),
         _ => None,
     }
 }
@@ -1917,11 +1918,12 @@ pub fn you_cast_a_spell_from_exile(q: &dyn Query, me: &Asker, event: &Event) -> 
     }
 }
 
-/// "Whenever you cast a spell from anywhere other than your hand" (CR 601.2, 603.2): a spell its controller cast from any zone but
-/// their hand, the zone it was cast from being recorded on it. The trigger is about that spell. Spider-Verse and Kellan, the Kid print it.
+/// "Whenever you cast a spell from anywhere other than your hand" (CR 601.2, 603.2, 109.5): a spell its controller cast from
+/// anywhere but their own hand (`cast_from_outside_your_hand`), another player's hand among those places (CR 400.3). The trigger
+/// is about that spell. Spider-Verse and Kellan, the Kid print it.
 pub fn you_cast_a_spell_from_outside_your_hand(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::SpellCast { spell, player, .. } if *player == me.controller && q.obj(*spell).cast_from.is_some_and(|zone| zone != ZoneKind::Hand) => {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && crate::cast_from_outside_your_hand(q, *spell, me.controller) => {
             Fired::about(Target::Object(*spell))
         }
         _ => None,

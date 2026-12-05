@@ -1,11 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics;
+use cantrip_mechanics::{history, statics};
 use cantrip_oracle as oracle;
 
-/// "Enters with a divinity counter on it if you cast it from your hand" (CR 614.1c, 601.2a): it was cast, and from a hand. A Myojin put onto the
-/// battlefield any other way (reanimated, flickered, cast from exile or a graveyard) enters with no counter.
+/// "Enters with a divinity counter on it if you cast it from your hand" (CR 614.1c, 601.2a, 109.5): the player it enters under
+/// the control of cast it, from their own hand (`history::you_cast_it_from_your_hand`). A Myojin put onto the battlefield any other
+/// way (reanimated, flickered, cast from exile, a graveyard or another player's hand) enters with no counter.
 fn enters_with_a_divinity_counter_if_cast_from_your_hand(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    if g.obj(entering.object).cast_from == Some(ZoneKind::Hand) {
+    if history::you_cast_it_from_your_hand(g, entering.object, entering.controller) {
         entering.counters[CounterKind::Divinity as usize] += 1;
     }
     Ok(())
