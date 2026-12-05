@@ -1,0 +1,66 @@
+# Twilight Prophet's X is the revealed card's mana value, and a land has none (CR 202.3; the ruling: 0). Bot1 casts it on
+# turn 1 with exactly {B}{B}{U}{G} - no white, nothing left over, so its cost is {2}{B}{B} - and makes exactly ten permanents with Secure the Wastes on turn 3, so it has the city's blessing (CR 702.131b).
+# Its turn-5 upkeep reveals the Swamp on top into Bot1's hand: nobody's life moves. Its deck is then exactly spent by the
+# turn-5 draw, so at the turn-7 upkeep the ability triggers and resolves with nothing to reveal: no card, no X, no life
+# lost or gained. The scenario ends in that upkeep, before the draw from the empty library.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Twilight Prophet
+Black Lotus
+Secure the Wastes
+Swamp
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Twilight Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.CitysBlessing = true
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Swamp; Swamp
+? Bot1.Library.Count = 1
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Step = Upkeep
+Bot1.Library.Count = 0
+Bot1.Hand = Swamp; Swamp; Swamp
+Bot1.Life = 20
+Bot2.Life = 20

@@ -1,0 +1,11 @@
+{
+  "name": "Twilight Prophet",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Vampire Cleric",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\nAscend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nAt the beginning of your upkeep, if you have the city's blessing, reveal the top card of your library and put it into your hand. Each opponent loses X life and you gain X life, where X is that card's mana value.",
+  "keywords": [
+    "Flying"
+  ]
+}

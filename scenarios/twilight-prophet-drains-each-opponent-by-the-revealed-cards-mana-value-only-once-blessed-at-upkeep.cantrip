@@ -1,0 +1,71 @@
+# Twilight Prophet with three players. Turn 1 Bot1 casts it beside four permanents: five, no city's blessing. At its turn-4
+# upkeep the intervening "if you have the city's blessing" (CR 603.4) is false as the upkeep begins, so nothing triggers: the
+# Balduvian Bears on top is drawn, not revealed, and nobody's life moves. In that main phase Secure the Wastes for X=5 makes
+# exactly ten permanents, and ascend gives Bot1 the blessing (CR 702.131b) - still too late for this upkeep (the ruling).
+# At the turn-7 upkeep it triggers: Dead // Gone, mana value 4 for its two halves together (CR 709.4; Dead alone is 1), is
+# revealed from Bot1's library into Bot1's hand; each opponent loses 4 and Bot1 gains 4 - X, not the 8 lost in total.
+# The opponents' libraries hold only Islands, so a reveal from the wrong library would drain nothing. With three players
+# nobody skips a first draw (CR 103.8a is two-player only), so Bot1 draws a Swamp on turn 1.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Emerald
+Twilight Prophet
+Black Lotus
+Secure the Wastes
+Swamp
+Balduvian Bears
+Dead // Gone
+Swamp x6
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Twilight Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Count = 5
+[T4 Bot1.Main1]
+? Bot1.CitysBlessing = (absent)
+? Bot1.Hand = Balduvian Bears; Black Lotus; Secure the Wastes; Swamp
+? Bot2.Life = 20
+? Bot3.Life = 20
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Count = 10
+? Bot1.CitysBlessing = true
+[T7 Bot1.Draw]
+
+[Expect]
+Bot1.Battlefield.Twilight Prophet.Keywords = Flying
+Bot1.Battlefield.Twilight Prophet.Power = 2
+Bot1.Battlefield.Twilight Prophet.Toughness = 4
+Bot1.Hand = Balduvian Bears; Dead // Gone; Swamp; Swamp
+Bot1.Life = 24
+Bot2.Life = 16
+Bot3.Life = 16
