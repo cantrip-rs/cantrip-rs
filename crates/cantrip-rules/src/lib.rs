@@ -77,6 +77,9 @@ mod effect_scope_tests;
 mod combat_assignment_tests;
 mod day_night;
 mod designations;
+mod pairing;
+#[cfg(test)]
+mod pairing_tests;
 mod layers;
 mod library_visibility;
 #[cfg(test)]
@@ -1902,6 +1905,8 @@ impl<'a> Cx<'a> {
         // instruction, once it is done (`ops::as_one_instruction`).
         if self.s().settle_held.get() == 0 {
             ops::settle_combat(self);
+            // So does a paired creature that is no longer a creature on the battlefield leave its pair (CR 702.95e).
+            pairing::settle(self);
             hand_visibility::sync(self);
             world::sync(self);
         }
@@ -3508,6 +3513,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn unattach(&mut self, attachment: ObjectId) {
         ops::unattach(self, attachment);
+    }
+
+    fn pair(&mut self, creature: ObjectId, other: ObjectId, player: PlayerId) -> bool {
+        pairing::pair(self, creature, other, player)
     }
 
     fn tap(&mut self, permanent: ObjectId) {

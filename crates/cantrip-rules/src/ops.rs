@@ -6261,6 +6261,9 @@ fn write_controller(cx: &mut Cx, id: ObjectId, controller: PlayerId, by_effect: 
         // A permanent whose controller changes is removed from combat (CR 506.4): an attacking or blocking creature, and a
         // planeswalker or battle being attacked, whose attackers then attack nothing (CR 506.4c).
         remove_from_combat(cx, &[id]);
+        // Another player gained control of a paired creature: it and the creature it was paired with are unpaired (CR
+        // 702.95e), for good, though control come back.
+        crate::pairing::unpair(cx, id);
         // "For as long as you control [it]" is over for good, though control come back (CR 611.2b).
         if cx.s().permissions.iter().any(|p| p.grant.expiry.controlled() == Some(id)) {
             cx.st().end_lapsed_permissions();
@@ -6514,6 +6517,7 @@ pub fn settle_lasting_and_control(cx: &mut Cx) -> bool {
         }
     }
     settle_combat(cx);
+    crate::pairing::settle(cx);
     crate::hand_visibility::sync(cx);
     crate::world::sync(cx);
     changed

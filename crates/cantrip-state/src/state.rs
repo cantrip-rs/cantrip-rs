@@ -68,6 +68,11 @@ pub struct GameState {
     /// each target). Append-only, journaled.
     pub share_arena: Vec<u32>,
     pub attackers: Vec<Attacker>,
+    /// The creatures paired with each other (CR 702.95b), two to a pair, each creature in one pair at most (CR 702.95d):
+    /// made by a soulbond ability as it resolves (`cantrip_rules::pairing::pair`), and broken by the core the moment either
+    /// changes controller, stops being a creature or leaves the battlefield (CR 702.95e). Kept apart from the object rows,
+    /// which pay nothing for it, and empty in a game where nothing is paired. Read with `paired_with`.
+    pub pairs: Vec<[ObjectId; 2]>,
     /// Creatures still blocking (CR 509.1g), independently of whether any attacker they blocked remains in combat.
     pub blockers: Vec<ObjectId>,
     pub blocks: Vec<Block>,
@@ -313,7 +318,7 @@ impl GameState {
         &Turn,
         &Vec<ContinuousEffect>,
         (&Vec<PendingTrigger>, &Vec<Delayed>, &Vec<PlayPermission>),
-        (&Vec<Attacker>, &Vec<ObjectId>, &Vec<Block>, &Vec<ExtraTurn>, &Vec<ScheduledPhase>, (&LoopWatch, &Vec<LoopKey>)),
+        (&Vec<Attacker>, &Vec<ObjectId>, &Vec<Block>, &Vec<ExtraTurn>, &Vec<ScheduledPhase>, (&LoopWatch, &Vec<LoopKey>), &Vec<[ObjectId; 2]>),
         &Vec<Frame>,
         (&Rng, u32, &Outcome, (bool, u8), &Vec<ObjectId>, &Vec<StackItem>, (&Vec<Target>, &Vec<u8>, &Vec<u32>), (&Vec<Merge>, &Vec<Vec<Copiable>>, &Vec<(ObjectId, u32)>)),
     ) {
@@ -325,7 +330,7 @@ impl GameState {
             &self.turn,
             &self.effects,
             (&self.triggers, &self.delayed, &self.permissions),
-            (&self.attackers, &self.blockers, &self.blocks, &self.extra_turns, &self.phase_schedule, (&self.loop_watch, &self.loop_keys)),
+            (&self.attackers, &self.blockers, &self.blocks, &self.extra_turns, &self.phase_schedule, (&self.loop_watch, &self.loop_keys), &self.pairs),
             &self.agenda,
             (
                 &self.rng,
@@ -459,6 +464,7 @@ pub enum Undo {
     SourcesPopped(Vec<Vec<Copiable>>),
     MergedObjectsSet(Vec<(ObjectId, u32)>),
     AttackersSet(Vec<Attacker>),
+    PairsSet(Vec<[ObjectId; 2]>),
     BlockersSet(Vec<ObjectId>),
     BlocksSet(Vec<Block>),
     ExtraTurnsSet(Vec<ExtraTurn>),
@@ -572,6 +578,7 @@ impl GameState {
             merged_sources: Vec::new(),
             merged_objects: Vec::new(),
             attackers: Vec::new(),
+            pairs: Vec::new(),
             blockers: Vec::new(),
             blocks: Vec::new(),
             extra_turns: Vec::new(),
@@ -1701,6 +1708,20 @@ impl GameState {
         self.log(Undo::AttackersSet(old));
     }
 
+    /// The creature `id` is paired with (CR 702.95b), if it is paired: `pairs` as the core keeps it, broken the moment the
+    /// rules break it (CR 702.95e), so an object that has left the battlefield or phased out is paired with nothing.
+    pub fn paired_with(&self, id: ObjectId) -> Option<ObjectId> {
+        self.pairs.iter().find_map(|&[a, b]| if a == id { Some(b) } else if b == id { Some(a) } else { None })
+    }
+
+    /// Replaces the pairs (CR 702.95b): the core's alone (`cantrip_rules::pairing`), which applies the rules of making and
+    /// breaking them.
+    pub fn set_pairs(&mut self, pairs: Vec<[ObjectId; 2]>) {
+        let old = std::mem::replace(&mut self.pairs, pairs);
+        self.log(Undo::PairsSet(old));
+        self.set_unsettled();
+    }
+
     /// Replaces attacker relationships; a newly assigned blocker begins blocking. Removing a relationship does not
     /// remove its blocker from combat (CR 509.1g); the core changes that independent status with `set_blockers`.
     pub fn set_blocks(&mut self, blocks: Vec<Block>) {
@@ -2413,6 +2434,10 @@ impl GameState {
                 swap(&mut self.attackers, &mut old);
                 Undo::AttackersSet(old)
             }
+            Undo::PairsSet(mut old) => {
+                swap(&mut self.pairs, &mut old);
+                Undo::PairsSet(old)
+            }
             Undo::BlockersSet(mut old) => {
                 swap(&mut self.blockers, &mut old);
                 Undo::BlockersSet(old)
@@ -2598,6 +2623,7 @@ impl GameState {
                 self.spill_specs.extend(specs);
             }
             Undo::AttackersSet(old) => self.attackers = old,
+            Undo::PairsSet(old) => self.pairs = old,
             Undo::BlockersSet(old) => self.blockers = old,
             Undo::BlocksSet(old) => self.blocks = old,
             Undo::ExtraTurnsSet(old) => self.extra_turns = old,
@@ -2714,6 +2740,7 @@ impl GameState {
             Undo::MergedObjectsSet(_) => Undo::MergedObjectsSet(self.merged_objects.clone()),
             Undo::TargetsUnspilled(..) => Undo::TargetsSpilled(self.spill_targets.len()),
             Undo::AttackersSet(_) => Undo::AttackersSet(self.attackers.clone()),
+            Undo::PairsSet(_) => Undo::PairsSet(self.pairs.clone()),
             Undo::BlockersSet(_) => Undo::BlockersSet(self.blockers.clone()),
             Undo::BlocksSet(_) => Undo::BlocksSet(self.blocks.clone()),
             Undo::ExtraTurnsSet(_) => Undo::ExtraTurnsSet(self.extra_turns.clone()),

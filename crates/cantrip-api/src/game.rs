@@ -1038,6 +1038,14 @@ pub trait Query {
         self.state().battlefield().iter().copied().find(|&id| self.obj(id).controller == player && self.is_ring_bearer(id))
     }
 
+    /// The creature `id` is paired with (CR 702.95b), if it is paired: "the creature it's paired with". `None` is
+    /// "unpaired" (CR 702.95b). A pair is broken the moment either creature changes controller, stops being a creature or
+    /// leaves the battlefield (CR 702.95e), or phases out (CR 702.26f), so this is never a creature that has gone. Made only
+    /// by `Game::pair`, as a soulbond ability resolves (`cantrip_mechanics::soulbond`).
+    fn paired_with(&self, id: ObjectId) -> Option<ObjectId> {
+        self.state().paired_with(id)
+    }
+
     /// Whether a permanent is suspected (CR 701.60b): the designation lasts until it leaves the battlefield.
     fn is_suspected(&self, id: ObjectId) -> bool {
         self.state().effects.iter().any(|e| e.affected == id && e.kind == EffectKind::Suspected)
@@ -1827,6 +1835,12 @@ pub trait Game: Query {
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool;
     /// Unattaches an Aura or Equipment (CR 701.3d); it stays on the battlefield.
     fn unattach(&mut self, attachment: ObjectId);
+    /// Pairs `creature` with `other` (CR 702.95b), as a soulbond ability `player` controls resolves
+    /// (`cantrip_mechanics::soulbond`): "for as long as both remain creatures on the battlefield under your control" (CR
+    /// 702.95a), which the core ends (CR 702.95e). Neither becomes paired if either is no longer a creature, no longer on
+    /// the battlefield or no longer under `player`'s control (CR 702.95c), if either is paired already - a creature is paired
+    /// with one other only (CR 702.95d) - or if they are the same creature. Whether they became paired.
+    fn pair(&mut self, creature: ObjectId, other: ObjectId, player: PlayerId) -> bool;
     /// Taps a permanent (CR 701.26a): nothing happens to one already tapped, gone (CR 400.7) or phased out (CR 702.26b).
     /// The controller of the spell or ability resolving taps it (`Event::Tapped::player`); so for `tap_together`.
     fn tap(&mut self, permanent: ObjectId);

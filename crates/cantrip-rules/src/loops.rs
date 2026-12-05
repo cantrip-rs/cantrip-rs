@@ -578,6 +578,10 @@ fn write_position<H: Hasher>(s: &GameState, canon: &Canon, h: &mut H, hashed: bo
     for b in &s.blocks {
         (canon.id(b.blocker), canon.id(b.attacker)).hash(h);
     }
+    s.pairs.len().hash(h);
+    for &[a, b] in &s.pairs {
+        (canon.id(a), canon.id(b)).hash(h);
+    }
     s.extra_turns.hash(h);
     s.phase_schedule.hash(h);
     s.rng.hash(h);

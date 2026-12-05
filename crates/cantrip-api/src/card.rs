@@ -374,6 +374,11 @@ pub trait LayerQuery {
     fn controller(&self, id: ObjectId) -> PlayerId {
         self.state().obj(id).controller
     }
+    /// The creature `id` is paired with (CR 702.95b), if any (`Query::paired_with`): what "as long as this creature is
+    /// paired with another creature" asks.
+    fn paired_with(&self, id: ObjectId) -> Option<ObjectId> {
+        self.state().paired_with(id)
+    }
 }
 
 /// Whether a static ability applies to `affected`, given what the earlier layers made it (`so_far`).
