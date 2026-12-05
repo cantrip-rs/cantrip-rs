@@ -1927,9 +1927,14 @@ who can't win (`CardDef::win_rules`) or who has an opponent who can't lose. A co
 which the host tells each seat (`PlayerLostEvent`, `GameEndedEvent.DrawReason`).
 
 Concession, an effect's loss and a state-based loss share `settle::lost_the_game`: the loss is recorded before its
-continuous consequences, control is settled before collecting triggers, and `leave_game` removes the loser's objects
-and pending abilities (800.4a). Loss triggers ask the captured pre-loss battlefield and controllers (603.10f), even though
-the current board has already given back a creature controlled through the loser's Aura. A state-based check captures
+continuous consequences, control is settled before collecting triggers, and `leave_game` removes the losers' objects,
+all of a check's losers together, and their pending abilities (800.4a, 800.4d). Loss triggers ask the captured pre-loss
+battlefield and controllers (603.10f), even though the current board has already given back a creature controlled through
+the loser's Aura. Each phased-in permanent leaving the game with its owner leaves the battlefield (603.6c): the history
+records it as `Event::ZoneChange` from the battlefield to `Zone::GONE`, its `new` a fresh object in no zone as the
+permanent last was (`ops::nowhere`) - never an object an arrival made, so a reader that finds "the move that made X" by
+`new == X` (convoke's creatures, a prepared spell) never takes the departure for it - in one batch with the attachments it ends, looked back on with that same pre-loss board - so every
+leaves-the-battlefield matcher sees it, and nothing that asks for a destination (dies, exiled, put into a hand) does. A state-based check captures
 that board only when it has a loser, and marks all its losers after judging and performing its other actions (704.3);
 neither its legend-rule choices nor its commander-return choices are asked of a player leaving in that check. All
 simultaneous losers are marked before the monarch or initiative is passed, so neither passes to another loser.

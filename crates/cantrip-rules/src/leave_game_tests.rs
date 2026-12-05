@@ -196,7 +196,7 @@ fn a_leaving_players_objects_leave_together_and_what_they_still_control_is_exile
     crate::ops::settle_control(&mut cx);
     assert_eq!(cx.s().obj(stolen).controller, P3);
     assert_eq!(cx.chars(own_bear).power, Some(3));
-    crate::ops::leave_game(&mut cx, P3);
+    crate::ops::leave_game(&mut cx, &[P3], None);
     let s = cx.s();
     assert!(s.obj(anthem).zone.is(ZoneKind::Gone) && s.obj(own_bear).zone.is(ZoneKind::Gone));
     assert_eq!(s.last_known(own_bear).map(|k| (k.power, k.toughness)), Some((Some(3), Some(3))));
@@ -223,7 +223,7 @@ fn a_static_control_ability_stops_giving_the_leaving_player_control() {
     crate::ops::settle_control(&mut cx);
     assert_eq!(cx.s().obj(bear).controller, P3);
     cx.st().update_player(P3, |p| p.lost = true);
-    crate::ops::leave_game(&mut cx, P3);
+    crate::ops::leave_game(&mut cx, &[P3], None);
     let s = cx.s();
     assert!(s.battlefield().contains(&bear));
     assert_eq!(s.obj(bear).controller, P2);
@@ -241,7 +241,7 @@ fn a_player_who_has_left_gains_no_control() {
     let bear = put(&mut game, &BEAR, P2, P2);
     let mut cx = cx(&mut game);
     cx.st().update_player(P3, |p| p.lost = true);
-    crate::ops::leave_game(&mut cx, P3);
+    crate::ops::leave_game(&mut cx, &[P3], None);
     assert!(!cantrip_api::Game::gain_control(&mut cx, bear, bear, P3, Duration::Indefinite));
     let s = cx.s();
     assert!(s.battlefield().contains(&bear));
@@ -326,6 +326,174 @@ fn a_player_losing_in_a_check_cannot_be_chosen_to_protect_a_battle() {
     assert!(crate::settle::state_based_actions(&mut cx).unwrap(), "no protector question is asked between P2 and the leaver");
     assert!(cx.s().player(P3).lost && !cx.s().player(P2).lost);
     assert_eq!(cx.s().obj(siege).marks.protector, Some(P2));
+}
+
+/// "When this creature leaves the battlefield, ..."
+static HOOK: CardDef = CardDef {
+    name: "Leave Test Hook",
+    abilities: &[triggered(cantrip_mechanics::triggers::THIS_LEAVES, no_effect, "When this creature leaves the battlefield, observe it.")],
+    ..BEAR
+};
+
+fn permanent_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::ZoneChange { old, from, .. } if from.is(ZoneKind::Battlefield) && q.controller(old) == me.controller => Fired::about(Target::Object(old)),
+        _ => None,
+    }
+}
+
+fn permanent_leaves(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    matches!(*event, Event::ZoneChange { from, .. } if from.is(ZoneKind::Battlefield)).then_some(Fired::default())
+}
+
+/// "Whenever a permanent you control leaves the battlefield, ..." (CR 603.6c, 603.10a), the permanent as it last was there,
+/// under the controller it last had.
+static WATCHER: CardDef = CardDef {
+    name: "Leave Test Watcher",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(when_asked(EventMask::ZONE_CHANGE, permanent_you_control_leaves), no_effect,
+        "Whenever a permanent you control leaves the battlefield, observe it.")],
+    ..CardDef::BLANK
+};
+
+/// "Whenever one or more permanents leave the battlefield, ..." (CR 603.2c).
+static BATCH_WATCHER: CardDef = CardDef {
+    name: "Leave Test Batch Watcher",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(when(EventMask::ZONE_CHANGE, permanent_leaves), no_effect,
+        "Whenever one or more permanents leave the battlefield, observe it.").once_per_batch()],
+    ..CardDef::BLANK
+};
+
+/// "Whenever a creature dies, ..." (CR 700.4): leaving the game is no death.
+static MOURNER: CardDef = CardDef {
+    name: "Leave Test Mourner",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(cantrip_mechanics::triggers::CREATURE_DIES, no_effect, "Whenever a creature dies, observe it.")],
+    ..CardDef::BLANK
+};
+
+static GEAR: CardDef = CardDef {
+    name: "Leave Test Gear",
+    types: TypeSet::of(&[CardType::Artifact]),
+    subtypes: SubtypeSet::of(&[Subtype::Equipment]),
+    ..CardDef::BLANK
+};
+
+/// CR 603.6c, 800.4a, 800.4d: P3 concedes a game of three. Each phased-in permanent P3 owns leaves the battlefield as it
+/// leaves the game - recorded as a move from the battlefield to no zone, with the Equipment P1 had on one of them falling
+/// off in the same event (CR 701.3d) - and the leaves-the-battlefield abilities look back on it (CR 603.10a): the Hook P1
+/// controls by an effect triggers for P1, who controlled it as it left, and so does P1's "whenever a permanent you control
+/// leaves"; the Hook P3 controlled triggers for P3, who has left, so it is not put on the stack. P1's "whenever a creature
+/// dies" sees nothing die, and the "one or more" ability triggers once for them all.
+#[test]
+fn permanents_leaving_with_their_owner_leave_the_battlefield_and_trigger_what_looks_back_on_that() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&HOOK, &WATCHER, &BATCH_WATCHER, &MOURNER, &GEAR, &ANTHEM])));
+    let mut game = Game::new(table, &Setup { decks: vec![vec![table.id_of(&HOOK); 10]; 3], ..Default::default() });
+    let watcher = put(&mut game, &WATCHER, P1, P1);
+    let batch = put(&mut game, &BATCH_WATCHER, P1, P1);
+    let mourner = put(&mut game, &MOURNER, P1, P1);
+    let gear = put(&mut game, &GEAR, P1, P1);
+    let stolen = put(&mut game, &HOOK, P3, P3);
+    let own = put(&mut game, &HOOK, P3, P3);
+    let anthem = put(&mut game, &ANTHEM, P3, P3);
+    game.state.update_obj(gear, |o| o.attached_to = Some(stolen));
+    let mut cx = cx(&mut game);
+    cantrip_api::Game::add_effect(&mut cx, watcher, stolen, EffectKind::Control(P1), Duration::Indefinite);
+    crate::ops::settle_control(&mut cx);
+    assert_eq!(cx.s().obj(stolen).controller, P1);
+    let start = cx.g.log.len();
+    crate::ops::concede(&mut cx, P3);
+    assert!(cx.s().player(P3).lost && !cx.s().is_over());
+    let events: Vec<Event> = cx.g.log[start..].iter().map(|r| r.event).collect();
+    for id in [stolen, own, anthem] {
+        // Its `new` is an object of its own in no zone, as it last was, never the object itself: nothing that finds the
+        // move that made an object (`new == x`) takes the departure for it.
+        assert!(events.iter().any(|e| matches!(*e, Event::ZoneChange { old, new, from, to, .. }
+            if old == id && new != id && from == Zone::BATTLEFIELD && to == Zone::GONE
+                && cx.s().obj(new).zone == Zone::GONE && cx.s().last_known(new).is_some())), "{id:?} left the battlefield to no zone");
+        assert!(!events.iter().any(|e| matches!(*e, Event::ZoneChange { new, .. } if new == id)), "no record made {id:?} again");
+    }
+    assert!(events.contains(&Event::Unattached { attachment: gear, from: stolen }), "the Equipment fell off as the Hook left");
+    let triggers = |source: ObjectId| cx.s().triggers.iter().filter(|t| t.source == source).copied().collect::<Vec<_>>();
+    let stolen_own = triggers(stolen);
+    assert_eq!(stolen_own.len(), 1, "the stolen Hook's own leaves ability triggered");
+    assert_eq!(stolen_own[0].controller, P1, "controlled by the player who controlled the Hook as it left (CR 603.3a)");
+    assert!(triggers(own).is_empty(), "a trigger of the player who left is not put on the stack (CR 800.4d)");
+    let watched: Vec<Target> = triggers(watcher).iter().map(|t| t.subject).collect();
+    assert_eq!(watched, vec![Target::Object(stolen)], "only the permanent P1 controlled as it left");
+    assert_eq!(triggers(batch).len(), 1, "one event, so a \"one or more\" ability triggers once (CR 603.2c)");
+    assert!(triggers(mourner).is_empty(), "leaving the game is not dying (CR 700.4)");
+    assert!(cx.s().battlefield().contains(&gear) && cx.s().obj(gear).controller == P1);
+}
+
+/// CR 704.3, 800.4a, 603.2c: two players losing in one state-based check leave together, so the permanents of theirs that P1
+/// controls leave the battlefield in one event - each a trigger of P1's "whenever a permanent you control leaves", and one
+/// trigger of its "one or more" ability.
+#[test]
+fn players_losing_in_one_check_leave_the_battlefield_in_one_event() {
+    let p4 = PlayerId(3);
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAR, &WATCHER, &BATCH_WATCHER])));
+    let mut game = Game::new(table, &Setup { decks: vec![vec![table.id_of(&BEAR); 10]; 4], ..Default::default() });
+    let watcher = put(&mut game, &WATCHER, P1, P1);
+    let batch = put(&mut game, &BATCH_WATCHER, P1, P1);
+    let third = put(&mut game, &BEAR, P3, P1);
+    let fourth = put(&mut game, &BEAR, p4, P1);
+    let mut cx = cx(&mut game);
+    for bear in [third, fourth] {
+        cantrip_api::Game::add_effect(&mut cx, watcher, bear, EffectKind::Control(P1), Duration::Indefinite);
+    }
+    crate::ops::settle_control(&mut cx);
+    cx.st().update_player(P3, |p| p.life = 0);
+    cx.st().update_player(p4, |p| p.life = 0);
+    assert!(crate::settle::state_based_actions(&mut cx).unwrap());
+    assert!(cx.s().player(P3).lost && cx.s().player(p4).lost && !cx.s().is_over());
+    let mut watched: Vec<Target> = cx.s().triggers.iter().filter(|t| t.source == watcher).map(|t| t.subject).collect();
+    watched.sort_by_key(|t| t.object());
+    assert_eq!(watched, vec![Target::Object(third), Target::Object(fourth)]);
+    assert_eq!(cx.s().triggers.iter().filter(|t| t.source == batch).count(), 1);
+}
+
+/// "Enchant creature", and nothing else.
+static CHARM: CardDef = CardDef {
+    name: "Leave Test Charm",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    subtypes: SubtypeSet::of(&[Subtype::Aura]),
+    enchant: Some(cantrip_mechanics::targets::CREATURE),
+    ..CardDef::BLANK
+};
+
+/// CR 603.6c, 701.3d, 702.26k: P3 concedes a game of three. P3's Aura on P1's creature leaves the battlefield with its owner
+/// and becomes unattached from it in the same event, the creature staying with P1; a permanent of P3's that P1 controls by an
+/// effect and that is phased out leaves the game too, but not the battlefield as far as any ability goes: no move is recorded
+/// for it, so neither its own leaves-the-battlefield ability nor P1's "whenever a permanent you control leaves" triggers.
+#[test]
+fn an_aura_leaving_with_its_owner_is_unattached_and_a_phased_out_permanent_leaves_no_battlefield() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&HOOK, &CHARM, &BEAR, &WATCHER])));
+    let mut game = Game::new(table, &Setup { decks: vec![vec![table.id_of(&BEAR); 10]; 3], ..Default::default() });
+    let watcher = put(&mut game, &WATCHER, P1, P1);
+    let bear = put(&mut game, &BEAR, P1, P1);
+    let charm = put(&mut game, &CHARM, P3, P3);
+    let phased = put(&mut game, &HOOK, P3, P3);
+    game.state.update_obj(charm, |o| o.attached_to = Some(bear));
+    let mut cx = cx(&mut game);
+    cantrip_api::Game::add_effect(&mut cx, watcher, phased, EffectKind::Control(P1), Duration::Indefinite);
+    crate::ops::settle_control(&mut cx);
+    assert_eq!(cx.s().obj(phased).controller, P1);
+    crate::phasing::phase_out(&mut cx, &[phased], None, false);
+    assert!(cx.s().zone(Zone::PHASED_OUT).contains(&phased));
+    let start = cx.g.log.len();
+    crate::ops::concede(&mut cx, P3);
+    assert!(cx.s().player(P3).lost && !cx.s().is_over());
+    let events: Vec<Event> = cx.g.log[start..].iter().map(|r| r.event).collect();
+    assert!(events.contains(&Event::Unattached { attachment: charm, from: bear }), "the Aura became unattached as it left");
+    assert!(events.iter().any(|e| matches!(*e, Event::ZoneChange { old, from, to, .. }
+        if old == charm && from == Zone::BATTLEFIELD && to == Zone::GONE)), "the Aura left the battlefield to no zone");
+    assert!(!events.iter().any(|e| matches!(*e, Event::ZoneChange { old, .. } if old == phased)), "no move for the phased-out Hook");
+    assert!(cx.s().obj(phased).zone.is(ZoneKind::Gone), "the phased-out Hook left the game with its owner");
+    assert!(!cx.s().triggers.iter().any(|t| t.source == phased), "nor did its own leaves ability trigger");
+    assert!(!cx.s().triggers.iter().any(|t| t.source == watcher), "nothing P1 controlled left the battlefield");
+    assert!(cx.s().battlefield().contains(&bear) && cx.s().obj(bear).controller == P1);
 }
 
 static ASKED: Question = Question::new("Pay", "pay {cost} for {subject}?", "", "Pay {cost}", "Decline");

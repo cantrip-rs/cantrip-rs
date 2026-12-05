@@ -1,0 +1,46 @@
+# City Pigeon in a game of three, CR 800.4a's Mind Control example. Bot1 takes Bot2's City Pigeon with Control Magic; Bot2
+# concedes, and the Pigeon leaves the game with its owner. A phased-in permanent leaving the game because its owner leaves it
+# leaves the battlefield (CR 603.6c): its "when this creature leaves the battlefield" triggers, controlled by Bot1, who
+# controlled it as it left (CR 603.3a, 603.10a), not by Bot2, who has left (CR 800.4d) - Bot1 creates the Food. Control
+# Magic, enchanting nothing, goes to Bot1's graveyard (CR 704.5m).
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+City Pigeon
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.City Pigeon.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.City Pigeon)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.City Pigeon.Power = 1
+Bot2.Concede
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Food Token; Mox Sapphire
+Bot1.Graveyard = Control Magic; Black Lotus
+LeftBattlefield = Black Lotus (tapped); Mox Pearl (tapped); City Pigeon; Control Magic

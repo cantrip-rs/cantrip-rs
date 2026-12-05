@@ -1798,8 +1798,12 @@ pub(crate) fn lost_the_game(cx: &mut Cx, losses: &[(PlayerId, LossReason)], batt
     crate::designations::monarch_left(cx);
     crate::designations::initiative_left(cx);
     collect_batch(cx, &events, Some(Before { battlefield, then, seen_by_all: &[] }), start);
-    // Collected before cleanup so a loser's own pending loss triggers are removed by the ordinary leave_game procedure.
-    for &(p, _) in losses { ops::leave_game(cx, p); }
+    // Collected before cleanup so a loser's own pending loss triggers are removed by the ordinary leave_game procedure. They
+    // leave together, as they lost (CR 704.3, 800.4a), their permanents leaving the battlefield looked back on (CR 603.6c,
+    // 603.10a) as the game was before the loss: the loss is how they leave - one that a state-based check makes, with the
+    // check's other actions, which all happen at once (CR 704.3).
+    let players: Vec<PlayerId> = losses.iter().map(|&(p, _)| p).collect();
+    ops::leave_game(cx, &players, Some(Before { battlefield, then, seen_by_all: &[] }));
 }
 
 /// How many mana that a "when that mana is spent" delayed ability rides (`DelayedWhen::ThatMana`) were spent to cast the

@@ -489,7 +489,7 @@ mod tests {
     fn a_permanent_phased_out_under_a_player_who_left_phases_in_after_their_next_turn_would_have_begun() {
         let (mut game, stolen, kept) = three_players(5, PlayerId(1), 3);
         game.state.update_player(PlayerId(2), |p| p.lost = true);
-        crate::ops::leave_game(&mut cx(&mut game), PlayerId(2));
+        crate::ops::leave_game(&mut cx(&mut game), &[PlayerId(2)], None);
         assert!(game.state.zone(Zone::exile(PlayerId(0))).len() == 1 && !game.state.zone(Zone::PHASED_OUT).contains(&kept));
         assert_eq!(game.state.zone(Zone::PHASED_OUT), &[stolen]);
         assert_eq!(game.state.obj(stolen).controller, PlayerId(0));
@@ -507,7 +507,7 @@ mod tests {
     fn a_player_who_left_during_their_own_turn_has_their_next_turn_a_round_later() {
         let (mut game, stolen, _) = three_players(6, PlayerId(2), 6);
         game.state.update_player(PlayerId(2), |p| p.lost = true);
-        crate::ops::leave_game(&mut cx(&mut game), PlayerId(2));
+        crate::ops::leave_game(&mut cx(&mut game), &[PlayerId(2)], None);
         untap_step_of(&mut game, 7, PlayerId(0));
         assert_eq!(game.state.zone(Zone::PHASED_OUT), &[stolen]);
         untap_step_of(&mut game, 10, PlayerId(0));

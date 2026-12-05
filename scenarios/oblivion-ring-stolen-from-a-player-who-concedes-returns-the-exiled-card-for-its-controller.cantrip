@@ -1,0 +1,97 @@
+# Oblivion Ring in a game of three. Bot2's Oblivion Ring exiles Bot1's Ornithopter; Bot3 takes the Ring with Confiscate.
+# Bot2 concedes, and the Ring leaves the game with its owner (CR 800.4a). A phased-in permanent leaving the game because its
+# owner leaves it leaves the battlefield (CR 603.6c), so the Ring's "when this leaves the battlefield" ability triggers,
+# controlled by Bot3, who controlled the Ring as it left (CR 603.3a, 603.10a) - not by Bot2, who has left (CR 800.4d) - and
+# returns the Ornithopter to the battlefield under Bot1's control. Confiscate, enchanting nothing, goes to Bot3's graveyard.
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Island
+Island
+Island
+Island
+Island
+Oblivion Ring
+Island x20
+
+[Bot3 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island
+Island
+Confiscate
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Oblivion Ring.Cast
+Bot2.Pass
+Bot2.Target(Ornithopter)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Exile = Ornithopter
+[T6 Bot3.Main1]
+Bot3.Battlefield.Mox Sapphire#1.Activate
+Bot3.Battlefield.Mox Sapphire#2.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Confiscate.Cast(Bot2.Battlefield.Oblivion Ring)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield = Confiscate; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Mox Sapphire; Oblivion Ring
+Bot2.Concede
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Ornithopter
+Bot3.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Mox Sapphire
+Bot3.Graveyard = Confiscate

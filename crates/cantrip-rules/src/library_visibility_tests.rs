@@ -394,13 +394,13 @@ fn an_announcement_holds_the_other_players_unchanged_top_and_hides_their_new_one
 fn a_player_who_leaves_the_game_takes_their_rule_and_their_library_with_them() {
     let (mut game, [a, _, _], theirs, _) = players_game();
     source_of(&mut game, &FIELD, THIRD);
-    ops::leave_game(&mut cx(&mut game), THEM);
+    ops::leave_game(&mut cx(&mut game), &[THEM], None);
     visibility::sync(&mut cx(&mut game));
     assert!(!game.state.in_game(THEM) || game.state.zone(Zone::library(THEM)).is_empty());
     assert!(!game.revealed_in_hidden_zones().contains(&theirs));
     assert_eq!(game.state.player(THEM).revealed_library_top, None);
     // CR 800.4a: the permanent with the rule leaves with its owner, and the remaining tops are concealed.
-    ops::leave_game(&mut cx(&mut game), THIRD);
+    ops::leave_game(&mut cx(&mut game), &[THIRD], None);
     visibility::sync(&mut cx(&mut game));
     assert!(game.revealed_in_hidden_zones().is_empty());
     assert_ne!(game.state.zone(Zone::library(YOU))[0], a);

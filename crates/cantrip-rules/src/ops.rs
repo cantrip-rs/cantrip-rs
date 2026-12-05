@@ -305,6 +305,17 @@ fn move_together_entering(cx: &mut Cx, moves: &[Moving], reason: ZoneReason, att
     (created, seen)
 }
 
+/// The attachments a departure ends (CR 701.3d), read before anything leaves: each permanent of `battlefield` attached to a
+/// permanent still there, where it or what it is attached to is `leaving` - an attachment leaving, and every one attached to
+/// something leaving. Each pair once, as `battlefield` holds each permanent once.
+fn attachments_ending<'a>(cx: &'a Cx, battlefield: &'a [ObjectId], leaving: impl Fn(ObjectId) -> bool + 'a) -> impl Iterator<Item = Event> + 'a {
+    battlefield.iter().filter_map(move |&a| {
+        let host = cx.s().obj(a).attached_to?;
+        (live(cx.s(), host) && cx.s().obj(host).zone.is(ZoneKind::Battlefield) && (leaving(a) || leaving(host)))
+            .then_some(Event::Unattached { attachment: a, from: host })
+    })
+}
+
 /// Construct the unmodified move proposal without applying replacement effects.
 fn moving_proposal(cx: &Cx, mut m: Moving, reason: ZoneReason) -> (Moving, ZoneChange) {
     let old = *cx.s().obj(m.id);
@@ -426,19 +437,8 @@ fn move_together_entering_moves(
     let mut events = Vec::with_capacity(moves.len());
     let mut shuffled = Vec::new();
     let mut created = Vec::with_capacity(moves.len());
-    // CR 701.3d: every attachment these moves end, read before any is made: an attachment leaving the battlefield,
-    // and every one attached to something leaving. Each pair once.
-    for &a in &before {
-        let Some(host) = cx.s().obj(a).attached_to else { continue };
-        let leaving = |id: ObjectId| moves.iter().any(|m| m.id == id);
-        if live(cx.s(), host)
-            && cx.s().obj(host).zone.is(ZoneKind::Battlefield)
-            && (leaving(a) || leaving(host))
-            && !events.iter().any(|e| matches!(e, Event::Unattached { attachment, .. } if *attachment == a))
-        {
-            events.push(Event::Unattached { attachment: a, from: host });
-        }
-    }
+    // CR 701.3d: every attachment these moves end, read before any is made.
+    events.extend(attachments_ending(cx, &before, |id| moves.iter().any(|m| m.id == id)));
     // CR 614.12, 101.4: what replaces each object's move, and what it arrives with, is worked out against the game as it
     // is before any of them moves - so objects entering together do not see one another on the battlefield (a creature
     // entering with Gev gets none of his counters) and those leaving together still see one another - and only then do
@@ -488,15 +488,7 @@ fn move_together_entering_moves(
     let then = if recapture && looks_back { crate::settle::Then::now(cx) } else { then };
     if recapture {
         events.clear();
-        for &a in &before {
-            let Some(host) = cx.s().obj(a).attached_to else { continue };
-            let leaving = |id: ObjectId| moves.iter().any(|m| m.id == id && live(cx.s(), id));
-            if live(cx.s(), host) && cx.s().obj(host).zone.is(ZoneKind::Battlefield) && (leaving(a) || leaving(host))
-                && !events.iter().any(|e| matches!(e, Event::Unattached { attachment, .. } if *attachment == a))
-            {
-                events.push(Event::Unattached { attachment: a, from: host });
-            }
-        }
+        events.extend(attachments_ending(cx, &before, |id| moves.iter().any(|m| m.id == id && live(cx.s(), id))));
     }
     let mut prepared_life = Vec::new();
     if let Some((proposals, _, _)) = &mixed {
@@ -6854,17 +6846,43 @@ pub(crate) fn record_player_control(cx: &mut Cx, before: &[PlayerId]) {
     }
 }
 
-/// A player has left a game that goes on without them (CR 800.4a): every object they own leaves the game, together, and the
-/// effects that gave them control of anything end; then the objects on the stack they control that no card represents
-/// cease to exist; then what they still control is exiled. The last player standing wins at once instead (CR 104.2a), and
-/// there is nothing left to clear.
-pub fn leave_game(cx: &mut Cx, player: PlayerId) {
+/// The new object `left`, a permanent that has left the game, is in its departure's record (`Event::ZoneChange` to
+/// `Zone::GONE`): an object of its own in no zone (CR 400.7), as `left` last was, which no arrival ever made. So nothing
+/// that finds the move that made an object by its `new` - the creatures that convoked a spell (CR 702.51c), the spell a
+/// prepared card was, the window since a permanent entered - takes the departure for it, however it asks after an object
+/// that has left; what asks after the departure asks it by its `old`. `left` itself stays as `cease_together` left it.
+fn nowhere(cx: &mut Cx, left: ObjectId) -> ObjectId {
+    let old = *cx.s().obj(left);
+    let mut obj = Obj::new(old.card, old.owner, Zone::GONE);
+    obj.controller = old.controller;
+    obj.token = old.token;
+    obj.card_copy = old.card_copy;
+    let new = cx.st().push_obj(obj);
+    if let Some(row) = cx.s().last_known(left).copied() {
+        let row = cx.st().last_known_push(LastKnown { id: new, ..row });
+        cx.st().update_obj(new, |o| o.last_known = Some(row));
+    }
+    new
+}
+
+/// Players have left a game that goes on without them, at once (CR 800.4a; those losing in one state-based check, CR 704.3):
+/// every object they own leaves the game, together, and the effects that gave them control of anything end; then the
+/// objects on the stack they control that no card represents cease to exist; then what they still control is exiled. The
+/// last player standing wins at once instead (CR 104.2a), and there is nothing left to clear.
+///
+/// Each phased-in permanent leaving the game with its owner leaves the battlefield (CR 603.6c): recorded as a move from the
+/// battlefield to no zone (`Event::ZoneChange` to `Zone::GONE`, its `new` an object in no zone, `nowhere`), so every leaves-the-battlefield ability triggers on it as on any other move from the battlefield, and none
+/// that asks where it went - a graveyard ("dies"), exile, a hand - sees it arrive anywhere. They leave together with every
+/// attachment they end (CR 701.3d), one event (CR 603.2c), looked back on (CR 603.10a) as the game was just before they
+/// left: `before`, where the loss that made them leave was looked back on already (`settle::lost_the_game`), or taken here.
+/// A trigger the players who left would control is not put on the stack (CR 800.4d): those are removed below.
+pub(crate) fn leave_game(cx: &mut Cx, players: &[PlayerId], before: Option<crate::settle::Before>) {
     if cx.s().apnap().count() < 2 {
         return;
     }
     // Their face-down permanents and spells are revealed to all players as they leave (CR 708.9), each of whom may look at
     // it from then on, though it has ceased to exist (`visibility::knows_face`).
-    let revealed = face_down_to_reveal(cx, |o| o.owner == player);
+    let revealed = face_down_to_reveal(cx, |o| players.contains(&o.owner));
     if !revealed.is_empty() {
         let everyone = cx.s().seats().fold(0u8, |mask, p| mask | 1 << p.0);
         for &(_, card) in &revealed {
@@ -6873,6 +6891,19 @@ pub fn leave_game(cx: &mut Cx, player: PlayerId) {
         let events: Vec<Event> = revealed.into_iter().map(|(player, card)| Event::Revealed { player, card }).collect();
         cx.emit_batch(&events, None);
     }
+    // The permanents among what they own, phased in (a phased-out one leaves the game but not the battlefield as far as
+    // its abilities go, CR 603.6c, 702.26d), the attachments their leaving ends, and the game as it was just before.
+    let departing: Vec<ObjectId> = cx.s().battlefield().iter().copied().filter(|&id| players.contains(&cx.s().obj(id).owner)).collect();
+    let mut events: Vec<Event> = attachments_ending(cx, cx.s().battlefield(), |id| departing.contains(&id)).collect();
+    let taken;
+    let before = match before {
+        Some(before) => Some(before),
+        None if !departing.is_empty() => {
+            taken = (cx.s().battlefield().to_vec(), crate::settle::Then::now(cx));
+            Some(crate::settle::Before { battlefield: &taken.0, then: &taken.1, seen_by_all: &[] })
+        }
+        None => None,
+    };
     // Everything they own, wherever it is, leaves at once: each as it was before any of them left (`cease_together`).
     let owned: Vec<(Zone, ObjectId)> = cx
         .s()
@@ -6880,12 +6911,12 @@ pub fn leave_game(cx: &mut Cx, player: PlayerId) {
         .iter()
         .flatten()
         .copied()
-        .filter(|&id| cx.s().obj(id).owner == player)
+        .filter(|&id| players.contains(&cx.s().obj(id).owner))
         .map(|id| (cx.s().obj(id).zone, id))
         .collect();
     for at in (0..cx.s().stack.len()).rev() {
         let item = cx.s().stack[at];
-        if item.kind == StackKind::Spell && cx.s().obj(item.object).owner == player {
+        if item.kind == StackKind::Spell && players.contains(&cx.s().obj(item.object).owner) {
             cx.st().stack_remove(at);
         }
     }
@@ -6894,12 +6925,12 @@ pub fn leave_game(cx: &mut Cx, player: PlayerId) {
     // 613.1b). One still waiting for a turn ends as it would apply (`turn::take_controlled_turn`), as what else it does
     // (an extra turn for the player it was about) is not the leaver's.
     let gave = |e: &ContinuousEffect| match e.kind {
-        EffectKind::Control(p) => p == player,
-        EffectKind::ControlsPlayer(_) => e.controller == player,
+        EffectKind::Control(p) => players.contains(&p),
+        EffectKind::ControlsPlayer(_) => players.contains(&e.controller),
         _ => false,
     };
     if cx.s().effects.iter().any(gave) {
-        let controllers: Vec<PlayerId> = (0..cx.s().players.len()).map(|i| cx.s().player_controller_before_leaving(PlayerId(i as u8), player)).collect();
+        let controllers: Vec<PlayerId> = (0..cx.s().players.len()).map(|i| cx.s().player_controller_before_leaving(PlayerId(i as u8), players)).collect();
         let effects_before = cx.s().effects.len();
         cx.st().effects_retain(|e| !gave(e));
         // An effect that ends changes the game with no event (CR 603.8).
@@ -6909,12 +6940,26 @@ pub fn leave_game(cx: &mut Cx, player: PlayerId) {
         record_player_control(cx, &controllers);
     }
     settle_control(cx);
+    // What left the battlefield left combat (CR 506.4).
+    let gone = |id: ObjectId| cx.s().obj(id).zone.is(ZoneKind::Gone);
+    let in_combat = cx.s().attackers.iter().flat_map(|a| [a.id].into_iter().chain(a.target.object()));
+    let departed: Vec<ObjectId> = in_combat.chain(cx.s().blockers.iter().copied()).filter(|&id| gone(id)).collect();
+    remove_from_combat(cx, &departed);
+    // Their permanents have left the battlefield (CR 603.6c), and what triggers on that is found, as for any move from it.
+    for &id in &departing {
+        let new = nowhere(cx, id);
+        events.push(Event::ZoneChange { old: id, new, from: Zone::BATTLEFIELD, to: Zone::GONE, reason: ZoneReason::Other, part: false,
+            put_by: None, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, sent_by: ObjectId::NONE });
+    }
+    if !events.is_empty() {
+        cx.emit_batch(&events, before);
+    }
     // Then the objects on the stack they control that no card represents (an ability, a copy of a spell) cease to exist,
     // and a spell they control that another owns is exiled with their other objects below.
     let mut exiled: Vec<ObjectId> = Vec::new();
     for at in (0..cx.s().stack.len()).rev() {
         let item = cx.s().stack[at];
-        if item.controller != player {
+        if !players.contains(&item.controller) {
             continue;
         }
         cx.st().stack_remove(at);
@@ -6927,29 +6972,25 @@ pub fn leave_game(cx: &mut Cx, player: PlayerId) {
             exiled.push(item.object);
         }
     }
-    // Triggers they control that have not yet been put on the stack have nothing to go on it.
+    // Triggers they control that have not yet been put on the stack have nothing to go on it (CR 800.4d).
     for at in (0..cx.s().triggers.len()).rev() {
-        if cx.s().triggers[at].controller == player {
+        if players.contains(&cx.s().triggers[at].controller) {
             cx.st().trigger_remove(at);
         }
     }
     for at in (0..cx.s().delayed.len()).rev() {
-        if cx.s().delayed[at].controller == player {
+        if players.contains(&cx.s().delayed[at].controller) {
             cx.st().delayed_remove(at);
         }
     }
-    let gone = |id: ObjectId| cx.s().obj(id).zone.is(ZoneKind::Gone);
-    let in_combat = cx.s().attackers.iter().flat_map(|a| [a.id].into_iter().chain(a.target.object()));
-    let departed: Vec<ObjectId> = in_combat.chain(cx.s().blockers.iter().copied()).filter(|&id| gone(id)).collect();
-    remove_from_combat(cx, &departed);
     // What they still control is exiled (CR 800.4a), a phased-out permanent included (CR 702.26n) once the effects that
     // gave them control of it have ended; one that goes back to another player phases in later (`phasing::untap_step`).
-    let phased: Vec<ObjectId> = cx.s().zone(Zone::PHASED_OUT).iter().copied().filter(|&id| cx.s().obj(id).controller == player).collect();
+    let phased: Vec<ObjectId> = cx.s().zone(Zone::PHASED_OUT).iter().copied().filter(|&id| players.contains(&cx.s().obj(id).controller)).collect();
     for &id in &phased {
         settle_controller(cx, id);
     }
-    exiled.extend(cx.s().battlefield().iter().copied().filter(|&id| cx.s().obj(id).controller == player));
-    exiled.extend(phased.into_iter().filter(|&id| cx.s().obj(id).controller == player));
+    exiled.extend(cx.s().battlefield().iter().copied().filter(|&id| players.contains(&cx.s().obj(id).controller)));
+    exiled.extend(phased.into_iter().filter(|&id| players.contains(&cx.s().obj(id).controller)));
     let moves: Vec<Moving> = exiled.into_iter().map(|id| Moving::to(id, Zone::exile(cx.s().obj(id).owner))).collect();
     if !moves.is_empty() {
         move_together(cx, &moves, ZoneReason::Exile);

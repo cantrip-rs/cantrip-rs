@@ -1,0 +1,78 @@
+# Nadier's Nightblade in a game of three. Bot1 takes one of Bot2's Goblin tokens with Control Magic; Bot2 concedes, and the
+# token leaves the game with its owner while Bot1 controls it (CR 800.4a). A phased-in permanent leaving the game because its
+# owner leaves it leaves the battlefield (CR 603.6c), so the Nightblade's "whenever a token you control leaves the battlefield"
+# triggers, looking back on the token under the controller it had (CR 603.10a): Bot3, the opponent left, loses 1 and Bot1
+# gains 1 - once, the token Bot2 still controlled being no token Bot1 controlled. Leaving the game is no death (CR 700.4):
+# Bot3's Blood Artist ("this creature or another creature dies") does not trigger.
+[Bot1 Deck]
+Black Lotus
+Nadier's Nightblade
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Control Magic
+Swamp x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Dragon Fodder
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Blood Artist
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Nadier's Nightblade.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Swamp.Activate
+Bot3.Hand.Blood Artist.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Goblin Token.Power = 1
+Bot2.Concede
+Bot1.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Life = 19
+Bot1.Life = 21
+Bot3.Battlefield = Blood Artist; Mox Jet; Swamp
+Bot1.Graveyard = Control Magic; Black Lotus
+LeftBattlefield = Black Lotus (tapped); Mox Ruby (tapped); Mox Ruby (tapped); Goblin Token; Goblin Token; Control Magic
