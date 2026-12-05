@@ -1,0 +1,38 @@
+# Izzet Boilerworks enters tapped (CR 614.1d) and its trigger returns "a land you control" to its owner's hand, chosen
+# as it resolves (CR 603.6a, 608.2d): Bot2's Island is not Bot1's to choose, nor is Bot1's Ornithopter (not a land), so
+# both are refused and Bot1 returns its Island. Its mana ability is refused on turn 3, since it entered tapped; on
+# turn 5 it taps for {U}{R} and the pool is exactly that (CR 605.1a).
+
+[Bot1 Deck]
+Island
+Ornithopter
+Izzet Boilerworks
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Izzet Boilerworks.Play
+! Bot1.Choose(Bot2.Battlefield.Island)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Izzet Boilerworks.Activate
+? Bot1.Battlefield.Izzet Boilerworks.Tapped = true
+? Bot1.Battlefield = Izzet Boilerworks; Ornithopter
+? Bot2.Battlefield = Island
+[T5 Bot1.Main1]
+Bot1.Battlefield.Izzet Boilerworks.Activate
+? Bot1.Mana = {U}{R}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Izzet Boilerworks; Ornithopter
+Bot1.Battlefield.Izzet Boilerworks.Tapped = true
+Bot2.Battlefield = Island
