@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::library::{Find, search_to_battlefield};
+use cantrip_mechanics::{library, select};
 use cantrip_mechanics::tokens::{self, CONSTRUCT};
 use cantrip_oracle as oracle;
 
@@ -20,19 +20,26 @@ fn make_construct(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// An artifact card whose mana cost is {0} or {1}: its actual mana cost, not its mana value (the ruling: not {U}, not
-/// {X}). The whole cost is compared, so a cost of any other symbol - snow, monocolored hybrid {2/W}, whatever is printed
-/// next - is neither. A card with no mana cost (CR 202.1b: an artifact land, Lotus Bloom) has neither either.
-fn cheap_artifact(q: &dyn Query, id: ObjectId) -> bool {
+/// "With mana cost {0} or {1}": the card's actual mana cost, not its mana value (the ruling: not {U}, not {X}), as its
+/// characteristics give it (CR 202.1, 613.1: the card's own, or a copy effect's; none for one with no mana cost). The whole
+/// cost is compared, so a cost of any other symbol - snow, monocolored hybrid {2/W}, whatever is printed next - is neither.
+/// A card with no mana cost (CR 202.1b: an artifact land, Lotus Bloom) has neither either.
+fn mana_cost_zero_or_one(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
     const ZERO: ManaCost = mana("{0}");
     const ONE: ManaCost = mana("{1}");
-    let card = q.card(q.obj(id).card);
-    card.types.has(CardType::Artifact) && card.has_cost && (card.cost == ZERO || card.cost == ONE)
+    Verdict::each(choice, |card| {
+        let chars = q.chars(card);
+        let cost = mana_cost_of(&|c| q.card(c), q.obj(card), &chars);
+        !chars.no_cost && q.card(chars.card).has_cost && (cost == ZERO || cost == ONE)
+    })
 }
 
-/// III: search for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.
+/// III: "Search your library for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle."
+/// An artifact card as the layers make it where it is (`select::ARTIFACT_CARD`, CR 613.1, 611.3a): a card an effect makes an
+/// artifact in the library is one. It may be left unfound (CR 701.23b), and the library is shuffled either way.
 fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    search_to_battlefield(g, item.controller, item.object, Find::ONE, false, cheap_artifact)?;
+    let rule = select::ARTIFACT_CARD.with(select::part(&(mana_cost_zero_or_one as SelectFn), 0, "with mana cost {0} or {1}"));
+    library::find_to_battlefield(g, item.controller, item.object, rule, false)?;
     Ok(())
 }
 

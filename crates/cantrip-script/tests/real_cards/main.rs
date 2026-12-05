@@ -23,6 +23,7 @@ mod search_any_number;
 mod source_of_your_choice_delayed;
 mod turn_face_up_by_effect;
 mod until_exile;
+mod urzas_saga_layered_types;
 
 /// Follow the explicit mana-ability window and then the actual mana payment; retain each test's preferred source.
 fn pay(options: &[cantrip_engine::ActionOption], remaining: &cantrip_engine::ManaCost, mana_abilities: bool, preferred: Option<&cantrip_engine::ActionOption>) -> cantrip_engine::Answer {
