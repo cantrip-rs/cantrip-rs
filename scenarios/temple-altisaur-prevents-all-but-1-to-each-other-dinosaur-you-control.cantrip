@@ -1,0 +1,77 @@
+# Temple Altisaur: "If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage" (CR
+# 615.1). Bot2's Earthquake for 3 deals 3 damage to each creature without flying and each player at once: of the 3 to
+# Bot1's Orazca Frillback (a 4/2 Dinosaur) all but 1 is prevented, so it survives with 1 damage - not 2 (a prevention of
+# 1) nor 0 (all of it). Temple Altisaur itself ("another"), Bot1's Yoked Ox (not a Dinosaur), Bot2's Orazca Raptor (a
+# Dinosaur Bot1 doesn't control) and both players take all 3.
+
+[Bot1 Deck]
+Temple Altisaur
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Orazca Frillback
+Yoked Ox
+Plains x10
+
+[Bot2 Deck]
+Orazca Raptor
+Earthquake
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temple Altisaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Orazca Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Orazca Frillback.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Earthquake.Cast(X: 3)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Orazca Frillback.Damage = 1
+Bot1.Battlefield.Temple Altisaur.Damage = 3
+Bot1.Battlefield.Yoked Ox.Damage = 3
+Bot2.Battlefield.Orazca Raptor.Damage = 3
+Bot1.Life = 17
+Bot2.Life = 17

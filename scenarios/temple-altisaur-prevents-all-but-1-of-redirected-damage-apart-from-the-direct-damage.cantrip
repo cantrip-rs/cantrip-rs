@@ -1,0 +1,78 @@
+# Temple Altisaur applies separately to each damage event that would happen at the same time (CR 615.10, 614.5), and of
+# each prevents all but 1 of the damage as the effects applied before it left it (CR 616.1f). Bot1's Orazca Frillback (a
+# 4/2 Dinosaur) is enchanted with With Great Power (6/4): "All damage that would be dealt to you is dealt to enchanted
+# creature instead". Bot2's Earthquake for 3 deals 3 damage to the Frillback and 3 to Bot1 at once; the 3 to Bot1 is dealt
+# to the Frillback instead. Temple Altisaur has one opportunity at each: all but 1 of the 3 dealt to the Frillback directly
+# and all but 1 of the 3 redirected to it - the Frillback takes 2 and survives, Bot1 takes none, and Temple Altisaur itself
+# takes all 3. An allowance fixed at its first application (2) and spent there would leave the redirected 3 unprevented.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Temple Altisaur
+Orazca Frillback
+Plains
+With Great Power . . .
+Plains x10
+
+[Bot2 Deck]
+Earthquake
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Mountain x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temple Altisaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Orazca Frillback.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.With Great Power . . ..Cast(Bot1.Battlefield.Orazca Frillback)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Earthquake.Cast(X: 3)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Orazca Frillback.Damage = 2
+Bot1.Battlefield.Temple Altisaur.Damage = 3
+Bot1.Life = 20
+Bot2.Life = 17
+Prevented.Count = 2

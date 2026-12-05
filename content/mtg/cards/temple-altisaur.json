@@ -1,0 +1,8 @@
+{
+  "name": "Temple Altisaur",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Dinosaur",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "If a source would deal damage to another Dinosaur you control, prevent all but 1 of that damage."
+}

@@ -1,0 +1,80 @@
+# Temple Altisaur's ruling (CR 616.1, 615.1): when damage to another Dinosaur you control meets Temple Altisaur and a damage
+# doubler, the Dinosaur's controller orders them - here Bot1, though Bot2 controls Furnace of Rath. Bot2 Shocks Bot1's Orazca
+# Raptor (a 3/4 Dinosaur) twice. At the first Shock Bot1 has Temple Altisaur apply first: all but 1 of the 2 is prevented, and
+# the 1 left is doubled to 2. At the second Bot1 has the Furnace apply first: 4, of which all but 1 is prevented, so the
+# Raptor takes 1 - all but 1 of the damage as the Furnace left it (CR 616.1f), not of the 2 Shock would have dealt. The
+# Raptor ends with 3 damage and survives.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Orazca Raptor
+Temple Altisaur
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Furnace of Rath
+Shock
+Shock
+Mountain
+Mountain x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Orazca Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Furnace of Rath.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Temple Altisaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Orazca Raptor)
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Temple Altisaur)
+? Bot1.Battlefield.Orazca Raptor.Damage = 2
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Orazca Raptor)
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Furnace of Rath)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Orazca Raptor.Damage = 3
+Prevented = 1 Shock > Orazca Raptor by Temple Altisaur; 3 Shock > Orazca Raptor by Temple Altisaur

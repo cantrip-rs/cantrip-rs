@@ -1,0 +1,77 @@
+# Two Temple Altisaurs (the rulings: their effects "won't reduce the damage from one source below 1 damage"; CR 615.1, 616.1f).
+# Bot2's Earthquake for 3 deals 3 damage to each creature without flying and each player at once. Each Altisaur is "another
+# Dinosaur you control" to the other: all but 1 of the 3 to each is prevented, and each takes 1. Bot1's Orazca Frillback (a
+# 4/2 Dinosaur) meets both effects: the first leaves 1, of which the second prevents none - it takes 1 and survives.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Temple Altisaur
+Temple Altisaur
+Plains
+Orazca Frillback
+Plains x10
+
+[Bot2 Deck]
+Earthquake
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Mountain x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temple Altisaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Temple Altisaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Orazca Frillback.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Earthquake.Cast(X: 3)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Temple Altisaur#1.Damage = 1
+Bot1.Battlefield.Temple Altisaur#2.Damage = 1
+Bot1.Battlefield.Orazca Frillback.Damage = 1
+Bot1.Life = 17
+Bot2.Life = 17
+Prevented = 2 Earthquake > Temple Altisaur by Temple Altisaur; 2 Earthquake > Temple Altisaur by Temple Altisaur; 2 Earthquake > Orazca Frillback by Temple Altisaur
