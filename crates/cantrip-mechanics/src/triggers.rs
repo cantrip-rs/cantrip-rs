@@ -2392,7 +2392,8 @@ pub fn this_or_another_of_subtype_you_control_enters<const SUBTYPE: u16>(q: &dyn
 /// "Whenever this [permanent] or another [types] you control enters" (CR 603.6a, 700.7), `TYPES` a set from `types`: this
 /// permanent, whatever it is as it enters, or another permanent of those types under your control as it entered. The trigger is
 /// about the permanent that entered (`StackItem::subject`). Proctor of Potential and Clement, the Worrywort (creatures), Pactdoll
-/// Terror, Dowsing Device and Kappa Cannoneer (artifacts), Haliya, Guided by Light (creatures or artifacts) and Field of the Dead (lands) print it.
+/// Terror, Dowsing Device and Kappa Cannoneer (artifacts), Haliya, Guided by Light (creatures or artifacts), Field of the Dead (lands)
+/// and the constellation cards, Eidolon of Blossoms and Grim Guardian among them (enchantments), print it.
 pub fn this_or_another_of_types_you_control_enters<const TYPES: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. }
@@ -2577,6 +2578,7 @@ pub mod types {
     pub const CREATURE_OR_ARTIFACT: u16 = TypeSet::of(&[CardType::Creature, CardType::Artifact]).0;
     pub const CREATURE_OR_PLANESWALKER: u16 = TypeSet::of(&[CardType::Creature, CardType::Planeswalker]).0;
     pub const ARTIFACT: u16 = TypeSet::of(&[CardType::Artifact]).0;
+    pub const ENCHANTMENT: u16 = TypeSet::of(&[CardType::Enchantment]).0;
     pub const LAND: u16 = TypeSet::of(&[CardType::Land]).0;
 }
 
