@@ -6067,16 +6067,16 @@ fn option_face(game: &crate::Game, card: ObjectId, index: u8) -> (&'static CardD
 }
 
 /// What casting a card by the cast option `option` would cost `player` with each of `candidates` as its one target, the
-/// cost changes applied as they are once the target is announced (CR 601.2c, 601.2f): its mana, and the life the changes
-/// add (CR 118.8). For the menu row of a cast whose cost depends on its target. Empty when nothing could change it (no cost
-/// changer on the battlefield, none of the card's own), which is nearly always, or for a cast of another of its faces or ways
-/// for its own cost.
+/// cost changes and the commander tax (CR 903.8) applied as they are once the target is announced (CR 601.2c, 601.2f): its
+/// mana, and the life the changes add (CR 118.8). For the menu row of a cast whose cost depends on its target. Empty when
+/// nothing could change it (no cost changer in play, none of the card's own, no commander tax), which is nearly always, or
+/// for a cast of another of its faces or ways for its own cost.
 pub fn cast_costs(game: &crate::Game, player: PlayerId, option: &ActionOption, candidates: &[Target]) -> Vec<(ManaCost, u32)> {
     let Some(card) = option.source else { return Vec::new() };
     // A card exiled face down is judged as the spell it would be (CR 406.3a), the copy below with it.
     let _face_up = layers::judged_face_up(&game.state, card);
     let def = game.cards.get(game.state.obj(card).card);
-    if !(spell_cost_changers(game) || !def.own_cost_changes.is_empty()) {
+    if !(spell_cost_changers(game) || !def.own_cost_changes.is_empty() || commander_taxed(game, card)) {
         return Vec::new();
     }
     let base = if let Some((cost, _)) = alternative_cast_total(game, player, option) {
@@ -6084,7 +6084,9 @@ pub fn cast_costs(game: &crate::Game, player: PlayerId, option: &ActionOption, c
     } else if let Some(cost) = granted_cast_cost(game, player, option) {
         cost.mana
     } else if option.index == 0 {
-        def.cost
+        // What the permission it is cast by has it cast for (CR 601.3, 118.9, 118.8), as the offer reckons it.
+        let Some(base) = route_cast_base(game, player, option, def, def) else { return Vec::new() };
+        base
     } else {
         return Vec::new();
     };
@@ -6297,32 +6299,66 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
     false
 }
 
-/// What casting a card from a hand by the cast option `option` costs `player` before any target is announced, with the cost
-/// changes in play applied (CR 601.2f): its mana cost, an alternative cost of its own (a way, overload), or a face's mana
-/// cost (an Adventure, an Omen, a half, a back face, a bestowed Aura), with the mana of its additional cost (CR 118.8), what
-/// increases and reduces the total (Thalia, Helm of Awakening) and what sets its least (Trinisphere); and the life the
-/// changes add. For the menu row, so a cast says what it will cost before it is paid. `None` when nothing could change it
-/// (no cost changer on the battlefield, none of the card's own), which is nearly always; for a cast another object gives the
-/// cost or the permission of (`granted_cast_total` and `alternative_cast_total` say what those cost); and for a cost with
-/// {X}, whose total waits on the X announced. The cost it starts from is returned with the total, so the row says something
-/// only where the changes make a difference.
-pub fn cast_total(game: &crate::Game, player: PlayerId, option: &ActionOption) -> Option<(ManaCost, ManaCost, u32)> {
+/// Whether casting `card` now would pay the commander tax (CR 903.8): a commander in the command zone that has been cast from
+/// there before. A guard for the menu row's totals, which are worked out only where something could change them; the tax
+/// itself is part of the cost changes those totals apply (`deltas_watched`).
+fn commander_taxed(game: &crate::Game, card: ObjectId) -> bool {
+    let obj = game.state.obj(card);
+    game.state.commander
+        && obj.zone.is(ZoneKind::Command)
+        && obj.commander_id.is_some_and(|identity| game.history().commander_casts_from_command_zone(&game.state, identity) > 0)
+}
+
+/// The mana a cast by the cast option `option` of `card` (the card `whole`, cast as `face`) is offered for before the cost
+/// changes apply (CR 601.2f), where the rules or a permission cast it (CR 601.3): from a hand or the command zone (CR 903.8),
+/// by the card's own ways from a graveyard, or by a permission from a graveyard, exile or the top of a library. That is the
+/// face's mana cost or the card's own alternative cost (a way, overload, bestow), or what the permission names instead of
+/// the mana cost (CR 118.9), with what the permission adds (CR 118.8: generic mana more, the mana of its additional cost) -
+/// as the offer reckons it (`Offer::offer`, `Offer::offer_ways`). `None` for a cast by a way a permanent gives that is its
+/// cost (`granted_cast_cost`), for one paid in life rather than mana (`life_for_cast`), and for one the permission can't
+/// be found for.
+fn route_cast_base(game: &crate::Game, player: PlayerId, option: &ActionOption, whole: &'static CardDef, face: &'static CardDef) -> Option<ManaCost> {
     let card = option.source?;
-    let index = option.index;
-    if !game.state.obj(card).zone.is(ZoneKind::Hand) || option.granted_by.is_some() || option.paid_by.is_some() {
+    let Some(Through::Route(route)) = through(game, game.cards, player, card, option.granted_by) else { return None };
+    if route.life() {
         return None;
     }
-    let whole = game.cards.get(game.state.obj(card).card);
-    let face = cast_face(whole, index);
-    if !(spell_cost_changers(game) || !face.own_cost_changes.is_empty()) {
-        return None;
-    }
-    let base = match index {
+    let mut base = match option.index {
         WAY_OVERLOAD => whole.overload?,
         WAY_BESTOW => whole.bestow_cost,
         n if n > 0 && (n as usize) <= whole.ways.len() => whole.ways[n as usize - 1].cost.mana,
-        _ => face.cost,
+        _ => route.base(face)?,
     };
+    base.generic += u32::from(route.terms.more);
+    Some(base.plus(&route.additional.mana))
+}
+
+/// What casting a card by the cast option `option` costs `player` before any target is announced, with the cost changes in
+/// play applied (CR 601.2f), wherever the card is cast from - a hand, the command zone with the commander tax (CR 903.8), a
+/// graveyard, exile, the top of a library - by the rules or a permission (`route_cast_base`): its mana cost, an alternative
+/// cost of its own (a way, overload), or a face's mana cost (an Adventure, an Omen, a half, a back face, a bestowed Aura),
+/// or what the permission names instead, with what the permission adds and the mana of its additional cost (CR 118.8), what
+/// increases and reduces the total (Thalia, Helm of Awakening) and what sets its least (Trinisphere); and the life the
+/// changes add. For the menu row, so a cast says what it will cost before it is paid: the total is the one the cast locks
+/// in (`change_total`, as `apply_cost_changes_total`). `None` when nothing could change it (no cost changer in play, none
+/// of the card's own, no commander tax), which is nearly always; for a cast another object gives the cost of
+/// (`granted_cast_total` and `alternative_cast_total` say what those cost) or paid in life; and for a cost with {X}, whose
+/// total waits on the X announced. The cost it starts from is returned with the total, so the row says something only
+/// where the changes make a difference.
+pub fn cast_total(game: &crate::Game, player: PlayerId, option: &ActionOption) -> Option<(ManaCost, ManaCost, u32)> {
+    let card = option.source?;
+    let index = option.index;
+    if option.paid_by.is_some() {
+        return None;
+    }
+    // A card exiled face down is judged as the spell it would be (CR 406.3a).
+    let _face_up = layers::judged_face_up(&game.state, card);
+    let whole = game.cards.get(game.state.obj(card).card);
+    let face = cast_face(whole, index);
+    if !(spell_cost_changers(game) || !face.own_cost_changes.is_empty() || commander_taxed(game, card)) {
+        return None;
+    }
+    let base = route_cast_base(game, player, option, whole, face)?;
     let extra = face.additional_cost.map_or(ManaCost::ZERO, |extra| extra.total_mana());
     let base = base.plus(&extra);
     if base.x > 0 {

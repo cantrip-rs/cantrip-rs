@@ -349,6 +349,33 @@ fn the_reduction_applies_to_the_total_with_the_commander_tax() {
         event: Event::Cast(Cast { spell: red, player: YOU, types: TypeSet::of(&[CardType::Creature]), from: ZoneKind::Command, way: 0, by: Grant::NONE, fact: 0 }),
     });
     assert_eq!(total(&mut g, red), mana("{1}{R}{R}"));
+    // The menu row of its cast from the command zone says the same total (`cast_total`, CR 903.8).
+    give(&mut g, &[(Mana::R, 3)]);
+    let option = options(&mut g).into_iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(red)).expect("offered");
+    assert_eq!(crate::actions::cast_total(&g, YOU, &option), Some((mana("{R}{R}"), mana("{1}{R}{R}"), 0)));
+}
+
+/// A commander cast from the command zone before: its menu row says the total with the commander tax (CR 903.8), the total
+/// its cast pays; its first cast, nothing to say, as no cost change is in play. (The scenarios
+/// `commander-recast-row-shows-the-tax-*` pay it.)
+#[test]
+fn the_menu_row_of_a_recast_commander_shows_the_tax() {
+    let (mut g, commanders) = setup(&[&RED_DRAGON], &[]);
+    let red = commanders[0];
+    give(&mut g, &[(Mana::R, 4)]);
+    let option = options(&mut g).into_iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(red)).expect("offered");
+    assert_eq!(crate::actions::cast_total(&g, YOU, &option), None, "no tax yet, and nothing else changes it");
+    g.log.push(Record {
+        serial: 0,
+        turn: 1,
+        step: Step::PrecombatMain,
+        active: YOU,
+        cause: Cause::Turn,
+        event: Event::Cast(Cast { spell: red, player: YOU, types: TypeSet::of(&[CardType::Creature]), from: ZoneKind::Command, way: 0, by: Grant::NONE, fact: 0 }),
+    });
+    let option = options(&mut g).into_iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(red)).expect("offered");
+    assert_eq!(crate::actions::cast_total(&g, YOU, &option), Some((mana("{R}{R}"), mana("{2}{R}{R}"), 0)));
+    assert_eq!(total(&mut g, red), mana("{2}{R}{R}"), "the total the cast pays");
 }
 
 /// "Dragon" is a word of its text (CR 612): changed to "Goblin" on the card in the command zone, it reduces Goblin spells.
