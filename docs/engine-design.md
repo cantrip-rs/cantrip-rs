@@ -2807,6 +2807,15 @@ not its old position, since its effect may have taken an item under it (Ertai Re
 the limit, and `actions::granted_limit_reached` counts the selected instance's activations by the object this turn in
 the history (CR 602.5b-c). An unlimited instance of the same ability keeps its independent budget.
 
+A static ability that lets a class of abilities be activated more times than its keyword's limit is an
+`ActivationAllowance` (`CardDef::activation_allowances`): the class (`LimitedAbilities`: power-up's "only once", boast's
+"only once each turn", told by `ActivatedDef::power_up` and `ActivatedDef::boast`), how many times
+(`ActivationTimes::Additional`, summed: Wonder Man; `RatherThanOnce`, the most any says: Birgi) and the card's own
+`applies` for the object whose ability it is ("permanents you control", "creatures you control ... during each of your
+turns"). `limit_reached` asks `static_rules::activations_allowed` only of an ability of such a class that its object has
+already activated in the limit's span, and holds it to the same count of that object's activations of that instance
+(CR 602.5b-c), whoever controlled it.
+
 Activation identity is separate from the grouping of linked abilities. `AbilityAcquisition` records the actual grant
 entry, physical donor and equal occurrence within that grant; it is captured before costs on `StackItem::instance`
 and `Event::AbilityActivated::instance`. The acquisition also names the `granter`, the object whose text gave the ability
@@ -4226,8 +4235,8 @@ the total it locks in; and the advice tries every order (`order_losses`: every i
 Known gaps:
 
 - Power-up abilities are not yet a class other cards can name ("power-up abilities of other creatures you control cost
-  {3} less", "whenever you activate a power-up ability", "can be activated an additional time"): Hulk, Gamma Goliath,
-  Marvel Boy, Wonder Man, Kang, Advancing the Spirit and Quinjet Technician wait on it.
+  {3} less", "whenever you activate a power-up ability"): Hulk, Gamma Goliath, Marvel Boy, Kang, Advancing the Spirit
+  and Quinjet Technician wait on it.
 - The web client cannot name colorless mana for a sacrificed land that could also produce a color (KI-114).
 - Serving a scenario's handed-over position to the web client, to look at or play on from, went with the C# engine
   and is not rebuilt.

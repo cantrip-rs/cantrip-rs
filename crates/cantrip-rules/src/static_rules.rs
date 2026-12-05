@@ -31,14 +31,22 @@ fn source_texts<'a>(
         .map(move |(def, by)| (id, obj.controller, def, by))
 }
 
-/// "Each power-up ability of permanents you control can be activated an additional time" (CR 702.193a, 602.5b): how many more
-/// times than once `player`'s power-up abilities may be activated, the sum over the permanents they control with the ability
-/// (`CardDef::extra_power_up_activations`) that have not lost their abilities (CR 613.1f).
-pub fn extra_power_up_activations(cx: &Cx, player: PlayerId) -> u32 {
-    sources(cx, |d| d.extra_power_up_activations > 0)
-        .filter(|&(_, controller, _, _)| controller == player)
-        .map(|(_, _, def, _)| u32::from(def.extra_power_up_activations))
-        .sum()
+/// How many times the ability `ability` of the object `id` may be activated within the span of its "only once" or "only once
+/// each turn" (CR 602.5b), as the permanents with an `ActivationAllowance` for its class say, asked as it would be activated:
+/// once, or the most any "rather than once" allows, plus every "additional time" (`ActivationTimes`). Only permanents on the
+/// battlefield that have not lost their abilities are asked (CR 613.1f).
+pub fn activations_allowed(cx: &Cx, id: ObjectId, ability: &ActivatedDef) -> u32 {
+    let (mut allowed, mut additional) = (1, 0);
+    for (source, controller, def, by) in sources(cx, |d| d.activation_allowances.iter().any(|a| a.abilities.includes(ability))) {
+        let asker = Asker { instance: None, source, controller, by, spell: false };
+        for allowance in def.activation_allowances.iter().filter(|a| a.abilities.includes(ability) && (a.applies)(cx, &asker, id)) {
+            match allowance.times {
+                ActivationTimes::Additional(n) => additional += u32::from(n),
+                ActivationTimes::RatherThanOnce(n) => allowed = allowed.max(u32::from(n)),
+            }
+        }
+    }
+    allowed + additional
 }
 
 /// "During your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as

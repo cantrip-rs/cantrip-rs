@@ -1895,9 +1895,13 @@ pub struct ActivatedDef {
     /// ability. Asked of the event history, where every activation of an ability, a mana ability's included, is recorded;
     /// a permanent that left and came back is a new object (CR 400.7) with the ability unused.
     pub once: bool,
-    /// Power-up (CR 702.193a): the "activate only once" of `once` is one that "can be activated an additional time" for each
-    /// `CardDef::extra_power_up_activations` among the permanents its controller controls. Implies `once`.
+    /// Power-up (CR 702.193a): "power-up abilities" are named as a class by cards that change them, and the "activate only
+    /// once" of `once` may be allowed more times by an `ActivationAllowance` (`LimitedAbilities::PowerUp`). Implies `once`.
     pub power_up: bool,
+    /// Boast (CR 702.142a-b): "boast abilities" are named as a class by cards that change them, and the "activate only once
+    /// each turn" of `once_each_turn` may be allowed more times by an `ActivationAllowance` (`LimitedAbilities::Boast`). Set
+    /// by the keyword's shared mechanics (`boast::ability`), never by a card. Implies `once_each_turn`.
+    pub boast: bool,
     /// Its own cost change (CR 601.2f by way of 602.2b): "this ability costs {1} less to activate for each ...", power-up's
     /// "this ability's cost is reduced by this permanent's mana cost" (CR 702.193a). Its `source` is the object whose
     /// ability it is, and it is asked only for this ability, as this ability (`AbilityCostChange`).
@@ -2021,6 +2025,7 @@ impl ActivatedDef {
         exhaust: false,
         once: false,
         power_up: false,
+        boast: false,
         cost_change: None,
         restricted: None,
         mana_rider: None,
@@ -4100,6 +4105,59 @@ pub struct ManaCostSpendRule {
 /// given the rule's own asker and the creature whose ability is activated.
 pub type ActivateAsThoughHasteRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// The class of activated abilities an `ActivationAllowance` speaks of, as the rules name them (CR 702.142b, 702.193a), each
+/// with the limit its keyword gives it: a power-up ability's "activate only once", a boast ability's "activate only once each
+/// turn". Told by the flag its keyword's shared mechanics set (`ActivatedDef::power_up`, `ActivatedDef::boast`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LimitedAbilities {
+    PowerUp,
+    Boast,
+}
+
+impl LimitedAbilities {
+    /// Whether `ability` is of this class.
+    pub const fn includes(self, ability: &ActivatedDef) -> bool {
+        match self {
+            LimitedAbilities::PowerUp => ability.power_up,
+            LimitedAbilities::Boast => ability.boast,
+        }
+    }
+
+    /// Whether `ability` is of a class an `ActivationAllowance` can speak of: the only abilities whose limit is asked of them.
+    pub const fn any_includes(ability: &ActivatedDef) -> bool {
+        ability.power_up || ability.boast
+    }
+}
+
+/// How many times an `ActivationAllowance` lets each ability it applies to be activated, within its limit's span (ever, or
+/// each turn).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ActivationTimes {
+    /// "Can be activated an additional time": this many times more than the limit allows. Each permanent that says so adds
+    /// its own (two Wonder Men: three times in all).
+    Additional(u8),
+    /// "Twice ... rather than once": this many times in all, in place of once. Several permanents that say so allow it the
+    /// most any of them says, not their sum (two Birgis: still twice).
+    RatherThanOnce(u8),
+}
+
+/// A static ability that lets a class of activated abilities be activated more times than the limit its keyword gives them
+/// (CR 602.5b), asked as one of them would be activated (CR 602.5) of every permanent on the battlefield with its abilities
+/// that has one (`CardDef::activation_allowances`), never of one that has lost its abilities (CR 613.1f). Wonder Man,
+/// Hollywood Hero: "Each power-up ability of permanents you control can be activated an additional time"; Birgi, God of
+/// Storytelling: "Creatures you control can boast twice during each of your turns rather than once". The count it is held
+/// to is the limit's own (CR 602.5b-c): the activations of that ability of that object, whoever controlled it, so one that
+/// boasted under another player's control has used one of them, and a copy or a new object has used none.
+#[derive(Clone, Copy, Debug)]
+pub struct ActivationAllowance {
+    pub abilities: LimitedAbilities,
+    pub times: ActivationTimes,
+    /// Whether it applies to the ability of the object `ObjectId` as that ability would be activated, asked as the permanent
+    /// with the allowance (its `source` and `controller`): "of permanents you control", "creatures you control ... during
+    /// each of your turns".
+    pub applies: fn(&dyn Query, &Asker, ObjectId) -> bool,
+}
+
 /// A static ability that lets an ability that can only be activated at sorcery speed (a loyalty ability, CR 606.3) be
 /// activated whenever its activator could cast an instant: asked of the ability's source, its index in the source's
 /// computed list and the activator.
@@ -4765,11 +4823,12 @@ pub struct CardDef {
     /// ability would be activated. Each such instance may be activated once each turn; an instance of the same ability it
     /// has another way is not limited.
     pub granted_once_each_turn: Option<fn(&dyn Query, ObjectId, AbilityRef) -> usize>,
-    /// "Each power-up ability of permanents you control can be activated an additional time" (CR 702.193a, 602.5b): how many
-    /// more times than once each power-up ability of a permanent its controller controls may be activated, while this
-    /// permanent is on the battlefield with its abilities. The additions of several such permanents are summed. Wonder Man,
-    /// Hollywood Hero.
-    pub extra_power_up_activations: u8,
+    /// Its static abilities that change how many times a class of activated abilities may be activated despite the "only
+    /// once" or "only once each turn" its keyword gives them (CR 602.5b), while this permanent is on the battlefield with its
+    /// abilities: "Each power-up ability of permanents you control can be activated an additional time" (Wonder Man,
+    /// Hollywood Hero), "Creatures you control can boast twice during each of your turns rather than once" (Birgi, God of
+    /// Storytelling). See `ActivationAllowance`.
+    pub activation_allowances: &'static [ActivationAllowance],
     /// "During your turn, as long as you haven't activated an exhaust ability this turn, you may activate exhaust abilities as
     /// though they haven't been activated" (CR 702.177a-b, 609.4): an exhaust ability of a permanent its controller controls is
     /// not "activated only once" while it is that player's turn and they have not begun to activate any exhaust ability this
@@ -4996,7 +5055,7 @@ impl CardDef {
         spend_any_mana: &[],
         spend_as_though: &[],
         granted_once_each_turn: None,
-        extra_power_up_activations: 0,
+        activation_allowances: &[],
         exhaust_as_though_unactivated: false,
         activate_as_though_haste: &[],
         cause_rules: &[],
@@ -5062,7 +5121,7 @@ impl CardDef {
             (!self.cause_rules.is_empty(), "cause rules"),
             (!self.untap_limits.is_empty(), "untap limits"),
             (self.ascend || self.storied || self.start_your_engines, "a designation keyword"),
-            (self.may_not_untap || self.granted_once_each_turn.is_some() || self.extra_power_up_activations > 0 || self.exhaust_as_though_unactivated, "a permanent's rule"),
+            (self.may_not_untap || self.granted_once_each_turn.is_some() || !self.activation_allowances.is_empty() || self.exhaust_as_though_unactivated, "a permanent's rule"),
             (self.untimely_cleanup_rider, "a cleanup rider"),
             (!self.basic_land_types.is_empty(), "basic land types"),
         ];

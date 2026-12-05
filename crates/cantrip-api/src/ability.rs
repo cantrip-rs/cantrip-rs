@@ -726,10 +726,15 @@ impl AbilityDef {
         AbilityDef::Activated(ActivatedDef { once: true, ..activated(self, "only an activated ability is activated only once") })
     }
 
-    /// Power-up (CR 702.193a): "activate this ability only once", an additional time for each permanent its controller controls that
-    /// says so (`CardDef::extra_power_up_activations`).
+    /// Power-up (CR 702.193a): "activate this ability only once", or more times where an `ActivationAllowance` says so.
     pub const fn power_up(self) -> AbilityDef {
         AbilityDef::Activated(ActivatedDef { once: true, power_up: true, ..activated(self, "only an activated ability is a power-up") })
+    }
+
+    /// Boast (CR 702.142a): "activate only once each turn", or more times where an `ActivationAllowance` says so. Its
+    /// "activate only if this creature attacked this turn" is the boast mechanics' condition (`boast::ability`).
+    pub const fn boast(self) -> AbilityDef {
+        AbilityDef::Activated(ActivatedDef { once_each_turn: true, boast: true, ..activated(self, "only an activated ability is a boast") })
     }
 
     /// Its own cost change (CR 601.2f, 602.2b): "this ability costs ... less to activate".

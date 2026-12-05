@@ -1598,8 +1598,8 @@ fn pay_exert_and_tappers(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: 
 }
 
 /// "Activate only once each turn" (CR 602.5b-c): whether the `index`th ability of this object has been activated this
-/// turn, by anyone. Counted for the object (a new object is a new count) and for each instance of an identically
-/// worded ability on its own.
+/// turn, by anyone, as many times as it may be (an `ActivationAllowance` may allow more). Counted for the object (a new
+/// object is a new count) and for each instance of an identically worded ability on its own.
 fn limit_reached(cx: &Cx, id: ObjectId, chars: &Chars, index: usize, def: &ActivatedDef) -> bool {
     if !def.once && !def.once_each_turn && cx.card(chars.card).granted_once_each_turn.is_none() {
         return false;
@@ -1609,16 +1609,16 @@ fn limit_reached(cx: &Cx, id: ObjectId, chars: &Chars, index: usize, def: &Activ
     // "Activate only once" (CR 602.5b; exhaust, 702.177a; power-up, 702.193a): this permanent has activated this
     // ability before, in any turn. A permanent that left and came back is another object, with the ability unused.
     if def.once {
-        // A power-up ability may be activated an additional time for each permanent its controller controls that says so
-        // (CR 702.193a, 602.5b): only asked once it has been activated, which is rare.
+        // Only asked once it has been activated, which is rare.
         let mut allowed = 1;
         let mut activations = cx
             .history()
             .select(EventQuery::kind(EventMask::ABILITY_ACTIVATED).object(id))
             .filter(|r| matches!(r.event, Event::AbilityActivated { ability: a, .. } if a == ability) && cx.history().activation_instance(r) == instance);
         if activations.next().is_some() {
-            if def.power_up {
-                allowed += static_rules::extra_power_up_activations(cx, cx.s().obj(id).controller);
+            // A power-up ability may be activated more times where a permanent says so (CR 702.193a, 602.5b).
+            if LimitedAbilities::any_includes(def) {
+                allowed = static_rules::activations_allowed(cx, id, def);
             }
             // An exhaust ability may be activated again, as though it had not been, where its controller's permanent says so
             // (CR 702.177b, 609.4): asked last, when the ability has been activated enough.
@@ -1635,10 +1635,19 @@ fn limit_reached(cx: &Cx, id: ObjectId, chars: &Chars, index: usize, def: &Activ
     if !def.once_each_turn {
         return false;
     }
-    let obj = cx.s().obj(id);
-    obj.activated_turn == cx.s().turn.number && cx.history()
+    if cx.s().obj(id).activated_turn != cx.s().turn.number {
+        return false;
+    }
+    let mut activations = cx
+        .history()
         .select(EventQuery::kind(EventMask::ABILITY_ACTIVATED).object(id).this_turn())
-        .any(|r| matches!(r.event, Event::AbilityActivated { ability: a, .. } if a == ability) && cx.history().activation_instance(r) == instance)
+        .filter(|r| matches!(r.event, Event::AbilityActivated { ability: a, .. } if a == ability) && cx.history().activation_instance(r) == instance);
+    if activations.next().is_none() {
+        return false;
+    }
+    // A boast ability may be activated more times each turn where a permanent says so (CR 702.142a-b, 602.5b): asked only
+    // once it has been activated this turn.
+    !LimitedAbilities::any_includes(def) || 1 + activations.count() >= static_rules::activations_allowed(cx, id, def) as usize
 }
 
 /// "You may activate each of those abilities only once each turn" (CR 602.5b, `CardDef::granted_once_each_turn`): the
@@ -19696,6 +19705,10 @@ fn is_live(cx: &Cx, id: ObjectId) -> bool {
 #[cfg(test)]
 #[path = "activation_players_tests.rs"]
 mod activation_players_tests;
+
+#[cfg(test)]
+#[path = "activation_allowance_tests.rs"]
+mod activation_allowance_tests;
 
 #[cfg(test)]
 #[path = "pay_life_replacement_tests.rs"]
