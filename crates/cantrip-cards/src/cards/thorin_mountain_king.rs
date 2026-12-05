@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::effects::that_creature_deals_damage_equal_to_its_power_to_first_target;
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
@@ -27,18 +28,6 @@ fn attach_equipment(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "That creature deals damage equal to its power to up to one target creature": the damage is dealt by the creature
-/// (CR 120.3), so its keywords count, and its power is read from last known information if it has left (CR 608.2h). With
-/// no target chosen, or the target gone (CR 608.2b), there is no damage.
-fn creature_deals_damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(creature) = item.subject else { return Ok(()) };
-    if g.target_legal(item, 0) {
-        let power = g.chars(creature).power.unwrap_or(0).max(0) as u32;
-        g.damage(creature, item.target(0), power);
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         THIS_ENTERS,
@@ -50,7 +39,7 @@ pub static CARD: CardDef = CardDef {
         targets::CREATURE_YOU_CONTROL.labelled("Creature you control to attach the Equipment to"),
     ])],
     delayed: &[delayed_trigger(
-        creature_deals_damage,
+        that_creature_deals_damage_equal_to_its_power_to_first_target,
         "When one or more Equipment become attached to that creature this way, that creature deals damage equal to its power to up to one target creature.",
     )
     .targets(&[targets::CREATURE.optional().labelled("Creature to be dealt damage equal to the creature's power")])],

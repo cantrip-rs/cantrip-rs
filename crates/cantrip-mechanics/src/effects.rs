@@ -2085,6 +2085,22 @@ pub fn this_deals_damage_equal_to_its_power_to_first_target(g: &mut dyn Game, it
     Ok(())
 }
 
+/// "[When ...], that creature deals damage equal to its power to [any target / up to one target creature]" (CR 120.3, 608.2h):
+/// that creature - the ability's subject, not its source - is the source of the damage, so its lifelink, deathtouch
+/// and infect apply and a protection from creatures prevents it (ruling 2011-09-22, Warstorm Surge); its power is read as the
+/// layers make it as the ability resolves, or as it last existed on the battlefield if it has left (CR 113.7a, 608.2h). A
+/// power of zero or less deals nothing (CR 107.1b, 120.8); a target no longer legal, or none chosen for an "up to one" target,
+/// is dealt nothing (CR 608.2b). Which targets are allowed, and which creature is the subject, are the card's own. Warstorm
+/// Surge, Pyrogoyf, Thorin, Mountain King (its reflexive trigger), Be'lakor, the Dark Master and Flayer of the Hatebound print it.
+pub fn that_creature_deals_damage_equal_to_its_power_to_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(dealer) = item.subject else { return Ok(()) };
+    let power = g.chars(dealer).power.unwrap_or(0);
+    if power > 0 && g.target_legal(item, 0) {
+        g.damage(dealer, g.state().target(item, 0), power as u32);
+    }
+    Ok(())
+}
+
 /// "It deals damage equal to the number of creatures you control to target [creature]" (CR 120.3, 608.2h): the creatures counted as
 /// the ability resolves, so a creature sacrificed for its cost is not in the count (ruling 2025-04-04). Which targets
 /// are allowed is the card's own. Stadium Headliner, Team Avatar and Jet, Freedom Fighter (an enters trigger) print it.
