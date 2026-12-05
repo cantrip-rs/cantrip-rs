@@ -1,0 +1,64 @@
+# Greater Good's ability needs no mana and no tap, so it is activated at instant speed and as often as there are creatures to
+# sacrifice. In Bot2's upkeep Bot1 gives Memnite +3/+3 with Giant Growth, then sacrifices Ornithopter (0/2) and, holding
+# priority, Memnite (4/4): both are gone with their abilities on the stack (CR 602.2b, 601.2h). Each ability reads its own
+# creature's power as it last existed on the battlefield (CR 608.2h, the ruling): the top one draws four (not Memnite's printed
+# 1) and discards three, leaving one card; the other draws none for Ornithopter's 0, still discards, and with fewer than three
+# cards in hand discards that one (the ruling).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Greater Good
+Ornithopter
+Memnite
+Mox Emerald
+Giant Growth
+Plains
+Swamp
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Greater Good.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Greater Good.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Battlefield.Greater Good.Activate
+Bot1.Choose(Memnite)
+? Turn = 2
+? Step = Upkeep
+? Stack.Count = 2
+? Bot1.Battlefield = Forest; Greater Good; Mox Emerald
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Swamp; Island)
+? Bot1.Hand = Mountain
+? Bot1.Library.Count = 11
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 11
+Bot1.Graveyard.Count = 8

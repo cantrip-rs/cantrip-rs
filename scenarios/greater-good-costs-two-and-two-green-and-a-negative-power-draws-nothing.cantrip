@@ -1,0 +1,51 @@
+# Greater Good is an Enchantment costing {2}{G}{G}: with Mox Emerald, Mox Jet, Mox Pearl and Mox Sapphire (four mana, one green)
+# it is refused, and Black Lotus's three green and Mox Pearl's white pay it exactly, leaving the pool empty. Loot, the Anomaly is a
+# -2/4: a calculation that yields a negative number uses zero (CR 107.1b), so sacrificing it draws nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Greater Good
+Loot, the Anomaly
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+! Bot1.Hand.Greater Good.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Greater Good.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Loot, the Anomaly.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Loot, the Anomaly.Power = -2
+Bot1.Battlefield.Greater Good.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 12
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Loot, the Anomaly; Black Lotus
+Bot1.Battlefield.Greater Good.Types = Enchantment
+Bot1.Battlefield.Greater Good.ManaValue = 4
