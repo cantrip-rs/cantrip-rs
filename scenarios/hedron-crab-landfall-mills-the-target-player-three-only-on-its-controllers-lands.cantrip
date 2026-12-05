@@ -1,0 +1,53 @@
+# Hedron Crab: "Landfall - Whenever a land you control enters, target player mills three cards." On turn 1 Bot1 plays an Island
+# and targets Bot2, who mills exactly three (CR 701.17a): the three Forests under Bot2's opening hand, the Swamps under them left.
+# On turn 2 Bot2 plays an Island of its own: a land Bot1 does not control, so the Crab does not trigger and neither graveyard
+# grows. On turn 3 Bot1 plays a land again and targets itself (any player is a legal target, CR 115.1): its own three Forests.
+# A creature is not a player: the Crab itself is refused as the target on turn 1.
+
+[Bot1 Deck]
+Hedron Crab
+Mox Sapphire
+Island x5
+Swamp
+Forest x3
+Plains x10
+
+[Bot2 Deck]
+Island x7
+Forest x3
+Swamp x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hedron Crab.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Island.Play
+! Bot1.Target(Hedron Crab)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Forest; Forest; Forest
+? Bot2.Library.Count = 10
+? Bot1.Graveyard.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Bot2.Graveyard.Count = 3
+? Bot1.Graveyard.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Forest; Forest; Forest
+Bot1.Library.Count = 10
+Bot2.Graveyard.Count = 3
+Bot2.Library.Count = 9

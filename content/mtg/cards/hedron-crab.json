@@ -1,0 +1,8 @@
+{
+  "name": "Hedron Crab",
+  "manaCost": "{U}",
+  "type": "Creature — Crab",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Landfall — Whenever a land you control enters, target player mills three cards. (They put the top three cards of their library into their graveyard.)"
+}
