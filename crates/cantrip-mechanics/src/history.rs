@@ -136,6 +136,23 @@ pub fn put_a_counter_on_this_turn(history: History<'_>, player: PlayerId, object
         .any(|record| matches!(record.event, Event::CountersPut { amount, by, .. } if amount > 0 && by == player))
 }
 
+/// "If it's the first time [+1/+1] counters have been put on that permanent this turn" (CR 603.4, 122.6), asked as a "whenever one
+/// or more counters are put on" ability matches its event: no counters of `kind` (of any kind for `None`) have been put on `object`
+/// this turn before the ones being matched, by anyone. A trigger is asked with the history as it was just before the batch of events
+/// (`Game::history_end`), so counters of several kinds put on one object at once are all the first time, one triggering (CR 603.2c).
+/// It is asked of the turn's history, never of the counters the object has now: counters put on it, removed, and put on it again are
+/// not the first time the second time. The object is the one they were put on, so a permanent that left and came back is a new one
+/// with none put on it yet (CR 400.7); one that entered with counters had them put on it (CR 122.6), and those put on it while it was
+/// not a creature, or under another player's control, were put on it. Whether the triggering counters were the first is a fact about
+/// the trigger event that nothing later changes (the owner's ruling on #3605): an ability that triggered on them resolves however many
+/// more are put on that object meanwhile, and asks nothing again as it resolves - the history then holds the triggering counters
+/// themselves. Botanical Brawler (+1/+1 counters, "that permanent") and Stalwart Successor (any counters, "that creature") print it.
+pub fn first_time_counters_put_on_this_turn(history: History<'_>, object: ObjectId, kind: Option<CounterKind>) -> bool {
+    !history
+        .select(EventQuery::kind(EventMask::COUNTERS).this_turn().object(object))
+        .any(|record| matches!(record.event, Event::CountersPut { kind: put, .. } if kind.is_none_or(|kind| kind == put)))
+}
+
 /// How the spell on the stack as `spell` was cast, if it was cast from a graveyard (CR 601.2i, 400.7): the cast the history
 /// holds, kept only when its `from` is a graveyard (the graveyard of the spell's owner, CR 404.1). A copy was not cast, and a
 /// permanent put onto the battlefield was never a spell, so neither has one. A trigger matching the entry of a permanent
