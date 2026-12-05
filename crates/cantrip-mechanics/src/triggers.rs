@@ -446,6 +446,20 @@ pub fn you_gain_life(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> 
     }
 }
 
+/// "Whenever you get one or more {E}" (CR 107.14, 122.1, 603.2): one trigger for each time energy counters are put on the
+/// source's controller - each placement is one `Event::PlayerCountersPut` of energy, however many it puts, as many as the
+/// replacement effects left (CR 614.1a) - and none when none are put. Paying {E} (CR 107.14) is not getting it, and an
+/// opponent's {E} is not yours. The trigger's `data[0]` is how many were put, for "that much". Fabrication Module,
+/// Territorial Gorger, Aether Revolt and Brotherhood Scribe print it.
+pub fn you_get_energy(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::PlayerCountersPut { player, kind: PlayerCounter::Energy, amount, .. } if *player == me.controller => {
+            Some(Fired { subject: Target::None, data: [*amount, 0] })
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever you lose life" (CR 119.3, 603.2): one trigger for each time the source's controller loses life, and none when
 /// none is lost (a loss of 0, or life that can't be lost, CR 119.8). Oath of Lim-Dul and Marina Vendrell's Grimoire print it
 /// and read the amount ("that many", "for each 1 life you lost"): the trigger's `data[0]` is the life lost.
@@ -3259,6 +3273,8 @@ pub const AN_OPPONENT_DRAWS_A_CARD: Trigger = when_asked(EventMask::DREW, an_opp
 pub const YOU_GAIN_LIFE: Trigger = when_asked(EventMask::LIFE_CHANGE, you_gain_life);
 pub const YOU_LOSE_LIFE: Trigger = when_asked(EventMask::LIFE_CHANGE, you_lose_life);
 pub const YOU_GAIN_OR_LOSE_LIFE: Trigger = when_asked(EventMask::LIFE_CHANGE, you_gain_or_lose_life);
+/// "Whenever you get one or more {E}" (`you_get_energy`).
+pub const YOU_GET_ENERGY: Trigger = when_asked(EventMask::PLAYER_COUNTERS, you_get_energy);
 /// "Whenever you put one or more +1/+1 counters on this creature" (`you_put_plus_one_counters_on_this`).
 pub const YOU_PUT_PLUS_ONE_COUNTERS_ON_THIS: Trigger = when_asked(EventMask::COUNTERS, you_put_plus_one_counters_on_this);
 /// "When you cast this spell": functions from the stack (CR 113.6k, `when_this_spell_is_cast`).

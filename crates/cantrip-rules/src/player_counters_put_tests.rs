@@ -1,8 +1,9 @@
-//! Counters put on a player (CR 122.1, 122.6): poison, energy and experience counters a player gets are recorded as they
-//! are put (`Event::PlayerCountersPut`), as many as the replacement effects left (CR 614.1a), with the player who put them
-//! (CR 122.6a), so "whenever you get one or more {E}" triggers on it (CR 603.2) and the history answers how many a player
+//! Counters put on a player (CR 122.1): poison, energy and experience counters a player gets are recorded as they
+//! are put (`Event::PlayerCountersPut`), as many as the replacement effects left (CR 614.1a), with the player who gave them
+//! (CR 608.2c, 120.3b), so "whenever you get one or more {E}" triggers on it (CR 603.2) and the history answers how many a player
 //! got. Paying energy (CR 107.14) is not getting counters, and a placement of none records nothing. Over test cards:
-//! watchers of a player's counters, a creature with infect, and replacements of counters being put on a player.
+//! watchers of a player's counters (the energy one with the shared `cantrip_mechanics::triggers::YOU_GET_ENERGY`), a
+//! creature with infect, and replacements of counters being put on a player.
 
 use crate::{Cx, Game, Setup, counters, ops};
 use cantrip_api::*;
@@ -10,16 +11,6 @@ use cantrip_state::{Frame, FrameKind};
 
 const YOU: PlayerId = PlayerId(0);
 const THEM: PlayerId = PlayerId(1);
-
-/// "Whenever you get one or more {E}": `data[0]` is how many, for "that much".
-fn you_get_energy(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::PlayerCountersPut { player, kind: PlayerCounter::Energy, amount, .. } if *player == me.controller => {
-            Some(Fired { subject: Target::None, data: [*amount, 0] })
-        }
-        _ => None,
-    }
-}
 
 /// "Whenever you get one or more poison counters".
 fn you_get_poison(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -46,7 +37,7 @@ fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> 
 static ENERGY_WATCHER: CardDef = CardDef {
     name: "Player Counters Energy Watcher",
     types: TypeSet::of(&[CardType::Enchantment]),
-    abilities: &[triggered(when_asked(EventMask::PLAYER_COUNTERS, you_get_energy), nothing, "Whenever you get one or more {E}, do nothing.")],
+    abilities: &[triggered(cantrip_mechanics::triggers::YOU_GET_ENERGY, nothing, "Whenever you get one or more {E}, do nothing.")],
     ..CardDef::BLANK
 };
 
