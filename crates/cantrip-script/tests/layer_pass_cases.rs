@@ -472,6 +472,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect copies the activated abilities of the other creatures its controller controls, and the synthetic boards hold no creature with an activated ability; its scenarios show the abilities of its controller's creatures (a granted one too), none of an opponent's, and none from a creature with its own name",
     ),
     (
+        "Coat of Arms",
+        "its effect counts the other creatures that share a creature type with the affected one, and the synthetic boards hold no two creatures that share one (a Grizzly Bears beside a Bloodghast and a White Knight); its scenarios show three Bears of both players at +2/+2, a lone Ape at nothing, two Human Soldiers counted once, a changeling, a creature with no creature types, a Kindred noncreature, and the count following a creature that leaves or becomes a Frog",
+    ),
+    (
         "Koh, the Face Stealer",
         "its effect grants the activated and triggered abilities of the last card chosen among those exiled with it, a chosen-object record and exile links no synthetic state holds; its scenarios show the tap ability and tapped trigger of the chosen card, a granted linked pair kept apart from Koh's own, the replacement by a later choice, and the loss when the card leaves exile",
     ),

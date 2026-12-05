@@ -1,0 +1,118 @@
+# Coat of Arms gives each creature +1/+1 for each OTHER creature on the battlefield that shares a creature type with it
+# (CR 613.4c, layer 7c; CR 205.3m), whoever controls either. Bot1's two Bears and Bot2's Bear Cub are three Bears: each
+# counts the other two and gets +2/+2 (4/4) - the opponent's Bear counted and pumped too - while Bot2's Barbary Apes, the
+# only Ape, stays 2/2. The bonus follows the board at once: Dark Banishing takes Grizzly Bears and the two Bears left are
+# 3/3; Turn to Frog makes Bear Cub a Frog until end of turn (its Frog replaces its creature types, CR 205.1a; layer 4, CR 613.1d), so it shares with nothing (base 1/1)
+# and Balduvian Bears, the last Bear, is 2/2; on the next turn Bear Cub is a Bear again and both are 3/3. The Coat is
+# cast off exactly five mana, so a cost one less leaves mana in the pool.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Balduvian Bears
+Coat of Arms
+Turn to Frog
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Mox Jet
+Mox Jet
+Bear Cub
+Barbary Apes
+Dark Banishing
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bear Cub.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Barbary Apes.Cast
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Coat of Arms.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Balduvian Bears.Power = 4
+? Bot1.Battlefield.Balduvian Bears.Toughness = 4
+? Bot2.Battlefield.Bear Cub.Power = 4
+? Bot2.Battlefield.Bear Cub.Toughness = 4
+? Bot2.Battlefield.Barbary Apes.Power = 2
+? Bot2.Battlefield.Barbary Apes.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Dark Banishing.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Balduvian Bears.Power = 3
+? Bot1.Battlefield.Balduvian Bears.Toughness = 3
+? Bot2.Battlefield.Bear Cub.Power = 3
+? Bot2.Battlefield.Bear Cub.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Turn to Frog.Cast(Bear Cub)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Bear Cub.Subtypes = Frog
+? Bot2.Battlefield.Bear Cub.Power = 1
+? Bot2.Battlefield.Bear Cub.Toughness = 1
+? Bot1.Battlefield.Balduvian Bears.Power = 2
+? Bot1.Battlefield.Balduvian Bears.Toughness = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Balduvian Bears.Power = 3
+Bot1.Battlefield.Balduvian Bears.Toughness = 3
+Bot2.Battlefield.Bear Cub.Subtypes = Bear
+Bot2.Battlefield.Bear Cub.Power = 3
+Bot2.Battlefield.Bear Cub.Toughness = 3
+Bot2.Battlefield.Barbary Apes.Power = 2
+Bot2.Battlefield.Barbary Apes.Toughness = 2

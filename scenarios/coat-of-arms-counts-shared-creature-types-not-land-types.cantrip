@@ -1,0 +1,51 @@
+# Coat of Arms counts the other creatures that share a creature type (CR 205.3m), not any subtype. Living Lands makes
+# every Forest a 1/1 creature that is still a land (CR 205.1b): Bot1's Forest and Bot2's Forest are creatures that share
+# the land type Forest (CR 205.3i) but have no creature type, so neither counts the other and both stay 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Coat of Arms
+Living Lands
+Forest x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Coat of Arms.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Living Lands.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Subtypes = Forest
+Bot1.Battlefield.Forest.Power = 1
+Bot1.Battlefield.Forest.Toughness = 1
+Bot2.Battlefield.Forest.Power = 1
+Bot2.Battlefield.Forest.Toughness = 1

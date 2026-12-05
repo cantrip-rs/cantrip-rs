@@ -1,0 +1,109 @@
+# Coat of Arms counts creatures, not creature types (its 2009-10-01 ruling), and reads the types the layers give (CR 613.4c
+# after layer 4; CR 205.3m, 702.73a). Wei Infantry (Bot1) and Wu Infantry (Bot2) are both Human Soldiers: sharing two
+# types, each counts the other once. Woodland Changeling has every creature type, so it shares one with each of them and
+# with Bot2's Caelorna, Coral Tyrant (an Octopus, which shares nothing with the Soldiers): the Infantry get +2/+2 (4/3),
+# the Changeling +3/+3 (5/5), Caelorna +1/+1 (1/9). Nameless Inversion makes Caelorna lose all creature types: a creature
+# with no creature type shares one with nothing, not even a changeling, so it gets nothing (0/8 +3/-3 = 3/5) and the
+# Changeling drops to 4/4. Morcant's Eyes, a Kindred Enchantment - Elf that the Changeling shares a type with, is not a
+# creature, so it counts for nothing. The Coat is cast from six mana with no green in it, one left after: its cost is
+# five generic.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Coat of Arms
+Woodland Changeling
+Wei Infantry
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Wu Infantry
+Caelorna, Coral Tyrant
+Nameless Inversion
+Morcant's Eyes
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Coat of Arms.Cast
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+?Bot1.Battlefield.Woodland Changeling.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Wu Infantry.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wei Infantry.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wei Infantry.Power = 4
+? Bot1.Battlefield.Wei Infantry.Toughness = 3
+? Bot2.Battlefield.Wu Infantry.Power = 4
+? Bot2.Battlefield.Wu Infantry.Toughness = 3
+? Bot1.Battlefield.Woodland Changeling.Power = 5
+? Bot1.Battlefield.Woodland Changeling.Toughness = 5
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Power = 1
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Toughness = 9
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Nameless Inversion.Cast(Caelorna, Coral Tyrant)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Morcant's Eyes.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Morcant's Eyes.Types = Kindred; Enchantment
+Bot2.Battlefield.Caelorna, Coral Tyrant.Subtypes = (absent)
+Bot2.Battlefield.Caelorna, Coral Tyrant.Power = 3
+Bot2.Battlefield.Caelorna, Coral Tyrant.Toughness = 5
+Bot1.Battlefield.Woodland Changeling.Power = 4
+Bot1.Battlefield.Woodland Changeling.Toughness = 4
+Bot1.Battlefield.Wei Infantry.Power = 4
+Bot1.Battlefield.Wei Infantry.Toughness = 3
+Bot2.Battlefield.Wu Infantry.Power = 4
+Bot2.Battlefield.Wu Infantry.Toughness = 3
