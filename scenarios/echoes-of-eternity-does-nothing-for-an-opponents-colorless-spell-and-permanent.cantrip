@@ -1,0 +1,78 @@
+# Echoes of Eternity reads "you": "a colorless spell you control or another colorless permanent you control" and "whenever
+# you cast a colorless spell" (CR 603.2d, 109.5). Bot1 has Echoes out; on turn 2 Bot2 casts Forsaken Monument, then Black
+# Lotus and Starfleet Communicator, colorless spells of Bot2's. Bot2's Monument gains Bot2 2 life for each once (20 -> 24),
+# the Communicator's "When you cast this spell, copy it" triggers once (two Communicators), and Echoes copies nothing.
+
+[Bot1 Deck]
+Echoes of Eternity
+Sol Ring
+Sol Ring
+Mox Jet
+Mox Ruby
+Eldrazi Temple
+Island
+Island x20
+
+[Bot2 Deck]
+Forsaken Monument
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Starfleet Communicator
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Echoes of Eternity.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Forsaken Monument.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Starfleet Communicator.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 24
+Bot2.Battlefield.Count = 8
+Bot2.Battlefield.Starfleet Communicator#1.Token = true
+Bot2.Battlefield.Starfleet Communicator#2.Token = (absent)
+Bot1.Battlefield.Count = 6
+Bot1.Life = 20

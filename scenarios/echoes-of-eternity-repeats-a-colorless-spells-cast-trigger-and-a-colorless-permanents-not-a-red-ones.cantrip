@@ -1,0 +1,82 @@
+# Echoes of Eternity: "If a triggered ability of a colorless spell you control or another colorless permanent you control
+# triggers, that ability triggers an additional time" (CR 603.2d). Bot1 has Forsaken Monument (a colorless artifact),
+# Monastery Swiftspear (red, prowess) and Echoes, then casts Starfleet Communicator, a colorless spell whose own "When you
+# cast this spell, copy it" triggers from the stack (CR 113.6k). The Communicator's ability triggers twice and Echoes' copy
+# ability once (two copies and one), so four Communicators; Monument's "Whenever you cast a colorless spell, you gain 2
+# life" twice (24 -> 28); prowess once (Swiftspear 2/3). Earlier, Sol Ring and Echoes itself gained 2 life each from the
+# Monument alone, before Echoes was on the battlefield. Then Sol Ring is tapped for {C}{C}: the Monument's triggered mana
+# ability "Whenever you tap a permanent for {C}, add an additional {C}" (CR 605.1b) triggers twice too, so {C}{C}{C}{C}.
+
+[Bot1 Deck]
+Forsaken Monument
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Echoes of Eternity
+Sol Ring
+Monastery Swiftspear
+Starfleet Communicator
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Forsaken Monument.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Echoes of Eternity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Monastery Swiftspear.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Starfleet Communicator.Cast
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Monastery Swiftspear.Power = 2
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana = {C}{C}{C}{C}
+
+[Expect]
+Bot1.Life = 28
+Bot1.Battlefield.Count = 13
+Bot1.Battlefield.Starfleet Communicator#1.Token = true
+Bot1.Battlefield.Starfleet Communicator#2.Token = true
+Bot1.Battlefield.Starfleet Communicator#3.Token = true
+Bot1.Battlefield.Starfleet Communicator#4.Token = (absent)

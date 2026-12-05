@@ -1,0 +1,71 @@
+# Echoes of Eternity {3}{C}{C}{C}, a Kindred Enchantment - Eldrazi (CR 308: an Eldrazi that is no creature). Its cost needs
+# three colorless mana ({C}, CR 107.4c): on turn 3, with Sol Ring's {C}{C} and four colored Moxen, six mana in all, it is not
+# offered; with Wastes' {C} as well it is paid by {C}{C}{C} and three colored mana, the Mox Pearl left untapped and nothing
+# left in the pool. "Whenever you cast a colorless spell, copy it" (CR 707.10, 707.10f): Memnite, colorless, is copied once -
+# one Echoes' own copy ability is not made to trigger again by itself ("another colorless permanent") - and the copy becomes
+# a token, so two Memnites. Savannah Lions, white, is not copied, and nor is Echoes, cast before it was on the battlefield.
+
+[Bot1 Deck]
+Echoes of Eternity
+Sol Ring
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Wastes
+Memnite
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Echoes of Eternity.Cast(Mana: short)
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Echoes of Eternity.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echoes of Eternity.Types = Kindred; Enchantment
+? Bot1.Battlefield.Echoes of Eternity.Subtypes = Eldrazi
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 9
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Echoes of Eternity.Types = Kindred; Enchantment
+Bot1.Battlefield.Memnite#1.Token = true
+Bot1.Battlefield.Memnite#2.Token = (absent)
+Bot1.Battlefield.Savannah Lions.Token = (absent)
+Bot1.Battlefield.Count = 10

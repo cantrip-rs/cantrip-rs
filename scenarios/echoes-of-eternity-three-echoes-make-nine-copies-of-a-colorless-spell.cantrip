@@ -1,0 +1,60 @@
+# Echoes of Eternity: the rulings' "If you control three copies of Echoes of Eternity, you'll end up with nine copies of the
+# spell plus the original" (CR 603.2d, 707.10). Turn 1 Bot1 casts one Echoes off Sol Rings and Eldrazi Temple; turn 3 the
+# second Echoes, a colorless spell, is copied by the first - its copy becomes an Echoes token (CR 707.10f) - so three are on
+# the battlefield. Then Memnite: each Echoes' copy ability triggers, and each of the other two makes it trigger an additional
+# time ("another colorless permanent you control"; an Echoes never repeats its own), so nine copies resolve beside Memnite.
+
+[Bot1 Deck]
+Echoes of Eternity
+Echoes of Eternity
+Sol Ring
+Sol Ring
+Mox Jet
+Mox Ruby
+Eldrazi Temple
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Echoes of Eternity#1.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Echoes of Eternity.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Echoes of Eternity#2.Token = true
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 18
+Bot1.Battlefield.Echoes of Eternity#1.Token = (absent)
+Bot1.Battlefield.Echoes of Eternity#2.Token = true
+Bot1.Battlefield.Echoes of Eternity#3.Token = (absent)
+Bot1.Graveyard =

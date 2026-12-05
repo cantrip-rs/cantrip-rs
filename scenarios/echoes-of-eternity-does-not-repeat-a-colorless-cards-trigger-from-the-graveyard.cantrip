@@ -1,0 +1,56 @@
+# Echoes of Eternity repeats triggered abilities of "a colorless spell you control or another colorless permanent you
+# control" (CR 603.2d) - nothing else. Bot2's Thoughtseize makes Bot1 discard Emrakul, the Aeons Torn, a colorless card:
+# "When Emrakul is put into a graveyard from anywhere, its owner shuffles their graveyard into their library" triggers from
+# the graveyard (CR 113.6k), an ability of a card of Bot1's that is neither a spell nor a permanent, so it triggers once.
+
+[Bot1 Deck]
+Echoes of Eternity
+Sol Ring
+Sol Ring
+Mox Jet
+Mox Ruby
+Eldrazi Temple
+Emrakul, the Aeons Torn
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Thoughtseize
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Echoes of Eternity.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Thoughtseize.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Emrakul, the Aeons Torn)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard =
+Bot1.Hand = Memnite

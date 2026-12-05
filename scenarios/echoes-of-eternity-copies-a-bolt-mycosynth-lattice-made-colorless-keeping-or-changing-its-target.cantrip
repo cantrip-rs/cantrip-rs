@@ -1,0 +1,70 @@
+# Echoes of Eternity: "Whenever you cast a colorless spell, copy it. You may choose new targets for the copy" (CR 707.10,
+# 707.10c). The spell's color is what the layers make it on the stack, not its mana cost (CR 105.2c, 613.1e): under Mycosynth Lattice
+# ("All cards that aren't on the battlefield, spells, and permanents are colorless") a Lightning Bolt is a colorless spell.
+# Bot1 has Lattice out on turn 1 and Echoes on turn 3, and on turn 5 bolts Bot2 twice: the first copy keeps its target
+# (Bot2 takes 6), the second copy is aimed at Bot1 instead (Bot2 takes 3 more, Bot1 3): Bot2 20 -> 11, Bot1 20 -> 17.
+
+[Bot1 Deck]
+Mycosynth Lattice
+Black Lotus
+Mox Jet
+Mox Ruby
+Sol Ring
+Eldrazi Temple
+Echoes of Eternity
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mycosynth Lattice.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Echoes of Eternity.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 17
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Black Lotus
