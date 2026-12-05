@@ -1,0 +1,54 @@
+# Browser
+# Well of Lost Dreams at a table, Bot1 a browser page: Bot1 gains 2 life (Stream of Life, X = 2) and the trigger's payment
+# chooses X from 0 up to 2 (CR 107.3f). The dock says the bound ("X can't be more than 2") from the start, with + live at X = 0;
+# `~ Bot1.PayCost(X: 3)` clicks + to 2, where the page offers no step further and + is dead, and X = 2 is paid from the pool's
+# four mana, leaving two, and draws two cards. Turn 1, from the opening hand: a Lotus and Mox Pearl cast the Well; two more
+# Lotuses and Mox Emerald make 7, Stream of Life takes 3.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Well of Lost Dreams
+Black Lotus
+Black Lotus
+Mox Emerald
+Stream of Life
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Well of Lost Dreams.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stream of Life.Cast(Bot1; X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Client.Bot1.Prompt.Title = Well of Lost Dreams: pay {X}?
+? Client.Bot1.Prompt.Detail = If you do, draw X cards  ·  X = 0, so {0}  ·  − and + change X  ·  X can't be more than 2
+? Client.Bot1.Button.+.Enabled = true
+~ Bot1.PayCost(X: 3)
+? Client.Bot1.Button.+.Enabled = false
+? Client.Bot1.Prompt.Detail = If you do, draw X cards  ·  X = 2, so {2}  ·  − and + change X  ·  X can't be more than 2  ·  {2} is covered
+Bot1.PayCost(X: 2)
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot1.Life = 22

@@ -1,0 +1,64 @@
+# Each of Well of Lost Dreams's triggers is bounded by the life its own event gained, not by the life gained this turn (CR
+# 107.3f, 603.2c): Stream of Life gains Bot1 1 life (trigger A), and with A on the stack Nature's Claim on Bot1's Mox Pearl
+# gains 4 more (trigger B). B resolves first: X = 5 can't be chosen though the pool holds 5, and X = 3 draws three. A resolves:
+# X = 2 can't be chosen (1 was gained; 5 this turn) though the pool holds 2, and X = 0 is paid - still paying, it draws no
+# card and spends no mana (CR 118.5). Turn 1: a Lotus and Mox Pearl cast the Well; two Lotuses and Mox Emerald wait. Turn 3:
+# eight mana; Stream of Life takes 2 and the Claim 1.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Well of Lost Dreams
+Black Lotus
+Black Lotus
+Mox Emerald
+Stream of Life
+Nature's Claim
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Well of Lost Dreams.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stream of Life.Cast(Bot1; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Nature's Claim.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Life = 25
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost(X: 5)
+Bot1.PayCost(X: 3)
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost(X: 2)
+Bot1.PayCost(X: 0)
+? Bot1.Mana = {G}{G}
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 17

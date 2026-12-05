@@ -1,0 +1,53 @@
+# Well of Lost Dreams {4}, an artifact: Bot1 gains 2 life (Stream of Life, X = 2) and its trigger may pay {X} with X up to
+# 2 (CR 107.3f, 119.9): X = 3 can't be chosen though the pool holds 4, X = 2 is paid with exactly two of the pool's mana, and
+# Bot1 draws two cards (CR 118.12). Turn 1, all from the opening hand: a Lotus (WWW) and Mox Pearl cast the Well with no mana
+# left over; two more Lotuses and Mox Emerald make 7, Stream of Life takes 3 and the payment 2, leaving 2.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Well of Lost Dreams
+Black Lotus
+Black Lotus
+Mox Emerald
+Stream of Life
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Well of Lost Dreams.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stream of Life.Cast(Bot1; X: 2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Mana = {G}{G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost(X: 3)
+Bot1.PayCost(X: 2)
+? Bot1.Mana = {G}{G}
+? Bot1.Hand = Island; Island
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 18
+Bot1.Battlefield.Well of Lost Dreams.Types = Artifact

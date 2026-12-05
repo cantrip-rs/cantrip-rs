@@ -1,0 +1,79 @@
+# Well of Lost Dreams triggers on its controller's life gain only (CR 119.9): Bot2's Lightning Bolt makes Bot1 lose 3 life and
+# Nature's Claim on Bot2's Mox Jet gains Bot2 4 life, and neither puts anything on the stack. On Bot1's own Mox Pearl the Claim
+# gains Bot1 4 life and the trigger may be declined: no mana is spent and nothing is drawn (CR 118.12). On Mox Emerald it gains
+# Bot1 4 again, and X = 2, less than the 4 gained, is paid with exactly the two mana left and draws two cards. Turn 1: a Lotus
+# and Mox Pearl cast the Well; a second Lotus and Mox Emerald wait. Turn 2: Bot2 casts Mox Jet, and bolts Bot1 off Mox Ruby.
+# Turn 3: GGG, W and G make five; the Claims take one G each.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Well of Lost Dreams
+Black Lotus
+Mox Emerald
+Nature's Claim
+Nature's Claim
+Nature's Claim
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Well of Lost Dreams.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nature's Claim.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 24
+? Stack.Count = 0
+Bot1.Hand.Nature's Claim.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana = {W}{G}{G}
+? Bot1.Hand = Nature's Claim
+Bot1.Hand.Nature's Claim.Cast(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 2)
+? Bot1.Mana =
+? Bot1.Hand = Island; Island
+
+[Expect]
+Bot1.Life = 25
+Bot2.Life = 24
+Bot1.Library.Count = 18
