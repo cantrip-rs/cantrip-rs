@@ -1,0 +1,45 @@
+# Otepec Huntmaster's "Dinosaur spells you cast cost {1} less to cast" reads the spell's creature types as it is cast:
+# Woodland Changeling ({1}{G}, changeling: every creature type, CR 702.73a) is a Dinosaur spell and costs {G}, paid by one
+# Mox Emerald with nothing over. A generic reduction never touches coloured symbols (CR 118.7a): Sky Terror ({R}{W}, a
+# Dinosaur with no generic) still takes both a Mox Ruby and a Mox Pearl, and the pool is empty after.
+
+[Bot1 Deck]
+Mox Ruby x3
+Mox Emerald
+Mox Pearl
+Otepec Huntmaster
+Woodland Changeling
+Sky Terror
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Otepec Huntmaster.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Woodland Changeling.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sky Terror.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Woodland Changeling.Power = 2
+Bot1.Battlefield.Sky Terror.Power = 2

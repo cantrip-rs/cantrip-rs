@@ -1,0 +1,60 @@
+# Otepec Huntmaster: "Dinosaur spells you cast cost {1} less to cast." (CR 601.2f, 118.7a). Turn 1: Bot1 pays the
+# Huntmaster's {1}{R} with two Moxen, then casts Frenzied Raptor ({2}{R}, a Dinosaur) with exactly two more: the pool is
+# empty after each, so {1} less (not {2}, not none); the Raptor's mana value stays 3 (the 2017-09-29 ruling). Turn 2: Bot2's
+# Frenzied Raptor still costs its full {2}{R} (the Huntmaster is Bot1's, "you cast"), so three Moxen leave nothing over.
+# Turn 3: Bot1's Fearless Halberdier, {2}{R} like the Raptor but a Human Warrior, costs all three of Bot1's Moxen.
+
+[Bot1 Deck]
+Mox Ruby x4
+Otepec Huntmaster
+Frenzied Raptor
+Fearless Halberdier
+Mountain x14
+
+[Bot2 Deck]
+Mox Ruby x3
+Frenzied Raptor
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Otepec Huntmaster.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Hand.Frenzied Raptor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frenzied Raptor.ManaValue = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Hand.Frenzied Raptor.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Fearless Halberdier.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Frenzied Raptor.Power = 4
+Bot1.Battlefield.Fearless Halberdier.Power = 3
+Bot2.Battlefield.Frenzied Raptor.Power = 4

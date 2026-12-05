@@ -1,0 +1,77 @@
+# Otepec Huntmaster: "{T}: Target Dinosaur gains haste until end of turn." Turn 1: the Huntmaster came in this turn, so its
+# {T} ability can't be activated though Bot1's Frenzied Raptor is a legal target (CR 302.6). Turn 3: Bot1's Memnite (a
+# Construct) and the Huntmaster itself (a Human Shaman) are refused as targets; Orazca Raptor, cast this turn, gains haste and
+# attacks at once (CR 702.10b): Bot2 goes to 17. Turn 4: the haste is gone (CR 611.2a, 514.2). Turn 5: Bot2's Frenzied Raptor is
+# a Dinosaur too ("target Dinosaur", any controller's) and gains haste.
+
+[Bot1 Deck]
+Mox Ruby x4
+Memnite
+Otepec Huntmaster
+Frenzied Raptor
+Orazca Raptor
+Mountain x14
+
+[Bot2 Deck]
+Mox Ruby x3
+Frenzied Raptor
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Otepec Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Otepec Huntmaster.Activate(Bot1.Battlefield.Frenzied Raptor)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Hand.Frenzied Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Orazca Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Otepec Huntmaster.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Otepec Huntmaster.Activate(Bot1.Battlefield.Otepec Huntmaster)
+Bot1.Battlefield.Otepec Huntmaster.Activate(Bot1.Battlefield.Orazca Raptor)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orazca Raptor.Keywords = Haste
+Bot1.Attack(Orazca Raptor > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Orazca Raptor.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Otepec Huntmaster.Activate(Bot2.Battlefield.Frenzied Raptor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Frenzied Raptor.Keywords = Haste
+Bot1.Battlefield.Frenzied Raptor.Keywords = (absent)
+Bot1.Battlefield.Otepec Huntmaster.Tapped = true
+Bot1.Battlefield.Otepec Huntmaster.Power = 1
+Bot1.Battlefield.Otepec Huntmaster.Toughness = 2
+Bot1.Battlefield.Otepec Huntmaster.Subtypes = Human; Shaman
