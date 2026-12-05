@@ -1,0 +1,8 @@
+{
+  "name": "The Gaffer",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Halfling Peasant",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "At the beginning of each end step, if you gained 3 or more life this turn, draw a card."
+}

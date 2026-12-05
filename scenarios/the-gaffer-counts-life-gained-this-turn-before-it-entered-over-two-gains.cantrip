@@ -1,0 +1,67 @@
+# The Gaffer: "At the beginning of each end step, if you gained 3 or more life this turn, draw a card." On turn 1 Bot1 gains 1
+# life (Dissection Practice) before The Gaffer is cast and 2 more (Moment of Triumph) after it: exactly 3 over two events, which
+# counts in full - the ruling says it looks at the life gained this turn even while it wasn't on the battlefield (CR 603.4,
+# 119.3) - so Bot1 draws one card, Ornithopter, at its end step. On turn 2 Bot2 gains 3 life and Bot1 none: "you" is The Gaffer's
+# controller, and Bot1's 3 from turn 1 are not "this turn", so Bot1 draws nothing at Bot2's end step; its hand on turn 3 is
+# Ornithopter, its draw-step Memnite and the Plains it kept.
+
+[Bot1 Deck]
+Mox Jet
+Dissection Practice
+Black Lotus
+The Gaffer
+Mox Pearl
+Moment of Triumph
+Plains
+Ornithopter
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Plains
+Healing Salve
+Plains x5
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dissection Practice.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.The Gaffer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moment of Triumph.Cast(The Gaffer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Hand = Plains
+[T2 Bot2.Main1]
+? Bot1.Hand = Ornithopter; Plains
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 22
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Memnite; Ornithopter; Plains
+Bot1.Life = 23
+Bot2.Life = 22

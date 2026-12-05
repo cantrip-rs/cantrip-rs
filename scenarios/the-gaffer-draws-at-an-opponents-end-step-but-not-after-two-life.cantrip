@@ -1,0 +1,66 @@
+# The Gaffer: "At the beginning of each end step, if you gained 3 or more life this turn, draw a card." Turn 1: Bot1 gains no
+# life, and The Gaffer does not trigger (CR 603.4). Turn 2, Bot2's: Bolt takes 3 life from Bot1 and Healing Salve gives 3 back -
+# life gained, not net of life lost (ruling, CR 119.3) - so at Bot2's end step ("each" end step) Bot1 draws one card, Ornithopter.
+# Turn 3: Bot1 gains 2 life (Moment of Triumph), one short of 3, and draws nothing at its end step. Bot1's hand on turn 4 is its
+# draw-step Memnite, Ornithopter and the Plains it kept. The Gaffer ({2}{W}, 2/3) takes all of Black Lotus's three white mana.
+
+[Bot1 Deck]
+Black Lotus
+The Gaffer
+Mox Pearl
+Healing Salve
+Moment of Triumph
+Plains
+Plains
+Ornithopter
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x5
+Mountain x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.The Gaffer.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand = Healing Salve; Moment of Triumph; Plains; Plains
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+? Bot1.Hand = Memnite; Moment of Triumph; Ornithopter; Plains; Plains
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Moment of Triumph.Cast(The Gaffer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand = Memnite; Ornithopter; Plains
+Bot1.Life = 22
+Bot1.Battlefield.The Gaffer.Power = 2
+Bot1.Battlefield.The Gaffer.Toughness = 3
