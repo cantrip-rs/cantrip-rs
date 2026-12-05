@@ -1,0 +1,71 @@
+# Vraska, Betrayal's Sting's -9: "If target player has fewer than nine poison counters, they get a number of poison counters
+# equal to the difference" (CR 122.1f). Vraska enters with 6 loyalty and her 0 proliferates her up a counter on turns 1, 3 and
+# 5. Bot1's Glistener Elf (infect, CR 702.90b) poisons Bot2: 4 on turn 3 with Giant Growth, proliferated to 5; 1 more on turn
+# 5, proliferated to 7; 1 more on turn 7, so 8 - one short of the limit. Then her -9 targets Bot2 (Bot1 the other candidate):
+# with eight, fewer than nine, Bot2 gets the difference, one, and has exactly nine - not nine more - and is still in the
+# game; Vraska at 0 loyalty goes to the graveyard (CR 704.5i).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Vraska, Betrayal's Sting
+Glistener Elf
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vraska, Betrayal's Sting.Cast
+Bot1.Modes()
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vraska, Betrayal's Sting.Activate(Ability: 0:)
+Bot1.Target(Vraska, Betrayal's Sting)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Glistener Elf > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Glistener Elf)
+[T3 Bot1.Main2]
+? Bot2.Poison = 4
+Bot1.Battlefield.Vraska, Betrayal's Sting.Activate(Ability: 0:)
+Bot1.Target(Bot2; Vraska, Betrayal's Sting)
+? Bot2.Poison = 5
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Glistener Elf > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Vraska, Betrayal's Sting.Activate(Ability: 0:)
+Bot1.Target(Bot2; Vraska, Betrayal's Sting)
+? Bot2.Poison = 7
+? Bot1.Battlefield.Vraska, Betrayal's Sting.Counters.Loyalty = 9
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Glistener Elf > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Poison = 8
+Bot1.Battlefield.Vraska, Betrayal's Sting.Activate(Bot2; Ability: If target player)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Poison = 9
+
+[Expect]
+Bot2.Poison = 9
+Bot1.Poison = 0
+Result = InProgress
+Bot1.Graveyard = Vraska, Betrayal's Sting; Giant Growth; Black Lotus

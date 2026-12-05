@@ -1,0 +1,7 @@
+{
+  "name": "Vraska, Betrayal's Sting",
+  "manaCost": "{4}{B}{B/P}",
+  "type": "Legendary Planeswalker — Vraska",
+  "loyalty": 6,
+  "oracleText": "Compleated ({B/P} can be paid with {B} or 2 life. If life was paid, this planeswalker enters with two fewer loyalty counters.)\n0: You draw a card and lose 1 life. Proliferate.\n−2: Target creature becomes a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color\" and loses all other card types and abilities.\n−9: If target player has fewer than nine poison counters, they get a number of poison counters equal to the difference."
+}

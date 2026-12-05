@@ -1,0 +1,51 @@
+# Vraska, Betrayal's Sting's -9 targets any player, her controller too (CR 115.1, 122.1f). Doubling Season (turn 1) doubles
+# the loyalty she enters with on turn 3, her {B/P} paid with mana: 12 counters. Her -9 at once targets Bot1 itself, with Bot2
+# the other candidate: Bot1 has no poison counters and gets nine, and Vraska is left with 3 loyalty.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Doubling Season
+Vraska, Betrayal's Sting
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doubling Season.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vraska, Betrayal's Sting.Cast
+Bot1.Modes()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Betrayal's Sting.Counters.Loyalty = 12
+Bot1.Battlefield.Vraska, Betrayal's Sting.Activate(Bot1; Ability: If target player)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Poison = 9
+Bot2.Poison = 0
+Bot1.Battlefield.Vraska, Betrayal's Sting.Counters.Loyalty = 3

@@ -1,0 +1,74 @@
+# Vraska, Betrayal's Sting cast paying its {B/P} with {B}, no life (CR 107.4f): compleated takes nothing (CR 702.150a) and she
+# enters with all six loyalty counters. Black Lotus and three Moxen make exactly the six mana of {4}{B}{B/P}, the pool checked
+# empty after the cast and Bot1's life still 20. Her 0: Bot1 draws one card (its empty hand holds one) and loses 1 life, then
+# proliferates (CR 701.34a) choosing Vraska: 6 + 0 + 1 = 7 loyalty. On turn 3 her -2 is refused a Mox (a noncreature
+# artifact) as its target and takes Bot1's own Gingerbrute, an Artifact Creature - Food Golem with haste, with Bot2's Elvish
+# Mystic the other candidate: it becomes a Treasure artifact and loses its other card types and abilities (CR 205.1a, 613.1d,
+# 613.1f) - only Artifact, only Treasure (Food goes, and Golem with its creature type, CR 205.1a), no haste, and its own
+# "{2}, {T}, Sacrifice: You gain 3 life" no longer offered with four Moxen untapped - and keeps the Treasure's mana ability,
+# which Bot1 activates for {G}, sacrificing it. Vraska is at 7 - 2 = 5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Vraska, Betrayal's Sting
+Gingerbrute
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gingerbrute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vraska, Betrayal's Sting.Cast
+Bot1.Modes()
+? Bot1.Mana =
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Betrayal's Sting.Counters.Loyalty = 6
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Vraska, Betrayal's Sting.Activate(Ability: 0:)
+Bot1.Target(Vraska, Betrayal's Sting)
+? Bot1.Battlefield.Vraska, Betrayal's Sting.Counters.Loyalty = 7
+? Bot1.Hand.Count = 1
+? Bot1.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vraska, Betrayal's Sting.Activate(Mox Jet; Ability: Target creature)
+Bot1.Battlefield.Vraska, Betrayal's Sting.Activate(Bot1.Battlefield.Gingerbrute; Ability: Target creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Betrayal's Sting.Counters.Loyalty = 5
+? Bot1.Battlefield.Gingerbrute.Types = Artifact
+? Bot1.Battlefield.Gingerbrute.Subtypes = Treasure
+? Bot1.Battlefield.Gingerbrute.Keywords = (absent)
+! Bot1.Battlefield.Gingerbrute.Activate(Ability: You gain 3 life)
+Bot1.Battlefield.Gingerbrute.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Graveyard = Gingerbrute; Black Lotus
+Bot1.Life = 19
+Bot1.Battlefield.Vraska, Betrayal's Sting.Counters.Loyalty = 5
+Bot2.Battlefield.Elvish Mystic.Types = Creature

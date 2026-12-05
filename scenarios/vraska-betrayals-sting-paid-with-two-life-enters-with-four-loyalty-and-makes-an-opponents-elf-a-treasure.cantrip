@@ -1,0 +1,59 @@
+# Vraska, Betrayal's Sting cast paying its {B/P} with 2 life (CR 107.4f, 601.2b): compleated makes her enter with two fewer
+# loyalty counters (CR 702.150a), 6 - 2 = 4. Black Lotus and two Moxen make exactly the five mana of {4}{B}, the pool checked
+# empty after the cast and Bot1 at 18 life. On turn 3 her -2 targets Bot2's Elvish Mystic, with Bot1's Ornithopter the other
+# candidate: under Bot2's control still, it becomes a Treasure artifact and loses its other card types and abilities (CR
+# 205.1a, 613.1d, 613.1f) - only Artifact, only Treasure (Elf and Druid go with its creature type, CR 205.1a), still green (the
+# text changes no color, CR 105.3) - and Vraska is at 4 - 2 = 2. On turn 4 Bot2 can no longer tap it for {G}, its own ability lost, but it has the Treasure's, for good (no
+# duration, CR 611.2a): Bot2 sacrifices it for {B}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Vraska, Betrayal's Sting
+Ornithopter
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vraska, Betrayal's Sting.Cast
+Bot1.Modes(1)
+? Bot1.Mana =
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Betrayal's Sting.Counters.Loyalty = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vraska, Betrayal's Sting.Activate(Bot2.Battlefield.Elvish Mystic; Ability: Target creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vraska, Betrayal's Sting.Counters.Loyalty = 2
+? Bot2.Battlefield.Elvish Mystic.Types = Artifact
+? Bot2.Battlefield.Elvish Mystic.Subtypes = Treasure
+? Bot2.Battlefield.Elvish Mystic.Colors = Green
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Elvish Mystic.Activate(Ability: Add {G})
+Bot2.Battlefield.Elvish Mystic.Activate(Color: Black)
+? Bot2.Mana = {B}
+
+[Expect]
+Bot2.Graveyard = Elvish Mystic
+Bot1.Life = 18
+Bot1.Battlefield.Ornithopter.Types = Artifact; Creature
