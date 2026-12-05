@@ -1,0 +1,50 @@
+# Ichor Wellspring: "When this artifact enters or is put into a graveyard from the battlefield, draw a card". With Rest in
+# Peace out, a card that would go to a graveyard is exiled instead (CR 614.1a, 614.6): Bot2's Shatter destroys the
+# Wellspring and it never goes to a graveyard, so its ability does not trigger (CR 603.2, 603.10a). Bot1 drew only on its
+# entering, turn 1 (hand 6, and 6 still at the end).
+[Bot1 Deck]
+Black Lotus
+Ichor Wellspring
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Rest in Peace
+Shatter
+Mountain
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ichor Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Rest in Peace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Ichor Wellspring)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand.Count = 6
+Exile = Black Lotus; Black Lotus; Ichor Wellspring; Shatter
+Bot1.Battlefield =

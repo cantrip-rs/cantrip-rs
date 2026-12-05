@@ -1,0 +1,6 @@
+{
+  "name": "Ichor Wellspring",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters or is put into a graveyard from the battlefield, draw a card."
+}

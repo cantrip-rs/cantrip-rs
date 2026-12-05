@@ -1,0 +1,56 @@
+# Ichor Wellspring: "When this artifact enters or is put into a graveyard from the battlefield, draw a card". The ability
+# is controlled by whoever controlled the artifact when it left (CR 603.3a, 603.10a), and it goes to its owner's graveyard
+# (CR 404.1). Bot1 casts it turn 1 (draws: hand 5); turn 2 Bot2 takes it with Steal Artifact - a change of control, not an
+# entering, so no one draws then. Turn 3 Bot1's Shatter destroys it under Bot2's control: it goes to Bot1's graveyard, and
+# Bot2 draws the card (hand 5 to 6), not Bot1 (4 after T3's draw, land and Shatter).
+[Bot1 Deck]
+Black Lotus
+Ichor Wellspring
+Mountain
+Mountain
+Shatter
+Island
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Steal Artifact
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ichor Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steal Artifact.Cast(Bot1.Battlefield.Ichor Wellspring)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Ichor Wellspring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 6
+Bot1.Graveyard = Shatter; Ichor Wellspring; Black Lotus
+Bot2.Graveyard = Steal Artifact; Black Lotus

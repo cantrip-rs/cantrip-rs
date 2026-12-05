@@ -1,0 +1,54 @@
+# Ichor Wellspring: "When this artifact enters or is put into a graveyard from the battlefield, draw a card". The ruling
+# (2011-06-01): it triggers on going to the graveyard even if the ability that triggered when it entered hasn't resolved yet
+# (CR 603.10a: the leaves-the-battlefield half looks back). Turn 3 Bot1 casts it off two Islands (so its cost is generic,
+# not black); with its enter trigger on the stack, Bot2 destroys it with Shatter off a Black Lotus. The graveyard trigger
+# resolves first (one card), then the enter trigger (a second): Bot1 draws two, its hand back to 7 (6 after T1's land
+# and T3's draw and land, 5 after the cast).
+[Bot1 Deck]
+Ichor Wellspring
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Shatter
+Mountain
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Ichor Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Ichor Wellspring)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ichor Wellspring
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 5
+Stack.Count = 0
