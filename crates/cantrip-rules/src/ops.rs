@@ -6497,12 +6497,18 @@ pub fn settle_at_once(cx: &mut Cx) {
 /// The effects "for as long as [their source] remains on the battlefield" whose source has gone end first: no change of
 /// control moves a permanent, so they end once.
 pub fn settle_lasting_and_control(cx: &mut Cx) -> bool {
+    lasting_and_control_rounds(cx, settle_control)
+}
+
+/// The rounds of `settle_lasting_and_control`, control settled each round by `control` (`settle_control`, or a player's
+/// leaving's record-only `settle_control_recorded`, `leave_game`).
+fn lasting_and_control_rounds(cx: &mut Cx, mut control: impl FnMut(&mut Cx) -> bool) -> bool {
     let mut changed = end_departed_sources(cx);
     // Each round that goes on ended an effect; there are no more rounds than effects, and one to see nothing more changes.
     for _ in 0..=cx.s().effects.len() {
         let lasting = cx.s().effects.iter().any(|e| conditional(e.duration));
         let ended = lasting && end_lapsed_conditions(cx);
-        let moved = control_may_change(cx) && settle_control(cx);
+        let moved = control_may_change(cx) && control(cx);
         changed |= ended || moved;
         if !ended && !(moved && lasting) {
             break;
@@ -6606,6 +6612,36 @@ pub fn settle_control(cx: &mut Cx) -> bool {
         return false;
     }
     let start = cx.g.log.len();
+    let (changed, before) = settle_control_recorded(cx, true);
+    if changed {
+        // The changes of control layer 2 made at once happened together (CR 603.2c): what they trigger ("when you lose
+        // control of [it]", CR 603.2) is looked for once every permanent's controller is settled.
+        let events: Vec<Event> =
+            cx.g.log[start..].iter().map(|r| r.event).filter(|e| matches!(e, Event::ControlChanged { .. })).collect();
+        let before = before.as_ref().map(|(battlefield, then)| crate::settle::Before { battlefield, then, seen_by_all: &[] });
+        collect_control_changes(cx, &events, before, start);
+    }
+    changed
+}
+
+/// What the changes of control `events` trigger (CR 603.2c), recorded from `start` on. The changes of control are what an
+/// effect beginning or ending made, not an instruction of their own: looking for their triggers leaves standing what the
+/// resolution has changed with no event and not yet said the end of (`StateCheck`) - judged again where the card says its
+/// instruction ends - so a second change after them with nothing said between is still found (`Cx::unsaid`).
+fn collect_control_changes(cx: &mut Cx, events: &[Event], before: Option<crate::settle::Before>, start: usize) {
+    let said = cx.g.check;
+    crate::settle::collect_batch(cx, events, before, start);
+    let check = &mut cx.g.check;
+    check.due |= said.due;
+    check.open |= said.open;
+    check.done |= said.done;
+    check.judged = said.judged;
+}
+
+/// The rounds of `settle_control`, each change of control recorded and nothing looked for yet: whether any controller
+/// changed, and, where `look_back` asks for it, the board just before the first change, which an ability that triggers on
+/// losing control looks back on (CR 603.10d).
+fn settle_control_recorded(cx: &mut Cx, look_back: bool) -> (bool, Option<(Vec<ObjectId>, crate::settle::Then)>) {
     let mut before = None;
     let mut changed = false;
     // A change of control a "can't gain control" held can be let go by the changes made with it - the permanent that
@@ -6615,7 +6651,7 @@ pub fn settle_control(cx: &mut Cx) -> bool {
         let layers::ControlOrder { order, applied, waiting: held } = control_settled(cx);
         // The board just before the changes, which an ability that triggers on losing control looks back on (CR 603.10d).
         let moving = order.iter().any(|&(id, controller, _)| cx.s().obj(id).zone.is(ZoneKind::Battlefield) && cx.s().obj(id).controller != controller);
-        if moving && before.is_none() {
+        if moving && look_back && before.is_none() {
             before = Some((cx.s().battlefield().to_vec(), crate::settle::Then::now(cx)));
         }
         let mut round = false;
@@ -6633,25 +6669,7 @@ pub fn settle_control(cx: &mut Cx) -> bool {
             break;
         }
     }
-    if changed {
-        // The changes of control layer 2 made at once happened together (CR 603.2c): what they trigger ("when you lose
-        // control of [it]", CR 603.2) is looked for once every permanent's controller is settled.
-        let events: Vec<Event> =
-            cx.g.log[start..].iter().map(|r| r.event).filter(|e| matches!(e, Event::ControlChanged { .. })).collect();
-        let before = before.as_ref().map(|(battlefield, then)| crate::settle::Before { battlefield, then, seen_by_all: &[] });
-        // The changes of control are what an effect beginning or ending made, not an instruction of their own: looking for
-        // their triggers leaves standing what the resolution has changed with no event and not yet said the end of
-        // (`StateCheck`) - judged again where the card says its instruction ends - so a second change after them with
-        // nothing said between is still found (`Cx::unsaid`).
-        let said = cx.g.check;
-        crate::settle::collect_batch(cx, &events, before, start);
-        let check = &mut cx.g.check;
-        check.due |= said.due;
-        check.open |= said.open;
-        check.done |= said.done;
-        check.judged = said.judged;
-    }
-    changed
+    (changed, before)
 }
 
 /// A permanent becomes a copy of something for `duration` (CR 707.2, 611.2b): its copiable values are `values` (exceptions
@@ -6939,7 +6957,26 @@ pub(crate) fn leave_game(cx: &mut Cx, players: &[PlayerId], before: Option<crate
         }
         record_player_control(cx, &controllers);
     }
-    settle_control(cx);
+    // Control is settled again (CR 613.1b): what the effects ending - those that gave them control, those of the objects
+    // that left, and those "for as long as" a condition their leaving ends (an effect "while [its source] remains on the
+    // battlefield" or "for as long as you control [it]" whose source left with them, CR 611.2b) - give back. Those changes
+    // of control happen as the objects leave and the effects end (CR 800.4a), so they are one event with the departures
+    // (CR 603.2c), and an ability that triggers on them looks back (CR 603.10d) on the same game as the departures: just
+    // before anything left, a permanent leaving with its owner on it - one of theirs that another player controlled and
+    // that triggers on that player losing control of the permanent an Aura leaving with it gave them. The lasting effects'
+    // rounds are `settle_lasting_and_control`'s, each change of control recorded and its triggers found below.
+    let start = cx.g.log.len();
+    let mut own = None;
+    let look_back = before.is_none();
+    lasting_and_control_rounds(cx, |cx| {
+        let (moved, taken) = settle_control_recorded(cx, look_back && own.is_none());
+        own = own.take().or(taken);
+        moved
+    });
+    let own = own.as_ref().map(|(battlefield, then)| crate::settle::Before { battlefield, then, seen_by_all: &[] });
+    let before = before.or(own);
+    let mut batch: Vec<Event> =
+        cx.g.log[start..].iter().map(|r| r.event).filter(|e| matches!(e, Event::ControlChanged { .. })).collect();
     // What left the battlefield left combat (CR 506.4).
     let gone = |id: ObjectId| cx.s().obj(id).zone.is(ZoneKind::Gone);
     let in_combat = cx.s().attackers.iter().flat_map(|a| [a.id].into_iter().chain(a.target.object()));
@@ -6952,7 +6989,12 @@ pub(crate) fn leave_game(cx: &mut Cx, players: &[PlayerId], before: Option<crate
             put_by: None, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, sent_by: ObjectId::NONE });
     }
     if !events.is_empty() {
-        cx.emit_batch(&events, before);
+        cx.record_batch(&events);
+        crate::library_visibility::sync(cx);
+        batch.extend(events);
+        crate::settle::collect_batch(cx, &batch, before, start);
+    } else if !batch.is_empty() {
+        collect_control_changes(cx, &batch, before, start);
     }
     // Then the objects on the stack they control that no card represents (an ability, a copy of a spell) cease to exist,
     // and a spell they control that another owns is exiled with their other objects below.

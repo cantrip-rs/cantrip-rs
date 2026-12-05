@@ -496,6 +496,49 @@ fn an_aura_leaving_with_its_owner_is_unattached_and_a_phased_out_permanent_leave
     assert!(cx.s().battlefield().contains(&bear) && cx.s().obj(bear).controller == P1);
 }
 
+fn opponent_gains_control_from_you(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::ControlChanged { permanent, from, controller } if from == me.controller && controller != me.controller => Fired::about(Target::Object(permanent)),
+        _ => None,
+    }
+}
+
+/// "Whenever an opponent gains control of a permanent from you, ..." (CR 603.10d: it looks back).
+static TAKEN_WATCHER: CardDef = CardDef {
+    name: "Leave Test Taken Watcher",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[triggered(when_asked(EventMask::CONTROL_CHANGED, opponent_gains_control_from_you), no_effect,
+        "Whenever an opponent gains control of a permanent from you, observe it.")],
+    ..CardDef::BLANK
+};
+
+/// CR 800.4a, 611.2b, 603.10d, 603.2c: P2 controls P3's Watcher, and P1's Bear by an effect of P3's Anthem "for as long as it
+/// remains on the battlefield". P3 concedes: the Anthem and the Watcher leave the game with their owner, the effect ends as
+/// the Anthem leaves, and the Bear goes back to P1 from P2 in the same event - looked back on as the game was before
+/// anything left, so the Watcher, on the battlefield under P2's control then, triggers for P2.
+#[test]
+fn a_control_effect_its_source_leaving_ends_is_looked_back_on_with_the_departures() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAR, &ANTHEM, &TAKEN_WATCHER])));
+    let mut game = Game::new(table, &Setup { decks: vec![vec![table.id_of(&BEAR); 10]; 3], ..Default::default() });
+    let bear = put(&mut game, &BEAR, P1, P1);
+    let anthem = put(&mut game, &ANTHEM, P3, P2);
+    let watcher = put(&mut game, &TAKEN_WATCHER, P3, P2);
+    let giver = put(&mut game, &BEAR, P2, P2);
+    let mut cx = cx(&mut game);
+    for id in [anthem, watcher] {
+        cantrip_api::Game::add_effect(&mut cx, giver, id, EffectKind::Control(P2), Duration::Indefinite);
+    }
+    cantrip_api::Game::add_effect(&mut cx, anthem, bear, EffectKind::Control(P2), Duration::WhileSourceOnBattlefield);
+    crate::ops::settle_control(&mut cx);
+    assert_eq!(cx.s().obj(bear).controller, P2);
+    assert!(cx.s().triggers.iter().all(|t| t.source != watcher));
+    crate::ops::concede(&mut cx, P3);
+    assert!(cx.s().player(P3).lost && !cx.s().is_over());
+    assert_eq!(cx.s().obj(bear).controller, P1);
+    let taken: Vec<(PlayerId, Target)> = cx.s().triggers.iter().filter(|t| t.source == watcher).map(|t| (t.controller, t.subject)).collect();
+    assert_eq!(taken, vec![(P2, Target::Object(bear))], "the Watcher, leaving with its owner, sees the Bear taken from P2");
+}
+
 static ASKED: Question = Question::new("Pay", "pay {cost} for {subject}?", "", "Pay {cost}", "Decline");
 
 /// CR 800.4a, 400.7: a question asked after a player conceded in the same run, listed before they left, offers nothing that

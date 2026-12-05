@@ -1,0 +1,111 @@
+# Zidane, Tantalus Thief in a game of three. Bot3 controls Bot2's Zidane (Bot3's Control Magic) and Bot2's Control Magic
+# (Confiscate), which gives Bot3 Bot1's Ornithopter. Bot2 concedes: Zidane and Bot2's Control Magic leave the game with
+# their owner, and the Ornithopter goes back to Bot1 as they leave (CR 800.4a) - Bot1, an opponent of Bot3, gains control
+# of it from Bot3. Zidane's "whenever an opponent gains control of a permanent from you" looks back in time (CR 603.10d) on
+# the game just before, when Zidane was on the battlefield under Bot3's control, so it triggers for Bot3, who creates the
+# Treasure.
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Sapphire
+Zidane, Tantalus Thief
+Control Magic
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Confiscate
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Zidane, Tantalus Thief.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: U)
+Bot3.Battlefield.Mox Sapphire#1.Activate
+Bot3.Hand.Control Magic.Cast(Bot2.Battlefield.Zidane, Tantalus Thief)
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T5 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Battlefield.Mox Sapphire#1.Activate
+Bot3.Battlefield.Mox Sapphire#2.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Confiscate.Cast(Bot2.Battlefield.Control Magic)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield = Confiscate; Control Magic; Control Magic; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Mox Sapphire; Ornithopter; Zidane, Tantalus Thief
+Bot2.Concede
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Ornithopter
+Bot3.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Mox Sapphire; Treasure Token
