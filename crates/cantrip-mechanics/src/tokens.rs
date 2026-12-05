@@ -1206,6 +1206,25 @@ pub static ELDRAZI_10_10: CardDef = CardDef {
     ..token!(Eldrazi)
 };
 
+/// The 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}." (CR 111.4, 605.1a). Malevolent Rumble and
+/// Glaring Fleshraker make it.
+pub static ELDRAZI_SPAWN: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(1),
+    abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::C), "Sacrifice this token: Add {C}.")],
+    text: "Sacrifice this token: Add {C}.",
+    ..token!(Eldrazi Spawn)
+};
+
+/// "Create a 0/1 colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}."" as the whole effect of an
+/// ability (CR 111.1): one `ELDRAZI_SPAWN` under `item`'s controller, the card file listing it in its `EXTRA`. Glaring
+/// Fleshraker, Nest Invader, Idol of False Gods and Propagator Drone print it.
+pub fn create_an_eldrazi_spawn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ELDRAZI_SPAWN, 1)?;
+    Ok(())
+}
+
 /// The 2/2 red Mutant creature token. Jennika, Bad Apple Big Sister, Mighty Mutanimals, Sally Pride, Slash, Turtle Blimp, Wooden
 /// Cane, Old Hob and Splinter & Leo make it.
 pub static MUTANT: CardDef = CardDef {
