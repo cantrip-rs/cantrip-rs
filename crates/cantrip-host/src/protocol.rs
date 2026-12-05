@@ -415,6 +415,9 @@ pub enum ManaSpendFilterView {
     /// Colorless spells with one of the subtypes named beside it, or abilities of colorless permanents with one (CR 105.2c,
     /// 109.2): "colorless Eldrazi spells or ... abilities of colorless Eldrazi" (Eldrazi Temple).
     ColorlessSubtypeSpellsOrAbilitiesOfPermanents,
+    /// Only to cast colorless spells (CR 105.2c): "spend this mana only to cast colorless spells" (Shrine of the Forsaken
+    /// Gods).
+    ColorlessSpells,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

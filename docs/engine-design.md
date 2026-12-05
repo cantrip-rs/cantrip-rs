@@ -2976,7 +2976,9 @@ the spell's on the stack - a devoid card's none, an effect's color counted - and
 (Desolation of Smaug and Sarkhan, Fireblood's Dragon spells, Maelstrom of the Spirit
 Dragon's Dragon or Omen spells, Unclaimed Territory, Pillar of Origins and Cavern of Souls' creature spell of the chosen
 type), `NonSpells(types)` only for casting a spell with none of the card types (Chandra, Chill of Compliance and Narset
-of the Ancient Way's "a noncreature spell": an artifact creature spell is a creature spell), `ManaValue(ManaValueSpells)`
+of the Ancient Way's "a noncreature spell": an artifact creature spell is a creature spell), `ColorlessSpells` only for
+casting a spell colorless as it is on the stack (CR 105.2c: Shrine of the Forsaken Gods; the advice works the card's colors
+out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`), `ManaValue(ManaValueSpells)`
 only for casting a spell whose mana value on the stack is N or greater, X counted as announced and a split card's cast
 half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 4; Troyan, Gutsy Explorer's 5 or {X}),
 `LegendarySpells` only for casting a legendary spell (Plaza of Heroes), `CumulativeUpkeep` only for the keyword cost (Adarkar Unicorn and Snowfall; CR 702.24a), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.

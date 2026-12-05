@@ -1107,6 +1107,35 @@ fn mana_for_face_down_spells_or_turning_creatures_face_up_does_both() {
     assert!(!g.state.obj(permanent).face_down);
 }
 
+/// CR 106.6, 105.2c, 708.2: mana to be spent only to cast colorless spells (Shrine of the Forsaken Gods') pays the {3} of
+/// casting a white morph card face down - the face-down spell has no color - but not its face-up cast, which is white.
+#[test]
+fn mana_for_colorless_spells_casts_a_white_card_face_down_and_not_face_up() {
+    let mut g = game();
+    let card = put(&mut g, &SKYWARDEN, Zone::hand(YOU));
+    add_restricted(&mut g, Mana::C, 3, ManaRestriction::COLORLESS_SPELLS);
+    let spell = cast_face_down(&mut g, card);
+    assert!(g.state.obj(spell).face_down);
+    assert_eq!(g.state.restricted_of(YOU).map(|(_, pool)| pool.total()).sum::<u32>(), 0, "the {{3}} is the restricted mana's");
+    // The {4}{W} face up: {W} ordinary mana, and the {4} the restricted mana could pay were the spell not white.
+    let mut g = game();
+    let card = put(&mut g, &SKYWARDEN, Zone::hand(YOU));
+    add_restricted(&mut g, Mana::C, 4, ManaRestriction::COLORLESS_SPELLS);
+    add(&mut g, Mana::W, 1);
+    let options = options(&mut g);
+    assert!(options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card) && o.index == 1), "face down is paid");
+    assert!(!options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card) && o.index == 0), "face up is not");
+}
+
+/// CR 106.6, 116.2b: it does not turn a permanent face up, which is a special action and not casting a spell.
+#[test]
+fn mana_for_colorless_spells_does_not_turn_a_permanent_face_up() {
+    let (mut g, permanent) = face_down_skywarden();
+    add_restricted(&mut g, Mana::W, 1, ManaRestriction::COLORLESS_SPELLS);
+    add_restricted(&mut g, Mana::C, 3, ManaRestriction::COLORLESS_SPELLS);
+    assert!(turn_up_option(&mut g, permanent, TurnUp::Morph).is_none());
+}
+
 /// "This cost is reduced by {1} for each instant and sorcery card in your graveyard" (Fugitive Codebreaker's disguise).
 fn less_per_instant_or_sorcery_in_your_graveyard(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
     let n = q.state().zone(Zone::graveyard(player)).iter().filter(|&&id| q.chars(id).is(CardType::Instant) || q.chars(id).is(CardType::Sorcery)).count();

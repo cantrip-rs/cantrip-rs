@@ -284,6 +284,12 @@ as it is on the stack, an ability's source as the ability is activated - the lay
 pool chip reads "colorless eldrazi spells & battlefield abilities", its tooltip "Spend this mana only to cast colorless
 Eldrazi spells or activate abilities of colorless Eldrazi permanents on the battlefield." Version 249.
 
+**Mana for colorless spells.** Mana that may be spent only to cast colorless spells (CR 106.6, 105.2c: Shrine of the
+Forsaken Gods' "Spend this mana only to cast colorless spells") is the `ManaSpendFilterView` `ColorlessSpells`: a spell
+colorless as it is on the stack, of any card type and subtype - the layers' colors, a devoid or face-down spell's none, an
+effect's color counted - and never an ability. The pool chip reads "colorless spells", its tooltip "Spend this mana only to
+cast colorless spells." Version 253.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -493,3 +499,5 @@ gained this turn", "where X is less than or equal to the amount of life you gain
 the options once `X` is there. Absent where nothing bounds X but what the payer can pay. An X the text defines ("where X
 is the number of +1/+1 counters on it", CR 107.3c) is not chosen at all: `ChoosingX` is false, and `Total` is the cost at
 that X.
+
+Protocol 253 adds the colorless-spells mana spend filter (`ColorlessSpells`, 41; CR 106.6, 105.2c); prior filter values are unchanged.

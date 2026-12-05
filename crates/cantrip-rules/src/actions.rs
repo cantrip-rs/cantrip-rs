@@ -7363,7 +7363,7 @@ fn affordable_with(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, c
             static_rules::lets_spend_any_mana(cx, &a.spenders, &Spending { player, source: Some(source), purpose: SpendingFor::Casting })
         };
         let (on_any, on) = if any_type_part(mana_cost) { mana_cost_share_judged(cx, player, source, cx.card(cx.s().obj(source).card), mana_cost) } else { (AnyMana::No, ManaCost::ZERO) };
-        a.covers_for(&as_paid_on(any, on_any, &on, cost), &spell_payment(cx, player, source, a.names_subtypes()))
+        a.covers_for(&as_paid_on(any, on_any, &on, cost), &spell_payment(cx, player, source, a.reads_subtypes_or_colors()))
     } else {
         a.covers_for(cost, &ability_payment(cx, source, &chars, false))
     }
@@ -8308,8 +8308,9 @@ fn tap_triggers(cx: &Cx, waiting: &[WaitingManaTrigger], id: ObjectId, player: P
 
 /// The spell a card or face is when cast, as far as the mana limited to some spells is concerned (CR 106.6): advice,
 /// which the payment judges again on the stack. Its subtypes are the face's, a changeling face's every creature type
-/// (CR 702.73a), and for the whole card those effects give it where it is. They are only worked out when some mana at hand
-/// is restricted by subtype.
+/// (CR 702.73a), and for the whole card those effects give it where it is. They and its colors are only worked out when some
+/// mana at hand is restricted by subtype or by color (`ManaRestriction::reads_subtypes_or_colors`: "colorless spells",
+/// CR 105.2c); otherwise no mana at hand reads them.
 ///
 /// Its mana value is the face's with X at 0 (CR 202.3e), or for the back face of a nonmodal double-faced card its front
 /// face's (CR 712.8c); `x`, whether its mana cost has {X} in it, says it could be more (`Available::covers_for`).
@@ -8323,7 +8324,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     // and the payer owns it.
     let from = cx.s().obj(card).zone.kind();
     let commander = cx.s().obj(card).commander && cx.s().obj(card).owner == player;
-    if !a.names_subtypes() {
+    if !a.reads_subtypes_or_colors() {
         return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, commander, card, face_down };
     }
     let mut subtypes = def.subtypes;
@@ -8391,10 +8392,10 @@ fn spell_covers(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &
 impl Available {
     /// Whether `cost` could be paid for `payment` (casting a spell of a kind, activating an ability of a source): the
     /// restricted mana that may be spent on it counts (CR 106.6, 601.2g, 602.2b).
-    /// Whether some of its restricted mana is limited by the spell's subtypes.
-    fn names_subtypes(&self) -> bool {
-        self.restricted.iter().any(|(r, ..)| r.names_subtypes())
-            || self.complex.iter().flat_map(|(alternatives, _)| alternatives).any(|a| a.restriction.is_some_and(|r| r.names_subtypes()))
+    /// Whether some of its restricted mana is limited by the spell's subtypes or colors.
+    fn reads_subtypes_or_colors(&self) -> bool {
+        self.restricted.iter().any(|(r, ..)| r.reads_subtypes_or_colors())
+            || self.complex.iter().flat_map(|(alternatives, _)| alternatives).any(|a| a.restriction.is_some_and(|r| r.reads_subtypes_or_colors()))
     }
 
     pub fn covers_for(&self, cost: &ManaCost, payment: &ManaPayment) -> bool {
@@ -18300,7 +18301,7 @@ fn payment_for(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying) -> 
     match purpose {
         Paying::Casting if cx.s().obj(source).zone.is(ZoneKind::Stack) => {
             // The subtypes, only where some of the player's mana is limited by them.
-            spell_payment(cx, player, source, cx.s().restricted_of(player).any(|(r, _)| r.names_subtypes()))
+            spell_payment(cx, player, source, cx.s().restricted_of(player).any(|(r, _)| r.reads_subtypes_or_colors()))
         }
         Paying::Activating(payment) => payment,
         Paying::CumulativeUpkeep => ManaPayment::CumulativeUpkeep,

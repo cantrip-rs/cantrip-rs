@@ -3127,6 +3127,13 @@ pub enum ManaRestriction {
     /// (a morph or disguise card cast face down, CR 702.37c, 702.168b) - not on turning one face up, which is not casting it
     /// (CR 116.2b), nor on any other spell. On its own it is a part of a union (`ANY_OF`): Tin Street Gossip's.
     FaceDownSpells,
+    /// "Spend this mana only to cast colorless spells" (CR 106.6, 105.2c, 202.2b): only on casting a spell that is colorless as
+    /// it is on the stack (CR 601.2a, 601.2g) - its colors the layers' (CR 105.3, 613.1e): a devoid spell's none (CR 702.114a),
+    /// a face-down spell's none (CR 708.2), an effect's color counted - never on an ability, a special action, nor a cost
+    /// paid for a spell that is not casting it ("unless its controller pays", CR 118.12). "Colorless" is no color word
+    /// (CR 105.4, 612.2), so no text-changing effect changes it. Shrine of the Forsaken Gods; as a part of a union, Sage of
+    /// the Unknowable's "a colorless spell or ... an ability" and Cultivator Drone's.
+    ColorlessSpells,
     /// "Spend this mana only to turn [permanents | creatures] face up" (CR 106.6, 116.2b, 702.37e, 702.168d, 701.40b, 701.58b): only on the
     /// special action of turning a face-down permanent face up (CR 116.2) - the mana of its morph or disguise cost or of the
     /// mana cost of a manifested or cloaked creature card (the rulings of Creeping Peeper and Overgrown Zealot) - never on a
@@ -3325,8 +3332,9 @@ pub enum ManaPayment {
     /// Casting a spell with these card types (CR 601.2g-h). Its subtypes are worked out only where some mana at hand is
     /// restricted by subtype (`ManaRestriction::Subtypes`), and are empty otherwise. `colors` are its colors as it is on the
     /// stack (CR 105.2, 202.2: the layers', a devoid spell's none, an effect's color counted), which "colorless [subtype]
-    /// spells" reads; for the advice whether a card could be cast, as the spell it would be, worked out where its subtypes
-    /// are and empty otherwise. `mana_value` is its mana value on the
+    /// spells" and "colorless spells" read; for the advice whether a card could be cast, as the spell it would be, worked out
+    /// where some mana at hand reads them (`ManaRestriction::reads_subtypes_or_colors`) and empty otherwise - never read as
+    /// colorless then. `mana_value` is its mana value on the
     /// stack (CR 202.3), and `x` whether its mana cost has {X} in it (CR 107.3); for the advice whether a card could be
     /// cast, its mana value with X at 0, which `x` says could be raised.
     /// `from` is the kind of zone it is cast from (CR 601.2a): where the card is, for the advice; where it was, once on
@@ -3380,6 +3388,7 @@ impl ManaRestriction {
     pub const ENCHANTMENT_SPELLS: ManaRestriction = ManaRestriction::Spells(TypeSet::of(&[CardType::Enchantment]));
     pub const UNLOCK_DOORS: ManaRestriction = ManaRestriction::UnlockDoors;
     pub const FACE_DOWN_SPELLS: ManaRestriction = ManaRestriction::FaceDownSpells;
+    pub const COLORLESS_SPELLS: ManaRestriction = ManaRestriction::ColorlessSpells;
     pub const TURN_FACE_UP: ManaRestriction = ManaRestriction::TurnFaceUp { creature: false };
     pub const TURN_CREATURES_FACE_UP: ManaRestriction = ManaRestriction::TurnFaceUp { creature: true };
     pub const CREATURE_ABILITIES: ManaRestriction = ManaRestriction::Abilities(TypeSet::of(&[CardType::Creature]), AbilitiesOf::Sources);
@@ -3439,7 +3448,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 27] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 28] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
         (ManaRestriction::GainsHaste, "GainsHaste"),
@@ -3457,6 +3466,7 @@ impl ManaRestriction {
         (ManaRestriction::ENCHANTMENT_SPELLS, "EnchantmentSpells"),
         (ManaRestriction::UNLOCK_DOORS, "UnlockDoors"),
         (ManaRestriction::FACE_DOWN_SPELLS, "FaceDownSpells"),
+        (ManaRestriction::COLORLESS_SPELLS, "ColorlessSpells"),
         (ManaRestriction::TURN_FACE_UP, "TurnFaceUp"),
         (ManaRestriction::TURN_CREATURES_FACE_UP, "TurnCreaturesFaceUp"),
         (ManaRestriction::CREATURE_ABILITIES, "CreatureAbilities"),
@@ -3478,6 +3488,7 @@ impl ManaRestriction {
             | (ManaRestriction::LegendarySpells, ManaRestriction::LegendarySpells)
             | (ManaRestriction::YourCommander, ManaRestriction::YourCommander)
             | (ManaRestriction::FaceDownSpells, ManaRestriction::FaceDownSpells)
+            | (ManaRestriction::ColorlessSpells, ManaRestriction::ColorlessSpells)
             | (ManaRestriction::UnlockDoors, ManaRestriction::UnlockDoors) => true,
             (ManaRestriction::TurnFaceUp { creature: a }, ManaRestriction::TurnFaceUp { creature: b }) => a == b,
             (ManaRestriction::Spells(a), ManaRestriction::Spells(b)) | (ManaRestriction::NonSpells(a), ManaRestriction::NonSpells(b)) => {
@@ -3541,10 +3552,14 @@ impl ManaRestriction {
     }
 
     /// Whether it limits mana by the subtypes of the spell it pays for - and with them, where it says so, its colors
-    /// (`SubtypeSpells::colorless`) - or does something only to a spell of some subtypes (`SubtypeGainsHaste`), which only
-    /// then need working out.
-    pub fn names_subtypes(self) -> bool {
-        matches!(self, ManaRestriction::Subtypes(_) | ManaRestriction::SubtypeGainsHaste(_))
+    /// (`SubtypeSpells::colorless`) - or by its colors alone (`ColorlessSpells`, as itself or as a part of a union), or does
+    /// something only to a spell of some subtypes (`SubtypeGainsHaste`), which only then need working out.
+    pub fn reads_subtypes_or_colors(self) -> bool {
+        match self {
+            ManaRestriction::Subtypes(_) | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::ColorlessSpells => true,
+            ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_subtypes_or_colors()),
+            _ => false,
+        }
     }
 
     /// Whether it limits what the mana may be spent on at all: mana that only does something to what it pays for, and may
@@ -3613,6 +3628,7 @@ impl ManaRestriction {
             (ManaRestriction::Subtypes(s), ManaPayment::UnlockDoor) => s.unlock,
             (ManaRestriction::UnlockDoors, ManaPayment::UnlockDoor) => true,
             (ManaRestriction::FaceDownSpells, ManaPayment::Spell { face_down, .. }) => face_down,
+            (ManaRestriction::ColorlessSpells, ManaPayment::Spell { colors, .. }) => colors.is_empty(),
             (ManaRestriction::TurnFaceUp { creature }, ManaPayment::TurnFaceUp { creature: is }) => is || !creature,
             _ => false,
         }
@@ -4401,7 +4417,7 @@ mod tests {
         assert_eq!(restriction.effects_on(&kindred), 0);
         assert_eq!(restriction.effects_on(&ManaPayment::Other), 0);
         assert_eq!(restriction.effects(), MANA_GIVES_HASTE);
-        assert!(restriction.effects_ask_payment() && restriction.names_subtypes() && !restriction.limits());
+        assert!(restriction.effects_ask_payment() && restriction.reads_subtypes_or_colors() && !restriction.limits());
         assert!(!ManaRestriction::GainsHaste.effects_ask_payment() && !ManaRestriction::GainsHaste.limits());
         assert_eq!(ManaRestriction::GainsHaste.effects_on(&goblin), MANA_GIVES_HASTE);
         assert!(restriction.is_known());
@@ -4519,7 +4535,7 @@ mod tests {
         assert!(!restriction.may_pay(&ManaPayment::Other));
         assert!(!ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Equipment)).may_pay(&ability(equipment, true)), "Equipment spells alone");
         assert_eq!(restriction.name(), "EquipmentSpellsOrEquipAbilities");
-        assert!(restriction.is_known() && restriction.names_subtypes());
+        assert!(restriction.is_known() && restriction.reads_subtypes_or_colors());
     }
 
     /// "Spend this mana only to cast Room spells and unlock doors" (CR 106.6, 709.5e; Smoky Lounge): a Room spell, and the
@@ -4538,7 +4554,7 @@ mod tests {
         assert!(!ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room)).may_pay(&ManaPayment::UnlockDoor), "Room spells alone");
         assert!(!ManaRestriction::ABILITIES.may_pay(&ManaPayment::UnlockDoor), "an unlock is no ability (CR 116.2)");
         assert_eq!(restriction.name(), "RoomSpellsOrUnlockingDoors");
-        assert!(restriction.is_known() && restriction.names_subtypes());
+        assert!(restriction.is_known() && restriction.reads_subtypes_or_colors());
     }
 
     /// "Spend this mana only to cast colorless Eldrazi spells or activate abilities of colorless Eldrazi" (CR 106.6, 105.2c,
@@ -4565,11 +4581,41 @@ mod tests {
         let any_color = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).or_abilities_of_permanents());
         assert!(any_color.may_pay(&spell(eldrazi, green)) && any_color.may_pay(&ability(eldrazi, green, true)));
         assert_eq!(restriction.name(), "ColorlessEldraziSpellsOrAbilitiesOfPermanents");
-        assert!(restriction.is_known() && restriction.names_subtypes() && restriction.limits());
+        assert!(restriction.is_known() && restriction.reads_subtypes_or_colors() && restriction.limits());
         assert_eq!(restriction.effects(), 0);
         // The forms no card prints have no word on the wire.
         assert!(!ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless()).is_known());
         assert!(!ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless().or_abilities()).is_known());
+    }
+
+    /// "Spend this mana only to cast colorless spells" (CR 106.6, 105.2c; Shrine of the Forsaken Gods): any spell that is
+    /// colorless as it is on the stack, of any card type and subtype - an artifact, an Eldrazi, a face-down spell - and no
+    /// spell with a color, an artifact included; never an ability, even of a colorless source, nor a special action, nor
+    /// "unless ... pays".
+    #[test]
+    fn colorless_spells() {
+        let restriction = ManaRestriction::COLORLESS_SPELLS;
+        let artifact = TypeSet::of(&[CardType::Artifact]);
+        let creature = TypeSet::of(&[CardType::Creature]);
+        let spell = |types, subtypes, colors, face_down| ManaPayment::Spell { types, subtypes, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, commander: false, card: ObjectId::NONE, face_down };
+        let none = ColorSet::NONE;
+        assert!(restriction.may_pay(&spell(artifact, SubtypeSet::NONE, none, false)), "a colorless artifact spell");
+        assert!(restriction.may_pay(&spell(creature, SubtypeSet::of(&[Subtype::Eldrazi]), none, false)), "a colorless Eldrazi spell");
+        assert!(restriction.may_pay(&spell(creature, SubtypeSet::NONE, none, true)), "a face-down spell");
+        assert!(!restriction.may_pay(&spell(artifact, SubtypeSet::NONE, ColorSet::of(Color::Blue), false)), "a blue artifact spell");
+        assert!(!restriction.may_pay(&spell(creature, SubtypeSet::of(&[Subtype::Eldrazi]), ColorSet::of(Color::Green), false)), "a green Eldrazi spell");
+        assert!(!restriction.may_pay(&ManaPayment::Ability { source: artifact, subtypes: SubtypeSet::NONE, colors: none, on_battlefield: true, equip: false }), "an ability of a colorless artifact");
+        for other in [ManaPayment::PlayerAbility, ManaPayment::Other, ManaPayment::UnlockDoor, ManaPayment::TurnFaceUp { creature: true }, ManaPayment::CumulativeUpkeep] {
+            assert!(!restriction.may_pay(&other), "{other:?}");
+        }
+        assert_eq!(restriction.name(), "ColorlessSpells");
+        assert_eq!(ManaRestriction::parse(["ColorlessSpells"].into_iter()), Some(restriction));
+        assert!(restriction.is_known() && restriction.limits() && restriction.effects() == 0);
+        // Its color is worked out for the advice, alone or as a part of a union (Sage of the Unknowable's "a colorless spell
+        // or ... an ability"), or a colored spell would be taken for a colorless one.
+        assert!(restriction.reads_subtypes_or_colors());
+        assert!(ManaRestriction::AnyOf(&[ManaRestriction::COLORLESS_SPELLS, ManaRestriction::ABILITIES]).reads_subtypes_or_colors());
+        assert!(!ManaRestriction::ARTIFACT_SPELLS_OR_ANY_ABILITY.reads_subtypes_or_colors() && !ManaRestriction::FACE_DOWN_SPELLS.reads_subtypes_or_colors());
     }
 
     /// "Abilities of [type]s" are a permanent's only (CR 109.2), "abilities of [type] sources" a source's in any zone (CR

@@ -178,6 +178,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::ENCHANTMENT_SPELLS => ManaSpendFilterView::EnchantmentSpells,
         r if r == ManaRestriction::UNLOCK_DOORS => ManaSpendFilterView::UnlockingDoors,
         r if r == ManaRestriction::FACE_DOWN_SPELLS => ManaSpendFilterView::FaceDownSpells,
+        r if r == ManaRestriction::COLORLESS_SPELLS => ManaSpendFilterView::ColorlessSpells,
         r if r == ManaRestriction::TURN_FACE_UP => ManaSpendFilterView::TurningFaceUp,
         r if r == ManaRestriction::TURN_CREATURES_FACE_UP => ManaSpendFilterView::TurningCreaturesFaceUp,
         r if r == ManaRestriction::INSTANT_OR_SORCERY_SPELLS => ManaSpendFilterView::InstantOrSorcerySpells,

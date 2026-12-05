@@ -507,6 +507,8 @@ public enum ManaSpendFilterView
     /// one (CR 105.2c, 109.2): "colorless Eldrazi spells or ... abilities of colorless Eldrazi" (Eldrazi Temple).
     /// </summary>
     ColorlessSubtypeSpellsOrAbilitiesOfPermanents = 40,
+    /// <summary>Only to cast colorless spells (CR 105.2c): "spend this mana only to cast colorless spells" (Shrine of the Forsaken Gods).</summary>
+    ColorlessSpells = 41,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>
