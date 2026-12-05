@@ -1,9 +1,9 @@
 # Sylvan Library: "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your
 # hand drawn this turn. For each of those cards, pay 4 life or put the card on top of your library." "You always perform
 # your normal draw before this ability" (its ruling; CR 504.1, 504.2): in Bot1's turn 3 draw step it draws the Island, then
-# the ability resolves and it draws the Mountain and the Plains. Three cards in its hand were drawn this turn; it chooses
-# the Mountain and the Plains, pays no life, and puts the Mountain back and then the Plains on top of it. The Island,
-# drawn this turn but not chosen, stays.
+# the ability resolves and it draws the Mountain and the Plains. Three cards in its hand were drawn this turn; a Swamp it
+# began the turn with may not be chosen, nor all three, nor none; it chooses the Mountain and the Plains, pays no life, and puts both back on top together in the order it chooses, the Plains
+# above the Mountain (CR 401.4). The Island, drawn this turn but not chosen, stays.
 
 [Bot1 Deck]
 Forest
@@ -28,9 +28,13 @@ Bot1.Hand.Sylvan Library.Cast
 [T3 Bot1.Draw]
 ? Stack = Sylvan Library
 Bot1.Accept
+! Bot1.Choose(Swamp)
+! Bot1.Choose(Island; Mountain; Plains)
+! Bot1.Choose()
 Bot1.Choose(Mountain; Plains)
 Bot1.Decline
 Bot1.Decline
+Bot1.Arrange(Plains; Mountain)
 [T3 Bot1.Main1]
 
 [Expect]

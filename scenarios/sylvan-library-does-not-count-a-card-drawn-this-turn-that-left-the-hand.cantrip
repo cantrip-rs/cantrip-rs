@@ -1,0 +1,43 @@
+# Sylvan Library: "choose two cards in your hand drawn this turn". Bot1 draws Dark Ritual for its turn 3 draw and casts it
+# in response to Sylvan Library's ability: the card it drew has left the hand, and the Dark Ritual in the graveyard is a new
+# object (CR 400.7). Sylvan Library's two draws, the Island and the Mountain, are the only cards in the hand drawn this
+# turn, so they are the two chosen with nothing to ask. Bot1 pays 4 life to keep the Island and puts the Mountain back.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sylvan Library
+Swamp x3
+Dark Ritual
+Island
+Mountain
+Swamp x2
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sylvan Library.Cast
+[T3 Bot1.Draw]
+? Stack = Sylvan Library
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Accept
+! Bot1.Choose
+Bot1.Accept
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Swamp; Swamp; Swamp; Island
+Bot1.Library = Mountain; Swamp; Swamp
+Bot1.Graveyard = Dark Ritual
+Bot1.Life = 16

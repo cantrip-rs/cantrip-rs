@@ -1,6 +1,7 @@
+use cantrip_api::select::{part, Choice, SelectFn, Verdict};
 use cantrip_api::*;
-use cantrip_mechanics::choose;
 use cantrip_mechanics::effects::may_draw;
+use cantrip_mechanics::{choose, library, select};
 use cantrip_mechanics::triggers::YOUR_DRAW_STEP;
 use cantrip_oracle as oracle;
 
@@ -26,6 +27,15 @@ fn in_hand_drawn_this_turn(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
         .collect()
 }
 
+/// "Two cards in your hand drawn this turn", chosen from the chooser's hand.
+fn drawn_this_turn(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+    let drawn = in_hand_drawn_this_turn(q, choice.chooser);
+    Verdict::each(choice, |card| drawn.contains(&card))
+}
+
+const TWO_DRAWN_THIS_TURN: select::Selection =
+    select::Selection::of(select::exactly(2), &[part(&(drawn_this_turn as SelectFn), 0, "drawn this turn")]);
+
 /// "At the beginning of your draw step, you may draw two additional cards. If you do, choose two cards in your hand drawn
 /// this turn. For each of those cards, pay 4 life or put the card on top of your library."
 /// - The choice to draw two is not offered when the player can't draw two (CR 121.2b, 121.3).
@@ -34,20 +44,30 @@ fn in_hand_drawn_this_turn(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
 /// - Nothing can happen between the draws and the choice (its ruling): the cards are chosen as the ability resolves, two
 ///   if there are two or more (any drawn earlier this turn among them), and nobody is asked to choose when there is no
 ///   choice to make.
-/// - Each chosen card in turn: 4 life paid keeps it (only a player with 4 life to pay is asked, CR 119.4), else it goes on
-///   top of the library, the second one put back above the first.
+/// - "For each of those cards, pay 4 life or put the card on top of your library" is one instruction: the player chooses
+///   for each card in turn (CR 101.4c) - 4 life paid keeps it, and only a player with 4 life to pay is asked (CR 119.4) -
+///   and the cards not paid for go on top together, in one move, in the order their owner chooses, which is not revealed
+///   (CR 401.4; Aetherspouts' ruling for its "for each ..., puts it on ... the top or bottom of their library").
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     if !may_draw(g, you, item.object, 2, &DRAW_TWO)? {
         return Ok(());
     }
     let drawn = in_hand_drawn_this_turn(g, you);
-    let chosen = if drawn.len() <= 2 { drawn } else { choose::cards(g, you, item.object, Purpose::PayLifeOrPutOnTop(4), drawn, 2, false)? };
+    let chosen = if drawn.len() <= 2 {
+        drawn
+    } else {
+        let hand = g.state().zone(Zone::hand(you)).to_vec();
+        choose::select(g, you, item.object, Purpose::PayLifeOrPutOnTop(4), hand, TWO_DRAWN_THIS_TURN)?
+    };
+    let mut back = Vec::new();
     for card in chosen {
         if !g.may_pay(you, item.object, card, life(4), &KEEP)? {
-            g.put_into_library(&[card], LibraryPlace::Top);
+            back.push(card);
         }
     }
+    let back = library::ask_library_order(g, you, item.object, &back, DestinationKind::LibraryTop)?;
+    g.put_into_library(&back, LibraryPlace::Top);
     Ok(())
 }
 

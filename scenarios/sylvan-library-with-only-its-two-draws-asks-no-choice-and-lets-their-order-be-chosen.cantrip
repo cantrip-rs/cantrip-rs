@@ -1,0 +1,54 @@
+# Sylvan Library: "choose two cards in your hand drawn this turn. For each of those cards, pay 4 life or put the card on top
+# of your library." Golgari Grave-Troll's dredge replaces Bot1's turn 3 draw (CR 702.52a), so the only cards drawn this turn
+# are Sylvan Library's two, the Island and then the Mountain (Bot1 declines Stinkweed Imp's dredge for each). Those two are
+# the two chosen, with nothing to ask; Bot1 pays for neither, and the two go on top together in the order it chooses
+# (CR 401.4), the Island above the Mountain though it was drawn first.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Thoughtseize
+Sylvan Library
+Golgari Grave-Troll
+Plains
+Forest
+Stinkweed Imp
+Forest x4
+Island
+Mountain
+Forest x4
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Choose(Golgari Grave-Troll)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sylvan Library.Cast
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Draw]
+? Bot1.Hand = Plains; Golgari Grave-Troll
+Bot1.Accept
+Bot1.Decline
+Bot1.Decline
+! Bot1.Choose
+Bot1.Decline
+Bot1.Decline
+Bot1.Arrange(Island; Mountain)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains; Golgari Grave-Troll
+Bot1.Library = Island; Mountain; Forest; Forest; Forest; Forest
+Bot1.Graveyard.Count = 7
+Bot1.Life = 18

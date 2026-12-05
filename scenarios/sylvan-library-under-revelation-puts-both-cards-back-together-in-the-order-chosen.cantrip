@@ -1,0 +1,51 @@
+# Sylvan Library: "For each of those cards, pay 4 life or put the card on top of your library" is one instruction: the
+# cards not paid for go on top together, and their owner arranges them without revealing the order (CR 401.4; Aetherspouts'
+# ruling for the same "for each ..., puts it on top" wording). Revelation shows Bot2 Bot1's hand: it sees the Island, the
+# Mountain and the Plains Bot1 drew this turn. Bot1 chooses the Mountain and then the Plains, pays for neither, and puts
+# both back at once with the Mountain on top - the order it chose, not the order it chose the cards in. Bot2 sees both
+# leave the hand but not the library's top.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sylvan Library
+Revelation
+Swamp x2
+Island
+Mountain
+Plains
+Swamp x2
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Revelation.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sylvan Library.Cast
+[T3 Bot1.Draw]
+? Stack = Sylvan Library
+Bot1.Accept
+? Bot2.Sees.Bot1.Hand = Island; Mountain; Plains; Swamp; Swamp
+Bot1.Choose(Mountain; Plains)
+Bot1.Decline
+Bot1.Decline
+Bot1.Arrange(Mountain; Plains)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Revelation; Sylvan Library
+Bot1.Hand = Swamp; Swamp; Island
+Bot1.Library = Mountain; Plains; Swamp; Swamp
+Bot1.Life = 20
+Bot2.Sees.Bot1.Hand = Island; Swamp; Swamp
+Bot2.Sees.Bot1.LibraryTop = (hidden)
