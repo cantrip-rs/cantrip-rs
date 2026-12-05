@@ -1,4 +1,5 @@
 using Cantrip.Client.InPerson;
+using Cantrip.Client.Presentation;
 using Cantrip.Protocol;
 using Cantrip.Protocol.InPerson;
 using Microsoft.UI.Text;
@@ -618,7 +619,7 @@ public sealed partial class TabletPage : UserControl
         foreach (RestrictedManaView restricted in player.RestrictedMana)
         {
             string caption = restricted.Source.IsNone
-                ? MainPage.RestrictionCaption(restricted.Filter, restricted.Effect, restricted.SpendSubtypes, restricted.SpendManaValue,
+                ? CardActions.PoolCaption(restricted.Filter, restricted.Effect, restricted.SpendSubtypes, restricted.SpendManaValue,
                     restricted.Filter == ManaSpendFilterView.Card ? _client.Object(restricted.SpendCard)?.Name : null)
                 : $"from {_client.Object(restricted.Source)?.Name ?? "a permanent"}";
             mana.Add(new PlayerRail.ManaChipSpec(restricted.Type, restricted.Amount, restricted.Snow ? $"snow · {caption}" : caption, null, null));

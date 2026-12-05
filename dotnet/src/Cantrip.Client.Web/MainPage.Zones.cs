@@ -663,7 +663,7 @@ public sealed partial class MainPage
                 restricted.SpendSubtypes,
                 restricted.SpendManaValue,
                 restricted.Amount,
-                restricted.Snow ? (restricted.Filter == ManaSpendFilterView.None && restricted.Effect == ManaSpendEffectView.None ? "snow" : $"snow · {RestrictionCaption(restricted.Filter, restricted.Effect, restricted.SpendSubtypes, restricted.SpendManaValue, card)}") : RestrictionCaption(restricted.Filter, restricted.Effect, restricted.SpendSubtypes, restricted.SpendManaValue, card),
+                restricted.Snow ? (restricted.Filter == ManaSpendFilterView.None && restricted.Effect == ManaSpendEffectView.None ? "snow" : $"snow · {CardActions.PoolCaption(restricted.Filter, restricted.Effect, restricted.SpendSubtypes, restricted.SpendManaValue, card)}") : CardActions.PoolCaption(restricted.Filter, restricted.Effect, restricted.SpendSubtypes, restricted.SpendManaValue, card),
                 SnowTooltip(restricted.Snow, restricted.Filter == ManaSpendFilterView.None && restricted.Effect == ManaSpendEffectView.None
                     ? string.Empty
                     : RestrictionTooltip(restricted.Filter, restricted.Effect, restricted.SpendSubtypes, restricted.SpendManaValue, card)),
@@ -726,63 +726,6 @@ public sealed partial class MainPage
             }, Assign: assignments);
         }
     }
-
-    internal static string RestrictionCaption(ManaSpendFilterView filter, ManaSpendEffectView effect, List<string> subtypes, int manaValue, string? card = null) => (filter, effect) switch
-    {
-        (ManaSpendFilterView.Card, _) => card is null ? "a card that is gone" : $"only {card}",
-        (ManaSpendFilterView.CumulativeUpkeep, _) => "cumulative upkeep",
-        (ManaSpendFilterView.XCosts, _) => "costs with {X}",
-        (ManaSpendFilterView.NoncreatureSpells, _) => "noncreature spells",
-        (ManaSpendFilterView.ManaValueSpells, _) => $"mana value {manaValue}+",
-        (ManaSpendFilterView.ManaValueOrXSpells, _) => $"mana value {manaValue}+ or X",
-        (ManaSpendFilterView.CreatureManaValueOrXSpells, _) => $"creatures, mana value {manaValue}+ or X",
-        (ManaSpendFilterView.SubtypeSpells or ManaSpendFilterView.SubtypeCreatureSpells or ManaSpendFilterView.SubtypeSpellsOrAbilities
-            or ManaSpendFilterView.SubtypeCreatureSpellsOrAbilities or ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents, _)
-            when subtypes.Count == 0 => "no type chosen",
-        (ManaSpendFilterView.SubtypeCreatureSpellsOrAbilities, _) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} creatures & abilities",
-        (ManaSpendFilterView.SubtypeSpellsOrAbilities, _) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells & abilities",
-        (ManaSpendFilterView.SubtypeSpellsOrEquipAbilities, _) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells & equip abilities",
-        (ManaSpendFilterView.SubtypeSpellsOrUnlockingDoors, _) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells & unlocking doors",
-        (ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents, _) =>
-            $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells & battlefield {CardActions.Subtypes(subtypes).ToLowerInvariant()} abilities",
-        (ManaSpendFilterView.ColorlessSubtypeSpellsOrAbilitiesOfPermanents, _) =>
-            $"colorless {CardActions.Subtypes(subtypes).ToLowerInvariant()} spells & battlefield abilities",
-        (ManaSpendFilterView.SubtypeSpells, ManaSpendEffectView.CantBeCountered) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells · uncounterable",
-        (ManaSpendFilterView.SubtypeSpells, _) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} spells",
-        (ManaSpendFilterView.SubtypeCreatureSpells, ManaSpendEffectView.CantBeCountered) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} creatures · uncounterable",
-        (ManaSpendFilterView.SubtypeCreatureSpells, _) => $"{CardActions.Subtypes(subtypes).ToLowerInvariant()} creatures",
-        (ManaSpendFilterView.CreatureSpells, _) => "creatures",
-        (ManaSpendFilterView.InstantOrSorcerySpells, _) => "instants & sorceries",
-        (ManaSpendFilterView.ActivatedAbilities, _) => "abilities",
-        (ManaSpendFilterView.LegendarySpells, ManaSpendEffectView.CantBeCountered) => "legendary · uncounterable",
-        (ManaSpendFilterView.LegendarySpells, _) => "legendary",
-        (ManaSpendFilterView.NotNonartifactSpells, _) => "no nonartifact spells",
-        (ManaSpendFilterView.YourCommander, _) => "your commander",
-        (ManaSpendFilterView.SpellsFromExile, _) => "spells from exile",
-        (ManaSpendFilterView.NotSpellsFromHand, _) => "not from hand",
-        (ManaSpendFilterView.ArtifactSpells, _) => "artifacts",
-        (ManaSpendFilterView.PlaneswalkerSpells, _) => "planeswalkers",
-        (ManaSpendFilterView.LandAbilities, _) => "land abilities",
-        (ManaSpendFilterView.ArtifactAbilities, _) => "artifact abilities",
-        (ManaSpendFilterView.CreatureAbilities, _) => "creature abilities",
-        (ManaSpendFilterView.AbilitiesOfArtifacts, _) => "battlefield artifact abilities",
-        (ManaSpendFilterView.CreatureSpellsOrAbilitiesOfCreatures, _) => "creatures & battlefield creature abilities",
-        (ManaSpendFilterView.CreatureSpellsOrAbilities, _) => "creatures & creature abilities",
-        (ManaSpendFilterView.ArtifactSpellsOrAbilitiesOfArtifacts, _) => "artifacts & battlefield artifact abilities",
-        (ManaSpendFilterView.ArtifactSpellsOrAbilities, _) => "artifact spells & source abilities",
-        (ManaSpendFilterView.ArtifactSpellsOrAnyAbility, _) => "artifacts & abilities",
-        (ManaSpendFilterView.EnchantmentSpells, _) => "enchantments",
-        (ManaSpendFilterView.UnlockingDoors, _) => "unlocking doors",
-        (ManaSpendFilterView.TurningFaceUp, _) => "turning face up",
-        (ManaSpendFilterView.TurningCreaturesFaceUp, _) => "turning creatures face up",
-        (ManaSpendFilterView.EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp, _) => "enchantments, doors & turning face up",
-        (ManaSpendFilterView.FaceDownSpells, _) => "face-down spells",
-        (ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp, _) => "face-down spells & turning creatures face up",
-        (ManaSpendFilterView.ColorlessSpells, _) => "colorless spells",
-        (_, ManaSpendEffectView.GainsHaste) => "haste",
-        (_, ManaSpendEffectView.CantBeCountered) => "uncounterable",
-        _ => "restricted",
-    };
 
     /// <summary>
     /// A pool chip's tooltip: what restricts the mana, with what a snow source's mana may also pay ({S}, CR 107.4h) after it.

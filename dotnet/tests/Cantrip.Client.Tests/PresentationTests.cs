@@ -683,6 +683,23 @@ public sealed class PromptPresentationTests
     }
 
     [Fact]
+    public void Pool_chip_captions_say_exactly_what_restricted_mana_pays_for()
+    {
+        string Caption(ManaSpendFilterView filter, params string[] subtypes) => CardActions.PoolCaption(filter, ManaSpendEffectView.None, subtypes, 0);
+
+        // Eldrazi Temple: colorless both ways (CR 105.2c) - the spell, and the permanent whose ability it pays for.
+        Assert.Equal("colorless eldrazi spells & battlefield colorless eldrazi abilities",
+            Caption(ManaSpendFilterView.ColorlessSubtypeSpellsOrAbilitiesOfPermanents, "Eldrazi"));
+        // Its sibling without the color (Smokebraider), and those of card types, in the same form.
+        Assert.Equal("elemental spells & battlefield elemental abilities", Caption(ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents, "Elemental"));
+        Assert.Equal("creatures & battlefield creature abilities", Caption(ManaSpendFilterView.CreatureSpellsOrAbilitiesOfCreatures));
+        Assert.Equal("colorless spells", Caption(ManaSpendFilterView.ColorlessSpells));
+        Assert.Equal("costs with {X}", Caption(ManaSpendFilterView.XCosts));
+        Assert.Equal("no type chosen", Caption(ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents));
+        Assert.Equal("dragon spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.SubtypeSpells, ManaSpendEffectView.CantBeCountered, ["Dragon"], 0));
+    }
+
+    [Fact]
     public void A_mana_ability_the_player_has_of_their_own_is_theirs_and_not_a_cards()
     {
         GameClient client = Client("priority-sacrifice-for-mana");

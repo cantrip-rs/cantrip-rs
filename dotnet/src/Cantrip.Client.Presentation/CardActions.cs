@@ -746,6 +746,72 @@ public sealed class CardActions
     };
 
     /// <summary>
+    /// The caption of a pool chip of restricted mana: what the mana may be spent on, in a few words - "dragon spells",
+    /// "creatures &amp; battlefield creature abilities" ("battlefield" for abilities of permanents, CR 109.2) - and what it does to
+    /// the spell ("uncounterable", "haste"). <paramref name="card"/> is the name of the one card mana limited to a card may
+    /// cast, where the viewer can see it.
+    /// </summary>
+    public static string PoolCaption(ManaSpendFilterView filter, ManaSpendEffectView effect, IReadOnlyList<string> subtypes, int manaValue, string? card = null)
+    {
+        string named = Subtypes(subtypes).ToLowerInvariant();
+        return (filter, effect) switch
+        {
+            (ManaSpendFilterView.Card, _) => card is null ? "a card that is gone" : $"only {card}",
+            (ManaSpendFilterView.CumulativeUpkeep, _) => "cumulative upkeep",
+            (ManaSpendFilterView.XCosts, _) => "costs with {X}",
+            (ManaSpendFilterView.NoncreatureSpells, _) => "noncreature spells",
+            (ManaSpendFilterView.ManaValueSpells, _) => $"mana value {manaValue}+",
+            (ManaSpendFilterView.ManaValueOrXSpells, _) => $"mana value {manaValue}+ or X",
+            (ManaSpendFilterView.CreatureManaValueOrXSpells, _) => $"creatures, mana value {manaValue}+ or X",
+            (ManaSpendFilterView.SubtypeSpells or ManaSpendFilterView.SubtypeCreatureSpells or ManaSpendFilterView.SubtypeSpellsOrAbilities
+                or ManaSpendFilterView.SubtypeCreatureSpellsOrAbilities or ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents, _)
+                when subtypes.Count == 0 => "no type chosen",
+            (ManaSpendFilterView.SubtypeCreatureSpellsOrAbilities, _) => $"{named} creatures & abilities",
+            (ManaSpendFilterView.SubtypeSpellsOrAbilities, _) => $"{named} spells & abilities",
+            (ManaSpendFilterView.SubtypeSpellsOrEquipAbilities, _) => $"{named} spells & equip abilities",
+            (ManaSpendFilterView.SubtypeSpellsOrUnlockingDoors, _) => $"{named} spells & unlocking doors",
+            (ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents, _) => $"{named} spells & battlefield {named} abilities",
+            // Colorless both ways (CR 105.2c): the spell, and the permanent whose ability it pays for (Eldrazi Temple).
+            (ManaSpendFilterView.ColorlessSubtypeSpellsOrAbilitiesOfPermanents, _) => $"colorless {named} spells & battlefield colorless {named} abilities",
+            (ManaSpendFilterView.SubtypeSpells, ManaSpendEffectView.CantBeCountered) => $"{named} spells · uncounterable",
+            (ManaSpendFilterView.SubtypeSpells, _) => $"{named} spells",
+            (ManaSpendFilterView.SubtypeCreatureSpells, ManaSpendEffectView.CantBeCountered) => $"{named} creatures · uncounterable",
+            (ManaSpendFilterView.SubtypeCreatureSpells, _) => $"{named} creatures",
+            (ManaSpendFilterView.CreatureSpells, _) => "creatures",
+            (ManaSpendFilterView.InstantOrSorcerySpells, _) => "instants & sorceries",
+            (ManaSpendFilterView.ActivatedAbilities, _) => "abilities",
+            (ManaSpendFilterView.LegendarySpells, ManaSpendEffectView.CantBeCountered) => "legendary · uncounterable",
+            (ManaSpendFilterView.LegendarySpells, _) => "legendary",
+            (ManaSpendFilterView.NotNonartifactSpells, _) => "no nonartifact spells",
+            (ManaSpendFilterView.YourCommander, _) => "your commander",
+            (ManaSpendFilterView.SpellsFromExile, _) => "spells from exile",
+            (ManaSpendFilterView.NotSpellsFromHand, _) => "not from hand",
+            (ManaSpendFilterView.ArtifactSpells, _) => "artifacts",
+            (ManaSpendFilterView.PlaneswalkerSpells, _) => "planeswalkers",
+            (ManaSpendFilterView.LandAbilities, _) => "land abilities",
+            (ManaSpendFilterView.ArtifactAbilities, _) => "artifact abilities",
+            (ManaSpendFilterView.CreatureAbilities, _) => "creature abilities",
+            (ManaSpendFilterView.AbilitiesOfArtifacts, _) => "battlefield artifact abilities",
+            (ManaSpendFilterView.CreatureSpellsOrAbilitiesOfCreatures, _) => "creatures & battlefield creature abilities",
+            (ManaSpendFilterView.CreatureSpellsOrAbilities, _) => "creatures & creature abilities",
+            (ManaSpendFilterView.ArtifactSpellsOrAbilitiesOfArtifacts, _) => "artifacts & battlefield artifact abilities",
+            (ManaSpendFilterView.ArtifactSpellsOrAbilities, _) => "artifact spells & source abilities",
+            (ManaSpendFilterView.ArtifactSpellsOrAnyAbility, _) => "artifacts & abilities",
+            (ManaSpendFilterView.EnchantmentSpells, _) => "enchantments",
+            (ManaSpendFilterView.UnlockingDoors, _) => "unlocking doors",
+            (ManaSpendFilterView.TurningFaceUp, _) => "turning face up",
+            (ManaSpendFilterView.TurningCreaturesFaceUp, _) => "turning creatures face up",
+            (ManaSpendFilterView.EnchantmentSpellsOrUnlockingDoorsOrTurningFaceUp, _) => "enchantments, doors & turning face up",
+            (ManaSpendFilterView.FaceDownSpells, _) => "face-down spells",
+            (ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp, _) => "face-down spells & turning creatures face up",
+            (ManaSpendFilterView.ColorlessSpells, _) => "colorless spells",
+            (_, ManaSpendEffectView.GainsHaste) => "haste",
+            (_, ManaSpendEffectView.CantBeCountered) => "uncounterable",
+            _ => "restricted",
+        };
+    }
+
+    /// <summary>
     /// The subtypes a restriction names, as its text says them: "Dragon", "Dragon or Omen". None is a chosen type never
     /// chosen (a copy of the permanent that never entered), which no spell has: callers word that case themselves.
     /// </summary>
