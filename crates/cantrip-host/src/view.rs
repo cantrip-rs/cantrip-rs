@@ -925,10 +925,14 @@ impl<'a> Projector<'a> {
         }
         // A rule a resolved spell or ability gives an open set of objects (CR 611.2c: "creatures without flying can't block this
         // turn"): about no one object, and reaching ones that arrive later, so the page says it beside its controller's life
-        // total too, in the card's words and named for it. The other seat is told whose it is.
-        for e in s.effects.iter().filter(|e| e.controller == p) {
+        // total too, in the card's words and named for it. The other seat is told whose it is. A rule made once for each of
+        // several players (Memory Vessel's "they can't play cards from their hand") is said once.
+        for (i, e) in s.effects.iter().enumerate().filter(|(_, e)| e.controller == p) {
             if let EffectKind::LastingRule { card, index, .. } = e.kind
                 && let Some(rule) = game.cards.get(card).lasting_rules.get(index as usize)
+                && !s.effects.iter().take(i).any(|o| {
+                    o.source == e.source && o.controller == p && matches!(o.kind, EffectKind::LastingRule { card: c, index: n, .. } if c == card && n == index)
+                })
             {
                 let name = game.cards.get(card).name;
                 let text = crate::text::changed_text(rule.text, name, e.words);
@@ -2346,6 +2350,42 @@ mod tests {
         let handle = handles.handle(permanent);
         let on_permanent: Vec<String> = projector.describe(permanent, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
         assert_eq!(on_permanent, vec!["Creatures can't block this turn. (Uncounterable Projection Source)".to_string()]);
+    }
+
+    /// A resolved rule made once for each player (Memory Vessel's "they can't play cards from their hand") is said once beside
+    /// its controller's life, and on each card only by the rule about that card's owner.
+    #[test]
+    fn a_rule_made_for_each_player_is_said_once() {
+        fn in_their_hand(q: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
+            matches!(about, Target::Player(p) if q.obj(id).zone == Zone::hand(p))
+        }
+        static SOURCE: CardDef = CardDef {
+            name: "Each Player Projection Source",
+            types: TypeSet::of(&[CardType::Artifact]),
+            lasting_rules: &[LastingRule { text: "Players can't play cards from their hand.", rule: LastingRuleKind::CantBePlayed, applies: in_their_hand }],
+            ..CardDef::BLANK
+        };
+        let cards = Box::leak(Box::new(CardTable::new([&SOURCE])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let source = game.state.push_obj(Obj::new(cards.id_of(&SOURCE), PlayerId(0), Zone::exile(PlayerId(0))));
+        game.state.zone_push(Zone::exile(PlayerId(0)), source);
+        let card = game.state.push_obj(Obj::new(cards.id_of(&SOURCE), PlayerId(0), Zone::hand(PlayerId(0))));
+        game.state.zone_push(Zone::hand(PlayerId(0)), card);
+        for p in [PlayerId(0), PlayerId(1)] {
+            let timestamp = game.state.timestamp();
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p) };
+            game.state.effect_push(ContinuousEffect { source, controller: PlayerId(0), timestamp, affected: source, kind, duration: Duration::UntilNextTurnOf(PlayerId(0)), words: Words::NONE });
+        }
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        let projector = Projector { game: &game, viewer: PlayerId(0), names: &names, conceded: &[false, false], faces: &faces };
+        let mut handles = HandleSpace::new();
+        let summary = projector.summarise(PlayerId(0), &mut handles);
+        let said = summary.pending_effects.iter().filter(|s| s.as_str() == "Each Player Projection Source: Players can't play cards from their hand.").count();
+        assert_eq!(said, 1, "{:?}", summary.pending_effects);
+        let handle = handles.handle(card);
+        let on_card: Vec<String> = projector.describe(card, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
+        assert_eq!(on_card, vec!["Players can't play cards from their hand. (Each Player Projection Source)".to_string()]);
     }
 
     /// A player's hexproof from qualities a resolved effect gave them (CR 702.11d: Veil of Summer) is said beside their life,

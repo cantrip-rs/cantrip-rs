@@ -3247,7 +3247,10 @@ pub enum LastingRuleKind {
     /// whatever lets them - a restriction takes precedence over every permission (CR 101.2). Another player an effect lets play
     /// it (Sen Triplets) still may; a rule that named no player (`Target::None`) binds every player. Asked of the card as a cast
     /// or a land play is offered or begun (CR 601.2a); putting it onto the battlefield is no play, so an effect that does still
-    /// may. Firestorm Phoenix's "that player ... can't play it".
+    /// may. Firestorm Phoenix's "that player ... can't play it". A rule about each player and their own zone is one such rule
+    /// for each player, its set read through `about`: Memory Vessel's "they can't play cards from their hand" binds each player
+    /// to the cards in `Zone::hand` of that player (CR 109.5, 400.3), so a card another player's hand holds is not barred to
+    /// someone an effect lets play it.
     CantBePlayed,
     /// "Plays with [that card] revealed in their hand" (CR 701.20a, 701.18c): a card in a hand that the set takes in is public
     /// while the rule lasts, as a hand a static ability reveals is (`PlayRule::HandRevealed`), one card of it rather than all:

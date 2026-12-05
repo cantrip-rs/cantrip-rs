@@ -6,6 +6,10 @@
 //! (the offer: `could_cast_during_resolution_by`, `cast_ways_during_resolution_by`), and has them cast it
 //! (`cast_during_resolution_as`); the two must agree. The probes are not card implementations; the restrictions are the
 //! printed cards'.
+//!
+//! Memory Vessel's "they can't play cards from their hand" is the same question of playing, casting and land plays alike
+//! (CR 305.1): each player is barred from their own hand, and not from another player's. A land probe asks it of the one
+//! "Whose Land" in a hand (`land_ways_during_resolution_by`, `play_land_during_resolution_by`).
 
 use std::sync::OnceLock;
 
@@ -38,12 +42,31 @@ const WAYS: i32 = 2;
 const CAST: i32 = 4;
 
 fn whose_instant(g: &dyn cantrip_api::Game) -> ObjectId {
+    whose(g, "Whose Instant")
+}
+
+/// The one card named `name` in a hand or a graveyard.
+fn whose(g: &dyn cantrip_api::Game, name: &str) -> ObjectId {
     let s = g.state();
     [Zone::hand(ME), Zone::hand(THEM), Zone::graveyard(ME), Zone::graveyard(THEM)]
         .into_iter()
         .flat_map(|zone| s.zone(zone).iter().copied())
-        .find(|&id| g.card(s.obj(id).card).name == "Whose Instant")
-        .expect("the instant is in a hand or a graveyard")
+        .find(|&id| g.card(s.obj(id).card).name == name)
+        .expect("the card is in a hand or a graveyard")
+}
+
+/// The land the land probe has played: a land with no abilities.
+static WHOSE_LAND: CardDef = CardDef { name: "Whose Land", oracle: true, has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
+
+/// "You may play Whose Land from where it is": judged for the probe's controller, then played by them.
+fn i_play_it(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let card = whose(g, "Whose Land");
+    let ways = g.land_ways_during_resolution_by(card, item.controller).contains(&0);
+    g.gain_life(item.controller, if ways { COULD + WAYS } else { 0 });
+    if g.play_land_during_resolution_by(card, item.controller, 0)?.is_some() {
+        g.gain_life(item.controller, CAST);
+    }
+    Ok(())
 }
 
 /// "`caster` may cast Whose Instant from where it is": judged for them, then cast by them.
@@ -79,6 +102,8 @@ static I_CAST: CardDef = CardDef {
 
 static THEY_CAST: CardDef = CardDef { name: "Probe They Cast", spell: Some(SpellDef { targets: &[], effect: they_cast_it }), ..I_CAST };
 
+static I_PLAY: CardDef = CardDef { name: "Probe I Play", spell: Some(SpellDef { targets: &[], effect: i_play_it }), ..I_CAST };
+
 static FILLER: CardDef = CardDef { name: "Whose Filler", has_cost: false, ..CardDef::BLANK };
 
 fn printed(name: &str) -> &'static CardDef {
@@ -87,7 +112,20 @@ fn printed(name: &str) -> &'static CardDef {
 
 fn table() -> &'static CardTable {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    TABLE.get_or_init(|| CardTable::new([&WHOSE, &I_CAST, &THEY_CAST, &FILLER, printed("Drannith Magistrate"), printed("Avatar's Wrath"), printed("Plains")]))
+    TABLE.get_or_init(|| {
+        CardTable::new([
+            &WHOSE,
+            &WHOSE_LAND,
+            &I_CAST,
+            &THEY_CAST,
+            &I_PLAY,
+            &FILLER,
+            printed("Drannith Magistrate"),
+            printed("Avatar's Wrath"),
+            printed("Plains"),
+            printed("Memory Vessel"),
+        ])
+    })
 }
 
 /// A game in my precombat main phase of turn 1 with priority, both hands empty and seventeen cards in each library.
@@ -259,5 +297,132 @@ fn the_wrath_ends_with_its_duration() {
     assert!(!game.state.effects.iter().any(|e| matches!(e.kind, EffectKind::CantCastSpellsFrom(..))), "the Wrath has ended");
     assert_eq!(cast_and_resolve(&mut game, second), COULD + WAYS + CAST);
     assert!(cast_whose(&game, card));
+}
+
+/// A card named `name` owned by `owner`, put on top of their library.
+fn put_on_top(game: &mut RulesGame, name: &str, owner: PlayerId) -> ObjectId {
+    let card = game.cards.find(name).unwrap();
+    let id = game.state.push_obj(Obj::new(card, owner, Zone::library(owner)));
+    game.state.zone_insert(Zone::library(owner), 0, id);
+    id
+}
+
+/// The options I have with priority now.
+fn my_options(game: &mut RulesGame) -> Vec<ActionOption> {
+    let request = answer_until(game, |_, _| true);
+    let RequestKind::Priority { options } = request.kind else { unreachable!() };
+    assert_eq!(request.player, ME);
+    options
+}
+
+fn offers(options: &[ActionOption], kind: ActionKind, card: ObjectId) -> bool {
+    options.iter().any(|o| o.kind == kind && o.source == Some(card))
+}
+
+/// A game with my Memory Vessel on the battlefield and `on_top` on top of my library, to be exiled by it.
+fn with_vessel(on_top: &[&str]) -> (RulesGame, Vec<ObjectId>) {
+    let mut game = game();
+    put(&mut game, "Memory Vessel", ME, Zone::BATTLEFIELD);
+    let tops = on_top.iter().rev().map(|name| put_on_top(&mut game, name, ME)).collect::<Vec<_>>().into_iter().rev().collect();
+    (game, tops)
+}
+
+/// I activate Memory Vessel, and it resolves: what was on top of my library is in exile, the new objects returned.
+fn activate_vessel(game: &mut RulesGame, tops: &[ObjectId]) -> Vec<ObjectId> {
+    let vessel = game.state.zone(Zone::BATTLEFIELD).iter().copied().find(|&id| game.cards.get(game.state.obj(id).card).name == "Memory Vessel").unwrap();
+    let options = my_options(game);
+    let request = game.pending().cloned().unwrap();
+    let activate = options.iter().find(|o| o.kind == ActionKind::ActivateAbility && o.source == Some(vessel)).expect("the Vessel is activatable").clone();
+    game.answer(request.id, request.player, Answer::Act(Action::of(&activate))).unwrap();
+    answer_until(game, |g, _| g.state.stack.is_empty());
+    assert!(game.state.effects.iter().any(|e| matches!(e.kind, EffectKind::LastingRule { about: Target::Player(THEM), .. })), "a rule for each player");
+    tops.iter()
+        .map(|&id| {
+            let exiled = game.state.obj(id).became.expect("exiled");
+            assert!(game.state.obj(exiled).zone.is(ZoneKind::Exile));
+            exiled
+        })
+        .collect()
+}
+
+/// Whether the card was played: cast (a spell on the stack) or played as a land (on the battlefield).
+fn played(game: &RulesGame, card: ObjectId) -> bool {
+    game.state.obj(card).became.is_some_and(|new| game.state.stack.iter().any(|i| i.object == new) || game.state.obj(new).zone.is(ZoneKind::Battlefield))
+}
+
+/// The probe named, exiled by my Memory Vessel and cast from exile by its permission, with `card` (an instant or a land) in
+/// `zone`, owned by that zone's player: whether it was played. The offer and the play must agree.
+fn vessel_probe(probe: &str, card: &str, zone: Zone) -> bool {
+    let (mut game, tops) = with_vessel(&[probe]);
+    let card = put(&mut game, card, zone.player, zone);
+    let [probe] = activate_vessel(&mut game, &tops)[..] else { unreachable!() };
+    let recorded = cast_and_resolve(&mut game, probe);
+    let played = played(&game, card);
+    assert_eq!(recorded & CAST != 0, played, "recorded {recorded:b}");
+    assert_eq!(recorded & COULD != 0, played, "the offer and the play agree: recorded {recorded:b}");
+    assert_eq!(recorded & WAYS != 0, played, "the ways and the play agree: recorded {recorded:b}");
+    played
+}
+
+/// CR 101.2, 109.5, 305.1, 400.3: under Memory Vessel's "they can't play cards from their hand" I may neither cast a spell
+/// nor play a land from my own hand as an effect resolves, and may do both from another player's hand, which is not mine.
+#[test]
+fn under_memory_vessel_not_from_my_own_hand_but_from_another_players() {
+    assert!(!vessel_probe("Probe I Cast", "Whose Instant", Zone::hand(ME)), "not cast from my own hand");
+    assert!(vessel_probe("Probe I Cast", "Whose Instant", Zone::hand(THEM)), "cast from their hand");
+    assert!(!vessel_probe("Probe I Play", "Whose Land", Zone::hand(ME)), "no land played from my own hand");
+    assert!(vessel_probe("Probe I Play", "Whose Land", Zone::hand(THEM)), "a land played from their hand");
+}
+
+/// "They": each player is barred from their own hand alone - my opponent may not cast from their hand, and may from mine.
+#[test]
+fn under_memory_vessel_each_player_is_barred_from_their_own_hand() {
+    assert!(!vessel_probe("Probe They Cast", "Whose Instant", Zone::hand(THEM)), "not from their own hand");
+    assert!(vessel_probe("Probe They Cast", "Whose Instant", Zone::hand(ME)), "from my hand");
+}
+
+/// With priority: the cards in my hand are not offered, the cards I exiled with the Vessel are, spells and lands alike; and
+/// once my next turn begins the rule has ended (CR 611.2a), my hand offered again. On my opponent's turn between, their own
+/// hand is barred to them too.
+#[test]
+fn under_memory_vessel_the_offer_and_the_duration() {
+    let (mut game, tops) = with_vessel(&["Whose Instant", "Whose Land"]);
+    let instant = put(&mut game, "Whose Instant", ME, Zone::hand(ME));
+    let land = put(&mut game, "Whose Land", ME, Zone::hand(ME));
+    let their_instant = put(&mut game, "Whose Instant", THEM, Zone::hand(THEM));
+    let options = my_options(&mut game);
+    assert!(offers(&options, ActionKind::CastSpell, instant) && offers(&options, ActionKind::PlayLand, land), "nothing bars my hand yet");
+    let [exiled_instant, exiled_land] = activate_vessel(&mut game, &tops)[..] else { unreachable!() };
+    let options = my_options(&mut game);
+    assert!(!offers(&options, ActionKind::CastSpell, instant), "my hand's instant is not offered");
+    assert!(!offers(&options, ActionKind::PlayLand, land), "nor my hand's land");
+    assert!(offers(&options, ActionKind::CastSpell, exiled_instant), "the instant I exiled is");
+    assert!(offers(&options, ActionKind::PlayLand, exiled_land), "and the land I exiled");
+    // On to their turn: their own hand is barred to them.
+    let request = answer_until(&mut game, |g, r| r.player == THEM && g.state.turn.active == THEM);
+    let RequestKind::Priority { options } = &request.kind else { unreachable!() };
+    assert!(!offers(options, ActionKind::CastSpell, their_instant), "their hand's instant is not offered to them");
+    // On to my next turn: the rule has ended.
+    answer_until(&mut game, |g, r| r.player == ME && g.state.turn.active == ME && g.state.turn.number > 1 && g.state.turn.step() == Step::PrecombatMain);
+    assert!(!game.state.effects.iter().any(|e| matches!(e.kind, EffectKind::LastingRule { .. })), "the rule has ended");
+    let options = my_options(&mut game);
+    assert!(offers(&options, ActionKind::CastSpell, instant) && offers(&options, ActionKind::PlayLand, land), "my hand is mine to play again");
+}
+
+/// CR 611.2c: the rule changes the rules of the game rather than a set fixed as it resolved, so a card that reaches a hand
+/// afterwards - one my opponent draws on their turn - is barred to them too.
+#[test]
+fn under_memory_vessel_a_card_drawn_later_is_barred() {
+    let (mut game, tops) = with_vessel(&[]);
+    // Eighth from the top of their library: under the seven the Vessel exiles, so the card they draw next.
+    let card = game.cards.find("Whose Instant").unwrap();
+    let eighth = game.state.push_obj(Obj::new(card, THEM, Zone::library(THEM)));
+    game.state.zone_insert(Zone::library(THEM), 7, eighth);
+    activate_vessel(&mut game, &tops);
+    assert!(game.state.obj(eighth).zone.is(ZoneKind::Library), "not exiled");
+    let request = answer_until(&mut game, |g, r| r.player == THEM && g.state.turn.active == THEM && g.state.turn.step() == Step::PrecombatMain);
+    let drawn = game.state.zone(Zone::hand(THEM)).iter().copied().find(|&id| game.cards.get(game.state.obj(id).card).name == "Whose Instant").expect("drawn");
+    let RequestKind::Priority { options } = &request.kind else { unreachable!() };
+    assert!(!offers(options, ActionKind::CastSpell, drawn), "the instant they drew is not offered to them");
 }
 
