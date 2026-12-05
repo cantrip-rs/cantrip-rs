@@ -1,0 +1,57 @@
+# Eerie Ultimatum returns Pacifism and Grizzly Bears together, with no creature on the battlefield: an Aura put onto the
+# battlefield without being cast can't enchant a card entering with it, so Pacifism has nothing it could enchant and stays
+# in the graveyard while the Bears enter (CR 303.4f, 303.4g, and the card's rulings). Thought Scour mills both and draws the
+# second Mox Emerald. On turn 3 a pool one {G} short is refused the cast; the second {G} pays it, leaving a {B}.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Emerald
+Pacifism
+Grizzly Bears
+Mox Emerald
+Eerie Ultimatum
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Mox Emerald
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{W}{B}{B}{B}{B}{G}
+! Bot1.Hand.Eerie Ultimatum.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eerie Ultimatum.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Pacifism; Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Pacifism = (absent)
+Bot1.Graveyard = Eerie Ultimatum; Black Lotus; Thought Scour; Pacifism

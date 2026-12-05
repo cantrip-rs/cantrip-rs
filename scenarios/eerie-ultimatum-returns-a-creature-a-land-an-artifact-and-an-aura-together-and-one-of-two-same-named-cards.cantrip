@@ -1,0 +1,84 @@
+# Eerie Ultimatum: "Return any number of permanent cards with different names from your graveyard to the battlefield."
+# Space-Time Anomaly mills Bot1's twenty cards on turn 1; Bot2 discards Hill Giant to hand size on turn 4. On turn 5 a
+# pool one {W} short is refused the cast; one more {W} pays it, leaving the {U}. As it resolves Bot1 chooses (not
+# targets, CR 608.2d) among its own graveyard only: both Grizzly Bears together are refused (CR 201.2b), Lightning Bolt is
+# no permanent card, and Bot2's Hill Giant is not offered. Grizzly Bears, Forest, Sol Ring, Pacifism and Soul Warden enter
+# together, one event: Soul Warden sees the Bears enter with it (CR 603.6a) - chosen last, so returning them one at a time
+# in the order chosen would not - and Pacifism, put onto the battlefield without being cast, enchants Memnite, chosen as
+# it enters, never the Bears entering with it (CR 303.4f, and the card's ruling).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Black Lotus
+Space-Time Anomaly
+Mox Pearl
+Grizzly Bears
+Grizzly Bears
+Forest
+Sol Ring
+Soul Warden
+Pacifism
+Lightning Bolt x14
+Ornithopter
+Eerie Ultimatum
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x7
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Space-Time Anomaly.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+? Bot2.Graveyard = Hill Giant
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{B}{B}{B}{G}{G}
+! Bot1.Hand.Eerie Ultimatum.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eerie Ultimatum.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears#1; Grizzly Bears#2)
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Bot2.Graveyard.Hill Giant)
+Bot1.Choose(Pacifism; Grizzly Bears; Forest; Sol Ring; Soul Warden)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Memnite)
+
+[Expect]
+Bot1.Battlefield = Forest; Grizzly Bears; Mox Emerald; Mox Emerald; Mox Pearl; Mox Pearl; Mox Sapphire; Ornithopter; Pacifism; Sol Ring; Soul Warden
+Bot1.Battlefield.Pacifism.AttachedTo = Memnite
+Bot1.Life = 21
+Bot1.Graveyard.Count = 18
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot2.Graveyard = Hill Giant

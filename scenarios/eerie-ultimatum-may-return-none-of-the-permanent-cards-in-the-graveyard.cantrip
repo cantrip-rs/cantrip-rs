@@ -1,0 +1,53 @@
+# Eerie Ultimatum's "any number" is none, some or all (CR 107.1c): with Grizzly Bears in its graveyard, Bot1 chooses no
+# card, and the Bears stay there. Thought Scour mills the Bears and draws the Ultimatum, which as a sorcery can't be cast
+# on Bot2's turn (CR 307.1), though Black Lotus's {B}{B}{B}, the Mox Pearls and the Mox Emeralds could pay for it then.
+# On turn 3 they pay for it, leaving Mox Sapphire's {U}.
+
+[Bot1 Deck]
+Mox Sapphire
+Thought Scour
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Grizzly Bears
+Lightning Bolt
+Eerie Ultimatum
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Eerie Ultimatum
+[T2 Bot2.Main1]
+! Bot1.Hand.Eerie Ultimatum.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{W}{U}{B}{B}{B}{G}{G}
+Bot1.Hand.Eerie Ultimatum.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Graveyard = Eerie Ultimatum; Black Lotus; Thought Scour; Lightning Bolt; Grizzly Bears
+Bot1.Battlefield.Grizzly Bears = (absent)

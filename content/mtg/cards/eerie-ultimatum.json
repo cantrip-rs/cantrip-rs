@@ -1,0 +1,6 @@
+{
+  "name": "Eerie Ultimatum",
+  "manaCost": "{W}{W}{B}{B}{B}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Return any number of permanent cards with different names from your graveyard to the battlefield."
+}
