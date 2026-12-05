@@ -1,0 +1,88 @@
+# Vilis, Broker of Blood's "Whenever you lose life, draw that many cards" when a life total is set: Bot2's Blessed Wind
+# makes Bot1's life total of 23 become 20, so Bot1 loses the difference, 3 life (CR 119.5), which triggers Vilis once and
+# draws three cards (one trigger on the stack, the hand empty before it resolves).
+# Vilis, Broker of Blood {5}{B}{B}{B}: Legendary Creature — Demon
+#   Flying
+#   {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.
+#   Whenever you lose life, draw that many cards. (Damage causes loss of life.)
+
+[Bot1 Deck]
+Vilis, Broker of Blood
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Wastes
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Blessed Wind
+Plains
+Island x10
+
+[Life]
+Bot1: 23
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Vilis, Broker of Blood.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Plains.Activate
+? Bot1.Hand.Count = 0
+Bot2.Hand.Blessed Wind.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Stack.Count = 1
+? Bot1.Hand.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 3
+Bot2.Graveyard = Blessed Wind; Black Lotus

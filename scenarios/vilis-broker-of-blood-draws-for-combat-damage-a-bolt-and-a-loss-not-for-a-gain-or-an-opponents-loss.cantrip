@@ -1,0 +1,119 @@
+# Vilis, Broker of Blood's "Whenever you lose life, draw that many cards" draws exactly the life lost, once per loss: two
+# Memnites' combat damage dealt at once is one loss of 2 (CR 510.2, 120.3a: one trigger on the stack, two cards drawn), a
+# Lightning Bolt's noncombat damage a loss of 3 (three cards), and Exsanguinate's "each opponent loses X life" with X = 4 a loss
+# of 4 that is no damage at all (CR 119.3: four cards). The opponent losing 8 life to Vilis's attack draws nothing (the
+# trigger is "you"), nor does gaining 2 life with Moment of Triumph (a gain is no loss, CR 119.3). Vilis has flying: an
+# attacking Vilis can't be blocked by a Memnite (CR 702.9b).
+# Vilis, Broker of Blood {5}{B}{B}{B}: Legendary Creature — Demon
+#   Flying
+#   {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.
+#   Whenever you lose life, draw that many cards. (Damage causes loss of life.)
+
+[Bot1 Deck]
+Vilis, Broker of Blood
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Wastes
+Island
+Plains
+Moment of Triumph
+Island x30
+
+[Bot2 Deck]
+Memnite
+Memnite
+Mountain
+Black Lotus
+Mox Jet
+Mox Emerald
+Lightning Bolt
+Exsanguinate
+Swamp
+Island x10
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Vilis, Broker of Blood.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Attack(Vilis, Broker of Blood > Bot2)
+! Bot2.Block(Memnite > Vilis, Broker of Blood)
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Hand.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T4 Bot2.CombatDamage]
+? Bot1.Life = 18
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main2]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 15
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 6
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Exsanguinate.Cast(X: 4)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 11
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 10
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Moment of Triumph.Cast(Bot1.Battlefield.Vilis, Broker of Blood)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 13
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 13
+Bot1.Hand.Count = 9
+Bot2.Life = 16

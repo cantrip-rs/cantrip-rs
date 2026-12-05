@@ -1,0 +1,11 @@
+{
+  "name": "Vilis, Broker of Blood",
+  "manaCost": "{5}{B}{B}{B}",
+  "type": "Legendary Creature — Demon",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Flying\n{B}, Pay 2 life: Target creature gets -1/-1 until end of turn.\nWhenever you lose life, draw that many cards. (Damage causes loss of life.)",
+  "keywords": [
+    "Flying"
+  ]
+}

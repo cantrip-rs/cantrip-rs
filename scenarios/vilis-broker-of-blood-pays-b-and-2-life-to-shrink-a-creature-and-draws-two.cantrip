@@ -1,0 +1,112 @@
+# Vilis, Broker of Blood's "{B}, Pay 2 life: Target creature gets -1/-1 until end of turn": the cost is exactly {B} and 2 life
+# (refused with no black source though four other colors and a colorless one are untapped; the pool empty after paying from
+# one Swamp, two of three black left after the second payment), and paying 2 life is losing 2 life (CR 119.4, the ruling), so
+# its own "whenever you lose life, draw that many cards" triggers and draws two - after the ability is activated and before
+# it resolves (the ruling: the Grizzly Bears still 2/2 with the two cards drawn). The target is any creature, the opponent's
+# or its own (Vilis 8/8 to 7/7), never an artifact or a player; at 1 life the 2 life can't be paid (CR 119.4), black mana in
+# the pool. The -1/-1 is gone the next turn (CR 514.2). Vilis itself is an 8/8 flier, cast for exactly {5}{B}{B}{B} from
+# three black and five other mana.
+# Vilis, Broker of Blood {5}{B}{B}{B}: Legendary Creature — Demon
+#   Flying
+#   {B}, Pay 2 life: Target creature gets -1/-1 until end of turn.
+#   Whenever you lose life, draw that many cards. (Damage causes loss of life.)
+
+[Bot1 Deck]
+Vilis, Broker of Blood
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Wastes
+Swamp
+Mox Jet
+Dark Ritual
+Island x10
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest
+Island x10
+
+[Life]
+Bot1: 5
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Vilis, Broker of Blood.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Vilis, Broker of Blood.Activate(Bot2.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Vilis, Broker of Blood.Activate(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+? Bot1.Life = 3
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+! Bot1.Battlefield.Vilis, Broker of Blood.Activate(Bot1.Battlefield.Mox Jet)
+! Bot1.Battlefield.Vilis, Broker of Blood.Activate(Bot2)
+Bot1.Battlefield.Vilis, Broker of Blood.Activate(Bot1.Battlefield.Vilis, Broker of Blood)
+? Bot1.Mana = {B}{B}
+? Bot1.Life = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vilis, Broker of Blood.Power = 7
+? Bot1.Battlefield.Vilis, Broker of Blood.Toughness = 7
+! Bot1.Battlefield.Vilis, Broker of Blood.Activate(Bot2.Battlefield.Grizzly Bears)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Life = 1
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Vilis, Broker of Blood.Power = 8
+Bot1.Battlefield.Vilis, Broker of Blood.Toughness = 8
+Bot1.Battlefield.Vilis, Broker of Blood.Keywords = Flying
+Bot1.Battlefield.Vilis, Broker of Blood.Supertypes = Legendary
+Bot1.Battlefield.Vilis, Broker of Blood.Types = Creature
+Bot1.Battlefield.Vilis, Broker of Blood.Subtypes = Demon
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
