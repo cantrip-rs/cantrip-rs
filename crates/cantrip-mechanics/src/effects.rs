@@ -4270,6 +4270,20 @@ pub fn gain_life_equal_sacrificed_creatures_toughness(g: &mut dyn Game, item: &S
     Ok(())
 }
 
+/// "Draw cards equal to the sacrificed creature's power, then discard DISCARD cards" (CR 121.1, 608.2c, 608.2h, 701.9): the power the
+/// creature this activation's cost sacrificed (`Query::cost_objects`) had as it last existed on the battlefield, pumps and counters
+/// included, whatever other activations are on the stack; a negative power draws none (CR 107.1b). The draws are done, then the
+/// controller chooses DISCARD cards of their hand, the drawn ones included, and discards them together (all of a smaller hand), even
+/// after drawing nothing. Tom, Bert, and William (one) and Greater Good (three) print it.
+pub fn draw_sacrificed_creatures_power_then_discard<const DISCARD: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let power = g.cost_objects(item).first().and_then(|&creature| g.chars(creature).power).unwrap_or(0).max(0) as u32;
+    g.draw(item.controller, power);
+    // A draw replacement may change state without recording an event (CR 603.8, 608.2c).
+    g.end_sentence();
+    crate::discard_chosen(g, item.controller, item.object, DISCARD)?;
+    Ok(())
+}
+
 /// "Put N charge counters on this artifact" (CR 122.1a): the source itself, as the ability resolves. Weather Maker prints it
 /// with one, Starship Enterprise with four.
 pub fn charge_counters_on_self<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

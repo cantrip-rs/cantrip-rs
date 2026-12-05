@@ -1,19 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::targets::filters;
-use cantrip_mechanics::{discard_chosen, enduring};
+use cantrip_mechanics::{effects, enduring};
 use cantrip_oracle as oracle;
-
-/// "Draw cards equal to the sacrificed creature's power, then discard a card" (CR 121.1, 701.9, 608.2h): the power the creature had
-/// as it last existed on the battlefield, pumps and counters included (the ruling); none for a negative power. The creature is the
-/// one this activation's cost sacrificed (`Query::cost_objects`), whatever other activations are on the stack. The discard is made
-/// all the same, even after drawing nothing.
-fn draw_its_power_then_discard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let power = g.cost_objects(item).first().and_then(|&creature| g.chars(creature).power).unwrap_or(0).max(0) as u32;
-    g.draw(item.controller, power);
-    g.end_sentence();
-    discard_chosen(g, item.controller, item.object, 1)?;
-    Ok(())
-}
 
 /// "They're an artifact": what it returns as (`EntersAs`), from the moment it enters (CR 614.12): exactly the card type artifact, so
 /// it is no creature (CR 205.1a) and loses its creature types, and stays one for as long as it is that object (CR 611.2a, 613.1d).
@@ -34,7 +22,8 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
             cost("{1}").and(sacrifice(1, filters::another_creature)),
-            draw_its_power_then_discard,
+            // "Draw cards equal to the sacrificed creature's power, then discard a card" (CR 608.2h): its last-known power (the ruling).
+            effects::draw_sacrificed_creatures_power_then_discard::<1>,
             "{1}, Sacrifice another creature: Draw cards equal to the sacrificed creature's power, then discard a card.",
         ),
         // "If they were a creature" (CR 603.4, 700.4): an intervening "if" about what it last was on the battlefield, so it does
