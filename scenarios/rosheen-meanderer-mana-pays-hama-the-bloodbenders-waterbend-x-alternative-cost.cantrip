@@ -1,0 +1,57 @@
+# Hama, the Bloodbender lets Bot1 cast the exiled Shock "by waterbending {X} rather than paying its mana cost, where X is its
+# mana value": the spell's total cost is that alternative cost, {X} at 1 (CR 601.2b, 601.2f, 107.3c), a cost that contains
+# {X} - so Rosheen Meanderer's mana, "only on costs that contain {X}", pays it (Rosheen's ruling: "A spell's total cost
+# includes either its mana cost ... or its alternative cost"). On turn 3 Hama attacks, so in the second main phase no
+# untapped artifact or creature is left to tap for the waterbend and Rosheen's mana is all Bot1 has: the cast is offered,
+# one of Rosheen's four pays the {X}, three are left, and Shock deals Bot2 2 after Hama's 3.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Rosheen Meanderer
+Black Lotus
+Lotus Petal
+Lotus Petal
+Hama, the Bloodbender
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island
+Ornithopter
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Lotus Petal#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Rosheen Meanderer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal#1.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Lotus Petal#1.Activate(Color: Blue)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot1.Hand.Hama, the Bloodbender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+? Exile = Shock
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hama, the Bloodbender > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Taps = Hama, the Bloodbender
+Bot1.Battlefield.Rosheen Meanderer.Activate
+? Bot1.Mana = {C}{C}{C}{C} (XCosts)
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+? Bot1.Mana = {C}{C}{C} (XCosts)
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot2.Life = 15

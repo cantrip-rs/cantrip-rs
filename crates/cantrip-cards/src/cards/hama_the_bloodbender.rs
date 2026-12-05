@@ -7,7 +7,8 @@ use cantrip_oracle as oracle;
 /// X is its mana value." (CR 701.17a, 608.2d, 611.2a, 701.67a, 118.9): the cards are milled first, so one of them may be the
 /// card exiled; the ability's controller chooses it, among the graveyard's cards that are neither creatures nor lands, and may
 /// choose none. The exiled card's mana value is read once it is in exile, an {X} in its cost then counting as 0 (CR 202.3e), and
-/// is the waterbend cost the permission asks instead of the mana cost. It lasts for as long as the ability's controller
+/// is the waterbend cost the permission asks instead of the mana cost: {X} at that X (CR 107.3c, `PlayGrant::instead_x`), a
+/// cost that contains {X}, the spell's own X being 0 (the card's ruling). It lasts for as long as the ability's controller
 /// controls Hama (CR 611.2b): not at all if they do not as it resolves (CR 113.8), and for good once they stop (CR 400.7).
 fn mill_and_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = targets::player(g, item, 0) else { return Ok(()) };
@@ -25,7 +26,7 @@ fn mill_and_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         g.allow_play(
             card,
             item.controller,
-            PlayGrant { instead: Some(cost), waterbend: true, when: Some(PlayCondition::DuringYourTurn), expiry: Expiry::WhileControls(item.object), ..PlayGrant::CAST },
+            PlayGrant { instead: Some(cost), instead_x: true, waterbend: true, when: Some(PlayCondition::DuringYourTurn), expiry: Expiry::WhileControls(item.object), ..PlayGrant::CAST },
         );
     }
     Ok(())
