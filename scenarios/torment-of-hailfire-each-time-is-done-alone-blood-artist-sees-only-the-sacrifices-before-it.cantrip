@@ -1,0 +1,61 @@
+# Torment of Hailfire's process is done one time after another, each time's actions happening before the next is chosen
+# (the rulings: "Each repetition through this process is done separately ... it will see creatures that are sacrificed
+# before it, but not those sacrificed after it"; CR 603.10a). Bot2 controls Blood Artist ("Whenever this creature or
+# another creature dies, target player loses 1 life and you gain 1 life"), Ornithopter and Memnite, and with X = 3
+# sacrifices Ornithopter, then Blood Artist, then Memnite. Blood Artist sees Ornithopter die and itself die, but not
+# Memnite, sacrificed after it had left: two triggers, Bot1 20 - 2 = 18 and Bot2 20 + 2 = 22. Done all together, it would
+# have seen all three.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Torment of Hailfire
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Blood Artist
+Ornithopter
+Memnite
+Lightning Bolt x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Blood Artist.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Torment of Hailfire.Cast(X: 3)
+Bot2.Modes(Sacrifice a nonland permanent)
+Bot2.Choose(Ornithopter)
+Bot2.Modes(Sacrifice a nonland permanent)
+Bot2.Choose(Blood Artist)
+Bot2.Modes(Sacrifice a nonland permanent)
+Bot2.Choose(Memnite)
+Bot2.Target(Bot1)
+Bot2.Target(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 18
+Bot2.Life = 22
+Bot2.Battlefield = Swamp

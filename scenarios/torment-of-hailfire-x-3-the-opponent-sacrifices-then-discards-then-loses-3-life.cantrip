@@ -1,0 +1,61 @@
+# Torment of Hailfire with X = 3: "Repeat the following process X times. Each opponent loses 3 life unless that player
+# sacrifices a nonland permanent of their choice or discards a card." Bot1 casts it on turn 3 off six black mana, paying
+# exactly {3}{B}{B} ({B} left). Bot2 answers three times, once each way: it sacrifices Mox Pearl - a noncreature nonland
+# permanent; its Swamp, a land, is not offered - then discards a Lightning Bolt, then loses 3 life though it still holds
+# Memnite and cards (the rulings: it can always choose the life; CR 608.2c, 701.9, 701.21). Exactly three times: a
+# fourth would take Memnite by default, a second would leave the "Lose 3 life" line unanswered. Bot1, the caster, has a
+# nonland permanent and cards and gives nothing.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Black Lotus
+Mox Jet
+Torment of Hailfire
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Mox Pearl
+Memnite
+Lightning Bolt x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}
+Bot1.Hand.Torment of Hailfire.Cast(X: 3)
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot2.Modes(Sacrifice a nonland permanent)
+! Bot2.Choose(Swamp)
+Bot2.Choose(Mox Pearl)
+Bot2.Modes(Discard a card)
+Bot2.Choose(Lightning Bolt)
+Bot2.Modes(Lose 3 life)
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot2.Battlefield = Memnite; Swamp
+Bot2.Graveyard = Lightning Bolt; Mox Pearl
+Bot2.Hand.Count = 4
+Bot1.Life = 20
+Bot1.Battlefield = Mox Jet; Swamp; Swamp
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Torment of Hailfire; Black Lotus

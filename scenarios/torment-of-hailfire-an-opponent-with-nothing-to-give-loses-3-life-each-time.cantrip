@@ -1,0 +1,43 @@
+# An opponent with no nonland permanent and no card in hand can neither sacrifice nor discard, so each time Torment of
+# Hailfire's process is done they lose 3 life, asked nothing (CR 608.2c). Bot2 mulligans to no cards (CR 103.5) and controls
+# nothing on turn 1; with X = 2 it loses 3 life twice: 20 - 6 = 14.
+
+[Opening]
+Chooser: Bot1
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Torment of Hailfire
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.PlayFirst
+Bot1.Keep
+Bot2.Mulligan
+Bot2.Mulligan
+Bot2.Mulligan
+Bot2.Mulligan
+Bot2.Mulligan
+Bot2.Mulligan
+Bot2.Mulligan
+Bot2.Choose(Island; Island; Island; Island; Island; Island; Island)
+? Bot2.Hand.Count = 0
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Torment of Hailfire.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Modes
+
+[Expect]
+Bot2.Life = 14
+Bot2.Hand.Count = 0
+Bot2.Battlefield =

@@ -1,0 +1,36 @@
+# State-based actions are not checked between Torment of Hailfire's repetitions (the rulings; CR 704.3: only when a player
+# would get priority), so an opponent brought to 0 life by one time is still in the game, and still asked, the next.
+# Bot2 starts at 3 life. With X = 2 it loses 3 life the first time, and at 0 life is asked again and discards a Lightning
+# Bolt; only once the spell has resolved does it lose the game (CR 704.5a).
+
+[Life]
+Bot2: 3
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Torment of Hailfire
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Torment of Hailfire.Cast(X: 2)
+Bot2.Modes(Lose 3 life)
+? Bot2.Life = 0
+Bot2.Modes(Discard a card)
+Bot2.Choose(Lightning Bolt)
+
+[Expect]
+Bot2.Life = 0
+Bot2.Status = Lost
+Bot2.LostTo = Life
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Count = 6

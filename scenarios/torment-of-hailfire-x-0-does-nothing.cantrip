@@ -1,0 +1,45 @@
+# Torment of Hailfire with X = 0 resolves with no effect (the rulings; CR 107.3a): the process is repeated no times, and
+# Bot2, holding seven cards, is asked nothing and loses no life. It costs exactly {B}{B}: a pool of {W}{B} cannot cast it,
+# and from {W}{B}{B} it leaves {W}. A sorcery, it cannot be cast while Mox Sapphire is on the stack, with the mana to pay
+# for it (CR 307.1).
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Torment of Hailfire
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {W}{B}
+! Bot1.Hand.Torment of Hailfire.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{B}{B}
+Bot1.Hand.Mox Sapphire.Cast
+! Bot1.Hand.Torment of Hailfire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Torment of Hailfire.Cast(X: 0)
+Bot1.Pass
+? Bot1.Mana = {W}
+Bot2.Pass
+! Bot2.Modes
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot2.Graveyard =
+Bot1.Graveyard = Torment of Hailfire

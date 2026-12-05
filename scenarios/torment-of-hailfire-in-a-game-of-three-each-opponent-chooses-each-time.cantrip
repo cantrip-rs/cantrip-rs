@@ -1,0 +1,54 @@
+# Torment of Hailfire in a game of three, X = 3. Each time the process is done, each opponent in turn order chooses - Bot2,
+# then Bot3, knowing what Bot2 chose (CR 101.4, 101.4b) - and then their actions happen. The first time Bot2 discards a
+# Lightning Bolt and Bot3 loses 3 life; the second, Bot2 loses 3 life and Bot3 discards a Dark Ritual. As Bot2 is asked the
+# third time Bot3 concedes (CR 104.3a), and having left the game is no longer an opponent to ask (CR 800.4a): Bot2 alone
+# discards. Bot1, the caster, is untouched. The checks show each time's actions done before the next time is asked (Bot2's
+# discard and Bot3's 3 life gone as Bot2 is asked again) and an opponent's choice waiting on the next opponent's (Bot2 still
+# at 20 as Bot3 chooses).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Torment of Hailfire
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt x20
+
+[Bot3 Deck]
+Dark Ritual x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Torment of Hailfire.Cast(X: 3)
+Bot2.Modes(Discard a card)
+Bot2.Choose(Lightning Bolt)
+? Bot2.Chose = Discard a card; Lightning Bolt
+Bot3.Modes(Lose 3 life)
+? Bot2.Hand.Count = 6
+? Bot3.Life = 17
+Bot2.Modes(Lose 3 life)
+? Bot2.Life = 20
+Bot3.Modes(Discard a card)
+Bot3.Choose(Dark Ritual)
+Bot3.Concede
+Bot2.Modes(Discard a card)
+Bot2.Choose(Lightning Bolt)
+
+[Expect]
+Bot3.Chose = Lose 3 life; Discard a card; Dark Ritual
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Hand.Count = 5
+Bot3.Status = Lost
+Bot3.Life = 17
