@@ -1,0 +1,97 @@
+# Topiary Stomper (a 4/4 with vigilance): "When this creature enters, search your library for a basic land card, put it onto
+# the battlefield tapped, then shuffle. This creature can't attack or block unless you control seven or more lands."
+# Turn 1: Bot1 casts it; its search may not find Tropical Island (a nonbasic land with a basic land type, CR 205.4c) and finds
+# a Plains, which enters tapped, and the library is shuffled (CR 701.23, 701.24). Two Rampant Growths and a land a turn bring
+# Bot1 to six lands on turn 5: Stomper is refused as an attacker (CR 508.1c) and, on turn 6, as a blocker (CR 509.1b), though
+# Bot2's three Mountains would make seven or more lands counted on both sides. Turn 7: the seventh land (the fetched Plains
+# among the seven) lets it attack, untapped for vigilance (CR 702.20b), and on turn 8 it blocks Bot2's Raging Goblin. An
+# Ornithopter keeps the attack and block declarations asked; the shuffles are kept in order so the draws stay Forests.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Topiary Stomper
+Ornithopter
+Rampant Growth
+Rampant Growth
+Forest x8
+Plains
+Tropical Island
+Island x10
+
+[Bot2 Deck]
+Mountain x3
+Raging Goblin
+Island x3
+Island x10
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Topiary Stomper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+Bot1.Search(Plains)
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.Shuffles = 1
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Count = 10
+! Bot1.Attack(Topiary Stomper > Bot2)
+Bot1.Attack()
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin > Bot1)
+! Bot1.Block(Topiary Stomper > Raging Goblin)
+Bot1.Block(Ornithopter > Raging Goblin)
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Topiary Stomper > Bot2)
+? Bot1.Battlefield.Topiary Stomper.Tapped = false
+[T8 Bot2.Main1]
+Bot2.Attack(Raging Goblin > Bot1)
+Bot1.Block(Topiary Stomper > Raging Goblin)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot2.Graveyard = Raging Goblin
+Bot1.Battlefield.Topiary Stomper.Keywords = Vigilance
