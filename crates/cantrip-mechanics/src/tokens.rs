@@ -861,8 +861,9 @@ pub fn create_mutagen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
 }
 
 /// "Create `count` [`power`/`toughness`] [token]" for `controller`, the size given as they are made (CR 111.4, 707.2): never
-/// a 0/0 for a moment, so what triggers on them entering sees their size; a size of 0 makes a 0/0 that state-based actions
-/// then put into the graveyard (CR 704.5f). The tokens are what the text of `source` that makes them says (CR 612.4,
+/// a 0/0 for a moment, so what triggers on them entering sees their size; a size of 0 makes a 0/0, and a negative one a
+/// token of that negative size (CR 107.1b's exception, 111.3), that state-based actions put into the graveyard unless
+/// something raises its toughness above 0 (CR 704.5f). The tokens are what the text of `source` that makes them says (CR 612.4,
 /// 612.2a, `Query::token_copy`): a text change of it changes their color words, creature types and the name they take from
 /// those types. Created together (CR 101.4). The tokens made. Misty Salon, Unwilling Vessel, Shark Typhoon, Abzan
 /// Monument, Skyclave Apparition, Severance Priest (X/X), Urabrask's Forge (X/1), Great Arashin City and Revival of the
