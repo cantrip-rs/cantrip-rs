@@ -1,0 +1,8 @@
+{
+  "name": "Glaring Fleshraker",
+  "manaCost": "{2}{C}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a colorless spell, create a 0/1 colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\"\nWhenever another colorless creature you control enters, this creature deals 1 damage to each opponent."
+}

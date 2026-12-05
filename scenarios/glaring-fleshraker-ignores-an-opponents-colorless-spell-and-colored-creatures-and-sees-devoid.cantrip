@@ -1,0 +1,66 @@
+# Glaring Fleshraker's abilities read only its controller's spells and creatures, and colorlessness as the object has
+# it. Bot2 casting Memnite, a colorless creature spell, makes Bot1 no Spawn and Memnite entering under Bot2 deals no
+# damage (CR 603.2, "you"). In Bot1's turn-3 upkeep Bot2 casts Heal on itself: the next 1 damage to Bot2 is prevented,
+# so the trigger's 1 is damage, not life loss (CR 120.3, 615.1). Mox Jet, a colorless spell, makes a Spawn, whose
+# entering deals 1 - prevented, Bot2 still at 20. That Spawn is sacrificed for {C}, which with Mox Jet's {B} pays
+# Culling Drone's {1}{B} (Sol Ring was tapped in the upkeep, the Forest is not yet played). Culling Drone has devoid
+# (CR 702.114a): it is a colorless spell, so it makes a Spawn, and a colorless creature, so both it and that Spawn
+# entering deal 1 (18) - to the opponent only, never to Bot2's Memnite. Llanowar Elves is a green spell and a green
+# creature: no Spawn, no damage.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Glaring Fleshraker
+Mox Jet
+Culling Drone
+Llanowar Elves
+Forest
+Island x10
+
+[Bot2 Deck]
+Memnite
+Plains
+Heal
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Glaring Fleshraker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Sol Ring.Activate
+Bot2.Hand.Heal.Cast(Bot2)
+Bot2.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 2
+? Bot2.Life = 20
+? Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana = {C}
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}{C}
+? Bot2.Life = 20
+? Prevented.Count = 1
+Bot1.Hand.Culling Drone.Cast
+Bot1.Hand.Forest.Play
+? Bot2.Life = 18
+? Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield.Memnite.Damage = 0

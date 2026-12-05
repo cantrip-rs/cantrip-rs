@@ -1,0 +1,74 @@
+# Glaring Fleshraker in a three-player game. Its {C} is a cost only colorless mana pays (CR 107.4c): with four red mana
+# floating it is not offered, and it is cast with Sol Ring's {C}{C} and one red, two red left. Casting it triggers
+# neither of its abilities, nor does its own entering (CR 113.6). Then Ornithopter, a colorless creature spell, makes a
+# 0/1 colorless Eldrazi Spawn (the trigger resolves above the spell), whose entering deals 1 damage to each opponent,
+# and Ornithopter entering deals 1 more (CR 603.6a): both opponents at 18. A sorcery-speed cast waits for an empty
+# stack, so each check after one reads the whole chain before it. Mox Jet, a colorless noncreature spell, makes a
+# second Spawn (1 more) but its own entering deals none: 17. The first Spawn is sacrificed for {C} as Mox Jet waits;
+# Lightning Bolt, a red spell, makes no Spawn and deals only its own 3 to Bot2: 14.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Sol Ring
+Glaring Fleshraker
+Ornithopter
+Mox Jet
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}{R}{R}{R}
+! Bot1.Hand.Glaring Fleshraker.Cast(Mana: short)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana = {R}{R}{R}{C}{C}
+Bot1.Hand.Glaring Fleshraker.Cast
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Mana = {R}{R}
+? Bot1.Battlefield.Count = 3
+? Bot2.Life = 20
+? Bot3.Life = 20
+? Stack.Count = 2
+Bot1.Hand.Mox Jet.Cast
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+? Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+? Stack.Count = 2
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana = {R}{R}{C}
+? Bot1.Battlefield.Count = 4
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 14
+Bot3.Life = 17
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+Bot1.Battlefield.Eldrazi Spawn Token.Types = Creature
+Bot1.Battlefield.Eldrazi Spawn Token.Subtypes = Eldrazi; Spawn
+Bot1.Battlefield.Eldrazi Spawn Token.Colors = (absent)
+Bot1.Battlefield.Eldrazi Spawn Token.Keywords = (absent)
+Bot1.Battlefield.Glaring Fleshraker.Power = 2
+Bot1.Battlefield.Glaring Fleshraker.Toughness = 2
+Bot1.Battlefield.Glaring Fleshraker.ManaValue = 3
+Bot1.Battlefield.Glaring Fleshraker.Types = Creature
+Bot1.Battlefield.Glaring Fleshraker.Subtypes = Drone; Eldrazi
+Bot1.Battlefield.Glaring Fleshraker.Colors = (absent)
+Bot1.Battlefield.Glaring Fleshraker.Keywords = (absent)
