@@ -35,6 +35,7 @@ the line before and after), so a re-run on the same files keeps it and another s
 settlement (`--by author`) is a proposal: shown, not counted.
 """
 import argparse
+import collections
 import contextlib
 import datetime
 import hashlib
@@ -1124,11 +1125,18 @@ def cmd_drop(args):
     with changing(args.card) as ledger:
         # A break NOT MADE is dropped as a break made is: one given up, its decision broken some other way.
         lists = ("breaks", "not_made") if kind == "breaks" else ("notes",)
-        found = [(k, e) for k in lists for e in ledger.get(k, []) if text.lower() in e.get(key, "").lower()]
+        pool = [(k, e) for k in lists for e in ledger.get(k, [])]
+        # Two breaks can share a description (one written wrong, then remade): a break is also named by its id, which
+        # `status` shows beside each that shares its description, and which stays the same while the ledger changes.
+        found = [(k, e) for k, e in pool if kind == "breaks" and break_id(e, k) == text.strip().lstrip("#").lower()]
+        found = found or [(k, e) for k, e in pool if text.lower() in e.get(key, "").lower()]
         if len(found) != 1:
-            print(f"{len(found)} {kind} match {text!r}; name exactly one:")
-            for _, e in found:
-                print(f"  {e.get(key, '')}")
+            print(f"{len(found)} {kind} match {text!r}; name exactly one" + (" - a break by its id, `--break <id>`:"
+                                                                             if kind == "breaks" else ":"))
+            for k, e in found:
+                print(f"  {e.get(key, '')}" + (f"  [{e['file']}: {e['old']!r} -> {e['new']!r}]"
+                                               f"{' NOT MADE' if k == 'not_made' else ''}  --break {break_id(e, k)}"
+                                               if kind == "breaks" else ""))
             return 2
         where, found = found[0][0], [found[0][1]]
         ledger[where] = [e for e in ledger[where] if e is not found[0]]
@@ -1137,8 +1145,19 @@ def cmd_drop(args):
     return 0
 
 
+def break_id(entry, kind="breaks"):
+    """A break's short name, from what it changes and whether it was made (`breaks`) or NOT MADE (`not_made`): the same
+    however the ledger is ordered, and different for two breaks of one description - and for a made break gone DIRTY
+    and the NOT MADE of the same text, which a later batch records once that text is gone from the file."""
+    return digest([kind, entry["file"], entry["old"], entry["new"]])[:6]
+
+
 def cmd_status(args):
     ledger, current = load(args.card), inputs(args.card)
+    described = collections.Counter(e["what"].lower() for k in ("breaks", "not_made") for e in ledger.get(k, []))
+
+    def named(e, kind="breaks"):  # what `drop --break` takes for a break whose description another shares
+        return f"  (drop: --break {break_id(e, kind)})" if described[e["what"].lower()] > 1 else ""
     print(f"{args.card}: {len(impl_files(args.card))} implementation file(s), {len(scenario_files(args.card))} scenario(s)")
     for check in ORDER:
         entry = ledger["checks"].get(check)
@@ -1170,12 +1189,12 @@ def cmd_status(args):
         state = "DIRTY  " if changed else ("CLEAN  " if b["result"] == "caught" else "SURVIVED")
         red = f" -> {', '.join(b['red'][:3])}" if b["red"] else ""
         why = f" - {'; '.join(WORDS[c] for c in changed)}" if changed else ""
-        print(f"    {state}  {b['what']}  [{b['file']}: {b['old']!r} -> {b['new']!r}]{red}{why}")
+        print(f"    {state}  {b['what']}  [{b['file']}: {b['old']!r} -> {b['new']!r}]{red}{why}{named(b)}")
     missed = ledger.get("not_made", [])
     if missed:
         print(f"  breaks NOT MADE: {len(missed)} - put its text right and make it, or `drop` it")
     for n in missed:
-        print(f"    NOT MADE  {n['what']}  [{n['file']}: {n['old']!r} -> {n['new']!r}] - {n['why']} ({n['at']})")
+        print(f"    NOT MADE  {n['what']}  [{n['file']}: {n['old']!r} -> {n['new']!r}] - {n['why']} ({n['at']}){named(n, 'not_made')}")
     for n in ledger["notes"]:
         changed = stale(n, current, ("impl", "scen"))
         print(f"  note{' (DIRTY)' if changed else ''}: {n['text']}")
@@ -1252,7 +1271,8 @@ def main(argv=None):
                    help="drop the DIRTY notes (written before an edit); the text, if given, is what still holds of them")
     p = sub.add_parser("drop", help="take one break or note out of the ledger, with the reason")
     p.add_argument("card")
-    p.add_argument("--break", dest="what", default="", metavar="WORDS", help="words of the break's description")
+    p.add_argument("--break", dest="what", default="", metavar="WORDS",
+                   help="words of the break's description, or its id (`status` shows it where two share a description)")
     p.add_argument("--note", default="", metavar="WORDS", help="words of the note")
     p.add_argument("--why", required=True, help="why it no longer belongs (kept in the ledger)")
     p = sub.add_parser("settle", help="settle one survivor of the recorded mutate run as meaning the same, with why")

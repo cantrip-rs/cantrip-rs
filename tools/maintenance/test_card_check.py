@@ -458,6 +458,47 @@ class Breaks(unittest.TestCase):
         self.assertEqual(len(card_check.load("Alpha")["notes"]), 60)
         self.assertIsNone(card_check.holder_of(card_check.ledger_path("Alpha") + ".lock"))
 
+    def test_drop_singles_out_one_of_two_breaks_with_one_description(self):
+        what = "a spell gone from the stack has no mana value"
+        card_check.play_few = lambda card: ((4, 0, [], "4 pass, 0 fail"), "")  # the first, written wrong, SURVIVED
+        self.batch((SHARED, "true", "true || false", what))
+        card_check.play_few = self.play  # remade right, under the same description, and caught
+        self.batch((SHARED, "true", "false", what))
+        status = self.call("status", "Alpha")[1]
+        lines = [l for l in status.splitlines() if what in l]
+        self.assertEqual(len(lines), 2)
+        ids = [l.rsplit("--break ", 1)[1].rstrip(")") for l in lines]
+        self.assertNotEqual(ids[0], ids[1])
+        self.assertTrue(lines[0].lstrip().startswith("SURVIVED"))
+        code, out = self.call("drop", "Alpha", "--break", what, "--why", "written wrong")
+        self.assertEqual(code, 2)
+        self.assertIn("2 breaks match", out)
+        self.assertIn(f"--break {ids[0]}", out)
+        self.assertIn(f"--break {ids[1]}", out)
+        code, out = self.call("drop", "Alpha", "--break", ids[0], "--why", "written wrong; remade and caught")
+        self.assertEqual(code, 0, out)
+        breaks = card_check.load("Alpha")["breaks"]
+        self.assertEqual([(b["new"], b["result"]) for b in breaks], [("false", "caught")])
+        status = self.call("status", "Alpha")[1]
+        self.assertNotIn("--break", status)  # one left of that description: its words name it
+        self.assertIn(f"dropped break: {what} - written wrong; remade and caught", status)
+
+    def test_a_dirty_break_and_the_not_made_of_its_text_have_their_own_ids(self):
+        breaks = ((CARD, "draw(you, 1)", "draw(you, 2)", "draws one"),)
+        self.assertEqual(self.batch(*breaks)[0], 0)
+        with open(os.path.join(self.tree.name, CARD), "w", encoding="utf-8", newline="\n") as f:
+            f.write("fn resolve(g: &mut Game) { g.draw(you, 3); }\n")
+        self.assertEqual(self.batch(*breaks)[0], 1)  # its text is gone: the same file run again records it NOT MADE
+        lines = [l for l in self.call("status", "Alpha")[1].splitlines() if "draws one" in l]
+        self.assertEqual([l.split()[0] for l in lines], ["DIRTY", "NOT"])
+        ids = [l.rsplit("--break ", 1)[1].rstrip(")") for l in lines]
+        self.assertNotEqual(ids[0], ids[1])
+        self.assertEqual(self.call("drop", "Alpha", "--break", ids[0], "--why", "its code is gone")[0], 0)
+        ledger = card_check.load("Alpha")
+        self.assertEqual((len(ledger["breaks"]), len(ledger["not_made"])), (0, 1))
+        self.assertEqual(self.call("drop", "Alpha", "--break", ids[1], "--why", "its code is gone")[0], 0)
+        self.assertEqual(card_check.load("Alpha")["not_made"], [])
+
     def test_wait_does_not_wait_on_the_marker_of_a_killed_run(self):
         marker = card_check.ledger_path("Alpha") + ".breaking"
         os.makedirs(os.path.dirname(marker), exist_ok=True)

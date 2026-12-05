@@ -196,8 +196,10 @@ author. Every check and every break in the loop below goes through it:
   files it was written on change: read it again, then
   `note "Card Name" --replace "<what still holds>"` drops the DIRTY ones and records that (with no text, it only
   drops them). `card-check.py drop "Card Name" --break "<words>" --why "<reason>"` (or `--note "<words>"`) takes out
-  one entry nothing else can: a break of code the card no longer calls, or a note that is wrong though its files have
-  not changed; `status` keeps the reason. The ledger file itself is never edited.
+  one entry nothing else can: a break of code the card no longer calls, one written wrong and remade, a break NOT
+  MADE that is given up, or a note that is wrong though its files have not changed; `status` keeps the reason. Where
+  two breaks share a description, `status` shows each one's id (`(drop: --break 3fa21c)`): `--break 3fa21c` drops
+  that one. The ledger file itself is never edited.
 - `break --in` takes any file of the tree, a shared mechanics file included: a decision the card leaves to a shared
   function ("you control" inside a shared search) is broken there, and the card's scenarios must catch it.
 - A broken file is always put back: its text from before the break is kept in `.git/cantrip-card-checks/unrestored/`
