@@ -1,0 +1,89 @@
+# Sphere of Safety: "creatures can't attack you or planeswalkers you control unless their controller pays {X} for each of
+# those creatures, where X is the number of enchantments you control" (CR 508.1d, 508.1h). Bot1 controls Flood, an
+# enchantment the Sphere does not count (not Bot2's). Bot2 casts the Sphere off five white mana, its pool then empty
+# ({4}{W}). On turn 3 Bot2's one enchantment is the Sphere itself: Bot1 attacks
+# Liliana of the Veil with one Llanowar Elves and Bot2 with the other, {1} each, {2} in all (the planeswalker taxed too).
+# On turn 4 Bot2 enchants its own Savannah Lions with Holy Strength and attacks Bot1 for nothing: the Sphere taxes only
+# attacks on its controller. On turn 5 X is counted again as the attackers are declared: two enchantments, {2} each, so
+# both Elves cost {4} - more than Mox Emerald, Mox Sapphire and the Forest can pay. Bot1 takes the declaration back and
+# attacks with one Elves for {2}; the other never attacks and the Forest stays untapped. Bot2 ends at 18, Liliana at 2.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Llanowar Elves
+Mox Sapphire
+Flood
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Sphere of Safety
+Black Lotus
+Liliana of the Veil
+Savannah Lions
+Plains
+Holy Strength
+Plains x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sphere of Safety.Cast
+? Bot2.Mana =
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Llanowar Elves > Liliana of the Veil; Llanowar Elves > Bot2)
+? Combat.AttackCost = {2}
+? Combat.AttackCost.Attackers = Llanowar Elves; Llanowar Elves
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Holy Strength.Cast(Savannah Lions)
+Bot2.Attack(Savannah Lions > Bot1)
+? Combat.AttackCost = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Llanowar Elves#1 > Bot2; Llanowar Elves#2 > Bot2)
+? Combat.AttackCost = {4}
+Bot1.Cancel
+Bot1.Attack(Llanowar Elves#1 > Bot2)
+? Combat.AttackCost = {2}
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 17
+Bot2.Life = 18
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+Bot2.Battlefield.Sphere of Safety.Colors = White
+Bot1.Battlefield.Llanowar Elves#1.Tapped = true
+Bot1.Battlefield.Llanowar Elves#2.Tapped = false
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true

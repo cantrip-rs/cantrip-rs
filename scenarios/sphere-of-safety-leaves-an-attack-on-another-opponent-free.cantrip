@@ -1,0 +1,65 @@
+# Sphere of Safety in a three-player game: it taxes only attacks on its controller and the planeswalkers they control
+# (CR 508.1d, 508.1h), never one on another opponent. On turn 4 Bot1 attacks Bot2, who controls the Sphere, with one
+# Llanowar Elves and Bot3 with the other: {1}, for the one Elves attacking Bot2 alone. Mox Ruby pays it; Bot2 and Bot3 each
+# take 1.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Llanowar Elves
+Mox Ruby
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Sphere of Safety
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot3 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sphere of Safety.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Llanowar Elves#1 > Bot2; Llanowar Elves#2 > Bot3)
+? Combat.AttackCost = {1}
+? Combat.AttackCost.Attackers = Llanowar Elves
+Bot1.Battlefield.Mox Ruby.Activate
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
+Bot3.Life = 19
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Llanowar Elves#1.Tapped = true
+Bot1.Battlefield.Llanowar Elves#2.Tapped = true
