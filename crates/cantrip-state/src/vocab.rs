@@ -502,12 +502,17 @@ impl Hybrids {
 
     /// These symbols and `other`'s: each kind of `other`'s with this one's, those it has not after its own.
     pub const fn plus(mut self, other: &Hybrids) -> Hybrids {
+        self.add_all(other);
+        self
+    }
+
+    /// `plus`, in place: `other`'s symbols added to these, nothing copied.
+    pub const fn add_all(&mut self, other: &Hybrids) {
         let mut i = 0;
         while i < other.kinds as usize {
             self.add_kind(other.order[i] as usize, other.counts[i]);
             i += 1;
         }
-        self
     }
 
     /// Each symbol `n` times over.
@@ -1006,36 +1011,50 @@ impl ManaCost {
     /// count a game reaches: 32-bit counts, plain arithmetic; the bytes (X symbols, hybrid Phyrexian ones) only printed mana
     /// costs and the {X} of a cost add to (KI-181).
     pub const fn plus(&self, other: &ManaCost) -> ManaCost {
-        let ManaCost { generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x: _, hybrid_phyrexian } = *other;
         let mut sum = *self;
-        sum.generic += generic;
-        // X's part stays X's, whichever side has it; the rest of the generic mana is not X's.
+        sum.add(other);
+        sum
+    }
+
+    /// Whether `plus(other)` is this cost exactly, every field the same: `other` is no cost at all, and adding it leaves how
+    /// much of the generic mana is not X's as it is (`plus` rewrites `not_x` as the part it reads where X's mana is
+    /// restricted, which keeps it only where it is no more than the generic mana). What lets a path that would add a
+    /// change of nothing skip the addition and the copy it makes.
+    pub fn adds_nothing(&self, other: &ManaCost) -> bool {
+        *other == ManaCost::ZERO && (self.x_mana.is_any() || self.not_x <= self.generic)
+    }
+
+    /// `plus`, in place: `other` added to this cost, every field of it, nothing copied - what the cost-offer paths use, which
+    /// judge every card's casts at every decision.
+    pub const fn add(&mut self, other: &ManaCost) {
+        let ManaCost { generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x: _, hybrid_phyrexian } = other;
+        // X's part stays X's, whichever side has it; the rest of the generic mana is not X's (read before `generic` moves).
         if !x_mana.is_any() && self.x_mana.is_any() {
-            sum.x_mana = x_mana;
-            sum.not_x = self.generic + other.plain();
+            self.x_mana = *x_mana;
+            self.not_x = self.generic + other.plain();
         } else if !self.x_mana.is_any() {
-            sum.not_x = self.plain() + other.plain();
+            self.not_x = self.plain() + other.plain();
         }
-        sum.snow += snow;
-        sum.x += x;
+        self.generic += *generic;
+        self.snow += *snow;
+        self.x += *x;
         let mut i = 0;
         while i < 6 {
-            sum.symbols[i] += symbols[i];
+            self.symbols[i] += symbols[i];
             i += 1;
         }
         let mut i = 0;
         while i < 5 {
-            sum.twobrid[i] += twobrid[i];
-            sum.phyrexian[i] += phyrexian[i];
+            self.twobrid[i] += twobrid[i];
+            self.phyrexian[i] += phyrexian[i];
             i += 1;
         }
         let mut i = 0;
         while i < 10 {
-            sum.hybrid_phyrexian[i] += hybrid_phyrexian[i];
+            self.hybrid_phyrexian[i] += hybrid_phyrexian[i];
             i += 1;
         }
-        sum.hybrid = sum.hybrid.plus(&hybrid);
-        sum
+        self.hybrid.add_all(hybrid);
     }
 
     /// The cost paid `n` times over, each symbol `n` times (CR 603.12a: "you may pay {G} up to three times" is {G}{G} paid

@@ -1294,6 +1294,21 @@ pub(crate) fn ability_grants_present(cards: &CardTable, state: &GameState) -> bo
     static_sources(cards, state).list.iter().any(|&(id, _, lost)| !lost && cards.texts(state, state.obj(id)).any(|c| cards.ability_grants[c.0 as usize]))
 }
 
+/// The permanents on the battlefield, then (`emblems`) the emblems in the command zone, whose texts list rules of one of
+/// `kinds` (`RuleList::set`) beside their abilities, each in its zone's order (`StaticSources::rules`): every object a walk of
+/// those zones for such rules would find them on, and no other, whatever abilities each has lost - which the asker judges
+/// as it asks. Found with the layers' sources for the position, so once per position; empty, so unallocated, while none has
+/// them.
+pub(crate) fn rule_sources(cards: &CardTable, state: &GameState, kinds: u64, emblems: bool) -> Vec<ObjectId> {
+    let made = static_sources(cards, state);
+    let on = |list: &[(ObjectId, u64)]| list.iter().filter(|&&(_, k)| k & kinds != 0).map(|&(id, _)| id).collect::<Vec<_>>();
+    let mut found = on(&made.rules);
+    if emblems && !made.emblem_rules.is_empty() {
+        found.extend(on(&made.emblem_rules));
+    }
+    found
+}
+
 fn static_sources<'a>(cards: &CardTable, state: &'a GameState) -> std::cell::Ref<'a, cantrip_state::StaticSources> {
     {
         let have = state.static_sources.borrow();
@@ -1309,6 +1324,11 @@ fn static_sources<'a>(cards: &CardTable, state: &'a GameState) -> std::cell::Ref
         made.controllers.clear();
         made.honed.clear();
         made.targeting.clear();
+        made.rules.clear();
+        made.emblem_rules.clear();
+        // The kinds of rules beside its abilities every text of an object lists (`RuleList`), as `static_rules` and the casts
+        // walk them (`CardTable::texts_linked`).
+        let rule_kinds = |source: ObjectId| cards.texts_linked(state, source).fold(0u64, |set, (c, _)| set | cards.rule_lists[c.0 as usize]);
         // A permanent that has lost all its abilities to an effect keeps the effects its static abilities had applied in
         // layers 1 to 5 by the time layer 6 took them (CR 613.6, Humility with Magus of the Moon); from layer 6 on it has
         // none (CR 613.1f, 613.8a).
@@ -1327,6 +1347,10 @@ fn static_sources<'a>(cards: &CardTable, state: &'a GameState) -> std::cell::Ref
             if cards.texts(state, state.obj(source)).any(|c| cards.targeting_rules[c.0 as usize]) && live(state, source) {
                 made.targeting.push(source);
             }
+            let kinds = rule_kinds(source);
+            if kinds != 0 {
+                made.rules.push((source, kinds));
+            }
         }
         // An emblem's static abilities function in the command zone (CR 113.6p, 114.4), as a permanent's do on the battlefield.
         // A card there (a commander) has only those that say they function there (`StaticDef::from`, CR 113.6b); its others
@@ -1334,6 +1358,10 @@ fn static_sources<'a>(cards: &CardTable, state: &'a GameState) -> std::cell::Ref
         for &source in state.zone(Zone::COMMAND) {
             if cards.is_emblem(state.obj(source)) {
                 note(&mut made.list, source, ZoneKind::Battlefield);
+                let kinds = rule_kinds(source);
+                if kinds != 0 {
+                    made.emblem_rules.push((source, kinds));
+                }
             } else if statics_of(cards, state, source).any(|s| s.from == ZoneKind::Command) {
                 note(&mut made.list, source, ZoneKind::Command);
             }

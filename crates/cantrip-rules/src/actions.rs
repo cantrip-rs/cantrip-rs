@@ -4323,7 +4323,7 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
                 // Judged only for a cost with no {X} (above).
                 let payer = ability_payment(cx, id, &chars, false, false);
                 let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating(payer));
-                let covers = |way: ManaCost| change_any(cx, &changers, player, costed, def.cost.mana.plus(&way), None, &[], None, &mut |cost, least| {
+                let covers = |way: ManaCost| change_any(cx, &changers, player, costed, &def.cost.mana.plus(&way), None, &[], None, &mut |cost, least| {
                     let cost = at_least(cost, least);
                     let cost = any.view(&cost);
                     a.covers_for(&cost, &payer)
@@ -4432,7 +4432,7 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
                 // Judged only for a cost with no {X} (above).
                 let payer = ability_payment(cx, id, &chars, false, false);
                 let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating(payer));
-                if !change_any(cx, &changers, player, costed, a.cost.mana, None, &[], None, &mut |cost, least| {
+                if !change_any(cx, &changers, player, costed, &a.cost.mana, None, &[], None, &mut |cost, least| {
                     let cost = at_least(cost, least);
                     let cost = any.view(&cost);
                     available.covers_for(&cost, &payer)
@@ -5594,7 +5594,8 @@ fn apply_cost_changes_before_least(cx: &Cx, player: PlayerId, costed: Costed, co
 
 /// The total cost brought up to the least mana an effect says it costs (CR 601.2f, `CostDelta::at_least`): generic mana
 /// makes up the difference, and the cost's own symbols are kept.
-fn at_least(mut cost: ManaCost, least: u8) -> ManaCost {
+fn at_least(cost: &ManaCost, least: u8) -> ManaCost {
+    let mut cost = *cost;
     let value = cost.mana_value();
     if value < least as u32 {
         cost.add_generic(least as u32 - value);
@@ -6165,15 +6166,15 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
                 return false;
             }
         }
-        change_any(cx, &a.changers, player, costed, cost, None, targets, earlier, &mut |total, least| {
-            let mut total = total;
+        change_any(cx, &a.changers, player, costed, &cost, None, targets, earlier, &mut |total, least| {
+            let mut total = *total;
             // A reduction announced before X comes off once the total is determined (CR 601.2f, 118.7a), as the cast takes it:
             // the cards exiled for it, and the power of the creature harmonize taps (CR 702.180a).
             total.generic = total.generic.saturating_sub(paid.reduced).saturating_sub(paid.reducer.map_or(0, |c| reduction_of(cx, c)));
             // An X paid in mana is an {X} of the cost, whatever X is - but a kicker {X} at 0, which leaves it unkicked (CR
             // 702.33a, 601.2f: an additional cost not paid is no part of the total) - so the cost contains {X} (CR 107.3).
             let x_cost = paid.kicker.is_none() || n > 0 || paid.base.x > 0;
-            affordable_with(cx, a, player, source, &ManaCost { x: 0, ..at_least(total, least) }, &paid.mana_cost, x_cost)
+            affordable_with(cx, a, player, source, &ManaCost { x: 0, ..at_least(&total, least) }, &paid.mana_cost, x_cost)
         })
     };
     let pre = x_total(paid, n);
@@ -6351,7 +6352,7 @@ fn change_total(
     targets: &[Target],
 ) -> (ManaCost, u32) {
     let (cost, life, least) = change_parts(cx, sources, player, costed, cost, face, targets);
-    (at_least(cost, least), life)
+    (at_least(&cost, least), life)
 }
 
 /// The increases and reductions applied (CR 601.2f), the life the changes add (CR 118.8), and the least mana the total may
@@ -6427,7 +6428,7 @@ fn change_parts_announced(
 fn first_announcement(cost: &ManaCost, less: &ManaCost, colored: &[u32; 5]) -> ManaCost {
     let mut first = *cost;
     any_announcement(cost, less, colored, &mut |c| {
-        first = c;
+        first = *c;
         true
     });
     first
@@ -6441,11 +6442,11 @@ fn change_any(
     sources: &[ObjectId],
     player: PlayerId,
     costed: Costed,
-    cost: ManaCost,
+    cost: &ManaCost,
     face: Option<CardId>,
     targets: &[Target],
     announced: Option<&Obj>,
-    covered: &mut dyn FnMut(ManaCost, u8) -> bool,
+    covered: &mut dyn FnMut(&ManaCost, u8) -> bool,
 ) -> bool {
     let d = deltas_as(cx, sources, player, costed, face, targets, announced);
     change_any_announced(cx, &d, sources, player, costed, cost, face, targets, announced, &ManaCost::ZERO, covered)
@@ -6460,14 +6461,21 @@ fn change_any_announced(
     sources: &[ObjectId],
     player: PlayerId,
     costed: Costed,
-    cost: ManaCost,
+    cost: &ManaCost,
     face: Option<CardId>,
     targets: &[Target],
     announced: Option<&Obj>,
     own: &ManaCost,
-    covered: &mut dyn FnMut(ManaCost, u8) -> bool,
+    covered: &mut dyn FnMut(&ManaCost, u8) -> bool,
 ) -> bool {
-    let cost = cost.plus(&without_announced(d.more, own));
+    // Nearly always nothing increases the cost: then it is judged as it is, uncopied.
+    let increased;
+    let cost = if cost.adds_nothing(&d.more) {
+        cost
+    } else {
+        increased = cost.plus(&without_announced(d.more, own));
+        &increased
+    };
     // Each effect's reduction, where the order the player applies them in may change the total (CR 601.2f).
     let effects = if d.ordered { reduction_effects(cx, sources, player, costed, face, targets, announced) } else { Vec::new() };
     // Each way the payer could split a reduction by hybrid mana (CR 118.7e).
@@ -6475,12 +6483,12 @@ fn change_any_announced(
     (0u32..1 << n).any(|mask| {
         let split: Vec<bool> = (0..n).map(|i| mask & (1 << i) != 0).collect();
         let less = split_reduction(&d.less, &split);
-        any_announcement(&cost, &less, &d.colored, &mut |c| {
+        any_announcement(cost, &less, &d.colored, &mut |c| {
             if !d.ordered {
-                return covered(reduced(c, &less, &d.colored, d.discount), d.least);
+                return covered(&reduced(*c, &less, &d.colored, d.discount), d.least);
             }
             // Each order the reductions could be applied in (CR 601.2f).
-            order_losses(&c, &effects, &split).into_iter().any(|lost| covered(reduced_in_order(c, &less, &d.colored, lost, d.discount), d.least))
+            order_losses(c, &effects, &split).into_iter().any(|lost| covered(&reduced_in_order(*c, &less, &d.colored, lost, d.discount), d.least))
         })
     })
 }
@@ -6535,14 +6543,14 @@ fn reduction_reach(less: &ManaCost) -> ManaCost {
 
 /// Whether `f` holds for some cost of `announcements`, without listing them where no reduction meets a symbol whose
 /// announcement it depends on: a hybrid, monocolored hybrid or Phyrexian symbol.
-fn any_announcement(cost: &ManaCost, less: &ManaCost, colored: &[u32; 5], f: &mut dyn FnMut(ManaCost) -> bool) -> bool {
+fn any_announcement(cost: &ManaCost, less: &ManaCost, colored: &[u32; 5], f: &mut dyn FnMut(&ManaCost) -> bool) -> bool {
     let typed = less.symbols.iter().chain(&less.phyrexian).chain(colored).any(|&n| n > 0);
     let met = typed && (!cost.hybrid.is_empty() || cost.has_phyrexian())
         || (typed || less.generic > 0) && cost.twobrid != [0; 5];
     if !met {
-        return f(*cost);
+        return f(cost);
     }
-    announcements(cost, less, colored).into_iter().any(f)
+    announcements(cost, less, colored).iter().any(f)
 }
 
 /// The reductions `less` and the "less to one" `discount` applied to a cost whose increases are (CR 601.2f), with `colored`,
@@ -7135,7 +7143,13 @@ fn reduce(cost: ManaCost, by: &ManaCost) -> ManaCost {
 fn reduce_losing(mut cost: ManaCost, by: &ManaCost, lost: u32) -> ManaCost {
     // A hybrid symbol in a reduction is split by the payer as the reduction is applied (CR 118.7e): the callers split it
     // (`split_reduction`); one that reaches here unsplit is taken at its first half.
-    let by = &split_reduction(by, &[]);
+    let split;
+    let by = if reduction_choices(by) == 0 {
+        by
+    } else {
+        split = split_reduction(by, &[]);
+        &split
+    };
     let mut excess = by.generic;
     for i in 0..6 {
         let mut n = by.symbols[i];
@@ -7164,13 +7178,13 @@ fn least_cost(
     player: PlayerId,
     card: ObjectId,
     def: &CardDef,
-    base: ManaCost,
-    share: Share,
+    base: &ManaCost,
+    share: &Share,
     targets: &[Target],
     earlier: &Earlier,
-    covered: &mut dyn FnMut(ManaCost) -> bool,
+    covered: &mut dyn FnMut(&ManaCost) -> bool,
 ) -> bool {
-    least_cost_parts(cx, available, player, card, def, base, share, targets, earlier, &mut |cost, least| covered(at_least(cost, least)))
+    least_cost_parts(cx, available, player, card, def, base, share, targets, earlier, &mut |cost, least| covered(&at_least(cost, least)))
 }
 
 /// The share of a total that is the spell's mana cost (CR 601.2f) as the advice judges it, with what a rule its caster has
@@ -7189,11 +7203,11 @@ fn least_cost_parts(
     player: PlayerId,
     card: ObjectId,
     def: &CardDef,
-    base: ManaCost,
-    share: Share,
+    base: &ManaCost,
+    share: &Share,
     targets: &[Target],
     earlier: &Earlier,
-    covered: &mut dyn FnMut(ManaCost, u8) -> bool,
+    covered: &mut dyn FnMut(&ManaCost, u8) -> bool,
 ) -> bool {
     // "X can't be 0" (CR 107.3a): X at 1, and no cast at all for a cost where X could only be 0 (CR 107.3b), as `cast`
     // refuses it.
@@ -7212,11 +7226,11 @@ fn least_cost_parts(
         cost = kicked;
     }
     if let Some(optional) = def.optional_cost.filter(|_| earlier.paid) {
-        cost = cost.plus(&optional.cost.mana);
+        cost.add(&optional.cost.mana);
     }
-    cost = cost.plus(&earlier.splice);
+    cost.add(&earlier.splice);
     if let Some(extra) = def.additional_cost {
-        cost = cost.plus(&extra.mana);
+        cost.add(&extra.mana);
         // A waterbend cost (CR 701.67a-b) is mana too, its X at the least X announced (CR 107.3a).
         cost.add_generic(extra.waterbend.generic + u32::from(extra.waterbend.x) * least_x(def.x_cant_be_zero));
     }
@@ -7229,7 +7243,7 @@ fn least_cost_parts(
         .map(|c| c.cost.mana)
         .min_by_key(|m| m.mana_value())
     {
-        cost = cost.plus(&cheapest);
+        cost.add(&cheapest);
     }
     if let (Some(modal), Some(mask)) = (def.modal, earlier.modes) {
         // The modes announced, with their costs (CR 601.2b, 702.172a, 702.120a).
@@ -7242,13 +7256,13 @@ fn least_cost_parts(
         // a second blue.
         if modal.min <= 1
             && let Some(i) = costs.iter().position(|&c| {
-                finish(cx, available, player, card, def, cost.plus(&c), targets, earlier.spell.as_ref(), &mut |total, least| spell_covers(cx, available, player, card, def, &at_least(total, least), share))
+                finish(cx, available, player, card, def, &cost.plus(&c), targets, earlier.spell.as_ref(), &mut |total, least| spell_covers(cx, available, player, card, def, &at_least(total, least), share))
             })
         {
             costs.swap(0, i);
         }
         for c in costs.into_iter().take(modal.min.max(1) as usize) {
-            cost = cost.plus(&c);
+            cost.add(&c);
         }
     }
     // "Costs {1} less for each permanent sacrificed this way": as little as sacrificing every permanent that could be.
@@ -7263,9 +7277,13 @@ fn least_cost_parts(
         Some(e) => off + hand_exiles_for_less(cx, card, player, e, None).len() as u32 * u32::from(e.less_each),
         None => off,
     };
-    finish(cx, available, player, card, def, cost, targets, earlier.spell.as_ref(), &mut |mut cost, least| {
+    finish(cx, available, player, card, def, &cost, targets, earlier.spell.as_ref(), &mut |cost, least| {
+        if off == 0 {
+            return covered(cost, least);
+        }
+        let mut cost = *cost;
         cost.generic = cost.generic.saturating_sub(off);
-        covered(cost, least)
+        covered(&cost, least)
     })
 }
 
@@ -7278,10 +7296,10 @@ fn finish(
     player: PlayerId,
     card: ObjectId,
     def: &CardDef,
-    cost: ManaCost,
+    cost: &ManaCost,
     targets: &[Target],
     announced: Option<&Obj>,
-    covered: &mut dyn FnMut(ManaCost, u8) -> bool,
+    covered: &mut dyn FnMut(&ManaCost, u8) -> bool,
 ) -> bool {
     phyrexian_with_life(cx, player, cost, 0, Some(CostFor::Spell), &mut |cost, _| {
         // A face cast from the hand (an Adventure, an Omen, a half, a back face) is judged as that face (CR 715.4, 720.3a,
@@ -7297,7 +7315,7 @@ fn finish(
 /// with the life its symbols take. Paying more of them with life never asks more mana, so only which are paid with life is
 /// open: where the life covers some but not all and they are not all alike, each choice of how many of each kind is tried,
 /// and `f` holds if it holds for one. `paid` is what the cost is paid for (`payable_life_for`).
-fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u32, paid: Option<CostFor>, f: &mut dyn FnMut(ManaCost, u32) -> bool) -> bool {
+fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: &ManaCost, other_life: u32, paid: Option<CostFor>, f: &mut dyn FnMut(&ManaCost, u32) -> bool) -> bool {
     if !cost.has_phyrexian() {
         return f(cost, 0);
     }
@@ -7308,7 +7326,7 @@ fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u3
     let counts: [u32; 15] = std::array::from_fn(|k| if k < 5 { cost.phyrexian[k] } else { u32::from(cost.hybrid_phyrexian[k - 5]) });
     // The cost once `life_of` of each kind are paid with life and the rest with mana.
     let announced = |life_of: &[u32; 15]| -> ManaCost {
-        let mut out = cost;
+        let mut out = *cost;
         for c in 0..5 {
             out.symbols[Color::ALL[c].mana() as usize] += counts[c] - life_of[c];
         }
@@ -7322,7 +7340,7 @@ fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u3
     let kinds = counts.iter().filter(|&&n| n > 0).count();
     if with_life == 0 || with_life == total || kinds == 1 {
         let life_of: [u32; 15] = std::array::from_fn(|k| if with_life == 0 { 0 } else { counts[k].min(with_life) });
-        return f(announced(&life_of), 2 * with_life);
+        return f(&announced(&life_of), 2 * with_life);
     }
     // Each split of `left` symbols paid with life among the kinds from `k` on.
     fn split(counts: &[u32; 15], k: usize, left: u32, life_of: &mut [u32; 15], each: &mut dyn FnMut(&[u32; 15]) -> bool) -> bool {
@@ -7336,7 +7354,7 @@ fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u3
             split(counts, k + 1, left - here, life_of, each)
         })
     }
-    split(&counts, 0, with_life, &mut [0; 15], &mut |life_of| f(announced(life_of), 2 * with_life))
+    split(&counts, 0, with_life, &mut [0; 15], &mut |life_of| f(&announced(life_of), 2 * with_life))
 }
 
 /// Whether `player` could pay `cost` from the mana pool and what the mana abilities they could activate add (advice,
@@ -7788,7 +7806,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
                 || def.cost_choice.iter().any(|way| way.cost.mana != ManaCost::ZERO || way.cost.permanents.is_some_and(|p| p.tapped))
                 // A reduction may give the payer several distinct totals. As with a yield not stated, leave advice
                 // open rather than treating its first hybrid announcement as the only payable one.
-                || (!changers.is_empty() || def.cost_change.is_some()) && change_any(cx, &changers, player, costed, def.cost.mana, None, &[], None,
+                || (!changers.is_empty() || def.cost_change.is_some()) && change_any(cx, &changers, player, costed, &def.cost.mana, None, &[], None,
                     &mut |other, least| at_least(other, least) != cost.mana)
             {
                 return Available {
@@ -8376,7 +8394,7 @@ fn casts_with_any_mana(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId,
 /// Whether `cost` could be paid to cast `card` as `def` (advice, CR 601.2g-h): by the mana at hand that may pay for that
 /// spell (`spell_kind`), spent as though it were mana of any color or type where a static ability lets `player` do so for it
 /// (`casts_with_any_mana`, CR 609.4b).
-fn spell_covers(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: &ManaCost, share: Share) -> bool {
+fn spell_covers(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: &ManaCost, share: &Share) -> bool {
     let bending;
     let a = match waterbend_tap(def, a.tap_cap) {
         Some(tap) => {
@@ -9461,13 +9479,13 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 // Its Phyrexian symbols paid with life where the life total allows, beside the life the cost pays
                 // (CR 107.4f, 601.2b by way of 602.2b, 116.2b), as the activation announces them (`announce_life`).
                 let judge = |cost: ManaCost, life: u32| {
-                    phyrexian_with_life(cx, player, cost, life, activating(def), &mut |cost, _| a.covers_for(&any.view(&cost), &payment))
+                    phyrexian_with_life(cx, player, &cost, life, activating(def), &mut |cost, _| a.covers_for(&any.view(cost), &payment))
                 };
                 if def.special_action {
                     // Its own cost changes, each way a reduction by hybrid mana could be split (CR 118.7e) and the hybrid
                     // symbols it meets announced (CR 601.2b), as `special_action` asks them.
                     let printed = at_least_x(special_action_printed_cost(cx, id, ability, def), def.x_cant_be_zero);
-                    change_any(cx, &a.changers, player, Costed::SpecialAction(id, ability), printed, None, &[], None, &mut |c, least| judge(at_least(c, least), life))
+                    change_any(cx, &a.changers, player, Costed::SpecialAction(id, ability), &printed, None, &[], None, &mut |c, least| judge(at_least(c, least), life))
                 } else {
                     // How its Phyrexian symbols are paid is announced as it is proposed, before the total is determined (CR
                     // 118.13a, 601.2b, 601.2f) - those printed and those its own cost change makes part of its activation cost
@@ -9485,7 +9503,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                     let life = life + d.life;
                     let own = own_ways_of_paying(cx, player, id, ability, by, def, targets);
                     let proposed = owed.plus(&own);
-                    phyrexian_with_life(cx, player, proposed, life, activating(def), &mut |announced, paid| {
+                    phyrexian_with_life(cx, player, &proposed, life, activating(def), &mut |announced, paid| {
                         let life = life + paid;
                         change_any_announced(cx, &d, &a.changers, player, costed, announced, None, targets, None, &own, &mut |c, least| judge(at_least(c, least), life))
                     })
@@ -10141,11 +10159,11 @@ fn cast_limit(cx: &Cx) -> Option<u8> {
     if !cx.cards().any_cast_limit {
         return None;
     }
-    cx.s()
-        .battlefield()
-        .iter()
+    // The permanents with a limit, in battlefield order (`layers::rule_sources`).
+    layers::rule_sources(cx.cards(), cx.s(), RuleList::CastLimit.bit(), false)
+        .into_iter()
         // Every rules text a permanent has: a merged permanent's other components' too (CR 702.140e), the face up (CR 712.8d-f).
-        .flat_map(|&id| cx.cards().texts(cx.s(), cx.s().obj(id)).map(move |card| (id, cx.card(card).cast_limit)))
+        .flat_map(|id| cx.cards().texts(cx.s(), cx.s().obj(id)).map(move |card| (id, cx.card(card).cast_limit)))
         // A permanent that has lost all its abilities limits nothing (CR 613.1f).
         .filter(|&(id, n)| n > 0 && !cx.lost_all_abilities(id))
         .map(|(_, n)| n)
@@ -10223,14 +10241,15 @@ fn given<T>(
     cards: &CardTable,
     s: &GameState,
     log: &[Record],
+    kind: RuleList,
     list: fn(&'static CardDef) -> &'static [T],
     name: fn(CardId, usize) -> AbilityRef,
 ) -> Vec<Given<T>> {
     let mut all = Vec::new();
     // Of the command zone, the emblems alone (`CardTable::is_emblem`): anything else there (a commander) has these abilities
-    // function on the battlefield only (CR 113.6).
-    let emblems = s.zone(Zone::COMMAND).iter().filter(|&&id| cards.is_emblem(s.obj(id)));
-    for &id in s.battlefield().iter().chain(emblems) {
+    // function on the battlefield only (CR 113.6). Those of both whose texts list `kind`, in the order a walk of the
+    // battlefield and the command zone finds them (`layers::rule_sources`).
+    for id in layers::rule_sources(cards, s, kind.bit(), true) {
         let obj = s.obj(id);
         // A merged permanent's other components' are its own (CR 702.140e), each named by the card it is printed on.
         for (card, by) in cards.texts_linked(s, id) {
@@ -10273,7 +10292,7 @@ pub(crate) fn has_granted_way(q: &dyn Query, cards: &CardTable, card: ObjectId) 
 /// might have been given (`layers::ways_given_possible`). Then those a resolved spell or ability gave a player for a duration
 /// (`EffectKind::LastingWay`, CR 611.2a): the latter belong to the player, whatever has become of their source.
 fn granted_ways_of(cards: &CardTable, s: &GameState, log: &[Record]) -> Vec<Given<GrantedWay>> {
-    let mut all = given(cards, s, log, |d| d.granted_ways, AbilityRef::granted_way);
+    let mut all = given(cards, s, log, RuleList::GrantedWays, |d| d.granted_ways, AbilityRef::granted_way);
     if layers::ways_given_possible(cards, s) {
         for &id in s.battlefield() {
             for ability in layers::chars(cards, s, log, id).abilities.into_iter().flatten().filter(|a| a.is_delayed()) {
@@ -10304,7 +10323,7 @@ fn granted_ways_of(cards: &CardTable, s: &GameState, log: &[Record]) -> Vec<Give
 
 /// The permissions the permanents on the battlefield give to cast cards in exile (CR 601.3, 604.1).
 fn exile_casts_of(cards: &CardTable, s: &GameState, log: &[Record]) -> Vec<Given<ExileCast>> {
-    let mut all = given(cards, s, log, |d| d.exile_casts, AbilityRef::exile_cast);
+    let mut all = given(cards, s, log, RuleList::ExileCasts, |d| d.exile_casts, AbilityRef::exile_cast);
     // A card's own permission to cast it from its owner's graveyard is no permanent's to cast cards in exile by.
     all.retain(|c| c.what.from == ZoneKind::Exile);
     all
@@ -10342,7 +10361,7 @@ fn own_zone_casts(cards: &CardTable, s: &GameState, log: &[Record], card: Object
 /// resolved spell or ability gave the next spell of a player for a duration (`EffectKind::SpellAlternative`, CR 611.2c): the
 /// latter belong to the player, whatever has become of their source.
 fn spell_alternatives_of(cards: &CardTable, s: &GameState, log: &[Record]) -> Vec<Given<SpellAlternative>> {
-    let mut all = given(cards, s, log, |d| d.spell_alternatives, AbilityRef::spell_alternative);
+    let mut all = given(cards, s, log, RuleList::SpellAlternatives, |d| d.spell_alternatives, AbilityRef::spell_alternative);
     for e in &s.effects {
         if let EffectKind::SpellAlternative { card, index, words, .. } = e.kind {
             let ability = AbilityRef::lasting_spell_alternative(card, index as usize);
@@ -11008,11 +11027,11 @@ impl Route {
     }
 
     /// The mana it has the face cast for, before what the cast adds: what it names instead, or the face's mana cost.
-    fn base(&self, face: &CardDef) -> Option<ManaCost> {
+    fn base<'b>(&'b self, face: &'b CardDef) -> Option<&'b ManaCost> {
         if self.life() {
-            Some(ManaCost::ZERO)
+            Some(&ManaCost::ZERO)
         } else {
-            self.terms.instead.or(face.has_cost.then_some(face.cost))
+            self.terms.instead.as_ref().or(face.has_cost.then_some(&face.cost))
         }
     }
 }
@@ -11102,7 +11121,7 @@ impl<'a> Offer<'a> {
     /// instead of the mana cost where there is one, if the cast could be paid (advice, CR 601.2g-h): what the route adds is
     /// owed with it (CR 118.8), and the cost changes apply to it (CR 601.2f).
     #[allow(clippy::too_many_arguments)]
-    fn offer(&self, card: ObjectId, face: &'static CardDef, way: u8, route: &Route, base: ManaCost, paid_by: Option<&Given<SpellAlternative>>, options: &mut Vec<ActionOption>) {
+    fn offer(&self, card: ObjectId, face: &'static CardDef, way: u8, route: &Route, base: &ManaCost, paid_by: Option<&Given<SpellAlternative>>, options: &mut Vec<ActionOption>) {
         let (cx, player) = (self.cx, self.player);
         let a = self.available();
         // A waterbend cost the route names instead of the mana cost (CR 701.67a-b, 118.9): an untapped artifact or creature may
@@ -11119,9 +11138,10 @@ impl<'a> Offer<'a> {
         // gives, none the permission names, no bestow (CR 118.9) - for a rule of the caster's that reaches only it (CR 609.4b).
         let pays_mana_cost = paid_by.is_none() && !route.imposes() && !route.terms.waterbend && way != WAY_BESTOW;
         let share = if pays_mana_cost && self.mana_cost_rules { mana_cost_share_judged(cx, player, card, face, &face.cost) } else { NO_SHARE };
-        let mut base = base;
+        let mut base = *base;
         base.generic += u32::from(route.terms.more);
-        let base = base.plus(&route.additional.mana);
+        base.add(&route.additional.mana);
+        let base = base;
         let covered = |targets: &[Target], earlier: &Earlier| {
             // The permission that casts it says what mana may pay it (CR 609.4b).
             (if route.terms.harmonize {
@@ -11130,8 +11150,8 @@ impl<'a> Offer<'a> {
                 let harmonize = Cost { tap_to_reduce: true, ..Cost::NONE };
                 way_covered(cx, a, player, card, face, &Cost { mana: base, exile_from_graveyard: route.additional.exile_from_graveyard, ..harmonize }, &harmonize, route.any_mana())
             } else {
-                least_cost(cx, a, player, card, face, base, share, targets, earlier, &mut |least| {
-                    covers_total(cx, a, player, card, face, least, route.additional.exile_from_graveyard, route.any_mana(), share, route.terms.instead_x && !route.life())
+                least_cost(cx, a, player, card, face, &base, &share, targets, earlier, &mut |least| {
+                    covers_total(cx, a, player, card, face, least, route.additional.exile_from_graveyard, route.any_mana(), &share, route.terms.instead_x && !route.life())
                 })
             }) && added_life_payable(cx, a, player, card, face, targets, earlier)
         };
@@ -11182,7 +11202,7 @@ impl<'a> Offer<'a> {
             let flash = alternative.what.flash && !route.terms.sorcery_speed;
             let cost = alternative.what.cost.cost();
             if (instant || flash) == self.instants && can_pay_cast_parts(self.cx, card, self.player, &cost, &route.additional) {
-                self.offer(card, face, way, route, cost.mana, Some(&alternative), options);
+                self.offer(card, face, way, route, &cost.mana, Some(&alternative), options);
             }
         }
     }
@@ -11424,7 +11444,7 @@ impl<'a> Offer<'a> {
         }
         let (cx, player, a) = (self.cx, self.player, self.available());
         // Overload is an alternative cost (CR 702.96a, 118.9): no mana cost is paid.
-        if least_cost(cx, a, player, card, def, overload, NO_SHARE, &[], &Earlier::NONE, &mut |cost| covers_total(cx, a, player, card, def, cost, 0, AnyMana::No, NO_SHARE, false)) {
+        if least_cost(cx, a, player, card, def, &overload, &NO_SHARE, &[], &Earlier::NONE, &mut |cost| covers_total(cx, a, player, card, def, cost, 0, AnyMana::No, &NO_SHARE, false)) {
             options.push(ActionOption::on(ActionKind::CastSpell, card, WAY_OVERLOAD));
         }
     }
@@ -11464,7 +11484,7 @@ impl<'a> Offer<'a> {
             return;
         }
         // The Aura's target is announced with it, and the total cost follows from it (CR 601.2c, 601.2f): judged for each.
-        self.offer(card, bestow, WAY_BESTOW, route, def.bestow_cost, None, options);
+        self.offer(card, bestow, WAY_BESTOW, route, &def.bestow_cost, None, options);
     }
 
     /// A split card's aftermath half (CR 702.127a): from its owner's graveyard, by the card's own say-so, at its own speed.
@@ -11521,7 +11541,7 @@ impl<'a> Offer<'a> {
                     }
                     let a = self.available();
                     let covered = |targets: &[Target], earlier: &Earlier| {
-                        least_cost(cx, a, player, card, face, cost.mana, NO_SHARE, targets, earlier, &mut |least| covers_total(cx, a, player, card, face, least, cost.exile_from_graveyard, AnyMana::No, NO_SHARE, false))
+                        least_cost(cx, a, player, card, face, &cost.mana, &NO_SHARE, targets, earlier, &mut |least| covers_total(cx, a, player, card, face, least, cost.exile_from_graveyard, AnyMana::No, &NO_SHARE, false))
                             && added_life_payable(cx, a, player, card, face, targets, earlier)
                     };
                     let mut option = ActionOption { granted_by: Some(way.grant), ..ActionOption::on(ActionKind::CastSpell, card, way_number) };
@@ -11733,10 +11753,11 @@ fn way_covered(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &C
     // The totals retain mana but deliberately omit independent permanent costs. Emerge's reduction still reads the
     // original way's sacrifice, not those totals or an unrelated permanent cost added by the casting permission.
     // A way of its own is an alternative cost (CR 118.9): no mana cost is paid, so no share of it is kept apart.
-    least_cost_parts(cx, a, player, card, def, total.mana, NO_SHARE, &[], &Earlier::NONE, &mut |mut cost, least| {
+    least_cost_parts(cx, a, player, card, def, &total.mana, &NO_SHARE, &[], &Earlier::NONE, &mut |cost, least| {
+        let mut cost = *cost;
         cost.generic = cost.generic.saturating_sub(emerge_reduction(cx, player, card, way));
         // The mana the permission lets pay it pays it (CR 609.4b), as `cast` pays it.
-        if covers_total(cx, a, player, card, def, at_least(cost, least), total.exile_from_graveyard, any, NO_SHARE, false) {
+        if covers_total(cx, a, player, card, def, &at_least(&cost, least), total.exile_from_graveyard, any, &NO_SHARE, false) {
             return true;
         }
         way.tap_to_reduce
@@ -11744,7 +11765,7 @@ fn way_covered(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &C
                 let without = available_without(cx, player, Some(creature), ManaWindow::Payment);
                 let mut reduced = cost;
                 reduced.generic = reduced.generic.saturating_sub(reduction_of(cx, creature));
-                covers_total(cx, &without, player, card, def, at_least(reduced, least), total.exile_from_graveyard, any, NO_SHARE, false)
+                covers_total(cx, &without, player, card, def, &at_least(&reduced, least), total.exile_from_graveyard, any, &NO_SHARE, false)
             })
     })
 }
@@ -11771,7 +11792,7 @@ fn choose_reducer(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Cost, 
     // hybrid symbols are announced (CR 118.7e, 601.2b), asked after it, comes to the same generic mana, or it is unsettled
     // too. The least the total may come to (Trinisphere) is applied after the reduction (CR 601.2f), so not here.
     let (mut most, mut fewest) = (0u32, u32::MAX);
-    change_any(cx, &cost_change_sources(cx), player, Costed::Spell(source), cost.mana, None, &[], None, &mut |c, _least| {
+    change_any(cx, &cost_change_sources(cx), player, Costed::Spell(source), &cost.mana, None, &[], None, &mut |c, _least| {
         most = most.max(c.generic);
         fewest = fewest.min(c.generic);
         false
@@ -11891,9 +11912,9 @@ fn waterbend_tap(def: &CardDef, routed: u32) -> Option<TapFor> {
 /// `routed_x`: the cost the permission it is cast by names instead of its mana cost is an {X} that permission defines
 /// (`CastTerms::instead_x`, Hama's).
 #[allow(clippy::too_many_arguments)]
-fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: ManaCost, exiled: u8, any: AnyMana, share: Share, routed_x: bool) -> bool {
+fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: &ManaCost, exiled: u8, any: AnyMana, share: &Share, routed_x: bool) -> bool {
     let no_mana = def.keywords.has(Keyword::CantSpendManaToCast);
-    let x_cost = spell_x_cost(def, &cost, routed_x);
+    let x_cost = spell_x_cost(def, cost, routed_x);
     let with = pay_with(cx, &a.grantors, player, card, def, face_of(cx, card, def));
     // How much of the generic mana waterbend's taps may pay (CR 701.67a-b): the card's own waterbend cost's and the one the
     // permission it is cast by names instead of the mana cost (`a.tap_cap`, Hama's).
@@ -11909,13 +11930,24 @@ fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &
     };
     let any = any.max(casts_with_any_mana(cx, a, player, card, def));
     // The mana cost's share as a rule that reaches only it lets it be paid (CR 609.4b, 601.2f).
-    let as_paid = |cost: ManaCost| as_paid_on(any, share.0, &share.1, &cost);
+    let as_paid = |cost: &ManaCost| as_paid_on(any, share.0, &share.1, cost);
     // Assist (CR 702.132a): another player may pay generic mana of it - as much as the one who could pay the most.
-    let cost = if with.assist && !no_mana && cost.generic > 0 { ManaCost { generic: cost.generic - assist_could_pay(cx, player, card, def, cost.generic, x_cost), ..cost } } else { cost };
+    let assisted;
+    let cost = if with.assist && !no_mana && cost.generic > 0 {
+        assisted = ManaCost { generic: cost.generic - assist_could_pay(cx, player, card, def, cost.generic, x_cost), ..*cost };
+        &assisted
+    } else {
+        cost
+    };
     if !with.any() && !no_mana {
-        return a.covers_for(&as_paid(cost), &spell_kind(cx, a, player, card, def, x_cost));
+        let kind = spell_kind(cx, a, player, card, def, x_cost);
+        // Paid as it is, where no rule lets other mana pay it (`as_paid_on`): judged uncopied.
+        if any == AnyMana::No && (share.0 == AnyMana::No || !any_type_part(&share.1)) {
+            return a.covers_for(cost, &kind);
+        }
+        return a.covers_for(&as_paid(cost), &kind);
     }
-    let mut cost = cost;
+    let mut cost = *cost;
     let mut generic: u32 = 0;
     if with.delve {
         let gy = cx.s().zone(Zone::graveyard(player)).iter().filter(|&&c| c != card).count();
@@ -11946,7 +11978,7 @@ fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &
     } else {
         a
     };
-    let covers = |cost: ManaCost| if no_mana { cost.is_zero() } else { a.covers_for(&as_paid(cost), &spell_kind(cx, a, player, card, def, x_cost)) };
+    let covers = |cost: ManaCost| if no_mana { cost.is_zero() } else { a.covers_for(&as_paid(&cost), &spell_kind(cx, a, player, card, def, x_cost)) };
     if covers(ManaCost { generic: cost.generic.saturating_sub(generic), ..cost }) {
         return true;
     }
@@ -13187,7 +13219,7 @@ fn cast(
     }
     // CR 601.2f: "once the total cost is determined, any effects that directly affect the total cost are applied" - the least
     // it may come to (Trinisphere), after every increase and reduction, before the total is locked in and paid.
-    cost.mana = at_least(cost.mana, least);
+    cost.mana = at_least(&cost.mana, least);
     // CR 701.67b: the tapping pays only the generic mana of the waterbend cost, whatever else the total has.
     let waterbend = def.kicker.filter(|k| k.waterbend).map_or(0, |k| k.cost.generic * item.kicked)
         + extra.waterbend.generic
@@ -13914,7 +13946,7 @@ fn could_pay_cast(cx: &Cx, card: ObjectId, player: PlayerId, face: &'static Card
     let asker = Asker { instance: None, source: card, controller: player, by: None, spell: true };
     let mut option = ActionOption::on(ActionKind::CastSpell, card, 0);
     let covered = |targets: &[Target], earlier: &Earlier| {
-        least_cost(cx, &a, player, card, face, base, share, targets, earlier, &mut |least| covers_total(cx, &a, player, card, face, least, 0, any, share, terms.instead_x && terms.instead.is_some()))
+        least_cost(cx, &a, player, card, face, &base, &share, targets, earlier, &mut |least| covers_total(cx, &a, player, card, face, least, 0, any, &share, terms.instead_x && terms.instead.is_some()))
             && added_life_payable(cx, &a, player, card, face, targets, earlier)
     };
     offer_costed(cx, &a, &asker, face, base.x, false, &mut option, covered)
@@ -14601,7 +14633,7 @@ fn announce_twobrids_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: 
                 }
                 rest.hybrid_phyrexian_as_mana();
                 match costed {
-                    Some(costed) => change_any(cx, &changers, player, costed, rest, None, &[], None, &mut |total, least| {
+                    Some(costed) => change_any(cx, &changers, player, costed, &rest, None, &[], None, &mut |total, least| {
                         announcement_affordable(cx, player, source, &any.view(&at_least(total, least)), purpose)
                     }),
                     None => announcement_affordable(cx, player, source, &any.view(&rest), purpose),
@@ -14714,7 +14746,7 @@ fn announce_order(cx: &mut Cx, player: PlayerId, source: ObjectId, costed: Coste
     for lost in order_losses(&first, &effects, split) {
         let mut total = reduced_in_order(first, &less, &d.colored, lost, d.discount);
         total.generic = total.generic.saturating_sub(off);
-        let total = if pending_emerge { total } else { at_least(total, d.least) };
+        let total = if pending_emerge { total } else { at_least(&total, d.least) };
         if !totals.iter().any(|(t, _)| *t == total) {
             totals.push((total, lost));
         }
@@ -15599,7 +15631,7 @@ fn activate(
     (mana, added_life) = {
         // The own change's symbols are in `mana` as announced above, so they are not added again (`change_parts_announced`).
         let (cost, life, least) = change_parts_announced(cx, &changers, player, Costed::Ability(source, ability, by), mana, None, &targets, &split, &own_ways, 0);
-        (at_least(cost, least), life)
+        (at_least(&cost, least), life)
     };
     if added_life > 0 && !life_payable_fed(cx, player, life + added_life + whole.life, paid, || mana_feed(cx, player)) {
         return Err(Stop::Cancel);
@@ -15852,7 +15884,7 @@ fn special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Abil
     announce_hybrids(cx, player, source, costed, &mut printed, &[], AnyMana::No)?;
     let split = announce_reduction(cx, player, source, costed, &printed, &[], AnyMana::No)?;
     let (mana, _, least) = change_parts_split(cx, &cost_change_sources(cx), player, costed, printed, None, &[], &split, 0);
-    let mana = at_least(mana, least);
+    let mana = at_least(&mana, least);
     let counter = choose_counter_kind(cx, player, source, &whole)?;
     if mana != ManaCost::ZERO {
         pay_mana_with(cx, player, source, mana, &Helpers { purpose: special_action_paying(cx, source, ability, def), ..Helpers::NONE })?;
@@ -16215,7 +16247,7 @@ fn activate_mana_as(
     let split = announce_reduction(cx, player, source, costed, &mana, &[], AnyMana::No)?;
     let changers = cost_change_sources(cx);
     let (total, added_life, least) = change_parts_split(cx, &changers, player, costed, mana, None, &[], &split, 0);
-    mana = at_least(total, least);
+    mana = at_least(&total, least);
     let life = life + added_life;
     // Its life is paid with the rest of its cost (CR 601.2h by way of 602.2b, 605.3a), after the mana abilities activated
     // to pay its mana, which may gain life first (CR 601.2g: The Great Henge's for Standing Stones's {1}): taken back now
@@ -20749,13 +20781,13 @@ mod tests {
     #[test]
     fn a_least_total_is_made_up_with_generic_mana_and_keeps_the_colored_symbols() {
         // CR 601.2f, Trinisphere: {B} comes to {2}{B}, {1}{B} to {2}{B}, {0} to {3}.
-        assert_eq!(at_least(mana("{B}"), 3), mana("{2}{B}"));
-        assert_eq!(at_least(mana("{1}{B}"), 3), mana("{2}{B}"));
-        assert_eq!(at_least(ManaCost::ZERO, 3), mana("{3}"));
+        assert_eq!(at_least(&mana("{B}"), 3), mana("{2}{B}"));
+        assert_eq!(at_least(&mana("{1}{B}"), 3), mana("{2}{B}"));
+        assert_eq!(at_least(&ManaCost::ZERO, 3), mana("{3}"));
         // A total of three or more is left as it is, and no least (0) changes nothing.
-        assert_eq!(at_least(mana("{W}{U}{B}"), 3), mana("{W}{U}{B}"));
-        assert_eq!(at_least(mana("{5}{R}"), 3), mana("{5}{R}"));
-        assert_eq!(at_least(mana("{U}"), 0), mana("{U}"));
+        assert_eq!(at_least(&mana("{W}{U}{B}"), 3), mana("{W}{U}{B}"));
+        assert_eq!(at_least(&mana("{5}{R}"), 3), mana("{5}{R}"));
+        assert_eq!(at_least(&mana("{U}"), 0), mana("{U}"));
     }
 
     /// What `fixed` mana and the choosing sources `complex` could pay, as the advice counts it.
