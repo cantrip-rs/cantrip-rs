@@ -329,6 +329,71 @@ public sealed partial class MainPage
 
     // --- Paying ---
 
+    /// <summary>
+    /// The mana is covered, but the life the cost asks besides is more than the player can pay now (CR 119.4): the window to
+    /// activate mana abilities stays open (CR 601.2g) for one that gains life first, and Done has the cost refused and the
+    /// action taken back (CR 601.2h).
+    /// </summary>
+    private void FillLifeShort(GameClient client, PayCostsPromptMessage prompt, string name)
+    {
+        int have = client.View?.Players.FirstOrDefault(player => player.Seat == client.ActingSeat)?.Life ?? 0;
+        string shortOf = have < prompt.Life
+            ? $"the {prompt.Life} life is more than your {have}"
+            : $"you can't pay the {prompt.Life} life now";
+        const string gain = "activate a mana ability that gains life first";
+
+        // What Done leads to: the payment refuses the life, and what it pays for is taken back (CR 601.2h, 733.1) - a cost to
+        // attack or block takes the declaration back, which is made again (CR 508.1j, 509.1f).
+        string undone;
+        if (prompt.Attackers.Count > 0 || prompt.Blockers.Count > 0)
+        {
+            bool attacking = prompt.Attackers.Count > 0;
+            List<ViewHandle> creatures = attacking ? prompt.Attackers : prompt.Blockers;
+            string who = creatures.Count == 1 ? client.Object(creatures[0])?.Name ?? "1 creature" : $"{creatures.Count} creatures";
+            string declaration = attacking ? "attackers" : "blockers";
+            undone = $"{declaration} are declared again";
+            Prompt(
+                $"Pay {prompt.Total} and {prompt.Life} life to {(attacking ? "attack" : "block")} with {who}",
+                $"{name} asks it  ·  your pool covers {prompt.Total}  ·  {shortOf}  ·  {gain}  ·  Done declares {declaration} again");
+        }
+        else
+        {
+            // An X spell's mana is paid at the X it was cast with (CR 601.2b, 107.3): the one this page announced for it.
+            string x = !prompt.HasX
+                ? string.Empty
+                : _announcedX is { } announced && announced.Spell == prompt.Spell
+                    ? $"  ·  cast with X = {announced.X}"
+                    : "  ·  cast with the X announced";
+            undone = $"{name} is taken back";
+            Prompt(
+                $"Pay for {name}",
+                $"your pool covers {prompt.Total}{x}  ·  {shortOf}  ·  {gain}  ·  Done takes {name} back");
+        }
+
+        if (_actions.Confirm is { } done)
+        {
+            _pass = () => Send(client, AnswerFor(done));
+            AddButton("Done", () => Send(client, AnswerFor(done))).Tooltip =
+                $"Pay as it stands: the {prompt.Life} life can't be paid, so {undone}" + Suffix(PassKey);
+        }
+
+        if (_actions.Cancel is { } cancel)
+        {
+            AddCancelButton(() => Send(client, AnswerFor(cancel)));
+        }
+    }
+
+    /// <summary>
+    /// Whether this payment is the window to activate mana abilities kept open with its mana covered (CR 601.2g): the server
+    /// keeps one open so only while the life the cost asks besides is more than the player can pay. One where no mana may be
+    /// spent always owes its mana, and the steps of assist are drawn as their own.
+    /// </summary>
+    private static bool LifeShort(PayCostsPromptMessage prompt, bool owing) =>
+        prompt.ManaAbilities && !owing && !prompt.SpendsNoMana && prompt.Life > 0 && prompt.AssistStep.Length == 0;
+
+    /// <summary>The X this page last announced, and for which spell: what an X spell's payment is made at (CR 601.2b).</summary>
+    private (ViewHandle Spell, int X)? _announcedX;
+
     private void FillPayment(GameClient client, PayCostsPromptMessage prompt)
     {
         string name = client.Object(prompt.Spell)?.Name ?? "the spell";
@@ -345,6 +410,16 @@ public sealed partial class MainPage
         if (prompt.AnnouncesXOrKicks)
         {
             FillAnnouncement(client, prompt, name);
+            return;
+        }
+
+        // The chance to activate mana abilities kept open with the mana covered (CR 601.2g), for any payment - a spell's, X or
+        // not, an ability's, a cost to attack or block: the server keeps it open only while the life the cost asks besides is
+        // more than the player can pay (CR 119.4), since a mana ability activated now may gain life before it is paid (CR
+        // 601.2h: The Great Henge's). Closing it with the life still short has the payment refuse it.
+        if (LifeShort(prompt, owing))
+        {
+            FillLifeShort(client, prompt, name);
             return;
         }
 
@@ -639,7 +714,11 @@ public sealed partial class MainPage
         int x = Announced(prompt);
         bool kickerPaid = Announcement.KickerPaid(prompt, x);
         string total = Announcement.TotalAt(prompt, x);
-        Action? announce = _actions.Confirm is null ? null : () => Send(client, new AnnounceAnswer { Value = x });
+        Action? announce = _actions.Confirm is null ? null : () =>
+        {
+            _announcedX = (prompt.Spell, x);
+            Send(client, new AnnounceAnswer { Value = x });
+        };
         Action? lower = x > prompt.LeastAnnounced ? () => StepAnnounced(prompt, x - 1) : null;
         Action? raise = x < prompt.MostAnnounced ? () => StepAnnounced(prompt, x + 1) : null;
 

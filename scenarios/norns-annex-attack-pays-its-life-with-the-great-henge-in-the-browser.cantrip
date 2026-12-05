@@ -1,0 +1,83 @@
+# Norn's Annex's cost to attack (CR 508.1d, 508.1h-j; CR 107.4f) with Bot1 at 2 life: two Ornithopters attack, one {W/P}
+# chosen to be paid with 2 life and the other with {W}. Mana Confluence makes the {W} for 1 life, so the pool covers the mana
+# and Bot1 is at 1 - less than the 2 life, which is paid after the mana abilities (CR 508.1i-j, 601.2g-h). The window to
+# activate them stays open, and the page says so truly: the mana is covered, the 2 life is more than the 1 Bot1 has, a mana
+# ability that gains life may be activated first, and Done has the attackers declared again. Bot1 clicks The Great Henge
+# ("{T}: Add {G}{G}. You gain 2 life."), goes to 3, and pays the 2, leaving 1.
+# Browser: declare the attack, choose the life, tap Mana Confluence, read the open window's caption, then click The Great
+# Henge.
+# Browser
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Mana Confluence
+Ornithopter
+Ornithopter
+Black Lotus
+Black Lotus
+Black Lotus
+The Great Henge
+Island x10
+
+[Bot2 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Norn's Annex
+Plains
+Plains
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Mana Confluence.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Great Henge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Norn's Annex.Cast
+Bot2.Modes()
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot1.Attack(Ornithopter#1; Ornithopter#2)
+Bot1.Modes(1)
+Bot1.Battlefield.Mana Confluence.Activate(Color: White)
+? Client.Bot1.Prompt.Title = Pay {W} and 2 life to attack with 2 creatures
+? Client.Bot1.Prompt.Detail = Norn's Annex asks it  ·  your pool covers {W}  ·  the 2 life is more than your 1  ·  activate a mana ability that gains life first  ·  Done declares attackers again
+Bot1.Battlefield.The Great Henge.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 1
+Bot2.Life = 20
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#2.Tapped = true
+Bot1.Battlefield.Mana Confluence.Tapped = true
+Bot1.Battlefield.The Great Henge.Tapped = true

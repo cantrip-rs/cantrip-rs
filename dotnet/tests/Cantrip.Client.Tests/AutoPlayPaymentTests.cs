@@ -47,6 +47,29 @@ public sealed class AutoPlayPaymentTests
     }
 
     /// <summary>
+    /// The window kept open with the mana covered, for the life the cost asks beyond what the seat can pay (CR 119.4,
+    /// 601.2g-h: War Room's 5 life at 4): closing it would only have the action taken back, and which mana ability would gain
+    /// the life is not said, so the bot gives the action up - and does not choose it again this step.
+    /// </summary>
+    [Fact]
+    public void Gives_up_when_the_mana_is_covered_but_the_life_is_not()
+    {
+        var prompt = new PayCostsPromptMessage
+        {
+            ManaAbilities = true,
+            Total = "{3}",
+            Life = 5,
+            Options =
+            [
+                new ActionOptionMessage { Kind = ActionKindView.ActivateAbility, Source = new ViewHandle(2), Produces = [ManaTypeView.Green] },
+                new ActionOptionMessage { Kind = ActionKindView.ConfirmCasting },
+                new ActionOptionMessage { Kind = ActionKindView.CancelCasting },
+            ],
+        };
+        Assert.Equal(ActionKindView.CancelCasting, AutoPlay.Pay(prompt).Kind);
+    }
+
+    /// <summary>
     /// The announcement of X (CR 601.2b), which comes before the targets and offers nothing to pay with: the bot steps
     /// to the most the server says it could pay for, then announces it, and never answers with mana.
     /// </summary>

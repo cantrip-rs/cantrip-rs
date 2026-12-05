@@ -430,6 +430,15 @@ public static class AutoPlay
                 return activate;
             }
 
+            // The mana is covered and the window is still open: the server keeps it so only while the life the cost asks
+            // besides is more than can be paid (CR 119.4, 601.2g-h), for a mana ability that gains life first. Which one would
+            // is not said, and closing it would only have the action taken back, so it is given up - which also keeps a seat
+            // from choosing the same action again this step.
+            if (!prompt.SpendsNoMana && !Owing(prompt) && prompt.Life > 0)
+            {
+                return prompt.GiveUp();
+            }
+
             return prompt.Options.FirstOrDefault(option => option.Kind == ActionKindView.ConfirmCasting) is { } done
                 ? Answer(done) : prompt.GiveUp();
         }

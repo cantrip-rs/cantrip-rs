@@ -1,0 +1,60 @@
+# Disintegrate (X = 1) at Terror of the Peaks, whose "Spells your opponents cast that target Terror of the Peaks cost an
+# additional 3 life to cast" makes the total {1}{R} and 3 life (CR 118.8, 601.2f), with Bot1 at 2 and {R}{G} already in
+# its pool. The pool covers the mana, but the life is paid after the mana abilities (CR 601.2g-h), so the window to
+# activate them stays open, and the page says so truly: the spell is being cast with X = 1, the mana is covered, the 3 life
+# is more than the 2 Bot1 has, a mana ability that gains life may be activated first, and Done takes Disintegrate back.
+# Bot1 clicks The Great Henge ("{T}: Add {G}{G}. You gain 2 life."), goes to 4, and pays the 3, leaving 1; Terror takes 1.
+# Browser: cast Disintegrate with X = 1, read the open window's caption, then click The Great Henge.
+# Browser
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Island
+Black Lotus
+Show and Tell
+The Great Henge
+Mox Emerald
+Mox Ruby
+Disintegrate
+Island x10
+
+[Bot2 Deck]
+Terror of the Peaks
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(The Great Henge)
+Bot2.Choose(Terror of the Peaks)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}{G}
+? Bot1.Life = 2
+Bot1.Hand.Disintegrate.Cast(Bot2.Battlefield.Terror of the Peaks; X: 1)
+Bot1.Choose(Confirm X)
+? Client.Bot1.Prompt.Title = Pay for Disintegrate
+? Client.Bot1.Prompt.Detail = your pool covers {X}{1}{R}  ·  cast with X = 1  ·  the 3 life is more than your 2  ·  activate a mana ability that gains life first  ·  Done takes Disintegrate back
+Bot1.Battlefield.The Great Henge.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 1
+Bot1.Battlefield.The Great Henge.Tapped = true
+Bot2.Battlefield.Terror of the Peaks.Damage = 1
+Bot1.Graveyard = Disintegrate; Show and Tell; Black Lotus

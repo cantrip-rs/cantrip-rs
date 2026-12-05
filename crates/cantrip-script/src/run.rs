@@ -1153,10 +1153,10 @@ impl<'s> Run<'s> {
         }
         // A window the engine keeps open, its mana covered, for the life the cost asks beyond the life total (a mana ability
         // activated now may gain it before it is paid, CR 601.2g-h): a mana ability the line under the cursor activates and
-        // the window offers is activated in it.
+        // the window offers is activated in it, the checks before it (of what the window shows) read there.
         if let RequestKind::PayCosts { life, .. } = &request.kind
             && i64::from(*life) > i64::from(self.game.state.player(request.player).life)
-            && let Some(ScriptStep::Action(step)) = self.current()
+            && let Some(ScriptStep::Action(step)) = self.script.steps[self.cursor..].iter().find(|s| !matches!(s, ScriptStep::Check { .. }))
             && step.verb == ScriptVerb::Activate
             && player_of(step.bot) == request.player
             && self.names_only_mana_abilities(step)
