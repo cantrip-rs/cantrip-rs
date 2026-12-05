@@ -1,0 +1,74 @@
+# Curious Altisaur's "Whenever a Dinosaur you control deals combat damage to a player, draw a card." triggers once for
+# each Dinosaur Bot1 controls that deals combat damage to a player (CR 510.2, 603.2c: "a Dinosaur", not "one or more").
+# On turn 3 four creatures connect at once: the Altisaur itself, Nest Robber (another Dinosaur, cast with haste),
+# Universal Automaton (a changeling, so a Dinosaur too, CR 702.73a) and Memnite (a Construct, which must not count) -
+# three triggers, three draws. On turn 2 Bot2's own Nest Robber, a Dinosaur Bot1 doesn't control, hits Bot1 and Bot1
+# draws nothing. Vigilance (CR 702.20b): the Altisaur attacks and stays untapped while Memnite taps. The cost is paid
+# with exactly four mana and nothing is left.
+# Curious Altisaur {3}{G}: Creature — Dinosaur 2/5
+#   Reach, vigilance
+#   Whenever a Dinosaur you control deals combat damage to a player, draw a card.
+
+[Bot1 Deck]
+Curious Altisaur
+Black Lotus
+Mox Emerald
+Mox Ruby
+Universal Automaton
+Memnite
+Nest Robber
+Forest x20
+
+[Bot2 Deck]
+Nest Robber
+Mox Ruby
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Curious Altisaur.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+# Bot2's Dinosaur deals combat damage to Bot1: not one Bot1 controls, so no draw.
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Nest Robber.Cast
+Bot2.Pass
+Bot2.Attack(Nest Robber > Bot1)
+[T2 Bot2.Main2]
+? Bot1.Life = 18
+? Bot1.Hand.Count = 1
+# Turn 3: Nest Robber (haste) joins; four creatures connect at once, three of them Dinosaurs.
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nest Robber.Cast
+Bot1.Pass
+Bot1.Attack(Curious Altisaur > Bot2; Universal Automaton > Bot2; Nest Robber > Bot2; Memnite > Bot2)
+? Bot1.Battlefield.Curious Altisaur.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Curious Altisaur.Power = 2
+Bot1.Battlefield.Curious Altisaur.Toughness = 5

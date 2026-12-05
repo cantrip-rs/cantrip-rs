@@ -1,0 +1,92 @@
+# Curious Altisaur draws only for combat damage to a player (CR 510.2, 603.2): here every other kind of damage a Dinosaur
+# Bot1 controls deals goes by with no draw. Rampaging Ferocidon (a Dinosaur) deals noncombat damage to Bot1 as the
+# Altisaur enters and to Bot2 as Bot2's two creatures enter; on turn 3 the Ferocidon deals combat damage to Ashiok, a
+# planeswalker, and the Altisaur combat damage to the Grizzly Bears blocking it; on turn 4 the Altisaur blocks Aven
+# Skirmisher, a flyer (reach, CR 702.17b), and deals combat damage to it. Bot1's hand holds only its turn-3 draw.
+# Its cost: six mana with no green cannot cast it; three non-green and one green pay it exactly, nothing left.
+# Curious Altisaur {3}{G}: Creature — Dinosaur 2/5
+#   Reach, vigilance
+#   Whenever a Dinosaur you control deals combat damage to a player, draw a card.
+
+[Bot1 Deck]
+Curious Altisaur
+Rampaging Ferocidon
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Forest x20
+
+[Bot2 Deck]
+Ashiok, Dream Render
+Grizzly Bears
+Aven Skirmisher
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+# Six mana and none of it green: no {G}, no cast.
+! Bot1.Hand.Curious Altisaur.Cast(Mana: short)
+Bot1.Hand.Rampaging Ferocidon.Cast
+Bot1.Pass
+# Three non-green mana left and a Forest's {G}: exactly {3}{G}.
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Curious Altisaur.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ashiok, Dream Render.Cast
+Bot2.Pass
+Bot2.Hand.Aven Skirmisher.Cast
+Bot2.Pass
+[T2 Bot2.End]
+? Bot1.Life = 19
+? Bot2.Life = 18
+? Bot1.Hand.Count = 0
+[T3 Bot1.Main1]
+Bot1.Attack(Curious Altisaur > Bot2; Rampaging Ferocidon > Ashiok, Dream Render)
+Bot2.Block(Grizzly Bears > Curious Altisaur)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ashiok, Dream Render.Counters.Loyalty = 2
+? Bot1.Hand.Count = 1
+[T4 Bot2.Main1]
+Bot2.Attack(Aven Skirmisher > Bot1)
+Bot1.Block(Curious Altisaur > Aven Skirmisher)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Life = 19
+Bot2.Life = 18
+Bot2.Graveyard = Aven Skirmisher; Grizzly Bears; Black Lotus
