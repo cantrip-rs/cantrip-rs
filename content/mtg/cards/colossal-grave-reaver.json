@@ -1,0 +1,11 @@
+{
+  "name": "Colossal Grave-Reaver",
+  "manaCost": "{6}{B}{G}",
+  "type": "Creature — Dragon",
+  "power": 7,
+  "toughness": 6,
+  "oracleText": "Flying\nWhenever this creature enters or attacks, mill three cards.\nWhenever one or more creature cards are put into your graveyard from your library, put one of them onto the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}

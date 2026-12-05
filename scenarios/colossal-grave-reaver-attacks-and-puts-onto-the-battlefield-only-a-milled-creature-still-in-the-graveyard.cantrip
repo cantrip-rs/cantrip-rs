@@ -1,0 +1,86 @@
+# Colossal Grave-Reaver attacks and mills exactly three cards (CR 701.17a): Grizzly Bears, Elite Vanguard and an Island,
+# Devoted Hero under them staying on top of the library. With the creature-card trigger on the stack, Bot2's Scavenging
+# Ooze exiles Grizzly Bears from Bot1's graveyard. As the trigger resolves, "one of them" is chosen among the cards of its
+# batch still in the graveyard: Grizzly Bears in exile is a new object, no longer one of them (CR 400.7, 608.2h), so Elite
+# Vanguard is the one put onto the battlefield. On turn 5 it attacks again and mills Eager Cadet and two Islands: a
+# lone creature card is "one or more" and triggers it (the stack holds the trigger); the Ooze exiles Eager Cadet in
+# response, and the trigger has none of them left to put onto the battlefield. The enter trigger
+# milled three Islands on turn 1, triggering nothing.
+
+[Bot1 Deck]
+Colossal Grave-Reaver
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x4
+Grizzly Bears
+Elite Vanguard
+Island
+Devoted Hero
+Eager Cadet
+Island x12
+
+[Bot2 Deck]
+Scavenging Ooze
+Forest
+Mox Emerald
+Mox Jet
+Island x4
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Colossal Grave-Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Scavenging Ooze.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Colossal Grave-Reaver > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Grizzly Bears)
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield =Colossal Grave-Reaver; Elite Vanguard; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+? Bot1.Library.Top = Devoted Hero
+[T5 Bot1.Main1]
+Bot1.Attack(Colossal Grave-Reaver > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack = Colossal Grave-Reaver
+Bot1.Pass
+Bot2.Battlefield.Scavenging Ooze.Activate(Bot1.Graveyard.Eager Cadet)
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Colossal Grave-Reaver; Elite Vanguard; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Exile = Eager Cadet; Grizzly Bears
+Bot1.Graveyard = Island; Island; Island; Island; Island; Island; Black Lotus
+Stack.Count = 0

@@ -1,0 +1,56 @@
+# Colossal Grave-Reaver enters and mills exactly three cards: Grizzly Bears, an Island and Elite Vanguard - the
+# Devoted Hero under them stays in the library. The two creature cards reach the graveyard together, so "one or more
+# creature cards are put into your graveyard from your library" triggers once (the 2025-04-04 ruling), and it puts one
+# of them - the one its controller chooses, Elite Vanguard, not the first - onto the battlefield, untapped, under Bot1's
+# control; choosing none is refused, since the put is not optional. Grizzly Bears stays in the graveyard (CR 701.17a,
+# 603.2c, 608.2h, 110.2a). The cost is paid exactly: {6}{B}{G} from eight mana leaves the pool empty.
+# Colossal Grave-Reaver {6}{B}{G}: Creature — Dragon 7/6
+#   Flying
+#   Whenever this creature enters or attacks, mill three cards.
+#   Whenever one or more creature cards are put into your graveyard from your library, put one of them onto the battlefield.
+
+[Bot1 Deck]
+Colossal Grave-Reaver
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Grizzly Bears
+Island
+Elite Vanguard
+Devoted Hero
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Colossal Grave-Reaver.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Elite Vanguard)
+
+[Expect]
+Bot1.Battlefield.Colossal Grave-Reaver.Keywords = Flying
+Bot1.Battlefield.Colossal Grave-Reaver.Power = 7
+Bot1.Battlefield.Colossal Grave-Reaver.Toughness = 6
+Bot1.Battlefield.Elite Vanguard.Tapped = false
+Bot1.Battlefield = Colossal Grave-Reaver; Elite Vanguard; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Island; Grizzly Bears; Black Lotus
+Bot1.Library.Count = 11

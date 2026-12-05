@@ -1,0 +1,57 @@
+# Colossal Grave-Reaver's cost is {6}{B}{G}: eight mana with green but no black does not cast it (Bot1, turn 1), nor
+# does eight mana with black but no green (Bot2, turn 2). Every source is tapped first, so only the pool could pay.
+
+[Bot1 Deck]
+Colossal Grave-Reaver
+Black Lotus
+Sol Ring
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Colossal Grave-Reaver
+Black Lotus
+Sol Ring
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{U}{R}{R}{R}{G}{C}{C}
+! Bot1.Hand.Colossal Grave-Reaver.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+? Bot2.Mana = {W}{U}{B}{R}{R}{R}{C}{C}
+! Bot2.Hand.Colossal Grave-Reaver.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand = Colossal Grave-Reaver
+Bot2.Hand = Colossal Grave-Reaver; Island
