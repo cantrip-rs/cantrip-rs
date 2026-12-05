@@ -1,0 +1,93 @@
+# Ancient Brass Dragon's X is the result of each roll (CR 706.2, 603.12). On T2 Bot2's Brain Freeze mills Bot1's Llanowar Elves
+# (1) and its storm copy Bot2's own. On T3 the d20 shows 1: the two Elves together (total 2, X + 1) are refused, and Bot1 chooses
+# no target at all, which "any number" allows (CR 601.2c) though either Elves alone would fit: both stay in the graveyards. On T5
+# the d20 shows 2, and the same two Elves (total 2, exactly the new X) are chosen. In response Bot2's Ghost Vacuum exiles Bot1's
+# Elves: as the ability resolves that target is illegal (CR 608.2b) and is skipped, and Bot2's Elves still enters under Bot1's
+# control.
+
+[Bot1 Deck]
+Ancient Brass Dragon
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Swamp
+Llanowar Elves
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Brain Freeze
+Ghost Vacuum
+Plains
+Plains
+Plains
+Plains
+Llanowar Elves
+Plains
+Plains
+Plains x20
+
+[Dice]
+1; 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancient Brass Dragon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Brain Freeze.Cast(Bot1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot2.Hand.Ghost Vacuum.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Swamp; Swamp; Llanowar Elves; Black Lotus
+? Bot2.Graveyard = Brain Freeze; Plains; Plains; Llanowar Elves; Black Lotus
+Bot1.Attack(Ancient Brass Dragon > Bot2)
+[T3 Bot1.Damage]
+! Bot1.Target(Bot1.Graveyard.Llanowar Elves; Bot2.Graveyard.Llanowar Elves)
+Bot1.Target()
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Swamp; Swamp; Llanowar Elves; Black Lotus
+? Bot2.Graveyard = Brain Freeze; Plains; Plains; Llanowar Elves; Black Lotus
+? Bot2.Life = 13
+[T5 Bot1.Main1]
+Bot1.Attack(Ancient Brass Dragon > Bot2)
+[T5 Bot1.Damage]
+Bot1.Target(Bot1.Graveyard.Llanowar Elves; Bot2.Graveyard.Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Ghost Vacuum.Activate(Bot1.Graveyard.Llanowar Elves)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Bot1.DiceRolled = d20: 1; d20: 2
+Bot1.Battlefield.Llanowar Elves.SummoningSick = true
+Exile = Llanowar Elves
+Bot1.Graveyard = Swamp; Swamp; Black Lotus
+Bot2.Graveyard = Brain Freeze; Plains; Plains; Black Lotus
+Bot2.Battlefield.Ghost Vacuum.Tapped = true

@@ -1,0 +1,97 @@
+# Ancient Brass Dragon: "Whenever this creature deals combat damage to a player, roll a d20. When you do, put any number of
+# target creature cards with total mana value X or less from graveyards onto the battlefield under your control, where X is
+# the result."
+#
+# Its cost is {5}{B}{B}: seven mana with one black (Black Lotus for blue, four Moxen) can't cast it; a Swamp's black added, it
+# is cast with four blue and the red for the generic and the white is left. On T2 Bot2's Brain Freeze (its second spell, after
+# Black Lotus) mills Bot1's Grizzly Bears (2), Llanowar Elves (1) and a Swamp, and its storm copy mills Bot2's own Soul Warden
+# (1), Llanowar Elves (1) and a Plains; Bot2's graveyard also holds its sacrificed Black Lotus (0) and Brain Freeze. On T3 the
+# flier deals 7 to Bot2 and the d20 shows 3 (CR 706.2): the reflexive ability (CR 603.12) takes its targets as it is put on the
+# stack (CR 603.3d): Bears, Bot1's Elves and Soul Warden (total 4, X + 1) are refused; Black Lotus, a noncreature card worth 0,
+# is refused; Bot1's own Bears and Bot2's Soul Warden (total 3, exactly X) are chosen. Both enter under Bot1's control
+# (CR 110.2a) at once, in one event: Soul Warden sees the Bears enter with it (CR 603.6a) and Bot1, its controller now, gains 1.
+
+[Bot1 Deck]
+Ancient Brass Dragon
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Swamp
+Grizzly Bears
+Llanowar Elves
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Brain Freeze
+Plains
+Plains
+Plains
+Plains
+Plains
+Soul Warden
+Llanowar Elves
+Plains x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Ancient Brass Dragon.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ancient Brass Dragon.Cast(Spend: U, U, U, U, R)
+Bot1.Pass
+? Bot1.Mana = {W}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Brain Freeze.Cast(Bot1)
+Bot2.Target(Bot2)
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Swamp; Llanowar Elves; Grizzly Bears; Black Lotus
+? Bot2.Graveyard = Brain Freeze; Plains; Llanowar Elves; Soul Warden; Black Lotus
+Bot1.Attack(Ancient Brass Dragon > Bot2)
+[T3 Bot1.Damage]
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Llanowar Elves; Bot2.Graveyard.Soul Warden)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot2.Graveyard.Soul Warden)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Life = 21
+Bot1.DiceRolled = d20: 3
+Bot1.Battlefield.Grizzly Bears.SummoningSick = true
+Bot1.Battlefield.Soul Warden.SummoningSick = true
+Bot2.Battlefield = Island
+Bot1.Graveyard = Swamp; Llanowar Elves; Black Lotus
+Bot2.Graveyard = Brain Freeze; Plains; Llanowar Elves; Black Lotus
+Bot1.Battlefield.Ancient Brass Dragon.Keywords = Flying
+Bot1.Battlefield.Ancient Brass Dragon.Power = 7
+Bot1.Battlefield.Ancient Brass Dragon.Toughness = 6
+Bot1.Battlefield.Ancient Brass Dragon.Types = Creature
+Bot1.Battlefield.Ancient Brass Dragon.Subtypes = Dragon; Elder
