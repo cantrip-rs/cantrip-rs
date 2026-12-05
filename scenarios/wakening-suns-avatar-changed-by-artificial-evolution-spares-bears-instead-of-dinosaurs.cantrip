@@ -1,0 +1,82 @@
+# Artificial Evolution replaces Dinosaur with Bear in the text of the Wakening Sun's Avatar spell (CR 612.1, 612.2): the
+# permanent keeps the change (CR 400.7a; Artificial Evolution's ruling), so it enters as a Bear Avatar whose trigger destroys all non-Bear creatures. Bot2's Grizzly
+# Bears live and its Raptor Companion (a Dinosaur) and Savannah Lions die; the Avatar, a Bear now, stays. As printed, the
+# Raptor would live and the Bears die. The Avatar comes on turn 3 off two Plains and two Black Lotuses; a third Lotus pays
+# the Evolution while the Avatar is on the stack.
+
+[Bot1 Deck]
+Wakening Sun's Avatar
+Artificial Evolution
+Black Lotus
+Black Lotus
+Black Lotus
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Raptor Companion
+Savannah Lions
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Raptor Companion.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wakening Sun's Avatar.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Wakening Sun's Avatar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Plains; Wakening Sun's Avatar
+Bot1.Battlefield.Wakening Sun's Avatar.Subtypes = Avatar; Bear
+Bot2.Battlefield = Grizzly Bears; Mox Emerald; Mox Jet
+Bot2.Graveyard = Savannah Lions; Raptor Companion; Black Lotus

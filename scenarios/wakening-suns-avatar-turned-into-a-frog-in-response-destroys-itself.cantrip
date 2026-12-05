@@ -1,0 +1,76 @@
+# Which creatures Wakening Sun's Avatar's trigger destroys is judged as it resolves (CR 608.2c), and "all non-Dinosaur
+# creatures" leaves nothing out but Dinosaurs - the Avatar too. With the trigger on the stack Bot2 casts Turn to Frog on the
+# Avatar, which becomes a Frog with no abilities until end of turn: the trigger, independent of its source (CR 113.7a), still
+# resolves and destroys the Avatar along with Bot2's Grizzly Bears.
+
+[Bot1 Deck]
+Wakening Sun's Avatar
+Black Lotus
+Black Lotus
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Turn to Frog
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wakening Sun's Avatar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Wakening Sun's Avatar)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Plains; Plains
+Bot1.Graveyard = Wakening Sun's Avatar; Black Lotus; Black Lotus
+Bot2.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot2.Graveyard = Grizzly Bears; Turn to Frog

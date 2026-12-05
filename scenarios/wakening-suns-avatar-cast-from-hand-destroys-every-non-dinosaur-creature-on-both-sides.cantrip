@@ -1,0 +1,78 @@
+# Wakening Sun's Avatar cast from Bot1's hand: its enters trigger's intervening "if" holds (CR 603.4, 601.2a), and it
+# destroys every non-Dinosaur creature on the battlefield, whoever controls it (CR 701.8a, 608.2c): Bot1's Savannah Lions
+# and Bot2's Grizzly Bears die, while both players' Raptor Companions - and the Avatar, a Dinosaur Avatar - stay.
+# Bot1 casts its Lions and Raptor on turn 1, Bot2 its Bears and Raptor on turn 2; the Avatar comes on turn 3 off two
+# Plains and two Black Lotuses, exactly eight mana.
+
+[Bot1 Deck]
+Wakening Sun's Avatar
+Black Lotus
+Black Lotus
+Black Lotus
+Raptor Companion
+Savannah Lions
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Grizzly Bears
+Raptor Companion
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Raptor Companion.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wakening Sun's Avatar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Plains; Plains; Raptor Companion; Wakening Sun's Avatar
+Bot2.Battlefield = Mox Pearl; Raptor Companion
+Bot1.Graveyard = Savannah Lions; Black Lotus; Black Lotus; Black Lotus
+Bot2.Graveyard = Grizzly Bears; Black Lotus

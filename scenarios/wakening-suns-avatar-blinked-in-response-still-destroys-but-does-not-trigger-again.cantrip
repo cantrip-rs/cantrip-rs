@@ -1,0 +1,58 @@
+# Wakening Sun's Avatar cast from Bot1's hand triggers; with the trigger on the stack Bot1 casts Ephemerate on it. The Avatar
+# that returns is a new object that was never cast (CR 400.7), so its own enters trigger's intervening "if" is false and it does
+# not trigger: one ability stays on the stack. That first ability is independent of its source (CR 113.7a), and its "if" is
+# asked again as it resolves (CR 603.4) of the Avatar it came from, which was cast from Bot1's hand though it is gone: it
+# resolves and destroys Bot1's Savannah Lions.
+
+[Bot1 Deck]
+Wakening Sun's Avatar
+Black Lotus
+Black Lotus
+Mox Pearl
+Savannah Lions
+Ephemerate
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wakening Sun's Avatar.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Wakening Sun's Avatar)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Mox Pearl; Plains; Plains; Savannah Lions; Wakening Sun's Avatar
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Plains; Plains; Wakening Sun's Avatar
+Bot1.Graveyard = Savannah Lions; Black Lotus; Black Lotus
+Exile.Count = 1

@@ -1,0 +1,74 @@
+# Wakening Sun's Avatar cast from Bot1's hand, then taken over on the stack by Bot2's Invert Polarity (the flip won, the first
+# face): it enters under Bot2's control, and "you" is its enters trigger's controller, Bot2, who did not cast it - so the
+# intervening "if" is false and it never triggers (CR 603.4, 601.2a, 109.5). Bot1's Savannah Lions live on. Had the trigger asked
+# only whether the spell was cast from a hand, or by its owner, the Lions would die.
+
+[Bot1 Deck]
+Wakening Sun's Avatar
+Black Lotus
+Black Lotus
+Mox Pearl
+Savannah Lions
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Invert Polarity
+Island
+Island
+Island
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wakening Sun's Avatar.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Invert Polarity.Cast(Stack.Wakening Sun's Avatar)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Plains; Plains; Savannah Lions
+Bot2.Battlefield = Island; Mox Ruby; Mox Sapphire; Wakening Sun's Avatar
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot2.Graveyard = Invert Polarity
