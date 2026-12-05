@@ -1,0 +1,59 @@
+# A card discarded into a hidden zone without being revealed has every characteristic undefined (CR 701.9c): it is no
+# creature card, no land card and no noncreature, nonland card. Bot2 controls Library of Leng; Bot1's Psychic Whorl makes
+# Bot2 discard Grizzly Bears and Lightning Bolt at once. Bot2 puts the Bears on top of its library instead (unrevealed) and
+# lets the Bolt go to the graveyard: the Bolt still triggers Waste Not and Bot1 draws Memnite, but the Bears make no Zombie.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Waste Not
+Psychic Whorl
+Island
+Island
+Island
+Swamp
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island
+Library of Leng
+Grizzly Bears
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Waste Not.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Library of Leng.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Psychic Whorl.Cast(Bot2)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Choose(Grizzly Bears; Lightning Bolt)
+Bot2.Accept
+Bot2.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Top = Grizzly Bears
+Bot2.Graveyard = Lightning Bolt
+Bot1.Hand = Island; Island; Island; Memnite
+Bot1.Battlefield.Count = 4
+Stack.Count = 0

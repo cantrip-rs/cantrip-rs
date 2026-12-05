@@ -1,0 +1,57 @@
+# Waste Not's three abilities, each on an opponent discarding a card of its kind (CR 701.9a, 603.2c). Bot1's Psychic Whorl
+# makes Bot2 discard Grizzly Bears and a Mountain at once: two triggers, one per card - the creature card makes one 2/2 black
+# Zombie and nothing else, the land card adds {B}{B} and nothing else, and neither draws. The {B}{B} is added by a triggered
+# ability on the stack, not a mana ability (CR 605.1b), and is spent in the same step: it pays for Duress, leaving {B}.
+# Duress takes Lightning Bolt, a noncreature, nonland card: Bot1 draws one card (Memnite), and gets no Zombie or mana.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Waste Not
+Psychic Whorl
+Duress
+Island
+Memnite
+Island x10
+
+[Bot2 Deck]
+Grizzly Bears
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Waste Not.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot1.Hand.Psychic Whorl.Cast(Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Choose(Grizzly Bears; Mountain)
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Bot1.Hand = Island; Memnite
+Bot1.Mana = {B}
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Waste Not.Types = Enchantment
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot2.Graveyard.Count = 3
+Bot2.Hand.Count = 4
+Stack.Count = 0

@@ -1,0 +1,49 @@
+# A discard to hand size at cleanup is a discard (CR 514.1, 701.9a), and so is one a replacement sends elsewhere: Bot1's
+# Leyline of the Void exiles the card instead of putting it into Bot2's graveyard (CR 614.1a), and Waste Not reads what the
+# card is where it went. Bot2 plays nothing on turn 2, holds eight cards at cleanup and discards Grizzly Bears: it is
+# exiled, and Bot1 gets a 2/2 black Zombie - no draw, since the Bears are a creature card. The trigger gives the players
+# priority in the cleanup step (CR 514.3a).
+
+[Bot1 Deck]
+Leyline of the Void
+Swamp
+Mox Jet
+Waste Not
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Waste Not.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Discard(Grizzly Bears)
+[T3 Bot1.Upkeep]
+
+[Expect]
+Exile = Grizzly Bears
+Bot2.Graveyard =
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Hand.Count = 3
+Stack.Count = 0
