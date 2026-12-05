@@ -65,6 +65,53 @@ static PROXY: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// Adventures (CR 715.2): a sorcery for {2}, colorless, and one for {1}{U}, blue.
+static COLORLESS_RAID: CardDef = CardDef {
+    name: "Colorless Spells Test Colorless Raid",
+    cost: mana("{2}"),
+    types: TypeSet::of(&[CardType::Sorcery]),
+    subtypes: SubtypeSet::of(&[Subtype::Adventure]),
+    ..CardDef::BLANK
+};
+static BLUE_RAID: CardDef = CardDef { name: "Colorless Spells Test Blue Raid", cost: mana("{1}{U}"), ..COLORLESS_RAID };
+/// A blue creature card for {1}{U} with the colorless Adventure, and a colorless one for {2} with the blue Adventure.
+static BLUE_RAIDER: CardDef = CardDef {
+    name: "Colorless Spells Test Blue Raider",
+    cost: mana("{1}{U}"),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    adventure: Some(&COLORLESS_RAID),
+    ..CardDef::BLANK
+};
+static COLORLESS_RAIDER: CardDef = CardDef { name: "Colorless Spells Test Colorless Raider", cost: mana("{2}"), adventure: Some(&BLUE_RAID), ..BLUE_RAIDER };
+
+/// A split card (CR 709) of a colorless sorcery for {2} and a blue one for {1}{U}: blue in the hand (CR 709.4), each half
+/// its own color on the stack (CR 709.3).
+static COLORLESS_HALF: CardDef = CardDef { name: "Colorless Spells Test Colorless Half", cost: mana("{2}"), types: TypeSet::of(&[CardType::Sorcery]), ..CardDef::BLANK };
+static BLUE_HALF: CardDef = CardDef { name: "Colorless Spells Test Blue Half", cost: mana("{1}{U}"), ..COLORLESS_HALF };
+static SPLIT: CardDef = CardDef {
+    name: "Colorless Spells Test Colorless Half // Colorless Spells Test Blue Half",
+    cost: mana("{3}{U}"),
+    types: TypeSet::of(&[CardType::Sorcery]),
+    split: Some((&COLORLESS_HALF, &BLUE_HALF)),
+    ..CardDef::BLANK
+};
+
+/// Modal double-faced cards (CR 712.11b): a blue creature for {1}{U} whose back face is a colorless artifact for {2}, and
+/// one the other way round.
+static COLORLESS_BACK: CardDef = CardDef { name: "Colorless Spells Test Colorless Back", cost: mana("{2}"), types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
+static BLUE_BACK: CardDef = CardDef {
+    name: "Colorless Spells Test Blue Back",
+    cost: mana("{1}{U}"),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..CardDef::BLANK
+};
+static BLUE_FRONT: CardDef = CardDef { name: "Colorless Spells Test Blue Front", back: Some(&COLORLESS_BACK), ..BLUE_BACK };
+static COLORLESS_FRONT: CardDef = CardDef { name: "Colorless Spells Test Colorless Front", back: Some(&BLUE_BACK), ..COLORLESS_BACK };
+
 fn everything(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, _: &Chars) -> bool {
     true
 }
@@ -107,6 +154,17 @@ fn game() -> Game {
         &PAINTER,
         &BLEACH,
         &PROXY,
+        &COLORLESS_RAID,
+        &BLUE_RAID,
+        &BLUE_RAIDER,
+        &COLORLESS_RAIDER,
+        &COLORLESS_HALF,
+        &BLUE_HALF,
+        &SPLIT,
+        &COLORLESS_BACK,
+        &BLUE_BACK,
+        &BLUE_FRONT,
+        &COLORLESS_FRONT,
     ])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -244,6 +302,40 @@ fn a_prototyped_spell_is_judged_by_its_prototypes_color() {
     let cast = |way| options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card) && o.index == way && o.paid_by.is_none());
     assert!(cast(0), "cast for its {{2}}, a colorless spell");
     assert!(!cast(WAY_PROTOTYPE), "prototyped, a blue spell");
+}
+
+/// The ways `def` in the hand is offered to be cast, paid for with {C}{C} under `restriction` and an ordinary {U}.
+fn ways_offered(restriction: ManaRestriction, def: &'static CardDef) -> Vec<u8> {
+    let mut g = game();
+    let card = put(&mut g, def, Zone::hand(YOU));
+    float(&mut g, restriction, &[Mana::U]);
+    let RequestKind::Priority { options } = next(&mut g).kind else { panic!("expected priority") };
+    options.iter().filter(|o| o.kind == ActionKind::CastSpell && o.source == Some(card) && o.paid_by.is_none()).map(|o| o.index).collect()
+}
+
+/// CR 715.3, 709.3, 712.11b, 105.2c: a card cast as one of its faces - an Adventure, a half of a split card, the back face of
+/// a modal double-faced card - is judged by that face's colors, never the card's: the colorless face is offered with the
+/// mana, the blue one (whose {1} only the mana could pay beside the {U}) is not, whichever face the card is in the hand.
+/// So with the shrine's mana alone, and in a union, and with mana limited by subtype beside it.
+#[test]
+fn a_face_is_judged_by_its_own_color() {
+    const COLORLESS_SPELLS_OR_ABILITIES: ManaRestriction = ManaRestriction::AnyOf(&[ManaRestriction::COLORLESS_SPELLS, ManaRestriction::ABILITIES]);
+    for restriction in [SHRINE_MANA, COLORLESS_SPELLS_OR_ABILITIES] {
+        assert_eq!(ways_offered(restriction, &BLUE_RAIDER), vec![WAY_ADVENTURE], "the colorless Adventure, not the blue creature");
+        assert_eq!(ways_offered(restriction, &COLORLESS_RAIDER), vec![0], "the colorless creature, not the blue Adventure");
+        assert_eq!(ways_offered(restriction, &SPLIT), vec![WAY_SPLIT_LEFT], "the colorless half, not the blue one");
+        assert_eq!(ways_offered(restriction, &BLUE_FRONT), vec![WAY_BACK_FACE], "the colorless back face, not the blue front");
+        assert_eq!(ways_offered(restriction, &COLORLESS_FRONT), vec![0], "the colorless front, not the blue back face");
+    }
+    // Mana limited by subtype beside it (Cavern of Souls's) leaves the colors worked out for the shrine's.
+    let mut g = game();
+    let card = put(&mut g, &BLUE_RAIDER, Zone::hand(YOU));
+    let source = g.state.zone(Zone::library(YOU))[0];
+    g.state.add_mana(YOU, Mana::C, 1, source, Some(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi))), ManaLasts::Step, false);
+    float(&mut g, SHRINE_MANA, &[Mana::U]);
+    let RequestKind::Priority { options } = next(&mut g).kind else { panic!("expected priority") };
+    let ways: Vec<u8> = options.iter().filter(|o| o.kind == ActionKind::CastSpell && o.source == Some(card) && o.paid_by.is_none()).map(|o| o.index).collect();
+    assert_eq!(ways, vec![WAY_ADVENTURE]);
 }
 
 /// CR 106.6, 602.2b: the mana pays for no ability, even one of a colorless artifact.

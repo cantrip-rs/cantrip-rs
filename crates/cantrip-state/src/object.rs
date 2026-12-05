@@ -3343,7 +3343,7 @@ pub enum ManaPayment {
     /// restricted by subtype (`ManaRestriction::Subtypes`), and are empty otherwise. `colors` are its colors as it is on the
     /// stack (CR 105.2, 202.2: the layers', a devoid spell's none, an effect's color counted), which "colorless [subtype]
     /// spells" and "colorless spells" read; for the advice whether a card could be cast, as the spell it would be, worked out
-    /// where some mana at hand reads them (`ManaRestriction::reads_subtypes_or_colors`) and empty otherwise - never read as
+    /// where some mana at hand reads them (`ManaRestriction::reads_colors`) and possibly empty otherwise - never read as
     /// colorless then. `mana_value` is its mana value on the
     /// stack (CR 202.3), and `x` whether its mana cost has {X} in it (CR 107.3); for the advice whether a card could be
     /// cast, its mana value with X at 0, which `x` says could be raised.
@@ -3592,6 +3592,18 @@ impl ManaRestriction {
         match self {
             ManaRestriction::Subtypes(_) | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::ColorlessSpells => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_subtypes_or_colors()),
+            _ => false,
+        }
+    }
+
+    /// Whether it limits mana by the colors of the spell it pays for (CR 105.2c): "colorless [subtype] spells"
+    /// (`SubtypeSpells::colorless`) or "colorless spells" (`ColorlessSpells`), as itself or as a part of a union. Only then
+    /// does a spell's color need working out.
+    pub fn reads_colors(self) -> bool {
+        match self {
+            ManaRestriction::Subtypes(s) => s.colorless,
+            ManaRestriction::ColorlessSpells => true,
+            ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_colors()),
             _ => false,
         }
     }
@@ -4659,6 +4671,8 @@ mod tests {
         // Without `colorless`, the color is not asked.
         let any_color = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).or_abilities_of_permanents());
         assert!(any_color.may_pay(&spell(eldrazi, green)) && any_color.may_pay(&ability(eldrazi, green, true)));
+        // So a face's colors are worked out for the advice where this mana is at hand, and not for mana of a subtype alone.
+        assert!(restriction.reads_colors() && !any_color.reads_colors() && !ManaRestriction::Subtypes(SubtypeSpells::CHOSEN_TYPE_CREATURE.uncounterable()).reads_colors());
         assert_eq!(restriction.name(), "ColorlessEldraziSpellsOrAbilitiesOfPermanents");
         assert!(restriction.is_known() && restriction.reads_subtypes_or_colors() && restriction.limits());
         assert_eq!(restriction.effects(), 0);
@@ -4692,9 +4706,11 @@ mod tests {
         assert!(restriction.is_known() && restriction.limits() && restriction.effects() == 0);
         // Its color is worked out for the advice, alone or as a part of a union (Sage of the Unknowable's "a colorless spell
         // or ... an ability"), or a colored spell would be taken for a colorless one.
-        assert!(restriction.reads_subtypes_or_colors());
+        assert!(restriction.reads_subtypes_or_colors() && restriction.reads_colors());
         assert!(ManaRestriction::AnyOf(&[ManaRestriction::COLORLESS_SPELLS, ManaRestriction::ABILITIES]).reads_subtypes_or_colors());
+        assert!(ManaRestriction::AnyOf(&[ManaRestriction::COLORLESS_SPELLS, ManaRestriction::ABILITIES]).reads_colors());
         assert!(!ManaRestriction::ARTIFACT_SPELLS_OR_ANY_ABILITY.reads_subtypes_or_colors() && !ManaRestriction::FACE_DOWN_SPELLS.reads_subtypes_or_colors());
+        assert!(!ManaRestriction::ARTIFACT_SPELLS_OR_ANY_ABILITY.reads_colors() && !ManaRestriction::XCosts.reads_colors());
     }
 
     /// "Abilities of [type]s" are a permanent's only (CR 109.2), "abilities of [type] sources" a source's in any zone (CR

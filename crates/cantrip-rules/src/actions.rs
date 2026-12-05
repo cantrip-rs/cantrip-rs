@@ -8300,7 +8300,8 @@ fn tap_triggers(cx: &Cx, waiting: &[WaitingManaTrigger], id: ObjectId, player: P
 /// which the payment judges again on the stack. Its subtypes are the face's, a changeling face's every creature type
 /// (CR 702.73a), and for the whole card those effects give it where it is. They and its colors are only worked out when some
 /// mana at hand is restricted by subtype or by color (`ManaRestriction::reads_subtypes_or_colors`: "colorless spells",
-/// CR 105.2c); otherwise no mana at hand reads them.
+/// CR 105.2c); otherwise no mana at hand reads them. A face's colors, which only the layers say (`layers::chars_as_face`),
+/// are worked out only when some mana at hand reads colors (`ManaRestriction::reads_colors`), and are empty otherwise.
 ///
 /// Its mana value is the face's with X at 0 (CR 202.3e), or for the back face of a nonmodal double-faced card its front
 /// face's (CR 712.8c); `x`, whether its mana cost has {X} in it, says it could be more (`Available::covers_for`). `x_cost`,
@@ -8338,7 +8339,10 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
                     subtypes = subtypes.union(chars.subtypes);
                     chars.colors
                 }
-                Some(face) => layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, face).colors,
+                // Worked out through the layers only where some mana at hand reads them (`ManaRestriction::reads_colors`):
+                // where none does, mana limited by subtype alone (Cavern of Souls's) asks only the face's subtypes.
+                Some(face) if a.reads_colors() => layers::chars_as_face(cx.cards(), cx.s(), &cx.g.log, card, face).colors,
+                Some(_) => ColorSet::NONE,
                 None => def.colors(),
             }
         }
@@ -8390,14 +8394,20 @@ fn spell_covers(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &
 }
 
 impl Available {
-    /// Whether `cost` could be paid for `payment` (casting a spell of a kind, activating an ability of a source): the
-    /// restricted mana that may be spent on it counts (CR 106.6, 601.2g, 602.2b).
     /// Whether some of its restricted mana is limited by the spell's subtypes or colors.
     fn reads_subtypes_or_colors(&self) -> bool {
         self.restricted.iter().any(|(r, ..)| r.reads_subtypes_or_colors())
             || self.complex.iter().flat_map(|(alternatives, _)| alternatives).any(|a| a.restriction.is_some_and(|r| r.reads_subtypes_or_colors()))
     }
 
+    /// Whether some of its restricted mana is limited by the spell's colors (`ManaRestriction::reads_colors`).
+    fn reads_colors(&self) -> bool {
+        self.restricted.iter().any(|(r, ..)| r.reads_colors())
+            || self.complex.iter().flat_map(|(alternatives, _)| alternatives).any(|a| a.restriction.is_some_and(|r| r.reads_colors()))
+    }
+
+    /// Whether `cost` could be paid for `payment` (casting a spell of a kind, activating an ability of a source): the
+    /// restricted mana that may be spent on it counts (CR 106.6, 601.2g, 602.2b).
     pub fn covers_for(&self, cost: &ManaCost, payment: &ManaPayment) -> bool {
         // A monocolored hybrid symbol ({2/W}) is paid as {W} or as {2}, as announced (CR 601.2b): covered if some
         // announcement is.
