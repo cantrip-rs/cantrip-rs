@@ -1,0 +1,51 @@
+# The Battle of Bywater destroys nothing here (Kambal, Profiteering Mayor has power 2, Savannah Lions 2) and makes a Food
+# token for each of the two creatures Bot1 controls. The two Food tokens are created together, one event, so Kambal's
+# "Whenever one or more tokens you control enter" triggers once: Bot2 loses 1 life and Bot1 gains 1, not 2 and 2 as two
+# creations one by one would make (CR 603.2c). It is a sorcery: with its mana in the pool it can't be cast while Savannah
+# Lions is on the stack (CR 307.1), and can once the stack is empty.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Plains
+Kambal, Profiteering Mayor
+Savannah Lions
+The Battle of Bywater
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kambal, Profiteering Mayor.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.The Battle of Bywater.Cast
+Bot1.Pass
+Bot1.Hand.The Battle of Bywater.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Food Token; Food Token; Kambal, Profiteering Mayor; Mox Jet; Mox Pearl; Plains; Plains; Savannah Lions
+Bot1.Life = 21
+Bot2.Life = 19

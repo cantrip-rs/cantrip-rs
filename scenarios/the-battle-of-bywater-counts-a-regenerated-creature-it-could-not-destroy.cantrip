@@ -1,0 +1,52 @@
+# The Battle of Bywater's destruction can be regenerated (CR 701.8c, 701.19a): Clay Statue (power 3) regenerates in
+# response, so the destruction instead taps it and it stays. "Then" counts the creatures Bot1 controls after the
+# destruction (CR 608.2c): the regenerated Clay Statue is one, so one Food token is made. Its cost {1}{W}{W} can't be paid
+# on turn 1 with one white source among three (Plains, Mox Jet, Mox Ruby untapped), and is on turn 3 with three.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Clay Statue
+The Battle of Bywater
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clay Statue.Cast
+Bot1.Pass
+! Bot1.Hand.The Battle of Bywater.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Battle of Bywater.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Clay Statue.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Clay Statue; Food Token; Mox Jet; Mox Pearl; Mox Ruby; Plains; Plains
+Bot1.Battlefield.Clay Statue.Tapped = true

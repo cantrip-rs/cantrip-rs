@@ -1,0 +1,6 @@
+{
+  "name": "The Battle of Bywater",
+  "manaCost": "{1}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures with power 3 or greater. Then create a Food token for each creature you control. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")"
+}

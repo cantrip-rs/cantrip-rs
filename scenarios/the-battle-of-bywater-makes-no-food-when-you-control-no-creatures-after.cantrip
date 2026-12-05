@@ -1,0 +1,49 @@
+# The Battle of Bywater destroys Bot1's only creature, Blade of the Sixth Pride (power exactly 3), and then counts the
+# creatures Bot1 controls (CR 608.2c): none, so no Food token is made. Bot2's Savannah Lions (2) survives but is not
+# Bot1's, so it makes Bot1 nothing, and Bot2 makes nothing - only the caster creates.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Blade of the Sixth Pride
+The Battle of Bywater
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blade of the Sixth Pride.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The Battle of Bywater.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains
+Bot1.Graveyard = The Battle of Bywater; Blade of the Sixth Pride; Black Lotus
+Bot2.Battlefield = Plains; Savannah Lions
