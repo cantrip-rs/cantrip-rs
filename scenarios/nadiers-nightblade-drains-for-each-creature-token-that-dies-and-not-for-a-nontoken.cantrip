@@ -1,0 +1,82 @@
+# Nadier's Nightblade: "Whenever a token you control leaves the battlefield, each opponent loses 1 life and you gain 1 life."
+# Pyroclasm kills Bot1's two Goblin tokens, Bot1's nontoken Grizzly Bears and Bot2's two Goblin tokens at once; the
+# Nightblade (1/3) survives it. Each of Bot1's tokens triggers it once (CR 603.2c: one trigger per token leaving in the one
+# event), so two triggers wait on the stack; the Bears is no token and Bot2's tokens are not Bot1's, so neither triggers
+# it. Two drains of 1: Bot2 20 -> 18, Bot1 20 -> 22.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Swamp
+Nadier's Nightblade
+Grizzly Bears
+Dragon Fodder
+Mountain
+Pyroclasm
+Swamp x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nadier's Nightblade.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 9
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Nadier's Nightblade.Damage = 2
+Bot1.Battlefield.Nadier's Nightblade.Power = 1
+Bot1.Battlefield.Nadier's Nightblade.Toughness = 3
+Bot1.Battlefield.Nadier's Nightblade.Types = Creature
+Bot1.Battlefield.Nadier's Nightblade.Subtypes = Elf; Warrior
+Bot1.Battlefield.Nadier's Nightblade.Colors = Black
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 2
+Bot1.Graveyard = Grizzly Bears; Pyroclasm; Dragon Fodder

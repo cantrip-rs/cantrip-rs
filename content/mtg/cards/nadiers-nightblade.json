@@ -1,0 +1,8 @@
+{
+  "name": "Nadier's Nightblade",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Elf Warrior",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever a token you control leaves the battlefield, each opponent loses 1 life and you gain 1 life."
+}

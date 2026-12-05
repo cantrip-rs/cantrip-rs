@@ -1,0 +1,56 @@
+# Nadier's Nightblade triggers for any token Bot1 controls leaving the battlefield, creature or not, to any zone (CR 603.6c,
+# 111.7): Gilded Goose's Food - a noncreature artifact token - is sacrificed for mana to cast Dragon Fodder, and Unsummon
+# returns one of the Goblin tokens to Bot1's hand, where it ceases to exist. Each is one drain of 1: after the Food Bot2 is at
+# 19 and Bot1 at 21, after the Goblin 18 and 22.
+
+[Bot1 Deck]
+Black Lotus
+Nadier's Nightblade
+Gilded Goose
+Mox Emerald
+Mox Ruby
+Dragon Fodder
+Unsummon
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Nadier's Nightblade.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Battlefield.Gilded Goose.Activate(Ability: Sacrifice; Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 21
+? Bot1.Battlefield.Food Token = (absent)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Hand.Count = 0

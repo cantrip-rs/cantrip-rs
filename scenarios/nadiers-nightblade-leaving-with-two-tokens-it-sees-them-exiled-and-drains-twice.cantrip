@@ -1,0 +1,55 @@
+# Nadier's Nightblade's trigger is a leaves-the-battlefield ability, so it looks back in time (CR 603.6c, 603.10a): Anger of
+# the Gods deals 3 damage to the Nightblade (1/3) and to Bot1's two Goblin tokens, and exiles all three at once instead of
+# letting them die. The Nightblade leaves in the same event as the tokens and still sees both of them leave - to exile, not
+# the graveyard - so it triggers twice from exile and both triggers resolve: Bot2 20 -> 18, Bot1 20 -> 22. Its cost {2}{B} is
+# paid from Black Lotus's {B}{B}{B} with nothing left over.
+
+[Bot1 Deck]
+Black Lotus
+Nadier's Nightblade
+Mox Ruby
+Mox Ruby
+Dragon Fodder
+Mountain
+Anger of the Gods
+Mountain
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Nadier's Nightblade.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Anger of the Gods.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 22
+Exile = Nadier's Nightblade
+Bot1.Battlefield.Count = 4

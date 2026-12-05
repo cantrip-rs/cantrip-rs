@@ -1,0 +1,56 @@
+# A token phasing out does not leave the battlefield (CR 702.26d: zone-change triggers don't trigger on phasing), so Nadier's
+# Nightblade does not trigger when Clever Concealment phases out one of Bot1's Goblin tokens: both life totals stay at 20.
+# Lightning Bolt then kills the other Goblin token - both convoked the Concealment - and that one does trigger it once:
+# Bot2 19, Bot1 21 (CR 603.6c).
+
+[Bot1 Deck]
+Black Lotus
+Nadier's Nightblade
+Mox Ruby
+Mox Pearl
+Plains
+Dragon Fodder
+Lightning Bolt
+Clever Concealment
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Nadier's Nightblade.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clever Concealment.Cast(Convoke: Goblin Token, Goblin Token)
+Bot1.Target(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Goblin Token
+? Stack.Count = 0
+? Bot2.Life = 20
+? Bot1.Life = 20
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot1.PhasedOut = Goblin Token
