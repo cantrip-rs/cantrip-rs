@@ -1,0 +1,58 @@
+# Liquimetal Torque targets a nonland permanent that is not a creature, one its own controller controls, and what it
+# makes an artifact is one for every rule (CR 205.1b, 613.1d): Bot2's Shatter ("Destroy target artifact.") cannot target
+# Bot1's Concordant Crossroads before the ability resolves, and destroys it after, in the same turn. The Crossroads
+# keeps its other type. Bot1's Moxen pay for Torque and the Crossroads on turn 1; Bot2's
+# Mountain and Mox Ruby hold Shatter's {1}{R}.
+
+[Bot1 Deck]
+Liquimetal Torque
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Concordant Crossroads
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Liquimetal Torque.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Concordant Crossroads)
+Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot1.Battlefield.Concordant Crossroads)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Concordant Crossroads.Types = Enchantment; Artifact
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Concordant Crossroads)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Concordant Crossroads = (absent)
+Bot1.Graveyard = Concordant Crossroads
+Bot2.Graveyard = Shatter

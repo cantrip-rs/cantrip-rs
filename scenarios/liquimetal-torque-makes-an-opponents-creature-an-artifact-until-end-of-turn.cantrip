@@ -1,0 +1,65 @@
+# Liquimetal Torque's "{T}: Target nonland permanent becomes an artifact in addition to its other types until end of
+# turn" on an opponent's creature (CR 205.1b, 613.1d, 611.2a). Turn 1: Torque is cast off a Mox Pearl and a Mox
+# Sapphire, its {2} leaving the pool empty. Turn 3: neither player's land is a legal target (Bot2's Forest, Bot1's
+# Mountain); Bot1 floats the Mountain's {R} first, so the pool still holding {R} after the activation shows {T} is all it
+# costs. Bot2's Grizzly Bears becomes an Artifact Creature - Bear, still green. On turn 4 the effect has ended at the
+# cleanup step (CR 514.2) and it is a creature alone. Turn 5: "{T}: Add {C}." (CR 605.1a).
+
+[Bot1 Deck]
+Liquimetal Torque
+Mox Pearl
+Mox Sapphire
+Mountain
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Liquimetal Torque.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot2.Battlefield.Forest)
+! Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot1.Battlefield.Mountain)
+Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Liquimetal Torque.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Types = Creature; Artifact
+? Bot2.Battlefield.Grizzly Bears.Subtypes = Bear
+? Bot2.Battlefield.Grizzly Bears.Colors = Green
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Types = Creature
+[T5 Bot1.Main1]
+Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Liquimetal Torque.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Types = Creature
+Bot2.Battlefield.Grizzly Bears.Subtypes = Bear
