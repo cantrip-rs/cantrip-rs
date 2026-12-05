@@ -1,0 +1,44 @@
+# Mirari's Wake: "If tapping a land produces more than one type of mana, you choose one type that was produced and add one
+# mana of that type" (its ruling; CR 106.1b). Turn 5: Selesnya Sanctuary, played on turn 3 (returning the Forest), taps for
+# {G}{W}; Bot1 is asked which, and the one mana added is the {G} chosen - the second type, so a Wake that took the first
+# would add {W} - and only one of them (`! Bot1.Modes(1; 2)`). The Wake is cast on turn 1 off Black Lotus and two Moxen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mirari's Wake
+Forest
+Selesnya Sanctuary
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mirari's Wake.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Selesnya Sanctuary.Play
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Selesnya Sanctuary.Activate
+! Bot1.Modes(1; 2)
+Bot1.Modes({G})
+? Bot1.Mana = {W}{G}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Mirari's Wake; Mox Pearl; Mox Ruby; Selesnya Sanctuary
+Bot1.Battlefield.Selesnya Sanctuary.Tapped = true

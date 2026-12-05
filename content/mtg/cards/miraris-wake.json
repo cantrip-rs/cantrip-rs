@@ -1,0 +1,6 @@
+{
+  "name": "Mirari's Wake",
+  "manaCost": "{3}{G}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control get +1/+1.\nWhenever you tap a land for mana, add one mana of any type that land produced."
+}
