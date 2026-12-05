@@ -509,7 +509,7 @@ impl<'a> History<'a> {
     /// later characteristics or zones. Icehide Troll and Rime Transfusion use snow payment; Blood on the Snow reads it.
     pub fn snow_mana_spent_to_cast(&self, spell: ObjectId) -> u32 {
         self.this_turn().iter().filter_map(|r| match r.event {
-            Event::ManaSpent { on, cast: true, snow, .. } if on == spell => Some(snow), _ => None,
+            Event::ManaSpent { on, cast: true, mana, snow: true, .. } if on == spell => Some(mana.total()), _ => None,
         }).sum::<u32>()
     }
 

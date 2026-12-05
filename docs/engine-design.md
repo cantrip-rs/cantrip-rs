@@ -2130,8 +2130,12 @@ and `cast` pays it without asking; at sorcery timing it is asked like any option
 not at instant speed; a given way for any time an instant could be cast (Ninja Teen's sneak, `GrantedWay::instant_speed`) is a
 permission of its own, so nothing is owed, nor where an effect casts it as it resolves (cascade, CR 608.2g), which only asks. It is an additional cost, so it adds to the total
 with cost changes, other additional costs and alternative costs, and changes no mana value (CR 202.3). The cost need not be mana: a behold (Molten Exhale, "if you behold a Dragon as an additional cost", `OptionalCost { flash: true, ..behold::optional(..) }`) is owed the same way, and the cast is offered at instant speed only where it could be paid (`offer_costed` judges its parts that are not mana with `can_pay_other`). A kicker's cost may be more than mana (`Kicker::extra`, `multikicker_cost`: Squad--Exile four
-cards from your graveyard, CR 702.157a): the times it is paid are announced no higher than that whole cost can be paid (and no
-higher than a byte-sized count of it holds, `Cost::most_times`), and the cost beside mana, times the kicks, joins the spell's
+cards from your graveyard, CR 702.157a): the times it is paid are announced no higher than that whole cost can be paid (each
+count of it is 32-bit, `Cost::times`). The count is searched by halving - being payable is monotone in it - up to what the game
+holds for its parts (`multikick_most`: the cards the caster owns for exiles and discards; the permanents, counters, life and
+energy there are where no mana ability with an effect of its own could make more; else the kicks' mana, as `most_x`), so a
+mana ability whose effect makes every count look payable (Ancient Tomb's) never walks it to 2^32. The cost beside mana, times
+the kicks, joins the spell's
 additional costs, chosen and paid with them. So This Town Ain't Big Enough ("{3} less if it targets a permanent you control", up to
 two targets) is offered for {1}{U} with a permanent of its caster's to aim at. The last slot's candidates that no change
 is given (its source, what is costed) are taken as alike, and judged by how many of them are chosen, for as long as the
@@ -4406,9 +4410,9 @@ delve and improvise do not pay {S}. Explicit AssignMana options identify both th
 whether that unit pays {S} (`pay_snow`), alongside its ordinary mana type, source and spending restriction.
 The shared script payment planner uses the same exact matching to avoid consuming a snow unit needed elsewhere.
 `Spend: {U} Snow for {S}` selects it explicitly. Undo, cancellation and goto retain the journaled quality.
-`ManaSpent::snow` records the snow count in the bounded `u32` mana domain, even where the older
-per-color `ManaTally` saturates at 255. `History::snow_mana_spent_to_cast` sums those records with
-saturation at `u32::MAX` (Blood on the Snow).
+`ManaSpent::snow` says whether the record's mana came from a snow source (each record is all snow or none), and
+its `ManaTally` counts each kind in 32 bits. `History::snow_mana_spent_to_cast` sums the snow records' mana
+(Blood on the Snow).
 
 The host exposes snow pool chips and both allocation choices, including restricted snow mana. Protocol 230
 carries Snow/PaySnow flags and RemainingSnow. Raw observation schema 7 includes snow pool, cost, and option

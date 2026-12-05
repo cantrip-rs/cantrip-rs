@@ -886,8 +886,15 @@ fn permanent_costs_payable(cx: &Cx, source: ObjectId, controller: PlayerId, cost
 /// gives them none (CR 601.2g, 605.3a).
 #[allow(clippy::too_many_arguments)]
 fn can_pay_other_fed(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cost, judged: Judged, paid: Option<CostFor>, by: Option<Linked>, feeds: bool) -> bool {
-    can_pay_other_judged(cx, source, controller, cost, judged, paid, by, feeds, false)
-        || payable_after_life(cx, source, controller, cost, judged, paid, by, feeds)
+    can_pay_other_known(cx, source, controller, cost, judged, paid, by, feeds, None)
+}
+
+/// `can_pay_other_fed` with what the mana abilities could feed the cost already worked out (`mana_feed` of `controller` in
+/// this position), for a question asked of many costs in one position: `None` works it out where it is needed.
+#[allow(clippy::too_many_arguments)]
+fn can_pay_other_known(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cost, judged: Judged, paid: Option<CostFor>, by: Option<Linked>, feeds: bool, known: Option<ManaFeed>) -> bool {
+    can_pay_other_judged(cx, source, controller, cost, judged, paid, by, feeds, false, known)
+        || payable_after_life(cx, source, controller, cost, judged, paid, by, feeds, known)
 }
 
 /// Whether the cost could be paid with life or energy paid first (CR 601.2h: its parts are paid in the order the payer
@@ -898,7 +905,7 @@ fn can_pay_other_fed(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cos
 /// could pay. Asked only once the cost as it stands is refused, of a cost whose parts choose objects, while a static
 /// ability could make any characteristic depend on life; each total is tried on a copy of the game, never the game itself.
 #[allow(clippy::too_many_arguments)]
-fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cost, judged: Judged, paid: Option<CostFor>, by: Option<Linked>, feeds: bool) -> bool {
+fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cost, judged: Judged, paid: Option<CostFor>, by: Option<Linked>, feeds: bool, known: Option<ManaFeed>) -> bool {
     if judged == Judged::Nested {
         return false;
     }
@@ -912,9 +919,9 @@ fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Co
     }
     // A cost of separate parts keeps each part's life and energy with it.
     let (required, energy) = if cost.components.is_empty() {
-        (cost.life, u32::from(cost.energy))
+        (cost.life, cost.energy)
     } else {
-        parts_of(cost).fold((0, 0), |(l, e), p| (l + p.life, e + u32::from(p.energy)))
+        parts_of(cost).fold((0, 0), |(l, e), p| (l + p.life, e + p.energy))
     };
     let mut phyrexian: u64 = u64::from(cost.mana.phyrexian_symbols());
     let mut mana_owed = !cost.mana.is_zero();
@@ -954,7 +961,7 @@ fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Co
     if !can_pay_life_for(cx, controller, required, paid) || player.energy() < energy {
         return false;
     }
-    let from_mana = if life_mana { u64::from(mana_feed(cx, controller).life) } else { 0 };
+    let from_mana = if life_mana { u64::from(known.unwrap_or_else(|| mana_feed(cx, controller)).life) } else { 0 };
     let optional = 2 * phyrexian + from_mana + elsewhere;
     if required == 0 && energy == 0 && optional == 0 {
         return false;
@@ -976,7 +983,8 @@ fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Co
                     p.pay_energy(energy);
                 }
             });
-            if can_pay_other_judged(&sim, source, controller, cost, judged, paid, by, feeds, true) {
+            // The position differs from the one `known` was worked out in (its life, its energy): worked out again.
+            if can_pay_other_judged(&sim, source, controller, cost, judged, paid, by, feeds, true, None) {
                 return true;
             }
         }
@@ -995,9 +1003,12 @@ fn life_payable_fed(cx: &Cx, player: PlayerId, life: u32, paid: Option<CostFor>,
 
 /// `can_pay_other_fed` as the cost stands, its life and energy already paid where `life_paid` (`payable_after_life`).
 #[allow(clippy::too_many_arguments)]
-fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cost, judged: Judged, paid: Option<CostFor>, by: Option<Linked>, feeds: bool, life_paid: bool) -> bool {
+fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Cost, judged: Judged, paid: Option<CostFor>, by: Option<Linked>, feeds: bool, life_paid: bool, known: Option<ManaFeed>) -> bool {
     let obj = cx.s().obj(source);
     let feed = std::cell::OnceCell::new();
+    if let Some(known) = known {
+        let _ = feed.set(known);
+    }
     // A mana ability's own cost is fed only where it includes mana: the mana abilities activated to pay that mana come before
     // the rest of it is paid (CR 605.3a, 601.2g-h by way of 602.2b) - The Great Henge's life gain before Standing Stones's
     // "Pay 1 life" - and with no mana to pay there are none (CR 601.2g).
@@ -1061,7 +1072,7 @@ fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &
     }
     // Energy is paid from the payer's counters (CR 107.14, 118.3): payable only with at least that many. Both are judged
     // again once the mana is paid (`rest_payable`).
-    if !life_paid && (cx.s().player(controller).energy() < u32::from(cost.energy) && !fed().opaque || !life_payable_fed(cx, controller, cost.life, paid, &fed)) {
+    if !life_paid && (cx.s().player(controller).energy() < cost.energy && !fed().opaque || !life_payable_fed(cx, controller, cost.life, paid, &fed)) {
         return false;
     }
     // CR 101.2, 701.21a: a permanent a static ability says can't be sacrificed for this cost can't pay "sacrifice this".
@@ -1113,7 +1124,7 @@ fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &
         let asker = Asker { instance: None, source, controller, by, spell: false };
         let hand: Vec<ObjectId> = cx.s().zone(Zone::hand(controller)).iter().copied().filter(|&c| c != source).collect();
         // A card a mana ability could put into the hand may be any card: it may pay any instruction.
-        let count: usize = instructions.iter().map(|(count, _)| usize::from(*count)).sum();
+        let count: usize = instructions.iter().map(|&(count, _)| count as usize).sum();
         if !discard_instructions_payable(cx, &asker, &hand, &instructions) && !fed().hand_covers(hand.len(), count) {
             return false;
         }
@@ -1438,7 +1449,7 @@ fn blight_candidates(cx: &Cx, controller: PlayerId) -> Vec<ObjectId> {
 
 /// How many -1/-1 counters a cost blights for: its fixed N, and X where it is a blight X (`VariableCost::BlightX`, the X announced).
 fn blight_count(cost: &Cost, x: u32) -> u32 {
-    u32::from(cost.blight) + if matches!(cost.variable, Some(VariableCost::BlightX)) { x } else { 0 }
+    cost.blight + if matches!(cost.variable, Some(VariableCost::BlightX)) { x } else { 0 }
 }
 
 /// Chooses the creature a cost blights (CR 701.68a, 601.2h), always asked, even when the choice is forced.
@@ -1503,7 +1514,7 @@ fn choose_counters_among(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: 
 
 fn choose_counters_among_by(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Cost, by: Option<Linked>) -> R<Vec<(ObjectId, CounterKind, u32)>> {
     let Some(among) = cost.remove_counters_among else { return Ok(Vec::new()) };
-    let total = u32::from(among.count);
+    let total = among.count;
     let pools = counter_pools(cx, source, player, among, by);
     if pools.iter().map(|p| p.count as u32).sum::<u32>() < total {
         return Err(Stop::Cancel);
@@ -1701,8 +1712,8 @@ fn discards_payable(cx: &Cx, asker: &Asker, hand: &[ObjectId], discards: &Discar
     discard_instructions_payable(cx, asker, hand, &instructions)
 }
 
-fn discard_instructions_payable(cx: &Cx, asker: &Asker, hand: &[ObjectId], instructions: &[(u8, Option<ObjectFilter>)]) -> bool {
-    let total: usize = instructions.iter().map(|(count, _)| usize::from(*count)).sum();
+fn discard_instructions_payable(cx: &Cx, asker: &Asker, hand: &[ObjectId], instructions: &[DiscardPart]) -> bool {
+    let total: usize = instructions.iter().map(|&(count, _)| count as usize).sum();
     if total > hand.len() {
         return false;
     }
@@ -1711,7 +1722,7 @@ fn discard_instructions_payable(cx: &Cx, asker: &Asker, hand: &[ObjectId], instr
         .iter().copied()
         .flat_map(|(n, filter)| {
             let fits: Vec<usize> = (0..hand.len()).filter(|&i| filter.is_none_or(|f| f(cx, asker, hand[i]))).collect();
-            std::iter::repeat_n(fits, usize::from(n))
+            std::iter::repeat_n(fits, n as usize)
         })
         .collect();
     fn augment(slot: usize, slots: &[Vec<usize>], taken_by: &mut [Option<usize>], seen: &mut [bool]) -> bool {
@@ -1777,10 +1788,10 @@ fn choose_discards_mode(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &
     for (n, filter) in cost.discard.parts().filter(|_| ordinary) {
         let eligible: Vec<ObjectId> =
             hand.iter().copied().filter(|&c| c != source && !taken.contains(&c) && !out.cards.contains(&c) && filter.is_none_or(|f| f(cx, &asker, c))).collect();
-        if eligible.len() < usize::from(n) {
+        if eligible.len() < n as usize {
             return Err(Stop::Cancel);
         }
-        let ask = RequestKind::choose_cards(source, Purpose::Discard, hand.clone(), eligible, u32::from(n), false, "");
+        let ask = RequestKind::choose_cards(source, Purpose::Discard, hand.clone(), eligible, n, false, "");
         let Answer::Cards(cards) = cx.ask_core(player, ask, true)? else { return Err(Stop::Cancel) };
         if filter.is_some() {
             out.paying.extend_from_slice(&cards);
@@ -1789,7 +1800,7 @@ fn choose_discards_mode(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &
     }
     if random && cost.discard_at_random > 0 {
         let mut eligible: Vec<ObjectId> = hand.iter().copied().filter(|&c| c != source && !taken.contains(&c) && !out.cards.contains(&c)).collect();
-        let n = usize::from(cost.discard_at_random);
+        let n = cost.discard_at_random as usize;
         if eligible.len() < n { return Err(Stop::Cancel); }
         if n < eligible.len() {
             for i in 0..n { let at = i + Game::choose_at_random(cx, eligible.len() - i); eligible.swap(i, at); }
@@ -1807,10 +1818,10 @@ fn choose_hand_exiles(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Co
     let asker = Asker { instance: None, source, controller: player, by, spell: false };
     let hand: Vec<ObjectId> = cx.s().zone(Zone::hand(player)).to_vec();
     let eligible: Vec<ObjectId> = hand.iter().copied().filter(|&c| c != source && !taken.contains(&c) && filter(cx, &asker, c)).collect();
-    if eligible.len() < usize::from(n) {
+    if eligible.len() < n as usize {
         return Err(Stop::Cancel);
     }
-    let ask = RequestKind::choose_cards(source, Purpose::ExileToPay, hand, eligible, u32::from(n), false, "");
+    let ask = RequestKind::choose_cards(source, Purpose::ExileToPay, hand, eligible, n, false, "");
     match cx.ask_core(player, ask, true)? {
         Answer::Cards(cards) => Ok(cards),
         _ => Err(Stop::Cancel),
@@ -1907,7 +1918,7 @@ fn choose_exiles(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Cost, t
 fn choose_exiles_by(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Cost, taken: &[ObjectId], by: Option<Linked>) -> R<Vec<ObjectId>> {
     let mut out = Vec::new();
     if cost.exile_from_graveyard > 0 {
-        let n = usize::from(cost.exile_from_graveyard);
+        let n = cost.exile_from_graveyard as usize;
         let eligible: Vec<ObjectId> = graveyard_exiles(cx, player, source, cost, by).into_iter().filter(|c| !taken.contains(c)).collect();
         // The graveyards that hold enough of them: the payer's own, or for an exile "from a single graveyard" any player's.
         let graveyards: Vec<Zone> = exile_graveyards(cx, player, cost)
@@ -1921,7 +1932,7 @@ fn choose_exiles_by(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Cost
         }
         let eligible: Vec<ObjectId> = eligible.into_iter().filter(|&c| graveyards.contains(&cx.s().obj(c).zone)).collect();
         let shown: Vec<ObjectId> = graveyards.iter().flat_map(|&zone| cx.s().zone(zone).iter().copied()).filter(|&c| c != source).collect();
-        let mut rule = Selection::listed(Count::Exactly(u32::from(cost.exile_from_graveyard)), &shown, eligible);
+        let mut rule = Selection::listed(Count::Exactly(cost.exile_from_graveyard), &shown, eligible);
         // All of them from the one graveyard the first card chosen is in (CR 601.2h).
         if graveyards.len() > 1 {
             rule = rule.with(OF_ONE_GRAVEYARD);
@@ -2329,7 +2340,7 @@ fn rest_payable(cx: &Cx, player: PlayerId, energy: u32, life: u32, paid: Option<
 /// Pays the life and counters parts of a cost.
 fn pay_life_and_counters(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Cost) {
     if cost.energy > 0 {
-        ops::change_energy(cx, player, -i32::from(cost.energy), player);
+        ops::pay_energy(cx, player, cost.energy);
     }
     if cost.life > 0 {
         ops::pay_life(cx, player, life_paid(cost.life));
@@ -2936,8 +2947,8 @@ fn append_fixed_payments<'a>(out: &mut Vec<SpellPayment<'a>>, origin: CostOrigin
             out.push(SpellPayment::Life { amount: part.life, source_text: source_text });
         }
         if part.energy > 0 {
-            component_energy += u32::from(part.energy);
-            out.push(SpellPayment::Energy { amount: u32::from(part.energy), source_text: source_text });
+            component_energy += part.energy;
+            out.push(SpellPayment::Energy { amount: part.energy, source_text: source_text });
         }
         if part.remove_counters_among.is_some() {
             out.push(SpellPayment::CountersAmong { origin, component, cost: part, source_text: source_text });
@@ -3038,7 +3049,7 @@ fn append_fixed_payments<'a>(out: &mut Vec<SpellPayment<'a>>, origin: CostOrigin
     // A cost increase can add life to the aggregate after its static components were constructed.
     let added = cost.life - component_life.min(cost.life);
     if added > 0 { out.push(SpellPayment::Life { amount: added, source_text: source_text }); }
-    let added_energy = u32::from(cost.energy) - component_energy.min(u32::from(cost.energy));
+    let added_energy = cost.energy - component_energy.min(cost.energy);
     if added_energy > 0 { out.push(SpellPayment::Energy { amount: added_energy, source_text }); }
 }
 
@@ -3632,18 +3643,18 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
             SpellPayment::CountersAmong { cost, .. } => {
                 let among = cost.remove_counters_among?;
                 let available = counter_pools(cx, spell, player, among, scope.by()).iter().map(|p| p.count).sum::<u32>();
-                (available >= u32::from(among.count)).then_some(i)
+                (available >= among.count).then_some(i)
             }
             SpellPayment::Blight { .. } => (!blight_candidates(cx, player).is_empty()).then_some(i),
             SpellPayment::ZoneExile { cost, part, .. } => {
                 let available = match part {
                     CostPart::GraveyardExile => {
                         let eligible: Vec<ObjectId> = graveyard_exiles(cx, player, spell, cost, scope.by()).into_iter().filter(|id| !taken.contains(id)).collect();
-                        most_in_one_graveyard(cx, cost, &eligible) >= usize::from(cost.exile_from_graveyard)
+                        most_in_one_graveyard(cx, cost, &eligible) >= cost.exile_from_graveyard as usize
                     }
                     CostPart::HandExile => {
                         let (n, filter) = cost.exile_from_hand.expect("hand exile component");
-                        cx.s().zone(Zone::hand(player)).iter().filter(|&&id| id != spell && !taken.contains(&id) && filter(cx, &asker, id)).count() >= usize::from(n)
+                        cx.s().zone(Zone::hand(player)).iter().filter(|&&id| id != spell && !taken.contains(&id) && filter(cx, &asker, id)).count() >= n as usize
                     }
                     CostPart::Evidence | CostPart::ExileSymbols => {
                         if let Some((color, n)) = symbol_cost(cx, asker.source, cost) {
@@ -3659,7 +3670,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
             SpellPayment::Discard { cost, .. } => {
                 let hand: Vec<ObjectId> = cx.s().zone(Zone::hand(player)).iter().copied().filter(|id| *id != spell && !taken.contains(id)).collect();
                 let available = if cost.discard_hand { cx.s().zone(Zone::hand(player)).iter().all(|id| !taken.contains(id) || moving.contains(id)) }
-                    else { hand.len() >= usize::from(cost.discard_at_random) && discards_payable(cx, &asker, &hand, &cost.discard) };
+                    else { hand.len() >= cost.discard_at_random as usize && discards_payable(cx, &asker, &hand, &cost.discard) };
                 (available && !(step.has_random_element() && has_nonrandom)).then_some(i)
             }
             SpellPayment::Variable { cost, amount, .. } => {
@@ -3897,7 +3908,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
                 pay_or_defer(cx, later, Later::Life { player, amount }, wait)?;
             }
             SpellPayment::Life { amount, .. } => { ops::pay_life(cx, player, life_paid(amount)); }
-            SpellPayment::Energy { amount, .. } => { ops::change_energy(cx, player, -(amount as i32), player); }
+            SpellPayment::Energy { amount, .. } => { ops::pay_energy(cx, player, amount); }
             SpellPayment::CountersAmong { origin, component, cost, .. } => {
                 let taken = choose_counters_among_by(cx, player, spell, cost, scope.by())?;
                 pay_counters_among(cx, &taken);
@@ -11914,7 +11925,7 @@ fn waterbend_tap(def: &CardDef, routed: u32) -> Option<TapFor> {
 /// `routed_x`: the cost the permission it is cast by names instead of its mana cost is an {X} that permission defines
 /// (`CastTerms::instead_x`, Hama's).
 #[allow(clippy::too_many_arguments)]
-fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: ManaCost, exiled: u8, any: AnyMana, share: Share, routed_x: bool) -> bool {
+fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: ManaCost, exiled: u32, any: AnyMana, share: Share, routed_x: bool) -> bool {
     let no_mana = def.keywords.has(Keyword::CantSpendManaToCast);
     let x_cost = spell_x_cost(def, &cost, routed_x);
     let with = pay_with(cx, &a.grantors, player, card, def, face_of(cx, card, def));
@@ -12904,13 +12915,32 @@ fn cast(
         } else if let Some(more) = def.kicker.and_then(|k| k.extra).filter(|_| def.kicker.is_some_and(|k| k.multi)) {
             // A multikicker whose cost is more than mana (Squad--Exile four cards from your graveyard): announced as many
             // times as its whole cost could be paid (CR 601.2b, 118.3), the kicker's mana apart, which the payment judges as it
-            // does for any multikicker, and no more than a count of it holds (`Cost::most_times`). What could be paid counts
-            // what the mana abilities activated before the costs are paid could add (CR 601.2g-h, `can_pay_other`); the payment
-            // refuses a count that still can't be.
+            // does for any multikicker. What could be paid counts what the mana abilities activated before the costs are paid
+            // could add (CR 601.2g-h, `can_pay_other`); the payment refuses a count that still can't be.
+            //
+            // The count is searched up to what the game holds for it (`multikick_most`), never past. Being payable is
+            // monotone in the count for every such cost printed (Ruthless Radrat's squad: n + 1 kicks need every card n do,
+            // and four more), so whatever pays n + 1 kicks pays n of them, and the most payable is found by halving, with
+            // what the mana abilities could feed worked out once for the position. A cost would break that only if paying
+            // more kicks made more of something else payable - a life part beside a permanent part whose filter reads a
+            // characteristic that life sets (Death's Shadow's power, CR 604.3), where the life n + 1 kicks pay can be past
+            // every total `payable_after_life` tries for n - and no printed multikicker or squad cost has one.
             let paid_with = extra;
-            (1..=more.most_times())
-                .take_while(|&n| u8::try_from(n).ok().and_then(|n| more.times(n)).is_some_and(|kicked| can_pay_other(cx, spell, player, &paid_with.and(kicked))))
-                .count() as u32
+            let feed = mana_feed(cx, player);
+            let kicker_mana = def.kicker.map_or(ManaCost::ZERO, |k| k.cost);
+            let bound = multikick_most(cx, player, spell, &more, &feed, most_x(base.plus(&kicker_mana), kicker_mana.mana_value()));
+            let payable = |n: u32| {
+                more.times(n).is_some_and(|kicked| {
+                    can_pay_other_known(cx, spell, player, &paid_with.and(kicked), Judged::Cast, Some(CostFor::Spell), None, true, Some(feed))
+                })
+            };
+            // `low` is payable (none at all always is), and nothing past `high` is.
+            let (mut low, mut high) = (0u32, bound);
+            while low < high {
+                let mid = low + (high - low).div_ceil(2);
+                if payable(mid) { low = mid } else { high = mid - 1 }
+            }
+            low
         } else {
             // X paid in mana, a kicker paid any number of times, or permanents sacrificed for {1} less each: no bound play
             // can reach (CR 107.3, 601.2b), only what the total's 32-bit count holds (`most_x`).
@@ -12978,8 +13008,7 @@ fn cast(
                 // What the kicker's cost is beside mana, once for each time it is kicked (Squad--Exile four cards, CR 702.157a),
                 // chosen and paid with the rest of the additional costs.
                 if let Some(more) = k.extra {
-                    // No more times than `Cost::most_times`, which bounds this announcement: it fits `Cost::times`'s count.
-                    let kicked = u8::try_from(n).ok().and_then(|n| more.times(n)).ok_or(Stop::Cancel)?;
+                    let kicked = more.times(n).ok_or(Stop::Cancel)?;
                     for i in 0..usize::try_from(n).map_err(|_| Stop::Cancel)? { extra_parts.push((CostOrigin::Kicker(i), more)); }
                     extra = add_extra_totals(extra, kicked);
                 }
@@ -14068,7 +14097,7 @@ fn cast_during_resolution_inner(cx: &mut Cx, card: ObjectId, terms: CastTerms) -
     } else if terms.discard > 0 {
         // CR 118.9: the cards discarded are the cost paid rather than the mana cost, announced with the cast; where the hand
         // has too few, the cast is not made (CR 601.2h).
-        let cost = Cost { discard: Discards::one(terms.discard, None), ..Cost::NONE };
+        let cost = Cost { discard: Discards::one(u32::from(terms.discard), None), ..Cost::NONE };
         if !can_pay_other(cx, card, player, &cost) {
             return Ok(false);
         }
@@ -14504,7 +14533,7 @@ fn modal_cost(modal: &ModalDef, mask: u32, base: ManaCost) -> Option<ManaCost> {
 /// The escalate cost of a choice of modes (CR 702.120a): paid once for each mode beyond the first. `None` as `Cost::times`.
 fn escalate_cost(modal: &ModalDef, mask: u32) -> Option<Cost> {
     match modal.escalate {
-        Some(escalate) => escalate.times(modal.chosen(mask).saturating_sub(1)),
+        Some(escalate) => escalate.times(u32::from(modal.chosen(mask)).saturating_sub(1)),
         None => Some(Cost::NONE),
     }
 }
@@ -15273,6 +15302,60 @@ fn most_x(base: ManaCost, per: u32) -> u32 {
     (i32::MAX as u32 - base.mana_value()) / per.max(1)
 }
 
+/// The most times `player` could pay `more`, the part of a multikicker's cost beside its mana (`Kicker::extra`, Squad--Exile
+/// four cards from your graveyard, CR 702.33c, 702.157a), in the game as it stands: what the announcement of how many times
+/// is searched up to (CR 601.2b). Each part that takes more with every payment bounds it by what there is for it to take:
+/// - cards exiled from a graveyard or a hand, and cards discarded, by the cards `player` owns in the game, wherever they are,
+///   `spell` apart: a graveyard and a hand hold only their owner's cards (CR 400.3), and nothing a mana ability does makes a
+///   card;
+/// - permanents, the counters removed from among permanents, life and energy, by the permanents on the battlefield, the
+///   counters on them, the life `player` could pay (CR 119.4) and their energy - only where no mana ability that could be
+///   activated before the costs are paid has an effect of its own (`ManaFeed::opaque`), which could make more of them (The
+///   Great Henge gains life as it adds mana): the costs of the others only take.
+///
+/// A part that takes nothing there is a fixed amount of (blight puts its counters on any one creature, CR 701.68a), or that
+/// is not paid again with each kick, bounds nothing. `mana` is the bound of the kicks' mana (`most_x`), which applies too, and
+/// alone where nothing else does - a kicker whose other parts are all free is paid as often as its mana can be, as any
+/// multikicker. Never past what the 32-bit counts of the cost paid that many times hold (`Cost::times`), more than two billion
+/// of something, which no game played by hand reaches (as `most_x`, KI-164).
+fn multikick_most(cx: &Cx, player: PlayerId, spell: ObjectId, more: &Cost, feed: &ManaFeed, mana: u32) -> u32 {
+    let cards_needed = [more.exile_from_graveyard, more.exile_from_hand.map_or(0, |(n, _)| n), more.discard.count() + more.discard_at_random];
+    let counts = [more.permanents.map_or(0, |p| p.count), more.remove_counters_among.map_or(0, |r| r.count), more.life, more.energy];
+    let mut most = mana;
+    if cards_needed.iter().any(|&k| k > 0) {
+        let s = cx.s();
+        let mut zones: Vec<Zone> = s.seats().flat_map(|p| [Zone::library(p), Zone::hand(p), Zone::graveyard(p), Zone::exile(p)]).collect();
+        zones.extend([Zone::BATTLEFIELD, Zone::PHASED_OUT, Zone::STACK, Zone::COMMAND]);
+        // Each card of `player`'s, a merged permanent's every nontoken one among them (CR 730.3), as `cards_represented`
+        // counts them - an upper bound.
+        let cards_of = |id: ObjectId| match s.merge_of(id) {
+            Some(merge) => u32::from(!merge.own_token) + count_u32(merge.parts.iter().filter(|p| !p.token).count()),
+            None => u32::from(s.obj(id).owner == player && !s.obj(id).token),
+        };
+        let owned: u32 = zones.into_iter().flat_map(|zone| s.zone(zone).iter().copied()).filter(|&id| id != spell).map(cards_of).sum();
+        for k in cards_needed.into_iter().filter(|&k| k > 0) {
+            most = most.min(owned / k);
+        }
+    }
+    if !feed.opaque {
+        let s = cx.s();
+        let there = [
+            count_u32(s.battlefield().len()),
+            s.battlefield().iter().map(|&id| s.obj(id).counter_array().iter().map(|&n| n.max(0) as u32).sum::<u32>()).sum(),
+            payable_life_for(cx, player, Some(CostFor::Spell)).max(0) as u32,
+            s.player(player).energy(),
+        ];
+        for (k, there) in counts.into_iter().zip(there) {
+            if k > 0 {
+                most = most.min(there / k);
+            }
+        }
+    }
+    // What the cost paid `most` times counts, each part in 32 bits.
+    let largest = cards_needed.into_iter().chain(counts).chain([more.blight]).max().unwrap_or(0);
+    most.min(u32::MAX / largest.max(1))
+}
+
 /// The least value X may be announced as (CR 107.3a, 601.2b): 1 for an X that can't be 0 ("X can't be 0"), else 0.
 pub(crate) const fn least_x(x_cant_be_zero: bool) -> u32 {
     x_cant_be_zero as u32
@@ -15907,7 +15990,7 @@ fn special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Abil
     }
     let beheld = choose_behold(cx, player, source, &whole)?;
     // The energy and life, judged again once the mana is paid (CR 601.2g-h, 119.4): a mana ability may have spent it.
-    if !rest_payable(cx, player, u32::from(whole.energy), life + whole.life, None) || whole.sacrifice_self && !may_sacrifice_for(cx, player, source, None) {
+    if !rest_payable(cx, player, whole.energy, life + whole.life, None) || whole.sacrifice_self && !may_sacrifice_for(cx, player, source, None) {
         return Err(Stop::Cancel);
     }
     // Everything is chosen: the rest is paid at once, with nothing more asked (CR 601.2h by way of 602.2b). The one payment
@@ -18236,21 +18319,19 @@ fn record_spent(cx: &mut Cx, player: PlayerId, on: ObjectId, cast: bool, taken: 
     // A source's snow mana and its other mana are two records (CR 107.4h: a source's snow-ness is captured as it produces
     // the mana, and may differ from one time to the next), so each record is all snow or none: what "mana from a snow source
     // spent on" a cost is, by type, can be read back (Illusionary Mask's {S}).
-    let mut by: Vec<(ObjectId, u32, bool, ManaTally, u64)> = Vec::new();
+    let mut by: Vec<(ObjectId, u32, bool, ManaTally)> = Vec::new();
     for &(source, mana, n, snow, rider) in taken {
         let at = match by.iter().position(|(s, r, w, ..)| *s == source && *r == rider && *w == snow) {
             Some(at) => at,
             None => {
-                by.push((source, rider, snow, ManaTally::default(), 0));
+                by.push((source, rider, snow, ManaTally::default()));
                 by.len() - 1
             }
         };
         by[at].3.add(mana, n);
-        if snow { by[at].4 += u64::from(n); }
     }
-    let by = by.into_iter().map(|(source, rider, _, mana, snow)| (source, rider, mana, snow));
-    for (source, rider, mana, snow) in by {
-        cx.record(Event::ManaSpent { player, source, on, cast, mana, snow: snow.min(u64::from(u32::MAX)) as u32, rider });
+    for (source, rider, snow, mana) in by {
+        cx.record(Event::ManaSpent { player, source, on, cast, mana, snow, rider });
     }
 }
 

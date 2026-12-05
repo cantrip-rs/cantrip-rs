@@ -112,7 +112,7 @@ fn a_token_copy_enters_with_its_own_linked_sacrifice() {
 
 #[test]
 fn entry_sacrifice_does_not_widen_each_history_record() {
-    assert_eq!(std::mem::size_of::<cantrip_api::history::Record>(), 60);
+    assert_eq!(std::mem::size_of::<cantrip_api::history::Record>(), 64);
 }
 
 #[test]

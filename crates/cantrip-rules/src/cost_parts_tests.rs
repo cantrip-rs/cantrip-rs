@@ -186,7 +186,7 @@ static SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE: CardDef = CardDef {
     additional_cost: Some(Cost::sacrifice(1, creature_while_one_mana_remains)), ..CardDef::BLANK
 };
 fn creature_after_one_mana_was_spent(q: &dyn Query, a: &Asker, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature) && q.history().mana_spent_to_cast(a.source).map(|(_, mana)| mana.0.iter().map(|n| u32::from(*n)).sum::<u32>()).sum::<u32>() == 1
+    q.chars(id).is(CardType::Creature) && q.history().mana_spent_to_cast(a.source).map(|(_, mana)| mana.total()).sum::<u32>() == 1
 }
 static SPELL_WITH_MANA_RECEIPT_SACRIFICE: CardDef = CardDef {
     name: "Cost Test Mana Receipt Sacrifice", types: TypeSet::of(&[CardType::Sorcery]), has_cost: true,
@@ -287,7 +287,7 @@ static SPELL_WITH_MANA_AND_EVIDENCE: CardDef = CardDef {
     additional_cost: Some(Cost { collect_evidence: 3, ..Cost::NONE }), ..CardDef::BLANK
 };
 fn target_defined_exile(_: &dyn Query, _: &Asker, targets: &[Target]) -> Cost {
-    Cost { exile_from_graveyard: targets.len() as u8, ..Cost::NONE }
+    Cost { exile_from_graveyard: targets.len() as u32, ..Cost::NONE }
 }
 static SPELL_WITH_LIFE_AND_EXILE_CHOICE: CardDef = CardDef {
     name: "Cost Test Life And Exile Choice", types: TypeSet::of(&[CardType::Sorcery]), has_cost: true,

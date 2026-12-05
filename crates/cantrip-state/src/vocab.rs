@@ -268,35 +268,33 @@ impl ManaPool {
     }
 }
 
-/// Mana of each kind, a `u8` each: what one payment spent from one source (`Event::ManaSpent`) and what one activation
-/// produced (`Event::TappedForMana`). These are read only for the source and the kinds (a spell's whole spending is
-/// `Obj::spent`, in 32 bits), so they stay narrow - the history holds one of them per such event. Past 255 a kind saturates
-/// (RX-5, "the mana a cast records").
+/// Mana of each kind, a 32-bit count each: what one payment spent from one source (`Event::ManaSpent`) and what one
+/// activation produced (`Event::TappedForMana`). A single source makes any amount of mana at once (Gaea's Cradle under a
+/// token army, Nykthos), so each kind counts exactly, with plain arithmetic, as a mana pool does (`ManaPool`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
-pub struct ManaTally(pub [u8; 6]);
+pub struct ManaTally(pub [u32; 6]);
 
 impl ManaTally {
-    pub fn get(&self, mana: Mana) -> u8 {
+    pub fn get(&self, mana: Mana) -> u32 {
         self.0[mana as usize]
     }
 
     pub fn total(&self) -> u32 {
-        self.0.iter().map(|&n| n as u32).sum()
+        self.0.iter().sum()
     }
 
     pub fn is_empty(&self) -> bool {
         self.0.iter().all(|&n| n == 0)
     }
 
-    /// `n` more of `mana`, saturating at 255.
+    /// `n` more of `mana`.
     pub fn add(&mut self, mana: Mana, n: u32) {
-        let at = mana as usize;
-        self.0[at] = (u32::from(self.0[at]) + n).min(u32::from(u8::MAX)) as u8;
+        self.0[mana as usize] += n;
     }
 
-    /// A pool's counts, each saturating at 255.
+    /// A pool's counts.
     pub fn of(pool: ManaPool) -> ManaTally {
-        ManaTally(pool.0.map(|n| n.min(u32::from(u8::MAX)) as u8))
+        ManaTally(pool.0)
     }
 }
 
@@ -2740,6 +2738,21 @@ impl AbilityRef {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The mana one payment spent from one source, or one activation made, counts each kind in 32 bits (CR 106.3): Gaea's
+    /// Cradle over three hundred creatures makes 300 green at once, and that is what is recorded, not 255.
+    #[test]
+    fn a_mana_tally_counts_each_kind_past_a_byte() {
+        let mut tally = ManaTally::default();
+        tally.add(Mana::G, 200);
+        tally.add(Mana::G, 100);
+        tally.add(Mana::C, 70_000);
+        assert_eq!((tally.get(Mana::G), tally.get(Mana::C), tally.total()), (300, 70_000, 70_300));
+        let mut pool = ManaPool::default();
+        pool.0[Mana::R as usize] = 1_000_000;
+        assert_eq!(ManaTally::of(pool).get(Mana::R), 1_000_000);
+        assert!(!ManaTally::of(pool).is_empty());
+    }
 
     /// A cost with one of every kind of symbol and part: {X}{2}{S}{W}{U}{B}{R}{G}{C}{W/U}{C/G}{2/W}{2/G}{W/P}{G/P}{G/U/P},
     /// every field of `ManaCost` not zero but X's restriction.

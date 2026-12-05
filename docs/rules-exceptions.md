@@ -109,17 +109,18 @@ mandatory actions while a player holds an unused response outside it (drawn afte
 
 | Rule | Category | Decided by | Date |
 | --- | --- | --- | --- |
-| Any rule that counts (kicker and multikicker, player counters; counters, damage, life and mana past 32 bits) | beyond practical scale | jschibel | 2026-10-21, 2026-11-29 |
+| Any rule that counts (toxic; counters, damage, life, mana, kicks and player counters past 32 bits) | beyond practical scale | jschibel | 2026-10-21, 2026-11-29, 2026-12-05 |
 
 **What the rules say.** A number in the game has no upper limit.
 
-**What the engine does instead, and why.** The engine keeps the widths it has today for the times a kicker or multikicker
-cost was paid (`Obj::kicked`), the mana one payment records from one source (`ManaTally`) and player counters (poison,
-energy and experience, and toxic; KI-103 and KI-104, closed by this decision), with no rollover handling. If one of them
-rolls over in a real game, an issue is opened then. A mana cost is no longer part of this: its generic mana and each
-count of its symbols, the cost changes added to it and the mana a spell's casting spent (`Obj::spent`) are 32-bit, with
-plain arithmetic (2026-11-01). Power, toughness, counters, damage and X are 32-bit, with plain arithmetic (PR #2406,
-2026-11-05).
+**What the engine does instead, and why.** The engine keeps the width it has today for a creature's total toxic value
+(`u16`, CR 702.164b; KI-103 and KI-104 were closed by this decision), with no rollover handling. If it rolls over in a
+real game, an issue is opened then. A mana cost is no longer part of this: its generic mana and each count of its symbols, the cost changes
+added to it and the mana a spell's casting spent (`Obj::spent`) are 32-bit, with plain arithmetic (2026-11-01). Power,
+toughness, counters, damage and X are 32-bit, with plain arithmetic (PR #2406, 2026-11-05). The times a kicker or
+multikicker cost was paid (`Obj::kicked`, and each part of a multikicker's cost beside mana paid that many times,
+`Cost::times`), the mana one payment records from one source (`ManaTally`) and a player's poison, energy and experience
+counters are 32-bit, with plain arithmetic (2026-12-05).
 
 The same decision keeps today's capacities (KI-105, closed): an object's 32 abilities (`MAX_ABILITIES`), a copy's six
 abilities added by exceptions, and the special actions given once layer 6 is done taking the first free ability slot.
@@ -135,6 +136,10 @@ arithmetic, and a count pushed past what its 32 bits hold wraps. Only doublers o
 Doubling Season (counters), Furnace of Rath (damage), Boon Reflection (life) or Mana Reflection (mana) each upkeep - and
 the owner's judgement is that it does not happen under practical play. Saturating at every use would be too complicated,
 and a wider type only moves the question. Tokens, which the same doublers multiply, are limited instead (RX-11).
+
+Narrowed 2026-12-05 by jschibel (#2405): the times a kicker or multikicker was paid, the mana one payment records from one
+source and a player's poison, energy and experience counters are exact (32-bit, plain arithmetic); RX-5 now covers only
+what it still lists - toxic's width, today's capacities, and a 32-bit count wrapping past what it holds.
 
 ### RX-6: A player keeps after their seventh mulligan
 

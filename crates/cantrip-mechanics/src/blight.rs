@@ -40,12 +40,12 @@ pub fn may_in_effect(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u8
 }
 
 /// The cost "blight N" as a part of a cost.
-pub const fn cost(n: u8) -> Cost {
+pub const fn cost(n: u32) -> Cost {
     Cost { blight: n, ..Cost::NONE }
 }
 
 /// "As an additional cost to cast this spell, you may blight N."
-pub const fn optional(n: u8) -> OptionalCost {
+pub const fn optional(n: u32) -> OptionalCost {
     OptionalCost::new(cost(n))
 }
 

@@ -99,18 +99,18 @@ pub const fn measured(take: CostTake, measure: CostMeasure, filter: ObjectFilter
 }
 
 /// "Discard N cards" (CR 701.9): any cards of the hand.
-pub const fn discard_cards(n: u8) -> Cost {
+pub const fn discard_cards(n: u32) -> Cost {
     Cost { discard: Discards::one(n, None), ..Cost::NONE }
 }
 
 /// "Discard N [kind of] cards" (CR 701.9): only cards that pass the filter, a cost that specifies a characteristic of them
 /// (CR 701.9c) - a filter that passes every card would still be read as naming one, so "discard N cards" is `discard_cards`.
-pub const fn discard(n: u8, filter: ObjectFilter) -> Cost {
+pub const fn discard(n: u32, filter: ObjectFilter) -> Cost {
     Cost { discard: Discards::one(n, Some(filter)), ..Cost::NONE }
 }
 
 /// "Exile N cards that pass the filter from your hand", other than this one (CR 118.9).
-pub const fn exile_from_hand(n: u8, filter: ObjectFilter) -> Cost {
+pub const fn exile_from_hand(n: u32, filter: ObjectFilter) -> Cost {
     Cost { exile_from_hand: Some((n, filter)), ..Cost::NONE }
 }
 
@@ -120,13 +120,13 @@ pub const fn remove_counters(kind: CounterKind, n: u8) -> Cost {
 }
 
 /// "Remove N counters from among [permanents you control that pass the filter]", of any kinds (CR 118.3, 122.1).
-pub const fn remove_counters_among(n: u8, filter: ObjectFilter) -> Cost {
+pub const fn remove_counters_among(n: u32, filter: ObjectFilter) -> Cost {
     Cost { remove_counters_among: Some(CountersAmong { count: n, filter, kind: None }), ..Cost::NONE }
 }
 
 /// "Remove N [kind] counters from among [permanents you control that pass the filter]": only counters of that kind pay it
 /// (CR 118.3, 122.1). "Remove two +1/+1 counters from among creatures you control" (Hopeful Initiate).
-pub const fn remove_kind_counters_among(kind: CounterKind, n: u8, filter: ObjectFilter) -> Cost {
+pub const fn remove_kind_counters_among(kind: CounterKind, n: u32, filter: ObjectFilter) -> Cost {
     Cost { remove_counters_among: Some(CountersAmong { count: n, filter, kind: Some(kind) }), ..Cost::NONE }
 }
 
@@ -136,19 +136,19 @@ pub const fn put_counters(kind: CounterKind, n: u32) -> Cost {
 }
 
 /// "Exile N cards from your graveyard" other than this one.
-pub const fn exile_from_graveyard(n: u8) -> Cost {
+pub const fn exile_from_graveyard(n: u32) -> Cost {
     Cost { exile_from_graveyard: n, ..Cost::NONE }
 }
 
 /// "Exile N [quality] cards from your graveyard" other than this one: "Exile three creature cards from your graveyard".
-pub const fn exile_from_graveyard_of(n: u8, filter: ObjectFilter) -> Cost {
+pub const fn exile_from_graveyard_of(n: u32, filter: ObjectFilter) -> Cost {
     Cost { exile_from_graveyard: n, exile_from_graveyard_of: Some(filter), ..Cost::NONE }
 }
 
 /// "Exile N [quality] cards from a single graveyard" (Night Soil) or "Exile a [quality] card from a graveyard" (Thelon of
 /// Havenwood): the cards of one graveyard, any player's, chosen as the cost is chosen (CR 601.2h by way of 602.2b), and
 /// payable only while one graveyard holds that many of them (CR 118.3).
-pub const fn exile_from_a_graveyard_of(n: u8, filter: ObjectFilter) -> Cost {
+pub const fn exile_from_a_graveyard_of(n: u32, filter: ObjectFilter) -> Cost {
     Cost { exile_from_graveyard: n, exile_from_graveyard_of: Some(filter), exile_from_a_graveyard: true, ..Cost::NONE }
 }
 
@@ -1693,6 +1693,26 @@ mod tests {
         assert!(!total.is_tap_only(), "a mana ability with an energy cost is not a plain land tap");
         assert_eq!(energy.times(0).expect("fits").energy, 0);
         assert!(TAP.and(energy.times(0).expect("fits")).is_tap_only());
+    }
+
+    fn any_card(_: &dyn crate::Query, _: &Asker, _: ObjectId) -> bool {
+        true
+    }
+
+    /// A cost paid any number of times (a multikicker beyond mana, squad: CR 702.33c, 702.157a) counts every part of it in
+    /// 32 bits, as many times as it is paid: Ruthless Radrat's "exile four cards from your graveyard" kicked 300 times is
+    /// 1,200 cards, not a count stopped at a byte.
+    #[test]
+    fn a_cost_paid_over_counts_every_part_past_a_byte() {
+        let squad = exile_from_graveyard(4).and(Cost { energy: 2, blight: 1, discard_at_random: 1, ..Cost::NONE });
+        let squad = squad.and(discard_cards(1)).and(exile_from_hand(1, any_card)).and(remove_counters_among(3, any_card));
+        let paid = squad.and(life(2)).times(300).expect("no mana to pass a byte");
+        assert_eq!((paid.exile_from_graveyard, paid.energy, paid.blight, paid.discard_at_random, paid.life), (1200, 600, 300, 300, 600));
+        assert_eq!(paid.discard.count(), 300);
+        assert_eq!(paid.exile_from_hand.map(|(n, _)| n), Some(300));
+        assert_eq!(paid.remove_counters_among.map(|r| r.count), Some(900));
+        let both = paid.and(paid);
+        assert_eq!((both.exile_from_graveyard, both.energy, both.discard.count()), (2400, 1200, 600), "two such costs add in full");
     }
 
     #[test]

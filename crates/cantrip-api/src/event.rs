@@ -308,8 +308,9 @@ pub enum Event {
     /// payment is made, so a spell's come before its `Cast`: "using mana produced by [this]", "mana from a Treasure was spent
     /// to cast it" (`History::mana_spent_to_cast`). Only recorded.
     /// `rider` is the "when that mana is spent" delayed ability the mana carried (`ManaFrom::rider`), 0 for none: one event
-    /// for each source and rider, and its snow mana (`snow`, CR 107.4h) apart from its other mana, so `snow` is 0 or all of it.
-    ManaSpent { player: PlayerId, source: ObjectId, on: ObjectId, cast: bool, mana: ManaTally, snow: u32, rider: u32 },
+    /// for each source and rider, and its snow mana (CR 107.4h) apart from its other mana, so `snow` says whether all of
+    /// `mana` came from a snow source or none of it did.
+    ManaSpent { player: PlayerId, source: ObjectId, on: ObjectId, cast: bool, mana: ManaTally, snow: bool, rider: u32 },
     /// Of the mana `player` spent to pay a cost of `on` (as `ManaSpent` says), `n` of the type `mana` paid its X, where only
     /// some mana may be spent on X ("Spend only black and/or red mana on X", CR 107.3, 601.2h): which mana pays which part
     /// of a cost is the payer's choice as it is paid, and the mana's own type, not one it was spent as though it were (CR
@@ -1226,11 +1227,11 @@ mod tests {
     }
 
     /// History retains every event; independently acquired activations retain their grant and donor.
-    /// Damage and snow spending use the published u32 domain. The largest is a token's creator (`TokenCreatedByAbility`),
-    /// whose `Linked` names the lending of an ability another object lent (`Acquired::lent`, CR 607.5).
+    /// Damage and mana spending use the published u32 domain. The largest is the mana one payment spent from one source
+    /// (`ManaSpent`): a 32-bit count of each of the six kinds (`ManaTally`, CR 106.3), its snow-ness a flag beside them.
     #[test]
     fn an_event_stays_small() {
-        assert!(std::mem::size_of::<Event>() <= 36, "Event is {} bytes", std::mem::size_of::<Event>());
+        assert!(std::mem::size_of::<Event>() <= 40, "Event is {} bytes", std::mem::size_of::<Event>());
     }
 
     /// Every event kind has its own bit: two kinds sharing one would make a history query for one count the other's

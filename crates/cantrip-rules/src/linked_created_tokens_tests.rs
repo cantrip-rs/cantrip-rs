@@ -62,6 +62,6 @@ fn created_tokens_capture_exact_link_and_specific_creating_ability() {
     assert_eq!(History::new(&g.log, 1).tokens_created_by(other, ability).count(), 0);
     assert_eq!(History::new(&g.log, 1).tokens_created_by(by, AbilityRef { index: 1, ..ability }).count(), 0);
     assert_eq!(std::mem::size_of::<crate::StateCheck>(), 16);
-    assert_eq!(std::mem::size_of::<Event>(), 36);
-    assert_eq!(std::mem::size_of::<cantrip_api::history::Record>(), 60);
+    assert_eq!(std::mem::size_of::<Event>(), 40);
+    assert_eq!(std::mem::size_of::<cantrip_api::history::Record>(), 64);
 }

@@ -271,6 +271,34 @@ fn a_replacement_changes_what_is_recorded() {
     assert_eq!(announced(&g), vec![(THEM, PlayerCounter::Poison, 4, 4, YOU)]);
 }
 
+/// A player's counters have no upper limit (CR 122.1, 107.14): poison, energy and experience put past 255 - doubled past it
+/// by a replacement, as Vorinclex's - are each counted and recorded in full, a proliferate adds one more to that, and energy
+/// is paid out of all of it.
+#[test]
+fn a_players_counters_count_past_255() {
+    let mut g = game();
+    put(&mut g, &DOUBLER, YOU);
+    ops::give_poison(&mut cx(&mut g), THEM, 200, YOU);
+    ops::change_energy(&mut cx(&mut g), YOU, 150, YOU);
+    counters::put_on_player(&mut cx(&mut g), YOU, counters::PlayerCounts { experience: 70_000, ..Default::default() }, YOU);
+    assert_eq!((g.state.player(THEM).poison(), g.state.player(YOU).energy(), g.state.player(YOU).experience()), (400, 300, 140_000));
+    assert_eq!(
+        announced(&g),
+        vec![
+            (THEM, PlayerCounter::Poison, 400, 400, YOU),
+            (YOU, PlayerCounter::Energy, 300, 300, YOU),
+            (YOU, PlayerCounter::Experience, 140_000, 140_000, YOU),
+        ]
+    );
+    let bear = put(&mut g, &BEAR, YOU);
+    g.state.update_frame(0, |f| f.answers.push((Some(YOU), Answer::Targets(vec![Target::Player(YOU), Target::Player(THEM)]))));
+    assert!(ops::proliferate(&mut cx(&mut g), YOU, bear).is_ok());
+    // Proliferate puts one more of each kind (CR 701.34a), doubled to two.
+    assert_eq!((g.state.player(THEM).poison(), g.state.player(YOU).energy(), g.state.player(YOU).experience()), (402, 302, 140_002));
+    ops::pay_energy(&mut cx(&mut g), YOU, 290);
+    assert_eq!(g.state.player(YOU).energy(), 12);
+}
+
 /// Proliferating permanents and players (CR 701.34a) is one simultaneous event: each player gets one more of each kind
 /// they have, each kind its own record, with the permanents' counters in the same batch (CR 603.2c). "Whenever you get one
 /// or more {E}" triggers once; "whenever a player gets one or more counters" once for each player, however many kinds.

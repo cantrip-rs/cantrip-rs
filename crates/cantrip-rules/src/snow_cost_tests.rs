@@ -99,7 +99,7 @@ fn snow_large_payment_has_exact_provenance_without_a_unit_limit() {
     let paid = actions::pay_mana(&mut cx(&mut g, source), YOU, source, c).unwrap();
     assert_eq!(paid.get(Mana::U), 300);
     assert_eq!(g.state.player(YOU).pool.get(Mana::U), 0);
-    assert!(cx(&mut g, source).history().all().iter().any(|e| matches!(e.event, Event::ManaSpent { snow: 300, .. })));
+    assert!(cx(&mut g, source).history().all().iter().any(|e| matches!(e.event, Event::ManaSpent { snow: true, mana, .. } if mana.get(Mana::U) == 300)));
 }
 
 static TAP_SNOW: CardDef = CardDef { name: "Snow tap source", abilities: &[mana_ability(TAP, add(Mana::U), "{T}: Add {U}.")], ..SNOW };

@@ -2449,7 +2449,8 @@ pub trait Game: Query {
     fn damage_cant_be_prevented(&mut self);
     /// Makes the object about to enter a copy (CR 707.2).
     fn set_copy(&mut self, object: ObjectId, copy: Copiable);
-    /// `player` gets energy counters (CR 107.14), or with a negative `delta` pays them (CR 122.1): never below none.
+    /// `player` gets energy counters (CR 107.14), or with a negative `delta` pays them (CR 122.1), which they must have: a
+    /// card checks `energy()` first (CR 118.3) - paying more than they have is a bug, not a payment that stops at none.
     fn change_energy(&mut self, player: PlayerId, delta: i32);
     /// "You may activate this permanent's loyalty abilities `times` more times this turn" (CR 606.3): recorded in the
     /// history, which is what the one-a-turn limit is judged against.

@@ -856,7 +856,7 @@ fn mana_units_spent_on(records: &[Record], end: usize, source: ObjectId) -> Vec<
     for r in records[..end].iter().rev() {
         match r.event {
             Event::ManaSpent { on, cast: false, mana, snow, .. } if on == source => {
-                spent.extend(Mana::ALL.map(|m| (m, u32::from(mana.get(m)), snow > 0)));
+                spent.extend(Mana::ALL.map(|m| (m, mana.get(m), snow)));
             }
             Event::AbilityActivated { .. } | Event::Resolved { .. } => break,
             _ => {}

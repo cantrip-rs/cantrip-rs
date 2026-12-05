@@ -664,7 +664,7 @@ pub type ObjectFilter = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
 /// One discard instruction of a cost (CR 701.9): this many cards from the hand, only cards that pass the filter - a cost
 /// that specifies a characteristic of them ("discard a land card", CR 701.9c) - or any cards without one ("discard a card").
-pub type DiscardPart = (u8, Option<ObjectFilter>);
+pub type DiscardPart = (u32, Option<ObjectFilter>);
 
 /// The discards a cost asks (CR 701.9), each instruction with its own filter: retrace's "discard a land card" (CR 702.81a)
 /// and escalate's "discard a card" (CR 702.120a) paid together are a land card and any other card, not two land cards. The
@@ -687,7 +687,7 @@ impl Discards {
     pub const NONE: Discards = Discards { parts: [None; Discards::PARTS] };
 
     /// One instruction: "discard `n` cards" (no filter) or "discard `n` [kind] cards".
-    pub const fn one(n: u8, filter: Option<ObjectFilter>) -> Discards {
+    pub const fn one(n: u32, filter: Option<ObjectFilter>) -> Discards {
         let mut d = Discards::NONE;
         d.parts[0] = Some((n, filter));
         d
@@ -713,7 +713,7 @@ impl Discards {
 
     /// How many cards in all.
     pub fn count(&self) -> u32 {
-        self.parts.iter().flatten().map(|p| u32::from(p.0)).sum()
+        self.parts.iter().flatten().map(|p| p.0).sum()
     }
 
     /// Both together (`Cost::and`): the instructions of any cards add up, the others are kept apart.
@@ -746,18 +746,18 @@ impl Discards {
             i += 1;
         }
         // More instructions than a cost holds (beyond practical scale, above): a discard no hand can pay.
-        self.parts[Discards::PARTS - 1] = Some((u8::MAX, Some(no_card)));
+        self.parts[Discards::PARTS - 1] = Some((u8::MAX as u32, Some(no_card)));
         self
     }
 
     /// Each instruction `n` times over (`Cost::times`); none for 0.
-    pub fn times(self, n: u8) -> Discards {
+    pub fn times(self, n: u32) -> Discards {
         if n == 0 {
             return Discards::NONE;
         }
         let mut d = self;
         for part in d.parts.iter_mut().flatten() {
-            part.0 = part.0.saturating_mul(n);
+            part.0 *= n;
         }
         d
     }
@@ -985,7 +985,7 @@ pub struct Cost {
     /// (CR 119.8).
     pub life: u32,
     /// Pay energy counters (CR 107.14, 118.3): Primal Prayers, Amped Raptor.
-    pub energy: u8,
+    pub energy: u32,
     /// Remove this many counters of this kind from the source (CR 602.1, 118.3).
     pub remove_counters: Option<(CounterKind, u8)>,
     /// Put this many counters of this kind on the source (CR 118.3, 602.2b): "{T}, Put a page counter on this artifact"
@@ -1007,12 +1007,12 @@ pub struct Cost {
     pub discard: Discards,
     /// Discard this many cards at random (CR 601.2h, 701.9b), after every nonrandom cost. Exact, never "as many as possible".
     /// Coral Helm, Draconian Cylix and Stormbind use one. Chosen by the core's journalled random-choice authority.
-    pub discard_at_random: u8,
+    pub discard_at_random: u32,
     /// Pay X life, X announced with the spell (CR 118.8, 601.2b): Toxic Deluge, Vicious Rivalry.
     pub pay_x_life: bool,
     /// Exile this many cards from your graveyard, other than the source (CR 702.138a escape, and "exile three cards
     /// from your graveyard"), chosen as the cost is chosen (CR 601.2h).
-    pub exile_from_graveyard: u8,
+    pub exile_from_graveyard: u32,
     /// The cards `exile_from_graveyard` exiles must pass this filter: "Exile three creature cards from your graveyard"
     /// (Drivnod, Carnage Dominus). `None` takes any card.
     pub exile_from_graveyard_of: Option<ObjectFilter>,
@@ -1031,7 +1031,7 @@ pub struct Cost {
     pub emerge: bool,
     /// Exile this many cards from your hand that pass the filter, other than the source (CR 118.9: "exile a red card from
     /// your hand"), chosen as the cost is chosen.
-    pub exile_from_hand: Option<(u8, ObjectFilter)>,
+    pub exile_from_hand: Option<(u32, ObjectFilter)>,
     /// "As an additional cost to cast this spell, you may exile any number of [white] cards from your hand. This spell costs
     /// {2} less to cast for each card exiled this way" (`ExileFromHandForLess`): a spell's additional cost only.
     pub exile_from_hand_for_less: Option<ExileFromHandForLess>,
@@ -1094,7 +1094,7 @@ pub struct Cost {
     /// Blight N (CR 701.68a): put this many -1/-1 counters on a creature you control, chosen as the cost is chosen and
     /// put as it is paid. Payable only with a creature to put them on (CR 701.68b). A spell's (Requiting Hex, Cinder
     /// Strike) or an activated ability's (Dawnhand Dissident, Gristle Glutton, Sting-Slinger).
-    pub blight: u8,
+    pub blight: u32,
     /// Harmonize's additional part (CR 702.180a-b): tap up to one untapped creature you control, and the total cost comes down
     /// by generic mana equal to its power (never by colored mana, CR 601.2f). The creature is chosen as the cost is chosen
     /// (CR 601.2b), its power read as the total cost is determined (CR 601.2f), and it is tapped as the cost is paid. It is not
@@ -1329,7 +1329,7 @@ pub enum PermanentAction {
 /// counters from among permanents you control" (The Filigree Sylex): a -1/-1 or stun counter pays none of it.
 #[derive(Clone, Copy)]
 pub struct CountersAmong {
-    pub count: u8,
+    pub count: u32,
     pub filter: ObjectFilter,
     pub kind: Option<CounterKind>,
 }
@@ -1476,43 +1476,25 @@ impl Cost {
 
     /// This cost paid `n` times over (escalate, CR 702.120a, once for each mode beyond the first; squad's, CR 702.157a): its
     /// mana (every symbol, `ManaCost::times`), life, discards, permanents and graveyard exiles each multiplied. The parts that
-    /// can only be paid once are left as they are. `None` where the mana paid over would pass a count kept in a byte
-    /// (`ManaCost::times`): never a smaller cost than `n` payments.
-    pub fn times(self, n: u8) -> Option<Cost> {
+    /// can only be paid once are left as they are. Every count is 32-bit, multiplied plainly, as many times as play pays it.
+    /// `None` only where the mana paid over would pass a count `ManaCost` keeps in a byte (`ManaCost::times`, KI-181):
+    /// never a smaller cost than `n` payments.
+    pub fn times(self, n: u32) -> Option<Cost> {
         // Paid over, each exile from a single graveyard would choose its own graveyard: not one exile of more cards.
         debug_assert!(n <= 1 || !self.exile_from_a_graveyard, "an exile from a single graveyard can't be paid over");
         let mut c = self;
-        c.mana = self.mana.times(u32::from(n))?;
-        c.waterbend = self.waterbend.times(u32::from(n))?;
-        c.life = self.life * u32::from(n);
-        c.energy = self.energy.saturating_mul(n);
-        c.exile_from_graveyard = self.exile_from_graveyard.saturating_mul(n);
-        c.blight = self.blight.saturating_mul(n);
-        c.remove_counters_among = self.remove_counters_among.map(|r| CountersAmong { count: r.count.saturating_mul(n), ..r }).filter(|_| n > 0);
-        c.exile_from_hand = self.exile_from_hand.map(|(k, f)| (k.saturating_mul(n), f)).filter(|_| n > 0);
+        c.mana = self.mana.times(n)?;
+        c.waterbend = self.waterbend.times(n)?;
+        c.life = self.life * n;
+        c.energy = self.energy * n;
+        c.exile_from_graveyard = self.exile_from_graveyard * n;
+        c.blight = self.blight * n;
+        c.remove_counters_among = self.remove_counters_among.map(|r| CountersAmong { count: r.count * n, ..r }).filter(|_| n > 0);
+        c.exile_from_hand = self.exile_from_hand.map(|(k, f)| (k * n, f)).filter(|_| n > 0);
         c.discard = self.discard.times(n);
         c.discard_at_random = self.discard_at_random * n;
-        c.permanents = self.permanents.map(|p| PermanentCost { count: p.count * u32::from(n), ..p }).filter(|_| n > 0);
+        c.permanents = self.permanents.map(|p| PermanentCost { count: p.count * n, ..p }).filter(|_| n > 0);
         Some(c)
-    }
-
-    /// The most times this cost can be paid over before a count of it, held in a byte, is full (`Cost::times`): a cost that
-    /// is paid any number of times (Squad, CR 702.157a) is announced no more often than that, and no more than the 255 times a
-    /// spell is kicked.
-    pub fn most_times(&self) -> u32 {
-        let largest = [
-            u32::from(self.discard_at_random),
-            u32::from(self.exile_from_graveyard),
-            u32::from(self.energy),
-            u32::from(self.blight),
-            self.remove_counters_among.map_or(0, |r| u32::from(r.count)),
-            self.exile_from_hand.map_or(0, |(k, _)| u32::from(k)),
-            self.permanents.map_or(0, |p| p.count),
-        ]
-        .into_iter()
-        .max()
-        .unwrap_or(0);
-        if largest == 0 { 255 } else { 255 / largest }
     }
 
     /// Independent components of one cost, in declaration order (CR 118.3). Components remain available to the
@@ -1573,7 +1555,7 @@ impl Cost {
         c.remove_counters_among = match (self.remove_counters_among, other.remove_counters_among) {
             (Some(a), Some(b)) => {
                 assert!(same_kind(a.kind, b.kind), "two removals of counters from among permanents of different kinds can't be combined");
-                Some(CountersAmong { count: a.count.saturating_add(b.count), ..a })
+                Some(CountersAmong { count: a.count + b.count, ..a })
             }
             (None, b) => b,
             (a, None) => a,
@@ -1582,7 +1564,7 @@ impl Cost {
             c.put_counters = other.put_counters;
         }
         c.life += other.life;
-        c.energy = c.energy.saturating_add(other.energy);
+        c.energy += other.energy;
         // Two exiles each from a single graveyard of its own choosing are not one exile from one graveyard.
         assert!(
             self.exile_from_graveyard == 0 || other.exile_from_graveyard == 0 || !self.exile_from_a_graveyard && !other.exile_from_a_graveyard,
@@ -2913,7 +2895,7 @@ impl InsteadOfManaCost {
     /// The whole of what is paid rather than the mana cost: its mana, its energy and anything else it names.
     pub const fn cost(self) -> Cost {
         match self {
-            InsteadOfManaCost::Energy(n) => Cost { energy: n, ..Cost::NONE },
+            InsteadOfManaCost::Energy(n) => Cost { energy: n as u32, ..Cost::NONE },
             InsteadOfManaCost::Cost(cost) => cost,
             other => Cost::mana(other.mana()),
         }

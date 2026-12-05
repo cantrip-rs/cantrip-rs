@@ -12,20 +12,20 @@ use crate::triggers::THIS_ENTERS;
 use cantrip_api::*;
 
 /// The escape cost: `cost` and the exiling of `exile` other cards from the graveyard (CR 702.138a).
-pub const fn cost(cost: ManaCost, exile: u8) -> Cost {
+pub const fn cost(cost: ManaCost, exile: u32) -> Cost {
     Cost { mana: cost, exile_from_graveyard: exile, ..Cost::NONE }
 }
 
 /// The alternative cost of escape: cast from the graveyard for `cost`, exiling `exile` other cards from it. `text` is the
 /// way's full text.
-pub const fn way(mana: ManaCost, exile: u8, text: &'static str) -> WayDef {
+pub const fn way(mana: ManaCost, exile: u32, text: &'static str) -> WayDef {
     cantrip_api::way(cost(mana, exile), ZoneKind::Graveyard, text).kind(WayKind::Escape)
 }
 
 /// Escape whose cost also exiles a permanent you control that passes `filter` (CR 702.138a, 118.3): "Escape--{4}{G}{U},
 /// Exile a land you control, Exile five other cards from your graveyard" (Lunar Hatchling). The permanent is chosen as the
 /// cost is chosen and exiled as it is paid (CR 601.2b, 601.2h). `text` is the way's full text.
-pub const fn way_exiling_permanent(mana: ManaCost, exile: u8, filter: ObjectFilter, text: &'static str) -> WayDef {
+pub const fn way_exiling_permanent(mana: ManaCost, exile: u32, filter: ObjectFilter, text: &'static str) -> WayDef {
     let permanents = Some(PermanentCost { count: 1, filter, action: PermanentAction::Exile, tapped: false, excluded: None, together: None });
     cantrip_api::way(Cost { permanents, ..cost(mana, exile) }, ZoneKind::Graveyard, text).kind(WayKind::Escape)
 }

@@ -3890,9 +3890,10 @@ impl Player {
         self.experience
     }
 
-    /// Pays `n` energy (CR 107.14): energy counters taken off, never below none. Not putting counters.
+    /// Pays `n` energy (CR 107.14): energy counters taken off. A player pays only energy they have (CR 118.3, 107.14), which
+    /// every caller has checked. Not putting counters.
     pub fn pay_energy(&mut self, n: u32) {
-        self.energy = self.energy.saturating_sub(n);
+        self.energy -= n;
     }
 
     /// Takes every counter off the player: a normal form, for comparing positions (`cantrip_rules::loops`).
