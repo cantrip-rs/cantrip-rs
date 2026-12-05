@@ -1,0 +1,39 @@
+# Selesnya Sanctuary enters tapped (CR 614.1d) and its trigger returns "a land you control" to its owner's hand, chosen
+# as it resolves (CR 603.6a, 608.2d): Bot2's Plains is not Bot1's to choose, nor is Bot1's Ornithopter (not a land), so
+# both are refused and Bot1 returns its Plains. Its mana ability is refused on turn 3, since it entered tapped; on
+# turn 5 it taps for {G}{W} and the pool is exactly that, one white and one green (the dump lists the pool in WUBRG
+# order; CR 605.1a).
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Selesnya Sanctuary
+Plains x12
+
+[Bot2 Deck]
+Plains x15
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Selesnya Sanctuary.Play
+! Bot1.Choose(Bot2.Battlefield.Plains)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Plains)
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Selesnya Sanctuary.Activate
+? Bot1.Battlefield.Selesnya Sanctuary.Tapped = true
+? Bot1.Battlefield = Ornithopter; Selesnya Sanctuary
+? Bot2.Battlefield = Plains
+[T5 Bot1.Main1]
+Bot1.Battlefield.Selesnya Sanctuary.Activate
+? Bot1.Mana = {W}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Ornithopter; Selesnya Sanctuary
+Bot1.Battlefield.Selesnya Sanctuary.Tapped = true
+Bot2.Battlefield = Plains

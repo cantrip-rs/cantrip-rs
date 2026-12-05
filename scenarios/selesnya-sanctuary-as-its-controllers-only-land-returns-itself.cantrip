@@ -1,0 +1,27 @@
+# "Return a land you control to its owner's hand" is not optional: played as Bot1's only land, Selesnya Sanctuary returns
+# itself (the 2013-04-15 ruling; CR 603.6a): choosing no land is refused, Bot2's Forest is no candidate, and the
+# Sanctuary goes back to Bot1's hand. The land play is spent all the same (CR 305.2).
+
+[Bot1 Deck]
+Selesnya Sanctuary
+Plains x14
+
+[Bot2 Deck]
+Forest x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Selesnya Sanctuary.Play
+! Bot1.Choose()
+! Bot1.Choose(Bot2.Battlefield.Forest)
+Bot1.Choose(Selesnya Sanctuary)
+[T3 Bot1.Main2]
+! Bot1.Hand.Plains.Play
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Plains; Plains; Selesnya Sanctuary
+Bot2.Battlefield = Forest
+Bot1.LandsPlayed = 1

@@ -1,0 +1,5 @@
+{
+  "name": "Selesnya Sanctuary",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhen this land enters, return a land you control to its owner's hand.\n{T}: Add {G}{W}."
+}

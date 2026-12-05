@@ -1,0 +1,40 @@
+# "A land you control" is any land Bot1 controls, and it goes to its OWNER's hand (CR 603.6a, 108.3): Bot1 takes Bot2's
+# Dryad Arbor with Systems Override, plays Selesnya Sanctuary and returns the Arbor, which goes to Bot2's hand, not
+# Bot1's.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Systems Override
+Selesnya Sanctuary
+Mountain x10
+
+[Bot2 Deck]
+Dryad Arbor
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Systems Override.Cast(Target: Dryad Arbor)
+Bot1.Pass
+Bot1.Hand.Selesnya Sanctuary.Play
+? Bot1.Battlefield = Dryad Arbor; Mountain; Mountain; Mountain; Selesnya Sanctuary
+Bot1.Choose(Dryad Arbor)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Selesnya Sanctuary
+Bot2.Battlefield.Count = 0
+Bot2.Hand = Dryad Arbor; Forest; Forest; Forest; Forest; Forest; Forest; Forest
+Bot1.Hand = Mountain; Mountain; Mountain; Mountain; Mountain
