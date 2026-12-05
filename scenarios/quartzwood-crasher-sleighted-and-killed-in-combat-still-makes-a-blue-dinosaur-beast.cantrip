@@ -1,0 +1,63 @@
+# Quartzwood Crasher's token is what its text says as the ability triggered (CR 612.4, 111.4, 113.7a): Sleight of Mind
+# changes green to blue in the Crasher's text. On turn 3 the Crasher attacks, Typhoid Rats (1/1 deathtouch) blocks, and
+# the Crasher assigns 1 to the Rats and tramples 5 over to Bot2. Both creatures die to the damage, but the Crasher had
+# trample as it dealt it: its trigger still makes a 5/5 Dinosaur Beast, blue as the changed text says.
+
+[Bot1 Deck]
+Quartzwood Crasher
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Sleight of Mind
+Mountain x20
+
+[Bot2 Deck]
+Swamp
+Typhoid Rats
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Quartzwood Crasher.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Quartzwood Crasher)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Quartzwood Crasher > Bot2)
+Bot2.Block(Typhoid Rats > Quartzwood Crasher)
+Bot1.AssignDamage(Quartzwood Crasher > Typhoid Rats: 1; Quartzwood Crasher > Bot2: 5)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 15
+Bot1.Graveyard = Quartzwood Crasher; Sleight of Mind; Black Lotus
+Bot2.Graveyard = Typhoid Rats
+Bot1.Battlefield.Dinosaur Beast Token.Power = 5
+Bot1.Battlefield.Dinosaur Beast Token.Toughness = 5
+Bot1.Battlefield.Dinosaur Beast Token.Colors = Blue
+Bot1.Battlefield.Dinosaur Beast Token.Subtypes = Beast; Dinosaur

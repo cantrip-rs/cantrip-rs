@@ -1,0 +1,56 @@
+# Quartzwood Crasher: its trigger is judged on each combat damage event as it happens (CR 510.2, 510.4, 603.2c,
+# 702.19). Fencing Ace (1/1 double strike, no trample of its own) attacks beside the Crasher and gains trample from
+# Staggering Size (+3/+3) after attackers are declared: what counts is trample as the damage is dealt. The first-strike
+# damage step has the Ace's 4 alone, a 4/4; the regular step has the Ace's 4 and the Crasher's 6 to the same player,
+# one trigger, a 10/10. Bot2 takes 4 + 4 + 6.
+
+[Bot1 Deck]
+Quartzwood Crasher
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Fencing Ace
+Mox Pearl
+Mox Ruby
+Staggering Size
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fencing Ace.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Quartzwood Crasher.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Quartzwood Crasher > Bot2; Fencing Ace > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Staggering Size.Cast(Fencing Ace)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Bot1.Battlefield.Fencing Ace.Keywords = DoubleStrike; Trample
+Bot1.Battlefield.Dinosaur Beast Token#1.Power = 4
+Bot1.Battlefield.Dinosaur Beast Token#1.Toughness = 4
+Bot1.Battlefield.Dinosaur Beast Token#2.Power = 10
+Bot1.Battlefield.Dinosaur Beast Token#2.Toughness = 10
