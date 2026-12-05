@@ -1,0 +1,71 @@
+# Chandra's Ignition has a lifelinking Trained Caracal deal 1 damage to each other creature (Bot1's own Ajani's Pridemate and
+# Bot2's Grizzly Bears) and to Bot2, never to the Caracal itself or to Bot1. The Caracal, not the spell, is the source (the
+# 2025-02-07 ruling; CR 120.2b, 608.2h), so its lifelink gains Bot1 the 3 damage dealt (CR 120.3f); and all of it is dealt
+# together, one damage event (CR 120.4), so Bot1 gains the 3 life in one life gain event and the Pridemate's "whenever you
+# gain life" triggers once (CR 603.2c). Bot2's Bears is refused as the target ("creature you control"); the Pridemate is a second legal
+# target, so the Caracal is chosen. The cost is paid from five red mana with every other source tapped in the upkeep.
+# Chandra's Ignition {3}{R}{R}: Sorcery
+#   Target creature you control deals damage equal to its power to each other creature and each opponent.
+
+[Bot1 Deck]
+Chandra's Ignition
+Black Lotus
+Trained Caracal
+Ajani's Pridemate
+Plains
+Mox Pearl
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Trained Caracal.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ajani's Pridemate.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+! Bot1.Hand.Chandra's Ignition.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chandra's Ignition.Cast(Bot1.Battlefield.Trained Caracal)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 19
+Bot1.Battlefield.Trained Caracal.Damage = 0
+Bot1.Battlefield.Ajani's Pridemate.Damage = 1
+Bot1.Battlefield.Ajani's Pridemate.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Graveyard = Chandra's Ignition; Black Lotus

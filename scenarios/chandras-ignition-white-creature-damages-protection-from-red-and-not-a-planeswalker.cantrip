@@ -1,0 +1,69 @@
+# Chandra's Ignition has a white Elite Vanguard (power 2) deal the damage, so Bot2's Repentant Blacksmith, protection from
+# red, is dealt it and dies (the 2025-02-07 ruling: the creature is the source, not the red spell; CR 120.2b, 702.16e). Only
+# creatures are dealt damage: Bot2's Liliana of the Veil keeps her loyalty. Bot1's own Devoted Hero is dealt 2 and dies too;
+# the Vanguard, the target itself, is dealt none, and Bot1 (the spell's controller, not an opponent) loses no life while Bot2
+# loses 2.
+# Chandra's Ignition {3}{R}{R}: Sorcery
+#   Target creature you control deals damage equal to its power to each other creature and each opponent.
+
+[Bot1 Deck]
+Chandra's Ignition
+Black Lotus
+Elite Vanguard
+Devoted Hero
+Plains
+Mox Pearl
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Repentant Blacksmith
+Liliana of the Veil
+Black Lotus
+Mox Pearl
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Hero.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Repentant Blacksmith.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Chandra's Ignition.Cast(Bot1.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Elite Vanguard.Damage = 0
+Bot1.Graveyard = Devoted Hero; Chandra's Ignition; Black Lotus
+Bot2.Graveyard = Repentant Blacksmith; Black Lotus
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
