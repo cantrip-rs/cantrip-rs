@@ -4277,7 +4277,7 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
         if !activation_source(cx, id, player, given) || lands_only && !static_rules::land_of(cx, id, player) {
             continue;
         }
-        let chars = cx.chars(id);
+        let chars = cx.chars_ref(id);
         let givers = std::cell::OnceCell::new();
         for (index, ability) in chars.abilities().enumerate() {
             // Asked as the ability it is (CR 607.5): one an effect gave the source reads only its own links.
@@ -9283,7 +9283,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
     let split = split_second(cx);
     for id in sources {
         let zone = cx.s().obj(id).zone.kind();
-        let chars = cx.chars(id);
+        let chars = cx.chars_ref(id);
         let givers = std::cell::OnceCell::new();
         for (index, ability) in chars.abilities().enumerate() {
             // Asked as the ability it is (CR 607.5): one an effect gave the source reads only its own links.
@@ -11311,14 +11311,14 @@ impl<'a> Offer<'a> {
                 // rule that lets its owner cast spells from their graveyard (Yawgmoth's Will, Forgotten Cellar), which says
                 // nothing more.
                 // Each is a permission of its own (two Yawgmoth's Wills are two).
-                if cx.chars(card).has(Keyword::CastFromYourGraveyard) {
+                if cx.chars_ref(card).has(Keyword::CastFromYourGraveyard) {
                     routes.push(Route::RULES);
                 }
                 routes.extend(self.graveyard.iter().map(|&by| Route::permission(Some(by), PlayGrant::CAST)));
                 // Retrace (CR 702.81a), printed or given: a permission of the card's own, for a land card discarded. Its speed
                 // is asked only of a card with retrace that could pay for it.
                 if !def.is(CardType::Land)
-                    && cx.chars(card).has(Keyword::Retrace)
+                    && cx.chars_ref(card).has(Keyword::Retrace)
                     && can_pay_other(cx, card, player, &RETRACE)
                     && (self.speed(card).whole(def) == self.instants || (self.instants && self.may_flash()))
                 {
