@@ -1,0 +1,11 @@
+{
+  "name": "Overgrown Battlement",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\n{T}: Add {G} for each creature you control with defender.",
+  "keywords": [
+    "Defender"
+  ]
+}

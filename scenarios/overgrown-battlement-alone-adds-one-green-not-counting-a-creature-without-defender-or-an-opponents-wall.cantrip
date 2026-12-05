@@ -1,0 +1,63 @@
+# Overgrown Battlement: "Defender" and "{T}: Add {G} for each creature you control with defender." Turn 1: with only
+# Mox Jet and Mox Sapphire out the Battlement ({1}{G}) can't be cast though two mana are there - its {G} needs a green
+# source; with Mox Emerald it is cast off the Emerald and the Jet, the pool empty after, the Sapphire still untapped. It
+# can't tap for mana the turn it came under Bot1's control (CR 302.6). Bot1 also has Memnite, a creature without defender,
+# and on turn 2 Bot2 casts Steel Wall, a creature with defender that Bot1 doesn't control. Turn 3: the Battlement, the
+# only creature Bot1 controls with defender, adds exactly {G} (CR 106.4), and a mana ability resolves at once (CR 605.3b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Overgrown Battlement
+Memnite
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Steel Wall
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Overgrown Battlement.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Overgrown Battlement.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Overgrown Battlement.Keywords = Defender
+! Bot1.Battlefield.Overgrown Battlement.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Overgrown Battlement.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Overgrown Battlement.Tapped = true
+Bot1.Battlefield.Overgrown Battlement.Types = Creature
+Bot1.Battlefield.Overgrown Battlement.Subtypes = Wall
+Bot1.Battlefield.Overgrown Battlement.Power = 0
+Bot1.Battlefield.Overgrown Battlement.Toughness = 4
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot2.Battlefield.Steel Wall.Keywords = Defender

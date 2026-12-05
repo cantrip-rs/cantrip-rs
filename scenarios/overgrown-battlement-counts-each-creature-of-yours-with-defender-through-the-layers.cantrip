@@ -1,0 +1,72 @@
+# Overgrown Battlement's "{T}: Add {G} for each creature you control with defender" counts, as it resolves (CR 605.3b),
+# every creature Bot1 controls that has defender as the layers make it (CR 613.1f, 702.3): itself, Wall of Wood, and
+# Memnite, which has no defender of its own but is granted it by Spider-Man No More; not Jaded Analyst, which prints
+# defender but has lost it this turn. Turn 1: the Battlement and Wall of Wood off Black Lotus, the Analyst off two Moxen,
+# Memnite. Turn 3: Spider-Man No More on Memnite, and the Battlement adds {G}{G}{G}{G} - four creatures, the granted
+# defender counted (the printed cards have three). Turn 5: Opt is Bot1's second draw of the turn, so the Analyst loses
+# defender until end of turn; then the Battlement adds {G}{G}{G} - three creatures, not four.
+
+[Bot1 Deck]
+Black Lotus
+Overgrown Battlement
+Wall of Wood
+Jaded Analyst
+Memnite
+Mox Sapphire
+Mox Jet
+Spider-Man No More
+Opt
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Overgrown Battlement.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jaded Analyst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spider-Man No More.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Defender
+Bot1.Battlefield.Overgrown Battlement.Activate
+? Bot1.Mana = {G}{G}{G}{G}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jaded Analyst.Keywords = Vigilance
+Bot1.Battlefield.Overgrown Battlement.Activate
+? Bot1.Mana = {G}{G}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Overgrown Battlement.Tapped = true
+Bot1.Battlefield.Wall of Wood.Keywords = Defender

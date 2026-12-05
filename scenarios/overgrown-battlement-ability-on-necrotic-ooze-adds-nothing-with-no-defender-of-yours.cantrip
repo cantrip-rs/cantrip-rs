@@ -1,0 +1,83 @@
+# Necrotic Ooze has the activated abilities of every creature card in every graveyard (CR 613.1f), so with Overgrown
+# Battlement in Bot1's graveyard it has "{T}: Add {G} for each creature you control with defender". The Ooze has no
+# defender (defender is a static ability, not an activated one), Bot1's other creatures (Badgermole Cub and the Island it
+# earthbends) have none, and Bot2's Steel Wall has defender but is not Bot1's: the count is zero, and the ability
+# adds nothing (CR 106.4). Producing no mana, the Ooze was not "tapped for mana" (CR 106.12a), so Badgermole Cub's
+# "Whenever you tap a creature for mana, add an additional {G}" does not trigger: the pool stays empty.
+# Turn 1: an Island, the Ooze off Black Lotus and Mox Jet, the Battlement off two Moxen. Turn 2: Bot2 casts Steel Wall
+# and Murders the Battlement. Turn 3: Badgermole Cub off the two Moxen, earthbending the Island; then the Ooze taps.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Necrotic Ooze
+Mox Emerald
+Mox Sapphire
+Overgrown Battlement
+Island
+Badgermole Cub
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Mox Ruby
+Steel Wall
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necrotic Ooze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Overgrown Battlement.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Overgrown Battlement)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Badgermole Cub.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Types = Land; Creature
+Bot1.Battlefield.Necrotic Ooze.Activate(Ability: for each creature)
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Necrotic Ooze.Tapped = true
+Bot2.Battlefield.Steel Wall.Keywords = Defender
