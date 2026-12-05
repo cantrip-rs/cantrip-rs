@@ -1254,9 +1254,11 @@ pub fn every_basic_land_type(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars)
 
 /// "Shares a creature type with" (CR 205.3m): whether the two sets of subtypes have a creature type in common. A changeling
 /// has every creature type, so it shares one with any creature that has one; an object with no creature type shares one with
-/// nothing. Shared Animosity, Heirloom Blade and Winnowing ask it.
+/// nothing; land types and the other subtypes never count. Shared Animosity, Heirloom Blade, Winnowing and Coat of Arms ask
+/// it - Coat of Arms for every pair of creatures on each layer pass, so it compares the sets word by word: `CREATURE_TYPES
+/// minus (CREATURE_TYPES minus a)` is `a`'s creature types, and those meet `b` exactly when some creature type is in both.
 pub fn shares_creature_type(a: SubtypeSet, b: SubtypeSet) -> bool {
-    Subtype::CREATURE_TYPES.iter().any(|&t| a.has(t) && b.has(t))
+    SubtypeSet::CREATURE_TYPES.minus(SubtypeSet::CREATURE_TYPES.minus(a)).intersects(b)
 }
 
 /// The card rule of a `PlayRule::LibraryTopSpells`: "you may cast [subtype] spells from the top of your library" (CR 601.3,
