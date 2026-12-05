@@ -906,8 +906,13 @@ impl StateDump {
                         .map(|t| t.name().to_string())
                         .collect();
                     d.list(&format!("{key}.Types"), types, true);
-                    // Its computed supertypes (CR 205.4), absent when it has none: `Legendary`, `Basic; Snow`.
-                    let supertypes: Vec<String> = [(c.supertypes.basic, "Basic"), (c.supertypes.legendary, "Legendary"), (c.supertypes.snow, "Snow")]
+                    // Its computed supertypes (CR 205.4), absent when it has none: `Legendary`, `Basic; Snow`, `World`.
+                    let supertypes: Vec<String> = [
+                        (c.supertypes.basic, "Basic"),
+                        (c.supertypes.legendary, "Legendary"),
+                        (c.supertypes.snow, "Snow"),
+                        (c.supertypes.world, "World"),
+                    ]
                         .into_iter()
                         .filter(|&(has, _)| has)
                         .map(|(_, name)| name.to_string())

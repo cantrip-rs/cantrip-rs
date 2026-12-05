@@ -702,7 +702,7 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Battlefield.<Name>.Token` (`true`) for a token, absent for a card
 - `BotN.Battlefield.<Name>.Transformed` (`true`) for a double-faced permanent with its back face up (CR 701.27g), absent
   front face up - shown even where a copy effect makes it look like something else (CR 707.2)
-- `BotN.Battlefield.<Name>.Supertypes` (computed: `Legendary`, `Basic; Snow`), absent when it has none
+- `BotN.Battlefield.<Name>.Supertypes` (computed: `Legendary`, `Basic; Snow`, `World`), absent when it has none
 - `BotN.Battlefield.<Name>.Subtypes` (computed, sorted: `Hero; Wizard`), absent when it has none; every creature type (Changeling) is the one entry `(every creature type)`
 - `BotN.Battlefield.<Name>.Colors` (computed, sorted: `Green; White`), absent when it is colorless
 - `BotN.Battlefield.<Name>.Counters.PlusOnePlusOne` (or `.Lifelink`, any `CounterKind`), for a permanent that has
