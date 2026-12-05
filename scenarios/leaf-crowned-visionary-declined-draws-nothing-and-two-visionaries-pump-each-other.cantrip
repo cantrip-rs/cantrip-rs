@@ -1,0 +1,52 @@
+# Leaf-Crowned Visionary: "you may pay {G}" (CR 118.12, 603.5): the first Visionary's own casting triggers nothing (its ability
+# functions only on the battlefield, CR 113.6). On turn 3 Bot1 casts a second Visionary, an Elf spell, which triggers the first
+# alone (the stack holds the spell and one trigger); Bot1 declines with a Forest still untapped and draws nothing (the Island was the turn's draw; the Swamp stays
+# on top). Each Visionary is another Elf for the other: both are 2/2, not 3/3 ("Other Elves", CR 613.4c).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Leaf-Crowned Visionary
+Leaf-Crowned Visionary
+Forest
+Plains
+Plains
+Island
+Swamp
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Leaf-Crowned Visionary.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Leaf-Crowned Visionary.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand = Island; Plains; Plains
+Bot1.Battlefield.Forest#2.Tapped = false
+Bot1.Battlefield.Leaf-Crowned Visionary#1.Power = 2
+Bot1.Battlefield.Leaf-Crowned Visionary#1.Toughness = 2
+Bot1.Battlefield.Leaf-Crowned Visionary#2.Power = 2
+Bot1.Battlefield.Leaf-Crowned Visionary#2.Toughness = 2

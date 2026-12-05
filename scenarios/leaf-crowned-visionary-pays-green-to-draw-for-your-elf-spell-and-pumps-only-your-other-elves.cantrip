@@ -1,0 +1,80 @@
+# Leaf-Crowned Visionary: "Other Elves you control get +1/+1." and "Whenever you cast an Elf spell, you may pay {G}. If you do,
+# draw a card." (CR 613.4c, 603.2, 601.2i, 118.12) On turn 1 a pool of {B}{G} cannot cast the Visionary; with Mox Emerald's {G}
+# added it does, leaving {B}: its cost is exactly {G}{G}. It stays 1/1 ("Other").
+# Bot2's Llanowar Elves on turn 2 is an Elf spell Bot1 did not cast: nothing triggers (the stack holds the Elves alone) and the
+# Elves stay 1/1 ("you control"). On turn 3 Bot1 floats {B}{G}{G} and casts Elvish Mystic: the trigger goes on the stack above it,
+# Bot1 pays exactly {G} ({B} is left) and draws one card, the Island (the Forest was the turn's draw); the Mystic is a 2/2. Memnite,
+# not an Elf, triggers nothing and stays 1/1.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Leaf-Crowned Visionary
+Elvish Mystic
+Memnite
+Forest
+Forest
+Island
+Plains
+Forest x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Leaf-Crowned Visionary.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Leaf-Crowned Visionary.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Leaf-Crowned Visionary.Power = 1
+? Bot1.Battlefield.Leaf-Crowned Visionary.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Elvish Mystic.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Power = 2
+? Bot1.Battlefield.Elvish Mystic.Toughness = 2
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand = Forest; Island
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Leaf-Crowned Visionary.Power = 1
+Bot2.Battlefield.Llanowar Elves.Power = 1
