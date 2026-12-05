@@ -1,0 +1,24 @@
+# The Shire: with Rograkh, Son of Rohgahh (a legendary creature) on Bot1's battlefield, "The Shire enters tapped unless you
+# control a legendary creature" leaves it untapped (CR 614.1d), and "{T}: Add {G}." adds exactly one green mana (a mana
+# ability, CR 605.1a), tapping The Shire.
+
+[Bot1 Deck]
+Rograkh, Son of Rohgahh
+The Shire
+Island x15
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot1.Hand.The Shire.Play
+? Bot1.Battlefield.The Shire.Tapped = false
+Bot1.Battlefield.The Shire.Activate(Ability: Add)
+? Bot1.Mana = {G}
+? Bot1.Battlefield.The Shire.Tapped = true
+
+[Expect]
+Bot1.Battlefield.The Shire.Types = Land
+Bot1.Battlefield.The Shire.Supertypes = Legendary

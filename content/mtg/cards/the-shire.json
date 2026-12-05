@@ -1,0 +1,5 @@
+{
+  "name": "The Shire",
+  "type": "Legendary Land",
+  "oracleText": "The Shire enters tapped unless you control a legendary creature.\n{T}: Add {G}.\n{1}{G}, {T}, Tap an untapped creature you control: Create a Food token."
+}

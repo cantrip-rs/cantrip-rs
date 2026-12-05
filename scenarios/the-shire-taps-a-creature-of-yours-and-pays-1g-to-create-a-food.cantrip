@@ -1,0 +1,65 @@
+# The Shire: "{1}{G}, {T}, Tap an untapped creature you control: Create a Food token." Turn 3, main 1: with Mox Emerald
+# alone ({G}, one generic short) it is refused; Mox Emerald is then tapped away and Moxen Sapphire and Jet cast, so in main 2
+# two mana but no {G} is refused too. Turn 5: Bot1 casts Ornithopter and, with Moxen Emerald and Sapphire tapped ({U}{G} in
+# the pool), activates it tapping the summoning-sick Ornithopter (a cost that taps a creature is not its {T}, CR 302.6,
+# 118.3): the pool is left empty, The Shire and Ornithopter are tapped, Memnite is not, and one Food token is made
+# (CR 111.10b). Turn 7: Bot1's creatures are tapped by attacking and only Bot2's Ornithopter is untapped, so it is refused
+# with four mana sources ready ("you control").
+
+[Bot1 Deck]
+The Shire
+Memnite
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Ornithopter
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.The Shire.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.The Shire.Activate(Ability: Food; Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T3 Bot1.Main2]
+! Bot1.Battlefield.The Shire.Activate(Ability: Food; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{G}
+Bot1.Battlefield.The Shire.Activate(Ability: Food)
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Shire.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Food Token.Subtypes = Food
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T7 Bot1.Main2]
+! Bot1.Battlefield.The Shire.Activate(Ability: Food)
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.Food Token.Subtypes = Food
+Bot2.Battlefield.Ornithopter.Tapped = false

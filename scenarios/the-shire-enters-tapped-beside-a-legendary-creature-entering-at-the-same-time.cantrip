@@ -1,0 +1,39 @@
+# The Shire: "The Shire enters tapped unless you control a legendary creature." Genesis Wave with X = 2 reveals Rograkh, Son
+# of Rohgahh (a legendary creature) and The Shire, and Bot1 puts both onto the battlefield at once. The condition is judged on
+# the battlefield as it is while The Shire enters (CR 614.12, 614.1d), and Rograkh is entering with it, not already there
+# (the ruling: "If it enters the battlefield at the same time, the land will enter tapped"), so The Shire enters tapped.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Genesis Wave
+Island
+Island
+Island
+Rograkh, Son of Rohgahh
+The Shire
+Island x10
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Genesis Wave.Cast(X: 2)
+Bot1.Pass
+Bot1.Choose(Rograkh, Son of Rohgahh; The Shire)
+? Bot1.Battlefield.The Shire.Tapped = true
+? Bot1.Battlefield.Rograkh, Son of Rohgahh.Supertypes = Legendary
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Rograkh, Son of Rohgahh; The Shire
+Bot1.Battlefield.The Shire.Tapped = true
+Bot1.LandsPlayed = 1
