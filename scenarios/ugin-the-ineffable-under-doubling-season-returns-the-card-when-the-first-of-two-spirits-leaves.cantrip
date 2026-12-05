@@ -1,0 +1,83 @@
+# Ugin, the Ineffable's +1 under Doubling Season: the token is made twice (CR 614.1a), but only one card is exiled, and the
+# ruling has it put into the hand "the first time that either of the tokens leaves the battlefield" - the delayed ability
+# triggers once (CR 603.7b). Bot2 Lightning Bolts one Spirit: Ancestral Recall comes back and nothing waits any more; Bolting the
+# other returns nothing more.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Doubling Season
+Ugin, the Ineffable
+Forest
+Ancestral Recall
+Forest x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Ugin, the Ineffable.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ugin, the Ineffable.Activate(Ability: Exile the top)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Exile.FaceDown = Ancestral Recall
+? Bot1.Battlefield.Spirit Token#2.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spirit Token#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand = Ancestral Recall
+? Exile.Count = 0
+? Delayed.Count = 0
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Spirit Token)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Ancestral Recall
+Bot1.Battlefield = Doubling Season; Forest; Mox Emerald; Mox Emerald; Mox Emerald; Sol Ring; Ugin, the Ineffable
+Exile.Count = 0

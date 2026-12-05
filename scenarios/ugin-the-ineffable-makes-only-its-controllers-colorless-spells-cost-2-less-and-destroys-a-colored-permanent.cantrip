@@ -1,0 +1,101 @@
+# Ugin, the Ineffable: "Colorless spells you cast cost {2} less to cast" and "-3: Destroy target permanent that's one or more
+# colors." Ugin costs {6} and enters with 4 loyalty. Each cost is pinned by the pool right after the cast: Bot2's own Su-Chi ({4})
+# costs all four of its Moxen (only its controller's spells, CR 601.2f); Bot1's Su-Chi costs {2} of three red; Culling Drone, a
+# devoid {1}{B} (colorless, CR 702.114a, 105.2c), costs just {B}, the reduction taking only generic mana (CR 118.7a); Hill Giant
+# ({3}{R}, red) costs all four. On turn 5 the -3 can't target a colorless permanent - the devoid Drone, either Su-Chi, a Mox or a
+# land (the ruling: a land has no color) - and destroys Bot1's own red Hill Giant, leaving Ugin at 1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Ugin, the Ineffable
+Su-Chi
+Culling Drone
+Swamp
+Hill Giant
+Mountain x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Su-Chi
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Ugin, the Ineffable.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ugin, the Ineffable.Counters.Loyalty = 4
+? Bot1.Battlefield.Ugin, the Ineffable.Supertypes = Legendary
+? Bot1.Battlefield.Ugin, the Ineffable.Types = Planeswalker
+? Bot1.Battlefield.Ugin, the Ineffable.Subtypes = Ugin
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Battlefield.Mox Sapphire#4.Activate
+Bot2.Hand.Su-Chi.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Su-Chi.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Culling Drone.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ugin, the Ineffable.Activate(Bot1.Battlefield.Culling Drone; Ability: Destroy)
+! Bot1.Battlefield.Ugin, the Ineffable.Activate(Bot1.Battlefield.Su-Chi; Ability: Destroy)
+! Bot1.Battlefield.Ugin, the Ineffable.Activate(Bot2.Battlefield.Su-Chi; Ability: Destroy)
+! Bot1.Battlefield.Ugin, the Ineffable.Activate(Bot2.Battlefield.Mox Sapphire#1; Ability: Destroy)
+! Bot1.Battlefield.Ugin, the Ineffable.Activate(Bot1.Battlefield.Swamp; Ability: Destroy)
+Bot1.Battlefield.Ugin, the Ineffable.Activate(Bot1.Battlefield.Hill Giant; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ugin, the Ineffable.Counters.Loyalty = 1
+Bot1.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Culling Drone.Power = 2
+Bot1.Battlefield.Su-Chi.Power = 4
+Bot2.Battlefield.Su-Chi.Power = 4

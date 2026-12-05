@@ -1,0 +1,56 @@
+# Ugin, the Ineffable: "Colorless spells you cast cost {2} less to cast." A spell cast face down is turned face down before it
+# is put on the stack, so the cost is worked out for a colorless face-down spell (CR 708.4, 105.2c, 601.2f): Abzan Guide, a
+# white, black and green card, cast face down by morph for {3} costs {1}, paid from three red, leaving {R}{R}. Mind Stone ({2})
+# costs {0} (the ruling: a colorless spell whose mana cost is {2} or {1} costs {0}), and its "{1}, {T}, Sacrifice: Draw a card"
+# still costs {1}: only spells are cheaper, never an activated ability (CR 118.7a, 602.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Ugin, the Ineffable
+Abzan Guide
+Mind Stone
+Mountain x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Ugin, the Ineffable.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Abzan Guide.Cast(Ability: Morph)
+? Stack..FaceDown = true
+? Stack..FaceDownName = Abzan Guide
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+Bot1.Hand.Mind Stone.Cast
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mind Stone.Activate(Ability: Draw)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mind Stone; Black Lotus
+Bot1.Hand = Mountain; Mountain
