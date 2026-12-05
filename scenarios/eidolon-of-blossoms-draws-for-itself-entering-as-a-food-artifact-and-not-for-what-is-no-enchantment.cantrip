@@ -1,0 +1,82 @@
+# Eidolon of Blossoms's "this creature" is that object whatever it is as it enters (CR 700.7), not "an enchantment": Bot1's
+# Eidolon and Fang of Shigeki (an enchantment creature) die to Bot2's Pyroclasm, and Bot2's Supper for Spiders returns both
+# under Bot2's control as Food artifacts and nothing else, keeping their abilities (CR 614.12, 613.1d; the Supper for Spiders
+# ruling of 2026-06-29). Eidolon, no enchantment as it enters, still triggers its own constellation for its new controller:
+# Bot2 draws one. Fang enters beside it (CR 603.6a) but is no enchantment as it enters: no card for it. Bot1 drew two on
+# turn 1 (Eidolon, then Fang entering) and Bot2 nothing but its draw step before Supper; 18 cards left in each library.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Eidolon of Blossoms
+Forest
+Fang of Shigeki
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Pyroclasm
+Supper for Spiders
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eidolon of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 19
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fang of Shigeki.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 3
+? Bot2.Library.Count = 19
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Supper for Spiders.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Eidolon of Blossoms.Types = Artifact
+Bot2.Pass
+Bot1.Pass
+? Bot2.Library.Count = 18
+[T2 Bot2.End]
+
+[Expect]
+Bot2.Library.Count = 18
+Bot1.Library.Count = 18
+Bot2.Battlefield.Eidolon of Blossoms.Types = Artifact
+Bot2.Battlefield.Eidolon of Blossoms.Subtypes = Food
+Bot2.Battlefield.Fang of Shigeki.Types = Artifact
+Bot1.Graveyard = Black Lotus

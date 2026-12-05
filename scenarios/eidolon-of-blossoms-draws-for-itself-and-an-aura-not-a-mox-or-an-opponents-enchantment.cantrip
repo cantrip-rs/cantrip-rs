@@ -1,0 +1,75 @@
+# Eidolon of Blossoms's constellation ability (CR 207.2c: an ability word; CR 603.6a, 700.7) draws a card for Eidolon
+# itself entering and for Flight, an Aura Bot1 controls, entering - and nothing for Mox Pearl, a permanent Bot1 controls
+# that is no enchantment, nor for Fang of Shigeki, an enchantment creature Bot2 controls. Bot1's library starts at 20
+# cards with Mox Pearl on top, so Eidolon's own draw is what puts the Mox in hand; 18 left at the end is exactly two draws.
+# The cost: with the four Moxen (one green mana among them) Eidolon can't be cast; with Forest too it is cast off
+# {G}{G}{B}{R} exactly, leaving nothing in the pool. Its printed 2/2 and type line are checked on the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forest
+Eidolon of Blossoms
+Flight
+Mox Pearl
+Island x19
+
+[Bot2 Deck]
+Forest
+Fang of Shigeki
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Hand.Eidolon of Blossoms.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eidolon of Blossoms.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 19
+? Bot1.Hand = Flight; Mox Pearl
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Library.Count = 19
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flight.Cast(Bot1.Battlefield.Eidolon of Blossoms)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fang of Shigeki.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Library.Count = 18
+Bot1.Hand = Island
+Bot2.Battlefield.Fang of Shigeki.Types = Enchantment; Creature
+Bot1.Battlefield.Flight.AttachedTo = Eidolon of Blossoms
+Bot1.Battlefield.Eidolon of Blossoms.Power = 2
+Bot1.Battlefield.Eidolon of Blossoms.Toughness = 2
+Bot1.Battlefield.Eidolon of Blossoms.Types = Enchantment; Creature
+Bot1.Battlefield.Eidolon of Blossoms.Subtypes = Spirit

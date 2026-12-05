@@ -1,0 +1,79 @@
+# Eidolon of Blossoms's "another enchantment you control enters" reads each permanent's types as it is on the battlefield,
+# through the layers (CR 603.6a, 613.1d): under Enchanted Evening ("All permanents are enchantments in addition to their
+# other types") a Forest Bot1 plays is an enchantment as it enters and draws a card, and Dragon Fodder's two Goblin tokens,
+# entering together, are two enchantments entering and draw a card each (one trigger per permanent, the 2014-04-26
+# ruling). Bot2's Island is an enchantment too under Evening, but Bot1 doesn't control it: no draw. Enchanted Evening
+# itself, an enchantment entering, draws one, and Eidolon draws for itself first. Each draw brings the next card the
+# script plays (Evening, then the Forest, then Dragon Fodder), and Bot1's library of 23 ends at 18: exactly five draws.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Eidolon of Blossoms
+Enchanted Evening
+Forest
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Eidolon of Blossoms.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 22
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Enchanted Evening.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 21
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 20
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Library.Count = 18
+Bot1.Hand = Island; Island
+Bot1.Battlefield.Goblin Token#1.Types = Creature; Enchantment
+Bot2.Battlefield.Island.Types = Land; Enchantment

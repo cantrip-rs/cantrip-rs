@@ -1,0 +1,8 @@
+{
+  "name": "Eidolon of Blossoms",
+  "manaCost": "{2}{G}{G}",
+  "type": "Enchantment Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Constellation — Whenever this creature or another enchantment you control enters, draw a card."
+}
