@@ -1,0 +1,11 @@
+{
+  "name": "Loyal Apprentice",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Haste\nLieutenant — At the beginning of combat on your turn, if you control your commander, create a 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,61 @@
+# Loyal Apprentice: "Haste. Lieutenant — At the beginning of combat on your turn, if you control your commander, create a
+# 1/1 colorless Thopter artifact creature token with flying. That token gains haste until end of turn." Turn 1 Bot1 casts
+# it off a Mountain and a Mox Ruby; both of Bot1's commanders are still in the command zone as combat begins, so the
+# ability does not trigger (CR 603.4, 903.3d), and the Apprentice's own haste lets it attack at once (Bot2 40 -> 38). In
+# the second main phase Bot1 casts Raging Goblin, one of its two commanders, off a Black Lotus. At the beginning of combat
+# on turn 3 one commander of two is enough (the ruling): exactly one Thopter is made, with flying and haste, and attacks
+# the turn it was made (CR 702.10; Bot2 38 -> 37). On Bot2's turn 4 the haste has ended (CR 514.2) and Bot2's beginning of
+# combat, not on Bot1's turn, makes nothing. On turn 5 a second Thopter is made: "that token" is the one just made, so it
+# has haste and the first Thopter does not gain it again.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+Kytheon, Hero of Akros
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Loyal Apprentice
+Mountain x36
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Loyal Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Attackers]
+? Bot1.Battlefield = Loyal Apprentice; Mountain; Mox Ruby
+Bot1.Attack(Loyal Apprentice > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 38
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+? Bot1.Battlefield = Loyal Apprentice; Mountain; Mox Ruby; Raging Goblin; Thopter Token
+? Bot1.Battlefield.Thopter Token.Keywords = Flying; Haste
+Bot1.Attack(Thopter Token > Bot2)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Thopter Token.Keywords = Flying
+[T5 Bot1.Attackers]
+
+[Expect]
+Turn = 5
+Bot2.Life = 37
+Bot1.Command = Kytheon, Hero of Akros
+Bot1.Battlefield = Loyal Apprentice; Mountain; Mox Ruby; Raging Goblin; Thopter Token; Thopter Token
+Bot1.Battlefield.Thopter Token#1.Keywords = Flying
+Bot1.Battlefield.Thopter Token#2.Keywords = Flying; Haste

@@ -1,0 +1,49 @@
+# Loyal Apprentice: the lieutenant's "if" is an intervening "if" (CR 603.4): "If you don't control your commander as the
+# lieutenant ability resolves, you won't get its effect" (the ruling). Turn 1 Bot1 casts the Apprentice; on turn 3 it
+# casts its commander Raging Goblin, so the ability triggers as combat begins. With it on the stack Bot2 kills the Goblin
+# with Lightning Bolt, and the ability resolves making no Thopter.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Loyal Apprentice
+Mountain x37
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x38
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Loyal Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Loyal Apprentice; Mountain; Mox Ruby
+Bot2.Graveyard = Lightning Bolt

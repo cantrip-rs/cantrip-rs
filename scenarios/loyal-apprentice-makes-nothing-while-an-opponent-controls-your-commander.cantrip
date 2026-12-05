@@ -1,0 +1,58 @@
+# Loyal Apprentice: "if you control your commander" (CR 903.3d) asks who controls it, not only whose it is. Turn 1 Bot1
+# casts the Apprentice (its {1}{R} paid out of five red mana, leaving three) and its commander Raging Goblin, and the
+# beginning of combat makes a Thopter. On turn 2 Bot2 takes
+# the Goblin with Control Magic, so at the beginning of combat on turn 3 Bot1's commander is on the battlefield but under
+# Bot2's control, and no second Thopter is made.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Loyal Apprentice
+Mountain x36
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x37
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Loyal Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield = Loyal Apprentice; Mountain; Mox Ruby; Raging Goblin; Thopter Token
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Loyal Apprentice; Mountain; Mox Ruby; Thopter Token
