@@ -1,0 +1,11 @@
+{
+  "name": "Elenda, the Dusk Rose",
+  "manaCost": "{2}{W}{B}",
+  "type": "Legendary Creature — Vampire Knight",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Lifelink\nWhenever another creature dies, put a +1/+1 counter on Elenda.\nWhen Elenda dies, create X 1/1 white Vampire creature tokens with lifelink, where X is Elenda's power.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

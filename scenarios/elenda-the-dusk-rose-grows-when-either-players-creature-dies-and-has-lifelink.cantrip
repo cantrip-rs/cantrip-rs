@@ -1,0 +1,61 @@
+# Elenda, the Dusk Rose: "Whenever another creature dies, put a +1/+1 counter on Elenda" reads any player's creature (CR 603.2,
+# 700.4). Bot2 Bolts Bot1's own Memnite, then Bot1 Bolts Bot2's Ornithopter: one counter each, so she is a 3/3. She attacks
+# alone and her lifelink gains Bot1 the 3 damage she deals (CR 702.15b).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Elenda, the Dusk Rose
+Memnite
+Lightning Bolt
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elenda, the Dusk Rose.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Elenda, the Dusk Rose.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elenda, the Dusk Rose.Counters.PlusOnePlusOne = 2
+Bot1.Attack(Elenda, the Dusk Rose > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elenda, the Dusk Rose.Power = 3
+Bot1.Battlefield.Elenda, the Dusk Rose.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Elenda, the Dusk Rose.Keywords = Lifelink
+Bot2.Life = 17
+Bot1.Life = 23

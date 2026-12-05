@@ -1,0 +1,79 @@
+# Elenda, the Dusk Rose dies to Wrath of God beside two of Bot2's creatures. Her "another creature dies" trigger looks back in
+# time and triggers once for each of them, never for herself (CR 603.10a, 603.2c), and her own dies trigger beside them: three
+# triggers. The counters they would put on her go nowhere, since she is a new object in the graveyard (CR 400.7; the ruling).
+# X is her power as she last existed on the battlefield (CR 608.2h; the ruling): the one counter Bot2's Bolt on her Memnite
+# gave her makes her a 2/2, so two 1/1 white Vampire tokens with lifelink - not one (her printed power in the graveyard) and
+# not four (the counters that never arrived).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Elenda, the Dusk Rose
+Memnite
+Plains
+Wrath of God
+Plains x10
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Memnite
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elenda, the Dusk Rose.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Elenda, the Dusk Rose.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Wrath of God; Elenda, the Dusk Rose; Memnite
+Bot1.Graveyard.Elenda, the Dusk Rose.Counters.PlusOnePlusOne = (absent)
+Bot2.Graveyard = Memnite; Ornithopter; Lightning Bolt
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Vampire Token#2.Power = 1
+Bot1.Battlefield.Vampire Token#2.Toughness = 1
+Bot1.Battlefield.Vampire Token#2.Colors = White
+Bot1.Battlefield.Vampire Token#2.Keywords = Lifelink
+Bot1.Battlefield.Vampire Token#2.Subtypes = Vampire
+Bot1.Battlefield.Vampire Token#2.Tapped = false
