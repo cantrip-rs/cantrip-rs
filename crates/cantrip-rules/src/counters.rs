@@ -3,7 +3,8 @@
 //! Every counter that is put on anything is put by a player (CR 122.6a, 608.2, 120.3b-d, 714.3c), and that player is
 //! named here, never left out: "if you would put one or more counters" (Innkeeper's Talent, Vorinclex) asks who it is.
 //! The counters are put through the replacement effects of counters being put (CR 614.1a) - on a permanent, a permanent
-//! entering with them (CR 122.6, 614.1c) or a player - and the `CountersPut` event names the player too. The storage
+//! entering with them (CR 122.6, 614.1c) or a player - and the `CountersPut` event (`PlayerCountersPut` for a player's)
+//! names the player too. The storage
 //! (`Obj::counters`, `Player::poison` and the rest) is private to `cantrip-state`, and its one adder, `put_path_add`, is
 //! called from this module alone (`only_the_put_path_puts_counters`). Taking counters off (`remove`) is not putting them.
 
@@ -168,14 +169,22 @@ impl Batch {
         retain_players_allowed(cx, &mut self.player_prepared);
     }
 
-    /// All results are prepared and allowed: apply through the single put path and return the permanent events for
-    /// the caller to announce with the rest of its instruction. No replacement runs against partially updated state.
+    /// All results are prepared and allowed: apply through the single put path and return the players' and the
+    /// permanents' events for the caller to announce with the rest of its instruction. No replacement runs against
+    /// partially updated state.
     pub(crate) fn place(self, cx: &mut Cx) -> Vec<Event> {
-        place_players_prepared(cx, &self.player_prepared);
-        match self.limit {
+        // The players' first, as they are applied; with no player placement, the permanents' list as it is.
+        let players = if self.player_prepared.is_empty() { Vec::new() } else { place_players_prepared(cx, &self.player_prepared) };
+        let permanents = match self.limit {
             Some(limit) => place_prepared_with_limit(cx, &self.prepared, Some(limit)),
             None => place_prepared(cx, &self.prepared),
+        };
+        if players.is_empty() {
+            return permanents;
         }
+        let mut events = players;
+        events.extend(permanents);
+        events
     }
 }
 
@@ -570,14 +579,31 @@ pub(crate) fn retain_players_allowed(cx: &Cx, placements: &mut [PlayerPlacement]
     }
 }
 
-/// Apply prepared player placements through the same put path used by `put_on_player`.
-pub(crate) fn place_players_prepared(cx: &mut Cx, placements: &[PlayerPlacement]) {
+/// Apply prepared player placements through the same put path used by `put_on_player`, and return what was put for the
+/// caller to announce with the rest of its instruction (CR 122.1, 603.2c): for each placement, one
+/// `Event::PlayerCountersPut` of each kind it put, as many as the replacements left and the player who gave them
+/// (CR 608.2c, 701.34a, 120.3b), as `place_prepared` announces a permanent's. A kind none of which was put records nothing.
+pub(crate) fn place_players_prepared(cx: &mut Cx, placements: &[PlayerPlacement]) -> Vec<Event> {
+    let mut events = Vec::new();
     for placement in placements {
         let PlayerCounts { poison, energy, experience } = placement.counts;
-        if placement.counts != PlayerCounts::default() {
-            cx.st().update_player(placement.player, |p| p.put_path_add(poison, energy, experience));
+        if placement.counts == PlayerCounts::default() {
+            continue;
+        }
+        let player = placement.player;
+        cx.st().update_player(player, |p| p.put_path_add(poison, energy, experience));
+        let p = cx.s().player(player);
+        for (kind, amount, total) in [
+            (PlayerCounter::Poison, poison, p.poison()),
+            (PlayerCounter::Energy, energy, p.energy()),
+            (PlayerCounter::Experience, experience, p.experience()),
+        ] {
+            if amount > 0 {
+                events.push(Event::PlayerCountersPut { player, kind, amount, total, by: placement.by });
+            }
         }
     }
+    events
 }
 
 #[cfg(test)]

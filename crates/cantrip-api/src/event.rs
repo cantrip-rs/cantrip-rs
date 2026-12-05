@@ -3,6 +3,7 @@
 use cantrip_state::*;
 
 use crate::history::Cast;
+use crate::card::PlayerCounter;
 
 /// What a coin flip came to (CR 705.2): a flip its player called is won or lost; one that cares only whether it comes up
 /// heads (Ral Zarek, Guest Lecturer's "the number of coins that came up heads") is heads or tails, and no one wins or
@@ -432,6 +433,17 @@ pub enum Event {
     /// Intervention) asks it: its ruling has it trigger only when its controller removes that counter, however that happens.
     /// Filed with the counters put (`EventMask::COUNTERS`), which is what an ability listening for either is asked of.
     CountersRemoved { object: ObjectId, kind: CounterKind, amount: i32, total: i32, by: Option<PlayerId> },
+    /// `amount` counters of `kind` were put on `player` (CR 122.1): the player "gets" them - poison counters
+    /// (CR 122.1f), energy (CR 107.14), experience - as many as the replacement effects left (CR 614.1a: Melira, the Living
+    /// Cure's "one instead" is what is recorded), never none. `CountersPut`'s sibling for a player, recorded the same way:
+    /// one for each kind of each placement, with the other results of the instruction or damage that put them (CR 603.2c),
+    /// so proliferating several players and permanents is one batch, a record for each. `total` is how many of that kind
+    /// the player has once they are on, and `by` the player who gave them, as `CountersPut`'s: the controller of the spell or
+    /// ability whose effect did it (CR 608.2c), the player who proliferated (CR 701.34a), or the controller of the infect or
+    /// toxic source whose damage did it (CR 120.3b, 120.3g). Paying energy
+    /// (CR 107.14) or losing counters is not getting them, and is not recorded here. "Whenever you get one or more {E}"
+    /// triggers on it (`EventMask::PLAYER_COUNTERS`); "how many {E} you got this turn" asks the history.
+    PlayerCountersPut { player: PlayerId, kind: PlayerCounter, amount: u32, total: u32, by: PlayerId },
     /// A permanent transformed (CR 701.27a): its other face is up now.
     Transformed { object: ObjectId },
     /// `player` gave a gift (CR 702.174c) to `to`: an instant or sorcery spell they control whose gift cost was paid
@@ -738,7 +750,8 @@ impl Event {
             | Event::PlayerControlled { player, .. }
             | Event::RingBearerChosen { player, .. }
             | Event::RingTempted { player, .. }
-            | Event::ModesChosen { player, .. } => Some(player),
+            | Event::ModesChosen { player, .. }
+            | Event::PlayerCountersPut { player, .. } => Some(player),
             Event::ControlChanged { controller, .. } => Some(controller),
             Event::Cast(c) => Some(c.player),
             Event::LandPlayed { player, .. } => Some(player),
@@ -817,7 +830,7 @@ impl Event {
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } => false,
+            Event::LifeChange { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } => false,
         }
     }
 }
@@ -953,6 +966,9 @@ impl EventMask {
     pub const RING_TEMPTED: EventMask = EventMask(1 << 80);
     /// A player chose a creature as their Ring-bearer (CR 701.54a).
     pub const RING_BEARER_CHOSEN: EventMask = EventMask(1 << 81);
+    /// Counters were put on a player (CR 122.6, `Event::PlayerCountersPut`): a bit of its own, apart from the counters put
+    /// on and taken off objects, so the abilities listening for those are not asked about a player's.
+    pub const PLAYER_COUNTERS: EventMask = EventMask(1 << 82);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
 
@@ -1038,6 +1054,7 @@ impl EventMask {
             Event::TurnedFaceUp { .. } => EventMask::TURNED_FACE_UP,
             // Counters put on and taken off share a kind: an ability listening for either tells them apart by the event.
             Event::CountersPut { .. } | Event::CountersRemoved { .. } => EventMask::COUNTERS,
+            Event::PlayerCountersPut { .. } => EventMask::PLAYER_COUNTERS,
             Event::Transformed { .. } => EventMask::TRANSFORMED,
             Event::Mutated { .. } => EventMask::MUTATED,
             Event::Melded { .. } => EventMask::MELDED,

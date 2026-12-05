@@ -1,0 +1,320 @@
+//! Counters put on a player (CR 122.1, 122.6): poison, energy and experience counters a player gets are recorded as they
+//! are put (`Event::PlayerCountersPut`), as many as the replacement effects left (CR 614.1a), with the player who put them
+//! (CR 122.6a), so "whenever you get one or more {E}" triggers on it (CR 603.2) and the history answers how many a player
+//! got. Paying energy (CR 107.14) is not getting counters, and a placement of none records nothing. Over test cards:
+//! watchers of a player's counters, a creature with infect, and replacements of counters being put on a player.
+
+use crate::{Cx, Game, Setup, counters, ops};
+use cantrip_api::*;
+use cantrip_state::{Frame, FrameKind};
+
+const YOU: PlayerId = PlayerId(0);
+const THEM: PlayerId = PlayerId(1);
+
+/// "Whenever you get one or more {E}": `data[0]` is how many, for "that much".
+fn you_get_energy(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::PlayerCountersPut { player, kind: PlayerCounter::Energy, amount, .. } if *player == me.controller => {
+            Some(Fired { subject: Target::None, data: [*amount, 0] })
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever you get one or more poison counters".
+fn you_get_poison(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::PlayerCountersPut { player, kind: PlayerCounter::Poison, amount, .. } if *player == me.controller => {
+            Some(Fired { subject: Target::None, data: [*amount, 0] })
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever a player gets one or more counters": once for each player of a batch (CR 603.2c), about that player.
+fn a_player_gets_counters(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::PlayerCountersPut { player, .. } => Some(Fired { subject: Target::Player(*player), data: [0, u32::from(player.0)] }),
+        _ => None,
+    }
+}
+
+fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> {
+    Ok(())
+}
+
+static ENERGY_WATCHER: CardDef = CardDef {
+    name: "Player Counters Energy Watcher",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(when_asked(EventMask::PLAYER_COUNTERS, you_get_energy), nothing, "Whenever you get one or more {E}, do nothing.")],
+    ..CardDef::BLANK
+};
+
+static POISON_WATCHER: CardDef = CardDef {
+    name: "Player Counters Poison Watcher",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(
+        when_asked(EventMask::PLAYER_COUNTERS, you_get_poison),
+        nothing,
+        "Whenever you get one or more poison counters, do nothing.",
+    )],
+    ..CardDef::BLANK
+};
+
+static PLAYER_WATCHER: CardDef = CardDef {
+    name: "Player Counters Any Player Watcher",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(
+        when_asked(EventMask::PLAYER_COUNTERS, a_player_gets_counters),
+        nothing,
+        "Whenever a player gets one or more counters, do nothing.",
+    )
+    .once_per_batch()
+    .batch_by_data()],
+    ..CardDef::BLANK
+};
+
+static BEAR: CardDef = CardDef {
+    name: "Player Counters Bear",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..CardDef::BLANK
+};
+
+static BLIGHTER: CardDef = CardDef { name: "Player Counters Blighter", keywords: Keywords::of(&[Keyword::Infect]), ..BEAR };
+
+/// "If you would get one or more {E}, you get one {E} instead": what it leaves is what is recorded (CR 614.1a).
+fn your_energy(_: &dyn Query, me: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::PlayerCounters(c) if c.player == me.controller && c.energy > 0)
+}
+
+fn one_energy(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::PlayerCounters(c) = proposal {
+        c.energy = 1;
+    }
+}
+
+static ONE_ENERGY: CardDef = CardDef {
+    name: "Player Counters One Energy",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::Counters, your_energy, one_energy, "you get one {E} instead")],
+    ..CardDef::BLANK
+};
+
+/// "If you would put one or more counters on a player, twice that many are put on them instead" (Vorinclex's).
+fn you_put_on_a_player(_: &dyn Query, me: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::PlayerCounters(c) if c.putter == me.controller)
+}
+
+fn twice(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::PlayerCounters(c) = proposal {
+        c.poison *= 2;
+        c.energy *= 2;
+        c.experience *= 2;
+    }
+}
+
+static DOUBLER: CardDef = CardDef {
+    name: "Player Counters Doubler",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::Counters, you_put_on_a_player, twice, "twice that many on a player")],
+    ..CardDef::BLANK
+};
+
+/// "You can't get poison counters" (Melira, Sylvok Outcast's).
+fn no_poison(_: &dyn Query, me: &Asker, player: PlayerId, kind: PlayerCounter) -> bool {
+    player == me.controller && kind == PlayerCounter::Poison
+}
+
+static NO_POISON: CardDef = CardDef {
+    name: "Player Counters No Poison",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    player_counter_bans: &[no_poison],
+    ..CardDef::BLANK
+};
+
+fn game() -> Game {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
+        &ENERGY_WATCHER, &POISON_WATCHER, &PLAYER_WATCHER, &BEAR, &BLIGHTER, &ONE_ENERGY, &DOUBLER, &NO_POISON,
+    ])));
+    let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    g
+}
+
+fn put(g: &mut Game, def: &'static CardDef, controller: PlayerId) -> ObjectId {
+    let id = g.state.push_obj(Obj::new(g.cards.id_of(def), controller, Zone::BATTLEFIELD));
+    let timestamp = g.state.timestamp();
+    g.state.update_obj(id, |o| o.timestamp = timestamp);
+    g.state.zone_push(Zone::BATTLEFIELD, id);
+    g.state.see_statics();
+    id
+}
+
+fn cx(g: &mut Game) -> Cx<'_> {
+    Cx { g, frame: 0, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
+}
+
+/// The counters put on players, in order: on whom, of which kind, how many, the total then, by whom.
+fn announced(g: &Game) -> Vec<(PlayerId, PlayerCounter, u32, u32, PlayerId)> {
+    g.log
+        .iter()
+        .filter_map(|r| match r.event {
+            Event::PlayerCountersPut { player, kind, amount, total, by } => Some((player, kind, amount, total, by)),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The watcher's triggers waiting to be put on the stack: each one's subject and data.
+fn waiting(g: &Game, watcher: ObjectId) -> Vec<(Target, [u32; 2])> {
+    g.state.triggers.iter().filter(|t| t.source == watcher).map(|t| (t.subject, t.data)).collect()
+}
+
+fn clear_triggers(g: &mut Game) {
+    while !g.state.triggers.is_empty() {
+        g.state.trigger_remove(0);
+    }
+}
+
+/// How many {E} `player` got this turn, asked of the history.
+fn energy_got_this_turn(g: &mut Game, player: PlayerId) -> u32 {
+    let c = cx(g);
+    Query::history(&c)
+        .select(EventQuery::kind(EventMask::PLAYER_COUNTERS).this_turn().player(player))
+        .filter_map(|r| match r.event {
+            Event::PlayerCountersPut { kind: PlayerCounter::Energy, amount, .. } => Some(amount),
+            _ => None,
+        })
+        .sum()
+}
+
+/// Getting three {E} at once is one event: "whenever you get one or more {E}" triggers once, with three for "that much".
+/// Each placement is its own event, so a second triggers again. Paying {E} is not getting it, and an opponent's {E} is not
+/// yours. The history answers how many you got this turn.
+#[test]
+fn getting_energy_triggers_once_per_placement_and_never_for_paying_or_an_opponents() {
+    let mut g = game();
+    let watcher = put(&mut g, &ENERGY_WATCHER, YOU);
+    ops::change_energy(&mut cx(&mut g), YOU, 3, YOU);
+    assert_eq!(g.state.player(YOU).energy(), 3);
+    assert_eq!(announced(&g), vec![(YOU, PlayerCounter::Energy, 3, 3, YOU)]);
+    assert_eq!(waiting(&g, watcher), vec![(Target::None, [3, 0])], "one trigger for the three");
+
+    ops::change_energy(&mut cx(&mut g), YOU, 1, YOU);
+    assert_eq!(waiting(&g, watcher), vec![(Target::None, [3, 0]), (Target::None, [1, 0])], "a second placement triggers again");
+    clear_triggers(&mut g);
+
+    let records = g.log.len();
+    ops::change_energy(&mut cx(&mut g), YOU, -2, YOU);
+    assert_eq!(g.state.player(YOU).energy(), 2);
+    assert_eq!(g.log.len(), records, "paying energy records nothing");
+    assert!(waiting(&g, watcher).is_empty(), "paying energy is not getting it");
+
+    ops::change_energy(&mut cx(&mut g), THEM, 2, THEM);
+    assert_eq!(announced(&g).last(), Some(&(THEM, PlayerCounter::Energy, 2, 2, THEM)));
+    assert!(waiting(&g, watcher).is_empty(), "an opponent's energy is not yours");
+
+    assert_eq!(energy_got_this_turn(&mut g, YOU), 4, "three and one, the payment not subtracted");
+    assert_eq!(energy_got_this_turn(&mut g, THEM), 2);
+}
+
+/// Poison given by an effect (`give_poison`) and experience are recorded with the player who gave them (CR 608.2c); none
+/// given records nothing, nor does what a player can't get (CR 101.2).
+#[test]
+fn poison_and_experience_are_recorded_and_none_records_nothing() {
+    let mut g = game();
+    let watcher = put(&mut g, &POISON_WATCHER, THEM);
+    ops::give_poison(&mut cx(&mut g), THEM, 2, YOU);
+    counters::put_on_player(&mut cx(&mut g), YOU, counters::PlayerCounts { experience: 1, ..Default::default() }, YOU);
+    assert_eq!(announced(&g), vec![(THEM, PlayerCounter::Poison, 2, 2, YOU), (YOU, PlayerCounter::Experience, 1, 1, YOU)]);
+    assert_eq!(waiting(&g, watcher), vec![(Target::None, [2, 0])]);
+    clear_triggers(&mut g);
+
+    let records = g.log.len();
+    ops::give_poison(&mut cx(&mut g), THEM, 0, YOU);
+    ops::change_energy(&mut cx(&mut g), YOU, 0, YOU);
+    counters::put_on_player(&mut cx(&mut g), YOU, counters::PlayerCounts::default(), YOU);
+    put(&mut g, &NO_POISON, THEM);
+    ops::give_poison(&mut cx(&mut g), THEM, 3, YOU);
+    assert_eq!(g.state.player(THEM).poison(), 2);
+    assert_eq!(g.log.len(), records, "no counters put, nothing recorded");
+    assert!(waiting(&g, watcher).is_empty());
+}
+
+/// Damage from a source with infect is dealt to a player as poison counters (CR 702.90b, 120.3b), given by that source's
+/// controller and announced with the damage, after it.
+#[test]
+fn infect_damage_to_a_player_records_the_poison_it_gives() {
+    let mut g = game();
+    let watcher = put(&mut g, &POISON_WATCHER, THEM);
+    let blighter = put(&mut g, &BLIGHTER, YOU);
+    ops::damage_together(&mut cx(&mut g), &[(blighter, Target::Player(THEM), 3)]);
+    assert_eq!(g.state.player(THEM).poison(), 3);
+    assert_eq!(announced(&g), vec![(THEM, PlayerCounter::Poison, 3, 3, YOU)]);
+    let damage = g.log.iter().position(|r| matches!(r.event, Event::Damage { target: Target::Player(THEM), .. })).expect("the damage");
+    let poison = g.log.iter().position(|r| matches!(r.event, Event::PlayerCountersPut { .. })).unwrap();
+    assert!(damage < poison, "the result after the damage dealt (CR 120.4)");
+    assert_eq!(waiting(&g, watcher), vec![(Target::None, [3, 0])]);
+}
+
+/// A replacement effect of counters being put on a player changes the event (CR 614.1a): what it leaves is what is
+/// recorded, and what triggers.
+#[test]
+fn a_replacement_changes_what_is_recorded() {
+    let mut g = game();
+    let watcher = put(&mut g, &ENERGY_WATCHER, YOU);
+    put(&mut g, &ONE_ENERGY, YOU);
+    ops::change_energy(&mut cx(&mut g), YOU, 3, YOU);
+    assert_eq!(g.state.player(YOU).energy(), 1);
+    assert_eq!(announced(&g), vec![(YOU, PlayerCounter::Energy, 1, 1, YOU)]);
+    assert_eq!(waiting(&g, watcher), vec![(Target::None, [1, 0])]);
+
+    let mut g = game();
+    put(&mut g, &DOUBLER, YOU);
+    ops::give_poison(&mut cx(&mut g), THEM, 2, YOU);
+    assert_eq!(announced(&g), vec![(THEM, PlayerCounter::Poison, 4, 4, YOU)]);
+}
+
+/// Proliferating permanents and players (CR 701.34a) is one simultaneous event: each player gets one more of each kind
+/// they have, each kind its own record, with the permanents' counters in the same batch (CR 603.2c). "Whenever you get one
+/// or more {E}" triggers once; "whenever a player gets one or more counters" once for each player, however many kinds.
+#[test]
+fn proliferating_players_records_each_kind_in_one_batch() {
+    let mut g = game();
+    let energy_watcher = put(&mut g, &ENERGY_WATCHER, YOU);
+    let player_watcher = put(&mut g, &PLAYER_WATCHER, YOU);
+    let bear = put(&mut g, &BEAR, YOU);
+    counters::put(&mut cx(&mut g), bear, CounterKind::PlusOne, 1, YOU, counters::How::Effect);
+    counters::put_on_player(&mut cx(&mut g), YOU, counters::PlayerCounts { energy: 2, experience: 1, ..Default::default() }, YOU);
+    ops::give_poison(&mut cx(&mut g), THEM, 1, YOU);
+    clear_triggers(&mut g);
+
+    let before = g.log.len();
+    let chosen = vec![Target::Object(bear), Target::Player(YOU), Target::Player(THEM)];
+    g.state.update_frame(0, |f| f.answers.push((Some(YOU), Answer::Targets(chosen))));
+    assert!(ops::proliferate(&mut cx(&mut g), YOU, bear).is_ok());
+    assert_eq!((g.state.player(YOU).energy(), g.state.player(YOU).experience(), g.state.player(THEM).poison()), (3, 2, 2));
+    assert_eq!(g.state.obj(bear).counters(CounterKind::PlusOne), 2);
+    let put: Vec<Event> = g.log[before..]
+        .iter()
+        .map(|r| r.event)
+        .filter(|e| matches!(e, Event::PlayerCountersPut { .. } | Event::CountersPut { .. }))
+        .collect();
+    assert_eq!(
+        put,
+        vec![
+            Event::PlayerCountersPut { player: YOU, kind: PlayerCounter::Energy, amount: 1, total: 3, by: YOU },
+            Event::PlayerCountersPut { player: YOU, kind: PlayerCounter::Experience, amount: 1, total: 2, by: YOU },
+            Event::PlayerCountersPut { player: THEM, kind: PlayerCounter::Poison, amount: 1, total: 2, by: YOU },
+            Event::CountersPut { object: bear, kind: CounterKind::PlusOne, amount: 1, total: 2, by: YOU, types: TypeSet::of(&[CardType::Creature]) },
+        ]
+    );
+    assert_eq!(waiting(&g, energy_watcher), vec![(Target::None, [1, 0])]);
+    let players: Vec<Target> = waiting(&g, player_watcher).into_iter().map(|(subject, _)| subject).collect();
+    assert_eq!(players, vec![Target::Player(YOU), Target::Player(THEM)], "one for each player");
+}

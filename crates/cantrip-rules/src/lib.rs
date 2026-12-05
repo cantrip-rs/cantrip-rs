@@ -355,6 +355,8 @@ mod counters_putter_tests;
 #[cfg(test)]
 mod counters_together_tests;
 #[cfg(test)]
+mod player_counters_put_tests;
+#[cfg(test)]
 mod pt_counter_tests;
 #[cfg(test)]
 mod toxic_tests;

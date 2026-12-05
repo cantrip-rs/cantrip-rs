@@ -94,6 +94,37 @@ fn a_mana_ability_whose_effect_asks_its_type_is_taken_back_with_its_answer() {
     assert!(matches!(g.pending().expect("a question").kind, RequestKind::ChooseModes { .. }));
 }
 
+/// "Add {C}" and a poison counter for its controller: what a painland or Ancient Tomb gives under Phyrexian Unlife at 0 or
+/// less life, its damage dealt as poison counters (CR 120.3b).
+fn add_colorless_and_poison(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::C, 1);
+    g.give_poison(asker.controller, 1);
+    Ok(())
+}
+
+static POISONS: CardDef = CardDef {
+    name: "Undo test poisoning land",
+    abilities: &[mana_ability(TAP, add_by(add_colorless_and_poison), "{T}: Add {C}. You get a poison counter.")],
+    ..LAND
+};
+
+/// Counters a mana ability puts on its controller are taken back with it, as the life it loses is: the record of them
+/// (`Event::PlayerCountersPut`) is part of what a mana ability does.
+#[test]
+fn a_mana_ability_that_gives_its_controller_poison_is_taken_back() {
+    let (mut g, source) = table(&POISONS);
+    let mut undo = Undo::<()>::default();
+    let activate = tap(&g, source);
+    assert!(give(&mut g, &mut undo, activate));
+    assert_eq!(g.state.player(YOU).poison(), 1);
+    assert!(g.log.iter().any(|r| matches!(r.event, Event::PlayerCountersPut { player: YOU, kind: PlayerCounter::Poison, amount: 1, .. })));
+    assert_eq!(undo.offered(YOU), Some(source));
+    assert!(undo.take_back(&mut g, YOU).is_some());
+    assert!(!g.state.obj(source).tapped);
+    assert_eq!(g.state.player(YOU).poison(), 0);
+    assert_eq!(g.state.player(YOU).pool.get(Mana::C), 0);
+}
+
 #[test]
 fn a_mana_ability_that_asks_and_then_draws_is_not_taken_back() {
     let (mut g, source) = table(&ASKS_AND_DRAWS);

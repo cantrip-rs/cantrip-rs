@@ -391,7 +391,9 @@ impl View<'_> {
             .log
             .iter()
             .rev()
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ActivatedAs { .. } | Event::CouldAttack { .. }))
+            // Counters put on a player (`PlayerCountersPut`) are left out too: the player rows carry them, and the model was
+            // trained on a window without them.
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ActivatedAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;
@@ -488,4 +490,39 @@ fn counts(names: impl Iterator<Item = String>) -> Vec<Count> {
 
 fn cantrip_obs_bytes(obs: &ObjectObs) -> Vec<u8> {
     postcard::to_allocvec(obs).expect("an object always serializes")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Counters put on a player (`Event::PlayerCountersPut`) add no row to the window of latest events: the observation is
+    /// the one it was before the engine recorded them, the player rows carrying the counters themselves.
+    #[test]
+    fn counters_put_on_a_player_add_no_event_to_the_window() {
+        static DEF: CardDef = CardDef { name: "Player counters observation", ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&DEF])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        while !game.state.agenda.is_empty() {
+            game.state.frame_remove(0);
+        }
+        let push = |game: &mut Game, event: Event| {
+            let serial = game.log.len() as u32;
+            game.log.push(Record { serial, turn: 1, step: Step::PrecombatMain, active: PlayerId(0), cause: Cause::Rules, event });
+        };
+        for delta in 1..=(EVENTS as i32 + 4) {
+            push(&mut game, Event::LifeChange { player: PlayerId(1), delta: -delta });
+        }
+        let seat = PlayerId(0);
+        let window = |game: &Game| {
+            let knowledge = crate::knowledge::Knowledge::of(game, seat);
+            observe(game, &knowledge, seat, InfoMode::Full).unwrap().events
+        };
+        let before = window(&game);
+        assert_eq!(before.len(), EVENTS);
+        for (player, kind) in [(PlayerId(0), PlayerCounter::Energy), (PlayerId(1), PlayerCounter::Poison), (PlayerId(0), PlayerCounter::Experience)] {
+            push(&mut game, Event::PlayerCountersPut { player, kind, amount: 2, total: 2, by: PlayerId(0) });
+        }
+        assert_eq!(window(&game), before, "the oldest event is still in the window, and nothing new is");
+    }
 }

@@ -240,6 +240,9 @@ fn only_mana(records: &[Record]) -> bool {
         | Event::ManaSpent { .. }
         | Event::SpentOnX { .. }
         | Event::LifeChange { .. }
+        // Damage a mana ability deals to its controller given as poison counters instead (Phyrexian Unlife at 0 or less
+        // life, CR 120.3b), as life lost the same way is.
+        | Event::PlayerCountersPut { .. }
         | Event::AbilityActivated { .. }
         | Event::Resolved { .. }
         | Event::Damage { target: Target::Player(_), .. } => true,
