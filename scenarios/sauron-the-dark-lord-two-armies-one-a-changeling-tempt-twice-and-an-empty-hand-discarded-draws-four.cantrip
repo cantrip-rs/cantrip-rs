@@ -1,0 +1,87 @@
+# Sauron, the Dark Lord: "Whenever an Army you control deals combat damage to a player, the Ring tempts you" triggers once for each
+# Army (CR 603.2c, 510.2): Bot1's Orc Army token and its own Universal Automaton (a changeling, so an Army, CR 702.73a) deal combat
+# damage to Bot2 at once, and the Ring tempts Bot1 twice. "Whenever the Ring tempts you, you may discard your hand. If you do, draw
+# four cards" (CR 701.54d, 118.12): Bot1's hand is empty at the first temptation and it accepts - an empty hand may be discarded and
+# that counts as having done it (Byway Barterer's ruling), so it draws four; at the second it declines and keeps the four.
+
+[Bot1 Deck]
+Sauron, the Dark Lord
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Gleemox
+Universal Automaton
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sauron, the Dark Lord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orc Army Token.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Attack(Orc Army Token > Bot2; Universal Automaton > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sauron, the Dark Lord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand = Forest; Forest; Forest; Forest
+? Bot1.Graveyard.Count = 0
+? Bot1.RingTempted = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sauron, the Dark Lord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.RingTempted = 2
+Bot2.Life = 18
+Bot1.Hand = Forest; Forest; Forest; Forest
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Sauron, the Dark Lord.RingBearer = true

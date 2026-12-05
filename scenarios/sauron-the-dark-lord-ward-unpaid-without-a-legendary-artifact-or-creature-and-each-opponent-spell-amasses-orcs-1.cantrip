@@ -1,0 +1,95 @@
+# Sauron, the Dark Lord {3}{U}{B}{R}, a 7/6 legendary Avatar Horror, cast on turn 1 off exactly six mana (the pool empty after).
+# "Whenever an opponent casts a spell, amass Orcs 1" (CR 701.47a): Bot2's first spell, Mox Ruby, finds Bot1 with no Army, so a 0/0
+# black Orc Army token is made and gets one +1/+1 counter; Memnite and Lightning Bolt each put one more on that same Army - no second
+# token. Bot1's own Ornithopter on turn 3 amasses nothing (3 counters stay).
+# "Ward—Sacrifice a legendary artifact or legendary creature" (CR 702.21a, 118.3) with nothing to pay it: Bot2 controls Mox Ruby (a
+# nonlegendary artifact), Memnite (a nonlegendary creature) and Karakas (a legendary land) when it Bolts Sauron. None can pay, so
+# Bot2 is not asked (the refused Accept) and the Bolt is countered: Sauron is undamaged and all three stay. The paid case is
+# sauron-the-dark-lord-ward-paid-by-sacrificing-a-legendary-creature-or-a-legendary-artifact.
+
+[Bot1 Deck]
+Sauron, the Dark Lord
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Gleemox
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Karakas
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sauron, the Dark Lord.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sauron, the Dark Lord.Power = 7
+? Bot1.Battlefield.Sauron, the Dark Lord.Toughness = 6
+? Bot1.Battlefield.Sauron, the Dark Lord.ManaValue = 6
+? Bot1.Battlefield.Sauron, the Dark Lord.Colors = Black; Blue; Red
+? Bot1.Battlefield.Sauron, the Dark Lord.Supertypes = Legendary
+? Bot1.Battlefield.Sauron, the Dark Lord.Subtypes = Avatar; Horror
+? Bot1.Battlefield.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Karakas.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Orc Army Token.Power = 1
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Sauron, the Dark Lord)
+Bot2.Pass
+! Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Karakas; Memnite; Mox Ruby
+Bot1.Battlefield.Sauron, the Dark Lord.Damage = 0
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Orc Army Token.Power = 3
+Bot1.Battlefield.Orc Army Token.Toughness = 3
+Bot1.Battlefield.Orc Army Token.Colors = Black
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc

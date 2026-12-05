@@ -1,0 +1,122 @@
+# Sauron, the Dark Lord: "Whenever an Army you control deals combat damage to a player, the Ring tempts you" (CR 510.2, 701.54a) and
+# "Whenever the Ring tempts you, you may discard your hand. If you do, draw four cards" (CR 701.54d, 701.9, 121.1).
+# Bot2's Universal Automaton (a changeling, so an Army Bot2 controls) and Ornithopter amass Orcs 1 twice for Bot1: a 2/2 Orc Army.
+# What must not tempt Bot1: on turn 3 the Army is blocked by Ornithopter (combat damage to a creature) while Sauron, not an Army,
+# deals 7 combat damage to Bot2; on turn 4 Bot2's own Army, the Automaton, deals combat damage to Bot1; on turn 5, after the
+# temptation, Chandra's Ignition has the Army deal noncombat damage to Bot2. What tempts: the Army unblocked on turns 5 and 7. On
+# turn 5 Bot1 accepts with Plains and Swamp in hand - both discarded, exactly four drawn, Bot2's hand untouched; on turn 7 it declines
+# and keeps its hand. Sauron is chosen as the Ring-bearer each time, so the Ring's loot (it attacks) never fires.
+
+[Bot1 Deck]
+Sauron, the Dark Lord
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Gleemox
+Plains
+Swamp
+Chandra's Ignition
+Forest x20
+
+[Bot2 Deck]
+Island
+Universal Automaton
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sauron, the Dark Lord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orc Army Token.Power = 2
+[T3 Bot1.Main1]
+Bot1.Attack(Orc Army Token > Bot2; Sauron, the Dark Lord > Bot2)
+Bot2.Block(Ornithopter > Orc Army Token)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot1.RingTempted = (absent)
+[T4 Bot2.Main1]
+Bot2.Attack(Universal Automaton > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+? Bot1.RingTempted = (absent)
+[T5 Bot1.Main1]
+? Bot1.Hand = Plains; Swamp
+Bot1.Attack(Orc Army Token > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sauron, the Dark Lord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+? Bot1.RingTempted = 1
+? Bot1.Hand = Chandra's Ignition; Forest; Forest; Forest
+? Bot1.Graveyard.Count = 2
+? Bot1.Graveyard.Plains.Colors.Count = 0
+? Bot1.Graveyard.Swamp.Colors.Count = 0
+? Bot2.Hand.Count = 6
+? Bot2.Life = 11
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chandra's Ignition.Cast(Orc Army Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 9
+? Bot2.Battlefield.Universal Automaton = (absent)
+? Bot1.RingTempted = 1
+[T7 Bot1.Main1]
+Bot1.Attack(Orc Army Token > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sauron, the Dark Lord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.RingTempted = 2
+Bot2.Life = 7
+Bot1.Hand = Forest; Forest; Forest; Forest
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Sauron, the Dark Lord.RingBearer = true
+Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
