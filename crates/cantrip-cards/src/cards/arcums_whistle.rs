@@ -2,12 +2,13 @@ use cantrip_api::*;
 use cantrip_mechanics::{combat, targets};
 use cantrip_oracle as oracle;
 
-/// The active player may pay the creature's mana value; otherwise it must attack and may be destroyed (CR 118.1, 611.2a).
+/// The active player may pay {X}, X the creature's mana value (CR 107.3c: an {X} cost at that X); otherwise it must attack
+/// and may be destroyed (CR 118.1, 611.2a).
 fn whistle(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     let payer = g.controller(creature);
-    let cost = Cost::mana(generic(g.mana_value(creature)));
-    let paid = g.may_pay(payer, item.object, item.object, cost, &PAY_QUESTION)?;
+    let x = g.mana_value(creature);
+    let paid = g.may_pay_x(payer, item.object, item.object, cost("{X}"), PayX::Is(x), &PAY_QUESTION)?.is_some();
     g.end_sentence();
     if !paid {
         combat::must_attack_and_destroy_if_it_doesnt(g, item, creature);

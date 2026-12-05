@@ -24,9 +24,10 @@ fn counter_unless_player_pays_x(
     item: &StackItem,
 ) -> Result<(), Suspend> {
     let Some(spell) = item.subject.object() else { return Ok(()) };
-    let price = generic(g.mana_value(spell));
+    // {X} at X its mana value (CR 107.3c): a cost that contains {X}.
+    let x = g.mana_value(spell);
     let caster = PlayerId(item.data[0] as u8);
-    if !g.may_pay(caster, item.object, spell, Cost::mana(price), &COUNTERED_UNLESS_PAID)? {
+    if g.may_pay_x(caster, item.object, spell, cost("{X}"), PayX::Is(x), &COUNTERED_UNLESS_PAID)?.is_none() {
         g.counter(spell);
     }
     Ok(())

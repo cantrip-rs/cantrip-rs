@@ -874,6 +874,21 @@ pub fn counter_unless_pays_reporting(g: &mut dyn Game, item: &StackItem, slot: u
     Ok(Some((spell, paid)))
 }
 
+/// "Counter target spell unless its controller pays {X}" where the text defines X (CR 107.3c, 118.12a): the X this spell
+/// was cast with (Spectral Denial; Condescend), or a number it names ("where X is this creature's power": Mausoleum
+/// Wanderer). The payment is the {X} at that X (`PayX::Is`), a cost that contains {X} - never that much generic mana - asked
+/// even when X is 0 (CR 118.5). As `counter_unless_pays_reporting`: the spell and whether its controller paid, `None` if
+/// the target was no longer legal.
+pub fn counter_unless_pays_x(g: &mut dyn Game, item: &StackItem, slot: usize, x: u32) -> Result<Option<(ObjectId, bool)>, Suspend> {
+    let Some(spell) = targets::object(g, item, slot) else { return Ok(None) };
+    let payer = g.controller(spell);
+    let paid = g.may_pay_x(payer, item.object, spell, cost("{X}"), PayX::Is(x), &COUNTERED_UNLESS_PAID)?.is_some();
+    if !paid {
+        g.counter(spell);
+    }
+    Ok(Some((spell, paid)))
+}
+
 /// What "counter target spell unless its controller pays [cost]. If that spell is countered this way, exile it instead"
 /// asks the payer (CR 118.12a): the refusal says where the spell goes.
 pub const COUNTERED_AND_EXILED_UNLESS_PAID: Question =
@@ -881,7 +896,7 @@ pub const COUNTERED_AND_EXILED_UNLESS_PAID: Question =
 
 /// "Counter target spell unless its controller pays `cost`. If that spell is countered this way, exile it instead of putting
 /// it into its owner's graveyard" (CR 118.12, 701.6, 614.1a): `counter_unless_pays`, with the countered spell exiled. No More
-/// Lies ({3}) and Syncopate ({X}) print it (Spell Shrivel and Reject too).
+/// Lies ({3}) prints it (Spell Shrivel and Reject too); Syncopate's {X} is paid as an {X} in its own file.
 pub fn counter_unless_pays_else_exile(g: &mut dyn Game, item: &StackItem, slot: usize, cost: ManaCost) -> Result<(), Suspend> {
     let Some(spell) = targets::object(g, item, slot) else { return Ok(()) };
     let payer = g.controller(spell);

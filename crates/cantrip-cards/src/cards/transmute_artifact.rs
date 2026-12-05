@@ -26,8 +26,8 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
                 let enter = if cost <= value {
                     true
                 } else {
-                    let diff = generic(cost - value);
-                    g.may_pay(player, item.object, card, of_mana(diff), &ENTER)?
+                    // "You may pay {X}, where X is the difference" (CR 107.3c): an {X} cost at that X.
+                    g.may_pay_x(player, item.object, card, cantrip_api::cost("{X}"), PayX::Is(cost - value), &ENTER)?.is_some()
                 };
                 if enter {
                     g.put_onto_battlefield(card, player, false)?;

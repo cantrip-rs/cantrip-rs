@@ -6,11 +6,10 @@ use cantrip_oracle as oracle;
 fn upkeep(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     cantrip_mechanics::effects::plus_one_counter_on_this(g, item)?;
     g.end_sentence();
-    // If the source has left the battlefield, the object's last known counters are used.
+    // If the source has left the battlefield, the object's last known counters are used. X is defined by the text (CR
+    // 107.3c), and the cost is still {X}: a cost that contains {X} (Rosheen Meanderer's ruling), paid at that X.
     let x = g.state().obj(item.object).counters(CounterKind::PlusOne) as u32;
-    let paid = g.may_pay(
-        item.controller, item.object, item.object, Cost::mana(generic(x)), &PAY_QUESTION,
-    )?;
+    let paid = g.may_pay_x(item.controller, item.object, item.object, cost("{X}"), PayX::Is(x), &PAY_QUESTION)?.is_some();
     g.end_sentence();
     if !paid {
         g.tap_together(&[item.object]);

@@ -17,11 +17,12 @@ fn opposing_unmatched_creature(q: &dyn Query, asker: &Asker, event: &Event) -> O
     Some(Fired { subject: Target::Object(spell), data: [u32::from(player.0), u32::MAX] })
 }
 
-/// The caster may pay the spell's mana value; otherwise counter it (CR 118.12a, 701.6a).
+/// The caster may pay {X}, X the spell's mana value (CR 107.3c: an {X} cost at that X); otherwise counter it (CR 118.12a,
+/// 701.6a).
 fn counter_unless_paid(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = item.subject.object() else { return Ok(()) };
-    let price = generic(g.mana_value(spell));
-    if !g.may_pay(PlayerId(item.data[0] as u8), item.object, spell, Cost::mana(price), &COUNTERED_UNLESS_PAID)? {
+    let x = g.mana_value(spell);
+    if g.may_pay_x(PlayerId(item.data[0] as u8), item.object, spell, cost("{X}"), PayX::Is(x), &COUNTERED_UNLESS_PAID)?.is_none() {
         g.counter(spell);
     }
     Ok(())

@@ -1,4 +1,5 @@
 # The upkeep counter sets the payment, and declining on the next upkeep taps the Ooze and deals two damage (CR 608.2c).
+# X is the number of counters (CR 107.3c): the payer pays {X} at it and chooses no other X.
 [Bot1 Deck]
 Primordial Ooze
 Mox Ruby
@@ -15,6 +16,8 @@ Bot1.Hand.Primordial Ooze.Cast
 ? Bot1.Mana =
 [T3 Bot1.Upkeep]
 Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.PayCost(X: 0)
+! Bot1.PayCost(X: 2)
 Bot1.PayCost
 ? Bot1.Mana =
 [T3 Bot1.DeclareAttackers]

@@ -18,11 +18,11 @@ const PAY_OR_DRAW: Question = Question::new("Pay", "pay {cost}, or the ability's
 /// "Draw a card unless that player pays {X}, where X is this creature's power" (CR 118.12a, 107.3c, 608.2h): X is its power
 /// as the ability resolves, or as it last existed on the battlefield, and {0} when that power is negative (CR 107.1b, the
 /// rulings: that player may still choose not to pay it, CR 118.5) or when it is no creature and so has none (CR 208.3,
-/// 107.2).
+/// 107.2). The cost is {X} at that X, a cost that contains {X}.
 fn draw_unless_paid(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(payer) = item.subject.player() else { return Ok(()) };
     let x = g.chars(item.object).power.unwrap_or(0).max(0) as u32;
-    if !g.may_pay(payer, item.object, item.object, of_mana(generic(x)), &PAY_OR_DRAW)? {
+    if g.may_pay_x(payer, item.object, item.object, cost("{X}"), PayX::Is(x), &PAY_OR_DRAW)?.is_none() {
         g.draw(item.controller, 1);
     }
     Ok(())
