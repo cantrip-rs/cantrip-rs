@@ -1,0 +1,68 @@
+# Dreamtide Whale: "Whenever a player casts their second spell each turn, proliferate." Each player's spells are counted
+# apart, from the turn's start, and the Whale's controller proliferates whoever cast the spell (CR 701.34a, 603.3a).
+# Turn 1: the Whale is Bot1's fourth spell; its fifth and sixth (Mox Pearl, Mox Emerald) are not second spells, so its
+# two time counters stay 2 (the stack holds only the Mox as each is cast).
+# Turn 2: Bot2's Mox Sapphire, its first spell, does nothing; its Mox Jet, its second, triggers the Whale, and Bot1 - the
+# Whale's controller - proliferates, choosing the Whale: 3 time counters. Bot2's Mox Ruby, its third, does nothing.
+# Turn 3: the upkeep takes one off (2); the count starts again, so Bot1's Mox Pearl (first) does nothing and its Mox Jet
+# (second) triggers it again: 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Dreamtide Whale
+Mox Pearl
+Mox Emerald
+Mox Pearl
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dreamtide Whale.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 1
+Bot1.Pass
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot1.Target(Bot1.Battlefield.Dreamtide Whale)
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 3
+Bot2.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 2
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot1.Target(Bot1.Battlefield.Dreamtide Whale)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Dreamtide Whale.Counters.Time = 3

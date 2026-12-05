@@ -1,0 +1,55 @@
+# Dreamtide Whale, vanishing 2 (CR 702.63a): "when the last time counter is removed from this permanent, sacrifice it" -
+# this permanent's, not another's. Bot1's Whale enters on turn 1; Bot2's Whale is Bot2's second spell on turn 2 (after
+# Black Lotus), so Bot1's Whale proliferates itself to 3 while Bot2's is still on the stack. Each Whale loses a counter
+# only in its own controller's upkeep: Bot1's 3-2-1 on turns 3 and 5, Bot2's 2-1-0 on turns 4 and 6. Bot2's last time
+# counter coming off in Bot2's upkeep on turn 6 sacrifices Bot2's Whale alone: Bot1's stays, with one.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Dreamtide Whale
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dreamtide Whale
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dreamtide Whale.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Dreamtide Whale.Cast
+Bot1.Target(Bot1.Battlefield.Dreamtide Whale)
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 3
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dreamtide Whale.Counters.Time = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 2
+? Bot2.Battlefield.Dreamtide Whale.Counters.Time = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 2
+? Bot2.Battlefield.Dreamtide Whale.Counters.Time = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 1
+? Bot2.Battlefield.Dreamtide Whale.Counters.Time = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Dreamtide Whale; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Dreamtide Whale.Counters.Time = 1
+Bot2.Graveyard = Dreamtide Whale; Black Lotus

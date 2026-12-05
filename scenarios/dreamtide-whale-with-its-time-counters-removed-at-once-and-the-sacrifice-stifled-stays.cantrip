@@ -1,0 +1,82 @@
+# Dreamtide Whale, vanishing 2 (CR 702.63a): "when the last time counter is removed from this permanent, sacrifice it"
+# triggers however the last comes off, and once for all that come off together (CR 603.2c). Turn 1: Bot1's Go Nuts! puts
+# a +1/+1 counter on the Whale. Bot2's turn 2: Black Lotus (its first spell), Mox Sapphire (its second: Bot1 proliferates
+# the Whale to 3 time counters and 2 +1/+1 counters), Vampire Hexmage; Hexmage removes all of them at once - one sacrifice
+# trigger, for the time counters alone (the +1/+1 counters' last coming off triggers nothing), which Bot2 Stifles (were
+# there one per counter, or one per kind, the Whale would still be sacrificed). The ruling: with no time counter on it,
+# the Whale stays, and neither vanishing ability triggers again - nothing goes on the stack in Bot1's upkeep on turn 3
+# ("if this permanent has a time counter on it", CR 603.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Dreamtide Whale
+Mox Emerald
+Go Nuts!
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Vampire Hexmage
+Stifle
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dreamtide Whale.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Go Nuts!.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Modes(1)
+Bot1.Target(Bot1.Battlefield.Dreamtide Whale)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dreamtide Whale.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot1.Target(Bot1.Battlefield.Dreamtide Whale)
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = 3
+? Bot1.Battlefield.Dreamtide Whale.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Hexmage.Cast
+Bot2.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Dreamtide Whale)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = (absent)
+? Bot1.Battlefield.Dreamtide Whale.Counters.PlusOnePlusOne = (absent)
+Bot2.Hand.Stifle.Cast(Stack.Dreamtide Whale)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Dreamtide Whale.Counters.Time = (absent)
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+? Step = Upkeep
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Dreamtide Whale; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Dreamtide Whale.Counters.Time = (absent)
+Bot2.Graveyard.Count = 3
