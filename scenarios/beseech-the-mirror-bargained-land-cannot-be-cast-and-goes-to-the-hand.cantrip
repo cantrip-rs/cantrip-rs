@@ -1,5 +1,7 @@
-# CR 701.23, 406.3, 305.1. A land found by a bargained Beseech the Mirror is mana value 0 but cannot be cast (a land is
-# played, never cast), so the free-cast question is never asked and the card is put into the hand.
+# CR 701.23, 406.3, 400.2, 305.1. A land found by a bargained Beseech the Mirror is mana value 0 but cannot be cast (a land is
+# played, never cast). The card is exiled face down, hidden from Bot2, so the free-cast question is asked all the same -
+# asking only when the card could be cast would tell Bot2 it is a spell. Bot1 says yes: nothing is cast, and the Forest is put
+# into the hand as if declined.
 
 [Bot1 Deck]
 Swamp
@@ -23,7 +25,7 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Black)
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Choose(Mox Jet)
 Bot1.Search(Forest)
-! Bot1.Accept
+Bot1.Accept
 [T2 Bot2.Upkeep]
 
 [Expect]
@@ -32,3 +34,5 @@ Stack.Count = 0
 Bot1.Battlefield = Swamp
 Bot1.Hand = Forest; Island; Island; Island
 Bot1.Graveyard = Beseech the Mirror; Mox Jet; Black Lotus
+Bot1.Looked = Forest
+Bot1.Shuffles = 1

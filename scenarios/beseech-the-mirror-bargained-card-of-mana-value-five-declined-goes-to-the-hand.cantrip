@@ -1,0 +1,35 @@
+# CR 702.166a, 406.3, 400.2. Bargained, Beseech the Mirror finds Emeritus of Ideation (mana value 5, too much for the free
+# cast) and exiles it face down. The question is asked even so, the card being hidden from Bot2; Bot1 says no, and the card
+# is put into the hand ("if it wasn't cast this way"), just as after the yes of the neighbouring scenario.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Beseech the Mirror
+Island x3
+Emeritus of Ideation
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Beseech the Mirror.Cast
+Bot1.Modes(Bargain:)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Search(Emeritus of Ideation)
+Bot1.Decline
+[T2 Bot2.Upkeep]
+
+[Expect]
+Exile.Count = 0
+Stack.Count = 0
+Bot1.Battlefield = Swamp
+Bot1.Hand = Emeritus of Ideation; Island; Island; Island
+Bot1.Graveyard = Beseech the Mirror; Mox Jet; Black Lotus
