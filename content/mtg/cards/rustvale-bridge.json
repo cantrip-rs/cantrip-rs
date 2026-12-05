@@ -1,0 +1,8 @@
+{
+  "name": "Rustvale Bridge",
+  "type": "Artifact Land",
+  "oracleText": "This land enters tapped.\nIndestructible\n{T}: Add {R} or {W}.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

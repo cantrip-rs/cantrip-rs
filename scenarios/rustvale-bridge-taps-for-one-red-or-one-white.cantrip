@@ -1,0 +1,31 @@
+# Rustvale Bridge: once it has untapped, its {T} adds one {R} or one {W}, the color chosen as the ability is activated
+# (CR 605.1a, 106.1) - never blue or colorless, never both. The {R} alone pays a Lightning Bolt (Bot1's other cards are
+# Islands), leaving the pool empty; tapped, the Bridge can't be activated again that turn. Two turns later it adds {W}.
+
+[Bot1 Deck]
+Rustvale Bridge
+Lightning Bolt
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rustvale Bridge.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Rustvale Bridge.Activate(Color: Blue)
+! Bot1.Battlefield.Rustvale Bridge.Activate(Color: Colorless)
+Bot1.Battlefield.Rustvale Bridge.Activate(Color: Red)
+? Bot1.Mana = {R}
+! Bot1.Battlefield.Rustvale Bridge.Activate(Color: White)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Battlefield.Rustvale Bridge.Activate(Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Rustvale Bridge.Tapped = true
