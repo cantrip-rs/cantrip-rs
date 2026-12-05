@@ -1,0 +1,60 @@
+# Fathom Mage: only a +1/+1 counter triggers "whenever a +1/+1 counter is put on this creature" (CR 122.1, 603.2). Tayam,
+# Luminous Enigma has it enter with a vigilance counter, and Thunderous Velocipede with one +1/+1 counter: one trigger, for the
+# +1/+1 counter alone - accepted, one card (the Island marker) - and none for the vigilance counter.
+# Fathom Mage {2}{G}{U} is paid exactly off Mox Emerald, Mox Sapphire, Mox Jet and Mox Pearl on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Tayam, Luminous Enigma
+Thunderous Velocipede
+Fathom Mage
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Thunderous Velocipede.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tayam, Luminous Enigma.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fathom Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+# Bot1 passes with the trigger on the stack: the checks read Bot2's priority.
+Bot1.Pass
+? Bot1.Battlefield.Fathom Mage.Counters.Vigilance = 1
+? Bot1.Battlefield.Fathom Mage.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island
+Bot1.Library.Count = 10

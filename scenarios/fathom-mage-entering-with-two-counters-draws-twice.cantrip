@@ -1,0 +1,58 @@
+# Fathom Mage: "If Fathom Mage enters with a +1/+1 counter on it ..., its last ability will trigger once for each +1/+1
+# counter it entered with" (the ruling; CR 122.6, 603.2c). Thunderous Velocipede gives it an additional +1/+1 counter as it
+# enters (mana value 4), Hardened Scales makes that two, so it triggers twice - both accepted, two cards (Island, Plains).
+# Fathom Mage {2}{G}{U} is paid exactly off Forest, Mox Emerald, Mox Sapphire and Mox Jet on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Hardened Scales
+Thunderous Velocipede
+Fathom Mage
+Island
+Plains
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot1.Hand.Thunderous Velocipede.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fathom Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+# Bot1 orders its two triggers and passes with them on the stack: the checks read Bot2's priority.
+Bot1.Pass
+? Bot1.Battlefield.Fathom Mage.Counters.PlusOnePlusOne = 2
+? Stack.Count = 2
+Bot1.Accept
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Fathom Mage.Counters.PlusOnePlusOne = 2
+Bot1.Hand = Island; Plains
+Bot1.Library.Count = 10

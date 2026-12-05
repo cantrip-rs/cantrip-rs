@@ -1,0 +1,78 @@
+# Fathom Mage: evolve (CR 702.100a) and "whenever a +1/+1 counter is put on this creature, you may draw a card".
+# A 1/1 Memnite entering beside the 1/1 Mage has neither greater power nor toughness, so evolve does not trigger; a 0/2
+# Ornithopter's toughness is greater, so it does, and its counter triggers the draw - accepted, one card (the Island marker).
+# A +1/+1 counter put on another creature (Snakeskin Veil on the Ornithopter) triggers nothing; one put on the Mage by a spell
+# triggers it as much as evolve's does (the ruling: any +1/+1 counter, not only evolve's) - declined, no card.
+# Fathom Mage {2}{G}{U} is paid exactly off Forest, Mox Emerald, Mox Sapphire and Mox Jet.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Fathom Mage
+Memnite
+Ornithopter
+Island
+Snakeskin Veil
+Snakeskin Veil
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fathom Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+# Memnite is not greater in either stat: no evolve trigger.
+? Stack.Count = 0
+? Bot1.Battlefield.Fathom Mage.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+# The Ornithopter's toughness 2 is greater than the Mage's 1: evolve triggers.
+? Stack.Count = 1
+Bot1.Accept
+? Bot1.Battlefield.Fathom Mage.Counters.PlusOnePlusOne = 1
+? Bot1.Hand = Island
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+# A counter on another creature does not trigger the Mage.
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Fathom Mage)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Fathom Mage.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Fathom Mage.Power = 3
+Bot1.Battlefield.Fathom Mage.Toughness = 3
+Bot1.Battlefield.Fathom Mage.Types = Creature
+Bot1.Battlefield.Fathom Mage.Subtypes = Human; Wizard
+Bot1.Battlefield.Fathom Mage.Colors = Blue; Green
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Hand = Island
+Bot1.Library.Count = 10

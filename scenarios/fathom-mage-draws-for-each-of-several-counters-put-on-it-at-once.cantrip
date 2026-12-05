@@ -1,0 +1,54 @@
+# Fathom Mage: "If multiple +1/+1 counters are placed on Fathom Mage simultaneously, its last ability will trigger once for
+# each of those counters" (the ruling; CR 603.2c). Hardened Scales makes evolve's one counter two, put at once, so the Mage's
+# ability triggers twice: two objects on the stack, each its own "you may" - the first accepted (one card, the Island marker),
+# the second declined (the Plains under it stays in the library: 19 cards, 7 in the opening hand, 1 drawn).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Hardened Scales
+Fathom Mage
+Ornithopter
+Forest
+Island
+Plains
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fathom Mage.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+# Evolve triggers on the Ornithopter's toughness, then resolves: two +1/+1 counters at once.
+Bot1.Pass
+Bot2.Pass
+# Bot1 orders its two triggers and passes with them on the stack: the checks read Bot2's priority.
+Bot1.Pass
+? Bot1.Battlefield.Fathom Mage.Counters.PlusOnePlusOne = 2
+? Stack.Count = 2
+Bot1.Accept
+? Bot1.Hand = Forest; Island
+? Stack.Count = 1
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Fathom Mage.Counters.PlusOnePlusOne = 2
+Bot1.Hand = Forest; Island
+Bot1.Library.Count = 11
