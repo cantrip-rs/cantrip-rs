@@ -1,0 +1,70 @@
+# Crashing Drawbridge ({2}, 0/4 defender; "{T}: Creatures you control gain haste until end of turn"). Cast on turn 1 off
+# exactly {R}{R} (the pool empty after), it cannot tap that turn (summoning sickness, CR 302.6). On turn 3 Bot1 casts
+# Llanowar Elves and taps the Drawbridge: the Elves and the Drawbridge itself gain haste, Bot2's Llanowar Elves do not
+# ("you control"), and Ragavan, cast after the ability resolved, gains nothing and stays summoning sick (CR 611.2c: the
+# set of creatures is fixed as the effect begins). The Elves attack; Ragavan may not. The haste is gone by Bot2's turn
+# ("until end of turn", CR 514.2), and on turn 5 the untapped Drawbridge still cannot attack (defender, CR 702.3b).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Crashing Drawbridge
+Forest
+Llanowar Elves
+Ragavan, Nimble Pilferer
+Plains
+Plains x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crashing Drawbridge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Crashing Drawbridge.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Crashing Drawbridge.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crashing Drawbridge.Tapped = true
+? Bot1.Battlefield.Mountain.Tapped = false
+? Bot1.Battlefield.Crashing Drawbridge.Keywords = Defender; Haste
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+[Bot1.DeclareAttackers]
+? Bot1.Battlefield.Ragavan, Nimble Pilferer.Keywords = (absent)
+! Bot1.Attack(Ragavan, Nimble Pilferer > Bot2)
+Bot1.Attack(Llanowar Elves > Bot2)
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+? Bot1.Battlefield.Crashing Drawbridge.Keywords = Defender
+[T5 Bot1.DeclareAttackers]
+! Bot1.Attack(Crashing Drawbridge > Bot2)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Crashing Drawbridge.Tapped = false
+Bot1.Battlefield.Crashing Drawbridge.Power = 0
+Bot1.Battlefield.Crashing Drawbridge.Toughness = 4
+Bot1.Battlefield.Crashing Drawbridge.Types = Artifact; Creature
+Bot1.Battlefield.Crashing Drawbridge.Subtypes = Wall
+Bot1.Battlefield.Crashing Drawbridge.Colors = (absent)

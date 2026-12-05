@@ -1,0 +1,11 @@
+{
+  "name": "Crashing Drawbridge",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\n{T}: Creatures you control gain haste until end of turn.",
+  "keywords": [
+    "Defender"
+  ]
+}
