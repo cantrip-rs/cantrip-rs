@@ -1,0 +1,61 @@
+# Moldervine Reclamation: "Whenever a creature you control dies, you gain 1 life and draw a card." Turn 1: five mana with no
+# green (Black Lotus's {B}{B}{B}, Mox Sapphire, Mox Jet) cannot cast its {3}{B}{G}; Mox Emerald's {G} added, it is cast with
+# one mana left, which with Mox Ruby pays Dragon Fodder's {1}{R} for two Goblin tokens, leaving the pool empty. Turn 3: Stab
+# kills one Goblin token while the Reclamation stays. A token dies (CR 700.4) and triggers it once: Bot1 gains exactly 1 life
+# (21) and draws exactly one card - the Swamp on top of its library after its turn-3 draw of Stab.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Moldervine Reclamation
+Mox Ruby
+Mox Jet
+Dragon Fodder
+Stab
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Moldervine Reclamation.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Moldervine Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+? Bot1.Life = 20
+? Bot1.Hand = Stab
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stab.Cast(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Hand = Swamp
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Moldervine Reclamation.Types = Enchantment

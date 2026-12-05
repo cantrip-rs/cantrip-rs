@@ -1,0 +1,79 @@
+# Moldervine Reclamation: "Whenever a creature you control dies, you gain 1 life and draw a card." Turn 1: five mana with no
+# black (Black Lotus's {G}{G}{G}, Mox Emerald, Mox Sapphire) cannot cast its {3}{B}{G}; Mox Jet's {B} added, it is cast, and
+# Bot1 casts Memnite and Ornithopter. Bot2 casts its own Ornithopter. Turn 7: Nevinyrral's Disk destroys Bot1's Memnite and
+# Ornithopter, Bot2's Ornithopter, the noncreature Moxen and the Reclamation itself, all at once. The Reclamation looks back
+# in time (CR 603.10a, and its ruling 2019-07-12): it triggers once for each of Bot1's two creatures though it left with
+# them, and not for Bot2's creature nor for the Moxen. Bot1 22 and two cards drawn (the Swamp and the Forest on top of its
+# library); Bot2 gains nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Moldervine Reclamation
+Mox Jet
+Memnite
+Ornithopter
+Nevinyrral's Disk
+Island
+Island
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Moldervine Reclamation.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Moldervine Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nevinyrral's Disk.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Life = 20
+? Bot1.Hand = Island
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nevinyrral's Disk.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Hand = Forest; Island; Swamp
+Bot1.Battlefield.Moldervine Reclamation = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter = (absent)

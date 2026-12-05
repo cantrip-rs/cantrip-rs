@@ -1,0 +1,6 @@
+{
+  "name": "Moldervine Reclamation",
+  "manaCost": "{3}{B}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control dies, you gain 1 life and draw a card."
+}
