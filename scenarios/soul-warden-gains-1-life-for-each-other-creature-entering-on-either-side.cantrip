@@ -1,0 +1,57 @@
+# Soul Warden: "Whenever another creature enters, you gain 1 life." On turn 1 Soul Warden's own entering gains nothing
+# ("another"), nor does Mox Pearl's (a permanent, not a creature); Bot1's Ornithopter then enters and Bot1 gains exactly 1. On
+# turn 2 Bot2's Forest enters (a land: nothing), then its Llanowar Elves: any player's creature triggers it (CR 603.6a), and the
+# life goes to Soul Warden's controller, Bot1, never the creature's (CR 109.5, 119.3).
+
+[Bot1 Deck]
+Plains
+Soul Warden
+Mox Pearl
+Ornithopter
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul Warden.Power = 1
+? Stack.Count = 0
+? Bot1.Life = 20
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+? Stack.Count = 0
+? Bot1.Life = 21
+Bot2.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Battlefield.Llanowar Elves.Tapped = false

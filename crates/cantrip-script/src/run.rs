@@ -2888,8 +2888,6 @@ impl<'s> Run<'s> {
         Ok(placements)
     }
 
-    /// `Triggers(A; B)`: each trigger named by its source's name or part of its text, in the order they go on the
-    /// stack; every one must be named.
     /// Which applicable replacement effect applies first (CR 616.1), named by its source card or by part of the hint
     /// that effect supplies.
     fn replacement(&self, step: &ActionStep, sources: &[ObjectId], hints: &[std::borrow::Cow<'static, str>]) -> R<Answer> {
@@ -2923,6 +2921,8 @@ impl<'s> Run<'s> {
         }
     }
 
+    /// `Triggers(A; B)`: each trigger named by its source's name or part of its text, in the order they go on the
+    /// stack; every one must be named.
     fn order_triggers(&self, step: &ActionStep, sources: &[ObjectId], abilities: &[AbilityRef]) -> R<Answer> {
         let mut order: Vec<u32> = Vec::new();
         for spec in step.positional() {
