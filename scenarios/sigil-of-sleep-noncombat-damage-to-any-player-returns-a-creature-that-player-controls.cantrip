@@ -1,0 +1,70 @@
+# Sigil of Sleep triggers on any damage the enchanted creature deals to a player, combat or not, and to any player - its
+# own controller too (CR 603.2, 120.2). The enchanted Prodigal Sorcerer pings:
+# - Bot2's Ornithopter on turn 3: damage to a creature is not damage to a player, nothing triggers (it keeps its damage);
+# - Bot2 on turn 5: Bot2's only creature, the Ornithopter, is returned (Bot1's own Sorcerer is no target: not Bot2's);
+# - Bot2 on turn 7: Bot2 controls no creature, so the trigger has no legal target and is removed from the stack (CR 603.3d)
+#   - Bot1's Sorcerer is still not a target;
+# - Bot1 on turn 9: "that player" is Bot1, so the creature Bot1 controls - the Sorcerer itself - is returned, and the
+#   Aura goes to the graveyard (CR 303.4c, 704.5m).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Prodigal Sorcerer
+Sigil of Sleep
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sigil of Sleep.Cast(Prodigal Sorcerer)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot2.Battlefield.Count = 0
+? Bot2.Hand.Ornithopter.Power = 0
+? Bot1.Battlefield.Prodigal Sorcerer.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Stack.Count = 0
+? Bot1.Battlefield.Prodigal Sorcerer.Tapped = true
+[T9 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 18
+Bot1.Hand.Prodigal Sorcerer.Power = 1
+Bot1.Graveyard = Sigil of Sleep; Black Lotus
+Bot1.Battlefield = Mox Sapphire

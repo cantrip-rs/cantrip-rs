@@ -1,0 +1,6 @@
+{
+  "name": "Sigil of Sleep",
+  "manaCost": "{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhenever enchanted creature deals damage to a player, return target creature that player controls to its owner's hand."
+}

@@ -1,0 +1,88 @@
+# Sigil of Sleep, in a three-player game: Boros Swiftblade, enchanted, a double striker, deals combat damage to Bot2 in
+# each combat damage step, so the Aura triggers twice (CR 702.4b, 510.4, 603.2) and each trigger returns a creature Bot2
+# controls - "that player", the one dealt damage (CR 603.2, 120.2). Bot2 has two creatures, so the first target is a choice;
+# Bot3's creature (another opponent), Bot1's own Phyrexian Walker and Bot2's Mox Pearl (not a creature) are refused
+# (CR 115.1). The second trigger's one legal target, the Ornithopter, is taken without a question. The cost is {U} alone: a pool of {B} cannot cast it, a pool of {U}{B} keeps the {B}.
+# It enchants a creature only: a Mox is no target for the Aura spell (CR 303.4a, 702.5a).
+# Sigil of Sleep {U}: Enchantment - Aura
+#   Enchant creature
+#   Whenever enchanted creature deals damage to a player, return target creature that player controls to its owner's hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Boros Swiftblade
+Sigil of Sleep
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boros Swiftblade.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Sigil of Sleep.Cast(Boros Swiftblade; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Sigil of Sleep.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Sigil of Sleep.Cast(Boros Swiftblade)
+Bot1.Pass
+? Bot1.Mana = {B}
+[T2 Bot2.Main1]
+? Attached = Sigil of Sleep > Boros Swiftblade
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Boros Swiftblade > Bot2)
+[T4 Bot1.CombatDamage]
+? Bot2.Life = 19
+! Bot1.Target(Bot3.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield = Mox Pearl; Ornithopter
+? Bot2.Life = 19
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Mox Pearl
+Bot2.Hand = Island; Island; Island; Island; Island; Memnite; Ornithopter
+Bot3.Battlefield = Memnite
+Bot1.Battlefield = Boros Swiftblade; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Phyrexian Walker; Sigil of Sleep
+Bot1.Battlefield.Sigil of Sleep.Types = Enchantment
+Bot1.Battlefield.Sigil of Sleep.Subtypes = Aura
+Bot1.Battlefield.Sigil of Sleep.Colors = Blue
+Bot1.Battlefield.Sigil of Sleep.ManaValue = 1
