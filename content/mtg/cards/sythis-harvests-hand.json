@@ -1,0 +1,8 @@
+{
+  "name": "Sythis, Harvest's Hand",
+  "manaCost": "{G}{W}",
+  "type": "Legendary Enchantment Creature — Nymph",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever you cast an enchantment spell, you gain 1 life and draw a card."
+}

@@ -1,0 +1,69 @@
+# Sythis, Harvest's Hand: "Whenever you cast an enchantment spell, you gain 1 life and draw a card." Sythis's own cast
+# does not trigger it (ruling 2021-06-18: it is a spell, not on the battlefield). An artifact creature spell does not
+# trigger it; an Aura does, on being cast (CR 601.2i), so the trigger resolves first, with the Aura still on the stack:
+# exactly 1 life and one card. An opponent's enchantment spell does not ("you cast"); an enchantment creature spell
+# (Fang of Shigeki) does.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Sythis, Harvest's Hand
+Ornithopter
+Holy Strength
+Fang of Shigeki
+Island x20
+[Bot2 Deck]
+Mox Emerald
+Shapers' Sanctuary
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sythis, Harvest's Hand.Cast
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sythis, Harvest's Hand.Power = 1
+? Bot1.Battlefield.Sythis, Harvest's Hand.Toughness = 2
+? Bot1.Battlefield.Sythis, Harvest's Hand.Types = Enchantment; Creature
+? Bot1.Battlefield.Sythis, Harvest's Hand.Supertypes = Legendary
+? Bot1.Battlefield.Sythis, Harvest's Hand.Subtypes = Nymph
+? Bot1.Life = 20
+? Bot1.Hand = Ornithopter; Holy Strength; Fang of Shigeki
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Life = 21
+? Bot1.Hand = Fang of Shigeki; Island
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Shapers' Sanctuary.Cast
+? Stack.Count = 1
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fang of Shigeki.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Life = 22
+Bot1.Pass
+[Expect]
+Bot1.Life = 22
+Bot1.Hand = Island; Island; Island
+Bot1.Battlefield.Fang of Shigeki.Types = Enchantment; Creature
+Bot2.Battlefield.Shapers' Sanctuary.Types = Enchantment
