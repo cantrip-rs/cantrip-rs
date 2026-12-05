@@ -580,43 +580,6 @@ static MANA_WITH_LIFE_AND_SACRIFICE: CardDef = CardDef {
     name: "Mana with life and sacrifice", types: TypeSet::of(&[CardType::Artifact]),
     abilities: &[mana_ability(life(3).and(Cost::sacrifice(1, is_life_star)), add_by(mana_from_paid_power), "Pay 3 life, sacrifice the creature: Add green mana equal to its power.")], ..CardDef::BLANK
 };
-fn player_mana_draw(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
-    g.add_mana(asker.controller, Mana::G, 1);
-    g.draw(asker.controller, 1);
-    Ok(())
-}
-fn player_mana_draw_with_resolution_payment(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
-    if g.may_pay(asker.controller, asker.source, asker.source, life(1).and(Cost::return_to_hand(1, is_bear)), &PAY)? {
-        g.add_mana(asker.controller, Mana::G, 1);
-        g.draw(asker.controller, 1);
-    }
-    Ok(())
-}
-static PLAYER_MANA_WITH_LIFE_AND_SACRIFICE: CardDef = CardDef {
-    name: "Player mana with life and sacrifice",
-    delayed: &[mana_ability(life(3).and(Cost::sacrifice(1, is_life_star)), add_by(mana_from_paid_power), "Pay 3 life, sacrifice the creature: Add green mana equal to its power."),
-        mana_ability(cost("{G}").and(life(3)).and(Cost::sacrifice(1, is_life_star)), add_by(mana_from_paid_power), "Pay {G} and 3 life, sacrifice the creature: Add green mana equal to its power."),
-        mana_ability(life(3).and(Cost::sacrifice(1, is_life_star)), add_by(player_mana_draw), "Pay life and sacrifice: Add {G} and draw."),
-        mana_ability(life(3).and(Cost::sacrifice(1, is_life_star)), add_by(player_mana_draw_with_resolution_payment), "Pay life and sacrifice: May pay life, then add {G} and draw."),
-        mana_ability(Cost { variable: Some(VariableCost::SacrificeX(is_creature)), ..Cost::NONE }, add(Mana::G), "Sacrifice X creatures: Add {G}."),
-        mana_ability(life(3).and(Cost { variable: Some(VariableCost::SacrificeX(positive_creature)), ..Cost::NONE }), add(Mana::G), "Pay 3 life, sacrifice X positive-power creatures: Add {G}."),
-        mana_ability(life(3).and(Cost { variable: Some(VariableCost::SacrificeAnyNumber { filter: positive_creature, less_each: 0 }), ..Cost::NONE }), add(Mana::G), "Pay 3 life, sacrifice any number of positive-power creatures: Add {G}.")],
-    ..CardDef::BLANK
-};
-fn add_temporary_player_mana(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
-    g.add_mana(asker.controller, Mana::G, 1);
-    let ability = AbilityRef::delayed(g.card_id(&PLAYER_MANA_WITH_LIFE_AND_SACRIFICE), 2);
-    g.add_effect(asker.source, asker.source, EffectKind::PlayerManaAbility(ability), Duration::EndOfTurn);
-    Ok(())
-}
-static TEMPORARY_PLAYER_GRANTER: CardDef = CardDef {
-    name: "Temporary player granter", types: TypeSet::of(&[CardType::Artifact]),
-    abilities: &[mana_ability(TAP, add_by(add_temporary_player_mana), "{T}: Add {G} and grant a player mana ability.")], ..CardDef::BLANK
-};
-static VANISHING_PLAYER_GRANTER: CardDef = CardDef {
-    name: "Vanishing player granter", types: TypeSet::of(&[CardType::Artifact]),
-    abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::G), "Sacrifice this: Add {G}.")], ..CardDef::BLANK
-};
 static GRANTED_COLOR_MANA: CardDef = CardDef {
     name: "Granted sacrifice color mana",
     delayed: &[mana_ability(Cost { sacrifice_granter: true, ..Cost::NONE }, add_any_color(1), "Sacrifice the granting permanent: Add mana it could produce.").colors_from_sacrifice()],
@@ -993,7 +956,7 @@ static EXILING_MANA: CardDef = CardDef {
 
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &PLAYER_MANA_WITH_LIFE_AND_SACRIFICE, &TEMPORARY_PLAYER_GRANTER, &VANISHING_PLAYER_GRANTER, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_SEVEN_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &EXILING_MANA])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_SEVEN_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &EXILING_MANA])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -2486,30 +2449,6 @@ fn discard_can_enable_a_graveyard_exile_when_the_graveyard_starts_empty() {
 
 
 
-#[test]
-fn player_mana_ability_can_pay_life_before_sacrificing_its_cost_object() {
-    let mut g = game();
-    let source = put(&mut g, &DORK, Zone::BATTLEFIELD);
-    let star = put(&mut g, &LIFE_STAR, Zone::BATTLEFIELD);
-    g.state.effect_push(ContinuousEffect {
-        source, affected: source, controller: YOU,
-        kind: EffectKind::PlayerManaAbility(AbilityRef::delayed(g.cards.id_of(&PLAYER_MANA_WITH_LIFE_AND_SACRIFICE), 0)),
-        duration: Duration::EndOfTurn, timestamp: 1, words: Words::NONE,
-    });
-    g.state.see_statics();
-    let r = next(&mut g);
-    let option = match &r.kind { RequestKind::Priority { options } => options.iter().find(|o| o.source == Some(source) && o.index >= PLAYER_MANA_ABILITY).cloned().expect("player mana ability is offered"), other => panic!("expected priority, got {other:?}") };
-    answer(&mut g, &r, Answer::Act(Action::of(&option)));
-    let r = next(&mut g);
-    let r = pay_first(&mut g, r, |choices| choices.iter().position(|c| c.kind == CostPaymentKind::Life));
-    assert!(matches!(r.kind, RequestKind::ChooseCards { purpose: Purpose::SacrificeCost, .. }));
-    answer(&mut g, &r, Answer::Cards(vec![star]));
-    next(&mut g);
-    assert_eq!(g.state.player(YOU).life, 17);
-    assert_eq!(g.state.player(YOU).pool.get(Mana::G), 8);
-    assert_eq!(g.state.mana_from_of(YOU).next().unwrap().source, ObjectId::NONE);
-    assert!(g.state.obj(star).became.is_some());
-}
 
 #[test]
 fn color_from_sacrifice_ignores_an_earlier_return_component() {
@@ -2573,32 +2512,6 @@ fn color_from_sacrificing_the_granter_uses_that_granters_producible_mana() {
     assert!(g.state.zone(Zone::BATTLEFIELD).contains(&holder));
 }
 
-#[test]
-fn repeated_player_grants_keep_their_paid_objects_isolated() {
-    let mut g = game();
-    let source = put(&mut g, &DORK, Zone::BATTLEFIELD);
-    let first = put(&mut g, &LIFE_STAR, Zone::BATTLEFIELD);
-    let second = put(&mut g, &LIFE_STAR, Zone::BATTLEFIELD);
-    for _ in 0..2 {
-        g.state.effect_push(ContinuousEffect { source, affected: source, controller: YOU,
-            kind: EffectKind::PlayerManaAbility(AbilityRef::delayed(g.cards.id_of(&PLAYER_MANA_WITH_LIFE_AND_SACRIFICE), 0)),
-            duration: Duration::EndOfTurn, timestamp: 1, words: Words::NONE });
-    }
-    g.state.see_statics();
-    for (ordinal, star) in [(0, first), (1, second)] {
-        let r = next(&mut g);
-        let option = match &r.kind { RequestKind::Priority { options } => options.iter().find(|o| o.source == Some(source) && o.index == PLAYER_MANA_ABILITY + ordinal).unwrap().clone(), other => panic!("expected priority, got {other:?}") };
-        answer(&mut g, &r, Answer::Act(Action::of(&option)));
-        let r = next(&mut g);
-        let r = pay_first(&mut g, r, |choices| choices.iter().position(|c| c.kind == CostPaymentKind::Life));
-        answer(&mut g, &r, Answer::Cards(vec![star]));
-    }
-    next(&mut g);
-    assert_eq!(g.state.player(YOU).life, 14);
-    assert_eq!(g.state.player(YOU).pool.get(Mana::G), 15, "the second activation sees only its own paid object and its later power");
-    assert!(g.state.obj(first).became.is_some_and(|id| g.state.obj(id).zone == Zone::graveyard(YOU)));
-    assert!(g.state.obj(second).became.is_some_and(|id| g.state.obj(id).zone == Zone::graveyard(YOU)));
-}
 
 
 
@@ -2744,73 +2657,8 @@ fn copied_ability_resolution_payments_belong_to_each_resolving_serial() {
     assert_eq!(g.state.player(YOU).life, 30);
 }
 
-#[test]
-fn player_mana_ability_announces_x_for_a_variable_sacrifice_cost() {
-    let mut g = game();
-    let source = put(&mut g, &DORK, Zone::BATTLEFIELD);
-    let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
-    g.state.effect_push(ContinuousEffect { source, affected: source, controller: YOU,
-        kind: EffectKind::PlayerManaAbility(AbilityRef::delayed(g.cards.id_of(&PLAYER_MANA_WITH_LIFE_AND_SACRIFICE), 4)),
-        duration: Duration::EndOfTurn, timestamp: 1, words: Words::NONE });
-    g.state.see_statics();
-    let r = next(&mut g);
-    let ability = match &r.kind { RequestKind::Priority { options } => options.iter().find(|o| o.source == Some(source) && o.index >= PLAYER_MANA_ABILITY).unwrap().clone(), other => panic!("expected priority, got {other:?}") };
-    answer(&mut g, &r, Answer::Act(Action::of(&ability)));
-    let r = next(&mut g);
-    assert!(matches!(r.kind, RequestKind::PayCosts { announcing: true, .. }), "X is announced before payment: {:?}", r.kind);
-    answer(&mut g, &r, Answer::Announce(1));
-    let r = next(&mut g);
-    answer(&mut g, &r, Answer::Cards(vec![bear]));
-    next(&mut g);
-    assert_eq!(g.state.player(YOU).pool.get(Mana::G), 1);
-    assert!(g.state.obj(bear).became.is_some_and(|id| g.state.obj(id).zone == Zone::graveyard(YOU)));
-}
 
-#[test]
-fn player_mana_x_can_anticipate_a_filter_changed_by_another_cost() {
-    let mut g = game();
-    let source = put(&mut g, &SELF_COLOR_MANA, Zone::BATTLEFIELD);
-    let star = put(&mut g, &REVERSE_LIFE_STAR, Zone::BATTLEFIELD);
-    g.state.effect_push(ContinuousEffect { source, affected: source, controller: YOU,
-        kind: EffectKind::PlayerManaAbility(AbilityRef::delayed(g.cards.id_of(&PLAYER_MANA_WITH_LIFE_AND_SACRIFICE), 5)),
-        duration: Duration::EndOfTurn, timestamp: 1, words: Words::NONE });
-    g.state.see_statics();
-    let r = next(&mut g);
-    let ability = match &r.kind { RequestKind::Priority { options } => options.iter().find(|o| o.source == Some(source) && o.index >= PLAYER_MANA_ABILITY).unwrap().clone(), other => panic!("expected priority, got {other:?}") };
-    answer(&mut g, &r, Answer::Act(Action::of(&ability)));
-    let r = next(&mut g);
-    assert!(matches!(r.kind, RequestKind::PayCosts { announcing: true, most, .. } if most >= 1), "X can anticipate the life payment: {:?}", r.kind);
-    answer(&mut g, &r, Answer::Announce(1));
-    let r = next(&mut g);
-    assert_eq!(g.state.player(YOU).life, 17);
-    answer(&mut g, &r, Answer::Cards(vec![star]));
-    next(&mut g);
-    assert_eq!(g.state.player(YOU).pool.get(Mana::G), 1);
-    assert!(g.state.obj(star).became.is_some_and(|id| g.state.obj(id).zone == Zone::graveyard(YOU)));
-}
 
-#[test]
-fn player_mana_any_number_can_anticipate_a_filter_changed_by_another_cost() {
-    let mut g = game();
-    let source = put(&mut g, &SELF_COLOR_MANA, Zone::BATTLEFIELD);
-    let star = put(&mut g, &REVERSE_LIFE_STAR, Zone::BATTLEFIELD);
-    g.state.effect_push(ContinuousEffect { source, affected: source, controller: YOU,
-        kind: EffectKind::PlayerManaAbility(AbilityRef::delayed(g.cards.id_of(&PLAYER_MANA_WITH_LIFE_AND_SACRIFICE), 6)),
-        duration: Duration::EndOfTurn, timestamp: 1, words: Words::NONE });
-    g.state.see_statics();
-    let r = next(&mut g);
-    let ability = match &r.kind { RequestKind::Priority { options } => options.iter().find(|o| o.source == Some(source) && o.index >= PLAYER_MANA_ABILITY).unwrap().clone(), other => panic!("expected priority, got {other:?}") };
-    answer(&mut g, &r, Answer::Act(Action::of(&ability)));
-    let r = next(&mut g);
-    assert!(matches!(r.kind, RequestKind::PayCosts { announcing: true, most, .. } if most >= 1));
-    answer(&mut g, &r, Answer::Announce(1));
-    let r = next(&mut g);
-    assert_eq!(g.state.player(YOU).life, 17);
-    answer(&mut g, &r, Answer::Cards(vec![star]));
-    next(&mut g);
-    assert_eq!(g.state.player(YOU).pool.get(Mana::G), 1);
-    assert!(g.state.obj(star).became.is_some_and(|id| g.state.obj(id).zone == Zone::graveyard(YOU)));
-}
 
 #[test]
 fn spliced_arcane_cost_choices_keep_prefix_order_and_copy_effects() {
@@ -3231,32 +3079,6 @@ fn optional_cost_can_make_an_additional_sacrifice_payable() {
 
 
 
-#[test]
-fn player_mana_ability_opens_a_nested_mana_window_before_its_costs() {
-    let mut g = game();
-    let source = put(&mut g, &DORK, Zone::BATTLEFIELD);
-    let star = put(&mut g, &LIFE_STAR, Zone::BATTLEFIELD);
-    g.state.effect_push(ContinuousEffect { source, affected: source, controller: YOU,
-        kind: EffectKind::PlayerManaAbility(AbilityRef::delayed(g.cards.id_of(&PLAYER_MANA_WITH_LIFE_AND_SACRIFICE), 1)),
-        duration: Duration::EndOfTurn, timestamp: 1, words: Words::NONE });
-    g.state.see_statics();
-    let r = next(&mut g);
-    let player_ability = match &r.kind { RequestKind::Priority { options } => options.iter().find(|o| o.source == Some(source) && o.index >= PLAYER_MANA_ABILITY).unwrap().clone(), other => panic!("expected priority, got {other:?}") };
-    answer(&mut g, &r, Answer::Act(Action::of(&player_ability)));
-    let r = next(&mut g);
-    let nested = match &r.kind { RequestKind::PayCosts { options, mana_abilities: true, .. } => options.iter().find(|o| o.source == Some(source) && o.index == 0).unwrap().clone(), other => panic!("expected nested mana window, got {other:?}") };
-    answer(&mut g, &r, Answer::Act(Action::of(&nested)));
-    let r = next(&mut g);
-    let r = close_window(&mut g, r);
-    let r = pay_first(&mut g, r, |choices| choices.iter().position(|c| c.kind == CostPaymentKind::Life));
-    let r = pay_first(&mut g, r, |choices| choices.iter().position(|c| c.kind == CostPaymentKind::Sacrifice));
-    answer(&mut g, &r, Answer::Cards(vec![star]));
-    next(&mut g);
-    assert_eq!(g.state.player(YOU).life, 17);
-    assert_eq!(g.state.player(YOU).pool.get(Mana::G), 8);
-    assert!(g.state.obj(source).tapped);
-    assert!(g.state.obj(star).became.is_some());
-}
 
 
 #[test]

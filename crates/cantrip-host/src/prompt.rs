@@ -471,21 +471,15 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
     m
 }
 
-/// The ability or action of `player`'s own an option numbered `index` takes (`PLAYER_MANA_ABILITY + n`, `PLAYER_SPECIAL_ACTION
-/// + n`): the nth effect that gave them one of that kind, and what it is about (an action's "that permanent or player").
+/// The action of `player`'s own an option numbered `index` takes (`PLAYER_SPECIAL_ACTION + n`): the nth of their own special
+/// actions, and what it is about (an action's "that permanent or player").
 pub(crate) fn players_own(game: &Game, player: PlayerId, index: u8) -> Option<(AbilityRef, Target)> {
-    if index >= PLAYER_MANA_ABILITY {
-        let mine = game.state.effects.iter().filter(|e| e.controller == player);
-        mine.filter_map(|e| match e.kind {
-            EffectKind::PlayerManaAbility(a) => Some((a, Target::None)),
-            _ => None,
-        })
-        .nth(usize::from(index - PLAYER_MANA_ABILITY))
-    } else {
-        let own = own_special_actions(game, &game.cards, player);
-        let action = own.get(usize::from(index.checked_sub(PLAYER_SPECIAL_ACTION)?))?;
-        Some((action.ability, action.about))
+    if !(PLAYER_SPECIAL_ACTION..PLAYER_SPECIAL_ACTION_END).contains(&index) {
+        return None;
     }
+    let own = own_special_actions(game, &game.cards, player);
+    let action = own.get(usize::from(index - PLAYER_SPECIAL_ACTION))?;
+    Some((action.ability, action.about))
 }
 
 /// How a player's own ability or action reads, for `viewer`: its words, and what it is about where it is about something -

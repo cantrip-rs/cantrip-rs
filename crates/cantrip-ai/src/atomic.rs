@@ -26,9 +26,6 @@ pub fn is_mana_ability(game: &Game, option: &ActionOption) -> bool {
     if option.kind != ActionKind::ActivateAbility {
         return false;
     }
-    if option.index >= PLAYER_MANA_ABILITY {
-        return true;
-    }
     let Some(source) = option.source else {
         return false;
     };

@@ -173,16 +173,13 @@ pub enum ActionKind {
     TakeCompanion,
 }
 
-/// Which way of paying with something other than mana a `TapToPay` or `ExileToPay` option is (its `index`).
-/// The `index` of an `ActivateAbility` option that is a mana ability of the player's own (CR 605.1a, 611.2a) and not of any
-/// object: the nth effect that gave them one, added to this. Its `source` is the card that gave it, wherever it is now.
-pub const PLAYER_MANA_ABILITY: u8 = 200;
-
 /// The `index` of an `ActivateAbility` option that is an action an effect lets the player take at a later time (CR 116.2c,
 /// `EffectKind::PlayerSpecialAction`) and not an ability of any object: the nth such effect of theirs, added to this, below
-/// `PLAYER_MANA_ABILITY`. Its `source` is the card whose effect it is, wherever it is now.
+/// `PLAYER_SPECIAL_ACTION_END`. Its `source` is the card whose effect it is, wherever it is now.
 pub const PLAYER_SPECIAL_ACTION: u8 = 64;
 const _: () = assert!(crate::object::MAX_ABILITIES <= PLAYER_SPECIAL_ACTION as usize, "an object's own abilities are numbered below it");
+/// The end (exclusive) of the `ActivateAbility` indexes `PLAYER_SPECIAL_ACTION` numbers; no option is numbered from it up.
+pub const PLAYER_SPECIAL_ACTION_END: u8 = 200;
 
 /// The steps of paying for a spell with assist (CR 702.132a) a `PayCosts` question can be: the player the caster chose
 /// activates mana abilities (`ConfirmCasting` when done), then the caster does, then the chosen player announces how much of
@@ -206,6 +203,7 @@ impl AssistStep {
     }
 }
 
+/// Which way of paying with something other than mana a `TapToPay` or `ExileToPay` option is (its `index`).
 pub const PAY_DELVE: u8 = 0;
 pub const PAY_IMPROVISE: u8 = 1;
 pub const PAY_CONVOKE: u8 = 2;

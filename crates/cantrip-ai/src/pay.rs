@@ -162,7 +162,7 @@ pub fn option_cost(game: &Game, option: &ActionOption) -> Option<ManaCost> {
     let source = option.source?;
     let cost = match option.kind {
         ActionKind::CastSpell => game.cards.get(game.state.obj(source).card).cost,
-        ActionKind::ActivateAbility if option.index < PLAYER_MANA_ABILITY => {
+        ActionKind::ActivateAbility if option.index < PLAYER_SPECIAL_ACTION => {
             let ability = game.chars(source).abilities().nth(option.index as usize)?;
             let def = game.activated_ability(ability)?;
             if def.is_mana_ability() {

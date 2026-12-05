@@ -218,9 +218,7 @@ fn activation_count(game: &Game, before: &Before) -> usize {
 fn mana_activation(game: &Game, player: PlayerId, answer: &Answer) -> Option<ObjectId> {
     let Answer::Act(action) = answer else { return None };
     let source = action.source.filter(|_| action.kind == ActionKind::ActivateAbility)?;
-    if action.index >= PLAYER_MANA_ABILITY
-        || cantrip_rules::mana_special_action(&game.state, player, action.index).is_some_and(|grant| grant.source == source)
-    {
+    if cantrip_rules::mana_special_action(&game.state, player, action.index).is_some_and(|grant| grant.source == source) {
         return Some(source);
     }
     match game.chars(source).abilities().nth(action.index as usize).map(|a| game.cards.ability(a)) {

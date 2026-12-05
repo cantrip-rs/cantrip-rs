@@ -2028,9 +2028,6 @@ pub enum EffectKind {
     /// land card is no spell (CR 305.9). About the player, and outlives its `affected` object, which is only the source
     /// (Forgotten Cellar's "when you unlock this door, you may cast spells from your graveyard this turn").
     CastFromGraveyard,
-    /// A mana ability the effect's controller has of their own until the effect ends (CR 605.1a, 611.2a): an ability of the
-    /// source card's `delayed` list. About the player, so it outlives its `affected` object, which is only the source.
-    PlayerManaAbility(AbilityRef),
     /// A play rule the effect's controller has of their own until the effect ends (CR 611.2a, 305.1, 601.3, 401.2): an
     /// `AbilityDef::PlayRule` of the source card's `delayed` list, read as one a permanent they control prints. About the
     /// player, so it outlives its `affected` object, which is only the source, and no "loses all abilities" takes it.
@@ -2196,7 +2193,6 @@ impl EffectKind {
                 | EffectKind::CreaturesAssignDamageByToughness
                 | EffectKind::PlayFromGraveyard
                 | EffectKind::CastFromGraveyard
-                | EffectKind::PlayerManaAbility(_)
                 | EffectKind::PlayerPlayRule(_)
                 | EffectKind::PlayerSpecialAction { .. }
                 | EffectKind::NextSpellCantBeCountered

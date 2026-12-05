@@ -27,11 +27,6 @@ static HAND_MANA: CardDef = CardDef {
     abilities: &[mana_ability(EXILE_THIS, add(Mana::U), "Exile this card: Add {U}. Activate only as an instant.").from(ZoneKind::Hand).only_as_an_instant()],
     ..PRIORITY_MANA
 };
-static PLAYER_MANA: CardDef = CardDef {
-    name: "Priority-only player mana probe",
-    delayed: &[mana_ability(Cost { life: 1, ..Cost::NONE }, add(Mana::U), "Pay 1 life: Add {U}. Activate only as an instant.").only_as_an_instant()],
-    ..CardDef::BLANK
-};
 static SPELL: CardDef = CardDef {
     name: "Priority timing spell probe",
     types: TypeSet::of(&[CardType::Instant]),
@@ -68,7 +63,7 @@ static MANA_TRIGGER: CardDef = CardDef {
 
 fn board() -> (RulesGame, ObjectId, ObjectId, ObjectId) {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    let cards = TABLE.get_or_init(|| CardTable::new([&PRIORITY_MANA, &ORDINARY_MANA, &HAND_MANA, &PLAYER_MANA, &SPELL, &PAID_ABILITY, &FILTER, &MANA_TRIGGER]));
+    let cards = TABLE.get_or_init(|| CardTable::new([&PRIORITY_MANA, &ORDINARY_MANA, &HAND_MANA, &SPELL, &PAID_ABILITY, &FILTER, &MANA_TRIGGER]));
     let mut game = RulesGame::new(cards, &crate::Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     game.state.update_turn(|t| {
         t.number = 1;
@@ -96,15 +91,11 @@ fn all_mana_sources_require_priority_if_their_own_ability_says_so() {
     let (mut game, restricted, ordinary, _) = board();
     let hand = game.state.push_obj(Obj::new(game.cards.id_of(&HAND_MANA), YOU, Zone::hand(YOU)));
     game.state.zone_push(Zone::hand(YOU), hand);
-    game.state.effect_push(ContinuousEffect {
-        source: restricted, affected: restricted, controller: YOU,
-        kind: EffectKind::PlayerManaAbility(AbilityRef::delayed(game.cards.id_of(&PLAYER_MANA), 0)),
-        duration: Duration::EndOfTurn, timestamp: 1, words: Words::NONE,
-    });
     let cx = cx(&mut game);
     let mut priority = Vec::new();
     mana_ability_options(&cx, YOU, ManaWindow::Priority, &mut priority);
-    assert_eq!(priority.len(), 4, "permanent, hand, player and ordinary sources are usable with priority");
+    assert_eq!(priority.len(), 3, "permanent, hand and ordinary sources are usable with priority");
+    assert!(priority.iter().any(|o| o.source == Some(restricted)));
     assert!(priority.iter().any(|o| o.source == Some(hand)));
     let mut payment = Vec::new();
     mana_ability_options(&cx, YOU, ManaWindow::Payment, &mut payment);

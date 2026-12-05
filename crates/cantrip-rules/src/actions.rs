@@ -932,13 +932,12 @@ fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Co
     }
     // The mana abilities activated before the costs are paid (CR 601.2g) - of a mana ability's own mana cost too - are
     // looked at only where an ability that pays life could be one: printed on a permanent of the payer's, given by an
-    // effect, or a player's own.
+    // effect, or a player's own special action taken at mana-ability times (Channel's).
     let pays_life = |a: &AbilityDef| matches!(a, AbilityDef::Activated(d) if d.cost.life > 0 && d.is_mana_ability());
     let life_mana = mana_owed && (feeds || paid == Some(CostFor::ManaAbility)) && (
         cx.s().battlefield().iter().any(|&id| {
             cx.s().obj(id).controller == controller && cx.cards().texts(cx.s(), cx.s().obj(id)).any(|c| cx.card(c).abilities.iter().any(pays_life))
-        }) || cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::AddAbility(_) | EffectKind::PlayerManaAbility(_)
-            | EffectKind::PlayerSpecialAction { timing: SpecialActionTiming::ManaAbility, .. })));
+        }) || cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::AddAbility(_) | EffectKind::PlayerSpecialAction { timing: SpecialActionTiming::ManaAbility, .. })));
     if required == 0 && energy == 0 && phyrexian == 0 && elsewhere == 0 && !life_mana {
         return false;
     }
@@ -2084,22 +2083,12 @@ fn mana_feed(cx: &Cx, player: PlayerId) -> ManaFeed {
     let owned_permanents = || cx.permanents_of(player).into_iter();
     for o in &options {
         let Some(source) = o.source else { continue };
-        if (PLAYER_SPECIAL_ACTION..PLAYER_MANA_ABILITY).contains(&o.index) {
+        if o.index >= PLAYER_SPECIAL_ACTION {
             // The life-for-mana action is repeatable and offers no other cost or change to zones.
             feed.life = u32::MAX;
             continue;
         }
-        let def = if o.index >= PLAYER_MANA_ABILITY {
-            cx.s()
-                .effects
-                .iter()
-                .filter_map(|e| match e.kind {
-                    EffectKind::PlayerManaAbility(a) if e.controller == player => Some(a),
-                    _ => None,
-                })
-                .nth(usize::from(o.index - PLAYER_MANA_ABILITY))
-                .and_then(|a| activated(cx, a))
-        } else if cx.s().obj(source).zone.is(ZoneKind::Battlefield) {
+        let def = if cx.s().obj(source).zone.is(ZoneKind::Battlefield) {
             cx.chars(source).abilities().nth(o.index as usize).and_then(|a| activated(cx, a))
         } else {
             // One that functions from the hand (Elvish Spirit Guide's), numbered among its card's printed abilities.
@@ -2760,18 +2749,17 @@ enum PaymentScope {
     Combat { payment: u32, payer: PlayerId, attacker: ObjectId, by: Option<Linked> },
     Ability { serial: u32, linked: Linked, paid: Option<CostFor>, by: Option<Linked>, granter: Option<ObjectId>, cycling: bool },
     ManaAbility { linked: Linked, by: Option<Linked>, granter: Option<ObjectId>, colors: Option<(usize, Option<Color>, bool)> },
-    PlayerManaAbility,
 }
 
 impl PaymentScope {
     fn paid_for(self) -> Option<CostFor> {
-        match self { Self::Spell => Some(CostFor::Spell), Self::Resolution { .. } | Self::Combat { .. } => None, Self::Ability { paid, .. } => paid, Self::ManaAbility { .. } | Self::PlayerManaAbility => Some(CostFor::ManaAbility) }
+        match self { Self::Spell => Some(CostFor::Spell), Self::Resolution { .. } | Self::Combat { .. } => None, Self::Ability { paid, .. } => paid, Self::ManaAbility { .. } => Some(CostFor::ManaAbility) }
     }
     fn linked(self) -> Option<Linked> {
-        match self { Self::Spell | Self::Resolution { .. } | Self::Combat { .. } | Self::PlayerManaAbility => None, Self::Ability { linked, .. } | Self::ManaAbility { linked, .. } => Some(linked) }
+        match self { Self::Spell | Self::Resolution { .. } | Self::Combat { .. } => None, Self::Ability { linked, .. } | Self::ManaAbility { linked, .. } => Some(linked) }
     }
     fn by(self) -> Option<Linked> {
-        match self { Self::Spell | Self::Resolution { .. } | Self::PlayerManaAbility => None, Self::Ability { by, .. } | Self::ManaAbility { by, .. } | Self::Combat { by, .. } => by }
+        match self { Self::Spell | Self::Resolution { .. } => None, Self::Ability { by, .. } | Self::ManaAbility { by, .. } | Self::Combat { by, .. } => by }
     }
     fn record(self, cx: &mut Cx, source: ObjectId, object: ObjectId, origin: CostOrigin, component: usize, part: CostPart) {
         match self {
@@ -2785,7 +2773,7 @@ impl PaymentScope {
                     _ => unreachable!(),
                 }
             }
-            Self::ManaAbility { .. } | Self::PlayerManaAbility => {
+            Self::ManaAbility { .. } => {
                 if let Some(interval) = &mut cx.g.mana_interval { interval.cost_objects.push((component, part, object)); }
             }
         }
@@ -2910,7 +2898,7 @@ fn source_label(cx: &Cx, scope: PaymentScope, permission: Option<Grant>, name: &
             PaymentScope::Spell => format!("casting cost of {name}"),
             PaymentScope::Resolution { .. } => format!("resolution cost of {name}"),
             PaymentScope::Combat { .. } => format!("cost to attack — {name}"),
-            PaymentScope::Ability { .. } | PaymentScope::ManaAbility { .. } | PaymentScope::PlayerManaAbility => format!("activation cost of {name}"),
+            PaymentScope::Ability { .. } | PaymentScope::ManaAbility { .. } => format!("activation cost of {name}"),
         },
         SourceText::Extra(origin) => match origin {
             CostOrigin::PrintedAdditional | CostOrigin::AdditionalChoice(_) | CostOrigin::Targets => format!("additional cost of {name}"),
@@ -2924,7 +2912,7 @@ fn source_label(cx: &Cx, scope: PaymentScope, permission: Option<Grant>, name: &
         SourceText::Granted(ability, giver) => format!("{}: {}", cx.chars(giver).name, cx.cards().ability(ability).text()),
         SourceText::ManaCost => format!("mana cost of {name}"),
         SourceText::XLife => match scope {
-            PaymentScope::Ability { .. } | PaymentScope::ManaAbility { .. } | PaymentScope::PlayerManaAbility => format!("activation cost of {name}"),
+            PaymentScope::Ability { .. } | PaymentScope::ManaAbility { .. } => format!("activation cost of {name}"),
             _ => format!("additional cost of {name}"),
         },
         SourceText::Combat { source, attacker, .. } => format!("{} attacking — {}", cx.chars(attacker).name, cx.chars(source).name),
@@ -3532,7 +3520,7 @@ fn pay_beheld(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: PaymentScop
     if let Some(at) = cx.s().stack.iter().rposition(|item| match scope {
         PaymentScope::Spell => item.kind == StackKind::Spell && item.object == spell,
         PaymentScope::Ability { serial, .. } => item.kind == StackKind::Activated && item.serial == serial,
-        PaymentScope::ManaAbility { .. } | PaymentScope::PlayerManaAbility | PaymentScope::Resolution { .. } | PaymentScope::Combat { .. } => false,
+        PaymentScope::ManaAbility { .. } | PaymentScope::Resolution { .. } | PaymentScope::Combat { .. } => false,
     }) {
         add_revealed_to_item(cx, at, &revealed);
     }
@@ -3578,7 +3566,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
     let mut ability_offset = part_count(cost);
     for ((origin, part), objects) in extra.iter().zip(extra_chosen) {
         let label = SourceText::Extra(*origin);
-        let offset = if matches!(scope, PaymentScope::Ability { .. } | PaymentScope::ManaAbility { .. } | PaymentScope::PlayerManaAbility) { ability_offset } else { 0 };
+        let offset = if matches!(scope, PaymentScope::Ability { .. } | PaymentScope::ManaAbility { .. }) { ability_offset } else { 0 };
         append_fixed_payments(&mut remaining, *origin, part, objects, label, x, sacrificed_any_number, scope, spell, crafting, offset);
         if offset > 0 { ability_offset += part_count(part); }
     }
@@ -3622,7 +3610,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
     // What would make hidden information known is carried out as the action is committed (`Later`): a cast's, an
     // activation's, a resolution's or a declaration's payment. A mana ability's own payment is no part of what is committed:
     // a mana ability that reveals stays activated through a take-back (`takeback::kept`).
-    let defers = !matches!(scope, PaymentScope::ManaAbility { .. } | PaymentScope::PlayerManaAbility);
+    let defers = !matches!(scope, PaymentScope::ManaAbility { .. });
     let mana = mana_reads(helpers);
     let mut pay_next = |cx: &mut Cx, remaining: &mut Vec<SpellPayment<'_>>| -> R<bool> {
         // The objects the parts still to be carried out will move, as gone from where they are (`Deferred::moving`).
@@ -4002,7 +3990,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
                 if let Some(at) = cx.s().stack.iter().rposition(|item| match scope {
                     PaymentScope::Spell => item.kind == StackKind::Spell && item.object == spell,
                     PaymentScope::Ability { serial, .. } => item.kind == StackKind::Activated && item.serial == serial,
-                    PaymentScope::ManaAbility { .. } | PaymentScope::PlayerManaAbility | PaymentScope::Resolution { .. } | PaymentScope::Combat { .. } => false,
+                    PaymentScope::ManaAbility { .. } | PaymentScope::Resolution { .. } | PaymentScope::Combat { .. } => false,
                 }) {
                     let mut item = cx.s().stack[at];
                     let old_count = chosen_object_members.len();
@@ -4023,7 +4011,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
             }
             SpellPayment::Behold { origin, component, cost, .. } => {
                 let (selected, announced) = choose_behold_apart(cx, player, spell, cost, &taken, &moving, scope.by())?;
-                if let Some(announced) = announced && !matches!(scope, PaymentScope::ManaAbility { .. } | PaymentScope::PlayerManaAbility | PaymentScope::Resolution { .. }) {
+                if let Some(announced) = announced && !matches!(scope, PaymentScope::ManaAbility { .. } | PaymentScope::Resolution { .. }) {
                     beheld_type = Some(announced);
                     let at = cx.s().stack.len() - 1;
                     let mut item = cx.s().stack[at];
@@ -4406,24 +4394,9 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
             options.push(option);
         }
     }
-    // Mana abilities the player has of their own, from a resolved spell or ability (CR 605.1a, 611.2a): offered whenever they
-    // could activate a mana ability. Numbered in the order of the effects that gave them, as many as the options can number
-    // (`PLAYER_MANA_ABILITY` to 255); a later one past them is not offered, never offered as another.
-    // None while the player plays a card with the mana of their lands alone (Word of Command, CR 723.7).
-    let own_barred = lands_only;
-    for (n, effect) in cx.s().effects.iter().filter(|e| matches!(e.kind, EffectKind::PlayerManaAbility(_)) && e.controller == player).enumerate() {
-        let Some(index) = u8::try_from(n).ok().and_then(|n| PLAYER_MANA_ABILITY.checked_add(n)) else { break };
-        if own_barred {
-            break;
-        }
-        let EffectKind::PlayerManaAbility(ability) = effect.kind else { continue };
-        if let Some(def) = activated(cx, ability)
-            && window.allows(def)
-            && can_pay_other_as(cx, effect.source, player, &def.cost, judged, Some(CostFor::ManaAbility), None)
-        {
-            options.push(ActionOption::on(ActionKind::ActivateAbility, effect.source, index));
-        }
-    }
+    // The special actions effects let the player take at mana-ability times (CR 116.2c, 117.1d; Channel's): offered whenever
+    // they could activate a mana ability, numbered among their own special actions. None while the player plays a card with
+    // the mana of their lands alone (Word of Command, CR 723.7).
     if !lands_only {
         for (n, action) in granted_special_actions(cx.s(), player).take(SPECIAL_ACTION_LIMIT).enumerate() {
             if action.timing == SpecialActionTiming::ManaAbility
@@ -7677,24 +7650,12 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
         }
     }
     let mut flex = [0u32; 64];
-    // Mana abilities of the player's own (CR 605.1a): paid with life, as often as the life total allows (CR 119.4), and never
-    // while the player can't lose life (CR 119.8) or can't pay life to activate mana abilities (`payable_life_for`).
+    // The special actions effects let the player take at mana-ability times (CR 116.2c, 117.1d; Channel's): paid with life, as
+    // often as the life total allows (CR 119.4), and never while the player can't pay life (`payable_life`).
     // While a card is played with the mana of lands alone (Word of Command, CR 723.7), none of these, and only the player's lands
-    // make mana for it.
-    let own_barred = static_rules::land_mana_only(cx, player);
-    for effect in cx.s().effects.iter().filter(|e| matches!(e.kind, EffectKind::PlayerManaAbility(_)) && e.controller == player && !own_barred) {
-        let EffectKind::PlayerManaAbility(ability) = effect.kind else { continue };
-        if let Some(def) = activated(cx, ability)
-            && window.allows(def)
-            && def.cost.life > 0
-        {
-            let times = payable_life_for(cx, player, Some(CostFor::ManaAbility)).max(0) as u32 / def.cost.life;
-            for m in 0..6 {
-                fixed[m] = fixed[m].saturating_add(def.adds.0[m].saturating_mul(times));
-            }
-        }
-    }
-    if !own_barred {
+    // make mana for it (`lands_only` below).
+    let lands_only = static_rules::land_mana_only(cx, player);
+    if !lands_only {
         let mut from_actions = [0; 6];
         for action in granted_special_actions(cx.s(), player).take(SPECIAL_ACTION_LIMIT) {
             if action.timing == SpecialActionTiming::ManaAbility
@@ -7735,8 +7696,6 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
     let mut payers: Vec<(ObjectId, Tap)> = Vec::new();
     let mut placed: Vec<ObjectId> = Vec::new();
     let given = layers::acquisition_possible(cx.cards(), cx.s());
-    // While a card is played with the mana of lands alone (Word of Command, CR 723.7), only the player's lands make mana for it.
-    let lands_only = own_barred;
     // The yields of a land's mana ability worked out while a card is played with the mana of lands alone (`worked_out_yields`).
     let mut worked: Vec<[u32; 6]> = Vec::new();
     for &id in cx.s().battlefield() {
@@ -12162,15 +12121,6 @@ fn describe_way(cards: &'static CardTable, state: &GameState, log: &[Record], op
         ActionKind::CastSpell if option.index > 0 => {
             cards.get(state.obj(source).card).ways.get(option.index as usize - 1).map_or("", |w| w.text)
         }
-        ActionKind::ActivateAbility if option.index >= PLAYER_MANA_ABILITY => state
-            .effects
-            .iter()
-            .filter(|e| matches!(e.kind, EffectKind::PlayerManaAbility(_)))
-            .find(|e| e.source == source)
-            .map_or("", |e| match e.kind {
-                EffectKind::PlayerManaAbility(a) => cards.ability(a).text(),
-                _ => "",
-            }),
         ActionKind::ActivateAbility if option.index >= PLAYER_SPECIAL_ACTION => state
             .effects
             .iter()
@@ -12280,9 +12230,7 @@ pub fn act(cx: &mut Cx, player: PlayerId) -> R<Flow> {
             };
             cast(cx, player, source, action.index, &action.targets, terms, by, false)?
         }
-        ActionKind::ActivateAbility if action.index >= PLAYER_MANA_ABILITY => {
-            activate_mana(cx, player, source, action.index, action.color, false, &[])?;
-        }
+        ActionKind::ActivateAbility if action.index >= PLAYER_SPECIAL_ACTION_END => return Err(Stop::Cancel),
         ActionKind::ActivateAbility if action.index >= PLAYER_SPECIAL_ACTION => {
             if mana_special_action(cx.s(), player, action.index).is_some() {
                 activate_mana(cx, player, source, action.index, None, false, &[])?;
@@ -15913,7 +15861,7 @@ pub struct OwnSpecialAction {
     effect: Option<ContinuousEffect>,
 }
 
-const SPECIAL_ACTION_LIMIT: usize = (PLAYER_MANA_ABILITY - PLAYER_SPECIAL_ACTION) as usize;
+const SPECIAL_ACTION_LIMIT: usize = (PLAYER_SPECIAL_ACTION_END - PLAYER_SPECIAL_ACTION) as usize;
 
 fn granted_special_actions(s: &GameState, player: PlayerId) -> impl Iterator<Item = OwnSpecialAction> + '_ {
     s.effects.iter().filter(move |e| e.controller == player).filter_map(|&effect| match effect.kind {
@@ -15926,7 +15874,7 @@ fn granted_special_actions(s: &GameState, player: PlayerId) -> impl Iterator<Ite
 
 /// The granted special action that this option takes at mana-ability times (CR 116.2c, 117.1d).
 pub fn mana_special_action(s: &GameState, player: PlayerId, index: u8) -> Option<OwnSpecialAction> {
-    if !(PLAYER_SPECIAL_ACTION..PLAYER_MANA_ABILITY).contains(&index) {
+    if !(PLAYER_SPECIAL_ACTION..PLAYER_SPECIAL_ACTION_END).contains(&index) {
         return None;
     }
     granted_special_actions(s, player)
@@ -15966,9 +15914,9 @@ pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -
 /// The actions effects let `player` take at a later time (CR 116.2c), and the rules give them (`own_special_actions`),
 /// offered any time they have priority while the effect lasts - with a spell with split second on the stack too, as every
 /// special action is (CR 702.61b) - where they could pay for it, as a special action whose cost they cannot meet is not
-/// (`activated_options`). Each is offered from the card whose effect it is, wherever that has gone, as a player's own mana
-/// ability is; the plot action, on the card plotted. As many as the options can number (`PLAYER_MANA_ABILITY -
-/// PLAYER_SPECIAL_ACTION`); a later one past them is not offered.
+/// (`activated_options`). Each is offered from the card whose effect it is, wherever that has gone; the plot action, on the
+/// card plotted. As many as the options can number (`PLAYER_SPECIAL_ACTION_END - PLAYER_SPECIAL_ACTION`); a later one past
+/// them is not offered.
 fn player_special_action_options(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOption>) {
     let mut available = None;
     for (n, action) in own_special_actions(cx, cx.cards(), player).into_iter().take(SPECIAL_ACTION_LIMIT).enumerate() {
@@ -16012,49 +15960,24 @@ fn player_special_action(cx: &mut Cx, player: PlayerId, n: u8) -> R<()> {
 }
 
 fn mana_activation_record(cx: &Cx, player: PlayerId, source: ObjectId, index: u8, color: Option<Color>, colorless: bool, targets: Vec<Target>) -> crate::takeback::Activation {
-    let player_grant = if index >= PLAYER_MANA_ABILITY {
-        cx.s().effects.iter().filter(|e| matches!(e.kind, EffectKind::PlayerManaAbility(_)) && e.controller == player)
-            .nth(usize::from(index - PLAYER_MANA_ABILITY)).copied()
-    } else {
-        mana_special_action(cx.s(), player, index).and_then(|a| a.effect)
-    };
+    let player_grant = mana_special_action(cx.s(), player, index).and_then(|a| a.effect);
     crate::takeback::Activation { player, source, index, color, colorless, targets, player_grant }
 }
 
 /// Replay the particular player grant even if another grant disappeared or returned before it.
 pub(crate) fn activate_recorded_mana(cx: &mut Cx, act: &crate::takeback::Activation) -> R<()> {
     let index = if let Some(grant) = act.player_grant {
-        let (position, offset) = match grant.kind {
-            EffectKind::PlayerManaAbility(_) => (
-                cx.s().effects.iter()
-                    .filter(|e| matches!(e.kind, EffectKind::PlayerManaAbility(_)) && e.controller == act.player)
-                    .position(|e| *e == grant),
-                PLAYER_MANA_ABILITY,
-            ),
-            EffectKind::PlayerSpecialAction { timing: SpecialActionTiming::ManaAbility, .. } => (
-                granted_special_actions(cx.s(), act.player).take(SPECIAL_ACTION_LIMIT)
-                    .position(|a| a.effect == Some(grant)),
-                PLAYER_SPECIAL_ACTION,
-            ),
-            _ => return Err(Stop::Cancel),
-        };
+        let EffectKind::PlayerSpecialAction { ability, timing: SpecialActionTiming::ManaAbility, .. } = grant.kind else { return Err(Stop::Cancel) };
+        let position = granted_special_actions(cx.s(), act.player).take(SPECIAL_ACTION_LIMIT).position(|a| a.effect == Some(grant));
         let Some(position) = position else {
             // A reversible action may have created the grant, while the mana it supplied cannot be reversed.
             let run = crate::takeback::begin(cx.g, act.clone());
-            let done = cx.with_mana_interval(act.source, |cx| cx.own_text(false, |cx| {
-                match grant.kind {
-                    EffectKind::PlayerManaAbility(_) => activate_player_mana_effect(cx, act.player, act.source, grant, false),
-                    EffectKind::PlayerSpecialAction { ability, timing: SpecialActionTiming::ManaAbility, .. } => {
-                        take_mana_special_action(cx, act.player, grant.source, ability, false)
-                    }
-                    _ => Err(Stop::Cancel),
-                }
-            }));
+            let done = cx.with_mana_interval(act.source, |cx| cx.own_text(false, |cx| take_mana_special_action(cx, act.player, grant.source, ability, false)));
             crate::takeback::end(cx.g, run, done.is_ok());
             return done;
         };
-        let position = u8::try_from(position).map_err(|_| Stop::Cancel)?;
-        offset.checked_add(position).ok_or(Stop::Cancel)?
+        // Fewer than `SPECIAL_ACTION_LIMIT`, so below `PLAYER_SPECIAL_ACTION_END`.
+        PLAYER_SPECIAL_ACTION + position as u8
     } else { act.index };
     activate_mana(cx, act.player, act.source, index, act.color, act.colorless, &act.targets)
 }
@@ -16116,9 +16039,6 @@ fn activate_mana_as(
     by: Option<Linked>,
     held: bool,
 ) -> R<()> {
-    if index >= PLAYER_MANA_ABILITY {
-        return activate_player_mana(cx, player, source, index - PLAYER_MANA_ABILITY, held);
-    }
     if index >= PLAYER_SPECIAL_ACTION {
         let Some(action) = mana_special_action(cx.s(), player, index).filter(|action| action.source == source) else {
             return Err(Stop::Cancel);
@@ -16462,111 +16382,6 @@ fn mana_held_everywhere(cx: &Cx) -> ManaPool {
         }
     }
     held
-}
-
-/// Activating a mana ability the player has of their own (CR 605.1a, 611.2a, 605.3): the nth of those that effects gave them.
-/// Its cost is paid, then its mana added at once. It has no source object (CR 605.1a): `source` is only the card that gave it.
-fn activate_player_mana(cx: &mut Cx, player: PlayerId, source: ObjectId, n: u8, held: bool) -> R<()> {
-    let Some(effect) = cx.s().effects.iter()
-        .filter(|e| matches!(e.kind, EffectKind::PlayerManaAbility(_)) && e.controller == player)
-        .nth(n as usize).copied() else { return Err(Stop::Cancel) };
-    activate_player_mana_effect(cx, player, source, effect, held)
-}
-
-fn activate_player_mana_effect(cx: &mut Cx, player: PlayerId, source: ObjectId, effect: ContinuousEffect, held: bool) -> R<()> {
-    let EffectKind::PlayerManaAbility(ability) = effect.kind else { return Err(Stop::Cancel) };
-    // No land's: not while the player plays a card with the mana of their lands alone (Word of Command, CR 723.7).
-    if static_rules::land_mana_only(cx, player) {
-        return Err(Stop::Cancel);
-    }
-    let def = activated(cx, ability).expect("activated");
-    let mut mana = def.cost.mana;
-    let variable_x = matches!(def.cost.variable, Some(VariableCost::SacrificeX(_) | VariableCost::SacrificeWithPowerX(_) | VariableCost::BlightX));
-    let cap = match def.cost.variable {
-        // Other payment operations and mana abilities can change an arbitrary filter before it is paid. X uses the
-        // engine's bounded u32 announcement representation; the actual payment judges its selected objects.
-        Some(VariableCost::SacrificeX(_)) => u32::MAX,
-        Some(VariableCost::SacrificeWithPowerX(_)) => i32::MAX as u32,
-        Some(VariableCost::BlightX) => u32::MAX,
-        _ => u32::MAX,
-    };
-    // Its text is the granting effect's (CR 611.2c).
-    let paid_x = untargeted_x(mana.with_x_mana(x_mana(def.x_mana, || effect.words)), XCosted::Ability(ability, None));
-    let x = if mana.x > 0 || variable_x {
-        Some(announce_x(cx, player, source, mana, None, (mana.x > 0).then_some(&paid_x), u32::from(least_x(def.x_cant_be_zero)), cap, false, 0,
-            def.cost.variable.map_or("", |variable| variable.governs()))?)
-    } else { None };
-    if let Some(n) = x {
-        if mana.x > 0 {
-            mana = ManaCost { x: 0, ..x_total(&paid_x, n) };
-        }
-        // X announced with the activation is local to it (CR 107.3a): a recipe-backed ability reads it through
-        // `mana_ability_x()` as it resolves, even after the cost sacrificed the source, and the source's own X is
-        // never replaced.
-        cx.g.mana_activation_x = Some(n);
-    }
-    let sacrificed_any_number = if let Some(variable @ VariableCost::SacrificeAnyNumber { less_each, .. }) = def.cost.variable {
-        announce_x(cx, player, source, mana, None, None, 0, u32::MAX, false, less_each, variable.governs())?
-    } else { 0 };
-    let paid = Some(CostFor::ManaAbility);
-    let life = announce_life(cx, player, source, &mut mana, AnyMana::No, paid)?;
-    let costed = Costed::PlayerAbility(player, ability, effect);
-    announce_hybrids(cx, player, source, costed, &mut mana, &[], AnyMana::No)?;
-    let split = announce_reduction(cx, player, source, costed, &mana, &[], AnyMana::No)?;
-    let changers = cost_change_sources(cx);
-    let (total, added_life, least) = change_parts_split(cx, &changers, player, costed, mana, None, &[], &split, 0);
-    let mut total = total;
-    if let Some(VariableCost::SacrificeAnyNumber { less_each, .. }) = def.cost.variable {
-        // A reduction past the generic mana there is takes it all, never colored mana (CR 118.7a).
-        let less = sacrificed_any_number * u32::from(less_each);
-        total.generic -= less.min(total.generic);
-    }
-    mana = at_least(total, least);
-    let life = life + added_life;
-    // Paid after the mana abilities that pay its mana, which may gain life first (CR 601.2g-h, 605.3a): as `activate_mana_as`.
-    if !life_payable_fed(cx, player, life + def.cost.life, paid, || if mana.is_zero() { ManaFeed::NONE } else { mana_feed(cx, player) }) {
-        return Err(Stop::Cancel);
-    }
-    // CR 118.8, 605.3a: the additional costs static abilities apply to it, part of the total (CR 601.2f, 602.2b).
-    let imposed = cost_additions(cx, &changers, player, costed);
-    let life_owed = life + def.cost.life + imposed.iter().map(|(_, part)| part.life).sum::<u32>();
-    let mut helpers = Helpers { purpose: Paying::Activating(ManaPayment::PlayerAbility), mana_ability: true, life: life_owed, ..Helpers::NONE };
-    if !mana.is_zero() { crate::takeback::begin_paying(cx.g); }
-    let payment = (|| -> R<_> {
-        let mut script = if !mana.is_zero() && crate::takeback::replaying(cx.g) { crate::takeback::scripted_payment(cx.g).ok() } else { None };
-        if let Some(Some(steps)) = &mut script {
-            let mut spends = Vec::new();
-            for step in std::mem::take(steps) {
-                match step {
-                    crate::takeback::Step::Activate(a) => {
-                        crate::takeback::step(cx.g, crate::takeback::Step::Activate(a.clone()));
-                        activate_recorded_mana(cx, &a)?;
-                    }
-                    spend @ crate::takeback::Step::Spend { .. } => spends.push(spend),
-                }
-            }
-            *steps = spends;
-        } else if !mana.is_zero() && !crate::takeback::replaying(cx.g) {
-            mana_activation_window(cx, player, source, mana, &helpers, 0, true)?;
-        }
-        helpers.abilities_closed = true;
-        pay_scheduled_costs(cx, player, source, PaymentScope::PlayerManaAbility, &def.cost, &[], &imposed, &vec![Vec::new(); imposed.len()], &[], &[], &[], &[], None, life, 0, mana, &helpers, None, u32::from(x.unwrap_or(0)), sacrificed_any_number, false, script, &[], &mut Deferred::default())
-    })();
-    if !mana.is_zero() { crate::takeback::end_paying(cx.g); }
-    payment?;
-    if held { crate::library_visibility::release(cx); }
-    // Its mana has no source (CR 605.1a, 106.3).
-    let outer = cx.mana_source.replace(ObjectId::NONE);
-    let added = match def.mana {
-        Some(effect) => cx.acting_as(player, |cx| effect(cx, &Asker { instance: None, source, controller: player, by: None, spell: false }, None)),
-        None => {
-            add_listed(cx, player, def, None);
-            Ok(())
-        }
-    };
-    cx.mana_source = outer;
-    added?;
-    Ok(())
 }
 
 /// Take a life-for-mana special action in the current mana window (CR 116.2c, 117.1d). Its payment
