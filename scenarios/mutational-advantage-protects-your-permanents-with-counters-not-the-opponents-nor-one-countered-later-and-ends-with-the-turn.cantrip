@@ -1,0 +1,95 @@
+# Mutational Advantage: "Permanents you control with counters on them gain hexproof and indestructible until end of turn.
+# Prevent all damage that would be dealt to those permanents this turn. Proliferate." On turn 3 Bot1 controls Savannah Lions
+# with a +1/+1 counter (from Ajani's +1 on turn 1), Ajani, Caller of the Pride (a planeswalker, with loyalty counters) and
+# Grizzly Bears with no counter; Bot2 controls an Everflowing Chalice with a charge counter. Both of Bot1's permanents with
+# counters - a creature and a noncreature - gain both keywords (CR 702.11b, 702.12b); the Bears and Bot2's Chalice gain
+# nothing ("you control", "with counters on them"). Bot1 proliferates (CR 701.34a) choosing the Lions and Ajani, not the
+# Chalice. Then Ajani's +1 gives the Bears their first counter: the set was fixed as the spell resolved (CR 611.2c and the
+# ruling), so Bot2's Lightning Bolt may target the Bears and kills them (no hexproof, no prevention, no indestructible),
+# while it can target neither the Lions nor Ajani. On turn 4 everything has ended (CR 514.2): the keywords are gone and Bot2's
+# Bolt targets the Lions and the damage is dealt, killing them.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Savannah Lions
+Ajani, Caller of the Pride
+Grizzly Bears
+Mutational Advantage
+Plains x12
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Everflowing Chalice
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Ajani, Caller of the Pride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Bot1.Battlefield.Savannah Lions; Ability: Put a +1/+1 counter)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mutational Advantage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Savannah Lions; Ajani, Caller of the Pride)
+? Bot1.Battlefield.Savannah Lions.Keywords = Hexproof; Indestructible
+? Bot1.Battlefield.Ajani, Caller of the Pride.Keywords = Hexproof; Indestructible
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot2.Battlefield.Everflowing Chalice.Keywords = (absent)
+? Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Ajani, Caller of the Pride.Counters.Loyalty = 6
+? Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot1.Battlefield.Ajani, Caller of the Pride.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Put a +1/+1 counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ajani, Caller of the Pride)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Grizzly Bears; Mutational Advantage; Black Lotus
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+? Bot1.Battlefield.Ajani, Caller of the Pride.Keywords = (absent)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Savannah Lions; Grizzly Bears; Mutational Advantage; Black Lotus
+Bot1.Battlefield.Ajani, Caller of the Pride.Counters.Loyalty = 7
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1

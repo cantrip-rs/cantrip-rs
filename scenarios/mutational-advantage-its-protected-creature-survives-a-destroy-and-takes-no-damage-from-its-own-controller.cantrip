@@ -1,0 +1,79 @@
+# Mutational Advantage: hexproof stops only opponents (CR 702.11b), so Bot1 aims its own spells and abilities at the Walking
+# Ballista it protects (two +1/+1 counters from X = 2, a third from the proliferate, CR 701.34a). Bot1 casts its own Infernal
+# Grasp at the Ballista and, holding priority, Mutational Advantage on top of it - an instant (CR 304.1), paid with exactly
+# {1}{G}{U}. Mutational Advantage resolves first; the Grasp then resolves (Bot1 loses 2 life) but does not destroy the
+# indestructible Ballista (CR 702.12b, 701.8b). Then the Ballista removes a counter to deal 1 damage to itself, which "Prevent
+# all damage that would be dealt to those permanents this turn" prevents (CR 615.1): no damage is marked (indestructible
+# alone would have kept it alive with the damage). It attacks and Bot2's Walking Ballista blocks it: the 1 combat damage from
+# Bot2's creature is prevented too ("all damage", whatever its source). Bot2's Ballista has a counter as well, but Bot2's
+# permanents are not "permanents you control": the 2 combat damage it is dealt is dealt, so it dies.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Walking Ballista
+Mutational Advantage
+Plains
+Infernal Grasp
+Plains x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Walking Ballista
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Walking Ballista)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mutational Advantage.Cast
+? Stack.Count = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Walking Ballista)
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Walking Ballista.Keywords = Hexproof; Indestructible
+? Bot2.Battlefield.Walking Ballista.Keywords = (absent)
+? Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot1.Graveyard = Infernal Grasp; Mutational Advantage
+Bot1.Battlefield.Walking Ballista.Activate(Bot1.Battlefield.Walking Ballista; Ability: Remove)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Damage = 0
+Bot1.Attack(Walking Ballista > Bot2)
+Bot2.Block(Walking Ballista > Walking Ballista)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Walking Ballista.Damage = 0
+Bot1.Graveyard = Infernal Grasp; Mutational Advantage
+Bot2.Graveyard = Walking Ballista
+Bot2.Life = 20
