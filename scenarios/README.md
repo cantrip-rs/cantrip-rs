@@ -86,7 +86,7 @@ A key starting `Client.` is about what the page shows, not the game's state, and
 | `Client.Bot1.Stack`, `.Hand`, `.Battlefield`, `.OpponentBattlefield` | the cards in that row, compared as a set; each with `.Count` |
 | `Client.Bot1.OpponentHand` | the cards known in the opponent's hand: empty when nothing in it has been shown |
 | `Client.Bot1.Button.Undo` | `shown` or `absent`: a button whose label holds the text |
-| `Client.Bot1.Button.No blocks.Enabled` | `true` or `false`: whether the dock's button whose label holds the text can be pressed (a disabled one is drawn but waits, as the blockers' button does for a requirement unmet); `absent` with no such dock button |
+| `Client.Bot1.Button.No blocks.Enabled` | `true` or `false`: whether the dock's button whose label holds the text can be pressed (a disabled one is drawn but waits, as the blockers' button does for a requirement unmet); with no such dock button, a button in view labelled exactly so (a resolving payment's X stepper: `Button.+.Enabled`); `absent` with neither |
 | `Client.Bot1.Arrows` | what the latest resolution's arrows point at: card names, or `player 2` |
 | `Client.Bot1.TargetLabels` | the labels on the arrows from the spell on the stack to its targets, as drawn: which part of the spell each target is for (`Turn; Burn` for a fused split spell's halves), empty where none says |
 | `Client.Bot1.Over` | `true` once the page says the game is over |
@@ -258,6 +258,10 @@ says, and the script fails unless the engine refuses it; the question is then as
 required cast's search refuses an answer an attempt has already failed by that its question could not leave out (Word of
 Command: a set of targets, an X between live ones; `cantrip_rules::required`). Only that refusal passes: an answer the engine
 refuses for anything else - one that is no legal answer to the question at all - fails the line, with the engine's reason.
+On a resolving payment that chooses X, `~ Bot1.PayCost(X: 4)` raises (or lowers) X toward 4 a step at a time, as
+`PayCost(X: 4)` does, until the payment offers no step further - X can't be 4, past the bound the text gives it ("X can't be
+greater than the life you gained", CR 107.3f) - and the payment is asked again where X stopped, for the next line: a
+`? Client.` check of the stepper at the bound, then the X paid. It fails if X reaches 4.
 
 `Bot1.Undo` takes back the latest mana ability Bot1 activated, as the table offers it (`cantrip_engine::undo`): the
 game goes back to before it and Bot1 is asked again. It is offered while that activation and everything since only

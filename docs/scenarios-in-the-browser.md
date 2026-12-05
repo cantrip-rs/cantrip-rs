@@ -98,7 +98,10 @@ fails is the page's.
   dock's + or − for each, then its pay button - so a check written before that line reads the stepper where it starts.
 - A dock button's state is `? Client.Bot1.Button.<label>.Enabled = true|false` (the label holds the text; `absent` with no such button), read from
   the dock list the page publishes under `?test`. It is judged at the question the check reaches, before the answer clicks: the blockers' button
-  reading `No blocks` and disabled while a creature must block is `Button.No blocks.Enabled = false`.
+  reading `No blocks` and disabled while a creature must block is `Button.No blocks.Enabled = false`. A resolving payment's X stepper
+  sits beside the dock's buttons: `Button.+.Enabled` reads its + by that exact label. To read the stepper at a bound, `~ Bot1.PayCost(X: 4)`
+  (`scenarios/README.md`) clicks + until the page offers no step further and leaves the payment asked there, so the check after it reads
+  `Button.+.Enabled = false` with X at the bound; `Bot1.PayCost(X: 3)` then pays it.
 
 ## Client expectations
 

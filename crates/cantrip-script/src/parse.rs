@@ -408,7 +408,8 @@ pub struct ActionStep {
     pub raw_arguments: String,
     pub arguments: Vec<ScriptArgument>,
     /// Written `~ Bot1.Target(...)`: the answer is given, and the engine must refuse it (a required cast's known-dead answer,
-    /// `cantrip_rules::required`); the question is then asked again, for the next line to answer.
+    /// `cantrip_rules::required`); the question is then asked again, for the next line to answer. On a resolving payment that
+    /// chooses X, `~ Bot1.PayCost(X: n)` steps X toward n until no step further is offered, and must stop short of n.
     pub refused: bool,
 }
 

@@ -777,6 +777,30 @@ impl<'s> Run<'s> {
                 continue;
             }
 
+            // `~ Bot1.PayCost(X: 3)`: X is raised (or lowered) toward 3 a step at a time, as `PayCost(X: 3)` moves it, until the
+            // payment offers no step further - X can't be 3, past the bound the text gives it (CR 107.3f) - and the payment is
+            // asked again where X stopped, for the next line: a check of what the stepper shows there, the X paid. Fails if X
+            // reaches 3. The steps themselves are `intend`'s, as for `PayCost(X: 3)`, so a driven seat clicks each one.
+            if let Some(ScriptStep::Action(step)) = self.current()
+                && step.refused
+                && step.verb == ScriptVerb::PayCost
+                && request.player == player_of(step.bot)
+                && let RequestKind::UnlessPays { options, x, times: None, .. } = &request.kind
+                && let Some(wanted) = x_of(step)?
+            {
+                let (line, text) = (step.line, &step.text);
+                let Some(x) = *x else { return fail(format!("line {line}: {text}: the question does not choose X")) };
+                if x == wanted {
+                    return fail(format!("line {line}: {text} must be refused, but X can be chosen as {wanted}"));
+                }
+                let toward = if wanted > x { ActionKind::IncreaseX } else { ActionKind::DecreaseX };
+                if !options.iter().any(|option| option.kind == toward) {
+                    self.trace.push(format!("T{} {}: line {line} refused: X stops at {x}", self.turn(), bot(request.player)));
+                    self.next();
+                    continue;
+                }
+            }
+
             // `! Bot1.PayCost(Delve: 1)`: once the cards the cast's `Delve:` named are exiled, the payment offers no further graveyard
             // card to exile (CR 702.66a, 601.2f-h: no more than the cards in the graveyard, no more than the generic mana the spell
             // owes). It is judged at the player's next payment or priority: a card offered there fails it, and a payment that is

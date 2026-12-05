@@ -128,6 +128,17 @@ fn a_bounded_x_is_said_and_refused_past_its_bound() {
     play("At Most Two Payment", "Bot1.PayCost", 20).unwrap();
 }
 #[test]
+fn a_refused_x_stops_the_stepper_at_the_bound_and_keeps_the_payment_asked() {
+    // `~ PayCost(X: 3)` raises X to 2, where the payment offers no step further; the payment is asked again at X = 2, which a
+    // bare `PayCost` pays.
+    play("At Most Two Payment", "~ Bot1.PayCost(X: 3)\nBot1.PayCost", 22).unwrap();
+    play("At Most Two Payment", "~ Bot1.PayCost(X: 3)\nBot1.PayCost(X: 2)", 22).unwrap();
+    let failure = play("At Most Two Payment", "~ Bot1.PayCost(X: 2)\nBot1.PayCost", 22).expect_err("X reaches 2");
+    assert!(failure.message.contains("must be refused, but X can be chosen as 2"), "{}", failure.report);
+    let failure = play("Fixed Payment", "~ Bot1.PayCost(X: 1)\nBot1.PayCost", 21).expect_err("no X choice");
+    assert!(failure.message.contains("does not choose X"), "{}", failure.report);
+}
+#[test]
 fn a_defined_x_is_paid_with_a_bare_pay_cost_and_has_no_x_choice() {
     play("Exactly Two Payment", "! Bot1.PayCost(X: 1)\n! Bot1.PayCost(X: 2)\nBot1.PayCost", 24).unwrap();
     play("Exactly Two Payment", "Bot1.Decline", 20).unwrap();
