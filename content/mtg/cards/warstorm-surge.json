@@ -1,0 +1,6 @@
+{
+  "name": "Warstorm Surge",
+  "manaCost": "{5}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control enters, it deals damage equal to its power to any target."
+}

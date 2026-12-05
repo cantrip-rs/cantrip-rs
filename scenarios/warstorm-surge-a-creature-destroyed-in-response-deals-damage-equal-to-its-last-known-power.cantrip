@@ -1,0 +1,67 @@
+# Warstorm Surge: the creature that entered deals the damage, with its power as it last existed on the battlefield if it
+# has left (ruling 2011-09-22; CR 113.7a, 608.2h). Mesa Unicorn (2/2, lifelink) enters and its trigger targets Bot2; in
+# response Bot1 gives it +3/+3 with Giant Growth, which resolves, and then Bot2 destroys it with Go for the Throat. The
+# trigger still resolves: the Unicorn, as it last was, a 5/5 with lifelink, deals 5 to Bot2 and Bot1 gains 5 - not the
+# 2 of the card in the graveyard, and not nothing.
+
+[Bot1 Deck]
+Warstorm Surge
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mesa Unicorn
+Giant Growth
+Plains x12
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Go for the Throat
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Warstorm Surge.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mesa Unicorn.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Mesa Unicorn)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Mesa Unicorn)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 3
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Mesa Unicorn; Giant Growth; Black Lotus
+Bot2.Life = 15
+Bot1.Life = 25

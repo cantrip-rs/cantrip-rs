@@ -1,0 +1,55 @@
+# Warstorm Surge: every permanent on the battlefield after an event, the newcomers included, is checked for enters
+# triggers that match it (CR 603.6a). Genesis Wave (X = 6) puts Warstorm Surge, Hill Giant (3/3) and Savannah Lions (2/1)
+# onto the battlefield together: the Surge sees both creatures enter with it, and each triggers it once, so Hill Giant
+# deals 3 to Bot2 and Savannah Lions 2.
+
+[Bot1 Deck]
+Genesis Wave
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Forest
+Forest
+Warstorm Surge
+Hill Giant
+Savannah Lions
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Genesis Wave.Cast(X: 6)
+Bot1.Pass
+Bot1.Choose(Warstorm Surge; Hill Giant; Savannah Lions)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 15
+Bot1.Battlefield = Forest; Forest; Hill Giant; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Savannah Lions; Warstorm Surge

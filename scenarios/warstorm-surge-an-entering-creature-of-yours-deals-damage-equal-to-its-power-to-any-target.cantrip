@@ -1,0 +1,80 @@
+# Warstorm Surge: whenever a creature you control enters, it deals damage equal to its power to any target. The creature
+# that entered deals the damage (ruling 2011-09-22), so Mesa Unicorn's and Trained Caracal's lifelink gain Bot1 life;
+# Warstorm Surge, red, is the ability's source, so Bot2's Repentant Blacksmith (protection from red) can't be targeted
+# though the entering Unicorn is white (CR 702.16b), and Bot2's Mox Pearl is no "any target" (CR 115.4). Bot2's own
+# Blacksmith entering on turn two triggers nothing ("you control"). The Unicorn (power 2) hits Bot2, the Caracal (power 1)
+# Bot1's own Unicorn. The Surge costs {5}{R}: five mana in Bot1's pool can't cast it, six exactly can and leave none.
+
+[Bot1 Deck]
+Warstorm Surge
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mesa Unicorn
+Trained Caracal
+Plains x12
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Repentant Blacksmith
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Warstorm Surge.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Warstorm Surge.Cast
+Bot1.Pass
+? Bot1.Mana =
+? Stack.Warstorm Surge.ManaValue = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Repentant Blacksmith.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+[T2 Bot2.Main2]
+? Bot2.Life = 20
+? Bot1.Life = 20
+? Bot2.Battlefield.Repentant Blacksmith.Damage = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mesa Unicorn.Cast
+Bot1.Pass
+! Bot1.Target(Bot2.Battlefield.Repentant Blacksmith)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Trained Caracal.Cast
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Mesa Unicorn)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Life = 23
+Bot1.Battlefield.Mesa Unicorn.Damage = 1
+Bot1.Battlefield.Trained Caracal.Damage = 0
+Bot2.Battlefield.Repentant Blacksmith.Damage = 0

@@ -1,0 +1,65 @@
+# Warstorm Surge: the creature deals damage equal to its power as the ability resolves, and a power of zero or less deals
+# no damage (CR 107.1b, 120.8, 608.2h). Mesa Unicorn (2/2, lifelink) enters and its trigger targets Bot2; in response Bot2 gives it
+# -4/-0 with Depower. The trigger resolves with the Unicorn's power at -2: Bot2 is dealt nothing and Bot1 gains nothing.
+
+[Bot1 Deck]
+Warstorm Surge
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mesa Unicorn
+Plains x14
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Depower
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Warstorm Surge.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mesa Unicorn.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Hand.Depower.Cast(Bot1.Battlefield.Mesa Unicorn)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mesa Unicorn.Power = -2
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.Mesa Unicorn.Damage = 0
