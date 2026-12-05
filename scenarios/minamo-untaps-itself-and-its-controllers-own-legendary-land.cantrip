@@ -1,0 +1,48 @@
+# Minamo, School at Water's Edge: "{U}, {T}: Untap target legendary permanent." (CR 115.1, 205.4a, 701.26). Targets are
+# chosen before costs are paid (CR 601.2c, 601.2h, 602.2b), so Minamo can target itself - it is a legendary permanent - and
+# is tapped for the cost while the ability waits on the stack; as it resolves Minamo untaps and taps for {U} again. On turn 3
+# its controller's own tapped Shizo, Death's Storehouse is a legal target and untaps. On turn 5 a second Minamo enters and
+# the legend rule (CR 704.5j) puts one of the two into the graveyard.
+
+[Bot1 Deck]
+Minamo, School at Water's Edge
+Mox Sapphire
+Shizo, Death's Storehouse
+Minamo, School at Water's Edge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Minamo, School at Water's Edge.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Minamo, School at Water's Edge.Activate(Ability: Untap; Minamo, School at Water's Edge)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Minamo, School at Water's Edge.Tapped = true
+Bot2.Pass
+? Bot1.Battlefield.Minamo, School at Water's Edge.Tapped = false
+Bot1.Battlefield.Minamo, School at Water's Edge.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+[T3 Bot1.Main1]
+Bot1.Hand.Shizo, Death's Storehouse.Play
+Bot1.Battlefield.Shizo, Death's Storehouse.Activate(Ability: Add {B})
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Minamo, School at Water's Edge.Activate(Ability: Untap; Shizo, Death's Storehouse)
+Bot1.Pass
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Shizo, Death's Storehouse.Tapped = true
+Bot2.Pass
+? Bot1.Battlefield.Shizo, Death's Storehouse.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Hand.Minamo, School at Water's Edge.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Minamo, School at Water's Edge; Mox Sapphire; Shizo, Death's Storehouse
+Bot1.Graveyard = Minamo, School at Water's Edge

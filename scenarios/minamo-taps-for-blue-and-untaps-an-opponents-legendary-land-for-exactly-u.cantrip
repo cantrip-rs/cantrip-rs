@@ -1,0 +1,52 @@
+# Minamo, School at Water's Edge: "{T}: Add {U}." and "{U}, {T}: Untap target legendary permanent." (CR 605.1a, 602.2,
+# 115.1, 205.4a, 701.26). On turn 1 Minamo enters untapped and taps for exactly {U}; it is a Legendary Land. Bot2 plays
+# Shizo, Death's Storehouse (a legendary land) on turn 2 and taps it. On turn 3 Bot1 has only Mox Pearl's {W}: the untap
+# ability is refused - the cost is {U}, not any mana. With Mox Sapphire added, Bot1's tapped Mox Pearl (not legendary) is
+# no target, while the opponent's tapped Shizo is: {U} and Minamo's {T} are paid, the {W} stays in the pool, and Shizo
+# untaps. Minamo, tapped for the cost, cannot activate the ability again.
+
+[Bot1 Deck]
+Minamo, School at Water's Edge
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Shizo, Death's Storehouse
+Island x20
+
+[Actions]
+Bot1.Hand.Minamo, School at Water's Edge.Play
+? Bot1.Battlefield.Minamo, School at Water's Edge.Tapped = false
+? Bot1.Battlefield.Minamo, School at Water's Edge.Types = Land
+? Bot1.Battlefield.Minamo, School at Water's Edge.Supertypes = Legendary
+Bot1.Battlefield.Minamo, School at Water's Edge.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Minamo, School at Water's Edge.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Shizo, Death's Storehouse.Play
+Bot2.Battlefield.Shizo, Death's Storehouse.Activate(Ability: Add {B})
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+! Bot1.Battlefield.Minamo, School at Water's Edge.Activate(Ability: Untap; Bot2.Battlefield.Shizo, Death's Storehouse; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Minamo, School at Water's Edge.Activate(Ability: Untap; Mox Pearl)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Minamo, School at Water's Edge.Activate(Ability: Untap; Bot2.Battlefield.Shizo, Death's Storehouse)
+Bot1.Pass
+? Bot1.Mana = {W}
+? Bot2.Battlefield.Shizo, Death's Storehouse.Tapped = true
+Bot2.Pass
+? Bot2.Battlefield.Shizo, Death's Storehouse.Tapped = false
+! Bot1.Battlefield.Minamo, School at Water's Edge.Activate(Ability: Untap; Bot2.Battlefield.Shizo, Death's Storehouse)
+
+[Expect]
+Bot1.Battlefield.Minamo, School at Water's Edge.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot2.Battlefield.Shizo, Death's Storehouse.Tapped = false
