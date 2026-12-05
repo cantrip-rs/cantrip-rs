@@ -1,0 +1,59 @@
+# Aggravated Assault activated twice in one first main phase (rulings: "the ability may be activated more than once in a
+# turn"; CR 500.8, 505.1a): each activation adds a combat phase followed by a main phase directly after that main phase, the
+# later pair before the earlier, so turn 3 runs main, combat, main, combat, main, then the turn's own combat and second main,
+# then the end step - three combats in all. Black Lotus and Sol Ring pay the first activation, two Mountains and three Moxen
+# the second.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Sol Ring
+Aggravated Assault
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Aggravated Assault.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+Bot2.Pass
+? Step = Main1
+[T3 Bot1.BeginCombat]
+[T3 Bot1.Main2]
+[T3 Bot1.BeginCombat]
+[T3 Bot1.Main2]
+[T3 Bot1.BeginCombat]
+[T3 Bot1.Main2]
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Step = End

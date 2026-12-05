@@ -1,0 +1,81 @@
+# Aggravated Assault: "{3}{R}{R}: Untap all creatures you control. After this main phase, there is an additional combat phase
+# followed by an additional main phase. Activate only as a sorcery." (CR 701.26b, 500.8, 505.1a, 602.5d). Bot2's Fanatical
+# Firebrand attacked on turn 2 and is still tapped on turn 3. On turn 3 Bot1 taps its Mountain in the upkeep, so in the first
+# main phase it has five mana but only one red source (Mox Ruby, Mox Jet, Mox Pearl, Sol Ring): the ability is not offered.
+# With the second Mountain played it is still not offered at the beginning of combat (sorcery timing). Firebrand attacks
+# (20 -> 19); in the second main phase the ability is paid with exactly five mana (Ruby, Mountain, Sol Ring, Jet; Mox Pearl
+# left untapped), untaps Bot1's Firebrand but not Bot2's, nor the tapped Moxen. The additional combat follows: Firebrand
+# attacks again (19 -> 18), and then an additional main phase comes before the end step.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Sol Ring
+Fanatical Firebrand
+Aggravated Assault
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Fanatical Firebrand
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Aggravated Assault.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fanatical Firebrand.Cast
+Bot2.Attack(Fanatical Firebrand)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Aggravated Assault.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+[T3 Bot1.BeginCombat]
+! Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Attack(Fanatical Firebrand)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+? Bot1.Mana =
+? Stack.Count = 1
+Bot2.Pass
+? Bot1.Battlefield.Fanatical Firebrand.Tapped = false
+? Bot2.Battlefield.Fanatical Firebrand.Tapped = true
+? Bot1.Battlefield.Mox Jet.Tapped = true
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+? Step = Main2
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Fanatical Firebrand)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+Bot1.Pass
+Bot2.Pass
+? Step = End
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Fanatical Firebrand.Tapped = true
+Bot2.Battlefield.Fanatical Firebrand.Tapped = true
