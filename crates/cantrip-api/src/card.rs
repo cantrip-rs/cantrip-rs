@@ -4507,13 +4507,24 @@ pub struct CardDef {
     /// "Each player can't cast more than this many spells each turn" (CR 101.2), while it is on the battlefield; 0 for
     /// no such limit. Archon of Emeria, High Noon, Rule of Law.
     pub cast_limit: u8,
-    /// Its static abilities that make other things cost more or less (CR 601.2f), while it is on the battlefield. Asked of
-    /// every activated ability, mana abilities included (CR 605.3, 602.2b): a change that leaves mana abilities alone ("unless
-    /// they're mana abilities", "that aren't mana abilities") says so itself (`ActivatedDef::is_mana_ability`).
+    /// Its static abilities that make other things cost more or less (CR 601.2f), while it is where they function
+    /// (`cost_changes_function_in`: the battlefield). Asked of every activated ability, mana abilities included (CR 605.3,
+    /// 602.2b): a change that leaves mana abilities alone ("unless they're mana abilities", "that aren't mana abilities")
+    /// says so itself (`ActivatedDef::is_mana_ability`).
     pub cost_changes: &'static [CostChange],
-    /// Its static abilities that add a cost of permanents to what other things cost (CR 118.8, 601.2f), while it is on the
-    /// battlefield: asked as `cost_changes` are, of every spell cast and every activated ability, mana abilities included.
+    /// Its static abilities that add a cost of permanents to what other things cost (CR 118.8, 601.2f), while it is where
+    /// they function (`cost_changes_function_in`): asked as `cost_changes` are, of every spell cast and every activated
+    /// ability, mana abilities included.
     pub cost_additions: &'static [CostAddition],
+    /// The zones its `cost_changes` and `cost_additions` function in (CR 113.6, 113.6b), as a triggered ability's
+    /// (`Trigger::functions`): the battlefield, unless its text names others. Eminence names the command zone too: "as long
+    /// as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast" is
+    /// `ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])`. A card in the command zone is controlled by no one, so
+    /// the "you" its change reads (`Query::controller` of its source) is its owner (CR 108.4a, 109.5). Never asked for the
+    /// spell it is on as that spell is cast: the card is on the stack by the time its total cost is determined (CR 601.2a,
+    /// 601.2f). Only the battlefield and the command zone (an emblem's are the command zone's whatever this says, CR 113.6p).
+    /// The words are held to the declaration (`cantrip-cards/tests/functioning_zones_match_text.rs`).
+    pub cost_changes_function_in: ZoneKinds,
     /// A spell's own cost changes (CR 601.2f): "this spell costs {1} less to cast for each ..." (affinity, Embercleave).
     /// They work wherever the spell is cast from, and the spell is their `source`. The core asks them only as the card is
     /// cast (`Costed::Spell`), never for an ability of it or of its permanent, nor for a special action (CR 116.1), so a
@@ -4961,6 +4972,7 @@ impl CardDef {
         cast_limit: 0,
         cost_changes: &[],
         cost_additions: &[],
+        cost_changes_function_in: crate::ability::ON_THE_BATTLEFIELD,
         own_cost_changes: &[],
         lasting_cost_changes: &[],
         mana_cost_spend_rules: &[],
@@ -5400,9 +5412,12 @@ pub struct CardTable {
     /// Which cards have a static ability that gives other objects abilities (layer 6, CR 613.1f): with one on the board, any
     /// permanent may have a state trigger its card does not print.
     pub ability_grants: Vec<bool>,
-    /// Which cards have cost changes or cost additions (CR 601.2f, 118.8): the board is looked at for their sources, never for the card table's
-    /// sake (a table holds every card, so "does any card" is always true).
+    /// Which cards have cost changes or cost additions (CR 601.2f, 118.8) that function on the battlefield: the board is looked
+    /// at for their sources, never for the card table's sake (a table holds every card, so "does any card" is always true).
     pub cost_changes: Vec<bool>,
+    /// Which cards have cost changes or cost additions that function in the command zone (`CardDef::cost_changes_function_in`,
+    /// CR 113.6b: eminence): the command zone is looked at for their sources, as the board is for `cost_changes`'.
+    pub command_cost_changes: Vec<bool>,
     /// Which cards give spells convoke, delve or improvise (`CardDef::grants_pay_with`): their sources are found on the board.
     pub pay_with_grants: Vec<bool>,
     /// Which cards forbid activating abilities (CR 602.5): their sources are found on the board, as cost changes' are.
@@ -6022,7 +6037,24 @@ impl CardTable {
         let mana_replaces: Vec<bool> =
             cards.iter().map(|c| c.replacements.iter().any(|r| r.kind == ReplacementKind::ManaProduction)).collect();
         let any_cast_limit = cards.iter().any(|c| c.cast_limit > 0);
-        let cost_changes: Vec<bool> = cards.iter().map(|c| !c.cost_changes.is_empty() || !c.cost_additions.is_empty()).collect();
+        // Where a card's cost changes function (`CardDef::cost_changes_function_in`): the zones the engine looks for their
+        // sources in, the battlefield and the command zone (CR 113.6b: eminence); one said to function anywhere else would
+        // never be asked, so none is made.
+        let changes_costs = |c: &CardDef| !c.cost_changes.is_empty() || !c.cost_additions.is_empty();
+        let cost_zones = ZoneKinds::of(&[ZoneKind::Battlefield, ZoneKind::Command]);
+        for c in cards.iter() {
+            let zones = c.cost_changes_function_in;
+            assert!(zones.0 != 0 && zones.0 & !cost_zones.0 == 0, "{}: cost changes function on the battlefield or in the command zone", c.name);
+            assert!(
+                zones == crate::ability::ON_THE_BATTLEFIELD || changes_costs(c),
+                "{}: it says where cost changes function, and has none",
+                c.name
+            );
+        }
+        let cost_changes: Vec<bool> =
+            cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Battlefield)).collect();
+        let command_cost_changes: Vec<bool> =
+            cards.iter().map(|c| changes_costs(c) && c.cost_changes_function_in.contains(ZoneKind::Command)).collect();
         let pay_with_grants: Vec<bool> = cards.iter().map(|c| !c.grants_pay_with.is_empty()).collect();
         let activation_rules: Vec<bool> = cards.iter().map(|c| !c.activation_rules.is_empty()).collect();
         let trigger_rules: Vec<bool> = cards.iter().map(|c| !c.trigger_rules.is_empty() || !c.additional_triggers.is_empty()).collect();
@@ -6147,6 +6179,7 @@ impl CardTable {
             state_triggers,
             ability_grants,
             cost_changes,
+            command_cost_changes,
             pay_with_grants,
             activation_rules,
             trigger_rules,

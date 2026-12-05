@@ -1026,6 +1026,9 @@ The command zone is one such zone: an emblem's abilities all function there (CR 
 has only those that say so (eminence, "if Edgar is in the command zone or on the battlefield", CR 113.6b), its ability
 controlled by its owner (CR 109.4, 113.8); its battlefield abilities - triggered, state-triggered, static (`StaticDef::from`
 is `Command` for one of the command zone) and play rules - do nothing there (`CardTable::is_emblem` tells the two apart).
+Its cost changes function there when `CardDef::cost_changes_function_in` names the command zone (The Ur-Dragon's "as long
+as [this] is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less"), found beside the
+battlefield's by `cost_change_sources`; never for its own cast, by which time it is on the stack (CR 601.2a, 601.2f).
 `CardTable::functions_elsewhere` says per card which other zones to look in - and the rules' own abilities the layers give
 for a keyword are looked for where that keyword's object can trigger: suspend's two (CR 702.62a), which function in exile,
 on a card in exile that has a time counter or that the event took its last from, whether it prints suspend or gained it

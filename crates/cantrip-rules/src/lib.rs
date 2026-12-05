@@ -415,6 +415,8 @@ mod untap_others_tests;
 mod commander_tests;
 #[cfg(test)]
 mod command_zone_tests;
+#[cfg(test)]
+mod command_zone_cost_tests;
 mod validate;
 
 use cantrip_api::*;

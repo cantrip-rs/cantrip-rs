@@ -5606,18 +5606,46 @@ fn at_least(mut cost: ManaCost, least: u8) -> ManaCost {
     cost
 }
 
-/// The permanents on the battlefield whose cards change costs: found from the board, not from the card table (which
-/// holds every card), and empty, so unallocated, in nearly every game.
+/// The objects whose static abilities change costs where they are (CR 601.2f, 113.6): the permanents on the battlefield
+/// whose cards have such abilities there, then the objects in the command zone that have them there - an emblem, all of
+/// whose abilities function there (CR 113.6p), or a card (a commander) whose cost changes say they function there (CR
+/// 113.6b: eminence, `CardDef::cost_changes_function_in`). Found from the board and the command zone, not from the card
+/// table (which holds every card), and empty, so unallocated, in nearly every game.
 fn cost_change_sources(cx: &Cx) -> Vec<ObjectId> {
-    cx.s()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| {
-            let obj = cx.s().obj(id);
-            cx.cards().texts(cx.s(), obj).any(|c| cx.cards().cost_changes[c.0 as usize]) && !cx.lost_all_abilities(id)
-        })
-        .collect()
+    cost_changers(cx.cards(), cx).collect()
+}
+
+/// `cost_change_sources`, asked of any view of the game.
+fn cost_changers<'a>(cards: &'a CardTable, q: &'a dyn Query) -> impl Iterator<Item = ObjectId> + 'a {
+    let s = q.state();
+    let on_battlefield = s.battlefield().iter().copied().filter(move |&id| cards.texts(s, s.obj(id)).any(|c| cards.cost_changes[c.0 as usize]));
+    let in_command_zone = s.zone(Zone::COMMAND).iter().copied().filter(move |&id| {
+        let obj = s.obj(id);
+        let emblem = cards.is_emblem(obj);
+        cards.texts(s, obj).any(|c| cards.command_cost_changes[c.0 as usize] || (emblem && cards.cost_changes[c.0 as usize]))
+    });
+    on_battlefield.chain(in_command_zone).filter(move |&id| !q.lost_all_abilities(id))
+}
+
+/// Whether the cost changes and additions of `card`, one of the texts of `source` (a source `cost_changers` found), function
+/// where `source` is: the command zone for a card there that says so, or for an emblem (CR 113.6b, 113.6p); else the
+/// battlefield.
+fn cost_changes_function(cx: &Cx, source: ObjectId, card: CardId) -> bool {
+    let obj = cx.s().obj(source);
+    let zone = match obj.zone.is(ZoneKind::Command) {
+        true if cx.cards().is_emblem(obj) => return true,
+        true => ZoneKind::Command,
+        false => ZoneKind::Battlefield,
+    };
+    cx.card(card).cost_changes_function_in.contains(zone)
+}
+
+/// Whether a cost change of `source` is asked about `costed`: never about the spell `source` is itself as it is cast,
+/// which has been moved to the stack (CR 601.2a) by the time its total cost is determined (CR 601.2f), so that the
+/// abilities it has in the zone it was cast from (eminence's in the command zone, CR 113.6b) no longer function. Judged
+/// before it is cast, from that zone, the offer agrees with the payment.
+fn changes_cost_of(source: ObjectId, costed: Costed) -> bool {
+    !matches!(costed, Costed::Spell(spell) if spell == source)
 }
 
 /// The additional costs of permanents the static abilities on the battlefield apply to `costed` paid by `player` (CR 118.8,
@@ -5644,9 +5672,9 @@ fn cost_addition_sources(cx: &Cx) -> Vec<ObjectId> {
 /// spell as it would be cast (`AsFace`).
 fn cost_additions_as(cx: &Cx, sources: &[ObjectId], q: &dyn Query, player: PlayerId, costed: Costed) -> Vec<(ObjectId, PermanentCost)> {
     let mut added = Vec::new();
-    for &source in sources {
+    for &source in sources.iter().filter(|&&source| changes_cost_of(source, costed)) {
         // A merged permanent's other components' are its own (CR 702.140e), each read as its own card's.
-        for (card, link) in cx.cards().texts_linked(cx.s(), source) {
+        for (card, link) in cx.cards().texts_linked(cx.s(), source).filter(|&(card, _)| cost_changes_function(cx, source, card)) {
             for addition in cx.card(card).cost_additions {
                 let permanents = match link {
                     Some(link) => addition(&crate::merge::AsText { q, source, link }, source, player, costed),
@@ -5677,13 +5705,10 @@ fn lasting_changes(cx: &Cx) -> bool {
     cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::SpellCostChange { .. }))
 }
 
-/// Whether anything in play could change what a spell costs (CR 601.2f): a permanent with a cost change, or a lasting effect
-/// a resolved spell or ability made.
+/// Whether anything in play could change what a spell costs (CR 601.2f): a permanent with a cost change (or an object in the
+/// command zone with one that functions there, `cost_change_sources`), or a lasting effect a resolved spell or ability made.
 fn spell_cost_changers(game: &crate::Game) -> bool {
-    game.state.effects.iter().any(|e| matches!(e.kind, EffectKind::SpellCostChange { .. }))
-        || game.state.battlefield().iter().any(|&id| {
-            game.cards.texts(&game.state, game.state.obj(id)).any(|c| game.cards.cost_changes[c.0 as usize]) && !game.lost_all_abilities(id)
-        })
+    game.state.effects.iter().any(|e| matches!(e.kind, EffectKind::SpellCostChange { .. })) || cost_changers(game.cards, game).next().is_some()
 }
 
 /// The game as the cost changes of a spell read it when the spell is judged before it is cast: the card in hand has the
@@ -5818,9 +5843,7 @@ impl Query for AsFace<'_> {
 pub fn activation_costs(game: &crate::Game, player: PlayerId, source: ObjectId, index: u8, candidates: &[Target], paid_by: Option<Grant>) -> Vec<(ManaCost, u32)> {
     let Some(ability) = game.chars(source).abilities().nth(index as usize) else { return Vec::new() };
     let AbilityDef::Activated(def) = game.cards.ability(ability) else { return Vec::new() };
-    let changers = game.state.battlefield().iter().any(|&id| {
-        game.cards.texts(&game.state, game.state.obj(id)).any(|c| game.cards.cost_changes[c.0 as usize]) && !game.lost_all_abilities(id)
-    });
+    let changers = cost_changers(game.cards, game).next().is_some();
     // What the total is made from: the ability's mana cost, or the alternative paid rather than its whole cost.
     let base = match paid_by {
         Some(g) => match activation_alternative(game, player, source, index, g) {
@@ -6680,9 +6703,9 @@ fn deltas_each(
     if let Some((change, by)) = ability_own {
         add(change(q, &Asker { instance: None, source: id, controller: player, by, spell: false }, costed, targets));
     }
-    for &source in sources {
+    for &source in sources.iter().filter(|&&source| changes_cost_of(source, costed)) {
         // A merged permanent's other components' cost changes are its own (CR 702.140e), each read as its own card's.
-        for (card, link) in cx.cards().texts_linked(cx.s(), source) {
+        for (card, link) in cx.cards().texts_linked(cx.s(), source).filter(|&(card, _)| cost_changes_function(cx, source, card)) {
             for change in cx.card(card).cost_changes {
                 match link {
                     Some(link) => add(change(&crate::merge::AsText { q, source, link }, source, player, costed, targets)),
@@ -9153,8 +9176,8 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
     }
     // What applies additional costs to activations (CR 118.8), found once, when an ability is first judged.
     let imposing = std::cell::OnceCell::new();
-    // Whether a permanent on the battlefield changes costs (`cost_change_sources`), found once, when an ability whose printed
-    // cost has no mana is first judged: nearly never.
+    // Whether anything changes costs (`cost_change_sources`: a permanent, or an object in the command zone), found once,
+    // when an ability whose printed cost has no mana is first judged: nearly never.
     let changing = std::cell::OnceCell::new();
     // What the mana abilities could do before a cost is paid (`ManaFeed`), found once, when life a cost change adds is first
     // more than the life total covers: nearly never.
@@ -15605,10 +15628,7 @@ pub fn special_action_costs(game: &crate::Game, player: PlayerId, source: Object
         Some(by @ (TurnUp::Morph | TurnUp::Disguise)) => game.turn_up_way(source, by).is_some_and(|w| w.turn_up_change.is_some()),
         _ => false,
     };
-    let changers = own
-        || game.state.battlefield().iter().any(|&id| {
-            game.cards.texts(&game.state, game.state.obj(id)).any(|c| game.cards.cost_changes[c.0 as usize]) && !game.lost_all_abilities(id)
-        });
+    let changers = own || cost_changers(game.cards, game).next().is_some();
     if !changers {
         return None;
     }

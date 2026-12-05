@@ -4,7 +4,8 @@
 //! the card declares (`AbilityDef::functions_in`). Either way it is held here to the words: each triggered ability's zones
 //! are what its `text` says, and the zones a card's abilities function in are what its Oracle text's trigger conditions
 //! say. A card that forgets the declaration, or a matcher made with `when` for a condition that can't trigger from the
-//! battlefield, fails here rather than never triggering.
+//! battlefield, fails here rather than never triggering. Where a card's static cost changes function
+//! (`CardDef::cost_changes_function_in`, eminence's command zone) is held to its words the same way.
 
 use cantrip_api::*;
 
@@ -341,4 +342,70 @@ fn functioning_zones_are_what_the_words_say() {
     // The reading finds them at all: Emrakul, the Promised End's cast trigger, Bloodghast's return from the graveyard.
     assert!(stack > 0 && graveyard > 0, "no Oracle text read as functioning on the stack or in a graveyard");
     assert!(wrong.is_empty(), "triggered abilities whose zones differ from their words:\n{}", wrong.join("\n"));
+}
+
+/// The zones the words of a card's static cost changes say they function in (CR 113.6, 113.6b), for a card named `name`:
+/// "as long as [this] is in the command zone or on the battlefield, ... cost {1} less to cast" (eminence, The Ur-Dragon) is
+/// the command zone and the battlefield, "as long as [this] is in the command zone, ..." the command zone alone; any other
+/// the battlefield (CR 113.6). Another object's whereabouts ("a commander you own on the battlefield or in the command zone")
+/// and a triggered ability's ("if Edgar is in the command zone", read by `said_zones`) are no zone of its cost changes.
+fn cost_change_zones(text: &str, name: &str) -> ZoneKinds {
+    let text = without_reminders(&without_quotes(&text.to_ascii_lowercase().replace('\u{2014}', "-")));
+    let name = name.to_ascii_lowercase();
+    for line in text.split('\n') {
+        let line = line.trim();
+        // After an ability word's dash: "eminence - as long as ...".
+        let line = match line.find(" - ") {
+            Some(at) if line[..at].split(' ').count() <= 3 => line[at + 3..].trim(),
+            _ => line,
+        };
+        let Some(rest) = line.strip_prefix("as long as ") else { continue };
+        let Some(at) = rest.find(" is in the command zone") else { continue };
+        let subject = &rest[..at];
+        let itself = subject.starts_with("this ") || (!subject.is_empty() && name.starts_with(subject));
+        if !itself || !(rest.contains(" less to ") || rest.contains(" more to ")) {
+            continue;
+        }
+        return if rest[at..].starts_with(" is in the command zone or on the battlefield") {
+            ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield])
+        } else {
+            ZoneKinds::of(&[ZoneKind::Command])
+        };
+    }
+    ON_THE_BATTLEFIELD
+}
+
+/// The reader's own cases, each a printed form.
+#[test]
+fn the_reader_reads_where_cost_changes_function() {
+    let command_or_battlefield = ZoneKinds::of(&[ZoneKind::Command, ZoneKind::Battlefield]);
+    for (text, name, zones) in [
+        ("Eminence \u{2014} As long as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast.\nFlying", "The Ur-Dragon", command_or_battlefield),
+        ("Eminence \u{2014} As long as The Ur-Sphinx is in the command zone or on the battlefield, other Sphinx spells you cast cost {1} less to cast.", "The Ur-Sphinx", command_or_battlefield),
+        ("As long as this creature is in the command zone, other Dragon spells you cast cost {1} less to cast.", "Test", ZoneKinds::of(&[ZoneKind::Command])),
+        ("Red spells you cast cost {1} less to cast.", "Ruby Medallion", ON_THE_BATTLEFIELD),
+        ("Your commander costs {1} less to cast for each time it's been cast from the command zone this game.", "Myth Unbound", ON_THE_BATTLEFIELD),
+        // Another object's whereabouts are no zone of this one's.
+        ("Flashback {8}{W}{W}. This spell costs {X} less to cast this way, where X is the greatest mana value of a commander you own on the battlefield or in the command zone.", "Visions of Glory", ON_THE_BATTLEFIELD),
+        // A triggered ability's eminence is not a cost change's.
+        ("Eminence \u{2014} Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.", "Edgar Markov", ON_THE_BATTLEFIELD),
+    ] {
+        assert_eq!(names(cost_change_zones(text, name)), names(zones), "{text}");
+    }
+}
+
+/// Where a card's cost changes and cost additions function (`CardDef::cost_changes_function_in`, CR 113.6b) is what its Oracle
+/// text says: a card whose eminence makes spells cost less from the command zone that forgets the declaration fails here,
+/// rather than reducing nothing there, and so does a declaration no words make.
+#[test]
+fn cost_changes_function_where_the_words_say() {
+    let table = CardTable::new(cantrip_cards::all());
+    let mut wrong = Vec::new();
+    for card in &table.cards {
+        let said = cost_change_zones(card.text, card.name);
+        if card.cost_changes_function_in != said {
+            wrong.push(format!("{}: its cost changes function in {:?}, its words say {:?}", card.name, names(card.cost_changes_function_in), names(said)));
+        }
+    }
+    assert!(wrong.is_empty(), "cost changes whose zones differ from their words:\n{}", wrong.join("\n"));
 }
