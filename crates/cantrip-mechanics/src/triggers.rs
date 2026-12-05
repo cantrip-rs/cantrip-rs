@@ -3275,6 +3275,7 @@ pub const YOU_ACTIVATE_A_NONMANA_ABILITY: Trigger = when_asked(EventMask::ABILIT
 
 /// "Whenever one or more +1/+1 counters are put on this creature" (CR 122.6, 603.2c): one trigger per event, however many
 /// counters it put (the core announces only positive amounts). Emperor of Bones, Pensive Professor, Berta, Wise Extrapolator.
+/// `PLUS_ONE_COUNTER_PUT_ON_THIS` asks it of each counter.
 fn plus_one_counters_put_on_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::CountersPut { object, kind: CounterKind::PlusOne, .. } if *object == source => Fired::PLAIN,
@@ -3283,6 +3284,27 @@ fn plus_one_counters_put_on_this(_: &dyn Query, source: ObjectId, event: &Event)
 }
 
 pub const PLUS_ONE_COUNTERS_PUT_ON_THIS: Trigger = when(EventMask::COUNTERS, plus_one_counters_put_on_this);
+
+/// "Whenever a +1/+1 counter is put on this creature" (CR 122.6, 603.2c): once for each +1/+1 counter put on it - several
+/// put at once trigger it that many times (`Trigger::each_counter`), and so do those it enters with (CR 122.6), as many as
+/// the replacement effects left (CR 614.1a) - by anyone, for any reason. The rulings of Fathom Mage and Bloodcrazed Hoplite,
+/// which print it; "one or more +1/+1 counters" is `PLUS_ONE_COUNTERS_PUT_ON_THIS`, once per event.
+pub const PLUS_ONE_COUNTER_PUT_ON_THIS: Trigger = when(EventMask::COUNTERS, plus_one_counters_put_on_this).each_counter();
+
+/// "Whenever a time counter is removed from this card while it's exiled" (CR 122.1, 603.2c, 113.6): once for each time
+/// counter taken off it in exile, by suspend's upkeep ability or anything else, several at once triggering it that many times
+/// (`Trigger::each_counter`). It functions in exile, which is where "while it's exiled" asks the card to be. Aeon Chronicler,
+/// Benalish Commander, Detritivore, Dinosaurs on a Spaceship, Fungal Behemoth and Roiling Horror print it.
+pub const TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE: Trigger =
+    when(EventMask::COUNTERS, time_counters_removed_from_this).functions_in(ZoneKinds::of(&[ZoneKind::Exile])).each_counter();
+
+/// Time counters came off the source (`TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE`).
+fn time_counters_removed_from_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::CountersRemoved { object, kind: CounterKind::Time, .. } if *object == source => Fired::PLAIN,
+        _ => None,
+    }
+}
 pub const THIS_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, this_enters);
 pub const THIS_ENTERS_UNTAPPED: Trigger = when(EventMask::ZONE_CHANGE, this_enters_untapped);
 pub const THIS_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, this_becomes_tapped);

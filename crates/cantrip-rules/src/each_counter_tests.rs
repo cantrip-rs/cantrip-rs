@@ -3,35 +3,12 @@
 //! on this creature" triggers once for each counter of a placement that puts several at once, and for each it enters with
 //! (CR 122.6; the rulings of Fathom Mage and Bloodcrazed Hoplite), each triggering its own object on the stack, its own
 //! against "triggers only once each turn", and each made to trigger an additional time (CR 603.2d) on its own; "one or more
-//! +1/+1 counters" stays once per event. Over test cards.
+//! +1/+1 counters" stays once per event. Over test cards using the shared trigger conditions.
 
 use crate::{Cx, Game, Setup, counters, ops};
 use cantrip_api::*;
+use cantrip_mechanics::triggers::{PLUS_ONE_COUNTER_PUT_ON_THIS, PLUS_ONE_COUNTERS_PUT_ON_THIS, TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE};
 use cantrip_state::{Frame, FrameKind};
-
-/// +1/+1 counters were put on the source.
-fn plus_one_counters_put_on_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::CountersPut { object, kind: CounterKind::PlusOne, .. } if *object == source => Fired::PLAIN,
-        _ => None,
-    }
-}
-
-/// "Whenever a +1/+1 counter is put on this creature" (Fathom Mage, Bloodcrazed Hoplite).
-const PLUS_ONE_COUNTER_PUT_ON_THIS: Trigger = when(EventMask::COUNTERS, plus_one_counters_put_on_this).each_counter();
-/// "Whenever one or more +1/+1 counters are put on this creature" (Pensive Professor).
-const PLUS_ONE_COUNTERS_PUT_ON_THIS: Trigger = when(EventMask::COUNTERS, plus_one_counters_put_on_this);
-
-/// "Whenever a time counter is removed from this card while it's exiled" (Aeon Chronicler).
-fn time_counters_removed_from_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::CountersRemoved { object, kind: CounterKind::Time, .. } if *object == source => Fired::PLAIN,
-        _ => None,
-    }
-}
-
-const TIME_COUNTER_REMOVED_FROM_THIS_IN_EXILE: Trigger =
-    when(EventMask::COUNTERS, time_counters_removed_from_this).functions_in(ZoneKinds::of(&[ZoneKind::Exile])).each_counter();
 
 const YOU: PlayerId = PlayerId(0);
 const THEM: PlayerId = PlayerId(1);
@@ -93,8 +70,32 @@ static CHRONICLER: CardDef = CardDef {
     ..MAGE
 };
 
+/// "If one or more counters would be put on a permanent, that many plus one of each of those kinds are put on it instead"
+/// (Winding Constrictor's, Pir's; Hardened Scales' for +1/+1 counters).
+fn any_permanent(_: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Counters(_))
+}
+
+fn plus_one(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::Counters(c) = proposal {
+        for n in c.counts.iter_mut().filter(|n| **n > 0) {
+            *n += 1;
+        }
+    }
+}
+
+static PLUS_ONE: CardDef = CardDef {
+    name: "Each Counter Plus One",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::Counters, any_permanent, plus_one, "that many plus one of each kind")],
+    ..CardDef::BLANK
+};
+
+/// A creature with nothing else, for counters to be moved from.
+static BEAR: CardDef = CardDef { name: "Each Counter Bear", abilities: &[], ..MAGE };
+
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&MAGE, &LIMITED, &PROFESSOR, &AGAIN, &CHRONICLER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&MAGE, &LIMITED, &PROFESSOR, &AGAIN, &CHRONICLER, &PLUS_ONE, &BEAR])));
     let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -223,6 +224,31 @@ fn one_or_more_is_still_once_per_event() {
     let professor = put(&mut g, &PROFESSOR, YOU);
     counters::put(&mut cx(&mut g), professor, CounterKind::PlusOne, 3, YOU, counters::How::Effect);
     assert_eq!(waiting(&g, professor), 1);
+}
+
+/// It triggers once for each counter actually put, as many as the replacement effects of counters being put left (CR 614.1a,
+/// 614.6): one +1/+1 counter put with "that many plus one" in play is two counters, so two triggers.
+#[test]
+fn a_replacement_that_adds_one_triggers_it_for_each_counter_put() {
+    let mut g = game();
+    put(&mut g, &PLUS_ONE, YOU);
+    let mage = put(&mut g, &MAGE, YOU);
+    counters::put(&mut cx(&mut g), mage, CounterKind::PlusOne, 1, YOU, counters::How::Effect);
+    assert_eq!(g.state.obj(mage).counters(CounterKind::PlusOne), 2);
+    assert_eq!(waiting(&g, mage), 2);
+}
+
+/// Counters moved onto it are counters put on it (CR 122.5): two +1/+1 counters moved from another creature trigger it twice.
+#[test]
+fn counters_moved_onto_it_trigger_it_for_each() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, YOU);
+    let mage = put(&mut g, &MAGE, YOU);
+    counters::put(&mut cx(&mut g), bear, CounterKind::PlusOne, 3, YOU, counters::How::Effect);
+    assert_eq!(waiting(&g, mage), 0);
+    let moved = counters::mv(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, bear, mage, CounterKind::PlusOne, 2);
+    assert_eq!(moved, 2);
+    assert_eq!(waiting(&g, mage), 2);
 }
 
 /// "Whenever a time counter is removed from this card while it's exiled": two removed at once trigger it twice; from the card
