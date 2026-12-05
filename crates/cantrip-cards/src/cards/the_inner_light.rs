@@ -41,10 +41,11 @@ fn draw_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 /// Chapter III: "You gain life equal to the greatest power among creatures you control. Create a Treasure token." (CR 119.3,
-/// 608.2m): the power is read as the chapter resolves, and the life is one gain.
+/// 608.2m): the power is read as the chapter resolves, and the life is one gain; a negative greatest power gains none and
+/// loses none (CR 107.1b).
 fn iii_life_and_treasure(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let greatest = greatest_power::among_creatures_you_control(g, item.controller);
-    g.gain_life(item.controller, greatest as i32);
+    g.gain_life(item.controller, greatest.max(0));
     tokens::create_treasure(g, item.controller)?;
     Ok(())
 }

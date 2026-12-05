@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// (a negative one counts as 0, CR 107.1b), it deals 2.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let dinosaur = g.words(item.object).subtype(Subtype::Dinosaur);
-    let greatest = greatest_power::among_creatures_you_control_where(g, item.controller, |c| c.has_subtype(dinosaur)).max(2);
+    let greatest = u32::try_from(greatest_power::among_creatures_you_control_where(g, item.controller, |c| c.has_subtype(dinosaur))).unwrap_or(0).max(2);
     damage_target(g, item, 0, greatest);
     Ok(())
 }

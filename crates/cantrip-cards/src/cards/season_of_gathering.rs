@@ -42,7 +42,7 @@ fn destroy_all_of_the_chosen_type(g: &mut dyn Game, item: &StackItem) -> Result<
 /// mode resolves, after the earlier modes' counters (CR 700.2d); none with no creature.
 fn draw_greatest_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let n = greatest_power::among_creatures_you_control(g, item.controller);
-    effects::draw(g, item, n)
+    effects::draw(g, item, u32::try_from(n).unwrap_or(0))
 }
 
 static MODES: ModalDef = modes(&[

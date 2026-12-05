@@ -23,11 +23,13 @@ fn other_attacking_creatures(q: &dyn Query, me: ObjectId) -> Vec<ObjectId> {
 
 /// "Create a tapped and attacking X/X green Dinosaur creature token with trample, where X is the greatest power among other
 /// attacking creatures." (CR 111.4, 508.4, 107.1b): X is read as the ability resolves (the ruling), and with no other attacking
-/// creature, or none of power above 0, the token is 0/0 and dies to state-based actions (the ruling; CR 704.5f). It is X/X as
-/// it is made, its color and creature type the words of this card's text (CR 612.4), and its controller chooses what it
-/// attacks as it enters - not necessarily what Ghalta and Mavren attacks; it was never declared as an attacker (the rulings).
+/// creature the token is 0/0 and dies to state-based actions (the ruling; CR 704.5f). X sets the token's power and toughness,
+/// so a negative greatest power is kept, not raised to 0 (CR 107.1b's exception, 111.3; owner's ruling, #3716): the token is
+/// -N/-N. It is X/X as it is made, its color and creature type the words of this card's text (CR 612.4), and its controller
+/// chooses what it attacks as it enters - not necessarily what Ghalta and Mavren attacks; it was never declared as an
+/// attacker (the rulings).
 fn dinosaur(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = other_attacking_creatures(g, item.object).into_iter().filter_map(|id| g.chars(id).power).max().unwrap_or(0).max(0);
+    let x = other_attacking_creatures(g, item.object).into_iter().filter_map(|id| g.chars(id).power).max().unwrap_or(0);
     let card = g.card_id(&DINOSAUR_X_X_TRAMPLE);
     let values = g.token_copy(card, item.object).unwrap_or(Copiable::of(card)).sized(x, x);
     g.create_token_copies_attacking(values, item.controller, 1, true, None)?;

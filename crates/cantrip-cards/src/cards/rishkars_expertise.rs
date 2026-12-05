@@ -10,7 +10,7 @@ use cantrip_oracle as oracle;
 /// it, while additional costs are paid (CR 118.9a, 118.9d).
 fn draw_then_cast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let greatest = greatest_power::among_creatures_you_control(g, item.controller);
-    g.draw(item.controller, greatest);
+    g.draw(item.controller, u32::try_from(greatest).unwrap_or(0));
     choose::may_cast_from_hand_free(g, item.controller, item.object, "", |_, _, way| way.mana_value <= 5)
 }
 

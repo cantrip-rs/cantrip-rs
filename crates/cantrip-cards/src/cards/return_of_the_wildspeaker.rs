@@ -10,7 +10,7 @@ use cantrip_oracle as oracle;
 fn draw_for_greatest_non_human(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let human = g.words(item.object).subtype(Subtype::Human);
     let greatest = greatest_power::among_creatures_you_control_where(g, item.controller, |c| !c.has_subtype(human));
-    effects::draw(g, item, greatest)
+    effects::draw(g, item, u32::try_from(greatest).unwrap_or(0))
 }
 
 /// "Non-Human creatures you control get +3/+3 until end of turn" (CR 611.2c): the non-Human creatures its controller controls

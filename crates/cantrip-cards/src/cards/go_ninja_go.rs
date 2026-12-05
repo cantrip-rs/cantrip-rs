@@ -14,7 +14,8 @@ fn blink(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// from it counts as it is now; none (or none above 0) deals no damage (CR 120.8).
 fn damage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let greatest = greatest_power::among_creatures_you_control(g, item.controller);
-    damage_target(g, item, 0, greatest);
+    // A negative greatest power deals no damage (CR 107.1b).
+    damage_target(g, item, 0, u32::try_from(greatest).unwrap_or(0));
     Ok(())
 }
 

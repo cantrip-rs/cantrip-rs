@@ -1,0 +1,50 @@
+# Tumbleweed Rising with the greatest power among Bot1's creatures below 0: Bot1's only creature, Willow Elf, is 2/2 under
+# Glorious Anthem and Depowered to -2/2 on turn 3, then Tumbleweed Rising resolves. X sets the token's power and toughness,
+# so the negative value is kept (CR 107.1b's exception, 111.3; the owner's ruling on #3716): the Elemental is made -2/-2,
+# the Anthem makes it -1/-1, and it goes to the graveyard (CR 704.5f). An Elemental floored to 0/0 would have lived as a
+# 1/1 under the Anthem. The Elf, toughness 2, stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glorious Anthem
+Willow Elf
+Depower
+Tumbleweed Rising
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Depower.Cast(Bot1.Battlefield.Willow Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Willow Elf.Power = -2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tumbleweed Rising.Cast
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Elemental Token = (absent)
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Willow Elf.Power = -2
+Bot1.Battlefield.Willow Elf.Toughness = 2

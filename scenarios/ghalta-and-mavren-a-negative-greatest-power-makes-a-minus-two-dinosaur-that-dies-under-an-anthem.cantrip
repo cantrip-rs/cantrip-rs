@@ -1,8 +1,9 @@
 # Ghalta and Mavren, first mode with the greatest power among other attacking creatures below 0 (the ruling: "A similar
 # situation occurs if the greatest power among other attacking creatures is 0 or less"): Bot1 attacks with Ghalta and
-# Mavren and Willow Elf under Glorious Anthem, and with the trigger on the stack Bot2 Depowers the Elf to -2/2. X is 0 -
-# a negative result of the calculation counts as zero (CR 107.1b) - so the Dinosaur is made 0/0 and the Anthem makes it a
-# 1/1 that lives, attacks and deals 1 (a -2/-2 Dinosaur would be -1/-1 and die). Bot2 takes 13 + 0 + 1 = 14.
+# Mavren and Willow Elf under Glorious Anthem, and with the trigger on the stack Bot2 Depowers the Elf to -2/2. X sets the
+# token's power and toughness, so the negative value is kept (CR 107.1b's exception, 111.3; the owner's ruling on #3716):
+# the Dinosaur is made -2/-2, the Anthem makes it -1/-1, and it goes to the graveyard (CR 704.5f) - a Dinosaur floored to
+# 0/0 would have lived as a 1/1 and dealt 1. Bot2 takes Ghalta's 13 and nothing from the Elf's -2: 20 - 13 = 7.
 
 [Bot1 Deck]
 Black Lotus
@@ -56,7 +57,7 @@ Bot2.Pass
 
 [Expect]
 Stack.Count = 0
-Bot2.Life = 6
-Bot1.Battlefield.Dinosaur Token.Power = 1
-Bot1.Battlefield.Dinosaur Token.Toughness = 1
-Bot1.Battlefield.Dinosaur Token.Tapped = true
+Bot2.Life = 7
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Dinosaur Token = (absent)
+Bot1.Battlefield.Willow Elf.Power = -2

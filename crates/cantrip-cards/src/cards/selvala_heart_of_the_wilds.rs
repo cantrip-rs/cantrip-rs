@@ -30,7 +30,7 @@ fn its_controller_may_draw_if_greatest(g: &mut dyn Game, item: &StackItem) -> Re
 /// added and nothing is asked (CR 107.1b, the rulings).
 fn add_greatest_power_in_any_combination(g: &mut dyn Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
     let x = greatest_power::among_creatures_you_control(g, asker.controller);
-    mana::add_in_any_combination(g, asker, ColorSet(0b11111), x)
+    mana::add_in_any_combination(g, asker, ColorSet(0b11111), u32::try_from(x).unwrap_or(0))
 }
 
 pub static CARD: CardDef = CardDef {

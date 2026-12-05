@@ -7,7 +7,8 @@ use cantrip_oracle as oracle;
 /// generic part of the cost reduced (CR 118.7a).
 fn less_by_greatest_toughness(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
     let greatest = greatest_toughness::among_creatures_you_control(q, player);
-    CostDelta::less(greatest)
+    // A negative greatest toughness reduces nothing (CR 107.1b).
+    CostDelta::less(u32::try_from(greatest).unwrap_or(0))
 }
 
 pub static CARD: CardDef = CardDef {

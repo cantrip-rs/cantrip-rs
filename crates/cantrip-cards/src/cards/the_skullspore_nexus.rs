@@ -3,9 +3,10 @@ use cantrip_mechanics::{double, greatest_power, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "This spell costs {X} less to cast, where X is the greatest power among creatures you control" (CR 601.2f, 118.7a, 208.1): worked out as the
-/// cost is determined, from the creatures as they are then. The reduction takes off generic mana only (CR 118.7a), never a colored symbol.
+/// cost is determined, from the creatures as they are then; a negative greatest power reduces nothing (CR 107.1b). The reduction takes off
+/// generic mana only (CR 118.7a), never a colored symbol.
 fn costs_less_by_the_greatest_power(q: &dyn Query, _: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
-    CostDelta::less(greatest_power::among_creatures_you_control(q, player))
+    CostDelta::less(u32::try_from(greatest_power::among_creatures_you_control(q, player)).unwrap_or(0))
 }
 
 /// The token: a green Fungus Dinosaur creature, its size given as it is made (`tokens::create_sized`), so it states none.

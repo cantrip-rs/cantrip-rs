@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// none, or none above 0, nothing is drawn.
 fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let greatest = greatest_power::among_creatures_you_control(g, item.controller);
-    g.draw(item.controller, greatest);
+    g.draw(item.controller, u32::try_from(greatest).unwrap_or(0));
     Ok(())
 }
 
@@ -41,7 +41,7 @@ fn have_trample_and_hexproof(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars)
 /// ability resolves, the layers' answer (CR 613), Avatar Kyoshi's own power included; with none above 0, the amount is 0 and no mana is added.
 fn add_greatest_power_mana_of_one_color(g: &mut dyn Game, asker: &Asker, color: Option<Color>) -> Result<(), Suspend> {
     let greatest = greatest_power::among_creatures_you_control(g, asker.controller);
-    if let Some(color) = color { g.add_mana(asker.controller, color.mana(), greatest); }
+    if let Some(color) = color { g.add_mana(asker.controller, color.mana(), u32::try_from(greatest).unwrap_or(0)); }
     Ok(())
 }
 

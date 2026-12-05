@@ -7,7 +7,8 @@ use cantrip_oracle as oracle;
 /// (CR 614.1c, 122.1, 208.1): read as it enters, when it is not yet on the battlefield and so is not among the creatures
 /// counted; no creature, or none with a power above 0, is X = 0 (CR 107.1b).
 fn enters_with_counters_for_the_greatest_power(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    entering.counters[CounterKind::PlusOne as usize] += greatest_power::among_creatures_you_control(g, entering.controller) as i32;
+    // A negative greatest power is no counters (CR 107.1b).
+    entering.counters[CounterKind::PlusOne as usize] += greatest_power::among_creatures_you_control(g, entering.controller).max(0);
     Ok(())
 }
 

@@ -7,7 +7,8 @@ use cantrip_oracle as oracle;
 /// the card (CR 116.2).
 fn reduction(q: &dyn Query, _: ObjectId, p: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
     let x = greatest_power::among_creatures_you_control(q, p);
-    CostDelta::less(u32::from(x))
+    // A negative greatest power reduces nothing (CR 107.1b).
+    CostDelta::less(u32::try_from(x).unwrap_or(0))
 }
 
 pub static CARD: CardDef = CardDef {

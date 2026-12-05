@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// this way." The greatest power is read as the spell resolves (CR 608.2h), negative powers counting as nothing, and the
 /// life lost is only for the cards actually drawn (CR 121.1), so a library with fewer cards draws fewer.
 fn draw_for_greatest(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let greatest = greatest_power::among_creatures_you_control(g, item.controller) as u32;
+    let greatest = u32::try_from(greatest_power::among_creatures_you_control(g, item.controller)).unwrap_or(0);
     let before = g.history().drawn(item.controller);
     g.draw(item.controller, greatest);
     let drawn = g.history().drawn(item.controller) - before;
