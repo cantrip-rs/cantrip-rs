@@ -4236,7 +4236,12 @@ color the reduction takes, it comes off; as its other half, it is paid and the r
 the targets are, since a reduction may read them; the advice tries every announcement (`announcements`,
 `change_any`). {2/C} and Phyrexian symbols are announced before the cost changes (`announce_twobrids`,
 `announce_life`); the advice tries the announcements of them a reduction meets too (as {2}, generic mana a reduction
-takes off; as the color, colored mana).
+takes off; as the color, colored mana). A hybrid Phyrexian symbol ({G/U/P}, CR 107.4f; `ManaCost::hybrid_phyrexian`,
+counted by the rules' ten pairs, `HYBRID_PHYREXIAN`) is announced with the Phyrexian ones (`Label::PayLifeHybrid`, after
+the single-color ones); one not paid with life becomes the two-color hybrid symbol of its colors, whose half is chosen
+as any hybrid symbol's is - as the mana pays it, or announced where a reduction meets it. Its life counts in
+`Event::PaidPhyrexianLife` with the rest. The advice pays as many Phyrexian symbols of either kind with life as the life
+total covers, trying each choice of which where it covers some but not all (`phyrexian_with_life`).
 
 A reduction that "reduces only the amount of colored mana you pay" (Morophon, Bard Class, Edgewalker, Ragemonger, the
 Defilers: `CostDelta::less_colored`) takes up to its count of each color off that color's mana of the total cost and

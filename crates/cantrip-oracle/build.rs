@@ -271,6 +271,10 @@ fn rust_str(s: &str) -> String {
     out
 }
 
+/// The hybrid Phyrexian symbols as `cantrip_state::HYBRID_PHYREXIAN` lists them (CR 107.4), by their colors' places in
+/// `COLORS`.
+const HYBRID_PHYREXIAN: [(usize, usize); 10] = [(0, 1), (0, 2), (1, 2), (1, 3), (2, 3), (2, 4), (3, 4), (3, 0), (4, 0), (4, 1)];
+
 fn cost(text: &str) -> Result<String, String> {
     let (mut generic, mut x) = (0u32, 0u32);
     let mut symbols = [0u32; 6];
@@ -278,6 +282,7 @@ fn cost(text: &str) -> Result<String, String> {
     let mut snow = 0u32;
     let mut phyrexian = [0u32; 5];
     let mut twobrid = [0u32; 5];
+    let mut hybrid_phyrexian = [0u32; 10];
     let mut rest = text;
     while let Some(open) = rest.find('{') {
         let Some(close) = rest[open..].find('}') else { break };
@@ -297,6 +302,12 @@ fn cost(text: &str) -> Result<String, String> {
             symbols[5] += 1;
         } else if cs.len() == 3 && color(cs[0]).is_some() && cs[1] == '/' && cs[2] == 'P' {
             phyrexian[color(cs[0]).unwrap()] += 1;
+        } else if cs.len() == 5 && cs[1] == '/' && cs[3] == '/' && cs[4] == 'P'
+            && let (Some(a), Some(b)) = (color(cs[0]), color(cs[2]))
+            && let Some(at) = HYBRID_PHYREXIAN.iter().position(|&p| p == (a, b) || p == (b, a))
+        {
+            // A hybrid Phyrexian symbol, {G/U/P} (CR 107.4f), by its place in the rules' list (`HYBRID_PHYREXIAN`).
+            hybrid_phyrexian[at] += 1;
         } else if cs.len() == 3 && cs[0] == '2' && cs[1] == '/' && color(cs[2]).is_some() {
             // A monocolored hybrid symbol, {2/W} (CR 107.4e).
             twobrid[color(cs[2]).unwrap()] += 1;
@@ -312,8 +323,10 @@ fn cost(text: &str) -> Result<String, String> {
     }
     let mut slots: Vec<String> = hybrid.iter().map(|(a, b)| format!("Some((Mana::{a}, Mana::{b}))")).collect();
     slots.resize(6, "None".into());
+    // Written only where the cost has one, so every other cost's generated line stays as it was.
+    let hybrid_phyrexian = if hybrid_phyrexian == [0; 10] { String::new() } else { format!("hybrid_phyrexian: {hybrid_phyrexian:?}, ") };
     Ok(format!(
-        "ManaCost {{ generic: {generic}, snow: {snow}, symbols: {symbols:?}, hybrid: [{}], twobrid: {twobrid:?}, phyrexian: {phyrexian:?}, x: {x}, ..ManaCost::ZERO }}",
+        "ManaCost {{ generic: {generic}, snow: {snow}, symbols: {symbols:?}, hybrid: [{}], twobrid: {twobrid:?}, phyrexian: {phyrexian:?}, {hybrid_phyrexian}x: {x}, ..ManaCost::ZERO }}",
         slots.join(", ")
     ))
 }
@@ -547,6 +560,33 @@ fn face_fields(card: &Card, is_back: bool, source: &str, known: &HashSet<String>
     }
     fields.push(format!("    text: {},", rust_str(&str_of(card, "oracleText"))));
     Ok(fields)
+}
+
+#[cfg(test)]
+mod hybrid_phyrexian_tests {
+    use super::*;
+
+    #[test]
+    fn a_hybrid_phyrexian_symbol_is_counted_by_its_pair_in_either_order() {
+        // {G/U/P} is the tenth of the rules' list (CR 107.4), however its colors are written; a cost without one is written
+        // as it always was.
+        let tamiyo = cost("{2}{G}{G/U/P}{U}").unwrap();
+        assert!(tamiyo.contains("hybrid_phyrexian: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], "), "{tamiyo}");
+        assert!(tamiyo.contains("symbols: [0, 1, 0, 0, 1, 0]"), "{tamiyo}");
+        assert_eq!(cost("{U/G/P}").unwrap(), cost("{G/U/P}").unwrap());
+        assert!(cost("{R/W/P}").unwrap().contains("hybrid_phyrexian: [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], "));
+        assert!(!cost("{1}{B/P}").unwrap().contains("hybrid_phyrexian"));
+        assert!(cost("{G/G/P}").is_err(), "one color twice is no symbol");
+        assert!(cost("{C/U/P}").is_err(), "colorless is no half of one");
+    }
+
+    /// CR 903.4: both of its colors are in the color identity, from the mana cost; the reminder text that repeats it is not
+    /// read (CR 903.4c).
+    #[test]
+    fn its_colors_are_in_the_color_identity() {
+        let card = serde_json::json!({"manaCost": "{2}{G}{G/U/P}", "oracleText": "Compleated ({R/W/P} reminder)"});
+        assert_eq!(color_identity(card.as_object().unwrap()), 1 << 1 | 1 << 4, "blue and green");
+    }
 }
 
 #[cfg(test)]

@@ -1872,6 +1872,9 @@ pub enum Label {
     WayExtra(AbilityRef, u8),
     /// "Pay 2 life for {W/P}": one Phyrexian symbol paid with life (CR 107.4f).
     PayLife(Color),
+    /// "Pay 2 life for {G/U/P}": one hybrid Phyrexian symbol paid with life (CR 107.4f), its colors as `HYBRID_PHYREXIAN`
+    /// lists them; not chosen, it is paid with mana of either color.
+    PayLifeHybrid(Color, Color),
     /// "Pay {2} for {2/W}": one monocolored hybrid symbol paid with two generic mana rather than its color (CR 107.4e).
     PayGeneric(Color),
     /// "Pay {U/R} with {R}": the two-color hybrid symbol {a/b} announced as the half `as` (CR 601.2b), where a reduction

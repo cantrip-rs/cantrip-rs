@@ -916,14 +916,14 @@ fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Co
     } else {
         parts_of(cost).fold((0, 0), |(l, e), p| (l + p.life, e + u32::from(p.energy)))
     };
-    let mut phyrexian: u64 = cost.mana.phyrexian.iter().map(|&n| u64::from(n)).sum();
+    let mut phyrexian: u64 = u64::from(cost.mana.phyrexian_symbols());
     let mut mana_owed = !cost.mana.is_zero();
     // A spell's other costs are paid with this one, in the order its caster chooses: the life its mana cost's Phyrexian
     // symbols, its additional costs, a chosen one and an optional one may take can be paid first too (CR 601.2f-h).
     let mut elsewhere: u64 = 0;
     if judged == Judged::Cast {
         let def = cx.card(cx.s().obj(source).card);
-        phyrexian += def.cost.phyrexian.iter().map(|&n| u64::from(n)).sum::<u64>();
+        phyrexian += u64::from(def.cost.phyrexian_symbols());
         mana_owed |= !def.cost.is_zero();
         let life_of = |c: &Cost| -> u64 { if c.components.is_empty() { u64::from(c.life) } else { parts_of(c).map(|p| u64::from(p.life)).sum() } };
         elsewhere += def.additional_cost.as_ref().map_or(0, life_of);
@@ -6376,6 +6376,9 @@ fn without_announced(mut more: ManaCost, announced: &ManaCost) -> ManaCost {
         more.phyrexian[i] -= announced.phyrexian[i].min(more.phyrexian[i]);
         more.twobrid[i] -= announced.twobrid[i].min(more.twobrid[i]);
     }
+    for i in 0..10 {
+        more.hybrid_phyrexian[i] -= announced.hybrid_phyrexian[i].min(more.hybrid_phyrexian[i]);
+    }
     more
 }
 
@@ -6516,7 +6519,7 @@ fn reduction_reach(less: &ManaCost) -> ManaCost {
 /// announcement it depends on: a hybrid, monocolored hybrid or Phyrexian symbol.
 fn any_announcement(cost: &ManaCost, less: &ManaCost, colored: &[u32; 5], f: &mut dyn FnMut(ManaCost) -> bool) -> bool {
     let typed = less.symbols.iter().chain(&less.phyrexian).chain(colored).any(|&n| n > 0);
-    let met = typed && (cost.hybrid.iter().any(Option::is_some) || cost.phyrexian != [0; 5])
+    let met = typed && (cost.hybrid.iter().any(Option::is_some) || cost.has_phyrexian())
         || (typed || less.generic > 0) && cost.twobrid != [0; 5];
     if !met {
         return f(*cost);
@@ -6938,11 +6941,18 @@ fn reduce_colored(mut cost: ManaCost, colored: &[u32; 5]) -> ManaCost {
 /// - Phyrexian symbols (CR 107.4f) not yet announced (paid with 2 life or with their color's mana): up to as many of each
 ///   color as the reductions could still take off announced as that color, and the rest left, to be paid with life or
 ///   with that mana unreduced.
+/// - Hybrid Phyrexian symbols (CR 107.4f) not yet announced, first of all: up to as many of each pair as the reductions
+///   could still take off of either color announced as mana - the two-color hybrid symbol, which is then announced as a
+///   half as any other is - and the rest left, to be paid with life or with mana unreduced.
 ///
 /// The first is the one each symbol is announced the most as a color the reductions take off.
 fn announcements(cost: &ManaCost, less: &ManaCost, colored: &[u32; 5]) -> Vec<ManaCost> {
     let reach = reach_with_colored(less, colored);
-    let mut hybrids = announced_hybrids(cost, &reach);
+    let mut hybrids = if cost.hybrid_phyrexian != [0; 10] {
+        announced_hybrid_phyrexian(*cost, &reach).iter().flat_map(|c| announced_hybrids(c, &reach)).collect()
+    } else {
+        announced_hybrids(cost, &reach)
+    };
     let generic = less.generic > 0 || less.symbols.iter().chain(&less.phyrexian).any(|&n| n > 0);
     if cost.twobrid != [0; 5] {
         hybrids = hybrids.into_iter().flat_map(|c| announced_twobrids(c, &reach, generic)).collect();
@@ -7014,6 +7024,32 @@ fn announced_phyrexian(cost: ManaCost, reach: &ManaCost) -> Vec<ManaCost> {
                     way.phyrexian[c] -= j;
                     way.symbols[m as usize] += j;
                     way
+                })
+            })
+            .collect();
+    }
+    out
+}
+
+/// `announcements`' hybrid Phyrexian symbols of `cost`: per pair, each number of them up to what `reach` could still take
+/// off of either of its colors announced as mana - its two-color hybrid symbol - the most first, and the rest left. A way
+/// whose symbols would not fit the cost's hybrid slots is none (`ManaCost::add_hybrid`).
+fn announced_hybrid_phyrexian(cost: ManaCost, reach: &ManaCost) -> Vec<ManaCost> {
+    let mut out = vec![cost];
+    for i in 0..10 {
+        let k = cost.hybrid_phyrexian[i];
+        if k == 0 {
+            continue;
+        }
+        let (a, b) = ManaCost::hybrid_phyrexian_pair(i);
+        out = out
+            .into_iter()
+            .flat_map(|now| {
+                let most = k.min(u8::try_from(room_for(&now, reach, a) + room_for(&now, reach, b)).unwrap_or(u8::MAX));
+                (0..=most).rev().filter_map(move |j| {
+                    let mut way = now;
+                    way.hybrid_phyrexian[i] -= j;
+                    (0..j).all(|_| way.add_hybrid((a, b))).then_some(way)
                 })
             })
             .collect();
@@ -7208,37 +7244,70 @@ fn finish(
     player: PlayerId,
     card: ObjectId,
     def: &CardDef,
-    mut cost: ManaCost,
+    cost: ManaCost,
     targets: &[Target],
     announced: Option<&Obj>,
     covered: &mut dyn FnMut(ManaCost, u8) -> bool,
 ) -> bool {
-    cost = phyrexian_with_life(cx, player, cost, 0, Some(CostFor::Spell));
-    // A face cast from the hand (an Adventure, an Omen, a half, a back face) is judged as that face (CR 715.4, 720.3a,
-    // 709.3, 712.8a).
-    change_any(cx, &available.changers, player, Costed::Spell(card), cost, face_of(cx, card, def), targets, announced, covered)
+    phyrexian_with_life(cx, player, cost, 0, Some(CostFor::Spell), &mut |cost, _| {
+        // A face cast from the hand (an Adventure, an Omen, a half, a back face) is judged as that face (CR 715.4, 720.3a,
+        // 709.3, 712.8a).
+        change_any(cx, &available.changers, player, Costed::Spell(card), cost, face_of(cx, card, def), targets, announced, &mut *covered)
+    })
 }
 
-/// `cost` with as many of its Phyrexian symbols paid with 2 life each as `player`'s life total allows beside `other_life`
-/// the rest of the cost pays (CR 107.4f, 119.4: a payment of life the life total covers, down to 0), and the others paid
-/// with their color: the least mana it could be announced to cost (advice; `announce_life` asks the real choice). `paid` is
-/// what the cost is paid for (`payable_life_for`).
-fn phyrexian_with_life(cx: &Cx, player: PlayerId, mut cost: ManaCost, other_life: u32, paid: Option<CostFor>) -> ManaCost {
-    if cost.phyrexian == [0; 5] {
-        return cost;
+/// Whether `f` holds for `cost` with as many of its Phyrexian symbols paid with 2 life each as `player`'s life total allows
+/// beside `other_life` the rest of the cost pays (CR 107.4f, 119.4: a payment of life the life total covers, down to 0),
+/// and the others paid with mana - a Phyrexian symbol with its color's, a hybrid Phyrexian one with either color's (its
+/// two-color hybrid symbol): the least mana it could be announced to cost (advice; `announce_life` asks the real choice),
+/// with the life its symbols take. Paying more of them with life never asks more mana, so only which are paid with life is
+/// open: where the life covers some but not all and they are not all alike, each choice of how many of each kind is tried,
+/// and `f` holds if it holds for one. `paid` is what the cost is paid for (`payable_life_for`).
+fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u32, paid: Option<CostFor>, f: &mut dyn FnMut(ManaCost, u32) -> bool) -> bool {
+    if !cost.has_phyrexian() {
+        return f(cost, 0);
     }
-    let mut life = i64::from(payable_life_for(cx, player, paid)) - i64::from(other_life);
-    for (i, n) in cost.phyrexian.into_iter().enumerate() {
-        for _ in 0..n {
-            if life >= 2 {
-                life -= 2;
-            } else {
-                cost.symbols[Color::ALL[i].mana() as usize] += 1;
+    let life = i64::from(payable_life_for(cx, player, paid)) - i64::from(other_life);
+    let total = cost.phyrexian_symbols();
+    let with_life = (life.max(0) / 2).min(i64::from(total)) as u32;
+    // How many symbols of each kind: the five colors' Phyrexian symbols, then the ten pairs' hybrid ones.
+    let counts: [u32; 15] = std::array::from_fn(|k| if k < 5 { cost.phyrexian[k] } else { u32::from(cost.hybrid_phyrexian[k - 5]) });
+    // The cost once `life_of` of each kind are paid with life and the rest with mana; none where the hybrid symbols they
+    // become would not fit its slots (`ManaCost::add_hybrid`).
+    let announced = |life_of: &[u32; 15]| -> Option<ManaCost> {
+        let mut out = cost;
+        for c in 0..5 {
+            out.symbols[Color::ALL[c].mana() as usize] += counts[c] - life_of[c];
+        }
+        out.phyrexian = [0; 5];
+        out.hybrid_phyrexian = [0; 10];
+        for i in 0..10 {
+            for _ in 0..counts[5 + i] - life_of[5 + i] {
+                if !out.add_hybrid(ManaCost::hybrid_phyrexian_pair(i)) {
+                    return None;
+                }
             }
         }
+        Some(out)
+    };
+    let kinds = counts.iter().filter(|&&n| n > 0).count();
+    if with_life == 0 || with_life == total || kinds == 1 {
+        let life_of: [u32; 15] = std::array::from_fn(|k| if with_life == 0 { 0 } else { counts[k].min(with_life) });
+        return announced(&life_of).is_some_and(|c| f(c, 2 * with_life));
     }
-    cost.phyrexian = [0; 5];
-    cost
+    // Each split of `left` symbols paid with life among the kinds from `k` on.
+    fn split(counts: &[u32; 15], k: usize, left: u32, life_of: &mut [u32; 15], each: &mut dyn FnMut(&[u32; 15]) -> bool) -> bool {
+        if k == 15 {
+            return left == 0 && each(life_of);
+        }
+        let rest: u32 = counts[k + 1..].iter().sum();
+        let least = left.saturating_sub(rest);
+        (least..=counts[k].min(left)).rev().any(|here| {
+            life_of[k] = here;
+            split(counts, k + 1, left - here, life_of, each)
+        })
+    }
+    split(&counts, 0, with_life, &mut [0; 15], &mut |life_of| announced(life_of).is_some_and(|c| f(c, 2 * with_life)))
 }
 
 /// Whether `player` could pay `cost` from the mana pool and what the mana abilities they could activate add (advice,
@@ -7674,7 +7743,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
             // are, judged exactly, as whether the card can be played at all asks (owner ruling 2026-11-27).
             let worked_out = unstated && lands_only && worked_out_yields(cx, id, player, ability, index, by, &mut worked);
             if unstated && !worked_out
-                || cost.mana.phyrexian != [0; 5]
+                || cost.mana.has_phyrexian()
                 || cost.mana.twobrid != [0; 5]
                 || def.cost.permanents.is_some_and(|p| p.tapped)
                 // A way of paying chosen as it is activated that has mana of its own or taps permanents (as the cost's own does)
@@ -9339,8 +9408,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 // Its Phyrexian symbols paid with life where the life total allows, beside the life the cost pays
                 // (CR 107.4f, 601.2b by way of 602.2b, 116.2b), as the activation announces them (`announce_life`).
                 let judge = |cost: ManaCost, life: u32| {
-                    let cost = phyrexian_with_life(cx, player, cost, life, activating(def));
-                    a.covers_for(&any.view(&cost), &payment)
+                    phyrexian_with_life(cx, player, cost, life, activating(def), &mut |cost, _| a.covers_for(&any.view(&cost), &payment))
                 };
                 if def.special_action {
                     // Its own cost changes, each way a reduction by hybrid mana could be split (CR 118.7e) and the hybrid
@@ -9364,10 +9432,10 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                     let life = life + d.life;
                     let own = own_ways_of_paying(cx, player, id, ability, by, def, targets);
                     let proposed = owed.plus(&own);
-                    let announced = phyrexian_with_life(cx, player, proposed, life, activating(def));
-                    let with_color = announced.symbols.iter().sum::<u32>() - proposed.symbols.iter().sum::<u32>();
-                    let life = life + 2 * (proposed.phyrexian.iter().sum::<u32>() - with_color);
-                    change_any_announced(cx, &d, &a.changers, player, costed, announced, None, targets, None, &own, &mut |c, least| judge(at_least(c, least), life))
+                    phyrexian_with_life(cx, player, proposed, life, activating(def), &mut |announced, paid| {
+                        let life = life + paid;
+                        change_any_announced(cx, &d, &a.changers, player, costed, announced, None, targets, None, &own, &mut |c, least| judge(at_least(c, least), life))
+                    })
                 }
             };
             // The total cost is determined once the targets are announced (CR 601.2c, 601.2f, 602.2b), so a change that reads
@@ -14473,10 +14541,11 @@ fn announce_twobrids_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: 
             .find(|&mask| {
                 let generic: Vec<bool> = (0..n).map(|i| mask & (1 << i) != 0).collect();
                 let mut rest = cost.with_twobrids_paid(&generic);
-                // Phyrexian symbols are announced next; the advice reads them as their color.
+                // Phyrexian symbols are announced next; the advice reads them as their color, a hybrid one as its two.
                 for (i, k) in std::mem::take(&mut rest.phyrexian).into_iter().enumerate() {
                     rest.symbols[Color::ALL[i].mana() as usize] += k;
                 }
+                rest.hybrid_phyrexian_as_mana();
                 match costed {
                     Some(costed) => change_any(cx, &changers, player, costed, rest, None, &[], None, &mut |total, least| {
                         announcement_affordable(cx, player, source, &any.view(&at_least(total, least)), purpose)
@@ -14732,6 +14801,17 @@ fn on_announced(on: &mut ManaCost, before: &ManaCost, after: &ManaCost, halves: 
         on.twobrid[c] -= twobrid;
         on.phyrexian[c] -= phyrexian;
     }
+    // A hybrid Phyrexian symbol announced as mana is its two-color hybrid symbol of `on`'s (CR 107.4f).
+    let count = |cost: &ManaCost, pair: (Mana, Mana)| cost.hybrid.iter().filter(|h| **h == Some(pair)).count() as u32;
+    for i in 0..10 {
+        let announced = on.hybrid_phyrexian[i].min(before.hybrid_phyrexian[i] - after.hybrid_phyrexian[i]);
+        let pair = ManaCost::hybrid_phyrexian_pair(i);
+        let gained = count(after, pair).saturating_sub(count(before, pair));
+        for _ in 0..gained.min(u32::from(announced)) {
+            on.add_hybrid(pair);
+        }
+        on.hybrid_phyrexian[i] -= announced;
+    }
     for &(pair, half) in halves {
         if let Some(slot) = on.hybrid.iter().position(|h| *h == Some(pair)) {
             on.hybrid[slot] = None;
@@ -14742,7 +14822,9 @@ fn on_announced(on: &mut ManaCost, before: &ManaCost, after: &ManaCost, halves: 
 
 /// Announces which Phyrexian symbols are paid with 2 life (CR 107.4f, 601.2b), as the C# engine's prompt: a choice of
 /// up to as many as the life total covers, cheapest first. The symbols not paid with life become colored mana in
-/// `cost`. Returns the life to pay with the rest of the cost. `any`: what mana may pay it (CR 609.4b), which
+/// `cost`, a hybrid Phyrexian one its two-color hybrid symbol, whose color is then chosen as any hybrid symbol's is (as the
+/// mana pays it, or announced where a reduction meets it, `announce_hybrids`). Returns the life to pay with the rest of the
+/// cost, 2 for each symbol of either kind (what compleated reads, `Event::PaidPhyrexianLife`). `any`: what mana may pay it (CR 609.4b), which
 /// the advice of how few to pay with life reads. `paid` is what the cost is paid for (`payable_life_for`).
 ///
 /// A choice of modes holds at most `PAGE` of them (its indices are a byte), and a cost can hold more Phyrexian symbols
@@ -14755,20 +14837,38 @@ fn announce_life(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut Man
 
 fn announce_life_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut ManaCost, any: AnyMana, paid: Option<CostFor>, purpose: Option<Paying>) -> R<u32> {
     const PAGE: usize = u8::MAX as usize;
-    let mut symbols: Vec<Color> = Vec::new();
+    // Each symbol, as the label that pays it with life: the Phyrexian symbols of one color in WUBRG order, then the hybrid
+    // ones in the order the rules list them (`HYBRID_PHYREXIAN`).
+    let mut symbols: Vec<Label> = Vec::new();
     for (i, &n) in cost.phyrexian.iter().enumerate() {
         for _ in 0..n {
-            symbols.push(Color::ALL[i]);
+            symbols.push(Label::PayLife(Color::ALL[i]));
         }
     }
-    // The cost with the symbols not paid with life as their colors' mana (CR 107.4f).
-    let with_colors = |with_life: &[bool]| {
-        let mut rest = *cost;
-        for (c, _) in symbols.iter().zip(with_life).filter(|(_, life)| !**life) {
-            rest.symbols[c.mana() as usize] += 1;
+    for (&(a, b), &n) in HYBRID_PHYREXIAN.iter().zip(&cost.hybrid_phyrexian) {
+        for _ in 0..n {
+            symbols.push(Label::PayLifeHybrid(a, b));
         }
+    }
+    // The cost with the symbols not paid with life as mana (CR 107.4f): a Phyrexian symbol its color's, a hybrid one either
+    // of its colors' - the two-color hybrid symbol, paid as any other is. None where those would not fit the cost's six
+    // hybrid slots (`ManaCost::add_hybrid`, more than any printed cost comes to): such an announcement can't be paid.
+    let with_colors = |with_life: &[bool]| -> Option<ManaCost> {
+        let mut rest = *cost;
         rest.phyrexian = [0; 5];
-        rest
+        rest.hybrid_phyrexian = [0; 10];
+        for (label, _) in symbols.iter().zip(with_life).filter(|(_, life)| !**life) {
+            match *label {
+                Label::PayLife(c) => rest.symbols[c.mana() as usize] += 1,
+                Label::PayLifeHybrid(a, b) => {
+                    if !rest.add_hybrid((a.mana(), b.mana())) {
+                        return None;
+                    }
+                }
+                _ => {}
+            }
+        }
+        Some(rest)
     };
     let have = payable_life_for(cx, player, paid).max(0) as u32;
     let mut with_life = vec![false; symbols.len()];
@@ -14785,14 +14885,13 @@ fn announce_life_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut
             .find(|&k| {
                 let mut trial = with_life.clone();
                 trial[page.start..page.start + k as usize].fill(true);
-                let rest = with_colors(&trial);
-                announcement_affordable(cx, player, source, &any.view(&rest), purpose)
+                with_colors(&trial).is_some_and(|rest| announcement_affordable(cx, player, source, &any.view(&rest), purpose))
             })
             .map(|k| (0..k).collect())
             .unwrap_or_default();
         let ask = RequestKind::ChooseModes {
             source,
-            modes: symbols[page.clone()].iter().map(|&c| Label::PayLife(c)).collect(),
+            modes: symbols[page.clone()].to_vec(),
             eligible: (0..page.len() as u8).collect(),
             count: 0,
             at_most: most,
@@ -14810,7 +14909,9 @@ fn announce_life_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut
             life += 2;
         }
     }
-    *cost = with_colors(&with_life);
+    // Hybrid Phyrexian symbols announced as mana past the cost's six hybrid slots can't be paid: the announcement is taken
+    // back (KI-181; no printed cost comes to it).
+    *cost = with_colors(&with_life).ok_or(Stop::Cancel)?;
     Ok(life)
 }
 
@@ -15525,7 +15626,7 @@ fn activate(
 fn own_ways_of_paying(cx: &Cx, player: PlayerId, source: ObjectId, ability: AbilityRef, by: Option<Linked>, def: &ActivatedDef, targets: &[Target]) -> ManaCost {
     let Some(change) = def.cost_change else { return ManaCost::ZERO };
     let more = change(cx, &Asker { instance: None, source, controller: player, by, spell: false }, Costed::Ability(source, ability, by), targets).more;
-    ManaCost { phyrexian: more.phyrexian, twobrid: more.twobrid, ..ManaCost::ZERO }
+    ManaCost { phyrexian: more.phyrexian, twobrid: more.twobrid, hybrid_phyrexian: more.hybrid_phyrexian, ..ManaCost::ZERO }
 }
 
 /// The first step of activating an ability (CR 602.2a): the player announces it, and if `source` is a card in a hidden zone
@@ -17479,7 +17580,7 @@ fn mana_cost_spending(q: &dyn Query, cx: &Cx, player: PlayerId, spell: ObjectId)
 /// a type of mana is asked for by - a Phyrexian one too, which is one mana of its color once it is announced as paid with
 /// mana rather than 2 life (CR 107.4f, 601.2b; `on_announced` follows it) - or an {X} whose mana may be restricted.
 fn any_type_part(on: &ManaCost) -> bool {
-    on.symbols != [0; 6] || on.hybrid.iter().any(Option::is_some) || on.twobrid != [0; 5] || on.phyrexian != [0; 5] || on.x > 0
+    on.symbols != [0; 6] || on.hybrid.iter().any(Option::is_some) || on.twobrid != [0; 5] || on.has_phyrexian() || on.x > 0
 }
 
 /// A face's mana cost `cost` as the share of a total such a rule reaches is judged by the advice (CR 609.4b): a Phyrexian
@@ -17501,6 +17602,8 @@ fn mana_cost_share_judged(cx: &Cx, player: PlayerId, card: ObjectId, face: &Card
     for (i, n) in std::mem::take(&mut on.phyrexian).into_iter().enumerate() {
         on.symbols[Color::ALL[i].mana() as usize] += n;
     }
+    // A hybrid Phyrexian symbol announced as mana is its two-color hybrid symbol.
+    on.hybrid_phyrexian_as_mana();
     (lets, on)
 }
 
@@ -17721,6 +17824,17 @@ fn uncovered(pool: &ManaPool, owed: &ManaCost) -> ManaCost {
         left[i] -= take;
         *n -= take;
     }
+    // A hybrid Phyrexian symbol by either of its colors.
+    if out.hybrid_phyrexian != [0; 10] {
+        for (i, n) in out.hybrid_phyrexian.iter_mut().enumerate() {
+            let (a, b) = ManaCost::hybrid_phyrexian_pair(i);
+            for m in [a, b] {
+                let take = (*n).min(u8::try_from(left[m as usize]).unwrap_or(u8::MAX));
+                left[m as usize] -= u32::from(take);
+                *n -= take;
+            }
+        }
+    }
     // X's part, by the mana that may pay it (CR 107.3, 601.2h); then the rest of the generic mana by what is left over.
     for mana in Mana::ALL {
         while out.x_part() > 0 && out.x_mana.may_pay(mana) && left[mana as usize] > 0 {
@@ -17756,6 +17870,11 @@ pub(crate) fn ways(pool: &ManaPool, owed: &ManaCost) -> Ways {
     for (color, n) in std::mem::take(&mut owed.phyrexian).into_iter().enumerate() {
         let mana = &mut owed.symbols[Color::ALL[color].mana() as usize];
         *mana += n;
+    }
+    // A hybrid Phyrexian symbol only with either of its colors (CR 107.4f), as its hybrid symbol; one past the cost's hybrid
+    // slots is left to the payer to pay.
+    if owed.hybrid_phyrexian != [0; 10] && !owed.hybrid_phyrexian_as_mana() {
+        return Ways::Many;
     }
     if owed.twobrid != [0; 5] {
         return if pool_pays(pool, &owed, 0, AnyMana::No) { Ways::Many } else { Ways::None };
@@ -18482,7 +18601,7 @@ pub(crate) fn pay_mana_with(cx: &mut Cx, player: PlayerId, source: ObjectId, tot
 /// Costs stay locked if a taxing permanent leaves while mana is being made.
 pub(crate) fn pay_attack_costs(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: ManaCost, fixed: &[static_rules::LockedAttackPayment], attackers: &[ObjectId]) -> R<()> {
     if fixed.is_empty() { return pay_mana_with(cx, player, source, total, &Helpers { attackers, ..Helpers::NONE }).map(|_| ()); }
-    let life = if total.phyrexian != [0; 5] { announce_life(cx, player, source, &mut total, AnyMana::No, None)? } else { 0 };
+    let life = if total.has_phyrexian() { announce_life(cx, player, source, &mut total, AnyMana::No, None)? } else { 0 };
     if total.twobrid != [0; 5] { announce_twobrids(cx, player, source, &mut total, AnyMana::No)?; }
     if !can_pay_life_for(cx, player, life, None) { return Err(Stop::Cancel); }
     let helpers = Helpers { attackers, ..Helpers::NONE };
@@ -18734,7 +18853,7 @@ fn pay_mana_inner(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: Ma
     // ability's symbols are announced as it is proposed (CR 118.13a, 601.2b), and a cost paid as one resolves announces its
     // own (`pay_announced`, CR 118.13b). A payment that is neither for a cast nor for an activation is what reaches here
     // with one, so no ban on paying life to cast or activate (`payable_life_for`) applies to it.
-    let life = if total.phyrexian != [0; 5] { announce_life_for(cx, player, source, &mut total, helpers.any, None, Some(helpers.purpose))? } else { 0 };
+    let life = if total.has_phyrexian() { announce_life_for(cx, player, source, &mut total, helpers.any, None, Some(helpers.purpose))? } else { 0 };
     // A monocolored hybrid symbol not yet announced (a cost changed after the announcement) is announced now, as the cost
     // is paid (CR 118.13b).
     if total.twobrid != [0; 5] {
@@ -19542,8 +19661,8 @@ pub fn activate_mana_ability_of(cx: &mut Cx, player: PlayerId, source: ObjectId,
 }
 
 /// Whether `pool` pays `owed` now, however its symbols that can be paid in more than one way are paid (CR 118.13): each
-/// Phyrexian symbol with its color or 2 life, at most `life_room` life between them (CR 107.4f), and each monocolored hybrid
-/// symbol with its color or {2} (CR 107.4e). Symbols of one kind and color are alike, so each choice is how many of them
+/// Phyrexian symbol with its color or 2 life, a hybrid one with either color or 2 life, at most `life_room` life between
+/// them (CR 107.4f), and each monocolored hybrid symbol with its color or {2} (CR 107.4e). Symbols of one kind and color are alike, so each choice is how many of them
 /// are paid each way. `any`: the payer may spend mana as though it were mana of any color or type for it (CR 609.4b), so once
 /// those symbols are announced each one it covers is paid with any mana (`AnyMana::view`), as `pay_mana_used` pays it.
 pub(crate) fn pool_pays(pool: &ManaPool, owed: &ManaCost, life_room: i32, any: AnyMana) -> bool {
@@ -19553,7 +19672,9 @@ pub(crate) fn pool_pays(pool: &ManaPool, owed: &ManaCost, life_room: i32, any: A
 fn pool_announcements_pay(owed: &ManaCost, life_room: i32, any: AnyMana, pays: &impl Fn(&ManaCost) -> bool) -> bool {
     fn go(rest: ManaCost, life_room: i32, any: AnyMana, at: usize, pays: &impl Fn(&ManaCost) -> bool) -> bool {
         if at == 10 {
-            return pays(&any.view(&rest));
+            // Then each pair's hybrid Phyrexian symbols (CR 107.4f): how many are paid with 2 life, the rest with mana of
+            // either color, as their two-color hybrid symbols.
+            return if rest.hybrid_phyrexian == [0; 10] { pays(&any.view(&rest)) } else { go_hybrid(rest, life_room, any, 0, pays) };
         }
         let (color, phyrexian) = (at % 5, at < 5);
         let n = if phyrexian { rest.phyrexian[color] } else { rest.twobrid[color] };
@@ -19573,6 +19694,18 @@ fn pool_announcements_pay(owed: &ManaCost, life_room: i32, any: AnyMana, pays: &
             room >= 0 && go(next, room, any, at + 1, pays)
         })
     }
+    fn go_hybrid(rest: ManaCost, life_room: i32, any: AnyMana, pair: usize, pays: &impl Fn(&ManaCost) -> bool) -> bool {
+        if pair == 10 {
+            return pays(&any.view(&rest));
+        }
+        let n = rest.hybrid_phyrexian[pair];
+        (0..=n).any(|life| {
+            let mut next = rest;
+            next.hybrid_phyrexian[pair] = 0;
+            let room = life_room - 2 * life as i32;
+            room >= 0 && (0..n - life).all(|_| next.add_hybrid(ManaCost::hybrid_phyrexian_pair(pair))) && go_hybrid(next, room, any, pair + 1, pays)
+        })
+    }
     go(*owed, life_room, any, 0, pays)
 }
 
@@ -19580,7 +19713,7 @@ fn pool_announcements_pay(owed: &ManaCost, life_room: i32, any: AnyMana, pays: &
 /// paid with its color or 2 life, immediately before the cost is paid (CR 118.13b, 107.4f), and the life they take is paid
 /// with the rest. A choice of more life than the payer can pay gives the payment up, to be asked again.
 fn pay_announced(cx: &mut Cx, payer: PlayerId, source: ObjectId, with: &[ObjectId], cost: &Cost, mut total: ManaCost, mut life: u32, x: u32, purpose: Paying) -> R<u32> {
-    if total.phyrexian != [0; 5] {
+    if total.has_phyrexian() {
         life += announce_life_for(cx, payer, source, &mut total, AnyMana::No, None, Some(purpose))?;
         if !rest_payable(cx, payer, 0, life, None) {
             return Err(Stop::Cancel);

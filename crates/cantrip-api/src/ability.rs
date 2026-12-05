@@ -233,6 +233,14 @@ const fn parse_symbols(symbols: &str) -> (ManaCost, bool) {
                     hybrid += 1;
                 }
             }
+            5 => {
+                // A hybrid Phyrexian symbol, {G/U/P} (CR 107.4f).
+                assert!(b[inner.0 + 1] == b'/' && b[inner.0 + 3] == b'/' && b[inner.0 + 4] == b'P', "an unknown mana symbol");
+                let Some(at) = hybrid_phyrexian_index(color_of(b[inner.0]), color_of(b[inner.0 + 2])) else {
+                    panic!("a hybrid Phyrexian symbol is two colors")
+                };
+                c.hybrid_phyrexian[at] += 1;
+            }
             _ => panic!("an unknown mana symbol"),
         }
         i = j + 1;
@@ -249,6 +257,17 @@ const fn mana_of(symbol: u8) -> Mana {
         b'G' => Mana::G,
         b'C' => Mana::C,
         _ => panic!("an unknown mana symbol"),
+    }
+}
+
+const fn color_of(symbol: u8) -> Color {
+    match symbol {
+        b'W' => Color::White,
+        b'U' => Color::Blue,
+        b'B' => Color::Black,
+        b'R' => Color::Red,
+        b'G' => Color::Green,
+        _ => panic!("a hybrid Phyrexian symbol is two colors"),
     }
 }
 

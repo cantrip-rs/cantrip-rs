@@ -1545,6 +1545,11 @@ impl Cost {
             c.mana.twobrid[i] += other.mana.twobrid[i];
             i += 1;
         }
+        let mut i = 0;
+        while i < 10 {
+            c.mana.hybrid_phyrexian[i] += other.mana.hybrid_phyrexian[i];
+            i += 1;
+        }
         c.mana.x += other.mana.x;
         c.waterbend.generic += other.waterbend.generic;
         c.waterbend.x += other.waterbend.x;

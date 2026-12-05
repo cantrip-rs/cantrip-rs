@@ -269,7 +269,8 @@ struct Source {
 }
 
 /// The symbols a cost owes, each with the kinds of mana that pay it - colored, hybrid, two-or-generic ({2/W}: its color,
-/// preferred to two generic) and Phyrexian (its color: life is the engine's other answer) - and how much generic.
+/// preferred to two generic), Phyrexian (its color: life is the engine's other answer) and hybrid Phyrexian (either
+/// color) - and how much generic.
 fn owed_symbols(owed: &ManaCost) -> (Vec<Vec<Mana>>, u32) {
     let mut symbols: Vec<Vec<Mana>> = Vec::new();
     for m in Mana::ALL {
@@ -282,6 +283,12 @@ fn owed_symbols(owed: &ManaCost) -> (Vec<Vec<Mana>>, u32) {
     for (i, &n) in owed.twobrid.iter().enumerate().chain(owed.phyrexian.iter().enumerate()) {
         for _ in 0..n {
             symbols.push(vec![colors[i]]);
+        }
+    }
+    // A hybrid Phyrexian symbol (CR 107.4f): either of its colors, as its hybrid symbol.
+    for (&(a, b), &n) in HYBRID_PHYREXIAN.iter().zip(&owed.hybrid_phyrexian) {
+        for _ in 0..n {
+            symbols.push(vec![a.mana(), b.mana()]);
         }
     }
     (symbols, owed.generic)

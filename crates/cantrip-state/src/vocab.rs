@@ -375,9 +375,39 @@ impl Default for XMana {
     }
 }
 
-/// A mana cost (CR 202): generic, and a count of each colored symbol; hybrid, monocolored hybrid, Phyrexian and {X}
-/// symbols, and snow-source requirements ({S}, CR 107.4h), which are not mana types.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
+/// The ten hybrid Phyrexian symbols (CR 107.4), by the pair of colors each is, in the order the rules list them: {W/U/P},
+/// {W/B/P}, {U/B/P}, {U/R/P}, {B/R/P}, {B/G/P}, {R/G/P}, {R/W/P}, {G/W/P}, {G/U/P}. `ManaCost::hybrid_phyrexian` counts
+/// each by its place here, and a symbol is written with its colors in this order.
+pub const HYBRID_PHYREXIAN: [(Color, Color); 10] = [
+    (Color::White, Color::Blue),
+    (Color::White, Color::Black),
+    (Color::Blue, Color::Black),
+    (Color::Blue, Color::Red),
+    (Color::Black, Color::Red),
+    (Color::Black, Color::Green),
+    (Color::Red, Color::Green),
+    (Color::Red, Color::White),
+    (Color::Green, Color::White),
+    (Color::Green, Color::Blue),
+];
+
+/// The place in `HYBRID_PHYREXIAN` of the hybrid Phyrexian symbol of these two colors, in either order; none for one color
+/// twice.
+pub const fn hybrid_phyrexian_index(a: Color, b: Color) -> Option<usize> {
+    let mut i = 0;
+    while i < HYBRID_PHYREXIAN.len() {
+        let (x, y) = HYBRID_PHYREXIAN[i];
+        if (x as u8 == a as u8 && y as u8 == b as u8) || (x as u8 == b as u8 && y as u8 == a as u8) {
+            return Some(i);
+        }
+        i += 1;
+    }
+    None
+}
+
+/// A mana cost (CR 202): generic, and a count of each colored symbol; hybrid, monocolored hybrid, Phyrexian, hybrid
+/// Phyrexian and {X} symbols, and snow-source requirements ({S}, CR 107.4h), which are not mana types.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub struct ManaCost {
     pub generic: u32,
     /// {S} symbols: each requires one mana of any type produced by a snow source (CR 107.4h).
@@ -403,10 +433,81 @@ pub struct ManaCost {
     /// instead of mana (convoke, delve, improvise): each could pay either, and X's is the part fewer kinds of mana may pay,
     /// so that is never worse for the payer (Drain Life's ruling: "Cost reducers can be used to reduce the X part").
     pub not_x: u32,
+    /// Hybrid Phyrexian symbols (CR 107.4f) of each pair of colors, by their place in `HYBRID_PHYREXIAN`: each paid with
+    /// one mana of either color or 2 life, which is announced as the cost is (CR 601.2b, `announce_life`); one announced
+    /// as mana becomes that two-color hybrid symbol (`hybrid`). Each counts 1 toward the mana value (CR 202.3g) and is
+    /// both its colors (CR 107.4f, 202.2d). A byte each: a cost is copied on every judgement of a payment, and only a mana
+    /// cost printed with one has them - one symbol on each such card, and nothing adds more (KI-181).
+    pub hybrid_phyrexian: [u8; 10],
+}
+
+/// As the derived form would write it, with `hybrid_phyrexian` only where the cost has such a symbol: a cost without one
+/// reads as it always has, wherever its words are kept (a label's name, a log).
+impl fmt::Debug for ManaCost {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let mut s = f.debug_struct("ManaCost");
+        s.field("generic", &self.generic)
+            .field("snow", &self.snow)
+            .field("symbols", &self.symbols)
+            .field("hybrid", &self.hybrid)
+            .field("twobrid", &self.twobrid)
+            .field("phyrexian", &self.phyrexian)
+            .field("x", &self.x)
+            .field("x_mana", &self.x_mana)
+            .field("not_x", &self.not_x);
+        if self.hybrid_phyrexian != [0; 10] {
+            s.field("hybrid_phyrexian", &self.hybrid_phyrexian);
+        }
+        s.finish()
+    }
 }
 
 impl ManaCost {
-    pub const ZERO: ManaCost = ManaCost { generic: 0, snow: 0, symbols: [0; 6], hybrid: [None; 6], twobrid: [0; 5], phyrexian: [0; 5], x: 0, x_mana: XMana::ANY, not_x: 0 };
+    pub const ZERO: ManaCost =
+        ManaCost { generic: 0, snow: 0, symbols: [0; 6], hybrid: [None; 6], twobrid: [0; 5], phyrexian: [0; 5], x: 0, x_mana: XMana::ANY, not_x: 0, hybrid_phyrexian: [0; 10] };
+
+    /// How many Phyrexian symbols it has (CR 107.4f, 107.4g: any of the fifteen), each paid with mana or 2 life: of one
+    /// color and hybrid ones alike.
+    pub fn phyrexian_symbols(&self) -> u32 {
+        self.phyrexian.iter().sum::<u32>() + self.hybrid_phyrexian.iter().map(|&n| u32::from(n)).sum::<u32>()
+    }
+
+    /// Whether it has a Phyrexian symbol of any kind still to be announced (CR 107.4f, 601.2b).
+    pub fn has_phyrexian(&self) -> bool {
+        self.phyrexian != [0; 5] || self.hybrid_phyrexian != [0; 10]
+    }
+
+    /// The two-color hybrid symbol a hybrid Phyrexian symbol is paid as once it is announced as mana (CR 107.4f, 601.2b):
+    /// one mana of either of its colors, the place `i` in `HYBRID_PHYREXIAN`.
+    pub fn hybrid_phyrexian_pair(i: usize) -> (Mana, Mana) {
+        let (a, b) = HYBRID_PHYREXIAN[i];
+        (a.mana(), b.mana())
+    }
+
+    /// A two-color hybrid symbol added in the first free slot (CR 107.4e): a hybrid Phyrexian symbol announced as mana.
+    /// Whether it fit: a cost holds six hybrid symbols, more than any printed cost with a hybrid Phyrexian symbol comes to
+    /// (none of them has another hybrid symbol, and no cost change adds one to them; KI-181).
+    pub fn add_hybrid(&mut self, pair: (Mana, Mana)) -> bool {
+        match self.hybrid.iter().position(Option::is_none) {
+            Some(slot) => {
+                self.hybrid[slot] = Some(pair);
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// The cost with its hybrid Phyrexian symbols paid with mana (CR 107.4f): each the two-color hybrid symbol of its
+    /// colors. Whether they all fit (`add_hybrid`).
+    pub fn hybrid_phyrexian_as_mana(&mut self) -> bool {
+        let mut fit = true;
+        for (i, n) in std::mem::take(&mut self.hybrid_phyrexian).into_iter().enumerate() {
+            for _ in 0..n {
+                fit &= self.add_hybrid(ManaCost::hybrid_phyrexian_pair(i));
+            }
+        }
+        fit
+    }
 
     /// The cost with `x_mana` restricting what pays its X, once announced (`plus_x`): what generic mana it has now is not X's.
     pub fn with_x_mana(mut self, x_mana: XMana) -> ManaCost {
@@ -539,14 +640,16 @@ impl ManaCost {
     }
 
     /// Its mana symbols that are any of `colors` (CR 107.4, 202.2), what "devotion to [color 1] and [color 2]" counts (CR
-    /// 700.5: symbols that are "[color 1], [color 2], or both colors"): a hybrid symbol of two of them ({W/B}) once, numeric
-    /// symbols and other colors' not.
+    /// 700.5: symbols that are "[color 1], [color 2], or both colors"): a hybrid symbol of two of them ({W/B}, {W/B/P})
+    /// once, numeric symbols and other colors' not.
     pub fn symbols_among(&self, colors: ColorSet) -> u32 {
         let among = |mana: Mana| colors.iter().any(|c| c.mana() == mana);
         colors.iter().map(|c| c.mana() as usize).map(|i| self.symbols[i] + self.phyrexian[i] + self.twobrid[i]).sum::<u32>()
             + self.hybrid.iter().flatten().filter(|(a, b)| among(*a) || among(*b)).count() as u32
+            + HYBRID_PHYREXIAN.iter().zip(self.hybrid_phyrexian).filter(|((a, b), _)| colors.has(*a) || colors.has(*b)).map(|(_, n)| u32::from(n)).sum::<u32>()
     }
 
+    /// Each Phyrexian symbol counts 1, a hybrid Phyrexian one too (CR 202.3g).
     pub fn mana_value(&self) -> u32 {
         self.generic
             + self.snow
@@ -554,6 +657,7 @@ impl ManaCost {
             + self.hybrid.iter().flatten().count() as u32
             + 2 * self.twobrid.iter().sum::<u32>()
             + self.phyrexian.iter().sum::<u32>()
+            + self.hybrid_phyrexian.iter().map(|&n| u32::from(n)).sum::<u32>()
     }
 
     pub fn is_zero(&self) -> bool {
@@ -703,6 +807,9 @@ impl ManaCost {
             sum.phyrexian[i] += other.phyrexian[i];
             sum.twobrid[i] += other.twobrid[i];
         }
+        for i in 0..10 {
+            sum.hybrid_phyrexian[i] += other.hybrid_phyrexian[i];
+        }
         for pair in other.hybrid.iter().flatten() {
             if let Some(slot) = sum.hybrid.iter().position(|h| h.is_none()) {
                 sum.hybrid[slot] = Some(*pair);
@@ -712,8 +819,8 @@ impl ManaCost {
     }
 
     /// The cost paid `n` times over, each symbol `n` times (CR 603.12a: "you may pay {G} up to three times" is {G}{G} paid
-    /// twice). `None` when the result does not fit the cost's shape: more {X} symbols than a byte counts, or more hybrid
-    /// symbols than its slots hold. Never a smaller cost than `n` payments.
+    /// twice). `None` when the result does not fit the cost's shape: more {X} symbols, or hybrid Phyrexian symbols of one
+    /// pair, than a byte counts, or more hybrid symbols than its slots hold. Never a smaller cost than `n` payments.
     pub fn times(&self, n: u32) -> Option<ManaCost> {
         let mut out = ManaCost { generic: self.generic * n, snow: self.snow * n, not_x: self.not_x * n, x: u8::try_from(u32::from(self.x) * n).ok()?, hybrid: [None; 6], ..*self };
         for i in 0..6 {
@@ -722,6 +829,9 @@ impl ManaCost {
         for i in 0..5 {
             out.phyrexian[i] = self.phyrexian[i] * n;
             out.twobrid[i] = self.twobrid[i] * n;
+        }
+        for i in 0..10 {
+            out.hybrid_phyrexian[i] = u8::try_from(u32::from(self.hybrid_phyrexian[i]) * n).ok()?;
         }
         let mut slot = 0;
         for _ in 0..n {
@@ -752,6 +862,12 @@ impl ManaCost {
                 set = set.with(Color::ALL[i]);
             }
         }
+        // A hybrid Phyrexian symbol is both of its colors (CR 107.4f, 202.2d).
+        for (&(a, b), &n) in HYBRID_PHYREXIAN.iter().zip(&self.hybrid_phyrexian) {
+            if n > 0 {
+                set = set.with(a).with(b);
+            }
+        }
         set
     }
 }
@@ -776,6 +892,11 @@ impl fmt::Display for ManaCost {
         for (i, &n) in self.phyrexian.iter().enumerate() {
             for _ in 0..n {
                 write!(f, "{{{}/P}}", Color::ALL[i].symbol())?;
+            }
+        }
+        for (&(a, b), &n) in HYBRID_PHYREXIAN.iter().zip(&self.hybrid_phyrexian) {
+            for _ in 0..n {
+                write!(f, "{{{}/{}/P}}", a.symbol(), b.symbol())?;
             }
         }
         for _ in 0..self.snow { f.write_str("{S}")?; }
