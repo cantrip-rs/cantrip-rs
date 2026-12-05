@@ -1,0 +1,31 @@
+# Chapter III: "an artifact card with mana cost {0} or {1}" - its actual mana cost (the ruling), compared whole. The
+# library holds Karn, Gilded Guardian ({2/W}{2/U}{2/B}{2/R}{2/G}: no generic, colored, hybrid, Phyrexian or X symbol,
+# and still not {0} or {1}), Lotus Bloom (no mana cost at all, CR 202.1b: neither {0} nor {1}, though its mana value is
+# 0, CR 202.3a) and Ornithopter ({0}): only Ornithopter may be found, and it enters the battlefield untapped (the text
+# says nothing of tapped).
+
+[Bot1 Deck]
+Urza's Saga
+Forest x6
+Forest
+Forest
+Karn, Gilded Guardian
+Lotus Bloom
+Ornithopter
+Forest x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Urza's Saga.Play
+[T5 Bot1.Main1]
+! Bot1.Search(Karn, Gilded Guardian)
+! Bot1.Search(Lotus Bloom)
+Bot1.Search(Ornithopter)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Ornithopter
+Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Graveyard = Urza's Saga

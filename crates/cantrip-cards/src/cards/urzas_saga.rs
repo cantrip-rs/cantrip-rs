@@ -20,17 +20,14 @@ fn make_construct(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// An artifact card whose mana cost is exactly {0} or {1}: no colored, colorless or hybrid symbol, no X.
+/// An artifact card whose mana cost is {0} or {1}: its actual mana cost, not its mana value (the ruling: not {U}, not
+/// {X}). The whole cost is compared, so a cost of any other symbol - snow, monocolored hybrid {2/W}, whatever is printed
+/// next - is neither. A card with no mana cost (CR 202.1b: an artifact land, Lotus Bloom) has neither either.
 fn cheap_artifact(q: &dyn Query, id: ObjectId) -> bool {
+    const ZERO: ManaCost = mana("{0}");
+    const ONE: ManaCost = mana("{1}");
     let card = q.card(q.obj(id).card);
-    let c = &card.cost;
-    card.types.has(CardType::Artifact)
-        && card.has_cost
-        && c.generic <= 1
-        && c.symbols == [0; 6]
-        && c.hybrid == [None; 6]
-        && c.phyrexian == [0; 5]
-        && c.x == 0
+    card.types.has(CardType::Artifact) && card.has_cost && (card.cost == ZERO || card.cost == ONE)
 }
 
 /// III: search for an artifact card with mana cost {0} or {1}, put it onto the battlefield, then shuffle.
