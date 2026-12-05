@@ -1,0 +1,39 @@
+# Foraging Wickermaw: "{1}: Add one mana of any color." Sunken Ruins: "{U/B}, {T}: Add {U}{U}, {U}{B}, or {B}{B}." Once
+# Bot1 begins to activate the Wickermaw's ability, that ability can't be activated again until it has resolved (CR 605.3c),
+# so the blue it will make can't pay anything while its own {1} is being paid: inside that payment the Ruins' filter is not
+# offered, since a Mountain and a Mox Ruby make only {R} and the Ruins' other ability only {C} (begun, its {U/B} could not be
+# paid). The Mountain pays the {1}, and with the Wickermaw's {U} in the pool the filter is offered and turns it into {B}{B}.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Foraging Wickermaw
+Sunken Ruins
+Island x3
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Foraging Wickermaw.Cast
+Bot1.Arrange(Island | )
+[T3 Bot1.Main1]
+Bot1.Hand.Sunken Ruins.Play
+Bot1.Battlefield.Foraging Wickermaw.Activate(Color: Blue)
+! Bot1.Battlefield.Sunken Ruins.Activate(Ability: {U/B}; Mana: short)
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = {U}
+Bot1.Battlefield.Sunken Ruins.Activate(Ability: {U/B}, {T})
+Bot1.Colors(Black; Black)
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Bot1.Battlefield.Sunken Ruins.Tapped = true
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Foraging Wickermaw.Colors = Blue

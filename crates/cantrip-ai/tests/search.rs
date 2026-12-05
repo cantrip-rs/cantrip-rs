@@ -853,6 +853,52 @@ fn a_mutated_permanents_merged_cards_are_accounted_for_in_every_world() {
     assert!(t.refused.is_empty(), "{:#?}", t.refused);
 }
 
+/// A mana ability under way can't be activated again until it has resolved (CR 605.3c). When the engine offered Foraging
+/// Wickermaw's "{1}: Add one mana of any color" to pay its own {1}, a line paying it with no choice activated it inside its
+/// own payment again and again, each activation asking the same {1} in the same run: the run's answers and the journal
+/// grew with every one, and the search ran out of memory (issue #3228). Each activation of it the scenario's player could
+/// make on the way is checked first, in milliseconds, so that a regression fails here rather than run a search away; then
+/// the scenario's requests are searched as the corpus sample searches them.
+#[test]
+fn a_mana_ability_is_not_offered_inside_its_own_payment_so_its_scenario_is_searched() {
+    let path = root().join("scenarios/lapis-lazuli-talisman-payment-sentence-state-trigger.cantrip");
+    let mut game = cantrip_script::run(&GameScript::load(&path).unwrap()).unwrap().game;
+    // Wherever the scenario's player could activate it with other mana to pay its {1} (as a searched line does), its
+    // payment offers that mana and never the ability itself.
+    let mut payments = 0;
+    for node in game.tree.path(game.at) {
+        game.goto(node);
+        let Some(request) = game.pending().cloned() else { continue };
+        let RequestKind::Priority { options } = &request.kind else { continue };
+        let wickermaw: Vec<ActionOption> = options
+            .iter()
+            .filter(|o| o.kind == ActionKind::ActivateAbility && o.source.is_some_and(|s| game.name(s) == "Foraging Wickermaw"))
+            .cloned()
+            .collect();
+        for option in &wickermaw {
+            let action = Action { color: option.color_choices.iter().next(), ..Action::of(option) };
+            game.answer(request.id, request.player, Answer::Act(action)).expect("activated");
+            // Paid from the pool with nothing to ask, where that is all the player has.
+            if let Some(RequestKind::PayCosts { source, options, .. }) = game.pending().map(|r| r.kind.clone()) {
+                let abilities = |own: bool| options.iter().any(|o| o.kind == ActionKind::ActivateAbility && (o.source == Some(source)) == own);
+                assert!(!abilities(true), "its own ability is offered to pay its {{1}}: {options:?}");
+                payments += abilities(false) as usize;
+            }
+            game.goto(node);
+        }
+    }
+    assert!(payments > 0, "the scenario's player activates Foraging Wickermaw with other mana to pay its {{1}}");
+
+    let evaluator = TractEvaluator::load(&tiny(), table()).unwrap();
+    let tally = Mutex::new(Tally::default());
+    // The corpus sample's stack (`searched_answers_are_accepted`).
+    std::thread::scope(|s| {
+        std::thread::Builder::new().stack_size(256 << 20).spawn_scoped(s, || corpus_play(&path, &evaluator, &tally)).unwrap();
+    });
+    let t = tally.into_inner().unwrap();
+    assert!(t.searched > 0 && t.refused.is_empty(), "{t:#?}");
+}
+
 #[test]
 fn searched_answers_are_accepted() {
     let evaluator = TractEvaluator::load(&tiny(), table()).unwrap();

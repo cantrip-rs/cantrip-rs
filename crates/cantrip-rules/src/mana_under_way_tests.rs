@@ -16,6 +16,22 @@ static PAYING: CardDef = CardDef {
     name: "Under Way Paying Mana",
     abilities: &[mana_ability(TAP.and(cost("{1}")), add(Mana::C), "{1}, {T}: Add {C}.")], ..PLAIN
 };
+// No {T}: only CR 605.3c keeps it from being activated again to pay its own {1} (Foraging Wickermaw's).
+static FILTER: CardDef = CardDef {
+    name: "Under Way Filter Mana",
+    abilities: &[
+        mana_ability(cost("{1}"), add(Mana::C), "{1}: Add {C}."),
+        mana_ability(cost("{1}"), add(Mana::C), "{1}: Add {C}."),
+    ],
+    ..PLAIN
+};
+// A mana ability whose {B} only the converting ability could make (Sunken Ruins beside Foraging Wickermaw's).
+static CONVERT: CardDef = CardDef {
+    name: "Under Way Convert Mana", abilities: &[mana_ability(cost("{1}"), add(Mana::B), "{1}: Add {B}.")], ..PLAIN
+};
+static RUINS: CardDef = CardDef {
+    name: "Under Way Ruins Mana", abilities: &[mana_ability(TAP.and(cost("{B}")), add(Mana::C), "{B}, {T}: Add {C}.")], ..PLAIN
+};
 static SPELL: CardDef = CardDef {
     name: "Under Way Spell", cost: mana("{2}"), has_cost: true, types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK
 };
@@ -72,6 +88,64 @@ fn a_mana_ability_activated_while_a_spell_is_paid_is_no_longer_under_way_once_ac
     let RequestKind::PayCosts { source, .. } = request.kind else { panic!("a payment") };
     assert_eq!(game.state.obj(source).card, cards.id_of(&SPELL), "the spell, on the stack");
     assert!(game.state.agenda.iter().all(|f| f.mana_abilities.is_empty()), "the paying source's ability has been activated");
+}
+
+/// "Once a player begins to activate a mana ability, that ability can't be activated again until it has resolved" (CR
+/// 605.3c): not to pay its own cost, nor the cost of another mana ability activated to pay it - while the source's other
+/// ability, worded the same, is another ability (CR 113.2c) and may be.
+#[test]
+fn a_mana_ability_under_way_is_not_activated_again_until_it_has_resolved() {
+    let cards = Box::leak(Box::new(CardTable::new([&PLAIN, &FILTER, &FILLER])));
+    let mut game = Game::new(cards, &Setup { decks: vec![vec![cards.id_of(&FILLER); 20]; 2], ..Setup::default() });
+    let first = put(&mut game, &FILTER);
+    let second = put(&mut game, &FILTER);
+    let plain = put(&mut game, &PLAIN);
+    let request = to_main_phase(&mut game);
+    let ability = |o: &ActionOption, source: ObjectId, index: u8| o.kind == ActionKind::ActivateAbility && o.source == Some(source) && o.index == index;
+    let RequestKind::Priority { options } = &request.kind else { panic!("priority") };
+    let begin = options.iter().find(|o| ability(o, first, 0)).expect("offered: the plain source pays its {1}");
+    game.answer(request.id, YOU, Answer::Act(Action::of(begin))).expect("activate");
+
+    // Its own {1}: everything but itself.
+    let request = game.pending().cloned().expect("its {1} is asked for");
+    let RequestKind::PayCosts { options, source, .. } = &request.kind else { panic!("a payment") };
+    assert_eq!(*source, first);
+    assert!(!options.iter().any(|o| ability(o, first, 0)), "{options:?}");
+    assert!(options.iter().any(|o| ability(o, first, 1)) && options.iter().any(|o| ability(o, second, 0)), "{options:?}");
+    let again = Action { kind: ActionKind::ActivateAbility, source: Some(first), index: 0, ..Action::of(&options[0]) };
+    assert!(game.answer(request.id, YOU, Answer::Act(again)).is_err(), "the answer is refused too");
+
+    // The other source's ability, to pay it: now neither of the two under way is offered for that one's {1}.
+    let next = options.iter().find(|o| ability(o, second, 0)).expect("offered");
+    game.answer(request.id, YOU, Answer::Act(Action::of(next))).expect("activate the other");
+    let request = game.pending().cloned().expect("its {1} is asked for");
+    let RequestKind::PayCosts { options, source, .. } = &request.kind else { panic!("a payment") };
+    assert_eq!(*source, second);
+    assert!(!options.iter().any(|o| ability(o, first, 0) || ability(o, second, 0)), "{options:?}");
+    assert!(options.iter().any(|o| o.source == Some(plain)), "{options:?}");
+}
+
+/// What a player could pay with (`available`) counts no mana from an ability under way (CR 605.3c): while the converting
+/// ability's {1} is paid, the ability whose {B} only that one could make is not offered - begun, its payment could not be
+/// finished - though nothing under way, the converting ability can make that {B}.
+#[test]
+fn the_mana_an_ability_under_way_would_make_pays_for_nothing_while_it_is_paid() {
+    let cards = Box::leak(Box::new(CardTable::new([&PLAIN, &CONVERT, &RUINS, &FILLER])));
+    let mut game = Game::new(cards, &Setup { decks: vec![vec![cards.id_of(&FILLER); 20]; 2], ..Setup::default() });
+    let convert = put(&mut game, &CONVERT);
+    let ruins = put(&mut game, &RUINS);
+    let plain = put(&mut game, &PLAIN);
+    let request = to_main_phase(&mut game);
+    let RequestKind::Priority { options } = &request.kind else { panic!("priority") };
+    assert!(offers(options, ruins), "the plain source pays the converting ability's {{1}}, and its {{B}} the ruins' cost");
+    assert!(offers(&payment_mana_options_with_mana_to_spare(&game, YOU), ruins));
+    activate(&mut game, convert);
+    let request = game.pending().cloned().expect("its {1} is asked for");
+    let RequestKind::PayCosts { options, source, .. } = &request.kind else { panic!("a payment") };
+    assert_eq!(*source, convert);
+    assert!(offers(options, plain) && !offers(options, ruins), "{options:?}");
+    let advice = payment_mana_options_with_mana_to_spare(&game, YOU);
+    assert!(!offers(&advice, convert), "convert {convert:?} ruins {ruins:?} plain {plain:?}: {advice:?}");
 }
 
 #[test]

@@ -62,7 +62,7 @@ pub fn exhaust_as_though_unactivated(cx: &Cx, player: PlayerId) -> bool {
     }
     let exhaust = |ability: AbilityRef| matches!(cx.cards().ability(ability), AbilityDef::Activated(a) if a.exhaust);
     let on_the_stack = cx.s().stack.last().is_some_and(|item| item.kind == StackKind::Activated && item.controller == player && exhaust(item.ability));
-    let under_way = || crate::actions::mana_abilities_under_way(cx.s()).any(|(p, _, ability)| p == player && exhaust(ability));
+    let under_way = || crate::actions::mana_abilities_under_way(cx.s()).any(|(p, _, ability)| p == player && exhaust(ability.ability));
     !on_the_stack
         && !under_way()
         && !cx

@@ -4263,13 +4263,9 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
     let forbidders = static_rules::activation_forbidders(cx);
     // What changes the costs of the abilities judged, read once (empty, so unallocated, in nearly every game).
     let changers = if judged == Judged::Nested { Vec::new() } else { cost_change_sources(cx) };
-    // The sources of the mana abilities under way whose own {T} is in their cost (CR 605.3a, 602.2): each stays untapped to
-    // pay it, so none of its {T} abilities can be activated to pay for it (or for one activated to pay it) - tapping it then
-    // would leave that cost unpayable. Empty unless a mana ability with a mana cost is being paid.
-    let tapping: Vec<ObjectId> = mana_abilities_under_way(cx.s())
-        .filter(|&(_, _, ability)| activated(cx, ability).is_some_and(|d| d.cost.tap))
-        .map(|(_, source, _)| source)
-        .collect();
+    // The mana abilities under way: none is offered again until it has resolved, nor a {T} ability of a source whose {T}
+    // one of them is to pay (`UnderWay`). Empty unless a mana ability with a mana cost is being paid.
+    let under_way = UnderWay::of(cx);
     let given = layers::acquisition_possible(cx.cards(), cx.s());
     // While a card is played with the mana of lands alone (Word of Command, CR 723.7), only the player's lands' mana abilities.
     let lands_only = static_rules::land_mana_only(cx, player);
@@ -4287,7 +4283,7 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
             if !def.is_mana_ability()
                 || !window.allows(def)
                 || def.from != ZoneKind::Battlefield
-                || def.cost.tap && tapping.contains(&id)
+                || under_way.bars(cx, id, &chars, index, ability, def)
                 || limit_reached(cx, id, &chars, index, def)
                 || static_rules::activation_barred(cx, &forbidders, player, id, def)
             {
@@ -4421,6 +4417,9 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
                 continue;
             }
             let ability_ref = AbilityRef { card: cx.s().obj(id).card, index: index as u8 };
+            if !under_way.abilities.is_empty() && under_way.bars(cx, id, &cx.chars(id), index, ability_ref, a) {
+                continue;
+            }
             let costed = Costed::Ability(id, ability_ref, None);
             let cost = mana_activation_cost(cx, &changers, player, costed, a);
             if !can_pay_other_as(cx, id, player, &cost, judged, Some(CostFor::ManaAbility), None) {
@@ -7705,6 +7704,9 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
         }
     }
     let forbidders = static_rules::activation_forbidders(cx);
+    // The mana abilities under way make no mana now: none can be activated again until it has resolved, nor a {T} ability of
+    // a source whose {T} one of them is to pay (`UnderWay`, CR 605.3a, 605.3c). Empty, nearly always.
+    let under_way = UnderWay::of(cx);
     // The triggered mana abilities waiting on a tap (CR 605.1b): nearly always none, and then nothing more is asked.
     let waiting = waiting_mana_triggers(cx);
     // A replacement effect that could change what a permanent tapped for mana produces (CR 106.12b): nearly always none.
@@ -7746,6 +7748,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
             if !def.is_mana_ability()
                 || !window.allows(def)
                 || def.from != ZoneKind::Battlefield
+                || under_way.bars(cx, id, &chars, index, ability, def)
                 || limit_reached(cx, id, &chars, index, def)
                 || static_rules::activation_barred(cx, &forbidders, player, id, def)
             {
@@ -11818,11 +11821,14 @@ fn has_mana_source(cx: &Cx, id: ObjectId, player: PlayerId) -> bool {
     let forbidders = static_rules::activation_forbidders(cx);
     let chars = cx.chars(id);
     let given = layers::acquisition_possible(cx.cards(), cx.s());
+    // Not one under way (`UnderWay`, CR 605.3a, 605.3c).
+    let under_way = UnderWay::of(cx);
     chars.abilities().enumerate().any(|(index, ability)| {
         let by = if given { cx.link_nth(id, &chars, index) } else { None };
         activated(cx, ability).is_some_and(|def| {
             def.is_mana_ability()
                 && ManaWindow::Payment.allows(def)
+                && !under_way.bars(cx, id, &chars, index, ability, def)
                 && !limit_reached(cx, id, &chars, index, def)
                 && mana_ability_payable(cx, id, player, def, &def.cost, Judged::Activation, by)
                 && !static_rules::activation_barred(cx, &forbidders, player, id, def)
@@ -16129,8 +16135,45 @@ pub fn activate_mana(
 
 /// The mana abilities being activated in the position, each with its player, source and ability (`Frame::mana_abilities`,
 /// CR 605.3a): those of the frame running, or of the one waiting on a question asked during them.
-pub(crate) fn mana_abilities_under_way(s: &GameState) -> impl Iterator<Item = (PlayerId, ObjectId, AbilityRef)> + '_ {
+pub(crate) fn mana_abilities_under_way(s: &GameState) -> impl Iterator<Item = (PlayerId, ObjectId, AbilityInstance)> + '_ {
     s.agenda.iter().flat_map(|f| f.mana_abilities.iter().copied())
+}
+
+/// Whether this instance of a mana ability of `source` has been begun and not yet resolved (CR 605.3c): it can't be
+/// activated again until then.
+fn under_way_already(cx: &Cx, source: ObjectId, instance: AbilityInstance) -> bool {
+    mana_abilities_under_way(cx.s()).any(|(_, s, i)| s == source && i == instance)
+}
+
+/// The mana abilities under way (`mana_abilities_under_way`), read once for a judgment of which mana abilities could be
+/// activated now - offered while a cost is paid, or counted for what a player could pay with: none of them can be activated
+/// again until it has resolved (CR 605.3c), and a source whose {T} is in one of their costs stays untapped to pay it, so none
+/// of its {T} abilities can be activated meanwhile (CR 605.3a, 602.2b) - tapping it would leave that cost unpayable. Empty,
+/// so unallocated, unless a mana ability with a cost asked as it is paid is being activated.
+struct UnderWay {
+    abilities: Vec<(ObjectId, AbilityInstance)>,
+    tapping: Vec<ObjectId>,
+}
+
+impl UnderWay {
+    fn of(cx: &Cx) -> UnderWay {
+        let abilities: Vec<(ObjectId, AbilityInstance)> = mana_abilities_under_way(cx.s()).map(|(_, source, i)| (source, i)).collect();
+        let tapping = abilities
+            .iter()
+            .filter(|&&(_, i)| activated(cx, i.ability).is_some_and(|d| d.cost.tap))
+            .map(|&(source, _)| source)
+            .collect();
+        UnderWay { abilities, tapping }
+    }
+
+    /// Whether the `index`th ability of `id`, `ability` (`def`), can't be activated now for what is under way. Its instance
+    /// (CR 113.2c) is read only where an ability of the same words of the same source is under way.
+    fn bars(&self, cx: &Cx, id: ObjectId, chars: &Chars, index: usize, ability: AbilityRef, def: &ActivatedDef) -> bool {
+        !self.abilities.is_empty()
+            && (def.cost.tap && self.tapping.contains(&id)
+                || self.abilities.iter().any(|&(source, i)| source == id && i.ability == ability)
+                    && self.abilities.contains(&(id, AbilityInstance { ability, acquisition: instance_nth(cx, id, chars, index) })))
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -16154,10 +16197,17 @@ fn activate_mana_as(
     // Where the history of this activation begins (`activation_triggers`): its interval's (`activate_mana`), which begins here.
     let since = cx.g.mana_interval.as_ref().map_or(cx.g.log.len() as u32, |i| i.since);
     let ability = cx.chars(source).abilities().nth(index as usize).expect("ability");
+    // Which instance of it this is (CR 113.2c, 602.5c), read before any cost moves the source.
+    let instance = instance_nth(cx, source, &cx.chars(source), index as usize);
+    // "Once a player begins to activate a mana ability, that ability can't be activated again until it has resolved" (CR
+    // 605.3c, 602.5): not while paying its own cost, nor the cost of another activated to pay it.
+    if under_way_already(cx, source, AbilityInstance { ability, acquisition: instance }) {
+        return Err(Stop::Cancel);
+    }
     // Under way from now until it is activated (`Frame::mana_abilities`), as it is begun (CR 602.2a).
     if cx.s().agenda.get(cx.frame).is_some() {
         let frame = cx.frame;
-        cx.st().update_frame(frame, |f| f.mana_abilities.push((player, source, ability)));
+        cx.st().update_frame(frame, |f| f.mana_abilities.push((player, source, AbilityInstance { ability, acquisition: instance })));
     }
     let def = activated(cx, ability).expect("activated");
     if !activation_permitted(cx, source, player, ability, index as usize, def, by) { return Err(Stop::Cancel); }
@@ -16166,7 +16216,6 @@ fn activate_mana_as(
     reveal_if_hidden(cx, player, source);
     // How the source acquired the ability (CR 607.5), read before any cost moves it: what it is linked by.
     let acquired = acquired_nth(cx, source, index as usize);
-    let instance = instance_nth(cx, source, &cx.chars(source), index as usize);
     // What restricts its mana, read from the source as it is activated, before a cost may take it away (CR 106.6).
     let restricted = def.restricted.map(|r| restriction_from(cx, source, r, by));
     // "When that mana is spent" (CR 603.7a): the delayed ability its mana will carry has the words of the ability as it

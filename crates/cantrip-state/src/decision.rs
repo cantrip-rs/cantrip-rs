@@ -49,12 +49,14 @@ pub struct Frame {
     /// New top cards cannot be revealed or looked at before that procedure finishes.
     pub library_tops: Option<Box<[Option<ObjectId>]>>,
     /// The mana abilities being activated in this run, outermost first, each with its player, its source and the ability as
-    /// the source had it when the activation began (CR 602.2a, 113.7a): begun and not yet activated, as one is while its costs
-    /// are paid. A mana ability never goes on the stack (CR 605.3a), so this is where the position says one is under way -
-    /// what "haven't begun to activate an exhaust ability" (CR 702.177b) and a {T} cost still to be paid read. Part of the
-    /// position, as `library_tops` is: a run stopped at a question inside an activation keeps it, the game-log tree restores
-    /// it with the position, and the answer's re-run rolls it back with the rest of the run. Empty in nearly every frame.
-    pub mana_abilities: Vec<(PlayerId, ObjectId, AbilityRef)>,
+    /// the source had it when the activation began, with how it had it (CR 602.2a, 113.7a): begun and not yet activated, as
+    /// one is while its costs are paid. A mana ability never goes on the stack (CR 605.3a), so this is where the position says
+    /// one is under way - what "haven't begun to activate an exhaust ability" (CR 702.177b), a {T} cost still to be paid and
+    /// "that ability can't be activated again until it has resolved" (CR 605.3c; another instance of an identically worded
+    /// ability is another ability, CR 113.2c) read. Part of the position, as `library_tops` is: a run stopped at a question
+    /// inside an activation keeps it, the game-log tree restores it with the position, and the answer's re-run rolls it back
+    /// with the rest of the run. Empty in nearly every frame.
+    pub mana_abilities: Vec<(PlayerId, ObjectId, AbilityInstance)>,
 }
 
 impl Frame {
