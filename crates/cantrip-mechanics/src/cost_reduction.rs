@@ -62,11 +62,11 @@ pub fn noncreature_spells_you_cast(q: &dyn Query, source: ObjectId, player: Play
     if player == q.controller(source) && !q.chars(spell).is(CardType::Creature) { CostDelta::less(amount) } else { CostDelta::NONE }
 }
 
-/// "Spells you cast cost {1} less to cast" (CR 601.2f, 118.7a): its controller's spells of any type; a generic reduction takes
-/// only the generic part. Stone Calendar and The Immortal Sun.
-pub fn spells_you_cast_cost_1_less(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+/// "Spells you cast cost {N} less to cast" (CR 601.2f, 118.7a): its controller's spells of any type; a generic reduction takes
+/// only the generic part. Stone Calendar and The Immortal Sun ({1}); Tamiyo's Notebook, Tamiyo, Compleated Sage's token ({2}).
+pub fn spells_you_cast_cost_less<const N: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
     let Costed::Spell(_) = costed else { return CostDelta::NONE };
-    if player == q.controller(source) { CostDelta::less(1) } else { CostDelta::NONE }
+    if player == q.controller(source) { CostDelta::less(u32::from(N)) } else { CostDelta::NONE }
 }
 
 /// "Instant and sorcery spells you cast cost {N} less to cast" (CR 601.2f, 118.7a): the controller's spells that are instants or

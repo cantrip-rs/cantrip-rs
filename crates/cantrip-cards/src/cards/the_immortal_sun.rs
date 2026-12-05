@@ -26,7 +26,7 @@ pub static CARD: CardDef = CardDef {
         draw_an_additional_card,
         "At the beginning of your draw step, draw an additional card.",
     )],
-    cost_changes: &[cost_reduction::spells_you_cast_cost_1_less],
+    cost_changes: &[cost_reduction::spells_you_cast_cost_less::<1>],
     statics: &[CREATURES_YOU_CONTROL_GET_PLUS_ONE],
     ..oracle::THE_IMMORTAL_SUN
 };

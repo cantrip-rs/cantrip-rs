@@ -8,7 +8,7 @@ fn spells_you_cast_cost_1_less_during_turns_other_than_yours(q: &dyn Query, sour
     if q.state().turn.active == q.controller(source) {
         return CostDelta::NONE;
     }
-    cost_reduction::spells_you_cast_cost_1_less(q, source, player, costed, targets)
+    cost_reduction::spells_you_cast_cost_less::<1>(q, source, player, costed, targets)
 }
 
 pub static CARD: CardDef = CardDef { cost_changes: &[spells_you_cast_cost_1_less_during_turns_other_than_yours], ..oracle::GEYSER_DRAKE };

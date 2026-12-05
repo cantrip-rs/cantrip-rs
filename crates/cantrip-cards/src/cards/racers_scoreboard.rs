@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 /// spells cost {1} less; below that the permanent changes no cost.
 fn spells_cost_1_less_at_max_speed(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {
     if has_max_speed(q.state(), q.controller(source)) {
-        cost_reduction::spells_you_cast_cost_1_less(q, source, player, costed, targets)
+        cost_reduction::spells_you_cast_cost_less::<1>(q, source, player, costed, targets)
     } else {
         CostDelta::NONE
     }
