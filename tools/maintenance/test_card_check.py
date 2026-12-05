@@ -144,5 +144,394 @@ class Settle(unittest.TestCase):
         self.assertIn(f"SURVIVED, not settled: {CARD}:7: 1 as 2", self.call("status", "Alpha")[1])
 
 
+CAUGHT = ((3, 1, ["alpha-does-it"], "3 pass, 1 fail"), "  FAIL alpha-does-it: Bot1.Life 20, was 17\n")
+SHARED = "crates/cantrip-mechanics/src/effects.rs"
+
+
+class Breaks(unittest.TestCase):
+    """Breaks made on a scratch tree, the scenarios played by a fake: the file is broken, played, and restored."""
+
+    def setUp(self):
+        warnings.simplefilter("ignore", ResourceWarning)
+        self.tree = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tree.cleanup)
+        root = self.tree.name
+        for rel, text in ((CARD, "fn resolve(g: &mut Game) { g.draw(you, 1); }\n"),
+                          ("content/mtg/cards/alpha.json", "{}\n"), (SHARED, "pub fn any_creature() -> bool { true }\n"),
+                          ("scenarios/alpha-does-it.cantrip", "[Bot1 Deck]\nAlpha\n[Actions]\n")):
+            os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True)
+            with open(os.path.join(root, rel), "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        names = ("ROOT", "COMMON", "play_few", "_put", "RESTORE_WAIT")
+        saved = {n: getattr(card_check, n) for n in names}, list(card_check._ENGINE)
+        self.addCleanup(self.restore, saved)
+        card_check.ROOT, card_check.COMMON = root, os.path.join(root, ".git")
+        card_check._ENGINE[:] = ["engine"]
+        card_check._FILES.clear()
+        card_check.RESTORE_WAIT = 0
+        self.played = []  # the file's text each time the scenarios were played
+        card_check.play_few = self.play
+
+    def restore(self, saved):
+        names, engine = saved
+        for n, v in names.items():
+            setattr(card_check, n, v)
+        card_check._ENGINE[:] = engine
+        card_check._FILES.clear()
+
+    def play(self, card):
+        self.played.append(self.read(SHARED) + self.read(CARD))
+        return CAUGHT
+
+    def read(self, rel):
+        with open(os.path.join(self.tree.name, rel), encoding="utf-8") as f:
+            return f.read()
+
+    def call(self, *argv):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            try:
+                code = card_check.main(list(argv))
+            except SystemExit as e:
+                code = e.code
+        return code, out.getvalue()
+
+    def break_shared(self):
+        return self.call("break", "Alpha", "--in", os.path.join(self.tree.name, SHARED), "--old", "true",
+                         "--new", "false", "--what", "filter widened")
+
+    def failing_put(self, fail):
+        """`_put` that fails on the calls `fail` says (by its count, from 1), as a locked file does."""
+        real, calls = card_check._put, []
+
+        def put(path, data):
+            calls.append(path)
+            if fail(len(calls)):
+                raise OSError(22, "Invalid argument")
+            real(path, data)
+        card_check._put = put
+        return calls
+
+    def held(self):
+        folder = card_check.unrestored_dir()
+        return sorted(os.listdir(folder)) if os.path.isdir(folder) else []
+
+    def test_a_restore_that_fails_once_is_tried_again_and_read_back(self):
+        calls = self.failing_put(lambda n: n == 2)  # the break is written; the first restore fails
+        code, out = self.break_shared()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(len(calls), 3)
+        self.assertIn("false", self.played[0])
+        self.assertEqual(self.read(SHARED), "pub fn any_creature() -> bool { true }\n")
+        self.assertEqual(self.held(), [])
+        self.assertEqual([b["result"] for b in card_check.load("Alpha")["breaks"]], ["caught"])
+
+    def test_a_restore_that_never_succeeds_stops_loudly_records_nothing_and_keeps_the_original(self):
+        self.failing_put(lambda n: n >= 2)
+        code, out = self.break_shared()
+        self.assertEqual(code, 4)
+        self.assertIn("RESTORE FAILED", out)
+        self.assertIn(os.path.normpath(os.path.join(self.tree.name, SHARED)), out)
+        self.assertIn("filter widened", out)
+        self.assertEqual(card_check.load("Alpha")["breaks"], [])
+        originals = [n for n in self.held() if n.endswith(".original")]
+        self.assertEqual(len(originals), 1)
+        with open(os.path.join(card_check.unrestored_dir(), originals[0]), encoding="utf-8") as f:
+            self.assertEqual(f.read(), "pub fn any_creature() -> bool { true }\n")
+        self.assertIn(originals[0], out)
+        # Every later call refuses while the file cannot be put back ...
+        for argv in (("status", "Alpha"), ("run", "Alpha", "lint"), ("wait", "Alpha", "breaks")):
+            code, out = self.call(*argv)
+            self.assertEqual(code, 4, argv)
+            self.assertIn("RESTORE FAILED", out)
+        # ... and the first that can write it restores it and goes on.
+        card_check._put = self.restore_put
+        code, out = self.call("status", "Alpha")
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"restored {SHARED}", out)
+        self.assertEqual(self.read(SHARED), "pub fn any_creature() -> bool { true }\n")
+        self.assertEqual(self.held(), [])
+
+    @staticmethod
+    def restore_put(path, data):
+        with open(path, "wb") as f:
+            f.write(data)
+
+    def left_by_a_killed_run(self, pid):
+        """The state a run killed between break and restore leaves: the original held, the break on disk."""
+        path = os.path.join(self.tree.name, SHARED)
+        with open(path, "rb") as f:
+            original = f.read()
+        broken = original.replace(b"true", b"false")
+        held = card_check.hold_original("Alpha", path, "filter widened", original, broken)
+        with open(held, encoding="utf-8") as f:
+            record = json.load(f)
+        record["pid"], record["started"] = pid, None
+        with open(held, "w", encoding="utf-8") as f:
+            json.dump(record, f)
+        with open(path, "wb") as f:
+            f.write(broken)
+        return held
+
+    def dead_pid(self):
+        done = subprocess.run([sys.executable, "-c", "import os; print(os.getpid())"], capture_output=True, text=True)
+        return int(done.stdout)
+
+    def test_a_break_a_killed_run_left_is_restored_by_the_next_call(self):
+        self.left_by_a_killed_run(self.dead_pid())
+        scratch = os.path.join(self.tree.name, SHARED) + ".card-check-tmp"  # killed inside a write
+        with open(scratch, "w", encoding="utf-8") as f:
+            f.write("pub fn")
+        code, out = self.call("status", "Alpha")
+        self.assertEqual(code, 0, out)
+        self.assertFalse(os.path.exists(scratch))
+        self.assertIn(f"restored {SHARED}: the break \"filter widened\"", out)
+        self.assertEqual(self.read(SHARED), "pub fn any_creature() -> bool { true }\n")
+        self.assertEqual(self.held(), [])
+
+    def test_a_record_whose_file_was_restored_already_just_goes(self):
+        held = self.left_by_a_killed_run(self.dead_pid())
+        with open(os.path.join(self.tree.name, SHARED), "w", encoding="utf-8", newline="\n") as f:
+            f.write("pub fn any_creature() -> bool { true }\n")
+        code, out = self.call("restore")
+        self.assertEqual((code, out.strip()), (0, "no break is left in this worktree"))
+        self.assertFalse(os.path.exists(held))
+
+    def test_a_file_changed_since_the_break_is_refused_until_put_right_by_hand(self):
+        self.left_by_a_killed_run(self.dead_pid())
+        with open(os.path.join(self.tree.name, SHARED), "a", encoding="utf-8") as f:
+            f.write("// edited after\n")
+        code, out = self.break_shared()
+        self.assertEqual(code, 4)
+        self.assertIn("holds neither its text from before", out)
+        self.assertIn(f"restore --keep \"{SHARED}\"", out)
+        self.assertEqual(self.played, [])
+        self.assertEqual(self.call("restore", "--keep", SHARED)[0], 0)
+        self.assertEqual(self.held(), [])
+        self.assertIn("// edited after", self.read(SHARED))  # --keep leaves the file as it was put right
+        self.assertEqual(self.call("status", "Alpha")[0], 0)
+
+    def test_a_record_naming_a_process_that_started_at_another_time_is_a_killed_run(self):
+        sleeper = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        self.addCleanup(sleeper.wait)
+        self.addCleanup(sleeper.kill)
+        held = self.left_by_a_killed_run(sleeper.pid)  # its id given to another process since: a start time that differs
+        with open(held, encoding="utf-8") as f:
+            record = json.load(f)
+        record["started"] = (card_check.process_started(sleeper.pid) or 0) + 1
+        with open(held, "w", encoding="utf-8") as f:
+            json.dump(record, f)
+        code, out = self.call("run", "Alpha", "lint")
+        self.assertNotEqual(code, 5, out)
+        self.assertIn(f"restored {SHARED}", out)
+        self.assertEqual(self.read(SHARED), "pub fn any_creature() -> bool { true }\n")
+
+    def test_another_worktrees_break_of_the_same_file_is_left_to_it(self):
+        other = tempfile.TemporaryDirectory()
+        self.addCleanup(other.cleanup)
+        path = os.path.join(other.name, SHARED)
+        os.makedirs(os.path.dirname(path))
+        with open(path, "wb") as f:
+            f.write(b"pub fn any_creature() -> bool { false }\n")  # broken, by a run there that was killed
+        root, card_check.ROOT = card_check.ROOT, other.name
+        try:
+            theirs = card_check.hold_original("Alpha", path, "filter widened", b"pub fn any_creature() -> bool { true }\n",
+                                              b"pub fn any_creature() -> bool { false }\n")
+        finally:
+            card_check.ROOT = root
+        with open(theirs, encoding="utf-8") as f:
+            record = json.load(f)
+        record["pid"], record["started"] = self.dead_pid(), None
+        with open(theirs, "w", encoding="utf-8") as f:
+            json.dump(record, f)
+        code, out = self.break_shared()  # the same file of this worktree: its own record, not theirs
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.read(SHARED), "pub fn any_creature() -> bool { true }\n")
+        self.assertEqual(self.call("restore"), (0, "no break is left in this worktree\n"))
+        self.assertTrue(os.path.exists(theirs))  # neither restored nor dropped from here
+        with open(path, encoding="utf-8") as f:
+            self.assertIn("false", f.read())
+
+    def test_a_break_under_way_in_another_run_is_waited_for_not_restored(self):
+        sleeper = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        self.addCleanup(sleeper.wait)
+        self.addCleanup(sleeper.kill)
+        held = self.left_by_a_killed_run(sleeper.pid)
+        for argv in (("break", "Alpha", "--in", SHARED, "--old", "x", "--new", "y", "--what", "w"),
+                     ("run", "Alpha", "lint"), ("note", "Alpha", "read it")):
+            code, out = self.call(*argv)
+            self.assertEqual(code, 5, argv)
+            self.assertIn(f"a break is under way in {SHARED}", out)
+        code, out = self.call("status", "Alpha")
+        self.assertEqual(code, 0)
+        self.assertIn("note: a break is under way", out)
+        self.assertIn("false", self.read(SHARED))  # its own run restores it
+        self.assertTrue(os.path.exists(held))
+        sleeper.kill()
+        sleeper.wait()
+        code, out = self.call("status", "Alpha")
+        self.assertIn(f"restored {SHARED}", out)
+
+    def test_wait_does_not_wait_on_the_marker_of_a_killed_run(self):
+        marker = card_check.ledger_path("Alpha") + ".breaking"
+        os.makedirs(os.path.dirname(marker), exist_ok=True)
+        card_check.hold_marker(marker)
+        self.assertTrue(card_check.marker_live(marker))
+        with open(marker, "w", encoding="utf-8") as f:
+            f.write(f"{self.dead_pid()} ")
+        self.assertFalse(card_check.marker_live(marker))
+        code, out = self.call("wait", "Alpha", "breaks", "--max", "5")
+        self.assertEqual(code, 0, out)
+
+    @unittest.skipUnless(os.name == "nt", "pid 4 is Windows's System process")
+    def test_a_killed_runs_id_given_to_a_process_this_user_cannot_open_is_a_killed_run(self):
+        self.assertFalse(card_check.running(4))
+        self.left_by_a_killed_run(4)
+        marker = card_check.ledger_path("Alpha") + ".breaking"
+        with open(marker, "w", encoding="utf-8") as f:
+            f.write("4 ")
+        self.assertFalse(card_check.marker_live(marker))
+        code, out = self.call("note", "Alpha", "read it")
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"restored {SHARED}", out)
+        self.assertEqual(self.read(SHARED), "pub fn any_creature() -> bool { true }\n")
+
+    def held_by(self, command="breaks"):
+        """The worktree held by another process, as a batch of breaks holds it from first to last: that process."""
+        return hold_in_child(self, card_check.worktree_lock(), "Beta", command)
+
+    def test_a_run_holding_the_worktree_refuses_a_second_one_and_names_the_way_out(self):
+        holder = self.held_by()
+        for argv in (("break", "Alpha", "--in", SHARED, "--old", "true", "--new", "false", "--what", "w"),
+                     ("breaks", "Alpha", "x.json"), ("run", "Alpha", "lint"), ("note", "Alpha", "read it")):
+            code, out = self.call(*argv)
+            self.assertEqual(code, 5, argv)
+            self.assertIn(f"`breaks` for Beta (pid {holder.pid}", out)
+            self.assertIn("`card-check.py wait \"Beta\" breaks`", out)
+            self.assertIn(f"`taskkill /F /PID {holder.pid}`", out)
+        self.assertEqual(self.played, [])
+        self.assertEqual(self.call("status", "Alpha")[0], 0)  # reading the ledger takes no hold
+        # A tool the holding call starts runs inside its hold.
+        os.environ[card_check.HOLDER] = str(holder.pid)
+        try:
+            card_check.take_worktree("Beta", "run")()
+        finally:
+            os.environ.pop(card_check.HOLDER, None)
+        # A run still going is never freed by `restore --stopped`, its own break included ...
+        held = self.left_by_a_killed_run(holder.pid)
+        with open(held, encoding="utf-8") as f:
+            record = json.load(f)
+        record["started"] = card_check.process_started(holder.pid)
+        with open(held, "w", encoding="utf-8") as f:
+            json.dump(record, f)
+        code, out = self.call("restore", "--stopped", str(holder.pid))
+        self.assertEqual(code, 5, out)
+        self.assertIn(f"taskkill /F /PID {holder.pid}", out)
+        self.assertIn("false", self.read(SHARED))
+        # ... and once it has ended - killed, the OS frees its hold - the next call puts back what it left.
+        holder.kill()
+        holder.wait()
+        code, out = self.break_shared()
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"restored {SHARED}", out)
+
+    def test_stopped_frees_a_pid_whose_start_time_is_unknown_once_it_is_no_run(self):
+        self.left_by_a_killed_run(self.dead_pid())  # its start time unknown (`started` None)
+        code, out = self.call("restore", "--stopped", "999999")
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"restored {SHARED}", out)
+
+    def test_the_worktree_is_held_for_a_call_and_freed_after_it_and_after_a_killed_one(self):
+        seen = []
+        card_check.play_few = lambda card: (seen.append(card_check.holder_of(card_check.worktree_lock())), CAUGHT)[1]
+        self.assertEqual(self.break_shared()[0], 0)
+        self.assertEqual(seen[0]["pid"], os.getpid())
+        self.assertEqual(seen[0]["command"], "break")
+        self.assertIsNone(card_check.holder_of(card_check.worktree_lock()))
+        holder = self.held_by()
+        holder.kill()
+        holder.wait()
+        self.assertEqual(self.call("note", "Alpha", "read it")[0], 0)
+
+    def test_of_several_calls_starting_at_once_beside_a_dead_holder_exactly_one_gets_the_hold(self):
+        holder = self.held_by()
+        holder.kill()
+        holder.wait()
+        lock = card_check.worktree_lock()
+        racers = [subprocess.Popen([sys.executable, "-c", RACE_CHILD, os.path.join(HERE, "card-check.py"), lock],
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(6)]
+        results = [r.communicate(timeout=120) for r in racers]
+        self.assertEqual([e for _, e in results if e.strip()], [])  # no traceback
+        self.assertEqual(sorted(o.strip() for o, _ in results), ["busy"] * 5 + ["held"])
+
+    def test_a_file_edited_while_its_break_is_played_is_not_written_over(self):
+        def edit_then_play(card):
+            with open(os.path.join(self.tree.name, SHARED), "a", encoding="utf-8") as f:
+                f.write("// an edit made meanwhile\n")
+            return CAUGHT
+        card_check.play_few = edit_then_play
+        code, out = self.break_shared()
+        self.assertEqual(code, 4)
+        self.assertIn("BREAK VOID", out)
+        self.assertIn("// an edit made meanwhile", self.read(SHARED))
+        self.assertEqual(card_check.load("Alpha")["breaks"], [])
+        code, out = self.call("status", "Alpha")
+        self.assertEqual(code, 4)  # until it is put right by hand
+        self.assertEqual(self.call("restore", "--keep", SHARED)[0], 0)
+
+    def test_a_file_put_back_while_its_break_is_played_records_nothing(self):
+        def put_back_then_play(card):
+            with open(os.path.join(self.tree.name, SHARED), "w", encoding="utf-8", newline="\n") as f:
+                f.write("pub fn any_creature() -> bool { true }\n")
+            return ((4, 0, [], "4 pass, 0 fail"), "")
+        card_check.play_few = put_back_then_play
+        code, out = self.break_shared()
+        self.assertEqual(code, 1)
+        self.assertIn("NOT MADE: filter widened", out)
+        self.assertEqual(card_check.load("Alpha")["breaks"], [])
+        self.assertEqual(self.held(), [])
+
+
+# A process that takes a lock, says so, and keeps it until it is killed.
+HOLD_CHILD = """
+import importlib.util, sys, time
+spec = importlib.util.spec_from_file_location("cc", sys.argv[1])
+cc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cc)
+fd = cc.try_lock(sys.argv[2])
+assert fd is not None
+cc.write_holder(sys.argv[2], sys.argv[3], sys.argv[4])
+print("held", flush=True)
+time.sleep(120)
+"""
+
+# A call that tries for the worktree's hold, says whether it got it, and keeps it a moment so the others try meanwhile.
+RACE_CHILD = """
+import importlib.util, sys, time
+spec = importlib.util.spec_from_file_location("cc", sys.argv[1])
+cc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cc)
+cc.worktree_lock = lambda: sys.argv[2]
+try:
+    release = cc.take_worktree("Alpha", "breaks")
+except cc.Busy:
+    print("busy")
+else:
+    print("held", flush=True)
+    time.sleep(3)
+    release()
+"""
+
+def hold_in_child(test, lock, card, command):
+    """Another process holding `lock`, as a call holds it: killed at the test's end, if not before."""
+    child = subprocess.Popen([sys.executable, "-c", HOLD_CHILD, os.path.join(HERE, "card-check.py"), lock, card, command],
+                             stdout=subprocess.PIPE, text=True)
+    test.addCleanup(child.wait)
+    test.addCleanup(child.kill)
+    test.assertEqual(child.stdout.readline().strip(), "held")
+    return child
+
+
 if __name__ == "__main__":
     unittest.main()

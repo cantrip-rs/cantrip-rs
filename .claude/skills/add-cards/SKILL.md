@@ -197,6 +197,17 @@ author. Every check and every break in the loop below goes through it:
   not changed; `status` keeps the reason. The ledger file itself is never edited.
 - `break --in` takes any file of the tree, a shared mechanics file included: a decision the card leaves to a shared
   function ("you control" inside a shared search) is broken there, and the card's scenarios must catch it.
+- A broken file is always put back: its text from before the break is kept in `.git/cantrip-card-checks/unrestored/`
+  until the restore reads back right. If it cannot be, the call stops with `RESTORE FAILED`, names the file and where
+  its text is kept, records nothing and exits 4: put the file back before anything else (copy the kept text over it,
+  then `card-check.py restore`). A run killed between a break and its restore is caught by the next `card-check.py`
+  call in the worktree, whatever it is: it restores the file, or refuses (exit 4) and says what to do. `run`, `break`,
+  `breaks`, `rebreak`, `note` and `settle` hold the worktree from start to end, and refuse (exit 5) while another run
+  holds it - your own batch moved to the background is such a run: `wait` for it, as the refusal says, and edit
+  nothing while it runs. A file edited while its break is played is not written over: the break is void, the call
+  stops (`BREAK VOID`, exit 4), and you put the file right and say so with `restore --keep <file>`. The hold ends
+  with its call, however the call ends; a run that hangs is ended (`taskkill /F /PID <pid>`, the pid the refusal
+  names), and the next call puts back what it left.
 - `card-check.py status "Card Name"` shows every entry as CLEAN, DIRTY or MISSING. Each is tied by hash to the files
   it was made on: edit the card's file or JSON and everything goes DIRTY; edit a scenario and the checks that read scenarios do
   (lint and dupes stay clean). A break that was caught stays CLEAN while the card's files and a scenario that caught

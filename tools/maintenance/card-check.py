@@ -11,6 +11,17 @@ the agent that wrote it: the author fills it, the reviewer starts from it, the c
 in it is a claim: `run` runs the tool and records its result, `break` makes the edit itself, runs the card's scenarios,
 records which went red (or that the break SURVIVED) and restores the file.
 
+A break's restore is certain or loud. The file's text from before the break is kept in the ledger folder
+(`.git/cantrip-card-checks/unrestored/`) before the break is written; the restore is retried and read back; and if the
+file still cannot be put back the call stops with RESTORE FAILED, the file and the kept text named, records nothing and
+exits 4. A run killed between break and restore leaves that record, and the next call in the worktree - any command -
+restores the file from it, or refuses to go on (exit 4) while it cannot; `restore` does only that, and
+`restore --keep <file>` drops the record of a file put right by hand. A file that changed while its break was played
+is never written over: the break is void and the call stops the same way. A call that builds, plays, writes or hashes
+the worktree's files (`run`, `break`, `breaks`, `rebreak`, `note`, `settle`) holds the worktree from start to end - an
+OS lock, freed when the call ends however it ends - and another refuses beside it (exit 5), naming the way out: wait
+for it, or end it if it hangs; the next call then puts back what it left.
+
 Every entry is tied to the files it was made on - the card's implementation (its content JSON and card file), its
 scenarios, and for results that play the game the engine's crates - by hash. Edit the implementation and every entry
 goes DIRTY; edit a scenario and the ones that read scenarios do (lint and dupes stay clean). `status` shows each entry
@@ -391,7 +402,7 @@ def cmd_breaks(args):
 def breaks_of(args, todo, marker):
     started, worst, left = time.time(), 0, 0
     for i, b in enumerate(todo, 1):
-        open(marker, "w").close()  # held between breaks too, and its time renewed: `wait` reads a stale one as dead
+        hold_marker(marker)  # held between breaks too, and its time renewed: `wait` reads a stale one as dead
         for key in ("in", "old", "new", "what"):
             if not isinstance(b.get(key), str):
                 raise SystemExit(f"break {i} has no \"{key}\": each is {{\"in\", \"old\", \"new\", \"what\"}}")
@@ -417,8 +428,441 @@ def breaks_of(args, todo, marker):
     return 3 if left else worst
 
 
+# A break is a shared file left wrong if its restore never happens, and a wrong shared file can be committed with a
+# card. So the file's text from before the break is held in the ledger folder (`unrestored/`) before the break is
+# written, with the process that made it; the restore is retried and read back; and the record goes only once the
+# file holds its text again. A run killed between break and restore leaves the record, and the next card-check call
+# in that worktree restores the file from it - or refuses to go on while it cannot (`restore` says what to do).
+RESTORE_TRIES, RESTORE_WAIT = 8, 0.5  # seconds, waited longer each try: a transient lock (antivirus, a build reading it)
+
+
+class RestoreFailed(Exception):
+    """A broken file that could not be put back: the run stops at once, records nothing, and exits 4."""
+
+
+def unrestored_dir():
+    return os.path.join(COMMON, "cantrip-card-checks", "unrestored")
+
+
+# A lock is an OS lock on the first byte of a file that is kept, never deleted: the OS frees it the moment its
+# process ends, however it ends, so there is no stale lock to judge and nothing to remove - and no two processes can
+# both take it (a lock file judged stale and deleted lets every call that judged it in at once).
+def try_lock(path):
+    """Takes the lock `path` names without waiting: its open descriptor, for `unlock`, or None while another process (or
+    another descriptor of this one) holds it."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd = os.open(path, os.O_RDWR | os.O_CREAT)
+    try:
+        if os.name == "nt":
+            import msvcrt
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        os.close(fd)
+        return None
+    return fd
+
+
+def unlock(fd):
+    try:
+        if os.name == "nt":
+            import msvcrt
+            os.lseek(fd, 0, os.SEEK_SET)
+            msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
+
+
+def replace_retrying(tmp, path, seconds=5):
+    """Moves `tmp` over `path`, waiting out the moment a reader holding `path` open on Windows makes the move fail."""
+    deadline = time.time() + seconds
+    while True:
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if time.time() > deadline:
+                raise
+            time.sleep(0.02)
+
+
+def unique_tmp(path):
+    """A scratch name beside `path` that no other writer - process or thread - shares."""
+    import threading
+    return f"{path}.{os.getpid()}-{threading.get_ident()}.tmp"
+
+
+def _put(path, data):
+    """Writes the whole of `data` to `path`: into a file beside it moved over it, so the file is never half written;
+    failing that (a reader that will not share the file's deletion), straight into it."""
+    tmp = path + ".card-check-tmp"
+    try:
+        with open(tmp, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except OSError:
+        with open(path, "wb") as f:
+            f.write(data)
+    finally:
+        if os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+
+
+def write_verified(path, data):
+    """Writes `data` to `path` and reads it back, trying again on a failed write or a file that reads back otherwise.
+    None once the file holds `data`, else what went wrong the last time."""
+    error = None
+    for attempt in range(RESTORE_TRIES):
+        if attempt:
+            time.sleep(RESTORE_WAIT * attempt)
+        try:
+            _put(path, data)
+            with open(path, "rb") as f:
+                if f.read() == data:
+                    return None
+            error = "the file read back is not what was written"
+        except OSError as e:
+            error = f"{type(e).__name__}: {e}"
+    return error
+
+
+def _kernel32():
+    import ctypes
+    from ctypes import wintypes
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.OpenProcess.restype, k.OpenProcess.argtypes = wintypes.HANDLE, (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    k.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+    k.GetProcessTimes.argtypes = (wintypes.HANDLE,) + (ctypes.POINTER(wintypes.FILETIME),) * 4
+    k.CloseHandle.argtypes = (wintypes.HANDLE,)
+    return ctypes, wintypes, k
+
+
+def process_started(pid):
+    """When a process started, as a number that tells it from a later process given the same id; None if unknown."""
+    if os.name == "nt":
+        ctypes, wintypes, k = _kernel32()
+        handle = k.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+        if not handle:
+            return None
+        try:
+            times = [wintypes.FILETIME() for _ in range(4)]
+            if not k.GetProcessTimes(handle, *[ctypes.byref(t) for t in times]):
+                return None
+            return (times[0].dwHighDateTime << 32) | times[0].dwLowDateTime
+        finally:
+            k.CloseHandle(handle)
+    try:
+        with open(f"/proc/{pid}/stat") as f:
+            return int(f.read().rsplit(")", 1)[1].split()[19])
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def running(pid, started=None):
+    """Whether the card-check run `pid` - the one that started at `started`, when that is known - still runs. A run the
+    harness moved to the background still does; one that was killed does not. Every record is written by a card-check
+    run of this user, which can always open its own processes: a process this user cannot open (a service given the
+    id of a killed run - Windows reuses ids quickly) is not that run."""
+    if not isinstance(pid, int) or pid <= 0:
+        return False
+    if os.name == "nt":
+        ctypes, wintypes, k = _kernel32()
+        handle = k.OpenProcess(0x1000, False, pid)
+        if not handle:
+            return False
+        try:
+            code = wintypes.DWORD()
+            if not k.GetExitCodeProcess(handle, ctypes.byref(code)) or code.value != 259:  # STILL_ACTIVE
+                return False
+        finally:
+            k.CloseHandle(handle)
+    else:
+        try:
+            os.kill(pid, 0)
+        except (ProcessLookupError, PermissionError):  # gone, or another user's
+            return False
+    return started is None or process_started(pid) in (None, started)
+
+
+def hold_marker(marker):
+    """Writes (or renews) the marker `wait "Card" breaks` watches, naming this process."""
+    with open(marker, "w", encoding="utf-8") as f:
+        f.write(f"{os.getpid()} {process_started(os.getpid()) or ''}")
+
+
+def marker_live(marker):
+    """Whether a break marker belongs to a run still going: its process runs (a killed run's marker is not waited on),
+    or, for a marker that names none, it was renewed in the last half hour."""
+    try:
+        with open(marker, encoding="utf-8") as f:
+            words = f.read().split()
+        renewed = os.path.getmtime(marker)
+    except OSError:
+        return False
+    if words and words[0].isdigit():
+        return running(int(words[0]), int(words[1]) if len(words) > 1 and words[1].isdigit() else None)
+    return time.time() - renewed < 1800
+
+
+def _record_key(rel):
+    return digest([os.path.normcase(ROOT), rel])
+
+
+def hold_original(card, path, what, original, broken):
+    """Keeps a file's text from before a break in the ledger folder, with what the break is and the process making it,
+    before the break is written; `release_original` drops it once the file is restored."""
+    rel = os.path.relpath(path, ROOT).replace("\\", "/")
+    folder = unrestored_dir()
+    os.makedirs(folder, exist_ok=True)
+    held = os.path.join(folder, _record_key(rel) + ".json")
+    if os.path.exists(held):  # the scan at the start of the call resolves every record of this worktree
+        raise RestoreFailed(f"{rel} already has a break held in {held}: run `card-check.py restore` first")
+    for name, data in ((held[:-5] + ".original", original),
+                       (held + ".tmp", json.dumps({
+                           "root": ROOT, "file": rel, "card": card, "what": what, "pid": os.getpid(),
+                           "started": process_started(os.getpid()), "at": now(), "original": digest([original]),
+                           "broken": digest([broken])}, indent=1).encode("utf-8"))):
+        with open(name, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+    os.replace(held + ".tmp", held)
+    return held
+
+
+def release_original(held):
+    for name in (held, held[:-5] + ".original"):
+        if os.path.exists(name):
+            os.remove(name)
+
+
+def restore_failed(path, what, held, error):
+    rel = os.path.relpath(path, ROOT).replace("\\", "/")
+    return (f"RESTORE FAILED: {path} still holds the break \"{what}\" after {RESTORE_TRIES} tries ({error}).\n"
+            f"Its text from before the break is kept in {held[:-5] + '.original'}. Put it back before anything else - "
+            f"copy that file over {rel} - then run `python tools/maintenance/card-check.py restore`. Nothing was "
+            f"recorded for this break, and card-check refuses to run in this worktree until the file is restored.")
+
+
+def held_breaks():
+    """The breaks held in the ledger folder for this worktree: (record, its path)."""
+    folder, out = unrestored_dir(), []
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name.endswith(".json"):
+            try:
+                with open(os.path.join(folder, name), encoding="utf-8") as f:
+                    record = json.load(f)
+            except (OSError, ValueError):
+                continue
+            if os.path.normcase(record.get("root", "")) == os.path.normcase(ROOT):
+                out.append((record, os.path.join(folder, name)))
+    return out
+
+
+def recover(record, held):
+    """Puts back a file a run that is no longer running left broken. None when the file holds its text from before the
+    break (restored now, or never broken), else why it cannot be put back."""
+    path = os.path.join(ROOT, record["file"])
+    what = f"the break \"{record['what']}\" ({record['card']}, {record['at']}, pid {record['pid']})"
+    if os.path.exists(path + ".card-check-tmp"):  # a run killed inside `_put` leaves its scratch copy in the tree
+        try:
+            os.remove(path + ".card-check-tmp")
+        except OSError:
+            pass
+    try:
+        with open(held[:-5] + ".original", "rb") as f:
+            original = f.read()
+    except OSError:
+        return (f"{record['file']} may hold {what}, and its text from before the break is missing from "
+                f"{held[:-5] + '.original'}: read the file, put it right, then `card-check.py restore --keep "
+                f"\"{record['file']}\"`")
+    try:
+        with open(path, "rb") as f:
+            now_held = digest([f.read()])
+    except OSError:
+        now_held = None
+    if now_held == record["original"]:
+        release_original(held)
+        return None
+    if now_held != record["broken"]:
+        return (f"{record['file']} holds neither its text from before {what} nor the break: it changed after a run "
+                f"left the break in it. Its text from before is kept in {held[:-5] + '.original'}: compare the two, put "
+                f"back what belongs, then `card-check.py restore --keep \"{record['file']}\"`")
+    error = write_verified(path, original)
+    if error:
+        return restore_failed(path, record["what"], held, error)
+    release_original(held)
+    print(f"restored {record['file']}: {what} was left in it by a card-check run that stopped before its restore",
+          flush=True)
+    return None
+
+
+GUARDED = {"run", "break", "breaks", "rebreak", "note", "settle"}  # what builds, plays or hashes the files a break changes
+
+
+def way_out(holder):
+    """What to do about a run that holds the worktree: wait for it - or, if it hangs, end it."""
+    pid, card = holder.get("pid", "?"), holder.get("card", "Card")
+    waited = "breaks" if holder.get("command") in ("break", "breaks", "rebreak", None) else " ".join(holder.get("checks", []))
+    return (f"Wait for it - `card-check.py wait \"{card}\" {waited}` - then run this again. If it hangs, end it "
+            f"(`taskkill /F /PID {pid}`, or `kill -9 {pid}`): the next card-check call puts back what it left broken.")
+
+
+def check_held(command, stopped=()):
+    """At the start of every call: restores what a stopped run left broken in this worktree, and says why the call
+    cannot go on - 4 while a broken file cannot be restored, 5 while another run's break is under way here and the
+    call would read the broken file - or None. `stopped` is pids said (`restore --stopped`) not to be card-check runs."""
+    live, stuck = [], []
+    for record, held in held_breaks():
+        pid = record.get("pid", 0)
+        if pid != os.getpid() and pid not in stopped and running(pid, record.get("started")):
+            live.append(record)
+            continue
+        why = recover(record, held)
+        if why:
+            stuck.append(why)
+    if stuck:
+        print("\n\n".join(stuck) + ("" if command == "restore" else
+                                    "\n\ncard-check refuses to go on while a break is left in this worktree."), flush=True)
+        return 4
+    for record in live:
+        line = (f"a break is under way in {record['file']} (\"{record['what']}\", {record['card']}, pid {record['pid']}, "
+                f"since {record['at']})")
+        if command in GUARDED:
+            print(f"{line}: `{command}` would read the broken file. {way_out(record)}", flush=True)
+            return 5
+        if command == "status":
+            print(f"note: {line}; what reads that file sees it broken until it is restored", flush=True)
+    return None
+
+
+class Busy(Exception):
+    """Another card-check run holds this worktree: the call refuses, exit 5."""
+
+
+HOLDER = "CANTRIP_CARD_CHECK_HOLDER"  # the pid of the call holding the worktree, for the tools it starts (card-mutate)
+
+
+def worktree_lock():
+    return os.path.join(COMMON, "cantrip-card-checks", "running", _record_key("") + ".lock")
+
+
+def write_holder(lock, card, command, checks=()):
+    """Who holds a lock, written beside it (`<lock>.holder`) for the refusals to name; the lock itself says whether."""
+    holder = {"pid": os.getpid(), "started": process_started(os.getpid()), "card": card, "command": command,
+              "checks": list(checks), "at": now()}
+    tmp = unique_tmp(lock + ".holder")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(holder, f)
+    replace_retrying(tmp, lock + ".holder")
+
+
+def holder_of(lock):
+    """Who holds the lock `lock` names: what it wrote beside it while it is held ({} until it has), None when it is
+    free - a lock is free once its process has ended, however it ended."""
+    fd = try_lock(lock)
+    if fd is not None:
+        unlock(fd)
+        return None
+    deadline = time.time() + 2
+    while True:
+        try:
+            with open(lock + ".holder", encoding="utf-8") as f:
+                holder = json.load(f)
+        except (OSError, ValueError):
+            holder = {}
+        # The details beside a lock just taken may still be the last holder's for a moment.
+        if running(holder.get("pid", 0), holder.get("started")) or time.time() > deadline:
+            return holder
+        time.sleep(0.05)
+
+
+def take_worktree(card, command, checks=()):
+    """Holds this worktree for the whole of a call that builds, plays, writes or hashes its files - a batch from first
+    break to last, a `run` (card-mutate's mutants included) - so no second such call runs beside it: two breaks played
+    at once record a false "caught", and a check hashed on a broken file a false result. The hold is an OS lock
+    (`try_lock`), freed when the call ends however it ends. Returns the release; raises Busy while another run holds
+    it. A tool the call starts runs inside its hold (`HOLDER`)."""
+    lock = worktree_lock()
+    fd = try_lock(lock)
+    if fd is None:
+        holder = holder_of(lock) or {}
+        if holder.get("pid") is not None and str(holder.get("pid")) == os.environ.get(HOLDER):
+            return lambda: None
+        raise Busy(holder)
+    write_holder(lock, card, command, checks)
+    os.environ[HOLDER] = str(os.getpid())
+
+    def release():
+        os.environ.pop(HOLDER, None)
+        unlock(fd)
+    return release
+
+
+def free_stopped(pid):
+    """`restore --stopped PID`: the breaks and markers a run left are taken as its own, to be put back, when its start
+    time is unknown and its id now belongs to something else. Refused while that pid is the run itself - known by its
+    start time - or holds the worktree: a run still going is never freed (end it, if it hangs)."""
+    records = [r for r, _ in held_breaks() if r.get("pid") == pid]
+    holder = holder_of(worktree_lock())
+    if (holder and holder.get("pid") == pid) or any(r.get("started") is not None and running(pid, r.get("started"))
+                                                    for r in records):
+        print(f"pid {pid} is still the card-check run that holds this worktree or made its break: wait for it, or if "
+              f"it hangs end it (`taskkill /F /PID {pid}`, or `kill -9 {pid}`) - the next call then puts back what it "
+              "left broken.", flush=True)
+        return False
+    folder = os.path.join(COMMON, "cantrip-card-checks")
+    for name in os.listdir(folder) if os.path.isdir(folder) else []:
+        if name.endswith(".breaking"):
+            try:
+                with open(os.path.join(folder, name), encoding="utf-8") as f:
+                    named = f.read().split()[:1]
+                if named == [str(pid)]:
+                    os.remove(os.path.join(folder, name))
+            except OSError:
+                pass
+    return True
+
+
+def drop_held(keep):
+    """`restore --keep FILE`: drops the held break of a file put right by hand, leaving the file as it is."""
+    rel = keep.replace("\\", "/")
+    found = [(r, h) for r, h in held_breaks() if r["file"] == rel or
+             os.path.normcase(os.path.join(ROOT, r["file"])) == os.path.normcase(os.path.abspath(keep))]
+    if not found:
+        print(f"no break is held for {keep}")
+    for record, held in found:
+        release_original(held)
+        print(f"dropped the held break \"{record['what']}\" of {record['file']}; the file is left as it is")
+    return bool(found)
+
+
+def cmd_restore(args):
+    """What is left once the scan every call starts with has restored what stopped runs left broken here: only breaks
+    another run is making now."""
+    left = held_breaks()
+    for record, _ in left:
+        print(f"under way: {record['file']} (\"{record['what']}\", {record['card']}, pid {record['pid']}) - its run "
+              "restores it")
+    if not left:
+        print("no break is left in this worktree")
+    return 5 if left else 0
+
+
 def make_break(card, path, old, new, what, batch=False):
-    """Makes one break, runs the card's scenarios on it, records the outcome and restores the file."""
+    """Makes one break, runs the card's scenarios on it, records the outcome and restores the file - certainly: the
+    restore is retried and read back, and if it still fails the call stops (RestoreFailed) with the original kept."""
     original = open(path, "rb").read()
     text = original.decode("utf-8")
     recorded = (old, new)  # the ledger keeps the text as given, so a checkout with other line endings makes it again
@@ -433,16 +877,49 @@ def make_break(card, path, old, new, what, batch=False):
     before = inputs(card)
     marker = ledger_path(card) + ".breaking"  # what `wait "Card" break` watches
     os.makedirs(os.path.dirname(marker), exist_ok=True)
+    broken = text.replace(old, new).encode("utf-8")
+    hold_marker(marker)
+    held = hold_original(card, path, what, original, broken)
+    written, voided = False, None
     try:
-        open(marker, "w").close()
-        with open(path, "wb") as f:
-            f.write(text.replace(old, new).encode("utf-8"))
-        result, out = play_few(card)
+        error = write_verified(path, broken)
+        written = error is None
+        result, out = play_few(card) if written else (None, "")
     finally:
-        with open(path, "wb") as f:
-            f.write(original)
+        # Put back only a file that still holds the break: an edit made to it while the break was played is never
+        # written over, and a file someone else put back means the scenarios may not have played the break at all.
+        try:
+            with open(path, "rb") as f:
+                now_held = f.read()
+        except OSError:
+            now_held = None
+        if written and now_held == original:
+            voided = "put back"
+            release_original(held)
+        elif written and now_held != broken:
+            voided = "changed"  # the record stays: every call refuses until the file is put right
+        else:
+            error = write_verified(path, original)
+            if error:
+                raise RestoreFailed(restore_failed(path, what, held, error))
+            release_original(held)
         if not batch and os.path.exists(marker):
             os.remove(marker)
+    rel = os.path.relpath(path, ROOT).replace("\\", "/")
+    if voided == "changed":
+        raise RestoreFailed(
+            f"BREAK VOID: {path} changed while the break \"{what}\" was played; it is left as it is and nothing was "
+            f"recorded. It may still hold the break ({new!r} where {old!r} was): its text from before the break is kept "
+            f"in {held[:-5] + '.original'}. Compare the two, put back what belongs, then `card-check.py restore --keep "
+            f"\"{rel}\"`; card-check refuses to run in this worktree until then.")
+    if voided == "put back":
+        print(f"NOT MADE: {what} - {rel} was put back while its scenarios ran, so they may not have played the break "
+              "(not recorded)", flush=True)
+        return 1
+    if not written:
+        print(f"NOT MADE: {what} - the break could not be written to {os.path.relpath(path, ROOT)} (not recorded; the "
+              "file is as it was)", flush=True)
+        return 1
     if result is None:
         print("the break did not build - not recorded (a break has to be a card that compiles and is wrong):\n"
               + out[-1500:], flush=True)
@@ -484,7 +961,7 @@ def cmd_rebreak(args):
 def rebreak_of(args, dirty, marker):
     worst = 0
     for b in dirty[: args.max] if args.max else dirty:
-        open(marker, "w").close()
+        hold_marker(marker)
         path = os.path.join(ROOT, b["file"])
         if not os.path.exists(path) or open(path, encoding="utf-8").read().count(b["old"]) != 1:
             ledger = load(args.card)
@@ -631,7 +1108,7 @@ def cmd_wait(args):
     marker = ledger_path(args.card) + ".breaking"
     deadline = time.time() + args.max
     while True:
-        if breaking and os.path.exists(marker) and time.time() - os.path.getmtime(marker) < 1800:
+        if breaking and marker_live(marker):
             if time.time() >= deadline:
                 made = sum(1 for b in load(args.card)["breaks"] if not break_stale(b, inputs(args.card)))
                 print(f"breaks are still being made after {args.max} s ({made} made so far on these files) - run "
@@ -697,10 +1174,40 @@ def main(argv=None):
     p.add_argument("--why-file", help="a file holding the --why text (text with quotes, which a shell mangles)")
     p.add_argument("--by", required=True, choices=["reviewer", "author"],
                    help="the reviewer settles, after reading; an author's is a proposal, shown and not counted")
+    p = sub.add_parser("restore", help="put back a file a stopped run left broken (every call does this first)")
+    p.add_argument("--keep", metavar="FILE", help="drop the held break of this file, put right by hand; the file is left as it is")
+    p.add_argument("--stopped", type=int, metavar="PID", help="the run of pid N has ended though its id is in use again "
+                   "(its start time unknown): put back what it left broken; refused while N is that run")
     args = parser.parse_args(argv)
-    return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "breaks": cmd_breaks, "rebreak": cmd_rebreak,
-            "wait": cmd_wait,
-            "note": cmd_note, "drop": cmd_drop, "settle": cmd_settle}[args.command](args)
+    if args.command == "restore" and args.keep and not drop_held(args.keep):  # put right by hand: its record goes
+        return 2                                                                # before the scan reads it
+    stopped = (args.stopped,) if args.command == "restore" and args.stopped else ()
+    for pid in stopped:
+        if not free_stopped(pid):
+            return 5
+    refused = check_held(args.command, stopped)
+    if refused:
+        return refused
+    release = None
+    if args.command in GUARDED:
+        try:
+            release = take_worktree(args.card, args.command, getattr(args, "checks", ()))
+        except Busy as busy:
+            holder = busy.args[0]
+            print(f"another card-check run is using this worktree: `{holder.get('command', '?')}` for "
+                  f"{holder.get('card', '?')} (pid {holder.get('pid', '?')}, since {holder.get('at', '?')}), and "
+                  f"`{args.command}` beside it would play, build or hash what it changes. {way_out(holder)}", flush=True)
+            return 5
+    try:
+        return {"status": cmd_status, "run": cmd_run, "break": cmd_break, "breaks": cmd_breaks, "rebreak": cmd_rebreak,
+                "wait": cmd_wait, "restore": cmd_restore,
+                "note": cmd_note, "drop": cmd_drop, "settle": cmd_settle}[args.command](args)
+    except RestoreFailed as failed:  # the last thing printed, and the batch it stopped makes no more breaks
+        print(str(failed), flush=True)
+        return 4
+    finally:
+        if release:
+            release()
 
 
 if __name__ == "__main__":
