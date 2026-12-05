@@ -20,8 +20,9 @@ Bot1.Hand.Mox Sapphire.Cast
 Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Hand.Tunnel Tipster.Cast
-! Bot1.Battlefield.Tunnel Tipster.Activate
+Bot1.Pass
 Bot2.Pass
+! Bot1.Battlefield.Tunnel Tipster.Activate
 [T3 Bot1.Main1]
 Bot1.Hand.Llanowar Elves.Cast
 Bot1.Battlefield.Tunnel Tipster.Activate

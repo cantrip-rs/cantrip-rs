@@ -15,6 +15,7 @@ Island x20
 Bot1.Hand.Forest.Play
 Bot1.Battlefield.Forest.Activate
 Bot1.Hand.Ignoble Hierarch.Cast
+Bot1.Pass
 ! Bot1.Battlefield.Ignoble Hierarch.Activate
 [T3 Bot1.Main1]
 ! Bot1.Battlefield.Ignoble Hierarch.Activate(Color: White)

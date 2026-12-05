@@ -13,6 +13,7 @@ Island x14
 Bot1.Hand.Forest.Play
 Bot1.Battlefield.Forest.Activate
 Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
 ! Bot1.Battlefield.Elvish Mystic.Activate
 [T3 Bot1.Main1]
 Bot1.Battlefield.Elvish Mystic.Activate

@@ -24,6 +24,7 @@ Bot1.Hand.Forest.Play
 Bot1.Hand.Great Divide Guide.Cast
 Bot1.Battlefield.Plains.Activate
 Bot1.Battlefield.Forest.Activate
+Bot1.Pass
 ! Bot1.Battlefield.Great Divide Guide.Activate
 Bot1.Battlefield.Momo, Friendly Flier.Activate(Color: Red)
 

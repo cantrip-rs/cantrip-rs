@@ -20,9 +20,9 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Tough Cookie.Cast
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Battlefield.Mox Jet.Activate
-! Bot1.Battlefield.Tough Cookie.Activate(Ability: Sacrifice this creature)
 Bot1.Pass
 Bot2.Pass
+! Bot1.Battlefield.Tough Cookie.Activate(Ability: Sacrifice this creature)
 Bot1.Pass
 Bot2.Pass
 [T2 Bot2.Main1]

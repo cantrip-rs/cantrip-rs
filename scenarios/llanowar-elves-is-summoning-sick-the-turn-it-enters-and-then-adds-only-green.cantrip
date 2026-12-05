@@ -15,6 +15,7 @@ Island x17
 Bot1.Hand.Forest.Play
 Bot1.Battlefield.Forest.Activate
 Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
 ! Bot1.Battlefield.Llanowar Elves.Activate
 [T3 Bot1.Main1]
 ! Bot1.Battlefield.Llanowar Elves.Activate(Color: Red)

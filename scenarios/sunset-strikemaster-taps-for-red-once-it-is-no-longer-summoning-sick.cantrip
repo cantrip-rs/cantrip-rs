@@ -18,6 +18,7 @@ Bot1.Hand.Mox Jet.Cast
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Sunset Strikemaster.Cast
+Bot1.Pass
 ! Bot1.Battlefield.Sunset Strikemaster.Activate
 [T3 Bot1.Main1]
 Bot1.Battlefield.Sunset Strikemaster.Activate

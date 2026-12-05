@@ -13,6 +13,7 @@ Island x14
 Bot1.Hand.Black Lotus.Cast
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Druid of the Cowl.Cast
+Bot1.Pass
 ! Bot1.Battlefield.Druid of the Cowl.Activate
 [T3 Bot1.Main1]
 Bot1.Battlefield.Druid of the Cowl.Activate
