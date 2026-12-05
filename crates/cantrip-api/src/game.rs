@@ -132,7 +132,7 @@ pub struct CastTerms {
     pub instead: Option<ManaCost>,
     /// `instead` is an {X} its text defines (CR 107.3c), its X there as its generic mana: no one announces it, and it is a
     /// cost that contains {X} (CR 601.2f; Rosheen Meanderer's ruling). Hama, the Bloodbender's "waterbending {X} rather
-    /// than paying its mana cost, where X is its mana value" (`PlayGrant::instead_x`).
+    /// than paying its mana cost, where X is its mana value", read of the face cast (`PlayGrant::x_is_mana_value`).
     pub instead_x: bool,
     /// Mana of any type may pay for it (CR 609.4b, 118.14).
     pub any_type: bool,

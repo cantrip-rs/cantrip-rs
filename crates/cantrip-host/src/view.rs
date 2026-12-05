@@ -1597,8 +1597,14 @@ impl<'a> Projector<'a> {
             text.push_str(", a spell for life equal to its mana value");
         }
         // What a spell cast by it is waterbent for, where that is the cost it names instead of its mana cost (CR 701.67a, 118.9).
+        // An {X} defined as the spell's mana value is read of the face cast (`PlayGrant::x_is_mana_value`): said so, since a
+        // split or adventurer card's faces have their own.
         if let Some(instead) = grant.instead.filter(|_| grant.waterbend && spell) {
-            text.push_str(&format!(", a spell by waterbending {{{}}}", instead.generic));
+            if grant.x_is_mana_value {
+                text.push_str(&format!(", a spell by waterbending {instead}, where X is its mana value"));
+            } else {
+                text.push_str(&format!(", a spell by waterbending {instead}"));
+            }
         }
         if grant.lands && grant.enters_tapped && land {
             text.push_str(", a land enters tapped");

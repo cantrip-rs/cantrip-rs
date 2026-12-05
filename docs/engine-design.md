@@ -1676,7 +1676,10 @@ A permission may also be for the card's Adventure alone (`PlayGrant::adventure_o
 from your graveyard as an Adventure"): neither the card itself nor another face of it is cast by it.
 A spell cast by a permission may be paid for with life equal to its mana value rather than its mana cost
 (`PlayGrant::life_for_mana_value`, CR 118.9, 119.4: Inside Information), as Bolas's Citadel's rule pays for the top of a library
-(`actions::life_for_mana_value`, the face cast, X as 0); no other alternative cost goes with it (CR 118.9a).
+(`actions::life_for_mana_value`, the face cast, X as 0); no other alternative cost goes with it (CR 118.9a). The {X} of
+the cost a permission names instead may be defined the same way (`PlayGrant::x_is_mana_value`, `PlayGrant::instead_for`: Hama,
+the Bloodbender's "waterbending {X} rather than paying its mana cost, where X is its mana value"): read of the face cast as its
+total cost is determined (CR 601.2f, 709.3a, 715.3a), never of the card where it is, so a split card's half costs its own.
 A permission may give harmonize (`PlayGrant::harmonize`, CR 702.180a: Songcrafter Mage): the card's mana cost, or the one `instead` names, with
 the creature to tap for its power chosen as the cost is chosen (`Cost::tap_to_reduce`, as a printed harmonize way's is), and the spell
 exiled as it leaves the stack, as flashback is; it is an alternative cost, so no other goes with it.
@@ -3013,7 +3016,7 @@ an ability of a source in any zone - a mana ability's own mana cost too (CR 605.
 (CR 118.12). Each says too whether the cost it pays contains {X} (`ManaPayment::contains_x`, CR 107.3), which
 `XCosts` (Rosheen Meanderer's "only on costs that contain {X}") reads: the payment that determines the cost says so in its
 `Paying` - a cast for its total cost (CR 601.2f: the mana cost or the alternative cost it is cast for, and the additional
-costs paid, a kicker {X} only kicked, an {X} a permission defines, `PlayGrant::instead_x`), an activation for its cost, a
+costs paid, a kicker {X} only kicked, an {X} a permission defines as the mana value of the face cast, `PlayGrant::x_is_mana_value`), an activation for its cost, a
 special action for its cost or the mana cost it pays (X 0 there and still an {X}), a resolving payment for the cost it was
 given (`PayX`), a cost to attack or block for its total (`ManaCost::defined_x`) - at any X, 0 included, a reduction taking
 no symbol off. `ManaRestriction::may_pay` is the one rule, read by the payment (`restricted_for`), by the advice whether a

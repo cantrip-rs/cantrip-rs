@@ -2428,11 +2428,15 @@ impl Expiry {
 pub struct PlayGrant {
     /// The cost paid instead of the card's mana cost (CR 118.9): `Some(ManaCost::ZERO)` casts it for free.
     pub instead: Option<ManaCost>,
-    /// `instead` is an {X} the text that gives the permission defines (CR 107.3c), its X there as its generic mana: no one
-    /// announces it - the spell's own X is 0 (CR 107.3b; Hama, the Bloodbender's ruling) - and it is a cost that contains
-    /// {X} (CR 601.2f; Rosheen Meanderer's ruling: "A spell's total cost includes ... its alternative cost"). Hama, the
-    /// Bloodbender's "waterbending {X} rather than paying its mana cost, where X is its mana value".
-    pub instead_x: bool,
+    /// The {X} of `instead` is one the text that gives the permission defines as the mana value of the spell cast (CR 107.3c,
+    /// 202.3): Hama, the Bloodbender's "waterbending {X} rather than paying its mana cost, where X is its mana value". It is
+    /// read of the spell, not the card where it is, once the face it is cast as is chosen (CR 601.2b) and before its total
+    /// cost is determined (CR 601.2f): a split card cast as one half has that half's mana value alone (CR 709.3b, 202.3d,
+    /// 709.4b), an adventurer card cast as its Adventure the Adventure's (CR 715.3b), a modal double-faced card cast as its
+    /// back face the back face's (CR 712.11b-c), and an {X} of the spell's own mana cost is 0 (CR 107.3b; Hama's ruling) -
+    /// `instead_for`. No one announces this X, and the cost contains {X} at any value (CR 601.2f; Rosheen Meanderer's ruling:
+    /// "A spell's total cost includes ... its alternative cost").
+    pub x_is_mana_value: bool,
     /// "Play", not "cast" (CR 305.1): a land among them may be played as a land play too.
     pub lands: bool,
     pub expiry: Expiry,
@@ -2588,7 +2592,14 @@ impl PlayGrant {
     /// "It becomes plotted" (CR 702.170a, 702.170d): its owner may cast it without paying its mana cost, as a sorcery, on a later turn.
     pub const PLOT: PlayGrant = PlayGrant { instead: Some(ManaCost::ZERO), later_turns: true, sorcery_speed: true, ..PlayGrant::CAST };
     /// "You may cast it": for as long as it stays where it is, for its mana cost.
-    pub const CAST: PlayGrant = PlayGrant { instead: None, instead_x: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, more: 0, later_turns: false, flashback: false, harmonize: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false };
+    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, more: 0, later_turns: false, flashback: false, harmonize: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false };
+
+    /// The cost it names instead of the mana cost (CR 118.9) for a spell whose mana value is `mana_value` - the face cast
+    /// (`x_is_mana_value`) - its {X} that much generic mana, which no one announces (CR 107.3c). None where it names none.
+    pub fn instead_for(&self, mana_value: u32) -> Option<ManaCost> {
+        let instead = self.instead?;
+        Some(if self.x_is_mana_value { ManaCost { generic: instead.generic + u32::from(instead.x) * mana_value, x: 0, ..instead } } else { instead })
+    }
 }
 
 /// A standing permission to play or cast one card from a zone it could not be played from (CR 601.3, 305.1): "until

@@ -11022,8 +11022,15 @@ impl Route {
         if self.life() {
             Some(ManaCost::ZERO)
         } else {
-            self.terms.instead.or(face.has_cost.then_some(face.cost))
+            self.instead(face).or(face.has_cost.then_some(face.cost))
         }
+    }
+
+    /// What it names to pay instead of the mana cost (CR 118.9) for the spell `face` is, as that spell's total cost is
+    /// determined (CR 601.2f): an {X} defined as its mana value is the face's own, its X 0 (CR 107.3b, 202.3;
+    /// `PlayGrant::x_is_mana_value`, Hama's), as life equal to its mana value is (`life_for_mana_value`).
+    fn instead(&self, face: &CardDef) -> Option<ManaCost> {
+        self.terms.instead_for(face.cost.mana_value())
     }
 }
 
@@ -11141,7 +11148,7 @@ impl<'a> Offer<'a> {
                 way_covered(cx, a, player, card, face, &Cost { mana: base, exile_from_graveyard: route.additional.exile_from_graveyard, ..harmonize }, &harmonize, route.any_mana())
             } else {
                 least_cost(cx, a, player, card, face, base, share, targets, earlier, &mut |least| {
-                    covers_total(cx, a, player, card, face, least, route.additional.exile_from_graveyard, route.any_mana(), share, route.terms.instead_x && !route.life())
+                    covers_total(cx, a, player, card, face, least, route.additional.exile_from_graveyard, route.any_mana(), share, route.terms.x_is_mana_value && !route.life())
                 })
             }) && added_life_payable(cx, a, player, card, face, targets, earlier)
         };
@@ -12123,9 +12130,17 @@ fn describe_cast(cards: &'static CardTable, state: &GameState, log: &[Record], o
                     _ => format!("{face_label}: cast by paying {life} life instead").into(),
                 };
             }
+            // A waterbend cost it names instead (Hama's), for the face cast: its {X} is that face's mana value (CR 601.2f).
+            if face_cost
+                && option.index != 0
+                && route.terms.waterbend
+                && let Some(cost) = route.instead(face)
+            {
+                return format!("{face_label}: cast by waterbending {cost} instead").into();
+            }
             if option.index == 0 && (route.terms.instead.is_some() || route.terms.flashback || route.terms.harmonize) {
                 // A flashback or harmonize granted costs the card's own mana cost unless the grant names another.
-                let cost = route.terms.instead.unwrap_or(whole.cost);
+                let cost = route.instead(face).unwrap_or(whole.cost);
                 return if route.terms.flashback {
                     format!("Flashback {cost}").into()
                 } else if route.terms.harmonize {
@@ -12263,10 +12278,12 @@ pub fn act(cx: &mut Cx, player: PlayerId) -> R<Flow> {
             };
             // Another object's alternative cost is offered only where the cast pays no other (CR 118.9a).
             debug_assert!(action.paid_by.is_none() || (!route.imposes() && way.is_none()), "an alternative cost beside another");
+            // What it names instead, for the face the action casts (CR 601.2b, 601.2f): "waterbending {X} ..., where X is its
+            // mana value" is that face's mana value (Hama, the Bloodbender, CR 107.3c, 709.3a).
+            let face = cast_face(cx.card(cx.s().obj(source).card), action.index);
             let terms = CastTerms {
-                instead: if route.life() { Some(ManaCost::ZERO) } else { route.terms.instead },
-                // "Waterbending {X} ..., where X is its mana value" (Hama, the Bloodbender, CR 107.3c).
-                instead_x: route.terms.instead_x && !route.life(),
+                instead: if route.life() { Some(ManaCost::ZERO) } else { route.instead(face) },
+                instead_x: route.terms.x_is_mana_value && !route.life(),
                 any_type: route.terms.any_type,
                 any_color: route.terms.any_color,
                 more: u32::from(route.terms.more),

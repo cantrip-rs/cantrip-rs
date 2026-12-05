@@ -6,10 +6,11 @@ use cantrip_oracle as oracle;
 /// you control Hama, you may cast the exiled card during your turn by waterbending {X} rather than paying its mana cost, where
 /// X is its mana value." (CR 701.17a, 608.2d, 611.2a, 701.67a, 118.9): the cards are milled first, so one of them may be the
 /// card exiled; the ability's controller chooses it, among the graveyard's cards that are neither creatures nor lands, and may
-/// choose none. The exiled card's mana value is read once it is in exile, an {X} in its cost then counting as 0 (CR 202.3e), and
-/// is the waterbend cost the permission asks instead of the mana cost: {X} at that X (CR 107.3c, `PlayGrant::instead_x`), a
-/// cost that contains {X}, the spell's own X being 0 (the card's ruling). It lasts for as long as the ability's controller
-/// controls Hama (CR 611.2b): not at all if they do not as it resolves (CR 113.8), and for good once they stop (CR 400.7).
+/// choose none. The waterbend cost the permission asks instead of the mana cost is {X}, X the mana value of the spell as it is
+/// cast, not of the card in exile (CR 107.3c, `PlayGrant::x_is_mana_value`): the half of a split card cast, the Adventure, an
+/// {X} of its own cost 0 (CR 709.3a, 715.3a, 601.2f, 107.3b; the card's ruling). It lasts for as long as the ability's
+/// controller controls Hama (CR 611.2b): not at all if they do not as it resolves (CR 113.8), and for good once they stop (CR
+/// 400.7).
 fn mill_and_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = targets::player(g, item, 0) else { return Ok(()) };
     g.mill(opponent, 3);
@@ -22,11 +23,17 @@ fn mill_and_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let exiled = g.exile_all(&chosen);
     g.end_sentence();
     if let Some(&card) = exiled.first() {
-        let cost = generic(g.mana_value(card));
         g.allow_play(
             card,
             item.controller,
-            PlayGrant { instead: Some(cost), instead_x: true, waterbend: true, when: Some(PlayCondition::DuringYourTurn), expiry: Expiry::WhileControls(item.object), ..PlayGrant::CAST },
+            PlayGrant {
+                instead: Some(mana("{X}")),
+                x_is_mana_value: true,
+                waterbend: true,
+                when: Some(PlayCondition::DuringYourTurn),
+                expiry: Expiry::WhileControls(item.object),
+                ..PlayGrant::CAST
+            },
         );
     }
     Ok(())
