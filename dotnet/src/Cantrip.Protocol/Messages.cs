@@ -2414,6 +2414,18 @@ public sealed class UnlessPaysPromptMessage : PromptPayload
     [Key(23)]
     public bool XCollectsEvidence { get; set; }
 
+    /// <summary>
+    /// While <see cref="ChoosingX"/>, the most X may be where the card's text bounds it ("X can't be greater than the amount
+    /// of life you gained this turn", CR 107.3f), as Well of Lost Dreams's: IncreaseX is not among the <see cref="Options"/>
+    /// once <see cref="X"/> is there. Null where nothing bounds X but what the payer can pay. An X the text defines (CR
+    /// 107.3c: Primordial Ooze's "where X is the number of +1/+1 counters on it") is not chosen at all: <see cref="ChoosingX"/>
+    /// is false and <see cref="Total"/> is the cost at it.
+    /// </summary>
+    [Key(24)]
+    public int? MostX { get; set; }
+
+    /// <summary>"X can't be more than N" while <see cref="ChoosingX"/> under a bound, else empty.</summary>
+    public string XBoundText() => ChoosingX && MostX is int most ? $"X can't be more than {most}" : string.Empty;
 }
 
 /// <summary>

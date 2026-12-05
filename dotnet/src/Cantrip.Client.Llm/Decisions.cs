@@ -666,13 +666,16 @@ public sealed class Decisions
             }
             else if (prompt.ChoosingX)
             {
-                // "You may pay {X}" with X yours to choose (CR 107.3f): how much X, up to the mana there is to make, or nothing.
+                // "You may pay {X}" with X yours to choose (CR 107.3f): how much X, up to the mana there is to make and no higher
+                // than the card's bound ("X can't be greater than ..."), or nothing.
                 int pool = client.View?.Players.FirstOrDefault(player => player.Seat == client.Seat)?.Mana.Sum() ?? 0;
-                int most = pool + prompt.Options.Where(option => option.Kind == ActionKindView.ActivateAbility).Select(option => option.Source).Distinct().Count();
+                int mana = pool + prompt.Options.Where(option => option.Kind == ActionKindView.ActivateAbility).Select(option => option.Source).Distinct().Count();
+                int most = prompt.MostX is int bound ? Math.Min(mana, bound) : mana;
+                string limit = prompt.MostX is int cap ? $"; X can't be more than {cap}" : string.Empty;
                 int picked = One(new Question
                 {
                     Heading = $"{source}: {question}{(detail.Length > 0 ? $" ({detail}.)" : string.Empty)}{no} "
-                        + $"X is yours to choose; you can make about {most} mana. How much X do you pay?",
+                        + $"X is yours to choose{limit}; you can make about {mana} mana. How much X do you pay?",
                     Choices = ["Don't pay.", .. Enumerable.Range(0, most + 1).Select(x => $"Pay X = {x}.")],
                 });
                 _paying = picked > 0;

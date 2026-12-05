@@ -486,3 +486,10 @@ and chose none ("you may put a card from your hand onto the battlefield"). Only 
 rules made for them (the only creature they control) is none. Among the turns, a color, card name or creature type chosen
 is not sent, nor the answer to a question whose meaning rests on a hidden card (a "you may" about one, or an option offered
 whether or not the hand holds a card of the kind, CR 400.2): the cards then chosen are, face down.
+
+**A bounded X paid as a spell or ability resolves.** Protocol 252 adds `MostX` (key 24) to `UnlessPaysPromptMessage`:
+while `ChoosingX`, the most X may be where the card's text bounds it ("X can't be greater than the amount of life you
+gained this turn", "where X is less than or equal to the amount of life you gained", CR 107.3f); `IncreaseX` is not among
+the options once `X` is there. Absent where nothing bounds X but what the payer can pay. An X the text defines ("where X
+is the number of +1/+1 counters on it", CR 107.3c) is not chosen at all: `ChoosingX` is false, and `Total` is the cost at
+that X.

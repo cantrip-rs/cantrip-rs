@@ -2072,7 +2072,10 @@ public sealed partial class MainPage
             : prompt.ChoosingTimes ? $"{Times(prompt.X)}, so {prompt.Total}  ·  − and + change how many times{(prompt.MostTimes > 0 ? $" (up to {Spelled(prompt.MostTimes)})" : string.Empty)}"
             : "";
 
-        Prompt(title, string.Join("  ·  ", new[] { detail, chosen, standing }.Where(part => part.Length > 0)));
+        // "X can't be greater than ..." (CR 107.3f, Well of Lost Dreams): the bound the card's text puts on X, which + stops at.
+        string bound = prompt.XBoundText();
+
+        Prompt(title, string.Join("  ·  ", new[] { detail, chosen, bound, standing }.Where(part => part.Length > 0)));
 
         if (_actions.Pay is { } pay)
         {
@@ -2090,7 +2093,7 @@ public sealed partial class MainPage
                 8,
                 XStep("−", "Lower X by one", _actions.DecreaseX),
                 new SymbolText(13, Theme.Fg, semibold: true) { Text = $"X = {prompt.X}" },
-                XStep("+", "Raise X by one", _actions.IncreaseX)));
+                XStep("+", prompt.MostX is int most && prompt.X >= most ? $"X can't be more than {most}" : "Raise X by one", _actions.IncreaseX)));
         }
         else if (prompt.ChoosingTimes)
         {

@@ -699,6 +699,43 @@ public sealed class DecisionTests
     }
 
     [Fact]
+    public void Asks_a_bounded_x_no_higher_than_the_cards_bound_and_says_the_bound()
+    {
+        // Well of Lost Dreams: "you may pay {X}, where X is less than or equal to the amount of life you gained" (CR 107.3f).
+        // Three lands could make three mana, but X can't be more than 2: the choices stop there, and the question says why.
+        var chooser = new ScriptedChooser([3]);
+
+        AnswerPayload answer = new Decisions(chooser).Answer(
+            Seated(Creature(1, "Well of Lost Dreams", 0, 0)),
+            new UnlessPaysPromptMessage
+            {
+                Player = Me,
+                Source = Handle(1),
+                Subject = Handle(1),
+                Verb = "Pay",
+                Question = "pay {cost}?",
+                Total = "{0}",
+                Remaining = "{0}",
+                ChoosingX = true,
+                X = 0,
+                MostX = 2,
+                Options =
+                [
+                    new() { Kind = ActionKindView.PayCost },
+                    new() { Kind = ActionKindView.IncreaseX },
+                    new() { Kind = ActionKindView.DeclineCost },
+                    new() { Kind = ActionKindView.ActivateAbility, Source = Handle(5) },
+                    new() { Kind = ActionKindView.ActivateAbility, Source = Handle(6) },
+                    new() { Kind = ActionKindView.ActivateAbility, Source = Handle(7) },
+                ],
+            });
+
+        Assert.Equal(ActionKindView.IncreaseX, Assert.IsType<TakeActionAnswer>(answer).Kind);
+        Assert.Contains("X can't be more than 2", chooser.Asked[0].Heading, StringComparison.Ordinal);
+        Assert.Equal(["Don't pay.", "Pay X = 0.", "Pay X = 1.", "Pay X = 2."], chooser.Asked[0].Choices);
+    }
+
+    [Fact]
     public void Asks_a_collect_evidence_x_as_mana_value_up_to_what_the_graveyard_adds_up_to()
     {
         // Incinerator of the Guilty: "you may collect evidence X" (CR 701.59a). X is the total mana value of the cards exiled
