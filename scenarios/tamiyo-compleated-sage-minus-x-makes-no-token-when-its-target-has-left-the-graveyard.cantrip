@@ -1,0 +1,47 @@
+# Tamiyo, Compleated Sage's -X with its target gone (CR 608.2b): on turn 3 Bot1 removes X = 0 loyalty to exile the Black
+# Lotus spent casting her, and in response Bot2 exiles Bot1's graveyard with Tormod's Crypt. The ability's one target is
+# illegal, so it does nothing: no token copy of the Lotus is made, and the Lotus is in exile only by the Crypt.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Tamiyo, Compleated Sage
+Island x22
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tamiyo, Compleated Sage.Cast
+Bot1.Modes()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Ability: Exile target; X: 0)
+Bot1.Target(Black Lotus)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Exile = Black Lotus
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Black Lotus = (absent)
+Exile = Black Lotus
+Bot1.Graveyard =
+Stack.Count = 0
+Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 5

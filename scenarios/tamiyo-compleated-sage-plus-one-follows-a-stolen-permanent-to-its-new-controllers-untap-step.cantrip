@@ -1,0 +1,60 @@
+# Tamiyo, Compleated Sage's +1: "It doesn't untap during its controller's next untap step" (CR 502.3, 611.2a) means the
+# controller as that untap step comes, not the one as the ability resolved (the Tamiyo, the Moon Sage and Frost Titan
+# rulings). Turn 3 she taps Bot2's Elvish Mystic, and Bot1 then takes it with Control Magic: Bot2's untap step on turn 4
+# is not its controller's, and in Bot1's on turn 5 it stays tapped; it untaps in Bot1's next, on turn 7.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Tamiyo, Compleated Sage
+Island
+Control Magic
+Island x22
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tamiyo, Compleated Sage.Cast
+Bot1.Modes(Pay 2 life for {G/U/P})
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Bot2.Battlefield.Elvish Mystic; Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Elvish Mystic.Tapped = true
+? Bot1.Battlefield.Island#1.Tapped = false
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Tapped = false
+Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 4

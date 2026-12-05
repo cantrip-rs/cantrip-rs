@@ -1,0 +1,98 @@
+# Tamiyo, Compleated Sage cast paying its {G/U/P} with {G} (CR 107.4f): Black Lotus for {G}{G}{G}, Mox Sapphire and Mox Jet
+# make {G}{G}{G}{U}{B}, which pays {2}{G}{G/U/P}{U} only with the hybrid symbol paid in green; the pool is empty after the cast,
+# Bot1 still at 20 life, and compleated takes nothing: 5 loyalty, mana value 5 (CR 702.150a, 202.3g).
+# Her -X (CR 606.4, 107.3a, 601.2b-c, 707.2, 111.1): X is announced before the target, which must be a nonland permanent card
+# with mana value X in Bot1's own graveyard. Turn 1: Faithless Looting discards Ornithopter and a Forest; with X=0 the Forest
+# (a land, mana value 0) is refused, and the Black Lotus sacrificed for Tamiyo is exiled and becomes a token copy, a Black
+# Lotus with the card's ability, which sacrifices itself for {R}{R}{R} on turn 3. Turn 2: Bot2 loots away its Grizzly Bears.
+# Turn 3: Faithless Looting's flashback discards Mind Stone and Bot1's own Grizzly Bears, and Night's Whisper goes to the
+# graveyard; with X=2 Ornithopter (mana value 0), Night's Whisper (a sorcery of mana value 2) and Bot2's Grizzly Bears (in
+# Bot2's graveyard, where it stays) are refused, and Mind Stone is exiled for a token Mind Stone that taps for {C}.
+# Loyalty 5, 5, 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Tamiyo, Compleated Sage
+Mox Ruby
+Faithless Looting
+Night's Whisper
+Ornithopter
+Forest
+Island
+Mind Stone
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Grizzly Bears
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tamiyo, Compleated Sage.Cast
+Bot1.Modes()
+? Bot1.Mana =
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 5
+? Bot1.Battlefield.Tamiyo, Compleated Sage.ManaValue = 5
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Forest)
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Ability: Exile target; X: 0)
+! Bot1.Target(Forest)
+Bot1.Target(Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Lotus.Token = true
+? Exile = Black Lotus
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Grizzly Bears; Island)
+? Bot2.Graveyard.Count = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mind Stone; Grizzly Bears)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Night's Whisper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Ability: Exile target; X: 2)
+! Bot1.Target(Ornithopter)
+! Bot1.Target(Night's Whisper)
+! Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Target(Mind Stone)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 3
+? Bot1.Battlefield.Mind Stone.Token = true
+Bot1.Battlefield.Mind Stone.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Exile = Black Lotus; Faithless Looting; Mind Stone
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Black Lotus = (absent)

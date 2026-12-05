@@ -1,0 +1,76 @@
+# Tamiyo, Compleated Sage cast paying its {G/U/P} with 2 life (CR 107.4f, 601.2b): compleated makes her enter with two fewer
+# loyalty counters (CR 702.150a), 5 - 2 = 3, and her mana value is 5 all the same (CR 202.3g, the ruling). Four Moxen make
+# exactly the {2}{G}{U} left, the pool checked empty after the cast and Bot1 at 18 life.
+# Her +1 (CR 701.26a, 502.3, 611.2a): on turn 3 it refuses Bot2's Forest (neither artifact nor creature) and taps Bot2's Elvish
+# Mystic, which stays tapped through Bot2's next untap step (turn 4: the Forest untaps there) and untaps in the one after
+# (turn 6). On turn 5 it taps Bot1's own Mox Jet, a noncreature artifact, which stays tapped through Bot1's untap step on
+# turn 7 - Bot2's on turn 6 is not its controller's - and untaps on turn 9. On turn 7 it takes no target ("up to one") and
+# taps nothing: loyalty 3, 4, 5, 6.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Tamiyo, Compleated Sage
+Island x22
+
+[Bot2 Deck]
+Forest
+Elvish Mystic
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tamiyo, Compleated Sage.Cast
+Bot1.Modes(Pay 2 life for {G/U/P})
+? Bot1.Mana =
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 3
+? Bot1.Battlefield.Tamiyo, Compleated Sage.ManaValue = 5
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Supertypes = Legendary
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Bot2.Battlefield.Forest; Ability: +1)
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Bot2.Battlefield.Elvish Mystic; Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 4
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Tapped = true
+? Bot2.Battlefield.Forest.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Bot1.Battlefield.Mox Jet; Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = true
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 5
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Elvish Mystic.Tapped = false
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 6
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot2.Battlefield.Elvish Mystic.Tapped = false
+Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 6
+Bot1.Life = 18

@@ -1,0 +1,98 @@
+# Tamiyo, Compleated Sage cast paying its {G/U/P} with {U} (CR 107.4f): Black Lotus for {U}{U}{U}, Mox Emerald and Mox Jet
+# make {U}{U}{U}{G}{B}, which pays {2}{G}{G/U/P}{U} only with the hybrid symbol paid in blue; the pool is empty after the cast,
+# Bot1 still at 20 life: 5 loyalty, mana value 5 (CR 702.150a, 202.3g). Two +1s with no target make 7; at 6, on turn 3, her -7
+# is not offered. On turn 5 the -7 (CR 111.1, 111.4, 606.4) leaves her at 0 loyalty, put into the graveyard (CR 704.5i), and
+# makes Tamiyo's Notebook: a legendary colorless Book artifact token. "{T}: Draw a card" draws one (4 cards in hand, then 5).
+# "Spells you cast cost {2} less to cast" (CR 601.2f, 118.7a): Bot1's Golden Bear ({3}{G}) costs {1}{G}, so of {G}{B}{B}
+# one {B} is left; Bot2's Golden Bear on turn 6 costs its full {3}{G}, all four of Bot2's Moxen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Tamiyo, Compleated Sage
+Mox Jet
+Golden Bear
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Golden Bear
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tamiyo, Compleated Sage.Cast
+Bot1.Modes()
+? Bot1.Mana =
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 5
+? Bot1.Battlefield.Tamiyo, Compleated Sage.ManaValue = 5
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Ability: Create Tamiyo's Notebook)
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Compleated Sage.Counters.Loyalty = 7
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tamiyo, Compleated Sage.Activate(Ability: Create Tamiyo's Notebook)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Tamiyo, Compleated Sage; Black Lotus
+? Bot1.Battlefield.Tamiyo's Notebook.Token = true
+? Bot1.Battlefield.Tamiyo's Notebook.Types = Artifact
+? Bot1.Battlefield.Tamiyo's Notebook.Subtypes = Book
+? Bot1.Battlefield.Tamiyo's Notebook.Supertypes = Legendary
+? Bot1.Battlefield.Tamiyo's Notebook.Colors = (absent)
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Tamiyo's Notebook.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Tamiyo's Notebook.Tapped = true
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Golden Bear.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Golden Bear.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Golden Bear.Power = 4
+Bot2.Battlefield.Golden Bear.Power = 4
+Bot1.Battlefield.Tamiyo's Notebook.Token = true
