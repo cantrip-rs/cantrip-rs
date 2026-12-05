@@ -1,0 +1,47 @@
+# Improvise pays only generic mana (CR 702.126a): Organic Extinction's {W}{W} must come from mana. Turn 5: Bot1 floats
+# {G}{G}{G} from Black Lotus, {W} from Mox Pearl and {G} from Mox Emerald - five mana, one of it white - and has five
+# untapped artifacts to improvise with (three Moxen, Ornithopter, Memnite): ten in all, enough for the {8} but only one
+# {W}, so the cast is refused with these very artifacts named.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Organic Extinction
+Ornithopter
+Memnite
+Island x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{G}{G}{G}{G}
+! Bot1.Hand.Organic Extinction.Cast(Convoke: Mox Jet, Mox Ruby, Mox Sapphire, Ornithopter, Memnite; Mana: short)
+
+[Expect]
+Bot1.Hand = Organic Extinction

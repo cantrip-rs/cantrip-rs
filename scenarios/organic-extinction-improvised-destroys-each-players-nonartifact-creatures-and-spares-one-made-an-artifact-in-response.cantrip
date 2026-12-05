@@ -1,0 +1,90 @@
+# Organic Extinction ({8}{W}{W}, improvise): "Destroy all nonartifact creatures." Turn 5: Bot1 floats {W}{W}{W} from
+# Black Lotus, {W} from Mox Pearl and {G} from its Llanowar Elves, and casts it tapping five artifacts for improvise -
+# four Moxen and a summoning-sick Ornithopter, since improvise taps no {T} ability (CR 702.126a, 302.6) - so five mana and
+# five artifacts pay the ten exactly and the pool is empty after the cast. In response Bot2 taps Liquimetal Torque to
+# make its own Llanowar Elves an artifact until end of turn. As the spell resolves (CR 608.2c) the creatures' types are
+# read through the layers (CR 613.1d): both players' nonartifact creatures (Bot1's Llanowar Elves, Bot2's Fyndhorn Elves)
+# are destroyed together (CR 701.8a), and the artifact creatures - Bot1's Ornithopter, Bot2's Memnite and Bot2's Elves,
+# an artifact only through the Torque's effect - stay, as do the noncreature artifacts and lands.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Llanowar Elves
+Organic Extinction
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Forest
+Liquimetal Torque
+Fyndhorn Elves
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Liquimetal Torque.Cast
+Bot2.Pass
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Fyndhorn Elves.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Mana = {W}{W}{W}{W}{G}
+Bot1.Hand.Organic Extinction.Cast(Convoke: Mox Emerald, Mox Jet, Mox Ruby, Mox Sapphire, Ornithopter)
+Bot1.Pass
+? Bot1.Mana =
+? Stack.Count = 1
+Bot2.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Types = Creature; Artifact
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Organic Extinction; Llanowar Elves; Black Lotus
+Bot2.Graveyard = Fyndhorn Elves
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter
+Bot2.Battlefield = Forest; Forest; Liquimetal Torque; Llanowar Elves; Memnite
+Bot1.Battlefield.Ornithopter.Tapped = true

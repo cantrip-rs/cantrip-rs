@@ -1,0 +1,7 @@
+{
+  "name": "Organic Extinction",
+  "manaCost": "{8}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nDestroy all nonartifact creatures.",
+  "improvise": true
+}
