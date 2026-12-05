@@ -313,6 +313,35 @@ pub fn creature_cards_put_into_your_graveyard(q: &dyn Query, me: &Asker, event: 
     type_cards_put_into_your_graveyard(q, me, event, CardType::Creature)
 }
 
+/// "Whenever [one or more] [type] cards are put into your graveyard from your library" (CR 603.2c, 603.10): each card of
+/// that type that moves from the ability's controller's library to their graveyard - milled or otherwise - and is that type
+/// there. The subject is the card in the graveyard (CR 400.7e), so a resolution that does something to "them" or "one of
+/// them" finds the batch's cards (`Game::event_objects`). A card put into an opponent's graveyard, or into yours from
+/// anywhere else, does not trigger it. "One or more" adds `.once_per_batch()`: one trigger for the cards that arrive
+/// together (a single mill; Colossal Grave-Reaver's ruling).
+fn type_cards_put_into_your_graveyard_from_your_library(q: &dyn Query, me: &Asker, event: &Event, card_type: CardType) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, from, to, .. }
+            if *from == Zone::library(me.controller) && *to == Zone::graveyard(me.controller) && q.chars(*new).is(card_type) =>
+        {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever one or more land cards are put into your graveyard from your library": Hedge Shredder prints it; Pedantic
+/// Learning prints "a land card" (no `.once_per_batch()`).
+pub fn land_cards_put_into_your_graveyard_from_your_library(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    type_cards_put_into_your_graveyard_from_your_library(q, me, event, CardType::Land)
+}
+
+/// "Whenever one or more creature cards are put into your graveyard from your library": Colossal Grave-Reaver, Sidisi, Brood
+/// Tyrant and Unshakable Tail print it.
+pub fn creature_cards_put_into_your_graveyard_from_your_library(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    type_cards_put_into_your_graveyard_from_your_library(q, me, event, CardType::Creature)
+}
+
 /// "Whenever a creature card leaves your graveyard" (CR 603.10a): `cards_leave_your_graveyard`, narrowed to cards that
 /// were creatures in that graveyard, not what they become. Along the Crooked Way prints it; Desecrated Tomb prints the
 /// "one or more" form with `.once_per_batch()`.
