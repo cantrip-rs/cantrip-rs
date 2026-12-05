@@ -675,6 +675,14 @@ public sealed class PromptPresentationTests
     }
 
     [Fact]
+    public void X_cost_mana_action_names_its_restriction()
+    {
+        GameClient client = Client("priority-sacrifice-for-mana");
+        var option = new ActionOptionMessage { Kind = ActionKindView.ActivateAbility, Produces = [ManaTypeView.Colorless], CostText = "{T}", Filter = ManaSpendFilterView.XCosts };
+        Assert.Contains("only for costs that contain {X}", CardActions.Describe(client, option));
+    }
+
+    [Fact]
     public void A_mana_ability_the_player_has_of_their_own_is_theirs_and_not_a_cards()
     {
         GameClient client = Client("priority-sacrifice-for-mana");

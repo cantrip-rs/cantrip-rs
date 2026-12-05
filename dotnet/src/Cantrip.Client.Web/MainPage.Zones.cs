@@ -731,6 +731,7 @@ public sealed partial class MainPage
     {
         (ManaSpendFilterView.Card, _) => card is null ? "a card that is gone" : $"only {card}",
         (ManaSpendFilterView.CumulativeUpkeep, _) => "cumulative upkeep",
+        (ManaSpendFilterView.XCosts, _) => "costs with {X}",
         (ManaSpendFilterView.NoncreatureSpells, _) => "noncreature spells",
         (ManaSpendFilterView.ManaValueSpells, _) => $"mana value {manaValue}+",
         (ManaSpendFilterView.ManaValueOrXSpells, _) => $"mana value {manaValue}+ or X",
@@ -801,6 +802,9 @@ public sealed partial class MainPage
                 "Spend this mana only to cast one card, which is gone from where it could be cast, so it can't be spent on anything.",
             ManaSpendFilterView.Card => $"Spend this mana only to cast {card}.",
             ManaSpendFilterView.CumulativeUpkeep => "Spend this mana only to pay cumulative upkeep costs.",
+            ManaSpendFilterView.XCosts =>
+                "Spend this mana only on costs that contain {X}: any part of such a cost, whatever X is - a spell's total cost, an "
+                + "ability's cost, a special action's, or a cost paid as a spell or ability resolves.",
             ManaSpendFilterView.NoncreatureSpells => "Spend this mana only to cast a noncreature spell.",
             ManaSpendFilterView.ManaValueSpells => $"Spend this mana only to cast spells with mana value {manaValue} or greater.",
             ManaSpendFilterView.ManaValueOrXSpells =>
