@@ -89,7 +89,7 @@ public sealed class AdvisorOptions
 /// happens. Every decision is recorded under <see cref="AdvisorOptions.SessionsRoot"/>.
 /// <para>Nothing here is a real table's: it serves no other page and changes nothing any other table does.</para>
 /// </summary>
-public sealed class AdvisorTable : IAsyncDisposable
+public sealed class AdvisorTable : IAsyncDisposable, IOpponentSearch
 {
     public const int UserSeat = 1;
     public const int BotSeat = 2;
@@ -205,7 +205,7 @@ public sealed class AdvisorTable : IAsyncDisposable
         {
             var client = new GameClient(await WebSocketTransport.ConnectAsync(Table, _stop.Token).ConfigureAwait(false));
             client.Join(_options.Opponent == "tactical" ? "Tactical bot" : $"Neural {_modelName}", BotSeat, ticket);
-            IAutoPlayer player = _options.Opponent == "tactical" ? new TacticalPlay() : new NeuralOpponent(this);
+            IAutoPlayer player = _options.Opponent == "tactical" ? new TacticalPlay() : new NeuralOpponent(this, TimeProvider.System, _options.Log);
             var seat = new AutoSeat(client, player);
             while (!client.IsOver && !_stop.IsCancellationRequested)
             {
@@ -234,8 +234,8 @@ public sealed class AdvisorTable : IAsyncDisposable
         }
     }
 
-    /// <summary>The neural opponent's answer to its request <paramref name="requestId"/>, or null to be asked again.</summary>
-    internal AnswerPayload? AskOpponent(int requestId)
+    /// <summary>The neural opponent's search for its request <paramref name="requestId"/>: whether the AI host's mirror took it.</summary>
+    bool IOpponentSearch.Start(int requestId)
     {
         var start = new JsonObject
         {
@@ -250,38 +250,11 @@ public sealed class AdvisorTable : IAsyncDisposable
         Apply(start, _options.OpponentSearch, requestId);
         start["Report"] = true;
         JsonNode? started = _ai.Call(start.ToJsonString(), Patience);
-        if (started?["Ok"]?["Started"]?["RequestId"]?.GetValue<int>() is not int id || id != requestId)
-        {
-            // The mirror is not there yet, or the request has gone: the seat is asked again.
-            Thread.Sleep(30);
-            return null;
-        }
-
-        DateTime until = DateTime.UtcNow + Patience;
-        while (DateTime.UtcNow < until)
-        {
-            if (!_opponentResults.TryTake(out JsonNode? result, TimeSpan.FromSeconds(1)))
-            {
-                continue;
-            }
-
-            if (result["RequestId"]?.GetValue<int>() == requestId && result["Answer"] is JsonNode answer)
-            {
-                // The bot's answer and its search's report, one line a decision.
-                lock (_lock)
-                {
-                    if (_sessionDir.Length > 0)
-                    {
-                        File.AppendAllText(Path.Combine(_sessionDir, "bot.jsonl"), result.ToJsonString() + "\n");
-                    }
-                }
-
-                return ProtocolJson.Deserialize<AnswerPayload>(answer.ToJsonString());
-            }
-        }
-
-        throw new TimeoutException($"The AI host made no answer to the bot's request {requestId}.");
+        return started?["Ok"]?["Started"]?["RequestId"]?.GetValue<int>() == requestId;
     }
+
+    /// <summary>The AI host's next result for the neural opponent's seat, or null if none comes within <paramref name="wait"/>.</summary>
+    JsonNode? IOpponentSearch.Result(TimeSpan wait) => _opponentResults.TryTake(out JsonNode? result, wait) ? result : null;
 
     // --- What the table does, as the transport sees it -----------------------------------------------------------------
 
@@ -469,7 +442,7 @@ public sealed class AdvisorTable : IAsyncDisposable
                 ["commands.jsonl"] = "the native host's commands in order (NewGame, Start, Answer, Concede, View, Close): the game again, exactly, through the native host or an AI host's NewGame Replay",
                 ["trace.json"] = "the game as a cantrip_ai::trace (written at the end)",
                 ["decisions"] = "one record per decision of seat 1",
-                ["bot.jsonl"] = "the neural bot's every answer with its search's report, one line a decision",
+                ["bot.jsonl"] = "the neural bot's every search result, its answer (or the error that left it none) with its search's report, one line each",
             },
         };
         File.WriteAllText(Path.Combine(_sessionDir, "game.json"), game.ToJsonString(Indented));
@@ -552,6 +525,15 @@ public sealed class AdvisorTable : IAsyncDisposable
         int seat = result["Seat"]?.GetValue<int>() ?? 0;
         if (seat == BotSeat)
         {
+            // The bot's answer, or the error that left it none, with its search's report: one line a result.
+            lock (_lock)
+            {
+                if (_sessionDir.Length > 0)
+                {
+                    File.AppendAllText(Path.Combine(_sessionDir, "bot.jsonl"), result.ToJsonString() + "\n");
+                }
+            }
+
             _opponentResults.Add(result.DeepClone());
             return;
         }
@@ -1043,27 +1025,5 @@ internal sealed class AdvisorTransport(IHostTransport native, AdvisorTable table
         }
 
         return reply;
-    }
-}
-
-/// <summary>The neural bot's seat: each question asked of the advisor's AI host, its answer sent as the seat's own.</summary>
-internal sealed class NeuralOpponent(AdvisorTable table) : IAutoPlayer
-{
-    public bool Retrying => false;
-
-    public bool Act(GameClient client)
-    {
-        if (client.IsOver || client.Prompt is not { } asked)
-        {
-            return false;
-        }
-
-        if (table.AskOpponent(asked.RequestId) is not { } answer)
-        {
-            return false;
-        }
-
-        client.Answer(answer);
-        return true;
     }
 }
