@@ -1,0 +1,61 @@
+# Insidious Fungus, third mode: "Draw a card. Then you may put a land card from your hand onto the battlefield tapped." Bot2's
+# Lightning Bolt kills Bot1's Firestorm Phoenix, which returns to Bot1's hand revealed (CR 701.20a: "that player plays with that
+# card revealed in their hand"). Bot1's hand holds no land, but only the Phoenix is public: the Grizzly Bears beside it are
+# hidden from Bot2, so the "you may" is still asked with nothing to choose (`choose::hidden_from_others`, CR 400.2) - a hand
+# goes unasked only when every card in it is seen by every player.
+
+[Bot1 Deck]
+Firestorm Phoenix
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Insidious Fungus
+Grizzly Bears x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Insidious Fungus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firestorm Phoenix.Cast
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Firestorm Phoenix)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Insidious Fungus.Activate
+Bot1.Modes(3)
+Bot2.Pass
+? Bot2.Sees.Bot1.Hand = Firestorm Phoenix
+? Bot1.Hand = Firestorm Phoenix; Grizzly Bears; Grizzly Bears
+Bot1.Choose()
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Firestorm Phoenix; Grizzly Bears; Grizzly Bears
+Bot2.Sees.Bot1.Hand = Firestorm Phoenix
+Bot1.Graveyard = Insidious Fungus; Black Lotus

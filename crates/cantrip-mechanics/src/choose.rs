@@ -461,14 +461,15 @@ pub fn may_cast_from_hand_free(
 
 /// Whether `card` is hidden now from some player other than `player`, so that asking `player` about it only when it qualifies
 /// would tell that player what it is: the other seats see a seat being asked (CR 400.2, 406.3). A card in a library, a hand or a
-/// sideboard is, and so is a card exiled face down that a player in the game other than `player` may not look at
-/// (`Obj::seen_by`, CR 406.3); a face-up card in a public zone is seen by all. A card revealed in a hidden zone counts as
-/// hidden too: what every player sees now is not asked of the API, so a question about it is asked whatever it is, which
-/// the rules allow of any card.
+/// sideboard is, unless a reveal of it is in effect now (`Query::seen_by_all`, CR 701.20a: a revealed top card, a revealed
+/// hand, an effect holding it revealed while it asks); so is a card exiled face down that a player in the game other than
+/// `player` may not look at (`Obj::seen_by`, CR 406.3). A face-up card in a public zone is seen by all. A card revealed once
+/// and no longer - a reveal that has ended - is hidden again, so a question about it is asked whatever it is. Only a card
+/// every other player sees may go unasked when nothing can be done with it: it tells them nothing they don't see.
 pub fn hidden_from_others(q: &dyn Query, player: PlayerId, card: ObjectId) -> bool {
     let obj = q.obj(card);
     if obj.zone.kind().is_hidden() {
-        return true;
+        return !q.seen_by_all(card);
     }
     obj.face_down_card() && q.state().apnap().any(|p| p != player && obj.seen_by & (1 << p.0) == 0)
 }
@@ -476,7 +477,8 @@ pub fn hidden_from_others(q: &dyn Query, player: PlayerId, card: ObjectId) -> bo
 /// "You may cast `card` without paying its mana cost if the resulting spell's mana value is `most` or less" (CR 608.2g, 118.9,
 /// 601.2b), as an effect resolves: the face picked when it has several, and cast for {0}; `source` is what the question names it
 /// by and `purpose` how it words the answer. A card every player sees is asked about only when a face of it can be cast at that
-/// mana value; one hidden from another player (`hidden_from_others`: exiled face down, in a library) is asked about whatever it
+/// mana value - a card in a library a reveal in effect shows every player too; one hidden from another player
+/// (`hidden_from_others`: exiled face down, in a library unrevealed) is asked about whatever it
 /// is, and a yes to one with no such face casts nothing, as a no does. Whether it was cast; a cast given up (CR 733.1) leaves the
 /// card where it was. `player` casts it, who need not be the effect's controller ("that player discovers", Zoyowa's Justice):
 /// they announce it, choose its targets and control it, and its ways are judged for them (CR 608.2g, 601.2, `CastTerms::caster`).

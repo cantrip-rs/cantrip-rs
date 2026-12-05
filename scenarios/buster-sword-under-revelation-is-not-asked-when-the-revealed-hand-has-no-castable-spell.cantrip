@@ -1,0 +1,49 @@
+# Buster Sword under Revelation ("Players play with their hands revealed"): the trigger draws and, with only Wrath of God (mana
+# value 4, more than the 3 damage) and a Plains (a land is not a spell, CR 305.1) in Bot1's hand, nothing can be cast. The hand
+# is public (CR 701.20a), Bot2 seeing both cards, so asking only when a card qualifies tells Bot2 nothing it does not see, and
+# the question with no answer is not asked (`choose::hidden_from_others`, CR 400.2). With the hand hidden it is asked all the
+# same (buster-sword-draws-and-is-still-asked-when-the-hand-has-no-castable-spell).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Black Lotus
+Ornithopter
+Buster Sword
+Revelation
+Wrath of God
+Plains
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Revelation.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Buster Sword.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Buster Sword.Activate(Bot1.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+! Bot1.Choose
+? Bot2.Sees.Bot1.Hand = Wrath of God; Plains
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Wrath of God; Plains
+Bot2.Sees.Bot1.Hand = Wrath of God; Plains
+Bot1.Battlefield.Revelation.Types = Enchantment
+Bot1.Library.Count = 13
+Stack.Count = 0
