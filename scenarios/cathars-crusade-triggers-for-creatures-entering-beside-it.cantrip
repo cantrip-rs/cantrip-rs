@@ -1,0 +1,60 @@
+# Cathars' Crusade: "Whenever a creature you control enters, put a +1/+1 counter on each creature you control." Genesis Wave
+# with X = 5 reveals Memnite, Cathars' Crusade, Ornithopter and two Islands, and Bot1 puts the first three onto the battlefield
+# at once. Every permanent on the battlefield after the event, the newcomers included, is checked for enters triggers that match
+# it (CR 603.6a), so the Crusade, entering with them, triggers once for each of the two creatures (CR 603.2c) - and not for
+# itself, an enchantment. Each trigger puts a counter on both creatures as it resolves: two on each.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Genesis Wave
+Memnite
+Cathars' Crusade
+Ornithopter
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Genesis Wave.Cast(X: 5)
+Bot1.Pass
+Bot1.Choose(Memnite; Cathars' Crusade; Ornithopter)
+Bot1.Triggers(Cathars' Crusade; Cathars' Crusade)
+? Stack.Count = 2
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Cathars' Crusade",
+  "manaCost": "{3}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control enters, put a +1/+1 counter on each creature you control."
+}

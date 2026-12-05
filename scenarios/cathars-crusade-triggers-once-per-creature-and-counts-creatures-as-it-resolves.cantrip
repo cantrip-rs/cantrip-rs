@@ -1,0 +1,65 @@
+# Cathars' Crusade triggers once for each creature that enters, two at once included (CR 603.2c), and each trigger puts its
+# counters on the creatures Bot1 controls as it resolves, not on a set fixed when it triggered (CR 608.2h). Turn 3: Bot1 casts
+# Memnite, and with its trigger on the stack casts Goblin Surprise for two Goblin tokens: two more triggers, above Memnite's. They
+# resolve first, a counter on each of the three creatures each time; then Memnite's trigger puts one more on all three - the
+# Goblins entered after it triggered. Three counters on each: a set fixed at trigger time leaves the Goblins at 2, one trigger for
+# the two Goblins leaves everything at 2, and a counter on the entering creature alone leaves each at 1.
+
+[Bot1 Deck]
+Cathars' Crusade
+Black Lotus
+Mox Pearl
+Mox Ruby
+Memnite
+Goblin Surprise
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Cathars' Crusade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Goblin Surprise.Cast
+Bot1.Modes(Create two 1/1 red Goblin creature tokens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Cathars' Crusade; Cathars' Crusade)
+? Stack.Count = 3
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Goblin Token#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Goblin Token#2.Counters.PlusOnePlusOne = 3
