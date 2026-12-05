@@ -3085,11 +3085,14 @@ pub fn miracle_cost(q: &dyn Query, miracle: MiracleOf, face: CardId) -> Option<M
     miracle_cost_and_x_less(q, miracle, face).map(|(cost, _)| cost)
 }
 
-/// A static ability that says whether a player may cast spells right now from a kind of zone (CR 101.2, 601.3): false
-/// forbids it, for every spell cast from that zone, a cast an effect offers during resolution too. "Your opponents can't
-/// cast spells during your turn" (Voice of Victory) ignores the zone; "your opponents can't cast spells from anywhere other
-/// than their hands" (Drannith Magistrate) reads it.
-pub type CastRule = fn(&dyn Query, &Asker, PlayerId, ZoneKind) -> bool;
+/// A static ability that says whether a player may cast spells right now from a zone (CR 101.2, 601.3): false forbids it,
+/// for every spell cast from that zone, a cast an effect offers during resolution too. The zone is told with whose it is: a
+/// library, hand or graveyard is its owner's, and so is every card in it (CR 400.1, 400.3), so "their hands" is the caster's
+/// own hand (`Zone::is_own`), never another player's they cast from (Sen Triplets); exile and the command zone are shared
+/// (the state keeps exile by owner). "Your opponents can't cast spells during your turn" (Voice of Victory) ignores the
+/// zone; "players can't cast spells from graveyards or libraries" (Grafdigger's Cage) reads its kind; "your opponents
+/// can't cast spells from anywhere other than their hands" (Drannith Magistrate) reads whose it is too.
+pub type CastRule = fn(&dyn Query, &Asker, PlayerId, Zone) -> bool;
 
 /// A static ability that forbids casting spells with certain qualities (CR 101.2, 601.3): whether `player` may cast `spell`,
 /// false forbidding it. "Noncreature spells with mana value 4 or greater can't be cast" (Gaddock Teeg), "noncreature

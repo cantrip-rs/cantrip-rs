@@ -1163,17 +1163,18 @@ impl<'a> Projector<'a> {
     }
 
     /// "You can't cast spells from anywhere other than your hand until Bot1's next turn", as `viewer` reads a restriction on
-    /// `p` (CR 101.2).
-    fn cant_cast_text(&self, p: PlayerId, zones: ZoneKinds, duration: Duration) -> String {
+    /// `p` (CR 101.2), read of `p`'s own zones.
+    fn cant_cast_text(&self, p: PlayerId, zones: CastZones, duration: Duration) -> String {
         let (who, whose) = if p == self.viewer { ("You", "your") } else { ("They", "their") };
-        let open: Vec<ZoneKind> = ZoneKinds::CAST_FROM.into_iter().filter(|&z| !zones.contains(z)).collect();
+        let barred = |kind: ZoneKind| zones.contains(p, Zone::new(kind, p));
+        let open: Vec<ZoneKind> = ZoneKinds::CAST_FROM.into_iter().filter(|&z| !barred(z)).collect();
         let from = match open.as_slice() {
             [] => String::new(),
             [only] => format!(" from anywhere other than {whose} {}", only.name().to_lowercase()),
             _ => {
-                let barred: Vec<String> =
-                    ZoneKinds::CAST_FROM.into_iter().filter(|&z| zones.contains(z)).map(|z| z.name().to_lowercase()).collect();
-                format!(" from {whose} {}", barred.join(" or "))
+                let names: Vec<String> =
+                    ZoneKinds::CAST_FROM.into_iter().filter(|&z| barred(z)).map(|z| z.name().to_lowercase()).collect();
+                format!(" from {whose} {}", names.join(" or "))
             }
         };
         let until = match duration {

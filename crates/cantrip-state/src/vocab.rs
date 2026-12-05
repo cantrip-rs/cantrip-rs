@@ -2204,11 +2204,6 @@ impl ZoneKinds {
         ZoneKinds(bits)
     }
 
-    /// Every zone but these: "from anywhere other than their hands".
-    pub const fn all_but(kinds: &[ZoneKind]) -> ZoneKinds {
-        ZoneKinds(!ZoneKinds::of(kinds).0)
-    }
-
     pub const fn contains(self, kind: ZoneKind) -> bool {
         self.0 & (1 << kind as u16) != 0
     }
@@ -2219,6 +2214,33 @@ impl ZoneKinds {
 
     pub const fn with(self, kind: ZoneKind) -> ZoneKinds {
         ZoneKinds(self.0 | (1 << kind as u16))
+    }
+}
+
+/// The zones a restriction on one player's casting names (CR 101.2, 601.3), told apart by whose they are: "players can't
+/// cast spells from graveyards" names every graveyard, whoever's; "can't cast spells from anywhere other than their hands"
+/// every zone but the player's own hand (`Zone::is_own`), another player's hand among them - a card in a hand is in its
+/// owner's (CR 109.5, 400.3), so a spell cast from another player's hand (Sen Triplets) is not cast from the caster's.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
+pub struct CastZones {
+    /// The kinds of zone named, anyone's.
+    pub kinds: ZoneKinds,
+    /// The kinds of zone left out when they are the player's own: a hand for "anywhere other than their hands".
+    pub but_their_own: ZoneKinds,
+}
+
+impl CastZones {
+    /// Every zone: "can't cast spells".
+    pub const ALL: CastZones = CastZones { kinds: ZoneKinds::ALL, but_their_own: ZoneKinds::NONE };
+
+    /// Every zone but the player's own of these kinds: "from anywhere other than their hands".
+    pub const fn all_but_their(kinds: &[ZoneKind]) -> CastZones {
+        CastZones { kinds: ZoneKinds::ALL, but_their_own: ZoneKinds::of(kinds) }
+    }
+
+    /// Whether the restriction on `player` names `zone`.
+    pub fn contains(self, player: PlayerId, zone: Zone) -> bool {
+        self.kinds.contains(zone.kind()) && !(self.but_their_own.contains(zone.kind()) && zone.is_own(player))
     }
 }
 
@@ -2277,6 +2299,14 @@ impl Zone {
 
     pub fn is(self, kind: ZoneKind) -> bool {
         self.kind_raw == kind as u8
+    }
+
+    /// Whether this is one of `p`'s own zones (CR 400.1: "each player has their own library, hand, and graveyard"; the
+    /// others are shared), or the cards `p` owns outside the game. A card in such a zone is in its owner's (CR 400.3), so
+    /// "your hand" is the hand of the player "you" is and no other: a card another player casts from `p`'s hand is cast from
+    /// `p`'s hand, not from the caster's. Exile is shared, though the state keeps it by owner.
+    pub fn is_own(self, p: PlayerId) -> bool {
+        self.player == p && matches!(self.kind(), ZoneKind::Library | ZoneKind::Hand | ZoneKind::Graveyard | ZoneKind::Sideboard)
     }
 
     /// The zone's slot in the state's zone lists.

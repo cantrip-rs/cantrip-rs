@@ -8,7 +8,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
     instruction(g, |g| {
         for opponent in opponents {
-            g.add_player_effect(item.controller, item.object, EffectKind::CantCastSpellsFrom(opponent, ZoneKinds::ALL), Duration::EndOfTurn);
+            g.add_player_effect(item.controller, item.object, EffectKind::CantCastSpellsFrom(opponent, CastZones::ALL), Duration::EndOfTurn);
         }
     });
     Ok(())

@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// "During combat, players can't cast spells" (CR 101.2, 601.3): every player, from every zone, a cast an effect offers
 /// during resolution included.
-fn no_casting_during_combat(q: &dyn Query, _: &Asker, _: PlayerId, _: ZoneKind) -> bool {
+fn no_casting_during_combat(q: &dyn Query, _: &Asker, _: PlayerId, _: Zone) -> bool {
     !during_combat(q)
 }
 

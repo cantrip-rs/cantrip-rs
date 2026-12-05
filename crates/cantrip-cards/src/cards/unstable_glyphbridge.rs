@@ -49,7 +49,7 @@ fn their_creatures(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
 /// "Each opponent who attacked you or a planeswalker you control this turn can't cast spells" (CR 101.2, 508.1, 601.2a) as a
 /// `CardDef::cast_rules` entry: a creature was declared as an attacker this turn by the caster, an opponent of this
 /// permanent's controller, with that controller as its defending player (a battle they protect is no attack on them, ruling).
-fn opponents_who_attacked_you_cant_cast_spells(q: &dyn Query, asker: &Asker, caster: PlayerId, _from: ZoneKind) -> bool {
+fn opponents_who_attacked_you_cant_cast_spells(q: &dyn Query, asker: &Asker, caster: PlayerId, _from: Zone) -> bool {
     let attacked_you = q.history().this_turn().iter().any(|r| {
         matches!(r.event, Event::Attacks { defender, defending, .. }
             if r.active == caster && defending == asker.controller && !matches!(defender, Target::Object(id) if q.chars(id).is(CardType::Battle)))

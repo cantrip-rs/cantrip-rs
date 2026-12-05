@@ -1,0 +1,48 @@
+# "Your opponents can't cast spells from anywhere other than their hands" (CR 101.2, 601.3) reaches the cards outside the
+# game too: Bot1 casts Drannith Magistrate turn 1. In turn 2 Bot2 casts The Holodeck ("you may play a permanent card you
+# own from outside the game") and, with mana for it, is refused Grizzly Bears from its sideboard; it plays a Forest from
+# there instead, which the Magistrate allows (its ruling: "your opponents may play lands from zones other than their
+# hand", CR 305.1).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Drannith Magistrate
+Plains x17
+
+[Bot2 Deck]
+The Holodeck
+Black Lotus x4
+Island x15
+
+[Bot2 Sideboard]
+Grizzly Bears
+Forest
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drannith Magistrate.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Hand.The Holodeck.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.The Holodeck.Types = Artifact
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+! Bot2.Sideboard.Grizzly Bears.Cast(Ability: outside the game)
+Bot2.Sideboard.Forest.Play
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Plains; Mox Pearl; Drannith Magistrate
+Bot2.Battlefield = The Holodeck; Forest
+Bot2.Sideboard = Grizzly Bears

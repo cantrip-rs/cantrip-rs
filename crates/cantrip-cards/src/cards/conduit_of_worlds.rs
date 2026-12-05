@@ -21,7 +21,7 @@ fn cast_from_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
         return Ok(());
     }
     g.end_sentence();
-    g.add_player_effect(you, item.object, EffectKind::CantCastSpellsFrom(you, ZoneKinds::ALL), Duration::EndOfTurn);
+    g.add_player_effect(you, item.object, EffectKind::CantCastSpellsFrom(you, CastZones::ALL), Duration::EndOfTurn);
     Ok(())
 }
 

@@ -4,8 +4,8 @@ use cantrip_oracle as oracle;
 
 /// "Players can't cast spells from graveyards" (CR 101.2, 601.3): anyone's, from any graveyard. Playing a land from one
 /// is not casting (CR 305.1).
-fn no_casting_from_graveyards(_: &dyn Query, _: &Asker, _: PlayerId, from: ZoneKind) -> bool {
-    from != ZoneKind::Graveyard
+fn no_casting_from_graveyards(_: &dyn Query, _: &Asker, _: PlayerId, from: Zone) -> bool {
+    !from.is(ZoneKind::Graveyard)
 }
 
 /// "... or activate abilities of cards in graveyards" (CR 602.5): an activated ability of a card that is in a graveyard

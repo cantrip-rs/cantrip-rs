@@ -9305,7 +9305,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 // "noncreature spells"); a ban on spells like it is judged there too (`casts_forbidden_on_the_stack`).
                 Timing::AsCast
                     if split
-                        || cast_barred(cx, player).contains(zone)
+                        || cast_barred(cx, player).contains(cx.s().obj(id).zone)
                         || !cast_only_if_met(cx, cx.card(cx.s().obj(id).card), &Asker { instance: None, source: id, controller: player, by, spell: true })
                         || !(chars.is(CardType::Instant)
                             || chars.has(Keyword::Flash)
@@ -10118,15 +10118,15 @@ fn faces_to_cast(def: &'static CardDef) -> impl Iterator<Item = (u8, &'static Ca
     .flatten()
 }
 
-/// The kinds of zone from which anything forbids `player` to cast a spell now, whatever the spell is (CR 101.2, 601.3): a
-/// static ability that bars them from casting (Jennifer Walters) or from casting from some zones (Drannith Magistrate), an
-/// effect that does (Avatar's Wrath), or a limit on the spells each player may cast in a turn (Archon of Emeria) already
-/// reached, which bars every zone. Asked of every cast alike, whether it is begun with priority or as an effect resolves,
-/// with the zone the card is in as it is begun (CR 601.2a); a copy of a card is cast from the zone it is created in (CR
-/// 707.12).
-fn cast_barred(cx: &Cx, player: PlayerId) -> ZoneKinds {
+/// The zones from which anything forbids `player` to cast a spell now, whatever the spell is (CR 101.2, 601.3): a static
+/// ability that bars them from casting (Jennifer Walters) or from casting from some zones (Drannith Magistrate), an effect
+/// that does (Avatar's Wrath), or a limit on the spells each player may cast in a turn (Archon of Emeria) already reached,
+/// which bars every zone. Asked of every cast alike, whether it is begun with priority or as an effect resolves, with the
+/// zone the card is in as it is begun, whose it is included (CR 601.2a, 400.3: a card in another player's hand is in that
+/// player's hand); a copy of a card is cast from the zone it is created in (CR 707.12).
+fn cast_barred(cx: &Cx, player: PlayerId) -> static_rules::CastBarred {
     if cast_limit(cx).is_some_and(|limit| cx.history().casts_by(player).count() >= limit as usize) {
-        return ZoneKinds::ALL;
+        return static_rules::CastBarred::ALL;
     }
     static_rules::cast_barred(cx, player)
 }
@@ -11491,7 +11491,7 @@ impl<'a> Offer<'a> {
 /// A cast a static ability forbids for the qualities of its spell is left out after (`casts_forbidden_on_the_stack`).
 fn castable_ways(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<Available>, instants: bool, options: &mut Vec<ActionOption>) {
     let barred = cast_barred(cx, player);
-    if ZoneKinds::CAST_FROM.iter().all(|&from| barred.contains(from)) {
+    if barred.everywhere(cx.s()) {
         return;
     }
     let offer = Offer {
@@ -11515,7 +11515,7 @@ fn castable_ways(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<Avai
         }
     }
     // The cards outside the game a way a permanent gives reaches (CR 400.11b, 604.1).
-    if !barred.contains(ZoneKind::Sideboard) {
+    if !barred.contains(Zone::sideboard(player)) {
         for card in outside_reached(cx, player) {
             offer.card(card, Zone::sideboard(player), options);
         }
@@ -11549,7 +11549,7 @@ fn castable_ways(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<Avai
 /// The zones `player` may cast from other than a library (CR 601.3): any player's exile, for a card a permission lets them
 /// cast from there; their own hand and graveyard; and another player's graveyard when an explicit permission covers a
 /// card there (Havengul Lich, CR 601.3). A zone a rule forbids them to cast from (`barred`, CR 101.2) is not looked in.
-fn cast_zones<'a>(cx: &'a Cx, player: PlayerId, barred: ZoneKinds) -> impl Iterator<Item = Zone> + 'a {
+fn cast_zones<'a>(cx: &'a Cx, player: PlayerId, barred: static_rules::CastBarred) -> impl Iterator<Item = Zone> + 'a {
     let borrowed = (!cx.s().permissions.is_empty()).then(|| {
         cx.s().seats().filter(move |&owner| {
             owner != player && cx.s().permissions.iter().any(|p| {
@@ -11558,7 +11558,7 @@ fn cast_zones<'a>(cx: &'a Cx, player: PlayerId, barred: ZoneKinds) -> impl Itera
         }).map(Zone::graveyard)
     }).into_iter().flatten();
     [Zone::hand(player), Zone::graveyard(player), Zone::COMMAND].into_iter().chain(cx.s().seats().map(Zone::exile)).chain(borrowed)
-        .filter(move |zone| !barred.contains(zone.kind()))
+        .filter(move |&zone| !barred.contains(zone))
 }
 
 /// The cards `player` owns outside the game (`Query::outside_the_game`: none in a Commander game, CR 903.11, nor while
@@ -11575,8 +11575,8 @@ fn outside_reached(cx: &Cx, player: PlayerId) -> Vec<ObjectId> {
 
 /// The top card of `player`'s library, where a permanent or a resolved effect may let them cast spells from there (CR 601.3)
 /// and no rule forbids them to cast from a library (`barred`, CR 101.2).
-fn library_top_castable(cx: &Cx, player: PlayerId, barred: ZoneKinds) -> Option<ObjectId> {
-    if !(cx.cards().any_play_rules || cx.cards().any_granted_play_rules) || barred.contains(ZoneKind::Library) {
+fn library_top_castable(cx: &Cx, player: PlayerId, barred: static_rules::CastBarred) -> Option<ObjectId> {
+    if !(cx.cards().any_play_rules || cx.cards().any_granted_play_rules) || barred.contains(Zone::library(player)) {
         return None;
     }
     cx.s().library_top(player)
@@ -13555,7 +13555,7 @@ fn cast_ways_where_it_is(cx: &Cx, card: ObjectId, player: PlayerId) -> Vec<CastW
     if cx.s().stack.iter().any(|i| i.serial != serial && i.kind == StackKind::Spell && has_split_second(cx, i.object)) {
         return Vec::new();
     }
-    if cast_barred(cx, player).contains(obj.zone.kind()) {
+    if cast_barred(cx, player).contains(obj.zone) {
         return Vec::new();
     }
     // A card exiled face down is judged as the spell it would be (CR 406.3a-b).
@@ -14015,7 +14015,7 @@ fn could_cast_transformed_where_it_is(cx: &Cx, card: ObjectId) -> bool {
     if !live(cx.s(), card) || matches!(obj.zone.kind(), ZoneKind::Battlefield | ZoneKind::Stack) {
         return false;
     }
-    if cast_barred(cx, player).contains(obj.zone.kind()) {
+    if cast_barred(cx, player).contains(obj.zone) {
         return false;
     }
     let Some(back) = cx.card(obj.card).back else { return false };
@@ -14071,7 +14071,7 @@ pub fn could_cast_face_down_during_resolution(cx: &mut Cx, card: ObjectId) -> bo
     if cx.s().stack.iter().any(|i| i.serial != item.serial && i.kind == StackKind::Spell && has_split_second(cx, i.object)) {
         return false;
     }
-    if cast_barred(cx, player).contains(obj.zone.kind()) {
+    if cast_barred(cx, player).contains(obj.zone) {
         return false;
     }
     let forbidders = static_rules::spell_bans(cx, player);

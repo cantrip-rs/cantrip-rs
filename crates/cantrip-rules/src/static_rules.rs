@@ -227,24 +227,61 @@ pub fn mana_told_apart(q: &dyn Query, cards: &'static CardTable, player: PlayerI
     parts
 }
 
-/// The kinds of zone `player` can't cast spells from right now (CR 101.2, 601.3): those a static ability of a permanent on the
+/// The zones one player can't cast spells from right now (`cast_barred`), each zone as itself rather than as its kind: a
+/// restriction may read whose a zone is ("anywhere other than their hands": the player's own hand, and no other player's,
+/// CR 109.5, 400.3). For each player, the kinds of their zones barred - their hand, graveyard and library, the exile the state
+/// keeps by owner, the cards they own outside the game - by that player's index; the command zone, shared, is the first's.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CastBarred([ZoneKinds; MAX_SEATS]);
+
+impl CastBarred {
+    pub const NONE: CastBarred = CastBarred([ZoneKinds::NONE; MAX_SEATS]);
+    /// Every zone: a player who can't cast spells at all.
+    pub const ALL: CastBarred = CastBarred([ZoneKinds::ALL; MAX_SEATS]);
+
+    pub fn contains(&self, zone: Zone) -> bool {
+        self.0[zone.player.index()].contains(zone.kind())
+    }
+
+    fn add(&mut self, zone: Zone) {
+        let i = zone.player.index();
+        self.0[i] = self.0[i].with(zone.kind());
+    }
+
+    /// Whether every zone a spell may be cast from is barred (`cast_from_zones`).
+    pub fn everywhere(&self, s: &GameState) -> bool {
+        cast_from_zones(s).all(|zone| self.contains(zone))
+    }
+}
+
+/// Every zone a spell may be cast from (CR 601.2a): each player's hand, graveyard and library, the exile the state keeps by
+/// owner, the cards each owns outside the game, which only a permission reaches (CR 400.11b), and the command zone.
+fn cast_from_zones(s: &GameState) -> impl Iterator<Item = Zone> + '_ {
+    s.seats()
+        .flat_map(|p| [Zone::hand(p), Zone::graveyard(p), Zone::library(p), Zone::exile(p), Zone::sideboard(p)])
+        .chain([Zone::COMMAND])
+}
+
+/// The zones `player` can't cast spells from right now (CR 101.2, 601.3): those a static ability of a permanent on the
 /// battlefield forbids (Voice of Victory forbids them all on its controller's turn, Drannith Magistrate every zone but the
-/// hand), and those an effect about the player does (`EffectKind::CantCastSpellsFrom`, Avatar's Wrath). A restriction takes
-/// precedence over any permission to cast (CR 101.2).
-pub fn cast_barred(cx: &Cx, player: PlayerId) -> ZoneKinds {
-    let mut barred = ZoneKinds::NONE;
+/// player's own hand), and those an effect about the player does (`EffectKind::CantCastSpellsFrom`, Avatar's Wrath). Each
+/// is asked of every zone, with whose it is. A restriction takes precedence over any permission to cast (CR 101.2).
+pub fn cast_barred(cx: &Cx, player: PlayerId) -> CastBarred {
+    let mut barred = CastBarred::NONE;
     for e in &cx.s().effects {
         if let EffectKind::CantCastSpellsFrom(p, zones) = e.kind
             && p == player
         {
-            barred = barred.union(zones);
+            for zone in cast_from_zones(cx.s()).filter(|&zone| zones.contains(player, zone)) {
+                barred.add(zone);
+            }
         }
     }
     for (id, controller, def, by) in sources(cx, |d| !d.cast_rules.is_empty()) {
         let asker = Asker { instance: None, source: id, controller, by, spell: false };
-        for from in ZoneKinds::CAST_FROM {
-            if !barred.contains(from) && def.cast_rules.iter().any(|rule| !rule(cx, &asker, player, from)) {
-                barred = barred.with(from);
+        for zone in cast_from_zones(cx.s()) {
+            if !barred.contains(zone) && def.cast_rules.iter().any(|rule| !rule(cx, &asker, player, zone)) {
+                barred.add(zone);
             }
         }
     }

@@ -895,14 +895,14 @@ pub fn creatures_entering_dont_trigger(q: &dyn Query, _: &Asker, event: &Event, 
 /// "Players can't cast spells from graveyards or libraries" (CR 101.2, 601.3) as a `CardDef::cast_rules` entry: anyone's, from any
 /// of them. A card exiled from a library and cast is cast from exile, and playing a land is not casting (CR 305.1).
 /// Grafdigger's Cage and Weathered Runestone print it.
-pub fn players_cant_cast_from_graveyards_or_libraries(_: &dyn Query, _: &Asker, _: PlayerId, from: ZoneKind) -> bool {
-    !matches!(from, ZoneKind::Graveyard | ZoneKind::Library)
+pub fn players_cant_cast_from_graveyards_or_libraries(_: &dyn Query, _: &Asker, _: PlayerId, from: Zone) -> bool {
+    !matches!(from.kind(), ZoneKind::Graveyard | ZoneKind::Library)
 }
 
 /// "Your opponents can't cast spells during your turn" (CR 101.2) as a `CardDef::cast_rules` entry: the opponents of the
 /// permanent's controller may not cast while it is that controller's turn. Voice of Victory, Jennifer Walters, Dragonlord
 /// Dromoka and Kutzil, Malamet Exemplar print it.
-pub fn opponents_cant_cast_spells_during_your_turn(q: &dyn Query, asker: &Asker, caster: PlayerId, _from: ZoneKind) -> bool {
+pub fn opponents_cant_cast_spells_during_your_turn(q: &dyn Query, asker: &Asker, caster: PlayerId, _from: Zone) -> bool {
     !(q.state().turn.active == asker.controller && caster != asker.controller)
 }
 

@@ -1942,11 +1942,12 @@ pub enum EffectKind {
     LifeTotalCantChange(PlayerId),
     /// The player can't cast spells from these zones (CR 101.2, 601.3, 611.2c): Avatar's Wrath's "until your next turn, your
     /// opponents can't cast spells from anywhere other than their hands", one effect for each player affected, who are the
-    /// opponents as it resolves. Only casting is stopped: an activated ability is no spell, and a copy of a spell put onto
-    /// the stack is not cast (CR 707.10). It is about the player, so it reaches cards that arrive in those zones later, and
-    /// outlives its `affected` object, which is only the source. A static ability with the same words (Drannith Magistrate)
-    /// is a `CardDef::cast_rules` entry, which is told the zone too.
-    CantCastSpellsFrom(PlayerId, ZoneKinds),
+    /// opponents as it resolves - every zone but their own hand, another player's hand among them (`CastZones`, CR 400.3).
+    /// Only casting is stopped: an activated ability is no spell, and a copy of a spell put onto the stack is not cast (CR
+    /// 707.10). It is about the player, so it reaches cards that arrive in those zones later, and outlives its `affected`
+    /// object, which is only the source. A static ability with the same words (Drannith Magistrate) is a
+    /// `CardDef::cast_rules` entry, which is told the zone, and whose it is, too.
+    CantCastSpellsFrom(PlayerId, CastZones),
     /// The creature can attack as though it didn't have defender (CR 702.3b, 609.4) for as long as the effect lasts.
     CanAttackDespiteDefender,
     /// A rule a resolving spell or ability gives an open set of objects (CR 611.2c) for as long as the effect lasts: the

@@ -16,7 +16,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         let players: Vec<PlayerId> = g.state().apnap().collect();
         instruction(g, |g| {
             for player in players {
-                g.add_player_effect(item.controller, item.object, EffectKind::CantCastSpellsFrom(player, ZoneKinds::ALL), Duration::EndOfTurn);
+                g.add_player_effect(item.controller, item.object, EffectKind::CantCastSpellsFrom(player, CastZones::ALL), Duration::EndOfTurn);
             }
         });
     }
