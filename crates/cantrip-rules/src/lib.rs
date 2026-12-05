@@ -2570,6 +2570,10 @@ impl Query for Game {
         speculate::speculate(self, item, settled, visit)
     }
 
+    fn seen_by_all(&self, id: ObjectId) -> bool {
+        ops::seen_by_all_in(self, id, false)
+    }
+
     fn state(&self) -> &GameState {
         &self.state
     }
@@ -2684,6 +2688,10 @@ impl Query for Cx<'_> {
 
     fn speculate_resolution(&self, item: Target, settled: &dyn Fn(&cantrip_api::Speculated<'_>) -> bool, visit: &mut dyn FnMut(&cantrip_api::Speculated<'_>) -> std::ops::ControlFlow<()>) -> cantrip_api::Speculation<()> {
         speculate::speculate(self.g, item, settled, visit)
+    }
+
+    fn seen_by_all(&self, id: ObjectId) -> bool {
+        ops::seen_by_all(self, id, false)
     }
 
     fn state(&self) -> &GameState {

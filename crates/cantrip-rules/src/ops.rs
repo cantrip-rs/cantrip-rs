@@ -200,8 +200,8 @@ pub(crate) fn revealed_in_hidden_zones(g: &crate::Game) -> Vec<ObjectId> {
     out
 }
 
-/// `seen_by_all`, of a game not running a frame (`revealed_in_hidden_zones`).
-fn seen_by_all_in(g: &crate::Game, id: ObjectId, revealed_by_move: bool) -> bool {
+/// `seen_by_all`, of a game not running a frame (`revealed_in_hidden_zones`, `Query::seen_by_all`).
+pub(crate) fn seen_by_all_in(g: &crate::Game, id: ObjectId, revealed_by_move: bool) -> bool {
     let s = &g.state;
     let o = s.obj(id);
     match o.zone.kind() {

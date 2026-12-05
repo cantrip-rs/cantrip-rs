@@ -338,6 +338,10 @@ impl Query for AsText<'_> {
         self.q.producible_types(permanent)
     }
 
+    fn seen_by_all(&self, id: ObjectId) -> bool {
+        self.q.seen_by_all(id)
+    }
+
     fn speculate_resolution(&self, item: Target, settled: &dyn Fn(&cantrip_api::Speculated<'_>) -> bool, visit: &mut dyn FnMut(&cantrip_api::Speculated<'_>) -> std::ops::ControlFlow<()>) -> cantrip_api::Speculation<()> {
         self.q.speculate_resolution(item, settled, visit)
     }

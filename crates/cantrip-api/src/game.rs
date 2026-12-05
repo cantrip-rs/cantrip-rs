@@ -341,6 +341,24 @@ pub trait Query {
         panic!("speculative resolution requires a rules-host query")
     }
 
+    /// Whether every player can see `id` now (CR 400.2, 406.3, 701.20a). An object in a public zone face up can be, and one
+    /// exiled face down that every player in the game may look at. A card in a hand or a library can be only while a
+    /// reveal of it is in effect (CR 701.20a): a rule to play with a hand or a library's top card revealed (CR 401.5, the
+    /// top that changed during an announcement not yet), an effect's reveal held while its instruction is about the card
+    /// (`Game::begin_effect_reveal`), the cost or announcement of a spell or ability still on the stack, an ability its
+    /// revealing triggered not yet off the stack. A card revealed once is not: `Game::reveal` shows it for a moment, and what
+    /// a seat was shown before (the history's `Event::Revealed`, the client's revealed marker) is not what is public now.
+    /// A card outside the game is not (CR 400.11). The core's one judgement of it, the one a move into a hand or a library
+    /// is judged by (CR 603.10a: "an object that all players can see"); implemented by the rules host. A question asked
+    /// only when a card qualifies may be skipped about a card every player sees (`choose::hidden_from_others`, CR 400.2).
+    /// That is its only use outside the core: whether a question is asked, never what an effect does - an instruction about
+    /// a reveal asks what was revealed (the history, the card's own reveal), and a card branching on this instead would be a
+    /// rules hazard. Asked as an effect resolves or of the game; a detached query (a static ability's or a trigger's
+    /// matcher) cannot answer it.
+    fn seen_by_all(&self, _id: ObjectId) -> bool {
+        panic!("what every player sees requires a rules-host query")
+    }
+
     /// The "defending player" of `attacker`, an attacking creature or one that attacked (CR 508.5, 310.9d): the player it
     /// attacks, or the controller of the planeswalker or the protector of the battle it attacks, as it began attacking
     /// (`Attacker::defending`) - so still once that planeswalker or battle has changed controller or protector, or been

@@ -596,6 +596,33 @@ fn effect_reveal_scopes_nest_and_a_shuffle_hides_the_old_identity() {
     assert!(!g.revealed_in_hidden_zones().contains(&card));
 }
 
+/// `Query::seen_by_all` of a card in a library (CR 701.20a, 401.5): only while a reveal of it is in effect - an effect's
+/// held reveal, a rule revealing the top card - never because it was revealed once.
+#[test]
+fn a_library_card_is_seen_by_all_only_while_a_reveal_of_it_is_in_effect() {
+    use cantrip_api::Game as _;
+    let (mut g, [a, b, _]) = game();
+    while !g.state.agenda.is_empty() { g.state.frame_remove(0); }
+    g.state.frame_push(Frame::new(FrameKind::BeginStep));
+    let mut scope = Cx { g: &mut g, frame: 0, cursor: 0, mana_source: None, entering: None,
+        lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    assert!(!Query::seen_by_all(&scope, a), "a library card is hidden");
+    scope.reveal(YOU, &[a]);
+    assert!(!Query::seen_by_all(&scope, a), "a one-time reveal is over once shown");
+    scope.begin_effect_reveal(YOU, &[a]);
+    assert!(Query::seen_by_all(&scope, a), "held revealed while the effect's instruction is about it");
+    assert!(Query::seen_by_all(&*scope.g, a), "the game answers as the frame does");
+    assert!(!Query::seen_by_all(&scope, b), "only the card revealed");
+    scope.end_effect_reveal(&[a]);
+    assert!(!Query::seen_by_all(&scope, a), "the reveal ended");
+    drop(scope);
+    while !g.state.agenda.is_empty() { g.state.frame_remove(0); }
+    let horde = source(&mut g, &HORDE);
+    assert!(Query::seen_by_all(&g, horde), "a permanent is public");
+    assert!(Query::seen_by_all(&g, a), "the top card a rule reveals");
+    assert!(!Query::seen_by_all(&g, b), "not the card beneath it");
+}
+
 #[test]
 fn reordered_effect_revealed_card_is_renewed_and_undo_restores_scope() {
     use cantrip_api::Game as _;
