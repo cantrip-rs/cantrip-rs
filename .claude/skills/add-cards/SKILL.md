@@ -167,12 +167,15 @@ author. Every check and every break in the loop below goes through it:
   quotes need no care there. It makes them all, however long that takes; when the harness moves the call to the
   background at three minutes (it will, on a busy machine), follow it with `card-check.py wait "Card Name" breaks`,
   again and again until it returns the status - never by ending your turn. Running the same command again passes
-  over those already made. One that SURVIVED is the work: fix the scenario, then run it again. Breaks of the content
-  JSON go last in the file: each rebuilds the generated card data and takes minutes.
+  over those already made. One that SURVIVED is the work: fix the scenario, then run it again. One whose `old` text
+  is not in its file exactly once (or that does not build) is NOT MADE: named before any break is built, again in the
+  closing lines (`2 of 9 breaks NOT MADE`, exit 1 - the batch never ends "every break in the file is made" then), and
+  in `status` until a break of it is made or it is dropped: put its text right and run the same command again.
+  Breaks of the content JSON go last in the file: each rebuilds the generated card data and takes minutes.
 - `card-check.py rebreak "Card Name"` makes every DIRTY break again as recorded (followed with `wait "Card Name" breaks`
   when the call is moved to the background), after an edit to the
-  card or a scenario - never retype them. One whose text is no longer in the file is dropped and named: make it afresh
-  if the code still decides that.
+  card or a scenario - never retype them. One whose text is no longer in the file is dropped and named - as it goes,
+  in the closing lines (exit 1) and among `status`'s dropped entries: make it afresh if the code still decides that.
 - **Searching the scenarios** is `git grep -l -i -F "<text>" -- scenarios` in a shell: the folder holds 29,000 files,
   and the Grep and Glob tools time out on it.
 - **Shell traps.** Any `--old`/`--new` text with a double quote in it (a JSON key or cost, `cost("{1}")`) goes through

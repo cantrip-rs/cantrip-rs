@@ -35,6 +35,7 @@ the line before and after), so a re-run on the same files keeps it and another s
 settlement (`--by author`) is a proposal: shown, not counted.
 """
 import argparse
+import contextlib
 import datetime
 import hashlib
 import json
@@ -156,19 +157,51 @@ def ledger_path(name):
 
 
 def load(name):
-    try:
-        with open(ledger_path(name), encoding="utf-8") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {"card": name, "checks": {}, "breaks": [], "notes": []}
+    """The card's ledger as it is on disk. A reader outside the lock (`status`, `wait` polling) can meet the moment a
+    writer moves the new ledger over it, which Windows refuses an open in: that is waited out."""
+    deadline = time.time() + 5
+    while True:
+        try:
+            with open(ledger_path(name), encoding="utf-8") as f:
+                return json.load(f)
+        except FileNotFoundError:
+            return {"card": name, "checks": {}, "breaks": [], "notes": []}
+        except PermissionError:
+            if time.time() > deadline:
+                raise
+            time.sleep(0.02)
 
 
 def save(name, ledger):
+    """Only inside `changing`, which holds the ledger's lock; the scratch copy is this writer's own all the same."""
     os.makedirs(os.path.dirname(ledger_path(name)), exist_ok=True)
-    tmp = ledger_path(name) + ".tmp"
+    tmp = unique_tmp(ledger_path(name))
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(ledger, f, indent=1)
-    os.replace(tmp, ledger_path(name))
+    replace_retrying(tmp, ledger_path(name))
+
+
+@contextlib.contextmanager
+def changing(name):
+    """The card's ledger, read and written back under its lock (`<ledger>.lock`, an OS lock - `try_lock` - freed when
+    its process ends, however it ends): a change another call makes between this one's read and its write - a `note`
+    written while a batch of breaks runs - is never lost. Every change to a ledger goes through here, and nothing holds
+    the lock longer than a read and a write; a call that cannot have it in a minute stops and says so."""
+    lock = ledger_path(name) + ".lock"
+    deadline = time.time() + 60
+    fd = try_lock(lock)
+    while fd is None:
+        if time.time() > deadline:
+            raise SystemExit(f"the ledger of {name} has been locked for a minute by another call ({lock}): run this "
+                             "again; if it keeps happening, a card-check call is hung - end it")
+        time.sleep(0.02)
+        fd = try_lock(lock)
+    try:
+        ledger = load(name)
+        yield ledger
+        save(name, ledger)
+    finally:
+        unlock(fd)
 
 
 def now():
@@ -345,19 +378,20 @@ def one_line(mutant):
 
 def cmd_run(args):
     checks = ORDER if args.checks == ["all"] else args.checks
-    ledger, failed = load(args.card), False
+    failed = False
     for check in checks:
         if check not in DEPS:
             raise SystemExit(f"no check named {check}: {', '.join(ORDER)}")
         current = inputs(args.card)
+        ledger = load(args.card)
         entry = ledger["checks"].get(check)
         if entry and passed(ledger, check, entry, current) and not stale(entry, current, DEPS[check]) and not args.again:
             print(f"{check}: CLEAN since {entry['at']} - not run again ({entry['summary'].splitlines()[0]})", flush=True)
             continue
         ok, summary = run_check(args.card, check)
         # Hashed before the run: an edit made while it ran leaves the entry DIRTY, as it should be.
-        ledger["checks"][check] = entry = {"ok": ok, "summary": summary, "at": now(), "inputs": current}
-        save(args.card, ledger)
+        with changing(args.card) as ledger:
+            ledger["checks"][check] = entry = {"ok": ok, "summary": summary, "at": now(), "inputs": current}
         settled = not ok and passed(ledger, check, entry, current)
         failed |= not (ok or settled)
         verdict = "ok" if ok else f"ok - every survivor settled" if settled else "NOT OK"
@@ -400,9 +434,16 @@ def cmd_breaks(args):
 
 
 def breaks_of(args, todo, marker):
-    started, worst, left = time.time(), 0, 0
+    """Every break's text is looked for first, so one that is not in its file exactly once is NOT MADE at once - not
+    after minutes of builds - and named again at the end, where an agent reads; the batch never ends "every break in
+    the file is made" when one was not. Exit 3 when some are left to make, 1 when any was NOT MADE, else 2 when one
+    SURVIVED, else 0. The verdict is the batch's own count of the breaks it did not make, never read back from the
+    ledger, which other calls write too."""
+    started, worst, left, todo_ok, missed = time.time(), 0, 0, [], []
+    ledger, current = load(args.card), inputs(args.card)
+    asked = {(os.path.relpath(os.path.normpath(os.path.join(ROOT, b["in"])), ROOT).replace("\\", "/"), b["old"], b["new"])
+             for b in todo if isinstance(b.get("in"), str)}
     for i, b in enumerate(todo, 1):
-        hold_marker(marker)  # held between breaks too, and its time renewed: `wait` reads a stale one as dead
         for key in ("in", "old", "new", "what"):
             if not isinstance(b.get(key), str):
                 raise SystemExit(f"break {i} has no \"{key}\": each is {{\"in\", \"old\", \"new\", \"what\"}}")
@@ -410,6 +451,17 @@ def breaks_of(args, todo, marker):
         if os.path.commonpath([path, ROOT]) != ROOT or not os.path.exists(path):
             raise SystemExit(f"break {i}: no file {b['in']} in {ROOT}")
         rel = os.path.relpath(path, ROOT).replace("\\", "/")
+        if any((x["file"], x["old"], x["new"]) == (rel, b["old"], b["new"]) and not break_stale(x, current)
+               for x in ledger["breaks"]):
+            continue
+        count = open(path, encoding="utf-8").read().count(b["old"])
+        if count != 1:
+            not_made(args.card, rel, b["old"], b["new"], b["what"],
+                     f"\"old\" must be in {rel} exactly once; it is there {count} times", missed)
+            continue
+        todo_ok.append((b, path, rel))
+    for b, path, rel in todo_ok:
+        hold_marker(marker)  # held between breaks too, and its time renewed: `wait` reads a stale one as dead
         ledger, current = load(args.card), inputs(args.card)
         if any((x["file"], x["old"], x["new"]) == (rel, b["old"], b["new"]) and not break_stale(x, current)
                for x in ledger["breaks"]):
@@ -417,15 +469,31 @@ def breaks_of(args, todo, marker):
         if args.seconds and time.time() - started > args.seconds:
             left += 1
             continue
-        count = open(path, encoding="utf-8").read().count(b["old"])
-        if count != 1:
-            print(f"NOT MADE: {b['what']} - \"old\" must be in {rel} exactly once; it is there {count} times",
-                  flush=True)
-            worst = max(worst, 1)
-            continue
-        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"], batch=True))
-    print(f"{left} more to make: run the same command again" if left else "every break in the file is made", flush=True)
-    return 3 if left else worst
+        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"], batch=True, missed=missed,
+                                      asked=asked))
+    if left:
+        print(f"{left} more to make: run the same command again", flush=True)
+    if missed:
+        print(f"{len(missed)} of {len(todo)} breaks NOT MADE - fix each one's text in the breaks file and run the same "
+              "command again (those made are passed over), or `drop` it:" +
+              "".join(f"\n  NOT MADE: {n['what']} - {n['why']}" for n in missed), flush=True)
+    elif not left:
+        print("every break in the file is made", flush=True)
+    return 3 if left else 1 if missed else worst
+
+
+def not_made(card, rel, old, new, what, why, missed=None):
+    """A break that could not be made: said, added to the call's own list (`missed`), and kept in the ledger (`status`
+    shows it as NOT MADE) until a break of that text - or of that description in that file, its text put right - is
+    made, or it is dropped."""
+    print(f"NOT MADE: {what} - {why}", flush=True)
+    entry = {"what": what, "file": rel, "old": old, "new": new, "why": why, "at": now()}
+    if missed is not None:
+        missed.append(entry)
+    with changing(card) as ledger:
+        ledger["not_made"] = [n for n in ledger.get("not_made", []) if (n["file"], n["old"], n["new"]) != (rel, old, new)]
+        ledger["not_made"].append(entry)
+    return 1
 
 
 # A break is a shared file left wrong if its restore never happens, and a wrong shared file can be committed with a
@@ -860,9 +928,10 @@ def cmd_restore(args):
     return 5 if left else 0
 
 
-def make_break(card, path, old, new, what, batch=False):
+def make_break(card, path, old, new, what, batch=False, missed=None, asked=()):
     """Makes one break, runs the card's scenarios on it, records the outcome and restores the file - certainly: the
-    restore is retried and read back, and if it still fails the call stops (RestoreFailed) with the original kept."""
+    restore is retried and read back, and if it still fails the call stops (RestoreFailed) with the original kept. One
+    not made is added to `missed`; `asked` is the (file, old, new) of every break of the calling batch."""
     original = open(path, "rb").read()
     text = original.decode("utf-8")
     recorded = (old, new)  # the ledger keeps the text as given, so a checkout with other line endings makes it again
@@ -870,10 +939,10 @@ def make_break(card, path, old, new, what, batch=False):
     # through text mode, holds "\n": a multi-line break would then change nothing and be recorded as SURVIVED.
     if "\r\n" in text and "\r\n" not in old:
         old, new = old.replace("\n", "\r\n"), new.replace("\n", "\r\n")
+    rel = os.path.relpath(path, ROOT).replace("\\", "/")
     if text.count(old) != 1:
-        print(f"NOT MADE: {what} - its text must be in {os.path.relpath(path, ROOT)} exactly once; it is there "
-              f"{text.count(old)} times (not recorded)", flush=True)
-        return 1
+        return not_made(card, rel, *recorded, what, f"its text must be in {rel} exactly once; it is there "
+                        f"{text.count(old)} times", missed)
     before = inputs(card)
     marker = ledger_path(card) + ".breaking"  # what `wait "Card" break` watches
     os.makedirs(os.path.dirname(marker), exist_ok=True)
@@ -913,27 +982,28 @@ def make_break(card, path, old, new, what, batch=False):
             f"in {held[:-5] + '.original'}. Compare the two, put back what belongs, then `card-check.py restore --keep "
             f"\"{rel}\"`; card-check refuses to run in this worktree until then.")
     if voided == "put back":
-        print(f"NOT MADE: {what} - {rel} was put back while its scenarios ran, so they may not have played the break "
-              "(not recorded)", flush=True)
-        return 1
+        return not_made(card, rel, *recorded, what, f"{rel} was put back while its scenarios ran, so they may not have "
+                        "played the break", missed)
     if not written:
-        print(f"NOT MADE: {what} - the break could not be written to {os.path.relpath(path, ROOT)} (not recorded; the "
-              "file is as it was)", flush=True)
-        return 1
+        return not_made(card, rel, *recorded, what, f"the break could not be written to {rel} (the file is as it was)",
+                        missed)
     if result is None:
-        print("the break did not build - not recorded (a break has to be a card that compiles and is wrong):\n"
-              + out[-1500:], flush=True)
-        return 1
+        print(out[-1500:], flush=True)
+        return not_made(card, rel, *recorded, what, "the broken card did not build (a break has to be a card that "
+                        "compiles and is wrong)", missed)
     passed, failed, red, line = result
     verdict = "caught" if failed else "SURVIVED"
-    entry = {"what": what, "file": os.path.relpath(path, ROOT).replace("\\", "/"), "old": recorded[0],
+    entry = {"what": what, "file": rel, "old": recorded[0],
              "new": recorded[1], "result": verdict, "red": red, "line": line, "at": now(), "inputs": before,
              "caught": {n: h for n in red for h in [scenario_digest(n)] if h},
              "target": digest([original])}
-    ledger = load(card)
-    ledger["breaks"] = [b for b in ledger["breaks"] if (b["file"], b["old"], b["new"]) !=
-                        (entry["file"], entry["old"], entry["new"])] + [entry]
-    save(card, ledger)
+    with changing(card) as ledger:
+        ledger["breaks"] = [b for b in ledger["breaks"] if (b["file"], b["old"], b["new"]) !=
+                            (entry["file"], entry["old"], entry["new"])] + [entry]
+        # A break NOT MADE before is made now: the same text, or - when the batch no longer asks for its text - its
+        # text put right under the same description. One this batch asks for again is its own, and stays.
+        ledger["not_made"] = [n for n in ledger.get("not_made", []) if (n["file"], n["old"], n["new"]) != (rel, *recorded)
+                              and ((n["file"], n["what"]) != (rel, what) or (n["file"], n["old"], n["new"]) in asked)]
     # Each failing scenario with the runner's reason (the line that did not hold), so the break need not be made
     # again by hand to see where it was caught.
     why = [l.strip()[:300] for l in out.splitlines() if re.match(r"\s*FAIL\s+\S", l)]
@@ -959,39 +1029,51 @@ def cmd_rebreak(args):
 
 
 def rebreak_of(args, dirty, marker):
-    worst = 0
+    """A break dropped for its text being gone is named as it goes, again at the end, and in `status` (with the
+    dropped entries), as is one NOT MADE; the call then exits 1, and never ends as if every break were made again."""
+    worst, dropped, missed = 0, [], []
     for b in dirty[: args.max] if args.max else dirty:
         hold_marker(marker)
         path = os.path.join(ROOT, b["file"])
         if not os.path.exists(path) or open(path, encoding="utf-8").read().count(b["old"]) != 1:
-            ledger = load(args.card)
-            ledger["breaks"] = [x for x in ledger["breaks"] if x is not b and
-                                (x["file"], x["old"], x["new"]) != (b["file"], b["old"], b["new"])]
-            save(args.card, ledger)
-            print(f"DROPPED: {b['what']} - {b['old']!r} is no longer in {b['file']} exactly once; make it afresh if "
-                  "the code still decides this", flush=True)
+            why = f"its text {b['old']!r} is no longer in {b['file']} exactly once (rebreak)"
+            with changing(args.card) as ledger:
+                ledger["breaks"] = [x for x in ledger["breaks"] if
+                                    (x["file"], x["old"], x["new"]) != (b["file"], b["old"], b["new"])]
+                ledger.setdefault("dropped", []).append({"kind": "breaks", "what": b["what"], "why": why, "at": now()})
+            print(f"DROPPED: {b['what']} - {why}; make it afresh if the code still decides this", flush=True)
+            dropped.append(b["what"])
             continue
-        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"], batch=True))
+        worst = max(worst, make_break(args.card, path, b["old"], b["new"], b["what"], batch=True, missed=missed,
+                                      asked={(x["file"], x["old"], x["new"]) for x in dirty}))
     left = len(dirty) - (args.max or len(dirty))
     if left > 0:
         print(f"{left} more DIRTY: run it again")
-    return worst
+    if dropped:
+        print(f"{len(dropped)} of {len(dirty)} DIRTY breaks DROPPED, their text gone - make each afresh if the code "
+              "still decides it:" + "".join(f"\n  DROPPED: {w}" for w in dropped), flush=True)
+    if missed:
+        print(f"{len(missed)} of {len(dirty)} DIRTY breaks NOT MADE again:" +
+              "".join(f"\n  NOT MADE: {n['what']} - {n['why']}" for n in missed), flush=True)
+    if not (left > 0 or dropped or missed):
+        print("every DIRTY break is made again", flush=True)
+    return 1 if dropped or missed else worst
 
 
 def cmd_note(args):
-    ledger, current = load(args.card), inputs(args.card)
-    if args.replace is not None:  # `note "Card" --replace "text"` and `note "Card" "text" --replace` both
-        args.text = args.text or args.replace
-        # A note is about the files it was written on; once they change it is read again and either still holds
-        # (written afresh here) or does not (left out). The ledger is never edited by hand to be rid of one.
-        gone = [n for n in ledger["notes"] if stale(n, current, ("impl", "scen"))]
-        ledger["notes"] = [n for n in ledger["notes"] if n not in gone]
-        for n in gone:
-            print(f"dropped (written before an edit): {n['text']}")
-    if args.text:
-        ledger["notes"].append({"text": args.text, "at": now(), "inputs": current})
-        print("noted")
-    save(args.card, ledger)
+    current = inputs(args.card)
+    with changing(args.card) as ledger:
+        if args.replace is not None:  # `note "Card" --replace "text"` and `note "Card" "text" --replace` both
+            args.text = args.text or args.replace
+            # A note is about the files it was written on; once they change it is read again and either still holds
+            # (written afresh here) or does not (left out). The ledger is never edited by hand to be rid of one.
+            gone = [n for n in ledger["notes"] if stale(n, current, ("impl", "scen"))]
+            ledger["notes"] = [n for n in ledger["notes"] if n not in gone]
+            for n in gone:
+                print(f"dropped (written before an edit): {n['text']}")
+        if args.text:
+            ledger["notes"].append({"text": args.text, "at": now(), "inputs": current})
+            print("noted")
     return 0
 
 
@@ -1015,14 +1097,14 @@ def cmd_settle(args):
         for m in found or listed:
             print(f"  {one_line(m)}")
         return 2
-    kept = []
-    for s in ledger.get("settled", []):
-        if stale(s, current, SETTLE_DEPS):
-            print(f"dropped (made before an edit): {one_line(s['mutant'])}")
-        elif s["mutant"] != found[0]:
-            kept.append(s)
-    ledger["settled"] = kept + [{"mutant": found[0], "why": args.why, "by": args.by, "at": now(), "inputs": current}]
-    save(args.card, ledger)
+    with changing(args.card) as ledger:
+        kept = []
+        for s in ledger.get("settled", []):
+            if stale(s, current, SETTLE_DEPS):
+                print(f"dropped (made before an edit): {one_line(s['mutant'])}")
+            elif s["mutant"] != found[0]:
+                kept.append(s)
+        ledger["settled"] = kept + [{"mutant": found[0], "why": args.why, "by": args.by, "at": now(), "inputs": current}]
     left = unsettled(ledger, entry, current)
     print(f"{'settled' if args.by == 'reviewer' else 'proposed'} by {args.by}: {one_line(found[0])}"
           + (f"\n{len(left)} survivor(s) not settled" if left else "\nevery survivor settled: mutate is CLEAN"
@@ -1034,21 +1116,23 @@ def cmd_drop(args):
     """Takes one entry out of the ledger and says why: a break of code the card no longer calls (it can neither be
     replayed nor caught), or a note that was wrong though nothing it was written on has changed. The reason is kept,
     so a reviewer sees what went and why."""
-    ledger = load(args.card)
     kind, text = ("breaks", args.what) if args.what else ("notes", args.note)
     if not text:
         print("name what to drop: --break \"<words of its description>\" or --note \"<words of the note>\"")
         return 2
     key = "what" if kind == "breaks" else "text"
-    found = [e for e in ledger.get(kind, []) if text.lower() in e.get(key, "").lower()]
-    if len(found) != 1:
-        print(f"{len(found)} {kind} match {text!r}; name exactly one:")
-        for e in found:
-            print(f"  {e.get(key, '')}")
-        return 2
-    ledger[kind] = [e for e in ledger[kind] if e is not found[0]]
-    ledger.setdefault("dropped", []).append({"kind": kind, key: found[0].get(key, ""), "why": args.why, "at": now()})
-    save(args.card, ledger)
+    with changing(args.card) as ledger:
+        # A break NOT MADE is dropped as a break made is: one given up, its decision broken some other way.
+        lists = ("breaks", "not_made") if kind == "breaks" else ("notes",)
+        found = [(k, e) for k in lists for e in ledger.get(k, []) if text.lower() in e.get(key, "").lower()]
+        if len(found) != 1:
+            print(f"{len(found)} {kind} match {text!r}; name exactly one:")
+            for _, e in found:
+                print(f"  {e.get(key, '')}")
+            return 2
+        where, found = found[0][0], [found[0][1]]
+        ledger[where] = [e for e in ledger[where] if e is not found[0]]
+        ledger.setdefault("dropped", []).append({"kind": kind, key: found[0].get(key, ""), "why": args.why, "at": now()})
     print(f"dropped: {found[0].get(key, '')}")
     return 0
 
@@ -1087,6 +1171,11 @@ def cmd_status(args):
         red = f" -> {', '.join(b['red'][:3])}" if b["red"] else ""
         why = f" - {'; '.join(WORDS[c] for c in changed)}" if changed else ""
         print(f"    {state}  {b['what']}  [{b['file']}: {b['old']!r} -> {b['new']!r}]{red}{why}")
+    missed = ledger.get("not_made", [])
+    if missed:
+        print(f"  breaks NOT MADE: {len(missed)} - put its text right and make it, or `drop` it")
+    for n in missed:
+        print(f"    NOT MADE  {n['what']}  [{n['file']}: {n['old']!r} -> {n['new']!r}] - {n['why']} ({n['at']})")
     for n in ledger["notes"]:
         changed = stale(n, current, ("impl", "scen"))
         print(f"  note{' (DIRTY)' if changed else ''}: {n['text']}")

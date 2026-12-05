@@ -373,6 +373,91 @@ class Breaks(unittest.TestCase):
         code, out = self.call("status", "Alpha")
         self.assertIn(f"restored {SHARED}", out)
 
+    def batch(self, *breaks):
+        path = os.path.join(self.tree.name, "breaks.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump([{"in": rel, "old": old, "new": new, "what": what} for rel, old, new, what in breaks], f)
+        return self.call("breaks", "Alpha", path)
+
+    def test_a_batch_with_a_break_not_made_says_so_at_the_end_and_in_status(self):
+        code, out = self.batch((CARD, "draw(you, 1)", "draw(you, 2)", "draws one"),
+                               (SHARED, "no such text", "x", "filter widened"))
+        self.assertEqual(code, 1)
+        self.assertNotIn("every break in the file is made", out)
+        self.assertLess(out.index("NOT MADE: filter widened"), out.index("caught: draws one"))  # said before any build
+        tail = out.strip().splitlines()[-2:]
+        self.assertEqual(tail[0], "1 of 2 breaks NOT MADE - fix each one's text in the breaks file and run the same "
+                                  "command again (those made are passed over), or `drop` it:")
+        self.assertIn(f"NOT MADE: filter widened - \"old\" must be in {SHARED} exactly once; it is there 0 times", tail[1])
+        self.assertEqual(len(self.played), 1)
+        status = self.call("status", "Alpha")[1]
+        self.assertIn("breaks NOT MADE: 1", status)
+        self.assertIn(f"NOT MADE  filter widened  [{SHARED}: 'no such text' -> 'x']", status)
+        # Its text put right under the same description, the batch makes it and passes over the one made.
+        code, out = self.batch((CARD, "draw(you, 1)", "draw(you, 2)", "draws one"),
+                               (SHARED, "true", "false", "filter widened"))
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.strip().splitlines()[-1], "every break in the file is made")
+        self.assertEqual(len(self.played), 2)
+        self.assertNotIn("NOT MADE", self.call("status", "Alpha")[1])
+
+    def test_a_break_that_does_not_build_is_not_made(self):
+        card_check.play_few = lambda card: (None, "error[E0308]: mismatched types")
+        code, out = self.batch((CARD, "draw(you, 1)", "draw(you, \"1\")", "draws one"))
+        self.assertEqual(code, 1)
+        self.assertIn("1 of 1 breaks NOT MADE", out)
+        self.assertIn("NOT MADE  draws one", self.call("status", "Alpha")[1])
+        self.assertEqual(self.call("drop", "Alpha", "--break", "draws one", "--why", "made another way")[0], 0)
+        status = self.call("status", "Alpha")[1]
+        self.assertNotIn("NOT MADE", status)
+        self.assertIn("dropped break: draws one - made another way", status)
+
+    def test_rebreak_names_a_break_whose_text_is_gone(self):
+        self.batch((CARD, "draw(you, 1)", "draw(you, 2)", "draws one"), (SHARED, "true", "false", "filter widened"))
+        with open(os.path.join(self.tree.name, CARD), "w", encoding="utf-8", newline="\n") as f:
+            f.write("fn resolve(g: &mut Game) { g.draw(you, 3); }\n")
+        code, out = self.call("rebreak", "Alpha")
+        self.assertEqual(code, 1)
+        self.assertIn("1 of 2 DIRTY breaks DROPPED", out)
+        self.assertEqual(out.strip().splitlines()[-1], "  DROPPED: draws one")
+        self.assertNotIn("every DIRTY break", out)
+        self.assertIn("dropped break: draws one - its text 'draw(you, 1)' is no longer in", self.call("status", "Alpha")[1])
+
+    def test_a_break_made_does_not_clear_another_of_its_description_the_batch_did_not_make(self):
+        code, out = self.batch((SHARED, "no such text", "x", "filter widened"), (SHARED, "true", "false", "filter widened"))
+        self.assertEqual(code, 1, out)
+        self.assertNotIn("every break in the file is made", out)
+        self.assertIn("1 of 2 breaks NOT MADE", out)
+        self.assertIn("NOT MADE  filter widened", self.call("status", "Alpha")[1])
+
+    def test_the_verdict_is_the_batchs_own_whatever_another_call_writes_to_the_ledger(self):
+        def play_while_another_call_writes(card):  # a writer that knows nothing of the NOT MADE, as a stale copy
+            ledger = card_check.load("Alpha")
+            ledger["not_made"] = []
+            with card_check.changing("Alpha") as current:
+                current.clear()
+                current.update(ledger)
+            return CAUGHT
+        card_check.play_few = play_while_another_call_writes
+        code, out = self.batch((SHARED, "no such text", "x", "gains no life"), (SHARED, "true", "false", "filter widened"))
+        self.assertEqual(code, 1, out)
+        self.assertIn("1 of 2 breaks NOT MADE", out)
+        self.assertIn("NOT MADE: gains no life", out.strip().splitlines()[-1])
+
+    def test_ledger_changes_made_at_once_are_none_of_them_lost(self):
+        import threading
+        def write(n):
+            for i in range(15):
+                with card_check.changing("Alpha") as ledger:
+                    ledger["notes"].append({"text": f"{n}-{i}", "at": "", "inputs": {}})
+        threads = [threading.Thread(target=write, args=(n,)) for n in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(len(card_check.load("Alpha")["notes"]), 60)
+        self.assertIsNone(card_check.holder_of(card_check.ledger_path("Alpha") + ".lock"))
+
     def test_wait_does_not_wait_on_the_marker_of_a_killed_run(self):
         marker = card_check.ledger_path("Alpha") + ".breaking"
         os.makedirs(os.path.dirname(marker), exist_ok=True)
@@ -465,6 +550,17 @@ class Breaks(unittest.TestCase):
         self.assertEqual([e for _, e in results if e.strip()], [])  # no traceback
         self.assertEqual(sorted(o.strip() for o, _ in results), ["busy"] * 5 + ["held"])
 
+    def test_ledger_changes_from_several_processes_beside_a_dead_holder_are_all_kept(self):
+        holder = hold_in_child(self, card_check.ledger_path("Alpha") + ".lock", "Alpha", "note")
+        holder.kill()
+        holder.wait()
+        writers = [subprocess.Popen([sys.executable, "-c", NOTE_CHILD, os.path.join(HERE, "card-check.py"),
+                                     self.tree.name, str(n), "5"], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                    text=True) for n in range(6)]
+        results = [w.communicate(timeout=300) for w in writers]
+        self.assertEqual([e for _, e in results if e.strip()], [])  # no traceback
+        self.assertEqual(len(card_check.load("Alpha")["notes"]), 30)
+
     def test_a_file_edited_while_its_break_is_played_is_not_written_over(self):
         def edit_then_play(card):
             with open(os.path.join(self.tree.name, SHARED), "a", encoding="utf-8") as f:
@@ -522,6 +618,19 @@ else:
     time.sleep(3)
     release()
 """
+
+# A call that writes notes to a scratch tree's ledger through `changing`, one at a time.
+NOTE_CHILD = """
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location("cc", sys.argv[1])
+cc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cc)
+cc.ROOT, cc.COMMON = sys.argv[2], os.path.join(sys.argv[2], ".git")
+for i in range(int(sys.argv[4])):
+    with cc.changing("Alpha") as ledger:
+        ledger["notes"].append({"text": sys.argv[3] + "-" + str(i), "at": "", "inputs": {}})
+"""
+
 
 def hold_in_child(test, lock, card, command):
     """Another process holding `lock`, as a call holds it: killed at the test's end, if not before."""
