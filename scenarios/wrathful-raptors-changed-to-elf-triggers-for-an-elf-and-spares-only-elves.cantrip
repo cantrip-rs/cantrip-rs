@@ -1,0 +1,91 @@
+# Wrathful Raptors with Artificial Evolution replacing Dinosaur with Elf in their text (CR 612.1, 612.2): both words change,
+# the trigger's and the target restriction's, and so does the type line - the Raptors are now an Elf. Bot2's Disintegrate deals
+# 5 to them, lethal (the card's ruling: the Raptors trigger for themselves whether or not the damage is lethal); "an Elf you
+# control is dealt damage" triggers, and the Raptors, exiled by then, deal that 5 as they last existed (CR 113.7a, 608.2h) to
+# "any target that isn't an Elf": Bot2's Llanowar Elves can't be targeted, Bot1's Raptor Companion, a Dinosaur, can - and it
+# dies of it without triggering anything, being no Elf.
+
+[Bot1 Deck]
+Wrathful Raptors
+Artificial Evolution
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Raptor Companion
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Disintegrate
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wrathful Raptors.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Wrathful Raptors)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Wrathful Raptors.Subtypes = Elf
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disintegrate.Cast(Bot1.Battlefield.Wrathful Raptors; X: 5)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Llanowar Elves)
+Bot1.Target(Raptor Companion)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wrathful Raptors = (absent)
+Exile = Wrathful Raptors
+Bot1.Graveyard = Raptor Companion; Artificial Evolution; Black Lotus
+Bot2.Battlefield.Llanowar Elves.Damage = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0

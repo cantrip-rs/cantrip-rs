@@ -1,0 +1,11 @@
+{
+  "name": "Wrathful Raptors",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Dinosaur",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nWhenever a Dinosaur you control is dealt damage, it deals that much damage to any target that isn't a Dinosaur.",
+  "keywords": [
+    "Trample"
+  ]
+}

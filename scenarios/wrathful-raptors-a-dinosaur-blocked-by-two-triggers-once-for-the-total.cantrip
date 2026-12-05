@@ -1,0 +1,78 @@
+# Wrathful Raptors: "Whenever a Dinosaur you control is dealt damage, it deals that much damage to any target that isn't a
+# Dinosaur" - once per Dinosaur per damage event, for all the damage dealt to it at once (CR 120.2, 510.2, 603.2c; the card's
+# ruling: multiple blockers trigger it once). The Raptors (trample, CR 702.19) attack beside Raptor Companion: two Memnites block
+# the Raptors (1 each, 2 in all; the other 3 trample over to Bot2) and Orazca Raptor blocks the Companion (3 to the Companion,
+# lethal, and 3 to Bot2's own Dinosaur). Two triggers, never three or four: the Raptors' for 2, and the dead Companion's for 3
+# (lethal damage still triggers it, the ruling) - Bot2's Orazca Raptor is not a Dinosaur Bot1 controls. Neither Dinosaur left,
+# Bot1's Raptors nor Bot2's Orazca Raptor, can be targeted; Bot2 takes the Raptors' 2 and Bot1 itself the Companion's 3.
+
+[Bot1 Deck]
+Wrathful Raptors
+Raptor Companion
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Orazca Raptor
+Black Lotus
+Mox Ruby
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wrathful Raptors.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Orazca Raptor.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wrathful Raptors > Bot2; Raptor Companion > Bot2)
+Bot2.Block(Memnite#1 > Wrathful Raptors; Memnite#2 > Wrathful Raptors; Orazca Raptor > Raptor Companion)
+! Bot1.Target(Wrathful Raptors)
+! Bot1.Target(Orazca Raptor)
+Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 15
+Bot1.Battlefield.Wrathful Raptors.Damage = 2
+Bot1.Graveyard.Raptor Companion.Subtypes = Dinosaur
+Bot2.Battlefield.Orazca Raptor.Damage = 3

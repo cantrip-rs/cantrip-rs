@@ -1,0 +1,95 @@
+# Wrathful Raptors: "it deals that much damage" - the Dinosaur that was dealt the damage is the source, not the Raptors, and as it
+# last existed when it has died of it (CR 120.3, 608.2h, 113.7a). Pyroclasm deals 2 to each creature at once: the Raptors and the
+# Raptor Companion, wearing Basilisk Collar (deathtouch and lifelink), trigger once each (the card's ruling: the Raptors trigger for
+# themselves and for each other Dinosaur); Bot1's Memnite is no Dinosaur, and Bot2's Orazca Raptor is not Bot1's, so neither does.
+# The dead Companion's 2 kills Bot2's 0/5 Aegis Turtle (2 + 2 damage, deathtouch) and gains Bot1 2 life; the Raptors' 2 goes to
+# Bot2. No Dinosaur, Bot1's or Bot2's, can be targeted. The Raptors are cast off a pool with no white, so their {R} is red.
+
+[Bot1 Deck]
+Wrathful Raptors
+Raptor Companion
+Basilisk Collar
+Black Lotus
+Mox Ruby
+Mox Jet
+Memnite
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Orazca Raptor
+Aegis Turtle
+Pyroclasm
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wrathful Raptors.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Orazca Raptor.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Basilisk Collar.Activate(Raptor Companion)
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+! Bot1.Target(Wrathful Raptors)
+! Bot1.Target(Orazca Raptor)
+Bot1.Target(Bot2)
+Bot1.Target(Aegis Turtle)
+? Stack.Count = 2
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot2.Graveyard = Aegis Turtle; Pyroclasm; Black Lotus
+Bot2.Battlefield.Orazca Raptor.Damage = 2
+Bot1.Battlefield.Wrathful Raptors.Damage = 2
+Bot1.Graveyard = Raptor Companion; Memnite; Black Lotus
