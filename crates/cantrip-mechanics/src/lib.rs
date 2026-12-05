@@ -989,6 +989,15 @@ pub fn cast_from_your_graveyard(q: &dyn Query, spell: ObjectId, player: PlayerId
     zone_cast_from(q, spell) == Some(ZoneKind::Graveyard) && q.obj(spell).owner == player
 }
 
+/// "If this spell was cast from your hand" (CR 601.2a, 109.5, 400.3): the spell was cast from a hand (`zone_cast_from`; a copy,
+/// which was not cast, was cast from no zone), and that hand is `player`'s. A card in a hand is in its owner's (CR 400.3), so it was
+/// `player`'s hand only if `player` owns the spell: one cast from an opponent's hand (Sen Triplets), or one whose control has
+/// changed since (Commandeer), was not cast from its controller's hand. Rebound's own check is the core's (CR 702.88a).
+/// Transpose, Apex of Power and Approach of the Second Sun ask it.
+pub fn cast_from_your_hand(q: &dyn Query, spell: ObjectId, player: PlayerId) -> bool {
+    zone_cast_from(q, spell) == Some(ZoneKind::Hand) && q.obj(spell).owner == player
+}
+
 /// "The number of creatures [player] controls": every creature on the battlefield they control, read through the layers.
 /// Ajani, Nacatl Pariah, Emeritus of Truce, Oath of Druids and Stadium Headliner count it exactly so.
 pub fn creatures_you_control(q: &dyn Query, player: PlayerId) -> usize {
