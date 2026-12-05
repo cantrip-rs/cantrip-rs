@@ -1,0 +1,66 @@
+# Birgi, God of Storytelling: "Creatures you control can boast twice ..." (CR 702.142b, 602.5b) - only creatures. Bot1's
+# Broadside Bombardiers attacks beside Birgi and boasts once (sacrificing Mox Jet), then Bot1 flashes Swift Reconfiguration onto
+# it: it is a noncreature Vehicle artifact that keeps its boast ability and attacked this turn, but Birgi no longer speaks for
+# it, so a second boast is refused with Mox Ruby and Birgi still there to sacrifice. It left combat (CR 506.4) and dealt no
+# combat damage.
+
+[Bot1 Deck]
+Black Lotus
+Birgi, God of Storytelling
+Mox Ruby
+Mox Jet
+Mox Pearl
+Broadside Bombardiers
+Swift Reconfiguration
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Hand.Birgi, God of Storytelling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Broadside Bombardiers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Broadside Bombardiers > Bot2)
+Bot1.Battlefield.Broadside Bombardiers.Activate(Bot2)
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Broadside Bombardiers)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Broadside Bombardiers.Types = Artifact
+! Bot1.Battlefield.Broadside Bombardiers.Activate
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Mox Jet; Black Lotus

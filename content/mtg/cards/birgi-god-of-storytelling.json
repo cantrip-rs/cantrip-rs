@@ -1,0 +1,14 @@
+{
+  "name": "Birgi, God of Storytelling",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — God",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and phases end.\nCreatures you control can boast twice during each of your turns rather than once.",
+  "backFace": {
+    "name": "Harnfel, Horn of Bounty",
+    "manaCost": "{4}{R}",
+    "type": "Legendary Artifact",
+    "oracleText": "Discard a card: Exile the top two cards of your library. You may play those cards this turn."
+  }
+}

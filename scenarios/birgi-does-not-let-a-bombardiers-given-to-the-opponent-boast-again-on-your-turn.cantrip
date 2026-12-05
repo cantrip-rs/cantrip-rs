@@ -1,0 +1,76 @@
+# Birgi, God of Storytelling: "Creatures you control can boast twice ..." (CR 702.142b, 602.5b) - only creatures its
+# controller controls. On Bot1's turn, with Birgi out, Bot1's Broadside Bombardiers attacks and boasts once (sacrificing Mox Jet),
+# then Harmless Offering gives it to Bot2. It attacked this turn and Bot2 has Mox Sapphire to sacrifice, but its boast has been
+# activated once this turn and Birgi speaks only for Bot1's creatures, so Bot2 cannot boast with it. Bot2 gets the Mox on its
+# turn 2 so it has something to sacrifice.
+
+[Bot1 Deck]
+Black Lotus
+Birgi, God of Storytelling
+Mox Ruby
+Mox Jet
+Mox Pearl
+Broadside Bombardiers
+Harmless Offering
+Mountain x15
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Hand.Birgi, God of Storytelling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Broadside Bombardiers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Broadside Bombardiers > Bot2)
+Bot1.Battlefield.Broadside Bombardiers.Activate(Bot2)
+Bot1.Choose(Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Broadside Bombardiers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Broadside Bombardiers.Tapped = true
+Bot1.Pass
+! Bot2.Battlefield.Broadside Bombardiers.Activate
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Mox Sapphire.Tapped = false

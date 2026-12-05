@@ -1,0 +1,65 @@
+# Birgi, God of Storytelling: "Creatures you control can boast twice during each of your turns rather than once" (CR 702.142b,
+# 602.5b). Broadside Bombardiers (haste) attacks the turn it is cast beside Birgi and boasts twice: sacrificing Mox Ruby (2 + 0
+# damage) and Sol Ring (2 + 1). A third boast is refused with Mox Jet and Birgi still there to sacrifice. Birgi's own red from
+# each later cast pays for Sol Ring and the Bombardiers.
+
+[Bot1 Deck]
+Black Lotus
+Birgi, God of Storytelling
+Mox Ruby
+Mox Jet
+Sol Ring
+Broadside Bombardiers
+Mountain
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Hand.Birgi, God of Storytelling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Broadside Bombardiers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Broadside Bombardiers > Bot2)
+Bot1.Battlefield.Broadside Bombardiers.Activate(Bot2)
+Bot1.Choose(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Battlefield.Broadside Bombardiers.Activate(Bot2)
+Bot1.Choose(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+! Bot1.Battlefield.Broadside Bombardiers.Activate
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Graveyard = Sol Ring; Mox Ruby; Black Lotus
+Bot1.Battlefield.Count = 3

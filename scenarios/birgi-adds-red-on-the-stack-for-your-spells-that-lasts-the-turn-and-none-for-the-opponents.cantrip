@@ -1,0 +1,67 @@
+# Birgi, God of Storytelling: "Whenever you cast a spell, add {R}. Until end of turn, you don't lose this mana as steps and
+# phases end" (CR 106.4, 514.2). Bot1 casts Mox Jet with Birgi out: the trigger waits on the stack above the Mox (the ruling: it
+# uses the stack and is not a mana ability) and adds one R that is still in the pool in the second main phase, past combat, where
+# it pays for a Lightning Bolt (Bot1 plays no land, so nothing else can make red). The Bolt's own cast adds another R, still there
+# in the end step and gone by Bot2's turn (lost in cleanup, CR 514.2); Bot2's Mox Sapphire, an opponent's spell, adds Bot1
+# nothing. On Bot2's turn Bot1 casts Mutagenic Growth for 2 life: its R lasts through Bot2's end step and is gone by Bot1's turn.
+
+[Bot1 Deck]
+Black Lotus
+Birgi, God of Storytelling
+Mox Jet
+Lightning Bolt
+Mutagenic Growth
+Mountain
+Mountain
+Mountain x15
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Hand.Birgi, God of Storytelling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R} lasting {R}
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Mana = {R} lasting {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R} lasting {R}
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Bot1.Mana = {R} lasting {R}
+[T2 Bot2.Main1]
+? Bot1.Mana =
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Mutagenic Growth.Cast(Birgi, God of Storytelling)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R} lasting {R}
+[T2 Bot2.End]
+? Bot1.Mana = {R} lasting {R}
+[T3 Bot1.Main1]
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 18
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot2.Battlefield.Mox Sapphire.Tapped = false

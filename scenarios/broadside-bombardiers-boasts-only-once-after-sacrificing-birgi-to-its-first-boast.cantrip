@@ -1,0 +1,58 @@
+# Birgi, God of Storytelling lets creatures you control boast twice only while it is on the battlefield (CR 702.142b, 602.5b,
+# 611.3a). Broadside Bombardiers attacks beside Birgi and boasts by sacrificing Birgi itself (2 + 3 damage); with Birgi gone the
+# second boast is refused, with Mox Ruby, Mox Jet and Sol Ring still there to sacrifice.
+
+[Bot1 Deck]
+Black Lotus
+Birgi, God of Storytelling
+Mox Ruby
+Mox Jet
+Sol Ring
+Broadside Bombardiers
+Mountain
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Hand.Birgi, God of Storytelling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Broadside Bombardiers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Broadside Bombardiers > Bot2)
+Bot1.Battlefield.Broadside Bombardiers.Activate(Bot2)
+Bot1.Choose(Birgi, God of Storytelling)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+! Bot1.Battlefield.Broadside Bombardiers.Activate
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Graveyard = Birgi, God of Storytelling; Black Lotus

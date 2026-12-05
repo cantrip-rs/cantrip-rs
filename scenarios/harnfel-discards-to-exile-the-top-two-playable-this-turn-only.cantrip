@@ -1,0 +1,53 @@
+# Harnfel, Horn of Bounty (Birgi, God of Storytelling's back face): "Discard a card: Exile the top two cards of your library. You
+# may play those cards this turn." (CR 406, 305.1, 514.2). Bot1 casts the back face and discards Shock: Mountain and Lightning
+# Bolt are exiled, the Island under them stays on top. The Mountain is played from exile as Bot1's land for the turn, so the
+# Plains in hand may not be played after it (the ruling; CR 305.2); the Bolt is left, and on Bot1's next turn, with the Mountain
+# to pay for it, it may no longer be cast. Bot2's library is untouched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Birgi, God of Storytelling
+Giant Growth
+Shock
+Plains
+Mountain
+Lightning Bolt
+Island
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Ability: Sacrifice; Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Birgi, God of Storytelling.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 13
+Bot1.Battlefield.Harnfel, Horn of Bounty.Activate
+Bot1.Choose(Shock)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt; Mountain
+? Bot1.Library.Top = Island
+Bot1.Exile.Mountain.Play
+! Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mountain.Tapped = false
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+
+[Expect]
+Exile = Lightning Bolt
+Bot1.Graveyard = Shock; Black Lotus
+Bot2.Life = 20
+Bot2.Library.Count = 12
