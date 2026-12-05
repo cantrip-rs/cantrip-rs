@@ -1,0 +1,63 @@
+# Green Goblin (Norman Osborn transformed): "Each nonland card in your graveyard has mayhem." A creature card with an Adventure
+# discarded this turn may be cast by mayhem as either face: as its player casts it they choose the creature or the Adventure
+# (CR 715.3), each judged by its own characteristics (CR 601.3e, 715.3a), both nonland, and the mayhem cost is the mana cost
+# of the face cast (as Underworld Breach's ruling has escape do for an adventurer card). Faithless Looting discards two
+# Bonecrusher Giants on turn 5: Stomp is cast from one by mayhem at Bot2 ({1}{R} less Green Goblin's {2}: the second
+# Mountain's {R}), and the other is cast by mayhem as the Giant ({2}{R} less {2}: Mox Ruby's {R}).
+
+[Bot1 Deck]
+Norman Osborn
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Faithless Looting
+Bonecrusher Giant
+Mountain
+Bonecrusher Giant
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Norman Osborn.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Norman Osborn.Activate(Ability: Transform)
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Bonecrusher Giant#1; Bonecrusher Giant#2)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Graveyard.Bonecrusher Giant.Cast(Bot2; Ability: Stomp: Mayhem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Bonecrusher Giant.Cast(Ability: Bonecrusher Giant: Mayhem)
+Bot1.Pass
+[Bot1.Main1]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 18
+Exile = Bonecrusher Giant
+Bot1.Battlefield.Bonecrusher Giant.Types = Creature
+Bot1.Graveyard = Faithless Looting

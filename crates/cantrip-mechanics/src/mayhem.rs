@@ -24,11 +24,16 @@ pub const fn way(cost: ManaCost, text: &'static str) -> WayDef {
 
 /// "Each nonland card in your graveyard has mayhem. The mayhem cost is equal to its mana cost": for the cards in the
 /// granter's controller's graveyard that have a mana cost, cast by that controller. Each has it, discarded this turn or not
-/// (CR 113.6); it is used only for one that was (`granted_discarded_this_turn`).
+/// (CR 113.6); it is used only for one that was (`granted_discarded_this_turn`). "Nonland card" is judged as the spell the
+/// card would be cast as (`q` reads it as that face): only those characteristics are evaluated to see whether it may be
+/// cast, the continuous effects that would apply to them included (CR 601.3e, 715.3a, 709.3a). So the Adventure of a land
+/// card (Lindblum, Industrial Regency's instant Mage Siege) is cast by mayhem, as Lier, Disciple of the Drowned's ruling
+/// flashes back Bonecrusher Giant's Stomp; the cost is that face's.
 fn granted_cost(q: &dyn Query, asker: &Asker, card: ObjectId, caster: PlayerId) -> Option<Cost> {
     let obj = q.obj(card);
-    let def = q.card(q.chars(card).card);
-    if caster != asker.controller || obj.owner != asker.controller || def.is(CardType::Land) || !def.has_cost {
+    let c = q.chars(card);
+    let def = q.card(c.card);
+    if caster != asker.controller || obj.owner != asker.controller || c.is(CardType::Land) || !def.has_cost {
         return None;
     }
     Some(Cost::mana(def.cost))
