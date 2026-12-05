@@ -258,6 +258,8 @@ mod emblem_maker_tests;
 #[cfg(test)]
 mod secret_choice_tests;
 #[cfg(test)]
+mod choice_publication_tests;
+#[cfg(test)]
 mod instant_sorcery_entering_tests;
 #[cfg(test)]
 mod instructing_tests;
@@ -1076,6 +1078,14 @@ impl Game {
             });
         } else if frame.staged {
             let next = frame.next_stage;
+            // The answer to a question asked in stages (`Game::ask_then`) is taken here, once: a choice it makes as a spell or
+            // ability resolves is published now, as `Game::ask` publishes one (CR 101.4b).
+            let mut cx = Cx { g: self, frame: at, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+            if cx.publishes_choices_of(player)
+                && let Some(publishes) = publishes(&cx.g.state, &pending.kind)
+            {
+                cx.publish_choice(player, &publishes, &answer);
+            }
             self.state.update_frame(at, |f| {
                 f.pending = None;
                 f.answers = vec![(Some(player), answer)];
@@ -1625,6 +1635,80 @@ pub(crate) struct Produced {
     pub snow: bool,
 }
 
+/// What the answer to a question an effect asks as it resolves is published as (`Event::Chose`, CR 101.4b), read from the
+/// question before it is put: its source, what an object chosen is for, and what kind of answer it takes - for labelled
+/// options the card label each one is (none for a label that is no card's words: a pile, a face, what the action that
+/// follows shows). Published are the objects and players chosen (nothing, of a choice that allowed none) and the cards a
+/// search found, a card's labelled options, a number and a "you may" answered: what a player chooses of what every player can
+/// name. Not published are where looked-at cards go (a scry's, `DistributeCards`: hidden, and no effect has players do it in
+/// turn before acting together), a color, a card name and a creature type chosen - no effect has players choose one in turn
+/// before acting together, and one may be chosen in secret ("secretly choose Human, Merfolk, or Goblin", A Killer Among Us) -
+/// and a "you may" about a card in a hidden zone, whose answer would say what the card is ("you may reveal it as you draw
+/// it", miracle; CR 101.4a). A payment is published by the payment (`actions::pay_during_resolution`).
+pub(crate) struct Publishes {
+    source: ObjectId,
+    to: ChosenTo,
+    shape: Shape,
+}
+
+/// The kind of answer a published question takes (`Publishes`).
+enum Shape {
+    Objects,
+    Number,
+    May,
+    Options(Vec<Option<(CardId, u8)>>),
+}
+
+pub(crate) fn publishes(state: &GameState, kind: &RequestKind) -> Option<Publishes> {
+    let hidden = |id: ObjectId| id.index() < state.objects.len() && state.obj(id).zone.kind().is_hidden();
+    let (source, to, shape) = match kind {
+        RequestKind::ChooseCards { source, purpose, .. } | RequestKind::ChooseTarget { source, purpose, .. } => {
+            (*source, ChosenTo::of(*purpose), Shape::Objects)
+        }
+        // A search's cards found (CR 701.23): "each player searches ... then puts them onto the battlefield" has each find
+        // theirs in turn before they enter together (Field of Ruin). A card found in a library is one the other seats may
+        // not look at: they are told a card was found, or none.
+        RequestKind::SearchLibrary { source, destination, .. } => {
+            let to = match destination {
+                SearchDestination::Hand => ChosenTo::PutIntoHand,
+                SearchDestination::TopOfLibrary => ChosenTo::PutOnTop,
+                SearchDestination::Graveyard => ChosenTo::PutIntoGraveyard,
+                SearchDestination::Battlefield | SearchDestination::BattlefieldTapped => ChosenTo::PutOntoBattlefield,
+                SearchDestination::Exile | SearchDestination::ExileFaceDown => ChosenTo::Exile,
+                SearchDestination::Cast | SearchDestination::CastFree | SearchDestination::Found | SearchDestination::LandTappedElseHand => ChosenTo::Choose,
+            };
+            (*source, to, Shape::Objects)
+        }
+        RequestKind::ChoosePlayer { source, .. } => (*source, ChosenTo::Choose, Shape::Objects),
+        RequestKind::ChooseNumber { source, .. } => (*source, ChosenTo::Choose, Shape::Number),
+        RequestKind::May { source, purpose } => {
+            let about = match *purpose {
+                Purpose::AskMove(_, object) => object,
+                _ => *source,
+            };
+            if hidden(about) || matches!(purpose, Purpose::RevealForMiracle(_)) {
+                return None;
+            }
+            (*source, ChosenTo::Choose, Shape::May)
+        }
+        RequestKind::ChooseModes { source, modes, .. } => {
+            let labels: Vec<Option<(CardId, u8)>> = modes
+                .iter()
+                .map(|label| match *label {
+                    Label::Card(card, i) | Label::Option(card, i) | Label::WordedCard(card, i, _) | Label::WordedOption(card, i, _) => Some((card, i)),
+                    _ => None,
+                })
+                .collect();
+            if labels.iter().all(Option::is_none) {
+                return None;
+            }
+            (*source, ChosenTo::Choose, Shape::Options(labels))
+        }
+        _ => return None,
+    };
+    Some(Publishes { source, to, shape })
+}
+
 impl<'a> Cx<'a> {
     pub fn s(&self) -> &GameState {
         &self.g.state
@@ -1858,6 +1942,63 @@ impl<'a> Cx<'a> {
         });
         for card in hidden {
             self.record(Event::Shown { player, card });
+        }
+    }
+
+    /// Whether a choice `player` is asked now is published as they make it (`Event::Chose`, CR 101.4b): one an effect asks
+    /// as a spell or ability resolves (CR 608.2d), outside a mana ability's (whose choices are its own and are not
+    /// announced), of a player still in the game - a choice made for one who left is another player's (CR 800.4g).
+    pub(crate) fn publishes_choices_of(&self, player: PlayerId) -> bool {
+        self.mana_source.is_none()
+            && self.g.state.agenda.get(self.frame).is_some_and(|f| matches!(f.kind, FrameKind::Resolve { .. }))
+            && !self.g.state.player(player).lost
+    }
+
+    /// A choice `player` made as a spell or ability resolved, recorded as they made it so that every player knows it from
+    /// then on (`Event::Chose`, CR 101.4b): what `answer` chose of the question `publishes` was read from. Recorded only:
+    /// nothing triggers on it, and it changes nothing.
+    #[inline(never)]
+    fn publish_choice(&mut self, player: PlayerId, publishes: &Publishes, answer: &Answer) {
+        let (source, to) = (publishes.source, publishes.to);
+        let chose = |cx: &mut Self, choice: ChoiceMade| cx.record_only(Event::Chose { player, source, choice, to });
+        let before = self.g.log.len();
+        match (&publishes.shape, answer) {
+            (Shape::Objects, Answer::Cards(cards)) => {
+                for &card in cards {
+                    chose(self, ChoiceMade::Object(card));
+                }
+            }
+            (Shape::Objects, Answer::Targets(targets)) => {
+                for &target in targets {
+                    match target {
+                        Target::Object(object) => chose(self, ChoiceMade::Object(object)),
+                        Target::Player(p) => chose(self, ChoiceMade::Player(p)),
+                        Target::Ability(_) | Target::None => {}
+                    }
+                }
+            }
+            (Shape::Objects, Answer::Player(p)) => chose(self, ChoiceMade::Player(*p)),
+            (Shape::Options(labels), Answer::Modes(indices)) => {
+                for &i in indices {
+                    if let Some(&Some((card, index))) = labels.get(usize::from(i)) {
+                        chose(self, ChoiceMade::Option(card, index));
+                    }
+                }
+            }
+            (Shape::Number, Answer::Announce(n)) => chose(self, ChoiceMade::Number(*n)),
+            (Shape::May, Answer::Yes | Answer::No) => chose(self, ChoiceMade::May(*answer == Answer::Yes)),
+            _ => {}
+        }
+        // A choice of objects that chose none ("you may put a card from your hand onto the battlefield", answered with
+        // nothing) is a choice too: the players after know it was nothing.
+        let none = match answer {
+            Answer::Cards(cards) => cards.is_empty(),
+            Answer::Targets(targets) => targets.is_empty(),
+            Answer::Pass => true,
+            _ => false,
+        };
+        if matches!(publishes.shape, Shape::Objects) && none && self.g.log.len() == before {
+            chose(self, ChoiceMade::Nothing);
         }
     }
 
@@ -2712,7 +2853,19 @@ impl Cx<'_> {
 impl cantrip_api::Game for Cx<'_> {
     fn ask(&mut self, player: PlayerId, kind: RequestKind) -> Result<Answer, Suspend> {
         match self.as_allowed(player, kind) {
-            Ok(kind) => self.ask_core(player, kind, false).map_err(|_| Suspend),
+            Ok(kind) => {
+                // A choice made as a spell or ability resolves is published as it is made (CR 101.4b): only an answer the
+                // player gave (the cursor moves past it), not one the rules gave for them.
+                let publishes = if self.publishes_choices_of(player) { publishes(&self.g.state, &kind) } else { None };
+                let before = self.cursor;
+                let answer = self.ask_core(player, kind, false).map_err(|_| Suspend)?;
+                if let Some(publishes) = publishes
+                    && self.cursor > before
+                {
+                    self.publish_choice(player, &publishes, &answer);
+                }
+                Ok(answer)
+            }
             Err(answer) => Ok(answer),
         }
     }

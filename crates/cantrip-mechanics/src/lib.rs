@@ -446,7 +446,8 @@ pub fn each_opponent_sacrifices_choices(
 }
 
 /// "Each player sacrifices `count` [kind] of their choice" (CR 701.21a, 101.4): as `each_opponent_sacrifices` but for every
-/// player, the controller included, in turn order from the active player. Returns who chose what (the old objects), so that
+/// player, the controller included, in turn order from the active player, each knowing the choices made before theirs
+/// (CR 101.4b: each is told to every player as it is made, `sacrifice_together`). Returns who chose what (the old objects), so that
 /// "if you sacrificed a creature this way" can look at it. Garruk, Veiled Butcher's -2 and Innocent Blood print it, and
 /// Meathook Massacre II's "each player sacrifices X creatures of their choice" (CR 107.3), X what it was cast with.
 pub fn each_player_sacrifices(
@@ -505,7 +506,10 @@ pub fn each_opponent_keeps_one_of_each_type(
 }
 
 /// Each of `players` in the order given chooses what they sacrifice, all on the board as it is before anything is
-/// sacrificed, and then the choices are sacrificed at once (CR 101.4, 701.21a). Returns the choices with who made them.
+/// sacrificed, and then the choices are sacrificed at once (CR 101.4, 701.21a). Each choice is told to every player as it
+/// is made (the core's `Event::Chose`), so a later player chooses knowing the earlier choices (CR 101.4b); one the rules
+/// make for a player (no more permanents than they must sacrifice) asks nothing and is seen in the board. Returns the
+/// choices with who made them.
 fn sacrifice_together(
     g: &mut dyn Game,
     players: &[PlayerId],

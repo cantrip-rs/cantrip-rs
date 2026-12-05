@@ -636,6 +636,83 @@ pub enum Event {
     /// or an effect reselected what it attacks. Recorded only, never an attack trigger. Retains its defender after
     /// removal from combat, without making "whenever this creature attacks" see an undeclared attack.
     AttackAssigned { attacker: ObjectId, defender: Target, defending: PlayerId },
+    /// `player` made a choice as a spell or ability of `source` resolved (CR 608.2d), recorded the moment they made it: every
+    /// player knows it from then on, as a player choosing after them in turn order does (CR 101.4b) - "each player sacrifices a
+    /// creature" is each one's creature chosen in turn, then all of them sacrificed together (CR 101.4), and the later chooser
+    /// knows the earlier ones' choices as they choose. One record for each object, player, option or number chosen (`ChoiceMade`),
+    /// one for a choice that chose nothing, one for a "you may" answered, and one for each payment the resolution asked of a
+    /// player, made or declined (CR 118.12). A card in a hidden zone is named
+    /// as the object it is, which the players who may not look at it are told only as a face-down card (CR 101.4a): which
+    /// one, not what it is. The core records it, as each answer is taken (`Game::ask`, the payment), never card code; a
+    /// choice the rules made for a player (one permanent of the kind, a hand of one card) asks nothing and is no record.
+    /// Recorded only: nothing triggers on a choice, and it changes nothing (CR 101.4b is what players know, not a rule
+    /// of the game's state).
+    Chose { player: PlayerId, source: ObjectId, choice: ChoiceMade, to: ChosenTo },
+}
+
+/// What a player chose as a spell or ability resolved (`Event::Chose`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ChoiceMade {
+    /// An object: a permanent, a card in any zone, a spell.
+    Object(ObjectId),
+    /// A player.
+    Player(PlayerId),
+    /// The `u8`th of a card's labels, one of the answers its text offers ("Sacrifice a nonland permanent", "Lose 4 life").
+    Option(CardId, u8),
+    /// A number (CR 107.1).
+    Number(u32),
+    /// A cost the resolution asked the player to pay (CR 118.12): paid, or declined.
+    Paid(bool),
+    /// A "you may" answered yes, or no.
+    May(bool),
+    /// Nothing, of a choice that allowed none ("you may put a card from your hand onto the battlefield"; "up to one").
+    Nothing,
+}
+
+/// What a chosen object is chosen for, as a choice's record keeps it (`Event::Chose`): the question's `Purpose`, in a byte,
+/// told apart only as far as a player reads a choice by it ("chooses [Memnite] to sacrifice"); anything else is `Choose`,
+/// and a choice that is no object's is `Choose` too.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ChosenTo {
+    Choose,
+    Sacrifice,
+    Discard,
+    Keep,
+    Exile,
+    Destroy,
+    ReturnToHand,
+    PutIntoHand,
+    PutOntoBattlefield,
+    PutOnTop,
+    PutOnBottom,
+    PutIntoGraveyard,
+    Tap,
+    Untap,
+    Reveal,
+    Vote,
+}
+
+impl ChosenTo {
+    pub fn of(purpose: Purpose) -> ChosenTo {
+        match purpose {
+            Purpose::Sacrifice | Purpose::SacrificeCost => ChosenTo::Sacrifice,
+            Purpose::Discard | Purpose::TakeFromHand => ChosenTo::Discard,
+            Purpose::Keep | Purpose::KeepLegend => ChosenTo::Keep,
+            Purpose::Exile | Purpose::ExileToPay => ChosenTo::Exile,
+            Purpose::Destroy => ChosenTo::Destroy,
+            Purpose::ReturnToHand => ChosenTo::ReturnToHand,
+            Purpose::PutIntoHand => ChosenTo::PutIntoHand,
+            Purpose::PutOntoBattlefield => ChosenTo::PutOntoBattlefield,
+            Purpose::PutOnTop | Purpose::PutOnLibrary => ChosenTo::PutOnTop,
+            Purpose::PutOnBottom => ChosenTo::PutOnBottom,
+            Purpose::PutIntoGraveyard => ChosenTo::PutIntoGraveyard,
+            Purpose::Tap | Purpose::TapToPay => ChosenTo::Tap,
+            Purpose::Untap => ChosenTo::Untap,
+            Purpose::Reveal => ChosenTo::Reveal,
+            Purpose::Vote => ChosenTo::Vote,
+            _ => ChosenTo::Choose,
+        }
+    }
 }
 
 /// The four kinds of bending (CR 701.65-701.67, 702.189), each a way a player may bend: what a `Bent` event records.
@@ -751,6 +828,7 @@ impl Event {
             | Event::RingBearerChosen { player, .. }
             | Event::RingTempted { player, .. }
             | Event::ModesChosen { player, .. }
+            | Event::Chose { player, .. }
             | Event::PlayerCountersPut { player, .. } => Some(player),
             Event::ControlChanged { controller, .. } => Some(controller),
             Event::Cast(c) => Some(c.player),
@@ -796,6 +874,7 @@ impl Event {
             | Event::ModesChosen { source, .. }
             | Event::Done { source, .. } => source == object,
             Event::CrimeCommitted { by, .. } => by == object,
+            Event::Chose { source, choice, .. } => source == object || choice == ChoiceMade::Object(object),
             Event::ManifestedDread { graveyard, .. } => graveyard.contains(&Some(object)),
             Event::Explored { permanent, .. } => permanent == object,
             Event::Attacks { attacker, .. } | Event::AttackAssigned { attacker, .. }
@@ -969,6 +1048,8 @@ impl EventMask {
     /// Counters were put on a player (CR 122.6, `Event::PlayerCountersPut`): a bit of its own, apart from the counters put
     /// on and taken off objects, so the abilities listening for those are not asked about a player's.
     pub const PLAYER_COUNTERS: EventMask = EventMask(1 << 82);
+    /// A choice made as a spell or ability resolved (CR 101.4b, `Event::Chose`): recorded only, for what the players know.
+    pub const CHOSE: EventMask = EventMask(1 << 83);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
     pub const MELDED: EventMask = EventMask::TRANSFORMED;
 
@@ -1003,6 +1084,7 @@ impl EventMask {
             Event::PhasedOut { .. } => EventMask::PHASED_OUT,
             Event::PlayerControlled { .. } => EventMask::PLAYER_CONTROLLED,
             Event::CouldAttack { .. } => EventMask::COULD_ATTACK,
+            Event::Chose { .. } => EventMask::CHOSE,
             other => EventMask::of(other),
         }
     }

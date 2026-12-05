@@ -595,6 +595,33 @@ impl StateDump {
             if !crimes.is_empty() {
                 d.list(&format!("{b}.Crimes"), crimes, true);
             }
+            // The choices this player made as spells and abilities resolved, in order, as every player was told them as they
+            // were made (CR 101.4b), from the history (`Event::Chose`): an object by name (a card chosen in a hidden zone too,
+            // which the other seats were told only as a card, CR 101.4a), a player as `BotN`, an option by its text, a number,
+            // a "you may" as `Yes` or `No`, a choice of nothing as `Nothing`, and a payment asked as `Paid` or `Declined`. A
+            // check between two players' choices reads what the later one knows.
+            let chose: Vec<String> = game
+                .history()
+                .all()
+                .iter()
+                .filter_map(|r| match r.event {
+                    Event::Chose { player, choice, .. } if player == p => Some(match choice {
+                        ChoiceMade::Object(object) => game.known_name(object).to_string(),
+                        ChoiceMade::Player(chosen) => bot(chosen),
+                        ChoiceMade::Option(card, index) => label_text_in(game.cards, &Label::Card(card, index)).into_owned(),
+                        ChoiceMade::Number(n) => n.to_string(),
+                        ChoiceMade::Paid(true) => "Paid".to_string(),
+                        ChoiceMade::Paid(false) => "Declined".to_string(),
+                        ChoiceMade::May(true) => "Yes".to_string(),
+                        ChoiceMade::May(false) => "No".to_string(),
+                        ChoiceMade::Nothing => "Nothing".to_string(),
+                    }),
+                    _ => None,
+                })
+                .collect();
+            if !chose.is_empty() {
+                d.list(&format!("{b}.Chose"), chose, true);
+            }
             d.list(&format!("{b}.Library"), names(s.zone(Zone::library(p))), true);
             // The card on top of the player's library, by name (CR 401.1): absent for an empty library.
             if let Some(&top) = s.zone(Zone::library(p)).first() {
@@ -1181,7 +1208,7 @@ const GAME_KEYS: &[&str] = &[
 const PLAYER_KEYS: &[&str] = &[
     "Life", "Poison", "Energy", "Experience", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing",
     "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "RingTempted", "TurnsToSkip", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "DiceRolled", "Shuffles",
-    "Sees", "Hand", "Revealed", "Crimes", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
+    "Sees", "Hand", "Revealed", "Crimes", "Chose", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
 ];
 
 /// The keys the dump writes of a permanent, after `BotN.Battlefield.<name>.` (or `.PhasedOut.`), beside `Counters.<Kind>`.

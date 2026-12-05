@@ -19445,7 +19445,9 @@ pub fn may_pay(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId
 /// exiled. Whether it was paid.
 pub fn may_pay_exiling(cx: &mut Cx, payer: PlayerId, source: ObjectId, with: &[ObjectId], cost: &Cost, question: &'static Question) -> R<bool> {
     let x = (cost.mana.x > 0).then_some(0);
+    let before = cx.cursor;
     let result = pay_during_resolution_inner(cx, payer, source, source, with, cost, question, x, None, Paying::Other);
+    published_payment(cx, payer, source, before, &result);
     if result.is_ok() { cx.judge_if_due(); }
     Ok(result?.is_some())
 }
@@ -19507,11 +19509,25 @@ fn pay_during_resolution(
     times: Option<u32>,
     purpose: Paying,
 ) -> R<Option<u32>> {
+    let before = cx.cursor;
     let result = pay_during_resolution_inner(cx, payer, source, subject, &[], cost, question, x, times, purpose);
+    published_payment(cx, payer, source, before, &result);
     // A completed payment procedure, including declining it, is a rules instruction boundary. Any non-event state
     // changes made while paying must be judged before the resolving effect continues (CR 603.8, 601.2g-h, 118.12).
     if result.is_ok() { cx.judge_if_due(); }
     result
+}
+
+/// A payment a resolution asked of `payer`, made or declined, published as the choice it was (`Event::Chose`, CR 101.4b): a
+/// player asked in turn after them whether they pay ("for each player ... unless they pay", Lim-Dûl's Hex) knows whether they
+/// did. Only where `payer` was asked (an answer was taken since `before`): one who could not pay chose nothing.
+fn published_payment(cx: &mut Cx, payer: PlayerId, source: ObjectId, before: usize, result: &R<Option<u32>>) {
+    if let Ok(paid) = result
+        && cx.cursor > before
+        && cx.publishes_choices_of(payer)
+    {
+        cx.record_only(Event::Chose { player: payer, source, choice: ChoiceMade::Paid(paid.is_some()), to: ChosenTo::Choose });
+    }
 }
 
 fn pay_during_resolution_inner(

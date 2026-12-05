@@ -1,0 +1,45 @@
+# Field of Ruin: "Each player searches their library for a basic land card, puts it onto the battlefield, then shuffles."
+# Each player finds theirs in turn, the active player first (CR 101.4), and the lands enter together. As Bot2 searches, the
+# card Bot1 found is already told to every player (CR 101.4b; to Bot2 only as a card, the library being hidden, CR 101.4a)
+# and is still in Bot1's library: nothing has entered yet. Then the Plains and the Forest enter together.
+
+[Bot1 Deck]
+Tundra
+Island
+Field of Ruin
+Island x14
+Tundra
+Island
+Plains
+
+[Bot2 Deck]
+Island
+Bazaar of Baghdad
+Island x16
+Island
+Island
+Forest
+
+[Actions]
+Bot1.Hand.Tundra.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Bazaar of Baghdad.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Field of Ruin.Play
+Bot1.Battlefield.Tundra.Activate(Ability: {W})
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Field of Ruin.Activate(Ability: Destroy; Bot2.Battlefield.Bazaar of Baghdad)
+Bot1.Search(Plains)
+? Bot1.Chose = Plains
+? Bot1.Battlefield = Tundra; Island
+Bot2.Search(Forest)
+
+[Expect]
+Bot1.Chose = Plains
+Bot2.Chose = Forest
+Bot1.Battlefield = Tundra; Island; Plains
+Bot2.Battlefield = Island; Forest
