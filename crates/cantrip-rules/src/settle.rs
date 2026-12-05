@@ -1063,24 +1063,41 @@ fn consider(
                 Some(later) if !looks_back => later,
                 _ => &mut *found,
             };
-            into.push((
-                PendingTrigger { chosen: None, cause: None, event_amount: matched_damage_amount(t, event),
-                    source,
-                    ability,
-                    controller,
-                    subject: fired.subject,
-                    data: fired.data,
-                    members: Span::default(),
-                    count: None,
-                    since: None,
-                    acquired: acquired_at(nth),
-                    words,
-                },
-                t,
-                again,
-            ));
+            push_occurrences(
+                into,
+                t.occurrences(event),
+                (
+                    PendingTrigger { chosen: None, cause: None, event_amount: matched_damage_amount(t, event),
+                        source,
+                        ability,
+                        controller,
+                        subject: fired.subject,
+                        data: fired.data,
+                        members: Span::default(),
+                        count: None,
+                        since: None,
+                        acquired: acquired_at(nth),
+                        words,
+                    },
+                    t,
+                    again,
+                ),
+            );
         }
     }
+}
+
+/// One triggering for each occurrence of its trigger event that one event contains (CR 603.2c: "it can trigger repeatedly
+/// if one event contains multiple occurrences"; `TriggeredDef::occurrences`), each a triggering of its own, carrying the
+/// static abilities that make it trigger an additional time (CR 603.2d). Once, nearly always: then the triggering is pushed
+/// and nothing is copied. None for an event with none (the core announces only counters that were put or removed).
+#[inline]
+fn push_occurrences(into: &mut Found, times: u32, triggering: (PendingTrigger, &'static TriggeredDef, Again)) {
+    let Some(more) = times.checked_sub(1) else { return };
+    for _ in 0..more {
+        into.push(triggering.clone());
+    }
+    into.push(triggering);
 }
 
 /// One of the players' inherent triggered abilities (`designations::inherent_triggers`) that `event` triggered: from an object of
@@ -1993,16 +2010,9 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                                 },
                             ))
                     {
-                        for _ in 1..times {
-                            found.push((
-                                PendingTrigger { cause: None, event_amount: None, source: d.source, ability: d.ability, controller: d.controller,
-                                    subject: fired.subject, data: fired.data, members: d.members, count: None, since: Some(d.since),
-                                    acquired: d.acquired, words: d.words, chosen: d.chosen },
-                                t,
-                                Again::new(),
-                            ));
-                        }
-                        found.push((
+                        // Once for each mana of it spent ("when that mana is spent", above), and once for each counter of a
+                        // trigger on each counter (CR 603.2c, `TriggeredDef::occurrences`); once otherwise. Each the same.
+                        push_occurrences(&mut found, times * t.occurrences(event), (
                             PendingTrigger { cause: None, event_amount: matched_damage_amount(t, event),
                                 source: d.source,
                                 ability: d.ability,
@@ -2137,22 +2147,26 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                         }
                         let mut again = Again::new();
                         statics.additional(cx, event, &triggering, &mut again);
-                        found.push((
-                            PendingTrigger { chosen: None, cause: None, event_amount: matched_damage_amount(t, event),
-                                source: id,
-                                ability,
-                                controller,
-                                subject: fired.subject,
-                                data: fired.data,
-                                members: Span::default(),
-                                count: None,
-                                since: None,
-                                acquired: layers::acquired(cx.cards(), cx.s(), &cx.g.log, id, &chars, slot_of(&chars, nth)),
-                                words: None,
-                            },
-                            t,
-                            again,
-                        ));
+                        push_occurrences(
+                            &mut found,
+                            t.occurrences(event),
+                            (
+                                PendingTrigger { chosen: None, cause: None, event_amount: matched_damage_amount(t, event),
+                                    source: id,
+                                    ability,
+                                    controller,
+                                    subject: fired.subject,
+                                    data: fired.data,
+                                    members: Span::default(),
+                                    count: None,
+                                    since: None,
+                                    acquired: layers::acquired(cx.cards(), cx.s(), &cx.g.log, id, &chars, slot_of(&chars, nth)),
+                                    words: None,
+                                },
+                                t,
+                                again,
+                            ),
+                        );
                     }
                 }
             }

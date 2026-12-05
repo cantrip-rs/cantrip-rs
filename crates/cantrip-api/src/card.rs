@@ -2059,6 +2059,21 @@ impl TriggeredDef {
         self.sums_per_subject || (self.dealt.is_some() && kind == Some(EventMask::DAMAGE.bit()))
     }
 
+    /// How many times `event`, which this ability's trigger condition matched, triggers it (CR 603.2c): once, unless its
+    /// trigger event is a single counter (`each_counter`), which an event putting or removing several counters at once
+    /// contains that many times. Before anything makes it trigger an additional time (CR 603.2d), which multiplies each.
+    #[inline]
+    pub fn occurrences(&self, event: &Event) -> u32 {
+        if !self.each_counter {
+            return 1;
+        }
+        match *event {
+            Event::CountersPut { amount, .. } | Event::CountersRemoved { amount, .. } => amount.max(0) as u32,
+            Event::PlayerCountersPut { amount, .. } => amount,
+            _ => 1,
+        }
+    }
+
     /// Whether it could look back on some event (`CardTable::looks_back`): it listens for one that can. What `CardTable::look_back` and
     /// `settle::Then` count.
     pub fn may_look_back(&self) -> bool {
@@ -2078,6 +2093,7 @@ impl TriggeredDef {
         condition: None,
         only_if: None,
         once_per_batch: false,
+        each_counter: false,
         batch_by_data: false,
         mana_ability: false,
         produces_mana: false,
@@ -2201,6 +2217,17 @@ pub struct TriggeredDef {
     /// `matches` is asked of each event and the subject objects of those that match are the batch's members, which
     /// the resolving ability reads with `Query::event_objects`.
     pub once_per_batch: bool,
+    /// Its trigger event is one counter's being put on or removed from something (CR 603.2c: "it can trigger repeatedly if
+    /// one event contains multiple occurrences"): "whenever a +1/+1 counter is put on this creature" triggers once for each
+    /// counter of a placement that puts several at once, an object entering with them included (CR 122.6; the rulings of
+    /// Fathom Mage and Bloodcrazed Hoplite), and "whenever a +1/+1 counter is removed from this creature" once for each one
+    /// removed (Protean Hydra's). The engine records the counters of one kind put on or taken off one object (or player) at
+    /// once as one event with an amount (`Event::CountersPut`, `CountersRemoved`, `PlayerCountersPut`); this makes each of
+    /// that amount a triggering of its own (`TriggeredDef::occurrences`), each its own object on the stack, counted against
+    /// "triggers only N times each turn" and multiplied by what makes it trigger an additional time (CR 603.2d) one by one.
+    /// "One or more counters are put" is one trigger event however many (CR 603.2c) and never sets it. Set by the shared
+    /// trigger condition that has the wording (`Trigger::each_counter`), never by a card's own declaration.
+    pub each_counter: bool,
     /// With `once_per_batch`: events of the batch whose `data[1]` differ are different batches, each triggering it once (CR 603.2c):
     /// "whenever one or more cards are put into a library" is one for each library (Wan Shi Tong, All-Knowing).
     pub batch_by_data: bool,

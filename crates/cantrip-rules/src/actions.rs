@@ -17472,7 +17472,11 @@ fn activation_triggers(cx: &mut Cx, since: u32) -> R<()> {
                     item.subject = fired.subject;
                     item.data = fired.data;
                     item.acquired = acquired;
-                    resolve_mana_trigger(cx, &item, t, again.len())?;
+                    // Once for each occurrence the event contains (CR 603.2c, `TriggeredDef::occurrences`), each again for
+                    // what makes it trigger an additional time.
+                    for _ in 0..t.occurrences(&event) {
+                        resolve_mana_trigger(cx, &item, t, again.len())?;
+                    }
                 }
             }
         }
