@@ -1,0 +1,54 @@
+# Ruin Crab: "Landfall - Whenever a land you control enters, each opponent mills three cards." A game of three, so "each
+# opponent" is two players. On turn 1 Bot1 plays an Island: Bot2 and Bot3 each mill exactly three (CR 701.17a) - the three
+# Forests and the three Mountains under their opening hands, the Swamps under them left - and Bot1, not an opponent, mills
+# nothing (its Forests would show). On turn 2 Bot2 plays an Island of its own: a land Bot1 does not control, so the Crab
+# does not trigger and no graveyard grows. The Crab entering is not a land entering: nothing is milled before the Island's trigger resolves.
+
+[Bot1 Deck]
+Ruin Crab
+Mox Sapphire
+Island x6
+Forest x3
+Plains x10
+
+[Bot2 Deck]
+Island x7
+Forest x3
+Swamp x10
+
+[Bot3 Deck]
+Plains x7
+Mountain x3
+Swamp x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ruin Crab.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Island.Play
+? Bot2.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Forest; Forest; Forest
+? Bot3.Graveyard = Mountain; Mountain; Mountain
+? Bot1.Graveyard.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield.Ruin Crab.Power = 0
+Bot1.Battlefield.Ruin Crab.Toughness = 3
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 13
+Bot2.Graveyard.Count = 3
+Bot2.Library.Count = 9
+Bot3.Graveyard.Count = 3
+Bot3.Library.Count = 10
