@@ -1,0 +1,96 @@
+# Puresteel Paladin's metalcraft: "Equipment you control have equip {0} as long as you control three or more artifacts."
+# With two artifacts (Basilisk Collar and Ornithopter; Black Lotus is gone, the Paladin is none) the Collar has only its
+# own equip {2}. Mox Pearl makes three: the Collar's granted equip {0} is activated with {W}{W} floating that it leaves
+# alone, and its printed equip {2} is still there beside it (CR 702.6d, the ruling) and paid. Ornithopter, an artifact
+# but no Equipment, is given nothing. The granted equip keeps equip's sorcery timing (CR 702.6a): not on the opponent's
+# turn. The opponent's Paradise Mantle is not given it while Bot1 has three artifacts ("Equipment you control"). On turn 3
+# Shatter destroys Mox Pearl in response to the equip {0}, which still resolves (the ruling: the ability on the stack is
+# independent of its source, CR 113.7a); after it Bot1 has two artifacts while Bot2 has three, and the grant is gone
+# ("you control three or more artifacts" counts only Bot1's), so equip {2} is paid again.
+
+[Bot1 Deck]
+Black Lotus
+Puresteel Paladin
+Basilisk Collar
+Ornithopter
+Mox Pearl
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Paradise Mantle
+Ornithopter
+Shatter
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Puresteel Paladin.Cast
+Bot1.Pass
+Bot1.Hand.Basilisk Collar.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip {0})
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Battlefield.Ornithopter.Activate(Ability: Equip {0})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip {0}; Puresteel Paladin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}{W}
+? Bot1.Battlefield.Basilisk Collar.AttachedTo = Puresteel Paladin
+Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip {2}; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Basilisk Collar.AttachedTo = Ornithopter
+[T2 Bot2.Upkeep]
+! Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip {0}; Puresteel Paladin)
+? Turn = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Paradise Mantle.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+! Bot2.Battlefield.Paradise Mantle.Activate(Ability: Equip {0})
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip {0}; Puresteel Paladin)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Mox Pearl; Black Lotus
+? Bot1.Battlefield.Basilisk Collar.AttachedTo = Puresteel Paladin
+! Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip {0})
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Basilisk Collar.Activate(Ability: Equip {2}; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Basilisk Collar.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Keywords = Deathtouch; Flying; Lifelink
+Bot1.Battlefield.Puresteel Paladin.Keywords = (absent)
+Bot1.Graveyard = Mox Pearl; Black Lotus
+Bot2.Battlefield.Paradise Mantle.AttachedTo = (absent)

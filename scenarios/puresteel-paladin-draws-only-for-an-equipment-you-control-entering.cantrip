@@ -1,0 +1,56 @@
+# Puresteel Paladin's "Whenever an Equipment you control enters, you may draw a card": the first Paradise Mantle's
+# trigger is accepted and draws, the second's is declined and draws nothing (the "may", CR 603.5); Ornithopter, an
+# artifact that is not an Equipment, triggers nothing, and neither does an Equipment entering under the opponent's control
+# ("you control"). A wrong trigger would wait on the stack, so each of those two is checked with the stack empty after the
+# permanent resolved (CR 603.3). The Paladin's {W}{W} is pinned first: {W}{U} can't pay it, {W}{U}{W} pays it and leaves
+# the {U}.
+
+[Bot1 Deck]
+Puresteel Paladin
+Mox Pearl
+Gleemox
+Paradise Mantle
+Paradise Mantle
+Ornithopter
+Plains
+Plains x10
+
+[Bot2 Deck]
+Paradise Mantle
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Puresteel Paladin.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Puresteel Paladin.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Accept
+? Bot1.Hand.Count = 3
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Decline
+? Bot1.Hand.Count = 2
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Paradise Mantle.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Library.Count = 9
+Bot1.Battlefield.Puresteel Paladin.Power = 2
+Bot1.Battlefield.Puresteel Paladin.Toughness = 2
+Bot2.Battlefield = Paradise Mantle
