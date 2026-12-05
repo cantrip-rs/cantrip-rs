@@ -1,7 +1,8 @@
 # Commander Spock: "the number of differently named lands you control" (CR 109.5) - Bot2's Savannah, Taiga and Tundra are not
 # Bot1's lands and must not count. Bot1 has one differently named land, so the Grizzly Bears (mana value 2) on top can't be
-# cast even with three differently named lands across the table: Bot1 says yes to the "you may cast" (asked whatever the card
-# is, a card in a library counting as hidden, CR 400.2), nothing is cast, and it stays on top and Bot1 draws it.
+# cast even with three differently named lands across the table. The card is held revealed while the ability goes on (CR
+# 701.20a), every player seeing it, so the "you may cast" it can't answer is not asked (`choose::hidden_from_others`, CR
+# 400.2); it stays on top and Bot1 draws it.
 
 [Bot1 Deck]
 Forest
@@ -36,7 +37,8 @@ Bot1.Battlefield.Forest.Activate
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Commander Spock.Cast
 Bot1.Pass
-Bot1.Accept
+Bot1.Pass
+! Bot1.Accept
 Bot1.Pass
 Bot2.Pass
 Bot1.Pass

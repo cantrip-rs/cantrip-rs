@@ -1,0 +1,44 @@
+# Commander Spock: "... If that card is still on top of your library, draw a card." The revealed card stays revealed only through
+# the instructions about it (CR 701.20a); the draw is about no card, so the reveal is over before it. Bot1 has one differently
+# named land, so the Grizzly Bears (mana value 2) on top can't be cast and is not a land: it is still on top and Bot1 draws. The
+# draw is replaced by dredge (Golgari Grave-Troll in Bot1's graveyard, CR 702.52a), and as Bot1 is asked whether to dredge,
+# the top card is hidden again: Bot2 does not see the Grizzly Bears. Bot1 declines and draws it.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Commander Spock
+Thoughtseize
+Golgari Grave-Troll
+Grizzly Bears
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Choose(Golgari Grave-Troll)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Commander Spock.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Decline
+? Bot1.Hand.Grizzly Bears.Colors = Green
+
+[Expect]
+Bot1.Hand.Grizzly Bears.Colors = Green
+Bot1.Graveyard = Thoughtseize; Golgari Grave-Troll; Black Lotus
+Bot1.Battlefield.Commander Spock.Types = Creature

@@ -1,8 +1,9 @@
 # Commander Spock: "If it's a land card, you may put it onto the battlefield tapped. If that card is still on top of your
 # library, draw a card." A land is not cast (CR 305.1), so the Wasteland on top is only ever put onto the battlefield, tapped;
-# it is no longer the top card of the library, so nothing is drawn. The "you may cast" is asked first all the same: a card in a
-# library counts as hidden from the other players (`choose::hidden_from_others`, CR 400.2), so it is asked whatever the card is,
-# and Bot1 declines it.
+# it is no longer the top card of the library, so nothing is drawn. The card stays revealed while the ability's instructions
+# about it go on (CR 701.20a): Bot2 sees the Wasteland on top as Bot1 is asked, so the "you may cast" a land can't answer is
+# not asked (`choose::hidden_from_others`, CR 400.2) - the one Accept is the land's, or the Wasteland would stay on top and be
+# drawn. Once the ability is done the top card is hidden again.
 
 [Bot1 Deck]
 Forest
@@ -30,7 +31,11 @@ Bot1.Battlefield.Forest.Activate
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Commander Spock.Cast
 Bot1.Pass
-Bot1.Decline
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Wasteland
 Bot1.Accept
 Bot1.Pass
 Bot2.Pass
@@ -40,6 +45,7 @@ Bot2.Pass
 ? Bot1.Battlefield.Count = 5
 ? Bot1.Hand.Count = 2
 ? Bot1.Graveyard = Black Lotus
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
 
 [Expect]
 Bot1.Battlefield.Wasteland.Tapped = true

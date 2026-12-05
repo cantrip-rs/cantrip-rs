@@ -2,8 +2,8 @@
 # may put it onto the battlefield tapped. If that card is still on top of your library, draw a card." As he enters the top card is
 # an Island: Bot1 declines to put it onto the battlefield, so it is still on top and Bot1 draws it. On turn 3 he attacks, and the
 # attack triggers the ability too: the Wasteland now on top is put onto the battlefield tapped, so nothing is drawn. Each time
-# the "you may cast" is asked first and declined: a card in a library counts as hidden from the other players
-# (`choose::hidden_from_others`, CR 400.2), so it is asked whatever the card is.
+# the land is held revealed while Bot1 is asked (CR 701.20a), every player seeing it, so the "you may cast" a land can't answer
+# is not asked (`choose::hidden_from_others`, CR 400.2): the attack's one Accept is the land's.
 
 [Bot1 Deck]
 Forest
@@ -34,12 +34,10 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Commander Spock.Cast
 Bot1.Pass
 Bot1.Decline
-Bot1.Decline
 ? Bot1.Hand.Count = 3
 ? Bot1.Battlefield.Count = 4
 [T3 Bot1.DeclareAttackers]
 Bot1.Attack(Commander Spock > Bot2)
-Bot1.Decline
 Bot1.Accept
 ? Bot1.Battlefield.Wasteland.Tapped = true
 ? Bot1.Hand.Count = 4

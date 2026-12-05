@@ -1,7 +1,9 @@
 # Commander Spock: "Whenever Commander Spock enters or attacks, reveal the top card of your library. You may cast that card
 # without paying its mana cost if that spell's mana value is equal to or less than the number of differently named lands you
 # control." Bot1 has one differently named land (a Forest), so the Elite Vanguard (mana value 1) on top of the library may be
-# cast for nothing; it is cast, so the card is no longer on top of the library and nothing is drawn (CR 608.2g, 118.9).
+# cast for nothing; it is cast, so the card is no longer on top of the library and nothing is drawn (CR 608.2g, 118.9). A card
+# every player sees is asked about when it can be cast (`choose::may_cast_free_card`): the Elite Vanguard is held revealed as
+# Bot1 is asked (CR 701.20a), Bot2 seeing it on top.
 
 [Bot1 Deck]
 Forest
@@ -30,6 +32,9 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Commander Spock.Cast
 Bot1.Pass
 ? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Elite Vanguard
 Bot1.Accept
 Bot1.Pass
 Bot2.Pass
