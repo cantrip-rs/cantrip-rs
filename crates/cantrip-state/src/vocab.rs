@@ -739,6 +739,14 @@ impl ManaCost {
         out
     }
 
+    /// "{X}, where X is `n`" (CR 107.3c): an {X} the text defines, so no one announces it - one {X} symbol, its X already `n`
+    /// generic mana, as `plus_x` adds an announced one. A cost that contains {X} at any `n`, 0 included (Rosheen Meanderer's
+    /// ruling), paid as the `n` generic mana it comes to once the payment knows that (`x` set to 0). Sphere of Safety's cost to
+    /// attack.
+    pub const fn defined_x(n: u32) -> ManaCost {
+        ManaCost { generic: n, x: 1, ..ManaCost::ZERO }
+    }
+
     /// `n` generic mana added that is not X's (a cost increase, CR 601.2f; another cost's generic mana).
     pub fn add_generic(&mut self, n: u32) {
         self.generic += n;

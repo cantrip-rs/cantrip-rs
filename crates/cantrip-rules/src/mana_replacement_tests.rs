@@ -659,7 +659,7 @@ fn restricted_bundle_choice_does_not_pay_an_ordinary_cast() {
     symbols[Mana::C as usize] = 1;
     let both = ManaCost { symbols, ..ManaCost::ZERO };
     assert!(crate::actions::available(&cx(&mut g), YOU).covers_for(&both, &ManaPayment::CumulativeUpkeep));
-    assert!(!crate::actions::available(&cx(&mut g), YOU).covers_for(&both, &ManaPayment::Other));
+    assert!(!crate::actions::available(&cx(&mut g), YOU).covers_for(&both, &ManaPayment::OTHER));
 }
 
 #[test]
@@ -696,7 +696,7 @@ fn bundle_alternatives_cannot_be_spent_together() {
     symbols[Mana::U as usize] = 1;
     symbols[Mana::C as usize] = 1;
     let cost = ManaCost { symbols, ..ManaCost::ZERO };
-    assert!(!crate::actions::available(&cx(&mut g), YOU).covers_for(&cost, &ManaPayment::Other));
+    assert!(!crate::actions::available(&cx(&mut g), YOU).covers_for(&cost, &ManaPayment::OTHER));
 }
 
 /// A bundle ability with {T} in its cost taps its source (CR 107.5): the same creature cannot also be tapped for an ability

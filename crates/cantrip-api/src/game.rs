@@ -130,6 +130,10 @@ pub fn defending_player_of(state: &GameState, attack: Target) -> Option<PlayerId
 pub struct CastTerms {
     /// The cost paid instead of the mana cost (CR 118.9).
     pub instead: Option<ManaCost>,
+    /// `instead` is an {X} its text defines (CR 107.3c), its X there as its generic mana: no one announces it, and it is a
+    /// cost that contains {X} (CR 601.2f; Rosheen Meanderer's ruling). Hama, the Bloodbender's "waterbending {X} rather
+    /// than paying its mana cost, where X is its mana value" (`PlayGrant::instead_x`).
+    pub instead_x: bool,
     /// Mana of any type may pay for it (CR 609.4b, 118.14).
     pub any_type: bool,
     /// Mana may be spent as though it were mana of any color for it (CR 609.4b): a {C} symbol still takes colorless mana.

@@ -134,12 +134,12 @@ fn every_payment_context_uses_the_same_restricted_inventory() {
         let mut cx = cx(&mut game);
         cx.frame = 0;
         let purpose = match kind {
-            0 => Paying::Casting,
+            0 => Paying::Casting { x_cost: false },
             1 => {
                 let chars = cx.chars(source);
-                Paying::Activating(ability_payment(&cx, source, &chars, false))
+                Paying::Activating(ability_payment(&cx, source, &chars, false, false))
             }
-            _ => Paying::Other,
+            _ => Paying::OTHER,
         };
         let helpers = Helpers { purpose, ..Helpers::NONE };
         assert!(pay_mana_with(&mut cx, YOU, source, mana("{U}"), &helpers).is_err());
@@ -199,7 +199,7 @@ fn a_copy_keeps_priority_only_mana_but_produces_nothing_during_payment() {
     game.state.update_obj(ordinary, |o| o.copy = Some(Copiable::of(card)));
     let mut cx = cx(&mut game);
     assert_eq!(priority_options(&mut cx, YOU).iter().filter(|o| o.source == Some(ordinary)).count(), 1);
-    assert!(mana_options_while_paying(&cx, YOU, restricted, Paying::Other).is_empty());
+    assert!(mana_options_while_paying(&cx, YOU, restricted, Paying::OTHER).is_empty());
     assert_eq!(available(&cx, YOU).most_unrestricted(), 0);
 }
 

@@ -501,3 +501,7 @@ is the number of +1/+1 counters on it", CR 107.3c) is not chosen at all: `Choosi
 that X.
 
 Protocol 253 adds the colorless-spells mana spend filter (`ColorlessSpells`, 41; CR 106.6, 105.2c); prior filter values are unchanged.
+
+**Mana for costs that contain {X}.** Protocol 254 adds the spend filter `XCosts` (42): "Spend this mana only on costs that
+contain {X}" (Rosheen Meanderer, CR 106.6, 107.3) - any part of a spell's total cost, an activation cost, a special action's
+cost, a cost paid as a spell or ability resolves or a cost to attack, whatever X is. Prior filter values are unchanged.

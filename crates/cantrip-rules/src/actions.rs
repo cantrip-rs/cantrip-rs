@@ -683,7 +683,7 @@ pub fn revealed_companion(state: &GameState, player: PlayerId) -> Option<ObjectI
 /// (CR 106.6).
 fn take_companion_option(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<Available>, options: &mut Vec<ActionOption>) {
     let Some(card) = revealed_companion(cx.s(), player) else { return };
-    if available.get_or_init(|| self::available(cx, player)).covers_for(&COMPANION_COST, &ManaPayment::Other) {
+    if available.get_or_init(|| self::available(cx, player)).covers_for(&COMPANION_COST, &ManaPayment::OTHER) {
         options.push(ActionOption::on(ActionKind::TakeCompanion, card, 0));
     }
 }
@@ -4320,7 +4320,8 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
             };
             if def.cost.mana.x == 0 && judged != Judged::Nested && (cost.mana != ManaCost::ZERO || ways().any(|m| m != ManaCost::ZERO)) {
                 let a = available_without(cx, player, def.cost.tap.then_some(id), ManaWindow::Payment);
-                let payer = ability_payment(cx, id, &chars, false);
+                // Judged only for a cost with no {X} (above).
+                let payer = ability_payment(cx, id, &chars, false, false);
                 let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating(payer));
                 let covers = |way: ManaCost| change_any(cx, &changers, player, costed, def.cost.mana.plus(&way), None, &[], None, &mut |cost, least| {
                     let cost = at_least(cost, least);
@@ -4428,7 +4429,8 @@ fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWindow, option
             if cost.mana.x == 0 && cost.mana != ManaCost::ZERO && judged != Judged::Nested {
                 let available = available_without(cx, player, None, ManaWindow::Payment);
                 let chars = cx.chars(id);
-                let payer = ability_payment(cx, id, &chars, false);
+                // Judged only for a cost with no {X} (above).
+                let payer = ability_payment(cx, id, &chars, false, false);
                 let any = static_rules::spend_any_mana_for(cx, player, id, SpendingFor::Activating(payer));
                 if !change_any(cx, &changers, player, costed, a.cost.mana, None, &[], None, &mut |cost, least| {
                     let cost = at_least(cost, least);
@@ -6146,7 +6148,10 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
             // A reduction announced before X comes off once the total is determined (CR 601.2f, 118.7a), as the cast takes it:
             // the cards exiled for it, and the power of the creature harmonize taps (CR 702.180a).
             total.generic = total.generic.saturating_sub(paid.reduced).saturating_sub(paid.reducer.map_or(0, |c| reduction_of(cx, c)));
-            affordable_with(cx, a, player, source, &ManaCost { x: 0, ..at_least(total, least) }, &paid.mana_cost)
+            // An X paid in mana is an {X} of the cost, whatever X is - but a kicker {X} at 0, which leaves it unkicked (CR
+            // 702.33a, 601.2f: an additional cost not paid is no part of the total) - so the cost contains {X} (CR 107.3).
+            let x_cost = paid.kicker.is_none() || n > 0 || paid.base.x > 0;
+            affordable_with(cx, a, player, source, &ManaCost { x: 0, ..at_least(total, least) }, &paid.mana_cost, x_cost)
         })
     };
     let pre = x_total(paid, n);
@@ -7318,13 +7323,17 @@ fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u3
 /// `source` is what the cost is for: a spell on the stack may be paid with the restricted mana its kind allows, anything
 /// else with the restricted mana an ability may spend (CR 106.6); and the spell with mana spent as though it were mana of
 /// any color where a static ability lets `player` do so to cast it (CR 609.4b).
+///
+/// The cost contains {X} where `cost` still has one (`ManaCost::x`), or, for a spell, where its additional cost or kicker
+/// could add one (`spell_x_cost`).
 pub fn can_afford(cx: &Cx, player: PlayerId, source: ObjectId, cost: &ManaCost) -> bool {
-    cost.mana_value() == 0 || affordable_with(cx, &available(cx, player), player, source, cost, &ManaCost::ZERO)
+    let x_cost = cost.x > 0 || cx.s().obj(source).zone.is(ZoneKind::Stack) && spell_x_cost(cx.card(cx.s().obj(source).card), cost, false);
+    cost.mana_value() == 0 || affordable_with(cx, &available(cx, player), player, source, cost, &ManaCost::ZERO, x_cost)
 }
 
 /// `can_afford`, with `a` what `player` has to pay with; `mana_cost` the share of `cost` that is the spell's mana cost, kept
-/// apart for a rule that reaches only it (`XCost::mana_cost`).
-fn affordable_with(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, cost: &ManaCost, mana_cost: &ManaCost) -> bool {
+/// apart for a rule that reaches only it (`XCost::mana_cost`); `x_cost`, whether the cost contains {X} (CR 107.3).
+fn affordable_with(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, cost: &ManaCost, mana_cost: &ManaCost, x_cost: bool) -> bool {
     if cost.mana_value() == 0 {
         return true;
     }
@@ -7336,9 +7345,9 @@ fn affordable_with(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, c
             static_rules::lets_spend_any_mana(cx, &a.spenders, &Spending { player, source: Some(source), purpose: SpendingFor::Casting })
         };
         let (on_any, on) = if any_type_part(mana_cost) { mana_cost_share_judged(cx, player, source, cx.card(cx.s().obj(source).card), mana_cost) } else { (AnyMana::No, ManaCost::ZERO) };
-        a.covers_for(&as_paid_on(any, on_any, &on, cost), &spell_payment(cx, player, source, a.reads_subtypes_or_colors()))
+        a.covers_for(&as_paid_on(any, on_any, &on, cost), &spell_payment(cx, player, source, a.reads_subtypes_or_colors(), x_cost))
     } else {
-        a.covers_for(cost, &ability_payment(cx, source, &chars, false))
+        a.covers_for(cost, &ability_payment(cx, source, &chars, false, x_cost))
     }
 }
 
@@ -7514,7 +7523,7 @@ impl Alternative {
             combination: false,
             restriction: None,
             cost: ManaCost::ZERO,
-            source: ManaPayment::Other,
+            source: ManaPayment::OTHER,
             extra: [0; 6],
             produced: 0,
             tapped: true,
@@ -7788,7 +7797,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
                 combination: one_color > 1 && !def.any_color && def.mana_capability.is_none(),
                 restriction: def.restricted.filter(|r| r.limits()).map(|r| restriction_from(cx, id, r, by)),
                 cost: ManaCost { x: 0, ..cost.mana },
-                source: ability_payment(cx, id, &chars, false),
+                source: ability_payment(cx, id, &chars, false, cost.mana.x > 0),
                 extra: [0; 6],
                 produced: 0,
                 tapped: false,
@@ -8272,8 +8281,9 @@ fn tap_triggers(cx: &Cx, waiting: &[WaitingManaTrigger], id: ObjectId, player: P
 /// CR 105.2c); otherwise no mana at hand reads them.
 ///
 /// Its mana value is the face's with X at 0 (CR 202.3e), or for the back face of a nonmodal double-faced card its front
-/// face's (CR 712.8c); `x`, whether its mana cost has {X} in it, says it could be more (`Available::covers_for`).
-fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef) -> ManaPayment {
+/// face's (CR 712.8c); `x`, whether its mana cost has {X} in it, says it could be more (`Available::covers_for`). `x_cost`,
+/// whether the total cost judged contains {X} (`spell_x_cost`).
+fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, x_cost: bool) -> ManaPayment {
     let whole = cx.card(cx.s().obj(card).card);
     let back = !def.has_cost && whole.back.is_some_and(|b| std::ptr::eq(b, def));
     // At the least X may be announced as (CR 202.3e), as `least_cost` judges it.
@@ -8284,7 +8294,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     let from = cx.s().obj(card).zone.kind();
     let commander = cx.s().obj(card).commander && cx.s().obj(card).owner == player;
     if !a.reads_subtypes_or_colors() {
-        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, commander, card, face_down };
+        return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, commander, card, face_down, x_cost };
     }
     let mut subtypes = def.subtypes;
     // Those of the spell it would be on the stack, where they could be other than the card's where it is (`SpellsAsCast`):
@@ -8314,7 +8324,16 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     if def.keywords.has(Keyword::Changeling) && (def.types.has(CardType::Creature) || def.types.has(CardType::Kindred)) {
         subtypes = Subtype::CREATURE_TYPES.into_iter().fold(subtypes, SubtypeSet::with);
     }
-    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, commander, card, face_down }
+    ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, commander, card, face_down, x_cost }
+}
+
+/// Whether the total cost of casting `def` could contain {X} (advice, CR 601.2f, 107.3), judged as `cost`: an {X} still on
+/// it (`ManaCost::x`: the mana cost's or the alternative cost's it is cast for, kept as X is added), its additional cost's
+/// waterbend {X}, a kicker {X} it may be kicked for, or an {X} the permission it is cast by defines (`routed`, Hama's).
+/// More than the cast may come to - it may leave the kicker unpaid - never less, so no cast mana for such costs could pay
+/// for goes unoffered; the payment judges the total the cast locks in (`cast`).
+fn spell_x_cost(def: &CardDef, cost: &ManaCost, routed: bool) -> bool {
+    cost.x > 0 || routed || def.additional_cost.is_some_and(|c| c.waterbend.x > 0) || def.kicker.is_some_and(|k| k.cost.x > 0)
 }
 
 /// What a static ability lets `player` spend as though it were mana of another kind to cast `card` as `def` (CR 609.4b:
@@ -8344,7 +8363,7 @@ fn spell_covers(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &
         }
         None => a,
     };
-    let payment = spell_kind(cx, a, player, card, def);
+    let payment = spell_kind(cx, a, player, card, def, spell_x_cost(def, cost, false));
     a.covers_for(&as_paid_on(casts_with_any_mana(cx, a, player, card, def), share.0, &share.1, cost), &payment)
 }
 
@@ -8382,7 +8401,7 @@ impl Available {
         // A spell whose X is still to be announced (CR 601.2b) has the larger mana value the larger X is (CR 202.3e):
         // mana for spells of a mana value or greater may pay for it at an X that brings it there (Ashling, Rimebound's
         // mana and a {X}{R} spell), each X costing its {X} symbols more.
-        let ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, commander, card, face_down } = *payment else { return false };
+        let ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, commander, card, face_down, x_cost } = *payment else { return false };
         let complex = self.complex.iter().flat_map(|(alternatives, _)| alternatives).filter_map(|a| a.restriction);
         let Some(most) = self.restricted.iter().map(|&(r, ..)| r).chain(complex).filter_map(|r| r.least_mana_value()).max() else { return false };
         if cost.x == 0 || mana_value >= most as u32 {
@@ -8394,7 +8413,7 @@ impl Available {
             let more = cost.plus_x(n * per, cost.x_mana);
             self.covers_as(
                 &more,
-                &ManaPayment::Spell { types, subtypes, colors, legendary, mana_value: mana_value + n * per, x, from, commander, card, face_down },
+                &ManaPayment::Spell { types, subtypes, colors, legendary, mana_value: mana_value + n * per, x, from, commander, card, face_down, x_cost },
             )
         })
     }
@@ -9403,7 +9422,12 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 .flatten();
             let a = judged.then(|| own.as_ref().unwrap_or_else(|| available.get_or_init(|| self::available(cx, player))));
             // A special action is no ability, so mana limited to activating abilities can't pay for it (CR 116.2, 106.6).
-            let payment = if def.special_action { payment_for(cx, player, id, special_action_paying(cx, ability)) } else { ability_payment(cx, id, &chars, def.equip) };
+            // Its cost contains {X} where its own does, or a way of paying it that may be chosen (CR 602.2b, 107.3).
+            let payment = if def.special_action {
+                payment_for(cx, player, id, special_action_paying(cx, id, ability, def))
+            } else {
+                ability_payment(cx, id, &chars, def.equip, def.cost.mana.x > 0 || def.cost_choice.iter().any(|way| way.cost.mana.x > 0))
+            };
             // `life`: what the cost pays in life beside its mana, which its Phyrexian symbols paid with life are judged with.
             let covered = |a: &Available, owed: ManaCost, life: u32, targets: &[Target]| {
                 let owed = at_least_x(with_defined_x(cx, &asker, def, x_mana, owed, targets), def.x_cant_be_zero);
@@ -11085,7 +11109,7 @@ impl<'a> Offer<'a> {
                 way_covered(cx, a, player, card, face, &Cost { mana: base, exile_from_graveyard: route.additional.exile_from_graveyard, ..harmonize }, &harmonize, route.any_mana())
             } else {
                 least_cost(cx, a, player, card, face, base, share, targets, earlier, &mut |least| {
-                    covers_total(cx, a, player, card, face, least, route.additional.exile_from_graveyard, route.any_mana(), share)
+                    covers_total(cx, a, player, card, face, least, route.additional.exile_from_graveyard, route.any_mana(), share, route.terms.instead_x && !route.life())
                 })
             }) && added_life_payable(cx, a, player, card, face, targets, earlier)
         };
@@ -11378,7 +11402,7 @@ impl<'a> Offer<'a> {
         }
         let (cx, player, a) = (self.cx, self.player, self.available());
         // Overload is an alternative cost (CR 702.96a, 118.9): no mana cost is paid.
-        if least_cost(cx, a, player, card, def, overload, NO_SHARE, &[], &Earlier::NONE, &mut |cost| covers_total(cx, a, player, card, def, cost, 0, AnyMana::No, NO_SHARE)) {
+        if least_cost(cx, a, player, card, def, overload, NO_SHARE, &[], &Earlier::NONE, &mut |cost| covers_total(cx, a, player, card, def, cost, 0, AnyMana::No, NO_SHARE, false)) {
             options.push(ActionOption::on(ActionKind::CastSpell, card, WAY_OVERLOAD));
         }
     }
@@ -11475,7 +11499,7 @@ impl<'a> Offer<'a> {
                     }
                     let a = self.available();
                     let covered = |targets: &[Target], earlier: &Earlier| {
-                        least_cost(cx, a, player, card, face, cost.mana, NO_SHARE, targets, earlier, &mut |least| covers_total(cx, a, player, card, face, least, cost.exile_from_graveyard, AnyMana::No, NO_SHARE))
+                        least_cost(cx, a, player, card, face, cost.mana, NO_SHARE, targets, earlier, &mut |least| covers_total(cx, a, player, card, face, least, cost.exile_from_graveyard, AnyMana::No, NO_SHARE, false))
                             && added_life_payable(cx, a, player, card, face, targets, earlier)
                     };
                     let mut option = ActionOption { granted_by: Some(way.grant), ..ActionOption::on(ActionKind::CastSpell, card, way_number) };
@@ -11690,7 +11714,7 @@ fn way_covered(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &C
     least_cost_parts(cx, a, player, card, def, total.mana, NO_SHARE, &[], &Earlier::NONE, &mut |mut cost, least| {
         cost.generic = cost.generic.saturating_sub(emerge_reduction(cx, player, card, way));
         // The mana the permission lets pay it pays it (CR 609.4b), as `cast` pays it.
-        if covers_total(cx, a, player, card, def, at_least(cost, least), total.exile_from_graveyard, any, NO_SHARE) {
+        if covers_total(cx, a, player, card, def, at_least(cost, least), total.exile_from_graveyard, any, NO_SHARE, false) {
             return true;
         }
         way.tap_to_reduce
@@ -11698,7 +11722,7 @@ fn way_covered(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &C
                 let without = available_without(cx, player, Some(creature), ManaWindow::Payment);
                 let mut reduced = cost;
                 reduced.generic = reduced.generic.saturating_sub(reduction_of(cx, creature));
-                covers_total(cx, &without, player, card, def, at_least(reduced, least), total.exile_from_graveyard, any, NO_SHARE)
+                covers_total(cx, &without, player, card, def, at_least(reduced, least), total.exile_from_graveyard, any, NO_SHARE, false)
             })
     })
 }
@@ -11842,9 +11866,12 @@ fn waterbend_tap(def: &CardDef, routed: u32) -> Option<TapFor> {
 /// both (`TapFor`), each way judged (`Available::tapping`). `exiled` is how many
 /// cards another part of the cost exiles from the graveyard, which delve cannot also use. `any`: what mana the permission
 /// it is cast by lets pay it (CR 609.4b), out of what is left once the others have paid their share.
+/// `routed_x`: the cost the permission it is cast by names instead of its mana cost is an {X} that permission defines
+/// (`CastTerms::instead_x`, Hama's).
 #[allow(clippy::too_many_arguments)]
-fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: ManaCost, exiled: u8, any: AnyMana, share: Share) -> bool {
+fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, cost: ManaCost, exiled: u8, any: AnyMana, share: Share, routed_x: bool) -> bool {
     let no_mana = def.keywords.has(Keyword::CantSpendManaToCast);
+    let x_cost = spell_x_cost(def, &cost, routed_x);
     let with = pay_with(cx, &a.grantors, player, card, def, face_of(cx, card, def));
     // How much of the generic mana waterbend's taps may pay (CR 701.67a-b): the card's own waterbend cost's and the one the
     // permission it is cast by names instead of the mana cost (`a.tap_cap`, Hama's).
@@ -11862,9 +11889,9 @@ fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &
     // The mana cost's share as a rule that reaches only it lets it be paid (CR 609.4b, 601.2f).
     let as_paid = |cost: ManaCost| as_paid_on(any, share.0, &share.1, &cost);
     // Assist (CR 702.132a): another player may pay generic mana of it - as much as the one who could pay the most.
-    let cost = if with.assist && !no_mana && cost.generic > 0 { ManaCost { generic: cost.generic - assist_could_pay(cx, player, card, def, cost.generic), ..cost } } else { cost };
+    let cost = if with.assist && !no_mana && cost.generic > 0 { ManaCost { generic: cost.generic - assist_could_pay(cx, player, card, def, cost.generic, x_cost), ..cost } } else { cost };
     if !with.any() && !no_mana {
-        return a.covers_for(&as_paid(cost), &spell_kind(cx, a, player, card, def));
+        return a.covers_for(&as_paid(cost), &spell_kind(cx, a, player, card, def, x_cost));
     }
     let mut cost = cost;
     let mut generic: u32 = 0;
@@ -11897,7 +11924,7 @@ fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &
     } else {
         a
     };
-    let covers = |cost: ManaCost| if no_mana { cost.is_zero() } else { a.covers_for(&as_paid(cost), &spell_kind(cx, a, player, card, def)) };
+    let covers = |cost: ManaCost| if no_mana { cost.is_zero() } else { a.covers_for(&as_paid(cost), &spell_kind(cx, a, player, card, def, x_cost)) };
     if covers(ManaCost { generic: cost.generic.saturating_sub(generic), ..cost }) {
         return true;
     }
@@ -11918,11 +11945,12 @@ fn covers_total(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &
 
 /// The most of `generic` generic mana of the spell `def` (the card `card`) any player in the game other than `caster` could
 /// pay for it with assist (CR 702.132a): with their pool and their mana abilities, as the advice counts them.
-fn assist_could_pay(cx: &Cx, caster: PlayerId, card: ObjectId, def: &CardDef, generic: u32) -> u32 {
+/// `x_cost`: whether the total cost contains {X} (`spell_x_cost`).
+fn assist_could_pay(cx: &Cx, caster: PlayerId, card: ObjectId, def: &CardDef, generic: u32, x_cost: bool) -> u32 {
     let mut most = 0;
     for p in cx.s().turn_order_from(caster).filter(|&p| p != caster && cx.s().in_game(p)) {
         let a = available(cx, p);
-        let kind = spell_kind(cx, &a, p, card, def);
+        let kind = spell_kind(cx, &a, p, card, def, x_cost);
         if let Some(n) = (most + 1..=generic).rev().find(|&n| a.covers_for(&ManaCost { generic: n, ..ManaCost::ZERO }, &kind)) {
             most = n;
         }
@@ -12205,6 +12233,8 @@ pub fn act(cx: &mut Cx, player: PlayerId) -> R<Flow> {
             debug_assert!(action.paid_by.is_none() || (!route.imposes() && way.is_none()), "an alternative cost beside another");
             let terms = CastTerms {
                 instead: if route.life() { Some(ManaCost::ZERO) } else { route.terms.instead },
+                // "Waterbending {X} ..., where X is its mana value" (Hama, the Bloodbender, CR 107.3c).
+                instead_x: route.terms.instead_x && !route.life(),
                 any_type: route.terms.any_type,
                 any_color: route.terms.any_color,
                 more: u32::from(route.terms.more),
@@ -12478,7 +12508,7 @@ fn cast(
     by: CastBy,
     resolving: bool,
 ) -> R<()> {
-    let CastTerms { instead, any_type, any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
+    let CastTerms { instead, instead_x, any_type, any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
     let any = AnyMana::of(any_type, any_color);
     // CR 406.3a: a card exiled face down is turned face up just before it is announced.
     ops::turn_up_to_play(cx, card);
@@ -13063,6 +13093,16 @@ fn cast(
         extra = add_extra_totals(extra, added);
         cost.mana = cost.mana.plus(&added.mana);
     }
+    // CR 601.2f, 107.3: whether the total cost contains {X}, for the mana that may be spent only on such costs (CR 106.6;
+    // Rosheen Meanderer's ruling: "A spell's total cost includes either its mana cost ... or its alternative cost ..., as
+    // well as any additional costs (such as kicker)"). The {X} of the mana cost or the alternative cost cast for, and of an
+    // additional cost, a splice or a cost its targets define, is still in the total's (`ManaCost::plus`, `plus_x` keep it) at
+    // any X, 0 included; a waterbend's {X} is set apart from it (`extra.waterbend`), a kicker {X} is in it only kicked, and
+    // an {X} a permission defines is its generic mana (`CastTerms::instead_x`). What reduces the total takes no symbol off.
+    let x_cost = cost.mana.x > 0
+        || extra.waterbend.x > 0
+        || (instead_x && instead.is_some() && !by.life_for_mana_value)
+        || def.kicker.is_some_and(|k| k.cost.x > 0 && item.kicked > 0);
     // CR 118.8, 601.2f: an additional cost a static ability applies to the spell ("spells cost an additional 'Sacrifice a
     // Swamp' to cast", Drought) joins the total as one of its own parts, its permanents chosen as it is paid (CR 601.2h); a
     // cast that cannot pay it is taken back.
@@ -13135,7 +13175,7 @@ fn cast(
     let with = pay_with(cx, &pay_with_grantors(cx), player, spell, def, None);
     let no_mana = def.keywords.has(Keyword::CantSpendManaToCast);
     // CR 702.132a: with assist, another player the caster chooses may pay generic mana of the total cost before they do.
-    let assisted = if with.assist && !no_mana && cost.mana.generic > 0 { assist(cx, player, spell, cost.mana)? } else { None };
+    let assisted = if with.assist && !no_mana && cost.mana.generic > 0 { assist(cx, player, spell, cost.mana, Paying::Casting { x_cost })? } else { None };
     let mut owed = cost.mana;
     if let Some(a) = &assisted {
         owed.generic -= a.generic;
@@ -13157,7 +13197,7 @@ fn cast(
         waterbends,
         creatures: false,
         no_mana,
-        purpose: Paying::Casting,
+        purpose: Paying::Casting { x_cost },
         attackers: &[],
         blockers: &[],
         life: life_owed,
@@ -13356,8 +13396,9 @@ struct Assisted {
 /// caster has theirs; then, before the caster begins to pay, the chosen player may pay any amount of the generic mana, from
 /// their own pool (the mana abilities are over for both, CR 601.2g). None where the caster chooses no one. Only the generic
 /// mana: colored mana is the caster's to pay whatever the helper's mana is (the ruling), and a cost change already in
-/// `total` changes how much that is (the ruling).
-fn assist(cx: &mut Cx, caster: PlayerId, spell: ObjectId, total: ManaCost) -> R<Option<Assisted>> {
+/// `total` changes how much that is (the ruling). `paying` is casting the spell, with whether its total cost contains {X}: the
+/// helper's mana is spent on that cost (CR 106.6).
+fn assist(cx: &mut Cx, caster: PlayerId, spell: ObjectId, total: ManaCost, paying: Paying) -> R<Option<Assisted>> {
     let others: Vec<PlayerId> = cx.s().turn_order_from(caster).filter(|&p| p != caster && cx.s().in_game(p)).collect();
     if others.is_empty() {
         return Ok(None);
@@ -13375,11 +13416,11 @@ fn assist(cx: &mut Cx, caster: PlayerId, spell: ObjectId, total: ManaCost) -> R<
         }
     };
     let generic = ManaCost { generic: total.generic, ..ManaCost::ZERO };
-    assist_window(cx, helper, spell, generic, AssistStep::HelperActivates)?;
-    assist_window(cx, caster, spell, total, AssistStep::CasterActivates)?;
+    assist_window(cx, helper, spell, generic, AssistStep::HelperActivates, paying)?;
+    assist_window(cx, caster, spell, total, AssistStep::CasterActivates, paying)?;
     // Any amount of the generic mana, as much as their pool could pay of it (any mana, restricted mana that may pay for this
     // spell, CR 106.6): announced, then paid from the pool.
-    let most = total.generic.min(spendable(cx, helper, spell, Paying::Casting).total());
+    let most = total.generic.min(spendable(cx, helper, spell, paying).total());
     let mut n: u32 = 0;
     if most > 0 {
         loop {
@@ -13429,7 +13470,7 @@ fn assist(cx: &mut Cx, caster: PlayerId, spell: ObjectId, total: ManaCost) -> R<
     if generic_paid == 0 {
         return Ok(Some(Assisted { generic: 0, paid: ManaPool::default(), restrictions: 0 }));
     }
-    let helpers = Helpers { purpose: Paying::Casting, abilities_closed: true, assist: AssistStep::HelperPays, ..Helpers::NONE };
+    let helpers = Helpers { purpose: paying, abilities_closed: true, assist: AssistStep::HelperPays, ..Helpers::NONE };
     let (paid, restrictions) = pay_mana_used(cx, helper, spell, ManaCost { generic: generic_paid, ..ManaCost::ZERO }, &helpers)?;
     Ok(Some(Assisted { generic: generic_paid, paid, restrictions }))
 }
@@ -13437,9 +13478,9 @@ fn assist(cx: &mut Cx, caster: PlayerId, spell: ObjectId, total: ManaCost) -> R<
 /// A player's chance to activate mana abilities while a spell with assist is cast (CR 702.132a), ended by `ConfirmCasting`:
 /// asked only while they have one to activate. `owed` is what the question shows: the generic mana for the player chosen to
 /// help, the whole total for the caster.
-fn assist_window(cx: &mut Cx, player: PlayerId, spell: ObjectId, owed: ManaCost, step: AssistStep) -> R<()> {
+fn assist_window(cx: &mut Cx, player: PlayerId, spell: ObjectId, owed: ManaCost, step: AssistStep, paying: Paying) -> R<()> {
     loop {
-        let mut options = mana_options_while_paying(cx, player, spell, Paying::Casting);
+        let mut options = mana_options_while_paying(cx, player, spell, paying);
         if options.is_empty() {
             return Ok(());
         }
@@ -13851,7 +13892,7 @@ fn could_pay_cast(cx: &Cx, card: ObjectId, player: PlayerId, face: &'static Card
     let asker = Asker { instance: None, source: card, controller: player, by: None, spell: true };
     let mut option = ActionOption::on(ActionKind::CastSpell, card, 0);
     let covered = |targets: &[Target], earlier: &Earlier| {
-        least_cost(cx, &a, player, card, face, base, share, targets, earlier, &mut |least| covers_total(cx, &a, player, card, face, least, 0, any, share))
+        least_cost(cx, &a, player, card, face, base, share, targets, earlier, &mut |least| covers_total(cx, &a, player, card, face, least, 0, any, share, terms.instead_x && terms.instead.is_some()))
             && added_life_payable(cx, &a, player, card, face, targets, earlier)
     };
     offer_costed(cx, &a, &asker, face, base.x, false, &mut option, covered)
@@ -15482,7 +15523,10 @@ fn activate(
     // the stack (CR 602.2a, 113.7a), before any cost is paid - a cost that sacrifices or exiles it, or a mana ability
     // activated while paying that does (CR 601.2g-h), leaves it the source it was.
     let chars = cx.chars(source);
-    let paying = ability_payment(cx, source, &chars, def.equip);
+    // Whether its activation cost contains {X} (CR 602.2b, 107.3): the {X} of the ability's cost, or of the cost paid rather
+    // than it (CR 118.9) or a way of paying it chosen, still on `mana` (`ManaCost::plus_x` keeps it), announced or defined by
+    // its text (CR 107.3c), at any X.
+    let paying = ability_payment(cx, source, &chars, def.equip, mana.x > 0);
     // CR 602.2a, 701.27f: put on the stack now, before its costs are paid; a slot counted by X reads the X announced.
     item.counted = item.x;
     item.since = cx.g.log.len() as u32;
@@ -15636,15 +15680,26 @@ fn unlocks_a_door(cx: &Cx, ability: AbilityRef) -> bool {
 
 /// What paying for the special action `ability` is, as far as restricted mana is concerned (CR 116.2, 106.6): unlocking a
 /// door, turning a face-down permanent face up (its morph, disguise or mana cost: `Cards::turn_up`), or any other special
-/// action.
-fn special_action_paying(cx: &Cx, ability: AbilityRef) -> Paying {
+/// action - each with whether its cost contains {X} (`special_action_x`).
+fn special_action_paying(cx: &Cx, source: ObjectId, ability: AbilityRef, def: &ActivatedDef) -> Paying {
     if unlocks_a_door(cx, ability) {
         Paying::Unlocking
     } else if cx.cards().turn_up(ability).is_some() {
-        Paying::TurningUp
+        Paying::TurningUp { x_cost: special_action_x(cx, source, ability, def) }
     } else {
-        Paying::Other
+        Paying::Other { x_cost: special_action_x(cx, source, ability, def) }
     }
+}
+
+/// Whether the cost of the special action `ability` of `source` contains {X} (CR 107.3; the rulings of Rosheen Meanderer and
+/// Nexos: "a suspend cost", "costs for special actions (such as morph)"): its own mana's (a suspend {X}{R}, a disguise
+/// {X}{3}{W}), or the mana cost of the card it pays (turning a manifested or cloaked card face up, CR 701.40b, 701.58b;
+/// plotting the top of a library), whose {X} is there at X 0 (CR 107.3g-h).
+fn special_action_x(cx: &Cx, source: ObjectId, ability: AbilityRef, def: &ActivatedDef) -> bool {
+    let card = cx.s().obj(source).card;
+    let pays_mana_cost = matches!(cx.cards().turn_up(ability), Some(TurnUp::ManaCost))
+        || ability.card == cx.cards().intrinsic && ability.index == cantrip_api::intrinsic::PLOT_FROM_LIBRARY;
+    if pays_mana_cost { cx.card(card).cost.x > 0 } else { special_action_printed_cost(cx, source, ability, def).x > 0 }
 }
 
 fn special_action_printed_cost(cx: &Cx, source: ObjectId, ability: AbilityRef, def: &ActivatedDef) -> ManaCost {
@@ -15778,7 +15833,7 @@ fn special_action(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Abil
     let mana = at_least(mana, least);
     let counter = choose_counter_kind(cx, player, source, &whole)?;
     if mana != ManaCost::ZERO {
-        pay_mana_with(cx, player, source, mana, &Helpers { purpose: special_action_paying(cx, ability), ..Helpers::NONE })?;
+        pay_mana_with(cx, player, source, mana, &Helpers { purpose: special_action_paying(cx, source, ability, def), ..Helpers::NONE })?;
     }
     // The rest of the cost is chosen as it is paid (CR 601.2h by way of 602.2b), once the mana is: the permanents and the
     // creatures to tap, which a mana ability activated while paying (CR 601.2g) may have tapped or sacrificed, and the cards
@@ -15935,7 +15990,9 @@ fn player_special_action_options(cx: &Cx, player: PlayerId, options: &mut Vec<Ac
         // says so (CR 609.4b). A special action is no ability, so mana limited to abilities can't pay for it (CR 106.6).
         let owed = at_least_x(special_action_cost(cx, player, source, ability, def), def.x_cant_be_zero);
         let owed = static_rules::spend_any_mana_for(cx, player, source, SpendingFor::Other).view(&owed);
-        if !owed.is_zero() && !available.get_or_insert_with(|| self::available(cx, player)).covers_for(&owed, &ManaPayment::Other) {
+        // Mana for costs that contain {X} pays for one whose cost does (`special_action_paying`, CR 107.3).
+        let payment = payment_for(cx, player, source, special_action_paying(cx, source, ability, def));
+        if !owed.is_zero() && !available.get_or_insert_with(|| self::available(cx, player)).covers_for(&owed, &payment) {
             continue;
         }
         options.push(ActionOption::on(ActionKind::ActivateAbility, source, index));
@@ -16069,7 +16126,6 @@ fn activate_mana_as(
     // And what mana paying its own mana cost pays for: the source as it is activated, before {T} or "exile this" is paid
     // (CR 602.2a, 113.7a, 601.2h: those costs may be paid in any order).
     let chars = cx.chars(source);
-    let paying = ability_payment(cx, source, &chars, false);
 
     // CR 601.2b by way of 602.2b, 605.3a: the way of paying a cost that names a choice ("{T}, Forage") is chosen first, as
     // for any activated ability; its mana joins the total below and its other parts are paid with the rest of the cost.
@@ -16101,6 +16157,9 @@ fn activate_mana_as(
     // Its source retains the independent X chosen when it was cast, even if the cost moves it.
     let mut mana = def.cost.mana;
     if let Some(part) = chosen_cost { mana = mana.plus(&part.mana); }
+    // Whether its cost contains {X} (CR 602.2b, 605.3a, 107.3): the ability's own or the way chosen, before X is announced.
+    // Nothing has been paid yet: the source is where it was as the activation began.
+    let paying = ability_payment(cx, source, &chars, false, mana.x > 0);
     let removes = match def.cost.variable {
         Some(VariableCost::RemoveAnyNumberOfCounters(kind)) => {
             let Some(cap) = source_counter_x_limit(cx, source, kind, &def.cost) else { return Err(Stop::Cancel) };
@@ -18101,9 +18160,10 @@ fn record_spent(cx: &mut Cx, player: PlayerId, on: ObjectId, cast: bool, taken: 
 /// restricted mana is concerned: its card types, subtypes and colors ("abilities of colorless Eldrazi", CR 105.2c); and
 /// whether it is a permanent, for "abilities of [type]s" (CR 109.2), or a card in another zone, which only "abilities of
 /// [type] sources" reads (CR 109.2c); and whether it is an equip ability (CR 702.6a).
-fn ability_payment(cx: &Cx, source: ObjectId, chars: &Chars, equip: bool) -> ManaPayment {
+/// `x_cost`: whether its activation cost contains {X} (CR 602.2b, 107.3).
+fn ability_payment(cx: &Cx, source: ObjectId, chars: &Chars, equip: bool, x_cost: bool) -> ManaPayment {
     let on_battlefield = cx.s().obj(source).zone.is(ZoneKind::Battlefield);
-    ManaPayment::Ability { source: chars.types, subtypes: chars.subtypes, colors: chars.colors, on_battlefield, equip }
+    ManaPayment::Ability { source: chars.types, subtypes: chars.subtypes, colors: chars.colors, on_battlefield, equip, x_cost }
 }
 
 /// What paying for `source` is, as far as restricted mana is concerned (CR 106.6): casting it, when it is a spell on the
@@ -18112,18 +18172,20 @@ fn ability_payment(cx: &Cx, source: ObjectId, chars: &Chars, equip: bool) -> Man
 /// and only an ability's activation is activating one (CR 602.2b, 605.3a), never a special action (CR 116.2). An
 /// ability's source is judged as it was activated (`Paying::Activating`), however its costs have moved it since (an ability
 /// of a land card in the hand is an ability of a land source).
+/// Whether the cost contains {X} is the payment's own word (`Paying`), kept as it determined the cost: a spell's total cost
+/// (CR 601.2f), an activation cost (CR 602.2b), a special action's or a resolving cost (CR 107.3).
 fn payment_for(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying) -> ManaPayment {
     match purpose {
-        Paying::Casting if cx.s().obj(source).zone.is(ZoneKind::Stack) => {
+        Paying::Casting { x_cost } if cx.s().obj(source).zone.is(ZoneKind::Stack) => {
             // The subtypes, only where some of the player's mana is limited by them.
-            spell_payment(cx, player, source, cx.s().restricted_of(player).any(|(r, _)| r.reads_subtypes_or_colors()))
+            spell_payment(cx, player, source, cx.s().restricted_of(player).any(|(r, _)| r.reads_subtypes_or_colors()), x_cost)
         }
         Paying::Activating(payment) => payment,
         Paying::CumulativeUpkeep => ManaPayment::CumulativeUpkeep,
         Paying::Unlocking => ManaPayment::UnlockDoor,
         // The permanent is a creature as it is turned up (CR 116.2b, 708.2a), as "turn creatures face up" reads it.
-        Paying::TurningUp => ManaPayment::TurnFaceUp { creature: cx.chars(source).types.has(CardType::Creature) },
-        _ => ManaPayment::Other,
+        Paying::TurningUp { x_cost } => ManaPayment::TurnFaceUp { creature: cx.chars(source).types.has(CardType::Creature), x_cost },
+        Paying::Casting { x_cost } | Paying::Other { x_cost } => ManaPayment::Other { x_cost },
     }
 }
 
@@ -18132,7 +18194,7 @@ fn payment_for(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying) -> 
 /// was when the activation began, however its costs have moved it since (CR 602.2a, 113.7a).
 fn spending_for(cx: &Cx, source: ObjectId, purpose: Paying) -> SpendingFor {
     match purpose {
-        Paying::Casting if cx.s().obj(source).zone.is(ZoneKind::Stack) => SpendingFor::Casting,
+        Paying::Casting { .. } if cx.s().obj(source).zone.is(ZoneKind::Stack) => SpendingFor::Casting,
         Paying::Activating(payment) => SpendingFor::Activating(payment),
         _ => SpendingFor::Other,
     }
@@ -18142,8 +18204,8 @@ fn spending_for(cx: &Cx, source: ObjectId, purpose: Paying) -> SpendingFor {
 /// announced (CR 202.3e: 0 for a copy with no mana cost or of a back face, CR 707.9b, 202.3b, and for a face-down spell,
 /// CR 708.4; the cast half's alone, CR 709.3b), whether its mana cost has {X} and the zone it was cast from (CR 601.2a), its
 /// colors (CR 105.2: a face-down spell's none, CR 708.2); its subtypes only `with_subtypes`, where some mana at hand is
-/// limited by them.
-fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subtypes: bool) -> ManaPayment {
+/// limited by them; `x_cost`, whether its total cost contains {X} (CR 601.2f), as the cast determined it.
+fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subtypes: bool, x_cost: bool) -> ManaPayment {
     let chars = cx.chars(spell);
     let subtypes = if with_subtypes { chars.subtypes } else { SubtypeSet::NONE };
     ManaPayment::Spell {
@@ -18157,6 +18219,7 @@ fn spell_payment(cx: &Cx, payer: PlayerId, spell: ObjectId, with_subtypes: bool)
         commander: cx.s().obj(spell).commander && cx.s().obj(spell).owner == payer,
         card: cast_card(cx, payer, spell),
         face_down: cx.s().obj(spell).face_down,
+        x_cost,
     }
 }
 
@@ -18203,7 +18266,7 @@ fn spent_effects(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, r
         return restriction.effects();
     }
     let payment = match purpose {
-        Paying::Casting if cx.s().obj(source).zone.is(ZoneKind::Stack) => spell_payment(cx, player, source, true),
+        Paying::Casting { x_cost } if cx.s().obj(source).zone.is(ZoneKind::Stack) => spell_payment(cx, player, source, true, x_cost),
         _ => payment_for(cx, player, source, purpose),
     };
     restriction.effects_on(&payment)
@@ -18324,13 +18387,16 @@ impl Helpers<'_> {
 
 impl Helpers<'static> {
     pub const NONE: Helpers<'static> =
-        Helpers { with: PayWith::NONE, waterbend: 0, waterbends: 0, creatures: false, no_mana: false, purpose: Paying::Other, attackers: &[], blockers: &[], life: 0, any: AnyMana::No, any_by: None, mana_cost: ManaCost::ZERO, mana_cost_any: AnyMana::No, abilities_closed: false, assist: AssistStep::None, mana_ability: false, exiled_with_source: &[] };
+        Helpers { with: PayWith::NONE, waterbend: 0, waterbends: 0, creatures: false, no_mana: false, purpose: Paying::OTHER, attackers: &[], blockers: &[], life: 0, any: AnyMana::No, any_by: None, mana_cost: ManaCost::ZERO, mana_cost_any: AnyMana::No, abilities_closed: false, assist: AssistStep::None, mana_ability: false, exiled_with_source: &[] };
 }
 
-/// What a mana payment is for, as far as restricted mana is concerned (CR 106.6): see `payment_for`.
+/// What a mana payment is for, as far as restricted mana is concerned (CR 106.6): see `payment_for`. Each says whether the
+/// cost paid contains {X} (`ManaPayment::contains_x`, CR 107.3), as the payment that determined the cost found it: an
+/// ability's in its `ManaPayment`.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Paying {
-    Casting,
+    /// Casting a spell: `x_cost`, whether its total cost contains {X} (CR 601.2f, `ManaPayment::Spell::x_cost`).
+    Casting { x_cost: bool },
     /// Activating an ability, its source as it was when the activation began (CR 602.2a, 113.7a).
     Activating(ManaPayment),
     CumulativeUpkeep,
@@ -18338,8 +18404,18 @@ pub(crate) enum Paying {
     Unlocking,
     /// Turning a face-down permanent face up (CR 116.2b, 702.37e, 702.168d, 701.40b, 701.58b), a special action: only mana limited
     /// to turning permanents face up is limited to it.
-    TurningUp,
-    Other,
+    TurningUp { x_cost: bool },
+    Other { x_cost: bool },
+}
+
+impl Paying {
+    /// Anything else, for a cost with no {X}.
+    pub const OTHER: Paying = Paying::Other { x_cost: false };
+
+    /// Whether it is casting a spell (CR 601.2).
+    pub fn casting(self) -> bool {
+        matches!(self, Paying::Casting { .. })
+    }
 }
 
 impl Helpers<'_> {
@@ -18503,12 +18579,17 @@ pub(crate) fn pay_mana_with(cx: &mut Cx, player: PlayerId, source: ObjectId, tot
 
 /// Pay the locked attack total with the same scheduler as spells and abilities.
 /// Costs stay locked if a taxing permanent leaves while mana is being made.
+/// Whether the total contains {X} is whether some cost to attack in it does (CR 508.1h, 107.3c: Sphere of Safety's "{X} for each
+/// of those creatures, where X is ..."), its {X} symbols kept and its X already among the generic mana (`ManaCost::defined_x`):
+/// the mana for costs that contain {X} may pay it (CR 106.6), and the total is paid as the generic mana it comes to.
 pub(crate) fn pay_attack_costs(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: ManaCost, fixed: &[static_rules::LockedAttackPayment], attackers: &[ObjectId]) -> R<()> {
-    if fixed.is_empty() { return pay_mana_with(cx, player, source, total, &Helpers { attackers, ..Helpers::NONE }).map(|_| ()); }
+    let purpose = Paying::Other { x_cost: total.x > 0 };
+    total.x = 0;
+    if fixed.is_empty() { return pay_mana_with(cx, player, source, total, &Helpers { attackers, purpose, ..Helpers::NONE }).map(|_| ()); }
     let life = if total.has_phyrexian() { announce_life(cx, player, source, &mut total, AnyMana::No, None)? } else { 0 };
     if total.twobrid != [0; 5] { announce_twobrids(cx, player, source, &mut total, AnyMana::No)?; }
     if !can_pay_life_for(cx, player, life, None) { return Err(Stop::Cancel); }
-    let helpers = Helpers { attackers, ..Helpers::NONE };
+    let helpers = Helpers { attackers, purpose, ..Helpers::NONE };
     if !total.is_zero() { mana_activation_window(cx, player, source, total, &helpers, life, false)?; }
     let helpers = Helpers { abilities_closed: true, ..helpers };
     let payment = cx.g.log.len() as u32;
@@ -18523,8 +18604,10 @@ pub(crate) fn pay_attack_costs(cx: &mut Cx, player: PlayerId, source: ObjectId, 
 
 /// Pays a declaration of blockers' locked-in total cost to block (CR 509.1d), as a cost to attack's mana is paid: the chance
 /// to activate mana abilities (CR 509.1e), then all of it at once (CR 509.1f). `Stop::Cancel` when the player gives it up.
+/// It contains {X} where a cost to block in it does, as a cost to attack does (`pay_attack_costs`).
 pub(crate) fn pay_block_costs(cx: &mut Cx, player: PlayerId, source: ObjectId, total: ManaCost, blockers: &[ObjectId]) -> R<()> {
-    pay_mana_with(cx, player, source, total, &Helpers { blockers, ..Helpers::NONE }).map(|_| ())
+    let purpose = Paying::Other { x_cost: total.x > 0 };
+    pay_mana_with(cx, player, source, ManaCost { x: 0, ..total }, &Helpers { blockers, purpose, ..Helpers::NONE }).map(|_| ())
 }
 
 /// `pay_mana_with`, and what the mana spent does to what it paid for (`ManaRestriction::effects`, CR 106.6).
@@ -18564,7 +18647,7 @@ fn commit_mana_helpers(cx: &mut Cx, source: ObjectId, scope: Option<PaymentScope
 /// (`spend_any_now`); going straight back to the mana does not.
 fn checkpoint_mana(cx: &mut Cx, player: PlayerId, source: ObjectId, purpose: Paying, taken: &mut Vec<(ObjectId, Mana, u32, bool, u32)>, tapped: &mut Vec<Event>, helper_receipts: &mut Vec<(ObjectId, CostPart)>, delved: &mut Vec<ObjectId>, checkpoint: &mut Option<&mut dyn FnMut(&mut Cx, &mut Vec<Event>, &mut Vec<(ObjectId, CostPart)>, &mut Vec<ObjectId>) -> R<bool>>) -> R<bool> {
     let Some(hook) = checkpoint.as_deref_mut() else { return Ok(false) };
-    let cast = purpose == Paying::Casting && cx.s().obj(source).zone.is(ZoneKind::Stack);
+    let cast = purpose.casting() && cx.s().obj(source).zone.is(ZoneKind::Stack);
     record_spent(cx, player, source, cast, taken);
     taken.clear();
     let epoch = cx.s().epoch;
@@ -19098,7 +19181,7 @@ fn pay_mana_inner(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: Ma
         ops::pay_life(cx, player, life_paid(life));
     }
     if !taken.is_empty() {
-        let cast = helpers.purpose == Paying::Casting && cx.s().obj(source).zone.is(ZoneKind::Stack);
+        let cast = helpers.purpose.casting() && cx.s().obj(source).zone.is(ZoneKind::Stack);
         record_spent(cx, player, source, cast, &taken);
     }
     // A rule for paying a mana cost that is for one spell (CR 611.2a) is used up by the spell whose payment needed it.
@@ -19107,7 +19190,7 @@ fn pay_mana_inner(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: Ma
         use_up_mana_cost_spend_rule(cx, player, source, any, &spent_under, &spent_as_though, &helpers.mana_cost, &total, &convoking, generic_paid);
     }
     if on_x != [0; 6] {
-        let cast = helpers.purpose == Paying::Casting && cx.s().obj(source).zone.is(ZoneKind::Stack);
+        let cast = helpers.purpose.casting() && cx.s().obj(source).zone.is(ZoneKind::Stack);
         for mana in Mana::ALL.into_iter().filter(|&m| on_x[m as usize] > 0) {
             cx.record(Event::SpentOnX { player, on: source, cast, mana, n: on_x[mana as usize] });
         }
@@ -19237,7 +19320,14 @@ pub fn payable_life(cx: &Cx, player: PlayerId) -> i32 {
 /// Whether it was paid.
 pub fn may_pay(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: &Cost, question: &'static Question) -> R<bool> {
     let x = (cost.mana.x > 0).then_some(0);
-    Ok(pay_during_resolution(cx, payer, source, subject, cost, question, x, ANY_X, None, Paying::Other)?.is_some())
+    Ok(pay_during_resolution(cx, payer, source, subject, cost, question, x, ANY_X, None, resolving(cost))?.is_some())
+}
+
+/// What paying `cost` as a spell or ability resolves is (CR 118.12, 106.6): anything else, a cost that contains {X} where its
+/// mana or its waterbend has one (CR 107.3; Rosheen Meanderer's ruling: "a cost you're asked to pay as part of the
+/// resolution of a spell or ability (such as Condescend)"), whatever X is paid at - the {X} stays on the cost (`PayX`).
+fn resolving(cost: &Cost) -> Paying {
+    Paying::Other { x_cost: cost.mana.x > 0 || cost.waterbend.x > 0 }
 }
 
 /// `may_pay` whose "exile it" (`Cost::exile_self`) exiles `with` together with `source`: every object a merged permanent
@@ -19246,7 +19336,7 @@ pub fn may_pay(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId
 pub fn may_pay_exiling(cx: &mut Cx, payer: PlayerId, source: ObjectId, with: &[ObjectId], cost: &Cost, question: &'static Question) -> R<bool> {
     let x = (cost.mana.x > 0).then_some(0);
     let before = cx.cursor;
-    let result = pay_during_resolution_inner(cx, payer, source, source, with, cost, question, x, ANY_X, None, Paying::Other);
+    let result = pay_during_resolution_inner(cx, payer, source, source, with, cost, question, x, ANY_X, None, resolving(cost));
     published_payment(cx, payer, source, before, &result);
     if result.is_ok() { cx.judge_if_due(); }
     Ok(result?.is_some())
@@ -19261,7 +19351,7 @@ pub fn may_pay_cumulative_upkeep(cx: &mut Cx, payer: PlayerId, source: ObjectId,
 /// `may_pay` for a cost whose variable part's size the payer sets as they pay it (`VariableCost::DiscardOneOrMore`): how many
 /// it took, or `None` declined.
 pub fn may_pay_counted(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: &Cost, question: &'static Question) -> R<Option<u32>> {
-    pay_during_resolution(cx, payer, source, subject, cost, question, None, ANY_X, None, Paying::Other)
+    pay_during_resolution(cx, payer, source, subject, cost, question, None, ANY_X, None, resolving(cost))
 }
 
 /// "You may pay {X}" and "unless [payer] pays {X}" as a spell or ability resolves (CR 118.12, 608.2d), the cost keeping its
@@ -19280,7 +19370,7 @@ pub fn may_pay_x(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: Object
         PayX::Chosen { most } => (0, most),
         PayX::Is(n) => (n, Some(n)),
     };
-    pay_during_resolution(cx, payer, source, subject, cost, question, Some(range.0), range, None, Paying::Other)
+    pay_during_resolution(cx, payer, source, subject, cost, question, Some(range.0), range, None, resolving(cost))
 }
 
 /// "You may pay [mana] up to `most` times" (`ANY_NUMBER_OF_TIMES`: "any number of times") as a spell or ability resolves
@@ -19295,7 +19385,7 @@ pub fn may_pay_times(cx: &mut Cx, payer: PlayerId, source: ObjectId, subject: Ob
         return Ok(0);
     }
     let cost = Cost { mana, ..Cost::NONE };
-    Ok(pay_during_resolution(cx, payer, source, subject, &cost, question, Some(1), ANY_X, Some(most), Paying::Other)?.unwrap_or(0))
+    Ok(pay_during_resolution(cx, payer, source, subject, &cost, question, Some(1), ANY_X, Some(most), resolving(&cost))?.unwrap_or(0))
 }
 
 /// The range of an X chosen as a resolving payment is paid (`x_range`) where the text says nothing of it: from 0, with no
@@ -19976,7 +20066,7 @@ mod tests {
             let mut cx = cx(&mut game);
             let offered = priority_options(&mut cx, ME).iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(bear));
             assert_eq!(offered, owner == ME, "the cast is offered for the restricted mana only to the commander's owner ({owner:?})");
-            let ManaPayment::Spell { commander, .. } = spell_payment(&cx, ME, bear, false) else { panic!("a spell's payment") };
+            let ManaPayment::Spell { commander, .. } = spell_payment(&cx, ME, bear, false, false) else { panic!("a spell's payment") };
             assert_eq!(commander, owner == ME, "the spell is the payer's commander only if the payer owns it ({owner:?})");
         }
     }
@@ -20669,7 +20759,7 @@ mod tests {
         }
     }
     fn adds(fixed: [u32; 6]) -> Alternative {
-        Alternative { snow: false, extra_snow: [0; 6], produced_snow: 0, fixed, k: 0, types: 0, combination: false, restriction: None, cost: ManaCost::ZERO, source: ManaPayment::Other, extra: [0; 6], produced: 0, tapped: false, taps: None }
+        Alternative { snow: false, extra_snow: [0; 6], produced_snow: 0, fixed, k: 0, types: 0, combination: false, restriction: None, cost: ManaCost::ZERO, source: ManaPayment::OTHER, extra: [0; 6], produced: 0, tapped: false, taps: None }
     }
     fn one(mana: Mana, n: u32) -> [u32; 6] {
         let mut out = [0; 6];
@@ -20687,6 +20777,7 @@ mod tests {
         commander: false,
         card: ObjectId::NONE,
         face_down: false,
+        x_cost: false,
     };
 
     #[test]

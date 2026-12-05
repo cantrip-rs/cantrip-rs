@@ -509,6 +509,11 @@ public enum ManaSpendFilterView
     ColorlessSubtypeSpellsOrAbilitiesOfPermanents = 40,
     /// <summary>Only to cast colorless spells (CR 105.2c): "spend this mana only to cast colorless spells" (Shrine of the Forsaken Gods).</summary>
     ColorlessSpells = 41,
+    /// <summary>
+    /// Only on costs that contain {X} (CR 107.3): a spell's total cost, an activation cost, a special action's or a cost paid as
+    /// a spell or ability resolves, any part of it (Rosheen Meanderer).
+    /// </summary>
+    XCosts = 42,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

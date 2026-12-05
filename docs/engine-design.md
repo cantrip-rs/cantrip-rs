@@ -2988,7 +2988,8 @@ casting a spell colorless as it is on the stack (CR 105.2c: Shrine of the Forsak
 out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`), `ManaValue(ManaValueSpells)`
 only for casting a spell whose mana value on the stack is N or greater, X counted as announced and a split card's cast
 half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 4; Troyan, Gutsy Explorer's 5 or {X}),
-`LegendarySpells` only for casting a legendary spell (Plaza of Heroes), `CumulativeUpkeep` only for the keyword cost (Adarkar Unicorn and Snowfall; CR 702.24a), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
+`LegendarySpells` only for casting a legendary spell (Plaza of Heroes), `CumulativeUpkeep` only for the keyword cost (Adarkar Unicorn and Snowfall; CR 702.24a), `XCosts` only on a cost that
+contains {X} (Rosheen Meanderer; CR 107.3), and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` are the three single cards' own.
 `SubtypeGainsHaste(subtypes)` limits nothing and gives haste only to a creature spell with one of the subtypes (Carnelian
 Orb of Dragonkind's "a Dragon creature spell", CR 106.6): an effect of the mana, no trigger, so what it does is judged
 per mana as it is spent (`ManaRestriction::effects_on`, the spell's subtypes worked out for it). A subtype
@@ -3006,7 +3007,13 @@ no mana spent on it, so it gets nothing the mana did to the original (CR 707.10)
 is `ManaPayment`, judged as the cost is paid (`actions::payment_for`): casting a spell on the stack (CR 601.2g), activating
 an ability of a source in any zone - a mana ability's own mana cost too (CR 605.3a) - the cumulative upkeep keyword cost, or anything else, which no
 "abilities" mana pays: a special action (CR 116.2, turning a face-down permanent up, unlocking a door), "unless ... pays"
-(CR 118.12). `ManaRestriction::may_pay` is the one rule, read by the payment (`restricted_for`), by the advice whether a
+(CR 118.12). Each says too whether the cost it pays contains {X} (`ManaPayment::contains_x`, CR 107.3), which
+`XCosts` (Rosheen Meanderer's "only on costs that contain {X}") reads: the payment that determines the cost says so in its
+`Paying` - a cast for its total cost (CR 601.2f: the mana cost or the alternative cost it is cast for, and the additional
+costs paid, a kicker {X} only kicked, an {X} a permission defines, `PlayGrant::instead_x`), an activation for its cost, a
+special action for its cost or the mana cost it pays (X 0 there and still an {X}), a resolving payment for the cost it was
+given (`PayX`), a cost to attack or block for its total (`ManaCost::defined_x`) - at any X, 0 included, a reduction taking
+no symbol off. `ManaRestriction::may_pay` is the one rule, read by the payment (`restricted_for`), by the advice whether a
 cost can be paid (`Available::covers_for`), and by the options offered while paying: a mana ability whose mana could pay
 nothing of this cost is still offered (CR 601.2g) and is marked `pays_nothing`, which the bots read. The restriction's
 mana goes where the player sends it: two mana of one restriction may pay one ability or two. The pool empties at the end

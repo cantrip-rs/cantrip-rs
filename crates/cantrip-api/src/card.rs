@@ -4705,14 +4705,18 @@ pub struct CardDef {
     pub block_requirements: &'static [BlockRequirement],
     /// Its static abilities that require an attacker to be blocked (CR 509.1c), while it is on the battlefield.
     pub must_be_blocked: &'static [MustBeBlocked],
-    /// Its static abilities that make blocking cost something (CR 509.1d), while it is on the battlefield.
+    /// Its static abilities that make blocking cost something (CR 509.1d), while it is on the battlefield. An {X} its text
+    /// defines is `ManaCost::defined_x`, as for `attack_costs`.
     pub block_costs: &'static [BlockCostRule],
     /// Its static abilities that keep creatures from attacking, or from attacking a given player, planeswalker or battle
     /// (CR 508.1c), while it is on the battlefield.
     pub attack_rules: &'static [AttackRule],
     /// Count restrictions on complete attack/block declarations.
     pub combat_groups: &'static [CombatGroupRule],
-    /// Its static abilities that make attacking cost something (CR 508.1d, 508.1h), while it is on the battlefield.
+    /// Its static abilities that make attacking cost something (CR 508.1d, 508.1h), while it is on the battlefield. An {X}
+    /// its text defines ("pays {X} for each of those creatures, where X is ...": Sphere of Safety) is `ManaCost::defined_x`:
+    /// the cost keeps its {X}, which mana for costs that contain {X} may pay (CR 107.3c, 106.6), never a number of generic
+    /// mana in its place.
     pub attack_costs: &'static [AttackCostRule],
     /// Fixed costs, including nonmana components, for individual attacks.
     pub attack_cost_rules: &'static [AttackPayment],

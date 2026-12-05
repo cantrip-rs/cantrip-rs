@@ -163,6 +163,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             }
         }
         ManaRestriction::CumulativeUpkeep => ManaSpendFilterView::CumulativeUpkeep,
+        ManaRestriction::XCosts => ManaSpendFilterView::XCosts,
         ManaRestriction::NotNonartifactSpells => ManaSpendFilterView::NotNonartifactSpells,
         ManaRestriction::GainsHaste => ManaSpendFilterView::None,
         // No limit; the subtypes beside its haste say which creature spells it gives haste to (Carnelian Orb of Dragonkind's

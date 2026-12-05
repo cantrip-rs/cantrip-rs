@@ -100,7 +100,7 @@ fn mana_permission_applies_to_payment_advice_and_immediate_resolution_for_the_ac
     assert_eq!(options(&mut g,THEM,source),[0]);assert_eq!(options(&mut g,YOU,source),[0,1]);
     assert_eq!(available(&cx(&mut g),THEM).most_unrestricted(),1);
     assert!(options(&mut g,THEM,paid).contains(&0),"the opposing source can pay an actual offered ability");
-    assert!(mana_options_while_paying(&cx(&mut g),THEM,paid,Paying::Other).iter().any(|o|o.source==Some(source)));
+    assert!(mana_options_while_paying(&cx(&mut g),THEM,paid,Paying::OTHER).iter().any(|o|o.source==Some(source)));
     assert!(activate_mana(&mut cx(&mut g),THEM,source,1,None,false,&[]).is_err(),"the adjacent private ability stays private");
     activate_mana(&mut cx(&mut g),THEM,source,0,None,false,&[]).unwrap();
     assert!(g.state.obj(source).tapped);assert_eq!(g.state.obj(source).controller,YOU);
