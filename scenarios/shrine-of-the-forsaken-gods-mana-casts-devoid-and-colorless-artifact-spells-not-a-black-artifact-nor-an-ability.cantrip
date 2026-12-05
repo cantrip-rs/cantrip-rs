@@ -1,0 +1,66 @@
+# Shrine of the Forsaken Gods' {C}{C} is spent "only to cast colorless spells" (CR 106.6), colorless as the spell is on
+# the stack (CR 105.2c, 202.2). Turn 13 the shrine is the seventh land; the other six are tapped in the first main phase
+# and their mana is lost (CR 106.4, 500.5), so in the second only the shrine's {C}{C} and a Swamp's {B} can pay anything. Virus
+# Beetle ({1}{B}, a black artifact) can't be cast: only the {B} could pay. Culling Drone ({1}{B}, devoid: colorless, CR
+# 702.114a; an Eldrazi) is cast with the {B} and one {C}. With the last {C} alone, Gingerbrute's "{1}: ..." (an ability of a
+# colorless artifact) can't be activated - the mana pays for no ability - and Metallic Sliver ({1}, a colorless artifact)
+# is cast with it: the pool goes {B} {C}{C}, then {C}, then empty.
+
+[Bot1 Deck]
+Forest
+Gingerbrute
+Island
+Mountain
+Plains
+Wastes
+Swamp
+Shrine of the Forsaken Gods
+Virus Beetle
+Culling Drone
+Metallic Sliver
+Island x10
+
+[Bot2 Deck]
+Swamp x7
+Swamp x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gingerbrute.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Shrine of the Forsaken Gods.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Wastes.Activate
+[T13 Bot1.Main2]
+Bot1.Battlefield.Shrine of the Forsaken Gods.Activate(Ability: {C}{C})
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B} {C}{C} (ColorlessSpells)
+! Bot1.Hand.Virus Beetle.Cast(Mana: short)
+Bot1.Hand.Culling Drone.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C} (ColorlessSpells)
+! Bot1.Battlefield.Gingerbrute.Activate(Mana: short)
+Bot1.Hand.Metallic Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 13
+Bot1.Battlefield = Culling Drone; Forest; Gingerbrute; Island; Metallic Sliver; Mountain; Plains; Shrine of the Forsaken Gods; Swamp; Wastes
+Bot1.Hand = Island; Island; Virus Beetle

@@ -1,0 +1,64 @@
+# Shrine of the Forsaken Gods: "{T}: Add {C}." and "{T}: Add {C}{C}. Spend this mana only to cast colorless spells.
+# Activate only if you control seven or more lands." (CR 106.6, 602.5) Turn 1, with the shrine its only land, the {C}{C}
+# ability is refused and "{T}: Add {C}." adds one unrestricted {C}. Turn 11, with six lands of Bot1's own and five of Bot2's
+# (eleven in all, so a count of every player's lands would allow it), the {C}{C} ability is still refused, the shrine
+# untapped; turn 13, with exactly seven, it adds exactly {C}{C} for colorless spells - the pool checked right after, so one
+# or three fails, and a count of Bot2's six lands alone would refuse it. The unspent mana empties as the main phase ends
+# (CR 106.4, 500.5).
+
+[Bot1 Deck]
+Shrine of the Forsaken Gods
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Swamp x7
+Swamp x20
+
+[Actions]
+Bot1.Hand.Shrine of the Forsaken Gods.Play
+! Bot1.Battlefield.Shrine of the Forsaken Gods.Activate(Ability: {C}{C})
+Bot1.Battlefield.Shrine of the Forsaken Gods.Activate(Ability: Add {C}.)
+? Bot1.Mana = {C}
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Shrine of the Forsaken Gods.Tapped = false
+! Bot1.Battlefield.Shrine of the Forsaken Gods.Activate(Ability: {C}{C})
+[T12 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Shrine of the Forsaken Gods.Activate(Ability: {C}{C})
+? Bot1.Mana = {C}{C} (ColorlessSpells)
+[T13 Bot1.Main2]
+? Bot1.Mana =
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield.Count = 6
+Bot1.Battlefield.Shrine of the Forsaken Gods.Tapped = true
+Bot1.Battlefield.Shrine of the Forsaken Gods.Types = Land
