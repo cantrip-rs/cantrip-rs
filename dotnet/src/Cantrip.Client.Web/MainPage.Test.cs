@@ -345,6 +345,9 @@ public sealed partial class MainPage
                         json.WriteString("place", place);
                         json.WriteNumber("handle", card.Handle.Value);
                         json.WriteBoolean("tapped", card.Tapped);
+                        // How many cards share its pile on a battlefield, itself included: the permanents a player could not
+                        // tell apart (BoardRows.Likeness). 1 for a card alone, and anywhere but a battlefield.
+                        json.WriteNumber("pile", (place is "battlefield" or "opponent-battlefield") && _piles.TryGetValue(card.Handle, out int pile) ? pile : 1);
                         // A card of a deck picked to be dragged with others (MainPage.Picks.cs).
                         json.WriteBoolean("picked", (board == _mainBoard || board == _sideBoard)
                             && _poolPlaces.TryGetValue(card.Handle.Value, out int pickedPlace) && Picked(pickedPlace));

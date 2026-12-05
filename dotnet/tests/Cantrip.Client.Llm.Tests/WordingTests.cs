@@ -66,6 +66,28 @@ public sealed class WordingTests
         Assert.DoesNotContain("untap 3", chooser.Asked[0].Heading, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void A_soulbond_pairing_says_the_pair_forms_and_its_bonus_applies_at_once()
+    {
+        // Soulbond (CR 702.95a-b): the creature chosen becomes paired as the ability resolves, and what the soulbond card's text
+        // gives "each of those creatures" applies from then on - not later, and not to nothing.
+        var chooser = new ScriptedChooser([0]);
+        ObjectView lookout = In(Card(9, "Tandem Lookout", "{2}{U}"), ZoneKindView.Battlefield, Me);
+        ObjectView bear = In(Card(3, "Grizzly Bears", "{1}{G}"), ZoneKindView.Battlefield, Me);
+        new Decisions(chooser).Answer(Seated(lookout, bear), new ChooseCardsPromptMessage
+        {
+            Player = Me, Source = lookout.Handle, Purpose = CardChoicePurposeView.Pair,
+            Cards = [bear.Handle], Verdict = new() { Addable = [bear.Handle], Complete = true },
+            Count = 1, CountKind = CountKindView.UpTo,
+        });
+
+        string heading = chooser.Asked[0].Heading;
+        Assert.Contains("has soulbond: you may pair it", heading, StringComparison.Ordinal);
+        Assert.Contains("become paired as this ability resolves", heading, StringComparison.Ordinal);
+        Assert.Contains("applies to both at once", heading, StringComparison.Ordinal);
+        Assert.DoesNotContain("Nothing happens", heading, StringComparison.Ordinal);
+    }
+
     private static ObjectView In(ObjectView card, ZoneKindView zone, int owner)
     {
         card.Zone = zone;

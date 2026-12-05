@@ -28,7 +28,8 @@ public static class BoardRows
 
     private const int LandShelf = 1;
 
-    public readonly record struct Placed(ObjectView Card, float Left, float Top);
+    /// <param name="Pile">How many cards share the pile it stands in, itself included: 1 for a card alone.</param>
+    public readonly record struct Placed(ObjectView Card, float Left, float Top, int Pile = 1);
 
     /// <summary>A pile's count, over the corner of its top card.</summary>
     public readonly record struct Badge(float X, float Y, bool GrowsLeft, int Count);
@@ -424,7 +425,7 @@ public static class BoardRows
                     float step = (pile.Count - 1 - index) * PileStep;
                     float centreX = x + step + (slotWidth / 2f);
                     float centreY = slotTop + (slotHeight / 2f);
-                    laid.Cards.Add(new Placed(pile[index], centreX - (cardWidth / 2f), centreY - (cardHeight / 2f)));
+                    laid.Cards.Add(new Placed(pile[index], centreX - (cardWidth / 2f), centreY - (cardHeight / 2f), pile.Count));
                 }
 
                 if (pile.Count > 1)

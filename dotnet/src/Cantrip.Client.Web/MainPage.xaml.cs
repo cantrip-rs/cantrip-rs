@@ -1859,6 +1859,9 @@ public sealed partial class MainPage : Page
 
     private readonly List<Fitted> _fitted = [];
 
+    /// <summary>How many cards share the pile each permanent was last laid out in, itself included (published under <c>?test</c>).</summary>
+    private readonly Dictionary<ViewHandle, int> _piles = [];
+
     private void LayOutHalf(GameClient client, HalfViews half, IEnumerable<ObjectView> permanents, List<BoardRows.CombatGroup> combat, float aligned, float cardWidth)
     {
         float viewportWidth = (float)half.Scroll.ViewportWidth;
@@ -1897,6 +1900,10 @@ public sealed partial class MainPage : Page
 
         half.Board.SetCells([.. laid.Cards.Select(placed => Cell(client, placed.Card, placed.Left, placed.Top, placed.Card.Tapped))]);
         half.Board.Bands = laid.Bands;
+        foreach (BoardRows.Placed placed in laid.Cards)
+        {
+            _piles[placed.Card.Handle] = placed.Pile;
+        }
 
         half.Badges.Children.Clear();
 
