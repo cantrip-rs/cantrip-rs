@@ -1,0 +1,63 @@
+# Meren of Clan Nel Toth: "Whenever another creature you control dies, you get an experience counter." Bot1 has Meren and
+# two Ornithopters; Bot2 has an Ornithopter of its own and casts Wrath of God. Everything dies at once, Meren included:
+# a leaves-the-battlefield ability looks back in time, so Meren sees the two Ornithopters she died beside, each its own
+# trigger (CR 603.10a, 603.2c) - two experience counters (CR 122.1). Meren herself is not "another" creature, and Bot2's
+# Ornithopter is not one Bot1 controls, so neither adds one, and Bot2 gets none.
+
+[Bot1 Deck]
+Meren of Clan Nel Toth
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Mox Pearl
+Wrath of God
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meren of Clan Nel Toth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Experience = 2
+Bot2.Experience = (absent)
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 3

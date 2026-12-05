@@ -1,0 +1,58 @@
+# Browser
+# Experience counters are counters on a player (CR 122.1), on no card, so the page shows them beside the player's life
+# total. Before anything dies Bot1's page shows nothing there; Bot2's Shock kills Bot1's Grizzly Bears, Meren of Clan Nel
+# Toth gives Bot1 an experience counter, and the page says "1 experience" beside Bot1's life and nothing beside Bot2's.
+
+[Bot1 Deck]
+Meren of Clan Nel Toth
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Swamp x21
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meren of Clan Nel Toth.Cast
+Bot1.Pass
+Bot2.Pass
+? Client.Bot1.Facts =
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot1.Experience = 1
+? Client.Bot1.Facts = 1 experience
+? Client.Bot1.OpponentFacts =
+
+[Expect]
+Bot1.Experience = 1
+Client.Bot1.Facts = 1 experience
+Client.Bot1.OpponentFacts =

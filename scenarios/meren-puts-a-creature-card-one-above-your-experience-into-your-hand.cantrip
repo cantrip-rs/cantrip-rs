@@ -1,0 +1,59 @@
+# Meren of Clan Nel Toth: "Otherwise, put it into your hand." Bot2 Shocks Bot1's Grizzly Bears, so Bot1 has one experience
+# counter. At Bot1's next end step Meren's ability targets the Bears, the only creature card in Bot1's graveyard: its mana
+# value, 2, is one more than the count, so the card goes to Bot1's hand - the comparison decides, not the player (Meren's
+# rulings).
+
+[Bot1 Deck]
+Meren of Clan Nel Toth
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Swamp x21
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meren of Clan Nel Toth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot1.Experience = 1
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Experience = 1
+Bot1.Hand.Grizzly Bears.Colors = Green
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Black Lotus

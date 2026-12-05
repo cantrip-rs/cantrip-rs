@@ -1,0 +1,77 @@
+# Meren of Clan Nel Toth's end step ability targets a creature card in its controller's graveyard and returns it to the
+# battlefield when its mana value is no more than their experience counters. Bot2's Pyroclasm kills Bot1's Ornithopter and
+# Grizzly Bears (Meren, a 3/4, survives) and Bot2's own Memnite: Bot1 has two experience counters. At Bot1's next end step
+# Black Lotus (an artifact card in Bot1's graveyard) and Memnite (a creature card in Bot2's graveyard) are refused as
+# targets; Grizzly Bears, mana value 2 - exactly the count - returns to the battlefield, not to the hand. Memnite stays in
+# Bot2's graveyard (CR 115.1).
+
+[Bot1 Deck]
+Meren of Clan Nel Toth
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Memnite
+Pyroclasm
+Mountain x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meren of Clan Nel Toth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot1.Experience = 2
+[T3 Bot1.End]
+! Bot1.Target(Black Lotus)
+! Bot1.Target(Memnite)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Experience = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = False
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot2.Graveyard = Memnite; Pyroclasm

@@ -1,0 +1,69 @@
+# Meren of Clan Nel Toth compares the card's mana value with the experience counters its controller has as the ability
+# resolves, however they were got (Meren's rulings; CR 608.2h, 701.34a). Bot2 Shocks Bot1's Grizzly Bears: one experience
+# counter. Meren's end step ability targets the Bears (mana value 2) - with one counter they would go to the hand. In
+# response Bot1 casts Ripples of Potential and proliferates itself: two experience counters as the ability resolves, so
+# the Bears return to the battlefield.
+
+[Bot1 Deck]
+Meren of Clan Nel Toth
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Grizzly Bears
+Ripples of Potential
+Island
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Meren of Clan Nel Toth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ripples of Potential.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Bot1.Experience = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Experience = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = False
+Bot1.Graveyard = Ripples of Potential; Black Lotus
