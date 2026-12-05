@@ -11,7 +11,8 @@ fn enters(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
 }
 
 /// "• Sultai — Whenever a counter is put on a creature you control" (CR 122.6, 603.2): counters of any kind, put by anyone, on a
-/// creature this ability's controller controls. Only while Sultai was chosen.
+/// creature this ability's controller controls. Only while Sultai was chosen. Its trigger event is a single counter, so it triggers
+/// once for each counter put (CR 603.2c, `Trigger::each_counter`); "this ability triggers only once each turn" lets only the first.
 fn counter_put_on_a_creature_you_control(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::CountersPut { object, .. }
@@ -44,7 +45,7 @@ pub static CARD: CardDef = CardDef {
     labels: &["Sultai", "Abzan"],
     abilities: &[
         triggered(
-            when_asked(EventMask::COUNTERS, counter_put_on_a_creature_you_control),
+            when_asked(EventMask::COUNTERS, counter_put_on_a_creature_you_control).each_counter(),
             |g, item| effects::draw(g, item, 1),
             "Sultai \u{2014} Whenever a counter is put on a creature you control, draw a card. This ability triggers only once each turn.",
         )
