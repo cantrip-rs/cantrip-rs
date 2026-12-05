@@ -3770,12 +3770,36 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
         // A player with protection from everything (CR 702.16j) can't be targeted by anything, their own included; one with
         // protection from a player (CR 702.16k), by nothing that player controls.
         // A player with shroud (CR 702.18a) can't be targeted by anything, their own included.
+        // A player with hexproof from [quality] (CR 702.11d) can't be targeted by their opponents' [quality] spells, nor by
+        // abilities their opponents control from [quality] sources.
         Target::Player(p) => {
+            if state.player(p).lost {
+                return false;
+            }
             let opponent = p != asker.controller;
-            !state.player(p).lost
-                && !(opponent && state.effects.iter().any(|e| e.kind == EffectKind::PlayerHexproof && e.controller == p))
-                && !state.effects.iter().any(|e| e.kind == EffectKind::PlayerProtectionFromEverything && e.controller == p)
-                && !player_statics_forbid_targeting(cards, state, log, p, asker.controller)
+            let mut hexproof_from = HexproofFrom::NONE;
+            for e in state.effects.iter().filter(|e| e.controller == p) {
+                match e.kind {
+                    EffectKind::PlayerProtectionFromEverything => return false,
+                    EffectKind::PlayerHexproof if opponent => return false,
+                    EffectKind::PlayerHexproofFrom(qualities) if opponent => hexproof_from = hexproof_from.and(qualities),
+                    _ => {}
+                }
+            }
+            if player_statics_forbid_targeting(cards, state, log, p, asker.controller) {
+                return false;
+            }
+            if hexproof_from == HexproofFrom::NONE {
+                return true;
+            }
+            // A spell not yet cast is judged as the spell it would be on the stack (`Object` below, `targeting_readers`).
+            let source = state.obj(asker.source);
+            if asker.spell && !source.zone.is(ZoneKind::Battlefield) && !source.zone.is(ZoneKind::Stack) {
+                return true;
+            }
+            // The spell, or the ability's source as it is now or as it last was (CR 608.2b).
+            let source_chars = source_chars(cards, state, log, asker.source);
+            !hexproof_from.covers(source_chars.colors, source_chars.types)
         }
         Target::Object(id) => {
             if !live(state, id) {
@@ -3828,15 +3852,16 @@ pub fn can_target(cards: &CardTable, state: &GameState, log: &[Record], asker: &
 }
 
 /// What now could refuse a target for what the spell or ability targeting it is (`can_target`): `None` where nothing could;
-/// otherwise the permanents with a hexproof from a quality (CR 702.11d) or a protection (CR 702.16), which only they could
-/// be refused for, or every object (`Readers::Any`) where a permanent's static ability says what can't target what
-/// (`TargetingRuleKind::Forbid`). Where nothing could, a spell not yet cast is judged on all there is by `can_target` where
-/// its card is, and need not be judged on the stack (`actions::priority_options`).
+/// otherwise the permanents with a hexproof from a quality (CR 702.11d) or a protection (CR 702.16) and the players with a
+/// hexproof from a quality (`EffectKind::PlayerHexproofFrom`), which only they could be refused for, or every object
+/// (`Readers::Any`) where a permanent's static ability says what can't target what (`TargetingRuleKind::Forbid`). Where
+/// nothing could, a spell not yet cast is judged on all there is by `can_target` where its card is, and need not be judged on
+/// the stack (`actions::priority_options`).
 pub fn targeting_readers(cards: &CardTable, state: &GameState, log: &[Record]) -> Option<Readers> {
     if !static_sources(cards, state).targeting.is_empty() {
         return Some(Readers::Any);
     }
-    let some: Vec<ObjectId> = state
+    let some: Vec<Target> = state
         .battlefield()
         .iter()
         .copied()
@@ -3844,6 +3869,8 @@ pub fn targeting_readers(cards: &CardTable, state: &GameState, log: &[Record]) -
             let c = chars(cards, state, log, id);
             c.hexproof_from != HexproofFrom::NONE || c.has_protection()
         })
+        .map(Target::Object)
+        .chain(state.effects.iter().filter(|e| matches!(e.kind, EffectKind::PlayerHexproofFrom(_))).map(|e| Target::Player(e.controller)))
         .collect();
     (!some.is_empty()).then_some(Readers::Some(some))
 }
@@ -3851,16 +3878,15 @@ pub fn targeting_readers(cards: &CardTable, state: &GameState, log: &[Record]) -
 /// The targets whose legality reads the spell or ability targeting them (`targeting_readers`).
 pub enum Readers {
     Any,
-    Some(Vec<ObjectId>),
+    Some(Vec<Target>),
 }
 
 impl Readers {
     /// Whether `target` is one of them.
     pub fn read_by(&self, target: Target) -> bool {
-        match (self, target) {
-            (Readers::Any, _) => true,
-            (Readers::Some(some), Target::Object(id)) => some.contains(&id),
-            _ => false,
+        match self {
+            Readers::Any => true,
+            Readers::Some(some) => some.contains(&target),
         }
     }
 }

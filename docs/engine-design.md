@@ -709,7 +709,8 @@ searches only the values those players have. An activated ability's defined X is
 - **A spell not yet cast is judged as the spell it would be (601.2a-c)**: a spell is on the stack, as the face it is cast as
   (709.3, 715.3, 712.8, 720.3), under its caster, before its modes and targets are announced. `layers::can_target` judges a
   spell whose card is elsewhere on everything that does not read it; where something on the board reads the spell that would
-  target (`layers::targeting_readers`: a hexproof from a quality, a protection, a `TargetingRuleKind::Forbid`),
+  target (`layers::targeting_readers`: a hexproof from a quality, a permanent's or a player's, a protection, a
+  `TargetingRuleKind::Forbid`),
   `actions::priority_options` and the casts an effect makes (`cast_ways_during_resolution`,
   `could_cast_transformed_during_resolution`) judge each cast with modes or targets again with the card put on the stack for
   the moment as that spell (`ops::as_cast`, taken back after, with what the layers had worked out for the position set
@@ -2483,10 +2484,13 @@ word in it changes with the text, CR 612.2); a static ability gives it in layer 
 `layers::can_target` refuses a source with one of the qualities - a spell, or an
 ability's source, as it is now - controlled by an opponent of the permanent's controller, unless a targeting rule lets
 hexproof be ignored; losing hexproof (Shadowspear) or all abilities loses it (CR 702.11e). Knight of Grace, Knight of
-Malice, Sphinx of the Guildpact, General Ferrous Rokiric and Dragonfire Blade have it. Not built, as no card in content
-needs it: a resolved effect that gives it ("gains hexproof from that color until end of turn", Mondo Gecko, Skrelv),
-"hexproof from activated and triggered abilities" (Volatile Stormdrake), "hexproof from each of its colors" (Tam), and a
-player's hexproof from a quality (Veil of Summer).
+Malice, Sphinx of the Guildpact, General Ferrous Rokiric and Dragonfire Blade have it. A resolved effect gives it to a
+permanent in layer 6 (`EffectKind::HexproofFrom`: Mondo Gecko, Skrelv). A player's hexproof from a quality is a resolved
+effect about the player (`EffectKind::PlayerHexproofFrom`, CR 702.11c-d: Veil of Summer's "you ... gain hexproof from blue
+and from black until end of turn", its colors the words of its text, CR 612.2): `can_target` refuses an opponent's spell
+or ability from a source with one of the qualities, as for a permanent, and `targeting_readers` names the player, so a spell
+not yet cast is judged as it would be on the stack. Not built, as no card in content needs it: "hexproof from activated and
+triggered abilities" (Volatile Stormdrake).
 
 ### "Can't be the target of" restrictions
 

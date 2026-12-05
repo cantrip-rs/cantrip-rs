@@ -1063,6 +1063,8 @@ impl<'a> Projector<'a> {
             let text = match e.kind {
                 EffectKind::PlayerProtectionFromEverything if e.controller == p => format!("{you} have protection from everything"),
                 EffectKind::PlayerHexproof if e.controller == p => format!("{you} have hexproof"),
+                // "Hexproof from blue and from black" (CR 702.11d, 702.11f: Veil of Summer), as its words named the colors.
+                EffectKind::PlayerHexproofFrom(qualities) if e.controller == p => format!("{you} have {}", hexproof_from_text(qualities).replacen("Hexproof", "hexproof", 1)),
                 EffectKind::ManaKept(mana) if e.controller == p => format!("{you} don't lose unspent {} mana as steps and phases end", mana.color().map_or("colorless", |c| c.name()).to_lowercase()),
                 EffectKind::CantActivatePowerUp => "Power-up abilities can't be activated".to_string(),
                 EffectKind::CreaturesAssignDamageByToughness if e.controller == p => {
@@ -2339,6 +2341,30 @@ mod tests {
         let handle = handles.handle(permanent);
         let on_permanent: Vec<String> = projector.describe(permanent, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
         assert_eq!(on_permanent, vec!["Creatures can't block this turn. (Uncounterable Projection Source)".to_string()]);
+    }
+
+    /// A player's hexproof from qualities a resolved effect gave them (CR 702.11d: Veil of Summer) is said beside their life,
+    /// to each seat.
+    #[test]
+    fn a_players_hexproof_from_colors_is_shown_beside_them() {
+        static VEIL: CardDef = CardDef { name: "Hexproof From Projection Veil", types: TypeSet::of(&[CardType::Instant]), ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&VEIL])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let veil = game.state.push_obj(Obj::new(cards.id_of(&VEIL), PlayerId(0), Zone::graveyard(PlayerId(0))));
+        game.state.zone_push(Zone::graveyard(PlayerId(0)), veil);
+        let timestamp = game.state.timestamp();
+        let kind = EffectKind::PlayerHexproofFrom(HexproofFrom::color(Color::Blue).and(HexproofFrom::color(Color::Black)));
+        game.state.effect_push(ContinuousEffect { source: veil, controller: PlayerId(0), timestamp, affected: veil, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        for (viewer, line) in [(PlayerId(0), "You have hexproof from blue and from black"), (PlayerId(1), "They have hexproof from blue and from black")] {
+            let projector = Projector { game: &game, viewer, names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let mine = projector.summarise(PlayerId(0), &mut handles).pending_effects;
+            assert!(mine.iter().any(|s| s.starts_with(line)), "{mine:?}");
+            let theirs = projector.summarise(PlayerId(1), &mut handles).pending_effects;
+            assert!(!theirs.iter().any(|s| s.contains("hexproof")), "{theirs:?}");
+        }
     }
 
     #[test]

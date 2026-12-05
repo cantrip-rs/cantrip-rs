@@ -303,6 +303,8 @@ mod resolved_damage_rule_tests;
 #[cfg(test)]
 mod spells_cant_be_countered_tests;
 #[cfg(test)]
+mod player_hexproof_from_tests;
+#[cfg(test)]
 mod mana_cost_change_tests;
 #[cfg(test)]
 mod mana_replacement_tests;

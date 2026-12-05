@@ -1882,6 +1882,11 @@ pub enum EffectKind {
     /// The effect's controller has hexproof (CR 702.11c): their opponents' spells and abilities can't target them. It
     /// is about the player and outlives its `affected` object, which is only the source.
     PlayerHexproof,
+    /// The effect's controller has hexproof from these qualities (CR 702.11c-d, 702.11f): no [quality] spell an opponent controls,
+    /// nor an ability an opponent controls from a [quality] source, can target them. Veil of Summer's "you ... gain hexproof
+    /// from blue and from black until end of turn" (its colors as its text's words say, `worded`, CR 612.2). A rule about the
+    /// player, so it outlives its `affected` object, which is only the source; several add up (CR 702.11f, 702.11h).
+    PlayerHexproofFrom(HexproofFrom),
     /// Each creature the effect's controller controls with toughness greater than its power assigns combat damage equal to its
     /// toughness rather than its power (CR 510.1a, 611.2c) while it lasts: a rule about the player's creatures as damage is
     /// assigned, so it reaches one that arrives later. The Kingpin of Crime's "until end of turn". The same rule as a permanent's
@@ -2148,6 +2153,7 @@ impl EffectKind {
             EffectKind::SetColors(colors) => EffectKind::SetColors(words.colors(colors)),
             EffectKind::AddColors(colors) => EffectKind::AddColors(words.colors(colors)),
             EffectKind::HexproofFrom(h) => EffectKind::HexproofFrom(h.with_colors(words.colors(h.colors()))),
+            EffectKind::PlayerHexproofFrom(h) => EffectKind::PlayerHexproofFrom(h.with_colors(words.colors(h.colors()))),
             // "Islandwalk" names a land type (CR 612.2): its keyword is the landwalk of the type the text says now.
             EffectKind::AddKeywords(keywords) => EffectKind::AddKeywords(words.keywords(keywords)),
             other => other,
@@ -2161,6 +2167,7 @@ impl EffectKind {
             self,
             EffectKind::RetainedStatic(_)
                 | EffectKind::PlayerHexproof
+                | EffectKind::PlayerHexproofFrom(_)
                 | EffectKind::CantActivatePowerUp
                 | EffectKind::PlayerProtectionFromEverything
                 | EffectKind::ManaKept(_)
@@ -4065,6 +4072,11 @@ mod tests {
         let red = Words::NONE.changed(Word::Color(Color::Blue), Word::Color(Color::Red));
         assert_eq!(EffectKind::AddColors(ColorSet::of(Color::Blue).with(Color::White)).worded(red), EffectKind::AddColors(ColorSet::of(Color::Red).with(Color::White)));
         assert_eq!(EffectKind::Protection(ColorSet::of(Color::Blue)).worded(red), EffectKind::Protection(ColorSet::of(Color::Red)));
+        // Veil of Summer's "you ... gain hexproof from blue and from black" with "blue" changed to "red".
+        let blue_and_black = HexproofFrom::color(Color::Blue).and(HexproofFrom::color(Color::Black));
+        let red_and_black = HexproofFrom::color(Color::Red).and(HexproofFrom::color(Color::Black));
+        assert_eq!(EffectKind::PlayerHexproofFrom(blue_and_black).worded(red), EffectKind::PlayerHexproofFrom(red_and_black));
+        assert_eq!(EffectKind::PlayerHexproofFrom(HexproofFrom::MONOCOLORED).worded(red), EffectKind::PlayerHexproofFrom(HexproofFrom::MONOCOLORED));
         let swamp = Words::NONE.changed(Word::Subtype(Subtype::Island), Word::Subtype(Subtype::Swamp));
         let walks = EffectKind::AddKeywords(Keywords::of(&[Keyword::Islandwalk, Keyword::Flying]));
         assert_eq!(walks.worded(swamp), EffectKind::AddKeywords(Keywords::of(&[Keyword::Swampwalk, Keyword::Flying])));
