@@ -5935,6 +5935,28 @@ pub fn replaced_mana_yields(game: &crate::Game, player: PlayerId, source: Object
     changed.then_some(yields)
 }
 
+/// What `player` activating the mana ability `index` of `source` would add now where the ability states no yield of its own
+/// (CR 106.7: Gaea's Cradle's "Add {G} for each creature you control"): each pool its effect could make, worked out by running
+/// it on a copy of the position for every answer it asks (`effect_productions`), the judgment the payability advice makes of
+/// such an ability (`worked_out_yields`, `spent_on_what_is_owed`). For a player's autotapper, which can't read the yield from
+/// the ability. None where the yield is stated (`ActivatedDef::adds`, `adds_any`, its bundles, its source's power), where it is
+/// no mana ability, or where not every answer could be judged - which under `CANTRIP_VERIFY` panics instead, naming the card
+/// and the gap (KI-124), as every judgment of such an ability does.
+pub fn worked_out_mana_yields(game: &crate::Game, player: PlayerId, source: ObjectId, index: u8) -> Option<Vec<ManaPool>> {
+    let ability = game.chars(source).abilities().nth(index as usize)?;
+    let definition = game.cards.ability(ability);
+    let AbilityDef::Activated(def) = definition else { return None };
+    if !def.is_mana_ability() || def.mana.is_none() || def.adds.0.iter().any(|&n| n > 0) || def.adds_any > 0 || def.mana_capability.is_some() {
+        return None;
+    }
+    let mut copy = advice_game(game);
+    let cx = Cx { g: &mut copy, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    // Asked as the ability it is (CR 607.5): one an effect gave the source reads only its own links.
+    let by = cx.link_of_nth(source, index as usize);
+    let made = effect_productions(&cx, source, player, definition, ability, index as usize, by)?;
+    (!made.unjudged && made.terminal_types == 0).then(|| made.pools.into_iter().map(ManaPool).collect())
+}
+
 /// The face a cast option casts (CR 709.3, 715.3, 720.3, 712.8a): the card itself, or the face its way number names.
 pub fn cast_face_of(game: &crate::Game, card: ObjectId, index: u8) -> &'static CardDef {
     cast_face(game.cards.get(game.state.obj(card).card), index)

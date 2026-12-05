@@ -30,70 +30,128 @@ fn fixed_yield(game: &Game, option: &ActionOption) -> Vec<Mana> {
         .collect()
 }
 
-/// The mana a mana ability option adds that pays something of `owed`, as the action that adds it; `None` if it adds
-/// nothing owed. A choice of color takes the first color owed; an option that names no mana is judged by what its
-/// ability adds (`fixed_yield`).
-fn mana_action(game: &Game, option: &ActionOption, owed: &ManaCost) -> Option<Action> {
-    if option.kind != ActionKind::ActivateAbility
-        || option.targets_required > 0 && !option.targets_optional
+/// What the option's ability adds now where it states no yield of its own (Gaea's Cradle's "for each"): each pool it could
+/// make, as the engine works it out (`worked_out_mana_yields`), those that add nothing left out. `None` for an ability whose
+/// yield is stated (read from it: `fixed_yield`), or whose yield the engine can't tell.
+fn worked_yields(game: &Game, option: &ActionOption) -> Option<Vec<[u32; 6]>> {
+    let source = option.source?;
+    let def = producing_def(game, option)?;
+    if option.index >= PLAYER_SPECIAL_ACTION
+        || def.mana.is_none()
+        || def.adds.0.iter().any(|&n| n > 0)
+        || def.adds_any > 0
+        || def.mana_capability.is_some()
     {
         return None;
     }
+    let player = game.state.obj(source).controller;
+    let pools = worked_out_mana_yields(game, player, source, option.index)?;
+    Some(pools.into_iter().map(|p| p.0).filter(|p| p.iter().any(|&n| n > 0)).collect())
+}
+
+/// The choices a mana ability's cost asks for as it is activated, which the engine takes as its targets (a mana ability
+/// targets nothing, CR 605.1a: Phyrexian Tower's creature to sacrifice, CR 601.2c by way of 602.2b): the candidates that
+/// cost the least - one that is neither the source itself nor a target of what is being paid for first, then one that is
+/// no other mana source of the payment (`options`), then a token before a card, then the least mana value, then the least
+/// power and toughness - as many as it needs. `None` if there are too few, or where
+/// what it adds follows what is chosen (Squandered Resources' land: `colors_from_sacrifice`), which the yields here can't
+/// tell.
+fn cost_targets(game: &Game, option: &ActionOption, options: &[ActionOption]) -> Option<Vec<Target>> {
+    let n = option.targets_required as usize;
+    if producing_def(game, option).is_some_and(|d| d.colors_from_sacrifice) || option.target_candidates.len() < n {
+        return None;
+    }
+    // What the payer's newest object on the stack targets: the spell or ability being paid for (CR 601.2a, 601.2c).
+    let payer = option.source.map(|s| game.state.obj(s).controller);
+    let aimed = game.state.stack.last().filter(|item| Some(item.controller) == payer).map_or(&[][..], |item| game.state.targets(item));
+    let mut ranked: Vec<(bool, bool, bool, u32, i64, usize)> = option
+        .target_candidates
+        .iter()
+        .enumerate()
+        .map(|(i, t)| match *t {
+            Target::Object(id) => {
+                let chars = game.chars(id);
+                let body = i64::from(chars.power.unwrap_or(0)) + i64::from(chars.toughness.unwrap_or(0));
+                // The source itself (Krark-Clan Ironworks sacrificing itself) or what is being paid for's target last.
+                let needed = Some(id) == option.source || aimed.contains(t);
+                let pays = Some(id) != option.source && options.iter().any(|o| o.kind == ActionKind::ActivateAbility && o.source == Some(id));
+                (needed, pays, !game.state.obj(id).token, game.mana_value(id), body, i)
+            }
+            _ => (true, true, true, u32::MAX, i64::MAX, i),
+        })
+        .collect();
+    ranked.sort_unstable();
+    Some(ranked[..n].iter().map(|&(.., i)| option.target_candidates[i]).collect())
+}
+
+/// What one mana ability option of a payment is judged to do, once for the payment (`judge`): the action that takes it
+/// (a color owed chosen where it chooses one, the choices its cost asks for made), the kinds of mana it could add, how much
+/// one activation adds, the mana it adds exactly where the engine worked out a single yield for it (`worked_yields`), and
+/// whether its cost spends something chosen (a creature to sacrifice).
+#[derive(Clone)]
+struct Judged {
+    action: Action,
+    kinds: Vec<Mana>,
+    amount: u32,
+    pool: Option<[u32; 6]>,
+    chooses: bool,
+}
+
+/// The mana a mana ability option adds that pays something of `owed`, as the action that adds it (`Judged`); `None` if it
+/// adds nothing owed. A choice of color takes the first color owed; an option that names no mana is judged by what its
+/// ability adds (`fixed_yield`), or where its ability states none, by what the engine works out it adds now
+/// (`worked_yields`); a choice its cost asks for is made (`cost_targets`, against the payment's other `options`).
+fn judge(game: &Game, option: &ActionOption, owed: &ManaCost, options: &[ActionOption]) -> Option<Judged> {
+    if option.kind != ActionKind::ActivateAbility {
+        return None;
+    }
+    let chooses = option.targets_required > 0 && !option.targets_optional;
     let mut action = Action::of(option);
+    if chooses {
+        action.targets = cost_targets(game, option, options)?;
+    }
+    const COLORS: [Color; 5] = [Color::White, Color::Blue, Color::Black, Color::Red, Color::Green];
+    let mut kinds: Vec<Mana> =
+        COLORS.iter().filter(|&&c| option.color_choices.has(c)).map(|&c| Mana::ALL[c as usize]).collect();
+    kinds.extend(option.mana);
+    let fixed = fixed_yield(game, option);
+    let mut pool = None;
+    let mut amount = amount(game, option);
+    if option.mana.is_none()
+        && fixed.is_empty()
+        && let Some(pools) = worked_yields(game, option)
+    {
+        // What it could add, whichever pool it makes: the kinds of all of them, the least of their amounts.
+        for p in &pools {
+            kinds.extend(Mana::ALL.into_iter().filter(|&m| p[m as usize] > 0));
+        }
+        amount = pools.iter().map(|p| p.iter().sum::<u32>()).min().unwrap_or(0);
+        if let [one] = pools[..] {
+            pool = Some(one);
+        }
+    }
+    let pays_owed = match option.mana {
+        Some(m) => pays(owed, m),
+        None => kinds.iter().chain(&fixed).any(|&m| pays(owed, m)),
+    };
+    kinds.extend(fixed);
+    kinds.sort_by_key(|&m| m as usize);
+    kinds.dedup();
     if !option.color_choices.is_empty() {
-        let colors = [
-            Color::White,
-            Color::Blue,
-            Color::Black,
-            Color::Red,
-            Color::Green,
-        ];
-        let owed_color = colors
+        let owed_color = COLORS
             .iter()
             .copied()
             .filter(|&c| option.color_choices.has(c))
             .find(|&c| pays(owed, Mana::ALL[c as usize]));
-        let color = owed_color.or_else(|| {
-            colors
-                .iter()
-                .copied()
-                .find(|&c| option.color_choices.has(c))
-        })?;
+        let color = owed_color.or_else(|| COLORS.iter().copied().find(|&c| option.color_choices.has(c)))?;
         action.color = Some(color);
         if option.mana == Some(Mana::C) {
             action.mana = None;
         }
-        return Some(action);
+    } else if !pays_owed {
+        return None;
     }
-    match option.mana {
-        Some(m) if pays(owed, m) => Some(action),
-        Some(_) => None,
-        None => fixed_yield(game, option)
-            .into_iter()
-            .any(|m| pays(owed, m))
-            .then_some(action),
-    }
-}
-
-/// The kinds of mana a mana ability option could add: its colors to choose, the mana it names, what its ability adds.
-fn kinds(game: &Game, option: &ActionOption) -> Vec<Mana> {
-    let colors = [
-        Color::White,
-        Color::Blue,
-        Color::Black,
-        Color::Red,
-        Color::Green,
-    ];
-    let mut kinds: Vec<Mana> = colors
-        .iter()
-        .filter(|&&c| option.color_choices.has(c))
-        .map(|&c| Mana::ALL[c as usize])
-        .collect();
-    kinds.extend(option.mana);
-    kinds.extend(fixed_yield(game, option));
-    kinds.sort_by_key(|&m| m as usize);
-    kinds.dedup();
-    kinds
+    Some(Judged { action, kinds, amount: amount.max(1), pool, chooses })
 }
 
 /// Each source in `sources` (the kinds of mana it could add) given to one of `symbols` (the kinds each could be paid
@@ -245,15 +303,29 @@ fn amount(game: &Game, option: &ActionOption) -> u32 {
         .unwrap_or(1)
 }
 
-/// One permanent (or player ability) a payment can tap: its options (indices into the request's), the kinds of mana it
-/// can add, how much a tap adds, and its `keep_score`.
+/// One permanent (or player ability) a payment can tap: its options (indices into the request's, each as `judge` judged
+/// it), the kinds of mana it can add, how much a tap adds, the mana it adds exactly where that is known (`Judged::pool`),
+/// and its `keep_score`. An option whose cost spends something chosen (`Judged::chooses`) is a source of its own, its
+/// permanent's other options another: one way never uses both (`payments`), as the permanent is tapped once.
 #[derive(Clone)]
 struct Source {
-    options: Vec<usize>,
+    options: Vec<(usize, Judged)>,
     kinds: Vec<Mana>,
     amount: u32,
+    pool: Option<[u32; 6]>,
+    chooses: bool,
     key: (u8, u8, u8, usize),
     id: Option<ObjectId>,
+}
+
+impl Source {
+    /// The mana a tap of it adds, one slot each, with the kinds each could be: its exact mana where it is known, else
+    /// `amount` slots of any of its kinds.
+    fn slots(&self) -> impl Iterator<Item = Vec<Mana>> + '_ {
+        let exact = self.pool.into_iter().flat_map(|p| Mana::ALL.into_iter().flat_map(move |m| std::iter::repeat_n(vec![m], p[m as usize] as usize)));
+        let any = std::iter::repeat_n(self.kinds.clone(), if self.pool.is_some() { 0 } else { self.amount as usize });
+        exact.chain(any)
+    }
 }
 
 /// The symbols a cost owes, each with the kinds of mana that pay it - colored, hybrid, two-or-generic ({2/W}: its color,
@@ -303,17 +375,46 @@ fn owed_shapes(owed: &ManaCost) -> Vec<(Vec<Vec<Mana>>, u32)> {
 /// that it does not use: each symbol matched to a source of its kind (a source of `amount` mana is that many), and what is
 /// left of them paying the generic part. `None` if they do not pay it.
 fn pays_with(symbols: &[Vec<Mana>], generic: u32, sources: &[Source], used: &[usize]) -> Option<u32> {
-    let slots: Vec<Vec<Mana>> =
-        used.iter().flat_map(|&i| std::iter::repeat_n(sources[i].kinds.clone(), sources[i].amount as usize)).collect();
+    let slots: Vec<Vec<Mana>> = used.iter().flat_map(|&i| sources[i].slots()).collect();
     let mut taken = vec![false; slots.len()];
     cover(symbols, &slots, &mut taken)?;
     let left = taken.iter().filter(|t| !**t).count() as u32;
     left.checked_sub(generic)
 }
 
-/// Whether the sources `left` could pay `cost`.
+/// Whether the sources `left` could pay `cost`: of a permanent split into two sources (`Source`), one of them at a time, as
+/// it is activated once.
 fn could_pay(cost: &ManaCost, sources: &[Source], left: &[usize]) -> bool {
-    owed_shapes(cost).iter().any(|(symbols, generic)| pays_with(symbols, *generic, sources, left).is_some())
+    let shapes = owed_shapes(cost);
+    let pays = |with: &[usize]| shapes.iter().any(|(symbols, generic)| pays_with(symbols, *generic, sources, with).is_some());
+    // The sources whose permanent is split, the second of each pair (nearly always none).
+    let second: Vec<usize> = left
+        .iter()
+        .enumerate()
+        .filter(|&(k, &i)| sources[i].id.is_some() && left[..k].iter().any(|&j| sources[j].id == sources[i].id))
+        .map(|(_, &i)| i)
+        .collect();
+    if second.is_empty() {
+        return pays(left);
+    }
+    // Each permanent's first or second source: every choice, for the first few split permanents (the first source of any
+    // more), as a payment is seldom made with more than one or two.
+    let split = second.len().min(6);
+    (0u32..1 << split).any(|mask| {
+        let with: Vec<usize> = left
+            .iter()
+            .copied()
+            .filter(|&i| match second.iter().position(|&s| s == i) {
+                // A second source is taken where its bit is set; its permanent's first then is not.
+                Some(at) => at < split && mask & (1 << at) != 0,
+                None => match second.iter().position(|&s| s != i && sources[s].id == sources[i].id) {
+                    Some(at) => at >= split || mask & (1 << at) == 0,
+                    None => true,
+                },
+            })
+            .collect();
+        pays(&with)
+    })
 }
 
 /// The ways to pay from `sources` with none to spare: every set of them that pays and has no smaller such set inside it,
@@ -345,6 +446,10 @@ fn payments(symbols: &[Vec<Mana>], generic: u32, sources: &[Source]) -> Vec<(Vec
             return;
         }
         for i in at..sources.len() {
+            // A permanent's options split into two sources (`Source`): it is activated for one of them.
+            if sources[i].id.is_some() && chosen.iter().any(|&j| sources[j].id == sources[i].id) {
+                continue;
+            }
             chosen.push(i);
             grow(i + 1, chosen, size, capacity + sources[i].amount, need, sources, symbols, generic, out);
             chosen.pop();
@@ -381,67 +486,101 @@ struct Way {
     class: Vec<(Vec<Mana>, u32)>,
 }
 
-/// The sources a payment's options give (a permanent's options together, as one tap of it is all it gives) in
-/// `keep_score` order, and every way to pay `owed` with them judged against `follow`. No ways with more than 16 sources
-/// (the ordering alone then).
+/// The sources a payment's options give (a permanent's options together, as one tap of it is all it gives; those whose
+/// cost spends something chosen apart, `Source`) in `keep_score` order, and every way to pay `owed` with them judged
+/// against `follow`. No ways with more than 16 sources (the ordering alone then).
 fn ways(game: &Game, options: &[ActionOption], owed: &ManaCost, follow: &[(ManaCost, f32)]) -> (Vec<Source>, Vec<Way>) {
     let player = options.iter().find_map(|o| o.source).map(|s| game.state.obj(s).controller);
-    let mut candidates: Vec<(usize, Vec<Mana>, (u8, u8, u8, usize))> = options
+    let mut candidates: Vec<(usize, Judged, (u8, u8, u8, usize))> = options
         .iter()
         .enumerate()
-        .filter(|(_, o)| mana_action(game, o, owed).is_some())
-        .map(|(i, o)| {
-            let k = kinds(game, o);
-            let key = keep_score(game, o, &k);
-            (i, k, key)
+        .filter_map(|(i, o)| {
+            let judged = judge(game, o, owed, options)?;
+            let key = keep_score(game, o, &judged.kinds);
+            Some((i, judged, key))
         })
         .collect();
     // With no plan, the hand's colors are what is kept open last (the old autotapper's last rule).
     let need = if follow.is_empty() { player.map_or([0; 6], |p| hand_needs(game, p)) } else { [0; 6] };
-    candidates.sort_by_key(|(_, k, key)| (*key, k.iter().map(|&m| need[m as usize]).sum::<u32>()));
+    candidates.sort_by_key(|(_, j, key)| (*key, j.kinds.iter().map(|&m| need[m as usize]).sum::<u32>()));
     let mut sources: Vec<Source> = Vec::new();
-    let mut of: Vec<(ObjectId, usize)> = Vec::new();
-    for (i, k, key) in &candidates {
-        let o = &options[*i];
-        match o.source.and_then(|s| of.iter().find(|(id, _)| *id == s).map(|(_, at)| *at)) {
+    // Where each permanent's source is, by whether its options spend a choice of their cost (`Source`).
+    let mut of: Vec<(ObjectId, bool, usize)> = Vec::new();
+    for (i, judged, key) in candidates {
+        let o = &options[i];
+        match o.source.and_then(|s| of.iter().find(|(id, c, _)| *id == s && *c == judged.chooses).map(|(.., at)| *at)) {
             Some(at) => {
                 let src = &mut sources[at];
-                src.options.push(*i);
-                for &m in k {
+                for &m in &judged.kinds {
                     if !src.kinds.contains(&m) {
                         src.kinds.push(m);
                     }
                 }
-                src.amount = src.amount.max(amount(game, o));
+                src.amount = src.amount.max(judged.amount);
+                src.pool = None;
+                src.options.push((i, judged));
             }
             None => {
                 if let Some(s) = o.source {
-                    of.push((s, sources.len()));
+                    of.push((s, judged.chooses, sources.len()));
                 }
-                sources.push(Source { options: vec![*i], kinds: k.clone(), amount: amount(game, o), key: *key, id: o.source });
+                sources.push(Source {
+                    kinds: judged.kinds.clone(),
+                    amount: judged.amount,
+                    pool: judged.pool,
+                    chooses: judged.chooses,
+                    key,
+                    id: o.source,
+                    options: vec![(i, judged)],
+                });
             }
         }
     }
     if sources.len() > 16 {
         return (sources, Vec::new());
     }
-    // Each shape's payments, a set of sources once (with the least it wastes).
-    let mut found: Vec<(Vec<usize>, u32)> = Vec::new();
-    for (symbols, generic) in owed_shapes(owed) {
-        for (used, waste) in payments(&symbols, generic, &sources) {
-            match found.iter_mut().find(|(u, _)| *u == used) {
-                Some((_, w)) => *w = (*w).min(waste),
-                None => found.push((used, waste)),
+    // Each shape's payments over `among` (indices into `sources`), a set of sources once (with the least it wastes).
+    let found_among = |among: &[usize]| {
+        let subset: Vec<Source>;
+        let (within, back): (&[Source], Option<&[usize]>) = if among.len() == sources.len() {
+            (&sources, None)
+        } else {
+            subset = among.iter().map(|&i| sources[i].clone()).collect();
+            (&subset, Some(among))
+        };
+        let mut found: Vec<(Vec<usize>, u32)> = Vec::new();
+        for (symbols, generic) in owed_shapes(owed) {
+            for (used, waste) in payments(&symbols, generic, within) {
+                let used: Vec<usize> = match back {
+                    Some(back) => used.iter().map(|&i| back[i]).collect(),
+                    None => used,
+                };
+                match found.iter_mut().find(|(u, _)| *u == used) {
+                    Some((_, w)) => *w = (*w).min(waste),
+                    None => found.push((used, waste)),
+                }
             }
         }
+        found
+    };
+    // A source whose cost spends something chosen (a creature sacrificed) is a last resort: the ways without one are found
+    // first, and only where none pays are the sources with one added - so a way that pays without one is always taken,
+    // whatever else the other would keep, and however many ways there are (`payments` lists so many at most).
+    let plain: Vec<usize> = (0..sources.len()).filter(|&i| !sources[i].chooses).collect();
+    let mut found = found_among(&plain);
+    if found.is_empty() && plain.len() < sources.len() {
+        found = found_among(&(0..sources.len()).collect::<Vec<_>>());
     }
     let ways = found
         .into_iter()
         .map(|(used, waste)| {
-            let left: Vec<usize> = (0..sources.len()).filter(|i| !used.contains(i)).collect();
+            // What it leaves untapped: no source of a permanent it activates (the other of a permanent split in two).
+            let left_sources: Vec<usize> = (0..sources.len())
+                .filter(|&i| !used.contains(&i) && !(sources[i].id.is_some() && used.iter().any(|&u| sources[u].id == sources[i].id)))
+                .collect();
             let (mut kept, mut kept_mask) = (0.0f32, 0u64);
             for (j, (cost, w)) in follow.iter().enumerate() {
-                if could_pay(cost, &sources, &left) {
+                if could_pay(cost, &sources, &left_sources) {
                     kept += w;
                     if j < 64 {
                         kept_mask |= 1 << j;
@@ -450,7 +589,7 @@ fn ways(game: &Game, options: &[ActionOption], owed: &ManaCost, follow: &[(ManaC
             }
             let mut keys: Vec<(u8, u8, u8, usize)> = used.iter().map(|&i| sources[i].key).collect();
             keys.sort_unstable_by(|a, b| b.cmp(a));
-            let mut class: Vec<(Vec<Mana>, u32)> = left
+            let mut class: Vec<(Vec<Mana>, u32)> = left_sources
                 .iter()
                 .map(|&i| {
                     let mut k = sources[i].kinds.clone();
@@ -459,7 +598,12 @@ fn ways(game: &Game, options: &[ActionOption], owed: &ManaCost, follow: &[(ManaC
                 })
                 .collect();
             class.sort_by(|a, b| (a.0.iter().map(|&m| m as usize).collect::<Vec<_>>(), a.1).cmp(&(b.0.iter().map(|&m| m as usize).collect(), b.1)));
-            let left = left.iter().filter_map(|&i| sources[i].id).collect();
+            let mut left: Vec<ObjectId> = Vec::new();
+            for id in left_sources.iter().filter_map(|&i| sources[i].id) {
+                if !left.contains(&id) {
+                    left.push(id);
+                }
+            }
             Way { used, kept, kept_mask, waste, keys, left, class }
         })
         .collect();
@@ -542,16 +686,15 @@ fn tap(game: &Game, options: &[ActionOption], owed: &ManaCost) -> Option<Action>
             Some(m) => sources[src]
                 .options
                 .iter()
-                .map(|&i| &options[i])
-                .find(|o| kinds(game, o).contains(&m))
-                .map(|o| action_for(o, m)),
-            None => sources[src].options.iter().find_map(|&i| mana_action(game, &options[i], owed)),
+                .find(|(_, j)| j.kinds.contains(&m))
+                .map(|(i, j)| action_for(&options[*i], &j.action, m)),
+            None => sources[src].options.first().map(|(_, j)| j.action.clone()),
         };
         if action.is_some() {
             return action;
         }
     }
-    sources.iter().flat_map(|s| s.options.iter()).find_map(|&i| mana_action(game, &options[i], owed))
+    sources.iter().flat_map(|s| s.options.first()).map(|(_, j)| j.action.clone()).next()
 }
 
 /// The source of a way (an index into `slots`) and the mana it pays the first symbol with, the symbols matched to the
@@ -570,9 +713,12 @@ fn first_paid(symbols: &[Vec<Mana>], slots: &[Vec<Mana>]) -> Option<(usize, Mana
     })
 }
 
-/// The action that activates `option` for mana `m`: its color chosen where it chooses one.
-fn action_for(option: &ActionOption, m: Mana) -> Action {
-    let mut action = Action::of(option);
+/// The action that activates `option` for mana `m`, from the one `judge` made of it (`judged`, its cost's choices made): its
+/// color chosen where it chooses one.
+fn action_for(option: &ActionOption, judged: &Action, m: Mana) -> Action {
+    let mut action = judged.clone();
+    action.color = None;
+    action.mana = option.mana;
     if !option.color_choices.is_empty() {
         if m == Mana::C {
             action.color = None;
@@ -621,12 +767,8 @@ fn keep_score_classic(game: &Game, option: &ActionOption, kinds: &[Mana], need: 
 fn tap_classic(game: &Game, options: &[ActionOption], owed: &ManaCost) -> Option<Action> {
     let player = options.iter().find_map(|o| o.source).map(|s| game.state.obj(s).controller);
     let need = player.map_or([0; 6], |p| hand_needs(game, p));
-    let mut candidates: Vec<(&ActionOption, Vec<Mana>)> = options
-        .iter()
-        .filter(|o| mana_action(game, o, owed).is_some())
-        .map(|o| (o, kinds(game, o)))
-        .collect();
-    candidates.sort_by_key(|(o, k)| keep_score_classic(game, o, k, &need));
+    let mut candidates: Vec<(&ActionOption, Judged)> = options.iter().filter_map(|o| Some((o, judge(game, o, owed, options)?))).collect();
+    candidates.sort_by_key(|(o, j)| keep_score_classic(game, o, &j.kinds, &need));
     let mut symbols: Vec<Vec<Mana>> = Vec::new();
     for m in Mana::ALL {
         for _ in 0..owed.symbols[m as usize] {
@@ -634,34 +776,15 @@ fn tap_classic(game: &Game, options: &[ActionOption], owed: &ManaCost) -> Option
         }
     }
     symbols.extend(owed.hybrid.iter().map(|(a, b)| vec![a, b]));
-    let sources: Vec<Vec<Mana>> = candidates.iter().map(|(_, k)| k.clone()).collect();
+    let sources: Vec<Vec<Mana>> = candidates.iter().map(|(_, j)| j.kinds.clone()).collect();
     if !symbols.is_empty()
         && let Some(plan) = cover(&symbols, &sources, &mut vec![false; sources.len()])
         && let Some(&(i, m)) = plan.first()
     {
-        let option = candidates[i].0;
-        let mut action = Action::of(option);
-        if !option.color_choices.is_empty() {
-            if m == Mana::C {
-                action.color = None;
-            } else {
-                action.color = Some(
-                    [
-                        Color::White,
-                        Color::Blue,
-                        Color::Black,
-                        Color::Red,
-                        Color::Green,
-                    ][m as usize],
-                );
-                if option.mana == Some(Mana::C) {
-                    action.mana = None;
-                }
-            }
-        }
-        return Some(action);
+        let (option, judged) = &candidates[i];
+        return Some(action_for(option, &judged.action, m));
     }
-    candidates.iter().find_map(|(o, _)| mana_action(game, o, owed))
+    candidates.first().map(|(_, j)| j.action.clone())
 }
 
 thread_local! {
@@ -678,9 +801,10 @@ pub fn with_classic<T>(classic: bool, run: impl FnOnce() -> T) -> T {
 
 /// A single step towards a payment the seat must make and `pay` finds no way to: the first offered mana ability, made
 /// whole (its targets - a choice in its cost, as Phyrexian Tower's creature to sacrifice - and a color owed, or any it
-/// may choose), that the engine accepts. `pay` takes only abilities whose yield it can see paying the cost; this is for a
-/// payment that cannot be given up (a required cast, CR 608.2g, 733.1), where an ability `pay` cannot judge (Tolarian
-/// Academy's "for each", a sacrifice to choose) is still an answer, and may be the only one. `None` if no step is accepted.
+/// may choose), that the engine accepts. `pay` takes only abilities whose yield it can judge paying the cost (`judge`); this
+/// is for a payment that cannot be given up (a required cast, CR 608.2g, 733.1), where an ability `pay` cannot judge (a yield
+/// the engine can't work out, a sacrifice whose land sets the mana) is still an answer, and may be the only one. `None` if
+/// no step is accepted.
 pub fn step(game: &Game, request: &Request) -> Option<Answer> {
     let (RequestKind::PayCosts { remaining: owed, options, .. } | RequestKind::UnlessPays { remaining: owed, options, .. }) =
         &request.kind
