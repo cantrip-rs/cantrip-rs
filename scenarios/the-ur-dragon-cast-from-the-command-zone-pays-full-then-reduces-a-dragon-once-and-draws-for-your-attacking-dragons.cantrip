@@ -1,0 +1,112 @@
+# The Ur-Dragon in a Commander game (CR 903). Turn 1: cast from the command zone it costs its full nine - "other Dragon spells" never
+# reduces its own cast (CR 601.2f) - so the five Moxen, the Black Lotus and the Swamp leave nothing; it has flying.
+# Turn 2: Bot2's Dragon Moose ({3}{R}) costs Bot2 the full four, and its attack is no Dragon of Bot1's attacking ("you control"):
+# Bot1 draws nothing (Bot1's hand stays empty).
+# Turn 3: on the battlefield the eminence makes Bot1's Dragon Moose cost {2}{R}, once (CR 113.6b: an object is in one zone): Mox Ruby,
+# Mox Jet and the Swamp leave nothing. The Ur-Dragon and the hasty Moose attack: one trigger for the batch (CR 603.2c, 508.1m). Bot2
+# bolts the Moose in response; Bot1 still draws two, one for each Dragon that attacked (the 2017-08-25 ruling), then puts the
+# Phyrexian Walker just drawn onto the battlefield, untapped - the drawn Lightning Bolt is no permanent card (CR 110.4a).
+# Turn 5: The Ur-Dragon and the Walker (no Dragon) attack: one Dragon attacked, so Bot1 draws one, may not put both Swamps (one permanent card at most, the 2017-08-25 ruling), and declines.
+[Format]
+Commander
+[Bot1 Commander]
+The Ur-Dragon
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Swamp
+Dragon Moose
+Phyrexian Walker
+Lightning Bolt
+Swamp x20
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Dragon Moose
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Command.The Ur-Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Ur-Dragon.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Moose.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Dragon Moose)
+[T2 Bot2.Main2]
+? Bot1.Hand.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dragon Moose.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(The Ur-Dragon; Dragon Moose)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dragon Moose)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Phyrexian Walker)
+? Bot1.Battlefield.Phyrexian Walker.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Attack(The Ur-Dragon; Phyrexian Walker)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Swamp#1; Swamp#2)
+Bot1.Choose()
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Hand = Lightning Bolt; Swamp; Swamp
+Bot1.Library.Count = 18
+Bot1.Battlefield.Phyrexian Walker.Tapped = true
+Bot1.Graveyard = Dragon Moose; Black Lotus
+Bot1.Life = 37
+Bot2.Life = 20
+Stack.Count = 0

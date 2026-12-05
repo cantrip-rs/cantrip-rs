@@ -1,0 +1,11 @@
+{
+  "name": "The Ur-Dragon",
+  "manaCost": "{4}{W}{U}{B}{R}{G}",
+  "type": "Legendary Creature — Dragon Avatar",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "Eminence — As long as The Ur-Dragon is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less to cast.\nFlying\nWhenever one or more Dragons you control attack, draw that many cards, then you may put a permanent card from your hand onto the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}
