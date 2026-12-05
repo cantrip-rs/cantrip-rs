@@ -1,0 +1,46 @@
+# Atomize targets Bot2's Darksteel Myr, which is indestructible: the target is still legal as Atomize resolves, so the
+# spell resolves, the destroy does nothing to the Myr (CR 702.12b), and the rest of the spell still happens (CR 608.2b):
+# Bot1 proliferates, choosing its Everflowing Chalice, which gets a second charge counter - once: no second proliferate
+# is asked.
+
+[Bot1 Deck]
+Gleemox x4
+Everflowing Chalice
+Atomize
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Atomize.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot1.Target(Everflowing Chalice)
+! Bot1.Target
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Atomize
+Bot2.Battlefield = Darksteel Myr
+Bot2.Graveyard = Black Lotus
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2

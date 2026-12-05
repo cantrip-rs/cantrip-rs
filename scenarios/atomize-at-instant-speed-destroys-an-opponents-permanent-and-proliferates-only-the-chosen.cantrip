@@ -1,0 +1,71 @@
+# Atomize, cast as an instant on Bot2's turn: "Destroy target nonland permanent. Proliferate." Bot2's Walking Ballista, an
+# opponent's permanent, is accepted as the target and destroyed (CR 701.8a). Then Bot1 proliferates (CR 701.34a, the
+# instructions in order, CR 608.2c): the Ballista, already in the graveyard, is not among the choices despite its +1/+1
+# counter. It
+# chooses its Biting-Palm Ninja, which has two kinds of counter (the menace counter it entered with and the +1/+1 counter
+# Luminarch Aspirant gave it on turn 1), so it gets one more of each; and Bot2's Everflowing Chalice, an opponent's
+# permanent, which gets a second charge counter. Bot1's own Luminarch Aspirant also has a counter (from turn 3) but is not
+# chosen, and keeps one (the rulings: any number, of either player's).
+
+[Bot1 Deck]
+Gleemox x5
+Luminarch Aspirant
+Biting-Palm Ninja
+Atomize
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Everflowing Chalice
+Walking Ballista
+Island x14
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Luminarch Aspirant.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Biting-Palm Ninja.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Target(Biting-Palm Ninja)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.BeginCombat]
+Bot1.Target(Luminarch Aspirant)
+[T4 Bot2.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Atomize.Cast(Bot2.Battlefield.Walking Ballista)
+? Turn = 4
+Bot1.Pass
+! Bot1.Target(Walking Ballista)
+Bot1.Target(Biting-Palm Ninja; Bot2.Battlefield.Everflowing Chalice)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Atomize
+Bot2.Battlefield.Walking Ballista = (absent)
+Bot2.Graveyard = Walking Ballista; Black Lotus
+Bot1.Battlefield.Biting-Palm Ninja.Counters.Menace = 2
+Bot1.Battlefield.Biting-Palm Ninja.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Luminarch Aspirant.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 2

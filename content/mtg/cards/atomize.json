@@ -1,0 +1,6 @@
+{
+  "name": "Atomize",
+  "manaCost": "{2}{B}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target nonland permanent. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+}

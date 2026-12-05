@@ -1,0 +1,49 @@
+# Atomize targets Bot2's Walking Ballista, its only target; in response Bot2 removes the Ballista's one +1/+1 counter to
+# ping Bot1, and the 0/0 Ballista dies. As Atomize tries to resolve its only target is illegal, so it doesn't resolve at
+# all (CR 608.2b, the ruling): Bot1 is never asked to proliferate, and its Everflowing Chalice keeps its one charge counter.
+
+[Bot1 Deck]
+Gleemox x4
+Everflowing Chalice
+Atomize
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Walking Ballista
+Island x16
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Atomize.Cast(Bot2.Battlefield.Walking Ballista)
+Bot2.Battlefield.Walking Ballista.Activate(Bot1; Ability: Remove)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Walking Ballista = (absent)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Atomize
+Bot2.Graveyard = Walking Ballista; Black Lotus
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1

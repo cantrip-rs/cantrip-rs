@@ -1,0 +1,43 @@
+# Atomize costs {2}{B}{G}: off a pool of {B}{B}{B}{B}{G} it leaves {B}. A land is not a nonland permanent, so the Mountain
+# is refused as its target, while Bot1's own Mox Jet, a noncreature artifact, is accepted and destroyed (CR 701.8a).
+# Proliferate reaches players too (CR 701.34a): Galvanic Discharge left Bot1 three energy counters (Bot1 paid none), and
+# Bot1, chosen, gets a fourth.
+
+[Bot1 Deck]
+Mountain
+Ornithopter
+Galvanic Discharge
+Black Lotus
+Mox Emerald
+Mox Jet
+Atomize
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Ornithopter)
+Bot1.Decline
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}{B}{B}{B}{G}
+! Bot1.Hand.Atomize.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Atomize.Cast(Mox Jet)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot1.Target(Bot1)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 4
+Bot1.Graveyard = Atomize; Mox Jet; Black Lotus; Galvanic Discharge
+Bot1.Battlefield = Mountain; Mox Emerald; Ornithopter
