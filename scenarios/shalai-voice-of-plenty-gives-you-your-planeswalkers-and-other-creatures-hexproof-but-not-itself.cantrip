@@ -1,0 +1,69 @@
+# Shalai, Voice of Plenty: "You, planeswalkers you control, and other creatures you control have hexproof" (CR 702.11b,
+# 702.11c). Bot1 casts Shalai on turn 1, then Wrenn and Six and an Ornithopter - which enters after Shalai and is covered at
+# once, a static ability applying to what arrives later (CR 611.3a, 613.1f). On turn 2 Bot2, with the red mana for its
+# Lightning Bolt, can't target Bot1, Bot1's Wrenn and Six or the Ornithopter (three refusals), but can target Shalai: the
+# ability says "other creatures", so Shalai itself has no hexproof, and its 3 damage stays marked. Bot2's own Wrenn and Six
+# and Memnite are not covered ("you control"). Flying, the 3/4 and the type line are shown on Shalai.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shalai, Voice of Plenty
+Wrenn and Six
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Memnite
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shalai, Voice of Plenty.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Wrenn and Six)
+! Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot2.Hand.Lightning Bolt.Cast(Shalai, Voice of Plenty)
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Shalai, Voice of Plenty.Damage = 3
+Bot1.Battlefield.Shalai, Voice of Plenty.Keywords = Flying
+Bot1.Battlefield.Shalai, Voice of Plenty.Power = 3
+Bot1.Battlefield.Shalai, Voice of Plenty.Toughness = 4
+Bot1.Battlefield.Shalai, Voice of Plenty.Supertypes = Legendary
+Bot1.Battlefield.Shalai, Voice of Plenty.Types = Creature
+Bot1.Battlefield.Shalai, Voice of Plenty.Subtypes = Angel
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof
+Bot1.Battlefield.Wrenn and Six.Keywords = Hexproof
+Bot2.Battlefield.Wrenn and Six.Keywords = (absent)
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Graveyard = Lightning Bolt

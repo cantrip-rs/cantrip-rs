@@ -1,0 +1,56 @@
+# Shalai, Voice of Plenty: hexproof stops only opponents' spells and abilities (CR 702.11b, 702.11c) - it is not shroud -
+# so Bot1's own Pyrotechnics can target Bot1, Bot1's Ornithopter and Bot1's Wrenn and Six, all under Shalai's hexproof, and
+# also Bot2, whom Shalai does not cover ("you" is its controller). One damage each: both players go to 19, the Ornithopter
+# has 1 damage and Wrenn and Six 2 loyalty. Bot1 puts the pieces down over turns 1-5 and casts Pyrotechnics on turn 7.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shalai, Voice of Plenty
+Wrenn and Six
+Ornithopter
+Mountain
+Pyrotechnics
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shalai, Voice of Plenty.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pyrotechnics.Cast
+Bot1.Divide(Bot1: 1; Bot2: 1; Ornithopter: 1; Wrenn and Six: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 2
+Bot1.Graveyard = Pyrotechnics; Black Lotus

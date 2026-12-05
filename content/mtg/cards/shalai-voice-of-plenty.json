@@ -1,0 +1,11 @@
+{
+  "name": "Shalai, Voice of Plenty",
+  "manaCost": "{3}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nYou, planeswalkers you control, and other creatures you control have hexproof.\n{4}{G}{G}: Put a +1/+1 counter on each creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

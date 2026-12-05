@@ -1,0 +1,61 @@
+# Shalai, Voice of Plenty: its hexproof is a static ability of the permanent, so it applies only while Shalai is on the
+# battlefield (CR 611.3b, 113.6). Bot1's Ornithopter, cast before Shalai, has hexproof once Shalai is there; on turn 2
+# Bot2, with red mana floating, can't Bolt Bot1 (refusal). Bot2 then exiles Shalai with Swords to Plowshares (Bot1 gains 3,
+# Shalai's power) and, in the same main phase, Bolts Bot1, the Ornithopter and Wrenn and Six: nothing has hexproof any more.
+
+[Bot1 Deck]
+Ornithopter
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Shalai, Voice of Plenty
+Wrenn and Six
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Swords to Plowshares
+Lightning Bolt x3
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shalai, Voice of Plenty.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Shalai, Voice of Plenty)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Wrenn and Six)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Exile = Shalai, Voice of Plenty
+Bot1.Graveyard = Wrenn and Six; Ornithopter; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt; Lightning Bolt; Swords to Plowshares; Black Lotus

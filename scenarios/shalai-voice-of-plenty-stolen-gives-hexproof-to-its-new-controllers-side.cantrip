@@ -1,0 +1,68 @@
+# Shalai, Voice of Plenty: "you" is Shalai's controller, not its owner (CR 702.11b, 702.11c, 613.1b, 613.1f). Bot1 casts
+# Shalai and an Ornithopter on turn 1 (the Ornithopter has hexproof on turn 2). On turn 2 Bot2 casts Wrenn and Six and a
+# Memnite, then gains control of Shalai with Act of Treason: from then on Bot2, Bot2's Wrenn and Six and Bot2's Memnite
+# have hexproof, and Bot1 and the Ornithopter do not. Bot2's Lightning Bolt targets Bot1 (cast); in response Bot1, its
+# Mountain tapped for red, can't Bolt Bot2 or the Memnite (refusals) but can Bolt Shalai, which still has no hexproof
+# ("other creatures"). Bot1 goes to 17 and Shalai, a 3/4, keeps 3 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Shalai, Voice of Plenty
+Ornithopter
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Wrenn and Six
+Memnite
+Act of Treason
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shalai, Voice of Plenty.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Shalai, Voice of Plenty)
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Hand.Lightning Bolt.Cast(Shalai, Voice of Plenty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Battlefield.Shalai, Voice of Plenty.Damage = 3
+Bot2.Battlefield.Shalai, Voice of Plenty.Keywords = Flying; Haste
+Bot2.Battlefield.Wrenn and Six.Keywords = Hexproof
+Bot2.Battlefield.Memnite.Keywords = Hexproof
+Bot1.Battlefield.Ornithopter.Keywords = Flying

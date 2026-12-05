@@ -1,0 +1,59 @@
+# Shalai, Voice of Plenty: "{4}{G}{G}: Put a +1/+1 counter on each creature you control" (CR 602.2, 122.1, 608.2). On
+# turn 5 Bot1 floats {W}{W}{W}{B}{G} with Pearl, Sapphire and a Plains still untapped - eight mana, one green: the ability is
+# not offered (one {G} short). With Mox Emerald's {G} the pool is exactly {W}{W}{W}{B}{G}{G}, and activating empties it. The
+# counters go on each creature Bot1 controls, Shalai itself and the Ornithopter (one each), and not on Bot2's Memnite.
+# Shalai's own {3}{W} is paid on turn 1 from a pool of exactly four ({W}{W}{U}{B}), checked empty after.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Shalai, Voice of Plenty
+Ornithopter
+Black Lotus
+Forest
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shalai, Voice of Plenty.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Shalai, Voice of Plenty.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Shalai, Voice of Plenty.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shalai, Voice of Plenty.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Shalai, Voice of Plenty.Power = 4
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
