@@ -14,7 +14,6 @@
 //! - `known_by` and `ZoneView::known`: the AI's `Knowledge` (cantrip-ai) folds who has been shown which hidden card
 //!   from the history, but the host does not use it yet, so only a reveal of this step crosses (as an object).
 //! - `SpellTargetView::text` is empty and `still_legal` always true.
-//! - `PlayerSummaryView::counters`: not filled.
 
 use std::collections::HashSet;
 
@@ -723,6 +722,13 @@ impl<'a> Projector<'a> {
             has_enduring_story: player.enduring_story,
             speed: player.speed.map(i32::from),
             energy: crate::prompt::wire(player.energy()),
+            // The player's other counters, by name (CR 122.1): experience counters, which cards like Meren of Clan Nel Toth
+            // count. Poison and energy are sent apart above.
+            counters: if player.experience() > 0 {
+                vec![CounterView { name: "experience".to_string(), count: crate::prompt::wire(player.experience()) }]
+            } else {
+                Vec::new()
+            },
             // Asked of the history: every completion is recorded (CR 309.7).
             dungeons_completed: crate::prompt::wire(count_u32(game.history().select(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(p)).count())),
             ..Default::default()
