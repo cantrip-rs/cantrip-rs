@@ -1,0 +1,50 @@
+# Sisay, Weatherlight Captain: "Search your library for a legendary permanent card with mana value less than Sisay's power" is
+# a search of a hidden zone for a card with a stated quality, so the searcher need not find one even if one is there (CR
+# 701.23b). Rograkh (a red legend) makes Sisay 3/3; on turn 3 Bot1 activates the ability with Isamaru (a legendary creature of
+# mana value 1) in its library and finds nothing. Isamaru stays in the library.
+
+[Bot1 Deck]
+Sisay, Weatherlight Captain
+Rograkh, Son of Rohgahh
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Isamaru, Hound of Konda
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sisay, Weatherlight Captain.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sisay, Weatherlight Captain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda = (absent)
+Bot1.Library.Count = 11
+Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 3

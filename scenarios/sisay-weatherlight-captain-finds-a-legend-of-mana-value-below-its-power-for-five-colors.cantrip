@@ -1,0 +1,65 @@
+# Sisay, Weatherlight Captain: "{W}{U}{B}{R}{G}: Search your library for a legendary permanent card with mana value less than
+# Sisay's power, put that card onto the battlefield, then shuffle." Rograkh (a red legend) makes Sisay 3/3. On turn 3 the
+# five Moxen and a Wastes fill the pool with one mana of each color and {C}: the cost takes exactly the five colors, so {C} is
+# left (a symbol made generic would spend the {C} and leave a color). The search refuses Kalakscion (legendary, mana value 3:
+# not less than 3), Llanowar Elves (mana value 1, not legendary) and two cards together (Caelorna and Isamaru, both allowed
+# alone: "a" card), and finds Caelorna (legendary, mana value 2), which enters untapped under Bot1's control. Bot2's library, with a Caelorna of its own on top, is not searched (CR 701.23a).
+
+[Bot1 Deck]
+Sisay, Weatherlight Captain
+Rograkh, Son of Rohgahh
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Wastes
+Kalakscion, Hunger Tyrant
+Llanowar Elves
+Caelorna, Coral Tyrant
+Isamaru, Hound of Konda
+Island x10
+
+[Bot2 Deck]
+Island x8
+Caelorna, Coral Tyrant
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sisay, Weatherlight Captain.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Sisay, Weatherlight Captain.Activate
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Kalakscion, Hunger Tyrant)
+! Bot1.Search(Llanowar Elves)
+! Bot1.Search(Caelorna, Coral Tyrant; Isamaru, Hound of Konda)
+Bot1.Search(Caelorna, Coral Tyrant)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Caelorna, Coral Tyrant.Toughness = 8
+Bot1.Battlefield.Caelorna, Coral Tyrant.Tapped = false
+Bot1.Library.Count = 13
+Bot2.Library.Count = 11
+Bot2.Battlefield.Count = 0

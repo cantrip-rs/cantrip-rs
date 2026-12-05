@@ -1,0 +1,62 @@
+# Sisay, Weatherlight Captain: "a legendary permanent card with mana value less than Sisay's power", Sisay's power read as it
+# last existed on the battlefield (CR 608.2h, 113.7a; the card's ruling). Bot1 activates the ability on turn 3 and Bot2 answers
+# with Last Gasp: Sisay, with no other legend, was 2/2 and dies at -1/-1. No mana value is less than -1, so Rograkh (a legendary
+# creature of mana value 0) is refused, and the search finds nothing.
+
+[Bot1 Deck]
+Sisay, Weatherlight Captain
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Island
+Rograkh, Son of Rohgahh
+Island x10
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Last Gasp
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sisay, Weatherlight Captain.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sisay, Weatherlight Captain.Activate
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Last Gasp.Cast(Bot1.Battlefield.Sisay, Weatherlight Captain)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Rograkh, Son of Rohgahh)
+Bot1.Search()
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Sisay, Weatherlight Captain
+Bot1.Battlefield.Rograkh, Son of Rohgahh = (absent)
+Bot1.Library.Count = 11

@@ -1,0 +1,86 @@
+# Sisay, Weatherlight Captain: its search reads "Sisay's power" as the ability resolves (CR 608.2h), and, if Sisay has left the
+# battlefield, as it last existed there (CR 113.7a; the card's ruling). Rograkh (a red legend) makes Sisay 3/3. On turn 3 Bot1
+# activates and Bot2 bolts Rograkh in response: Sisay is 2/2 when the search is made, so Caelorna (mana value 2) is refused
+# though it was below Sisay's power at activation, and Isamaru (mana value 1) is found - its white makes Sisay 3/3 again. On
+# turn 5 Bot1 activates and Bot2 bolts Sisay in response: Sisay was last 3/3 on the battlefield (2/2 in the graveyard), so
+# Caelorna is found.
+
+[Bot1 Deck]
+Sisay, Weatherlight Captain
+Rograkh, Son of Rohgahh
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Island
+Caelorna, Coral Tyrant
+Isamaru, Hound of Konda
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sisay, Weatherlight Captain.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sisay, Weatherlight Captain.Activate
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rograkh, Son of Rohgahh)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 2
+! Bot1.Search(Caelorna, Coral Tyrant)
+Bot1.Search(Isamaru, Hound of Konda)
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sisay, Weatherlight Captain.Activate
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Sisay, Weatherlight Captain)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Sisay, Weatherlight Captain.Power = 2
+Bot1.Search(Caelorna, Coral Tyrant)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Caelorna, Coral Tyrant.Toughness = 8
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Graveyard = Sisay, Weatherlight Captain; Rograkh, Son of Rohgahh

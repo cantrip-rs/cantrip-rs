@@ -1,0 +1,101 @@
+# Sisay, Weatherlight Captain: "Sisay gets +1/+1 for each color among other legendary permanents you control" (CR 613.4c,
+# 105.2), and its {W}{U}{B}{R}{G} search reading that power. On turn 1 Bot1 has Sisay (white, not counted: "other"),
+# Rograkh (a legend red by its color indicator, {0} cost), Gaea's Cradle (a colorless legendary land: no color) and Llanowar
+# Elves (green but not legendary): Sisay is 3/3. On turn 2 Bot2 casts Rofellos, a green legend of the opponent's: not counted.
+# On turn 3 Ghost, Spectral Saboteur ({U/B}: blue and black, a multicolored permanent counting each of its colors) makes
+# Sisay 5/5; on turn 5 Happy Hogan, a second red legend, adds nothing (each color once); on turn 7 Isamaru adds white, 6/6.
+# On turn 9 the ability searches for a legendary permanent card with mana value less than 6: Urza's Ruinous Blast, a
+# legendary sorcery of mana value 5, is not a permanent card and is refused; Ragnar (green, white and blue, mana value 3)
+# is found and enters under Bot1's control, adding green: 7/7.
+
+[Bot1 Deck]
+Sisay, Weatherlight Captain
+Rograkh, Son of Rohgahh
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Gaea's Cradle
+Llanowar Elves
+Ghost, Spectral Saboteur
+Happy Hogan, Dauntless Driver
+Isamaru, Hound of Konda
+Mox Jet
+Urza's Ruinous Blast
+Ragnar
+Island x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Rofellos, Llanowar Emissary
+Island x20
+
+[Actions]
+Bot1.Hand.Gaea's Cradle.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sisay, Weatherlight Captain.Cast
+Bot1.Pass
+Bot1.Battlefield.Gaea's Cradle.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 3
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Rofellos, Llanowar Emissary.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ghost, Spectral Saboteur.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Rofellos, Llanowar Emissary.Power = 2
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 5
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Toughness = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 5
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 6
+? Bot1.Battlefield.Sisay, Weatherlight Captain.Toughness = 6
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gaea's Cradle.Activate
+Bot1.Battlefield.Sisay, Weatherlight Captain.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Urza's Ruinous Blast)
+Bot1.Search(Ragnar)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ragnar.Power = 2
+Bot1.Battlefield.Sisay, Weatherlight Captain.Power = 7
+Bot1.Battlefield.Sisay, Weatherlight Captain.Toughness = 7
+Bot1.Library.Count = 11
