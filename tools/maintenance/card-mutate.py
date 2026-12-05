@@ -128,18 +128,6 @@ def parse_lines(text, count):
     return wanted
 
 
-def deck_cards(text):
-    """The cards a scenario's decks, sideboards and companions hold, as its parser reads them."""
-    names, reading = [], False
-    for line in text.split("[Actions]", 1)[0].splitlines():
-        line = line.strip()
-        if line.startswith("["):
-            reading = line.upper().endswith((" DECK]", " SIDEBOARD]", " COMPANION]"))
-        elif reading and line and not line.startswith("#"):
-            names.append(re.sub(r"^\d+\s+|\s+[xX]\d+$", "", line).strip())
-    return names
-
-
 def imports(text):
     """The names a file's `use` lines bring in (an alias is the name), each with the path it stands for."""
     names = {}
@@ -177,13 +165,9 @@ def played(card):
     """The card files it takes to play this card's scenarios: their decks' cards, the files those name, and the definitions
     any of them may reach."""
     stems = {new_card.file_stem(card)}
-    wanted = card.lower()
-    for name in os.listdir(new_card.SCRIPTS):
-        if name.endswith(".cantrip"):
-            with open(os.path.join(new_card.SCRIPTS, name), encoding="utf-8") as f:
-                decks = deck_cards(f.read())
-            if wanted in (deck.lower() for deck in decks):
-                stems.update(new_card.file_stem(deck) for deck in decks)
+    for path in new_card.card_scenarios.scenarios_using(card, new_card.SCRIPTS, new_card.CONTENT):  # what `corpus --card` runs
+        with open(path, encoding="utf-8-sig") as f:
+            stems.update(new_card.file_stem(deck) for deck in new_card.card_scenarios.scenario_cards(f.read()))
     exists = lambda stem: os.path.exists(os.path.join(new_card.CARDS, stem + ".rs"))
     stems = {stem for stem in stems if exists(stem)} | shared_definitions()
     todo = list(stems)

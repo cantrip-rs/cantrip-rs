@@ -45,6 +45,18 @@ pub fn card(name: &str) -> Option<CardId> {
     cards().find(name)
 }
 
+/// The card a line of a decklist (a deck, a sideboard, a companion, a commander) deals, by the name it gives - the one
+/// reading of a deck's names, the deal's and the scenario runner's (`cantrip_script::select`).
+pub fn decklist_card(table: &CardTable, name: &str) -> Result<CardId, String> {
+    // Either face of a double-faced card names it (CR 711.1); a deck holds the front.
+    let id = table.find(name).ok_or_else(|| format!("no card is named \"{name}\""))?;
+    // A deck holds cards, never a token or an emblem, whose name is no card's (CR 201.4, 111.4: "Spirit Token").
+    if !table.card_named[id.0 as usize] {
+        return Err(format!("no card is named \"{name}\" (a token's or an emblem's name is no card's)"));
+    }
+    Ok(table.fronts[id.0 as usize].unwrap_or(id))
+}
+
 /// A game from decklists of names, top of the library first.
 pub fn deal(decks: &[Vec<String>], seed: u64, shuffle: bool, opening_chooser: Option<PlayerId>) -> Result<Game, String> {
     deal_with(decks, &Outside::default(), seed, shuffle, opening_chooser)
@@ -106,15 +118,7 @@ pub fn deal_on(
     shuffle: bool,
     opening_chooser: Option<PlayerId>,
 ) -> Result<Game, String> {
-    let id = |name: &String| -> Result<CardId, String> {
-        // Either face of a double-faced card names it (CR 711.1); a deck holds the front.
-        let id = table.find(name).ok_or_else(|| format!("no card is named \"{name}\""))?;
-        // A deck holds cards, never a token or an emblem, whose name is no card's (CR 201.4, 111.4: "Spirit Token").
-        if !table.card_named[id.0 as usize] {
-            return Err(format!("no card is named \"{name}\" (a token's or an emblem's name is no card's)"));
-        }
-        Ok(table.fronts[id.0 as usize].unwrap_or(id))
-    };
+    let id = |name: &String| decklist_card(table, name);
     let ids = |names: &[String]| -> Result<Vec<CardId>, String> { names.iter().map(id).collect() };
     let setup = Setup {
         decks: decks.iter().map(|d| ids(d)).collect::<Result<_, _>>()?,

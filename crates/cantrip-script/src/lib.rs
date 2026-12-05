@@ -4,6 +4,7 @@
 pub mod dump;
 pub mod parse;
 pub mod run;
+pub mod select;
 
 pub use parse::GameScript;
 pub use parse::Expectation;

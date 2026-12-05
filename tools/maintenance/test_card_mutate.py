@@ -17,11 +17,72 @@ card_mutate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(card_mutate)
 
 
-class DeckCards(unittest.TestCase):
+class ScenarioCards(unittest.TestCase):
     def test_every_way_of_saying_a_card(self):
         text = ("# Mox Ruby in a comment\n[Bot1 Deck]\nMountain\n2 Lightning Bolt\nIsland x20\nIsland X3\n[Bot1 Sideboard]\nFury\n"
-                "[Bot2 Companion]\nLurrus\n[Life]\nBot1 7\n[Actions]\nBot1.Hand.Fury.Cast\n")
-        self.assertEqual(card_mutate.deck_cards(text), ["Mountain", "Lightning Bolt", "Island", "Island", "Fury", "Lurrus"])
+                "[Bot2 Companion]\nLurrus\n[Life]\nBot1: 7\n[Bot2 Commander]\nAtraxa\n[Basic Lands Outside]\nPlains\n"
+                "[Actions]\nBot1.Hand.Fury.Cast\n[T3 Bot1.Main2]\n[Expect]\nBot1.Graveyard = Mox Pearl\n")
+        self.assertEqual(card_mutate.new_card.card_scenarios.scenario_cards(text),
+                         ["Mountain", "Lightning Bolt", "Island", "Island", "Fury", "Lurrus", "Atraxa", "Plains"])
+
+
+class NamesReaching(unittest.TestCase):
+    def test_either_face_names_both(self):
+        content = card_mutate.new_card.CONTENT
+        names_reaching = card_mutate.new_card.card_scenarios.names_reaching
+        self.assertEqual(names_reaching("Concealing Curtains", content), ["Concealing Curtains", "Revealing Eye"])
+        self.assertEqual(names_reaching("Revealing Eye", content), ["Concealing Curtains", "Revealing Eye"])
+        self.assertEqual(names_reaching("Troll of Khazad-dûm", content), ["Troll of Khazad-dûm"])
+        self.assertEqual(names_reaching("No Such Card Anywhere", content), ["No Such Card Anywhere"])
+
+
+class ScenariosUsing(unittest.TestCase):
+    """The runner's rule (`corpus --card`), in a folder of scenarios git does not hold and in one it does."""
+
+    def setUp(self):
+        self.tree = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tree.cleanup)
+        self.dir = self.tree.name
+        for name, text in (("troll-of-khazad-dûm.cantrip", "[Bot1 Deck]\nTroll of Khazad-dûm\n[Bot2 Deck]\nOrnithopter\n"),
+                           ("grapeshot.cantrip", "[Bot1 Deck]\n4 Grapeshot\n[Bot2 Deck]\nIsland\n"),
+                           ("catapult.cantrip", "# no Grapeshot here\n[Bot1 Deck]\nGrapeshot Catapult\n[Bot2 Deck]\nIsland\n"),
+                           ("eye.cantrip", "[Bot1 Deck]\nRevealing Eye\n[Bot2 Deck]\nIsland\n"),
+                           ("actions.cantrip", "[Bot1 Deck]\nIsland\n[Actions]\nGrapeshot\n")):
+            with open(os.path.join(self.dir, name), "w", encoding="utf-8") as f:
+                f.write(text)
+
+    def using(self, card):
+        new_card = card_mutate.new_card
+        return [os.path.basename(p) for p in new_card.card_scenarios.scenarios_using(card, self.dir, new_card.CONTENT)]
+
+    def check(self):
+        self.assertEqual(self.using("Grapeshot"), ["grapeshot.cantrip"])
+        self.assertEqual(self.using("Grapeshot Catapult"), ["catapult.cantrip"])
+        self.assertEqual(self.using("Ornithopter"), ["troll-of-khazad-dûm.cantrip"])
+        self.assertEqual(self.using("Concealing Curtains"), ["eye.cantrip"])
+        # Asked by its back face's name, a double-faced card is the same card (the runner resolves it to the front).
+        self.assertEqual(self.using("Revealing Eye"), ["eye.cantrip"])
+        self.assertEqual(self.using("revealing eye"), ["eye.cantrip"])
+
+    def test_without_git(self):
+        self.check()
+
+    def test_with_no_git_on_the_path(self):
+        import subprocess
+        real = subprocess.run
+
+        def no_git(command, *args, **kwargs):
+            if command[0] == "git":
+                raise FileNotFoundError(2, "The system cannot find the file specified", "git")
+            return real(command, *args, **kwargs)
+        subprocess.run = no_git
+        self.addCleanup(setattr, subprocess, "run", real)
+        self.check()
+
+    def test_with_git(self):
+        import subprocess
+        subprocess.run(["git", "init", "-q"], cwd=self.dir, check=True)
+        self.check()
 
 
 class Played(unittest.TestCase):

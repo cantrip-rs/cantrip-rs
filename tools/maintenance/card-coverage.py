@@ -3,7 +3,7 @@
     python tools/maintenance/card-coverage.py "Card Name"
     tools\\card-coverage.cmd "Card Name"
 
-Runs the card's scenarios (`corpus --card`, every scenario whose decks hold the card) under cargo-llvm-cov, then reads
+Runs the card's scenarios (`corpus --card`, every scenario that uses the card: scenarios/README.md) under cargo-llvm-cov, then reads
 the line coverage of crates/cantrip-cards/src/cards/<card>.rs. Prints each line that never ran, with its text, and
 exits 1 if there is one, 0 when every line ran. A card with no Rust file has nothing to cover. Needs cargo-llvm-cov
 (`rustup component add llvm-tools-preview`, `cargo install cargo-llvm-cov --locked`). The add-cards skill requires

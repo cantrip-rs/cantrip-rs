@@ -38,6 +38,22 @@ A game of three or four players names more decks, `[Bot3 Deck]` and `[Bot4 Deck]
 (`Bot3.Hand.Island.Play`, `Bot1.ChoosePlayer(Bot4)`, `Bot3.Life`) takes them in turn order after Bot2. The first player of a
 game of more than two draws on their first turn (CR 103.8a). A script with no `[Bot3 Deck]` is the duel it always was.
 
+## One card's scenarios
+
+`corpus -- --card "Name"` runs the scenarios that **use** the card: those where a line of a section that gives a player
+cards - `[BotN Deck]`, `[BotN Sideboard]`, `[BotN Companion]`, `[BotN Commander]`, `[Basic Lands Outside]` - deals it,
+by its whole name (any count, `4 Name` or `Name x4`, ASCII case aside) or, for a double-faced card, either face's name.
+Every card in a game comes from those sections, so a line that plays the card always has one of them behind it. A
+comment, a line of the actions or the expectations, or another card whose name holds this one's (`Grapeshot Catapult`
+for Grapeshot, `Altar of the Wretched` for The Wretched) is no use of it. Neither is another card that is built from
+this one's definition - a prepare spell, a token or a spell made of it (Emeritus of Woe prepares Demonic Tutor, Mutable
+Explorer makes a Mutavault token, Diabolic Tutor casts Demonic Tutor's spell): those scenarios run this card's code but
+are the other card's, so a change to a definition another card reuses runs that card's scenarios too. A file whose
+text names the card but does not parse is run too, and reported failing. The total the run prints is exactly what it
+ran - `N scenarios: N pass` when all is well - and the card tools that list a card's scenarios without running them
+(`new-card.py`, `card-check.py`, `card-mutate.py`) name the same files (`crates/cantrip-script/src/select.rs`,
+`tools/maintenance/card_scenarios.py`).
+
 ## Commander games
 
 `[Format] Commander` starts a Commander game (CR 903), including the format's 40 starting life and command-zone rules.

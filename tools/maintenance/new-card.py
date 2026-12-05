@@ -29,6 +29,7 @@ import sys
 import subprocess
 import unicodedata
 
+import card_scenarios
 import cr
 import scryfall
 
@@ -507,17 +508,9 @@ def main():
         print("    in the card's commit")
         print(open(notes, encoding="utf-8").read().strip())
 
-    print("\n=== Scenarios naming it")
-    pattern = re.compile(r"^\s*(?:\d+\s+)?" + re.escape(name) + r"(?:\s+x\d+)?\s*$", re.M | re.I)
-    # One `git grep` names the few files that mention the card at all; opening every one of ~29,000 scenarios from
-    # Python took over a minute of each run (and many under load). Untracked files are searched too.
-    found = subprocess.run(["git", "grep", "-l", "-i", "-F", "--untracked", "-e", name, "--", "scenarios/*.cantrip"],
-                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    files = ([os.path.basename(line) for line in found.stdout.splitlines()] if found.returncode in (0, 1)
-             else os.listdir(SCRIPTS))
-    for file in sorted(files):
-        if file.endswith(".cantrip") and pattern.search(open(os.path.join(SCRIPTS, file), encoding="utf-8-sig").read()):
-            print(f"  scenarios/{file}")
+    print("\n=== Scenarios using it (what `corpus --card` runs)")
+    for path in card_scenarios.scenarios_using(name, SCRIPTS, CONTENT):
+        print(f"  scenarios/{os.path.basename(path)}")
 
     abilities = index.card_abilities(card)
 

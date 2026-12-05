@@ -6,10 +6,12 @@
 //!   cargo run -p cantrip-script --bin corpus [-- --failing] [-- --missing N] [-- --list]
 //!   cargo run -p cantrip-script --bin corpus -- --card "Mind Stone"
 //!
-//! `--card` runs only the scenarios whose decks hold that card, and says of each what happened: the full report of a
-//! failure, the cards still missing for one that cannot run. `--scenario <part of a file name>` runs only the scenarios
-//! whose names hold it, reported the same way; `--file <path>` runs one scenario file from anywhere (a draft in a
-//! scratchpad, a reviewer's probe).
+//! `--card` runs only the scenarios that use that card - a line of a deck, sideboard, companion or commander section
+//! deals it (`cantrip_script::select`; a comment or another card's name holding its name is no use) - and says of each
+//! what happened: the full report of a failure, the cards still missing for one that cannot run. `--scenario <part of a
+//! file name>` runs only the scenarios whose names hold it, reported the same way; `--file <path>` runs one scenario
+//! file from anywhere (a draft in a scratchpad, a reviewer's probe). The total a run prints is what it selected, every
+//! one of them a pass, a failure, a known bug or one that needs cards.
 //!
 //! For writing a scenario, with `--card` or `--scenario`:
 //!
@@ -24,24 +26,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use cantrip_engine::card;
-use cantrip_script::{GameScript, Watch, known_bug, run_watched};
-
-/// The scenario files whose text names a card, asked of git's index (`git grep`, untracked files included): a fifth
-/// of a second where opening all 29,000 files to look took two minutes on a busy machine - every focused run and
-/// every break paid that. `None` (no git, not a repository) falls back to opening them; the exact test of a file's
-/// decks still follows either way, so this only ever leaves out files that could not match.
-fn files_naming(dir: &Path, card: &str) -> Option<Vec<std::path::PathBuf>> {
-    let out = std::process::Command::new("git")
-        .current_dir(dir)
-        .args(["grep", "-l", "-i", "-F", "--untracked", "-e", card, "--", "*.cantrip"])
-        .output()
-        .ok()?;
-    // git grep exits 1 when nothing matches, with nothing on stderr; anything else on failure is no answer.
-    if !(out.status.success() || (out.status.code() == Some(1) && out.stderr.is_empty())) {
-        return None;
-    }
-    Some(String::from_utf8_lossy(&out.stdout).lines().filter(|l| !l.is_empty()).map(|l| dir.join(l)).collect())
-}
+use cantrip_script::{GameScript, Watch, known_bug, run_watched, select};
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -69,9 +54,13 @@ fn main() {
         .unwrap_or(25);
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scenarios");
 
-    let mut files: Vec<_> = match (&file, card_only.as_deref().and_then(|card| files_naming(&dir, card))) {
+    // What a run counts is what it runs: the scenarios it selects, each of which ends as a pass, a failure, a known bug or
+    // one that needs cards - never a file looked at and passed over unsaid. A run for one card or one scenario touches
+    // only its files; the corpus is some 30,000 files, and reading and parsing them all took a minute or two of every
+    // focused run.
+    let mut files: Vec<_> = match (&file, &card_only) {
         (Some(path), _) => vec![Path::new(path).to_path_buf()],
-        (None, Some(naming)) => naming,
+        (None, Some(card)) => select::scenarios_using(&dir, card),
         (None, None) => std::fs::read_dir(&dir)
             .expect("scripts")
             .filter_map(|e| e.ok())
@@ -79,6 +68,10 @@ fn main() {
             .filter(|p| p.extension().is_some_and(|x| x == "cantrip"))
             .collect(),
     };
+    if let Some(part) = &scenario_only {
+        let part = part.to_ascii_lowercase();
+        files.retain(|path| path.file_stem().is_some_and(|name| name.to_string_lossy().to_ascii_lowercase().contains(&part)));
+    }
     files.sort();
 
     let mut passed = Vec::new();
@@ -89,22 +82,7 @@ fn main() {
     let mut blocked = 0;
     for path in &files {
         let name = path.file_stem().unwrap().to_string_lossy().to_string();
-        // A run for one scenario or one card touches only its files: a name that does not match is never opened, and
-        // a file whose text does not mention the card is never parsed (a deck names its cards as written, so this
-        // keeps every file the exact test below would). The corpus is some 29,000 files; reading and parsing them
-        // all took a minute or two of every focused run.
-        if let Some(part) = &scenario_only
-            && !name.to_ascii_lowercase().contains(&part.to_ascii_lowercase())
-        {
-            continue;
-        }
-        let text = std::fs::read_to_string(path).ok();
-        if let (Some(only), Some(text)) = (&card_only, &text)
-            && !text.to_ascii_lowercase().contains(&only.to_ascii_lowercase())
-        {
-            continue;
-        }
-        let bug = text.and_then(|t| known_bug(&t));
+        let bug = std::fs::read_to_string(path).ok().and_then(|t| known_bug(&t));
         let script = match GameScript::load(path) {
             Ok(s) => s,
             Err(e) => {
@@ -112,16 +90,6 @@ fn main() {
                 continue;
             }
         };
-        if let Some(only) = &card_only
-            && !script.cards().into_iter().any(|c| c.eq_ignore_ascii_case(only))
-        {
-            continue;
-        }
-        if let Some(part) = &scenario_only
-            && !name.to_ascii_lowercase().contains(&part.to_ascii_lowercase())
-        {
-            continue;
-        }
         let mut missing: Vec<String> = script.cards().into_iter().filter(|c| card(c).is_none()).collect();
         missing.sort();
         missing.dedup();

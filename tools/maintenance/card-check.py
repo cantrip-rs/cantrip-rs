@@ -84,7 +84,7 @@ _FILES, _ENGINE = {}, []  # found once a call: on a busy machine each lookup is 
 
 
 def scenario_files(name):
-    """The scenario files whose decks name the card. Which files they are is settled once a call; what is in them
+    """The scenario files that use the card, as `corpus --card` selects them. Which files they are is settled once a call; what is in them
     is read each time it is hashed."""
     if name not in _FILES:
         _FILES[name] = find_scenario_files(name)
@@ -92,14 +92,12 @@ def scenario_files(name):
 
 
 def find_scenario_files(name):
-    found = git("grep", "-l", "-i", "-F", "--untracked", "-e", name, "--", "scenarios/*.cantrip", cwd=ROOT)
-    deck_line = re.compile(r"^\s*(?:\d+\s+)?" + re.escape(name) + r"(?:\s+x\d+)?\s*$", re.M | re.I)
-    files = []
-    for rel in sorted(found.splitlines()):
-        path = os.path.join(ROOT, rel)
-        if deck_line.search(open(path, encoding="utf-8-sig").read()):
-            files.append(path)
-    return files
+    """The scenarios `corpus --card` runs, by the runner's rule (card_scenarios.py)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("card_scenarios", os.path.join(HERE, "card_scenarios.py"))
+    card_scenarios = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(card_scenarios)
+    return card_scenarios.scenarios_using(name, os.path.join(ROOT, "scenarios"), os.path.join(ROOT, "content"))
 
 
 def digest(parts):
