@@ -1937,9 +1937,13 @@ fn a_topped_up_root_holds_the_budget_and_runs_the_fresh_floor() {
 /// input (so an observation rebuilt any differently would change them), and observations were let go and rebuilt.
 #[test]
 fn an_observation_let_go_and_rebuilt_is_the_one_the_search_made() {
+    // Each game is played until this many of its searches are compared, so the count is set here rather than by how many
+    // searches the game happens to ask for in its first turns, which the evaluator's hash of every card's row in the
+    // engine's card index (a row moves whenever a card that sorts before it is added) and the draws decide.
+    const COMPARED_EACH: usize = 6;
     let evaluator = Hashed::new();
     let mut rebuilt = 0usize;
-    let mut compared = 0usize;
+    let mut total = 0usize;
     for (mode, worlds) in [(InfoMode::Full, 1usize), (InfoMode::Decklist, 3)] {
         for reuse in ["None", "Add"] {
             let (mut game, _) = handed(STRIKE_SHOCK_OPT, "obs cache");
@@ -1947,10 +1951,8 @@ fn an_observation_let_go_and_rebuilt_is_the_one_the_search_made() {
             let mut payments = vec![cantrip_ai::net::Payment::default(); 2];
             let mut kept_all: Vec<Option<search::Kept>> = vec![None, None];
             let mut kept_few: Vec<Option<search::Kept>> = vec![None, None];
-            for _ in 0..80 {
-                if game.is_over() || game.state.turn.number > 8 {
-                    break;
-                }
+            let mut compared = 0usize;
+            while compared < COMPARED_EACH && !game.is_over() {
                 let Some(request) = game.pending().cloned() else { break };
                 let p = request.player.index();
                 ks[p].update(&game);
@@ -1988,10 +1990,11 @@ fn an_observation_let_go_and_rebuilt_is_the_one_the_search_made() {
                 payments[p].played(&game, board, &request, &a.answer);
                 game.answer(request.id, request.player, a.answer).expect("the answer is taken");
             }
+            assert_eq!(compared, COMPARED_EACH, "{mode:?} reuse {reuse}: the game ended before its searches were compared");
+            total += compared;
         }
     }
-    println!("{compared} searches compared, {rebuilt} observations rebuilt");
-    assert!(compared > 20, "too few searches compared: {compared}");
+    println!("{total} searches compared, {rebuilt} observations rebuilt");
     assert!(rebuilt > 0, "the cache at its floor let nothing go");
 }
 
