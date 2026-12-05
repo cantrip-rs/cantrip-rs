@@ -1029,6 +1029,22 @@ fn can_be_countered(cx: &Cx, spell: ObjectId) -> bool {
         && crate::static_rules::lasting_rules_on(cx, cx.cards(), spell, LastingRuleKind::CantBeCountered).next().is_none()
 }
 
+/// Whether countering what `countered` names would counter it now (`Game::can_be_countered`): a spell on the stack that
+/// `can_be_countered`, an ability on the stack (by its serial) no static ability keeps from being countered - the judgments
+/// `counter_to` and `counter_at` make - and nothing that has left the stack.
+pub fn would_counter(cx: &Cx, countered: Target) -> bool {
+    match countered {
+        Target::Object(spell) => cx.s().stack.iter().any(|i| i.kind == StackKind::Spell && i.object == spell) && can_be_countered(cx, spell),
+        Target::Ability(serial) => cx
+            .s()
+            .stack
+            .iter()
+            .find(|i| i.kind != StackKind::Spell && i.serial == serial)
+            .is_some_and(|item| !crate::static_rules::ability_cant_be_countered(cx, item)),
+        _ => false,
+    }
+}
+
 /// Counters the items at `at` on the stack together (CR 701.6, 608.2c): what can't be countered stays (CR 101.2, 701.6a; a
 /// spell's own characteristics or a static ability's say so of an ability, `static_rules::ability_cant_be_countered`); a
 /// countered ability ceases to exist; the countered spells are announced as one batch and leave the stack for their owners'

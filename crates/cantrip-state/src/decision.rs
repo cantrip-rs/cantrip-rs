@@ -538,7 +538,10 @@ pub enum RequestKind {
     /// "... unless [a player] pays [cost]" (CR 118.12a). One payment of the whole cost, `total` mana and `life` life:
     /// activate mana abilities while there is mana to pay (CR 605.3a), pay once the pool covers the mana and the life
     /// total covers the life (CR 118.3, 119.4), or decline. `question` is the card's words for what paying does, with
-    /// `{cost}` and `{subject}` where the cost and the subject's name go; its verb is what the bots read it by.
+    /// `{cost}` and `{subject}` where the cost and the subject's name go, as they stand at this ask; its verb is what the bots
+    /// read it by. `payment` is the payment's own question, the same at every ask of one payment however its words are
+    /// chosen afresh at each (a counter-unless question once the spell has become counterable while it is paid,
+    /// `cantrip_api::Wording`): what tells one payment from the next of the same source and subject.
     /// `remaining` is the mana the pool does not cover yet, and `life_payable` whether the life total still covers the
     /// life (false once a mana ability has cost the life the payment needed). `x` is the X chosen so far when the cost is
     /// "{X}" and the payer chooses X as they pay it ("you may pay {X}", CR 107.3f): `total` is then the cost at that X (its
@@ -570,6 +573,7 @@ pub enum RequestKind {
         life: u32,
         life_payable: bool,
         question: &'static Question,
+        payment: &'static Question,
         options: Vec<ActionOption>,
         x: Option<u32>,
         x_most: Option<u32>,

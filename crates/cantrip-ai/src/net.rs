@@ -585,6 +585,7 @@ mod guard_tests {
                 life: 0,
                 life_payable: true,
                 question: &Q,
+                payment: &Q,
                 options: vec![
                     option(ActionKind::PayCost, a),
                     option(ActionKind::DeclineCost, a),

@@ -4048,6 +4048,10 @@ impl cantrip_api::Game for Cx<'_> {
         resolve::counter_items(self, items)
     }
 
+    fn can_be_countered(&self, countered: Target) -> bool {
+        resolve::would_counter(self, countered)
+    }
+
     fn reveal(&mut self, player: PlayerId, cards: &[ObjectId]) {
         for &card in cards {
             self.emit(Event::Revealed { player, card });
@@ -4072,6 +4076,14 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn may_pay(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: Cost, question: &'static Question) -> Result<bool, Suspend> {
         actions::may_pay(self, payer, source, subject, &cost, question).map_err(|_| Suspend)
+    }
+
+    fn may_pay_worded(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: Cost, wording: cantrip_api::Wording) -> Result<bool, Suspend> {
+        actions::may_pay(self, payer, source, subject, &cost, wording).map_err(|_| Suspend)
+    }
+
+    fn may_pay_x_worded(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: Cost, x: PayX, wording: cantrip_api::Wording) -> Result<Option<u32>, Suspend> {
+        actions::may_pay_x(self, payer, source, subject, &cost, x, wording).map_err(|_| Suspend)
     }
 
     fn may_pay_exiling(&mut self, payer: PlayerId, source: ObjectId, with: &[ObjectId], cost: Cost, question: &'static Question) -> Result<bool, Suspend> {

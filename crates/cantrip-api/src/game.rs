@@ -206,6 +206,45 @@ pub struct CastWay {
     pub mana_value: u32,
 }
 
+/// What a payment during a resolution says (`Game::may_pay_worded`, CR 118.12): its own `question`, or words chosen afresh
+/// at every ask from the game as it then stands. A mana ability activated while it is paid may change what declining does -
+/// sacrificing Frenzied Baloth to Ashnod's Altar makes the creature spell it kept from being countered counterable (CR 101.2,
+/// 605.3a) - and each ask says what is true then. `question` stays the payment's own at every ask, which tells this payment
+/// from another of the same source and subject (`RequestKind::UnlessPays::payment`).
+#[derive(Clone, Copy)]
+pub struct Wording {
+    /// The payment's own question: its words, unless `reword` chooses others.
+    pub question: &'static Question,
+    /// What the words are about and the function that chooses them at each ask, given the game, that and `question`.
+    pub reword: Option<(Target, fn(&dyn Game, Target, &'static Question) -> &'static Question)>,
+}
+
+impl Wording {
+    /// The same words at every ask.
+    pub const fn fixed(question: &'static Question) -> Self {
+        Wording { question, reword: None }
+    }
+
+    /// Words `reword` chooses at every ask from the game as it then stands, about `about`, with `question` the payment's own.
+    pub const fn chosen(question: &'static Question, about: Target, reword: fn(&dyn Game, Target, &'static Question) -> &'static Question) -> Self {
+        Wording { question, reword: Some((about, reword)) }
+    }
+
+    /// The words as the payment asks now.
+    pub fn words(&self, g: &dyn Game) -> &'static Question {
+        match self.reword {
+            Some((about, reword)) => reword(g, about, self.question),
+            None => self.question,
+        }
+    }
+}
+
+impl From<&'static Question> for Wording {
+    fn from(question: &'static Question) -> Self {
+        Wording::fixed(question)
+    }
+}
+
 /// Whether a spell or ability controlled by `causer` may cause `player` to discard, sacrifice or search, as `kind` says
 /// (CR 101.2): nothing on the battlefield forbids it. Judged when the effect would ask or move, so an impossible discard,
 /// sacrifice or search is not offered as a choice either.
@@ -2323,6 +2362,13 @@ pub trait Game: Query {
     /// abilities your opponents control"), Counterflux overloaded ("counter each spell you don't control"). What can't be
     /// countered stays (CR 101.2); returns how many were countered.
     fn counter_items(&mut self, items: &[(ObjectId, usize)]) -> u32;
+    /// Whether countering what `countered` names would counter it now (CR 101.2, 701.6a), judged as the counters above judge
+    /// it: a spell (`Target::Object`) on the stack that can't be countered stays - printed, given by a static ability, marked
+    /// as it was cast (Mistrise Village) or taken in by a resolved rule (Veil of Summer) - and so does an ability (a
+    /// `Target::Ability`, by its stack serial) a static ability keeps from being countered (Spider-Punk). False for what is no
+    /// longer on the stack. What a "counter it unless [they pay]" question says declining does is worded by it
+    /// (`intrinsic::counter_unless_question`).
+    fn can_be_countered(&self, countered: Target) -> bool;
     fn reveal(&mut self, player: PlayerId, cards: &[ObjectId]);
     /// Reveal objects until the current instruction is finished with them (CR 701.20a), including while it asks questions.
     /// Each successful call must be paired with `end_effect_reveal` once the revealed objects are no longer relevant.
@@ -2340,6 +2386,10 @@ pub trait Game: Query {
     /// the cost and the subject's name go), its verb what the bots read it by. Whether it was paid: "if they do" (CR
     /// 118.12) asks exactly that, not what the paid-for effect did.
     fn may_pay(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: crate::card::Cost, question: &'static Question) -> Result<bool, Suspend>;
+    /// `may_pay` whose words are chosen afresh each time the payment asks (`Wording`): a mana ability activated while it
+    /// is paid may change what declining does (sacrificing Frenzied Baloth to Ashnod's Altar makes the creature spell it
+    /// kept from being countered counterable), and the question says what is true then.
+    fn may_pay_worded(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: crate::card::Cost, wording: Wording) -> Result<bool, Suspend>;
     /// `may_pay` whose "exile it" (`Cost::exile_self`) is more than one object: `source` and `with`, every object a merged
     /// permanent became as it left the battlefield (CR 730.3c: the same action is taken on each). They are exiled together
     /// as that part is paid, and none of them pays another part of the cost (CR 118.3): collect evidence never exiles one
@@ -2359,6 +2409,8 @@ pub trait Game: Query {
     /// counters actually available, including fixed removals in the same cost; it asks for no mana abilities unless the
     /// cost also includes mana.
     fn may_pay_x(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: crate::card::Cost, x: crate::card::PayX, question: &'static Question) -> Result<Option<u32>, Suspend>;
+    /// `may_pay_x` whose words are chosen afresh each time the payment asks, as `may_pay_worded`'s are.
+    fn may_pay_x_worded(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, cost: crate::card::Cost, x: crate::card::PayX, wording: Wording) -> Result<Option<u32>, Suspend>;
     /// `may_pay` for a cost with a part whose size the payer sets as they pay it ("you may discard one or more land cards",
     /// `VariableCost::DiscardOneOrMore`): how many that part took, or `None` when the payer declined - the "that many" of a
     /// reflexive "when you do" (CR 603.12, `reflexive_trigger_counted`).

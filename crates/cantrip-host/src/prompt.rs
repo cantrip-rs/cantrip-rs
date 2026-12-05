@@ -1086,7 +1086,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 ..Default::default()
             })
         }
-        RequestKind::UnlessPays { source, subject, total, remaining, life, life_payable, question, options, x, x_most, times, removes, evidence } => PromptPayload::UnlessPaysPromptMessage(UnlessPaysPrompt {
+        RequestKind::UnlessPays { source, subject, total, remaining, life, life_payable, question, options, x, x_most, times, removes, evidence, .. } => PromptPayload::UnlessPaysPromptMessage(UnlessPaysPrompt {
             remaining_snow: remaining.snow,
             player,
             source: source_handle(game, handles, *source),
@@ -2061,7 +2061,7 @@ mod tests {
         let (game, hand) = game_with(&["Forest"]);
         let unless = |x: Option<u32>, x_most: Option<u32>, total: u32| Request { id: 1, player: PlayerId(0), may_cancel: false,
             kind: RequestKind::UnlessPays { source: hand[0], subject: hand[0], total: ManaCost { generic: total, ..ManaCost::ZERO },
-                remaining: ManaCost::ZERO, life: 0, life_payable: true, question: &ASK, options: Vec::new(), x, x_most, times: None,
+                remaining: ManaCost::ZERO, life: 0, life_payable: true, question: &ASK, payment: &ASK, options: Vec::new(), x, x_most, times: None,
                 removes: None, evidence: false } };
         let (payload, _) = prompt(&game, &unless(Some(2), Some(3), 2), &mut HandleSpace::new()).unwrap();
         let PromptPayload::UnlessPaysPromptMessage(p) = payload else { panic!("a payment") };

@@ -438,9 +438,12 @@ fn explore(game: &Game, serial: u32, settled: &dyn Fn(&Speculated<'_>) -> bool, 
         };
         // A payment met again in the same position, after the same answers before it began, goes the same way from here:
         // the order of mana abilities activated, an X raised and lowered again, an activation taken back (CR 605.3a, 733.1).
-        if let RequestKind::UnlessPays { source, subject, question, .. } = &request.kind {
-            let same = |kind: &Option<RequestKind>| matches!(kind, Some(RequestKind::UnlessPays { source: s, subject: t, question: q, .. })
-                if s == source && t == subject && std::ptr::eq(*q, *question));
+        // Its asks are told from another payment's of the same source and subject (Thrull Wizard's {B}, then its {3}) by the
+        // payment's own question, which stays the same at every ask even where its words change with what a mana ability
+        // did (`payment`, `Wording`): an answer to an earlier payment is an answer before this one began, never part of it.
+        if let RequestKind::UnlessPays { source, subject, payment, .. } = &request.kind {
+            let same = |kind: &Option<RequestKind>| matches!(kind, Some(RequestKind::UnlessPays { source: s, subject: t, payment: p, .. })
+                if s == source && t == subject && std::ptr::eq(*p, *payment));
             let began = given.iter().rposition(|(_, _, kind)| !same(kind)).map_or(0, |at| at + 1);
             // The chance outcomes met so far are replayed by every run from here, as the answers before the payment are.
             let before = hash_of(&(&branch.answers[..began], chance.chosen()));
