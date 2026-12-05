@@ -513,3 +513,11 @@ The copy is on no stack yet and is not what `Source` names (the spell copied, or
 so a client words the targets as the copy's: "Choose a new target for the copy of Lightning Bolt", "the copy of the
 activated ability of Goblin Bombardment", never as the original's. The text says so too: "Choose a new target for the copy,
 or none to keep the one it copied."
+
+**The zones a search searches.** Protocol 256 adds `Zones` (key 12) to `SearchLibraryPromptMessage`: the kinds of `Owner`'s
+zones searched (CR 701.23a), in the order `Library` lists their cards - `["Library"]` for most searches;
+`["Graveyard","Hand","Library"]` for "search target opponent's graveyard, hand, and library" (Necromentia, Deadly Cover-Up);
+`["Sideboard","Library"]` for "your library and/or outside the game" (Turtles Forever); and without `Library` when the library
+search can't be made (Ashiok, Dream Render), only the other zones then being searched. A zone searched is named even when
+it holds no card, so the client titles the search by the zones searched ("Search Bot2's graveyard, hand and library"),
+never by the cards it happens to list. The request's `RequestKind::SearchLibrary` carries them as `zones`.

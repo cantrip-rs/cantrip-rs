@@ -398,6 +398,65 @@ public sealed class WordingTests
         Assert.Contains("Opponent's library", heading, StringComparison.Ordinal);
         Assert.Contains("to go to exile", heading, StringComparison.Ordinal);
         Assert.DoesNotContain("your hand", heading, StringComparison.Ordinal);
+        // The library alone: no card needs to say which zone it is in.
+        Assert.DoesNotContain("(in ", chooser.Asked[0].Choices[0], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_search_of_a_graveyard_hand_and_library_names_the_zones_and_where_each_card_is()
+    {
+        // The Stone Brain, Necromentia: one search of the opponent's three zones, and where a card is found can matter (a
+        // card is drawn for each exiled from the hand).
+        var chooser = new ScriptedChooser([0]);
+
+        new Decisions(chooser).Answer(
+            Seated(
+                In(Card(5, "Ornithopter", "{0}"), ZoneKindView.Graveyard, Them),
+                In(Card(6, "Ornithopter", "{0}"), ZoneKindView.Hand, Them),
+                In(Card(7, "Ornithopter", "{0}"), ZoneKindView.Library, Them)),
+            new SearchLibraryPromptMessage
+            {
+                Player = Me,
+                Owner = Them,
+                Count = 4,
+                CountKind = CountKindView.UpTo,
+                Library = [Handle(5), Handle(6), Handle(7)],
+                Verdict = new() { Addable = [Handle(5), Handle(6), Handle(7)] },
+                Destination = SearchDestinationView.Exile,
+                Zones = [ZoneKindView.Graveyard, ZoneKindView.Hand, ZoneKindView.Library],
+            });
+
+        Question asked = chooser.Asked[0];
+        Assert.Contains("searching Opponent's graveyard, hand and library", asked.Heading, StringComparison.Ordinal);
+        Assert.EndsWith("(in Opponent's graveyard)", asked.Choices[0], StringComparison.Ordinal);
+        Assert.EndsWith("(in Opponent's hand)", asked.Choices[1], StringComparison.Ordinal);
+        Assert.EndsWith("(in Opponent's library)", asked.Choices[2], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_card_found_outside_the_game_says_so()
+    {
+        // Turtles Forever: "Search your library and/or outside the game".
+        var chooser = new ScriptedChooser([0]);
+
+        new Decisions(chooser).Answer(
+            Seated(In(Card(5, "Leonardo", "{2}"), ZoneKindView.Sideboard, Me), In(Card(6, "Raphael", "{2}"), ZoneKindView.Library, Me)),
+            new SearchLibraryPromptMessage
+            {
+                Player = Me,
+                Owner = Me,
+                Count = 4,
+                CountKind = CountKindView.UpTo,
+                Library = [Handle(5), Handle(6)],
+                Verdict = new() { Addable = [Handle(5), Handle(6)] },
+                Destination = SearchDestinationView.Hand,
+                Zones = [ZoneKindView.Sideboard, ZoneKindView.Library],
+            });
+
+        Question asked = chooser.Asked[0];
+        Assert.Contains("searching your library and outside the game", asked.Heading, StringComparison.Ordinal);
+        Assert.EndsWith(" (outside the game)", asked.Choices[0], StringComparison.Ordinal);
+        Assert.EndsWith("(in your library)", asked.Choices[1], StringComparison.Ordinal);
     }
 
     [Fact]

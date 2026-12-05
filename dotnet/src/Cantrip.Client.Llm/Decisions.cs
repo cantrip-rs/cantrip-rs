@@ -1706,11 +1706,20 @@ public sealed class Decisions
             return prompt.Default();
         }
 
-        string library = prompt.Owner == 0 || prompt.Owner == client.Seat ? "your library" : $"{GameText.Whose(client, prompt.Owner)} library";
+        // The zones searched, as the host names them: the library, or with it the graveyard and hand of the same instruction
+        // (Necromentia), or those alone when the library can't be searched.
+        string whose = GameText.Whose(client, prompt.Owner == 0 ? client.Seat : prompt.Owner);
+        string zones = SearchPresentation.Zones(whose, prompt.Zones);
+        // Searching several zones, each card says which it is in: where a card is found can matter (a card drawn for each
+        // exiled from the hand).
+        string InZone(ViewHandle card) =>
+            prompt.Zones.Count <= 1 || client.Object(card) is not { } shown ? string.Empty
+            : shown.Zone == ZoneKindView.Sideboard ? " (outside the game)"
+            : $" (in {SearchPresentation.Zones(whose, [shown.Zone])})";
 
         IReadOnlyList<int> picks = Many(new Question
         {
-            Heading = $"You are searching {library} for {(prompt.AnyNumber ? $"any number of {Noun(prompt.Kind, 2)}" : count == 1 ? $"{Noun(prompt.Kind, 1)}" : $"{count} {Noun(prompt.Kind, 2)}")}, "
+            Heading = $"You are searching {zones} for {(prompt.AnyNumber ? $"any number of {Noun(prompt.Kind, 2)}" : count == 1 ? $"{Noun(prompt.Kind, 1)}" : $"{count} {Noun(prompt.Kind, 2)}")}, "
                 + (prompt.Destination switch
                 {
                     SearchDestinationView.Found => "and what becomes of it is decided once it is found. What do you take?",
@@ -1720,7 +1729,7 @@ public sealed class Decisions
                 }),
             Note = (prompt.Optional ? "You may find nothing, which shuffles the library and takes nothing." : string.Empty)
                 + (prompt.Words.Count > 0 ? $" The cards found must also be {string.Join(" and ", prompt.Words)}; pick them in the order you want them most." : string.Empty),
-            Choices = [.. prompt.Verdict.Addable.Select(card => GameText.Named(client, card))],
+            Choices = [.. prompt.Verdict.Addable.Select(card => GameText.Named(client, card) + InZone(card))],
             Picks = count,
             UpTo = prompt.Optional,
         });

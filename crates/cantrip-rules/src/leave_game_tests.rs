@@ -631,7 +631,7 @@ fn every_kind_of_question_listed_before_a_concession_loses_what_left() {
     let options = vec![ActionOption::on(ActionKind::ActivateAbility, mine, 0), ActionOption::on(ActionKind::ActivateAbility, theirs, 0)];
     let Ok(RequestKind::Priority { options: left }) = filter(RequestKind::Priority { options }) else { panic!() };
     assert_eq!(left.iter().map(|o| o.source).collect::<Vec<_>>(), vec![Some(mine)]);
-    let search = RequestKind::SearchLibrary { source, library: both.clone(), rule: Box::new(Selection::new(Count::Exactly(2))), destination: SearchDestination::Hand };
+    let search = RequestKind::SearchLibrary { source, library: both.clone(), rule: Box::new(Selection::new(Count::Exactly(2))), destination: SearchDestination::Hand, zones: ZoneKinds::of(&[ZoneKind::Library]) };
     let Ok(RequestKind::SearchLibrary { library, rule, .. }) = filter(search) else { panic!() };
     assert_eq!((library, rule.count), (vec![mine], Count::AsManyAsCan(2)));
     let divided = |optional| RequestKind::ChooseDividedTargets { source, candidates: vec![Target::Object(theirs), Target::Player(P3)], total: 2, max_targets: 2, optional, trigger: None };

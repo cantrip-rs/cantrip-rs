@@ -1286,6 +1286,10 @@ pub struct SearchLibraryPrompt {
     /// The rule's verdict on finding nothing yet: whether that is an answer, and which cards may be picked first. Every pick
     /// after is asked of the host (`Check`).
     pub verdict: SelectionVerdictView,
+    /// The kinds of `owner`'s zones searched, in the order `library` lists their cards (CR 701.23a): `Library` alone for most
+    /// searches; the graveyard and hand before it for "search [their] graveyard, hand, and library"; without it when the
+    /// library search can't be made. A zone searched is named even when it holds no card.
+    pub zones: Vec<ZoneKindView>,
 }
 
 /// How a choice of cards counts them (`Count`): exactly `Count`, up to it, any number, or `Count` unless fewer can be found.

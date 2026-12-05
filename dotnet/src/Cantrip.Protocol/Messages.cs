@@ -3959,7 +3959,7 @@ public interface IGameTransport : IDisposable
 }
 
 /// <summary>
-/// This client is searching its own library (CR 701.19).
+/// This client is searching a library, and with it any other zones the same instruction searches (CR 701.23).
 /// <para>
 /// The only message that carries a library's contents, and only ever to its owner while the search is outstanding.
 /// Afterwards the server drops their handles, so the order after the shuffle cannot be matched against what was seen.
@@ -3975,7 +3975,10 @@ public sealed class SearchLibraryPromptMessage : PromptPayload, ISelectionPrompt
     [Key(1)]
     public int Count { get; set; }
 
-    /// <summary>The whole library, which the searcher sees, in the order the search lists it.</summary>
+    /// <summary>
+    /// The whole library, which the searcher sees, in the order the search lists it; after the cards of the other zones in
+    /// <see cref="Zones"/>, which the searcher sees too.
+    /// </summary>
     [Key(3)]
     public List<ViewHandle> Library { get; set; } = [];
 
@@ -4008,6 +4011,14 @@ public sealed class SearchLibraryPromptMessage : PromptPayload, ISelectionPrompt
     /// </summary>
     [Key(11)]
     public SelectionVerdictView Verdict { get; set; } = new();
+
+    /// <summary>
+    /// The kinds of <see cref="Owner"/>'s zones searched, in the order <see cref="Library"/> lists their cards (CR 701.23a):
+    /// the library alone for most searches; the graveyard and hand before it for "search [their] graveyard, hand, and
+    /// library"; without it when the library search can't be made. A zone searched is named even when it holds no card.
+    /// </summary>
+    [Key(12)]
+    public List<ZoneKindView> Zones { get; set; } = [ZoneKindView.Library];
 
     [IgnoreMember]
     public IReadOnlyList<ViewHandle> Candidates => Library;

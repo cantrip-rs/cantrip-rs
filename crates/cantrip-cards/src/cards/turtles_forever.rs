@@ -20,11 +20,14 @@ const LEGENDARY: Part = part(&(legendary as SelectFn), 0, "legendary");
 /// search was made). A library card moves to the hand; one from outside the game comes in from there (CR 400.11b).
 fn search_reveal_and_split(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let library = if g.may_search(you, you) { searched_cards(g, you) } else { Vec::new() };
+    let may_search = g.may_search(you, you);
+    let library = if may_search { searched_cards(g, you) } else { Vec::new() };
     let outside = g.outside_the_game(you);
     let rule = creature_cards(up_to(4)).with(LEGENDARY).with(DIFFERENT_NAMES);
     let shown: Vec<ObjectId> = outside.iter().copied().chain(library).collect();
-    let request = RequestKind::SearchLibrary { source: item.object, library: shown, rule: Box::new(rule), destination: SearchDestination::Hand };
+    // The player is told what they search: the cards they own outside the game, and the library unless it can't be searched.
+    let zones = if may_search { ZoneKinds::of(&[ZoneKind::Sideboard, ZoneKind::Library]) } else { ZoneKinds::of(&[ZoneKind::Sideboard]) };
+    let request = RequestKind::SearchLibrary { source: item.object, library: shown, rule: Box::new(rule), destination: SearchDestination::Hand, zones };
     let found = if let Answer::Cards(cards) = g.ask(you, request)? { cards } else { Vec::new() };
     g.searched(you, you);
     g.reveal(you, &found);

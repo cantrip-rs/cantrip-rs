@@ -2143,67 +2143,26 @@ public sealed partial class MainPage
     /// <summary>Whether a library search shows only the cards it can take (the choice window's "Show only valid choices").</summary>
     private bool _searchValidOnly = true;
 
-    /// <summary>A library search (CR 701.19), in the choice window, since a library is not on the board.</summary>
+    /// <summary>
+    /// A library search (CR 701.23), in the choice window, since a library is not on the board; with it the other zones the
+    /// same instruction searches, whose cards the window shows first.
+    /// </summary>
     private void FillSearch(GameClient client, SearchLibraryPromptMessage prompt)
     {
-        // Whose library: the searcher's own, or another player's (Deadly Cover-Up searches its owner's), named so the
-        // player never reads "your library" of someone else's.
-        string owner = prompt.Owner == 0 || prompt.Owner == client.Seat
-            ? "your"
-            : $"{client.View?.Players.FirstOrDefault(player => player.Seat == prompt.Owner)?.Name ?? $"seat {prompt.Owner}"}'s";
-        string library = $"{owner} library";
-        string title = $"Search {library}";
-        string destination = prompt.Destination switch
-        {
-            SearchDestinationView.TopOfLibrary => $"to put on top of {library}",
-            SearchDestinationView.Graveyard => $"to put into {owner} graveyard",
-            SearchDestinationView.Battlefield => "to put onto the battlefield",
-            SearchDestinationView.BattlefieldTapped => "to put onto the battlefield tapped",
-            SearchDestinationView.CastFree => "to cast without paying its mana cost",
-            SearchDestinationView.Found => string.Empty,
-            SearchDestinationView.LandTappedElseHand => $"a land card to put onto the battlefield tapped, any other into {owner} hand",
-            SearchDestinationView.Exile => "to exile",
-            SearchDestinationView.ExileFaceDown => "to exile face down",
-            SearchDestinationView.Cast => "to cast as the effect resolves",
-            _ => $"to put into {owner} hand",
-        };
-        string take = prompt.Destination switch
-        {
-            SearchDestinationView.Exile or SearchDestinationView.ExileFaceDown => "Exile",
-            SearchDestinationView.Cast or SearchDestinationView.CastFree => "Cast",
-            SearchDestinationView.Battlefield or SearchDestinationView.BattlefieldTapped => "Put onto the battlefield",
-            _ => "Take",
-        };
-
-        // Where they go, said after the cards; a search that says only what it looks for (Transmute Artifact) says what follows,
-        // and one whose card goes one of two ways by its type (Archdruid's Charm) says both.
-        string what = prompt.Destination switch
-        {
-            SearchDestinationView.Found => "  ·  what becomes of it is decided once it is found",
-            SearchDestinationView.LandTappedElseHand => $"  ·  {destination}",
-            _ => $" {destination}",
-        };
-
-        // The cards it looks for, as its rule words them: "a basic land card", "up to 2 cards with different names".
-        string noun = prompt.Kind.Length > 0 ? $"{prompt.Kind} card" : "card";
-        string asks = string.Concat(prompt.Words.Select(words => " " + words));
-        Prompt(
-            title,
-            prompt.Count == 1
-                ? $"Choose {("aeiou".Contains(noun[0], StringComparison.OrdinalIgnoreCase) ? "an" : "a")} {noun}{asks}{what}  ·  {_picked.Count} chosen"
-                : prompt.AnyNumber
-                ? $"Choose any number of {noun}s{asks}{what}  ·  {_picked.Count} chosen"
-                : $"Choose {(prompt.Optional ? "up to " : string.Empty)}{prompt.Count} {noun}s{asks}{what}  ·  {_picked.Count} chosen");
+        SearchPresentation model = SearchPresentation.Describe(client, prompt, _picked.Count);
+        string title = model.Title;
+        Prompt(title, model.Detail);
 
         // The cards the search may find at all, and what the rules say of the ones picked so far: which may join them, and
         // whether they are an answer - asked of the host as the picks change.
         HashSet<int> eligible = [.. prompt.Verdict.Addable.Select(card => card.Value)];
         SelectionVerdictView? judged = CardChoicePresentation.Judged(client, prompt, _picked);
         HashSet<int> addable = [.. (judged?.Addable ?? []).Select(card => card.Value)];
+        // A search that can find nothing is only a look through the cards, so it shows them all.
         List<ObjectView> shown =
         [
             .. prompt.Library
-                .Where(card => !_searchValidOnly || eligible.Contains(card.Value))
+                .Where(card => model.FindsNothing || !_searchValidOnly || eligible.Contains(card.Value))
                 .Select(client.Object)
                 .OfType<ObjectView>(),
         ];
@@ -2222,7 +2181,7 @@ public sealed partial class MainPage
 
         if (shown.Count == 0)
         {
-            ShowChoicesEmpty($"Nothing in {library} can be taken.");
+            ShowChoicesEmpty(model.Empty);
         }
 
         foreach (CardGroup group in groups)
@@ -2247,13 +2206,14 @@ public sealed partial class MainPage
             }
         }
 
+        // A search that can find nothing is a look through the zones, which one button finishes.
         AddButton(
-            _picked.Count == 0 ? take : _picked.Count == 1 ? $"{take} 1 card" : $"{take} {_picked.Count} cards",
+            model.Confirm,
             () => Send(client, new CardsChosenAnswer { Cards = [.. _picked.Select(h => new ViewHandle(h))] }),
-            enabled: (_picked.Count > 0 || !prompt.Optional) && judged?.Complete == true,
+            enabled: (_picked.Count > 0 || !prompt.Optional || model.FindsNothing) && judged?.Complete == true,
             primary: true);
 
-        if (prompt.Optional)
+        if (prompt.Optional && !model.FindsNothing)
         {
             // CR 701.23b: a search for a stated quality may fail to find.
             AddButton("Take nothing", () => Send(client, new CardsChosenAnswer()));

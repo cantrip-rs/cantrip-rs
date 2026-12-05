@@ -1725,7 +1725,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 may_shuffle: *may_shuffle,
             })
         }
-        RequestKind::SearchLibrary { source, library, rule, destination } => {
+        RequestKind::SearchLibrary { source, library, rule, destination, zones } => {
             let _ = source;
             // Whose library it is: the cards in it are all its owner's.
             let owner = library.first().map_or(request.player, |c| game.state.obj(*c).owner);
@@ -1752,6 +1752,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                     SearchDestination::LandTappedElseHand => SearchDestinationView::LandTappedElseHand,
                 },
                 owner: seat(owner),
+                zones: searched_zones(*zones),
             })
         }
         RequestKind::OrderReplacementOccurrences { occurrences } => {
@@ -1855,6 +1856,22 @@ fn count_kind_view(count: Count) -> CountKindView {
         Count::AnyNumber => CountKindView::AnyNumber,
         Count::AsManyAsCan(_) => CountKindView::AsManyAsCan,
     }
+}
+
+/// The kinds of zone a search searched (CR 701.23a), in the order its cards are listed: the other zones of the instruction
+/// first, the library last.
+fn searched_zones(zones: ZoneKinds) -> Vec<ZoneKindView> {
+    const ORDER: [ZoneKind; 8] = [
+        ZoneKind::Graveyard,
+        ZoneKind::Hand,
+        ZoneKind::Exile,
+        ZoneKind::Battlefield,
+        ZoneKind::Stack,
+        ZoneKind::Command,
+        ZoneKind::Sideboard,
+        ZoneKind::Library,
+    ];
+    ORDER.into_iter().filter(|&kind| zones.contains(kind)).map(zone_kind_view).collect()
 }
 
 /// The number a caption says of a count: its own, for "as many as can be found" no more than can be, and for "any number"
@@ -2056,6 +2073,32 @@ mod tests {
         assert!(!p.choosing_x);
         assert_eq!((p.most_x, p.total.as_str()), (None, "{2}"));
         assert!(!serde_json::to_string(&p).unwrap().contains("MostX"));
+    }
+    /// A search says the zones it searches (CR 701.23a), in the order it lists their cards, the library last, and names one
+    /// that holds no card: "search their graveyard, hand, and library" with an empty graveyard is still a search of it.
+    #[test]
+    fn a_search_sends_the_zones_it_searches_in_the_order_it_lists_them() {
+        let (game, hand) = game_with(&["Forest"]);
+        let seat = game.state.seats().next().expect("a seat");
+        let zones_of = |zones: ZoneKinds| {
+            let request = Request { id: 1, player: seat, may_cancel: false,
+                kind: RequestKind::SearchLibrary { source: hand[0], library: hand.clone(), rule: Box::new(Selection::new(Count::UpTo(1))),
+                    destination: SearchDestination::Exile, zones } };
+            let (payload, _) = prompt(&game, &request, &mut HandleSpace::new()).unwrap();
+            let PromptPayload::SearchLibraryPromptMessage(p) = payload else { panic!("a search") };
+            let json = serde_json::to_value(&p).unwrap()["Zones"].clone();
+            (p.zones, json)
+        };
+        let (library, json) = zones_of(ZoneKinds::of(&[ZoneKind::Library]));
+        assert_eq!(library, vec![ZoneKindView::Library]);
+        assert_eq!(json, serde_json::json!(["Library"]));
+        let (three, _) = zones_of(ZoneKinds::of(&[ZoneKind::Library, ZoneKind::Hand, ZoneKind::Graveyard]));
+        assert_eq!(three, vec![ZoneKindView::Graveyard, ZoneKindView::Hand, ZoneKindView::Library]);
+        // The library search could not be made: only the other zones were searched.
+        let (forbidden, _) = zones_of(ZoneKinds::of(&[ZoneKind::Graveyard, ZoneKind::Hand]));
+        assert_eq!(forbidden, vec![ZoneKindView::Graveyard, ZoneKindView::Hand]);
+        let (outside, _) = zones_of(ZoneKinds::of(&[ZoneKind::Sideboard, ZoneKind::Library]));
+        assert_eq!(outside, vec![ZoneKindView::Sideboard, ZoneKindView::Library]);
     }
     #[test]
     fn wide_number_small_range_control_retains_the_modes_wire_shape() {

@@ -1,0 +1,62 @@
+# Browser
+# Settle the Wreckage with nothing exiled: "That player may search their library for that many basic land cards" with that many
+# zero (CR 608.2c). Bot1 accepts and searches for zero cards, which is a look through its whole library (CR 701.23a) and finds
+# nothing: its page says so - the search can find no card, look through the library, then finish - rather than "Choose up to
+# 0 cards", and one button finishes it.
+# The position is that of settle-the-wreckage-with-no-attackers-exiles-nothing-and-still-asks-to-search: Bot2 attacks with its
+# own Ornithopter and casts Settle the Wreckage on Bot1, whose two Ornithopters are not attacking.
+
+[Bot1 Deck]
+Ornithopter
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+Overgrown Tomb
+Forest
+Forest
+Island x6
+
+[Bot2 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Jet
+Settle the Wreckage
+Ornithopter
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Settle the Wreckage.Cast(Bot1)
+Bot1.Accept
+? Client.Bot1.Prompt.Title = Search your library
+? Client.Bot1.Prompt.Detail = It can find no cards  ·  look through your library, then finish the search
+? Client.Bot1.Button.Finish the search.Enabled = true
+? Client.Bot1.Button.Take nothing.Enabled = absent
+Bot1.Search()
+[Bot2.Main2]
+
+[Expect]
+Bot1.Shuffles = 1
+Exile.Count = 0
+Bot1.Battlefield = Ornithopter; Ornithopter
+Bot1.Library.Count = 9
+Bot2.Graveyard = Settle the Wreckage

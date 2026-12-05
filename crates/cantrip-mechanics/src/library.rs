@@ -23,16 +23,21 @@ pub fn searched_cards(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
 /// asked or found and no search is recorded, and the caller's "then shuffle" still shuffles (Ashiok, Dream Render's
 /// ruling). What becomes of the cards, and the shuffle, are the caller's.
 pub fn search(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: ObjectId, destination: SearchDestination, rule: Selection) -> Result<Vec<ObjectId>, Suspend> {
-    search_with(g, searcher, owner, source, destination, rule, Vec::new())
+    search_with(g, searcher, owner, source, destination, rule, &[])
 }
 
-/// `search`, the cards `also` shown with the library's and chosen from with them: a search of other zones in the same
-/// instruction (CR 701.23a), such as the searcher's own hand (`search_zone_and_or_library`) or another player's graveyard
-/// and hand (`exile_named_from_graveyard_hand_and_library`). Those zones are searched even when the library search can't be
-/// made (`Game::may_search`), the library then left out - of the cards shown and of the cards `rule` lists as eligible
-/// alike, so no card of the library is named anywhere in the question (its objects are shown to the searcher).
-fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: ObjectId, destination: SearchDestination, mut rule: Selection, also: Vec<ObjectId>) -> Result<Vec<ObjectId>, Suspend> {
+/// `search`, the cards of the zones `also` (`owner`'s, CR 701.23a: one instruction searches one player's zones) shown with
+/// the library's and chosen from with them: a search of other zones in the same instruction, such as the searcher's own
+/// hand (`search_zone_and_or_library`) or another player's graveyard and hand
+/// (`exile_named_from_graveyard_hand_and_library`). Those zones are searched even when the library search can't be made
+/// (`Game::may_search`), the library then left out - of the cards shown, of the cards `rule` lists as eligible and of the
+/// zones the searcher is told are searched alike, so no card of the library is named anywhere in the question (its objects
+/// are shown to the searcher).
+fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: ObjectId, destination: SearchDestination, mut rule: Selection, also: &[Zone]) -> Result<Vec<ObjectId>, Suspend> {
     let may_search = g.may_search(searcher, owner);
+    let also_zones = also.iter().fold(ZoneKinds::NONE, |kinds, zone| kinds.with(zone.kind()));
+    let zones = if may_search { also_zones.with(ZoneKind::Library) } else { also_zones };
+    let also: Vec<ObjectId> = also.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).collect();
     let library: Vec<ObjectId> = if may_search {
         also.into_iter().chain(searched_cards(g, owner)).collect()
     } else {
@@ -45,7 +50,7 @@ fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: Ob
     let found = if library.is_empty() {
         Vec::new()
     } else {
-        match g.ask(searcher, RequestKind::SearchLibrary { source, library, rule: Box::new(rule), destination })? {
+        match g.ask(searcher, RequestKind::SearchLibrary { source, library, rule: Box::new(rule), destination, zones })? {
             Answer::Cards(cards) => cards,
             _ => Vec::new(),
         }
@@ -163,11 +168,11 @@ pub fn search_zone_and_or_library(
     ask: &'static Question,
     rule: Selection,
 ) -> Result<(Vec<ObjectId>, bool), Suspend> {
-    let cards: Vec<ObjectId> = zones.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).collect();
     if ask_may_search(g, player, source, ask)? {
-        let found = search_with(g, player, player, source, destination, rule, cards)?;
+        let found = search_with(g, player, player, source, destination, rule, zones)?;
         return Ok((found, true));
     }
+    let cards: Vec<ObjectId> = zones.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).collect();
     // A hidden zone (the hand) with a card in it is searched even when no card there fits: skipped, it would tell the other
     // seats there is one (CR 400.2).
     let hidden = zones.iter().any(|zone| zone.kind().is_hidden());
@@ -316,11 +321,11 @@ fn exile_named_from_graveyard_hand_and_library(
     count: crate::select::Count,
     named: impl Fn(&dyn Query, ObjectId) -> bool,
 ) -> Result<u32, Suspend> {
-    let graveyard_and_hand: Vec<ObjectId> = g.state().zone(Zone::graveyard(owner)).iter().chain(g.state().zone(Zone::hand(owner))).copied().collect();
-    let shown: Vec<ObjectId> = graveyard_and_hand.iter().copied().chain(searched_cards(g, owner)).collect();
+    let graveyard_and_hand = [Zone::graveyard(owner), Zone::hand(owner)];
+    let shown: Vec<ObjectId> = graveyard_and_hand.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).chain(searched_cards(g, owner)).collect();
     let eligible: Vec<ObjectId> = shown.iter().copied().filter(|&c| named(g, c)).collect();
     let rule = Selection::listed(count, &shown, eligible);
-    let found = search_with(g, searcher, owner, source, SearchDestination::Exile, rule, graveyard_and_hand)?;
+    let found = search_with(g, searcher, owner, source, SearchDestination::Exile, rule, &graveyard_and_hand)?;
     let from_hand: Vec<bool> = found.iter().map(|&c| g.obj(c).zone == Zone::hand(owner)).collect();
     let moves: Vec<(ObjectId, Zone)> = found.iter().map(|&c| (c, Zone::exile(g.obj(c).owner))).collect();
     let moved = g.move_together(&moves, MoveReason::Exile);

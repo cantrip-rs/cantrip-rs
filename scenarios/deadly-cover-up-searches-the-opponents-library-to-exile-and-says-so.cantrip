@@ -3,7 +3,7 @@
 # a choice of additional costs; the card exiled from an opponent's graveyard is a card to exile; and the search of Bot2's
 # graveyard, hand and library, one search of the three zones, is "any number of cards" to exile (the rules text's own words) in
 # Bot2's zones, not Bot1's own library into its hand, which is what the search used to say ("search your library ... into your
-# hand").
+# hand"), and its title names the three zones searched, not the library alone.
 # Bot2 casts three Ornithopters (all free), so after one is exiled two remain in its graveyard and two are left in its library.
 # Bot2's hand, four Islands with no Ornithopter, is searched too, in the same search: shown to Bot1 whole (CR 701.23a), none of
 # it to be found.
@@ -55,7 +55,7 @@ Bot1.Choose(Griselbrand)
 Bot1.Pass
 ? Client.Bot1.Prompt.Title = Deadly Cover-Up: choose a card to exile
 Bot1.Choose(Ornithopter)
-? Client.Bot1.Prompt.Title = Search Bot2's library
+? Client.Bot1.Prompt.Title = Search Bot2's graveyard, hand and library
 ? Client.Bot1.Prompt.Detail = Choose any number of cards to exile  ·  0 chosen
 ! Bot1.Search(Bot2.Hand.Island)
 Bot1.Search(Bot2.Graveyard.Ornithopter; Bot2.Library.Ornithopter; Bot2.Library.Ornithopter)

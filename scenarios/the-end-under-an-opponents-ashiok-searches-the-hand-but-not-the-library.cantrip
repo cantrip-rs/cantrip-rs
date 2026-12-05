@@ -1,3 +1,4 @@
+# Browser
 # The End exiles Bot1's own Ornithopter, so "its controller's graveyard, hand, and library" are Bot1's, searched by Bot1, while
 # Bot2 controls Ashiok, Dream Render ("Spells and abilities your opponents control can't cause their controller to search their
 # library"). The library part of the one search is not made: no search of a library happens, so Bot2's Wan Shi Tong, Librarian
@@ -5,6 +6,7 @@
 # search is forbidden) and its Ornithopter exiled, Bot1 shuffles all the same (the ruling: "your opponents shuffle their
 # libraries even though they can't search"), then draws a card for the one from its hand. Bot1 is at 5 life, so The End costs
 # {B}{B} (Mox Jet and a Swamp). The shuffle keeps the library's order, so the card drawn is the Island over the Ornithopter.
+# Bot1's page titles the search by the zones searched, the graveyard (empty) and the hand, not the library it can't search.
 
 [Life]
 Bot1: 5
@@ -55,6 +57,7 @@ Bot1.Battlefield.Swamp.Activate
 Bot1.Hand.The End.Cast(Bot1.Battlefield.Ornithopter)
 Bot1.Pass
 Bot2.Pass
+? Client.Bot1.Prompt.Title = Search your graveyard and hand
 Bot1.Search(Bot1.Hand.Ornithopter)
 [Bot1.Main2]
 

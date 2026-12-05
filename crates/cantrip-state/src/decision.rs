@@ -712,8 +712,12 @@ pub enum RequestKind {
     DistributeCards { source: ObjectId, cards: Vec<ObjectId>, destinations: Vec<Destination>, may_shuffle: bool },
     /// Search a library (CR 701.23): `library` is the whole library, which the searcher sees, and `rule` which sets of its
     /// cards the search may find (`Selection`: how many, of what quality, CR 701.23b). `destination` is where the searcher
-    /// is told the cards found are going; whose library it is, is the owner of the cards in `library`.
-    SearchLibrary { source: ObjectId, library: Vec<ObjectId>, rule: Box<Selection>, destination: SearchDestination },
+    /// is told the cards found are going; whose library it is, is the owner of the cards in `library`. `zones` are the kinds
+    /// of that player's zones searched, for the searcher to be told (CR 701.23a): the library alone for most searches; with
+    /// it the zones the same instruction searches (a graveyard and hand, the cards owned outside the game), whose cards
+    /// `library` lists first; and those zones alone when the library search can't be made (`Game::may_search`). A zone
+    /// searched is named even when it holds no card.
+    SearchLibrary { source: ObjectId, library: Vec<ObjectId>, rule: Box<Selection>, destination: SearchDestination, zones: ZoneKinds },
     /// Which of several replacement effects applies to an event first (CR 616.1), asked of the affected player:
     /// `sources` are the objects whose effects apply and `hints` say what each does, in the order they are offered.
     /// `subject` is the object the event is about, if it is about one; `life`, for an event that changes the affected

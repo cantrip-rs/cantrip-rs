@@ -950,6 +950,7 @@ pub(crate) fn ask_of(
             library,
             rule,
             destination,
+            ..
         } => {
             source = r(*s);
             let (eligible, count, optional, _) = selection(game, request, rule);
