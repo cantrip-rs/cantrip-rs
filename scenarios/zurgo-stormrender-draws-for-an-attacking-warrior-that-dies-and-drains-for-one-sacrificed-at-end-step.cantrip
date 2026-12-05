@@ -1,0 +1,85 @@
+# Zurgo Stormrender: Mobilize 1 (CR 702.181a), and "Whenever a creature token you control leaves the battlefield, draw a card
+# if it was attacking. Otherwise, each opponent loses 1 life." Whether the token was attacking is read as it last was on the
+# battlefield (CR 603.10a, 506.4). Zurgo is cast for exactly {R}{W}{B} from three Moxen, the pool empty after.
+# Turn 3: Zurgo and Memnite attack; mobilize makes one tapped and attacking Warrior. Bot2's two Goblin tokens block the
+# Warrior and Memnite, and all four 1/1s die. The Warrior was attacking: Bot1 draws one card, and Bot2 loses no life beyond
+# Zurgo's 3 (20 -> 17). Memnite is not a token and Bot2's Goblins are not Bot1's: neither sets the ability off.
+# Turn 5: Zurgo attacks alone, its Warrior is unblocked (17 -> 13), and the Warrior is sacrificed at the beginning of the end
+# step, when combat is over and it is no longer attacking: Bot2 loses 1 life (13 -> 12) and Bot1 draws nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Zurgo Stormrender
+Memnite
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Dragon Fodder
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zurgo Stormrender.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zurgo Stormrender > Bot2; Memnite > Bot2)
+? Bot1.Battlefield.Zurgo Stormrender.Power = 3
+? Bot1.Battlefield.Zurgo Stormrender.Toughness = 3
+Bot2.Block(Goblin Token#1 > Warrior Token; Goblin Token#2 > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Library.Count = 11
+? Bot1.Graveyard = Memnite
+? Bot2.Battlefield.Count = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Zurgo Stormrender > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 2
+[T5 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.Library.Count = 10
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 12
+Bot1.Life = 20
+Bot1.Library.Count = 10
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Zurgo Stormrender
+Bot1.Battlefield.Zurgo Stormrender.Colors = Black; Red; White
+Bot1.Battlefield.Zurgo Stormrender.ManaValue = 3
+Bot1.Battlefield.Zurgo Stormrender.Supertypes = Legendary
+Bot1.Battlefield.Zurgo Stormrender.Types = Creature
+Bot1.Battlefield.Zurgo Stormrender.Subtypes = Orc; Warrior

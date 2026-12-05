@@ -1,0 +1,66 @@
+# Zurgo Stormrender's "Whenever a creature token you control leaves the battlefield" is a leaves-the-battlefield ability, so it
+# looks back in time (CR 603.6c, 603.10a; the card's ruling: leaving with the tokens it triggers once for each of them).
+# Bot1 controls Zurgo, Plundering Pirate (a nontoken creature), a Treasure (a noncreature token) and two Goblin tokens from
+# Dragon Fodder. The Treasure is sacrificed to pay for Anger of the Gods: a token, but not a creature, so nothing triggers.
+# Anger deals 3 damage to each creature and exiles them instead of letting them die: Zurgo, the Pirate and both Goblins leave
+# at once. The Goblins were not attacking, so Zurgo triggers twice from exile, each opponent losing 1 life each time
+# (20 -> 18); the Pirate is not a token and Zurgo itself is not either, so they add nothing, and Bot1 draws nothing.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Zurgo Stormrender
+Black Lotus
+Plundering Pirate
+Dragon Fodder
+Anger of the Gods
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zurgo Stormrender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Plundering Pirate.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: R)
+? Bot2.Life = 20
+? Stack.Count = 0
+Bot1.Hand.Anger of the Gods.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Library.Count = 12
+Exile = Plundering Pirate; Zurgo Stormrender
+Bot1.Battlefield = Mountain; Mox Jet; Mox Pearl; Mox Ruby
