@@ -338,6 +338,9 @@ pub struct Action {
     pub rider: u32,
     /// For AssignMana, the type the unit is spent as though it were (`ActionOption::spend_as`).
     pub spend_as: Option<Mana>,
+    /// For an action taken with priority: whether the seat taking it has no auto-mana from now on (`Player::manual_mana`,
+    /// #3838), where it says; `None` leaves it as it is, as every bot's and the search's action does.
+    pub manual_mana: Option<bool>,
 }
 
 impl Action {
@@ -356,6 +359,7 @@ impl Action {
             pay_snow: option.pay_snow,
             rider: option.rider,
             spend_as: option.spend_as,
+            manual_mana: None,
         }
     }
 }

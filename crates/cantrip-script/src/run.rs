@@ -350,7 +350,9 @@ impl<'s> Run<'s> {
         let sideboards: Vec<Vec<String>> = (0..script.sideboards.len()).map(|i| script.sideboard(i)).collect();
         let commanders: Vec<Vec<String>> = (0..script.commanders.len()).map(|i| script.commander_list(i)).collect();
         let chooser = if script.opening { Some(PlayerId((script.chooser.max(1) - 1) as u8)) } else { None };
+        let manual_mana: Vec<PlayerId> = script.auto_mana_off.iter().map(|&seat| PlayerId(seat as u8)).collect();
         let outside = Outside {
+            manual_mana: &manual_mana,
             sideboards: &sideboards,
             companions: &script.companions,
             basic_lands_outside: &script.basic_lands_outside,
@@ -703,13 +705,12 @@ impl<'s> Run<'s> {
     fn play_until(&mut self, driven: &[PlayerId]) -> R<Stop<'s>> {
         let mut asks = 0;
         loop {
-            // Ordinary casts finish their already-funded, automatic payment before a post-action assertion.
-            // An explicitly scripted mana window keeps its intermediate checks and activations under script control.
-            let completing_mana = self.game.pending().is_some_and(|r| self.completes_mana_window(r));
+            // Ordinary casts finish their already-funded, automatic payment before a post-action assertion: a seat with
+            // auto-mana is asked no window its pool covers (`mana_activation_window`, #3838), and the mana is assigned here.
             let completing_cost_mana = self.game.pending().is_some_and(|r| self.completes_cost_mana(r));
             // So does the sacrifice an activation's `Sacrifice:` names (`carried_sacrifice`).
             let completing_sacrifice = self.game.pending().is_some_and(|r| self.carries_sacrifice(r));
-            if !completing_mana && !completing_cost_mana && !completing_sacrifice {
+            if !completing_cost_mana && !completing_sacrifice {
                 if let Some(check) = self.run_checks(!driven.is_empty())? {
                     return Ok(Stop::Check(check));
                 }
@@ -1220,7 +1221,7 @@ impl<'s> Run<'s> {
             self.fail_if_stuck()?;
 
             if let Some(ScriptStep::Wait(w)) = self.current()
-                && !completing_mana && !completing_cost_mana
+                && !completing_cost_mana
                 && self.reached(w)
             {
                 // A line written under a step header waits from the step's beginning (or the latest answer, if later): what
@@ -1308,6 +1309,12 @@ impl<'s> Run<'s> {
     fn answered(&mut self, given: Intent) -> R<()> {
         let Some((request, decision)) = self.asked.take() else {
             return fail("an answer came with nothing asked");
+        };
+        // What an action says of the seat's auto-mana (`Action::manual_mana`) is the page's own setting, not part of the
+        // answer the script means: the seat plays as the script's `[Auto Mana]` says, and the script's answer is the one given.
+        let given = match given {
+            Intent::Answer(Answer::Act(action)) if action.manual_mana.is_some() => Intent::Answer(Answer::Act(Action { manual_mana: None, ..action })),
+            other => other,
         };
         // The web client pays floating mana as soon as it can, before tapping the next land it planned for X. That is a
         // legal ordering within this payment prompt; keep the activation line under the cursor so the next question can
@@ -1401,63 +1408,6 @@ impl<'s> Run<'s> {
         self.carry_out(request, decision)
     }
 
-    /// A routine, already-funded cast completes before its following checks or actions. Writing a close-window,
-    /// cancellation or undo explicitly keeps the preceding mana-window steps under script control instead.
-    /// This is the script's payment plan; the engine still offers the full CR 601.2g opportunity to a real player.
-    fn completes_mana_window(&self, request: &Request) -> bool {
-        let RequestKind::PayCosts { mana_abilities: true, announcing: false, remaining, assist: AssistStep::None, .. } = &request.kind else {
-            return false;
-        };
-        if !remaining.is_zero() || self.casting.as_ref().is_some_and(|c| c.player != request.player)
-            || matches!(self.current(), Some(ScriptStep::Refused { .. }))
-        {
-            return false;
-        }
-        // A window the engine keeps open, its mana covered, for the life the cost asks beyond the life total (a mana ability
-        // activated now may gain it before it is paid, CR 601.2g-h): a mana ability the line under the cursor activates and
-        // the window offers is activated in it, the checks before it (of what the window shows) read there.
-        if let RequestKind::PayCosts { life, .. } = &request.kind
-            && i64::from(*life) > i64::from(self.game.state.player(request.player).life)
-            && let Some(ScriptStep::Action(step)) = self.script.steps[self.cursor..].iter().find(|s| !matches!(s, ScriptStep::Check { .. }))
-            && step.verb == ScriptVerb::Activate
-            && player_of(step.bot) == request.player
-            && self.names_only_mana_abilities(step)
-            && self.matches(step, request).ok().flatten().is_some()
-        {
-            return false;
-        }
-        let mut saw_check = false;
-        for step in &self.script.steps[self.cursor..] {
-            match step {
-                ScriptStep::Check { .. } => saw_check = true,
-                ScriptStep::Handover(h) => {
-                    if self.waiting(h, request) { return false; }
-                    break;
-                }
-                ScriptStep::Wait(_) => break,
-                ScriptStep::Refused { action, .. } => {
-                    if saw_check { continue; }
-                    if action.verb == ScriptVerb::Activate && self.names_only_mana_abilities(action) {
-                        return false;
-                    }
-                }
-                ScriptStep::Action(action) => {
-                    if player_of(action.bot) != request.player { break; }
-                    match action.verb {
-                        ScriptVerb::Choose if action.positional().next().is_some_and(|s| s.eq_ignore_ascii_case("Close mana window") || s.eq_ignore_ascii_case("Pay mana") || s.eq_ignore_ascii_case("Assign mana")) => return false,
-                        ScriptVerb::Cancel | ScriptVerb::Undo => return false,
-                        ScriptVerb::Activate if self.names_only_mana_abilities(action) => {}
-                        ScriptVerb::Play | ScriptVerb::Cast | ScriptVerb::Activate | ScriptVerb::Pass
-                        | ScriptVerb::Attack | ScriptVerb::Block | ScriptVerb::Foretell | ScriptVerb::Suspend
-                        | ScriptVerb::TakeCompanion | ScriptVerb::Concede => break,
-                        _ => {}
-                    }
-                }
-            }
-        }
-        true
-    }
-
     /// A post-action check follows the historical default of paying mana first. An explicit component
     /// choice or handover retains control, and only one offered mana operation can be inferred.
     fn completes_cost_mana(&self, request: &Request) -> bool {
@@ -1516,6 +1466,18 @@ impl<'s> Run<'s> {
     /// What the script means the asked player to answer: the line under the cursor if it applies, else the payment the
     /// line in progress implies, else the default. Called once per question: it moves the payment in progress on.
     fn intend(&mut self, request: &Request) -> R<Decision<'s>> {
+        // A seat with auto-mana is never asked a window for mana abilities whose cost its pool covers, whatever its life: the
+        // engine pays it at once (`mana_activation_window`, #3838). Every scenario checks it.
+        if let RequestKind::PayCosts { mana_abilities: true, announcing: false, remaining, assist: AssistStep::None, source, .. } = &request.kind
+            && remaining.is_zero()
+            && !self.game.state.player(request.player).manual_mana
+        {
+            return fail(format!(
+                "{} has auto-mana, and was asked the window for mana abilities while paying for {} though its pool covers the cost (#3838)",
+                bot(request.player),
+                self.game.known_name(*source)
+            ));
+        }
         if let Some(index) = self.implicit_mana_for_named_choice(request) {
             self.implicit_cost_mana = true;
             return Ok(Decision { intent: Intent::Answer(Answer::CostPayment(index)), line: None });
@@ -1529,10 +1491,6 @@ impl<'s> Run<'s> {
         }
         if !matches!(request.kind, RequestKind::PayCosts { mana_abilities: false, .. }) {
             self.implicit_cost_mana = false;
-        }
-        if self.completes_mana_window(request) {
-            let answer = self.auto_pay(request)?.ok_or_else(|| Fail("a covered mana window must be closable".into()))?;
-            return Ok(Decision { intent: Intent::Answer(answer), line: None });
         }
         // The X or Times in a PayCost line moves the stepper before paying. Yield each step to a driven seat,
         // and keep the line under the cursor until the chosen amount is ready to pay.
@@ -1815,9 +1773,28 @@ impl<'s> Run<'s> {
         Ok(())
     }
 
+    /// Whether the script plays `player`'s seat with auto-mana, as it plays every seat unless an `[Auto Mana]` section says
+    /// `BotN: off` (`Setup::manual_mana`, owner ruling 2026-12-06, #3838): the engine pays a cost the pool covers at once for
+    /// it, and asks a seat without it, whose window only a line closes. Read from the script: a page playing the seat in the
+    /// browser says what its own setting says with each action, and the script's answer, saying nothing, is the one given
+    /// (`Run::answered`).
+    fn auto_mana(&self, player: PlayerId) -> bool {
+        !self.script.auto_mana_off.contains(&(player.0 as usize))
+    }
+
+    /// Whether `request` is a window for mana abilities with its cost covered (CR 601.2g) for a seat without auto-mana: one
+    /// only a line answers.
+    fn covered_window_without_auto_mana(&self, request: &Request) -> bool {
+        matches!(&request.kind, RequestKind::PayCosts { mana_abilities: true, announcing: false, remaining, assist: AssistStep::None, .. } if remaining.is_zero())
+            && !self.auto_mana(request.player)
+    }
+
     /// Paying from the pool without being told (`AutoPay`): `Spend:` first, then any pool mana that pays what is owed
-    /// (`cantrip_engine::pay::auto_pay`).
+    /// (`cantrip_engine::pay::auto_pay`). Never the close of a covered window for a seat without auto-mana.
     fn auto_pay(&mut self, request: &Request) -> R<Option<Answer>> {
+        if self.covered_window_without_auto_mana(request) {
+            return Ok(None);
+        }
         if let Some(tap) = self.convoke(request)? {
             return Ok(Some(tap));
         }
@@ -2112,6 +2089,15 @@ impl<'s> Run<'s> {
                     Some(answer) => Ok(answer),
                     None => fail(format!("{} is assisting with {} with {remaining} still owed, and their pool does not pay it", bot(request.player), self.game.known_name(*source))),
                 };
+            }
+            RequestKind::PayCosts { source, .. } if self.covered_window_without_auto_mana(request) => {
+                return fail(format!(
+                    "{} has no auto-mana ([Auto Mana]), and its window for mana abilities while paying for {} is open with the cost covered (CR 601.2g): \
+                     answer it with {}.Choose(Close mana window), or activate a mana ability it offers",
+                    bot(request.player),
+                    self.game.known_name(*source),
+                    bot(request.player)
+                ));
             }
             RequestKind::PayCosts { source, remaining, .. } => {
                 if self.casting.is_none() {

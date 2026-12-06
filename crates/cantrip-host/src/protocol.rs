@@ -1898,6 +1898,10 @@ pub struct TakeActionAnswer {
     pub snow: bool,
     #[serde(default)]
     pub pay_snow: bool,
+    /// For an action taken with priority: whether the seat has no auto-mana from now on (`Action::manual_mana`, #3838):
+    /// asked a window for mana abilities whose cost its pool covers. Null leaves it as it was; read on no other answer.
+    #[serde(default)]
+    pub manual_mana: Option<bool>,
 }
 
 impl TakeActionAnswer {
@@ -1920,6 +1924,7 @@ impl TakeActionAnswer {
             spend_card: ViewHandle::NONE,
             snow: false,
             pay_snow: false,
+            manual_mana: None,
         }
     }
 

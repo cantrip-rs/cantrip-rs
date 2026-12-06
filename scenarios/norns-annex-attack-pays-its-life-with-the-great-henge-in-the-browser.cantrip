@@ -6,7 +6,12 @@
 # ("{T}: Add {G}{G}. You gain 2 life."), goes to 3, and pays the 2, leaving 1.
 # Browser: declare the attack, choose the life, tap Mana Confluence, read the open window's caption, then click The Great
 # Henge.
+# Bot1 plays without auto-mana: with it the pool pays a covered cost at once whatever the life total (owner ruling
+# 2026-12-06, #3838), and the 2 life, not payable, would have the attackers declared again.
 # Browser
+
+[Auto Mana]
+Bot1: off
 
 [Life]
 Bot1: 2
@@ -52,6 +57,7 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.The Great Henge.Cast
+Bot1.Choose(Close mana window)
 Bot1.Pass
 Bot2.Pass
 [T2 Bot2.Main1]

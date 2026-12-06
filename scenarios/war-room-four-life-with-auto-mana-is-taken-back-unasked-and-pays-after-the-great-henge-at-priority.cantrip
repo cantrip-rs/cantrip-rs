@@ -1,0 +1,68 @@
+# War Room: with a five-color commander the draw costs {3} and 5 life (CR 118.8, 601.2f by way of 602.2b), and Bot1 is at
+# 4 with {W}{W}{W} in the pool from Black Lotus and The Great Henge untapped. Bot1 plays with auto-mana (the default): the
+# pool covers the {3}, so it is paid at once and no window for mana abilities is asked, whatever the life total (owner
+# ruling 2026-12-06, #3838). The 5 life can't be paid (CR 119.4), so the activation is taken back with every payment made
+# for it (CR 733.1): the {W}{W}{W} back in the pool, War Room untapped, Bot1 still at 4. Bot1 then activates The Great
+# Henge's "{T}: Add {G}{G}. You gain 2 life." at priority, goes to 6, and War Room's draw is paid, leaving 1 life and the
+# {G}{G} in the pool. (`war-room-four-life-pays-five-with-the-great-henge-activated-after-its-mana-is-in-the-pool` is the
+# same position without auto-mana: the window is asked and the Henge is activated in it.)
+
+[Format]
+Commander
+[Bot1 Commander]
+Kenrith, the Returned King
+[Bot2 Commander]
+Kytheon, Hero of Akros
+
+[Life]
+Bot1: 4
+
+[Bot1 Deck]
+War Room
+The Great Henge
+Black Lotus x4
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.War Room.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Great Henge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Life = 4
+Bot1.Battlefield.War Room.Activate(Ability: {3})
+? Bot1.Mana = {W}{W}{W}
+? Bot1.Life = 4
+? Bot1.Battlefield.War Room.Tapped = false
+? Bot1.Battlefield.The Great Henge.Tapped = false
+? Stack.Count = 0
+Bot1.Battlefield.The Great Henge.Activate
+? Bot1.Life = 6
+Bot1.Battlefield.War Room.Activate(Ability: {3})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 1
+Bot1.Mana = {G}{G}
+Bot1.Battlefield.War Room.Tapped = true
+Bot1.Battlefield.The Great Henge.Tapped = true
+Bot1.Hand.Count = 2

@@ -252,6 +252,22 @@ A game that reaches the most events the engine records (`MAX_GAME_EVENTS`) is a 
 which only a loop played for a very long time reaches. A scenario of such a loop sets a small limit instead, one number,
 `5000`: the game is drawn between two frames once its history is that long, with `DrawReason = EventLimit`.
 
+## Auto-mana: `[Auto Mana]`
+
+A payment's window for mana abilities is the player's until they close it, whether or not the pool already covers the cost
+(CR 601.2g). With auto-mana - the web client's setting, said with each action a seat takes (`Player::manual_mana`) - a
+covered cost is paid from the pool at once and nothing is asked (owner ruling 2026-12-06, #3838). Every scenario seat plays
+with auto-mana unless the scenario says otherwise, and a scenario fails where a seat with auto-mana is asked a window its
+pool covers, whatever its life total. An `[Auto Mana]` section says which seats play without it, one player per line, `Bot1: off`
+(`on` is the default): the seat starts the game so (`Setup::manual_mana`), and every window of its whose cost the pool
+covers is asked and answered by its lines - a mana ability's `Activate`, `Bot1.Choose(Close mana window)`, `Bot1.Cancel` -
+its checks read there; one no line answers fails the scenario, saying so. Such a window is asked only where a mana
+ability can be activated in it, one that works from the hand included, and closes by itself where none can
+(`simian-spirit-guide-in-hand-the-covered-window-of-a-seat-without-auto-mana-is-asked`,
+`an-island-in-hand-the-covered-window-of-a-seat-without-auto-mana-is-not-asked`). A page playing the seat in the browser
+says with each action what its own Auto-mana setting is; the table gives the script's answer, which says nothing, so the
+seat plays as the scenario says.
+
 ## Starting conditions and the board
 
 A scenario may set its starting conditions - life totals (`[Life]`), a variant's start (`[Variant]`) and dice (`[Dice]`) - but every counter and every
@@ -371,7 +387,7 @@ be tried. Follow it with `Bot1.Cancel`, which takes the cast back (CR 733.1). At
 | `Bot1.PayCost(Convoke: Memnite, Ornithopter)` | the artifacts and creatures tapped to pay a waterbend cost (CR 701.67a-b) that is paid as a spell or ability resolves ("unless you waterbend {2}", ward--waterbend), one per question in the order given, as for a cast; what the cost still owes is paid from the pool |
 | `Bot1.Accept` · `Bot1.Decline` | a "you may" choice, such as Path to Exile's search (default: decline); `Accept` also pays a payment of life alone (a shockland's 2 life, ward's), which has no mana to make first |
 | `Bot1.Choose(Lightning Bolt; Island)` | Duress, Brainstorm (last chosen ends on top) |
-| `Bot1.Choose(Close mana window)` | close the pre-cost mana ability window without spending floating mana; subsequent `Choose` lines order the costs. A window whose mana the pool already covers closes by itself, unless the cost also asks more life than the life total covers (a mana ability may gain it first, CR 601.2g-h): then an `Activate` line under the cursor for a mana ability it offers is activated in it (The Great Henge's), and otherwise it is closed |
+| `Bot1.Choose(Close mana window)` | close the pre-cost mana ability window without spending floating mana; subsequent `Choose` lines order the costs. A seat with auto-mana (every seat but those [`[Auto Mana]`](#auto-mana-auto-mana) turns off) is never asked a window whose mana its pool covers, whatever its life total: the pool pays at once (owner rulings 2026-12-06, #3838), a mana-ability `Activate` line waits for the next priority, and life the cost asks besides that can't be paid has the action taken back. A seat without auto-mana is asked it, covered or not, while a mana ability can be activated in it (one from the hand included), until a `Choose(Close mana window)` line closes it - the way to activate The Great Henge for the life a cost asks |
 | `Bot1.Choose(Silverquill, the Disputant)` | choose a cost operation by a unique part of its label; the next `Choose` selects objects for that operation |
 | `Bot1.Choose(Cost: 1)` | choose the first cost operation when labels are identical; the number is one-based |
 | `Bot1.Choose(Assign mana)` | explicitly assign the next planned mana unit once the mana window is closed |

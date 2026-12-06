@@ -2998,6 +2998,13 @@ pub struct Player {
     /// The companion chosen as the deck was built whose condition the starting deck fulfils, dealt into the sideboard and
     /// revealed once the starting player is known (CR 103.2b), when it becomes `companion`. None from then on.
     pub companion_to_reveal: Option<ObjectId>,
+    /// The seat playing for this player has said it has no auto-mana (owner ruling 2026-12-06, #3838): a window for mana
+    /// abilities whose cost the pool already covers is asked of it, while it could act in it, until it closes it (CR
+    /// 601.2g). False - auto-mana, the pool paying such a cost at once and nothing asked - for every seat that never says,
+    /// the bots', the search's and a scenario's. Set as the deal says (`Setup::manual_mana`) and changed only by an action
+    /// the seat takes with priority that says so (`Action::manual_mana`): written in that action's run, so the game-log
+    /// tree, a take-back and a replay of the run carry it as they carry the action.
+    pub manual_mana: bool,
 }
 
 /// Mana in a player's pool with a restriction on what it may be spent on (CR 106.6): one entry per player and

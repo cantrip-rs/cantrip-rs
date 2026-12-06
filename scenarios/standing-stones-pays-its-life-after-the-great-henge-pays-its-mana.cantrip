@@ -4,7 +4,11 @@
 # The Great Henge's "{T}: Add {G}{G}. You gain 2 life." pays the {1} and takes Bot1 from 0 to 2, so the 1 life is then
 # payable (CR 119.4): Stones is offered and activated, and Bot1 ends at 1. Bot1 starts at 1 and reaches 0 by Mana
 # Confluence's "Pay 1 life" for the first {1} of Mind Stone; no state-based action is checked while the cost is paid.
-# Without anything that could gain life first, the sibling scenario refuses Stones at 0 life.
+# Without anything that could gain life first, the sibling scenario refuses Stones at 0 life. Bot1 plays without
+# auto-mana, so that its windows whose mana is covered are asked (#3838) and Stones' own {1} window is open for the Henge.
+
+[Auto Mana]
+Bot1: off
 
 [Life]
 Bot1: 1
@@ -35,6 +39,7 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.The Great Henge.Cast
+Bot1.Choose(Close mana window)
 Bot1.Pass
 Bot2.Pass
 Bot1.Hand.Black Lotus.Cast
@@ -42,6 +47,7 @@ Bot1.Pass
 Bot2.Pass
 Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Hand.Standing Stones.Cast
+Bot1.Choose(Close mana window)
 Bot1.Pass
 Bot2.Pass
 [T3 Bot1.Main1]

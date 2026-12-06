@@ -187,7 +187,7 @@ fn forked(trace: &Trace, at: usize) -> Option<Trace> {
         let made = seats.factor(&game, &request, &answer, Some(&f))?;
         let mut t = trace.clone();
         t.steps.truncate(at);
-        t.steps.push(cantrip_ai::trace::Step { seat: request.player.0, turn: game.state.turn.number, kind: cantrip_ai::kind_name(&request.kind), answer: made, searched: None, by_hand: None });
+        t.steps.push(cantrip_ai::trace::Step { seat: request.player.0, turn: game.state.turn.number, kind: cantrip_ai::kind_name(&request.kind), answer: made, searched: None, by_hand: None, manual_mana: None });
         return Some(t);
     }
     None
@@ -390,7 +390,7 @@ fn a_mana_ability_activated_by_hand_is_kept_and_made_again_exactly() {
         assert_eq!(kept.option as usize, mountain);
         assert_eq!(kept.answer(&pay).unwrap(), by_hand);
         // Through a trace's step, with the seats' knowledge kept.
-        let step = cantrip_ai::trace::Step { seat: pay.player.0, turn: 2, kind: "PayCosts".into(), answer: FactoredAnswer::AutoPay, searched: None, by_hand: Some(kept.clone()) };
+        let step = cantrip_ai::trace::Step { seat: pay.player.0, turn: 2, kind: "PayCosts".into(), answer: FactoredAnswer::AutoPay, searched: None, by_hand: Some(kept.clone()), manual_mana: None };
         let mut seats = cantrip_ai::trace::Seats::new(&game);
         assert_eq!(seats.step(&game, &pay, &step).unwrap(), by_hand);
         // No action, or an action no option makes: nothing kept.

@@ -1,0 +1,35 @@
+# A seat without auto-mana is asked a window whose cost its pool covers where a mana ability can be activated in it, one
+# that works from the hand included (CR 601.2g, 605.3a; #3838). Bot1, without auto-mana, taps its Mountain and casts
+# Lightning Bolt at Bot2: the {R} is covered and nothing on the battlefield is left to activate, but Simian Spirit Guide's
+# "Exile this card from your hand: Add {R}" could be, and the window is asked - not with an Island in its place
+# (`an-island-in-hand-the-covered-window-of-a-seat-without-auto-mana-is-not-asked`). Whether it is asked turns so on what
+# the hand holds; the owner ruled on 2026-12-06 that this is no leak of it. Bot1 closes it, the pool pays, and the Guide
+# stays in hand.
+
+[Auto Mana]
+Bot1: off
+
+[Variant]
+Bot1: hand 3
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Simian Spirit Guide
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Choose(Close mana window)
+Bot1.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 17
+Bot1.Hand = Simian Spirit Guide
+Bot1.Mana =

@@ -284,6 +284,8 @@ impl Session {
             shuffle: deal.shuffle,
             opening_chooser,
             variant,
+            // A table's seats say whether they have auto-mana with their actions (`TakeActionAnswer::manual_mana`).
+            manual_mana: Vec::new(),
         };
         let mut game = Game::new(cards, &setup);
         prepare(&mut game);

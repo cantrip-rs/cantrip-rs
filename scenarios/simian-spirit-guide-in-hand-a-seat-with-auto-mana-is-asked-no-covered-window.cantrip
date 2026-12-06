@@ -1,0 +1,29 @@
+# A seat with auto-mana - every scenario seat that an [Auto Mana] section does not turn off - has a cost its pool covers
+# paid at once, nothing asked, whatever its hand holds (owner ruling 2026-12-06, #3838). Bot1 taps its Mountain
+# and casts Lightning Bolt at Bot2 with Simian Spirit Guide in hand: no window is asked (the scenario fails if a seat with
+# auto-mana is asked one its pool covers), and the Bolt resolves. The same with an Island in hand:
+# `an-island-in-hand-a-seat-with-auto-mana-is-asked-no-covered-window`.
+
+[Variant]
+Bot1: hand 3
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Simian Spirit Guide
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 17
+Bot1.Hand = Simian Spirit Guide
+Bot1.Mana =

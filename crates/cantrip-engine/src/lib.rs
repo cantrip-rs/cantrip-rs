@@ -140,12 +140,14 @@ pub struct Outside<'a> {
     pub commanders: &'a [Vec<String>],
     /// What a variant sets of each seat's start (`Setup::variant`), by seat.
     pub variant: &'a [SeatVariantNames],
+    /// The seats that start without auto-mana (`Setup::manual_mana`).
+    pub manual_mana: &'a [PlayerId],
 }
 
 /// Nothing outside the game, in a Freeform game: no minimum deck size, as no format names one.
 impl Default for Outside<'_> {
     fn default() -> Self {
-        Outside { sideboards: &[], companions: &[], basic_lands_outside: &[], minimum_deck_size: 0, commander: false, commanders: &[], variant: &[] }
+        Outside { sideboards: &[], companions: &[], basic_lands_outside: &[], minimum_deck_size: 0, commander: false, commanders: &[], variant: &[], manual_mana: &[] }
     }
 }
 
@@ -211,6 +213,7 @@ pub fn deal_on(
                 })
             })
             .collect::<Result<_, _>>()?,
+        manual_mana: outside.manual_mana.to_vec(),
     };
     let mut game = Game::new(table, &setup);
     game.run();

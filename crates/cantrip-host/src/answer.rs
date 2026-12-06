@@ -158,6 +158,8 @@ pub fn translate(
                 pay_snow: a.pay_snow,
                 rider: 0,
                 spend_as: None,
+                // Said only with an action taken with priority, the one that may change it (`Player::manual_mana`).
+                manual_mana: a.manual_mana.filter(|_| matches!(request.kind, RequestKind::Priority { .. })),
             };
             if let Some(s) = a.sacrifice {
                 action.targets.push(Target::Object(object(handles, game, s)?));
@@ -391,6 +393,7 @@ pub fn payload_of(answer: &Answer, request: &Request, handles: &mut HandleSpace,
             a.mana = action.mana.map(mana_view);
             a.snow = action.snow;
             a.pay_snow = action.pay_snow;
+            a.manual_mana = action.manual_mana;
             if let Some(restriction) = action.restriction {
                 (a.filter, a.effect, a.spend_subtypes, a.spend_mana_value) = restriction_view(restriction);
                 a.spend_card = crate::view::restriction_card(handles, game, restriction);

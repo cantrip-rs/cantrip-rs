@@ -1,0 +1,27 @@
+# A seat with auto-mana has a cost its pool covers paid at once, nothing asked, whatever its hand holds (owner ruling
+# 2026-12-06, #3838): `simian-spirit-guide-in-hand-a-seat-with-auto-mana-is-asked-no-covered-window` with an
+# Island in the Guide's place. Bot1 taps its Mountain and casts Lightning Bolt at Bot2: no window is asked, and the Bolt
+# resolves.
+
+[Variant]
+Bot1: hand 3
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 17
+Bot1.Hand = Island
+Bot1.Mana =

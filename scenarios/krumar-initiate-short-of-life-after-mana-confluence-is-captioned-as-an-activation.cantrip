@@ -5,7 +5,11 @@
 # open, and the page says what is happening truly: an ability activated with X = 2, not a spell cast (CR 602.2b), the 2 life
 # more than the 1 Bot1 has, and Done taking the activation back. Mox Ruby's {R} gains no life, and Done has the payment
 # refuse the life (CR 119.4, 601.2h): the activation is taken back with every payment made for it (CR 733.1), Krumar
-# Initiate untapped, nothing on the stack, the life back at 2.
+# Initiate untapped, nothing on the stack, the life back at 2. Bot1 plays without auto-mana: with it the pool pays a
+# covered cost at once whatever the life total (owner ruling 2026-12-06, #3838), and the activation is taken back unasked.
+
+[Auto Mana]
+Bot1: off
 
 [Life]
 Bot1: 2
@@ -29,6 +33,7 @@ Bot1.Hand.Mox Ruby.Cast
 Bot1.Battlefield.Swamp.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Krumar Initiate.Cast
+Bot1.Choose(Close mana window)
 Bot1.Pass
 Bot2.Pass
 [T3 Bot1.Main1]

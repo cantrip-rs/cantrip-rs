@@ -56,6 +56,9 @@ pub struct GameScript {
     /// The most events the game records before it is a draw, when not the engine's (an `[Event Limit]` section: `5000`;
     /// `cantrip_rules::MAX_GAME_EVENTS`).
     pub event_limit: Option<usize>,
+    /// The seats without auto-mana (an `[Auto Mana]` section: `Bot1: off`), by seat index: a window for mana abilities kept
+    /// open with its cost covered (CR 601.2g) is theirs to answer by a line, never closed for them (`Run::auto_mana`).
+    pub auto_mana_off: Vec<usize>,
     /// Whether a line of the file is the `# Browser` marker, which puts the scenario in the browser suite (as
     /// `ScenarioInBrowserTests.Marked` reads it): the only run that judges its `Client.` checks.
     pub browser: bool,
@@ -663,6 +666,7 @@ enum Section {
     Life,
     Variant,
     EventLimit,
+    AutoMana,
 }
 
 impl GameScript {
@@ -773,6 +777,15 @@ impl GameScript {
                         Ok(limit) if script.event_limit.is_none() => script.event_limit = Some(limit),
                         _ => return Err(ParseError("an [Event Limit] section gives one number of events, as 5000".into())),
                     },
+                    Section::AutoMana => {
+                        let (key, value) = line.split_once(':').unwrap_or(("", ""));
+                        let seat = key.trim().to_ascii_uppercase().strip_prefix("BOT").and_then(|n| n.parse::<usize>().ok()).filter(|n| (1..=4).contains(n));
+                        match (seat, value.trim().to_ascii_lowercase().as_str()) {
+                            (Some(seat), "off") if !script.auto_mana_off.contains(&(seat - 1)) => script.auto_mana_off.push(seat - 1),
+                            (Some(seat), "on") if !script.auto_mana_off.contains(&(seat - 1)) => {}
+                            _ => return Err(ParseError("an [Auto Mana] section says once per player whether it has auto-mana, as Bot1: off".into())),
+                        }
+                    }
                     Section::Dice => {
                         for face in line.split(';') {
                             match face.trim().parse::<u8>() {
@@ -873,6 +886,7 @@ fn section_header(line: &str) -> Option<Section> {
         "[LIFE]" => Some(Section::Life),
         "[VARIANT]" => Some(Section::Variant),
         "[EVENT LIMIT]" => Some(Section::EventLimit),
+        "[AUTO MANA]" => Some(Section::AutoMana),
         "[BASIC LANDS OUTSIDE]" => Some(Section::BasicLandsOutside),
         "[MINIMUM DECK SIZE]" => Some(Section::MinimumDeckSize),
         "[FORMAT]" => Some(Section::Format),
@@ -960,6 +974,17 @@ mod tests {
         assert!(GameScript::parse("[Shuffles]\nRandom\n[Bot1 Deck]\nIsland\n", "x").is_err());
         let too_many = format!("[Shuffles]\n{}[Bot1 Deck]\nIsland\n", "Keep\n".repeat(cantrip_engine::FixedShuffle::MAX + 1));
         assert!(GameScript::parse(&too_many, "x").is_err());
+    }
+
+    #[test]
+    fn an_auto_mana_section_names_the_seats_without_it() {
+        let decks = "[Bot1 Deck]\nIsland x7\n[Bot2 Deck]\nIsland x7\n";
+        let script = GameScript::parse(&format!("[Auto Mana]\nBot2: off\nBot1: On\n{decks}"), "x").unwrap();
+        assert_eq!(script.auto_mana_off, vec![1]);
+        assert!(GameScript::parse(decks, "x").unwrap().auto_mana_off.is_empty(), "every seat has it unless the scenario says");
+        for bad in ["Bot1: no", "Bot5: off", "off", "Bot1: off\nBot1: on"] {
+            assert!(GameScript::parse(&format!("[Auto Mana]\n{bad}\n{decks}"), "x").is_err(), "{bad}");
+        }
     }
 
     #[test]

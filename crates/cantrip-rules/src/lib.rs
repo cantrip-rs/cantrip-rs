@@ -90,6 +90,8 @@ mod library_visibility;
 mod library_visibility_tests;
 #[cfg(test)]
 mod mana_under_way_tests;
+#[cfg(test)]
+mod covered_window_tests;
 mod hand_visibility;
 #[cfg(test)]
 mod hand_visibility_tests;
@@ -670,6 +672,9 @@ pub struct Setup {
     /// What a variant sets of each seat's start (CR 103.4, 103.5, 402.2, 902.3): its starting life, its hand sizes and
     /// the emblems it begins the game with. A seat with no entry starts as the format says.
     pub variant: Vec<SeatVariant>,
+    /// The seats that start the game without auto-mana (`Player::manual_mana`, #3838): asked a window for mana abilities
+    /// whose cost the pool covers. Every other seat has auto-mana until an action it takes says otherwise.
+    pub manual_mana: Vec<PlayerId>,
 }
 
 /// What a variant sets of one seat's start, each where it differs from the format's (CR 103.4, 103.5a, 902.3-902.5).
@@ -708,6 +713,7 @@ impl Default for Setup {
             commander: false,
             commanders: Vec::new(),
             variant: Vec::new(),
+            manual_mana: Vec::new(),
         }
     }
 }
@@ -768,6 +774,9 @@ impl Game {
                     player.maximum_hand_size = size;
                 }
             });
+        }
+        for &seat in setup.manual_mana.iter().filter(|p| p.index() < players) {
+            state.update_player(seat, |player| player.manual_mana = true);
         }
         state.outside_supply = setup.basic_lands_outside.clone();
         state.minimum_deck_size = setup.minimum_deck_size;

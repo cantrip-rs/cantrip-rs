@@ -138,6 +138,7 @@ fn deal(case: &Case, variant: Option<(PlayerId, InfoMode, u64)>) -> Game {
         shuffle: false,
         opening_chooser: case.chooser,
         variant: Vec::new(),
+        manual_mana: Vec::new(),
     };
     let mut game = Game::new(cards(), &setup);
     if variant.is_some() {

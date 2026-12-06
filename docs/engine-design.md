@@ -2031,6 +2031,26 @@ A permanent cost may also name one object that can't pay it whatever its filter 
 Scotty, the granting permanent, which a filter asked about the spell cannot name. Only that object: a copy of Scotty, or
 Scotty as a new object, still pays (CR 201.5, 400.7).
 
+The chance to activate mana abilities before a cost is paid (CR 601.2g, `actions::mana_activation_window`) is one place for
+every payment that has one - a cast, an activation (a mana ability's own mana cost included), a cost to attack or block, a
+special action's. The window is the player's until they close it (`ConfirmCasting`), whether or not the pool already
+covers what is owed: a mana ability activated there may still change what the pool's mana pays for, or how - a source
+sacrificed or changed in place (Krark-Clan Ironworks sacrificing March of the Machines, so the source of an ability whose
+payment spends Castle Garenbrig's restricted mana is no longer a creature, CR 602.2a, 113.7a), a static ability that let
+mana be spent as another type gone (CR 609.4b, 611.3a), life gained for the life the cost asks besides (CR 119.4, 601.2h).
+Auto-mana is the seat's (owner rulings 2026-12-06, #3838): a seat with it has a covered cost paid at once, the window not
+asked and the option list not even worked out, so the bots, the search and the bench pay as before - whatever its life
+total, so that it plays the same at any life: life the cost asks besides that can't then be paid has the action taken
+back (CR 119.4, 733.1), and a player who means to gain it first with a mana ability plays without auto-mana. It is `Player::manual_mana`, false for every seat that never says: set by the deal (`Setup::manual_mana`, a
+scenario's `[Auto Mana]`) and by an action the seat takes with priority that says so (`Action::manual_mana`, the web
+client's setting with each action), written in that action's run, so that the game-log tree, every replay of the run and a
+take-back carry it as they carry the action; it then holds for every payment of the seat's until another action says
+otherwise, a cost to attack or block and a cast an effect makes included. A window is asked only where a mana ability can
+be activated in it, one that works from the hand included (Simian Spirit Guide's), and closes by itself where none can;
+the owner ruled on 2026-12-06 that asking only when a mana ability is available, hand included, is not treated as a leak
+of the hand. An "unless pays" payment (`RequestKind::UnlessPays`) offers its mana abilities beside `PayCost`, the
+payer paying when they are done.
+
 ### Taking back an illegal action
 
 A cast or an activation given up part way, or one whose payment cannot be completed, is an illegal action: "the entire

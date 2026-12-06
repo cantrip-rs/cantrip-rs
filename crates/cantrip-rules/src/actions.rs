@@ -13096,6 +13096,13 @@ pub fn act(cx: &mut Cx, player: PlayerId) -> R<Flow> {
     let Answer::Act(action) = cx.ask_core(player, RequestKind::Priority { options: Vec::new() }, false)? else {
         unreachable!("an Act frame starts with its action");
     };
+    // Whether the seat has auto-mana, where its action says (`Player::manual_mana`, #3838): written in the action's run, so
+    // its every replay, the game-log tree and a take-back carry it with the action.
+    if let Some(manual) = action.manual_mana
+        && cx.s().player(player).manual_mana != manual
+    {
+        cx.st().update_player(player, |p| p.manual_mana = manual);
+    }
     let source = action.source.expect("an action names its source");
     match action.kind {
         ActionKind::PlayLand => {
@@ -19791,23 +19798,30 @@ fn mana_activation_window(cx: &mut Cx, player: PlayerId, source: ObjectId, total
         let remaining = if helpers.no_mana { due } else if due.snow > 0 {
             quality_uncovered(&with_as_though(quality_groups(cx, player, source, helpers.purpose, &[]), &as_though), &due)
         } else { uncovered_as(&spendable(cx, player, source, helpers.purpose), &due, &as_though) };
-        // Once the mana the player has covers what is owed, the window closes by itself: activating more is the player's
-        // choice (CR 601.2g), and mana made then would only be left in the pool, so it is not asked - unless the life the
-        // cost asks besides is more than the life total covers now: it is paid after the mana abilities (CR 601.2h, 119.4),
-        // and one activated now may gain life first (The Great Henge's), so the window stays open until the player closes it.
-        let life_short = !can_pay_life(cx, player, helpers.life + life);
-        if !helpers.no_mana && remaining.is_zero() && !life_short { return Ok(()); }
+        // The window is the player's until they close it, whether or not the mana they have already covers what is owed (CR
+        // 601.2g): a mana ability activated in it may change what the pool's mana pays for, or how - a source sacrificed or
+        // changed, a type taken away, life gained for the life the cost asks besides (The Great Henge's, CR 601.2h, 119.4).
+        // Once the mana covers what is owed, a seat with auto-mana has it paid from the pool at once, nothing asked, whatever
+        // its life total (owner rulings 2026-12-06, #3838: `Player::manual_mana`): where the life can't then be paid, the
+        // payment refuses it and the action is taken back (CR 119.4, 733.1). A seat without auto-mana is asked.
+        let covered = !helpers.no_mana && remaining.is_zero();
+        if covered && !cx.s().player(player).manual_mana {
+            return Ok(());
+        }
         let mut options = mana_options_while_paying(cx, player, source, helpers.purpose);
         // Playing a card with the mana of lands alone (Word of Command), only a land's mana ability some of whose mana can go to
         // what is still owed may be activated (owner ruling 2026-11-27).
         if static_rules::land_mana_only(cx, player) {
             land_mana_options(cx, player, source, helpers, &due, &as_though, &mut options);
         }
+        // With nothing to activate it closes by itself: it is asked where there is a choice to make, a mana ability that can
+        // be activated - one that works from the hand included (Simian Spirit Guide's). Whether it is asked then turns on
+        // what the hand holds; the owner ruled on 2026-12-06 (#3838) that this is not treated as a leak of it.
         if options.is_empty() { return Ok(()); }
         // Closing the window with mana still owed is for paying the rest some other way (convoke, delve, improvise,
-        // waterbend: CR 601.2h); with none, there is nothing to close it for. With the mana covered, it is kept open only
-        // for the life (`life_short`), and closed when the player is done.
-        if helpers.any() || !helpers.no_mana && remaining.is_zero() {
+        // waterbend: CR 601.2h); with none, there is nothing to close it for. With the mana covered, it is closed when the
+        // player is done, and the pool pays.
+        if helpers.any() || covered {
             options.push(ActionOption::simple(ActionKind::ConfirmCasting));
         }
         // An action whose payment has made hidden information known is not given up (`takeback::may_take_back`).

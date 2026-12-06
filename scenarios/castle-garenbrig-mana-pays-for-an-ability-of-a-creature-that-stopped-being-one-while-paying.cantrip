@@ -1,0 +1,103 @@
+# Castle Garenbrig's six {G} pay for an ability of a creature as its source was when the ability was activated (CR 602.2a,
+# 113.7a), though the source stopped being a creature in place while the cost was paid. Bot1 plays without auto-mana: a
+# window for mana abilities whose cost the pool already covers stays open until Bot1 closes it (CR 601.2g; owner ruling
+# 2026-12-06, #3838), so a mana ability can be activated in it.
+# Mycosynth Lattice makes every permanent an artifact, so March of the Machines makes Aether Spellbomb - and March itself -
+# artifact creatures (the lands and the Moxen, 0/0, die). Turn 7 the Castle's six {G} are made first; the Ironworks
+# sacrifices two Moxen and the tapped Forest for {C}{C} each to cast March. Bot1 activates the Spellbomb's "{1}, Sacrifice
+# this artifact: Draw a card", an ability of a creature. With {C}{C} and the six restricted {G} the pool covers the {1}, and
+# the window stays open: in it the Ironworks sacrifices March of the Machines, so the Spellbomb, still on the battlefield,
+# is an artifact and no creature. Bot1 closes the window, is asked which mana pays, and pays the {1} with one of the
+# Castle's {G}: the ability is of a creature as it was activated. Read as the source is when the {G} is spent, the {G} could
+# not pay it. The card is drawn, and four {C} and five {G} are left.
+# (`castle-garenbrig-mana-pays-for-an-ability-of-what-was-a-creature-as-it-was-activated` is the same position with
+# auto-mana: the pool pays at once, no window asked, and March is sacrificed only afterwards. Every covered cost of Bot1's
+# here with a mana ability left to activate asks its window, which a Close mana window line closes.)
+
+[Auto Mana]
+Bot1: off
+
+[Bot1 Deck]
+Castle Garenbrig
+Mox Emerald
+Mox Jet
+Mox Ruby
+Black Lotus
+Mycosynth Lattice
+Forest
+Krark-Clan Ironworks
+Aether Spellbomb
+March of the Machines
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Castle Garenbrig.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mycosynth Lattice.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Castle Garenbrig.Activate(Ability: Add {G}.)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Krark-Clan Ironworks.Cast
+Bot1.Choose(Close mana window)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Aether Spellbomb.Cast
+Bot1.Choose(Close mana window)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Castle Garenbrig.Activate(Ability: six)
+Bot1.Choose(Close mana window)
+? Bot1.Mana = {G}{G}{G}{G}{G}{G} (CreatureSpellsOrAbilitiesOfCreatures)
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Mox Emerald)
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Mox Jet)
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Forest)
+Bot1.Hand.March of the Machines.Cast(Spend: C, C, C, C)
+Bot1.Choose(Close mana window)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Aether Spellbomb; Krark-Clan Ironworks; March of the Machines; Mycosynth Lattice
+? Bot1.Mana = {C}{C} {G}{G}{G}{G}{G}{G} (CreatureSpellsOrAbilitiesOfCreatures)
+Bot1.Battlefield.Aether Spellbomb.Activate(Ability: Draw; Spend: G CreatureSpellsOrAbilitiesOfCreatures)
+? Bot1.Battlefield.Aether Spellbomb.Types = Artifact; Creature
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: March of the Machines)
+? Bot1.Battlefield.Aether Spellbomb.Types = Artifact
+? Bot1.Mana = {C}{C}{C}{C} {G}{G}{G}{G}{G}{G} (CreatureSpellsOrAbilitiesOfCreatures)
+Bot1.Choose(Close mana window)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Hand = Island
+Bot1.Mana = {C}{C}{C}{C} {G}{G}{G}{G}{G} (CreatureSpellsOrAbilitiesOfCreatures)
+Bot1.Battlefield = Krark-Clan Ironworks; Mycosynth Lattice

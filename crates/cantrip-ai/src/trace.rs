@@ -82,6 +82,10 @@ pub struct Step {
     /// An action the factoring has no form for, kept as itself (`ByHand`); `answer` is then no answer of the step's.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub by_hand: Option<ByHand>,
+    /// What an action taken with priority said of the seat's auto-mana (`Action::manual_mana`), which no factoring names:
+    /// kept beside the answer and given with it again.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub manual_mana: Option<bool>,
 }
 
 /// An action the factoring has no form for (a mana ability activated by hand to pay a cost): the request's option it
@@ -156,14 +160,18 @@ impl Seats {
 
     /// The engine's answer a trace's step makes to `request`: its factored answer's, or the action it keeps by hand.
     pub fn step(&mut self, game: &Game, request: &Request, step: &Step) -> Result<Answer, String> {
-        match &step.by_hand {
+        let mut answer = match &step.by_hand {
             Some(h) => {
                 // Kept up to date as `answer` keeps it.
                 self.answering(game, request).ok_or("no observation of the request")?;
-                h.answer(request)
+                h.answer(request)?
             }
-            None => self.answer(game, request, &step.answer),
+            None => self.answer(game, request, &step.answer)?,
+        };
+        if let (Some(manual), Answer::Act(action)) = (step.manual_mana, &mut answer) {
+            action.manual_mana = Some(manual);
         }
+        Ok(answer)
     }
 
     /// The engine's answer `step` makes to `request`.
@@ -184,7 +192,17 @@ impl Trace {
         if !self.complete {
             return;
         }
-        let step = |answer, by_hand| Step { seat: request.player.0, turn: game.state.turn.number, kind: kind_name(&request.kind), answer, searched, by_hand };
+        // What the action says of the seat's auto-mana is kept apart from it (`Step::manual_mana`).
+        let manual_mana = match given { Answer::Act(a) => a.manual_mana, _ => None };
+        let plain;
+        let given = match given {
+            Answer::Act(a) if manual_mana.is_some() => {
+                plain = Answer::Act(Action { manual_mana: None, ..a.clone() });
+                &plain
+            }
+            _ => given,
+        };
+        let step = |answer, by_hand| Step { seat: request.player.0, turn: game.state.turn.number, kind: kind_name(&request.kind), answer, searched, by_hand, manual_mana };
         match seats.factor(game, request, given, made) {
             Some(answer) => self.steps.push(step(answer, None)),
             None => match ByHand::of(request, given).filter(|h| h.answer(request).is_ok_and(|a| a == *given)) {
@@ -220,6 +238,8 @@ impl Trace {
                     commander: d.commander,
                     commanders: &d.commanders,
                     variant: &[],
+                    // A table's seats say whether they have auto-mana with their actions (`Step::manual_mana`).
+                    manual_mana: &[],
                 };
                 deal_with(&self.lists, &outside, self.seed, d.shuffle, d.opening_chooser.map(PlayerId))
             }

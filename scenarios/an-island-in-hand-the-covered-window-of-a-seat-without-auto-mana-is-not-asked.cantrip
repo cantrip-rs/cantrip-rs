@@ -1,0 +1,32 @@
+# A seat without auto-mana is asked a window whose cost its pool covers only where a mana ability can be activated in it
+# (CR 601.2g, #3838): `simian-spirit-guide-in-hand-the-covered-window-of-a-seat-without-auto-mana-is-asked` with an Island
+# in the Guide's place. Bot1, without auto-mana, taps its Mountain and casts Lightning Bolt at Bot2: the {R} is covered and
+# nothing can be activated - the Island makes no mana from the hand - so the window closes by itself and the pool pays,
+# nothing asked (the scenario fails where a covered window of a seat without auto-mana is asked and no line answers it).
+# Whether it is asked turns so on what the hand holds; the owner ruled on 2026-12-06 that this is no leak of it.
+
+[Auto Mana]
+Bot1: off
+
+[Variant]
+Bot1: hand 3
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 17
+Bot1.Hand = Island
+Bot1.Mana =
