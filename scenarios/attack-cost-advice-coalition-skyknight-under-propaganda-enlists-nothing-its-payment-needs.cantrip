@@ -1,0 +1,45 @@
+# A cost to attack paid with the mana of a creature that enlist could tap (CR 508.1g-j, 702.154a): on turn 3 Bot1's only
+# mana is Mox Emerald and Llanowar Elves, and Bot2's Propaganda makes each attack cost {2}. Bot1 declares Coalition
+# Skyknight alone - both attacking would cost {4}, and the Elves attacking would tap away their own mana (CR 508.1f) - and
+# taps nothing for its enlist, the Elves' mana being what pays the {2}: an Elf tapped to enlist could not also tap for
+# mana, and the declaration would be taken back (CR 508.1j, 733.1). Bot1 pays with the Elves and the Mox, and the
+# Skyknight deals Bot2 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Llanowar Elves
+Coalition Skyknight
+Mox Emerald
+Island x15
+
+[Bot2 Deck]
+Island
+Black Lotus
+Propaganda
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Coalition Skyknight.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Propaganda.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Coalition Skyknight > Bot2)
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Coalition Skyknight.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = true

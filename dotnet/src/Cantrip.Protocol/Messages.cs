@@ -1472,9 +1472,13 @@ public sealed class ChooseCardsPromptMessage : PromptPayload, ISelectionPrompt
     /// The first cards that may be picked, as many as it takes (a rule of a count alone takes them; one asking more of the
     /// cards together is settled with the host, <see cref="CheckSelectionMessage"/>). A choice that must add up to a power is
     /// offered "up to" every candidate, so taking every one with positive power meets it whenever anything can (a negative
-    /// power takes from the total, CR 107.1b); one with a <see cref="Minimum"/> takes that many.
+    /// power takes from the total, CR 107.1b); one with a <see cref="Minimum"/> takes that many. An optional cost to attack
+    /// (enlist's tap, CR 508.1g, 702.154a) takes none, as the engine's own answer does: tapping a creature the declaration's
+    /// payment needs would have it taken back.
     /// </summary>
-    public override AnswerPayload Default() => MinimumPower > 0
+    public override AnswerPayload Default() => Purpose == CardChoicePurposeView.Enlist
+        ? new CardsChosenAnswer()
+        : MinimumPower > 0
         ? new CardsChosenAnswer { Cards = [.. Cards.Where((_, i) => i >= Powers.Count || Powers[i] > 0)] }
         : MaximumTotalManaValue is { } most
             ? new CardsChosenAnswer { Cards = FirstFitting(most) }

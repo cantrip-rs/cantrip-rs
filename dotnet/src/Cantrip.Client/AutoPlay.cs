@@ -59,6 +59,12 @@ public static class AutoPlay
                 client.Answer(new CardsChosenAnswer());
                 return true;
 
+            case ChooseCardsPromptMessage enlist when AttackCosts.DeclinesOptional(client, enlist):
+                // An optional cost to attack (CR 508.1g: enlist's tap) is not paid while the declaration it follows costs
+                // something: the host judged that declaration payable without it.
+                client.Answer(new CardsChosenAnswer());
+                return true;
+
             case ChooseCardsPromptMessage choose:
                 // The first eligible cards. Which card hurts most to lose is strategy this does not have.
                 client.Answer(new CardsChosenAnswer { Cards = [.. choose.Verdict.Addable.Take(choose.Count)] });

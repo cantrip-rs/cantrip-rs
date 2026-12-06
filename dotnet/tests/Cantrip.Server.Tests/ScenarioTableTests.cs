@@ -133,6 +133,45 @@ public sealed class ScenarioTableTests(ITestOutputHelper output)
         Assert.Equal(1, declared);
     }
 
+    /// <summary>
+    /// AutoPlay's declaration and its answer to the optional cost to attack asked after it (CR 508.1g: enlist, CR 702.154a):
+    /// Coalition Skyknight attacks alone under Propaganda, judged payable with Llanowar Elves' mana and Mox Emerald's, and
+    /// AutoPlay enlists nothing - the Elves it was offered are what pays (#3847) - so the {2} is paid and the declaration is
+    /// never taken back.
+    /// </summary>
+    [Fact]
+    public async Task AutoPlay_enlists_nothing_its_declarations_payment_needs()
+    {
+        if (!File.Exists(NativeHostProcess.Locate()))
+        {
+            output.WriteLine($"Skipped: no cantrip-native-host at {NativeHostProcess.Locate()}.");
+            return;
+        }
+
+        int declared = 0;
+        int enlisted = 0;
+        ScenarioVerdict verdict = await PlayAsync("attack-cost-advice-coalition-skyknight-under-propaganda-enlists-nothing-its-payment-needs", (client, expected) =>
+        {
+            switch (client.Prompt!.Prompt)
+            {
+                case DeclareAttackersPromptMessage prompt:
+                    Assert.False(prompt.TakenBack, "a declaration was taken back");
+                    declared++;
+                    Assert.True(AutoPlay.Act(client));
+                    return;
+                case ChooseCardsPromptMessage { Purpose: CardChoicePurposeView.Enlist }:
+                    enlisted++;
+                    Assert.True(AutoPlay.Act(client));
+                    return;
+                default:
+                    client.Answer(expected.Answer!);
+                    return;
+            }
+        });
+        Assert.True(verdict.Passed, verdict.Report);
+        Assert.Equal((1, 1), (declared, enlisted));
+    }
+
     private static async Task<ScenarioVerdict> PlayAsync(string name, Action<GameClient, ScenarioExpected> answer)
     {
         ScenarioSpec scenario = ScenarioSpec.Load(Path.Combine(RepoRoot.Path, "scenarios", name + ".cantrip"), [1]);

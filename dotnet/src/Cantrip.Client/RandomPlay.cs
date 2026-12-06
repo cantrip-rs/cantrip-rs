@@ -172,6 +172,12 @@ public sealed class RandomPlay : IAutoPlayer
                 declared.Attacks = AttackCosts.Within(client, attackers, declared.Attacks);
                 break;
 
+            // An optional cost to attack (CR 508.1g: enlist's tap) is not paid while the declaration it follows costs
+            // something: the host judged that declaration payable without it.
+            case (ChooseCardsPromptMessage enlist, CardsChosenAnswer chosen) when AttackCosts.DeclinesOptional(client, enlist):
+                chosen.Cards = [];
+                break;
+
             // An action taken at priority that comes straight back is not drawn again until something is told (TakenBack).
             case (PriorityPromptMessage priority, TakeActionAnswer taking)
                 when priority.Options.Find(option => option.OptionId == taking.OptionId && option.Kind == taking.Kind && option.Source == taking.Source) is { } taken:

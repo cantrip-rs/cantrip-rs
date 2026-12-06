@@ -1450,6 +1450,13 @@ public sealed class Decisions
 
     private AnswerPayload Cards(GameClient client, ChooseCardsPromptMessage prompt)
     {
+        // An optional cost to attack (CR 508.1g: enlist's tap) after a declaration this seat kept within its mana and that
+        // costs something is not paid, nor asked of the model: the host judged that declaration payable without it.
+        if (AttackCosts.DeclinesOptional(client, prompt))
+        {
+            return new CardsChosenAnswer();
+        }
+
         if (prompt.Verdict.Addable.Count == 0 || prompt.Count == 0)
         {
             return prompt.Default();

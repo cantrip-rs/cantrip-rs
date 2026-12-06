@@ -20,7 +20,8 @@ namespace Cantrip.Client;
 /// added - no seat can send one that can't be paid. A payment can still be left unpayable by what a seat does while
 /// paying (a land sacrificed for mana, a creature to enlist tapped for mana); the declaration asked again then says it
 /// was taken back (<see cref="DeclareAttackersPromptMessage.TakenBack"/>), and <see cref="Within"/> declares only what
-/// costs nothing.
+/// costs nothing. The optional costs asked between the declaration and its payment are declined while it costs something
+/// (<see cref="DeclinesOptional"/>), so they spend nothing it was judged payable with.
 /// </para>
 /// </summary>
 public static class AttackCosts
@@ -89,7 +90,43 @@ public static class AttackCosts
         ArgumentNullException.ThrowIfNull(prompt);
 
         client.KeepAttacksWithinMana(prompt);
-        return Within(prompt, attacks, kept => Mana(client, prompt, kept), null, byX: true);
+        List<AttackMessage> kept = Within(prompt, attacks, some => Mana(client, prompt, some), null, byX: true);
+
+        // What it may then be asked to pay besides is declined while this costs something (DeclinesOptional).
+        if (prompt.TotalCost(kept) > 0 || prompt.TotalNonmanaText(kept).Length > 0)
+        {
+            Costing.AddOrUpdate(client, new StrongBox<int>(client.View?.Turn ?? 0));
+        }
+        else
+        {
+            Costing.Remove(client);
+        }
+
+        return kept;
+    }
+
+    /// <summary>The turn in which a seat last kept a declaration within its mana that costs something to attack.</summary>
+    private static readonly ConditionalWeakTable<GameClient, StrongBox<int>> Costing = new();
+
+    /// <summary>
+    /// Whether a seat that keeps its attacks within its mana declines <paramref name="prompt"/>, an optional cost to attack it
+    /// is asked once its declaration is made and before the costs are paid (CR 508.1g): enlist's tap of a creature that isn't
+    /// attacking (CR 702.154a), while the declaration it last kept within its mana, this turn, costs something to attack.
+    /// <para>
+    /// That declaration was sent once the host had judged it payable (<see cref="Within(GameClient, DeclareAttackersPromptMessage, List{AttackMessage})"/>),
+    /// but before any optional cost was chosen: a creature tapped to enlist may be one whose mana - or whose tapping for
+    /// another permanent's mana ability - the payment needs, and the declaration would then be taken back (CR 508.1j, 733.1).
+    /// The host can't judge the declaration again with the choice in it, so the seat keeps what its payment was judged with.
+    /// Exert (CR 701.43d) taps and spends nothing, and is not declined.
+    /// </para>
+    /// </summary>
+    public static bool DeclinesOptional(GameClient client, ChooseCardsPromptMessage prompt)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentNullException.ThrowIfNull(prompt);
+
+        return prompt.Purpose == CardChoicePurposeView.Enlist
+            && Costing.TryGetValue(client, out StrongBox<int>? turn) && turn.Value == (client.View?.Turn ?? 0);
     }
 
     /// <summary>
