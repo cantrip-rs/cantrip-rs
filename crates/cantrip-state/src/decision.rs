@@ -31,6 +31,14 @@ pub struct Frame {
     pub mark: u32,
     /// Where the game log stood then, for the same reason.
     pub log_mark: u32,
+    /// While it waits on a question: how much of the game log no answer to it, cancel or take-back can cut back - the start
+    /// of its run for an action being taken (`FrameKind::Act`, which may be given up whole, CR 733.1), else the start of the
+    /// outermost action still under way within the run (a cast or a payment an effect makes, a mana ability activated for
+    /// one: `cantrip_rules::takeback`), else all of it. What came before is the game's whatever is answered: an answer runs
+    /// the frame again from its start, and the run makes those records again, the same. Set as the question is put, in the
+    /// same journalled write, so the game-log tree brings it back with the question. Bookkeeping of the run, as `log_mark` is:
+    /// no part of the position.
+    pub log_kept: u32,
     /// For a frame written as explicit stages: the stage to continue from, and values kept between stages. A staged
     /// frame is not rolled back when answered.
     pub stage: u16,
@@ -69,6 +77,7 @@ impl Frame {
             pending: None,
             mark: 0,
             log_mark: 0,
+            log_kept: 0,
             stage: 0,
             next_stage: 0,
             staged: false,

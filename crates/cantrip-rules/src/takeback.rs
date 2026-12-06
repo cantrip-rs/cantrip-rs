@@ -109,10 +109,11 @@ pub(crate) struct Trail {
     /// How many casts an effect requires are being made (`CastTerms::if_able`): nothing asked meanwhile may give them up
     /// (`may_take_back`).
     required: u32,
-    /// Where the journal stood as each action under way began that a take-back may wind back to its start (`action_begins`),
-    /// outermost first: a cast or a payment an effect makes, a mana ability activated for one, a declaration of attackers
-    /// or blockers with its costs. One that ended without saying so (left by a question) stays until the run ends.
-    actions: Vec<u32>,
+    /// Where the journal and the history stood as each action under way began that a take-back may wind back to its start
+    /// (`action_begins`), outermost first: a cast or a payment an effect makes, a mana ability activated for one, a
+    /// declaration of attackers or blockers with its costs. One that ended without saying so (left by a question) stays until
+    /// the run ends.
+    actions: Vec<(u32, usize)>,
 }
 
 /// Where the trail stood: what an action begun then has added since.
@@ -205,9 +206,16 @@ fn since(g: &Game) -> Since {
 /// `finished` or `take_back` to end it with.
 pub(crate) fn action_begins(g: &mut Game) -> Since {
     let since = since(g);
-    let mark = g.state.mark().0;
-    g.takeback.trail.actions.push(mark);
+    let at = (g.state.mark().0, g.log.len());
+    g.takeback.trail.actions.push(at);
     since
+}
+
+/// How much of the history no take-back can cut back now (CR 733.1): up to the start of the outermost action still under way
+/// in the run (`action_begins`), or all of it where none is. Within the run, not counting the run itself: an action taken
+/// (`FrameKind::Act`) may be given up whole (`Game::run`), which its frame's start says.
+pub(crate) fn kept_to(g: &Game) -> usize {
+    g.takeback.trail.actions.iter().map(|&(_, log)| log).min().unwrap_or(g.log.len()).min(g.log.len())
 }
 
 /// The action begun at `since` is over, neither finished as a payment nor taken back (a mana ability activated as an effect
@@ -219,7 +227,7 @@ pub(crate) fn action_over(g: &mut Game, since: Since) {
 /// Whether no action still under way began before the journal's `mark`: then nothing the run goes on to do can be taken back
 /// to before it (`take_back` reverts only to an action's start).
 pub(crate) fn none_under_way_since_before(g: &Game, mark: Mark) -> bool {
-    g.takeback.trail.actions.iter().all(|&m| m >= mark.0)
+    g.takeback.trail.actions.iter().all(|&(m, _)| m >= mark.0)
 }
 
 /// A step of an action's own payment, begun at `from` in the history, is paid (CR 601.2h, 602.2b): what it did that made

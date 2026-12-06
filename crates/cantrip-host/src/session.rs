@@ -6,13 +6,16 @@
 //! # What is published, and when
 //!
 //! A frame that asks a question is re-run from its start once it is answered, and its log is cut back to where the run
-//! began (`Game::answer`). So only the log up to the start of the run that is waiting is published; the entries of a
-//! run in progress (a spell being announced and paid for) appear when it completes, which is also what the C# engine
-//! tells: nothing about an announcement is told until the spell is paid for. The views say no more than the events: while
-//! a run is in progress, every seat but the one answering keeps the view it was last sent, so an opponent sees no spell
-//! being announced, no land tapped to pay for it, and nothing when a cast that cannot be paid for is taken back - but the
-//! mana abilities activated for it that are not reversed (CR 733.1, `cantrip_rules`' take-back: a card drawn, a Spirit
-//! Guide exiled from the hand), which are the game's from then on and told with the next step like anything else.
+//! began (`Game::answer`); the run makes again, the same, what it had made before the question. So the log is published
+//! up to where it can no longer be cut back (`visibility::publishable`): for a spell being announced and paid for, which
+//! may be given up whole, the start of the run that is waiting - its entries appear when it completes, which is also what
+//! the C# engine tells: nothing about an announcement is told until the spell is paid for; for a resolution waiting on a
+//! question, everything before it but an action still under way within it (a spell cast or a cost paid as it resolves).
+//! The views say no more than the events: while a run is in progress, every seat but the one answering keeps the view it
+//! was last sent, so an opponent sees no spell being announced, no land tapped to pay for it, and nothing when a cast that
+//! cannot be paid for is taken back - but the mana abilities activated for it that are not reversed (CR 733.1,
+//! `cantrip_rules`' take-back: a card drawn, a Spirit Guide exiled from the hand), which are the game's from then on and
+//! told with the next step like anything else.
 
 use std::collections::{HashMap, HashSet};
 use std::panic::AssertUnwindSafe;
@@ -997,29 +1000,166 @@ mod tests {
         }
     }
 
-    /// Plays the scenario `text` at a table, Bot1 driven by the answers the steps say the script means: every event each
-    /// seat and the public were told, by seat ("0" the public's), with the verdict.
-    fn told_at_a_table(text: &str) -> (HashMap<String, Vec<Value>>, Value) {
+    /// Plays the scenario `text` at a table with a public view, Bot1 driven by the answers the steps say the script means:
+    /// every step the table made, the last with the verdict.
+    fn steps_at_a_table(text: &str) -> Vec<Value> {
         let mut session = Session::scenario(text, "told", Vec::new(), &[1]).ok().unwrap();
         session.show_public();
-        let mut heard: HashMap<String, Vec<Value>> = HashMap::new();
-        let mut step = session.step();
+        let mut steps = vec![session.step()];
         for _ in 0..1_000 {
-            for (seat, list) in step["Events"].as_object().unwrap() {
-                heard.entry(seat.clone()).or_default().extend(list.as_array().unwrap().iter().cloned());
-            }
-            heard.entry("0".into()).or_default().extend(step["Public"]["Events"].as_array().unwrap().iter().cloned());
+            let step = steps.last().unwrap();
             let scenario = &step["Scenario"];
             if !scenario["Verdict"].is_null() {
-                return (heard, scenario["Verdict"].clone());
+                return steps;
             }
             let expected = &scenario["Expected"];
             let answer: AnswerPayload = serde_json::from_value(expected["Answer"].clone()).unwrap();
             let id = expected["RequestId"].as_u64().unwrap() as u32;
             let seat = expected["Seat"].as_i64().unwrap() as i32;
-            step = session.answer(id, seat, &answer).ok().unwrap();
+            steps.push(session.answer(id, seat, &answer).ok().unwrap());
         }
         panic!("the scenario went on too long at the table");
+    }
+
+    /// Every event each seat and the public were told in `steps`, by seat ("0" the public's).
+    fn heard_in(steps: &[Value]) -> HashMap<String, Vec<Value>> {
+        let mut heard: HashMap<String, Vec<Value>> = HashMap::new();
+        for step in steps {
+            for (seat, list) in step["Events"].as_object().unwrap() {
+                heard.entry(seat.clone()).or_default().extend(list.as_array().unwrap().iter().cloned());
+            }
+            heard.entry("0".into()).or_default().extend(step["Public"]["Events"].as_array().unwrap().iter().cloned());
+        }
+        heard
+    }
+
+    /// Plays the scenario `text` at a table (`steps_at_a_table`): every event each seat and the public were told, by seat
+    /// ("0" the public's), with the verdict.
+    fn told_at_a_table(text: &str) -> (HashMap<String, Vec<Value>>, Value) {
+        let steps = steps_at_a_table(text);
+        let verdict = steps.last().unwrap()["Scenario"]["Verdict"].clone();
+        (heard_in(&steps), verdict)
+    }
+
+    /// The names of the objects a view shows in a zone, `owner`'s for a zone of a player's, sorted.
+    fn names_in(view: &Value, zone: &str, owner: i64) -> Vec<String> {
+        let mut names: Vec<String> = view["Objects"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|o| o["Zone"] == zone && (owner == 0 || o["ZoneOwner"] == owner))
+            .map(|o| o["Name"].as_str().unwrap().to_string())
+            .collect();
+        names.sort();
+        names
+    }
+
+    /// The name a view gives the object `handle` names, if it shows it.
+    fn name_of(view: &Value, handle: &Value) -> Option<String> {
+        view["Objects"].as_array().unwrap().iter().find(|o| &o["Handle"] == handle).and_then(|o| o["Name"].as_str()).map(str::to_string)
+    }
+
+    /// While a resolution waits on its player's choice, what it did before the question can no longer be taken back (CR
+    /// 608.2): a seat Revelation shows the player's hand to (CR 701.20a, 400.2), and the public, see the cards the resolution
+    /// drew into it at once - in the view, and told by name as they arrive - not only once the player has chosen.
+    /// Brainstorm's three draws, Sylvan Library's two.
+    #[test]
+    fn a_resolution_waiting_on_its_player_shows_the_cards_it_drew_into_a_revealed_hand() {
+        for (name, text, spell, hand, drawn) in [
+            (
+                "brainstorm",
+                include_str!("../../../scenarios/brainstorm-under-revelation-shows-the-two-cards-leave-the-hand-but-not-their-order-on-top.cantrip"),
+                "Brainstorm",
+                &["Island", "Mountain", "Plains", "Swamp", "Swamp", "Swamp"][..],
+                &["Island", "Swamp", "Swamp"][..],
+            ),
+            (
+                "sylvan library",
+                include_str!("../../../scenarios/sylvan-library-under-revelation-shows-which-cards-go-back-but-not-their-order.cantrip"),
+                "Sylvan Library",
+                &["Island", "Mountain", "Plains", "Swamp", "Swamp"][..],
+                &["Mountain", "Plains"][..],
+            ),
+        ] {
+            let steps = steps_at_a_table(text);
+            assert_eq!(steps.last().unwrap()["Scenario"]["Verdict"]["Passed"], true, "{name}");
+            // Bot1 asked which cards of its hand it chooses, the resolution part way through.
+            let at = steps
+                .iter()
+                .position(|step| {
+                    step["Requests"].as_array().unwrap().iter().any(|r| {
+                        r["Seat"] == 1
+                            && matches!(serde_json::from_value::<PromptPayload>(r["Prompt"].clone()), Ok(PromptPayload::ChooseCardsPromptMessage(_)))
+                    })
+                })
+                .unwrap_or_else(|| panic!("{name}: Bot1 is asked to choose cards"));
+            let heard = heard_in(&steps[..=at]);
+            for (viewer, view) in [("Bot2", &steps[at]["Views"]["2"]), ("the public", &steps[at]["Public"]["View"])] {
+                assert_eq!(names_in(view, "Hand", 1), hand, "{name}: {viewer} sees the cards drawn in Bot1's hand while it chooses");
+                // The resolution is under way: what it resolves is still where it was.
+                let resolving = names_in(view, "Stack", 0).contains(&spell.to_string()) || names_in(view, "Battlefield", 0).contains(&spell.to_string());
+                assert!(resolving, "{name}: {viewer} sees {spell} still resolving");
+                // The draws of the resolution, the last ones told into Bot1's hand, each naming a card the view shows there.
+                let events = &heard[if viewer == "Bot2" { "2" } else { "0" }];
+                let draws: Vec<&Value> = events
+                    .iter()
+                    .filter(|e| e["$type"] == "ObjectMovedEvent" && e["From"] == "Library" && e["To"] == "Hand" && e["ToOwner"] == 1)
+                    .collect();
+                let mut arrived: Vec<String> = draws[draws.len().saturating_sub(drawn.len())..]
+                    .iter()
+                    .map(|e| name_of(view, &e["Object"]).unwrap_or_else(|| panic!("{name}: {viewer} is told an unnamed card arrives: {e}")))
+                    .collect();
+                arrived.sort();
+                assert_eq!(arrived, drawn, "{name}: {viewer} is told the cards drawn, by name, as they arrive");
+            }
+            // The question is the resolution's own, which nothing gives up.
+            assert_eq!(steps[at]["Requests"][0]["MayCancel"], false, "{name}");
+        }
+    }
+
+    /// A spell being cast is the caster's alone until it is cast (CR 601.2, 601.2i): while its player is asked something in
+    /// the middle of it - announcing and paying a spell cast at priority, or a spell cast as a resolution goes on (Emergent
+    /// Ultimatum's free spell, CR 608.2g) - every other seat and the public keep the view they were last sent, which shows no
+    /// spell on the stack, and a cast given up is never told to them at all (CR 733.1).
+    #[test]
+    fn a_spell_being_cast_is_held_from_other_seats_and_one_given_up_is_never_told() {
+        for (name, text, spell) in [
+            (
+                "force of will",
+                include_str!("../../../scenarios/force-of-will-cancelled-after-the-blue-card-is-chosen-leaves-it-in-hand-and-a-committed-cast-exiles-it.cantrip"),
+                "Force of Will",
+            ),
+            ("emergent ultimatum", include_str!("../../../scenarios/emergent-ultimatum-cancel-cast.cantrip"), "Shock"),
+        ] {
+            let steps = steps_at_a_table(text);
+            assert_eq!(steps.last().unwrap()["Scenario"]["Verdict"]["Passed"], true, "{name}");
+            let mut announcing = 0;
+            for (i, step) in steps.iter().enumerate() {
+                if !names_in(&step["Views"]["1"], "Stack", 0).contains(&spell.to_string()) || step["Requests"][0]["MayCancel"] != true {
+                    continue;
+                }
+                announcing += 1;
+                for (viewer, view) in [("Bot2", &step["Views"]["2"]), ("the public", &step["Public"]["View"])] {
+                    assert!(!names_in(view, "Stack", 0).contains(&spell.to_string()), "{name}: {viewer} sees no {spell} being cast");
+                    let before = if viewer == "Bot2" { &steps[i - 1]["Views"]["2"] } else { &steps[i - 1]["Public"]["View"] };
+                    assert_eq!(view, before, "{name}: {viewer} keeps the view it was last sent");
+                }
+                for events in [&step["Events"]["2"], &step["Public"]["Events"]] {
+                    assert!(!events.as_array().unwrap().iter().any(|e| e["$type"] == "SpellCastEvent" || e["To"] == "Stack"), "{name}: {events}");
+                }
+            }
+            assert!(announcing > 0, "{name}: Bot1 is asked while casting {spell}");
+            // Force of Will is cast once of the two times it is begun, Shock never: so the other seats are told.
+            let casts = if spell == "Force of Will" { 1 } else { 0 };
+            let heard = heard_in(&steps);
+            let last = steps.last().unwrap();
+            for (seat, view) in [("2", &last["Views"]["2"]), ("0", &last["Public"]["View"])] {
+                let handles: Vec<&Value> = view["Objects"].as_array().unwrap().iter().filter(|o| o["Name"] == spell).map(|o| &o["Handle"]).collect();
+                assert!(!handles.is_empty(), "{name}: seat {seat} sees where {spell} ended");
+                let told = heard[seat].iter().filter(|e| e["$type"] == "ObjectMovedEvent" && e["To"] == "Stack" && handles.contains(&&e["Object"])).count();
+                assert_eq!(told, casts, "{name}: seat {seat} is told {spell} went on the stack only as often as it was cast");
+            }
+        }
     }
 
     /// Cards a move puts on top of a library together go there in the order their owner arranges, which they don't reveal
@@ -1029,13 +1169,13 @@ mod tests {
     /// it chose.
     #[test]
     fn cards_put_on_a_library_together_are_told_to_another_seat_in_no_order_of_their_owners() {
+        let brainstorm = include_str!("../../../scenarios/brainstorm-under-revelation-shows-the-two-cards-leave-the-hand-but-not-their-order-on-top.cantrip");
+        // Brainstorm putting back a card it drew itself, which Bot2 was told of by name while Bot1 chose (the handle minted
+        // within the resolution), beside one Bot1 held before: its expectations of where the cards went left out.
+        let drawn_back = brainstorm.split("[Expect]").next().unwrap().replace("Bot1.Choose(Mountain; Plains)", "Bot1.Choose(Island; Swamp)");
         for (name, text, chosen, other) in [
-            (
-                "brainstorm",
-                include_str!("../../../scenarios/brainstorm-under-revelation-shows-the-two-cards-leave-the-hand-but-not-their-order-on-top.cantrip"),
-                "Bot1.Choose(Mountain; Plains)",
-                "Bot1.Choose(Plains; Mountain)",
-            ),
+            ("brainstorm", brainstorm, "Bot1.Choose(Mountain; Plains)", "Bot1.Choose(Plains; Mountain)"),
+            ("brainstorm putting back a card it drew", drawn_back.as_str(), "Bot1.Choose(Island; Swamp)", "Bot1.Choose(Swamp; Island)"),
             (
                 "sylvan library",
                 include_str!("../../../scenarios/sylvan-library-under-revelation-shows-which-cards-go-back-but-not-their-order.cantrip"),

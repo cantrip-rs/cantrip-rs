@@ -461,7 +461,7 @@ impl Teller<'_> {
         if self.extra.contains(&id) {
             return true;
         }
-        id.index() < s.objects.len() && live(s, id) && looks_into(s, self.viewer, s.obj(id).zone)
+        id.index() < s.objects.len() && live(s, id) && sees_into(self.game, self.viewer, s.obj(id).zone)
     }
 
     /// Tells this seat a step's `protos`: each event with the place among them it is numbered by.
@@ -575,7 +575,9 @@ impl Teller<'_> {
             }
             Proto::Moved { old, new, from, to, reason, .. } => {
                 let owner = self.game.state.obj(*new).owner;
-                let to_seen = looks_into(&self.game.state, self.viewer, Zone { player: if matches!(to.kind(), ZoneKind::Hand) { owner } else { to.player }, ..*to });
+                // Where the seat sees the cards: a zone it may look into, and a hand revealed to every player (CR 701.20a), as a
+                // public zone is - a card drawn into a hand Revelation reveals arrives there by name.
+                let to_seen = sees_into(self.game, self.viewer, Zone { player: if matches!(to.kind(), ZoneKind::Hand) { owner } else { to.player }, ..*to });
                 let existing = self.handles.existing(*old);
                 self.mentioned.insert(*old);
                 self.mentioned.insert(*new);

@@ -38,10 +38,15 @@ A **step** is what one advance of the game produced:
 ```
 
 `Requests` are every question outstanding, not only new ones; request ids are the host's and never reused within a game.
-A run in progress - a spell or ability being announced and paid for (CR 601.2a-h), a resolution waiting on a question -
-is told to nobody until it completes, since it may yet be taken back: its events wait, and every seat but the one
-answering is sent the view it was last sent. An opponent sees no card leave the hand, no land tapped and no spell on the
-stack until the spell is cast (CR 601.2i), and nothing at all of a cast that is given up.
+A run in progress that may yet be taken back - a spell or ability being announced and paid for (CR 601.2a-h, 733.1) - is
+told to nobody until it completes: its events wait, and every seat but the one answering is sent the view it was last
+sent. An opponent sees no card leave the hand, no land tapped and no spell on the stack until the spell is cast (CR
+601.2i), and nothing at all of a cast that is given up. A resolution waiting on a question (CR 608.2) is told as far as
+it can no longer be cut back (the engine's `Frame::log_kept`, `visibility::publishable`): what it did before the question
+is told at once, and the views are current, but for an action still under way within it - a spell cast or a cost paid as
+it resolves, a mana ability activated for one - which waits as a cast does. So a card a player draws into a hand
+Revelation reveals (CR 701.20a) reaches every seat, by name, while that player is still choosing. The turn's own
+procedures (the opening's mulligans, a step's turn-based actions, triggers put on the stack) are told once each is done.
 Each event object carries a `"Sequence"` beside its `$type`, the host's game-wide event number, the same for every seat
 told of it: it is what `EventsMessage.Sequences`, `AbilityResolvedEvent.First` and the log's line sharing run on. Events
 go out in the order they happened, but for cards a move put on an end of a library for their owner to arrange there

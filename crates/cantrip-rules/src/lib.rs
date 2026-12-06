@@ -973,11 +973,14 @@ impl Game {
                     // did after the question is undone now, and the question is asked of the position it was asked in,
                     // as a run that stops at its question leaves it - the cards a replacement effect drew before it
                     // asked which to discard are still there to be chosen.
-                    let pending = self.state.agenda[at].pending.clone();
+                    let (pending, kept) = (self.state.agenda[at].pending.clone(), self.state.agenda[at].log_kept);
                     let (back_to, log_to) = asked_at.unwrap_or((mark, log_mark as usize));
                     self.state.revert(back_to);
                     self.log.truncate(log_to);
-                    self.state.update_frame(at, |f| f.pending = pending);
+                    self.state.update_frame(at, |f| {
+                        f.pending = pending;
+                        f.log_kept = kept.min(log_to as u32);
+                    });
                     Err(Stop::Suspend)
                 }
                 // The same, for a run that went on past such a question (the return of a card exiled "until", CR 610.3) and
@@ -988,10 +991,13 @@ impl Game {
                         && (back_to != self.state.mark() || log_to != self.log.len())
                         && self.state.agenda.get(at).is_some_and(|f| f.pending.is_some() && !f.staged) =>
                 {
-                    let pending = self.state.agenda[at].pending.clone();
+                    let (pending, kept) = (self.state.agenda[at].pending.clone(), self.state.agenda[at].log_kept);
                     self.state.revert(back_to);
                     self.log.truncate(log_to);
-                    self.state.update_frame(at, |f| f.pending = pending);
+                    self.state.update_frame(at, |f| {
+                        f.pending = pending;
+                        f.log_kept = kept.min(log_to as u32);
+                    });
                     Err(Stop::Suspend)
                 }
                 other => other,
@@ -1774,6 +1780,17 @@ impl<'a> Cx<'a> {
         self.ask_core(player, kind, false).map(Some)
     }
 
+    /// How much of the history the question this run is about to put leaves beyond any answer, cancel or take-back to cut
+    /// back (`Frame::log_kept`): an action being taken may be given up whole (CR 733.1, `Game::run`), from its frame's start;
+    /// any other run only from the start of an action still under way within it (`takeback::kept_to`).
+    fn log_kept(&self) -> u32 {
+        let frame = &self.g.state.agenda[self.frame];
+        match frame.kind {
+            FrameKind::Act { .. } => frame.log_mark,
+            _ => takeback::kept_to(self.g) as u32,
+        }
+    }
+
     pub fn ask_core(&mut self, player: PlayerId, kind: RequestKind, may_cancel: bool) -> R<Answer> {
         // A question of a required cast's (`required`): asked without its dead answers, and a dead end where every answer is.
         if required::searching(self.g, self.frame) {
@@ -1889,7 +1906,11 @@ impl<'a> Cx<'a> {
         settle::verify_control(self);
         let id = self.g.state.request_id();
         let at = self.frame;
-        self.g.state.update_frame(at, |f| f.pending = Some(Request { id, player, kind, may_cancel }));
+        let kept = self.log_kept();
+        self.g.state.update_frame(at, |f| {
+            f.pending = Some(Request { id, player, kind, may_cancel });
+            f.log_kept = kept;
+        });
         // The position the question is asked in: a run that goes on past it is wound back to here (`Game::run`).
         self.asked_at = Some((self.g.state.mark(), self.g.log.len()));
         Err(Stop::Suspend)
@@ -2974,10 +2995,12 @@ impl cantrip_api::Game for Cx<'_> {
                     let at = self.frame;
                     let ask = RequestKind::ChoosePlayer { source, candidates, verb: "makes the choice", amount: 0, subject: None };
                     loops::asked(&mut self.g.state, &ask);
+                    let kept = self.log_kept();
                     self.g.state.update_frame(at, |f| {
                         f.staged = true;
                         f.stand_in = Some(Box::new((next, kind)));
                         f.pending = Some(Request { id, player: controller, kind: ask, may_cancel: false });
+                        f.log_kept = kept;
                     });
                     return Suspend;
                 }
@@ -2987,10 +3010,12 @@ impl cantrip_api::Game for Cx<'_> {
         loops::asked(&mut self.g.state, &kind);
         let id = self.g.state.request_id();
         let at = self.frame;
+        let kept = self.log_kept();
         self.g.state.update_frame(at, |f| {
             f.staged = true;
             f.next_stage = next;
             f.pending = Some(Request { id, player, kind, may_cancel: false });
+            f.log_kept = kept;
         });
         Suspend
     }

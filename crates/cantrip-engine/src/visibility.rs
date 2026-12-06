@@ -6,7 +6,8 @@
 //! (`extra`: a reveal, a look, the objects its own outstanding request names). A face-down object's face goes to its
 //! controller on the battlefield and to those who saw it go there in exile. While the asked player is part way through
 //! announcing or paying, the log past the frame's start can still be cut back; it is theirs alone until then
-//! (`deferred`).
+//! (`deferred`). A resolution waiting on a question holds back only what an action under way within it could still cut
+//! back (`publishable`).
 
 use std::collections::HashSet;
 
@@ -45,6 +46,13 @@ pub fn looks_into_as(viewer: PlayerId, zone: Zone, sees_as: impl Fn(PlayerId) ->
         ZoneKind::Library | ZoneKind::Gone => false,
         _ => true,
     }
+}
+
+/// Whether `viewer` sees the cards in a zone now: one it may look into (`looks_into`), or a hand a rule reveals to every player
+/// for as long as it applies (CR 701.20a, 400.2: Revelation, `Game::revealed_hands`). What a view shows of the zone's
+/// contents, and whether a card arriving there is told by name.
+pub fn sees_into(game: &Game, viewer: PlayerId, zone: Zone) -> bool {
+    looks_into(&game.state, viewer, zone) || (zone.is(ZoneKind::Hand) && game.revealed_hands() & (1 << zone.player.0) != 0)
 }
 
 /// One entry of the stack as a viewer sees it.
@@ -180,16 +188,24 @@ pub fn request_objects(request: &Request) -> HashSet<ObjectId> {
     out
 }
 
-/// The log up to where it can no longer be cut back: the start of the frame waiting on an answer, while one is. All of it once
-/// the game is over, whatever frame was left waiting: nothing is answered again, and what ended it (the reveals of CR 708.9
-/// among it) reaches every seat.
+/// The log up to where it is told while a frame waits on an answer. A resolution's (CR 608.2) up to where it can no longer be
+/// cut back (`Frame::log_kept`): what it did before its question is the game's whatever is answered, but for an action still
+/// under way within it that may yet be given up or taken back (a cast or a payment the effect makes, CR 733.1), so the cards
+/// a player draws while it waits on them reach every seat that may see them - a hand Revelation reveals (CR 701.20a, 400.2).
+/// Any other frame's up to its start, told once it is done: an action being announced and paid for (CR 601.2), which may
+/// be given up whole, and the turn's own procedures (the opening's mulligans, a step's turn-based actions, putting triggers
+/// on the stack), whose clients are told each as one. All of it once the game is over, whatever frame was left waiting:
+/// nothing is answered again, and what ended it (the reveals of CR 708.9 among it) reaches every seat.
 pub fn publishable(game: &Game) -> usize {
     let len = game.log.len();
     if game.is_over() {
         return len;
     }
     match game.state.agenda.last() {
-        Some(frame) if frame.pending.is_some() => (frame.log_mark as usize).min(len),
+        Some(frame) if frame.pending.is_some() => match frame.kind {
+            FrameKind::Resolve { .. } => (frame.log_kept as usize).min(len),
+            _ => (frame.log_mark as usize).min(len),
+        },
         _ => len,
     }
 }
