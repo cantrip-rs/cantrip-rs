@@ -1,0 +1,39 @@
+# Doomsday: "Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your
+# library in any order." Two of the five come from Bot1's graveyard, the Dark Ritual and the Black Lotus that paid for it:
+# every player sees them leave the graveyard for the library (CR 400.2), but the five go on top in an order Bot1 arranges
+# and doesn't reveal (CR 401.4). What the host tells Bot2 of the move is the same whichever order Bot1 chose
+# (cantrip-host's session tests play it both ways); Bot2 never sees the library's top.
+
+[Bot1 Deck]
+Swamp
+Dark Ritual
+Black Lotus
+Doomsday
+Swamp x3
+Lightning Bolt
+Counterspell
+Mana Leak
+Island x5
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Doomsday.Cast
+? Bot1.Graveyard = Black Lotus; Dark Ritual
+Bot1.Choose(Counterspell; Dark Ritual; Mana Leak; Black Lotus; Lightning Bolt)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library = Lightning Bolt; Black Lotus; Mana Leak; Dark Ritual; Counterspell
+Bot1.Graveyard = Doomsday
+Exile = Island; Island; Island; Island; Island
+Bot1.Life = 10
+Bot2.Sees.Bot1.LibraryTop = (hidden)

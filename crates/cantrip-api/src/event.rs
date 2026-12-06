@@ -209,6 +209,10 @@ pub enum Event {
         /// (cards a replacement sent there, a merged permanent's) or by the instruction that asked for the move, after it
         /// (`put_into_library`: on top, on the bottom, or at a depth; at random, `Event::Randomized` follows).
         arranged: bool,
+        /// The first of the move's `arranged` records, in the history's order: the arranged records from it up to the next
+        /// one so marked are one move's. A reader that may not see the order tells the cards one move arranged apart from
+        /// those of another move put on the same library right after it, which are told in the order they happened.
+        arranged_first: bool,
         /// The object whose replacement effect last changed where it went (CR 614.1a; `ZoneChange::sent_by`), or
         /// `ObjectId::NONE`: a card Kalitas, Traitor of Ghet exiles in place of a death was exiled by Kalitas, not by
         /// whatever destroyed the creature (the record's `cause`).

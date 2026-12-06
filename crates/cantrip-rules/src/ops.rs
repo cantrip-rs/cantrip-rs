@@ -858,7 +858,7 @@ fn move_together_entering_moves(
                 if to_c.is(ZoneKind::Graveyard) && !c.token {
                     binned.push((to_c.player, part_id));
                 }
-                part_events.push(Event::ZoneChange { old: m.id, new: part_id, from: Zone::GONE, to: to_c, reason, part: true, put_by: None, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: change.shuffle && to_c.is(ZoneKind::Library), arranged: false, sent_by });
+                part_events.push(Event::ZoneChange { old: m.id, new: part_id, from: Zone::GONE, to: to_c, reason, part: true, put_by: None, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: change.shuffle && to_c.is(ZoneKind::Library), arranged: false, arranged_first: false, sent_by });
                 if c.face_down {
                     part_events.push(Event::Revealed { player: old.owner, card: part_id });
                 }
@@ -920,7 +920,7 @@ fn move_together_entering_moves(
         if from.is(ZoneKind::Battlefield) {
             remove_from_combat(cx, &[m.id]);
         }
-        events.push(Event::ZoneChange { old: m.id, new: new_id, from, to, reason, part: false, put_by: change.put_by.filter(|_| to.is(ZoneKind::Battlefield)), enchanted_left: aura_hosts.iter().find_map(|&(a, h)| (a == m.id).then_some(h)), from_revealed_hand: from.is(ZoneKind::Hand) && (hands_before & (1 << from.player.0) != 0 || cards_before.contains(&m.id)), to_revealed_hand: false, shuffled_in: change.shuffle && to.is(ZoneKind::Library), arranged: false, sent_by: change.sent_by });
+        events.push(Event::ZoneChange { old: m.id, new: new_id, from, to, reason, part: false, put_by: change.put_by.filter(|_| to.is(ZoneKind::Battlefield)), enchanted_left: aura_hosts.iter().find_map(|&(a, h)| (a == m.id).then_some(h)), from_revealed_hand: from.is(ZoneKind::Hand) && (hands_before & (1 << from.player.0) != 0 || cards_before.contains(&m.id)), to_revealed_hand: false, shuffled_in: change.shuffle && to.is(ZoneKind::Library), arranged: false, arranged_first: false, sent_by: change.sent_by });
         events.extend(melded);
         events.append(&mut part_events);
         // CR 708.9: a face-down permanent or spell that moves to any other zone is revealed to all players by its owner as
@@ -1014,10 +1014,13 @@ fn move_together_entering_moves(
     // record (Firestorm Phoenix's "that card", the object the Phoenix became) is not yet in the history here: its arrival is
     // public by where it came from, and `hand_visibility::sync` shows it to each seat once the batch is recorded.
     let cards_after = crate::hand_visibility::cards(cx, cx.cards());
+    // The first arranged record begins this move's (`arranged_first`), so a reader can tell them from the next move's.
+    let mut first = true;
     for event in &mut events {
-        if let Event::ZoneChange { new, to, to_revealed_hand, arranged: in_order, .. } = event {
+        if let Event::ZoneChange { new, to, to_revealed_hand, arranged: in_order, arranged_first, .. } = event {
             *to_revealed_hand = to.is(ZoneKind::Hand) && (hands_after & (1 << to.player.0) != 0 || cards_after.contains(new));
             *in_order = !arranged.is_empty() && arranged.contains(new);
+            *arranged_first = *in_order && std::mem::take(&mut first);
         }
     }
     // The events of the instruction's other parts that happen with the moves (`together`'s damage, CR 101.4): announced with
@@ -3584,8 +3587,8 @@ fn create_tokens_entering(
         cx.st().zone_push(Zone::BATTLEFIELD, id);
         emblem_as_it_arrives(cx, &entering, id);
         events.push(match spell {
-            Some(spell) => Event::ZoneChange { old: spell.object, new: id, from: Zone::STACK, to: Zone::BATTLEFIELD, part: false, reason: ZoneReason::Resolve, put_by, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: false, arranged: false, sent_by: ObjectId::NONE },
-            None => Event::ZoneChange { old: id, new: id, from: Zone::GONE, to: Zone::BATTLEFIELD, part: false, reason: ZoneReason::Created, put_by, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: false, arranged: false, sent_by: ObjectId::NONE },
+            Some(spell) => Event::ZoneChange { old: spell.object, new: id, from: Zone::STACK, to: Zone::BATTLEFIELD, part: false, reason: ZoneReason::Resolve, put_by, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: false, arranged: false, arranged_first: false, sent_by: ObjectId::NONE },
+            None => Event::ZoneChange { old: id, new: id, from: Zone::GONE, to: Zone::BATTLEFIELD, part: false, reason: ZoneReason::Created, put_by, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: false, arranged: false, arranged_first: false, sent_by: ObjectId::NONE },
         });
         // CR 303.4f, 301.5e: created attached to something, it became attached to it.
         events.extend(entered_attached(cx, id));
@@ -7014,7 +7017,7 @@ pub(crate) fn leave_game(cx: &mut Cx, players: &[PlayerId], before: Option<crate
     for &id in &departing {
         let new = nowhere(cx, id);
         events.push(Event::ZoneChange { old: id, new, from: Zone::BATTLEFIELD, to: Zone::GONE, reason: ZoneReason::Other, part: false,
-            put_by: None, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: false, arranged: false, sent_by: ObjectId::NONE });
+            put_by: None, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: false, arranged: false, arranged_first: false, sent_by: ObjectId::NONE });
     }
     if !events.is_empty() {
         cx.record_batch(&events);

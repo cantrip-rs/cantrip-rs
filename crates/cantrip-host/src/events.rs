@@ -36,6 +36,10 @@
 //! day and night, a random player chosen (`ChosenAtRandom` is a bare index; the effect that chose says what), fizzling (`SpellFizzledEvent`), retractions (a cast given up is never
 //! published), counters other than lore, damage to players as such (life covers it), mana abilities, combat
 //! declarations as log lines (combat is in the view).
+//!
+//! Each seat is told the protos in the order they happened, but for cards a move put on an end of a library for their
+//! owner to arrange: the records are in the order arranged, which a seat that doesn't see as that owner may not learn
+//! (CR 401.4), so it is told them in an order of its own (`Teller::tell_all`).
 
 use std::collections::{HashMap, HashSet};
 
@@ -49,7 +53,10 @@ use crate::view::*;
 #[derive(Clone, Debug)]
 pub enum Proto {
     Step { turn: i32, step: Step, active: PlayerId },
-    Moved { old: ObjectId, new: ObjectId, from: Zone, to: Zone, reason: ZoneReason },
+    /// `arranged`: the card is one of those a move put on an end of `to`, a library, which their owner arranges there and
+    /// doesn't reveal the order of (CR 401.4, 730.3a; `ZoneChange::arranged`), with the number of that move, the same for
+    /// each of its cards (`Teller::tell_all`).
+    Moved { old: ObjectId, new: ObjectId, from: Zone, to: Zone, reason: ZoneReason, arranged: Option<u32> },
     Created { object: ObjectId, controller: PlayerId, name: String },
     Life { player: PlayerId, delta: i32, total: i32 },
     Damage { object: ObjectId, amount: i32 },
@@ -116,6 +123,9 @@ pub struct Tracker {
     run: Option<(Cause, u64)>,
     /// Why the game was drawn, once the history has said (CR 104.4).
     draw_reason: DrawReasonView,
+    /// The number of the latest move that put cards on an end of a library for their owner to arrange
+    /// (`ZoneChange::arranged_first`): `Proto::Moved::arranged`.
+    arranged_moves: u32,
 }
 
 fn spell_facts(game: &Game, spell: ObjectId) -> (Vec<Target>, Option<i32>, Vec<String>, i32, Option<PlayerId>) {
@@ -166,18 +176,22 @@ impl Tracker {
                 self.last_turn = turn;
                 out.push(Proto::Step { turn: turn.0, step, active: turn.1 });
             }
-            Event::ZoneChange { old, new, from, to, reason, part, .. } => {
+            Event::ZoneChange { old, new, from, to, reason, part, arranged, arranged_first, .. } => {
                 if to.is(ZoneKind::Gone) {
                     return;
                 }
+                if arranged_first {
+                    self.arranged_moves += 1;
+                }
+                let arranged = arranged.then_some(self.arranged_moves);
                 // A merged permanent's other component came from the battlefield with the permanent (CR 730.3).
                 if part {
-                    out.push(Proto::Moved { old, new, from: Zone::BATTLEFIELD, to, reason });
+                    out.push(Proto::Moved { old, new, from: Zone::BATTLEFIELD, to, reason, arranged });
                 } else if from.is(ZoneKind::Gone) {
                     let name = game.chars(new).name.to_string();
                     out.push(Proto::Created { object: new, controller: game.state.obj(new).controller, name });
                 } else {
-                    out.push(Proto::Moved { old, new, from, to, reason });
+                    out.push(Proto::Moved { old, new, from, to, reason, arranged });
                 }
             }
             Event::LifeChange { player, delta } => {
@@ -423,6 +437,10 @@ fn chosen_to_view(to: ChosenTo) -> CardChoicePurposeView {
     }
 }
 
+/// One of the cards a move arranged on a library (`Teller::tell_all`): its place among a step's protos, its old and new
+/// object, and where it came from and why.
+type ArrangedCard = (usize, ObjectId, ObjectId, Zone, ZoneReason);
+
 /// What one seat is working with while it is told a batch.
 pub struct Teller<'a> {
     pub game: &'a Game,
@@ -444,6 +462,92 @@ impl Teller<'_> {
             return true;
         }
         id.index() < s.objects.len() && live(s, id) && looks_into(s, self.viewer, s.obj(id).zone)
+    }
+
+    /// Tells this seat a step's `protos`: each event with the place among them it is numbered by.
+    ///
+    /// In the order they happened, but for the cards one move put on an end of a library their owner arranges there
+    /// without revealing the order (CR 401.4, 730.3a; `Proto::Moved::arranged`), told to a seat that doesn't see as that
+    /// owner (the player controlling them does, CR 723.4). Their records are in the order arranged, top card first, so
+    /// they go out in an order of their own and take the places and numbers the move's cards had: by the handle this seat
+    /// holds for each as the move is reached (a card it saw in a hand, CR 701.20a; a permanent; a card milled or revealed
+    /// earlier in the same step, by the order it was told that), then the card where the move shows it (CR 708.9), then
+    /// where it came from and why. The order is decided only once the telling reaches the move, so every handle minted for
+    /// what came before it counts. Cards this seat can tell apart come in the order of what it already knew of them, and
+    /// cards it can't in an order it can't tell; a handle the move itself mints is minted in that order. So nothing it is
+    /// told, nor where or under which number, depends on the order arranged. A card's reveal as it moves (a face-down
+    /// permanent's, CR 708.9) goes with it. The cards of one move put on different libraries are each library's own, and
+    /// another move's are its own: told in the order they happened.
+    pub fn tell_all(&mut self, protos: &[Proto]) -> Vec<(usize, GameEventView)> {
+        let groups = self.arranged(protos);
+        let mut order: Vec<usize> = (0..protos.len()).collect();
+        let mut told = Vec::new();
+        for place in 0..protos.len() {
+            for (cards, records) in &groups {
+                if records.iter().flatten().min() != Some(&place) {
+                    continue;
+                }
+                let known = |&(_, old, new, from, reason): &ArrangedCard| {
+                    let card = self.extra.contains(&new).then(|| self.game.state.obj(new).card);
+                    (self.handles.existing(old), card, from, reason as u8)
+                };
+                let mut by: Vec<usize> = (0..cards.len()).collect();
+                by.sort_by_key(|&k| known(&cards[k]));
+                let mut places: Vec<usize> = records.iter().flatten().copied().collect();
+                places.sort_unstable();
+                for (at, i) in places.into_iter().zip(by.iter().flat_map(|&k| records[k].iter().copied())) {
+                    order[at] = i;
+                }
+            }
+            if let Some(event) = self.tell(&protos[order[place]]) {
+                told.push((place, event));
+            }
+        }
+        told
+    }
+
+    /// The cards of `protos` whose order this seat may not see (`tell_all`), by move and library, two or more each: each
+    /// card with its place, old and new object, and where it came from and why, and its records - its move, and a reveal
+    /// of it among the move's records or right after them.
+    fn arranged(&self, protos: &[Proto]) -> Vec<(Vec<ArrangedCard>, Vec<Vec<usize>>)> {
+        let mut groups: Vec<((u32, Zone), Vec<ArrangedCard>)> = Vec::new();
+        for (i, proto) in protos.iter().enumerate() {
+            if let Proto::Moved { old, new, from, to, reason, arranged: Some(by) } = *proto
+                && !self.game.state.sees_as(self.viewer, to.player)
+            {
+                match groups.iter_mut().find(|(key, _)| *key == (by, to)) {
+                    Some((_, cards)) => cards.push((i, old, new, from, reason)),
+                    None => groups.push(((by, to), vec![(i, old, new, from, reason)])),
+                }
+            }
+        }
+        let mut arranged = Vec::new();
+        for (_, cards) in groups {
+            let (Some(&(first, ..)), Some(&(mut last, ..))) = (cards.first(), cards.last()) else { continue };
+            if cards.len() < 2 {
+                continue;
+            }
+            let mut records: Vec<Vec<usize>> = cards.iter().map(|&(i, ..)| vec![i]).collect();
+            for j in first..protos.len() {
+                let of = match &protos[j] {
+                    Proto::Revealed { cards: shown, .. } => match shown[..] {
+                        [card] => cards.iter().position(|&(_, _, new, ..)| new == card),
+                        _ => None,
+                    },
+                    _ => None,
+                };
+                match of {
+                    Some(k) => {
+                        records[k].push(j);
+                        last = last.max(j);
+                    }
+                    None if j > last => break,
+                    None => {}
+                }
+            }
+            arranged.push((cards, records));
+        }
+        arranged
     }
 
     /// Minted for what the viewer can observe now, looked up for what they cannot.
@@ -469,7 +573,7 @@ impl Teller<'_> {
             Proto::Step { turn, step, active } => {
                 Some(GameEventView::StepBeganEvent(StepBeganEvent { turn: *turn, step: step_view(*step), active_player: seat(*active) }))
             }
-            Proto::Moved { old, new, from, to, reason } => {
+            Proto::Moved { old, new, from, to, reason, .. } => {
                 let owner = self.game.state.obj(*new).owner;
                 let to_seen = looks_into(&self.game.state, self.viewer, Zone { player: if matches!(to.kind(), ZoneKind::Hand) { owner } else { to.player }, ..*to });
                 let existing = self.handles.existing(*old);
@@ -702,6 +806,7 @@ mod tests {
             from: Zone::graveyard(PlayerId(1)),
             to: Zone::COMMAND,
             reason: ZoneReason::Other,
+            arranged: None,
         }).expect("movement event");
         let moved = match event { GameEventView::ObjectMovedEvent(moved) => moved, other => panic!("{other:?}") };
         assert_eq!((moved.from_owner, moved.to_owner), (2, 2));
@@ -855,6 +960,68 @@ mod tests {
         let told = choices_told(&g, PlayerId(1));
         assert_eq!(told.len(), 1);
         assert_eq!((told[0].player, told[0].may), (1, Some(false)));
+    }
+
+    /// The cards one move put on a library for their owner to arrange (CR 401.4) are told to another seat in the order of
+    /// the handles it holds for them as the telling reaches the move - one minted earlier in the same step counting, as a
+    /// card milled or revealed by the same resolution is - each with its reveal as it moved (CR 708.9), in the places the
+    /// move's records had; the cards of another move, and every other record, where they happened. Their owner is told
+    /// them as they happened.
+    #[test]
+    fn arranged_cards_are_told_to_another_seat_by_what_it_knew_of_them() {
+        let deck = vec!["Forest".to_string(); 20];
+        let mut game = deal(&[deck.clone(), deck], 1, false, None).expect("a game");
+        let (p1, p2) = (PlayerId(0), PlayerId(1));
+        let hand = game.state.zone(Zone::hand(p1)).to_vec();
+        let library = Zone::library(p1);
+        let arrived = |game: &mut Game, old: ObjectId| {
+            let mut card = *game.state.obj(old);
+            card.zone = library;
+            let new = game.state.push_obj(card);
+            game.state.zone_insert(library, 0, new);
+            new
+        };
+        let (a, b, c) = (hand[0], hand[1], hand[2]);
+        let (a2, b2, c2) = (arrived(&mut game, a), arrived(&mut game, b), arrived(&mut game, c));
+        let moved = |old: ObjectId, new: ObjectId, by: u32| Proto::Moved { old, new, from: Zone::hand(p1), to: library, reason: ZoneReason::Other, arranged: Some(by) };
+        let protos = [
+            // The first card is first seen in the step itself, revealed before the move.
+            Proto::Revealed { player: p1, cards: vec![a] },
+            moved(a, a2, 1),
+            Proto::Revealed { player: p1, cards: vec![a2] },
+            moved(b, b2, 1),
+            Proto::Revealed { player: p1, cards: vec![b2] },
+            Proto::Life { player: p1, delta: -1, total: 19 },
+            moved(c, c2, 2),
+        ];
+        let extra: HashSet<ObjectId> = [a, a2, b2].into_iter().collect();
+        // Each event told, by its place: its kind and the handles it names.
+        let told = |viewer: PlayerId| {
+            let mut handles = HandleSpace::new();
+            // The viewer saw the second card before the step.
+            handles.handle(b);
+            let mut teller = Teller { game: &game, viewer, handles: &mut handles, extra: &extra, mentioned: HashSet::new() };
+            teller
+                .tell_all(&protos)
+                .into_iter()
+                .map(|(place, event)| match event {
+                    GameEventView::ObjectMovedEvent(e) => (place, "moved", vec![e.object.0]),
+                    GameEventView::CardsRevealedEvent(e) => (place, "revealed", e.cards.iter().map(|h| h.0).collect()),
+                    GameEventView::LifeChangedEvent(_) => (place, "life", vec![]),
+                    other => panic!("{other:?}"),
+                })
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            told(p2),
+            [(0, "revealed", vec![2]), (1, "moved", vec![1]), (2, "revealed", vec![1]), (3, "moved", vec![2]), (4, "revealed", vec![2]), (5, "life", vec![]), (6, "moved", vec![0])],
+            "by the handles it holds as the move is reached, each with its reveal"
+        );
+        assert_eq!(
+            told(p1),
+            [(0, "revealed", vec![2]), (1, "moved", vec![2]), (2, "revealed", vec![2]), (3, "moved", vec![1]), (4, "revealed", vec![1]), (5, "life", vec![]), (6, "moved", vec![0])],
+            "the owner is told them as they happened"
+        );
     }
 
     #[test]

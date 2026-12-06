@@ -1,0 +1,42 @@
+# Brainstorm under Revelation: "Draw three cards, then put two cards from your hand on top of your library in any order."
+# Revelation shows Bot2 Bot1's hand (CR 701.20a), so it has seen the Mountain and the Plains Bot1 has held since the
+# game began, and sees them leave the hand; but the two go on top together in an order Bot1 arranges and doesn't reveal
+# (CR 401.4), the Plains on top here, chosen last. Bot2's view of the library's top stays hidden, and what the host tells
+# it of the move is the same whichever of the two Bot1 put on top (cantrip-host's session tests play it both ways).
+
+[Bot1 Deck]
+Forest
+Revelation
+Mox Sapphire
+Brainstorm
+Mountain
+Plains
+Swamp
+Island
+Swamp x7
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Revelation.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Bot2.Sees.Bot1.Hand = Brainstorm; Mountain; Plains; Swamp
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brainstorm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.Hand = Mountain; Plains; Swamp; Island; Swamp; Swamp
+Bot1.Choose(Mountain; Plains)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Swamp; Island; Swamp; Swamp
+Bot1.Library = Plains; Mountain; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot2.Sees.Bot1.Hand = Swamp; Island; Swamp; Swamp
+Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Sees.Bot1.LibraryTop = (hidden)

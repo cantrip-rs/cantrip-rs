@@ -19,12 +19,17 @@ namespace Cantrip.Server;
 /// share a line share its words, and the objects in it are the same objects, since an event fixes which object each
 /// place in its line refers to; each seat is given them by the handles its own view uses.
 /// </para>
+/// <para>
+/// Each seat numbers the lines it reads itself, one after another, so a line's number says nothing of the lines other seats
+/// read: not how many there were, nor whether another seat's line for the same event had the same words. Cards their owner
+/// put on a library together are told to a seat that may not see their order in an order of its own (CR 401.4), so a
+/// seat seeing as that owner reads other words for the same event; a number shared across the table would tell which.
+/// </para>
 /// </summary>
 public sealed class PlayerLog
 {
     private sealed class Line
     {
-        public required long Number { get; init; }
         public required long Sequence { get; init; }
         public required int Turn { get; init; }
         public required int ActivePlayer { get; init; }
@@ -32,21 +37,24 @@ public sealed class PlayerLog
         public required string Text { get; init; }
         public required LogEntryKind Kind { get; init; }
 
-        /// <summary>The seats that read this line, each with the handles it knew the named objects by.</summary>
-        public Dictionary<int, List<LogReferenceView>> Readers { get; } = [];
+        /// <summary>
+        /// The seats that read this line, each with the number the line has in its log and the handles it knew the named
+        /// objects by.
+        /// </summary>
+        public Dictionary<int, (long Number, List<LogReferenceView> References)> Readers { get; } = [];
 
         /// <summary>Taken back: what it reported was undone. Kept, so a seat told of the retraction later can be told which.</summary>
         public bool Retracted { get; set; }
 
         public LogEntryView For(int seat) => new()
         {
-            Number = Number,
+            Number = Readers[seat].Number,
             Sequence = Sequence,
             Turn = Turn,
             ActivePlayer = ActivePlayer,
             Step = Step,
             Text = Text,
-            References = [.. Readers[seat]],
+            References = [.. Readers[seat].References],
             Kind = Kind,
         };
     }
@@ -59,7 +67,8 @@ public sealed class PlayerLog
     /// <summary>Where each seat's reading has got to: the turn, whose it is, and the step, for the lines' headings.</summary>
     private readonly Dictionary<int, (int Turn, int ActivePlayer, TurnStepView? Step)> _at = [];
 
-    private long _lastNumber;
+    /// <summary>The number of the last line each seat read.</summary>
+    private readonly Dictionary<int, long> _lastNumber = [];
 
     /// <summary>What one seat has to be told after a batch: the lines it now reads, and the ones taken back.</summary>
     public sealed record Update(IReadOnlyList<LogEntryView> Added, IReadOnlyList<long> Removed)
@@ -107,9 +116,9 @@ public sealed class PlayerLog
                     foreach (Line line in retracted.Sequences.SelectMany(taken => _byEvent.GetValueOrDefault(taken) ?? []))
                     {
                         line.Retracted = true;
-                        if (line.Readers.ContainsKey(seat) && !added.Remove(line))
+                        if (line.Readers.TryGetValue(seat, out (long Number, List<LogReferenceView> References) read) && !added.Remove(line))
                         {
-                            removed.Add(line.Number);
+                            removed.Add(read.Number);
                         }
                     }
 
@@ -132,7 +141,6 @@ public sealed class PlayerLog
             {
                 shared = new Line
                 {
-                    Number = ++_lastNumber,
                     Sequence = sequence,
                     Turn = at.Turn,
                     ActivePlayer = at.ActivePlayer,
@@ -145,7 +153,8 @@ public sealed class PlayerLog
                 _lines.Add(shared);
             }
 
-            shared.Readers[seat] = [.. written.References];
+            long number = _lastNumber[seat] = _lastNumber.GetValueOrDefault(seat) + 1;
+            shared.Readers[seat] = (number, [.. written.References]);
             added.Add(shared);
         }
 
@@ -220,7 +229,7 @@ public sealed class PlayerLog
         .. _lines
             .Where(line => !line.Retracted && line.Readers.ContainsKey(seat))
             .OrderBy(line => line.Sequence)
-            .ThenBy(line => line.Number)
+            .ThenBy(line => line.Readers[seat].Number)
             .Select(line => line.For(seat)),
     ];
 }

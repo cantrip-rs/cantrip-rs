@@ -619,14 +619,12 @@ impl Session {
             let extra = self.extra[p.index()].clone();
             let mut teller = Teller { game: &self.game, viewer: p, handles: &mut self.handles[p.index()], extra: &extra, mentioned: HashSet::new() };
             let mut numbered = Vec::new();
-            for (i, proto) in protos.iter().enumerate() {
-                if let Some(event) = teller.tell(proto) {
-                    let mut value = serde_json::to_value(&event).expect("an event serialises");
-                    if let Value::Object(map) = &mut value {
-                        map.insert("Sequence".into(), json!(base + 1 + i as u64));
-                    }
-                    numbered.push(value);
+            for (i, event) in teller.tell_all(&protos) {
+                let mut value = serde_json::to_value(&event).expect("an event serialises");
+                if let Value::Object(map) = &mut value {
+                    map.insert("Sequence".into(), json!(base + 1 + i as u64));
                 }
+                numbered.push(value);
             }
             let mentioned = teller.mentioned;
             seat_events.insert(seat(p).to_string(), numbered);
@@ -691,14 +689,12 @@ impl Session {
         let side = self.public.as_mut()?;
         let mut teller = Teller { game: &self.game, viewer: PUBLIC, handles: &mut side.handles, extra: revealed, mentioned: HashSet::new() };
         let mut events = Vec::new();
-        for (i, proto) in protos.iter().enumerate() {
-            if let Some(event) = teller.tell(proto) {
-                let mut value = serde_json::to_value(&event).expect("an event serialises");
-                if let Value::Object(map) = &mut value {
-                    map.insert("Sequence".into(), json!(base + 1 + i as u64));
-                }
-                events.push(value);
+        for (i, event) in teller.tell_all(protos) {
+            let mut value = serde_json::to_value(&event).expect("an event serialises");
+            if let Value::Object(map) = &mut value {
+                map.insert("Sequence".into(), json!(base + 1 + i as u64));
             }
+            events.push(value);
         }
         let mentioned = teller.mentioned;
         let view = match &side.sent {
@@ -1001,6 +997,83 @@ mod tests {
         let step = session.step();
         for view in step["Views"].as_object().unwrap().values().chain(std::iter::once(&step["Public"]["View"])) {
             assert!(!view["Objects"].as_array().unwrap().iter().any(|o| o["Zone"] == "Library"), "new top leaked during payment: {view}");
+        }
+    }
+
+    /// Plays the scenario `text` at a table, Bot1 driven by the answers the steps say the script means: every event each
+    /// seat and the public were told, by seat ("0" the public's), with the verdict.
+    fn told_at_a_table(text: &str) -> (HashMap<String, Vec<Value>>, Value) {
+        let mut session = Session::scenario(text, "told", Vec::new(), &[1]).ok().unwrap();
+        session.show_public();
+        let mut heard: HashMap<String, Vec<Value>> = HashMap::new();
+        let mut step = session.step();
+        for _ in 0..1_000 {
+            for (seat, list) in step["Events"].as_object().unwrap() {
+                heard.entry(seat.clone()).or_default().extend(list.as_array().unwrap().iter().cloned());
+            }
+            heard.entry("0".into()).or_default().extend(step["Public"]["Events"].as_array().unwrap().iter().cloned());
+            let scenario = &step["Scenario"];
+            if !scenario["Verdict"].is_null() {
+                return (heard, scenario["Verdict"].clone());
+            }
+            let expected = &scenario["Expected"];
+            let answer: AnswerPayload = serde_json::from_value(expected["Answer"].clone()).unwrap();
+            let id = expected["RequestId"].as_u64().unwrap() as u32;
+            let seat = expected["Seat"].as_i64().unwrap() as i32;
+            step = session.answer(id, seat, &answer).ok().unwrap();
+        }
+        panic!("the scenario went on too long at the table");
+    }
+
+    /// Cards a move puts on top of a library together go there in the order their owner arranges, which they don't reveal
+    /// (CR 401.4). A seat that sees which cards go - from a hand Revelation shows it (CR 701.20a), from a graveyard, from a
+    /// graveyard the same resolution milled them into - is told exactly the same whichever order the owner chose: the same
+    /// events, under the same numbers, naming the cards by the same handles; so is the public. The owner is told the order
+    /// it chose.
+    #[test]
+    fn cards_put_on_a_library_together_are_told_to_another_seat_in_no_order_of_their_owners() {
+        for (name, text, chosen, other) in [
+            (
+                "brainstorm",
+                include_str!("../../../scenarios/brainstorm-under-revelation-shows-the-two-cards-leave-the-hand-but-not-their-order-on-top.cantrip"),
+                "Bot1.Choose(Mountain; Plains)",
+                "Bot1.Choose(Plains; Mountain)",
+            ),
+            (
+                "sylvan library",
+                include_str!("../../../scenarios/sylvan-library-under-revelation-shows-which-cards-go-back-but-not-their-order.cantrip"),
+                "Bot1.Arrange(Island; Mountain)",
+                "Bot1.Arrange(Mountain; Island)",
+            ),
+            (
+                "doomsday",
+                include_str!("../../../scenarios/doomsday-shows-which-graveyard-cards-go-on-top-but-not-their-order.cantrip"),
+                "Bot1.Choose(Counterspell; Dark Ritual; Mana Leak; Black Lotus; Lightning Bolt)",
+                "Bot1.Choose(Counterspell; Black Lotus; Mana Leak; Dark Ritual; Lightning Bolt)",
+            ),
+            // Milled and put back by one resolution, told in one step: the cards are first seen in the step itself.
+            (
+                "stillness in motion",
+                include_str!("../../../scenarios/stillness-in-motion-puts-back-all-it-can-when-the-graveyard-has-fewer-than-five.cantrip"),
+                "Bot1.Arrange(Shock; Giant Growth; Lightning Bolt)",
+                "Bot1.Arrange(Lightning Bolt; Shock; Giant Growth)",
+            ),
+        ] {
+            let (told, verdict) = told_at_a_table(text);
+            assert_eq!(verdict["Passed"], true, "{name}: {verdict}");
+            // The other order, its expectations of where the cards went left out.
+            let swapped = text.split("[Expect]").next().unwrap().replace(chosen, other);
+            assert!(swapped.contains(other), "{name}: the scenario says {chosen}");
+            let (told_other, verdict) = told_at_a_table(&swapped);
+            assert_eq!(verdict["Passed"], true, "{name}: {verdict}");
+            // Bot2 is told the cards go, naming those it knew.
+            let named_to_library = |events: &[Value]| {
+                events.iter().filter(|e| e["$type"] == "ObjectMovedEvent" && e["To"] == "Library" && e["Object"] != 0).count()
+            };
+            assert!(named_to_library(&told["2"]) >= 1, "{name}: Bot2 is told which cards go: {:?}", told["2"]);
+            assert_eq!(told["2"], told_other["2"], "{name}: Bot2 is told the same whichever order Bot1 chose");
+            assert_eq!(told["0"], told_other["0"], "{name}: the public is told the same whichever order Bot1 chose");
+            assert_ne!(told["1"], told_other["1"], "{name}: Bot1 is told the order it chose");
         }
     }
 

@@ -1,0 +1,50 @@
+# Sylvan Library under Revelation: "For each of those cards, pay 4 life or put the card on top of your library." Revelation
+# shows Bot2 Bot1's hand (CR 701.20a): it has seen the Island Bot1 drew for the turn, and sees the Mountain and the Plains
+# the ability draws. Bot1 chooses the Island and the Mountain, pays for neither, and puts both back on top at once, the
+# Island on top: Bot2 sees both leave the hand, but not the order Bot1 arranged them in, which it doesn't reveal (CR
+# 401.4). What the host tells Bot2 of the move is the same whichever of the two Bot1 put on top (cantrip-host's session
+# tests play it both ways), though only one of them was a card it had seen before.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Sylvan Library
+Revelation
+Swamp x2
+Island
+Mountain
+Plains
+Swamp x2
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Revelation.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sylvan Library.Cast
+[T3 Bot1.Draw]
+? Stack = Sylvan Library
+? Bot2.Sees.Bot1.Hand = Island; Swamp; Swamp
+Bot1.Accept
+Bot1.Choose(Island; Mountain)
+Bot1.Decline
+Bot1.Decline
+Bot1.Arrange(Island; Mountain)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Swamp; Swamp; Plains
+Bot1.Library = Island; Mountain; Swamp; Swamp
+Bot1.Life = 20
+Bot2.Sees.Bot1.Hand = Plains; Swamp; Swamp
+Bot2.Sees.Bot1.LibraryTop = (hidden)

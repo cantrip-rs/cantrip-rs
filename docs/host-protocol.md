@@ -43,7 +43,15 @@ is told to nobody until it completes, since it may yet be taken back: its events
 answering is sent the view it was last sent. An opponent sees no card leave the hand, no land tapped and no spell on the
 stack until the spell is cast (CR 601.2i), and nothing at all of a cast that is given up.
 Each event object carries a `"Sequence"` beside its `$type`, the host's game-wide event number, the same for every seat
-told of it: it is what `EventsMessage.Sequences`, `AbilityResolvedEvent.First` and the log's line sharing run on. A
+told of it: it is what `EventsMessage.Sequences`, `AbilityResolvedEvent.First` and the log's line sharing run on. Events
+go out in the order they happened, but for cards a move put on an end of a library for their owner to arrange there
+unrevealed (CR 401.4; the engine's `ZoneChange::arranged`): the owner, and a seat seeing as the owner (CR 723.4), are
+told them top card first, and every other seat and the public in an order of their own that says nothing of the order
+arranged - by the handle the seat holds for each card once the events before the move are told (a card milled earlier in
+the same resolution counts, by the order it was milled in), then the card where the move shows it, then where it came from
+and why - in the same places and under the same numbers (`Teller::tell_all`). So the cards of such a move are the
+one place where one `Sequence` can name a different card for different seats; the log numbers each seat's lines itself
+(`PlayerLog`), so no line number tells one seat what another read. A
 request may carry a `"Presentation"` (`PromptPresentationContext`); without one the C# side derives what it can from the
 prompt and the seat's view. Seats are numbered from one. A game is resumed the way it always was: a fresh `NewGame` with
 the same seed and decks, `Start`, and the recorded answers sent again in order, so the host is deterministic for a seed

@@ -52,7 +52,10 @@ public enum LogEntryKind
 [MessagePackObject]
 public sealed class LogEntryView
 {
-    /// <summary>The line's own number: unique in the game, and what a retraction names it by.</summary>
+    /// <summary>
+    /// The line's own number: unique in the log of the seat reading it, which numbers its own lines one after another, and
+    /// what a retraction names it by.
+    /// </summary>
     [Key(0)]
     public long Number { get; set; }
 
