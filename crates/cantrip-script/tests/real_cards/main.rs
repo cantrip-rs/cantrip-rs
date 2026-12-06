@@ -18,6 +18,7 @@ mod lost_abilities;
 mod mana_ability_guards;
 mod merged_components;
 mod north_star_colorless;
+mod payment_cannot_finish;
 mod refusals_judged_in_place;
 mod repeatable_mana;
 mod righteous_valkyrie_noncreature;

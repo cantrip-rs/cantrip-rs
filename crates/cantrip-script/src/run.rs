@@ -1027,6 +1027,48 @@ impl<'s> Run<'s> {
                 continue;
             }
 
+            // `! Bot1.PayCost(Mana: short)`: the payment of the cast or activation under way can't be finished from what its player
+            // has (CR 601.2g-h): judged at their next payment question past the announcement, by trying on a fork every way of
+            // answering it but taking it back (`payment_finishable`). Its player's priority coming first fails it: a payment the
+            // pool makes one way is made without a question, so it could be finished. At an "unless pays" question it is the
+            // bare refusal below.
+            if let Some(ScriptStep::Refused { action, line, text }) = self.current()
+                && matches!(action.verb, ScriptVerb::PayCost)
+                && let Some(value) = action.named("Mana")
+                && request.player == player_of(action.bot)
+                && matches!(request.kind, RequestKind::PayCosts { announcing: false, .. } | RequestKind::Priority { .. })
+            {
+                if !value.trim().eq_ignore_ascii_case("short") {
+                    return fail(format!("line {line}: {text}: `Mana: {value}` - the only value is `Mana: short`"));
+                }
+                let who = bot(request.player);
+                let RequestKind::PayCosts { options, source, remaining, .. } = &request.kind else {
+                    return fail(format!(
+                        "line {line} says {text}, but {who} was asked no payment before their priority: a payment the pool makes one way is made without asking, so it was finished, or there was none. Write it right after the cast or activation (and its `Choose(Confirm X)`), where the payment is asked"
+                    ));
+                };
+                let abilities: Vec<String> = options.iter().filter(|o| o.kind == ActionKind::ActivateAbility).filter_map(|o| o.source).map(|s| self.game.known_name(s).to_string()).collect();
+                if !abilities.is_empty() {
+                    return fail(format!(
+                        "line {line}: {text} is judged by what the pool and the payment's other ways (convoke, delve, improvise) can pay, but {who} may still activate mana abilities here ({}); activate before the cast what the payment is to have, so that the window offers none",
+                        abilities.join(", ")
+                    ));
+                }
+                match payment_finishable(&self.game, &request) {
+                    Ok(false) => {
+                        self.next();
+                        continue;
+                    }
+                    Ok(true) => {
+                        return fail(format!(
+                            "line {line} says {text}, but the payment for {} can be finished: what it still owes, {remaining}, can be paid with what {who} has",
+                            self.game.known_name(*source)
+                        ));
+                    }
+                    Err(why) => return fail(format!("line {line}: {text} can't be judged: {why}")),
+                }
+            }
+
             // `! Bot1.PayCost`: at the player's next "unless pays" question, paying is not among the options.
             if let Some(ScriptStep::Refused { action, line, text }) = self.current()
                 && matches!(action.verb, ScriptVerb::PayCost)
@@ -1095,6 +1137,8 @@ impl<'s> Run<'s> {
             if let Some(ScriptStep::Refused { action, line, text }) = self.current()
                 && request.player == player_of(action.bot)
                 && !(action.verb == ScriptVerb::PayCost && action.named("Delve").is_some())
+                // `! Bot1.PayCost(Mana: short)` waits past the announcement for the payment it is judged at (above).
+                && !(action.verb == ScriptVerb::PayCost && action.named("Mana").is_some())
                 && (answers(action.verb, &request.kind) || self.refused_at_payment(action, &request.kind))
                 && !(action.verb == ScriptVerb::Choose && action.named("Cost").is_none()
                     && action.positional().next().is_none() && !action.text.contains('(')
@@ -3899,6 +3943,69 @@ fn payment_x_can_be_chosen(game: &Game, wanted: u32) -> R<bool> {
         current = *n;
     }
     Ok(true)
+}
+
+/// How many answers `payment_finishable` may give on its fork before it gives up judging.
+const PAYMENT_PROBE_ANSWERS: u32 = 20_000;
+
+/// Whether the payment the pending question asks of its player (`RequestKind::PayCosts`, past the announcement and with no
+/// mana ability left to activate) can still be finished, every way it may be answered tried on a fork of the game: each
+/// unit of pool mana it offers to spend, each artifact or creature it offers to tap (convoke, improvise, waterbend), each
+/// graveyard card it offers to exile (delve), the pool's one way of paying, the window for mana abilities closed - never
+/// taking the payment back. Creatures of the same colors tapped for the same way, and graveyard cards, pay alike, so one of
+/// each is tried. The payment is finished once its player is asked anything else with the game not rolled back to before
+/// it (the engine takes back a payment that can't go on, CR 601.2h, 733.1). `Err` where it can't say: an answer of
+/// another kind offered, or more answers tried than `PAYMENT_PROBE_ANSWERS`.
+fn payment_finishable(game: &Game, request: &Request) -> Result<bool, String> {
+    let RequestKind::PayCosts { source, .. } = &request.kind else { return Err("no payment is asked".into()) };
+    let mut probe = game.fork_for_search();
+    let start = probe.log.len();
+    let mut budget = PAYMENT_PROBE_ANSWERS;
+    finishable(&mut probe, request.player, *source, start, &mut budget)
+}
+
+fn finishable(probe: &mut Game, player: PlayerId, source: ObjectId, start: usize, budget: &mut u32) -> Result<bool, String> {
+    let Some(request) = probe.pending().cloned() else { return Ok(true) };
+    let paying = request.player == player && matches!(&request.kind, RequestKind::PayCosts { source: s, announcing: false, .. } if *s == source);
+    if !paying {
+        // Over: taken back - the history back before the payment was asked, the spell or ability not on the stack - or made.
+        let taken_back = probe.log.len() < start && !probe.state.stack.iter().any(|item| item.object == source);
+        return Ok(!taken_back);
+    }
+    let RequestKind::PayCosts { options, .. } = &request.kind else { unreachable!() };
+    if let Some(other) = options.iter().find(|o| !matches!(o.kind, ActionKind::AssignMana | ActionKind::TapToPay | ActionKind::ExileToPay | ActionKind::ConfirmCasting | ActionKind::CancelCasting)) {
+        return Err(format!("the payment offers {:?}, which this check does not try", other.kind));
+    }
+    let node = probe.checkpoint();
+    let mut tapped: Vec<(u8, ColorSet)> = Vec::new();
+    let mut exiled = false;
+    for option in options.iter().filter(|o| o.kind != ActionKind::CancelCasting) {
+        match option.kind {
+            ActionKind::TapToPay => {
+                let colors = option.source.map_or(ColorSet::NONE, |s| probe.chars(s).colors);
+                if tapped.contains(&(option.index, colors)) {
+                    continue;
+                }
+                tapped.push((option.index, colors));
+            }
+            ActionKind::ExileToPay if exiled => continue,
+            ActionKind::ExileToPay => exiled = true,
+            _ => {}
+        }
+        if *budget == 0 {
+            return Err(format!("more than {PAYMENT_PROBE_ANSWERS} answers would have to be tried"));
+        }
+        *budget -= 1;
+        probe.goto(node);
+        if probe.answer(request.id, request.player, Answer::Act(Action::of(option))).is_err() {
+            continue;
+        }
+        if finishable(probe, player, source, start, budget)? {
+            return Ok(true);
+        }
+    }
+    probe.goto(node);
+    Ok(false)
 }
 
 /// The comma-separated names a line's key lists (`Convoke: Llanowar Elves, Birds of Paradise`).
