@@ -1529,8 +1529,14 @@ impl Words {
         self.inline[0].is_none()
     }
 
-    /// The text with every instance of `from` replaced by `to` (CR 612.1), after the changes made so far.
+    /// The text with every instance of `from` replaced by `to` (CR 612.1), after the changes made so far. A word replaced
+    /// with itself is no change: it reads as it did whatever comes before or after it (`word` takes it as one step from a
+    /// word to the same word), so it is not kept, and text that only such a change touched is printed - amass's "Orcs" read
+    /// through a source whose text says "Orcs" (`cantrip_mechanics::amass`) makes the printed Army token.
     pub fn changed(mut self, from: Word, to: Word) -> Words {
+        if from == to {
+            return self;
+        }
         if self.more == 0
             && let Some(slot) = self.inline.iter().position(|c| c.is_none())
         {
@@ -2873,6 +2879,35 @@ mod tests {
         assert_eq!(Words::NONE.changed(goblin, dragon).changed(elf, goblin).word(elf), dragon);
         assert_eq!(Words::NONE.changed(elf, goblin).changed(elf, dragon).word(elf), goblin);
         assert_eq!(Words::NONE.changed(elf, goblin).changed(goblin, elf).word(elf), elf);
+    }
+
+    /// CR 612.1: a change of a word to itself changes nothing - the text is as it was, printed if it was - and around other
+    /// changes every word reads as it would without it. A change and its reverse take the first word back to itself
+    /// (CR 613.8a-b); a change and one of the word it makes take both words to the last.
+    #[test]
+    fn a_change_of_a_word_to_itself_is_no_change() {
+        let (elf, goblin, dragon) = (Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Dragon));
+        let (blue, red) = (Word::Color(Color::Blue), Word::Color(Color::Red));
+        assert_eq!(Words::NONE.changed(elf, elf), Words::NONE);
+        assert!(Words::NONE.changed(blue, blue).is_printed());
+        let one = Words::NONE.changed(elf, goblin);
+        assert_eq!(one.changed(goblin, goblin), one);
+        assert_eq!(one.changed(elf, elf), one);
+        assert_eq!(Words::NONE.changed(goblin, goblin).changed(elf, goblin), one);
+        assert_eq!(Words::NONE.then(Words::NONE.changed(dragon, dragon)), Words::NONE);
+        // Past the inline changes, a change to itself is not interned either.
+        let chain = [Subtype::Elf, Subtype::Goblin, Subtype::Dragon, Subtype::Merfolk, Subtype::Zombie, Subtype::Vampire].map(Word::Subtype);
+        let five = chain.windows(2).fold(Words::NONE, |w, pair| w.changed(pair[0], pair[1]));
+        assert_eq!(five.changed(red, red), five);
+        assert_eq!(five.word(elf), chain[5]);
+        // A -> B then B -> A: A reads A, and C is untouched. What B reads depends on whether the text also says A (a
+        // dependency loop, CR 613.8b, makes it A), which these words alone do not know (#3850).
+        let there_and_back = Words::NONE.changed(elf, goblin).changed(goblin, elf);
+        assert_eq!((there_and_back.word(elf), there_and_back.word(dragon)), (elf, dragon));
+        // A -> B then B -> C: A and B both read C.
+        let chained = Words::NONE.changed(elf, goblin).changed(goblin, dragon);
+        assert_eq!((chained.word(elf), chained.word(goblin), chained.word(dragon)), (dragon, dragon, dragon));
+        assert_eq!(chained.changed(dragon, dragon), chained);
     }
 
     /// CR 612.1, 613.7: every text change an object gets is kept, however many: six changes chained one after another
