@@ -268,7 +268,10 @@ impl Tracker {
                 match choice {
                     ChoiceMade::Object(object) => objects.push(object),
                     ChoiceMade::Player(p) => players.push(p),
-                    ChoiceMade::Option(card, index) => options.push(label_text_in(game.cards, &Label::Card(card, index)).into_owned()),
+                    // In the words it was offered in, as the player chose it (CR 612.1).
+                    ChoiceMade::Option(card, index, words) => {
+                        options.push(label_text_in(game.cards, &Label::Card(card, index).with_words(words.words())).into_owned())
+                    }
                     ChoiceMade::Number(n) => *number = Some(n),
                     ChoiceMade::Paid(made) => *paid = Some(made),
                     ChoiceMade::May(yes) => *may = Some(yes),

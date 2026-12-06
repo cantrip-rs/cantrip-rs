@@ -1668,7 +1668,8 @@ enum Shape {
     Objects,
     Number,
     May,
-    Options(Vec<Option<(CardId, u8)>>),
+    /// Each label's card and index, and the words of the text offering it (`Label::WordedCard`), as the player is asked.
+    Options(Vec<Option<(CardId, u8, Words)>>),
 }
 
 pub(crate) fn publishes(state: &GameState, kind: &RequestKind) -> Option<Publishes> {
@@ -1704,10 +1705,11 @@ pub(crate) fn publishes(state: &GameState, kind: &RequestKind) -> Option<Publish
             (*source, ChosenTo::Choose, Shape::May)
         }
         RequestKind::ChooseModes { source, modes, .. } => {
-            let labels: Vec<Option<(CardId, u8)>> = modes
+            let labels: Vec<Option<(CardId, u8, Words)>> = modes
                 .iter()
                 .map(|label| match *label {
-                    Label::Card(card, i) | Label::Option(card, i) | Label::WordedCard(card, i, _) | Label::WordedOption(card, i, _) => Some((card, i)),
+                    Label::Card(card, i) | Label::Option(card, i) => Some((card, i, Words::NONE)),
+                    Label::WordedCard(card, i, words) | Label::WordedOption(card, i, words) => Some((card, i, words)),
                     _ => None,
                 })
                 .collect();
@@ -2016,8 +2018,10 @@ impl<'a> Cx<'a> {
             (Shape::Objects, Answer::Player(p)) => chose(self, ChoiceMade::Player(*p)),
             (Shape::Options(labels), Answer::Modes(indices)) => {
                 for &i in indices {
-                    if let Some(&Some((card, index))) = labels.get(usize::from(i)) {
-                        chose(self, ChoiceMade::Option(card, index));
+                    // In the words the player was asked it in (CR 612.1), kept in the record as they were then: every
+                    // player is told the same, now and on every replay.
+                    if let Some(&Some((card, index, words))) = labels.get(usize::from(i)) {
+                        chose(self, ChoiceMade::Option(card, index, words.key()));
                     }
                 }
             }

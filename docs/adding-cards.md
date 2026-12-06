@@ -341,7 +341,8 @@ words of the text asking (a triggered ability's as it is put on the stack, CR 11
 stack in its words now (Black Market Connections' Shapeshifter shown a Goblin, Pyroblast's blue shown green). A target
 slot's label asked by a change of targets (which of two instances of "target" holding the same object changes to
 Spellskite, `Label::TargetSlot`) is shown in the words of the spell or ability whose target it is, never the question's
-source's: a spell's own now, an ability's as it was put on the stack.
+source's: a spell's own now, an ability's as it was put on the stack. An option chosen in turn (CR 101.4b) is logged and
+dumped (`BotN.Chose`) in the words it was offered in, which its record keeps (`ChoiceMade::Option`, a `WordsKey`).
 
 ## Asking about the past: the event history
 

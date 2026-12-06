@@ -5,7 +5,8 @@
 //! does a search's or a choice's caption (`Selection::kind`) and a target slot's label (`TargetSpec::label`). #3846: so do
 //! the permanents an attack costs (`AttackPayment::one`, `many`) and a replacement effect's hint (`ReplacementDef::hint`),
 //! each in the words of the text it comes from. #3851: so does each mode of a choice of modes (`Label::Mode`). #3852: so
-//! does a slot of a spell or ability whose target changes (`Label::TargetSlot`), in that spell's or ability's words.
+//! does a slot of a spell or ability whose target changes (`Label::TargetSlot`), in that spell's or ability's words. #3853:
+//! and the log of an option chosen in turn (`ChoiceMade::Option`), in the words it was offered in.
 
 use cantrip_engine::*;
 use cantrip_host::handles::HandleSpace;
@@ -862,6 +863,102 @@ fn slots_shown(g: &mut Game, bear: ObjectId, acts: &[(ObjectId, u8, usize)]) -> 
         };
         g.answer(r.id, r.player, answer).expect("a legal answer");
     }
+}
+
+/// "Each player chooses in turn: sacrifice an Elf, or discard a green card" (CR 101.4): each choice told to every player as
+/// it is made (CR 101.4b).
+fn each_player_chooses_an_option(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    let card = item.ability.card;
+    cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
+        cantrip_mechanics::choose::one_of(g, player, item.object, vec![Label::Card(card, 0), Label::Card(card, 1)]).map(drop)
+    })
+}
+
+/// "{0}: Each player chooses in turn: sacrifice an Elf, or discard a green card." (the choice only).
+static OPTIONS: CardDef = CardDef {
+    name: "Worded Option Asker",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(Cost::NONE, each_player_chooses_an_option, "{0}: Each player chooses in turn: sacrifice an Elf, or discard a green card.")],
+    labels: &["Sacrifice an Elf", "Discard a green card"],
+    ..CardDef::BLANK
+};
+
+/// The Option Asker's ability activated and resolved, under `changes` to its text, you choosing `yours` and the other player
+/// `theirs`: the game, the records of the choices and what the log says each player chose.
+fn options_told(changes: &[(Word, Word)], yours: u8, theirs: u8) -> (Game, Vec<ChoiceMade>, Vec<(PlayerId, Vec<String>)>) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &OPTIONS])));
+    let deck = || vec![table.id_of(&FILLER); 20];
+    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    g.state.update_player(YOU, |p| p.turn_began = 1);
+    let asker = g.state.push_obj(Obj::new(g.cards.id_of(&OPTIONS), YOU, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, asker);
+    for &(from, to) in changes {
+        change(&mut g, asker, from, to);
+    }
+    let (mut activated, mut answers) = (false, vec![yours, theirs].into_iter());
+    loop {
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let answer = match &r.kind {
+            RequestKind::Priority { options } if r.player == YOU && !activated => {
+                activated = true;
+                Answer::Act(Action::of(options.iter().find(|o| o.source == Some(asker) && o.index == 0).expect("offered")))
+            }
+            RequestKind::Priority { .. } if activated && g.state.stack.is_empty() => break,
+            RequestKind::Priority { .. } => Answer::Pass,
+            RequestKind::ChooseModes { .. } => Answer::Modes(vec![answers.next().expect("two choices")]),
+            other => panic!("unexpected {other:?}"),
+        };
+        g.answer(r.id, r.player, answer).expect("a legal answer");
+    }
+    let records: Vec<ChoiceMade> = g.history().all().iter().filter_map(|r| match r.event {
+        Event::Chose { choice, .. } => Some(choice),
+        _ => None,
+    }).collect();
+    let told = told_options(&g);
+    (g, records, told)
+}
+
+/// What the log says each player chose (`Proto::Chose`), as every seat is told it.
+fn told_options(g: &Game) -> Vec<(PlayerId, Vec<String>)> {
+    let mut tracker = cantrip_host::events::Tracker::new(g);
+    tracker.collect(g, g.history().all(), 0).into_iter().filter_map(|p| match p {
+        cantrip_host::events::Proto::Chose { player, options, .. } => Some((player, options)),
+        _ => None,
+    }).collect()
+}
+
+/// #3853: an option a player chooses in turn (CR 101.4b) is logged in the words they were asked it in (CR 612.1), kept in the
+/// record of the choice (`ChoiceMade::Option`'s `WordsKey`) as they were then: a creature type's change and a color word's,
+/// and the same text however the source's text changes after. With no text change, the record keeps printed words.
+#[test]
+fn an_option_chosen_in_turn_is_told_in_the_words_it_was_offered_in() {
+    let (_, records, told) = options_told(&[], 0, 1);
+    assert!(records.iter().all(|c| matches!(c, ChoiceMade::Option(_, _, WordsKey::PRINTED))), "printed: {records:?}");
+    assert_eq!(told, [(YOU, vec!["Sacrifice an Elf".to_string()]), (PlayerId(1), vec!["Discard a green card".to_string()])]);
+
+    let (mut g, records, told) = options_told(&[(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin))], 0, 0);
+    let ChoiceMade::Option(_, _, key) = records[0] else { panic!("an option: {records:?}") };
+    assert_eq!(key.words().subtype(Subtype::Elf), Subtype::Goblin, "the record keeps the words it was offered in");
+    assert_eq!(told, [(YOU, vec!["Sacrifice a Goblin".to_string()]), (PlayerId(1), vec!["Sacrifice a Goblin".to_string()])]);
+    // Its source's text changed again since: the log still says what the players chose by.
+    let asker = g.state.battlefield().iter().copied().find(|&id| g.chars(id).name == OPTIONS.name).expect("the Asker");
+    change(&mut g, asker, Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Zombie));
+    assert_eq!(Query::words(&g, asker).subtype(Subtype::Elf), Subtype::Zombie);
+    assert_eq!(told_options(&g), told);
+
+    let (_, _, told) = options_told(&[(Word::Color(Color::Green), Word::Color(Color::Blue))], 1, 0);
+    assert_eq!(told, [(YOU, vec!["Discard a blue card".to_string()]), (PlayerId(1), vec!["Sacrifice an Elf".to_string()])]);
 }
 
 /// The words each slot of a choice of which target changes carries.

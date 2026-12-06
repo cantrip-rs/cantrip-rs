@@ -1572,6 +1572,50 @@ fn text_changes() -> &'static std::sync::RwLock<TextChanges> {
     TABLE.get_or_init(|| std::sync::RwLock::new(TextChanges { lists: Vec::new(), by_extension: std::collections::HashMap::new() }))
 }
 
+/// The `TextChanges` entry of the list entry `more` names (the empty list for 0) with `(from, to)` after it, made the first
+/// time it is asked for. An entry for each distinct list ever made: 2^32 of them would take hundreds of gigabytes first
+/// (docs/known-issues.md, KI-150); past that, none.
+fn interned(more: u32, from: Word, to: Word) -> Option<u32> {
+    let key = (more, from, to);
+    let table = text_changes();
+    if let Some(&n) = table.read().unwrap_or_else(|e| e.into_inner()).by_extension.get(&key) {
+        return Some(n);
+    }
+    let mut t = table.write().unwrap_or_else(|e| e.into_inner());
+    if let Some(&n) = t.by_extension.get(&key) {
+        return Some(n);
+    }
+    let n = u32::try_from(t.lists.len() + 1).ok()?;
+    let mut list: Vec<(Word, Word)> = if more == 0 { Vec::new() } else { t.lists[more as usize - 1].to_vec() };
+    list.push((from, to));
+    t.lists.push(list.into_boxed_slice());
+    t.by_extension.insert(key, n);
+    Some(n)
+}
+
+/// A `Words` in four bytes, for a record kept for every choice that must stay small (`Event::Chose`'s option, in the words
+/// it was offered in): the `TextChanges` entry of its whole list of changes, 0 for printed text. Equal words always have one
+/// key, and a key gives back the words it was made from (`words`) for the life of the process, through every undo and copy
+/// of a game, as a `Words`'s own interned changes do. Its value is the process's, never compared across processes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub struct WordsKey(u32);
+
+impl WordsKey {
+    /// Printed text: no change.
+    pub const PRINTED: WordsKey = WordsKey(0);
+
+    /// The words this key was made from (`Words::key`).
+    pub fn words(self) -> Words {
+        if self == WordsKey::PRINTED {
+            return Words::NONE;
+        }
+        let t = text_changes().read().unwrap_or_else(|e| e.into_inner());
+        let changes = t.lists.get(self.0 as usize - 1).map(|list| list.to_vec()).unwrap_or_default();
+        drop(t);
+        changes.into_iter().fold(Words::NONE, |words, (from, to)| words.changed(from, to))
+    }
+}
+
 impl Words {
     /// The changes held in the value itself; the rest are interned.
     const INLINE: usize = 4;
@@ -1597,23 +1641,20 @@ impl Words {
             self.inline[slot] = Some((from, to));
             return self;
         }
-        let key = (self.more, from, to);
-        let table = text_changes();
-        if let Some(&n) = table.read().unwrap_or_else(|e| e.into_inner()).by_extension.get(&key) {
-            return Words { more: n, ..self };
+        match interned(self.more, from, to) {
+            Some(n) => Words { more: n, ..self },
+            None => self,
         }
-        let mut t = table.write().unwrap_or_else(|e| e.into_inner());
-        if let Some(&n) = t.by_extension.get(&key) {
-            return Words { more: n, ..self };
+    }
+
+    /// These words in four bytes (`WordsKey`), for a record that must stay small: printed words without touching the table.
+    pub fn key(self) -> WordsKey {
+        if self.is_printed() {
+            return WordsKey::PRINTED;
         }
-        // An entry for each distinct list of changes past the inline ones ever made: 2^32 of them would take hundreds of
-        // gigabytes first (docs/known-issues.md, KI-150). Past that the change is not kept.
-        let Ok(n) = u32::try_from(t.lists.len() + 1) else { return self };
-        let mut list: Vec<(Word, Word)> = if self.more == 0 { Vec::new() } else { t.lists[self.more as usize - 1].to_vec() };
-        list.push((from, to));
-        t.lists.push(list.into_boxed_slice());
-        t.by_extension.insert(key, n);
-        Words { more: n, ..self }
+        let changes = self.with_changes(|changes| changes.to_vec());
+        // Past 2^32 - 1 entries a further change is not kept, as in `changed` (KI-150).
+        WordsKey(changes.into_iter().try_fold(0, |n, (from, to)| interned(n, from, to).ok_or(n)).unwrap_or_else(|n| n))
     }
 
     /// Every change of `other` after these.
@@ -3108,6 +3149,25 @@ mod tests {
         let chained = Words::NONE.changed(elf, goblin).changed(goblin, dragon);
         assert_eq!((chained.word(elf), chained.word(goblin), chained.word(dragon)), (dragon, dragon, dragon));
         assert_eq!(chained.changed(dragon, dragon), chained);
+    }
+
+    /// #3853: words in four bytes (`WordsKey`) give back the words they were made from, every change of them, inline or
+    /// interned: printed words are `PRINTED`, equal words one key, other words another.
+    #[test]
+    fn a_words_key_gives_back_its_words() {
+        assert_eq!(std::mem::size_of::<WordsKey>(), 4);
+        assert_eq!(Words::NONE.key(), WordsKey::PRINTED);
+        assert_eq!(WordsKey::PRINTED.words(), Words::NONE);
+        let chain = [Subtype::Elf, Subtype::Goblin, Subtype::Dragon, Subtype::Merfolk, Subtype::Zombie, Subtype::Vampire, Subtype::Wizard].map(Word::Subtype);
+        let changed = |n: usize| chain.windows(2).take(n).fold(Words::NONE, |w, pair| w.changed(pair[0], pair[1]));
+        for n in 1..=6 {
+            let words = changed(n);
+            assert_eq!(words.key().words(), words, "{n} changes");
+            assert_eq!(words.key(), changed(n).key(), "the same changes, one key");
+            assert_ne!(words.key(), changed(n - 1).key());
+        }
+        let color = Words::NONE.changed(Word::Color(Color::Green), Word::Color(Color::Blue));
+        assert_eq!(color.key().words().color(Color::Green), Color::Blue);
     }
 
     /// CR 612.1, 613.7: every text change an object gets is kept, however many: six changes chained one after another

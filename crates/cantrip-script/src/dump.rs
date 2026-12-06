@@ -607,7 +607,8 @@ impl StateDump {
             }
             // The choices this player made as one of several players asked in turn, in order, as every player was told them as
             // they were made (CR 101.4b), from the history (`Event::Chose`): an object by name (a card chosen in a hidden zone too,
-            // which the other seats were told only as a card, CR 101.4a), a player as `BotN`, an option by its text, a number,
+            // which the other seats were told only as a card, CR 101.4a), a player as `BotN`, an option by its text in the words
+            // it was offered in (CR 612.1), a number,
             // a "you may" as `Yes` or `No`, a choice of nothing as `Nothing`, and a payment asked as `Paid` or `Declined`. A
             // check between two players' choices reads what the later one knows.
             let chose: Vec<String> = game
@@ -618,7 +619,8 @@ impl StateDump {
                     Event::Chose { player, choice, .. } if player == p => Some(match choice {
                         ChoiceMade::Object(object) => game.known_name(object).to_string(),
                         ChoiceMade::Player(chosen) => bot(chosen),
-                        ChoiceMade::Option(card, index) => label_text_in(game.cards, &Label::Card(card, index)).into_owned(),
+                        // In the words it was offered in, as the player chose it (CR 612.1).
+                        ChoiceMade::Option(card, index, words) => label_text_in(game.cards, &Label::Card(card, index).with_words(words.words())).into_owned(),
                         ChoiceMade::Number(n) => n.to_string(),
                         ChoiceMade::Paid(true) => "Paid".to_string(),
                         ChoiceMade::Paid(false) => "Declined".to_string(),
@@ -1403,6 +1405,56 @@ Bot1.Battlefield.Data probe.Keywords = Desertwalk; SnowForestwalk
 Bot1.Battlefield.Data probe.Counters.Carrion = 2
 Bot1.Battlefield.Data probe.Counters.Corpse = (absent)
 ", "landwalk-and-carrion-data").unwrap();
+        if let Err(failure) = crate::run_on(&script, table) { panic!("{}", failure.report); }
+    }
+
+    /// #3853: `BotN.Chose` names an option chosen in turn (CR 101.4b) in the words the player was asked it in (CR 612.1): a
+    /// probe's "Sacrifice an Elf" whose Elf Artificial Evolution made Goblin is "Sacrifice a Goblin"; its "Discard a green
+    /// card" is as printed. No card the engine has offers an option in turn with a word a text change changes, so a probe.
+    #[test]
+    fn an_option_chosen_in_turn_is_dumped_in_the_words_it_was_offered_in() {
+        fn each_player_chooses(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+            let players: Vec<PlayerId> = g.state().apnap().collect();
+            let card = item.ability.card;
+            cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {
+                cantrip_mechanics::choose::one_of(g, player, item.object, vec![Label::Card(card, 0), Label::Card(card, 1)]).map(drop)
+            })
+        }
+        const TEXT: &str = "{0}: Each player chooses in turn: sacrifice an Elf, or discard a green card.";
+        static PROBE: CardDef = CardDef { name: "Option probe", oracle: true, types: TypeSet::of(&[CardType::Artifact]), text: TEXT,
+            abilities: &[ability(Cost::NONE, each_player_chooses, TEXT)], labels: &["Sacrifice an Elf", "Discard a green card"],
+            ..CardDef::BLANK };
+        let table = Box::leak(Box::new(CardTable::new(cantrip_cards::all().into_iter().chain([&PROBE]))));
+        let script = crate::GameScript::parse("
+[Bot1 Deck]
+Island
+Option probe
+Artificial Evolution
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Option probe.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Option probe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Option probe.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sacrifice)
+Bot2.Modes(Discard)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Chose = Sacrifice a Goblin
+Bot2.Chose = Discard a green card
+", "option-chosen-in-turn-in-changed-words").unwrap();
         if let Err(failure) = crate::run_on(&script, table) { panic!("{}", failure.report); }
     }
 

@@ -473,7 +473,9 @@ itself, and those past four as a `u32` naming an interned list, one entry for ea
 ever made, never freed. Past 2^32 - 1 entries a further change is not kept (the words stay as they were). Play cannot
 reach it: an entry is a list of at least one change and its key, so 2^32 of them take hundreds of gigabytes of memory,
 which no server or bot process holds; a game makes an entry only for a fifth or later text-changing effect on one object
-with a list not yet seen, which no real game has more than a handful of.
+with a list not yet seen, which no real game has more than a handful of, and one for each list of changes a choice made in
+turn is recorded in (`WordsKey`: the words of the text offering an option, `ChoiceMade::Option`), a list no longer than
+the changes on one object. Past the bound a key keeps the changes interned before it.
 
 **Scenarios.** None: `vocab::tests::every_text_change_is_kept` keeps six changes on one object.
 

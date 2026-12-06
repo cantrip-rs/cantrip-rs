@@ -676,8 +676,10 @@ pub enum ChoiceMade {
     Object(ObjectId),
     /// A player.
     Player(PlayerId),
-    /// The `u8`th of a card's labels, one of the answers its text offers ("Sacrifice a nonland permanent", "Lose 4 life").
-    Option(CardId, u8),
+    /// The `u8`th of a card's labels, one of the answers its text offers ("Sacrifice a nonland permanent", "Lose 4 life"), in
+    /// the words of the text offering it as the player was asked (`Label::WordedCard`, CR 612.1), kept as they were then:
+    /// `WordsKey::PRINTED` for printed words. Shown as `Label::Card(card, index).with_words(words.words())`.
+    Option(CardId, u8, WordsKey),
     /// A number (CR 107.1).
     Number(u32),
     /// A cost the resolution asked the player to pay (CR 118.12): paid, or declined.
