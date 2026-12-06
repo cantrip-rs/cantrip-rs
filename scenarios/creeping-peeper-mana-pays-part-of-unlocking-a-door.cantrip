@@ -1,7 +1,7 @@
 # Creeping Peeper's {U} may be spent "to unlock a door" (CR 106.6, 709.5e): unlocking is a special action that is neither
 # a spell nor an ability. Turn 1: Black Lotus pays Creeping Peeper ({1}{U}) and the Promising Stairs half of the Room
 # ({2}{U}, with Mox Sapphire and Mox Ruby); only the Stairs are unlocked. Turn 3: the Peeper's {U}, Mox Sapphire's {U}, Mox
-# Ruby's {R} and Mox Pearl's {W} (Spend: U, U, R, W) unlock Central Elevator ({3}{U}) as a special action: "when you unlock
+# Ruby's {R} and Mox Pearl's {W} (Spend: the Peeper's restricted U, U, R, W) unlock Central Elevator ({3}{U}) as a special action: "when you unlock
 # this door" finds Dollmaker's Shop // Porcelain Gallery and the pool ends empty. Both doors are then unlocked.
 
 [Bot1 Deck]
@@ -40,7 +40,7 @@ Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 ? Bot1.Mana = {W}{U}{R} {U} (AnyOf(EnchantmentSpells+UnlockDoors+TurnFaceUp))
-Bot1.Battlefield.Promising Stairs.Activate(Ability: left door; Spend: U, U, R, W)
+Bot1.Battlefield.Promising Stairs.Activate(Ability: left door; Spend: U AnyOf(EnchantmentSpells+UnlockDoors+TurnFaceUp), U, R, W)
 ? Bot1.Mana =
 Bot1.Pass
 Bot2.Pass

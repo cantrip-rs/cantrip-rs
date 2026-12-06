@@ -32,6 +32,9 @@ Bot2.Battlefield.Mox Pearl.Activate
 Bot2.Battlefield.Mox Jet.Activate
 Bot2.Battlefield.Mox Ruby.Activate
 Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Cosmic Cube)
+# The ward trigger resolves over the Disenchant, and asks Bot2 to pay {2} with the one Mox's mana left.
+Bot2.Pass
+Bot1.Pass
 ! Bot2.PayCost
 [T2 Bot2.Main2]
 

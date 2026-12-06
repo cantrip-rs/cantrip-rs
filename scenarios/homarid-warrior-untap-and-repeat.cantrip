@@ -33,7 +33,6 @@ Bot1.Hand.Homarid Warrior.Cast
 Bot1.Hand.Island.Play
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Battlefield.Homarid Warrior.Activate
-! Bot1.PayCost
 Bot1.Battlefield.Mox Sapphire.Activate
 ? Bot1.Mana = {W}
 Bot1.Pass
