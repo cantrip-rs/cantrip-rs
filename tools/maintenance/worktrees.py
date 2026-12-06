@@ -25,7 +25,7 @@ this tool:
 
     - `acquire` takes a clean slot on today's origin/main for one piece of new work - a lease. Its holder (the
       coordinator) keeps the lease ID and the path to itself. New work is a new lease, never a reused one.
-    - The holder starts each subagent with a `token`: single-use, dead two minutes after it is made. The subagent's
+    - The holder starts each subagent with a `token`: single-use, dead TOKEN_LIFE (ten minutes) after it is made. The subagent's
       first command is `join`, which makes it the slot's member and tells it the path. A slot has one member at a
       time, writing or reviewing, so the next token is made only once the member has `leave`d (or ended: the
       SubagentStop hook makes it leave) - a hand-off goes through the tool, never around it.

@@ -126,11 +126,11 @@ class PoolTest(unittest.TestCase):
         with self.assertRaisesRegex(wt.Refused, "not valid"):
             self.pool.join(token, "agent-2")
 
-    def test_a_token_dies_after_two_minutes(self):
+    def test_a_token_dies_once_its_life_is_over(self):
         self.pool.create()
         lease = self.granted()
         token = self.token_of(self.pool.token(lease))
-        self.later(minutes=2, seconds=1)
+        self.later(seconds=wt.TOKEN_LIFE.total_seconds() + 1)
         with self.assertRaisesRegex(wt.Refused, "died"):
             self.pool.join(token, "agent-1")
         self.token_of(self.pool.token(lease))  # the dead one no longer blocks a new one

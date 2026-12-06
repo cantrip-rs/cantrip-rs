@@ -16,7 +16,7 @@ core-feature agents and review agents run on Opus. Agents read only what their w
      `NO WORKTREE AVAILABLE` means wait for a release; growing the pool (`create`) is the user's call. A lease is
      never reused for the next card.
    - **Every agent in the slot is let in by a token**: `worktree.cmd token <lease>` (a reviewer's too: it breaks the card in place and restores it, `review.md`) -
-     single-use, dead in two minutes - pasted into its prompt as the token's output says; the agent's first command is
+     single-use, dead if unused for as long as the token's output says (ten minutes) - pasted into its prompt as the token's output says; the agent's first command is
      `join`. That includes an agent resumed with SendMessage to work in the slot again: the message carries a fresh
      token, since an agent that stopped has left.
    - **One member at a time**: the next token is made only once the member has left (`leave`, or its agent stopping -
