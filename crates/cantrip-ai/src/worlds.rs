@@ -151,6 +151,48 @@ mod cast_role_matching_tests {
     }
 }
 
+/// The cards of the whole table that `fits`, each a card a deck may hold (`cantrip_engine::deck_card`, the one reading of
+/// it, `decklist_card`'s), by its own definition - a double-faced card by its front, as a deck holds it: what an unseen
+/// card stands in for where the prior knows no card for a role the seat saw it play.
+fn replacements(cards: &CardTable, fits: impl Fn(CardId) -> bool) -> Vec<CardId> {
+    (0..cards.cards.len())
+        .filter_map(|i| {
+            let card = CardId(u16::try_from(i).ok()?);
+            (deck_card(cards, i) && cards.fronts[i].is_none() && fits(card)).then_some(card)
+        })
+        .collect()
+}
+
+#[cfg(test)]
+mod replacement_tests {
+    use super::*;
+
+    /// The definitions in the table that are no card a deck holds, though each is a card's characteristics (`oracle`) and no
+    /// double-faced card's back face, which was all the fallback asked (#3831): an Adventure, an Omen, a split card's half,
+    /// a meld pair's combined back face, a prototyped face. A replacement is never one of them, whatever it must fit.
+    #[test]
+    fn a_replacement_for_an_unseen_card_is_never_a_part_of_a_card() {
+        let table = cards();
+        let id =|name: &str| table.find(name).unwrap_or_else(|| panic!("{name}"));
+        let mut not_cards: Vec<usize> = ["Stomp", "Claim Territory", "Bedazzle", "Ragnarok, Divine Deliverance"].iter().map(|n| id(n).0 as usize).collect();
+        not_cards.extend(table.cards.iter().position(|def| def.prototyped));
+        for &i in &not_cards {
+            let def = table.cards[i];
+            assert!(def.oracle && table.fronts[i].is_none(), "{} passed the fallback's old filter", def.name);
+            assert!(!deck_card(table, i), "{} is no card", def.name);
+        }
+        let any = replacements(table, |_| true);
+        assert!(not_cards.iter().all(|&i| !any.contains(&CardId(i as u16))));
+        for name in ["Bonecrusher Giant", "Bloomvine Regent", "Bedeck // Bedazzle", "Fang, Fearless l'Cie", "Lightning Bolt"] {
+            assert!(any.contains(&id(name)), "{name} is a card");
+        }
+        // What the fallback asks for: a card that can be cast face down, by morph or by disguise.
+        let face_down = |card: CardId| table.get(card).ways.iter().any(|way| way.kind.face_down());
+        let morphs = replacements(table, face_down);
+        assert!(!morphs.is_empty() && morphs.iter().all(|&c| face_down(c) && deck_card(table, c.0 as usize)));
+    }
+}
+
 /// Deals a world for `seat` into `game`, a fork at its root (`Game::fork_for_search`, reseeded), from `k`, the seat's
 /// knowledge of the real game (never refolded on a world: it reads the cards of the rows). In Full mode the world is
 /// the game. In Decklist mode an opponent's unseen cards come out of their registered deck; in Hidden mode out of a
@@ -438,10 +480,8 @@ pub fn determinize_owned(game: &mut Game, k: &Knowledge, seat: PlayerId, mode: I
                     let fits = |card: CardId| mask(card) & want == want;
                     let mut candidates: Vec<CardId> = prior.lists.iter().flat_map(|(deck, _)| deck.iter().copied()).filter(|&card| fits(card)).collect();
                     if candidates.is_empty() {
-                        candidates = game.cards.cards.iter().enumerate().filter_map(|(i, def)| {
-                            let card = CardId(u16::try_from(i).ok()?);
-                            (def.oracle && game.cards.fronts[i].is_none() && fits(card)).then_some(card)
-                        }).collect();
+                        // Never a part of a card, a dungeon or a face that is no card by itself (#3831).
+                        candidates = replacements(game.cards, fits);
                     }
                     let Some(spare) = occupied.iter().position(Option::is_none) else { break None };
                     if candidates.is_empty() {

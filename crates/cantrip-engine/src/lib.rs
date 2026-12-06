@@ -45,6 +45,16 @@ pub fn card(name: &str) -> Option<CardId> {
     cards().find(name)
 }
 
+/// Whether definition `i` of `table` is a card a deck may hold (CR 100.2a): a card's own definition, or a double-faced card's
+/// back face (the card, front face up: `fronts`). Never a token's or an emblem's (CR 201.4, 111.4), a dungeon (CR 309.2), a
+/// prototyped or a mutating face, each its card's own name after it (CR 718.3b, 702.140a), or a part printed on another
+/// card that is no card by itself (`CardTable::part_of`). The one reading of it: `decklist_card`'s, and what an AI world
+/// deals an unseen card as.
+pub fn deck_card(table: &CardTable, i: usize) -> bool {
+    let def = table.cards[i];
+    table.card_named[i] && def.oracle && def.dungeon.is_empty() && !def.prototyped && !def.mutating && table.part_of[i].is_none()
+}
+
 /// The card a line of a decklist (a deck, a sideboard, a companion, a commander, the basic lands outside) deals, by the
 /// name it gives - the one reading of a deck's names: the deal's, the engine host's and the scenario runner's
 /// (`cantrip_script::select`). A deck holds cards (CR 100.2a), so a name deals the card that has it:
@@ -59,16 +69,10 @@ pub fn card(name: &str) -> Option<CardId> {
 pub fn decklist_card(table: &CardTable, name: &str) -> Result<CardId, String> {
     let id = table.find(name).ok_or_else(|| format!("no card is named \"{name}\""))?;
     let found = table.get(id).name;
-    // A deck's card: a card's own definition, or a double-faced card's back face (dealt as its front). Never a prototyped or a
-    // mutating face, each its card's own name after it (CR 718.3b, 702.140a).
-    let dealt = |i: usize| {
-        let def = table.cards[i];
-        table.card_named[i] && def.oracle && def.dungeon.is_empty() && !def.prototyped && !def.mutating && table.part_of[i].is_none()
-    };
     // Every definition of the name the line found: a card's comes before a part or a token that shares it.
     let first = table.cards.partition_point(|c| c.name < found);
     let same = first..first + table.cards[first..].iter().take_while(|c| c.name == found).count();
-    if let Some(i) = same.clone().find(|&i| dealt(i)) {
+    if let Some(i) = same.clone().find(|&i| deck_card(table, i)) {
         return Ok(table.fronts[i].unwrap_or(CardId(i as u16)));
     }
     if same.clone().any(|i| !table.cards[i].dungeon.is_empty()) {
