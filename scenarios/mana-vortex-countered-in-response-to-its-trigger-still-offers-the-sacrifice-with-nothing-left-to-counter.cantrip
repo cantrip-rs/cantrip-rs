@@ -1,0 +1,32 @@
+# Bot1 counters its own Mana Vortex in response to the Vortex's cast trigger. The trigger still offers the sacrifice as
+# it resolves (CR 118.12a), in words that say there is nothing left to counter; Bot1 declines, and the Island stays.
+[Bot1 Deck]
+Mana Vortex
+Counterspell
+Black Lotus
+Mox Sapphire
+Island
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mana Vortex.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Counterspell.Cast(Bot1.Stack.Mana Vortex)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Counterspell; Mana Vortex; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire

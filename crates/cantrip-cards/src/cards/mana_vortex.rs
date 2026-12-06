@@ -1,13 +1,26 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, sacrifice_chosen, targets, triggers};
+use cantrip_mechanics::{effects, sacrifice_chosen, targets, triggers, Declined};
 use cantrip_oracle as oracle;
 
-/// The caster may sacrifice a land to prevent the spell being countered (CR 118.12, 701.6a).
+/// The caster may sacrifice a land to prevent the spell being countered (CR 118.12, 701.6a). The sacrifice is offered all
+/// the same when Mana Vortex can't be countered (CR 101.2) or has already left the stack (countered in response), where not
+/// sacrificing counters nothing (CR 118.12a), in words that say so.
 fn counter_unless_sacrifice_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if !g.may_pay(item.controller, item.object, item.object, sacrifice(1, targets::filters::land), &PAY_QUESTION)? {
+    let wording = Wording::chosen(&PAY_QUESTION, Target::Object(item.object), words);
+    if !g.may_pay_worded(item.controller, item.object, item.object, sacrifice(1, targets::filters::land), wording)? {
         g.counter(item.object);
     }
     Ok(())
+}
+
+/// What not sacrificing does as the payment asks, each time (a mana ability activated while it is paid may change it).
+/// Mana Vortex is a spell, never an ability.
+fn words(g: &dyn Game, vortex: Target, question: &'static Question) -> &'static Question {
+    match Declined::now(g, vortex) {
+        Declined::Countered | Declined::AbilityCountered => question,
+        Declined::CantBeCountered | Declined::AbilityCantBeCountered => &PAY_QUESTION_UNCOUNTERABLE,
+        Declined::NothingLeft => &PAY_QUESTION_NOTHING_LEFT,
+    }
 }
 
 static PAY_QUESTION: Question = Question::new(
@@ -17,6 +30,14 @@ static PAY_QUESTION: Question = Question::new(
     "Sacrifice a land",
     "Counter {subject}",
 ).no_default();
+
+static PAY_QUESTION_UNCOUNTERABLE: Question =
+    Question::new("Pay", "sacrifice a land? {subject} can't be countered", "Not sacrificing counters nothing", "Sacrifice a land", "Don't sacrifice")
+        .no_default();
+
+static PAY_QUESTION_NOTHING_LEFT: Question =
+    Question::new("Pay", "sacrifice a land? There is nothing left to counter", "Not sacrificing counters nothing", "Sacrifice a land", "Don't sacrifice")
+        .no_default();
 
 /// The active player sacrifices a land of their choice (CR 701.21a).
 fn player_sacrifices_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

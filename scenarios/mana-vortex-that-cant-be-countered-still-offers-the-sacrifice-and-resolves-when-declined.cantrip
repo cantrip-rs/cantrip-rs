@@ -1,0 +1,31 @@
+# Mana Vortex cast after Veil of Summer resolved can't be countered (CR 101.2). Its cast trigger still offers the
+# sacrifice (CR 118.12a), in words that say not sacrificing counters nothing; Bot1 declines, and Mana Vortex resolves
+# with the Island still on the battlefield.
+[Bot1 Deck]
+Veil of Summer
+Mana Vortex
+Black Lotus
+Mox Emerald
+Island
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Veil of Summer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mana Vortex.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Battlefield = Island; Mana Vortex; Mox Emerald
+Bot1.Graveyard = Black Lotus; Veil of Summer
