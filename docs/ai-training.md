@@ -255,6 +255,17 @@ directory or a file, as a copy that followed links or a checkout without symlink
 The preflight, and a plain `--dry-run`, plan the same and say it in the same words: the repair as the same WARNING
 line, the stop as their failure.
 
+The promote stage, run again after an interruption (after its copy, after moving `current`, after its history row,
+before its record was saved), ends as one run would: the history has its row once (`written_promotion`). A row of the
+generation is the stage's own unless an attempt a retrain set aside accounts for it (the same decision on that
+attempt's gate); its own row, like the CHAMPION.json of a copy promoted on this gate, must be what this run decides
+but for when it was written (and keeps that time), or the run stops naming both and changes nothing - the stage run
+again under another `--accept`, gate budget or mode, or a hand edit, is another decision, and the history is never
+rewritten nor given a contradicting row. The preflight (and a plain `--dry-run`) foresees that stop in the same words
+(`plan_promotion`), so the loop holds at its preflight; the stop's first line says what to do. The history, the
+generation records and `ladder.json` are written to a `.tmp` beside them and renamed into place
+(`distributed.write_atomic`, their lines ending as before), so a kill never leaves one half written.
+
 ## Running generations
 
 From `ai/`:

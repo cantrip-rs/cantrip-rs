@@ -1298,9 +1298,12 @@ def replace(tmp: Path, path: Path, seconds: float = 10.0):
             time.sleep(0.05)
 
 
-def write_atomic(path: Path, text: str):
+def write_atomic(path: Path, text: str, newline: str | None = "\n"):
+    """`text` written whole: to `NAME.tmp`, then renamed over `path` (`replace`), so a kill leaves the old file or the
+    new one, never half of one. Its lines end in `newline`; None ends them as the platform does (`write_text`'s way, so
+    a file an older plain writer made keeps its bytes)."""
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8", newline="\n")
+    tmp.write_text(text, encoding="utf-8", newline=newline)
     replace(tmp, path)
 
 

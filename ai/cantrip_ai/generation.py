@@ -494,7 +494,7 @@ def ladder_record(root: Path, rows: list[dict], gen: int | None = None):
     again) replaced by them."""
     kept = [r for r in ladder_rows(root) if gen is None or r.get("generation") != gen]
     every = sorted(kept + rows, key=lambda r: r.get("generation", 0))
-    (root / LADDER).write_text(json.dumps(every, indent=1), encoding="utf-8")
+    distributed.write_atomic(root / LADDER, json.dumps(every, indent=1), newline=None)
     (root / "ladder.md").write_text(ladder_table(every), encoding="utf-8")
 
 
@@ -658,8 +658,8 @@ def lost_champion(root: Path) -> tuple[str, str] | None:
     held = None  # the champion after each row in turn
     for i, r in enumerate(rows):
         against = r.get("against")
-        # (A promotion's row written again, by a promote stage run again after its row and before its record: the same
-        # promotion, the champion it made already in force.)
+        # (A promotion's row written again, by a promote stage run again after its row and before its record - by the
+        # code before #3832, which wrote it again: the same promotion, the champion it made already in force.)
         again = r.get("accepted") and f"gen{r.get('generation')}" == held
         if against is not None and held is not None and against != held and not again:
             problems.append(f"{history_path}'s row {i + 1} (generation {r.get('generation')}) was played against "
@@ -842,7 +842,102 @@ def history(root: Path, entry: dict):
     path = root / "champions" / "history.json"
     rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     rows.append(entry)
-    path.write_text(json.dumps(rows, indent=1), encoding="utf-8")
+    # Whole or not at all, its lines ending as they always have on this machine (a root's history keeps its bytes).
+    distributed.write_atomic(path, json.dumps(rows, indent=1), newline=None)
+
+
+# The fields of a promote stage's history row (and its CHAMPION.json) taken from the generation's gate record.
+GATE_FIELDS = ("verdict", "share", "margin", "llr", "games", "paired_share", "paired_margin", "pentanomial", "paired_llr",
+               "paired_verdict")
+
+
+def _as_read(value):
+    """`value` as JSON reads it back (a tuple a list), so a row in memory compares with one read from a file."""
+    return json.loads(json.dumps(value))
+
+
+def decision(row: dict) -> dict:
+    """A promote stage's history row as the decision it records: every field but when it was written (`at`)."""
+    return _as_read({k: v for k, v in row.items() if k != "at"})
+
+
+def same_gate(row: dict, entry: dict) -> bool:
+    """Whether a promotion's row (or CHAMPION.json) and `entry` were decided on the same gate against the same champion:
+    a decision on this generation's gate, not on a gate of an attempt a retrain set aside."""
+    return all(_as_read(row.get(k)) == _as_read(entry.get(k)) for k in (*GATE_FIELDS, "against"))
+
+
+def written_promotion(root: Path, entry: dict, attempts: list[dict]) -> tuple[dict | None, dict | None]:
+    """The rows of `champions/history.json` that the promote stage about to write `entry` may have written already (the
+    stage run again after its row, before its record was saved): (its row, where it is there and is `entry` but for
+    when it was written, `at`; a row of the generation that is not, where there is one), each None where there is none.
+
+    A row of the generation is the stage's own unless an attempt of it that a retrain set aside (`attempts`, each with
+    its gate and promote records) accounts for it: the same decision on that attempt's gate."""
+    path = root / "champions" / "history.json"
+    rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    gen = entry["generation"]
+
+    def set_aside(row: dict) -> bool:
+        for a in attempts:
+            stages = a.get("stages") or {}
+            p, g = stages.get("promote") or {}, stages.get("gate") or {}
+            if p.get("done") and bool(row.get("accepted")) == bool(p.get("accepted")) \
+                    and row.get("rule", p.get("rule")) == p.get("rule") \
+                    and all(_as_read(row.get(k)) == _as_read(g.get(k)) for k in GATE_FIELDS if k in row):
+                return True
+        return False
+
+    ours = [r for r in rows if isinstance(r, dict) and str(r.get("generation")) == str(gen) and not set_aside(r)]
+    other = next((r for r in ours if decision(r) != decision(entry)), None)
+    return (ours[-1] if ours and other is None else None), other
+
+
+def another_decision(root: Path, entry: dict, there: dict, where: str, row: bool) -> SystemExit:
+    """The stop of a promote stage that finds another decision on its generation's gate in `where` (`there`): an
+    earlier run of it cut short before its record, under other settings, or a hand edit. Its first line says what to
+    do (a held loop shows that line); the two decisions follow. `row`: whether the history has a row of it to take out.
+    The history is never rewritten, nor given a second row contradicting the first."""
+    gen, against = entry["generation"], entry.get("against")
+    a, b = decision(there), decision(entry)
+    differs = ", ".join(sorted(k for k in {*a, *b} if a.get(k) != b.get(k)))
+    keep = ([f"make champions/current name {against} again and remove champions/gen{gen}"]
+            if (root / "champions" / f"gen{gen}").exists() else []) \
+        + ([f"take gen{gen}'s row out of champions/history.json"] if row else [])
+    return SystemExit(
+        f"gen{gen}'s promote stage finds another decision on its gate in {where} (an earlier run cut short before its "
+        f"record, or a hand edit), differing in {differs}: nothing was changed. To keep it, run again with its "
+        f"settings; to keep this run's, {' and '.join(keep) or 'remove it'} by hand, then run again.\n"
+        f"    there:    {json.dumps(there)}\n    this run: {json.dumps(entry)}")
+
+
+def plan_promotion(root: Path, gen: int, gate: dict, rule: str, against: str, simulations, mode: str,
+                   attempts: list[dict], at: str) -> tuple[dict, dict | None]:
+    """What generation `gen`'s promote stage records, decided as the stage decides it and writing nothing (the
+    preflight's mirror of it): (its row - the CHAMPION.json of a promoted copy - and the row the history has of it
+    already, or None, where the row is to be written).
+
+    Run again after an interruption (issue #3832: after its copy, after moving `current`, after its row, before its
+    record), the stage ends as one run would have: what an earlier run of it decided on this gate - its whole copy's
+    CHAMPION.json, its history row (`written_promotion`) - is this run's decision, the same row (and the time it was
+    made), or the stage stops, naming both (`another_decision`), and nothing is changed. A CHAMPION.json of another gate
+    is an earlier attempt's copy, which nothing serves (the stage replaces it)."""
+    entry = dict(generation=gen, accepted=accepted(gate, rule), rule=rule, verdict=gate.get("verdict"),
+                 share=gate.get("share"), margin=gate.get("margin"), llr=gate.get("llr"), games=gate.get("games"),
+                 paired_share=gate.get("paired_share"), paired_margin=gate.get("paired_margin"),
+                 pentanomial=gate.get("pentanomial"), paired_llr=gate.get("paired_llr"),
+                 paired_verdict=gate.get("paired_verdict"), against=against, simulations=simulations, mode=mode, at=at)
+    own, other = written_promotion(root, entry, attempts)
+    made = distributed.read_json(root / "champions" / f"gen{gen}" / "CHAMPION.json")
+    if isinstance(made, dict) and made.get("accepted") and str(made.get("generation")) == str(gen) \
+            and same_gate(made, entry):
+        if decision(made) != decision(entry):
+            raise another_decision(root, entry, made, f"champions/gen{gen}/CHAMPION.json", own is not None or
+                                   other is not None)
+        entry = made
+    if other is not None:
+        raise another_decision(root, entry, other, "champions/history.json", True)
+    return entry, own
 
 
 def now() -> str:
@@ -1012,7 +1107,7 @@ class Record:
         if self.dry_run:
             return
         self.dir.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.data, indent=1), encoding="utf-8")
+        distributed.write_atomic(self.path, json.dumps(self.data, indent=1), newline=None)
         (self.dir / "README.md").write_text(readme(self.data), encoding="utf-8")
 
 
@@ -2173,8 +2268,9 @@ def main(argv=None):
         """The checks before a generation runs (docs/ai-training.md, "Preflight"): room on the disk and, before
         training, in memory; the workers the request names there (`real`: leased and reached through the worker
         manager, else only what it could be served by); and, `real` and with the GPU server, the champion's parity
-        with the serving options, falling back as the parity stage does. A problem stops the generation before it
-        runs anything; a doubt is flagged and told."""
+        with the serving options, falling back as the parity stage does; and what the real run's bootstrap and promote
+        stage would stop at (`plan_champion`, `plan_promotion`). A problem stops the generation before it runs
+        anything; a doubt is flagged and told."""
         problems, doubts = [], []
         base = root if root.exists() else root.parent
         free = disk_free(base)
@@ -2241,6 +2337,13 @@ def main(argv=None):
         # real run would do.
         if unbootstrappable:
             problems.append(unbootstrappable)
+        # The real run would stop at its promote stage, run again after an earlier run of it was cut short under other
+        # settings (`plan_promotion`): said here, in its words, before anything is run.
+        if rec.done("gate") and not rec.done("promote"):
+            try:
+                planned_promotion()
+            except SystemExit as e:
+                problems.append(str(e.code))
         made = rec.data.setdefault("serving", {})
         if real and server and "start" not in made and not rec.done("selfplay") and not unbootstrappable:
             if not (judged / "manifest.json").exists():
@@ -3287,19 +3390,21 @@ def main(argv=None):
         return dict(result, champion=champ.name, simulations=gate_sims, decks=decks, h0=args.gate_h0, h1=args.gate_h1,
                     measured_only=args.accept == "always", matchups=by_matchup("gate"))
 
+    def planned_promotion() -> tuple[dict, dict | None]:
+        """`plan_promotion` for this generation, once its gate is recorded."""
+        return plan_promotion(root, gen, rec.data["stages"]["gate"], args.accept, champ.name,
+                              args.gate_simulations or args.simulations, args.mode, rec.data.get("attempts", []), now())
+
     def promote():
         if args.dry_run:
             log(f"  accepted: copy {model_dir} to {root / 'champions' / f'gen{gen}'} and make it current; rejected: record it")
             return
-        g = rec.data["stages"]["gate"]
-        ok = accepted(g, args.accept)
-        entry = dict(generation=gen, accepted=ok, rule=args.accept, verdict=g.get("verdict"), share=g.get("share"),
-                     margin=g.get("margin"), llr=g.get("llr"), games=g.get("games"), paired_share=g.get("paired_share"),
-                     paired_margin=g.get("paired_margin"), pentanomial=g.get("pentanomial"), paired_llr=g.get("paired_llr"),
-                     paired_verdict=g.get("paired_verdict"), against=champ.name, simulations=args.gate_simulations or args.simulations,
-                     mode=args.mode, at=now())
+        # Run again after an interruption, the stage ends as one run would have, or stops changing nothing
+        # (`plan_promotion`, which the preflight asks too).
+        entry, written = planned_promotion()
+        ok = entry["accepted"]
+        dest = root / "champions" / f"gen{gen}"
         if ok:
-            dest = root / "champions" / f"gen{gen}"
             # Named current already (the driver stopped after that, before the stage was recorded): that copy was whole
             # before it was named, and it is the champion served - never removed to be copied again. Otherwise a copy
             # there is an interrupted promotion's, which nothing serves: it is removed only once the new one is whole
@@ -3309,7 +3414,11 @@ def main(argv=None):
                     log(f"  {dest} is an interrupted promotion's copy, which nothing serves: replaced by a whole one")
                 copy_whole(model_dir, dest, {"CHAMPION.json": json.dumps(entry, indent=1)}, replace=True)
                 set_current(root, dest.name)
-        history(root, entry)
+        if written is None:
+            history(root, entry)
+        else:
+            log(f"  {root / 'champions' / 'history.json'} has this stage's row already (written {written.get('at')}, "
+                "before its record was saved): not written again")
         log(f"  {'accepted: gen' + str(gen) + ' is the champion' if ok else 'rejected: ' + champ.name + ' stays'}")
         return dict(accepted=ok, champion=f"gen{gen}" if ok else champ.name, rule=args.accept)
 

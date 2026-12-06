@@ -1366,6 +1366,187 @@ class LostChampionTest(unittest.TestCase):
             self.assertIn(why, record["flagged"])
 
 
+class PromoteAgainTest(unittest.TestCase):
+    """Issue #3832: a promote stage run again after an interruption writes its history row once, the same row."""
+
+    case = GenerationTest("test_a_finished_gate_in_the_log_is_recorded_and_promoted")
+
+    def promote(self, root: Path, accept: str = "sprt", at: str = "T1") -> str:
+        out = io.StringIO()
+        with unittest.mock.patch.object(generation, "now", return_value=at), contextlib.redirect_stdout(out):
+            generation.main(["--root", str(root), "--generation", "2", "--no-build", "--decks-dir", "", "--accept", accept,
+                             "--no-mine"])
+        return out.getvalue()
+
+    def killed(self, root: Path, point: str, accept: str = "sprt"):
+        """The promote stage run with `accept`, killed at `point`."""
+        replace, put = generation.distributed.replace, generation.Record.put
+
+        def history_replaced(tmp, path):
+            if Path(path).name == "history.json":
+                raise KeyboardInterrupt
+            return replace(tmp, path)
+
+        def recorded(rec, stage, seconds, **numbers):
+            if stage == "promote":
+                raise KeyboardInterrupt
+            return put(rec, stage, seconds, **numbers)
+
+        patches = dict(
+            copy=unittest.mock.patch.object(generation, "copy_whole", side_effect=KeyboardInterrupt),
+            copied=unittest.mock.patch.object(generation, "set_current", side_effect=KeyboardInterrupt),
+            current=unittest.mock.patch.object(generation, "history", side_effect=KeyboardInterrupt),
+            writing=unittest.mock.patch.object(generation.distributed, "replace", history_replaced),
+            row=unittest.mock.patch.object(generation.Record, "put", recorded),
+        )
+        with patches[point], self.assertRaises(KeyboardInterrupt):
+            self.promote(root, accept)
+
+    def end(self, root: Path) -> tuple:
+        champions = root / "champions"
+        record = json.loads((root / "gen2" / "generation.json").read_text())
+        return ((champions / "history.json").read_bytes(), (champions / "gen2" / "CHAMPION.json").read_bytes(),
+                generation.champion(root).name, record["stages"]["promote"]["accepted"],
+                sorted(p.name for p in champions.iterdir()))
+
+    def test_run_again_after_any_point_it_ends_as_one_run_would(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.case.gated_root(Path(tmp))
+            self.promote(root)
+            once = self.end(root)
+            self.assertEqual(len(json.loads(once[0])), 1)
+        for point in ("copied", "current", "writing", "row"):
+            with self.subTest(point), tempfile.TemporaryDirectory() as tmp:
+                root = self.case.gated_root(Path(tmp))
+                self.killed(root, point)
+                rows = json.loads((root / "champions" / "history.json").read_text()) \
+                    if (root / "champions" / "history.json").exists() else []
+                self.assertEqual(len(rows), 1 if point == "row" else 0)
+                out = self.promote(root, at="T2")
+                self.assertEqual(self.end(root)[:4], once[:4], "one row, the same row (its time the first run's)")
+                self.assertEqual(generation.champion(root), (root / "champions" / "gen2").resolve())
+                self.assertEqual(self.end(root)[4], ["current", "gen0", "gen2", "history.json"])
+                self.assertEqual("not written again" in out, point == "row")
+
+    def test_run_again_to_another_decision_it_stops_and_changes_nothing(self):
+        history = "in champions/history.json"
+        copy = "in champions/gen2/CHAMPION.json"
+        remove_copy = "make champions/current name gen0 again and remove champions/gen2"
+        remove_row = "take gen2's row out of champions/history.json"
+
+        def rejected_row(root):
+            # Rejected under one rule (killed before its record), run again under one that accepts.
+            self.killed(root, "copy")  # the gate recorded, nothing promoted
+            self.killed(root, "row", accept="sprt-paired")
+            return "sprt", history, "accepted, rule", f"to keep this run's, {remove_row} by hand"
+
+        def accepted_copy(root):
+            # Promoted under one rule (its copy whole, not yet current), run again under one that rejects.
+            self.killed(root, "copied")
+            return "sprt-paired", copy, "accepted, rule", f"to keep this run's, {remove_copy} by hand"
+
+        def accepted_row(root):
+            # The review's probe: promoted under one rule, killed after its row, resumed under one that rejects.
+            self.killed(root, "row")
+            return "sprt-paired", copy, "accepted, rule", f"to keep this run's, {remove_copy} and {remove_row} by hand"
+
+        def hand_edit(root):
+            self.killed(root, "row")
+            path = root / "champions" / "history.json"
+            rows = json.loads(path.read_text())
+            rows[0]["note"] = "a person's"
+            path.write_text(json.dumps(rows))
+            return "sprt", history, "note", f"to keep this run's, {remove_copy} and {remove_row} by hand"
+
+        for make in (rejected_row, accepted_copy, accepted_row, hand_edit):
+            with self.subTest(make.__name__), tempfile.TemporaryDirectory() as tmp:
+                root = self.case.gated_root(Path(tmp))
+                accept, where, differs, keep = make(root)
+                before, champions = snapshot(root), snapshot(root / "champions")
+                # The preflight and a plain dry run foresee the stop, in its words, writing nothing; then the real run
+                # stops with it (at its own preflight, before anything is run).
+                for flags in (["--preflight"], ["--dry-run"], []):
+                    with self.subTest(flags=flags), unittest.mock.patch.object(generation, "now", return_value="T2"), \
+                            contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as caught:
+                        generation.main(["--root", str(root), "--generation", "2", "--no-build", "--decks-dir", "",
+                                         "--accept", accept, "--no-mine", *flags])
+                    why = str(caught.exception.code)
+                    first = why.splitlines()[1 if why.startswith("preflight failed") else 0].removeprefix("  - ")
+                    self.assertIn(f"gen2's promote stage finds another decision on its gate {where}", first)
+                    self.assertIn(f"differing in {differs}: nothing was changed", first)
+                    self.assertIn(keep, first, "what to do, in the line a held loop shows")
+                    self.assertIn('"accepted": true', why)
+                    self.assertIn('"accepted": false' if make is not hand_edit else '"note": "a person\'s"', why)
+                    if flags:
+                        self.assertEqual(snapshot(root), before, "a dry run writes nothing")
+                    else:
+                        self.assertTrue(why.startswith("preflight failed; nothing was run"))
+                        self.assertEqual(snapshot(root / "champions"), champions)
+                        record = json.loads((root / "gen2" / "generation.json").read_text())
+                        self.assertNotIn("promote", record["stages"])
+                # Without the preflight, the stage itself stops in the same words.
+                with self.assertRaises(SystemExit) as caught:
+                    out = io.StringIO()
+                    with unittest.mock.patch.object(generation, "now", return_value="T2"), contextlib.redirect_stdout(out):
+                        generation.main(["--root", str(root), "--generation", "2", "--no-build", "--decks-dir", "",
+                                         "--accept", accept, "--no-mine", "--no-preflight"])
+                self.assertIn(first, str(caught.exception.code))
+                self.assertEqual(snapshot(root / "champions"), champions)
+
+    def test_a_retrained_generations_set_aside_rows_are_not_its_own(self):
+        def gate(share):
+            return dict(done=True, verdict="H0" if share < 0.5 else "H1", share=share, margin=0.02, games=100,
+                        pentanomial=[1, 2, 3, 2, 1])
+
+        def row(g, accepted, **more):
+            return dict(generation=1, accepted=accepted, rule="sprt", **{k: g.get(k) for k in generation.GATE_FIELDS},
+                        against="gen0", at="then", **more)
+
+        first, second = gate(0.48), gate(0.56)
+        attempts = [dict(reason="value overfit", stages=dict(gate=first, promote=dict(done=True, accepted=False,
+                                                                                         champion="gen0", rule="sprt")))]
+        this = row(second, True)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "champions").mkdir()
+            boot = dict(generation=0, accepted=True, verdict="bootstrap")
+            for rows, found in (
+                    ([boot, row(first, False)], None),                          # the set-aside attempt's row
+                    ([boot, row(first, False), row(first, False)], None),       # written twice by the code before
+                    ([boot, row(first, False), dict(this, at="now")], dict(this, at="now")),  # this attempt's, again
+                    ([boot, row(first, False), this, this], this)):              # twice already: tolerated, not added
+                with self.subTest(len(rows)):
+                    (root / "champions" / "history.json").write_text(json.dumps(rows))
+                    self.assertEqual(generation.written_promotion(root, dict(this, at="later"), attempts), (found, None))
+            # A row of the generation no attempt accounts for (here: the first attempt's, with no attempt set aside).
+            (root / "champions" / "history.json").write_text(json.dumps([boot, row(first, False)]))
+            self.assertEqual(generation.written_promotion(root, this, []), (None, row(first, False)))
+
+    def test_history_is_written_whole_and_as_before(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "champions").mkdir()
+            # As the plain writer before it wrote it (lines ending as the platform's do: CRLF on Windows), so a root's
+            # history - and its generation records and ladder.json - keep their bytes across the change, never
+            # rewritten in other line endings on a root written partly before it.
+            rows = [dict(generation=0, accepted=True, verdict="bootstrap", at="then")]
+            (root / "expected.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+            generation.history(root, rows[0])
+            path = root / "champions" / "history.json"
+            self.assertEqual(path.read_bytes(), (root / "expected.json").read_bytes(), "byte for byte as before")
+            # `write_atomic`'s other callers write LF, as ever.
+            generation.distributed.write_atomic(root / "lf.txt", "a\nb\n")
+            self.assertEqual((root / "lf.txt").read_bytes(), b"a\nb\n")
+            # Killed as it renames the new history into place: the old one is there whole.
+            with unittest.mock.patch.object(generation.distributed, "replace", side_effect=KeyboardInterrupt), \
+                    self.assertRaises(KeyboardInterrupt):
+                generation.history(root, dict(generation=1, accepted=False))
+            self.assertEqual(json.loads(path.read_text()), rows)
+            generation.history(root, dict(generation=1, accepted=False))
+            self.assertEqual([r["generation"] for r in json.loads(path.read_text())], [0, 1])
+            self.assertFalse(path.with_name("history.json.tmp").exists())
+
+
 class CopyWholeTest(unittest.TestCase):
     def tree(self, tmp: Path) -> tuple[Path, Path]:
         src, dest = tmp / "models" / "gen2", tmp / "champions" / "gen2"
