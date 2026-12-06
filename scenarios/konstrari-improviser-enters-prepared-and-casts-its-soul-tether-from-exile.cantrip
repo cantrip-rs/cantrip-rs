@@ -32,7 +32,7 @@ Bot1.Pass
 Bot2.Pass
 ? Bot1.Battlefield.Konstrari Improviser.Prepared = true
 ? Exile = Soul Tether
-Bot1.Exile.Soul Tether.Cast(Spend: R, R, B)
+Bot1.Exile.Soul Tether.Cast(Spend: R, R, R)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Battlefield.Konstrari Improviser.Prepared = (absent)

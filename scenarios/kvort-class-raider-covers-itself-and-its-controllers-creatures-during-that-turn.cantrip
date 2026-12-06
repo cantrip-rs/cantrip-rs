@@ -55,7 +55,7 @@ Bot2.Pass
 Bot1.Hand.Island.Play
 Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Mox Emerald.Activate
-Bot1.Hand.Grizzly Bears.Cast(Spend: G, G)
+Bot1.Hand.Grizzly Bears.Cast(Spend: U, G)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Battlefield.K'Vort-Class Raider.Keywords = Hexproof

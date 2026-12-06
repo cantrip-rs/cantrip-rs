@@ -1,13 +1,15 @@
 # Castle Garenbrig's six {G} pay for an ability of a creature as its source was when the ability was activated (CR 602.2a,
-# 113.7a), though the source stops being a creature while the cost is paid (CR 601.2g-h): it is the same object, changed
-# in place.
+# 113.7a): here the source, made a creature by March of the Machines, is still one as the {G} is spent; it stops being one
+# afterwards, the same object changed in place.
 # Mycosynth Lattice makes every permanent an artifact, so March of the Machines makes Aether Spellbomb - and March itself -
 # artifact creatures (the lands and the last Mox, 0/0, die). Turn 7 the Castle's six {G} are made first; the Ironworks
 # sacrifices two Moxen to cast March and the tapped Forest for {C}{C} more. Bot1 activates the Spellbomb's "{1}, Sacrifice
 # this artifact: Draw a card", an ability of a creature: with {C} and restricted {G} in the pool it is asked what pays
-# (CR 601.2g-h). It sacrifices March to Krark-Clan Ironworks first (a mana ability, CR 605.3a), so the Spellbomb, the same
-# object, is no longer a creature, then pays the {1} with one of the Castle's {G}, not a {C}: the card is drawn, and four
-# {C} and five {G} are left. (Read as the Spellbomb is when the {G} is spent, the {G} would not be offered.)
+# (CR 601.2g-h), and pays the {1} with one of the Castle's {G}, not a {C}. The pool covers the {1}, so the window for mana
+# abilities closes by itself and the Ironworks' sacrifice of March comes after the payment, at Bot1's priority: the card
+# is drawn, and four {C} and five {G} are left. (The Spellbomb is still a creature as the {G} is spent: that the {G} pays
+# for it once it is no longer one, March sacrificed while paying, is not shown here - a mana ability can't be activated
+# in a window the pool already covers: #3838.)
 
 [Bot1 Deck]
 Castle Garenbrig
@@ -76,8 +78,8 @@ Bot2.Pass
 ? Bot1.Battlefield = Aether Spellbomb; Krark-Clan Ironworks; March of the Machines; Mycosynth Lattice
 ? Bot1.Battlefield.Aether Spellbomb.Power = 1
 ? Bot1.Mana = {C}{C} {G}{G}{G}{G}{G}{G} (CreatureSpellsOrAbilitiesOfCreatures)
-Bot1.Battlefield.Aether Spellbomb.Activate(Ability: Draw)
-Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: March of the Machines; Spend: G CreatureSpellsOrAbilitiesOfCreatures)
+Bot1.Battlefield.Aether Spellbomb.Activate(Ability: Draw; Spend: G CreatureSpellsOrAbilitiesOfCreatures)
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: March of the Machines)
 Bot1.Pass
 Bot2.Pass
 

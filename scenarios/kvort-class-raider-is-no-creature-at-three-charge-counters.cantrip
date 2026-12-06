@@ -31,7 +31,7 @@ Bot2.Pass
 Bot1.Hand.Island.Play
 Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Mox Emerald.Activate
-Bot1.Hand.Bejeweled Warg.Cast(Spend: G, G)
+Bot1.Hand.Bejeweled Warg.Cast(Spend: U, G)
 Bot1.Battlefield.K'Vort-Class Raider.Activate(Ability: Station)
 ! Bot1.Choose(K'Vort-Class Raider)
 Bot1.Choose(Bejeweled Warg)

@@ -73,10 +73,21 @@ struct Casting<'s> {
     /// that source's questions, in the order written (`Run::carried_sacrifice`) - not those of a mana ability activated
     /// while paying, whose go with its own activation (`Run::match_option`).
     sacrifice: Option<(&'s ActionStep, Option<ObjectId>, VecDeque<&'s str>)>,
-    /// The line whose keys made the plan, every part of which but `Spend:` must be used by the time the cast or activation
-    /// is over (`Casting::unused`); none for a payment no line began. (A `Spend:` unit the payment pays without asking,
-    /// the pool paying it one way only, is not yet a failure.)
+    /// The line whose keys made the plan, every part of which must be used by the time the cast or activation is over
+    /// (`Casting::unused`); none for a payment no line began. A `Spend:` unit the payment pays without asking - the pool
+    /// paying it one way only - must agree with the mana it spent (`Run::unread_spend`).
     step: Option<&'s ActionStep>,
+    /// Every `Spend:` unit named for this payment, in the order named, with the line that named it: the cast's or
+    /// activation's own, then those of the mana abilities activated while paying for it. `plan.spend` is what is left of
+    /// them, the last ones, once the questions have taken theirs from the front.
+    named: Vec<(&'s ActionStep, Spend)>,
+    /// The lines that activated a mana ability while this payment was under way (CR 601.2g), each with the ability's
+    /// source: what is spent on such an ability's own mana cost is recorded as spent on that source (`Event::ManaSpent`'s
+    /// `on`), and pays for it, not for the cast or activation (`Run::unread_spend`).
+    mana_lines: Vec<(&'s ActionStep, ObjectId)>,
+    /// The length of the game's history as the line that began it was answered: what the payment spends is recorded after
+    /// it (`Event::ManaSpent`).
+    began: usize,
     /// Whether an X or a kicker count has been announced from the plan.
     announced: bool,
     /// Whether its player took the cast or activation back (CR 733.1: `Bot1.Cancel`): over, though no priority has come yet.
@@ -85,12 +96,35 @@ struct Casting<'s> {
 
 impl<'s> Casting<'s> {
     fn new(player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>) -> Self {
-        Casting { player, plan: PayPlan::new(x, spend), convoke: VecDeque::new(), delving: false, sacrifice: None, step: None, announced: false, cancelled: false }
+        Casting {
+            player,
+            plan: PayPlan::new(x, spend),
+            convoke: VecDeque::new(),
+            delving: false,
+            sacrifice: None,
+            step: None,
+            named: Vec::new(),
+            mana_lines: Vec::new(),
+            began: 0,
+            announced: false,
+            cancelled: false,
+        }
     }
 
-    /// `new`, for the payment a line's keys plan.
-    fn of(step: &'s ActionStep, player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>) -> Self {
-        Casting { step: Some(step), ..Casting::new(player, x, spend) }
+    /// `new`, for the payment a line's keys plan, the line answered with the history `began` long.
+    fn of(step: &'s ActionStep, player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>, began: usize) -> Self {
+        let named = spend.iter().map(|unit| (step, unit.clone())).collect();
+        Casting { step: Some(step), named, began, ..Casting::new(player, x, spend) }
+    }
+
+    /// A mana ability of `source` its line activates while this payment is under way (CR 601.2g), and the `Spend:` units the
+    /// line names for that ability's own mana cost, after those named before.
+    fn spend_more(&mut self, step: &'s ActionStep, source: Option<ObjectId>, more: VecDeque<Spend>) {
+        if let Some(source) = source {
+            self.mana_lines.push((step, source));
+        }
+        self.named.extend(more.iter().map(|unit| (step, unit.clone())));
+        self.plan.spend.extend(more);
     }
 
     /// What the line named that no question took, once the cast or activation is over: an answer to a question never
@@ -1624,6 +1658,8 @@ impl<'s> Run<'s> {
             _ => None,
         };
         self.next();
+        // What a payment this line begins spends is recorded after this (`Casting::began`).
+        let began = self.game.log.len();
         self.deliver(request, answer.clone(), Some(step))?;
         // Refused as it had to be: the question waits for the next line.
         if step.refused {
@@ -1637,7 +1673,7 @@ impl<'s> Run<'s> {
             (RequestKind::Priority { .. }, Some(ActionKind::CastSpell | ActionKind::ActivateAbility | ActionKind::TakeCompanion)) => {
                 self.colors = colors_of(step)?.map(|colors| (step, colors));
                 let x = x_of(step)?;
-                let mut casting = Casting::of(step, request.player, x, spend_of(step)?);
+                let mut casting = Casting::of(step, request.player, x, spend_of(step)?, began);
                 casting.convoke = names_of(step, "Convoke");
                 casting.plan.delve = match step.named("Delve") {
                     None => 0,
@@ -1661,23 +1697,23 @@ impl<'s> Run<'s> {
             // includes {X} does.
             (RequestKind::May { .. }, None) if answer == Answer::Yes && step.named("X").is_some() => {
                 self.end_casting()?;
-                self.casting = Some(Casting::of(step, request.player, x_of(step)?, spend_of(step)?));
+                self.casting = Some(Casting::of(step, request.player, x_of(step)?, spend_of(step)?, began));
             }
             // `Bot1.Choose(Burst Lightning; Kicked: 1)`: the card chosen to be cast as an effect resolves ("you may cast a
             // spell from your hand without paying its mana cost") announces that X or those kicks (CR 107.3a, 118.9d, 601.2b).
             (RequestKind::ChooseCards { purpose: Purpose::CastFree, .. }, None) if step.named("X").or_else(|| step.named("Kicked")).is_some() => {
                 self.end_casting()?;
-                self.casting = Some(Casting::of(step, request.player, x_of(step)?, spend_of(step)?));
+                self.casting = Some(Casting::of(step, request.player, x_of(step)?, spend_of(step)?, began));
             }
             // `Bot2.PayCost(X: 2; Spend: G)`: the player assisting with a spell pays that much of its generic mana (CR
             // 702.132a), with that pool mana.
             (RequestKind::PayCosts { assist: AssistStep::HelperAnnounces, .. }, None) => {
-                self.assisting = Some(Casting::of(step, request.player, None, spend_of(step)?));
+                self.assisting = Some(Casting::of(step, request.player, None, spend_of(step)?, began));
             }
             // `Bot1.PayCost(Convoke: Memnite, Ornithopter)`: the artifacts and creatures tapped to pay a waterbend cost (CR 701.67a).
             (RequestKind::UnlessPays { .. }, Some(ActionKind::PayCost)) => {
                 self.end_casting()?;
-                let mut casting = Casting::of(step, request.player, None, spend_of(step)?);
+                let mut casting = Casting::of(step, request.player, None, spend_of(step)?, began);
                 casting.convoke = names_of(step, "Convoke");
                 self.casting = Some(casting);
             }
@@ -1686,7 +1722,13 @@ impl<'s> Run<'s> {
             (_, Some(ActionKind::ActivateAbility)) => {
                 let more = spend_of(step)?;
                 match self.casting.as_mut() {
-                    Some(casting) => casting.plan.spend.extend(more),
+                    Some(casting) => {
+                        let source = match &answer {
+                            Answer::Act(a) => a.source,
+                            _ => None,
+                        };
+                        casting.spend_more(step, source, more)
+                    }
                     None if !more.is_empty() => {
                         return fail(format!("line {}: {} names Spend:, but no payment is under way for it to pay", step.line, step.text));
                     }
@@ -1792,6 +1834,9 @@ impl<'s> Run<'s> {
         if let Some(message) = casting.iter().chain(assisting.iter()).find_map(Casting::unused) {
             return fail(message);
         }
+        if let Some(message) = casting.iter().chain(assisting.iter()).find_map(|c| self.unread_spend(c)) {
+            return fail(message);
+        }
         if let Some((step, _)) = colors {
             return fail(format!(
                 "line {}: {} names Colors: {}, but no question asked for colors",
@@ -1801,6 +1846,112 @@ impl<'s> Run<'s> {
             ));
         }
         Ok(())
+    }
+
+    /// `Spend:` units no question took, once the cast or activation is over: where the pool pays a cost one way only, the
+    /// engine spends it without asking (CR 601.2h), and the units its line named are never read. They must agree with the
+    /// mana spent on the payment it was named for, as the history records it (`Event::ManaSpent`, from the answer to the
+    /// line on). Each unit is tied to its payment by the record's `on`: a unit a mana ability's line names (CR 601.2g) to
+    /// what was spent on that ability's own mana cost (`on` its source), a unit the cast's or activation's line names to
+    /// what was spent on anything but the mana abilities activated while paying for it - the spell or ability itself. Within
+    /// each payment every unit named for it - those its questions took and those left - is matched with a unit of mana its
+    /// player spent there, of the unit's type, from the source it names (`from`), snow or not as it says (`Snow`,
+    /// `NonSnow`), ridden or not (`Riding`, `NonRiding`), each spent unit matched once. A payment made one way spends its
+    /// mana all at once, in no order (CR 601.2h), so the units are matched as a whole, in any order; the order of the units
+    /// the questions took is the questions' own, already followed. What restricts a unit's mana (CR 106.6), whether it paid
+    /// {S} (`for {S}`) and the type it was spent as though it were (`as`, CR 609.4b) are not in the record, and are not
+    /// judged here.
+    fn unread_spend(&self, casting: &Casting<'s>) -> Option<String> {
+        let unread = casting.plan.spend.len();
+        if unread == 0 || casting.named.len() < unread {
+            return None;
+        }
+        let named = &casting.named;
+        let first_unread = named.len() - unread;
+        // The mana spent, a record for each payment, type, source, snow-ness and rider (`record_spent`).
+        let mut records: Vec<(ObjectId, Mana, ObjectId, bool, u32, u32)> = Vec::new();
+        for record in self.game.log.get(casting.began..).unwrap_or(&[]) {
+            if let Event::ManaSpent { player, source, on, mana, snow, rider, .. } = record.event
+                && player == casting.player
+            {
+                records.extend(Mana::ALL.into_iter().filter(|&m| mana.get(m) > 0).map(|m| (on, m, source, snow, rider, mana.get(m))));
+            }
+        }
+        // The payment a line's units are for: the source of the mana ability it activated while paying, or none for the cast's
+        // or activation's own (anything but those sources).
+        let payment_of = |step: &ActionStep| casting.mana_lines.iter().find(|(line, _)| std::ptr::eq(*line, step)).map(|&(_, source)| source);
+        let for_payment = |payment: Option<ObjectId>, on: ObjectId| match payment {
+            Some(source) => on == source,
+            None => !casting.mana_lines.iter().any(|&(_, source)| source == on),
+        };
+        let source_name = |source: ObjectId| (source != ObjectId::NONE).then(|| self.game.known_name(source).to_string());
+        let fits = |unit: &Spend, mana: Mana, source: ObjectId, snow: bool, rider: u32| {
+            unit.0 == mana
+                && unit.2.as_ref().is_none_or(|from| source_name(source).is_some_and(|name| name.eq_ignore_ascii_case(from)))
+                && unit.3.is_none_or(|s| s == snow)
+                && unit.5.is_none_or(|riding| riding == (rider != 0))
+        };
+        // A unit of mana for each named unit, each spent unit once (a bipartite matching, by augmenting paths).
+        fn augment(i: usize, edges: &[Vec<usize>], seen: &mut [bool], taken: &mut [Option<usize>]) -> bool {
+            for &j in &edges[i] {
+                if seen[j] {
+                    continue;
+                }
+                seen[j] = true;
+                if taken[j].is_none_or(|k| augment(k, edges, seen, taken)) {
+                    taken[j] = Some(i);
+                    return true;
+                }
+            }
+            false
+        }
+        // Each payment apart, in the order its first unit was named; one whose units the questions all took was judged by them.
+        let mut payments: Vec<Option<ObjectId>> = Vec::new();
+        for (step, _) in named {
+            let payment = payment_of(step);
+            if !payments.contains(&payment) {
+                payments.push(payment);
+            }
+        }
+        for payment in payments {
+            let mine: Vec<usize> = (0..named.len()).filter(|&i| payment_of(named[i].0) == payment).collect();
+            if !mine.iter().any(|&i| i >= first_unread) {
+                continue;
+            }
+            let spent: Vec<&(ObjectId, Mana, ObjectId, bool, u32, u32)> = records.iter().filter(|r| for_payment(payment, r.0)).collect();
+            // No unit is matched with more than one spent unit, so a record need not be counted past the units named.
+            let units: Vec<(Mana, ObjectId, bool, u32)> =
+                spent.iter().flat_map(|&&(_, m, s, snow, rider, n)| std::iter::repeat_n((m, s, snow, rider), n.min(mine.len() as u32) as usize)).collect();
+            let edges: Vec<Vec<usize>> =
+                mine.iter().map(|&i| (0..units.len()).filter(|&j| fits(&named[i].1, units[j].0, units[j].1, units[j].2, units[j].3)).collect()).collect();
+            let mut taken = vec![None; units.len()];
+            if (0..mine.len()).all(|k| augment(k, &edges, &mut vec![false; units.len()], &mut taken)) {
+                continue;
+            }
+            let left: Vec<&(&ActionStep, Spend)> = mine.iter().filter(|&&i| i >= first_unread).map(|&i| &named[i]).collect();
+            let (step, _) = left[0];
+            let mut paid: Vec<String> = Vec::new();
+            for &&(_, m, source, snow, rider, n) in &spent {
+                let from = match source_name(source) {
+                    Some(name) => format!(" from {name}"),
+                    None => " of the player's own".to_string(),
+                };
+                let quality = format!("{}{}", if snow { " Snow" } else { "" }, if rider != 0 { " Riding" } else { "" });
+                paid.push(format!("{}{quality}{from}", format!("{{{m:?}}}").repeat(n as usize)));
+            }
+            let what = match payment {
+                Some(source) => format!("the mana cost of {}'s mana ability", self.game.known_name(source)),
+                None => "the payment".to_string(),
+            };
+            return Some(format!(
+                "line {}: {} names Spend: {}, which no question took (the pool paid the cost one way, without asking), and the mana {what} spent does not agree with what it names: {}. Name the mana it spent, in any order, or leave the units out",
+                step.line,
+                step.text,
+                left.iter().map(|(_, unit)| spend_text(unit)).collect::<Vec<_>>().join(", "),
+                if paid.is_empty() { "it spent none".to_string() } else { format!("it spent {}", paid.join(", ")) }
+            ));
+        }
+        None
     }
 
     fn default(&mut self, request: &Request) -> R<Answer> {
@@ -3832,6 +3983,37 @@ fn spend_of(step: &ActionStep) -> R<VecDeque<Spend>> {
         }
     }
     Ok(out)
+}
+
+/// A `Spend:` unit as a line writes it (`spend_of`): `R GainsHaste`, `W Riding from Path of Ancestry`, `W as R`.
+fn spend_text(unit: &Spend) -> String {
+    let (mana, restriction, from, snow, pay_snow, riding, spend_as) = unit;
+    let mut text = format!("{mana:?}");
+    if let Some(r) = restriction {
+        text.push_str(&format!(" {}", r.name()));
+    }
+    match snow {
+        Some(true) => text.push_str(" Snow"),
+        Some(false) => text.push_str(" NonSnow"),
+        None => {}
+    }
+    match riding {
+        Some(true) => text.push_str(" Riding"),
+        Some(false) => text.push_str(" NonRiding"),
+        None => {}
+    }
+    if let Some(m) = spend_as {
+        text.push_str(&format!(" as {m:?}"));
+    }
+    match pay_snow {
+        Some(true) => text.push_str(" for {S}"),
+        Some(false) => text.push_str(" for mana"),
+        None => {}
+    }
+    if let Some(name) = from {
+        text.push_str(&format!(" from {name}"));
+    }
+    text
 }
 
 /// The text of every mode a choice of modes asked by `source` could have, wherever it is offered: its card's faces and
