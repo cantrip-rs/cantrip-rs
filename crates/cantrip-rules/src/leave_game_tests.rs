@@ -654,9 +654,9 @@ fn every_kind_of_question_listed_before_a_concession_loses_what_left() {
     let pool = |object| CounterPool { object, kind: CounterKind::PlusOne, count: 1 };
     let Ok(RequestKind::RemoveCounters { pools, .. }) = filter(RequestKind::RemoveCounters { source, pools: vec![pool(mine), pool(theirs)], total: 1, up_to: false }) else { panic!() };
     assert_eq!(pools, vec![pool(mine)]);
-    let cost = |attacker, target| AttackCost { attacker, target, cost: ManaCost::ZERO, source };
+    let cost = |attacker, target| AttackCost { attacker, target, cost: ManaCost::ZERO, source, contains_x: false };
     let attack = RequestKind::DeclareAttackers { eligible: both.clone(), players: vec![P2, P3], planeswalkers: both.clone(), battles: both.clone(),
-        requirements: Default::default(), costs: vec![cost(mine, Target::Player(P2)), cost(theirs, Target::Player(P2)), cost(mine, Target::Player(P3))], can_pay: 0 };
+        requirements: Default::default(), costs: vec![cost(mine, Target::Player(P2)), cost(theirs, Target::Player(P2)), cost(mine, Target::Player(P3))], can_pay: 0, can_pay_total: AttackMana::default() };
     let Ok(RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, costs, .. }) = filter(attack) else { panic!() };
     assert_eq!((eligible, players, planeswalkers, battles, costs), (vec![mine], vec![P2], vec![mine], vec![mine], vec![cost(mine, Target::Player(P2))]));
     let block = RequestKind::DeclareBlockers { eligible: both.clone(), attackers: both.clone(), allowed: vec![(mine, mine), (mine, theirs), (theirs, mine)], requirements: Default::default() };

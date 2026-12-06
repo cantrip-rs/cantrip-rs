@@ -766,6 +766,7 @@ pub(crate) fn ask_of(
             requirements,
             costs,
             can_pay,
+            ..
         } => {
             // The most creatures that may attack each defender (CR 508.1c), as `AttackRules::limits` has them: u32::MAX where
             // nothing caps it.

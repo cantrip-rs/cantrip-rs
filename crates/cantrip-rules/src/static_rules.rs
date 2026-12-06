@@ -621,8 +621,9 @@ pub fn attack_costs(cx: &Cx, eligible: &[ObjectId], targets: &[Target]) -> Vec<A
             }
             if let Some(source) = first {
                 // What it comes to: an {X} its text defines is in the generic mana already (`ManaCost::defined_x`), and
-                // whether it was one is the payment's to know (`lock_attack_costs`, `actions::pay_attack_costs`).
-                out.push(AttackCost { attacker, target, cost: ManaCost { x: 0, ..total }, source });
+                // whether it was one is the payment's to know (`lock_attack_costs`, `actions::pay_attack_costs`) and the
+                // advice's (`AttackCost::contains_x`: mana for "costs that contain {X}" may pay a total with it, CR 106.6).
+                out.push(AttackCost { attacker, target, cost: ManaCost { x: 0, ..total }, source, contains_x: total.x > 0 });
             }
         }
     }

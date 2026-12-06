@@ -7448,6 +7448,26 @@ fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u3
     split(&counts, 0, with_life, &mut [0; 15], &mut |life_of| f(announced(life_of), 2 * with_life))
 }
 
+/// Whether `player` could pay `total`, a declaration's total cost to attack (CR 508.1h-j), with `a`, what they have to pay
+/// with (advice, as a cast's cost is judged): as anything else is paid (`ManaPayment::Other`, `pay_attack_costs`), the
+/// restricted mana that may be spent on it counted - mana for costs that contain {X} where `x_cost` - and its Phyrexian
+/// symbols paid with life as the life total allows (`phyrexian_with_life`, CR 107.4f). None where it could not be judged: some
+/// mana ability's yield is not known (`Available::unknown`, which covers any cost), or the search of the choices ran out of
+/// steps and guessed that it might be covered (`Available::guessed`) - never an answer that it could be paid that was not
+/// judged.
+pub(crate) fn attack_total_payable(cx: &Cx, a: &Available, player: PlayerId, total: &ManaCost, x_cost: bool) -> Option<bool> {
+    if total.mana_value() == 0 {
+        return Some(true);
+    }
+    if a.unknown {
+        return None;
+    }
+    a.guessed.set(false);
+    let paid = phyrexian_with_life(cx, player, *total, 0, None, &mut |cost, _| a.covers_for(&cost, &ManaPayment::Other { x_cost }));
+    // A guess only ever answers yes, and ends the search there.
+    (!(paid && a.guessed.get())).then_some(paid)
+}
+
 /// Whether `player` could pay `cost` from the mana pool and what the mana abilities they could activate add (advice,
 /// CR 601.2g): a mana ability whose yield is not stated is taken to be able to pay anything.
 ///
@@ -7535,6 +7555,9 @@ pub struct Available {
     bent: u32,
     /// The most generic mana of the cost the permanents tapped for a waterbend cost may pay together (`TapFor::bend`).
     tap_cap: u32,
+    /// Set where `Available::exact` ran out of its steps (`SEARCH_BUDGET`) and answered that a cost might be covered: a guess,
+    /// not a judgment, which a question that must not claim more than was judged reads (`attack_total_payable`).
+    guessed: std::cell::Cell<bool>,
 }
 
 impl Available {
@@ -7756,12 +7779,26 @@ fn available_without(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: 
     available_as(cx, player, skip, window, false, None)
 }
 
+/// `available`, with the yield of a mana ability that states none (Gaea's Cradle's "Add {G} for each creature you control")
+/// worked out by running it for every answer it asks (`worked_out_yields`), as it is while a card is played with the mana of
+/// lands alone: off the ordinary path - for a question a client asks of one proposal (`turn::declaration_payment`), never for
+/// every request. A yield that can't be worked out so leaves the reading not known (`Available::unknown`), as ever.
+pub(crate) fn available_worked_out(cx: &Cx, player: PlayerId) -> Available {
+    available_judged(cx, player, None, ManaWindow::Payment, false, None, true)
+}
+
 /// `available_without`. `defer`: each source's own abilities are kept until those that could tap it are known
 /// (`Repeat::Tap`); without it they are counted as they are found, and finding such an ability starts over with it - so a
 /// board with none pays nothing for them. `tap`: what may be tapped for the cost judged rather than make mana for it - each
 /// such permanent sure to be tapped for it where none of its mana abilities would spend it, and otherwise one more
 /// alternative of what would (its own abilities, the abilities that would tap or sacrifice it).
 fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaWindow, defer: bool, tap: Option<TapFor>) -> Available {
+    available_judged(cx, player, skip, window, defer, tap, false)
+}
+
+/// `available_as`, a yield not stated worked out where `work_out` (`available_worked_out`) as well as while only lands' mana
+/// may be spent.
+fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaWindow, defer: bool, tap: Option<TapFor>, work_out: bool) -> Available {
     let mut fixed = cx.s().player(player).pool.0;
     // What changes costs, read once for every mana ability judged (empty, so unallocated, in nearly every game).
     let changers = cost_change_sources(cx);
@@ -7891,7 +7928,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
             // While a card is played with the mana of lands alone (Word of Command, `EffectKind::LandManaOnly`), what such an
             // ability makes is worked out by running it for every answer it asks (`effect_productions`): the few lands there
             // are, judged exactly, as whether the card can be played at all asks (owner ruling 2026-11-27).
-            let worked_out = unstated && lands_only && worked_out_yields(cx, id, player, ability, index, by, &mut worked);
+            let worked_out = unstated && (lands_only || work_out) && worked_out_yields(cx, id, player, ability, index, by, &mut worked);
             if unstated && !worked_out
                 || cost.mana.has_phyrexian()
                 || cost.mana.twobrid != [0; 5]
@@ -7922,6 +7959,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
                     tapped: [0; 32],
                     bent: 0,
                     tap_cap: 0,
+                    guessed: Default::default(),
                 };
             }
             let mut alternative = Alternative {
@@ -7961,7 +7999,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
                         }
                         if let Some(repeat) = Repeat::of(&cost, def.colors_from_sacrifice) {
                             if !defer && matches!(repeat, Repeat::Tap(..)) {
-                                return available_as(cx, player, skip, window, true, tap);
+                                return available_judged(cx, player, skip, window, true, tap, work_out);
                             }
                             repeatable.push((each, id, repeat, by));
                         } else if !alternatives.contains(&each) {
@@ -8019,7 +8057,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
             }
             if let Some(repeat) = Repeat::of(&cost, def.colors_from_sacrifice) {
                 if !defer && matches!(repeat, Repeat::Tap(..)) {
-                    return available_as(cx, player, skip, window, true, tap);
+                    return available_judged(cx, player, skip, window, true, tap, work_out);
                 }
                 repeatable.push((alternative, id, repeat, by));
                 continue;
@@ -8171,6 +8209,7 @@ fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
         tapped,
         bent,
         tap_cap: tap.map_or(0, |t| t.bend),
+        guessed: Default::default(),
     }
 }
 
@@ -8590,6 +8629,7 @@ impl Available {
             tapped: [0; 32],
             bent: 0,
             tap_cap: 0,
+            guessed: Default::default(),
         };
         for (r, fixed, flex) in &self.restricted {
             if r.may_pay(payment) {
@@ -8629,25 +8669,37 @@ impl Available {
     /// How much mana of no restriction it could pay at most (advice): the pool's and what the mana abilities add, less
     /// what those abilities cost themselves; `u32::MAX` when some ability's yield is not stated.
     pub fn most_unrestricted(&self) -> u32 {
+        self.most_paying(None)
+    }
+
+    /// How much mana could pay for `payment` at most (advice): as `most_unrestricted`, with the restricted mana that may be
+    /// spent on it (CR 106.6) - what may pay a cost to attack (`ManaPayment::Other`), for one.
+    pub fn most_for(&self, payment: &ManaPayment) -> u32 {
+        self.most_paying(Some(payment))
+    }
+
+    /// `most_unrestricted`, and the restricted mana that may pay for `payment` where there is one.
+    fn most_paying(&self, payment: Option<&ManaPayment>) -> u32 {
         if self.unknown {
             return u32::MAX;
         }
+        let pays = |r: Option<ManaRestriction>| r.is_none_or(|r| payment.is_some_and(|p| r.may_pay(p)));
         let complex: u32 = self
             .complex
             .iter()
             .map(|(alternatives, n)| {
                 let most = alternatives
                     .iter()
-                    .filter(|a| a.restriction.is_none())
+                    .filter(|a| pays(a.restriction))
                     .map(|a| { let made = a.fixed.iter().sum::<u32>() + a.k + a.extra.iter().sum::<u32>() + a.extra_snow.iter().sum::<u32>() + a.produced + a.produced_snow; made - a.cost.mana_value().min(made) })
                     .max()
                     .unwrap_or(0);
                 most.saturating_mul(*n)
             })
             .fold(0u32, u32::saturating_add);
-        let snow: u32 = self.snow.iter().filter(|s| s.restriction.is_none()).map(|s| s.n).sum();
-        let total = snow + self.fixed.iter().map(|&n| n as u32).sum::<u32>() + self.flex.iter().sum::<u32>() + self.linked.iter().map(|&(_, n)| n).sum::<u32>() + complex;
-        total
+        let snow: u32 = self.snow.iter().filter(|s| pays(s.restriction)).map(|s| s.n).sum();
+        let restricted: u32 = self.restricted.iter().filter(|&&(r, ..)| pays(Some(r))).map(|(_, pool, flex)| pool.iter().sum::<u32>() + flex).sum();
+        snow + self.fixed.iter().sum::<u32>() + self.flex.iter().sum::<u32>() + self.linked.iter().map(|&(_, n)| n).sum::<u32>() + complex + restricted
     }
 
     /// Whether `cost` could be paid (for `payment`, or with unrestricted mana alone) by some choice of the `complex` sources:
@@ -8750,7 +8802,12 @@ impl Available {
         search.counts = &counts;
         let with = self.without_complex();
         let held = search.held(&with);
-        search.group(0, &Leaf { with, costed: Vec::new(), held })
+        let covered = search.group(0, &Leaf { with, costed: Vec::new(), held });
+        // Out of steps, it answered that the cost might be covered: a guess (`guessed`).
+        if covered && search.budget.get() == 0 {
+            self.guessed.set(true);
+        }
+        covered
     }
 
     /// A copy with no `complex` sources (nor the permanents that change costs, which the copy doesn't judge).
@@ -8773,6 +8830,7 @@ impl Available {
             tapped: self.tapped,
             bent: self.bent,
             tap_cap: self.tap_cap,
+            guessed: Default::default(),
         }
     }
 
@@ -21049,6 +21107,7 @@ mod tests {
             tapped: [0; 32],
             bent: 0,
             tap_cap: 0,
+            guessed: Default::default(),
         }
     }
     fn adds(fixed: [u32; 6]) -> Alternative {
@@ -21058,6 +21117,22 @@ mod tests {
         let mut out = [0; 6];
         out[mana as usize] = n;
         out
+    }
+
+    /// A declaration's total to attack is said to be payable only where that was judged (`attack_total_payable`): two mana
+    /// pay {2} and not {3}; a reading with some yield not known (`Available::unknown`, which covers any cost) judges nothing,
+    /// and costing nothing is paid.
+    #[test]
+    fn an_attack_total_is_said_payable_only_where_it_was_judged() {
+        let table: &'static CardTable = Box::leak(Box::new(CardTable::new(std::iter::empty())));
+        let mut game = Game::new(table, &crate::Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+        let cx = cx(&mut game);
+        let two = pool(one(Mana::C, 2), Vec::new());
+        assert_eq!(attack_total_payable(&cx, &two, ME, &mana("{2}"), false), Some(true));
+        assert_eq!(attack_total_payable(&cx, &two, ME, &mana("{3}"), false), Some(false));
+        let unknown = Available { unknown: true, ..pool([0; 6], Vec::new()) };
+        assert_eq!(attack_total_payable(&cx, &unknown, ME, &mana("{3}"), false), None);
+        assert_eq!(attack_total_payable(&cx, &unknown, ME, &ManaCost::ZERO, false), Some(true));
     }
     const CREATURE_SPELL: ManaPayment = ManaPayment::Spell {
         types: TypeSet::of(&[CardType::Creature]),

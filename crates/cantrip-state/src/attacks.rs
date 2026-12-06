@@ -988,7 +988,7 @@ mod tests {
     #[test]
     fn a_requirement_is_never_obeyed_by_paying() {
         let targets = [Target::Player(P2)];
-        let costs = [AttackCost { attacker: U, target: Target::Player(P2), cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(9) }];
+        let costs = [AttackCost { attacker: U, target: Target::Player(P2), cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(9), contains_x: false }];
         let mut r = AttackRules { required: vec![RequiredAttack { attacker: U, aim: AttackAim::Anything }], ..Default::default() };
         (r.most, r.suggested) = r.solve(&[U], &targets, &costs);
         assert_eq!(r.most, 0);
@@ -1229,7 +1229,7 @@ mod tests {
             &[(Target::Player(P2), 2), (Target::Player(P3), 1), (W, 1)],
             &[(Target::Player(P2), 1), (Target::Player(P3), 0), (W, 2)],
         ];
-        let cost = [AttackCost { attacker: U, target: Target::Player(P3), cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20) }];
+        let cost = [AttackCost { attacker: U, target: Target::Player(P3), cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20), contains_x: false }];
         let mut partial = vec![Vec::new()];
         partial.extend(creatures.iter().flat_map(|&a| targets.iter().map(move |&t| vec![(a, t)])));
         let bars: [&[(ObjectId, Target)]; 2] = [&[], &[(U, Target::Player(P2)), (V, W)]];
@@ -1307,7 +1307,7 @@ mod tests {
         let creatures = [U, V, Y];
         let (b, c) = (Target::Player(P2), Target::Player(P3));
         let targets = [b, c, W];
-        let tax = |attacker, target| AttackCost { attacker, target, cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20) };
+        let tax = |attacker, target| AttackCost { attacker, target, cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20), contains_x: false };
         let menu: [&[AttackAim]; 5] = [&[], &[AttackAim::Anything], &[AttackAim::At(b)], &[AttackAim::At(W), AttackAim::At(W)], &[AttackAim::Anything, AttackAim::PlayerOtherThan(P2)]];
         let caps: &[&[(Target, u32)]] = &[&[], &[(W, 1)], &[(b, 1), (W, 0)], &[(b, 1), (c, 1), (W, 1)]];
         let bars: &[&[(ObjectId, Target)]] = &[&[], &[(U, b), (Y, W)]];
@@ -1347,7 +1347,7 @@ mod tests {
     #[test]
     fn a_creature_that_could_attack_only_by_paying_could_not_attack() {
         let (b, c) = (Target::Player(P2), Target::Player(P3));
-        let tax = |attacker| AttackCost { attacker, target: b, cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20) };
+        let tax = |attacker| AttackCost { attacker, target: b, cost: ManaCost { generic: 2, ..ManaCost::ZERO }, source: ObjectId(20), contains_x: false };
         let r = AttackRules::default();
         assert!(r.judge(&[U, V], &[b], &[tax(U), tax(V)], &[], true).addable.len() == 2, "each may attack, paying");
         assert_eq!(r.free_attackers(&[U, V], &[b], &[tax(U), tax(V)]), Vec::<ObjectId>::new());
@@ -1357,7 +1357,7 @@ mod tests {
             sacrifices: vec![AttackSacrifice { attacker: U, target: b, source: ObjectId(20), count: 1, candidates: vec![ObjectId(30)], one: "a land", many: "lands" }],
             ..Default::default()
         };
-        let costs = [AttackCost { attacker: U, target: b, cost: ManaCost::ZERO, source: ObjectId(20) }];
+        let costs = [AttackCost { attacker: U, target: b, cost: ManaCost::ZERO, source: ObjectId(20), contains_x: false }];
         assert_eq!(sac.free_attackers(&[U, V], &[b], &costs), vec![V]);
     }
 
@@ -1367,7 +1367,7 @@ mod tests {
     fn a_creature_that_cannot_attack_alone_beside_only_a_paying_one_could_not_attack() {
         let b = Target::Player(P2);
         let r = AttackRules { groups: vec![lone(&[U], &[U, V])], ..Default::default() };
-        let costs = [AttackCost { attacker: V, target: b, cost: ManaCost { generic: 1, ..ManaCost::ZERO }, source: ObjectId(20) }];
+        let costs = [AttackCost { attacker: V, target: b, cost: ManaCost { generic: 1, ..ManaCost::ZERO }, source: ObjectId(20), contains_x: false }];
         assert_eq!(r.judge(&[U, V], &[b], &costs, &[], true).addable, vec![(U, b), (V, b)]);
         assert!(r.free_attackers(&[U, V], &[b], &costs).is_empty());
         assert_eq!(r.free_attackers(&[U, V], &[b], &[]), vec![U, V]);

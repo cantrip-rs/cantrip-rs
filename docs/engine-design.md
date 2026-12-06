@@ -3415,7 +3415,9 @@ attack: the cost of that one attack, or nothing. `cantrip_mechanics::statics` ha
 Propaganda, Windborn Muse; Dáin, Lord of the Iron Hills while its controller has an enduring story) and "attacking you or
 planeswalkers you control" (Baird, Steward of Argive, Archon of Absolution). The declaration (`turn::declare_attackers`)
 follows CR 508.1: the question carries each attack's cost (`RequestKind::DeclareAttackers::costs`, every ability's
-added up, so two Ghostly Prisons ask {4} a creature, and `can_pay`, advice on the mana the player could pay); the chosen
+added up, so two Ghostly Prisons ask {4} a creature, and `can_pay`, advice on the unrestricted mana the player could pay,
+with `can_pay_total`, the most that could pay a total without {X} and with it, restricted mana that may be spent on it
+counted, `Available::most_for` of `ManaPayment::Other`, as the total is paid); the chosen
 creatures are tapped (508.1f); the total is locked in (508.1h) and paid with the mana abilities offered while it is owed
 (508.1i-j, `PayCosts` with the `attackers` it pays for). A payment given up (or one that cannot be completed) makes the
 declaration illegal: everything since it is reverted, mana abilities included but those that may not be (CR 733; "Taking

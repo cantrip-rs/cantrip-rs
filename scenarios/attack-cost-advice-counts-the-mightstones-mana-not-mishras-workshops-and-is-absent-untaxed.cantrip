@@ -1,0 +1,45 @@
+# The advice on paying costs to attack (CR 508.1h-j, 106.6) counts the restricted mana that may pay a total to attack and
+# no other. On turn 3 nothing taxes an attack, and the declaration has no advice (`Combat.AttackMana` absent). On turn 5
+# Bot2 controls Propaganda, "unless their controller pays {2} for each creature": Bot1's mana is Mishra's Workshop's three,
+# "only to cast artifact spells", which may pay no cost to attack, and The Mightstone and Weakstone's two, which "can't be
+# spent to cast nonartifact spells" and so may pay any - two in all, a total with {X} or not. Bot1 pays Memnite's {2}
+# with the Mightstone's mana, and Memnite deals Bot2 1 on each turn.
+
+[Bot1 Deck]
+Mishra's Workshop
+Black Lotus
+The Mightstone and Weakstone
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Propaganda
+Island x20
+
+[Actions]
+Bot1.Hand.Mishra's Workshop.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mishra's Workshop.Activate
+Bot1.Hand.The Mightstone and Weakstone.Cast
+[T3 Bot1.DeclareAttackers]
+? Combat.AttackMana = (absent)
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Propaganda.Cast
+[T5 Bot1.DeclareAttackers]
+? Combat.AttackMana = 2
+? Combat.AttackMana.X = 2
+Bot1.Attack(Memnite > Bot2)
+? Combat.AttackCost = {2}
+Bot1.Battlefield.The Mightstone and Weakstone.Activate
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.The Mightstone and Weakstone.Tapped = true
+Bot1.Battlefield.Mishra's Workshop.Tapped = false

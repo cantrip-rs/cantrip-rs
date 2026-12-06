@@ -718,6 +718,14 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   being paid (CR 509.1d-f: Hipparion's "can't block creatures with power 3 or greater unless you pay {1}"): a
   `? Combat.BlockCost = {1}` right after a `Block` line proves the payment was asked for, and `Bot2.Cancel` takes the
   declaration back, to be declared again
+- `Combat.AttackMana` (`2`) and `Combat.AttackMana.X` (`4`), while a declaration of attackers is asked that some attack
+  costs something to make (CR 508.1h): the advice the seats that trim their attacks to it read, the most mana that could
+  pay the declaration's total where no cost in it contains {X} and where one does (Sphere of Safety's), restricted mana
+  that may be spent on that total counted (CR 106.6: "can't be spent to cast nonartifact spells" in both, Rosheen
+  Meanderer's "only on costs that contain {X}" in `.X` alone); `unknown` where some mana ability's yield is not known,
+  and absent at any other time. Checked after a wait for the declaration (`[T3 Bot1.DeclareAttackers]`), before its
+  `Attack` line. They are the mana as it is before anything attacks: what a declaration has, with its attackers tapped by
+  attacking (CR 508.1f), is asked of the game for that declaration (`Game::attack_payment`, a client's `CheckAttacks`)
 - `LeftBattlefield` (with `.Count`): every permanent that left the battlefield, in the order the history recorded it, as it
   last was there (CR 608.2h): `Expedition Map (tapped)` when it was tapped as it left. A tap the history records only after
   the permanent had left does not count (CR 701.26a), which is how a cost that taps and moves its source shows it paid the tap

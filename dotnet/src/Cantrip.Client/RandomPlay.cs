@@ -169,7 +169,7 @@ public sealed class RandomPlay : IAutoPlayer
                 XCosts.Answered(client, pay, taken);
                 break;
             case (DeclareAttackersPromptMessage attackers, AttackersDeclaredAnswer declared):
-                declared.Attacks = AttackCosts.Within(attackers, declared.Attacks, AttackCosts.Mana(client, attackers));
+                declared.Attacks = AttackCosts.Within(client, attackers, declared.Attacks);
                 break;
 
             // An action taken at priority that comes straight back is not drawn again until something is told (TakenBack).
@@ -509,7 +509,7 @@ public sealed class RandomPlay : IAutoPlayer
         }
 
         // What it can pay for (CR 508.1h): an attack whose cost is given up is declared again, and may come out the same.
-        answer.Attacks = AttackCosts.Within(prompt, answer.Attacks, prompt.CanPay < 0 ? int.MaxValue : prompt.CanPay);
+        answer.Attacks = AttackCosts.Within(prompt, answer.Attacks);
         return answer;
     }
 

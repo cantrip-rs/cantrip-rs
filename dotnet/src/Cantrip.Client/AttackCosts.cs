@@ -43,19 +43,71 @@ public static class AttackCosts
         }
     }
 
-    /// <summary>The mana this seat has to pay its attack with: none once it gave a payment for one up this turn.</summary>
+    /// <summary>
+    /// The unrestricted mana this seat has to pay its attack with (<see cref="DeclareAttackersPromptMessage.CanPay"/>): none
+    /// once it gave a payment for one up this turn.
+    /// </summary>
     public static int Mana(GameClient client, DeclareAttackersPromptMessage prompt)
     {
         ArgumentNullException.ThrowIfNull(client);
         ArgumentNullException.ThrowIfNull(prompt);
 
-        if (GaveUp.TryGetValue(client, out StrongBox<int>? turn) && turn.Value == (client.View?.Turn ?? 0))
-        {
-            return 0;
-        }
-
-        return prompt.CanPay < 0 ? int.MaxValue : prompt.CanPay;
+        return GaveUpThisTurn(client) ? 0 : Known(prompt.CanPay);
     }
+
+    /// <summary>
+    /// The mana this seat has to pay declaring <paramref name="attacks"/> with (CR 508.1h-j): the restricted mana that may
+    /// pay that total counted, by whether some cost in it contains {X} (<see cref="DeclareAttackersPromptMessage.CanPayFor"/>);
+    /// none once it gave a payment for one up this turn.
+    /// </summary>
+    public static int Mana(GameClient client, DeclareAttackersPromptMessage prompt, IEnumerable<AttackMessage> attacks)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentNullException.ThrowIfNull(prompt);
+        ArgumentNullException.ThrowIfNull(attacks);
+
+        return GaveUpThisTurn(client) ? 0 : Known(prompt.CanPayFor(attacks));
+    }
+
+    /// <summary>
+    /// <paramref name="attacks"/> kept within the mana the seat has for each declaration, and the answer to
+    /// <paramref name="prompt"/> settled so that it is sent only once the host has judged it payable.
+    /// <para>
+    /// First within the prompt's advice (<see cref="Mana(GameClient, DeclareAttackersPromptMessage, IEnumerable{AttackMessage})"/>),
+    /// as <see cref="Within(DeclareAttackersPromptMessage, List{AttackMessage}, int, Func{ViewHandle, bool}?)"/> keeps them
+    /// within one amount: the mana before anything attacks, which no declaration has more of, so nothing it drops could have
+    /// been paid for. Then exactly: attacking taps creatures whose mana that counts (CR 508.1f), so the answer is settled with
+    /// the host's verdict on the declaration itself (<see cref="GameClient.KeepAttacksWithinMana"/>,
+    /// <see cref="AttackVerdictView.Payable"/>), giving up an attack at a time until the host says it could be paid. A
+    /// declaration this seat sends is one the host has just judged payable, one the host could not judge
+    /// (<see cref="AttackVerdictView.Unjudged"/>), or one that costs no mana.
+    /// </para>
+    /// </summary>
+    public static List<AttackMessage> Within(GameClient client, DeclareAttackersPromptMessage prompt, List<AttackMessage> attacks)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+        ArgumentNullException.ThrowIfNull(prompt);
+
+        client.KeepAttacksWithinMana(prompt);
+        return Within(prompt, attacks, kept => Mana(client, prompt, kept), null, byX: true);
+    }
+
+    /// <summary>
+    /// <paramref name="attacks"/> kept within the mana the prompt says could pay each declaration
+    /// (<see cref="DeclareAttackersPromptMessage.CanPayFor"/>), for a seat that has given no payment up.
+    /// </summary>
+    public static List<AttackMessage> Within(DeclareAttackersPromptMessage prompt, List<AttackMessage> attacks)
+    {
+        ArgumentNullException.ThrowIfNull(prompt);
+
+        return Within(prompt, attacks, kept => Known(prompt.CanPayFor(kept)), null, byX: true);
+    }
+
+    private static bool GaveUpThisTurn(GameClient client) =>
+        GaveUp.TryGetValue(client, out StrongBox<int>? turn) && turn.Value == (client.View?.Turn ?? 0);
+
+    /// <summary>The prompt's -1, "not known", as no limit.</summary>
+    private static int Known(int mana) => mana < 0 ? int.MaxValue : mana;
 
     /// <summary>
     /// <paramref name="attacks"/> kept within <paramref name="mana"/>: a creature that must attack goes where attacking
@@ -64,7 +116,16 @@ public static class AttackCosts
     /// vigilance (<paramref name="makesMana"/>) is mana that will not be there (CR 508.1f).
     /// </summary>
     public static List<AttackMessage> Within(
-        DeclareAttackersPromptMessage prompt, List<AttackMessage> attacks, int mana, Func<ViewHandle, bool>? makesMana = null)
+        DeclareAttackersPromptMessage prompt, List<AttackMessage> attacks, int mana, Func<ViewHandle, bool>? makesMana = null) =>
+        Within(prompt, attacks, _ => mana, makesMana, byX: false);
+
+    /// <summary>
+    /// The same, within <paramref name="mana"/> of each declaration kept: what could pay its total, which restricted mana
+    /// may make depend on what is in it (CR 106.6, 508.1h). <paramref name="byX"/>: of the costliest attacks, one whose cost
+    /// has no {X} is dropped first, since an {X} kept in the total lets mana for "costs that contain {X}" pay all of it.
+    /// </summary>
+    private static List<AttackMessage> Within(
+        DeclareAttackersPromptMessage prompt, List<AttackMessage> attacks, Func<List<AttackMessage>, int> mana, Func<ViewHandle, bool>? makesMana, bool byX)
     {
         ArgumentNullException.ThrowIfNull(prompt);
         ArgumentNullException.ThrowIfNull(attacks);
@@ -96,9 +157,11 @@ public static class AttackCosts
             }
         }
 
-        int Have() => mana == int.MaxValue
-            ? int.MaxValue
-            : mana - kept.Count(attack => makesMana?.Invoke(attack.Attacker) ?? false);
+        int Have()
+        {
+            int most = mana(kept);
+            return most == int.MaxValue ? int.MaxValue : most - kept.Count(attack => makesMana?.Invoke(attack.Attacker) ?? false);
+        }
 
         while (prompt.TotalCost(kept) > Have())
         {
@@ -106,6 +169,7 @@ public static class AttackCosts
                 .Where(attack => prompt.CostOf(attack) is not null
                     && !prompt.IsRequired(attack.Attacker))
                 .OrderByDescending(attack => prompt.CostOf(attack)!.ManaValue)
+                .ThenBy(attack => byX && prompt.CostOf(attack)!.ContainsX)
                 .FirstOrDefault();
             if (costliest is null)
             {

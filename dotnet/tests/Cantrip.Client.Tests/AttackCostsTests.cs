@@ -40,4 +40,61 @@ public sealed class AttackCostsTests
         AttackMessage kept = Assert.Single(AttackCosts.Within(Prompt(takenBack: true), Both(), int.MaxValue));
         Assert.Equal(Knight, kept.Attacker);
     }
+
+    /// <summary>
+    /// Each attack costs {1}: the Elf's attack Sphere of Safety's {X} (CR 107.3c), the Knight's Propaganda-like {1}. The seat
+    /// has no unrestricted mana and four for "costs that contain {X}" (Rosheen Meanderer's, CR 106.6), which pays a total
+    /// with the Elf's attack in it, all of it (CR 508.1h), and no total without.
+    /// </summary>
+    private static DeclareAttackersPromptMessage Taxed(bool knightPaysX) => new()
+    {
+        Player = 1,
+        Eligible = [Elf, Knight],
+        AttackablePlayers = [2],
+        Costs =
+        [
+            new AttackCostMessage { Attacker = Elf, TargetPlayer = 2, Cost = "{1}", ManaValue = 1, Generic = 1, ContainsX = true },
+            new AttackCostMessage { Attacker = Knight, TargetPlayer = 2, Cost = "{1}", ManaValue = 1, Generic = 1, ContainsX = knightPaysX },
+        ],
+        CanPay = 0,
+        CanPayCosts = 0,
+        CanPayXCosts = 4,
+    };
+
+    [Fact]
+    public void Mana_for_costs_with_x_pays_a_total_that_contains_x_all_of_it()
+    {
+        Assert.Equal(2, AttackCosts.Within(Taxed(knightPaysX: false), Both()).Count);
+    }
+
+    [Fact]
+    public void Mana_for_costs_with_x_pays_no_total_without_x()
+    {
+        Assert.Empty(AttackCosts.Within(Taxed(knightPaysX: false), [new AttackMessage { Attacker = Knight, TargetPlayer = 2 }]));
+    }
+
+    [Fact]
+    public void Of_two_equally_costly_attacks_the_one_without_x_is_dropped_first()
+    {
+        DeclareAttackersPromptMessage prompt = Taxed(knightPaysX: false);
+        prompt.CanPayXCosts = 1;
+        // Elf first: dropping the costliest in order would drop it, leave a total without {X}, and then the Knight too.
+        AttackMessage kept = Assert.Single(AttackCosts.Within(prompt, Both()));
+        Assert.Equal(Elf, kept.Attacker);
+    }
+
+    [Fact]
+    public void The_unrestricted_amount_is_kept_for_a_seat_that_reads_it()
+    {
+        Assert.Empty(AttackCosts.Within(Taxed(knightPaysX: true), Both(), 0));
+    }
+
+    [Fact]
+    public void Unknown_mana_trims_nothing()
+    {
+        DeclareAttackersPromptMessage prompt = Taxed(knightPaysX: false);
+        prompt.CanPayCosts = -1;
+        prompt.CanPayXCosts = -1;
+        Assert.Single(AttackCosts.Within(prompt, [new AttackMessage { Attacker = Knight, TargetPlayer = 2 }]));
+    }
 }

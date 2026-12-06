@@ -773,7 +773,12 @@ public sealed class GameClient
             Func<int, List<TItem>, ClientMessage> CheckMessage,
             Func<List<TItem>, AnswerPayload> Answer,
             Func<IEnumerable<TItem>, string> Describe,
-            Func<PromptPayload, IReadOnlyList<TItem>, TVerdict?> Known);
+            Func<PromptPayload, IReadOnlyList<TItem>, TVerdict?> Known,
+            // Whether the answer to a question is to be one whose mana could be paid (`KeepAttacksWithinMana`), whether a
+            // verdict says it could, and the item such a declaration gives up where it could not.
+            Func<PromptPayload, bool> WithinMana,
+            Func<TVerdict, bool> Payable,
+            Func<PromptPayload, List<TItem>, TItem?> Unpaid);
 
         private readonly Dictionary<string, TVerdict> _verdicts = new(StringComparer.Ordinal);
         private readonly HashSet<string> _checking = new(StringComparer.Ordinal);
@@ -787,6 +792,9 @@ public sealed class GameClient
             public List<TItem> Proposal { get; } = [.. proposal];
             public bool Mending { get; set; }
             public List<TItem> Picked { get; } = [];
+
+            /// <summary>How many times a declaration judged unpayable gave up an item (<c>GaveUpUnpaid</c>).</summary>
+            public int GivenUp { get; set; }
         }
 
         public bool IsSettling => _settling is not null;
@@ -843,7 +851,7 @@ public sealed class GameClient
         /// </summary>
         public bool Takes(PromptMessage asked, IReadOnlyList<TItem> proposal)
         {
-            if (Verdict(proposal) is { } known && kind.Complete(known)) return false;
+            if (Verdict(proposal) is { } known && kind.Complete(known) && Paid(asked, known)) return false;
 
             // Cleared before anything is sent, as for any answer.
             client.Prompt = null;
@@ -876,6 +884,11 @@ public sealed class GameClient
 
                     if (kind.Complete(judged))
                     {
+                        if (GaveUpUnpaid(settling, settling.Proposal, judged))
+                        {
+                            continue;
+                        }
+
                         Send(settling.Asked, settling.Proposal);
                         return;
                     }
@@ -908,9 +921,47 @@ public sealed class GameClient
                     continue;
                 }
 
+                if (kind.Complete(verdict) && GaveUpUnpaid(settling, settling.Picked, verdict))
+                {
+                    continue;
+                }
+
                 Send(settling.Asked, kind.Complete(verdict) ? settling.Picked : kind.Suggested(settling.Asked.Prompt));
                 return;
             }
+        }
+
+        /// <summary>Whether <paramref name="verdict"/> lets the answer to <paramref name="asked"/> go as far as its mana goes.</summary>
+        private bool Paid(PromptMessage asked, TVerdict verdict) => !kind.WithinMana(asked.Prompt) || kind.Payable(verdict);
+
+        /// <summary>
+        /// Where the declaration <paramref name="items"/>, legal as its <paramref name="verdict"/> says, is to be paid for and
+        /// could not be (<see cref="KeepAttacksWithinMana"/>): gives up the item <c>Unpaid</c> names and starts judging what is
+        /// left as the proposal. True where it did; false where the declaration may go as it is. Each time one fewer item is
+        /// proposed, so it ends, at the latest with a declaration that costs nothing, which the host judges payable.
+        /// </summary>
+        private bool GaveUpUnpaid(Settling settling, List<TItem> items, TVerdict verdict)
+        {
+            if (Paid(settling.Asked, verdict) || kind.Unpaid(settling.Asked.Prompt, items) is not { } unpaid)
+            {
+                return false;
+            }
+
+            // Mending adds items back only to reach a legal declaration, never one given up while another is offered; a bound
+            // keeps a question whose every legal declaration costs more than there is from going round: past it, the engine's
+            // own declaration, which pays nothing (a cost is never a requirement, CR 508.1d), is what is judged.
+            if (++settling.GivenUp > SettlingSteps)
+            {
+                return false;
+            }
+
+            List<TItem> left = settling.GivenUp == SettlingSteps ? kind.Suggested(settling.Asked.Prompt) : [.. items.Where(item => !Same(item, unpaid))];
+            client.Mended($"request {settling.Asked.RequestId} ({kind.Name}): the mana there is could not pay {kind.Describe(items)}; judging {kind.Describe(left)}");
+            settling.Proposal.Clear();
+            settling.Proposal.AddRange(left);
+            settling.Picked.Clear();
+            settling.Mending = false;
+            return true;
         }
 
         private void Send(PromptMessage asked, IReadOnlyList<TItem> items)
@@ -965,9 +1016,43 @@ public sealed class GameClient
         (request, blocks) => new CheckBlocksMessage { RequestId = request, Blocks = blocks },
         blocks => new BlockersDeclaredAnswer { Blocks = blocks },
         blocks => "[" + string.Join(", ", blocks.Select(block => $"{Cards([block.Blocker])} > {Cards([block.Attacker])}")) + "]",
+        (_, _) => null,
+        _ => false,
+        _ => true,
         (_, _) => null));
 
     private Declarations<AttackMessage, AttackVerdictView>? _attacksField;
+
+    /// <summary>The declaration of attackers whose answer is kept within the mana there is (<see cref="KeepAttacksWithinMana"/>).</summary>
+    private DeclareAttackersPromptMessage? _attacksWithinMana;
+
+    /// <summary>
+    /// Has the answer to <paramref name="prompt"/> settled within the mana there is (CR 508.1h-j), as a seat that keeps its
+    /// attacks within it does (<c>AttackCosts.Within</c>): it is sent only once the host has judged that very declaration
+    /// payable (<see cref="AttackVerdictView.Payable"/>, read with its attackers tapped, CR 508.1f), or could not judge it
+    /// (<see cref="AttackVerdictView.Unjudged"/>: it then goes as proposed, as it did before any was judged, and may be taken
+    /// back), or it costs no mana. A
+    /// declaration judged unpayable loses its costliest attack - one whose cost has no {X} first, then one no requirement asks
+    /// for first - and is judged again; one that costs nothing is payable, so this ends. A person's declaration is never
+    /// trimmed: only an answer this is asked for.
+    /// </summary>
+    internal void KeepAttacksWithinMana(DeclareAttackersPromptMessage prompt) => _attacksWithinMana = prompt;
+
+    /// <summary>
+    /// The attack a declaration judged unpayable gives up (<see cref="KeepAttacksWithinMana"/>): the costliest in mana, of those
+    /// one whose cost has no {X} first (an {X} kept lets mana for costs with {X} pay all of the total), then one no requirement
+    /// asks for; null where none costs mana.
+    /// </summary>
+    private static AttackMessage? Unpaid(PromptPayload prompt, List<AttackMessage> attacks)
+    {
+        var asked = (DeclareAttackersPromptMessage)prompt;
+        return attacks
+            .Where(attack => asked.CostOf(attack) is { ManaValue: > 0 })
+            .OrderByDescending(attack => asked.CostOf(attack)!.ManaValue)
+            .ThenBy(attack => asked.CostOf(attack)!.ContainsX)
+            .ThenBy(attack => asked.IsRequired(attack.Attacker))
+            .FirstOrDefault();
+    }
 
     private Declarations<AttackMessage, AttackVerdictView> _attacks => _attacksField ??= new(this, new(
         nameof(DeclareAttackersPromptMessage),
@@ -982,18 +1067,26 @@ public sealed class GameClient
         attacks => new AttackersDeclaredAnswer { Attacks = attacks },
         attacks => "[" + string.Join(", ", attacks.Select(attack => $"{Cards([attack.Attacker])} > {(attack.TargetPermanent.IsNone ? $"seat {attack.TargetPlayer}" : Cards([attack.TargetPermanent]))}")) + "]",
         // Where the host says nothing is required, a declaration of attacks it offers, each creature once, is legal as it is,
-        // and costs what its attacks' listed costs add up to: known without asking.
+        // and costs what its attacks' listed costs add up to: known without asking - but whether its mana could be paid only
+        // where it costs none, so one kept within the mana there is and costing some is asked of the host.
         (prompt, attacks) => prompt is DeclareAttackersPromptMessage { Verdict.Free: true } asked
             && attacks.Select(attack => attack.Attacker).Distinct().Count() == attacks.Count
             && attacks.All(attack => asked.Verdict.Addable.Exists(offered => AttackKey(offered) == AttackKey(attack)))
+            && (asked.TotalCost(attacks) == 0 || !ReferenceEquals(asked, _attacksWithinMana))
                 ? new AttackVerdictView
                 {
                     Complete = true,
                     Free = true,
                     Addable = asked.Verdict.Addable.FindAll(offered => !attacks.Any(attack => attack.Attacker == offered.Attacker)),
                     Cost = asked.TotalCostText(attacks),
+                    Payable = asked.TotalCost(attacks) == 0,
                 }
-                : null));
+                : null,
+        prompt => ReferenceEquals(prompt, _attacksWithinMana),
+        // A declaration whose payment the host could not judge goes as it is, as it went before any was judged: the host
+        // claims nothing of it, so neither does the seat.
+        verdict => verdict.Payable || verdict.Unjudged,
+        Unpaid));
 
     /// <summary>
     /// What the rules made of the declaration of blockers <paramref name="blocks"/> for the declaration outstanding (CR

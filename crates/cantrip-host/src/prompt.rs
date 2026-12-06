@@ -991,6 +991,30 @@ pub fn attack_verdict_view(verdict: &AttackVerdict, handles: &mut HandleSpace) -
         cost: if verdict.cost.is_zero() { String::new() } else { verdict.cost.to_string() },
         nonmana: verdict.nonmana.clone(),
         free: verdict.free,
+        // No mana to pay is paid; a cost of mana is asked of the game (`with_attack_payment`).
+        payable: verdict.cost.is_zero(),
+        can_pay_costs: 0,
+        can_pay_x_costs: 0,
+        unjudged: false,
+    }
+}
+
+/// `verdict`, a verdict on declaring `attacks` for the declaration of attackers outstanding in `game`, with what the game
+/// says of paying for it where it costs mana (`Game::attack_payment`): the mana there is for it, and whether its total could
+/// be paid - or that this could not be judged (`unjudged`), never `payable` then. Asked only where a client checks a declaration it proposes (`Session::check_attacks`), never of a request alone.
+pub fn with_attack_payment(game: &mut Game, attacks: &[(ObjectId, Target)], verdict: &mut AttackVerdictView) {
+    if verdict.cost.is_empty() {
+        return;
+    }
+    if let Some((mana, payable)) = game.attack_payment(attacks) {
+        let wire = |n: u32| if n == u32::MAX { -1 } else { n as i32 };
+        // Not judged is said so, never payable.
+        verdict.payable = payable == Some(true);
+        verdict.unjudged = payable.is_none();
+        verdict.can_pay_costs = wire(mana.without_x);
+        verdict.can_pay_x_costs = wire(mana.with_x);
+    } else {
+        verdict.unjudged = true;
     }
 }
 
@@ -1636,7 +1660,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 optional: *optional,
             })
         }
-        RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, can_pay } => {
+        RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, can_pay, can_pay_total } => {
+            let mana = |n: u32| if n == u32::MAX { -1 } else { n as i32 };
             PromptPayload::DeclareAttackersPromptMessage(DeclareAttackersPrompt {
                 player,
                 eligible: handles_of(handles, eligible),
@@ -1668,9 +1693,12 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                         mana_value: c.cost.mana_value() as i32,
                         generic: wire(c.cost.generic),
                         nonmana: requirements.nonmana_words(&[(c.attacker, c.target)]),
+                        contains_x: c.contains_x(),
                     })
                     .collect(),
-                can_pay: if *can_pay == u32::MAX { -1 } else { *can_pay as i32 },
+                can_pay: mana(*can_pay),
+                can_pay_costs: mana(can_pay_total.without_x),
+                can_pay_x_costs: mana(can_pay_total.with_x),
                 most_requirements: wire(requirements.most),
                 suggested: attack_messages(handles, &requirements.suggested),
                 verdict: attack_verdict_view(
@@ -2235,6 +2263,115 @@ mod tests {
         assert_eq!((p.most_x, p.total.as_str()), (None, "{2}"));
         assert!(!serde_json::to_string(&p).unwrap().contains("MostX"));
     }
+    /// Under Sphere of Safety, "unless their controller pays {X} for each of those creatures" (CR 107.3c), each attack's cost
+    /// goes out saying it contains {X} though its text is the mana it comes to, and the advice on the mana for a total says
+    /// Rosheen Meanderer's four, "only on costs that contain {X}", pay a total with it and none without (CR 106.6, 508.1h):
+    /// the prompt as the game asks it, not one made by hand.
+    #[test]
+    fn an_attack_cost_with_x_goes_out_saying_so_with_the_mana_that_may_pay_it() {
+        let text = include_str!("../../../scenarios/attack-cost-advice-counts-rosheen-meanderers-mana-for-sphere-of-safetys-x-total-alone.cantrip");
+        let prefix = text.split("? Combat.AttackMana").next().unwrap();
+        let script = cantrip_script::GameScript::parse(&format!("{prefix}[Handover Bot1.Attack]\n"), "sphere-advice").expect("the script parses");
+        let result = cantrip_script::run(&script).unwrap_or_else(|f| panic!("{}\n{}", f.message, f.report));
+        assert!(result.handed_over, "handed over at the declaration of attackers");
+        let request = result.game.pending().cloned().expect("a declaration of attackers");
+        let (payload, _) = prompt(&result.game, &request, &mut HandleSpace::new()).expect("a prompt");
+        let PromptPayload::DeclareAttackersPromptMessage(p) = payload else { panic!("not a declaration of attackers") };
+        // Memnite and Rosheen Meanderer, each {X} at 1 (one enchantment), written as the {1} it comes to.
+        assert_eq!(p.costs.len(), 2, "{:?}", p.costs);
+        assert!(p.costs.iter().all(|c| c.contains_x && c.cost == "{1}" && c.mana_value == 1), "{:?}", p.costs);
+        assert_eq!((p.can_pay, p.can_pay_costs, p.can_pay_x_costs), (0, 0, 4));
+        let wire = serde_json::to_value(&p).unwrap();
+        assert_eq!(wire["Costs"][0]["ContainsX"], true);
+        assert_eq!(wire["CanPayXCosts"], 4);
+    }
+
+    /// The game at the declaration of attackers a scenario's text leads to (up to `stop`, then handed over at Bot1's `Attack`),
+    /// with the request.
+    fn at_the_declaration(text: &str, stop: &str) -> (Game, Request) {
+        let prefix = text.split(stop).next().unwrap();
+        let script = cantrip_script::GameScript::parse(&format!("{prefix}[Handover Bot1.Attack]\n"), "attack-payment").expect("the script parses");
+        let result = cantrip_script::run(&script).unwrap_or_else(|f| panic!("{}\n{}", f.message, f.report));
+        assert!(result.handed_over, "handed over at the declaration of attackers");
+        let request = result.game.pending().cloned().expect("a declaration of attackers");
+        (result.game, request)
+    }
+
+    /// The eligible creatures of a declaration of attackers named `name`, in the order the question lists them.
+    fn eligible_named(game: &Game, request: &Request, name: &str) -> Vec<ObjectId> {
+        let RequestKind::DeclareAttackers { eligible, .. } = &request.kind else { panic!("not a declaration of attackers") };
+        eligible.iter().copied().filter(|&id| game.cards.get(game.state.obj(id).card).name == name).collect()
+    }
+
+    /// A check of a declaration of attackers says whether its mana total could be paid, read with the attackers it taps tapped
+    /// (CR 508.1f-j): under Sphere of Safety ({X} at 1 an attack) with Supportive Parents ("Tap two untapped creatures you
+    /// control: Add one mana of any color"), two Memnites and an Island, one Memnite's {1} could be paid (Parents taps itself
+    /// and the other Memnite) but both Memnites' {2} could not - Parents has no second creature to tap - though the mana there
+    /// is before anything attacks is 2. The game is as it was after each check.
+    #[test]
+    fn a_checked_declaration_says_whether_its_mana_could_be_paid_with_its_attackers_tapped() {
+        let text = include_str!("../../../scenarios/attack-cost-advice-is-judged-for-each-declaration-with-supportive-parents-tapping-two-creatures.cantrip");
+        let (mut game, request) = at_the_declaration(text, "? Combat.AttackMana");
+        let RequestKind::DeclareAttackers { players, can_pay_total, .. } = &request.kind else { panic!() };
+        assert_eq!((can_pay_total.without_x, can_pay_total.with_x), (2, 2));
+        let bot2 = Target::Player(players[0]);
+        let memnites = eligible_named(&game, &request, "Memnite");
+        assert_eq!(memnites.len(), 2);
+        let before = (game.state.mark(), game.log.len(), game.state.clone());
+        let check = |game: &mut Game, attacks: &[(ObjectId, Target)]| {
+            let mut verdict = attacks_verdict_of(&request, attacks, &mut HandleSpace::new()).expect("a verdict");
+            with_attack_payment(game, attacks, &mut verdict);
+            (verdict.complete, verdict.payable, verdict.can_pay_x_costs)
+        };
+        assert_eq!(check(&mut game, &[(memnites[0], bot2)]), (true, true, 2));
+        assert_eq!(check(&mut game, &[(memnites[0], bot2), (memnites[1], bot2)]), (true, false, 1));
+        assert_eq!(check(&mut game, &[]), (true, true, 0));
+        assert!((game.state.mark(), game.log.len()) == (before.0, before.1) && game.state == before.2, "a check changed the game");
+    }
+
+    /// A yield a mana ability doesn't state is worked out for a checked declaration (Gaea's Cradle's "Add {G} for each creature
+    /// you control": 2 with two Memnites, tapped by attacking or not), so under Propaganda ({2} an attack) one Memnite's {2} is
+    /// judged payable and both Memnites' {4} not - though the prompt's own reading before anything attacks is not known
+    /// (`actions::attack_total_payable`'s own test has a reading that can't be judged said so, never payable).
+    #[test]
+    fn a_checked_declaration_works_out_an_unstated_yield() {
+        let text = include_str!("../../../scenarios/attack-cost-advice-works-out-gaeas-cradles-mana-for-each-declaration.cantrip");
+        let (mut game, request) = at_the_declaration(text, "? Combat.AttackMana");
+        let RequestKind::DeclareAttackers { players, can_pay_total, .. } = &request.kind else { panic!() };
+        assert_eq!(can_pay_total.without_x, u32::MAX, "the prompt's reading leaves Cradle's yield not known");
+        let bot2 = Target::Player(players[0]);
+        let memnites = eligible_named(&game, &request, "Memnite");
+        let check = |game: &mut Game, request: &Request, attacks: &[(ObjectId, Target)]| {
+            let mut verdict = attacks_verdict_of(request, attacks, &mut HandleSpace::new()).expect("a verdict");
+            with_attack_payment(game, attacks, &mut verdict);
+            (verdict.payable, verdict.unjudged, verdict.can_pay_costs)
+        };
+        assert_eq!(check(&mut game, &request, &[(memnites[0], bot2)]), (true, false, 2));
+        assert_eq!(check(&mut game, &request, &[(memnites[0], bot2), (memnites[1], bot2)]), (false, false, 2));
+    }
+
+    /// The mana a declaration has leaves out the mana of an attacker attacking taps (CR 508.1f), and only that: under
+    /// Propaganda ({2} an attack) with Esika, God of the Tree (vigilance, CR 702.20b), Llanowar Elves and an Island, 3 before
+    /// anything attacks; the Elves attacking leave 2 (their own {G} is gone), Esika attacking leaves all 3, and both together
+    /// leave 2 for their {4}.
+    #[test]
+    fn a_checked_declaration_leaves_out_the_mana_of_an_attacker_it_taps_and_keeps_a_vigilant_ones() {
+        let text = include_str!("../../../scenarios/attack-cost-advice-keeps-a-vigilant-creatures-mana-and-takes-an-attacking-llanowar-elves.cantrip");
+        let (mut game, request) = at_the_declaration(text, "? Combat.AttackMana");
+        let RequestKind::DeclareAttackers { players, can_pay_total, .. } = &request.kind else { panic!() };
+        assert_eq!(can_pay_total.without_x, 3);
+        let bot2 = Target::Player(players[0]);
+        let (elves, esika) = (eligible_named(&game, &request, "Llanowar Elves")[0], eligible_named(&game, &request, "Esika, God of the Tree")[0]);
+        let check = |game: &mut Game, attacks: &[(ObjectId, Target)]| {
+            let mut verdict = attacks_verdict_of(&request, attacks, &mut HandleSpace::new()).expect("a verdict");
+            with_attack_payment(game, attacks, &mut verdict);
+            (verdict.payable, verdict.can_pay_costs)
+        };
+        assert_eq!(check(&mut game, &[(elves, bot2)]), (true, 2));
+        assert_eq!(check(&mut game, &[(esika, bot2)]), (true, 3));
+        assert_eq!(check(&mut game, &[(elves, bot2), (esika, bot2)]), (false, 2));
+    }
+
     /// A search says the zones it searches (CR 701.23a), in the order it lists their cards, the library last, and names one
     /// that holds no card: "search their graveyard, hand, and library" with an empty graveyard is still a search of it.
     #[test]

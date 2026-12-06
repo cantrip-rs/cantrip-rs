@@ -1078,6 +1078,59 @@ fn defending_player(cx: &Cx, attack: Target) -> Option<PlayerId> {
     defending_player_of(cx.s(), attack)
 }
 
+/// Whether declaring `id` an attacker taps it (CR 508.1f): not where it has vigilance (CR 702.20b), nor where a resolved rule
+/// says attacking doesn't cause it to tap (CR 611.2c, `LastingRuleKind::AttackingDoesntCauseTap`).
+fn taps_to_attack(cx: &Cx, id: ObjectId) -> bool {
+    !cx.chars(id).has(Keyword::Vigilance)
+        && crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::AttackingDoesntCauseTap).next().is_none()
+}
+
+/// The mana `player` has for a total cost to attack in `a` (CR 508.1h-j): the most that may pay a total without {X} and with
+/// it, a total being paid as `ManaPayment::Other` (`actions::pay_attack_costs`).
+fn attack_mana(a: &actions::Available) -> AttackMana {
+    AttackMana { without_x: a.most_for(&ManaPayment::OTHER), with_x: a.most_for(&ManaPayment::Other { x_cost: true }) }
+}
+
+/// What the mana `active` has comes to for declaring `attacks`, a declaration of attackers whose attacks cost `costs` (CR
+/// 508.1h-j): the most that may pay a total without {X} and with it, and whether the declaration's own total could be paid
+/// (`actions::attack_total_payable`, the engine's own question of a cost) - None where that could not be judged. Read as the
+/// total is paid: with the attackers that attacking taps tapped (`taps_to_attack`, judged before any is, CR 508.1f) - tapped
+/// in the state for the moment of the reading and taken back by the journal, so nothing is changed - and a yield a mana
+/// ability does not state worked out (`actions::available_worked_out`: Gaea's Cradle's).
+fn declaration_payment(cx: &mut Cx, active: PlayerId, attacks: &[(ObjectId, Target)], costs: &[AttackCost]) -> (AttackMana, Option<bool>) {
+    let total = AttackCost::total(costs, attacks);
+    let x_cost = attacks.iter().any(|&(attacker, target)| costs.iter().any(|c| c.attacker == attacker && c.target == target && c.contains_x()));
+    let tapping: Vec<ObjectId> = attacks.iter().map(|&(id, _)| id).filter(|&id| taps_to_attack(cx, id)).collect();
+    let mark = cx.s().mark();
+    for &id in &tapping {
+        cx.st().update_obj(id, |o| o.tapped = true);
+    }
+    let a = actions::available_worked_out(cx, active);
+    let answer = (attack_mana(&a), actions::attack_total_payable(cx, &a, active, &total, x_cost));
+    cx.st().rollback(mark);
+    answer
+}
+
+impl Game {
+    /// What the mana the active player has comes to for declaring `attacks` in the declaration of attackers outstanding
+    /// (`declaration_payment`): the most that may pay a total without {X} and with it, with those attackers that attacking
+    /// taps tapped, and whether that declaration's own total could be paid (None where that could not be judged). Asked by a
+    /// client of a declaration it proposes, before it is made; the game does not change. None where no declaration of
+    /// attackers is outstanding.
+    pub fn attack_payment(&mut self, attacks: &[(ObjectId, Target)]) -> Option<(AttackMana, Option<bool>)> {
+        let costs = match &self.pending()?.kind {
+            RequestKind::DeclareAttackers { costs, .. } => costs.clone(),
+            _ => return None,
+        };
+        let active = self.state.turn.active;
+        let mut cx = Cx {
+            g: self, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None,
+            doer: None, producing: None, reached: None,
+        };
+        Some(declaration_payment(&mut cx, active, attacks, &costs))
+    }
+}
+
 fn declare_attackers(cx: &mut Cx) -> R<()> {
     spend_next_turn_effects(cx);
     let active = cx.s().turn.active;
@@ -1157,8 +1210,15 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
     if !could.is_empty() {
         cx.record_batch(&could);
     }
-    let can_pay = if costs.is_empty() { 0 } else { actions::available(cx, active).most_unrestricted() };
-    let mut kind = RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, can_pay };
+    // Advice on the mana to pay with (CR 508.1h-j): the unrestricted, and what may pay a total without {X} and with it, as the
+    // player's mana is now - a declaration's own is asked of `Game::attack_payment` by a client that proposes one.
+    let (can_pay, can_pay_total) = if costs.is_empty() {
+        (0, AttackMana::default())
+    } else {
+        let a = actions::available(cx, active);
+        (a.most_unrestricted(), attack_mana(&a))
+    };
+    let mut kind = RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, can_pay, can_pay_total };
     // A declaration taken back is asked again saying so (`AttackRules::taken_back`).
     let taken_back = |kind: &mut RequestKind| if let RequestKind::DeclareAttackers { requirements, .. } = kind { requirements.taken_back = true };
     let attacks = loop {
@@ -1173,17 +1233,9 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
         // CR 508.1e: the bands among them, announced before they tap.
         let bands = declare_bands(cx, active, &attacks)?;
         // CR 508.1f: the chosen creatures become tapped, which is no cost, before any cost is paid (CR 508.1g-j).
-        // They become tapped at once: "whenever one or more creatures you control become tapped" triggers once (CR 603.2c).
-        // Attacking doesn't cause one with vigilance to tap (CR 702.20b), nor one a resolved rule says so of (CR 611.2c,
-        // `LastingRuleKind::AttackingDoesntCauseTap`), each judged before any of them is tapped.
-        let tapping: Vec<ObjectId> = attacks
-            .iter()
-            .map(|&(id, _)| id)
-            .filter(|&id| {
-                !cx.chars(id).has(Keyword::Vigilance)
-                    && crate::static_rules::lasting_rules_on(cx, cx.cards(), id, LastingRuleKind::AttackingDoesntCauseTap).next().is_none()
-            })
-            .collect();
+        // They become tapped at once: "whenever one or more creatures you control become tapped" triggers once (CR 603.2c),
+        // each judged before any of them is tapped (`taps_to_attack`).
+        let tapping: Vec<ObjectId> = attacks.iter().map(|&(id, _)| id).filter(|&id| taps_to_attack(cx, id)).collect();
         ops::tap_together(cx, &tapping, active);
         // CR 508.1g: the optional costs to attack the active player chooses to pay.
         let options = choose_attack_options(cx, active, &attacks)?;

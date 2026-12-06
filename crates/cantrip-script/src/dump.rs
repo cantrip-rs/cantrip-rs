@@ -349,6 +349,16 @@ impl StateDump {
             d.set("Combat.AttackCost.Remaining", remaining.to_string());
             d.list("Combat.AttackCost.Attackers", attackers.iter().map(|&a| game.known_name(a).to_string()).collect(), true);
         }
+        // While a declaration of attackers some attack costs something to make is asked (CR 508.1h-j): the advice on the most
+        // mana that could pay its total, where it contains no {X} and where it does (`AttackMana`), as the mana is before anything
+        // attacks. Absent at any other time.
+        if let Some(Request { kind: RequestKind::DeclareAttackers { costs, can_pay_total, .. }, .. }) = game.pending()
+            && !costs.is_empty()
+        {
+            let mana = |n: u32| if n == u32::MAX { "unknown".to_string() } else { n.to_string() };
+            d.set("Combat.AttackMana", mana(can_pay_total.without_x));
+            d.set("Combat.AttackMana.X", mana(can_pay_total.with_x));
+        }
         // While a declaration's cost to block is being paid (CR 509.1d-f), the same, with the blockers it is for.
         if let Some(Request { kind: RequestKind::PayCosts { total, remaining, blockers: Some(blockers), .. }, .. }) = game.pending() {
             d.set("Combat.BlockCost", total.to_string());
@@ -1199,7 +1209,7 @@ impl StateDump {
 const GAME_KEYS: &[&str] = &[
     "Turn", "Step", "ActivePlayer", "PriorityPlayer", "Result", "DrawReason", "Monarch", "Initiative", "DayNight", "Stack", "Exile",
     "Exile.FaceDown", "Combat.Attackers", "Combat.Blockers", "Combat.Blocks", "Combat.AttackCost", "Combat.AttackCost.Remaining",
-    "Combat.AttackCost.Attackers", "Combat.BlockCost", "Combat.BlockCost.Remaining", "Combat.BlockCost.Blockers", "Delayed",
+    "Combat.AttackCost.Attackers", "Combat.AttackMana", "Combat.AttackMana.X", "Combat.BlockCost", "Combat.BlockCost.Remaining", "Combat.BlockCost.Blockers", "Delayed",
     "LeftBattlefield", "Prevented", "Attached",
 ];
 

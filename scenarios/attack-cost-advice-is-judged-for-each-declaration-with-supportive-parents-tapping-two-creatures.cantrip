@@ -1,0 +1,49 @@
+# Costs to attack (CR 508.1h-j) paid with mana that needs creatures untapped: on turn 3 Bot2 controls Sphere of Safety, so
+# each attack costs {X} at 1, and Bot1's mana is an Island and Supportive Parents' "Tap two untapped creatures you control:
+# Add one mana of any color" - 2 before anything attacks (`Combat.AttackMana`). Both Memnites attacking cost {2}, but they
+# are tapped by attacking (CR 508.1f) and Parents then has no second creature to tap: only the Island's 1 is there. One
+# Memnite's {1} can be paid. The game says so of each declaration as it is proposed (`Game::attack_payment`, the host test
+# that reads this board), and a seat that keeps its attacks within it (AutoPlay, the table test that plays this) declares
+# the second Memnite alone - never a declaration it can't pay - and the Island pays. Memnite deals Bot2 1.
+
+[Bot1 Deck]
+Black Lotus
+Supportive Parents
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Sphere of Safety
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Supportive Parents.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Sphere of Safety.Cast
+[T3 Bot1.DeclareAttackers]
+? Combat.AttackMana = 2
+? Combat.AttackMana.X = 2
+Bot1.Attack(Memnite#2 > Bot2)
+? Combat.AttackCost = {1}
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Supportive Parents.Tapped = false

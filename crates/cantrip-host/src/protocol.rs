@@ -1020,6 +1020,21 @@ pub struct AttackVerdictView {
     /// an attack costs permanents, which the attacks share.
     #[serde(default)]
     pub free: bool,
+    /// Whether the mana there is could pay its mana total (CR 508.1h-j: `Game::attack_payment`, the engine's own question
+    /// of the cost, read with its attackers that attacking taps tapped, CR 508.1f): true where it costs no mana.
+    #[serde(default)]
+    pub payable: bool,
+    /// The most mana there is for its total where that has no {X}, and where it has (`DeclareAttackersPrompt`'s
+    /// `can_pay_costs` and `can_pay_x_costs`, read for this declaration as `payable` is); -1 where not known, 0 where it
+    /// costs no mana and nothing was read.
+    #[serde(default)]
+    pub can_pay_costs: i32,
+    #[serde(default)]
+    pub can_pay_x_costs: i32,
+    /// Whether its mana total could be paid could not be judged (some mana ability's yield is not known, or the search of
+    /// the choices ran out of steps): `payable` is then false, and claims nothing.
+    #[serde(default)]
+    pub unjudged: bool,
 }
 
 /// Why a declaration of attackers may not be made as it is, to caption as `Creature`, `Words`, then the seat
@@ -1052,6 +1067,10 @@ pub struct AttackCostMessage {
     /// What it costs besides mana, in words, "sacrifice a land" (Flooded Woodlands, CR 508.1h); empty when nothing.
     #[serde(default)]
     pub nonmana: String,
+    /// Its mana contains {X} (CR 107.3c: Sphere of Safety's), which `cost` does not show - it is written as what X comes to -
+    /// so does the total of a declaration with it (CR 508.1h).
+    #[serde(default)]
+    pub contains_x: bool,
 }
 
 /// One creature's combat damage and where it may go (CR 510.1).
@@ -1153,8 +1172,16 @@ pub struct DeclareAttackersPrompt {
     pub forbidden: Vec<AttackMessage>,
     /// What each attack that costs something costs (CR 508.1h); the declaration's total is paid once it is declared.
     pub costs: Vec<AttackCostMessage>,
-    /// While `costs` has any, the most mana the player could pay (advice; -1 when it is not known).
+    /// While `costs` has any, the most unrestricted mana the player could pay (advice; -1 when it is not known).
     pub can_pay: i32,
+    /// While `costs` has any, the most mana the player could pay a declaration's total with where no cost in it contains
+    /// {X}, restricted mana that may pay it counted (advice; -1 when it is not known).
+    #[serde(default)]
+    pub can_pay_costs: i32,
+    /// The same where some cost in the declaration contains {X} (`AttackCostMessage::contains_x`): mana for "costs that
+    /// contain {X}" counted too (CR 106.6).
+    #[serde(default)]
+    pub can_pay_x_costs: i32,
     /// The requirements' most a declaration must obey (CR 508.1d), for showing the player; the host judges (`verdict`).
     #[serde(default)]
     pub most_requirements: i32,

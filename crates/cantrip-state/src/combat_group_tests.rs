@@ -60,7 +60,7 @@ fn combat_group_attacks_match_exhaustive_requirements_costs_caps_and_completions
                     ..Default::default()
                 };
                 let costs = if paid {
-                    vec![AttackCost { attacker: IDS[1], target: TARGETS[0], cost: ManaCost { generic: 1, ..ManaCost::ZERO }, source: IDS[1] }]
+                    vec![AttackCost { attacker: IDS[1], target: TARGETS[0], cost: ManaCost { generic: 1, ..ManaCost::ZERO }, source: IDS[1], contains_x: false }]
                 } else {
                     vec![]
                 };

@@ -57,6 +57,82 @@ public sealed class ScenarioTableTests(ITestOutputHelper output)
         Assert.Contains("Bot1 answered", verdict.Report, StringComparison.Ordinal);
     }
 
+    /// <summary>
+    /// A seat that keeps its attacks within its mana (<see cref="AttackCosts.Within(GameClient, DeclareAttackersPromptMessage,
+    /// List{AttackMessage})"/>: RandomPlay, AutoPlay, the language-model client) proposing the declaration the script says,
+    /// which it can pay: kept as it is, judged payable by the host with its attackers tapped (CR 508.1f), declared and paid,
+    /// never taken back. Rosheen Meanderer's mana alone paying Memnite's {X} under Sphere of Safety (CR 106.6); Esika, God of
+    /// the Tree, with vigilance (CR 702.20b), paying Propaganda's {2} for itself; The Mightstone and Weakstone's mana paying
+    /// Propaganda's.
+    /// </summary>
+    [Theory]
+    [InlineData("attack-cost-advice-counts-rosheen-meanderers-mana-for-sphere-of-safetys-x-total-alone")]
+    [InlineData("attack-cost-advice-keeps-a-vigilant-creatures-mana-and-takes-an-attacking-llanowar-elves")]
+    [InlineData("attack-cost-advice-counts-the-mightstones-mana-not-mishras-workshops-and-is-absent-untaxed")]
+    public async Task A_seat_within_its_mana_declares_the_scripted_attack_it_can_pay_and_pays_it(string name)
+    {
+        if (!File.Exists(NativeHostProcess.Locate()))
+        {
+            output.WriteLine($"Skipped: no cantrip-native-host at {NativeHostProcess.Locate()}.");
+            return;
+        }
+
+        int declared = 0;
+        ScenarioVerdict verdict = await PlayAsync(name, (client, expected) =>
+        {
+            if (client.Prompt!.Prompt is DeclareAttackersPromptMessage prompt && expected.Answer is AttackersDeclaredAnswer scripted)
+            {
+                Assert.False(prompt.TakenBack, "a declaration was taken back");
+                List<AttackMessage> kept = AttackCosts.Within(client, prompt, [.. scripted.Attacks]);
+                Assert.Equal(scripted.Attacks.Select(attack => attack.Attacker), kept.Select(attack => attack.Attacker));
+                declared++;
+                client.Answer(new AttackersDeclaredAnswer { Attacks = kept });
+                return;
+            }
+
+            client.Answer(expected.Answer!);
+        });
+        Assert.True(verdict.Passed, verdict.Report);
+        Assert.True(declared > 0, "Bot1 was never asked to declare attackers");
+    }
+
+    /// <summary>
+    /// AutoPlay's own declaration of attackers - every creature that may attack - kept within the mana there is: the host
+    /// judges each declaration proposed with its attackers tapped (CR 508.1f), and AutoPlay sends only one judged payable,
+    /// the one the script says, which is paid; none is taken back. Rosheen Meanderer and Memnite under Sphere of Safety with
+    /// an Island (Rosheen attacking taps her four away: Memnite alone); Supportive Parents and two Memnites with an Island
+    /// ("tap two untapped creatures": both Memnites attacking leave Parents nothing to tap, so one Memnite); Gaea's Cradle and
+    /// two Memnites under Propaganda (Cradle's yield, not stated, worked out: 2, so one Memnite's {2}).
+    /// </summary>
+    [Theory]
+    [InlineData("attack-cost-advice-takes-away-rosheen-meanderers-mana-when-she-attacks-and-memnite-attacks-alone")]
+    [InlineData("attack-cost-advice-is-judged-for-each-declaration-with-supportive-parents-tapping-two-creatures")]
+    [InlineData("attack-cost-advice-works-out-gaeas-cradles-mana-for-each-declaration")]
+    public async Task AutoPlay_declares_only_an_attack_the_host_judged_payable(string name)
+    {
+        if (!File.Exists(NativeHostProcess.Locate()))
+        {
+            output.WriteLine($"Skipped: no cantrip-native-host at {NativeHostProcess.Locate()}.");
+            return;
+        }
+
+        int declared = 0;
+        ScenarioVerdict verdict = await PlayAsync(name, (client, expected) =>
+        {
+            if (client.Prompt!.Prompt is DeclareAttackersPromptMessage prompt)
+            {
+                Assert.False(prompt.TakenBack, "a declaration was taken back");
+                declared++;
+                Assert.True(AutoPlay.Act(client));
+                return;
+            }
+
+            client.Answer(expected.Answer!);
+        });
+        Assert.True(verdict.Passed, verdict.Report);
+        Assert.Equal(1, declared);
+    }
+
     private static async Task<ScenarioVerdict> PlayAsync(string name, Action<GameClient, ScenarioExpected> answer)
     {
         ScenarioSpec scenario = ScenarioSpec.Load(Path.Combine(RepoRoot.Path, "scenarios", name + ".cantrip"), [1]);
@@ -87,11 +163,32 @@ public sealed class ScenarioTableTests(ITestOutputHelper output)
                 {
                     answer(client, expected);
                 }
+
+                // An answer settled with the host (a declaration checked before it is sent) goes once its verdicts are in.
+                await SettledAsync(client);
             }
         }
         finally
         {
             client.Disconnect();
+        }
+    }
+
+    /// <summary>Pumps the client until the answer it is settling with the host is sent.</summary>
+    private static async Task SettledAsync(GameClient client)
+    {
+        DateTime deadline = DateTime.UtcNow + Patience;
+        while (client.IsSettling)
+        {
+            if (DateTime.UtcNow > deadline)
+            {
+                throw new TimeoutException("The client never finished settling its answer with the host.");
+            }
+
+            if (client.Pump() == 0)
+            {
+                await Task.Delay(5);
+            }
         }
     }
 

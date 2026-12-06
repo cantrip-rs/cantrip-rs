@@ -785,7 +785,7 @@ public sealed class Decisions
                 }
             }
 
-            answer.Attacks = AttackCosts.Within(prompt, answer.Attacks, AttackCosts.Mana(client, prompt));
+            answer.Attacks = AttackCosts.Within(client, prompt, answer.Attacks);
             return answer;
         }
 
@@ -838,7 +838,7 @@ public sealed class Decisions
             }
         }
 
-        answer.Attacks = AttackCosts.Within(prompt, answer.Attacks, AttackCosts.Mana(client, prompt));
+        answer.Attacks = AttackCosts.Within(client, prompt, answer.Attacks);
         return answer;
     }
 
@@ -858,9 +858,29 @@ public sealed class Decisions
                     .DistinctBy(cost => (cost.TargetPlayer, cost.TargetPermanent.Value, cost.Words()))
                     .Select(cost => $"attacking {(cost.TargetPermanent.IsNone ? GameText.Player(client, cost.TargetPlayer) : GameText.Named(client, cost.TargetPermanent))} costs {cost.Words()} for {GameText.Creature(client, cost.Attacker)} and creatures like it"))
                 + ". The total is paid once attackers are declared, and a declaration short of permanents to sacrifice is refused"
-                + (prompt.CanPay >= 0 ? $", and you have {prompt.CanPay} mana for it." : ".")
+                + ManaForAttacks(prompt)
                 + " A creature that must attack never has to pay to."
                 + (prompt.TakenBack ? " The attack declared before was taken back, its costs not all paid: only attacks that cost nothing are declared now." : string.Empty);
+
+    /// <summary>
+    /// The mana there is for the total, ending the note's sentence: restricted mana that may pay it counted, and where
+    /// mana for "costs that contain {X}" makes a total with {X} in it payable with more (CR 106.6, 508.1h), both amounts.
+    /// </summary>
+    private static string ManaForAttacks(DeclareAttackersPromptMessage prompt)
+    {
+        if (prompt.CanPayCosts < 0)
+        {
+            return ".";
+        }
+
+        bool x = prompt.Costs.Exists(cost => cost.ContainsX);
+        // Not known is not known of both (-1 alike).
+        string have = !x || prompt.CanPayXCosts == prompt.CanPayCosts
+            ? $", and you have {prompt.CanPayCosts} mana for it"
+            : $", and you have {prompt.CanPayCosts} mana for a total with no {{X}} in it, {prompt.CanPayXCosts} for one that has an {{X}} (any attack whose cost has one makes the whole total have one)";
+        // Mana a creature makes is gone once attacking taps it (CR 508.1f), before the total is paid; the declaration is checked.
+        return have + " before anything attacks (a creature that taps for mana and attacks without vigilance no longer makes it; a declaration you can't pay for is cut down until you can).";
+    }
 
     /// <summary>
     /// Declares blockers (CR 509.1).

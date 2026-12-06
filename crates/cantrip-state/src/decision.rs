@@ -720,9 +720,13 @@ pub enum RequestKind {
         battles: Vec<ObjectId>,
         requirements: AttackRules,
         costs: Vec<AttackCost>,
-        /// Advice while `costs` has any: the most mana the attacking player could pay now (their pool and what their mana
-        /// abilities add, `u16::MAX` when that is not known), counting creatures that may yet be tapped by attacking.
+        /// Advice while `costs` has any: the most unrestricted mana the attacking player could pay now (their pool and what
+        /// their mana abilities add, `u32::MAX` when that is not known), counting creatures that may yet be tapped by
+        /// attacking. Restricted mana is left out: `can_pay_total` counts what of it may pay a declaration's total.
         can_pay: u32,
+        /// Advice while `costs` has any: the most mana the attacking player could pay a declaration's total cost to attack
+        /// with, restricted mana that may be spent on it counted (CR 106.6, 508.1h-j), by whether that total contains {X}.
+        can_pay_total: AttackMana,
     },
     /// How creatures divide their combat damage (CR 510.1c-d): one division per creature with a choice.
     AssignCombatDamage { divisions: Vec<DamageDivision> },
@@ -1177,9 +1181,13 @@ pub enum SearchDestination {
 pub struct AttackCost {
     pub attacker: ObjectId,
     pub target: Target,
+    /// What it comes to: an {X} its text defines is in the generic mana already (`ManaCost::defined_x`), and its `x` is 0.
     pub cost: ManaCost,
     /// The first permanent whose static ability asks it: what the payment is shown as being for.
     pub source: ObjectId,
+    /// Some ability's cost in it contains {X} (CR 107.3c: Sphere of Safety's "{X} for each of those creatures"), which
+    /// `cost` no longer shows (`contains_x`).
+    pub contains_x: bool,
 }
 
 impl AttackCost {
@@ -1198,6 +1206,25 @@ impl AttackCost {
     pub fn free(costs: &[AttackCost], attacker: ObjectId, target: Target) -> bool {
         !costs.iter().any(|c| c.attacker == attacker && c.target == target)
     }
+
+    /// Whether its cost contains {X} (CR 107.3c: Sphere of Safety's "{X} for each of those creatures"): a declaration's total
+    /// with it does too (CR 508.1h), which mana for "costs that contain {X}" may pay (CR 106.6: Rosheen Meanderer's).
+    pub fn contains_x(&self) -> bool {
+        self.contains_x
+    }
+}
+
+/// The most mana a player could pay a declaration's total cost to attack with (CR 508.1h-j), as advice: the pool and what
+/// their mana abilities add, with the restricted mana that may be spent on that total (CR 106.6) - mana that "can't be spent
+/// to cast nonartifact spells" may pay any total, mana for "costs that contain {X}" only one that does (Rosheen Meanderer's
+/// and Sphere of Safety's {X}). Whether a total contains {X} is the one thing about it restricted mana can turn on: a total
+/// to attack is paid as anything else is (`ManaPayment::Other`). `u32::MAX` where some mana ability's yield is not known.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct AttackMana {
+    /// For a total with no {X}.
+    pub without_x: u32,
+    /// For a total that contains {X}: never less than `without_x`.
+    pub with_x: u32,
 }
 
 /// An optional cost to attack (CR 508.1g): a cost a player may pay "as" a creature attacks, chosen once the attackers are

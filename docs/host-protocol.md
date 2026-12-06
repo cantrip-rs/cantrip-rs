@@ -217,6 +217,30 @@ for mana, a creature to enlist tapped for mana): it is taken back (CR 733.1), an
 asked again has `TakenBack` true, which the web client says and with which `AttackCosts.Within` declares only attacks
 that cost nothing. Version 237.
 
+**The mana for costs to attack.** While some attack costs mana, a `DeclareAttackersPromptMessage` advises how much mana
+could pay a declaration's total (CR 508.1h-j), each -1 where some mana ability's yield is not known. `CanPay` is the
+unrestricted mana alone, as it always was. Restricted mana may pay a total too (CR 106.6): mana that "can't be spent to
+cast nonartifact spells" (The Mightstone and Weakstone) any total, mana "only on costs that contain {X}" (Rosheen
+Meanderer) only a total that contains {X} - one where some attack's cost does (`AttackCostMessage.ContainsX`: Sphere of
+Safety's "{X} for each of those creatures"), the whole total then paid as one cost. So `CanPayCosts` is the most mana
+for a total with no {X} in it and `CanPayXCosts` the most for one with an {X}, never less; the prompt's `CanPayFor(attacks)`
+picks the one for a declaration. These are the mana as it is before anything attacks, and attacking taps creatures whose
+mana they count (CR 508.1f), before the total is paid: what a declaration itself has depends on which attack (Supportive
+Parents' "tap two untapped creatures" has no second creature once two Memnites attack), so it is the host's to say of each
+declaration proposed. The `AttackVerdictView` a `CheckAttacks` answers says it for a declaration that costs mana: `Payable`,
+whether its total could be paid as the engine judges a cost (`Game::attack_payment`: read with its attackers that
+attacking taps tapped for the moment of the reading, and taken back by the journal, a yield a mana ability doesn't state
+worked out as it is while only lands' mana may be spent: Gaea's Cradle's), and `CanPayCosts` and `CanPayXCosts` read so; a
+declaration that costs no mana is `Payable` without asking. Where it can't be judged even so (a yield that can't be worked
+out, a mana ability whose own cost an effect changes or that has Phyrexian symbols - any source the reading leaves not
+known - or the engine's search of the choices running out of steps), `Unjudged` says so and
+`Payable` is false: nothing is claimed either way, and a seat sends such a declaration as it proposed it, as it did before
+any was judged - one the engine may take back. The seats that keep their attacks within the mana
+there is (`AttackCosts.Within`: RandomPlay, AutoPlay, the language-model client) trim to the prompt's amounts first - no
+declaration has more - and then have `GameClient` settle the answer so that it is sent only once the host has judged that
+very declaration payable or could not judge it, giving up its costliest attack and asking again while it is judged
+unpayable. A person's declaration is never trimmed. Advice only: the engine takes any declaration whose total is paid, and takes back one that isn't. Version 258.
+
 **A draw an effect states.** "The game is a draw" (Divine Intervention, CR 104.4c) ends the game with `GameEndedEvent`'s
 `Outcome` a draw and its `DrawReason` `Effect`, which the game log and the language model's notes say. Version 238.
 

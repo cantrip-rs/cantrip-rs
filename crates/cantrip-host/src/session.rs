@@ -838,7 +838,8 @@ impl Session {
 
     /// What the rules make of the declaration of attackers `attacks`, as the seat's handles name them, for the outstanding
     /// declaration (CR 508.1a-d, `AttackRules::judge`): whether it may be declared as it is, why not, what it costs and the
-    /// attacks some legal declaration extending it has. Nothing advances.
+    /// attacks some legal declaration extending it has; and where it costs mana, whether the mana there is could pay it, with
+    /// its attackers that attacking taps tapped (`prompt::with_attack_payment`). Nothing advances.
     pub fn check_attacks(&mut self, request_id: u32, seat_number: i32, attacks: &[crate::protocol::AttackMessage]) -> Result<Value, Rejection> {
         let request = self.outstanding_for(request_id, seat_number)?;
         let RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, .. } = &request.kind else {
@@ -853,8 +854,11 @@ impl Session {
             return Err(Rejection::new("IllegalAnswer", format!("request {request_id} is not a declaration of attackers")));
         };
         let space = &mut self.handles[answering(&self.game, &request).index()];
-        let verdict = crate::prompt::attacks_verdict_of(&request, &pairs, space)
+        let mut verdict = crate::prompt::attacks_verdict_of(&request, &pairs, space)
             .ok_or_else(|| Rejection::new("IllegalAnswer", format!("request {request_id} is not a declaration of attackers")))?;
+        // Whether its mana could be paid, read with its attackers tapped (CR 508.1f-j): the answer a seat that keeps its attacks
+        // within its mana declares only on.
+        crate::prompt::with_attack_payment(&mut self.game, &pairs, &mut verdict);
         serde_json::to_value(verdict).map_err(|e| Rejection::new("IllegalAnswer", format!("the verdict does not serialize: {e}")))
     }
 

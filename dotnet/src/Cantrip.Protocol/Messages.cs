@@ -3145,11 +3145,37 @@ public sealed class DeclareAttackersPromptMessage : PromptPayload
     public List<AttackCostMessage> Costs { get; set; } = [];
 
     /// <summary>
-    /// While <see cref="Costs"/> has any: the most mana the player could pay now (the pool and what their mana abilities
-    /// add, counting creatures that attacking would tap), or -1 when that is not known. Advice only.
+    /// While <see cref="Costs"/> has any: the most unrestricted mana the player could pay now (the pool and what their mana
+    /// abilities add, counting creatures that attacking would tap), or -1 when that is not known. Advice only: restricted
+    /// mana that may pay a declaration's total is in <see cref="CanPayCosts"/> and <see cref="CanPayXCosts"/>.
     /// </summary>
     [Key(8)]
     public int CanPay { get; set; }
+
+    /// <summary>
+    /// While <see cref="Costs"/> has any: the most mana the player could pay a declaration's total with where no cost in it
+    /// contains {X} - <see cref="CanPay"/> and the restricted mana that may be spent on it (CR 106.6: mana that "can't be
+    /// spent to cast nonartifact spells") - or -1 when that is not known. Advice only; <see cref="CanPayFor"/> reads it.
+    /// </summary>
+    [Key(13)]
+    public int CanPayCosts { get; set; }
+
+    /// <summary>
+    /// The same where some cost in the declaration contains {X} (<see cref="AttackCostMessage.ContainsX"/>): the whole total
+    /// then does (CR 508.1h), and mana for "costs that contain {X}" (Rosheen Meanderer's) may pay any of it. Never less than
+    /// <see cref="CanPayCosts"/>.
+    /// </summary>
+    [Key(14)]
+    public int CanPayXCosts { get; set; }
+
+    /// <summary>
+    /// The most mana that could pay declaring <paramref name="attacks"/> as the mana is before anything attacks (advice, CR
+    /// 508.1h-j): <see cref="CanPayXCosts"/> where some attack's cost contains {X}, else <see cref="CanPayCosts"/>; -1 when
+    /// that is not known. Attacking may tap creatures whose mana it counts (CR 508.1f): what a declaration itself has is the
+    /// host's verdict on it (<see cref="AttackVerdictView.Payable"/>).
+    /// </summary>
+    public int CanPayFor(IEnumerable<AttackMessage> attacks) =>
+        attacks.Any(attack => CostOf(attack)?.ContainsX ?? false) ? CanPayXCosts : CanPayCosts;
 
     /// <summary>What <paramref name="attack"/> costs to declare, or null when it costs nothing.</summary>
     public AttackCostMessage? CostOf(AttackMessage attack) =>
@@ -3283,6 +3309,14 @@ public sealed class AttackCostMessage
     [Key(6)]
     public string Nonmana { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Its mana contains {X} (CR 107.3c: Sphere of Safety's "{X} for each of those creatures"), which <see cref="Cost"/> does
+    /// not show: it is written as what X comes to, in <see cref="Generic"/>. So does the total of a declaration with it (CR
+    /// 508.1h).
+    /// </summary>
+    [Key(7)]
+    public bool ContainsX { get; set; }
+
     /// <summary>All it costs, as a player reads it: "{2}", "sacrifice a land", "{1} and sacrifice a land".</summary>
     public string Words() => AttackCostWords.Of(Cost, Nonmana);
 }
@@ -3360,6 +3394,35 @@ public sealed class AttackVerdictView
     /// </summary>
     [Key(4)]
     public bool Free { get; set; }
+
+    /// <summary>
+    /// The mana there is could pay its mana total (CR 508.1h-j), as the engine judges a cost: read with its attackers that
+    /// attacking taps tapped (CR 508.1f), so a creature's own mana is not counted for an attack that taps it. True where it
+    /// costs no mana. A host's check of a declaration says it; a seat that keeps its attacks within its mana
+    /// (<c>AttackCosts.Within</c>) sends only a declaration it was told is payable.
+    /// </summary>
+    [Key(6)]
+    public bool Payable { get; set; }
+
+    /// <summary>
+    /// The most mana there is for its total where that has no {X}, read as <see cref="Payable"/> is; -1 where not known, 0
+    /// where it costs no mana.
+    /// </summary>
+    [Key(7)]
+    public int CanPayCosts { get; set; }
+
+    /// <summary>The same where its total has an {X} (<see cref="DeclareAttackersPromptMessage.CanPayXCosts"/>).</summary>
+    [Key(8)]
+    public int CanPayXCosts { get; set; }
+
+    /// <summary>
+    /// Whether its mana total could be paid could not be judged: some mana source the engine's reading leaves not known even
+    /// with unstated yields worked out (an ability whose own cost an effect changes, or has Phyrexian symbols), or its search
+    /// of the choices ran out of steps.
+    /// <see cref="Payable"/> is then false and claims nothing either way.
+    /// </summary>
+    [Key(9)]
+    public bool Unjudged { get; set; }
 }
 
 /// <summary>

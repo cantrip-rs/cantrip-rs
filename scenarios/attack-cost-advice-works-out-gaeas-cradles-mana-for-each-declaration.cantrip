@@ -1,0 +1,38 @@
+# Costs to attack (CR 508.1h-j) paid with mana whose yield the ability doesn't state: on turn 3 Bot2 controls Propaganda,
+# {2} an attack, and Bot1's only mana is Gaea's Cradle's "Add {G} for each creature you control" - not known before
+# anything attacks (`Combat.AttackMana`). The game works it out for each declaration proposed (`Game::attack_payment`, the
+# host test that reads this board): two Memnites are still two creatures however tapped, so Cradle makes 2 - one Memnite's
+# {2} can be paid, both Memnites' {4} can't. A seat that keeps its attacks within it (AutoPlay, the table test that plays
+# this) declares the second Memnite alone, never a declaration it can't pay, and pays with Cradle. Memnite deals Bot2 1.
+
+[Bot1 Deck]
+Gaea's Cradle
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Propaganda
+Island x20
+
+[Actions]
+Bot1.Hand.Gaea's Cradle.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Propaganda.Cast
+[T3 Bot1.DeclareAttackers]
+? Combat.AttackMana = unknown
+? Combat.AttackMana.X = unknown
+Bot1.Attack(Memnite#2 > Bot2)
+? Combat.AttackCost = {2}
+Bot1.Battlefield.Gaea's Cradle.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Gaea's Cradle.Tapped = true
+Bot1.Battlefield.Memnite#1.Tapped = false

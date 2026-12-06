@@ -133,4 +133,138 @@ public sealed class AttackSettlingTests
         Assert.Equal([(1, 2)], Answered(transport));
         Assert.Single(transport.Sent.OfType<CheckAttacksMessage>());
     }
+
+    /// <summary>
+    /// A host that judges every declaration legal and says its mana total could be paid only where at most <c>most</c>
+    /// attacks cost mana - as the mana a declaration has falls with each attacker attacking taps (CR 508.1f): Supportive
+    /// Parents' "tap two untapped creatures", with two Memnites attacking.
+    /// </summary>
+    private sealed class Paying(int most, bool unjudged = false) : IGameTransport
+    {
+        public Queue<ServerMessage> Inbound { get; } = [];
+
+        public List<ClientMessage> Sent { get; } = [];
+
+        public bool IsConnected => true;
+
+        public void Send(ClientMessage message)
+        {
+            Sent.Add(message);
+            if (message is CheckAttacksMessage check)
+            {
+                Inbound.Enqueue(new AttacksVerdictMessage
+                {
+                    RequestId = check.RequestId,
+                    Attacks = check.Attacks,
+                    Verdict = new AttackVerdictView
+                    {
+                        Complete = true,
+                        Cost = check.Attacks.Count == 0 ? string.Empty : $"{{{check.Attacks.Count}}}",
+                        Payable = !unjudged && check.Attacks.Count <= most,
+                        Unjudged = unjudged && check.Attacks.Count > 0,
+                    },
+                });
+            }
+        }
+
+        public IReadOnlyList<ServerMessage> Receive()
+        {
+            List<ServerMessage> messages = [.. Inbound];
+            Inbound.Clear();
+            return messages;
+        }
+
+        public void Dispose()
+        {
+        }
+    }
+
+    /// <summary>Three creatures, each {1} to attack seat 2 (Sphere of Safety's {X}), with 2 mana before anything attacks.</summary>
+    private static DeclareAttackersPromptMessage Taxed() => new()
+    {
+        Player = 1,
+        Eligible = [H(1), H(2), H(3)],
+        AttackablePlayers = [2],
+        Costs = [.. new[] { 1, 2, 3 }.Select(attacker => new AttackCostMessage { Attacker = H(attacker), TargetPlayer = 2, Cost = "{1}", ManaValue = 1, Generic = 1, ContainsX = true })],
+        CanPay = 2,
+        CanPayCosts = 2,
+        CanPayXCosts = 2,
+        Verdict = new AttackVerdictView { Complete = true, Payable = true, Addable = [At(1, 2), At(2, 2), At(3, 2)] },
+    };
+
+    /// <summary>
+    /// A seat that keeps its attacks within its mana (<see cref="AttackCosts.Within(GameClient, DeclareAttackersPromptMessage,
+    /// List{AttackMessage})"/>) sends only a declaration the host has judged payable: everything trimmed to the 2 there is
+    /// before anything attacks, two attacks, judged unpayable once their attackers are tapped, give up one, and the one left
+    /// is judged payable and sent - the only answer sent.
+    /// </summary>
+    [Fact]
+    public void A_seat_within_its_mana_sends_only_a_declaration_the_host_judged_payable()
+    {
+        DeclareAttackersPromptMessage prompt = Taxed();
+        var transport = new Paying(most: 1);
+        var client = new GameClient(transport);
+        transport.Inbound.Enqueue(new PromptMessage { RequestId = 5, Prompt = prompt });
+        client.Pump();
+
+        List<AttackMessage> kept = AttackCosts.Within(client, prompt, [At(1, 2), At(2, 2), At(3, 2)]);
+        Assert.Equal(2, kept.Count);
+        client.Answer(new AttackersDeclaredAnswer { Attacks = kept });
+        for (int i = 0; i < 10 && client.IsSettling; i++)
+        {
+            client.Pump();
+        }
+
+        Assert.False(client.IsSettling);
+        Assert.Single(transport.Sent.OfType<AnswerMessage>());
+        List<(int, int)> sent = [.. ((AttackersDeclaredAnswer)transport.Sent.OfType<AnswerMessage>().Single().Answer).Attacks.Select(attack => (attack.Attacker.Value, attack.TargetPlayer))];
+        Assert.Single(sent);
+        Assert.Equal([2, 1], transport.Sent.OfType<CheckAttacksMessage>().Select(check => check.Attacks.Count));
+    }
+
+    /// <summary>
+    /// A declaration whose payment the host could not judge (<see cref="AttackVerdictView.Unjudged"/>: a mana ability's yield
+    /// not known) is neither trimmed nor claimed payable: it goes as the seat proposed it, as it did before any was judged.
+    /// </summary>
+    [Fact]
+    public void A_declaration_the_host_could_not_judge_goes_as_it_was_proposed()
+    {
+        DeclareAttackersPromptMessage prompt = Taxed();
+        prompt.CanPayCosts = -1;
+        prompt.CanPayXCosts = -1;
+        var transport = new Paying(most: 0, unjudged: true);
+        var client = new GameClient(transport);
+        transport.Inbound.Enqueue(new PromptMessage { RequestId = 5, Prompt = prompt });
+        client.Pump();
+
+        List<AttackMessage> kept = AttackCosts.Within(client, prompt, [At(1, 2), At(2, 2)]);
+        client.Answer(new AttackersDeclaredAnswer { Attacks = kept });
+        for (int i = 0; i < 10 && client.IsSettling; i++)
+        {
+            client.Pump();
+        }
+
+        var declared = (AttackersDeclaredAnswer)transport.Sent.OfType<AnswerMessage>().Single().Answer;
+        Assert.Equal([(1, 2), (2, 2)], declared.Attacks.Select(attack => (attack.Attacker.Value, attack.TargetPlayer)));
+        Assert.Single(transport.Sent.OfType<CheckAttacksMessage>());
+    }
+
+    /// <summary>A person's declaration is never trimmed: one the host judges legal goes as it was made, payable or not.</summary>
+    [Fact]
+    public void A_declaration_not_kept_within_the_mana_goes_as_it_was_made()
+    {
+        var transport = new Paying(most: 1);
+        var client = new GameClient(transport);
+        transport.Inbound.Enqueue(new PromptMessage { RequestId = 5, Prompt = Taxed() });
+        client.Pump();
+
+        client.Answer(new AttackersDeclaredAnswer { Attacks = [At(1, 2), At(2, 2)] });
+        for (int i = 0; i < 10 && client.IsSettling; i++)
+        {
+            client.Pump();
+        }
+
+        var declared = (AttackersDeclaredAnswer)transport.Sent.OfType<AnswerMessage>().Single().Answer;
+        Assert.Equal([(1, 2), (2, 2)], declared.Attacks.Select(attack => (attack.Attacker.Value, attack.TargetPlayer)));
+    }
 }

@@ -1,0 +1,43 @@
+# Costs to attack (CR 508.1h-j) paid with the mana of creatures that may attack. On turn 3 Bot2 controls Propaganda ({2} an
+# attack), and Bot1's mana is Esika, God of the Tree's, Llanowar Elves' and an Island's: 3 before anything attacks
+# (`Combat.AttackMana`). Esika has vigilance (CR 702.20b), so attacking leaves it untapped and its mana there; the Elves'
+# {G} is gone if they attack (CR 508.1f) - what the game says a declaration with them has (`Game::attack_payment`, the host
+# test that reads this board). Esika attacks alone and pays its {2} with its own mana and the Island's, and deals Bot2 1.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Esika, God of the Tree
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Propaganda
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot1.Hand.Esika, God of the Tree.Cast
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Propaganda.Cast
+[T3 Bot1.DeclareAttackers]
+? Combat.AttackMana = 3
+? Combat.AttackMana.X = 3
+Bot1.Attack(Esika, God of the Tree > Bot2)
+? Combat.AttackCost = {2}
+Bot1.Battlefield.Esika, God of the Tree.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Esika, God of the Tree.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Tapped = false

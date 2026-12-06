@@ -1,0 +1,50 @@
+# Costs to attack (CR 508.1h-j) and the mana of a creature that attacks: on turn 3 Bot2 controls Sphere of Safety, so each
+# attack costs {X} at 1, and Bot1's mana is an Island and Rosheen Meanderer's four "only on costs that contain {X}" - 1 for
+# a total without {X}, 5 for one with it, before anything attacks (`Combat.AttackMana`, `.X`). Rosheen attacking taps her
+# (no vigilance) before the total is paid (CR 508.1f), so Rosheen and Memnite together have 1 for their 2, and a seat that
+# keeps its attacks within the mana the game says each declaration has (`Game::attack_payment`) declares Memnite alone,
+# which the Island pays (the table test that plays this with AutoPlay). Memnite deals Bot2 1, and Rosheen stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Rosheen Meanderer
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Sphere of Safety
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Rosheen Meanderer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Sphere of Safety.Cast
+[T3 Bot1.DeclareAttackers]
+? Combat.AttackMana = 1
+? Combat.AttackMana.X = 5
+Bot1.Attack(Memnite > Bot2)
+? Combat.AttackCost = {1}
+Bot1.Battlefield.Island.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Rosheen Meanderer.Tapped = false

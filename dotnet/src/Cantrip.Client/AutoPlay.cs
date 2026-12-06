@@ -74,6 +74,7 @@ public static class AutoPlay
                 client.Answer(new AttackersDeclaredAnswer
                 {
                     Attacks = AttackCosts.Within(
+                        client,
                         attackers,
                         [
                             // Each where the engine's own declaration sends it (CR 508.1d), and any other at the first thing the
@@ -82,8 +83,7 @@ public static class AutoPlay
                                 attackers.SuggestedFor(creature)
                                     ?? attackers.OfferedFor(creature).FirstOrDefault()
                                     ?? attackers.AttacksFor(creature)[0]),
-                        ],
-                        AttackCosts.Mana(client, attackers)),
+                        ]),
                 });
 
                 return true;
