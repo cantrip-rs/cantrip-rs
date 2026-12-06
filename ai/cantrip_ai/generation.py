@@ -605,27 +605,11 @@ def _link_name(path: Path) -> str | None:
     return Path(target.rstrip("\\/")).name if target else ""
 
 
-def lost_champion(root: Path) -> tuple[str, str] | None:
-    """For a root whose `champions/current` names no champion of it (`champion` is None): None where the root has never
-    had a champion (`bootstrap` makes the first), else the champion to make current again and the line saying so, read
-    from the root's evidence, which must agree:
-
-    - `champions/history.json`: the champion after its last row (an accepted row's generation, else the champion the
-      rows before left), each row's `against` the champion the rows before it left;
-    - the generation records: a recorded promote stage names a promotion the history has, and the last row's
-      generation's agrees with it;
-    - champions/: every champion's directory is one the history promoted (or gen0), but for the promotion under way in
-      the unfinished generation (copied, CHAMPION.json in it, its promote stage not recorded), which its stage finishes;
-      and the champion's is a whole copy: a manifest, its CHAMPION.json, and where its model is still in models/, the
-      same tree;
-    - what `current` named (a dangling link, or a junction into another root) and what a `current.tmp` left by a swap
-      cut short was to name: the champion, or the promotion under way.
-
-    The history is written only after `current` is moved, so its champion is the last one `current` named whole. Where
-    the evidence does not agree, it stops, naming what disagrees and what a person does, and changes nothing: never gen0
-    made the champion again on a root that has had another."""
+def _champion_records(root: Path) -> tuple[list, str | None, list[str], dict, list[str]]:
+    """What a root records of its champions, read as it is and judged by the caller: `champions/history.json`'s rows
+    and, where they cannot be read, why; the champions' directories by name (not `current`, nor a `.tmp`); the
+    generation records by name, and the lines naming those that cannot be read."""
     champions = root / "champions"
-    link, tmp = champions / "current", champions / "current.tmp"
     history_path = champions / "history.json"
     rows, unreadable = [], None
     try:
@@ -642,12 +626,52 @@ def lost_champion(root: Path) -> tuple[str, str] | None:
             records[path.parent.name] = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as e:
             bad_records.append(f"{path} cannot be read ({e})")
+    return rows, unreadable, dirs, records, bad_records
 
-    def promoted_stage(data: dict) -> dict:
-        p = (data.get("stages") or {}).get("promote") or {}
-        return p if p.get("done") else {}
 
-    gated = sorted(name for name, data in records.items() if promoted_stage(data))
+def _promoted_stage(data: dict) -> dict:
+    """A generation record's promote stage, where it is recorded done; else {}."""
+    p = (data.get("stages") or {}).get("promote") or {}
+    return p if p.get("done") else {}
+
+
+def bootstrap_entry(at: str) -> dict:
+    """The history row a bootstrap writes: the first of every root's history, which `promotions` counts as its first
+    promotion."""
+    return dict(generation=0, accepted=True, verdict="bootstrap", note="gen0, the imitation model, is the first champion",
+                at=at)
+
+
+def _is_bootstrap_row(row) -> bool:
+    """Whether a history row is the bootstrap's, by what it holds: gen0's, accepted."""
+    return isinstance(row, dict) and str(row.get("generation")) == "0" and bool(row.get("accepted"))
+
+
+def lost_champion(root: Path) -> tuple[str, str] | None:
+    """For a root whose `champions/current` names no champion of it (`champion` is None): None where the root has never
+    had a champion (`bootstrap` makes the first), else the champion to make current again and the line saying so, read
+    from the root's evidence, which must agree:
+
+    - `champions/history.json`: the champion after its last row (an accepted row's generation, else the champion the
+      rows before left), each row's `against` the champion the rows before it left (gen0 before the first, where a
+      bootstrap cut short left no row of its own and the first row was played against gen0);
+    - the generation records: a recorded promote stage names a promotion the history has, and the last row's
+      generation's agrees with it;
+    - champions/: every champion's directory is one the history promoted (or gen0), but for the promotion under way in
+      the unfinished generation (copied, CHAMPION.json in it, its promote stage not recorded), which its stage finishes;
+      and the champion's is a whole copy: a manifest, its CHAMPION.json, and where its model is still in models/, the
+      same tree;
+    - what `current` named (a dangling link, or a junction into another root) and what a `current.tmp` left by a swap
+      cut short was to name: the champion, or the promotion under way.
+
+    The history is written only after `current` is moved, so its champion is the last one `current` named whole. Where
+    the evidence does not agree, it stops, naming what disagrees and what a person does, and changes nothing: never gen0
+    made the champion again on a root that has had another."""
+    champions = root / "champions"
+    link, tmp = champions / "current", champions / "current.tmp"
+    history_path = champions / "history.json"
+    rows, unreadable, dirs, records, bad_records = _champion_records(root)
+    gated = sorted(name for name, data in records.items() if _promoted_stage(data))
     evidence = ([f"{history_path}"] if rows or unreadable else []) + [str(champions / d) for d in dirs if d != "gen0"] \
         + [f"{root / g / 'generation.json'}'s promote stage" for g in gated]
     if not evidence:
@@ -655,7 +679,11 @@ def lost_champion(root: Path) -> tuple[str, str] | None:
 
     problems = [unreadable] if unreadable else []
     problems += bad_records
-    held = None  # the champion after each row in turn
+    # The champion after each row in turn. A history whose bootstrap row is missing (a bootstrap cut short before it,
+    # run on by a driver before #3834: `plan_bootstrap_row`) began with gen0 all the same where its first row was
+    # played against it.
+    held = "gen0" if rows and not any(map(_is_bootstrap_row, rows)) and isinstance(rows[0], dict) \
+        and rows[0].get("against") == "gen0" else None
     for i, r in enumerate(rows):
         against = r.get("against")
         # (A promotion's row written again, by a promote stage run again after its row and before its record - by the
@@ -671,20 +699,20 @@ def lost_champion(root: Path) -> tuple[str, str] | None:
         problems.append(f"{history_path} has no accepted row" if rows else f"{history_path} has no rows")
     accepted = {f"gen{r.get('generation')}" for r in rows if r.get("accepted")}
     for name, data in sorted(records.items()):
-        p = promoted_stage(data)
+        p = _promoted_stage(data)
         if p.get("accepted") and p.get("champion") not in accepted:
             problems.append(f"{root / name / 'generation.json'} records that {p.get('champion')} was promoted, and "
                             f"{history_path} has no accepted row for it")
     if rows and held is not None:
         last = records.get(f"gen{rows[-1].get('generation')}")
-        p = promoted_stage(last) if last else {}
+        p = _promoted_stage(last) if last else {}
         if p and p.get("champion") != held:
             problems.append(f"{root / ('gen' + str(rows[-1].get('generation'))) / 'generation.json'} records "
                             f"{p.get('champion')} as the champion after it, and {history_path}'s last row leaves {held}")
     flight = None  # the unfinished generation's promotion under way: copied, CHAMPION.json in it, not yet recorded
     k = next_generation(root)
     if f"gen{k}" in dirs and f"gen{k}" not in accepted and f"gen{k}" in records \
-            and not promoted_stage(records[f"gen{k}"]):
+            and not _promoted_stage(records[f"gen{k}"]):
         try:
             made = json.loads((champions / f"gen{k}" / "CHAMPION.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -726,7 +754,7 @@ def lost_champion(root: Path) -> tuple[str, str] | None:
               "`mklink /J current genN` - then run again")
     why = (f"{state}; {history_path}, the generation records and the champions' directories agree that "
            f"{held} is the champion, a whole copy in {champions / held}, so a run makes champions/current name it "
-           "again (no champion is made, and the history gains no row)")
+           "again (no champion is made, and the history gains no row for it)")
     if flight:
         why += f"; {champions / flight} is gen{k}'s promotion under way, which its promote stage finishes"
     if pending is not None:
@@ -763,14 +791,102 @@ def plan_champion(root: Path) -> tuple[str, Path, str | None]:
     return "bootstrap", first_champion(root), None
 
 
+def plan_bootstrap_row(root: Path) -> tuple[str, str] | None:
+    """For a root that has a champion (`plan_champion` finds one, or repairs `current` to one): whether its history
+    lacks the bootstrap's row - gen0's, the first of every history, which `promotions` counts as the first promotion -
+    decided as `bootstrap` acts on it, writing nothing (the preflight's mirror of it). Issue #3834: a bootstrap killed
+    after making gen0 current and before writing its row left a root that every later run took for a healthy one.
+
+    None where the history has the row (by what it holds: `_is_bootstrap_row`), so it is never written twice.
+    ("write", the line saying so) where the history has no rows and nothing else says the root has had a champion but
+    gen0 (no champions/genN but gen0, no recorded promote stage): that bootstrap cut short, or a history removed
+    before any promotion was recorded; a run writes the row as the bootstrap would have. ("restore", the line) where
+    the history has rows and not that one, and they agree it began with gen0 (its first row played against gen0, and
+    champions/gen0 there): that bootstrap cut short and run on by a driver from before this, which counted every
+    promotion one fewer; a run writes the row first in the history, loudly. Anything else - no rows on a root that
+    has promoted or recorded a promotion, a first row played against another champion, a history that cannot be read -
+    stops, its first line saying what to do, and changes nothing."""
+    champions = root / "champions"
+    history_path = champions / "history.json"
+    rows, unreadable, dirs, records, bad_records = _champion_records(root)
+    if unreadable:
+        raise SystemExit(f"{unreadable}: restore it from a backup, or write it back as a list of rows by hand, then run "
+                         "again. Nothing was changed; a run cannot count this root's promotions without it")
+    if any(map(_is_bootstrap_row, rows)):
+        return None
+    if not rows:
+        evidence = [str(champions / d) for d in dirs if d != "gen0"] \
+            + [f"{root / g / 'generation.json'}'s promote stage" for g, data in sorted(records.items())
+               if _promoted_stage(data)] + bad_records
+        if evidence:
+            raise SystemExit(
+                f"{history_path} {'has no rows' if history_path.exists() else 'is missing'}, yet this root has had "
+                f"promotions decided ({'; '.join(evidence)}): restore it from a backup, then run again. Nothing was "
+                "changed; its history was removed or lost, and a run would count its promotions from nothing")
+        return "write", (f"{history_path} {'has no rows' if history_path.exists() else 'is missing'}, and gen0 is the "
+                         "champion with nothing to say the root has had another: a bootstrap cut short after making gen0 "
+                         "current, before its history row (or a history removed before any promotion was recorded), so "
+                         "a run writes the bootstrap's row as it would have")
+    first = rows[0] if isinstance(rows[0], dict) else {}
+    problems = []
+    if first.get("against") != "gen0":
+        problems.append(f"its first row (generation {first.get('generation')}) was played against "
+                        f"{first.get('against')}, not gen0")
+    if not (champions / "gen0" / "manifest.json").exists():
+        problems.append(f"{champions / 'gen0'}, the champion a bootstrap makes, is not there or has no manifest.json")
+    if problems:
+        raise SystemExit(
+            f"{history_path} has no bootstrap row (gen0's, which every history begins with, counted as its first "
+            f"promotion): if gen0 was this root's first champion, put {json.dumps(bootstrap_entry('<when>'))} first "
+            "in it by hand, or restore it from a backup, then run again. Nothing was changed; the history does not "
+            "agree that it began with gen0:\n" + "\n".join(f"    {x}" for x in problems))
+    return "restore", (f"{history_path} has no bootstrap row, yet its first row (generation {first.get('generation')}) "
+                       f"was played against gen0, the champion a bootstrap makes, frozen in {champions / 'gen0'}: a "
+                       "bootstrap cut short after making gen0 current, before its row, and run on by a driver from "
+                       "before #3834, which counted every promotion since one fewer (a --ladder-every ladder ran at "
+                       "shifted promotions). A run writes the row first in the history, and counts from it")
+
+
+def bootstrap_row_line(plan: tuple[str, str]) -> str:
+    """The line a run logs for `plan_bootstrap_row`'s plan, and the preflight in the same words: a history restored is a
+    WARNING (flagged and told); the row of a bootstrap cut short is written as that bootstrap would have, and said."""
+    kind, why = plan
+    return f"WARNING: {why}" if kind == "restore" else f"champion: gen0; {why}"
+
+
+def write_bootstrap_row(root: Path, plan: tuple[str, str], log=print, warn=None):
+    """`plan_bootstrap_row`'s plan carried out: the bootstrap's row, written first in the history (whole or not at all:
+    `distributed.write_atomic`), and said. A row restored to a history that has others says when it was written and
+    that the bootstrap's own time is not known."""
+    kind, why = plan
+    log(bootstrap_row_line(plan))
+    if kind == "restore" and warn:
+        warn(why)
+    entry = bootstrap_entry(now())
+    if kind == "write":
+        history(root, entry)
+        return
+    entry["restored"] = ("written by a later run that found the history without it (issue #3834); when gen0 was "
+                         "bootstrapped is not known")
+    path = root / "champions" / "history.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    distributed.write_atomic(path, json.dumps([entry, *rows], indent=1), newline=None)
+
+
 def bootstrap(root: Path, log=print, warn=None) -> Path:
     """The champion in force (`plan_champion`): the one `champions/current` names; else, on a root that has had one,
     the one its evidence agrees on, `current` made to name it again with a loud line (logged, and given to `warn`);
     else the first champion: gen0's model, frozen under champions/ (pinned: champions are never retired). The copy is
     renamed into place whole (`copy_whole`), so an interrupted bootstrap leaves at most a `champions/gen0.tmp`, removed
-    and copied again by the next."""
+    and copied again by the next. A history without the bootstrap's row is given it (`plan_bootstrap_row`): a
+    bootstrap killed after making gen0 current and before its row is finished by the next run, and never writes it
+    twice."""
     kind, found, why = plan_champion(root)
+    # Decided before anything is changed, so that a stop leaves the root as it was.
+    row = plan_bootstrap_row(root) if kind != "bootstrap" else None
     if kind == "current":
+        if row:
+            write_bootstrap_row(root, row, log, warn)
         return found
     if kind == "repair":
         current = root / "champions" / "current"
@@ -786,6 +902,8 @@ def bootstrap(root: Path, log=print, warn=None) -> Path:
         if champion(root) != found.resolve():
             raise SystemExit(f"{why}; but champions/current still does not name {found} after it was made to: see to "
                              f"{root / 'champions'} by hand")
+        if row:
+            write_bootstrap_row(root, row, log, warn)
         return found.resolve()
     model = root / "models" / "gen0"
     dest = root / "champions" / "gen0"
@@ -793,7 +911,7 @@ def bootstrap(root: Path, log=print, warn=None) -> Path:
         dest.parent.mkdir(parents=True, exist_ok=True)
         copy_whole(model, dest)
     set_current(root, "gen0")
-    history(root, dict(generation=0, accepted=True, verdict="bootstrap", note="gen0, the imitation model, is the first champion", at=now()))
+    history(root, bootstrap_entry(now()))
     log(f"champion: gen0 (bootstrapped from {model})")
     return dest.resolve()
 
@@ -2000,17 +2118,27 @@ def main(argv=None):
     # would make (`first_champion`): champions/gen0 if a whole copy of gen0's model is there already (a bootstrap that
     # stopped before making it current), else gen0's model, copied whole under the same name - judged where it is, never
     # written under champions/. What `bootstrap` would refuse, the preflight fails with, in its words.
-    planned, judged, unbootstrappable, repairing = "current", None, None, None
+    # A history without the bootstrap's row is planned the same way (`plan_bootstrap_row`): the row a run writes is
+    # said in its words, and counted with the promotions a dry run shows.
+    planned, judged, unbootstrappable, repairing, row_planned = "current", None, None, None, None
     if args.dry_run:
         try:
             planned, judged, repairing = plan_champion(root)
         except SystemExit as e:
             planned, unbootstrappable = "refused", str(e.code)
+        try:
+            row_planned = plan_bootstrap_row(root) if planned in ("current", "repair") else None
+        except SystemExit as e:
+            # The real run stops before it repairs anything: no repair said, and the champion still the one planned.
+            unbootstrappable, repairing = str(e.code), None
         if repairing:
             log(f"WARNING: {repairing}")
+        if row_planned:
+            log(bootstrap_row_line(row_planned))
         champ = judged if planned in ("current", "repair") else root / "champions" / "gen0"
     else:
-        # A `current` repaired is flagged in the generation's record (its README's WARNING block) and told.
+        # A `current` repaired, or a history given its bootstrap row back, is flagged in the generation's record (its
+        # README's WARNING block) and told.
         champ = bootstrap(root, warn=lambda why: why in (f := rec.data.setdefault("flagged", [])) or f.append(why))
     rec.data.setdefault("champion", champ.name)
     rec.data["mode"] = args.mode
@@ -3433,7 +3561,8 @@ def main(argv=None):
         """Which promotion this generation's is (the count of them up to it), or 0 where it promoted nothing; a dry run
         shows the stages of one that does."""
         if args.dry_run:
-            return promotions(root, gen - 1) + 1
+            # (Counting the bootstrap's row a real run would write first: a bootstrap's, or `plan_bootstrap_row`'s.)
+            return promotions(root, gen - 1) + 1 + (1 if row_planned or planned == "bootstrap" else 0)
         return promotions(root, gen) if rec.data["stages"].get("promote", {}).get("accepted") else 0
 
     def ladder():

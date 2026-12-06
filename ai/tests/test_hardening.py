@@ -43,6 +43,7 @@ def promoted_root(tmp: Path, gen: int = 2, **extra_stages) -> Path:
                           champion="gen0", simulations=8, decks="rw-aggro", pentanomial=[0, 0, 3, 0, 2])
     stages["promote"] = dict(done=True, seconds=1.0, accepted=True, champion="gen0", rule="above-half")
     stages.update(extra_stages)
+    generation.history(root, generation.bootstrap_entry("then"))
     generation.history(root, dict(generation=gen, accepted=True))
     rec = generation.Record(root / f"gen{gen}", gen, False)
     rec.data.update(stages=stages, champion="gen0")
@@ -1240,6 +1241,71 @@ class MinedTargetsTest(unittest.TestCase):
             self.assertEqual(str(caught.exception.code), refused)
             self.assertEqual([e for e in snapshot(root) if not e[0].startswith("preflight")], before)
             self.assertIsNone(generation.champion(root))
+
+    def test_a_preflight_on_a_root_without_the_bootstrap_row_says_what_the_real_run_does(self):
+        # Issue #3834. A bootstrap cut short after making gen0 current, before its row: the preflight and a plain dry
+        # run say the row a run writes, writing nothing; the real run writes it, once.
+        def unchanged(root):
+            return [e for e in snapshot(root) if not e[0].startswith("preflight")]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = root_with(Path(tmp), gens=())
+            (root / "models" / "gen0" / "model.onnx").write_bytes(b"onnx")
+            with unittest.mock.patch.object(generation, "history", side_effect=KeyboardInterrupt), \
+                    self.assertRaises(KeyboardInterrupt):
+                generation.bootstrap(root, log=lambda *_: None)
+            line = generation.bootstrap_row_line(generation.plan_bootstrap_row(root))
+            before = unchanged(root)
+            for mode in ("--preflight", "--dry-run"):
+                out = quietly(["--root", str(root), *BASE, mode], run=lambda *a, **k: "")
+                self.assertIn(f"{line}\n", out)
+                self.assertEqual(unchanged(root), before, "nothing written")
+                if mode == "--preflight":
+                    self.assertIn("preflight passed", out)
+            out = quietly(["--root", str(root), *BASE, "--stop-after", "build"], run=lambda *a, **k: "")
+            self.assertIn(f"{line}\n", out)
+            self.assertEqual([r["verdict"] for r in json.loads((root / "champions" / "history.json").read_text())],
+                             ["bootstrap"])
+            self.assertNotIn("flagged", json.loads((root / "gen1" / "generation.json").read_text()))
+            out = quietly(["--root", str(root), *BASE, "--stop-after", "build"], run=lambda *a, **k: "")
+            self.assertNotIn("champion: gen0;", out)
+            self.assertEqual(len(json.loads((root / "champions" / "history.json").read_text())), 1, "never a second")
+        with tempfile.TemporaryDirectory() as tmp:
+            # A line run on from such a bootstrap by the driver before #3834 (gen1 promoted, gen2 rejected, no bootstrap
+            # row): the preflight says the WARNING; the real run writes the row first, flags it and tells it.
+            root = line_root(Path(tmp))
+            path = root / "champions" / "history.json"
+            rows = json.loads(path.read_text())[1:]
+            path.write_text(json.dumps(rows, indent=1))
+            _, why = generation.plan_bootstrap_row(root)
+            before = unchanged(root)
+            for mode in ("--preflight", "--dry-run"):
+                out = quietly(["--root", str(root), *BASE, mode], run=lambda *a, **k: "")
+                self.assertIn(f"WARNING: {why}\n", out)
+                self.assertEqual(unchanged(root), before, "nothing written")
+            out = quietly(["--root", str(root), *BASE, "--stop-after", "build"], run=lambda *a, **k: "")
+            self.assertIn(f"WARNING: {why}\n", out)
+            self.assertEqual(json.loads(path.read_text())[1:], rows)
+            self.assertEqual(json.loads((root / "gen3" / "generation.json").read_text())["flagged"], [why])
+            self.assertIn(why, [n["message"] for n in notifications(root) if n["event"] == "warning"])
+            self.assertEqual(generation.promotions(root, 2), 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            # Its history removed: the preflight fails in the real run's words, and neither changes anything.
+            root = line_root(Path(tmp))
+            (root / "champions" / "history.json").unlink()
+            with self.assertRaises(SystemExit) as caught:
+                generation.plan_bootstrap_row(root)
+            refused = str(caught.exception.code)
+            before = unchanged(root)
+            for mode in ("--preflight", "--dry-run"):
+                with self.assertRaises(SystemExit) as caught:
+                    quietly(["--root", str(root), *BASE, mode], run=lambda *a, **k: "")
+                self.assertIn("preflight failed; nothing was run", str(caught.exception.code))
+                self.assertIn(refused, str(caught.exception.code))
+            with self.assertRaises(SystemExit) as caught:
+                quietly(["--root", str(root), *BASE, "--stop-after", "build"], run=lambda *a, **k: "")
+            self.assertEqual(str(caught.exception.code), refused)
+            self.assertEqual(unchanged(root), before)
 
 
 class ServingFailuresTest(unittest.TestCase):

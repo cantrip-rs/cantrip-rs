@@ -255,6 +255,23 @@ directory or a file, as a copy that followed links or a checkout without symlink
 The preflight, and a plain `--dry-run`, plan the same and say it in the same words: the repair as the same WARNING
 line, the stop as their failure.
 
+Every history begins with gen0's bootstrap row, which `--ladder-every` counts as the first promotion. A bootstrap
+killed after making gen0 current and before writing that row is finished by the next run (`plan_bootstrap_row`): a
+history with no rows, on a root where nothing else says it has had a champion but gen0 (no `champions/genN` but gen0,
+no recorded promote stage), is given the row as the bootstrap would have written it, in a line starting `champion:
+gen0;`. The row is recognised by what it holds (gen0's, accepted), so it is never written twice. A root that a driver
+from before this ran on from such a bootstrap has history rows but not that one, and counted every promotion one
+fewer: where its first row was played against gen0 and `champions/gen0` is there, the run writes the row first in the
+history (with a `restored` field: when gen0 was bootstrapped is not known), in a WARNING line that the README flags and
+the notification tells, and counts from it; a lost `current` on such a root is repaired as if the row were there.
+Anything else stops the run, its first line saying what to do, and changes nothing: no history (or none that can be
+read) on a root that has promoted or recorded a promote stage - restore it from a backup - or a first row played
+against another champion. The preflight and a plain `--dry-run` say the same lines. On a root that ran shifted, the
+`--ladder-every N` ladder ran after the promotions whose count less one was a multiple of N (with N = 1, every
+promotion as before), and its `--ladder-play-every M` play budget after the count less one was a multiple of M (with
+M = 3: the 4th, 7th, 10th promotions, gen0 the first, instead of the 3rd, 6th, 9th). Each ladder row still measures
+the champion and budget it names; only which promotions were measured moved. Nothing is played again.
+
 The promote stage, run again after an interruption (after its copy, after moving `current`, after its history row,
 before its record was saved), ends as one run would: the history has its row once (`written_promotion`). A row of the
 generation is the stage's own unless an attempt a retrain set aside accounts for it (the same decision on that
@@ -1167,8 +1184,9 @@ The gate compares a candidate with its champion. These say more, more cheaply:
   (1,000) at `--ladder-budget` (the self-play budget), and every `--ladder-play-every`-th time also at
   `--ladder-play-budget` (250ms, the play budget). The rows go to `ROOT/ladder.json` and `ladder.md`: a scale that
   does not move with the champion. Only a generation that promoted its candidate plays it: a rejected one would
-  measure the champion an earlier ladder measured. `--ladder-every N` counts promotions (`champions/history.json`),
-  not generations: the ladder after every N-th new champion. A resumed generation whose ladder is recorded keeps it.
+  measure the champion an earlier ladder measured. `--ladder-every N` counts promotions (`champions/history.json`,
+  gen0's bootstrap row the first of them), not generations: the ladder after every N-th new champion. A resumed
+  generation whose ladder is recorded keeps it.
   Each duel is also recorded by matchup ("Reading a generation").
 
 #### A network-only duel

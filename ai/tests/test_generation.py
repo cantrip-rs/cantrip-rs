@@ -312,13 +312,15 @@ class GenerationTest(unittest.TestCase):
             self.assertEqual(generation.next_generation(root), 4)
 
     def gated_root(self, tmp: Path) -> Path:
-        """gen2 trained, exported and gated (its gate finished in the log, not recorded), against the champion gen0."""
+        """gen2 trained, exported and gated (its gate finished in the log, not recorded), against the champion gen0,
+        bootstrapped (its history row)."""
         root = root_with(tmp, gens=(1,))
         champion = root / "champions" / "gen0"
         (champion / "train").mkdir(parents=True)
         (champion / "train" / "checkpoint.pt").write_bytes(b"x")
         (champion / "manifest.json").write_text("{}")
         (root / "champions" / "current").symlink_to("gen0")
+        generation.history(root, generation.bootstrap_entry("then"))
         model = root / "models" / "gen2"
         (model / "train").mkdir(parents=True)
         (model / "train" / "checkpoint.pt").write_bytes(b"x")
@@ -452,15 +454,17 @@ class GenerationTest(unittest.TestCase):
 
     def test_a_root_with_a_champion_is_bootstrapped_as_before(self):
         with tempfile.TemporaryDirectory() as tmp:
-            # champions/current names the champion: kept, whatever models/gen0 or champions/gen0 holds.
+            # champions/current names the champion, and the history has the bootstrap's row: kept, whatever models/gen0
+            # or champions/gen0 holds, and nothing written.
             root = self.bootstrap_root(Path(tmp))
             (root / "champions" / "gen0").mkdir(parents=True)
             (root / "champions" / "gen0" / "manifest.json").write_text("{}")
             generation.set_current(root, "gen0")
+            generation.history(root, generation.bootstrap_entry("then"))
+            before = snapshot(root)
             with unittest.mock.patch.object(generation, "copy_whole", side_effect=AssertionError("copied")):
-                self.assertEqual(generation.bootstrap(root, log=lambda *_: None), (root / "champions" / "gen0").resolve())
-            self.assertEqual(sorted(p.name for p in (root / "champions" / "gen0").iterdir()), ["manifest.json"])
-            self.assertFalse((root / "champions" / "history.json").exists())
+                self.assertEqual(generation.bootstrap(root, log=self.fail), (root / "champions" / "gen0").resolve())
+            self.assertEqual(snapshot(root), before)
 
     def test_current_moves_from_champion_to_champion(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -778,6 +782,7 @@ class GenerationTest(unittest.TestCase):
             stages["gate"] = dict(done=True, seconds=1.0, wins=6, losses=4, draws=0, games=10, share=0.6, margin=0.3,
                                   champion="gen0", simulations=8, decks="rw-aggro", pentanomial=[0, 0, 3, 0, 2])
             stages["promote"] = dict(done=True, seconds=1.0, accepted=True, champion="gen0", rule="above-half")
+            generation.history(root, generation.bootstrap_entry("then"))
             generation.history(root, dict(generation=2, accepted=True))
             rec = generation.Record(root / "gen2", 2, False)
             rec.data.update(stages=stages, champion="gen0")
@@ -821,6 +826,7 @@ class GenerationTest(unittest.TestCase):
         stages["promote"] = dict(done=True, seconds=1.0, accepted=accepted, champion="gen0", rule="above-half")
         if ladder is not None:
             stages["ladder"] = ladder
+        generation.history(root, generation.bootstrap_entry("then"))
         generation.history(root, dict(generation=2, accepted=accepted))
         rec = generation.Record(root / "gen2", 2, False)
         rec.data.update(stages=stages, champion="gen0")
@@ -1343,7 +1349,6 @@ class LostChampionTest(unittest.TestCase):
             case = GenerationTest("test_a_finished_gate_in_the_log_is_recorded_and_promoted")
             root = case.gated_root(Path(tmp))
             shutil.copytree(root / "champions" / "gen0", root / "models" / "gen0", dirs_exist_ok=True)
-            generation.history(root, dict(generation=0, accepted=True, verdict="bootstrap"))
             with windows_swap(kill=True), self.assertRaises(KeyboardInterrupt):
                 case.promote_gen2(root)
             champions = root / "champions"
@@ -1364,6 +1369,176 @@ class LostChampionTest(unittest.TestCase):
             record = json.loads((root / "gen2" / "generation.json").read_text())
             self.assertTrue(record["stages"]["promote"]["accepted"])
             self.assertIn(why, record["flagged"])
+
+
+class BootstrapRowTest(unittest.TestCase):
+    """Issue #3834: the bootstrap's history row - which `promotions` counts as the first promotion - is written once
+    however the bootstrap is interrupted, and a history without it is given it back where the root's records agree,
+    or the run stops changing nothing."""
+
+    case = GenerationTest("test_a_finished_gate_in_the_log_is_recorded_and_promoted")
+
+    def history(self, root: Path) -> list:
+        return json.loads((root / "champions" / "history.json").read_text())
+
+    def bootstrap(self, root: Path, at: str = "T1") -> tuple[list, list]:
+        logs, warned = [], []
+        with unittest.mock.patch.object(generation, "now", return_value=at):
+            generation.bootstrap(root, log=logs.append, warn=warned.append)
+        return logs, warned
+
+    def test_a_bootstrap_killed_at_any_point_ends_as_one_run_would(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.case.bootstrap_root(Path(tmp))
+            self.bootstrap(root)
+            once = snapshot(root)
+            self.assertEqual(self.history(root), [generation.bootstrap_entry("T1")])
+        copytree, replace = shutil.copytree, generation.distributed.replace
+
+        def killed_copy(src, dst, **kw):
+            def copy(s, d, **k):
+                if Path(s).name == "model.onnx":
+                    raise KeyboardInterrupt
+                return shutil.copy2(s, d, **k)
+
+            return copytree(src, dst, copy_function=copy, **kw)
+
+        def history_replaced(tmp, path):
+            if Path(path).name == "history.json":
+                raise KeyboardInterrupt
+            return replace(tmp, path)
+
+        points = dict(
+            copy=lambda: unittest.mock.patch.object(generation.shutil, "copytree", killed_copy),
+            copied=lambda: unittest.mock.patch.object(generation, "set_current", side_effect=KeyboardInterrupt),
+            swap=lambda: unittest.mock.patch.object(generation.os, "replace", side_effect=KeyboardInterrupt),
+            current=lambda: unittest.mock.patch.object(generation, "history", side_effect=KeyboardInterrupt),
+            writing=lambda: unittest.mock.patch.object(generation.distributed, "replace", history_replaced),
+        )
+        for point, patch in points.items():
+            with self.subTest(point), tempfile.TemporaryDirectory() as tmp:
+                root = self.case.bootstrap_root(Path(tmp))
+                with patch(), self.assertRaises(KeyboardInterrupt):
+                    self.bootstrap(root)
+                self.assertFalse((root / "champions" / "history.json").exists())
+                cut_short = point in ("current", "writing")  # gen0 current, its row not written
+                kind = generation.plan_champion(root)[0]
+                self.assertEqual(kind, "current" if cut_short else "bootstrap")
+                plan = generation.plan_bootstrap_row(root) if kind != "bootstrap" else None
+                if cut_short:
+                    self.assertEqual(plan[0], "write")
+                    self.assertIn("a bootstrap cut short after making gen0 current, before its history row", plan[1])
+                logs, warned = self.bootstrap(root)
+                self.assertEqual(snapshot(root), once, "the row once, the same row: as one run leaves the root")
+                if cut_short:
+                    self.assertEqual(logs, [generation.bootstrap_row_line(plan)])
+                    self.assertTrue(logs[0].startswith("champion: gen0; "))
+                self.assertEqual(warned, [], "a bootstrap finished is no warning")
+                # Run again: healthy, nothing said or written.
+                self.assertIsNone(generation.plan_bootstrap_row(root))
+                self.assertEqual(self.bootstrap(root, at="T2"), ([], []))
+                self.assertEqual(snapshot(root), once)
+
+    def shifted(self, tmp: Path) -> Path:
+        """A line whose bootstrap was cut short before its row and run on by the driver before #3834: gen1 promoted,
+        gen2 rejected, and no bootstrap row - every promotion counted one fewer."""
+        root = line_root(tmp)
+        path = root / "champions" / "history.json"
+        path.write_text(json.dumps(self.history(root)[1:], indent=1))
+        return root
+
+    def test_a_history_run_on_without_the_row_is_given_it_back_first_loudly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            line = line_root(Path(tmp) / "healthy")
+            healthy = [generation.promotions(line, n) for n in (0, 1, 2)]
+            root = self.shifted(Path(tmp) / "shifted")
+            rows = self.history(root)
+            self.assertEqual([generation.promotions(root, n) for n in (0, 1, 2)], [h - 1 for h in healthy])
+            kind, why = generation.plan_bootstrap_row(root)
+            self.assertEqual(kind, "restore")
+            self.assertIn("has no bootstrap row, yet its first row (generation 1) was played against gen0", why)
+            self.assertIn("A run writes the row first in the history", why)
+            logs, warned = self.bootstrap(root)
+            self.assertEqual((logs, warned), ([f"WARNING: {why}"], [why]))
+            restored = self.history(root)
+            self.assertEqual(restored[1:], rows, "every other row as it was")
+            self.assertEqual({k: v for k, v in restored[0].items() if k != "restored"}, generation.bootstrap_entry("T1"))
+            self.assertIn("when gen0 was bootstrapped is not known", restored[0]["restored"])
+            self.assertEqual([generation.promotions(root, n) for n in (0, 1, 2)], healthy, "counted as a healthy root's")
+            # Once: the next run finds it, by what it holds.
+            before = snapshot(root)
+            self.assertEqual(self.bootstrap(root, at="T2"), ([], []))
+            self.assertEqual(snapshot(root), before)
+
+    def test_a_lost_current_on_a_history_without_the_row_is_repaired_to_gen0_and_the_row_given_back(self):
+        # Before #3834 the repair found "no accepted row" (gen1 rejected against gen0, no bootstrap row) and stopped.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.case.bootstrap_root(Path(tmp))
+            self.bootstrap(root)
+            (root / "gen1").mkdir()
+            (root / "gen1" / "generation.json").write_text(json.dumps(dict(
+                generation=1, finished="then", stages=dict(promote=dict(done=True, accepted=False, champion="gen0")))))
+            path = root / "champions" / "history.json"
+            path.write_text(json.dumps([dict(generation=1, accepted=False, against="gen0")], indent=1))
+            generation._unlink(root / "champions" / "current")
+            kind, found, repair = generation.plan_champion(root)
+            self.assertEqual((kind, found.name), ("repair", "gen0"))
+            row = generation.plan_bootstrap_row(root)
+            self.assertEqual(row[0], "restore")
+            logs, warned = self.bootstrap(root)
+            self.assertEqual(logs, [f"WARNING: {repair}", f"WARNING: {row[1]}"])
+            self.assertEqual(warned, [repair, row[1]])
+            self.assertEqual(generation.champion(root), (root / "champions" / "gen0").resolve())
+            self.assertEqual([(r["generation"], r["accepted"]) for r in self.history(root)], [(0, True), (1, False)])
+
+    def test_a_history_that_does_not_agree_stops_and_changes_nothing(self):
+        def removed(root):
+            (root / "champions" / "history.json").unlink()
+            return "history.json is missing, yet this root has had promotions decided", "restore it from a backup"
+
+        def emptied(root):
+            (root / "champions" / "history.json").write_text("[]")
+            return "history.json has no rows, yet this root has had promotions decided", "restore it from a backup"
+
+        def recorded_only(root):
+            # A root that never promoted (gen1 rejected, recorded) and whose history was removed: gen0 is current and
+            # champions/ holds nothing else, but the record says a gate was decided.
+            shutil.rmtree(root / "champions" / "gen1")
+            generation.set_current(root, "gen0")
+            (root / "champions" / "history.json").unlink()
+            return f"{root / 'gen1' / 'generation.json'}'s promote stage", "restore it from a backup"
+
+        def against_another(root):
+            rows = self.history(root)[1:]
+            rows[0]["against"] = "gen7"
+            (root / "champions" / "history.json").write_text(json.dumps(rows))
+            return "its first row (generation 1) was played against gen7, not gen0", "put {\"generation\": 0"
+
+        def no_gen0(root):
+            (root / "champions" / "history.json").write_text(json.dumps(self.history(root)[1:]))
+            shutil.rmtree(root / "champions" / "gen0")
+            return "gen0, the champion a bootstrap makes, is not there", "put {\"generation\": 0"
+
+        def unreadable(root):
+            (root / "champions" / "history.json").write_text("[{")
+            return "cannot be read", "restore it from a backup, or write it back"
+
+        for spoil in (removed, emptied, recorded_only, against_another, no_gen0, unreadable):
+            with self.subTest(spoil.__name__), tempfile.TemporaryDirectory() as tmp:
+                root = line_root(Path(tmp))
+                said, todo = spoil(root)
+                self.assertEqual(generation.plan_champion(root)[0], "current")
+                before = snapshot(root)
+                for check in (generation.plan_bootstrap_row, generation.bootstrap):
+                    with self.assertRaises(SystemExit) as caught:
+                        check(root)
+                    why = str(caught.exception.code)
+                    self.assertIn(said, why)
+                    first = why.splitlines()[0]
+                    self.assertIn(todo, first, "what to do, in the line a held loop shows")
+                    self.assertIn("then run again", first)
+                    self.assertIn("Nothing was changed", why)
+                self.assertEqual(snapshot(root), before)
 
 
 class PromoteAgainTest(unittest.TestCase):
@@ -1414,14 +1589,14 @@ class PromoteAgainTest(unittest.TestCase):
             root = self.case.gated_root(Path(tmp))
             self.promote(root)
             once = self.end(root)
-            self.assertEqual(len(json.loads(once[0])), 1)
+            self.assertEqual([r["generation"] for r in json.loads(once[0])], [0, 2])
         for point in ("copied", "current", "writing", "row"):
             with self.subTest(point), tempfile.TemporaryDirectory() as tmp:
                 root = self.case.gated_root(Path(tmp))
                 self.killed(root, point)
                 rows = json.loads((root / "champions" / "history.json").read_text()) \
                     if (root / "champions" / "history.json").exists() else []
-                self.assertEqual(len(rows), 1 if point == "row" else 0)
+                self.assertEqual(len(rows), 2 if point == "row" else 1)
                 out = self.promote(root, at="T2")
                 self.assertEqual(self.end(root)[:4], once[:4], "one row, the same row (its time the first run's)")
                 self.assertEqual(generation.champion(root), (root / "champions" / "gen2").resolve())
@@ -1454,7 +1629,7 @@ class PromoteAgainTest(unittest.TestCase):
             self.killed(root, "row")
             path = root / "champions" / "history.json"
             rows = json.loads(path.read_text())
-            rows[0]["note"] = "a person's"
+            rows[-1]["note"] = "a person's"
             path.write_text(json.dumps(rows))
             return "sprt", history, "note", f"to keep this run's, {remove_copy} and {remove_row} by hand"
 
