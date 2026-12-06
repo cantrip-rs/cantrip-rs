@@ -2633,11 +2633,9 @@ public sealed partial class MainPage
         string? unmet = verdict?.Issue is { } why ? AttackIssueCaption(client, why) : null;
 
         // A cost to attack (CR 508.1h): what the attack chosen so far costs in all, paid once it is locked in - its mana and
-        // the permanents it sacrifices (Flooded Woodlands), as the host's verdict adds them up.
-        string mana = verdict?.Cost ?? prompt.TotalCostText(declared);
-        string nonmana = verdict?.Nonmana ?? prompt.TotalNonmanaText(declared);
-        string cost = AttackCostWords.Of(mana, nonmana);
-        string pay = AttackCostWords.Pay(mana, nonmana);
+        // the permanents it sacrifices (Flooded Woodlands), as the host's verdict adds them up. The dock's line says it, with
+        // the mana there is for it (AttackDock); the button what locking it in pays.
+        string pay = AttackCostWords.Pay(verdict?.Cost ?? prompt.TotalCostText(declared), verdict?.Nonmana ?? prompt.TotalNonmanaText(declared));
 
         Prompt(
             "Declare attackers",
@@ -2652,7 +2650,7 @@ public sealed partial class MainPage
                         0 => $"{prompt.Eligible.Count} can attack",
                         1 => "1 attacking",
                         _ => $"{_attacking.Count} attacking",
-                    }) + AttackCostNote(client, prompt, cost, pay, nonmana.Length > 0));
+                    }) + AttackDock.CostNote(client, prompt, declared, verdict, seat => NameOf(client, seat)));
 
         AddButton(
             _attacking.Count == 0 ? "No attack" : pay.Length > 0 ? $"Attack with {_attacking.Count}, {pay}" : $"Attack with {_attacking.Count}",
@@ -2709,48 +2707,6 @@ public sealed partial class MainPage
             ? $" {client.Object(issue.OtherPermanent)?.Name ?? "a permanent"}"
             : issue.OtherPlayer != 0 ? $" {NameOf(client, issue.OtherPlayer)}" : string.Empty;
         return $"{creature} {issue.Words}{other}";
-    }
-
-    /// <summary>
-    /// What attacking costs, for the attackers dock's line (CR 508.1d, 508.1h): the total of the attack chosen so far and
-    /// the mana the player has for it; with nothing chosen, what attacking each defender costs a creature. Empty where
-    /// nothing costs anything to attack.
-    /// </summary>
-    private static string AttackCostNote(GameClient client, DeclareAttackersPromptMessage prompt, string cost, string pay, bool nonmana)
-    {
-        if (prompt.Costs.Count == 0)
-        {
-            return string.Empty;
-        }
-
-        // The mana there is to pay with, where some attack costs mana.
-        string mana = prompt.CanPay >= 0 && prompt.Costs.Exists(c => c.Cost.Length > 0) ? $" (you can make up to {prompt.CanPay} mana)" : string.Empty;
-        if (cost.Length > 0)
-        {
-            return nonmana ? $"  ·  to attack, {pay}{mana}" : $"  ·  costs {cost} to attack{mana}";
-        }
-
-        // Each defender whose attack costs something, by what one creature attacking it costs: every cost it has, each with
-        // the creatures it is theirs where not every creature that may attack pays it (Flooded Woodlands' green ones).
-        List<string> each = [];
-        foreach (IGrouping<(int, int), AttackCostMessage> defender in prompt.Costs.GroupBy(c => (c.TargetPlayer, c.TargetPermanent.Value)))
-        {
-            AttackCostMessage first = defender.First();
-            string whom = first.TargetPermanent.IsNone
-                ? NameOf(client, first.TargetPlayer)
-                : client.Object(first.TargetPermanent)?.Name ?? "a permanent";
-            int attackers = prompt.Eligible.Count(creature => prompt.AttacksFor(creature).Exists(attack =>
-                attack.TargetPermanent == first.TargetPermanent && (!first.TargetPermanent.IsNone || attack.TargetPlayer == first.TargetPlayer)));
-            foreach (IGrouping<string, AttackCostMessage> words in defender.GroupBy(c => c.Words()))
-            {
-                string who = words.Count() == attackers
-                    ? "a creature"
-                    : "for " + string.Join(", ", words.Select(c => client.Object(c.Attacker)?.Name ?? "a creature").Distinct());
-                each.Add(words.First().Nonmana.Length == 0 ? $"attacking {whom} costs {words.Key} {who}" : $"attacking {whom}: {words.Key} {(who == "a creature" ? "for each creature" : who)}");
-            }
-        }
-
-        return $"  ·  {string.Join(", ", each)}{mana}";
     }
 
     private void FillBlockers(GameClient client, DeclareBlockersPromptMessage prompt)

@@ -162,6 +162,8 @@ public sealed class AttackSettlingTests
                         Cost = check.Attacks.Count == 0 ? string.Empty : $"{{{check.Attacks.Count}}}",
                         Payable = !unjudged && check.Attacks.Count <= most,
                         Unjudged = unjudged && check.Attacks.Count > 0,
+                        CanPayCosts = unjudged ? 0 : most,
+                        CanPayXCosts = unjudged ? 0 : most,
                     },
                 });
             }
@@ -247,6 +249,34 @@ public sealed class AttackSettlingTests
         var declared = (AttackersDeclaredAnswer)transport.Sent.OfType<AnswerMessage>().Single().Answer;
         Assert.Equal([(1, 2), (2, 2)], declared.Attacks.Select(attack => (attack.Attacker.Value, attack.TargetPlayer)));
         Assert.Single(transport.Sent.OfType<CheckAttacksMessage>());
+    }
+
+    /// <summary>
+    /// A declaration that costs mana is judged by the host even where nothing is required and its legality is known without
+    /// asking (<see cref="AttackVerdictView.Free"/>): only the host says how much mana there is for it with its attackers
+    /// tapped (CR 508.1f), which the attackers dock tells a person (<see cref="AttackDock"/>, #3836). One that costs none is
+    /// still known without asking.
+    /// </summary>
+    [Fact]
+    public void A_declaration_that_costs_mana_is_judged_by_the_host_for_the_mana_it_has()
+    {
+        DeclareAttackersPromptMessage prompt = Taxed();
+        prompt.Verdict.Free = true;
+        var transport = new Paying(most: 1);
+        var client = new GameClient(transport);
+        transport.Inbound.Enqueue(new PromptMessage { RequestId = 5, Prompt = prompt });
+        client.Pump();
+
+        Assert.Null(client.AttackVerdict([At(1, 2)]));
+        client.CheckAttacks([At(1, 2)]);
+        client.Pump();
+        AttackVerdictView verdict = client.AttackVerdict([At(1, 2)])!;
+        Assert.True(verdict.Payable);
+        Assert.Equal(1, verdict.CanPayXCosts);
+        Assert.Equal(" (you can make up to 1 mana for it)", AttackDock.DeclarationMana(prompt, [At(1, 2)], verdict));
+
+        prompt.Costs.Clear();
+        Assert.NotNull(client.AttackVerdict([At(2, 2)]));
     }
 
     /// <summary>A person's declaration is never trimmed: one the host judges legal goes as it was made, payable or not.</summary>

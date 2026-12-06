@@ -1067,19 +1067,21 @@ public sealed class GameClient
         attacks => new AttackersDeclaredAnswer { Attacks = attacks },
         attacks => "[" + string.Join(", ", attacks.Select(attack => $"{Cards([attack.Attacker])} > {(attack.TargetPermanent.IsNone ? $"seat {attack.TargetPlayer}" : Cards([attack.TargetPermanent]))}")) + "]",
         // Where the host says nothing is required, a declaration of attacks it offers, each creature once, is legal as it is,
-        // and costs what its attacks' listed costs add up to: known without asking - but whether its mana could be paid only
-        // where it costs none, so one kept within the mana there is and costing some is asked of the host.
+        // and costs what its attacks' listed costs add up to: known without asking - but only where it costs no mana. Whether
+        // a total of mana could be paid, and how much mana there is for it with that declaration's attackers tapped (CR
+        // 508.1f), is the host's to say (AttackVerdictView.Payable, CanPayCosts): what a seat that keeps its attacks within
+        // its mana settles by, and what the attackers dock tells a person.
         (prompt, attacks) => prompt is DeclareAttackersPromptMessage { Verdict.Free: true } asked
             && attacks.Select(attack => attack.Attacker).Distinct().Count() == attacks.Count
             && attacks.All(attack => asked.Verdict.Addable.Exists(offered => AttackKey(offered) == AttackKey(attack)))
-            && (asked.TotalCost(attacks) == 0 || !ReferenceEquals(asked, _attacksWithinMana))
+            && asked.TotalCost(attacks) == 0
                 ? new AttackVerdictView
                 {
                     Complete = true,
                     Free = true,
                     Addable = asked.Verdict.Addable.FindAll(offered => !attacks.Any(attack => attack.Attacker == offered.Attacker)),
                     Cost = asked.TotalCostText(attacks),
-                    Payable = asked.TotalCost(attacks) == 0,
+                    Payable = true,
                 }
                 : null,
         prompt => ReferenceEquals(prompt, _attacksWithinMana),
