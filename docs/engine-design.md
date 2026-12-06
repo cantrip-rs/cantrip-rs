@@ -3067,12 +3067,33 @@ it, and is replayed with the answer (`Cx::ask_core`).
 
 A mana ability without {T} may be activated again for as long as its cost can be paid (CR 602.2, 605): where that cost is
 one permanent sacrificed or counters removed from its source (`actions::Repeat`), the advice counts it once for each thing
-it can spend. Each permanent it could sacrifice is a source of its own for `Available`, whose alternatives are the
-abilities that could sacrifice it (Ashnod's Altar, Phyrexian Altar: one or the other, never both), and each counter one
-activation (Cryptic Trilobite); the permanent's own mana abilities are counted apart, since it may be tapped for mana and
-then sacrificed. An ability that taps an untapped permanent instead (Urza, Lord High Artificer's "Tap an untapped artifact
-you control: Add {U}") joins the alternatives of each permanent it could tap: that permanent's own {T} mana abilities or
-it, never both (where it falls short, KI-108).
+it can spend: each counter one activation (Cryptic Trilobite), and each permanent it could sacrifice once. An ability that
+taps an untapped permanent instead (Urza, Lord High Artificer's "Tap an untapped artifact you control: Add {U}") is
+activated once for each permanent it could tap.
+
+Each permanent is then one source for `Available` whose alternatives are its uses (`actions::source_units`), so it is
+tapped once and sacrificed once. Its tap: its own {T} mana abilities, the abilities that could tap it (Urza's, a gang's
+below), its tap for the cost judged (convoke, improvise, waterbend), one of them. Its sacrifice: its own ability that
+sacrifices it (an Eldrazi Spawn's "Sacrifice this token: Add {C}") or one that could sacrifice it (Ashnod's Altar, Phyrexian
+Altar, Krark-Clan Ironworks), one of them. A sacrifice may also follow any tap but convoke's: the uses chosen are a set,
+payable if some order pays them - tapped first (for its own {T} mana, a Drum, Parents or Urza), then sacrificed, all in
+CR 601.2g - while convoke's tap is paid with the cost, after the mana abilities (CR 601.2h), when a sacrificed permanent is
+gone, and an ability that taps and sacrifices it together needs it untapped. So each such tap is an alternative alone and
+with each sacrifice after it (`Alternative::then`), the two manas each as its own ability makes it - its restriction, snow
+and triggered mana (Mana Flare's on a Swamp Rain of Filth lets be sacrificed) - every such pair one alternative. Its mana
+abilities that neither tap nor sacrifice it (Foraging Wickermaw's "{1}: Add one mana of any color" beside Cryptolith Rite's
+{T}) are a source apart: they may be activated whatever it was spent for. Only a permanent whose uses need it is built so:
+another's ability could tap or sacrifice it, or its own abilities mix those that spend it with those that don't, or one
+only sacrifices it; an ordinary board's are counted as they were.
+
+A cost that taps more than one untapped permanent (Supportive Parents' "Tap two untapped creatures you control", Baylen's two
+tokens), or one besides the source's own {T} (Springleaf Drum's "{T}, Tap an untapped creature you control"), is an
+`actions::Gang`: no permanent's alternative alone pays for an activation, so each permanent it could tap has one alternative
+more, being tapped for it (`Join::Tapped`), and a Drum's own {T} is its alternative for it (`Join::Source`). How many
+activations there are is decided in the affordability search once those choices are made: each gang is a group after the
+sources' (`Search::group`), of as many activations as the permanents chosen for it allow - every `taps` of them one, and
+with {T} no more than the sources chosen. So a creature is tapped for Parents, for its own mana, to convoke or by Urza,
+once. A gang whose permanents have no other use is counted outright, as any source is (`Gang::activations`).
 
 ### Mana spent on X
 

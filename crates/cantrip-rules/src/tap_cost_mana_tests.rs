@@ -1,0 +1,411 @@
+//! What a player has to pay with (`available`, advice for CR 601.2g-h) where a mana ability's cost taps other untapped
+//! permanents of theirs (CR 602.2, 605.3a): Supportive Parents' "Tap two untapped creatures you control: Add one mana of any
+//! color", activated again for as long as two more are untapped, and Springleaf Drum's "{T}, Tap an untapped creature you
+//! control", once for each Drum. Each creature is spent once - tapped for such a cost, or for its own {T} mana ability - so
+//! the count is exact both ways: never a mana that can't be made, never one left out. Over test cards.
+
+use crate::actions::{available, can_afford};
+use crate::{Cx, Game, Setup};
+use cantrip_api::*;
+use cantrip_state::{Frame, FrameKind};
+
+const YOU: PlayerId = PlayerId(0);
+
+fn creature(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature)
+}
+
+static FILLER: CardDef = CardDef { name: "Tap Cost Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
+/// "Tap two untapped creatures you control: Add one mana of any color." (Supportive Parents.)
+static PARENTS: CardDef = CardDef {
+    name: "Tap Cost Parents",
+    types: TypeSet::of(&[CardType::Creature]),
+    abilities: &[mana_ability(Cost::tap_untapped(2, creature), add_any_color(1), "Tap two untapped creatures you control: Add one mana of any color.")],
+    ..CardDef::BLANK
+};
+/// "{T}, Tap an untapped creature you control: Add one mana of any color." (Springleaf Drum.)
+static DRUM: CardDef = CardDef {
+    name: "Tap Cost Drum",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(TAP.and(Cost::tap_untapped(1, creature)), add_any_color(1), "{T}, Tap an untapped creature you control: Add one mana of any color.")],
+    ..CardDef::BLANK
+};
+/// A creature with no ability (Memnite).
+static BODY: CardDef = CardDef { name: "Tap Cost Body", types: TypeSet::of(&[CardType::Artifact, CardType::Creature]), ..CardDef::BLANK };
+/// "{T}: Add {G}." (Llanowar Elves.)
+static ELF: CardDef = CardDef {
+    name: "Tap Cost Elf",
+    types: TypeSet::of(&[CardType::Creature]),
+    abilities: &[mana_ability(TAP, add(Mana::G), "{T}: Add {G}.")],
+    ..CardDef::BLANK
+};
+
+/// "{T}, Tap an untapped permanent you control: Add one mana of any color." (Gene Pollinator.)
+static POLLINATOR: CardDef = CardDef {
+    name: "Tap Cost Pollinator",
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    abilities: &[mana_ability(TAP.and(Cost::tap_untapped(1, |_, _, _| true)), add_any_color(1), "{T}, Tap an untapped permanent you control: Add one mana of any color.")],
+    ..CardDef::BLANK
+};
+/// "{T}: Add {W}." (Plains.)
+static PLAINS: CardDef = CardDef {
+    name: "Tap Cost Plains",
+    types: TypeSet::of(&[CardType::Land]),
+    abilities: &[mana_ability(TAP, add(Mana::W), "{T}: Add {W}.")],
+    ..CardDef::BLANK
+};
+
+/// "{T}: Add {G}." and "{1}: Add {B}." (Foraging Wickermaw under Cryptolith Rite, its own {1} and the Rite's {T}.)
+static MIXED: CardDef = CardDef {
+    name: "Tap Cost Mixed",
+    types: TypeSet::of(&[CardType::Creature]),
+    abilities: &[mana_ability(TAP, add(Mana::G), "{T}: Add {G}."), mana_ability(cost("{1}"), add(Mana::B), "{1}: Add {B}.")],
+    ..CardDef::BLANK
+};
+/// "{1}: Add {B}." alone.
+static FREE: CardDef = CardDef {
+    name: "Tap Cost Free",
+    types: TypeSet::of(&[CardType::Creature]),
+    abilities: &[mana_ability(cost("{1}"), add(Mana::B), "{1}: Add {B}.")],
+    ..CardDef::BLANK
+};
+/// "Tap an untapped creature you control: Add {U}." (Urza, Lord High Artificer's, for creatures.)
+static URZA: CardDef = CardDef {
+    name: "Tap Cost Urza",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(Cost::tap_untapped(1, creature), add(Mana::U), "Tap an untapped creature you control: Add {U}.")],
+    ..CardDef::BLANK
+};
+
+/// "Sacrifice this creature: Add {C}." (An Eldrazi Spawn token.)
+static SPAWN: CardDef = CardDef {
+    name: "Tap Cost Spawn",
+    types: TypeSet::of(&[CardType::Creature]),
+    abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::C), "Sacrifice this creature: Add {C}.")],
+    ..CardDef::BLANK
+};
+/// "{T}: Add {G}." and "Sacrifice this creature: Add {C}." (An Eldrazi Spawn token under Cryptolith Rite.)
+static SPAWN_RITE: CardDef = CardDef {
+    name: "Tap Cost Spawn Rite",
+    types: TypeSet::of(&[CardType::Creature]),
+    abilities: &[mana_ability(TAP, add(Mana::G), "{T}: Add {G}."), mana_ability(SACRIFICE_THIS, add(Mana::C), "Sacrifice this creature: Add {C}.")],
+    ..CardDef::BLANK
+};
+/// "{T}, Sacrifice this creature: Add {C}{C}." (A Treasure-like source, as a creature Urza's test ability may tap.)
+static TAP_SACRIFICE: CardDef = CardDef {
+    name: "Tap Cost Tap Sacrifice",
+    types: TypeSet::of(&[CardType::Creature]),
+    abilities: &[mana_ability(TAP.and(SACRIFICE_THIS), add_n(Mana::C, 2), "{T}, Sacrifice this creature: Add {C}{C}.")],
+    ..CardDef::BLANK
+};
+
+/// "Sacrifice a creature: Add {C}{C}." (Ashnod's Altar.)
+static ALTAR: CardDef = CardDef {
+    name: "Tap Cost Altar",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(Cost::sacrifice(1, creature), add_n(Mana::C, 2), "Sacrifice a creature: Add {C}{C}.")],
+    ..CardDef::BLANK
+};
+/// "{T}: Add {U}" for cumulative upkeep only, and "Sacrifice this land: Add {B}." (A land with restricted mana under Rain of
+/// Filth.)
+static RESTRICTED_FILTH: CardDef = CardDef {
+    name: "Tap Cost Restricted Filth",
+    types: TypeSet::of(&[CardType::Land]),
+    abilities: &[
+        mana_ability(TAP, add(Mana::U).only_for(ManaRestriction::CumulativeUpkeep), "{T}: Add {U} for cumulative upkeep."),
+        mana_ability(SACRIFICE_THIS, add(Mana::B), "Sacrifice this land: Add {B}."),
+    ],
+    ..CardDef::BLANK
+};
+/// A snow creature with "Sacrifice this creature: Add {C}."
+static SNOW_SPAWN: CardDef = CardDef {
+    name: "Tap Cost Snow Spawn",
+    types: TypeSet::of(&[CardType::Creature]),
+    supertypes: Supertypes { basic: false, legendary: false, snow: true, world: false },
+    abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::C), "Sacrifice this creature: Add {C}.")],
+    ..CardDef::BLANK
+};
+
+fn game() -> Game {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
+        &FILLER, &PARENTS, &DRUM, &BODY, &ELF, &POLLINATOR, &PLAINS, &MIXED, &FREE, &URZA, &SPAWN, &SPAWN_RITE, &TAP_SACRIFICE, &ALTAR,
+        &RESTRICTED_FILTH, &SNOW_SPAWN,
+    ])));
+    let deck = || vec![table.id_of(&FILLER); 20];
+    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    g.state.update_player(YOU, |p| p.turn_began = 1);
+    g
+}
+
+fn put(g: &mut Game, def: &'static CardDef) -> ObjectId {
+    let id = g.state.push_obj(Obj::new(g.cards.id_of(def), YOU, Zone::BATTLEFIELD));
+    let timestamp = g.state.timestamp();
+    g.state.update_obj(id, |o| o.timestamp = timestamp);
+    g.state.zone_push(Zone::BATTLEFIELD, id);
+    g.state.see_statics();
+    id
+}
+
+fn cx(game: &mut Game) -> Cx<'_> {
+    Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
+}
+
+/// A board of `defs` and something to pay for (an ability of a land with none, so no restriction applies).
+fn board(defs: &[&'static CardDef]) -> (Game, ObjectId) {
+    let mut g = game();
+    let source = put(&mut g, &FILLER);
+    for &def in defs {
+        put(&mut g, def);
+    }
+    (g, source)
+}
+
+fn pays(g: &mut Game, source: ObjectId, cost: &str) -> bool {
+    can_afford(&cx(g), YOU, source, &mana(cost))
+}
+
+/// CR 602.2, 605.3a: two, three, four and five untapped creatures are one, one, two and two activations of Parents - Parents
+/// itself among them - and the most it all could make says so where every creature has no other use.
+#[test]
+fn a_cost_of_two_creatures_is_paid_once_for_each_two_untapped() {
+    for (bodies, activations) in [(1, 1), (2, 1), (3, 2), (4, 2)] {
+        let mut defs = vec![&PARENTS];
+        defs.extend(std::iter::repeat_n(&BODY, bodies));
+        let (mut g, source) = board(&defs);
+        assert_eq!(available(&cx(&mut g), YOU).most_unrestricted(), activations, "Parents and {bodies} more creatures");
+        assert!(pays(&mut g, source, &format!("{{{activations}}}")), "{activations} with {bodies} more creatures");
+        assert!(!pays(&mut g, source, &format!("{{{}}}", activations + 1)), "no more than {activations} with {bodies} more creatures");
+        // Each activation's mana is of any color, chosen each time.
+        let colors = ["{W}", "{W}{U}"][activations as usize - 1];
+        assert!(pays(&mut g, source, colors), "{colors} with {bodies} more creatures");
+    }
+    // Alone, Parents has no second creature to tap.
+    let (mut g, source) = board(&[&PARENTS]);
+    assert!(!pays(&mut g, source, "{1}"));
+}
+
+/// CR 601.2g-h, 602.2b: a creature with "{T}: Add {G}" is tapped for its own mana or for Parents' cost, never both. Parents
+/// and one Elf make one mana, not two; with three Elves, {W}{W} (Parents tapping itself and an Elf, then two Elves) and
+/// {W}{G}{G} (Parents and an Elf, the other two for {G}) can each be paid, but not {W}{W}{G} nor four.
+#[test]
+fn a_creature_tapped_for_its_own_mana_is_not_tapped_for_the_cost() {
+    let (mut g, source) = board(&[&PARENTS, &ELF]);
+    assert!(pays(&mut g, source, "{G}"));
+    assert!(pays(&mut g, source, "{W}"));
+    assert!(!pays(&mut g, source, "{2}"), "the Elf's {{G}} leaves Parents alone, and Parents tapping the Elf leaves no {{T}}");
+
+    let (mut g, source) = board(&[&PARENTS, &ELF, &ELF, &ELF]);
+    assert!(pays(&mut g, source, "{W}{W}"));
+    assert!(pays(&mut g, source, "{W}{G}{G}"));
+    assert!(pays(&mut g, source, "{3}"));
+    assert!(!pays(&mut g, source, "{W}{W}{G}"));
+    assert!(!pays(&mut g, source, "{4}"));
+
+    // Parents and two creatures with no other use make one; the Elf adds one either way, and two of any color by joining.
+    let (mut g, source) = board(&[&PARENTS, &BODY, &BODY, &ELF]);
+    assert!(pays(&mut g, source, "{W}{G}"));
+    assert!(pays(&mut g, source, "{W}{U}"));
+    assert!(!pays(&mut g, source, "{3}"));
+}
+
+/// CR 602.2b: Springleaf Drum's {T} and the creature it taps are both spent: one activation for each Drum, each needing a
+/// creature, and a creature tapped for its own mana can't be the one. A Drum and an Elf make one; with a body more, two.
+#[test]
+fn a_cost_of_its_own_tap_and_a_creature_is_paid_once_for_each_source() {
+    let (mut g, source) = board(&[&DRUM, &ELF]);
+    assert!(pays(&mut g, source, "{W}"));
+    assert!(!pays(&mut g, source, "{2}"));
+
+    let (mut g, source) = board(&[&DRUM, &ELF, &BODY]);
+    assert!(pays(&mut g, source, "{W}{G}"));
+    assert!(!pays(&mut g, source, "{3}"));
+
+    // Two Drums and one creature: one activation. Two Drums and two: two.
+    let (mut g, source) = board(&[&DRUM, &DRUM, &BODY]);
+    assert_eq!(available(&cx(&mut g), YOU).most_unrestricted(), 1);
+    assert!(!pays(&mut g, source, "{2}"));
+    let (mut g, source) = board(&[&DRUM, &DRUM, &BODY, &BODY]);
+    assert!(pays(&mut g, source, "{W}{U}"));
+    assert!(!pays(&mut g, source, "{3}"));
+}
+
+/// Parents and a Drum share the creatures: Parents, a Drum and two bodies make two (the Drum tapping one body, Parents
+/// tapping itself and the other), never three.
+#[test]
+fn two_such_costs_share_the_creatures_they_tap() {
+    let (mut g, source) = board(&[&PARENTS, &DRUM, &BODY, &BODY]);
+    assert!(pays(&mut g, source, "{W}{U}"));
+    assert!(!pays(&mut g, source, "{3}"));
+    let (mut g, source) = board(&[&PARENTS, &DRUM, &BODY, &BODY, &BODY, &ELF]);
+    // Drum and a body, Parents twice with the other four creatures: three; or the Elf's {G}, the Drum and a body, Parents
+    // with the other three creatures: three.
+    assert!(pays(&mut g, source, "{W}{U}{B}"));
+    assert!(pays(&mut g, source, "{W}{U}{G}"));
+    assert!(!pays(&mut g, source, "{4}"));
+}
+
+/// CR 302.6: summoning sickness keeps a creature from activating its own {T} abilities, never from being tapped for another
+/// cost (the Springleaf Drum and Gene Pollinator rulings). Parents, which has no {T} in its cost, taps itself and a creature
+/// that came under its controller's control this turn; a sick Elf can't make {G} but can be tapped for Parents or a Drum.
+/// A tapped creature is no use to either.
+#[test]
+fn a_summoning_sick_creature_is_tapped_for_the_cost_and_a_tapped_one_is_not() {
+    let sick = |g: &mut Game, id: ObjectId| g.state.update_obj(id, |o| o.controlled_since = 5);
+    let (mut g, source) = board(&[]);
+    let parents = put(&mut g, &PARENTS);
+    let body = put(&mut g, &BODY);
+    sick(&mut g, parents);
+    sick(&mut g, body);
+    assert!(pays(&mut g, source, "{W}"));
+
+    let (mut g, source) = board(&[&PARENTS]);
+    let elf = put(&mut g, &ELF);
+    sick(&mut g, elf);
+    assert!(pays(&mut g, source, "{W}"));
+    assert!(!pays(&mut g, source, "{2}"));
+    let (mut g, source) = board(&[&DRUM]);
+    let elf = put(&mut g, &ELF);
+    sick(&mut g, elf);
+    assert!(pays(&mut g, source, "{U}"));
+
+    let (mut g, source) = board(&[&PARENTS]);
+    let (one, two) = (put(&mut g, &BODY), put(&mut g, &BODY));
+    g.state.update_obj(one, |o| o.tapped = true);
+    assert!(pays(&mut g, source, "{1}"));
+    g.state.update_obj(two, |o| o.tapped = true);
+    assert!(!pays(&mut g, source, "{1}"), "Parents is its only untapped creature");
+}
+
+/// CR 602.2b, 601.2g-h: a source with {T} in such a cost can't also be the permanent it taps, two such abilities alike share
+/// their permanents, and a source of one may be tapped for another's cost - each permanent spent once. Gene Pollinator taps
+/// any untapped permanent: the land the board pays for is one.
+#[test]
+fn such_costs_share_their_sources_and_alike_abilities_are_one() {
+    // The Pollinator and the land: one; with a Plains, its {W} besides.
+    let (mut g, source) = board(&[&POLLINATOR]);
+    assert!(pays(&mut g, source, "{U}"));
+    assert!(!pays(&mut g, source, "{2}"), "the Pollinator taps itself once");
+    let (mut g, source) = board(&[&POLLINATOR, &PLAINS]);
+    assert!(pays(&mut g, source, "{W}{U}"));
+    assert!(!pays(&mut g, source, "{3}"));
+    // Two Pollinators and the land: three permanents, two for each activation.
+    let (mut g, source) = board(&[&POLLINATOR, &POLLINATOR]);
+    assert!(pays(&mut g, source, "{U}"));
+    assert!(!pays(&mut g, source, "{2}"));
+    // Two Parents and four bodies: six creatures, three activations, of any colors.
+    let (mut g, source) = board(&[&PARENTS, &PARENTS, &BODY, &BODY, &BODY, &BODY]);
+    assert!(pays(&mut g, source, "{W}{U}{B}"));
+    assert!(!pays(&mut g, source, "{4}"));
+    // Parents, a Pollinator, a body, a Plains and the land: the Plains' {W}, the Pollinator tapping the land, Parents tapping
+    // itself and the body.
+    let (mut g, source) = board(&[&PARENTS, &POLLINATOR, &BODY, &PLAINS]);
+    assert!(pays(&mut g, source, "{W}{U}{B}"));
+    assert!(!pays(&mut g, source, "{4}"));
+    // A Drum the Pollinator may tap, and the Pollinator a creature the Drum may: one, and two with a body more.
+    let (mut g, source) = board(&[&DRUM, &POLLINATOR]);
+    assert!(pays(&mut g, source, "{U}"));
+    assert!(!pays(&mut g, source, "{2}"));
+    let (mut g, source) = board(&[&DRUM, &POLLINATOR, &BODY]);
+    assert!(pays(&mut g, source, "{U}{B}"));
+    assert!(!pays(&mut g, source, "{3}"));
+}
+
+/// CR 602.2b, 601.2g-h: a creature with a {T} mana ability and one without {T} (Foraging Wickermaw under Cryptolith Rite) is
+/// tapped once - for its {G}, for Parents' cost or by Urza's ability - while its "{1}: Add {B}" may be activated whatever it was
+/// tapped for. Parents and it make one mana, never two; with a Plains, two (the {1} turning one into {B}), never three.
+#[test]
+fn a_creature_with_a_mana_ability_without_its_tap_is_still_tapped_once() {
+    let (mut g, source) = board(&[&PARENTS, &MIXED]);
+    assert!(pays(&mut g, source, "{G}"));
+    assert!(pays(&mut g, source, "{W}"));
+    assert!(!pays(&mut g, source, "{2}"), "the creature tapped for {{G}} and for Parents both");
+    let (mut g, source) = board(&[&PARENTS, &MIXED, &PLAINS]);
+    assert!(pays(&mut g, source, "{G}{B}"));
+    assert!(pays(&mut g, source, "{W}{U}"));
+    assert!(!pays(&mut g, source, "{3}"));
+    // Urza's tap likewise: its {U} or the creature's {G}, never both.
+    let (mut g, source) = board(&[&URZA, &MIXED]);
+    assert!(pays(&mut g, source, "{U}"));
+    assert!(pays(&mut g, source, "{B}"));
+    assert!(!pays(&mut g, source, "{2}"));
+    // One with no {T} ability is tapped for Parents and still turns the Plains' {W} into {B}.
+    let (mut g, source) = board(&[&PARENTS, &FREE, &PLAINS]);
+    assert!(pays(&mut g, source, "{U}{B}"));
+    assert!(!pays(&mut g, source, "{3}"));
+}
+
+/// CR 601.2g, 602.2: a permanent tapped - for its own {T} mana ability, for a Drum's or Parents' cost, by Urza's ability - may
+/// then be sacrificed for its own mana ("Sacrifice this creature: Add {C}", an Eldrazi Spawn's), the mana abilities activated
+/// in the order the player chooses. An Eldrazi Spawn under Cryptolith Rite makes two; a Spawn and a Drum two; Parents and two
+/// Spawns three; Urza and a Spawn {U} and {C}.
+#[test]
+fn a_permanent_tapped_for_mana_may_then_be_sacrificed_for_mana() {
+    let (mut g, source) = board(&[&SPAWN_RITE]);
+    assert!(pays(&mut g, source, "{G}"));
+    assert!(pays(&mut g, source, "{G}{1}"), "tapped for {{G}}, then sacrificed for {{C}}");
+    assert!(!pays(&mut g, source, "{3}"));
+    let (mut g, source) = board(&[&DRUM, &SPAWN]);
+    assert!(pays(&mut g, source, "{W}{1}"), "the Drum taps the Spawn, then it is sacrificed");
+    assert!(!pays(&mut g, source, "{3}"));
+    let (mut g, source) = board(&[&DRUM, &SPAWN_RITE]);
+    assert!(pays(&mut g, source, "{2}"));
+    assert!(!pays(&mut g, source, "{3}"));
+    let (mut g, source) = board(&[&PARENTS, &SPAWN, &SPAWN]);
+    assert!(pays(&mut g, source, "{W}{2}"));
+    assert!(!pays(&mut g, source, "{4}"));
+    let (mut g, source) = board(&[&URZA, &SPAWN]);
+    assert!(pays(&mut g, source, "{U}{1}"));
+    assert!(!pays(&mut g, source, "{3}"));
+}
+
+/// CR 601.2g: the tap's mana and the sacrifice's after it each keep what their own abilities give them. A land whose {T} adds
+/// {U} only for cumulative upkeep and that may be sacrificed for {B} (Rain of Filth's) pays {U}{B} of an upkeep, not of anything
+/// else; a snow creature a Drum taps and that is then sacrificed for {C} pays {S} and one more, its {C} snow and the Drum's not.
+#[test]
+fn a_tap_and_the_sacrifice_after_it_keep_their_own_restriction_and_snow() {
+    let (mut g, _) = board(&[&RESTRICTED_FILTH]);
+    let a = available(&cx(&mut g), YOU);
+    assert!(a.covers_for(&mana("{U}{B}"), &ManaPayment::CumulativeUpkeep), "tapped for {{U}}, then sacrificed for {{B}}");
+    assert!(!a.covers_for(&mana("{U}{B}"), &ManaPayment::OTHER), "its {{U}} is for upkeep only");
+    assert!(a.covers_for(&mana("{B}"), &ManaPayment::OTHER));
+    assert!(!a.covers_for(&mana("{2}{B}"), &ManaPayment::CumulativeUpkeep));
+    let (mut g, source) = board(&[&DRUM, &SNOW_SPAWN]);
+    assert!(pays(&mut g, source, "{S}{1}"), "the Drum taps it, then it is sacrificed for snow {{C}}");
+    assert!(!pays(&mut g, source, "{S}{S}"), "the Drum's mana is not snow");
+    assert!(!pays(&mut g, source, "{3}"));
+}
+
+/// CR 601.2g, 701.21a: a permanent is sacrificed once - for its own mana or to Ashnod's Altar, not both - though it may be
+/// tapped for mana first. An Eldrazi Spawn and the Altar make two; an Eldrazi Spawn under Cryptolith Rite and the Altar three
+/// (its {T}, then the Altar's {C}{C}); an Elf and the Altar three.
+#[test]
+fn a_permanent_is_sacrificed_once_for_its_own_mana_or_to_an_altar() {
+    let (mut g, source) = board(&[&ALTAR, &SPAWN]);
+    assert!(pays(&mut g, source, "{2}"));
+    assert!(!pays(&mut g, source, "{3}"), "sacrificed to the Altar and for its own {{C}} both");
+    let (mut g, source) = board(&[&ALTAR, &SPAWN_RITE]);
+    assert!(pays(&mut g, source, "{G}{2}"), "tapped for {{G}}, then sacrificed to the Altar");
+    assert!(!pays(&mut g, source, "{4}"));
+    let (mut g, source) = board(&[&ALTAR, &ELF]);
+    assert!(pays(&mut g, source, "{G}{2}"));
+    assert!(!pays(&mut g, source, "{4}"));
+}
+
+/// CR 602.2b: an ability whose cost taps and sacrifices its source ({T}, Sacrifice) needs it untapped: tapped by Urza's
+/// ability first it can't be activated, and activated first there is nothing left to tap. One or the other.
+#[test]
+fn a_tap_and_sacrifice_ability_is_not_made_after_another_tap() {
+    let (mut g, source) = board(&[&URZA, &TAP_SACRIFICE]);
+    assert!(pays(&mut g, source, "{2}"), "its own {{C}}{{C}}");
+    assert!(pays(&mut g, source, "{U}"));
+    assert!(!pays(&mut g, source, "{U}{2}"), "Urza's {{U}} and its {{C}}{{C}} both");
+}

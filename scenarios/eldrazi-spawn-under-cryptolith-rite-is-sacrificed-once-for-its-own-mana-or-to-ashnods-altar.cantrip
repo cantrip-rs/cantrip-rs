@@ -1,0 +1,46 @@
+# An Eldrazi Spawn token under Cryptolith Rite has the Rite's "{T}: Add one mana of any color" and its own "Sacrifice this token:
+# Add {C}"; Ashnod's Altar's "Sacrifice a creature: Add {C}{C}" may sacrifice it instead. It is sacrificed once (CR 701.21a),
+# though it may be tapped first (CR 601.2g): tapped for {G}, then sacrificed to the Altar, it makes three, never four (its own
+# {C} and the Altar's {C}{C} of the one Spawn). So on turn 3, with nothing else to pay with, Hill Giant ({3}{R}) is not offered,
+# and Centaur Courser ({2}{G}) is cast, the Spawn tapped for {G} and then sacrificed to the Altar.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Cryptolith Rite
+Malevolent Rumble
+Ashnod's Altar
+Hill Giant
+Island x4
+Centaur Courser
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cryptolith Rite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Malevolent Rumble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ashnod's Altar.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Hill Giant.Cast(Mana: short)
+Bot1.Hand.Centaur Courser.Cast
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: {T}; Color: Green)
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Eldrazi Spawn Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Centaur Courser.Power = 3
+Bot1.Battlefield.Eldrazi Spawn Token = (absent)

@@ -7578,6 +7578,13 @@ pub struct Available {
     /// Set where `Available::exact` ran out of its steps (`SEARCH_BUDGET`) and answered that a cost might be covered: a guess,
     /// not a judgment, which a question that must not claim more than was judged reads (`attack_total_payable`).
     guessed: std::cell::Cell<bool>,
+    /// The mana abilities whose costs tap other permanents that some `complex` source may be spent for (`Join`), each a
+    /// group of the search whose size its choices decide (`Search::group`). Empty on nearly every board: one whose
+    /// permanents have no other use is counted as it is found.
+    gangs: Vec<Gang>,
+    /// What the sacrifices that may follow a tap make, each once (`Alternative::then`, `source_units`). Empty but where a
+    /// permanent could be tapped and then sacrificed for mana.
+    seconds: Vec<Alternative>,
 }
 
 impl Available {
@@ -7598,11 +7605,41 @@ impl Available {
         for &(_, n) in &self.linked {
             most += n;
         }
+        let made = |a: &Alternative| sum(&a.fixed) + a.k + sum(&a.extra) + a.produced;
         for (alternatives, n) in &self.complex {
-            let one = alternatives.iter().map(|a| sum(&a.fixed) + a.k + sum(&a.extra) + a.produced).max().unwrap_or(0);
+            let one = alternatives.iter().map(|a| made(a) + self.second(a).map_or(0, made)).max().unwrap_or(0);
             most += one * *n;
         }
+        for (i, gang) in self.gangs.iter().enumerate() {
+            let one = gang.makes.iter().map(|a| sum(&a.fixed) + a.k + sum(&a.extra) + a.produced).max().unwrap_or(0);
+            most += one * self.gang_most(i);
+        }
         Some(most)
+    }
+
+    /// The most times gang `i` could be activated (`Gang`): every source that may be spent for it spent so. An upper bound.
+    fn gang_most(&self, i: usize) -> u32 {
+        let (mut tapped, mut sources) = (0u32, 0u32);
+        for (alternatives, n) in &self.complex {
+            if alternatives.iter().any(|a| a.joins == Some(Join::Tapped(i as u32))) {
+                tapped += n;
+            }
+            if alternatives.iter().any(|a| a.joins == Some(Join::Source(i as u32))) {
+                sources += n;
+            }
+        }
+        self.gangs[i].activations(tapped, sources)
+    }
+
+    /// The alternatives the search chooses among (`exact`): every `complex` source's, what each gang's activations make, and
+    /// the sacrifices that follow a tap.
+    fn choosing(&self) -> impl Iterator<Item = &Alternative> {
+        self.complex.iter().flat_map(|(alternatives, _)| alternatives).chain(self.gangs.iter().flat_map(|g| &g.makes)).chain(&self.seconds)
+    }
+
+    /// What the sacrifice after `a` makes, where one follows it (`Alternative::then`).
+    fn second(&self, a: &Alternative) -> Option<&Alternative> {
+        a.then.map(|j| &self.seconds[j as usize])
     }
 }
 
@@ -7682,8 +7719,69 @@ struct Alternative {
     produced: u32,
     /// Its cost has {T} (CR 107.5): it taps its source, as an ability that taps an untapped permanent would.
     tapped: bool,
+    /// Its cost sacrifices its source: it can't then be tapped for the cost judged (CR 601.2g-h), though it may be sacrificed
+    /// once tapped for another cost.
+    sacrificed: bool,
     /// Not mana: the source tapped for the cost being judged (`TapFor`), paying what `Tap` says.
     taps: Option<Tap>,
+    /// Not mana: the source tapped for an activation of a gang's ability, or as its source ({T}) - `Gang`, `Join`.
+    joins: Option<Join>,
+    /// What a sacrifice of its source after it makes besides (`source_units`): an alternative of its own, by its index in
+    /// `Available::seconds` (in `Search::seconds` once its type is chosen), with its own restriction, snow and triggers.
+    then: Option<u32>,
+}
+
+/// What a permanent does for the activations of a mana ability whose cost taps other untapped permanents (`Gang`, the index
+/// its `u32` is): it is one of the permanents tapped for that cost, or the ability's source, tapped by its own {T}.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Join {
+    Tapped(u32),
+    Source(u32),
+}
+
+/// A mana ability whose cost taps other untapped permanents of its controller's besides, at most, its own {T} and mana (CR
+/// 602.2, 605.3a): Supportive Parents' "Tap two untapped creatures you control" (and Baylen's two tokens), activated again for
+/// as long as two more are untapped; Springleaf Drum's "{T}, Tap an untapped creature you control", once for each such source
+/// untapped. Each permanent its cost could tap is a source of its own, one of whose alternatives is being tapped for it
+/// (`Join::Tapped`) - it is then neither tapped for its own mana, nor for the cost judged (convoke), nor by another such cost
+/// (CR 601.2g-h, 602.2b) - and a source with {T} one of whose alternatives is that tap (`Join::Source`): how many activations
+/// a choice of them allows is worked out once that choice is made (`Search::group`), so each permanent is spent once, for one
+/// of its uses. Abilities alike - what they make, how many they tap, their {T}, the permanents they could tap - are one
+/// (two Supportive Parents).
+#[derive(Clone, PartialEq, Eq)]
+struct Gang {
+    /// What one activation could add, as a source's alternatives are.
+    makes: Vec<Alternative>,
+    /// How many other permanents one activation taps.
+    taps: u32,
+    /// Whether one activation taps its source too ({T}): no more activations than sources tapped so.
+    sourced: bool,
+    /// The permanents its cost could tap that nothing else would spend, and the sources ({T}) that nothing else would: sure to
+    /// be spent for it.
+    fodder: u32,
+    sources: u32,
+}
+
+impl Gang {
+    /// How many times it can be activated with `tapped` permanents more tapped for its cost and `sources` more of its sources
+    /// tapped for it: each activation taps `taps` of them, and with {T} one source.
+    fn activations(&self, tapped: u32, sources: u32) -> u32 {
+        let by_taps = (self.fodder + tapped) / self.taps;
+        if self.sourced { by_taps.min(self.sources + sources) } else { by_taps }
+    }
+}
+
+/// The permanents a mana ability's cost taps where they make it a gang's (`Gang`), with whether it has {T}: a cost of tapping
+/// untapped permanents, with {T} or of more than one (one alone, without {T}, is `Repeat::Tap`), and mana, and nothing else.
+fn gang_shape(cost: &Cost) -> Option<(PermanentCost, bool)> {
+    let p = cost.permanents?;
+    (cost.tap_permanents
+        && !p.tapped
+        && p.together.is_none()
+        && (cost.tap || p.count > 1)
+        && cost.mana.x == 0
+        && Cost { permanents: None, tap_permanents: false, tap: true, mana: ManaCost::ZERO, ..*cost }.is_tap_only())
+    .then_some((p, cost.tap))
 }
 
 impl Alternative {
@@ -7701,8 +7799,21 @@ impl Alternative {
             extra: [0; 6],
             produced: 0,
             tapped: true,
+            sacrificed: false,
             taps: Some(colors),
+            joins: None,
+            then: None,
         }
+    }
+
+    /// Whether it spends its source: taps it ({T}, or tapped for the cost judged) or sacrifices it (`source_units`).
+    fn spends(&self) -> bool {
+        self.tapped || self.sacrificed
+    }
+
+    /// The source tapped for a gang's activations (`Join`) rather than making mana.
+    fn joining(join: Join) -> Alternative {
+        Alternative { taps: None, joins: Some(join), ..Alternative::tapping(Tap::Bends) }
     }
 
     /// The mana it adds (before what its tap triggers) with `chosen` the type of its `k`.
@@ -7889,12 +8000,18 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
     // Each source's own mana abilities, kept until the repeatable ones that could tap it are known (`Repeat::Tap`).
     // Kept in one list, each source's a run of it: no list of its own for each source.
     let mut kept: Vec<Alternative> = Vec::new();
-    let mut own: Vec<(ObjectId, usize, usize)> = Vec::new();
+    // With whether its alternatives are more than one choice as they are (`source_units`).
+    let mut own: Vec<(ObjectId, usize, usize, bool)> = Vec::new();
     let mut spent: Vec<ObjectId> = Vec::new();
     // The permanents that may be tapped for the cost (`tap`), with what each pays; and those whose tap is already one
     // alternative of a source's.
     let mut payers: Vec<(ObjectId, Tap)> = Vec::new();
     let mut placed: Vec<ObjectId> = Vec::new();
+    // The mana abilities whose costs tap other permanents (`Gang`), each with the untapped permanents its cost could tap.
+    let mut gangs: Vec<Gang> = Vec::new();
+    let mut tappable: Vec<Vec<ObjectId>> = Vec::new();
+    // What the sacrifices that follow a tap make (`Alternative::then`).
+    let mut seconds: Vec<Alternative> = Vec::new();
     let given = layers::acquisition_possible(cx.cards(), cx.s());
     // The yields of a land's mana ability worked out while a card is played with the mana of lands alone (`worked_out_yields`).
     let mut worked: Vec<[u32; 6]> = Vec::new();
@@ -7907,6 +8024,10 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
         alternatives.clear();
         // Some alternative neither taps nor sacrifices it (Prismite's): it could make that mana and be tapped for the cost.
         let mut keeps = false;
+        // Some mana ability taps or sacrifices it; some sacrifices it without tapping it (an Eldrazi Spawn's): with `keeps`,
+        // whether its alternatives are more than one choice as they are (`source_units`). Read from the abilities, so a source
+        // with none of these pays nothing for it.
+        let (mut spends_it, mut sacrifices_it) = (false, false);
         for (index, ability) in chars.abilities().enumerate() {
             // Asked as the ability it is (CR 607.5): one an effect gave the source reads only its own links.
             let by = if given { cx.link_nth(id, &chars, index) } else { None };
@@ -7980,6 +8101,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                     bent: 0,
                     tap_cap: 0,
                     guessed: Default::default(),
+                    gangs: Vec::new(), seconds: Vec::new(),
                 };
             }
             let mut alternative = Alternative {
@@ -7994,12 +8116,25 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                 extra: [0; 6],
                 produced: 0,
                 tapped: false,
+                sacrificed: def.cost.sacrifice_self,
                 taps: None,
+                joins: None,
+                then: None,
             };
+            spends_it |= def.cost.tap || def.cost.sacrifice_self;
+            sacrifices_it |= def.cost.sacrifice_self && !def.cost.tap;
+            // A cost that taps other permanents (`Gang`): what one activation makes is worked out as a source's alternatives
+            // are, apart from the source's own, and is the gang's; the source's own {T}, where it has one, is its alternative.
+            let gang = gang_shape(&cost);
+            if gang.is_some() && !defer {
+                return available_judged(cx, player, skip, window, true, tap, work_out);
+            }
+            let own_alternatives = gang.map(|_| (std::mem::take(&mut alternatives), keeps));
+            'yields: {
             if worked_out {
                 worked_out_alternatives(&mut alternatives, alternative, &worked, def.cost.tap);
                 keeps |= !def.cost.tap && !def.cost.sacrifice_self;
-                continue;
+                break 'yields;
             }
             if let Some(ManaCapability::FiniteBundles(bundles, _)) = def.mana_capability {
                 for bundle in bundles {
@@ -8018,7 +8153,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                             (each.extra, each.produced, each.extra_snow, each.produced_snow) = tap_triggers(cx, &waiting, id, player, types);
                         }
                         if let Some(repeat) = Repeat::of(&cost, def.colors_from_sacrifice) {
-                            if !defer && matches!(repeat, Repeat::Tap(..)) {
+                            if !defer && matches!(repeat, Repeat::Tap(..) | Repeat::Sacrifice(..)) {
                                 return available_judged(cx, player, skip, window, true, tap, work_out);
                             }
                             repeatable.push((each, id, repeat, by));
@@ -8028,7 +8163,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                     }
                 }
                 keeps |= !def.cost.tap && !def.cost.sacrifice_self;
-                continue;
+                break 'yields;
             }
             // Mana of a type chosen from none is no mana (Thespian's Stage copying Sunken Citadel has no chosen color).
             if alternative.types == 0 {
@@ -8065,7 +8200,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                         alternatives.push(replaced);
                     }
                 }
-                continue;
+                break 'yields;
             }
             // Only a mana ability with {T} in its cost taps the permanent for mana (CR 106.12), and so triggers what waits on
             // a tap.
@@ -8076,34 +8211,53 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                 }
             }
             if let Some(repeat) = Repeat::of(&cost, def.colors_from_sacrifice) {
-                if !defer && matches!(repeat, Repeat::Tap(..)) {
+                // One that taps or sacrifices other permanents shares them with their own abilities: theirs are kept until
+                // it is known (`source_units`).
+                if !defer && matches!(repeat, Repeat::Tap(..) | Repeat::Sacrifice(..)) {
                     return available_judged(cx, player, skip, window, true, tap, work_out);
                 }
                 repeatable.push((alternative, id, repeat, by));
-                continue;
+                break 'yields;
             }
             keeps |= !def.cost.tap && !def.cost.sacrifice_self;
             alternatives.push(alternative);
+            } // 'yields
+            if let (Some((p, sourced)), Some((earlier, kept_before))) = (gang, own_alternatives) {
+                let makes = std::mem::replace(&mut alternatives, earlier);
+                keeps = kept_before;
+                let i = join_gang(cx, player, skip, id, &cost, &p, by, sourced, makes, &mut gangs, &mut tappable);
+                if sourced {
+                    alternatives.push(Alternative::joining(Join::Source(i)));
+                }
+            }
         }
-        // Tapped for the cost, or for its mana: one alternative more of a source whose every mana ability spends it.
+        // Tapped for the cost, or for its mana: one alternative more of a source some of whose mana abilities tap or sacrifice
+        // it - one of those (`source_units`).
         if let Some(colors) = tap.filter(|_| cx.s().obj(id).controller == player).and_then(|t| t.payer(cx, id, &chars)) {
             payers.push((id, colors));
-            if !alternatives.is_empty() && !keeps {
+            if alternatives.iter().any(Alternative::spends) {
                 alternatives.push(Alternative::tapping(colors));
                 placed.push(id);
             }
         }
         if !defer {
-            account(&alternatives, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+            if keeps && spends_it || sacrifices_it {
+                let (spending, free) = source_units(&alternatives, &[], &[], &mut seconds);
+                account(&spending, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+                account(&free, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+            } else {
+                account(&alternatives, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+            }
         } else if !alternatives.is_empty() {
-            own.push((id, kept.len(), kept.len() + alternatives.len()));
+            own.push((id, kept.len(), kept.len() + alternatives.len(), keeps && spends_it || sacrifices_it));
             kept.extend_from_slice(&alternatives);
         }
     }
     // An ability that taps an untapped permanent of its controller's (Urza, Lord High Artificer's "Tap an untapped artifact
     // you control: Add {U}") is activated once for each such permanent, and taps it as the permanent's own {T} would: each
-    // is a source whose alternatives are its own {T} mana abilities and those that could tap it - one of them, never both. A
-    // permanent with a mana ability without {T} keeps that apart, the tap counted on its own.
+    // is a source whose alternatives are its own {T} mana abilities and those that could tap it - one of them, never both -
+    // each then followed by one that sacrifices it (`source_units`). Its mana abilities that neither tap nor sacrifice it are
+    // a source apart; one with only such abilities has the tap counted on its own.
     let taps: Vec<(Alternative, ObjectId, Cost, PermanentCost, Option<Linked>)> = repeatable
         .iter()
         .filter_map(|&(a, source, repeat, by)| match repeat {
@@ -8120,84 +8274,116 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
             .map(|&(a, ..)| a)
             .collect()
     };
-    for &(id, from, to) in &own {
-        let alternatives = &kept[from..to];
-        if !taps.is_empty() && alternatives.iter().all(|a| a.tapped) {
-            let outlets = tapping(id);
-            if !outlets.is_empty() {
-                spent.push(id);
-                let both: Vec<Alternative> = alternatives.iter().copied().chain(outlets).collect();
-                account(&both, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
-                continue;
+    // So, each permanent a gang's cost could tap (`Gang`): one more alternative of it is being tapped for that cost. One with
+    // no other use is sure to be (`sure`).
+    let joining = |target: ObjectId, into: &mut Vec<Alternative>| {
+        for (i, eligible) in tappable.iter().enumerate() {
+            if eligible.contains(&target) {
+                into.push(Alternative::joining(Join::Tapped(i as u32)));
             }
         }
-        account(alternatives, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
-    }
-    if !taps.is_empty() {
-        for target in cx.permanents_of(player) {
-            if skip == Some(target) || own.iter().any(|&(id, from, to)| id == target && kept[from..to].iter().all(|a| a.tapped)) {
-                continue;
-            }
-            let mut outlets = tapping(target);
-            if !outlets.is_empty() {
-                spent.push(target);
-                if let Some(&(_, colors)) = payers.iter().find(|&&(p, _)| p == target && !placed.contains(&p)) {
-                    outlets.push(Alternative::tapping(colors));
-                    placed.push(target);
+    };
+    // A repeatable ability is activated once for each thing its cost spends: each permanent it could sacrifice (Ashnod's
+    // Altar, Krark-Clan Ironworks) has the abilities that could sacrifice it among its alternatives - so one sacrificed to one
+    // is not to another, nor sacrificed for its own mana as well - and each counter it could remove one activation.
+    let sacrificing = |target: ObjectId| -> Vec<Alternative> {
+        repeatable
+            .iter()
+            .filter_map(|&(a, source, repeat, by)| match repeat {
+                Repeat::Sacrifice(cost, p, from_it) if pays_permanents(cx, &cost, &p, &Asker { instance: None, source, controller: player, by, spell: false }, target, Some(CostFor::ManaAbility)) => {
+                    if !from_it {
+                        return Some(a);
+                    }
+                    // The types this land could produce (CR 106.7), not every land's.
+                    let (colors, colorless) = producible_types(cx, target);
+                    let types = colors.0 | if colorless { 1 << Mana::C as u8 } else { 0 };
+                    Some(Alternative { types, k: if types == 0 { 0 } else { a.k }, ..a })
                 }
-                account(&outlets, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+                _ => None,
+            })
+            .collect()
+    };
+    let sacrifices = repeatable.iter().any(|&(_, _, repeat, _)| matches!(repeat, Repeat::Sacrifice(..)));
+    // A source with a mana ability that taps or sacrifices it has the abilities that could tap or sacrifice it otherwise
+    // among the same alternatives (`source_units`): its tap is spent once and its sacrifice once, and a sacrifice may follow
+    // any tap but convoke's.
+    let others = !taps.is_empty() || !gangs.is_empty() || sacrifices;
+    for &(id, from, to, split) in &own {
+        let alternatives = &kept[from..to];
+        let (mut tap_outlets, mut sacrifice_outlets) = (Vec::new(), Vec::new());
+        if others && alternatives.iter().any(Alternative::spends) {
+            tap_outlets = tapping(id);
+            joining(id, &mut tap_outlets);
+            if sacrifices {
+                sacrifice_outlets = sacrificing(id);
+            }
+            if !tap_outlets.is_empty() || !sacrifice_outlets.is_empty() {
+                spent.push(id);
             }
         }
+        if tap_outlets.is_empty() && sacrifice_outlets.is_empty() && !split {
+            if !sure(alternatives, &mut gangs) {
+                account(alternatives, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+            }
+            continue;
+        }
+        let (spending, free) = source_units(alternatives, &tap_outlets, &sacrifice_outlets, &mut seconds);
+        account(&free, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+        if !sure(&spending, &mut gangs) {
+            account(&spending, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+        }
     }
-    // A repeatable ability is activated once for each thing its cost spends: each permanent it could sacrifice is a source of
-    // its own, whose alternatives are the abilities that could sacrifice it - so one sacrificed to one is not to another -
-    // and each counter it could remove one activation. A permanent's own mana abilities are judged apart: it may be tapped
-    // for mana and then sacrificed.
-    if !repeatable.is_empty() {
-        let mut units: Vec<(Vec<Alternative>, u32)> = Vec::new();
+    if others {
         for target in cx.permanents_of(player) {
             // A permanent whose own {T} is in the cost being paid stays to be tapped for it (CR 602.2b, 605.3b).
-            if skip == Some(target) {
+            if skip == Some(target) || own.iter().any(|&(id, from, to, _)| id == target && kept[from..to].iter().any(Alternative::spends)) {
                 continue;
             }
-            let mut outlets: Vec<Alternative> = repeatable
-                .iter()
-                .filter_map(|&(a, source, repeat, by)| match repeat {
-                    Repeat::Sacrifice(cost, p, from_it) if pays_permanents(cx, &cost, &p, &Asker { instance: None, source, controller: player, by, spell: false }, target, Some(CostFor::ManaAbility)) => {
-                        if !from_it {
-                            return Some(a);
-                        }
-                        // The types this land could produce (CR 106.7), not every land's.
-                        let (colors, colorless) = producible_types(cx, target);
-                        let types = colors.0 | if colorless { 1 << Mana::C as u8 } else { 0 };
-                        Some(Alternative { types, k: if types == 0 { 0 } else { a.k }, ..a })
-                    }
-                    _ => None,
-                })
-                .collect();
-            if outlets.is_empty() {
+            let mut tap_outlets = tapping(target);
+            joining(target, &mut tap_outlets);
+            let sacrifice_outlets = if sacrifices { sacrificing(target) } else { Vec::new() };
+            if tap_outlets.is_empty() && sacrifice_outlets.is_empty() {
                 continue;
             }
             spent.push(target);
+            let mut alternatives = Vec::new();
             if let Some(&(_, colors)) = payers.iter().find(|&&(p, _)| p == target && !placed.contains(&p)) {
-                outlets.push(Alternative::tapping(colors));
+                alternatives.push(Alternative::tapping(colors));
                 placed.push(target);
             }
-            match units.iter_mut().find(|(alike, _)| *alike == outlets) {
-                Some((_, n)) => *n += 1,
-                None => units.push((outlets, 1)),
+            let (spending, _) = source_units(&alternatives, &tap_outlets, &sacrifice_outlets, &mut seconds);
+            if !sure(&spending, &mut gangs) {
+                account(&spending, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
             }
         }
-        for &(a, source, repeat, _) in &repeatable {
-            if let Repeat::Counters(kind, each) = repeat {
-                let times = cx.s().obj(source).counters(kind).max(0) as u32 / u32::from(each.max(1));
-                if times > 0 {
-                    units.push((vec![a], times));
-                }
+    }
+    // A gang no source may be chosen for (every permanent it could spend sure to be spent for it) is activated as often as
+    // those allow, counted as any source is; the rest are chosen for in the search (`Search::group`), renumbered.
+    let mut chosen: Vec<Gang> = Vec::new();
+    if !gangs.is_empty() {
+        let mut renumbered: Vec<Option<u32>> = Vec::with_capacity(gangs.len());
+        for (i, gang) in gangs.into_iter().enumerate() {
+            let i = i as u32;
+            if complex.iter().flat_map(|(alternatives, _)| alternatives).any(|a| matches!(a.joins, Some(Join::Tapped(j) | Join::Source(j)) if j == i)) {
+                renumbered.push(Some(chosen.len() as u32));
+                chosen.push(gang);
+            } else {
+                renumbered.push(None);
+                account(&gang.makes, gang.activations(0, 0), &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
             }
         }
-        for (outlets, n) in units {
-            account(&outlets, n, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+        for a in complex.iter_mut().flat_map(|(alternatives, _)| alternatives.iter_mut()) {
+            a.joins = match a.joins {
+                Some(Join::Tapped(j)) => renumbered[j as usize].map(Join::Tapped),
+                Some(Join::Source(j)) => renumbered[j as usize].map(Join::Source),
+                None => None,
+            };
+        }
+    }
+    for &(a, source, repeat, _) in &repeatable {
+        if let Repeat::Counters(kind, each) = repeat {
+            let times = cx.s().obj(source).counters(kind).max(0) as u32 / u32::from(each.max(1));
+            account(&[a], times, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
         }
     }
     // The rest are tapped for the cost: nothing else would spend them.
@@ -8230,6 +8416,102 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
         bent,
         tap_cap: tap.map_or(0, |t| t.bend),
         guessed: Default::default(),
+        gangs: chosen,
+        seconds,
+    }
+}
+
+/// A permanent's own alternatives, `taps` - what other mana abilities could make of its tap (Urza's, a gang's) - and
+/// `sacrifices` - what those that could sacrifice it would make (Ashnod's Altar's, Krark-Clan Ironworks's) - as the sources
+/// the search chooses for (CR 601.2g-h, 602.2b): the first a choice of the uses that spend it, the second its abilities that
+/// neither tap nor sacrifice it (a {T} mana ability and one that costs {1}: Foraging Wickermaw under Cryptolith Rite),
+/// activated whatever it was spent for. Asked only of a permanent whose alternatives need it: another's ability may tap or
+/// sacrifice it, or its own abilities mix those that spend it with those that don't, or one only sacrifices it.
+///
+/// Its tap is spent once: its own {T} abilities, its tap for another's cost, its tap for the cost judged (convoke's,
+/// improvise's, waterbend's: `Alternative::taps`), one of them. So is its sacrifice: an ability of its own that sacrifices it
+/// ("Sacrifice this token: Add {C}", an Eldrazi Spawn's) or another's that sacrifices it, one of them. And a sacrifice may
+/// follow a tap: the uses chosen are a set, payable if some order pays them, and in the order that taps it first and then
+/// sacrifices it both are made, the mana abilities of CR 601.2g in the order the player chooses - a permanent sacrificed first
+/// can't be tapped after, but no set needs that order. Not after convoke's tap, which is paid with the cost, after every mana
+/// ability (CR 601.2h), when a permanent sacrificed for mana is gone; nor after an ability that taps and sacrifices it together
+/// ({T}, Sacrifice), which is both. So each tap a sacrifice may follow is an alternative alone and with each sacrifice after
+/// it (`Alternative::then`): the two manas each as its own ability makes it - its restriction, snow, triggered mana - so every
+/// such pair is one alternative, none left out.
+fn source_units(alternatives: &[Alternative], taps: &[Alternative], sacrifices: &[Alternative], seconds: &mut Vec<Alternative>) -> (Vec<Alternative>, Vec<Alternative>) {
+    let mut spending: Vec<Alternative> =
+        alternatives.iter().copied().filter(Alternative::spends).chain(taps.iter().copied()).chain(sacrifices.iter().copied()).collect();
+    let free: Vec<Alternative> = alternatives.iter().copied().filter(|a| !a.spends()).collect();
+    let after: Vec<Alternative> = alternatives.iter().copied().filter(|a| a.sacrificed && !a.tapped).chain(sacrifices.iter().copied()).collect();
+    if after.is_empty() {
+        return (spending, free);
+    }
+    let first: Vec<Alternative> = alternatives.iter().copied().filter(|a| a.tapped && !a.sacrificed && a.taps.is_none()).chain(taps.iter().copied()).collect();
+    for tap in &first {
+        for &sacrifice in &after {
+            let j = match seconds.iter().position(|s| *s == sacrifice) {
+                Some(j) => j,
+                None => {
+                    seconds.push(sacrifice);
+                    seconds.len() - 1
+                }
+            };
+            let both = Alternative { then: Some(j as u32), ..*tap };
+            if !spending.contains(&both) {
+                spending.push(both);
+            }
+        }
+    }
+    (spending, free)
+}
+
+/// Whether a source whose alternatives are `alternatives` is sure to be spent for a gang (`Gang`), its one use: then counted
+/// with it, one permanent more its cost taps or one source more, and no choice of the search. Not where that use makes mana of
+/// its own besides (a sacrifice after it, `Alternative::then`).
+fn sure(alternatives: &[Alternative], gangs: &mut [Gang]) -> bool {
+    let [only] = alternatives else { return false };
+    if only.fixed != [0; 6] || only.k > 0 || only.then.is_some() {
+        return false;
+    }
+    match only.joins {
+        Some(Join::Tapped(i)) => gangs[i as usize].fodder += 1,
+        Some(Join::Source(i)) => gangs[i as usize].sources += 1,
+        None => return false,
+    }
+    true
+}
+
+/// The gang (`Gang`) an ability of `source` whose cost taps permanents `p` (`gang_shape`) is, by its index in `gangs`, with the
+/// untapped permanents its cost could tap in `tappable` (`skip`'s left out, its {T} in the cost being paid): one alike joined
+/// rather than another added.
+#[allow(clippy::too_many_arguments)]
+fn join_gang(
+    cx: &Cx,
+    player: PlayerId,
+    skip: Option<ObjectId>,
+    source: ObjectId,
+    cost: &Cost,
+    p: &PermanentCost,
+    by: Option<Linked>,
+    sourced: bool,
+    makes: Vec<Alternative>,
+    gangs: &mut Vec<Gang>,
+    tappable: &mut Vec<Vec<ObjectId>>,
+) -> u32 {
+    let asker = Asker { instance: None, source, controller: player, by, spell: false };
+    let eligible: Vec<ObjectId> = cx
+        .permanents_of(player)
+        .into_iter()
+        .filter(|&t| skip != Some(t) && !cx.s().obj(t).tapped && pays_permanents(cx, cost, p, &asker, t, Some(CostFor::ManaAbility)))
+        .collect();
+    let gang = Gang { makes, taps: p.count.max(1), sourced, fodder: 0, sources: 0 };
+    match gangs.iter().zip(tappable.iter()).position(|(g, e)| *g == gang && *e == eligible) {
+        Some(i) => i as u32,
+        None => {
+            gangs.push(gang);
+            tappable.push(eligible);
+            (gangs.len() - 1) as u32
+        }
     }
 }
 
@@ -8282,7 +8564,9 @@ fn account(
     if n == 0 {
         return;
     }
-    if alternatives.iter().any(|a| a.snow || a.extra_snow != [0; 6] || a.produced_snow > 0 || a.cost.snow > 0) {
+    // Snow mana, a source that may be spent for a gang (`Join`), and one sacrificed after a tap (`Alternative::then`), are
+    // chosen for in the search.
+    if alternatives.iter().any(|a| a.snow || a.extra_snow != [0; 6] || a.produced_snow > 0 || a.cost.snow > 0 || a.joins.is_some() || a.then.is_some()) {
         match complex.iter_mut().find(|(alike, _)| alike.as_slice() == alternatives) {
             Some((_, count)) => *count = count.saturating_add(n),
             None => complex.push((alternatives.to_vec(), n)),
@@ -8569,13 +8853,13 @@ impl Available {
     /// Whether some of its restricted mana is limited by the spell's subtypes or colors.
     fn reads_subtypes_or_colors(&self) -> bool {
         self.restricted.iter().any(|(r, ..)| r.reads_subtypes_or_colors())
-            || self.complex.iter().flat_map(|(alternatives, _)| alternatives).any(|a| a.restriction.is_some_and(|r| r.reads_subtypes_or_colors()))
+            || self.choosing().any(|a| a.restriction.is_some_and(|r| r.reads_subtypes_or_colors()))
     }
 
     /// Whether some of its restricted mana is limited by the spell's colors (`ManaRestriction::reads_colors`).
     fn reads_colors(&self) -> bool {
         self.restricted.iter().any(|(r, ..)| r.reads_colors())
-            || self.complex.iter().flat_map(|(alternatives, _)| alternatives).any(|a| a.restriction.is_some_and(|r| r.reads_colors()))
+            || self.choosing().any(|a| a.restriction.is_some_and(|r| r.reads_colors()))
     }
 
     /// Whether `cost` could be paid for `payment` (casting a spell of a kind, activating an ability of a source): the
@@ -8606,7 +8890,7 @@ impl Available {
         // mana for spells of a mana value or greater may pay for it at an X that brings it there (Ashling, Rimebound's
         // mana and a {X}{R} spell), each X costing its {X} symbols more.
         let ManaPayment::Spell { types, subtypes, colors, legendary, mana_value, x, from, commander, card, face_down, x_cost } = *payment else { return false };
-        let complex = self.complex.iter().flat_map(|(alternatives, _)| alternatives).filter_map(|a| a.restriction);
+        let complex = self.choosing().filter_map(|a| a.restriction);
         let Some(most) = self.restricted.iter().map(|&(r, ..)| r).chain(complex).filter_map(|r| r.least_mana_value()).max() else { return false };
         if cost.x == 0 || mana_value >= most as u32 {
             return false;
@@ -8624,7 +8908,7 @@ impl Available {
 
     /// `covers_for` at the cost as it is.
     fn covers_as(&self, cost: &ManaCost, payment: &ManaPayment) -> bool {
-        if !self.complex.is_empty() {
+        if !self.complex.is_empty() || !self.gangs.is_empty() {
             return self.exact(cost, Some(payment));
         }
         let cost = &self.less_taps(cost);
@@ -8650,6 +8934,7 @@ impl Available {
             bent: 0,
             tap_cap: 0,
             guessed: Default::default(),
+            gangs: Vec::new(), seconds: Vec::new(),
         };
         for (r, fixed, flex) in &self.restricted {
             if r.may_pay(payment) {
@@ -8704,18 +8989,20 @@ impl Available {
             return u32::MAX;
         }
         let pays = |r: Option<ManaRestriction>| r.is_none_or(|r| payment.is_some_and(|p| r.may_pay(p)));
+        // What an alternative could pay of it, net of its own cost: nothing where its mana may not.
+        let net = |a: &Alternative| {
+            if !pays(a.restriction) {
+                return 0;
+            }
+            let made = a.fixed.iter().sum::<u32>() + a.k + a.extra.iter().sum::<u32>() + a.extra_snow.iter().sum::<u32>() + a.produced + a.produced_snow;
+            made - a.cost.mana_value().min(made)
+        };
+        let one = |alternatives: &[Alternative]| alternatives.iter().map(|a| net(a) + self.second(a).map_or(0, net)).max().unwrap_or(0);
         let complex: u32 = self
             .complex
             .iter()
-            .map(|(alternatives, n)| {
-                let most = alternatives
-                    .iter()
-                    .filter(|a| pays(a.restriction))
-                    .map(|a| { let made = a.fixed.iter().sum::<u32>() + a.k + a.extra.iter().sum::<u32>() + a.extra_snow.iter().sum::<u32>() + a.produced + a.produced_snow; made - a.cost.mana_value().min(made) })
-                    .max()
-                    .unwrap_or(0);
-                most.saturating_mul(*n)
-            })
+            .map(|(alternatives, n)| one(alternatives).saturating_mul(*n))
+            .chain(self.gangs.iter().enumerate().map(|(i, gang)| one(&gang.makes).saturating_mul(self.gang_most(i))))
             .fold(0u32, u32::saturating_add);
         let snow: u32 = self.snow.iter().filter(|s| pays(s.restriction)).map(|s| s.n).sum();
         let restricted: u32 = self.restricted.iter().filter(|&&(r, ..)| pays(Some(r))).map(|(_, pool, flex)| pool.iter().sum::<u32>() + flex).sum();
@@ -8729,11 +9016,9 @@ impl Available {
         // The types some symbol asks for by name: mana of any other type pays only generic mana, so of the types a source
         // may choose that none asks for, one stands for them all.
         let mut named = cost.hybrid.types();
-        for (alternatives, _) in &self.complex {
-            for a in alternatives {
-                named |= a.cost.hybrid.types();
-                named |= (0..6).filter(|&m| a.cost.symbols[m] > 0).fold(0u8, |t, m| t | 1 << m);
-            }
+        for a in self.choosing() {
+            named |= a.cost.hybrid.types();
+            named |= (0..6).filter(|&m| a.cost.symbols[m] > 0).fold(0u8, |t, m| t | 1 << m);
         }
         named |= (0..6).filter(|&m| cost.symbols[m] > 0).fold(0u8, |t, m| t | 1 << m);
         // The types X's part asks for, where only some may pay it (CR 107.3, 601.2h).
@@ -8745,37 +9030,59 @@ impl Available {
         if as_though {
             named |= named_as_though(&self.as_though, named);
         }
-        // Each source's choices: the ability, and the type of its chosen mana; `None` for leaving it unactivated.
-        let choices: Vec<Vec<Option<(Alternative, Option<usize>)>>> = self
-            .complex
-            .iter()
-            .map(|(alternatives, _)| {
-                let mut out = Vec::new();
-                if alternatives.iter().any(|a| !a.cost.is_zero()) {
-                    out.push(None);
+        // The choices of one ability: the type of its chosen mana.
+        let expand = |a: &Alternative, out: &mut Vec<Option<(Alternative, Option<usize>)>>| {
+            if a.k > 0 {
+                let other = (0..6).find(|&m| a.types & !named & (1 << m) != 0);
+                let types = (0..6).filter(|&m| a.types & named & (1 << m) != 0 || Some(m) == other);
+                if a.combination {
+                    combinations(&types.collect::<Vec<_>>(), a.k, a.fixed, a, out);
+                    return;
                 }
-                for a in alternatives {
-                    if a.k > 0 {
-                        let other = (0..6).find(|&m| a.types & !named & (1 << m) != 0);
-                        let types = (0..6).filter(|&m| a.types & named & (1 << m) != 0 || Some(m) == other);
-                        if a.combination {
-                            combinations(&types.collect::<Vec<_>>(), a.k, a.fixed, a, &mut out);
-                            continue;
+                out.extend(types.map(|m| Some((*a, Some(m)))));
+            } else {
+                out.push(Some((*a, None)));
+            }
+        };
+        // Each source's choices: the ability, and the type of its chosen mana; `None` for leaving it unactivated. Then each
+        // gang's, for each of its activations (`Search::group`). A tap a sacrifice follows (`Alternative::then`) is chosen
+        // with that sacrifice's type too: the sacrifice's mana, its type chosen, is one of `seconds`.
+        let mut seconds: Vec<Alternative> = Vec::new();
+        let mut choices: Vec<Vec<Option<(Alternative, Option<usize>)>>> = Vec::new();
+        for alternatives in self.complex.iter().map(|(alternatives, _)| alternatives.as_slice()).chain(self.gangs.iter().map(|g| g.makes.as_slice())) {
+            let mut out = Vec::new();
+            if alternatives.iter().any(|a| !a.cost.is_zero() || self.second(a).is_some_and(|s| !s.cost.is_zero())) {
+                out.push(None);
+            }
+            for a in alternatives {
+                let Some(second) = self.second(a) else {
+                    expand(a, &mut out);
+                    continue;
+                };
+                let (mut firsts, mut afters) = (Vec::new(), Vec::new());
+                expand(&Alternative { then: None, ..*a }, &mut firsts);
+                expand(second, &mut afters);
+                for after in afters.into_iter().flatten() {
+                    let (s, chosen) = after;
+                    let concrete = Alternative { fixed: s.made(chosen), k: 0, types: 0, combination: false, ..s };
+                    let j = match seconds.iter().position(|c| *c == concrete) {
+                        Some(j) => j,
+                        None => {
+                            seconds.push(concrete);
+                            seconds.len() - 1
                         }
-                        out.extend(types.map(|m| Some((*a, Some(m)))));
-                    } else {
-                        out.push(Some((*a, None)));
-                    }
+                    };
+                    out.extend(firsts.iter().flatten().map(|&(f, chosen)| Some((Alternative { then: Some(j as u32), ..f }, chosen))));
                 }
-                if out.is_empty() {
-                    out.push(None);
-                }
-                out
-            })
-            .collect();
+            }
+            if out.is_empty() {
+                out.push(None);
+            }
+            choices.push(out);
+        }
         // The activations some choice pays for with mana: restricted mana that may not pay the cost might pay for them.
         let mut costed: Vec<ManaPayment> = Vec::new();
-        for a in self.complex.iter().flat_map(|(alternatives, _)| alternatives).filter(|a| !a.cost.is_zero()) {
+        for a in self.choosing().filter(|a| !a.cost.is_zero()) {
             if !costed.contains(&a.source) {
                 costed.push(a.source);
             }
@@ -8785,6 +9092,9 @@ impl Available {
             payment,
             choices: &choices,
             counts: &[],
+            gangs: &self.gangs,
+            first_gang: self.complex.len(),
+            seconds: &seconds,
             // The bound that prunes choices counts mana by its own type (`Search::might`); with mana that may be spent as though
             // it were another type it is no bound, so nothing is pruned and every choice is judged.
             demand: if as_though { [0; 64] } else { demand_by_types(cost) },
@@ -8812,7 +9122,9 @@ impl Available {
                 most
             })
             .collect();
-        let counts: Vec<u32> = self.complex.iter().map(|&(_, n)| n).collect();
+        // A gang's activations: as many as its choices could allow at most, for the bounds (`later`); the choices made say
+        // how many there are (`Search::group`).
+        let counts: Vec<u32> = self.complex.iter().map(|&(_, n)| n).chain((0..self.gangs.len()).map(|i| self.gang_most(i))).collect();
         search.later = vec![[0u32; 128]; choices.len() + 1];
         for g in (0..choices.len()).rev() {
             for i in 0..128 {
@@ -8822,7 +9134,7 @@ impl Available {
         search.counts = &counts;
         let with = self.without_complex();
         let held = search.held(&with);
-        let covered = search.group(0, &Leaf { with, costed: Vec::new(), held });
+        let covered = search.group(0, &Leaf { with, costed: Vec::new(), held, joined: vec![[0; 2]; self.gangs.len()] });
         // Out of steps, it answered that the cost might be covered: a guess (`guessed`).
         if covered && search.budget.get() == 0 {
             self.guessed.set(true);
@@ -8851,6 +9163,7 @@ impl Available {
             bent: self.bent,
             tap_cap: self.tap_cap,
             guessed: Default::default(),
+            gangs: Vec::new(), seconds: Vec::new(),
         }
     }
 
@@ -8859,7 +9172,7 @@ impl Available {
         if self.unknown || cost.mana_value() == 0 {
             return true;
         }
-        if !self.complex.is_empty() {
+        if !self.complex.is_empty() || !self.gangs.is_empty() {
             return self.exact(cost, None);
         }
         self.covers_left(&self.less_taps(cost))
@@ -8965,6 +9278,9 @@ struct Leaf {
     costed: Vec<(Alternative, Option<usize>, u32)>,
     /// What it could make at most of each set of types (`Search::held`, `Search::within`).
     held: [u32; 64],
+    /// For each gang (`Available::gangs`), how many sources the choice spends for it: tapped for its cost, and its sources
+    /// tapped by its {T} (`Join`). Empty with no gang.
+    joined: Vec<[u32; 2]>,
 }
 
 /// How many steps `Available::exact` takes at most - choices weighed and payments tried - before it stops and answers that
@@ -8993,7 +9309,14 @@ struct Search<'a> {
     cost: &'a ManaCost,
     payment: Option<&'a ManaPayment>,
     choices: &'a [Vec<Option<(Alternative, Option<usize>)>>],
+    /// How many sources each group has: for a gang's, the most activations its choices could allow (`Available::gang_most`).
     counts: &'a [u32],
+    /// The gangs, whose groups are the last of `choices`, from `first_gang` on: how many activations each has is what the
+    /// choices before them allow (`Leaf::joined`, `Gang::activations`).
+    gangs: &'a [Gang],
+    first_gang: usize,
+    /// What a sacrifice after a tap makes, its type chosen (`Alternative::then`, as `Available::exact` chose it).
+    seconds: &'a [Alternative],
     /// `demand_by_types` of the cost.
     demand: [u32; 64],
     /// What the activations some choice pays mana for are paid as (`Alternative::source`).
@@ -9029,7 +9352,13 @@ impl Search<'_> {
     /// pay instead.
     fn within(&self, choice: Option<(Alternative, Option<usize>)>, types: u8) -> u32 {
         let Some((a, chosen)) = choice else { return 0 };
-        // Tapped for the cost: {1} of its generic mana, or a symbol of the colors it may pay.
+        // A tap and a sacrifice after it: both manas, each as its own ability makes it.
+        if let Some(j) = a.then {
+            let first = self.within(Some((Alternative { then: None, ..a }, chosen)), types);
+            return first.saturating_add(self.within(Some((self.seconds[j as usize], None)), types));
+        }
+        // Spent for a gang, it makes no mana of its own: the gang's activations are a group of their own. Tapped for the
+        // cost: {1} of its generic mana, or a symbol of the colors it may pay.
         match a.taps {
             Some(Tap::Pays(colors)) => return u32::from(types == 63 || types & colors.0 != 0),
             Some(Tap::Bends) => return u32::from(types == 63),
@@ -9087,7 +9416,12 @@ impl Search<'_> {
         if at == self.choices.len() {
             return self.judge(leaf);
         }
-        self.spread(at, 0, self.counts[at], leaf)
+        // A gang's group: as many activations as the sources chosen for it allow, every group that could spend one chosen.
+        let n = match at.checked_sub(self.first_gang) {
+            Some(g) => self.gangs[g].activations(leaf.joined[g][0], leaf.joined[g][1]),
+            None => self.counts[at],
+        };
+        self.spread(at, 0, n, leaf)
     }
 
     /// Whether some spread of `left` sources of group `at` over its choices from `option` on covers the cost.
@@ -9125,8 +9459,20 @@ impl Search<'_> {
 
     /// `leaf` with `n` sources more making `choice`.
     fn take(&self, leaf: &Leaf, choice: Option<(Alternative, Option<usize>)>, n: u32) -> Leaf {
-        let mut next = Leaf { with: leaf.with.without_complex(), costed: leaf.costed.clone(), held: leaf.held };
+        // A tap and a sacrifice after it: each taken as its own ability is.
+        if let Some((a, chosen)) = choice.filter(|_| n > 0)
+            && let Some(j) = a.then
+        {
+            let first = self.take(leaf, Some((Alternative { then: None, ..a }, chosen)), n);
+            return self.take(&first, Some((self.seconds[j as usize], None)), n);
+        }
+        let mut next = Leaf { with: leaf.with.without_complex(), costed: leaf.costed.clone(), held: leaf.held, joined: leaf.joined.clone() };
         let Some((a, chosen)) = choice.filter(|_| n > 0) else { return next };
+        match a.joins {
+            Some(Join::Tapped(g)) => next.joined[g as usize][0] += n,
+            Some(Join::Source(g)) => next.joined[g as usize][1] += n,
+            None => {}
+        }
         for (types, held) in next.held.iter_mut().enumerate() {
             *held = held.saturating_add(self.within(choice, types as u8).saturating_mul(n));
         }
@@ -21137,10 +21483,11 @@ mod tests {
             bent: 0,
             tap_cap: 0,
             guessed: Default::default(),
+            gangs: Vec::new(), seconds: Vec::new(),
         }
     }
     fn adds(fixed: [u32; 6]) -> Alternative {
-        Alternative { snow: false, extra_snow: [0; 6], produced_snow: 0, fixed, k: 0, types: 0, combination: false, restriction: None, cost: ManaCost::ZERO, source: ManaPayment::OTHER, extra: [0; 6], produced: 0, tapped: false, taps: None }
+        Alternative { snow: false, extra_snow: [0; 6], produced_snow: 0, fixed, k: 0, types: 0, combination: false, restriction: None, cost: ManaCost::ZERO, source: ManaPayment::OTHER, extra: [0; 6], produced: 0, tapped: false, sacrificed: false, taps: None, joins: None, then: None }
     }
     fn one(mana: Mana, n: u32) -> [u32; 6] {
         let mut out = [0; 6];

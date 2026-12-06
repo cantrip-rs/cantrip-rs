@@ -1,0 +1,39 @@
+# Supportive Parents' "Tap two untapped creatures you control: Add one mana of any color" may be activated again for as long as
+# two untapped creatures of Bot1's are left (CR 602.2, 605.3a): with Parents and four Memnites untapped and no land, that is two
+# activations, so Grizzly Bears ({1}{G}) is offered on turn 3 and paid by tapping the Memnites two at a time. Parents stays
+# untapped.
+
+[Bot1 Deck]
+Black Lotus
+Supportive Parents
+Memnite
+Memnite
+Memnite
+Memnite
+Grizzly Bears
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Supportive Parents.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Supportive Parents.Activate(Tap: Memnite#1; Tap: Memnite#2; Color: Green)
+Bot1.Battlefield.Supportive Parents.Activate(Tap: Memnite#3; Tap: Memnite#4; Color: Green)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Memnite; Memnite; Memnite; Memnite; Supportive Parents
+Bot1.Battlefield.Supportive Parents.Tapped = false
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Battlefield.Memnite#3.Tapped = true
+Bot1.Battlefield.Memnite#4.Tapped = true

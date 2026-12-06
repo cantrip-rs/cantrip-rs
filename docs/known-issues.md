@@ -675,16 +675,19 @@ questions until the departed seat is told.
 
 **Notes.** A choice the client offers that cannot be made; the payment takes the cast back (CR 733.1), so no game state is
 wrong. A mana ability whose yield is not stated (Sunken Ruins, X costs, Phyrexian or {2/W} symbols in its cost) makes
-every cost count as payable. Life, energy and sacrifices that several mana abilities would share are judged for each
-alone: three Mana Confluences at 1 or 2 life count as three mana, so Raffine is offered. And the search's time budget
+every cost count as payable. Life and energy that several mana abilities would share are judged for each alone: three
+Mana Confluences at 1 or 2 life count as three mana, so Raffine is offered. So is a permanent sacrificed by a mana ability
+whose cost is more than that one sacrifice - {T}, mana, or more than one permanent ("{T}, Sacrifice a creature: Add ...",
+Phyrexian Tower): it is not shared with the permanent's own uses. One sacrificed by an ability whose cost is that sacrifice alone (Ashnod's Altar, Krark-Clan
+Ironworks, Skirk Prospector) is: sacrificed once, for its own mana or to one of them, and tapped first if it may be
+(`actions::source_units`). And the search's time budget
 falls back to offering the cast where the mana is hard to judge (about 1 ms of search: several Caverns of Souls and
 Chromatic Stars under two Mana Flares with a Black Lotus), as the walk over the target announcements a cost change could
 read does past `ANNOUNCEMENT_BUDGET` (`some_cast`): only where a cost change tells apart the candidates of a slot of many
 targets among more than a dozen (one that reads each target, as "{1} less for each target you control" does), since
 candidates no change tells apart are judged by how many of them there are (Fireball). A kicker's
 or optional cost's parts other than mana are left out of that judgment, which may offer a kicked announcement whose
-life or other cost then can't be paid. A permanent Urza, Lord High Artificer could tap that also has a mana ability
-without {T} counts Urza's tap apart from its own abilities, as if both could be used (`available_without`, `Repeat::Tap`).
+life or other cost then can't be paid.
 
 The filter lands now share this unstated yield: `lands::filter_two` (Sunken Ruins, Mystic Gate, Fetid Heath, Cascade
 Bluffs, Fire-Lit Thicket, Flooded Grove, Graven Cairns, Rugged Prairie, Twilight Mire, Wooded Bastion) and Cascading

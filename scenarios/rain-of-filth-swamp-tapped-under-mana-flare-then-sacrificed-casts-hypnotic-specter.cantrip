@@ -1,0 +1,42 @@
+# Mana Flare and Rain of Filth. The Swamp, tapped for {B}, adds {B} more by Mana Flare's triggered mana ability (CR 605.1b,
+# 605.4a), and then, sacrificed by the ability Rain of Filth gave it, {B} again: {B}{B}{B}, Hypnotic Specter's {1}{B}{B} - the
+# mana abilities activated while paying in the order the player chooses, the tap first (CR 601.2g). So the Specter is offered
+# with that Swamp the only land.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mana Flare
+Rain of Filth
+Swamp
+Hypnotic Specter
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mana Flare.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rain of Filth.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Hand.Hypnotic Specter.Cast
+Bot1.Battlefield.Swamp.Activate(Ability: {T})
+Bot1.Battlefield.Swamp.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hypnotic Specter.Power = 2
+Bot1.Battlefield.Swamp = (absent)

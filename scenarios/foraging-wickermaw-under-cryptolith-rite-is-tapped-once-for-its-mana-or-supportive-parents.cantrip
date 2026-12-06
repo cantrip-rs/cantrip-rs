@@ -1,0 +1,36 @@
+# Foraging Wickermaw under Cryptolith Rite has the Rite's "{T}: Add one mana of any color" and its own "{1}: Add one mana of
+# any color"; Supportive Parents, cast this turn, can't use the Rite's {T} (CR 302.6) but may be tapped for its own cost. The
+# Wickermaw is tapped once - for the Rite's mana, or with Parents for Parents' (CR 601.2g-h, 602.2b) - so Bot1 can make one
+# mana at most, and Grizzly Bears ({1}{G}) is not offered on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Cryptolith Rite
+Foraging Wickermaw
+Supportive Parents
+Grizzly Bears
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cryptolith Rite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Foraging Wickermaw.Cast
+Bot1.Arrange(Island | )
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Supportive Parents.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Supportive Parents.Tapped = false

@@ -1,0 +1,45 @@
+# An Eldrazi Spawn token's "Sacrifice this token: Add {C}" is a mana ability, activated before the cost is paid (CR 601.2g);
+# convoke's creatures are tapped as the cost is paid, after (CR 601.2h, 702.51a): a Spawn sacrificed for {C} is gone and can't
+# also convoke. With the Spawn, an Ornithopter and one Plains, Conclave Tribunal ({3}{W}, convoke) would need four - the
+# Plains, the Spawn's {C} and both creatures convoking - so it is not offered on turn 3. With a second Plains played it is,
+# the Spawn and the Ornithopter convoking.
+
+[Bot1 Deck]
+Black Lotus
+Malevolent Rumble
+Ornithopter
+Conclave Tribunal
+Plains
+Plains
+Plains x18
+
+[Bot2 Deck]
+Island
+Sol Ring
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Malevolent Rumble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Conclave Tribunal.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Conclave Tribunal.Cast(Convoke: Eldrazi Spawn Token, Ornithopter)
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Island
+Exile = Sol Ring
+Bot1.Battlefield.Eldrazi Spawn Token.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true

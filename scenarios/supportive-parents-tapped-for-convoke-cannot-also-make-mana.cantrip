@@ -1,0 +1,42 @@
+# A creature tapped for Supportive Parents' "Tap two untapped creatures you control: Add one mana of any color" can't then be
+# tapped to convoke, nor one that convoked be tapped for Parents (CR 601.2g-h, 702.51a): with Parents and a Memnite Bot1's
+# only creatures and one Plains, Conclave Tribunal ({3}{W}, convoke) would need four - the Plains, and both creatures convoking
+# and Parents' mana besides - so it is not offered on turn 3. With a second Plains played it is, the two creatures convoking.
+
+[Bot1 Deck]
+Black Lotus
+Supportive Parents
+Memnite
+Conclave Tribunal
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island
+Sol Ring
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Supportive Parents.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Plains.Play
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Conclave Tribunal.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Conclave Tribunal.Cast(Convoke: Supportive Parents, Memnite)
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Island
+Exile = Sol Ring
+Bot1.Battlefield.Supportive Parents.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true

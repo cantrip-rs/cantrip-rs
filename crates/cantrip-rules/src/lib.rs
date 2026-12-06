@@ -325,6 +325,8 @@ mod player_hexproof_from_tests;
 mod mana_cost_change_tests;
 #[cfg(test)]
 mod mana_replacement_tests;
+#[cfg(test)]
+mod tap_cost_mana_tests;
 
 #[cfg(test)]
 mod mana_producible_tests;
