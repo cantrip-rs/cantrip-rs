@@ -3815,7 +3815,7 @@ impl<'s> Run<'s> {
             // {C} for an Ancient Tomb's {C}{C}, Contamination's {B} for a Forest's {G}.
             AbilityDef::Activated(d) if d.is_mana_ability() && d.adds.total() > 0 => {
                 let mana = color.map_or(Mana::C, |c| c.mana());
-                match cantrip_engine::replaced_mana_yields(g, g.state.obj(source).controller, source, option.index) {
+                match cantrip_engine::replaced_mana_yields(&cantrip_engine::Advice::new(g), g.state.obj(source).controller, source, option.index) {
                     Some(yields) => yields.iter().any(|(_, outcomes)| outcomes.iter().any(|o| o.get(mana) > 0)),
                     None => d.adds.get(mana) > 0,
                 }

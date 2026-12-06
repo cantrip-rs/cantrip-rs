@@ -935,7 +935,7 @@ caption is right. A fix builds the sentence with its spaces.
 | Pri-2 | Open | host / client | 2026-10-25, review of the as-cast cost changes |
 
 **Notes.** What the engine offers and what a cast is paid with read the spell the card would be on the stack (CR
-601.3e, 601.2f). The menu's cost figures - `cast_costs`, `cast_total` and `alternative_cast_total`, read by
+601.3e, 601.2f). The menu's cost figures - `option_costs` and `cast_total`, read by
 `crates/cantrip-host/src/prompt.rs` - still read the card where it is, so a reduction that applies only to the spell
 (Herald's Horn with Arcane Adaptation, on an opponent's card you cast) shows the unreduced figure on the row. No
 implemented card combination reaches it. A fix reads those helpers through the same `AsSpell` judgement.

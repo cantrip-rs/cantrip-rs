@@ -2549,7 +2549,12 @@ public sealed class ActionOptionMessage
     [Key(11)]
     public string Description { get; set; } = string.Empty;
 
-    /// <summary>For an activation: life it costs.</summary>
+    /// <summary>
+    /// For a cast or an activation: the life it pays whatever is announced (CR 118.3, 119.4) - its cost's own, what every
+    /// cast owes besides, and what the cost changes in play add (War Room's, CR 118.8, 601.2f), the least of the candidates'
+    /// where the changes read the target announced with it. Not what is chosen as it is announced (Phyrexian symbols paid with
+    /// life, "Pay X life", a choice among ways of paying), so the life paid may be more, never less (docs/host-protocol.md).
+    /// </summary>
     [Key(12)]
     public int LifeCost { get; set; }
 

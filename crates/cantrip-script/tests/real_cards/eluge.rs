@@ -251,7 +251,7 @@ fn eluges_reduction_counts_no_flooded_permanent_that_is_no_land() {
             let Some(&opt) = game.state.zone(Zone::hand(PlayerId(0))).iter().find(|&&c| game.name(c) == "Probe Opt") else {
                 panic!("no Opt on turn {}: hand {:?}, graveyard {:?}", game.state.turn.number, game.state.zone(Zone::hand(PlayerId(0))).iter().map(|&c| game.name(c)).collect::<Vec<_>>(), game.state.zone(Zone::graveyard(PlayerId(0))).iter().map(|&c| game.name(c)).collect::<Vec<_>>())
             };
-            let total = cast_total(game, PlayerId(0), &ActionOption::on(ActionKind::CastSpell, opt, 0)).map_or(5, |(_, total, _)| total.mana_value());
+            let total = cast_total(&Advice::new(game), PlayerId(0), &ActionOption::on(ActionKind::CastSpell, opt, 0)).map_or(5, |(_, total, _)| total.mana_value());
             if totals.last() != Some(&total) {
                 totals.push(total);
             }
@@ -303,7 +303,7 @@ fn eluges_reduction_past_255_flooded_lands_takes_generic_mana_and_hybrid_symbols
         if mine && game.state.turn.number == 3 && matches!(request.kind, RequestKind::Priority { .. }) {
             let total = |name: &str| {
                 let card = *game.state.zone(Zone::hand(PlayerId(0))).iter().find(|&&c| game.name(c) == name).expect("in hand");
-                cast_total(&game, PlayerId(0), &ActionOption::on(ActionKind::CastSpell, card, 0)).expect("a total").1.mana_value()
+                cast_total(&Advice::new(&game), PlayerId(0), &ActionOption::on(ActionKind::CastSpell, card, 0)).expect("a total").1.mana_value()
             };
             totals = Some((total("Probe Spring"), total("Probe Expansion")));
             break;

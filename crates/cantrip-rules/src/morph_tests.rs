@@ -1229,7 +1229,7 @@ fn the_turn_up_row_says_what_the_reduced_cost_is() {
     let option = turn_up_option(&mut g, permanent, TurnUp::Disguise);
     assert!(option.is_none(), "nothing in the pool pays for it");
     let ability = g.chars(permanent).abilities().position(|a| g.cards.turn_up(a) == Some(TurnUp::Disguise)).expect("the turn-up ability");
-    assert_eq!(crate::special_action_costs(&g, YOU, permanent, ability as u8), Some(mana("{1}{W}")));
+    assert_eq!(crate::special_action_costs(&crate::Advice::new(&g), YOU, permanent, ability as u8), Some(mana("{1}{W}")));
 }
 
 /// CR 708.2a: put onto the battlefield face down neither manifested nor cloaked (`FaceDown::Bare`: Yarus, Roar of the Old

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_engine::{Game, Setup, replaced_mana_yields};
+use cantrip_engine::{Advice, Game, Setup, replaced_mana_yields};
 
 fn you_tap(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::ManaProduction(m) if m.player == asker.controller)
@@ -24,7 +24,7 @@ fn replacement_row_includes_both_unicorn_bundles() {
     let reflection = game.state.push_obj(Obj::new(table.find("Probe Mana Reflection").unwrap(), player, Zone::BATTLEFIELD));
     game.state.zone_push(Zone::BATTLEFIELD, reflection);
     game.state.see_statics();
-    let rows = replaced_mana_yields(&game, player, unicorn, 0).expect("replacement changes the output");
+    let rows = replaced_mana_yields(&Advice::new(&game), player, unicorn, 0).expect("replacement changes the output");
     let outputs = &rows[0].1;
     assert_eq!(outputs.len(), 2, "the row offers exactly two alternatives: {outputs:?}");
     assert!(outputs.iter().any(|m| m.get(Mana::U) == 2 && m.get(Mana::C) == 0), "missing doubled {{U}} choice: {outputs:?}");

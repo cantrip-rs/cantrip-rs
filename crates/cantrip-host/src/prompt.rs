@@ -129,7 +129,10 @@ fn cost_text_of(cost: &Cost, name: &str) -> String {
     parts.join(", ")
 }
 
-fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> ActionOptionMessage {
+/// An option of a prompt as the wire's: what it costs is the engine's (`option_costs`), asked of the prompt's one advice
+/// copy (`Advice`), which every option of it shares.
+fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) -> ActionOptionMessage {
+    let game = advice.game;
     let source = o.source.map(|s| handles.handle(s)).unwrap_or(ViewHandle::NONE);
     let mut m = ActionOptionMessage::new(action_kind_view(o.kind), source);
     m.ability_index = i32::from(o.index);
@@ -212,10 +215,10 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
             m.description = players_own_text(game, asked, ability, about);
             m.cost_text = cost_text_of(&d.cost, name);
             // The plot action a rule gives for the top card of the library costs that card's mana cost, changes included.
-            if let Some(cost) = own_special_action_cost(game, asked, o.index) {
+            if let Some(cost) = own_special_action_cost(advice, asked, o.index) {
                 m.cost_text = cost.to_string();
             }
-            m.life_cost = i32::try_from(d.cost.life).unwrap_or(i32::MAX);
+            m.life_cost = i32::try_from(option_costs(advice, asked, o).life).unwrap_or(i32::MAX);
             for mana in Mana::ALL.into_iter().filter(|_| o.mana.is_none()) {
                 for _ in 0..d.adds.get(mana) {
                     m.produces.push(mana_view(mana));
@@ -254,7 +257,17 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
             // itself, beside the way's text, unless that text already names a cost ("Flashback {1}").
             // Whoever is asked casts it: a card in an opponent's exile cast under a permission is not its owner's cast.
             let asked = game.pending().map_or(game.state.turn.priority, |r| r.player);
-            if let Some(cost) = granted_cast_cost(game, asked, o) {
+            // What it costs, as the cast reckons it (`option_costs`): the cost of the way it is cast by, the totals the cost
+            // changes make, the life it pays.
+            let costs = option_costs(advice, asked, o);
+            let total = costs.total.map(|(total, _)| total).unwrap_or(costs.base);
+            // A way that casts without paying the mana cost (CR 118.9), whose X is 0 (CR 107.3b), is marked so,
+            // and its row says what it comes to with the cost changes in play before any target ({0}, or {1} under Thalia).
+            let granted = costs.paid.filter(|_| o.paid_by.is_none()).map(|way| (way, total));
+            // An alternative cost a static ability gives (CR 118.9): "without paying its mana cost" (Omniscience, Dracogenesis) is
+            // marked so; one in mana ({W}{U}{B}{R}{G} rather than the mana cost) is its cost. Either says what it comes to.
+            let alternative = costs.paid.filter(|_| o.paid_by.is_some()).map(|paid| (paid, total));
+            if let Some((cost, _)) = granted {
                 let text = cost_text_of(&cost, def.name);
                 if granted_face.is_some() {
                     m.cost_text = text;
@@ -262,13 +275,6 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
                     m.description = if m.description.is_empty() { text } else { format!("{} {text}", m.description) };
                 }
             }
-            let player = asked;
-            // A way that casts without paying the mana cost (CR 118.9), whose X is 0 (CR 107.3b), is marked so,
-            // and its row says what it comes to with the cost changes in play before any target ({0}, or {1} under Thalia).
-            let granted = granted_cast_total(game, player, o);
-            // An alternative cost a static ability gives (CR 118.9): "without paying its mana cost" (Omniscience, Dracogenesis) is
-            // marked so; one in mana ({W}{U}{B}{R}{G} rather than the mana cost) is its cost. Either says what it comes to.
-            let alternative = alternative_cast_total(game, player, o);
             let cost = if let Some((paid, total)) = alternative {
                 // Rooftop Storm's {0} is nothing paid as well; a face whose own cost is {0} is cast the same either way. Energy
                 // paid instead (Primal Prayers' {E}) is a cost, so no cast for nothing: the row's words say it.
@@ -306,29 +312,31 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
             };
             m.tapped_after_mana = way.is_some_and(|c| c.permanents.is_some_and(|p| p.tapped));
             // Paid in life rather than its mana cost (CR 118.9, 119.4: Inside Information, Bolas's Citadel): the life is the
-            // cost the row shows and the seats weigh, and no mana cost, which is not paid; an X in it is 0 (CR 107.3).
-            if let Some(life) = life_for_cast(game, game.cards, asked, o) {
-                m.life_cost = i32::from(life);
+            // cost the row shows, and no mana cost, which is not paid; an X in it is 0 (CR 107.3).
+            let for_life = costs.for_life;
+            if let Some(life) = for_life {
                 m.cost_text = format!("for {life} life");
                 m.has_x = false;
             }
+            // The life the cast costs, as the engine knows it before it is announced: that life, the way's (Snuff Out's), its
+            // additional cost's (Fumarole's) and what the cost changes add (Terror of the Peaks's).
+            m.life_cost = i32::try_from(costs.life).unwrap_or(i32::MAX);
             // A cost that depends on the target it is cast with (CR 601.2c, 601.2f): the row says what the cast costs with
-            // each candidate, where that is not what it costs otherwise - mana, and life a change adds (CR 118.8).
-            let mut by_target = false;
-            if (o.index == 0 || granted.is_some() || alternative.is_some()) && o.targets_required == 1 && !o.target_candidates.is_empty() {
-                let costs = cast_costs(game, player, o, &o.target_candidates);
-                if costs.iter().any(|&(c, life)| c != cost || life > 0) {
-                    let each = costs_by_target(game, &o.target_candidates, &costs);
-                    m.description = if m.description.is_empty() { format!("costs {each}") } else { format!("{} (costs {each})", m.description) };
-                    by_target = true;
-                }
+            // each candidate, where that is not what it costs otherwise - mana, and the whole of the life it pays, its own with
+            // what a change adds (CR 118.8).
+            let by_target = !costs.each.is_empty();
+            if by_target {
+                let each = costs_by_target(game, &o.target_candidates, &costs.each);
+                m.description = if m.description.is_empty() { format!("costs {each}") } else { format!("{} (costs {each})", m.description) };
             }
             // A total the cost changes in play make other than the cost it is cast for (CR 601.2f: Thalia's tax, Helm of
             // Awakening's discount, Trinisphere's three): the row says it, so the cast says what it costs before it is paid.
+            // One for a cost another object gives is its cost text, above.
             if !by_target
-                && m.life_cost == 0
-                && let Some((base, total, life)) = cast_total(game, player, o)
-                && (total != base || life > 0)
+                && for_life.is_none()
+                && costs.paid.is_none()
+                && let Some((total, life)) = costs.total
+                && (total != costs.base || life > costs.own_life)
             {
                 let total = if life > 0 { format!("{total} and {life} life") } else { total.to_string() };
                 m.description = if m.description.is_empty() { format!("costs {total}") } else { format!("{} (costs {total})", m.description) };
@@ -339,30 +347,30 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
             let ability_ref = game.chars(src).abilities().nth(o.index as usize);
             let ability = ability_ref.map(|a| game.cards.ability(a));
             if let Some(AbilityDef::Activated(d)) = ability {
-                // An alternative cost is paid rather than the whole activation cost, its life too (CR 118.9, 602.2b).
-                let life = if o.paid_by.is_some() { 0 } else { turn_up_way.map_or(d.cost.life, |w| w.turn_up.life) };
+                // What it costs, as the activation reckons it (`option_costs`): the life it pays as known before it is
+                // announced - its own, none for an alternative cost paid rather than its whole cost (CR 118.9, 602.2b), a morph
+                // cost's for turning it face up, and what the cost changes add (War Room's, CR 118.8, 601.2f) - and the totals
+                // those changes make.
+                let asked = game.pending().map_or(game.state.turn.priority, |r| r.player);
+                let costs = option_costs(advice, asked, o);
+                let life = costs.life;
                 m.life_cost = i32::try_from(life).unwrap_or(i32::MAX);
                 // A cost that returns tapped permanents, chosen once the mana is paid (CR 602.2b, 601.2g-h: Urban Retreat).
                 m.tapped_after_mana = !d.is_mana_ability() && d.cost.permanents.is_some_and(|p| p.tapped);
                 // A special action whose cost a static ability changes (CR 116.2k, 118.7: "plotting cards from your hand costs
                 // {2} less"): the row says what it costs now, which its printed text does not.
                 if d.special_action
-                    && let Some(cost) = special_action_costs(game, game.state.obj(src).controller, src, o.index)
+                    && let Some(cost) = special_action_costs(advice, game.state.obj(src).controller, src, o.index)
                 {
                     m.description = format!("{} (costs {cost})", m.description);
                 }
-                // What the row's total is told apart from: the ability's mana cost, or for an activation for an alternative
-                // cost another permanent gives (`paid_by`), that cost, paid rather than its whole cost (CR 118.9, 602.2b).
-                let printed = match o.paid_by {
-                    Some(g) => activation_alternative(game, game.state.obj(src).controller, src, o.index, g),
-                    None => Some(d.cost.mana),
-                };
-                // A changed total for an ability whose cost no target decides (CR 601.2f by way of 602.2b).
-                // Mana abilities below also expose the payable cost and any life it adds, and annotate their row once.
-                if !d.special_action && !d.is_mana_ability() && !(o.targets_required == 1 && !o.target_candidates.is_empty()) {
-                    let player = game.state.obj(src).controller;
-                    if let Some(&(total, life)) = activation_costs(game, player, src, o.index, &[Target::None], o.paid_by).first()
-                        && (Some(total) != printed || life > 0)
+                // A changed total for an ability whose cost no target decides (CR 601.2f by way of 602.2b), told apart from the
+                // cost it starts from: the ability's mana cost, or for an activation for an alternative cost another permanent
+                // gives (`paid_by`), that cost, paid rather than its whole cost (CR 118.9, 602.2b). Mana abilities below also
+                // expose the payable cost and any life it adds, and annotate their row once.
+                if !d.special_action && !d.is_mana_ability() {
+                    if let Some((total, life)) = costs.total
+                        && (total != costs.base || life > costs.own_life)
                     {
                         let total = if life > 0 { format!("{total} and {life} life") } else { total.to_string() };
                         m.description = if m.description.is_empty() { format!("costs {total}") } else { format!("{} (costs {total})", m.description) };
@@ -377,7 +385,7 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
                     // What it adds as the replacement effects on a tap for mana leave it (CR 106.12b), where any would change
                     // it and the row can say it; else what it lists.
                     let player = game.state.obj(src).controller;
-                    let yields = replaced_mana_yields(game, player, src, o.index);
+                    let yields = replaced_mana_yields(advice, player, src, o.index);
                     let replaced = yields.as_deref().and_then(row_yield);
                     let bundles = match d.mana_capability {
                         Some(ManaCapability::FiniteBundles(bundles, _)) => Some(yields.as_ref().map_or_else(
@@ -431,13 +439,11 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
                     if !o.color_choices.is_empty() {
                         m.produces_of_any_one_color = wire(any);
                     }
-                    let mut cost = d.cost;
+                    let mut cost = Cost { life, ..d.cost };
                     // A mana ability has no alternative cost (`activated_options` offers none for one).
-                    if let Some(&(total, life)) = activation_costs(game, player, src, o.index, &[], None).first() {
+                    if let Some((total, whole_life)) = costs.total {
                         cost.mana = total;
-                        cost.life += life;
-                        m.life_cost = i32::try_from(cost.life).unwrap_or(i32::MAX);
-                        if cost.mana != d.cost.mana || life > 0 {
+                        if cost.mana != d.cost.mana || whole_life > costs.own_life {
                             let total = if cost.life > 0 { format!("{total} and {} life", cost.life) } else { total.to_string() };
                             m.description = format!("{} (costs {total})", m.description);
                         }
@@ -449,14 +455,11 @@ fn option_message(game: &Game, handles: &mut HandleSpace, o: &ActionOption) -> A
                         m.targets_required = 0;
                         return m;
                     }
-                } else if o.targets_required == 1 && !o.target_candidates.is_empty() {
+                } else if !costs.each.is_empty() {
                     // A cost that depends on the target it is announced with (CR 601.2c, 601.2f, 602.2b): the row says what
-                    // the activation costs with each candidate, where that is not the printed cost.
-                    let player = game.state.obj(src).controller;
-                    let costs = activation_costs(game, player, src, o.index, &o.target_candidates, o.paid_by);
-                    if costs.iter().any(|&(c, life)| Some(c) != printed || life > 0) {
-                        m.description = format!("{} (costs {})", m.description, costs_by_target(game, &o.target_candidates, &costs));
-                    }
+                    // the activation costs with each candidate - its mana, and the whole of the life it pays - where that is not
+                    // the cost it starts from.
+                    m.description = format!("{} (costs {})", m.description, costs_by_target(game, &o.target_candidates, &costs.each));
                 }
             }
             m.target_candidates = candidates;
@@ -548,11 +551,11 @@ fn costs_by_target(game: &Game, candidates: &[Target], costs: &[(ManaCost, u32)]
     each.join(", ")
 }
 
-fn options_messages(game: &Game, handles: &mut HandleSpace, options: &[ActionOption]) -> Vec<ActionOptionMessage> {
+fn options_messages(advice: &Advice, handles: &mut HandleSpace, options: &[ActionOption]) -> Vec<ActionOptionMessage> {
     options
         .iter()
         .enumerate()
-        .map(|(i, o)| ActionOptionMessage { option_id: i as i32 + 1, ..option_message(game, handles, o) })
+        .map(|(i, o)| ActionOptionMessage { option_id: i as i32 + 1, ..option_message(advice, handles, o) })
         .collect()
 }
 
@@ -1128,6 +1131,8 @@ fn pays_for(game: &Game, source: ObjectId) -> &'static str {
 
 /// The prompt a request is, and whether the seat may give the announcement up.
 pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Result<(PromptPayload, bool), String> {
+    // One copy of the game, at most, for the advice every option of the prompt asks (`Advice`).
+    let advice = Advice::new(game);
     let player = seat(request.player);
     let opening = game.state.agenda.last().is_some_and(|f| f.kind == FrameKind::Opening);
     let payload = match &request.kind {
@@ -1140,19 +1145,19 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             }).collect(),
         }),
         RequestKind::Priority { options } => {
-            PromptPayload::PriorityPromptMessage(PriorityPrompt { player, options: options_messages(game, handles, options) })
+            PromptPayload::PriorityPromptMessage(PriorityPrompt { player, options: options_messages(&advice, handles, options) })
         }
         RequestKind::ActivateManaAbility { source, options } => PromptPayload::ActivateManaAbilityPromptMessage(ActivateManaAbilityPrompt {
             player,
             source: source_handle(game, handles, *source),
-            options: options_messages(game, handles, options),
+            options: options_messages(&advice, handles, options),
         }),
         RequestKind::PayCosts { source, total, remaining, options, mana_abilities, announcing, x, most, least, loyalty, attackers, blockers, life, governs, assist, x_cost } => {
             let def = game.cards.get(game.state.obj(*source).card);
             let kicker = def.kicker;
             let spends_no_mana = game.chars(*source).has(Keyword::CantSpendManaToCast);
             // "You may sacrifice any number of ... This spell costs {1} less for each" (CR 601.2b): what the number announced is.
-            let sacrifices = if *announcing { sacrifices_for_reduction(game, *source, request.player) } else { None };
+            let sacrifices = if *announcing { sacrifices_for_reduction(&advice, *source, request.player) } else { None };
             PromptPayload::PayCostsPromptMessage(PayCostsPrompt {
                 player,
                 spell: source_handle(game, handles, *source),
@@ -1163,7 +1168,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 remaining_colored: remaining_colored(remaining),
                 remaining_colorless: wire(remaining.symbols[Mana::C as usize]),
                 remaining_hybrid: remaining_hybrid(remaining),
-                options: options_messages(game, handles, options),
+                options: options_messages(&advice, handles, options),
                 mana_abilities: *mana_abilities,
                 has_x: total.x > 0 || (*announcing && kicker.is_some()),
                 x: wire(*x),
@@ -1187,7 +1192,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                     // An X paid in mana: the most the mana at hand could pay for, with the total the cast or activation
                     // would lock in at each X - the cost changes applied (CR 601.2f) - and split between X and the rest as
                     // the payment splits it where only some mana may pay X (`most_affordable_x`).
-                    most_affordable_x(game, request.player, *source, paid, *least, *most).map_or(-1, wire)
+                    most_affordable_x(&advice, request.player, *source, paid, *least, *most).map_or(-1, wire)
                 } else {
                     -1
                 },
@@ -1220,7 +1225,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             remaining_generic: wire(remaining.generic),
             remaining_colored: remaining_colored(remaining),
             remaining_hybrid: remaining_hybrid(remaining),
-            options: options_messages(game, handles, options),
+            options: options_messages(&advice, handles, options),
             verb: question.verb.into(),
             life: i32::try_from(*life).unwrap_or(i32::MAX),
             life_short: !*life_payable,
@@ -2072,14 +2077,14 @@ mod tests {
         let source = game.state.push_obj(Obj::new(cards.id_of(&SOURCE), player, Zone::BATTLEFIELD));
         game.state.zone_push(Zone::BATTLEFIELD, source);
         let option = ActionOption::on(ActionKind::ActivateAbility, source, 0);
-        let message = option_message(&game, &mut HandleSpace::new(), &option);
+        let message = option_message(&Advice::new(&game), &mut HandleSpace::new(), &option);
         assert_eq!(message.produces_alternatives.len(), 2);
         assert_eq!(message.produces_alternatives[0].len(), 1);
         assert_eq!(message.produces_alternatives[1].len(), 2);
         let modifier = game.state.push_obj(Obj::new(cards.id_of(&REPLACEMENT), player, Zone::BATTLEFIELD));
         game.state.zone_push(Zone::BATTLEFIELD, modifier);
         game.state.see_statics();
-        let message = option_message(&game, &mut HandleSpace::new(), &option);
+        let message = option_message(&Advice::new(&game), &mut HandleSpace::new(), &option);
         assert_eq!(message.produces_alternatives[0].len(), 2);
         assert_eq!(message.produces_alternatives[1].len(), 4);
         assert_eq!(message.produces.len(), 2);
@@ -2108,14 +2113,14 @@ mod tests {
         };
         let source = put(&SOURCE); put(&MODIFIER);
         let option = ActionOption::on(ActionKind::ActivateAbility, source, 0);
-        let message = option_message(&game, &mut HandleSpace::new(), &option);
+        let message = option_message(&Advice::new(&game), &mut HandleSpace::new(), &option);
         assert_eq!(message.cost_text, "{1}, {T}, Pay 3 life");
         assert_eq!(message.life_cost, 3);
         assert!(message.description.contains("costs {1} and 3 life"));
         let modifier = game.state.battlefield()[1];
         game.state.zone_remove(Zone::BATTLEFIELD, modifier);
         game.state.see_statics();
-        let message = option_message(&game, &mut HandleSpace::new(), &option);
+        let message = option_message(&Advice::new(&game), &mut HandleSpace::new(), &option);
         assert_eq!(message.cost_text, "{2}, {T}");
         assert_eq!(message.life_cost, 0);
         assert!(!message.description.contains("(costs"));
@@ -2162,7 +2167,7 @@ mod tests {
                 option.target_candidates = vec![Target::Object(bear)];
                 option.targets_required = 1;
             }
-            option_message(&game, &mut HandleSpace::new(), &option).description
+            option_message(&Advice::new(&game), &mut HandleSpace::new(), &option).description
         };
         // Its own cost, {3} and the tax: {4}.
         assert!(row(0, None).contains("costs {4}"), "{}", row(0, None));
@@ -2198,7 +2203,7 @@ mod tests {
         let think = put("Think Twice", Zone::graveyard(me));
         let giant = put("Bonecrusher Giant", Zone::exile(me));
         game.state.update_obj(giant, |o| o.on_adventure = Some(me));
-        let row = |game: &Game, card: ObjectId, index: u8| option_message(game, &mut HandleSpace::new(), &ActionOption::on(ActionKind::CastSpell, card, index)).description;
+        let row = |game: &Game, card: ObjectId, index: u8| option_message(&Advice::new(game), &mut HandleSpace::new(), &ActionOption::on(ActionKind::CastSpell, card, index)).description;
         // Nothing changes either cost: no total said.
         assert!(!row(&game, think, 1).contains("costs"), "{}", row(&game, think, 1));
         assert!(!row(&game, giant, 0).contains("costs"), "{}", row(&game, giant, 0));
@@ -2207,6 +2212,214 @@ mod tests {
         game.state.see_statics();
         assert!(row(&game, think, 1).contains("costs {3}{U}"), "{}", row(&game, think, 1));
         assert!(row(&game, giant, 0).contains("costs {3}{R}"), "{}", row(&game, giant, 0));
+    }
+
+    /// #3859: an activation's `LifeCost` is the life its activation pays (`option_costs`), the life its own cost change adds
+    /// included (CR 118.8, 601.2f by way of 602.2b): War Room's draw under a five-color commander costs {3} and 5 life, and its
+    /// row says 5, as its description does; its mana ability costs none.
+    #[test]
+    fn war_rooms_draw_carries_the_life_its_cost_change_adds() {
+        let cards = cantrip_engine::cards();
+        let card = |name: &str| cards.find(name).expect(name);
+        let islands = vec![card("Island"); 20];
+        let mut game = Game::new(cards, &Setup {
+            decks: vec![islands.clone(), islands],
+            commanders: vec![vec![card("Kenrith, the Returned King")], vec![card("Kytheon, Hero of Akros")]],
+            commander: true,
+            shuffle: false,
+            ..Default::default()
+        });
+        let me = game.state.turn.priority;
+        let room = game.state.push_obj(Obj::new(card("War Room"), me, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, room);
+        game.state.see_statics();
+        let row = |index: u8| option_message(&Advice::new(&game), &mut HandleSpace::new(), &ActionOption::on(ActionKind::ActivateAbility, room, index));
+        let draw = row(1);
+        assert_eq!(draw.life_cost, 5);
+        assert!(draw.description.contains("costs {3} and 5 life"), "{}", draw.description);
+        assert_eq!(row(0).life_cost, 0, "{{T}}: Add {{C}} costs no life");
+    }
+
+    /// A cast's `LifeCost` is the life the cast pays whatever is announced (`option_costs`): the life of the way it is cast by
+    /// (Snuff Out's "Pay 4 life", CR 118.9) and of its additional cost (Fumarole's "pay 3 life", CR 118.8), none for a mana
+    /// cost; and the life a cost change adds (CR 118.8, 601.2f), once the one target it reads is announced (CR 601.2c):
+    /// Terror of the Peaks's 3 for a spell aimed at it, beside the spell's own life, and the least of what the candidates make
+    /// it where they differ - the row says each.
+    #[test]
+    fn a_cast_row_carries_its_own_life_and_the_life_a_cost_change_adds() {
+        let (mut game, _) = game_with(&[]);
+        let (cards, me) = (game.cards, PlayerId(0));
+        let them = game.state.opponents(me).next().expect("an opponent");
+        let put = |game: &mut Game, name: &str, owner: PlayerId, zone: Zone| {
+            let id = game.state.push_obj(Obj::new(cards.find(name).expect(name), owner, zone));
+            game.state.zone_push(zone, id);
+            id
+        };
+        let fumarole = put(&mut game, "Fumarole", me, Zone::hand(me));
+        let snuff = put(&mut game, "Snuff Out", me, Zone::hand(me));
+        let bolt = put(&mut game, "Lightning Bolt", me, Zone::hand(me));
+        let bears = put(&mut game, "Grizzly Bears", them, Zone::BATTLEFIELD);
+        game.state.see_statics();
+        let life = |game: &Game, card: ObjectId, index: u8, candidates: &[ObjectId]| {
+            let mut option = ActionOption::on(ActionKind::CastSpell, card, index);
+            option.target_candidates = candidates.iter().map(|&id| Target::Object(id)).collect();
+            option.targets_required = u32::from(!candidates.is_empty());
+            option_message(&Advice::new(game), &mut HandleSpace::new(), &option).life_cost
+        };
+        assert_eq!(life(&game, fumarole, 0, &[]), 3, "Fumarole's additional cost");
+        assert_eq!(life(&game, snuff, 1, &[bears]), 4, "Snuff Out cast for its alternative cost");
+        assert_eq!(life(&game, snuff, 0, &[bears]), 0, "Snuff Out cast for its mana cost");
+        assert_eq!(life(&game, bolt, 0, &[bears]), 0, "no life anywhere");
+        // An opponent's Terror of the Peaks: 3 life more for a spell that targets it.
+        let terror = put(&mut game, "Terror of the Peaks", them, Zone::BATTLEFIELD);
+        game.state.see_statics();
+        assert_eq!(life(&game, bolt, 0, &[terror]), 3);
+        assert_eq!(life(&game, snuff, 1, &[terror]), 7, "the way's 4 and the change's 3");
+        assert_eq!(life(&game, snuff, 1, &[terror, bears]), 4, "the least of the candidates'");
+        // The row says what the cast pays with each candidate, the way's own 4 life with the 3 the change adds: 7 at Terror,
+        // 4 at the Bears.
+        let mut option = ActionOption::on(ActionKind::CastSpell, snuff, 1);
+        option.target_candidates = vec![Target::Object(terror), Target::Object(bears)];
+        option.targets_required = 1;
+        let row = option_message(&Advice::new(&game), &mut HandleSpace::new(), &option).description;
+        assert!(row.contains("{0} and 7 life targeting Terror of the Peaks, {0} and 4 life targeting Grizzly Bears"), "{row}");
+        assert_eq!(life(&game, fumarole, 0, &[]), 3, "targets chosen as it is cast are not known yet");
+    }
+
+    /// An activation with life of its own whose cost a change raises by the target it is announced with (CR 601.2c, 601.2f by
+    /// way of 602.2b): its row says what it pays with each candidate, its own 2 life with the 3 the change adds aimed at the
+    /// guarded creature, and its `LifeCost` the least of them.
+    #[test]
+    fn an_activation_row_says_its_own_life_with_what_a_change_adds_for_each_target() {
+        fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> { Ok(()) }
+        fn a_creature(q: &dyn Query, _: &Asker, t: Target) -> bool {
+            matches!(t, Target::Object(id) if q.is_on_battlefield(id) && q.chars(id).is(CardType::Creature))
+        }
+        fn guarded(_: &dyn Query, source: ObjectId, _: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {
+            let aimed = matches!(costed, Costed::Ability(..)) && targets.contains(&Target::Object(source));
+            if aimed { CostDelta::life(3) } else { CostDelta::NONE }
+        }
+        static SOURCE: CardDef = CardDef {
+            name: "Life row source", types: TypeSet::of(&[CardType::Artifact]),
+            abilities: &[ability(Cost { life: 2, ..Cost::mana(mana("{1}")) }, nothing, "{1}, Pay 2 life: Nothing happens to target creature.")
+                .targets(&[target(a_creature)])],
+            ..CardDef::BLANK
+        };
+        static GUARDED: CardDef = CardDef {
+            name: "Life row guard", types: TypeSet::of(&[CardType::Creature]), power: Some(1), toughness: Some(1), cost_changes: &[guarded],
+            ..CardDef::BLANK
+        };
+        static BEAR: CardDef = CardDef { name: "Life row bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&SOURCE, &GUARDED, &BEAR])));
+        let mut game = Game::new(cards, &Setup { decks: vec![Vec::new(), Vec::new()], ..Setup::default() });
+        let me = game.state.seats().next().unwrap();
+        let mut put = |def| {
+            let id = game.state.push_obj(Obj::new(cards.id_of(def), me, Zone::BATTLEFIELD));
+            game.state.zone_push(Zone::BATTLEFIELD, id); game.state.see_statics(); id
+        };
+        let (source, guard, bear) = (put(&SOURCE), put(&GUARDED), put(&BEAR));
+        let mut option = ActionOption::on(ActionKind::ActivateAbility, source, 0);
+        option.target_candidates = vec![Target::Object(guard), Target::Object(bear)];
+        option.targets_required = 1;
+        let message = option_message(&Advice::new(&game), &mut HandleSpace::new(), &option);
+        assert!(
+            message.description.contains("{1} and 5 life targeting Life row guard, {1} and 2 life targeting Life row bear"),
+            "{}",
+            message.description
+        );
+        assert_eq!(message.life_cost, 2);
+    }
+
+    /// An option whose cost has no life part and that nothing in play could change says 0, and the cost changes are not asked:
+    /// a card that changes costs only does so on the battlefield, and the guard is the game's, never the card table's.
+    #[test]
+    fn an_option_with_no_life_asks_no_cost_change() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        static ASKED: AtomicUsize = AtomicUsize::new(0);
+        fn counted(_: &dyn Query, _: ObjectId, _: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+            ASKED.fetch_add(1, Ordering::Relaxed);
+            CostDelta::NONE
+        }
+        fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> { Ok(()) }
+        static SOURCE: CardDef = CardDef {
+            name: "Lifeless row source", types: TypeSet::of(&[CardType::Artifact]),
+            abilities: &[ability(cost("{1}"), nothing, "{1}: Nothing.")], ..CardDef::BLANK
+        };
+        static COUNTER: CardDef = CardDef { name: "Lifeless row counter", types: TypeSet::of(&[CardType::Artifact]), cost_changes: &[counted], ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&SOURCE, &COUNTER])));
+        let mut game = Game::new(cards, &Setup { decks: vec![Vec::new(), Vec::new()], ..Setup::default() });
+        let me = game.state.seats().next().unwrap();
+        let source = game.state.push_obj(Obj::new(cards.id_of(&SOURCE), me, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, source);
+        let counter = game.state.push_obj(Obj::new(cards.id_of(&COUNTER), me, Zone::hand(me)));
+        game.state.zone_push(Zone::hand(me), counter);
+        game.state.see_statics();
+        let option = ActionOption::on(ActionKind::ActivateAbility, source, 0);
+        let copies = advice_copies();
+        assert_eq!(option_costs(&Advice::new(&game), me, &option).life, 0);
+        assert_eq!(ASKED.load(Ordering::Relaxed), 0, "nothing in play changes costs: no change is asked");
+        assert_eq!(advice_copies(), copies, "and no copy of the game is made");
+        // On the battlefield it is asked, and adds no life.
+        let in_play = game.state.push_obj(Obj::new(cards.id_of(&COUNTER), me, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, in_play);
+        game.state.see_statics();
+        assert_eq!(option_costs(&Advice::new(&game), me, &option).life, 0);
+        assert!(ASKED.load(Ordering::Relaxed) > 0, "a cost changer in play is asked");
+    }
+
+    /// A prompt's options share one copy of the game for what they ask of a frame's view (`Advice`): with Thalia, Guardian of
+    /// Thraben and War Room in play - a change to spells' costs and one to an ability's own - a priority prompt with casts,
+    /// activations and mana abilities copies the game once, its rows saying what each costs; with no cost changer, not at all.
+    #[test]
+    fn a_prompt_copies_the_game_at_most_once() {
+        let cards = cantrip_engine::cards();
+        let card = |name: &str| cards.find(name).expect(name);
+        let islands = vec![card("Island"); 20];
+        let mut game = Game::new(cards, &Setup {
+            decks: vec![islands.clone(), islands],
+            commanders: vec![vec![card("Kenrith, the Returned King")], vec![card("Kytheon, Hero of Akros")]],
+            commander: true,
+            shuffle: false,
+            ..Default::default()
+        });
+        let me = game.state.turn.priority;
+        let put = |game: &mut Game, name: &str, zone: Zone| {
+            let id = game.state.push_obj(Obj::new(card(name), me, zone));
+            game.state.zone_push(zone, id);
+            id
+        };
+        let hand: Vec<ObjectId> = ["Lightning Bolt", "Fumarole", "Snuff Out", "Grizzly Bears"].iter().map(|n| put(&mut game, n, Zone::hand(me))).collect();
+        let lands: Vec<ObjectId> = (0..3).map(|_| put(&mut game, "Island", Zone::BATTLEFIELD)).collect();
+        game.state.see_statics();
+        let mut options: Vec<ActionOption> = hand.iter().map(|&c| ActionOption::on(ActionKind::CastSpell, c, 0)).collect();
+        options.push(ActionOption::on(ActionKind::CastSpell, hand[2], 1));
+        options.extend(lands.iter().map(|&l| ActionOption::on(ActionKind::ActivateAbility, l, 0)));
+        let rows_of = |game: &Game, options: &[ActionOption]| {
+            let request = Request { id: 1, player: me, may_cancel: false, words: None, kind: RequestKind::Priority { options: options.to_vec() } };
+            let before = advice_copies();
+            let (payload, _) = prompt(game, &request, &mut HandleSpace::new()).expect("a prompt");
+            let PromptPayload::PriorityPromptMessage(p) = payload else { panic!("a priority prompt") };
+            (advice_copies() - before, p.options)
+        };
+        // No cost changer in play: the rows ask nothing of a copy, and say the life their costs ask.
+        let (copies, rows) = rows_of(&game, &options);
+        assert_eq!(copies, 0, "no copy without a cost changer");
+        assert_eq!(rows.iter().map(|r| r.life_cost).collect::<Vec<_>>(), [0, 3, 0, 0, 4, 0, 0, 0]);
+        // War Room's own change is in play: one copy, and its draw says its 5 life.
+        let room = put(&mut game, "War Room", Zone::BATTLEFIELD);
+        game.state.see_statics();
+        options.push(ActionOption::on(ActionKind::ActivateAbility, room, 0));
+        options.push(ActionOption::on(ActionKind::ActivateAbility, room, 1));
+        let (copies, rows) = rows_of(&game, &options);
+        assert_eq!(copies, 1, "one copy for every row");
+        assert_eq!(rows.iter().map(|r| r.life_cost).collect::<Vec<_>>(), [0, 3, 0, 0, 4, 0, 0, 0, 0, 5]);
+        // Thalia taxes the noncreature spells: still one copy.
+        put(&mut game, "Thalia, Guardian of Thraben", Zone::BATTLEFIELD);
+        game.state.see_statics();
+        let (copies, rows) = rows_of(&game, &options);
+        assert_eq!(copies, 1, "one copy for every row");
+        assert!(rows[0].description.contains("costs {1}{R}"), "{}", rows[0].description);
+        assert!(!rows[3].description.contains("costs"), "a creature spell is not taxed: {}", rows[3].description);
     }
 
     /// A payment says what it pays for: a spell being cast (CR 601.2a: on the stack from the start), an activated ability of

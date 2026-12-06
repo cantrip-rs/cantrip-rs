@@ -1,7 +1,8 @@
 # Browser
 # What the client shows of a total cost the cost changes in play make (CR 601.2f): under Bot1's Trinisphere, Force of Will's
 # card menu offers its mana cost, {3}{U}{U}, which Trinisphere leaves as it is, and its alternative cost, whose row says it
-# costs {3} now - three mana besides the life and the blue card, which its text does not say. Bot1 casts it that way in
+# costs {3} and 1 life now with the one spell it could target - three mana besides the life and the blue card, which its text
+# does not say. Bot1 casts it that way in
 # response to Bot2's Duress, from four blue floated: one is left. The untapped Island makes the mana cost payable too, so both
 # casts are offered and the click opens the menu.
 
@@ -46,7 +47,7 @@ Bot1.Battlefield.Mox Sapphire#2.Activate
 Bot1.Battlefield.Mox Sapphire#3.Activate
 Bot1.Battlefield.Mox Sapphire#4.Activate
 Bot1.Hand.Force of Will.Cast(Duress; Ability: exile a blue card)
-? Client.Bot1.Menu = Cast Force of Will...; Cast Force of Will — Pay 1 life, exile a blue card from your hand (costs {3})...
+? Client.Bot1.Menu = Cast Force of Will...; Cast Force of Will — Pay 1 life, exile a blue card from your hand (costs {3} and 1 life targeting Duress)...
 Bot1.Choose(Brainstorm)
 ? Bot1.Mana = {U}
 

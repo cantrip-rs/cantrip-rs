@@ -122,6 +122,21 @@ take one again at the same position: the client's bots remember an action taken 
 alone until an event arrives (`Cantrip.Client.TakenBack`), and the web page says on its dock that it was taken back, and
 why as far as it knows (`TakenBack.CameBack`, `PaymentWords.TakenBack`), so the click does not look as if it did nothing.
 
+**An option's cost fields.** `LifeCost`, on a cast or an activation (a player's own special action and turning a permanent
+face up included), is the life the action pays whatever is announced, as the engine reckons it from the parts the payment
+pays (`cantrip_rules::option_costs`, #3859): the cost's own life - an activation's (none for an alternative cost paid rather
+than it, CR 118.9), a morph cost's, the way a spell is cast by (Snuff Out's "Pay 4 life"), life equal to the mana value a
+permission names (Bolas's Citadel), what every cast owes besides (Fumarole's additional "pay 3 life") - and the life the cost
+changes in play add (CR 118.8, 601.2f: War Room's own, Terror of the Peaks's). Where those changes read the one target
+announced with the action, it is the least its candidates make it (the `Description` says each); what is still to be chosen as
+the action is announced is not in it - Phyrexian symbols paid with life, "Pay X life", a choice among ways of paying (Redirect
+Lightning's "pay 5 life or pay {2}"), an optional cost or a kicker - so the life paid may be more than `LifeCost`, never less.
+The web page's take-back line reads it ("its 5 life is more than your 4"). `CostText` is a mana ability's whole cost as
+changed (its mana and its life), a cast's where its row shows one (a face's, a granted way's, one for life); a changed total
+for anything else is in the `Description` ("(costs {3} and 5 life)", or with each target candidate where the total depends on it), its life there the whole of
+what the action pays, the cost's own and what the changes add (Snuff Out's way at Terror of the Peaks: "{0} and 7 life"). `HasX` is the cost's
+{X} as printed. `MaxX`, `DamageToController` and `LifeGained` are not set by the native host.
+
 **Auto-mana is the seat's to say.** A pay-costs prompt with `ManaAbilities` is the chance to activate mana abilities before
 a cost is paid (CR 601.2g), for every payment that has one - a cast, an activation, a cost to attack or block, a special
 action's - and `ConfirmCasting` closes it. A `TakeActionAnswer` to a priority prompt says with `ManualMana` whether the seat

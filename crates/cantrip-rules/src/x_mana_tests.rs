@@ -268,7 +268,7 @@ fn spend(g: &mut Game, r: &Request, mana: Mana) -> Request {
 /// The most X the announcement `r` says the mana at hand could pay for (`most_affordable_x`), as the host sends it.
 fn most_x(g: &Game, r: &Request) -> Option<u32> {
     let RequestKind::PayCosts { source, x_cost, least, most, .. } = &r.kind else { panic!("expected the announcement, got {:?}", r.kind) };
-    most_affordable_x(g, YOU, *source, x_cost.as_deref().expect("an X paid in mana"), *least, *most)
+    most_affordable_x(&crate::actions::Advice::new(g), YOU, *source, x_cost.as_deref().expect("an X paid in mana"), *least, *most)
 }
 
 /// Drain's cost with X announced as `x`.

@@ -1383,7 +1383,7 @@ fn every_way_a_permanent_gives_is_a_cast_of_its_own_with_its_own_terms() {
         assert_eq!(options.iter().filter(|o| by(o) == Some(g)).count(), 1);
     }
     let first = options.iter().find(|o| by(o) == Some(grantors[0])).unwrap();
-    assert_eq!(cantrip_rules::granted_cast_cost(&game, ME, first).map(|c| c.life), Some(1));
+    assert_eq!(cantrip_rules::granted_cast_cost(&cantrip_rules::Advice::new(&game), ME, first).map(|c| c.life), Some(1));
     let last = options.iter().find(|o| by(o) == Some(grantors[8])).unwrap().clone();
     take(&mut game, &last);
     resolve(&mut game);

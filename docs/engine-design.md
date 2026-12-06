@@ -2239,8 +2239,11 @@ alternative cost of no mana (Force of Will's) comes to three like any other. A c
 to, and the least comes after a sacrifice for each and `way_covered`'s emerge and harmonize reductions. The host's row for a cast says what the total comes to whenever the changes in play make it other than the
 cost it is cast for (`cast_total`: "(costs {3})"), as it does for a cost that depends on the target - from wherever the
 card is cast: a hand, the command zone with the commander tax (CR 903.8), a graveyard, exile or the top of a library by the
-rules or a permission, from the base the offer gives it (`route_cast_base`: what the permission names instead, its
-"costs {N} more" and its additional mana).
+rules or a permission, from the cost the cast itself starts from (`cast_parts`: what the option is made by and the cost of
+its way, read by the same `cast_made_by` and `cast_way_costs` the cast pays by - what the permission names instead, its
+"costs {N} more" and its additional costs). The rows of one prompt ask all of this of one copy of the game (`Advice`), made
+only where some row needs a frame's view, and their costs come from one call each (`option_costs`): the totals the changes
+make and the life the action pays (`LifeCost`, #3859).
 
 A static ability that forbids casting spells with certain qualities ("noncreature spells with mana value 4 or greater can't
 be cast", Gaddock Teeg) is `CardDef::spell_rules` (`SpellRule`, CR 101.2, 601.3). Each cast the rules would offer is judged on

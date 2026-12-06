@@ -849,6 +849,8 @@ pub struct ActionOptionMessage {
     pub max_x: i32,
     /// For an activation: how the ability reads, cost and all. For showing; never parsed by a client.
     pub description: String,
+    /// For a cast or an activation: the life it pays whatever is announced, as the engine reckons it
+    /// (`cantrip_rules::option_costs`): its cost's own and what the cost changes in play add (CR 118.8, 601.2f).
     pub life_cost: i32,
     pub damage_to_controller: i32,
     pub color_choices: Vec<ColorView>,
