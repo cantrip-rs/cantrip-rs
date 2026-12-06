@@ -1,8 +1,9 @@
 # War Room at a table: with a five-color commander the draw costs {3} and 5 life (CR 118.8, 601.2f by way of 602.2b), and
 # Bot1 is at 4 with {W}{W}{W} already in the pool. The pool covers the {3}, but the 5 life is paid after the mana abilities
 # (CR 601.2g-h), so the window to activate them stays open, and the page says so truly: the mana is covered, the 5 life is
-# more than the 4 Bot1 has, a mana ability that gains life may be activated first, and Done takes War Room back. Bot1
-# clicks The Great Henge ("{T}: Add {G}{G}. You gain 2 life."), goes to 6, and pays the 5, leaving 1.
+# more than the 4 Bot1 has, a mana ability that gains life may be activated first, and Done takes the activation back
+# (CR 602.2, 733.1: what is undone is the activation, not War Room, which stays where it is). Bot1 clicks The Great Henge
+# ("{T}: Add {G}{G}. You gain 2 life."), goes to 6, and pays the 5, leaving 1.
 # Browser: click War Room's draw, read the open window's caption, then click The Great Henge.
 # Browser
 
@@ -50,7 +51,7 @@ Bot1.Battlefield.Black Lotus.Activate(Color: White)
 ? Bot1.Life = 4
 Bot1.Battlefield.War Room.Activate(Ability: {3})
 ? Client.Bot1.Prompt.Title = Pay for War Room
-? Client.Bot1.Prompt.Detail = your pool covers {3}  ·  the 5 life is more than your 4  ·  activate a mana ability that gains life first  ·  Done takes War Room back
+? Client.Bot1.Prompt.Detail = your pool covers {3}  ·  the 5 life is more than your 4  ·  activate a mana ability that gains life first  ·  Done takes the activation back
 Bot1.Battlefield.The Great Henge.Activate
 Bot1.Pass
 Bot2.Pass
