@@ -112,6 +112,7 @@ fn label_name(game: &Game, l: &Label) -> String {
         Label::WayExtra(a, n) => format!("WayExtra:{}:{}:{n}", name(a.card), a.index),
         Label::Face(c) => format!("Face:{}", name(c)),
         Label::Miracle(m) => format!("Miracle:{}:{}:{}", name(m.card), name(m.granter), m.index),
+        Label::TargetSlot(text, held, c, words) => format!("TargetSlot:{text}:{held:?}:{}:{words:?}", name(c)),
         ref other => format!("{other:?}"),
     }
 }

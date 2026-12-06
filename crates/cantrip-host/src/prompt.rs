@@ -1457,8 +1457,9 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                         // Both halves at once, for both mana costs (CR 702.102a, 702.102c).
                         Label::Fused(card) => format!("Fuse: both halves {}", game.cards.get(*card).cost),
                         Label::Miracle(m) => miracle_label(game, *m),
-                        // The slot's text and what it holds now, so two slots worded alike are told apart.
-                        Label::TargetSlot(text, held) => format!("{text}: {}", target_words(game, *held)),
+                        // The slot's text, in the words of the spell or ability whose target it is (CR 612.1, 113.7a), and
+                        // what it holds now, so two slots worded alike are told apart.
+                        Label::TargetSlot(_, held, ..) => format!("{}: {}", label_text_in(game.cards, l), target_words(game, *held)),
                         // Which permission casts it now (CR 601.3): only its own has the permanent it becomes sacrificed at the
                         // next cleanup step (`CardDef::untimely_cleanup_rider`).
                         Label::CastPermission { own: true, .. } => "By its own permission: the permanent it becomes is sacrificed at the beginning of the next cleanup step".into(),
@@ -3079,7 +3080,10 @@ mod tests {
                 count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new(),
             },
         };
-        let request = modes(renamed, vec![Label::TargetSlot("target creature", Target::Object(renamed)), Label::TargetSlot("target spell", Target::Object(renamed))]);
+        let request = modes(renamed, vec![
+            Label::TargetSlot("target creature", Target::Object(renamed), printed, Words::NONE),
+            Label::TargetSlot("target spell", Target::Object(renamed), printed, Words::NONE),
+        ]);
         let PromptPayload::ChooseModesPromptMessage(p) = prompt(&game, &request, &mut handles).expect("a prompt").0 else { panic!("modes") };
         assert_eq!(p.modes, ["target creature: Renamed permanent", "target spell: Renamed permanent"]);
         assert_eq!(p.detail, "That target becomes Renamed permanent");

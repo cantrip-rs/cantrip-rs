@@ -338,7 +338,10 @@ the words of the text it comes from; a hint in a keyword's own words is `Replace
 are a modal spell's or ability's modes and the ways of paying a cost its own text names (`Label::in_asking_words`: a
 mode, an additional or activation cost's choice, an alternative way to cast it): the choice of modes is shown in the
 words of the text asking (a triggered ability's as it is put on the stack, CR 113.7a), and a spell's chosen modes on the
-stack in its words now (Black Market Connections' Shapeshifter shown a Goblin, Pyroblast's blue shown green).
+stack in its words now (Black Market Connections' Shapeshifter shown a Goblin, Pyroblast's blue shown green). A target
+slot's label asked by a change of targets (which of two instances of "target" holding the same object changes to
+Spellskite, `Label::TargetSlot`) is shown in the words of the spell or ability whose target it is, never the question's
+source's: a spell's own now, an ability's as it was put on the stack.
 
 ## Asking about the past: the event history
 

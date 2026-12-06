@@ -2057,8 +2057,11 @@ pub enum Label {
     /// The `u8`th of a card's own alternative ways to be cast (`CardDef::ways`, CR 118.9): evoke, Force of Will's.
     Way(CardId, u8),
     /// One instance of the word "target" on a spell or ability (CR 115.3), named by its slot's text, with what it holds:
-    /// which of the instances that hold the same object a "change a target" effect changes (CR 115.7b, Spellskite).
-    TargetSlot(&'static str, Target),
+    /// which of the instances that hold the same object a "change a target" effect changes (CR 115.7b, Spellskite). The
+    /// slot's text is that spell's or ability's, so it is shown in the words it has (CR 612.1, 113.7a), captured as the
+    /// question is asked: the card whose text has it, whose names are kept (CR 612.2), and the words, `Words::NONE` where
+    /// they are printed or the slot is named by its place, in a rule's words.
+    TargetSlot(&'static str, Target, CardId, Words),
     /// The permission a spell is cast by at a time a sorcery couldn't have been cast (CR 601.3, 307.5), where its card's text
     /// asks which (Necromancy's cycle, `CardDef::untimely_cleanup_rider`): its own "you may cast this spell as though it had
     /// flash" (`own`), or another one - `by` the card that gives it, where a card does (Valley Floodcaller), none for a rule
@@ -2091,8 +2094,8 @@ impl Label {
     /// captured of that text (`Request::words`): a modal spell's or ability's mode (CR 700.2; its name before " — " is a label,
     /// kept, CR 207.2c-d) and a way of paying a cost its own text names - an additional cost's (`Extra`, CR 601.2b), an
     /// activated ability's (`AbilityExtra`, CR 602.2b), an alternative way to cast it (`Way`, CR 118.9). Not a label another
-    /// card's text gives the question (a permanent's alternative cost, a granted way's choice, a slot's text), whose words are
-    /// that card's.
+    /// card's text gives the question (a permanent's alternative cost, a granted way's choice), whose words are that card's,
+    /// nor a slot's text, which carries the words of the spell or ability whose target it is (`TargetSlot`).
     pub fn in_asking_words(&self) -> bool {
         matches!(self, Label::Mode(..) | Label::Extra(..) | Label::AbilityExtra(..) | Label::Way(..))
     }

@@ -229,6 +229,8 @@ pub fn label_text_in(table: &'static CardTable, label: &Label) -> Cow<'static, s
         Label::WordedCard(card, _, words) | Label::WordedOption(card, _, words) => {
             Cow::Owned(text::changed_text(printed_label_text_in(table, label), table.get(card), table, words))
         }
+        // A slot's text, in the words of the spell or ability whose target it is (CR 612.1, 113.7a).
+        Label::TargetSlot(text, _, card, words) if !words.is_printed() => Cow::Owned(text::changed_text(text, table.get(card), table, words)),
         // An order of the cost reductions, by what it leaves to pay (CR 601.2f).
         Label::ReductionOrder(total, false) => Cow::Owned(format!("Apply the cost reductions so {total} is left to pay")),
         Label::ReductionOrder(total, true) => Cow::Owned(format!("Apply the cost reductions so {total} is left to pay before emerge's sacrifice")),
@@ -246,7 +248,7 @@ fn printed_label_text_in(table: &'static CardTable, label: &Label) -> &'static s
         Label::Fused(_) => "Fuse: both halves",
         Label::Mutate { on_top: true } => "Put it on top",
         Label::Mutate { on_top: false } => "Put it under",
-        Label::TargetSlot(text, _) => text,
+        Label::TargetSlot(text, ..) => text,
         Label::Pile { first: true, ref cards } if cards.is_empty() => "First pile: nothing",
         Label::Pile { first: true, .. } => "First pile",
         Label::Pile { first: false, ref cards } if cards.is_empty() => "Second pile: nothing",

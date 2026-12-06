@@ -4104,11 +4104,19 @@ pub fn change_a_target_to(cx: &mut Cx, of: Target, to: ObjectId, chooser: Player
         [only] => *only,
         _ if shared => {
             const NTH: [&str; 6] = ["Its first target", "Its second target", "Its third target", "Its fourth target", "Its fifth target", "Its sixth target"];
+            // A slot's text is the item's, shown in the words its targets are judged by (CR 612.1): a spell's own now, an
+            // ability's as it was put on the stack (CR 113.7a, `item_text`). Printed in a game no text change has touched.
+            let words = if !cx.s().text_changed {
+                Words::NONE
+            } else {
+                crate::resolve::item_text(&item).map_or_else(|| cantrip_api::words(cx.cards(), cx.s(), item.object), |(_, words)| words)
+            };
             let modes: Vec<Label> = changeable
                 .iter()
-                .map(|&slot| {
-                    let text = crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot).map_or("", |(spec, _)| spec.label);
-                    Label::TargetSlot(if text.is_empty() { NTH.get(slot).copied().unwrap_or("Another of its targets") } else { text }, all[slot])
+                .map(|&slot| match crate::resolve::slot_spec(cx.cards(), cx.s(), &item, slot).map_or("", |(spec, _)| spec.label) {
+                    // Named by its place, in a rule's words.
+                    "" => Label::TargetSlot(NTH.get(slot).copied().unwrap_or("Another of its targets"), all[slot], item.ability.card, Words::NONE),
+                    text => Label::TargetSlot(text, all[slot], item.ability.card, words),
                 })
                 .collect();
             let eligible = (0..modes.len() as u8).collect();

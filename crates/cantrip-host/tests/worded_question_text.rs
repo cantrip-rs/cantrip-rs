@@ -4,7 +4,8 @@
 //! detail and its buttons through them. A question in a rule's own words (`Question::by_rule`) is never changed. #3826: so
 //! does a search's or a choice's caption (`Selection::kind`) and a target slot's label (`TargetSpec::label`). #3846: so do
 //! the permanents an attack costs (`AttackPayment::one`, `many`) and a replacement effect's hint (`ReplacementDef::hint`),
-//! each in the words of the text it comes from. #3851: so does each mode of a choice of modes (`Label::Mode`).
+//! each in the words of the text it comes from. #3851: so does each mode of a choice of modes (`Label::Mode`). #3852: so
+//! does a slot of a spell or ability whose target changes (`Label::TargetSlot`), in that spell's or ability's words.
 
 use cantrip_engine::*;
 use cantrip_host::handles::HandleSpace;
@@ -752,4 +753,159 @@ fn a_reflexive_choice_of_modes_keeps_the_words_its_maker_was_put_on_the_stack_wi
     let (mut g, maker) = modal_game(&[(Word::Color(Color::Green), Word::Color(Color::Blue))]);
     let (_, shown) = modes_shown(&mut g, maker, &[2]);
     assert_eq!(shown, ["Elf Feast \u{2014} Create a 1/1 blue Elf Warrior creature token.", FOREST]);
+}
+
+/// Two instances of "target" (CR 115.3), each labelled in words its card's text has.
+static SLOTS: [TargetSpec; 2] = [
+    cantrip_mechanics::targets::CREATURE.labelled("Creature the green Elf blesses"),
+    cantrip_mechanics::targets::CREATURE.labelled("Creature the green Elf curses"),
+];
+
+/// Green becomes blue in the text of the spell on the stack (Sleight of Mind's effect, CR 612.1).
+fn bleach_the_spell(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let spell = g.state().stack.iter().find(|i| i.kind == StackKind::Spell).expect("a spell").object;
+    cantrip_mechanics::text_change::change(g, item.object, spell, (Word::Color(Color::Green), Word::Color(Color::Blue)), Duration::Indefinite);
+    Ok(())
+}
+
+/// "{0}: Target creature the green Elf blesses and target creature the green Elf curses.", a change of its own text's Elf,
+/// and a change of the spell's green.
+static BLESSER: CardDef = CardDef {
+    name: "Worded Slot Blesser",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        ability(Cost::NONE, nothing, "{0}: Target creature the green Elf blesses and target creature the green Elf curses.").targets(&SLOTS),
+        ability(Cost::NONE, evolve, "{0}: Change the text of this artifact by replacing all instances of Elf with Goblin."),
+        ability(Cost::NONE, bleach_the_spell, "{0}: Change the text of the spell on the stack by replacing all instances of green with blue."),
+    ],
+    ..CardDef::BLANK
+};
+
+/// "Target creature the green Elf blesses and target creature the green Elf curses.", an instant for {0}.
+static BLESSING: CardDef = CardDef {
+    name: "Worded Slot Blessing",
+    types: TypeSet::of(&[CardType::Instant]),
+    spell: spell(&SLOTS, nothing),
+    ..CardDef::BLANK
+};
+
+static BEAR: CardDef = CardDef { name: "Worded Slot Bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..CardDef::BLANK };
+
+fn redirect(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.change_a_target_to(item.target(0), item.object, item.controller)
+}
+
+/// "{0}: Change a target of target spell or ability to this creature." (Spellskite's, CR 115.7b)
+static SKITE: CardDef = CardDef {
+    name: "Worded Slot Skite",
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(0),
+    toughness: Some(4),
+    abilities: &[ability(Cost::NONE, redirect, "{0}: Change a target of target spell or ability to this creature.").targets(&[cantrip_mechanics::targets::SPELL_OR_ABILITY])],
+    ..CardDef::BLANK
+};
+
+/// A game with the Blesser, a Bear and the Skite on the battlefield and the Blessing in hand: the four.
+fn slot_game() -> (Game, [ObjectId; 4]) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BLESSER, &BLESSING, &BEAR, &SKITE])));
+    let deck = || vec![table.id_of(&FILLER); 20];
+    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    g.state.update_player(YOU, |p| p.turn_began = 1);
+    let mut put = |def: &'static CardDef, zone: Zone| {
+        let id = g.state.push_obj(Obj::new(g.cards.id_of(def), YOU, zone));
+        g.state.zone_push(zone, id);
+        id
+    };
+    let blesser = put(&BLESSER, Zone::BATTLEFIELD);
+    let bear = put(&BEAR, Zone::BATTLEFIELD);
+    let skite = put(&SKITE, Zone::BATTLEFIELD);
+    let blessing = put(&BLESSING, Zone::hand(YOU));
+    (g, [blesser, bear, skite, blessing])
+}
+
+/// Takes `acts` in order - each `(object, ability, n)`, taken with `n` spells and abilities on the stack, any ability of the
+/// object for `u8::MAX` (a cast) - passing otherwise; each slot of the Blesser's ability or the Blessing takes the Bear, and
+/// the Skite's the one spell or ability on the stack. Until the choice of which target changes to the Skite: the request and
+/// the slots it shows.
+fn slots_shown(g: &mut Game, bear: ObjectId, acts: &[(ObjectId, u8, usize)]) -> (Request, Vec<String>) {
+    let mut acts = acts.iter().peekable();
+    loop {
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let answer = match &r.kind {
+            RequestKind::Priority { options } if r.player == YOU => match acts.peek() {
+                Some(&&(object, index, n)) if n == g.state.stack.len() => {
+                    acts.next();
+                    let option = options.iter().find(|o| o.source == Some(object) && (o.index == index || index == u8::MAX)).expect("offered");
+                    // A single target chosen with the action: the Skite's, the one spell or ability it can target.
+                    Answer::Act(Action { targets: option.target_candidates.first().copied().into_iter().collect(), ..Action::of(option) })
+                }
+                None if g.state.stack.is_empty() => panic!("nothing left to do and no question"),
+                _ => Answer::Pass,
+            },
+            RequestKind::Priority { .. } => Answer::Pass,
+            RequestKind::ChooseTarget { candidates, .. } if candidates.contains(&Target::Object(bear)) => Answer::Targets(vec![Target::Object(bear)]),
+            RequestKind::ChooseModes { .. } => {
+                let PromptPayload::ChooseModesPromptMessage(p) = prompt(g, &r, &mut HandleSpace::new()).expect("a prompt").0 else { panic!("a choice of modes") };
+                return (r, p.modes);
+            }
+            other => panic!("unexpected {other:?}"),
+        };
+        g.answer(r.id, r.player, answer).expect("a legal answer");
+    }
+}
+
+/// The words each slot of a choice of which target changes carries.
+fn slot_words(r: &Request) -> Vec<Words> {
+    let RequestKind::ChooseModes { modes, .. } = &r.kind else { panic!("a choice of modes") };
+    modes.iter().map(|l| match *l {
+        Label::TargetSlot(_, _, _, words) => words,
+        ref other => panic!("a slot: {other:?}"),
+    }).collect()
+}
+
+/// #3852: where a change of a target asks which of two instances of "target" holding the same creature changes (CR 115.7b,
+/// Spellskite), each is named by its slot's text in the words of the spell or ability whose target it is (CR 612.1): an
+/// ability's as it was put on the stack (CR 113.7a), a spell's its own now - never the words of the question's source, the
+/// creature the target changes to. With no text change in the game, nothing is looked up or captured.
+#[test]
+fn a_slot_of_a_retargeted_spell_or_ability_says_the_words_it_has() {
+    const BLESSES: &str = "Creature the green Elf blesses: Worded Slot Bear";
+    const CURSES: &str = "Creature the green Elf curses: Worded Slot Bear";
+    let (mut g, [blesser, bear, skite, _]) = slot_game();
+    let (r, shown) = slots_shown(&mut g, bear, &[(blesser, 0, 0), (skite, 0, 1)]);
+    assert!(!g.state.text_changed && r.words.is_none(), "no text change: nothing captured");
+    assert_eq!(slot_words(&r), [Words::NONE, Words::NONE]);
+    assert_eq!(shown, [BLESSES, CURSES]);
+
+    // A creature type changed in the ability's source before it was put on the stack: its words, never the Skite's.
+    let (mut g, [blesser, bear, skite, _]) = slot_game();
+    change(&mut g, blesser, Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin));
+    change(&mut g, skite, Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Zombie));
+    let (r, shown) = slots_shown(&mut g, bear, &[(blesser, 0, 0), (skite, 0, 1)]);
+    assert!(r.words.is_none(), "the question's own source words nothing");
+    assert_eq!(slot_words(&r)[0].subtype(Subtype::Elf), Subtype::Goblin, "the core captured the ability's words");
+    assert_eq!(shown, ["Creature the green Goblin blesses: Worded Slot Bear", "Creature the green Goblin curses: Worded Slot Bear"]);
+
+    // Changed in response, after the ability was put on the stack: the ability keeps the words it was put there with.
+    let (mut g, [blesser, bear, skite, _]) = slot_game();
+    let (r, shown) = slots_shown(&mut g, bear, &[(blesser, 0, 0), (blesser, 1, 1), (skite, 0, 1)]);
+    assert_eq!(Query::words(&g, blesser).subtype(Subtype::Elf), Subtype::Goblin, "the source's text changed in response");
+    assert_eq!(slot_words(&r), [Words::NONE, Words::NONE], "printed: nothing captured");
+    assert_eq!(shown, [BLESSES, CURSES]);
+
+    // A spell whose color word changed on the stack (Sleight of Mind's effect): its own words now.
+    let (mut g, [blesser, bear, skite, blessing]) = slot_game();
+    let (r, shown) = slots_shown(&mut g, bear, &[(blessing, u8::MAX, 0), (blesser, 2, 1), (skite, 0, 1)]);
+    assert_eq!(slot_words(&r)[0].color(Color::Green), Color::Blue, "the core captured the spell's words");
+    assert_eq!(shown, ["Creature the blue Elf blesses: Worded Slot Bear", "Creature the blue Elf curses: Worded Slot Bear"]);
 }
