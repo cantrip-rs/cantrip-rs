@@ -293,7 +293,14 @@ says whether the player has auto-mana (`TakeActionAnswer.ManualMana`, in `Send`;
 Auto-mana setting, the Auto-mana key held as the card was pressed turning it the other way for that action. With it on (the
 default) the server pays a covered cost at once and asks nothing. With it off the server asks, and the dock shows the
 window - "your pool covers {2}  ·  Okay pays it from your pool  ·  or tap a land first for more mana" - and **Okay** closes
-it. Neither turns on the player's life total (owner ruling 2026-12-06): with auto-mana on, a cost that also asks more life
+it. What auto-mana is mainly for is the colour a land of a choice of colours is tapped for: on, the page picks the colour
+the cost needs and the rest of the board is least able to supply (`AutoMana.Pick`); off, the land's menu asks - a land of
+one colour, a basic Mountain for {1}{R}, is tapped without one either way. Which mana in the pool pays is asked only where
+the pool could pay in more than one way (the server pays one way by itself); with auto-mana on, the page answers it where
+plain colorless pays generic mana and that loses the player nothing - no {C}, {S} or X of only some mana still owed, the
+colorless one plain kind (no restriction, not snow, not told apart by its source), nothing but mana offered to pay, and a
+spell that counts no mana spent on it (`AutoMana.ColorlessForGeneric`, #3857) - and asks the rest; off, it asks every one.
+Neither turns on the player's life total (owner ruling 2026-12-06): with auto-mana on, a cost that also asks more life
 than the player has is paid and the action taken back, the life refused; with it off, the dock says the life is more than
 theirs - a mana ability that gains life may be activated first - and Done gives the action up.
 

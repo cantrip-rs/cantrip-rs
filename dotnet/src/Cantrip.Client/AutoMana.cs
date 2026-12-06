@@ -161,6 +161,61 @@ public sealed record OwedMana(List<ColorView> Colored, int Generic, List<HybridS
 public static class AutoMana
 {
     /// <summary>
+    /// The pool mana auto-mana spends without asking when the server asks which mana pays a cost (owner ruling 2026-12-06,
+    /// #3857): plain colorless on generic mana - {2}{U}{U} with {U}{U}{U}{R}{R} and three colorless in the pool, the colorless
+    /// pays the {2}. Null wherever that is a choice the player could care about, and the player is asked.
+    /// <para>
+    /// The server asks only where the pool could pay in more than one way (one way it pays by itself). Colorless can pay
+    /// nothing but generic mana and {C}, so spending it on generic leaves every colored mana for what only it can pay, and the
+    /// rest of the payment is asked as before. It is automatic only where it loses the player nothing:
+    /// </para>
+    /// <list type="bullet">
+    /// <item>generic mana is still owed, and no {C}, no {S} (CR 107.4c, 107.4h) and no X that only some mana may pay (CR 107.3);</item>
+    /// <item>the colorless the pool offers is one kind, and plain: no restriction (CR 106.6: Eldrazi Temple's, Mishra's
+    /// Workshop's), not from a snow source, not told apart by its source (CR 106.3; mana a "when that mana is spent" ability
+    /// rides always is), not spent as though it were another type (CR 609.4b);</item>
+    /// <item>nothing besides mana is offered to pay (convoke, improvise, delve, waterbend, life for a Phyrexian symbol);</item>
+    /// <item>what is paid for does not count the mana spent on it (<paramref name="countsManaSpent"/>: sunburst, converge,
+    /// "if ... mana was spent"), where spending a color on the generic mana may be the point.</item>
+    /// </list>
+    /// </summary>
+    public static ActionOptionMessage? ColorlessForGeneric(PayCostsPromptMessage pay, bool countsManaSpent)
+    {
+        ArgumentNullException.ThrowIfNull(pay);
+        if (pay.ManaAbilities || pay.AnnouncesXOrKicks || pay.SpendsNoMana || pay.AssistStep.Length > 0 || countsManaSpent
+            || (pay.RemainingX > 0 && pay.XMana.Count > 0)
+            || pay.Options.Exists(option => option.Kind is ActionKindView.TapToPay or ActionKindView.ExileToPay or ActionKindView.PayLifeForSymbol))
+        {
+            return null;
+        }
+
+        OwedMana owed = OwedMana.Of(pay);
+        if (owed.Generic <= 0 || owed.Colorless > 0 || owed.Snow > 0)
+        {
+            return null;
+        }
+
+        List<ActionOptionMessage> colorless = pay.Options.FindAll(option => option.Kind == ActionKindView.AssignMana
+            && option.Produces.Count > 0 && option.Produces[0] == ManaTypeView.Colorless);
+        return colorless is [var only] && Plain(only) ? only : null;
+
+        static bool Plain(ActionOptionMessage option) =>
+            option.Filter == ManaSpendFilterView.None && option.Effect == ManaSpendEffectView.None
+            && option.SpendSubtypes.Count == 0 && option.SpendManaValue == 0 && option.SpendCard.IsNone
+            && option.Source.IsNone && !option.Snow && !option.PaySnow && option.Description.Length == 0;
+    }
+
+    /// <summary>
+    /// Whether what a payment is for counts the mana spent on it, as its text reads (sunburst, converge, "if ... mana was
+    /// spent", CR 702.44a, 702.140a): where it does, which mana pays the generic mana is the player's to choose.
+    /// </summary>
+    public static bool CountsManaSpent(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        return text.Contains("spent", StringComparison.OrdinalIgnoreCase) || text.Contains("sunburst", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     /// Whether the life a payment asks besides its mana is more than <paramref name="life"/>, the payer's life total, can pay
     /// (CR 119.4): false where the life total is not known.
     /// </summary>

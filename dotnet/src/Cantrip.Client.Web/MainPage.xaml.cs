@@ -2279,6 +2279,15 @@ public sealed partial class MainPage : Page
             return;
         }
 
+        // Auto-mana spends plain colorless on generic mana without asking which (owner ruling 2026-12-06, #3857), where that
+        // loses the player nothing (AutoMana.ColorlessForGeneric); the Auto-mana key held as the action began turns it off.
+        if (AutoManaWanted() && client.Prompt?.Prompt is PayCostsPromptMessage paying
+            && AutoMana.ColorlessForGeneric(paying, client.Object(paying.Spell) is { } paidFor && AutoMana.CountsManaSpent(Cantrip.Client.Tactics.CardReading.Text(paidFor))) is { } colorless)
+        {
+            Send(client, AnswerFor(colorless));
+            return;
+        }
+
         // Passing the turn attacks with what was chosen to, though the attack was not locked in, and what must attack, a
         // goaded creature (CR 701.15b).
         if (_passTurn && client.Prompt?.Prompt is DeclareAttackersPromptMessage passing)

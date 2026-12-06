@@ -28,6 +28,49 @@ public sealed class AutoManaTests
         Assert.False(AutoMana.LifeShort(new PayCostsPromptMessage { ManaAbilities = true, Total = "{3}" }, 0));
     }
 
+    /// <summary>
+    /// The owner's example (#3857): {2}{U}{U} with {U}, {R} and plain colorless in the pool, asked which mana pays - auto-mana
+    /// spends the colorless on the generic mana. Not where it could lose the player something: a {C} or {S} still owed, an X
+    /// only some mana pays, colorless of more than one kind or of a kind told apart (restricted, snow, by its source), another
+    /// way to pay offered, or a spell that counts the mana spent on it.
+    /// </summary>
+    [Fact]
+    public void Plain_colorless_pays_generic_mana_unasked_and_nothing_else_does()
+    {
+        ActionOptionMessage Pool(ManaTypeView type) => new() { Kind = ActionKindView.AssignMana, Produces = [type] };
+        PayCostsPromptMessage Paying(Action<PayCostsPromptMessage>? change = null, params ActionOptionMessage[] extra)
+        {
+            var pay = new PayCostsPromptMessage
+            {
+                Total = "{2}{U}{U}",
+                RemainingGeneric = 2,
+                RemainingColored = [ColorView.Blue, ColorView.Blue],
+                Options = [Pool(ManaTypeView.Blue), Pool(ManaTypeView.Red), Pool(ManaTypeView.Colorless), .. extra, new ActionOptionMessage { Kind = ActionKindView.CancelCasting }],
+            };
+            change?.Invoke(pay);
+            return pay;
+        }
+
+        ActionOptionMessage? picked = AutoMana.ColorlessForGeneric(Paying(), countsManaSpent: false);
+        Assert.Equal(ManaTypeView.Colorless, picked?.Produces[0]);
+
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(), countsManaSpent: true));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(pay => pay.RemainingGeneric = 0), countsManaSpent: false));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(pay => pay.RemainingColorless = 1), countsManaSpent: false));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(pay => pay.RemainingSnow = 1), countsManaSpent: false));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(pay => { pay.RemainingX = 1; pay.XMana = [ManaTypeView.Black]; }), countsManaSpent: false));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(pay => pay.ManaAbilities = true), countsManaSpent: false));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(null, new ActionOptionMessage { Kind = ActionKindView.AssignMana, Produces = [ManaTypeView.Colorless], Filter = ManaSpendFilterView.ArtifactSpells }), countsManaSpent: false));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(null, new ActionOptionMessage { Kind = ActionKindView.AssignMana, Produces = [ManaTypeView.Colorless], Snow = true }), countsManaSpent: false));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(null, new ActionOptionMessage { Kind = ActionKindView.AssignMana, Produces = [ManaTypeView.Colorless], Source = new ViewHandle(7) }), countsManaSpent: false));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(null, new ActionOptionMessage { Kind = ActionKindView.TapToPay, Source = new ViewHandle(8) }), countsManaSpent: false));
+        Assert.Null(AutoMana.ColorlessForGeneric(Paying(pay => pay.Options.RemoveAll(option => option.Produces.Contains(ManaTypeView.Colorless))), countsManaSpent: false));
+
+        Assert.True(AutoMana.CountsManaSpent("Converge — This spell deals X damage, where X is the number of colors of mana spent to cast this spell."));
+        Assert.True(AutoMana.CountsManaSpent("Sunburst"));
+        Assert.False(AutoMana.CountsManaSpent("Draw two cards."));
+    }
+
     [Fact]
     public void A_named_color_replaced_by_colorless_does_not_pay_that_color()
     {
