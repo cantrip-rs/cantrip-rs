@@ -842,6 +842,157 @@ class GenerationTest(unittest.TestCase):
                              "--ladder-every", "1", "--ladder-anchors", "tactical", "--gpu-server", "off", "--device", "cpu"])
         return ran, json.loads((root / "gen2" / "generation.json").read_text())
 
+    def retiring_root(self, tmp: Path) -> tuple[Path, list[str]]:
+        """Generation 12 of a root of twelve, recorded to its promotion: its retire stage retires gen1..gen4 (gen0 is
+        pinned), each its self-play and its model, and the two pinned builds no kept generation names. The root, and
+        what the stage deletes by `retention.recorded`'s names."""
+        root = root_with(tmp, gens=range(1, 13))
+        for n in range(1, 13):
+            (root / "models" / f"gen{n}").mkdir(parents=True)
+            (root / "models" / f"gen{n}" / "manifest.json").write_text("{}")
+        for b in ("b1", "b2"):
+            (root / "builds" / b).mkdir(parents=True)
+            (root / "builds" / b / "cantrip-selfplay").write_bytes(b"x")
+        champion = root / "champions" / "gen0"
+        (champion / "train").mkdir(parents=True)
+        (champion / "manifest.json").write_text("{}")
+        (root / "champions" / "current").symlink_to("gen0")
+        stages = {n: dict(done=True, seconds=1.0) for n in ("build", "selfplay", "train", "export", "parity")}
+        stages["selfplay"].update(games=4, simulations=8, lanes=1, games_per_hour=4.0, samples=40, visit_samples=8,
+                                  capped=0, dropped=0, fallbacks=0, first_player=0.5, seeds="1..5")
+        stages["train"].update(steps=10, seen=2560, init="gen0", window=[], value_mix=0.0, held_out=dict(value_mse=0.5))
+        stages["export"].update(model="models/gen12")
+        stages["parity"].update(summary="ok")
+        stages["gate"] = dict(done=True, seconds=1.0, wins=4, losses=6, draws=0, games=10, share=0.4, margin=0.3,
+                              champion="gen0", simulations=8, decks="rw-aggro", pentanomial=[0, 2, 3, 0, 0])
+        stages["promote"] = dict(done=True, seconds=1.0, accepted=False, champion="gen0", rule="above-half")
+        generation.history(root, generation.bootstrap_entry("then"))
+        generation.history(root, dict(generation=12, accepted=False))
+        rec = generation.Record(root / "gen12", 12, False)
+        rec.data.update(stages=stages, champion="gen0")
+        rec.save()
+        doomed = sorted([*(f"gen{n}/selfplay" for n in range(1, 5)), *(f"models/gen{n}" for n in range(1, 5)),
+                         "builds/b1", "builds/b2"])
+        return root, doomed
+
+    def run_retire(self, root: Path, *more: str):
+        with contextlib.redirect_stdout(io.StringIO()):
+            generation.main(["--root", str(root), "--generation", "12", "--no-build", "--decks-dir", "", "--no-mine",
+                             "--gpu-server", "off", "--device", "cpu", *more])
+        return json.loads((root / "gen12" / "generation.json").read_text())
+
+    def test_a_retire_stage_run_again_to_keep_more_counts_only_what_is_gone(self):
+        # Issue #3842, review: the run cut short listed paths it never reached; run again with a plan that keeps some of
+        # them (a larger --keep, a generation pinned since, a build a kept generation names since), those stay on disk
+        # and are not counted - the record is what is gone, each path once.
+        def kept_more(root: Path, how: str) -> list[str]:
+            if how == "pin":
+                (root / "gen3" / "PINNED").write_text("")
+                return []
+            if how == "name":
+                (root / "gen11" / "generation.json").write_text(json.dumps(dict(generation=11, engine=dict(id="b1"))))
+                return []
+            return ["--keep", how]
+
+        real_write = Path.write_text
+        # Killed at gen1's marker (nothing deleted yet) or at gen2's (gen1's self-play and model gone).
+        for kill_at in ("gen1", "gen2"):
+            for how in ("10", "11", "pin", "name"):
+                with self.subTest(kill_at=kill_at, how=how), tempfile.TemporaryDirectory() as tmp:
+                    root, doomed = self.retiring_root(Path(tmp))
+
+                    def write_text(self_, *a, **k):
+                        if self_.name == "RETIRED" and self_.parent.name == kill_at:
+                            raise KeyboardInterrupt
+                        return real_write(self_, *a, **k)
+
+                    with unittest.mock.patch.object(Path, "write_text", write_text), self.assertRaises(KeyboardInterrupt):
+                        self.run_retire(root)
+                    record = self.run_retire(root, *kept_more(root, how))
+                    gone = [p for p in doomed if not (root / p).exists()]
+                    self.assertLess(len(gone), len(doomed), "the second plan keeps some of the first's")
+                    self.assertEqual(record["stages"]["retire"]["deleted"], len(gone), "what is gone, each path once")
+                    if kill_at == "gen2":
+                        self.assertIn("gen1/selfplay", gone, "what the first run deleted is counted")
+
+    def test_a_retire_stage_records_what_it_deleted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, doomed = self.retiring_root(Path(tmp))
+            record = self.run_retire(root)
+            self.assertEqual([p for p in doomed if (root / p).exists()], [])
+            retired = record["stages"]["retire"]
+            self.assertEqual(sorted(retired), ["deleted", "done", "finished", "keep", "runs", "seconds"],
+                             "the stage's record is as it was: what it deleted, counted, and the generations kept")
+            self.assertEqual((retired["deleted"], retired["keep"], retired["runs"]), (len(doomed), 8, 1))
+            self.assertNotIn(generation.RETIRING, record, "the list of what it deletes is the unfinished stage's")
+            self.assertRegex((root / "gen12" / "README.md").read_text(),
+                             rf"\| retire \|.*\| {len(doomed)} path\(s\) deleted, the last 8 generations kept \|")
+
+    def test_a_retire_stage_cut_short_anywhere_and_run_again_records_everything_it_deleted_once(self):
+        # Issue #3842. Killed as the list of what it deletes is saved, before each RETIRED marker, before each deletion
+        # (and partway into a directory's) and after the last one, before its record: the next run records every path
+        # the two runs deleted, each once - what one uninterrupted run records.
+        steps = 4 + 10  # gen1..gen4's markers; their self-play and models, and the two builds
+        real_rmtree, real_unlink, real_write = shutil.rmtree, Path.unlink, Path.write_text
+        real_save, real_put = generation.Record.save, generation.Record.put
+        for kill in range(0, steps + 2):
+            with self.subTest(kill=kill), tempfile.TemporaryDirectory() as tmp:
+                root, doomed = self.retiring_root(Path(tmp))
+                planned = {(root / p) for p in doomed}
+                count = [0]
+
+                def step():
+                    count[0] += 1
+                    if count[0] == kill:
+                        raise KeyboardInterrupt
+
+                def rmtree(path, *a, **k):
+                    if Path(path) in planned:
+                        files = sorted(f for f in Path(path).rglob("*") if f.is_file())
+                        if files:
+                            real_unlink(files[0])  # partway through the directory, then killed
+                        step()
+                    real_rmtree(path, *a, **k)
+
+                def unlink(self_, *a, **k):
+                    if self_ in planned:
+                        step()
+                    real_unlink(self_, *a, **k)
+
+                def write_text(self_, *a, **k):
+                    if self_.name == "RETIRED":
+                        step()
+                    return real_write(self_, *a, **k)
+
+                def save(self_):
+                    if kill == 0 and generation.RETIRING in self_.data:
+                        raise KeyboardInterrupt  # as the list is saved: nothing of it, or all of it, is written
+                    real_save(self_)
+
+                def put(self_, stage, *a, **k):
+                    if kill == steps + 1 and stage == "retire":
+                        raise KeyboardInterrupt  # every path deleted, the stage not recorded
+                    real_put(self_, stage, *a, **k)
+
+                with unittest.mock.patch.object(shutil, "rmtree", rmtree), \
+                        unittest.mock.patch.object(Path, "unlink", unlink), \
+                        unittest.mock.patch.object(Path, "write_text", write_text), \
+                        unittest.mock.patch.object(generation.Record, "save", save), \
+                        unittest.mock.patch.object(generation.Record, "put", put), \
+                        self.assertRaises(KeyboardInterrupt):
+                    self.run_retire(root)
+                left = json.loads((root / "gen12" / "generation.json").read_text())
+                self.assertNotIn("retire", left["stages"])
+                if kill > 0:
+                    self.assertEqual(left[generation.RETIRING], doomed, "the whole plan, recorded before any deletion")
+                record = self.run_retire(root)
+                self.assertEqual([p for p in doomed if (root / p).exists()], [], "the next run finishes the deletions")
+                retired = record["stages"]["retire"]
+                self.assertEqual(sorted(retired), ["deleted", "done", "finished", "keep", "runs", "seconds"])
+                self.assertEqual((retired["deleted"], retired["keep"], retired["runs"]), (len(doomed), 8, 2),
+                                 "every path either run deleted, once")
+                self.assertNotIn(generation.RETIRING, record)
+
     def test_only_a_generation_that_promoted_plays_the_ladder(self):
         with tempfile.TemporaryDirectory() as tmp:
             # Rejected: the champion is the one an earlier ladder measured, and no duel is played.

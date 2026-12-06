@@ -162,6 +162,9 @@ MEASUREMENTS = ("evaluate", "ladder")
 # The reanalysis is no part of a retrain (`LATER`): a generation's deep targets are made once and kept.
 MINE_STAGES = ("mine", "mined")
 DATA_STAGES = MINE_STAGES + ("reanalyse",)
+# The record's list of what the retire stage deletes (`retention.recorded`), written before its first deletion and
+# there only while the stage is unfinished: a run of it cut short leaves it for the next to add to (issue #3842).
+RETIRING = "retiring"
 
 
 def data_lost(name: str, gen) -> str:
@@ -3598,10 +3601,24 @@ def main(argv=None):
         return dict(rows=[dict(r, matchups=m) for r, m in zip(rows, tables)])
 
     def retire():
-        doomed = retention.retire(root, args.keep, dry_run=args.dry_run, log=log)
-        if not args.dry_run:
-            doomed += engine.prune(root, engine.named(root, args.keep) | ({eng.id} if eng.id else set()), log)
-        return dict(deleted=len(doomed), keep=args.keep)
+        if args.dry_run:
+            return dict(deleted=len(retention.retire(root, args.keep, dry_run=True, log=log)), keep=args.keep)
+        # The whole retirement is planned, and the plan is in the record (`retiring`), before the first marker or
+        # deletion (issue #3842): a run cut short at any point and run again records what both runs deleted, each path
+        # once - what one run would have recorded - and not only the second run's. Of an earlier run's list only what is
+        # gone is carried over: a path it planned and did not reach comes back through this plan when it still goes,
+        # and is kept and not counted when this plan keeps it (a larger --keep, a generation pinned since, a build
+        # named since).
+        retiring = retention.plan_retirement(root, args.keep, set())
+        engines = engine.named(root, args.keep) | ({eng.id} if eng.id else set())
+        builds = engine.unkept(root, engines)
+        gone = [e for e in rec.data.get(RETIRING, ()) if not os.path.lexists(root / e)]
+        rec.data[RETIRING] = retention.recorded(root, [p for _, doomed in retiring for p in doomed] + builds, gone)
+        rec.save()
+        retention.retire(root, args.keep, log=log, retiring=retiring)
+        engine.prune(root, engines, log, builds)
+        # Taken out of the record as the stage's numbers go in, in the same save (`Record.put`).
+        return dict(deleted=len(rec.data.pop(RETIRING)), keep=args.keep)
 
     # The optional stages: the held-out set is chosen once and scored whenever there is one, and the ladder runs when
     # asked for and the generation promoted (asked once the promotion is known: a callable).

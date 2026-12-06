@@ -233,15 +233,20 @@ def _put(source: Path, dest: Path):
     os.replace(tmp, dest)
 
 
-def prune(root: Path, keep: set[str], log=print) -> list[Path]:
-    """The pinned builds no kept generation names, deleted (retention's part for `ROOT/builds`)."""
-    gone = []
+def unkept(root: Path, keep: set[str]) -> list[Path]:
+    """The pinned builds no kept generation names: what `prune` deletes."""
     builds = root / BUILDS
-    for d in sorted(builds.iterdir()) if builds.is_dir() else []:
-        if d.is_dir() and d.name not in keep:
-            log(f"deleting {d} (no kept generation runs this engine)")
-            shutil.rmtree(d, ignore_errors=True)
-            gone.append(d)
+    return [d for d in sorted(builds.iterdir()) if d.is_dir() and d.name not in keep] if builds.is_dir() else []
+
+
+def prune(root: Path, keep: set[str], log=print, doomed: list[Path] | None = None) -> list[Path]:
+    """The pinned builds no kept generation names (or `doomed`, the caller's `unkept` of them), deleted (retention's
+    part for `ROOT/builds`)."""
+    gone = []
+    for d in unkept(root, keep) if doomed is None else doomed:
+        log(f"deleting {d} (no kept generation runs this engine)")
+        shutil.rmtree(d, ignore_errors=True)
+        gone.append(d)
     return gone
 
 

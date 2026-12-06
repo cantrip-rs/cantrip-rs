@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 import unittest.mock
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from cantrip_ai import retention  # noqa: E402
@@ -115,6 +115,35 @@ class RetentionTest(unittest.TestCase):
         g = root / f"gen{n}"
         return [*(g / "selfplay" / f"{k}.shard.zst" for k in range(3)), g / "metrics.json",
                 root / "models" / g.name / "manifest.json"]
+
+    def test_a_retirement_records_each_path_once_by_its_name_under_the_root(self):
+        # Issue #3842: what a run cut short recorded, and what the next run deletes, are one list, each path once -
+        # whether the root is a drive or a UNC share, and whichever separators its paths were written with.
+        unc = PureWindowsPath(r"\\server\share\ai-data")
+        first = retention.recorded(unc, [unc / "gen1" / "selfplay", unc / "models" / "gen1", unc / "gen2" / "selfplay"])
+        self.assertEqual(first, ["gen1/selfplay", "gen2/selfplay", "models/gen1"])
+        then = [PureWindowsPath("//server/share/ai-data/gen2/selfplay"), PureWindowsPath(r"\\SERVER\Share\ai-data\models\gen2"),
+                PureWindowsPath(r"\\server\share\ai-data\builds\e1")]
+        self.assertEqual(retention.recorded(unc, then, first),
+                         ["builds/e1", "gen1/selfplay", "gen2/selfplay", "models/gen1", "models/gen2"])
+        drive = PureWindowsPath(r"Z:\ai-data")
+        self.assertEqual(retention.recorded(drive, [PureWindowsPath("z:/AI-data/gen1/selfplay")], first), first,
+                         "the same root reached by a drive")
+        long = PureWindowsPath(r"\\?\UNC\server\share\ai-data")
+        self.assertEqual(retention.recorded(long, [long / "gen1" / "selfplay"]), ["gen1/selfplay"])
+        self.assertEqual(retention.recorded(unc, [], first), first, "nothing left to delete: the record as it was")
+
+    def test_a_plan_made_and_recorded_first_is_retired_as_it_is(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.line(Path(tmp))
+            retiring = retention.plan_retirement(root, 8, set())
+            self.assertEqual([g.name for g, _ in retiring], ["gen1", "gen2", "gen3"])
+            (root / "gen3" / "late.json").write_text("{}")  # made after the plan: not in it, so not deleted
+            deleted = retention.retire(root, keep=8, log=lambda *_: None, retiring=retiring)
+            self.assertEqual(deleted, [p for _, doomed in retiring for p in doomed])
+            self.assertEqual([p for p in deleted if p.exists()], [])
+            self.assertTrue((root / "gen3" / "late.json").exists())
+            self.assertEqual([n for n in range(12) if (root / f"gen{n}" / "RETIRED").exists()], [1, 2, 3])
 
     def test_a_root_left_by_retention_before_the_fix_is_left_as_it_is(self):
         with tempfile.TemporaryDirectory() as tmp:

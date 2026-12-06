@@ -19,7 +19,7 @@ import argparse
 import re
 import shutil
 import time
-from pathlib import Path
+from pathlib import Path, PurePath
 
 GENERATION = re.compile(r"^gen(\d+)$")
 KEPT_FILES = ("README.md", "generation.json", "PINNED", "RETIRED")
@@ -64,15 +64,23 @@ def plan(root: Path, keep: int, pins: set[str]) -> list[Path]:
     return [p for _, doomed in plan_retirement(root, keep, pins) for p in doomed]
 
 
-def retire(root: Path, keep: int = 8, pins: set[str] | None = None, dry_run: bool = False, log=print) -> list[Path]:
-    """Retires the generations `plan_retirement` names. Each one's `RETIRED` marker is written in its own directory
-    before the first of its paths is deleted (issue #3835), so a kill at any point leaves no generation with data
-    deleted and no marker saying so; one killed partway still has data left, which the next run plans, deletes, and
-    writes the marker for again."""
+def recorded(root: PurePath, paths, earlier=()) -> list[str]:
+    """What a retirement deletes, as its record keeps it: each path by its name under `root`, '/'-separated, so a path
+    is one entry however the root was reached (a drive, a UNC share, either separator); with `earlier`, the entries an
+    earlier run of the same retirement recorded before it was cut short (issue #3842), each path once."""
+    return sorted({*earlier, *(p.relative_to(root).as_posix() for p in paths)})
+
+
+def retire(root: Path, keep: int = 8, pins: set[str] | None = None, dry_run: bool = False, log=print,
+           retiring: list[tuple[Path, list[Path]]] | None = None) -> list[Path]:
+    """Retires the generations `plan_retirement` names (or `retiring`, a plan of it the caller made and recorded before
+    this, issue #3842). Each one's `RETIRED` marker is written in its own directory before the first of its paths is
+    deleted (issue #3835), so a kill at any point leaves no generation with data deleted and no marker saying so; one
+    killed partway still has data left, which the next run plans, deletes, and writes the marker for again."""
     root = Path(root)
     pins = set(pins or ())
     deleted: list[Path] = []
-    for g, doomed in plan_retirement(root, keep, pins):
+    for g, doomed in plan_retirement(root, keep, pins) if retiring is None else retiring:
         if not dry_run:
             (g / "RETIRED").write_text(f"retired {time.strftime('%Y-%m-%d %H:%M:%S')}: data and model deleted, kept the last {keep} generations\n")
         for p in doomed:
