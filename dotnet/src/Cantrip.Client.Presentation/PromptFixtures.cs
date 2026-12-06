@@ -1674,7 +1674,18 @@ public static class PromptFixtures
             case "may-discard-unless-countered":
                 // Ward — Discard a card (CR 702.21a): Sunset Saboteur's shape, a card out of hand rather than life.
                 Announce(view, "Lightning Bolt", "{R}", "Lightning Bolt deals 3 damage to any target.", Rival);
-                return new MayPromptMessage { Player = Rival, Source = new ViewHandle(OnStack), Verb = "DiscardUnlessCountered", Amount = 1 };
+                // Its words are the engine's (`cantrip_mechanics::triggers`), chosen for what declining does as it is asked.
+                return new MayPromptMessage
+                {
+                    Player = Rival,
+                    Source = new ViewHandle(OnStack),
+                    Verb = "DiscardUnlessCountered",
+                    Question = "Discard a card, or {source} is countered?",
+                    Detail = "Ward: what it targeted can't be targeted for free",
+                    Yes = "Discard a card",
+                    No = "Let it be countered",
+                    NoDefault = true,
+                };
 
             case "may-cast":
                 Announce(view, "Bloodbraid Challenger", "{3}{R}{G}", "Cascade", Viewer);
