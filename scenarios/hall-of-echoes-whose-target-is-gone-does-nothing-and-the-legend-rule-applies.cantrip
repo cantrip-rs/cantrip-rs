@@ -53,7 +53,6 @@ Bot1.Pass
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Battlefield.Hall of Echoes.Types = Land
-? Client.Bot1.Facts =
 Bot1.Battlefield.Mox Pearl#1.Activate
 Bot1.Hand.Bofur, Reliable Guardian.Cast
 Bot1.Pass

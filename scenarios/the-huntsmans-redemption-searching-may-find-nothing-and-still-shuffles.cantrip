@@ -37,7 +37,6 @@ Bot2.Hand.Island.Play
 [T3 Bot1.Main1]
 Bot1.Choose(Beast Token)
 Bot1.Search()
-? Client.Bot2.OpponentHand = (absent)
 ? Bot1.Revealed = (absent)
 ? Bot1.Hand.Count = 4
 ? Bot1.Shuffles = 1

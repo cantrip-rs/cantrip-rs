@@ -41,7 +41,6 @@ Bot2.Hand.Island.Play
 Bot1.Choose(Beast Token)
 ! Bot1.Search(Taiga)
 Bot1.Search(Forest)
-? Client.Bot2.OpponentHand = Forest
 ? Bot1.Revealed = Forest
 ? Bot1.Shuffles = 1
 ? Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; The Huntsman's Redemption

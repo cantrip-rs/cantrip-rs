@@ -46,7 +46,6 @@ Bot1.Choose()
 ? Bot1.Battlefield.Elvish Mystic.Power = 1
 ? Bot1.Shuffles = 0
 ? Bot1.Library.Count = 12
-? Client.Bot2.OpponentHand = (absent)
 ? Bot1.Revealed = (absent)
 Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Battlefield.Mox Jet.Activate

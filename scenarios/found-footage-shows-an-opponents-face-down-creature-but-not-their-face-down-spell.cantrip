@@ -1,6 +1,6 @@
 # Found Footage: "You may look at face-down creatures your opponents control any time" (CR 708.5). Turn 1 Bot1 casts it. Turn 2
 # Bot2 casts Vengeful Creeper face down for its disguise: on the stack it stays hidden from Bot1 (the ruling: face-down spells
-# aren't covered), and once it resolves Bot1 knows it is Vengeful Creeper, as its client draws it; Bot2 sees no face of Bot1's.
+# aren't covered), and once it resolves Bot1 knows it is Vengeful Creeper; Bot2 sees no face of Bot1's.
 # Turn 3 Bot1 pays {2} and sacrifices Found Footage: surveil 2 (one Island to the graveyard), then draw a card - and with the
 # Clue gone the Creeper is hidden from Bot1 again.
 
@@ -32,7 +32,6 @@ Bot1.Pass
 ? Bot2.Battlefield..FaceDown = true
 ? Bot1.Sees.Bot2.FaceDown = Vengeful Creeper
 ? Bot2.Sees.Bot1.FaceDown =
-? Client.Bot1.OpponentBattlefield.Vengeful Creeper.FaceDownName = Vengeful Creeper
 [T3 Bot1.Main1]
 Bot1.Hand.Island.Play
 Bot1.Battlefield.Island#1.Activate

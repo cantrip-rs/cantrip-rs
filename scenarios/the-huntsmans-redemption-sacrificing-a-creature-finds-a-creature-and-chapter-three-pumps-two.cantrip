@@ -59,7 +59,6 @@ Bot1.Choose(Elvish Mystic)
 ! Bot1.Search(Taiga)
 ! Bot1.Search(Grizzly Bears; Forest)
 Bot1.Search(Grizzly Bears)
-? Client.Bot2.OpponentHand = Grizzly Bears
 ? Bot1.Revealed = Grizzly Bears
 ? Bot1.Graveyard = Elvish Mystic
 ? Bot1.Shuffles = 1

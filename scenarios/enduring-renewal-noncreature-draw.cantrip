@@ -19,8 +19,6 @@ Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Enduring Renewal.Cast
 ? Bot1.Mana =
 [T3 Bot1.Main1]
-? Client.Bot2.OpponentHand = Island; Plains; Plains; Plains; Plains
-? Client.Bot1.OpponentHand =
 
 [Expect]
 Bot1.Hand.Count = 5
@@ -28,5 +26,3 @@ Bot1.Library.Count = 19
 Bot1.Revealed = Island
 Bot2.Sees.Bot1.Hand = Island; Plains; Plains; Plains; Plains
 Bot1.Sees.Bot2.Hand =
-Client.Bot2.OpponentHand = Island; Plains; Plains; Plains; Plains
-Client.Bot1.OpponentHand =

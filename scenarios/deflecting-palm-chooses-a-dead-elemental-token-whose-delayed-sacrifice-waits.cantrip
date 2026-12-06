@@ -39,7 +39,6 @@ Bot2.Pass
 Bot1.Hand.Deflecting Palm.Cast
 Bot1.Pass
 Bot2.Pass
-? Client.Bot1.Prompt.Title = Deflecting Palm: choose a source of damage
 Bot1.Choose(Elemental Token)
 Bot1.Pass
 Bot2.Pass

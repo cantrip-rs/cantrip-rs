@@ -1,4 +1,6 @@
 # The Vault exiles the top card face down, then two {0} activations demonstrate only the first resolving one sacrifices it, discards the old hand, and returns that exiled card before the leaves trigger resolves (CR 701.13, 701.21a).
+# The card exiled face down is hidden from its own owner too: Bot1's page draws it with no face to look at (CR 406.3).
+# Browser
 
 [Bot1 Deck]
 Knowledge Vault

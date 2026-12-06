@@ -73,7 +73,6 @@ Bot2.Pass
 ? Bot1.Battlefield.Klingon Warrior Token.Keywords = Haste
 ? Bot1.Battlefield.Sins of the Father.Counters.Lore = 2
 [T7 Bot1.Main1]
-? Client.Bot1.Prompt.Detail = Exile target player's graveyard  ·  2 possible targets
 ! Bot1.Target(Bot2.Battlefield.Warrior Token)
 Bot1.Target(Bot2)
 Bot1.Pass

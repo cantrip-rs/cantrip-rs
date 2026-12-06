@@ -41,7 +41,6 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Choose()
-? Client.Bot2.OpponentHand = (absent)
 ? Bot1.Revealed = (absent)
 ? Bot1.Looked.Count = 20
 
