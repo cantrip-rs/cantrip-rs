@@ -121,6 +121,18 @@ asked the same priority again, with the same action on it and no events (a run g
 take one again at the same position: the client's bots remember an action taken back with nothing told since and leave it
 alone until an event arrives (`Cantrip.Client.TakenBack`).
 
+**Auto-mana is the seat's to say.** A pay-costs prompt with `ManaAbilities` is the chance to activate mana abilities before
+a cost is paid (CR 601.2g), for every payment that has one - a cast, an activation, a cost to attack or block, a special
+action's - and `ConfirmCasting` closes it. A `TakeActionAnswer` to a priority prompt says with `ManualMana` whether the seat
+has auto-mana from then on (owner rulings 2026-12-06, #3838): with it (false, and every seat's until it says otherwise), a
+cost the pool covers is paid at once and the window is not asked, whatever the seat's life total (`Life` the cost asks
+besides that can't be paid has the action taken back, CR 119.4); without it (true), the window is asked, covered or not,
+until the seat closes it - nothing `Remaining`, the pool paying. Null leaves it as it was, as the bots' actions do; it is read
+with no other answer. The web client sends its Auto-mana setting with every action, the Auto-mana key held as the card was
+pressed turning it the other way for that action, and shows a covered window "Okay pays it from your pool". A window is
+asked only where a mana ability can be activated in it, one from the hand included. An "unless pays" prompt offers its mana
+abilities beside `PayCost` until the payer pays. Version 259.
+
 A pay-costs prompt that `AnnouncesXOrKicks` (CR 601.2b) is answered with an `AnnounceAnswer` whose `Value` is the X, or the
 times kicked, from the prompt's `LeastAnnounced` to its `MostAnnounced` - one answer however high it goes, so a page steps the
 value itself and sends nothing until it is chosen. A value past `MostAnnounced` is refused with `IllegalAnswer`. Its `IncreaseX` and

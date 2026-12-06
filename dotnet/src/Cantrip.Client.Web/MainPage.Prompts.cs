@@ -377,12 +377,16 @@ public sealed partial class MainPage
     }
 
     /// <summary>
-    /// Whether this payment is the window to activate mana abilities kept open with its mana covered (CR 601.2g): the server
-    /// keeps one open so only while the life the cost asks besides is more than the player can pay. One where no mana may be
-    /// spent always owes its mana, and the steps of assist are drawn as their own.
+    /// Whether this payment is the window to activate mana abilities kept open with its mana covered (CR 601.2g) while the
+    /// life the cost asks besides is more than <paramref name="life"/>, the player's life total, can pay (CR 119.4). One
+    /// where no mana may be spent always owes its mana, and the steps of assist are drawn as their own.
     /// </summary>
-    private static bool LifeShort(PayCostsPromptMessage prompt, bool owing) =>
-        prompt.ManaAbilities && !owing && !prompt.SpendsNoMana && prompt.Life > 0 && prompt.AssistStep.Length == 0;
+    private static bool LifeShort(PayCostsPromptMessage prompt, bool owing, int? life) =>
+        prompt.ManaAbilities && !owing && !prompt.SpendsNoMana && prompt.AssistStep.Length == 0 && AutoMana.LifeShort(prompt, life);
+
+    /// <summary>The life total of the player this page acts for, as its view shows it.</summary>
+    private static int? LifeOf(GameClient client) =>
+        client.View?.Players.FirstOrDefault(player => player.Seat == client.ActingSeat)?.Life;
 
     /// <summary>The X this page last announced, and for which spell: what an X spell's payment is made at (CR 601.2b).</summary>
     private (ViewHandle Spell, int X)? _announcedX;
@@ -407,10 +411,10 @@ public sealed partial class MainPage
         }
 
         // The chance to activate mana abilities kept open with the mana covered (CR 601.2g), for any payment - a spell's, X or
-        // not, an ability's, a cost to attack or block: the server keeps it open only while the life the cost asks besides is
-        // more than the player can pay (CR 119.4), since a mana ability activated now may gain life before it is paid (CR
-        // 601.2h: The Great Henge's). Closing it with the life still short has the payment refuse it.
-        if (LifeShort(prompt, owing))
+        // not, an ability's, a cost to attack or block - while the life the cost asks besides is more than the player can pay
+        // (CR 119.4): a mana ability activated now may gain life before it is paid (CR 601.2h: The Great Henge's). Closing it
+        // with the life still short has the payment refuse it.
+        if (LifeShort(prompt, owing, LifeOf(client)))
         {
             FillLifeShort(client, prompt, name);
             return;
@@ -420,11 +424,15 @@ public sealed partial class MainPage
         {
             // The pool covers the cost in one way, and something other than mana could pay some of it instead
             // (CR 601.2h): the player confirms the pool, or taps or exiles to keep some of it.
-            // The chance to activate mana abilities before the cost is paid (CR 601.2g) reads as the payment does: it closes
-            // by itself once the mana made covers what is owed, and Done closes it for paying the rest another way.
-            bool covered = !prompt.ManaAbilities && !owing && _actions.Confirm is not null;
+            // The chance to activate mana abilities before the cost is paid (CR 601.2g) reads as the payment does: Done closes
+            // it for paying the rest another way, and once the mana made covers what is owed the server keeps it open while a
+            // mana ability could still be activated, until the player closes it with Okay and the pool pays (#3838) - for a
+            // player without auto-mana: with it, the server pays a covered cost at once (TakeActionAnswer.ManualMana, Send).
+            bool covered = !owing && _actions.Confirm is not null;
 
-            string how = covered
+            string how = covered && prompt.ManaAbilities
+                ? "Okay pays it from your pool  ·  or tap a land first for more mana"
+                : covered
                 ? "Okay pays it from your pool"
                 : _actions.Assignable.Count > 0
                 ? _actions.Any
@@ -544,7 +552,7 @@ public sealed partial class MainPage
                     $"Pay {prompt.Total} with the mana in your pool" + Suffix(PassKey);
             }
 
-            if (prompt.ManaAbilities && _actions.Confirm is { } done)
+            if (prompt.ManaAbilities && !covered && _actions.Confirm is { } done)
             {
                 _pass = () => Send(client, AnswerFor(done));
                 AddButton("Done", () => Send(client, AnswerFor(done)), primary: true).Tooltip =

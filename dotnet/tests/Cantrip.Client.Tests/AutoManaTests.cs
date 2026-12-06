@@ -13,6 +13,21 @@ namespace Cantrip.Client.Tests;
 /// </summary>
 public sealed class AutoManaTests
 {
+    /// <summary>
+    /// A window for mana abilities a seat without auto-mana is asked with its mana covered (CR 601.2g, #3838) is short of
+    /// the life its cost asks besides only where that life is more than the life total (CR 119.4): War Room's 5 at 4, not
+    /// at 5; a life total not known says nothing.
+    /// </summary>
+    [Fact]
+    public void A_covered_window_is_short_of_life_only_where_the_life_total_cannot_pay_it()
+    {
+        var prompt = new PayCostsPromptMessage { ManaAbilities = true, Total = "{3}", Life = 5 };
+        Assert.True(AutoMana.LifeShort(prompt, 4));
+        Assert.False(AutoMana.LifeShort(prompt, 5));
+        Assert.False(AutoMana.LifeShort(prompt, null));
+        Assert.False(AutoMana.LifeShort(new PayCostsPromptMessage { ManaAbilities = true, Total = "{3}" }, 0));
+    }
+
     [Fact]
     public void A_named_color_replaced_by_colorless_does_not_pay_that_color()
     {

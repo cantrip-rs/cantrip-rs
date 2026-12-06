@@ -161,6 +161,16 @@ public sealed record OwedMana(List<ColorView> Colored, int Generic, List<HybridS
 public static class AutoMana
 {
     /// <summary>
+    /// Whether the life a payment asks besides its mana is more than <paramref name="life"/>, the payer's life total, can pay
+    /// (CR 119.4): false where the life total is not known.
+    /// </summary>
+    public static bool LifeShort(PayCostsPromptMessage prompt, int? life)
+    {
+        ArgumentNullException.ThrowIfNull(prompt);
+        return prompt.Life > 0 && life is { } have && prompt.Life > have;
+    }
+
+    /// <summary>
     /// Which of a card's offered rows to take, or null when nothing it offers would pay any part of what is owed and
     /// the player had better be asked. Rows are the menu's rows: one per ability, and one per colour for an ability
     /// that adds mana of any one colour.

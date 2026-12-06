@@ -47,12 +47,12 @@ public sealed class AutoPlayPaymentTests
     }
 
     /// <summary>
-    /// The window kept open with the mana covered, for the life the cost asks beyond what the seat can pay (CR 119.4,
-    /// 601.2g-h: War Room's 5 life at 4): closing it would only have the action taken back, and which mana ability would gain
-    /// the life is not said, so the bot gives the action up - and does not choose it again this step.
+    /// A covered window with life to pay besides (War Room's 5 life), however much life the seat has (owner ruling
+    /// 2026-12-06, #3838: the same whatever the life total): closed, the pool paying - where the life can't be paid the
+    /// server takes the action back, and the seat does not choose it again this step (TakenBack).
     /// </summary>
     [Fact]
-    public void Gives_up_when_the_mana_is_covered_but_the_life_is_not()
+    public void Closes_a_covered_window_whatever_life_it_asks_besides()
     {
         var prompt = new PayCostsPromptMessage
         {
@@ -66,7 +66,7 @@ public sealed class AutoPlayPaymentTests
                 new ActionOptionMessage { Kind = ActionKindView.CancelCasting },
             ],
         };
-        Assert.Equal(ActionKindView.CancelCasting, AutoPlay.Pay(prompt).Kind);
+        Assert.Equal(ActionKindView.ConfirmCasting, AutoPlay.Pay(prompt).Kind);
     }
 
     /// <summary>

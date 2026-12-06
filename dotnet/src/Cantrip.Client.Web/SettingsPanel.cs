@@ -79,7 +79,8 @@ public sealed class SettingsPanel : ScrollViewer
             "Auto-mana",
             "A land that could be tapped for more than one colour is tapped for whichever colour the cost needs "
                 + "and the rest of your board is least able to supply, instead of asking. The Auto-mana key then "
-                + "does the opposite: hold it to be asked.",
+                + "does the opposite: hold it to be asked. Once your pool covers a cost, it is paid at once; off, you "
+                + "may still make more mana first, and Okay pays it.",
             PlayerSettings.AutoManaByDefault);
         autoMana.Toggled += on => PlayerSettings.AutoManaByDefault = on;
         _rows.Children.Add(autoMana);

@@ -796,6 +796,14 @@ public sealed partial class MainPage
             RememberCast(priority, answer);
             _tappedAfterMana = answer is TakeActionAnswer taken && priority.Options.Exists(option => AutoPlay.ReturnsTappedAfterMana(option)
                 && option.Source == taken.Source && option.AbilityIndex == taken.AbilityIndex && option.OptionId == taken.OptionId && option.Kind == taken.Kind);
+
+            // Every action says whether the player has auto-mana (owner ruling 2026-12-06, #3838): with it, the server pays a
+            // cost the pool covers at once; without, it keeps the window for mana abilities open for them until they close it
+            // (CR 601.2g). The Auto-mana key held as the card was pressed turns it the other way for this action.
+            if (answer is TakeActionAnswer action)
+            {
+                action.ManualMana = !AutoManaWanted();
+            }
         }
 
         client.Answer(answer);

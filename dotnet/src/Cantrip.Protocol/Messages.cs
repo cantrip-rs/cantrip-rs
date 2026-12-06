@@ -4031,6 +4031,14 @@ public sealed class TakeActionAnswer : AnswerPayload
     [Key(18)]
     public ViewHandle SpendCard { get; set; }
 
+    /// <summary>
+    /// For an action taken with priority: whether the seat has no auto-mana from now on (owner ruling 2026-12-06, #3838).
+    /// With auto-mana - every seat's until one of its actions says otherwise - the server pays a cost the pool covers at
+    /// once and asks nothing; without, it keeps the window for mana abilities open while the seat could act in it, the mana
+    /// covered or not, until the seat closes it (CR 601.2g). Null leaves it as it was; read with no other answer.
+    /// </summary>
+    [Key(19)]
+    public bool? ManualMana { get; set; }
 }
 
 /// <summary>

@@ -285,6 +285,18 @@ for it rather than tapped (`MainPage.Announcing.cs`), since mana abilities wait 
 chosen and the payment is asked, the page taps what was planned, one source an answer, choosing each one's mana as
 auto-mana would, and asks the player only for whatever is still owed.
 
+## Paying from the pool: auto-mana
+
+A payment's window for mana abilities is the player's until they close it, even once the pool covers the cost (CR 601.2g):
+a mana ability activated there may still change what the pool's mana pays for. Every action the page takes with priority
+says whether the player has auto-mana (`TakeActionAnswer.ManualMana`, in `Send`; owner ruling 2026-12-06, #3838): the
+Auto-mana setting, the Auto-mana key held as the card was pressed turning it the other way for that action. With it on (the
+default) the server pays a covered cost at once and asks nothing. With it off the server asks, and the dock shows the
+window - "your pool covers {2}  ·  Okay pays it from your pool  ·  or tap a land first for more mana" - and **Okay** closes
+it. Neither turns on the player's life total (owner ruling 2026-12-06): with auto-mana on, a cost that also asks more life
+than the player has is paid and the action taken back, the life refused; with it off, the dock says the life is more than
+theirs - a mana ability that gains life may be activated first - and Done gives the action up.
+
 ## Declaring attackers and blockers
 
 Creatures are declared by picking them up and then clicking what they go at (`MainPage.Selection.cs`,
