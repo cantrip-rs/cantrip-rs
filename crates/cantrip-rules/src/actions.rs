@@ -6042,6 +6042,19 @@ pub fn options_with_mana_to_spare(game: &crate::Game, player: PlayerId) -> Vec<A
     priority_options(&mut cx, player)
 }
 
+/// For each type of mana, the other types `player` may spend a unit of it as though it were now, a bit for each `Mana` (CR
+/// 609.4b: Sunglasses of Urza's white as though red) - what every payment reads as it spends a unit (`spend_any_now`), for
+/// the scenario harness to tell whether a unit a payment spent without asking may have been spent as another type. Mana
+/// spent as though it were mana of any color or any type (`AnyMana`: Mycosynth Lattice's, a permission's to cast one
+/// spell) is not among them: such a payment views the cost's colored symbols as generic (`AnyMana::view`), and each unit is
+/// spent as its own type. All zero, and nothing asked, while no permanent has such a rule. A copy of the game is read.
+pub fn spend_as_though_now(game: &crate::Game, player: PlayerId) -> [u8; 6] {
+    let mut copy = advice_game(game);
+    let cx = Cx { g: &mut copy, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    let spenders = static_rules::any_mana_spenders(&cx);
+    if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(&cx, &spenders, player) }
+}
+
 /// `options_with_mana_to_spare` for a payment: the mana abilities `player` could activate while paying a cost (CR 601.2g,
 /// 605.3a) with a thousand mana of every type to spare, for the scenario harness to tell a mana ability refused at a payment
 /// for want of mana from one refused for any other reason.

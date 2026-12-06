@@ -28,6 +28,7 @@ mod turn_face_up_by_effect;
 mod unless_pays_refusal;
 mod until_exile;
 mod unread_spend;
+mod unread_spend_restriction;
 mod unused_answers;
 mod urzas_saga_layered_types;
 

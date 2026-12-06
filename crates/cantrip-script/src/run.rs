@@ -88,6 +88,9 @@ struct Casting<'s> {
     /// The length of the game's history as the line that began it was answered: what the payment spends is recorded after
     /// it (`Event::ManaSpent`).
     began: usize,
+    /// The state's journal at the same moment: what restricted the mana that left the pool after it is read back from the
+    /// journal (`pool_spends`).
+    began_mark: Mark,
     /// Whether an X or a kicker count has been announced from the plan.
     announced: bool,
     /// Whether its player took the cast or activation back (CR 733.1: `Bot1.Cancel`): over, though no priority has come yet.
@@ -106,15 +109,17 @@ impl<'s> Casting<'s> {
             named: Vec::new(),
             mana_lines: Vec::new(),
             began: 0,
+            began_mark: Mark(0),
             announced: false,
             cancelled: false,
         }
     }
 
-    /// `new`, for the payment a line's keys plan, the line answered with the history `began` long.
-    fn of(step: &'s ActionStep, player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>, began: usize) -> Self {
+    /// `new`, for the payment a line's keys plan, the line answered with the history `began` long and the journal at
+    /// `began_mark`.
+    fn of(step: &'s ActionStep, player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>, (began, began_mark): (usize, Mark)) -> Self {
         let named = spend.iter().map(|unit| (step, unit.clone())).collect();
-        Casting { step: Some(step), named, began, ..Casting::new(player, x, spend) }
+        Casting { step: Some(step), named, began, began_mark, ..Casting::new(player, x, spend) }
     }
 
     /// A mana ability of `source` its line activates while this payment is under way (CR 601.2g), and the `Spend:` units the
@@ -1725,8 +1730,8 @@ impl<'s> Run<'s> {
             _ => None,
         };
         self.next();
-        // What a payment this line begins spends is recorded after this (`Casting::began`).
-        let began = self.game.log.len();
+        // What a payment this line begins spends is recorded after this (`Casting::began`, `Casting::began_mark`).
+        let began = (self.game.log.len(), self.game.state.mark());
         self.deliver(request, answer.clone(), Some(step))?;
         // Refused as it had to be: the question waits for the next line.
         if step.refused {
@@ -1923,11 +1928,15 @@ impl<'s> Run<'s> {
     /// what was spent on anything but the mana abilities activated while paying for it - the spell or ability itself. Within
     /// each payment every unit named for it - those its questions took and those left - is matched with a unit of mana its
     /// player spent there, of the unit's type, from the source it names (`from`), snow or not as it says (`Snow`,
-    /// `NonSnow`), ridden or not (`Riding`, `NonRiding`), each spent unit matched once. A payment made one way spends its
-    /// mana all at once, in no order (CR 601.2h), so the units are matched as a whole, in any order; the order of the units
-    /// the questions took is the questions' own, already followed. What restricts a unit's mana (CR 106.6), whether it paid
-    /// {S} (`for {S}`) and the type it was spent as though it were (`as`, CR 609.4b) are not in the record, and are not
-    /// judged here.
+    /// `NonSnow`), ridden or not (`Riding`, `NonRiding`), and restricted as it says (CR 106.6: a bare `R` is ordinary mana),
+    /// each spent unit matched once. What restricts the mana spent is not in the record: it is read back from the pool, the
+    /// entries the payment took its mana from (`pool_spends`), each record's units the ones its source spent
+    /// (`restricted_records`). A payment made one way spends its mana all at once, in no order (CR 601.2h), so the units are
+    /// matched as a whole, in any order; the order of the units the questions took is the questions' own, already followed.
+    /// Which units paid {S} (`for {S}`, `for mana`) and the type a unit was spent as though it were (`as`, CR 609.4b) are in
+    /// neither the record nor the pool: a unit left that names {S}, or a unit left of a type the payment may have spent as
+    /// another (`spend_as_though_now`), can't be judged and fails, as does a payment whose spending can't be read back; an
+    /// `as` no rule allowed in the payment is no way it was spent, and fails.
     fn unread_spend(&self, casting: &Casting<'s>) -> Option<String> {
         let unread = casting.plan.spend.len();
         if unread == 0 || casting.named.len() < unread {
@@ -1935,13 +1944,69 @@ impl<'s> Run<'s> {
         }
         let named = &casting.named;
         let first_unread = named.len() - unread;
-        // The mana spent, a record for each payment, type, source, snow-ness and rider (`record_spent`).
-        let mut records: Vec<(ObjectId, Mana, ObjectId, bool, u32, u32)> = Vec::new();
+        let unjudged = |step: &ActionStep, units: &str, why: String| {
+            Some(format!(
+                "line {}: {} names Spend: {units}, which no question took (the pool paid the cost one way, without asking), and it can't be judged: {why}. Name it where the payment asks which mana to spend (give the pool a choice of mana), or leave it out",
+                step.line, step.text
+            ))
+        };
+        if let Some((step, unit)) = named[first_unread..].iter().find(|(_, unit)| unit.4.is_some()) {
+            return unjudged(step, &spend_text(unit), "which of the units spent paid {S} (CR 107.4h) is in neither the history nor the pool".into());
+        }
+        let (step, _) = &named[first_unread];
+        let left = || named[first_unread..].iter().map(|(_, unit)| spend_text(unit)).collect::<Vec<_>>().join(", ");
+        // The mana spent, a record for each payment, type, source, snow-ness and rider (`record_spent`), with what restricts
+        // its units.
+        let mut records: Vec<(ObjectId, ObjectId, bool, u32, ManaTally)> = Vec::new();
         for record in self.game.log.get(casting.began..).unwrap_or(&[]) {
             if let Event::ManaSpent { player, source, on, mana, snow, rider, .. } = record.event
                 && player == casting.player
             {
-                records.extend(Mana::ALL.into_iter().filter(|&m| mana.get(m) > 0).map(|m| (on, m, source, snow, rider, mana.get(m))));
+                records.push((on, source, snow, rider, mana));
+            }
+        }
+        let Some((spends, before)) = pool_spends(&self.game, casting.player, casting.began_mark) else {
+            return unjudged(step, &left(), "the game's journal no longer goes back to the payment, so what restricted the mana it spent can't be read back".into());
+        };
+        let Some(records) = restricted_records(&records, &spends) else {
+            return unjudged(step, &left(), "the mana that left the pool does not add up to the mana the history says was spent, so what restricted it can't be told".into());
+        };
+        // A unit spent as though it were another type is still mana of its own (CR 609.4b), so whether one was, the record and
+        // the pool can't say. What the payment may spend as what is the engine's own reading (`spend_as_though_now`), of the
+        // game as the payment began and as it ended: a unit left of a type it may have been spent as another is unjudgeable,
+        // and an `as` no rule allowed is no way it was spent. Mana spent as though of any color or type (Mycosynth Lattice, a
+        // permission's) is spent as its own type: such a payment views the cost's colored symbols as generic, and offers no
+        // `as` (`AnyMana::view`).
+        let mut at_start = self.game.fork_for_search();
+        at_start.state = before;
+        at_start.log.truncate(casting.began);
+        let (start, end) = (spend_as_though_now(&at_start, casting.player), spend_as_though_now(&self.game, casting.player));
+        let may_be_spent_as = |mana: Mana| start[mana as usize] | end[mana as usize];
+        for (step, unit) in &named[first_unread..] {
+            let types = may_be_spent_as(unit.0);
+            match unit.6 {
+                Some(other) if types & (1 << other as u8) == 0 => {
+                    return Some(format!(
+                        "line {}: {} names Spend: {}, which no question took (the pool paid the cost one way, without asking), but nothing let {{{:?}}} be spent as though it were {{{other:?}}} in this payment (CR 609.4b): `as` is for a rule that lets one type be spent as another (Sunglasses of Urza); mana spent as though it were mana of any color or type is named by its own type",
+                        step.line,
+                        step.text,
+                        spend_text(unit),
+                        unit.0
+                    ));
+                }
+                _ if types != 0 => {
+                    let others: Vec<String> = Mana::ALL.into_iter().filter(|&m| types & (1 << m as u8) != 0).map(|m| format!("{{{m:?}}}")).collect();
+                    return unjudged(
+                        step,
+                        &spend_text(unit),
+                        format!(
+                            "{{{:?}}} may be spent as though it were {} in this payment (CR 609.4b), and whether this unit was is in neither the history nor the pool",
+                            unit.0,
+                            others.join(" or ")
+                        ),
+                    );
+                }
+                _ => {}
             }
         }
         // The payment a line's units are for: the source of the mana ability it activated while paying, or none for the cast's
@@ -1952,11 +2017,12 @@ impl<'s> Run<'s> {
             None => !casting.mana_lines.iter().any(|&(_, source)| source == on),
         };
         let source_name = |source: ObjectId| (source != ObjectId::NONE).then(|| self.game.known_name(source).to_string());
-        let fits = |unit: &Spend, mana: Mana, source: ObjectId, snow: bool, rider: u32| {
-            unit.0 == mana
-                && unit.2.as_ref().is_none_or(|from| source_name(source).is_some_and(|name| name.eq_ignore_ascii_case(from)))
-                && unit.3.is_none_or(|s| s == snow)
-                && unit.5.is_none_or(|riding| riding == (rider != 0))
+        let fits = |unit: &Spend, spent: &SpentUnit| {
+            unit.0 == spent.mana
+                && unit.1 == spent.restriction
+                && unit.2.as_ref().is_none_or(|from| source_name(spent.source).is_some_and(|name| name.eq_ignore_ascii_case(from)))
+                && unit.3.is_none_or(|s| s == spent.snow)
+                && unit.5.is_none_or(|riding| riding == (spent.rider != 0))
         };
         // A unit of mana for each named unit, each spent unit once (a bipartite matching, by augmenting paths).
         fn augment(i: usize, edges: &[Vec<usize>], seen: &mut [bool], taken: &mut [Option<usize>]) -> bool {
@@ -1985,12 +2051,10 @@ impl<'s> Run<'s> {
             if !mine.iter().any(|&i| i >= first_unread) {
                 continue;
             }
-            let spent: Vec<&(ObjectId, Mana, ObjectId, bool, u32, u32)> = records.iter().filter(|r| for_payment(payment, r.0)).collect();
+            let spent: Vec<&SpentUnit> = records.iter().filter(|r| for_payment(payment, r.on)).collect();
             // No unit is matched with more than one spent unit, so a record need not be counted past the units named.
-            let units: Vec<(Mana, ObjectId, bool, u32)> =
-                spent.iter().flat_map(|&&(_, m, s, snow, rider, n)| std::iter::repeat_n((m, s, snow, rider), n.min(mine.len() as u32) as usize)).collect();
-            let edges: Vec<Vec<usize>> =
-                mine.iter().map(|&i| (0..units.len()).filter(|&j| fits(&named[i].1, units[j].0, units[j].1, units[j].2, units[j].3)).collect()).collect();
+            let units: Vec<&SpentUnit> = spent.iter().flat_map(|&r| std::iter::repeat_n(r, r.n.min(mine.len() as u32) as usize)).collect();
+            let edges: Vec<Vec<usize>> = mine.iter().map(|&i| (0..units.len()).filter(|&j| fits(&named[i].1, units[j])).collect()).collect();
             let mut taken = vec![None; units.len()];
             if (0..mine.len()).all(|k| augment(k, &edges, &mut vec![false; units.len()], &mut taken)) {
                 continue;
@@ -1998,13 +2062,18 @@ impl<'s> Run<'s> {
             let left: Vec<&(&ActionStep, Spend)> = mine.iter().filter(|&&i| i >= first_unread).map(|&i| &named[i]).collect();
             let (step, _) = left[0];
             let mut paid: Vec<String> = Vec::new();
-            for &&(_, m, source, snow, rider, n) in &spent {
-                let from = match source_name(source) {
+            for r in &spent {
+                let from = match source_name(r.source) {
                     Some(name) => format!(" from {name}"),
                     None => " of the player's own".to_string(),
                 };
-                let quality = format!("{}{}", if snow { " Snow" } else { "" }, if rider != 0 { " Riding" } else { "" });
-                paid.push(format!("{}{quality}{from}", format!("{{{m:?}}}").repeat(n as usize)));
+                let quality = format!(
+                    "{}{}{}",
+                    r.restriction.map_or(String::new(), |restriction| format!(" {}", restriction.name())),
+                    if r.snow { " Snow" } else { "" },
+                    if r.rider != 0 { " Riding" } else { "" }
+                );
+                paid.push(format!("{}{quality}{from}", format!("{{{:?}}}", r.mana).repeat(r.n as usize)));
             }
             let what = match payment {
                 Some(source) => format!("the mana cost of {}'s mana ability", self.game.known_name(source)),
@@ -4113,6 +4182,117 @@ fn spend_of(step: &ActionStep) -> R<VecDeque<Spend>> {
         }
     }
     Ok(out)
+}
+
+/// Mana a player spent of one kind: on what (`Event::ManaSpent`'s `on`), its type, its source, whether that source was snow,
+/// the rider it carried, what restricts it (CR 106.6), and how much.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct SpentUnit {
+    on: ObjectId,
+    mana: Mana,
+    source: ObjectId,
+    snow: bool,
+    rider: u32,
+    restriction: Option<ManaRestriction>,
+    n: u32,
+}
+
+/// The mana that left `player`'s pool since the journal stood at `since`, in the order it left (`on` unset): what left their
+/// pool's entries (`GameState::mana_from`), each of which holds its source, snow-ness, rider and restriction. Read back from
+/// the journal of the game-log tree, which holds every write to them: a copy of the state is stepped back one write at a
+/// time, and a write after which an entry of the player's holds less of a type than before it took that much out
+/// (`GameState::spend_mana`: within a payment mana leaves a pool no other way, the pools emptying only as a step ends) -
+/// spent, or taken out and put back by a payment that tried it (`restricted_records` allows for that). With the copy as the
+/// state stood at `since`. `None` where the journal no longer goes back to `since`.
+fn pool_spends(game: &Game, player: PlayerId, since: Mark) -> Option<(Vec<SpentUnit>, GameState)> {
+    let state = &game.state;
+    if since.0 < state.journal.base || since.0 > state.mark().0 {
+        return None;
+    }
+    let same = |a: &ManaFrom, b: &ManaFrom| (a.source, a.snow, a.rider, a.restriction) == (b.source, b.snow, b.rider, b.restriction);
+    let held = |rows: &[ManaFrom], key: &ManaFrom, mana: Mana| -> u32 {
+        rows.iter().filter(|e| e.player == player && same(e, key)).map(|e| e.pool.get(mana)).sum()
+    };
+    let mut copy = state.clone_with_journal_from(since);
+    let mut after = copy.mana_from.clone();
+    let mut spent = Vec::new();
+    while copy.mark().0 > since.0 {
+        copy.rollback(Mark(copy.mark().0 - 1));
+        if copy.mana_from == after {
+            continue;
+        }
+        let mut keys: Vec<ManaFrom> = Vec::new();
+        for e in copy.mana_from.iter().filter(|e| e.player == player) {
+            if !keys.iter().any(|k| same(k, e)) {
+                keys.push(*e);
+            }
+        }
+        // Stepping back, so the spends of one write are pushed after those of the writes that came after it.
+        for key in &keys {
+            for mana in Mana::ALL {
+                let (was, is) = (held(&copy.mana_from, key, mana), held(&after, key, mana));
+                if was > is {
+                    spent.push(SpentUnit { on: ObjectId::NONE, mana, source: key.source, snow: key.snow, rider: key.rider, restriction: key.restriction, n: was - is });
+                }
+            }
+        }
+        after = copy.mana_from.clone();
+    }
+    spent.reverse();
+    Some((spent, copy))
+}
+
+/// The units each `Event::ManaSpent` record (`on`, `source`, snow-ness, rider, mana) counts, with what restricts them, from
+/// what left the pool (`pool_spends`). A unit a record counts left the pool from an entry of its source, snow-ness, rider
+/// and type, so where all that left of that kind had one restriction, so did the record's units - mana a payment took out
+/// and put back included, which leaves the pool more than once. Where what left of that kind had more than one, each
+/// record's units are the earliest of that kind not yet counted, the records and what left both in the order made (a
+/// payment records what it spent once it has spent it, `record_spent`, so the units one record counts all left before those
+/// of a later one), and that holds only if nothing of that kind was put back: the records must count every unit that left,
+/// no more and no fewer. `None` where it can't be told: a record more than what left makes up, or units of more than one
+/// restriction that left and are not all counted.
+fn restricted_records(records: &[(ObjectId, ObjectId, bool, u32, ManaTally)], spends: &[SpentUnit]) -> Option<Vec<SpentUnit>> {
+    let kind = |s: &SpentUnit| (s.mana, s.source, s.snow, s.rider);
+    // Of each kind, its one restriction - `Some` - or `None` where what left had more than one.
+    let one_restriction = |k: (Mana, ObjectId, bool, u32)| -> Option<Option<ManaRestriction>> {
+        let mut of_kind = spends.iter().filter(|s| kind(s) == k).map(|s| s.restriction);
+        let first = of_kind.next()?;
+        of_kind.all(|r| r == first).then_some(first)
+    };
+    let mut left: Vec<u32> = spends.iter().map(|s| s.n).collect();
+    let mut out: Vec<SpentUnit> = Vec::new();
+    let mut add = |on: ObjectId, s: &SpentUnit, n: u32| match out.iter_mut().find(|u| u.on == on && kind(u) == kind(s) && u.restriction == s.restriction) {
+        Some(unit) => unit.n += n,
+        None => out.push(SpentUnit { on, n, ..*s }),
+    };
+    for &(on, source, snow, rider, tally) in records {
+        for mana in Mana::ALL {
+            let mut need = tally.get(mana);
+            if need == 0 {
+                continue;
+            }
+            let k = (mana, source, snow, rider);
+            for (s, n) in spends.iter().zip(left.iter_mut()) {
+                if need == 0 {
+                    break;
+                }
+                if *n == 0 || kind(s) != k {
+                    continue;
+                }
+                let take = need.min(*n);
+                *n -= take;
+                need -= take;
+                add(on, s, take);
+            }
+            if need > 0 {
+                return None;
+            }
+        }
+    }
+    // Units that left and no record counts - put back, or never recorded - leave the count open only where their kind had
+    // more than one restriction.
+    let open = spends.iter().zip(&left).any(|(s, &n)| n > 0 && one_restriction(kind(s)).is_none());
+    (!open).then_some(out)
 }
 
 /// A `Spend:` unit as a line writes it (`spend_of`): `R GainsHaste`, `W Riding from Path of Ancestry`, `W as R`.
