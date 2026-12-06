@@ -143,6 +143,39 @@ class Settle(unittest.TestCase):
         self.assertIn("2 of 3 survivor(s) settled", self.mutate_line())
         self.assertIn(f"SURVIVED, not settled: {CARD}:7: 1 as 2", self.call("status", "Alpha")[1])
 
+    def test_note_settle_and_drop_print_once_the_ledger_lock_is_let_go(self):
+        lock = card_check.ledger_path("Alpha") + ".lock"
+
+        class Watch(io.StringIO):
+            """Output that keeps every line written while the ledger's lock is held."""
+            locked = []
+
+            def write(self, s):
+                fd = card_check.try_lock(lock)
+                if fd is None:
+                    self.locked.append(s)
+                else:
+                    card_check.unlock(fd)
+                return super().write(s)
+
+        def call(*argv):
+            out = Watch()
+            with contextlib.redirect_stdout(out):
+                code = card_check.main(list(argv))
+            return code, out.getvalue()
+        self.call("run", "Alpha", "mutate")
+        self.assertEqual(call("note", "Alpha", "read it")[1], "noted\n")
+        self.settle("end_sentence")
+        self.edit(CARD, "// edited\n")
+        self.call("run", "Alpha", "mutate")
+        out = call("settle", "Alpha", "--mutant", "power: 1", "--why", "nothing observes it", "--by", "reviewer")[1]
+        self.assertIn("dropped (made before an edit)", out)
+        self.assertIn("dropped (written before an edit): read it\nnoted", call("note", "Alpha", "--replace", "still")[1])
+        self.assertEqual(call("drop", "Alpha", "--note", "no such note", "--why", "w"),
+                         (2, "0 notes match 'no such note'; name exactly one:\n"))
+        self.assertEqual(call("drop", "Alpha", "--note", "still", "--why", "wrong")[1], "dropped: still\n")
+        self.assertEqual(Watch.locked, [])
+
 
 CAUGHT = ((3, 1, ["alpha-does-it"], "3 pass, 1 fail"), "  FAIL alpha-does-it: Bot1.Life 20, was 17\n")
 SHARED = "crates/cantrip-mechanics/src/effects.rs"
@@ -602,6 +635,79 @@ class Breaks(unittest.TestCase):
         self.assertEqual([e for _, e in results if e.strip()], [])  # no traceback
         self.assertEqual(len(card_check.load("Alpha")["notes"]), 30)
 
+    def test_a_try_failed_by_another_calls_look_or_a_holder_letting_go_is_tried_again(self):
+        lock, real_try, real_holder = card_check.worktree_lock(), card_check.try_lock, card_check.holder_of
+        self.addCleanup(setattr, card_check, "try_lock", real_try)
+        self.addCleanup(setattr, card_check, "holder_of", real_holder)
+        tries = []
+
+        def looked_at(path):  # the first try meets another call's `holder_of`, which has the lock for that instant
+            tries.append(path)
+            if len(tries) == 1:
+                card_check.unlock(real_try(path))
+                return None
+            return real_try(path)
+        card_check.try_lock = looked_at
+        card_check.take_worktree("Alpha", "breaks")()
+        self.assertEqual(card_check.holder_of(lock), None)
+        card_check.try_lock = real_try
+        holder = self.held_by()
+
+        def let_go(path):  # the holder ends between this call's try and its look at who holds it
+            holder.kill()
+            holder.wait()
+            return real_holder(path)
+        card_check.holder_of = let_go
+        release = card_check.take_worktree("Alpha", "breaks")
+        card_check.holder_of = real_holder
+        self.assertEqual(card_check.holder_of(lock)["pid"], os.getpid())
+        release()
+        # A live holder is still named and refused: only `try_lock` grants the hold.
+        holder = self.held_by()
+        with self.assertRaises(card_check.Busy) as busy:
+            card_check.take_worktree("Alpha", "breaks")
+        self.assertEqual(busy.exception.args[0]["pid"], holder.pid)
+
+    def test_a_ledger_held_a_minute_is_refused_naming_the_call_that_holds_it(self):
+        saved = card_check.LEDGER_WAIT
+        self.addCleanup(setattr, card_check, "LEDGER_WAIT", saved)
+        card_check.LEDGER_WAIT = 0.2
+        holder = subprocess.Popen([sys.executable, "-c", LEDGER_HOLD_CHILD, os.path.join(HERE, "card-check.py"),
+                                   self.tree.name], stdout=subprocess.PIPE, text=True)
+        self.addCleanup(holder.wait)
+        self.addCleanup(holder.kill)
+        self.assertEqual(holder.stdout.readline().strip(), "held")
+        with self.assertRaises(SystemExit) as stopped:
+            with card_check.changing("Alpha"):
+                pass
+        said = str(stopped.exception.code)
+        self.assertIn(f"`card-check.py note` (pid {holder.pid}, since ", said)
+        self.assertIn(f"`taskkill /F /PID {holder.pid}`", said)
+        holder.kill()
+        holder.wait()
+        with card_check.changing("Alpha") as ledger:  # its details are the next holder's to write over
+            ledger["notes"].append({"text": "after", "at": "", "inputs": {}})
+        self.assertEqual([n["text"] for n in card_check.load("Alpha")["notes"]], ["held", "after"])
+
+    def test_scratch_files_of_killed_writers_are_cleared_and_live_ones_kept(self):
+        sleeper = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        self.addCleanup(sleeper.wait)
+        self.addCleanup(sleeper.kill)
+        folder = os.path.dirname(card_check.ledger_path("Alpha"))
+        running = os.path.dirname(card_check.worktree_lock())
+        dead = self.dead_pid()
+        names = {os.path.join(folder, f"alpha.json.{dead}-12.tmp"): False,
+                 os.path.join(running, f"x.lock.holder.{dead}-3.tmp"): False,
+                 os.path.join(folder, f"alpha.json.{os.getpid()}-12.tmp"): True,
+                 os.path.join(running, f"x.lock.holder.{sleeper.pid}-3.tmp"): True,
+                 os.path.join(folder, "beta.json"): True, os.path.join(folder, "beta.json.tmp"): True}
+        for name in names:
+            os.makedirs(os.path.dirname(name), exist_ok=True)
+            with open(name, "w", encoding="utf-8") as f:
+                f.write("{}")
+        self.assertEqual(self.call("status", "Alpha")[0], 0)
+        self.assertEqual({n: os.path.exists(n) for n in names}, names)
+
     def test_run_mutate_puts_back_at_once_a_mutant_its_killed_child_left(self):
         path = os.path.join(self.tree.name, CARD)
 
@@ -695,6 +801,22 @@ cc.ROOT, cc.COMMON = sys.argv[2], os.path.join(sys.argv[2], ".git")
 for i in range(int(sys.argv[4])):
     with cc.changing("Alpha") as ledger:
         ledger["notes"].append({"text": sys.argv[3] + "-" + str(i), "at": "", "inputs": {}})
+"""
+
+
+# A `note` call that writes a note to a scratch tree's ledger, then has the ledger again and keeps it until killed.
+LEDGER_HOLD_CHILD = """
+import importlib.util, os, sys, time
+spec = importlib.util.spec_from_file_location("cc", sys.argv[1])
+cc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cc)
+cc.ROOT, cc.COMMON = sys.argv[2], os.path.join(sys.argv[2], ".git")
+cc.CALL["command"] = "note"
+with cc.changing("Alpha") as ledger:
+    ledger["notes"].append({"text": "held", "at": "", "inputs": {}})
+with cc.changing("Alpha") as ledger:
+    print("held", flush=True)
+    time.sleep(120)
 """
 
 

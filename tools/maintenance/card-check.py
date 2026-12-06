@@ -182,27 +182,60 @@ def save(name, ledger):
     replace_retrying(tmp, ledger_path(name))
 
 
+CALL = {}  # what this process was called for (`main` fills it in), for a ledger lock's holder details
+LEDGER_WAIT = 60  # seconds a call waits for a card's ledger before it stops and names the call holding it
+
+
 @contextlib.contextmanager
 def changing(name):
     """The card's ledger, read and written back under its lock (`<ledger>.lock`, an OS lock - `try_lock` - freed when
     its process ends, however it ends): a change another call makes between this one's read and its write - a `note`
     written while a batch of breaks runs - is never lost. Every change to a ledger goes through here, and nothing holds
-    the lock longer than a read and a write; a call that cannot have it in a minute stops and says so."""
+    the lock longer than a read and a write; a call that cannot have it in a minute stops and names the call that has
+    it (`mark_lock`)."""
     lock = ledger_path(name) + ".lock"
-    deadline = time.time() + 60
+    deadline = time.time() + LEDGER_WAIT
     fd = try_lock(lock)
     while fd is None:
         if time.time() > deadline:
-            raise SystemExit(f"the ledger of {name} has been locked for a minute by another call ({lock}): run this "
-                             "again; if it keeps happening, a card-check call is hung - end it")
+            raise SystemExit(f"the ledger of {name} has been locked for a minute by another call - {lock_mark(lock)} "
+                             f"({lock}): run this again; if it keeps happening, that call is hung - end it")
         time.sleep(0.02)
         fd = try_lock(lock)
     try:
+        mark_lock(fd)
         ledger = load(name)
         yield ledger
         save(name, ledger)
     finally:
         unlock(fd)
+
+
+def mark_lock(fd):
+    """Writes who holds a ledger lock into the lock file itself, past the byte the lock covers: one small write on a
+    file already open - a ledger is changed often - and the details a call waiting a minute names (`lock_mark`). A
+    failed write costs only that naming."""
+    mark = json.dumps({"pid": os.getpid(), "command": CALL.get("command"), "at": now()}).encode("utf-8")
+    try:
+        os.lseek(fd, 1, os.SEEK_SET)
+        os.write(fd, mark)
+        os.ftruncate(fd, 1 + len(mark))
+    except OSError:
+        pass
+
+
+def lock_mark(lock):
+    """The call holding a ledger lock, as `mark_lock` wrote it: read past the locked byte, which Windows refuses a
+    read of while the lock is held."""
+    try:
+        with open(lock, "rb") as f:
+            f.seek(1)
+            mark = json.loads(f.read().decode("utf-8"))
+    except (OSError, ValueError):
+        return "it names none"
+    command = f"`card-check.py {mark['command']}`" if mark.get("command") else "a card-check call"
+    return (f"{command} (pid {mark.get('pid', '?')}, since {mark.get('at', '?')}; to end it, `taskkill /F /PID "
+            f"{mark.get('pid', '?')}` or `kill -9 {mark.get('pid', '?')}`)")
 
 
 def now():
@@ -571,6 +604,25 @@ def unique_tmp(path):
     return f"{path}.{os.getpid()}-{threading.get_ident()}.tmp"
 
 
+def clear_stale_tmps():
+    """Removes the `unique_tmp` scratch files (a ledger, a hold's `.holder`) a writer killed between writing one and
+    moving it into place left: those whose process no longer runs (`running`). A live writer's names its own running
+    process and is never touched; one whose id a later process was given waits for that one to end."""
+    folder = os.path.join(COMMON, "cantrip-card-checks")
+    for where in (folder, os.path.join(folder, "running")):
+        try:
+            names = os.listdir(where)
+        except OSError:
+            continue
+        for name in names:
+            found = re.search(r"\.(\d+)-\d+\.tmp$", name)
+            if found and int(found.group(1)) < 2 ** 31 and not running(int(found.group(1))):
+                try:
+                    os.remove(os.path.join(where, name))
+                except OSError:
+                    pass
+
+
 def _put(path, data):
     """Writes the whole of `data` to `path`: into a file beside it moved over it, so the file is never half written;
     failing that (a reader that will not share the file's deletion), straight into it."""
@@ -825,6 +877,7 @@ class Busy(Exception):
 
 
 HOLDER = "CANTRIP_CARD_CHECK_HOLDER"  # the pid of the call holding the worktree, for the tools it starts (card-mutate)
+TAKE_TRIES = 3  # tries at the worktree's hold before a call refused with no live holder to name gives up
 
 
 def worktree_lock():
@@ -843,7 +896,8 @@ def write_holder(lock, card, command, checks=()):
 
 def holder_of(lock):
     """Who holds the lock `lock` names: what it wrote beside it while it is held ({} until it has), None when it is
-    free - a lock is free once its process has ended, however it ended."""
+    free - a lock is free once its process has ended, however it ended. Whether it is free is seen by taking it for an
+    instant (no OS lock here can be tested otherwise), which `take_worktree` allows for."""
     fd = try_lock(lock)
     if fd is not None:
         unlock(fd)
@@ -866,13 +920,22 @@ def take_worktree(card, command, checks=()):
     break to last, a `run` (card-mutate's mutants included) - so no second such call runs beside it: two breaks played
     at once record a false "caught", and a check hashed on a broken file a false result. The hold is an OS lock
     (`try_lock`), freed when the call ends however it ends. Returns the release; raises Busy while another run holds
-    it. A tool the call starts runs inside its hold (`HOLDER`)."""
+    it. A tool the call starts runs inside its hold (`HOLDER`).
+
+    A try can also fail on a lock nobody holds: another call's `holder_of` takes it for an instant to see whether it is
+    free, and a holder letting go is no holder by the time it is asked about. A refusal names a live holder, so a try
+    that finds none tries again; only `try_lock` ever grants the hold, so it is still held by exactly one call."""
     lock = worktree_lock()
-    fd = try_lock(lock)
-    if fd is None:
+    for _ in range(TAKE_TRIES):
+        fd = try_lock(lock)
+        if fd is not None:
+            break
         holder = holder_of(lock) or {}
         if holder.get("pid") is not None and str(holder.get("pid")) == os.environ.get(HOLDER):
             return lambda: None
+        if running(holder.get("pid", 0), holder.get("started")):
+            raise Busy(holder)
+    else:
         raise Busy(holder)
     write_holder(lock, card, command, checks)
     os.environ[HOLDER] = str(os.getpid())
@@ -1075,19 +1138,21 @@ def rebreak_of(args, dirty, marker):
 
 
 def cmd_note(args):
-    current = inputs(args.card)
-    with changing(args.card) as ledger:
-        if args.replace is not None:  # `note "Card" --replace "text"` and `note "Card" "text" --replace` both
-            args.text = args.text or args.replace
+    current, gone = inputs(args.card), []
+    if args.replace is not None:  # `note "Card" --replace "text"` and `note "Card" "text" --replace` both
+        args.text = args.text or args.replace
+    with changing(args.card) as ledger:  # a bare read and write: what is said of it is printed after
+        if args.replace is not None:
             # A note is about the files it was written on; once they change it is read again and either still holds
             # (written afresh here) or does not (left out). The ledger is never edited by hand to be rid of one.
             gone = [n for n in ledger["notes"] if stale(n, current, ("impl", "scen"))]
             ledger["notes"] = [n for n in ledger["notes"] if n not in gone]
-            for n in gone:
-                print(f"dropped (written before an edit): {n['text']}")
         if args.text:
             ledger["notes"].append({"text": args.text, "at": now(), "inputs": current})
-            print("noted")
+    for n in gone:
+        print(f"dropped (written before an edit): {n['text']}")
+    if args.text:
+        print("noted")
     return 0
 
 
@@ -1111,14 +1176,16 @@ def cmd_settle(args):
         for m in found or listed:
             print(f"  {one_line(m)}")
         return 2
-    with changing(args.card) as ledger:
-        kept = []
+    with changing(args.card) as ledger:  # a bare read and write: what is said of it is printed after
+        kept, gone = [], []
         for s in ledger.get("settled", []):
             if stale(s, current, SETTLE_DEPS):
-                print(f"dropped (made before an edit): {one_line(s['mutant'])}")
+                gone.append(s)
             elif s["mutant"] != found[0]:
                 kept.append(s)
         ledger["settled"] = kept + [{"mutant": found[0], "why": args.why, "by": args.by, "at": now(), "inputs": current}]
+    for s in gone:
+        print(f"dropped (made before an edit): {one_line(s['mutant'])}")
     left = unsettled(ledger, entry, current)
     print(f"{'settled' if args.by == 'reviewer' else 'proposed'} by {args.by}: {one_line(found[0])}"
           + (f"\n{len(left)} survivor(s) not settled" if left else "\nevery survivor settled: mutate is CLEAN"
@@ -1135,7 +1202,7 @@ def cmd_drop(args):
         print("name what to drop: --break \"<words of its description>\" or --note \"<words of the note>\"")
         return 2
     key = "what" if kind == "breaks" else "text"
-    with changing(args.card) as ledger:
+    with changing(args.card) as ledger:  # a bare read and write: what is said of it is printed after
         # A break NOT MADE is dropped as a break made is: one given up, its decision broken some other way.
         lists = ("breaks", "not_made") if kind == "breaks" else ("notes",)
         pool = [(k, e) for k in lists for e in ledger.get(k, [])]
@@ -1143,18 +1210,19 @@ def cmd_drop(args):
         # `status` shows beside each that shares its description, and which stays the same while the ledger changes.
         found = [(k, e) for k, e in pool if kind == "breaks" and break_id(e, k) == text.strip().lstrip("#").lower()]
         found = found or [(k, e) for k, e in pool if text.lower() in e.get(key, "").lower()]
-        if len(found) != 1:
-            print(f"{len(found)} {kind} match {text!r}; name exactly one" + (" - a break by its id, `--break <id>`:"
-                                                                             if kind == "breaks" else ":"))
-            for k, e in found:
-                print(f"  {e.get(key, '')}" + (f"  [{e['file']}: {e['old']!r} -> {e['new']!r}]"
-                                               f"{' NOT MADE' if k == 'not_made' else ''}  --break {break_id(e, k)}"
-                                               if kind == "breaks" else ""))
-            return 2
-        where, found = found[0][0], [found[0][1]]
-        ledger[where] = [e for e in ledger[where] if e is not found[0]]
-        ledger.setdefault("dropped", []).append({"kind": kind, key: found[0].get(key, ""), "why": args.why, "at": now()})
-    print(f"dropped: {found[0].get(key, '')}")
+        if len(found) == 1:
+            where, entry = found[0]
+            ledger[where] = [e for e in ledger[where] if e is not entry]
+            ledger.setdefault("dropped", []).append({"kind": kind, key: entry.get(key, ""), "why": args.why, "at": now()})
+    if len(found) != 1:
+        print(f"{len(found)} {kind} match {text!r}; name exactly one" + (" - a break by its id, `--break <id>`:"
+                                                                         if kind == "breaks" else ":"))
+        for k, e in found:
+            print(f"  {e.get(key, '')}" + (f"  [{e['file']}: {e['old']!r} -> {e['new']!r}]"
+                                           f"{' NOT MADE' if k == 'not_made' else ''}  --break {break_id(e, k)}"
+                                           if kind == "breaks" else ""))
+        return 2
+    print(f"dropped: {entry.get(key, '')}")
     return 0
 
 
@@ -1301,6 +1369,8 @@ def main(argv=None):
     p.add_argument("--stopped", type=int, metavar="PID", help="the run of pid N has ended though its id is in use again "
                    "(its start time unknown): put back what it left broken; refused while N is that run")
     args = parser.parse_args(argv)
+    CALL["command"] = args.command
+    clear_stale_tmps()
     if args.command == "restore" and args.keep and not drop_held(args.keep):  # put right by hand: its record goes
         return 2                                                                # before the scan reads it
     stopped = (args.stopped,) if args.command == "restore" and args.stopped else ()

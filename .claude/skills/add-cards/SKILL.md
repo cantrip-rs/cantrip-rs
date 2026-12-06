@@ -212,7 +212,8 @@ author. Every check and every break in the loop below goes through it:
   nothing while it runs. A file edited while its break is played is not written over: the break is void, the call
   stops (`BREAK VOID`, exit 4), and you put the file right and say so with `restore --keep <file>`. The hold ends
   with its call, however the call ends; a run that hangs is ended (`taskkill /F /PID <pid>`, the pid the refusal
-  names), and the next call puts back what it left.
+  names), and the next call puts back what it left. A call that cannot have a card's ledger for a minute stops the
+  same way, naming the call that holds it and its pid.
 - `card-check.py status "Card Name"` shows every entry as CLEAN, DIRTY or MISSING. Each is tied by hash to the files
   it was made on: edit the card's file or JSON and everything goes DIRTY; edit a scenario and the checks that read scenarios do
   (lint and dupes stay clean). A break that was caught stays CLEAN while the card's files and a scenario that caught
