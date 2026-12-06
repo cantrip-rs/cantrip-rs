@@ -2,13 +2,15 @@
 //! engine reads a card's words through `Query::words`; this is the same change made to the text a player reads. A name is
 //! never changed (CR 612.2) - the card's, each of its faces', and every name its text gives a card or a token (`names`) -
 //! where the text uses it as the name: a name that is also a type word is that type where the text uses it as one
-//! (`used_as_type`: Aurochs's "each other attacking Aurochs"). Nor is reminder text, which is no rules text.
+//! (`used_as_type`: Aurochs's "each other attacking Aurochs"). Nor is what is no rules text: reminder text, and the label
+//! leading an ability or a mode - an ability word, a flavor word, a mode's or a chapter's name (`labels`).
 
 use cantrip_api::*;
 
 /// `text`, a text of `card` (its rules text, an ability's, a question its card words), as `words` have it: every color
 /// word, basic land type and creature type they change, singular or plural, in the case it was printed in, outside every
-/// name `card`'s text has (`names`, read in `cards`) and parenthesized reminder text.
+/// name `card`'s text has (`names`, read in `cards`), the labels leading its abilities and modes (`labels`) and
+/// parenthesized reminder text.
 pub fn changed_text(text: &str, card: &CardDef, cards: &CardTable, words: Words) -> String {
     if words.is_printed() {
         return text.to_string();
@@ -80,7 +82,8 @@ pub fn names(card: &CardDef, cards: &CardTable) -> Vec<String> {
     names
 }
 
-/// `text` as `words` have it, outside each of `names` (the longest first) and parenthesized reminder text.
+/// `text` as `words` have it, outside each of `names` (the longest first), the labels that lead its abilities (`labels`)
+/// and parenthesized reminder text.
 fn changed_outside(text: &str, names: &[String], words: Words) -> String {
     if words.is_printed() {
         return text.to_string();
@@ -89,11 +92,18 @@ fn changed_outside(text: &str, names: &[String], words: Words) -> String {
         .into_iter()
         .filter(|&s| words.subtype(s) != s)
         .collect();
+    let labels = labels(text);
     let mut out = String::with_capacity(text.len());
     let mut depth = 0usize;
     let mut i = 0;
     while i < text.len() {
         let rest = &text[i..];
+        // An ability word, a flavor word or a mode's or a chapter's name is no rules text: kept as printed (CR 207.2c-d).
+        if let Some(label) = labels.iter().find(|l| l.start == i) {
+            out.push_str(&text[label.clone()]);
+            i = label.end;
+            continue;
+        }
         // A name is whole words: what comes before it and after it is no letter. A name that is one word a text change
         // changes (Aurochs, Lizard) is the name only where the text uses it as one (`used_as_type`).
         let starts_word = !text[..i].ends_with(char::is_alphanumeric);
@@ -142,6 +152,80 @@ fn changed_outside(text: &str, names: &[String], words: Words) -> String {
         i += len.max(1);
     }
     out
+}
+
+/// The spaced dash between a label and the ability it leads: "Landfall — Whenever ...".
+const LABEL_DASH: &str = " \u{2014} ";
+
+/// Where `text` has a label leading an ability or a mode, which is no rules text, so a text-changing effect changes no word
+/// in it (CR 612.1, which changes words used as color words, basic land types or creature types): an ability word (CR
+/// 207.2c: "Landfall", "Descend 4"), a flavor word (CR 207.2d: "Rat Tail", "Blue Magic"), a mode's name ("• Hire a
+/// Mercenary") and a chapter's name ("I, II — Rising Flames"). The content marks none of them, so they are told by their
+/// place, as Oracle text writes them: a label is a name ending at the spaced dash after it (" — ") - no sentence (no period,
+/// colon or semicolon), on one line and outside any quotation - where an ability or a mode starts: at a paragraph's start,
+/// in quotation marks (a granted ability), after an inline bullet or "; or " (a mode, as a card's own ability text runs its
+/// modes together), after a Saga's chapter numerals ("I, II — ", themselves a label: the chapter's name), or after a modal
+/// instruction (the first mode's name, "choose one — Repair — ..."). An instruction, where an ability starts and ends at such
+/// a dash, is rules text: it says "choose" (a modal spell's or ability's, CR 700.2: "Whenever a Swamp you control enters,
+/// choose one —", after an ability word too: "Trick Arrows — Whenever ..., choose up to that many — Net — ..."), or it holds a
+/// colon (an activated ability's cost and effect, CR 602.1: "{2}: Choose one —"). Whatever follows a label's dash is rules
+/// text, a mode's cost too ("• Fire — {0} — ..."). A keyword whose cost is written after a dash has no space around it
+/// ("Cycling—Pay 2 life", "Morph—Discard a Zombie card"): that cost is rules text and no label. Where a keyword ability is
+/// written before a spaced dash ("Companion — Each creature card in your starting deck is a Cat ..."), the keyword is the
+/// label and what follows the dash is rules text.
+///
+/// Of every card the engine has, each place its text or an ability's has such a dash where an ability or a mode starts, what
+/// this decides there is listed in `every_label_that_names_a_changeable_word` where it names a word a text change changes,
+/// and wherever it is rules text.
+fn labels(text: &str) -> Vec<std::ops::Range<usize>> {
+    let mut out = Vec::new();
+    if !text.contains(LABEL_DASH) {
+        return out;
+    }
+    /// What the segment before the one read was, from where an ability or a mode starts.
+    #[derive(PartialEq)]
+    enum Before {
+        Start,
+        Numerals,
+        Instruction,
+        Label,
+    }
+    let after = |pattern: &'static str| text.match_indices(pattern).map(|(at, p)| at + p.len());
+    let starts = std::iter::once(0)
+        .chain(text.match_indices(['\n', '"']).map(|(at, c)| at + c.len()))
+        .chain(after(" \u{2022} "))
+        .chain(after("; ").map(|at| if text[at..].starts_with("or ") { at + 3 } else { at }));
+    for start in starts {
+        let (mut at, mut before) = (start, Before::Start);
+        while let Some(end) = text[at..].find(LABEL_DASH) {
+            let segment = &text[at..at + end];
+            if segment.is_empty() || segment.contains(['\n', '"']) {
+                break;
+            }
+            if segment.split(|c: char| !c.is_alphabetic()).any(|w| w.eq_ignore_ascii_case("choose")) {
+                // A modal instruction, where an ability starts or after its label: its first mode's name may follow.
+                if before == Before::Instruction {
+                    break;
+                }
+                before = Before::Instruction;
+            } else if segment.contains(['.', ':', ';']) || before == Before::Label {
+                // A sentence, or what follows a label's dash: rules text.
+                break;
+            } else {
+                out.push(at..at + end);
+                before = if before == Before::Start && chapter_numerals(segment) { Before::Numerals } else { Before::Label };
+            }
+            at += end + LABEL_DASH.len();
+        }
+    }
+    out.sort_by_key(|l| l.start);
+    out.dedup();
+    out
+}
+
+/// Whether `label` is a Saga's chapter numerals (CR 714.2b): Roman numerals, or "∞", separated by commas ("I, II, III").
+fn chapter_numerals(label: &str) -> bool {
+    label.split(", ").all(|n| n == "\u{221e}" || (!n.is_empty() && n.chars().all(|c| matches!(c, 'I' | 'V' | 'X'))))
 }
 
 /// The word `word` becomes, if `words` change it: a color word or a subtype, alone, in "non[color]" (Mind Bend's
@@ -493,6 +577,186 @@ mod tests {
             "Whenever Beast attacks, each other Goblin and each non-Goblin creature, a Cat or Goblin, a Cat, Goblin, or Elf, two \
              Goblin tokens, other Goblins, a 2/2 Goblin, target Goblin, a Goblin Warrior, abilities that target Beast. Beast's power."
         );
+    }
+
+    /// #3845: the label leading an ability - an ability word, a flavor word, a mode's or a chapter's name - is no rules text
+    /// and keeps its words; what follows its dash, a keyword's cost after an unspaced dash and a modal ability's or an
+    /// activated ability's instruction before a dash are rules text and change.
+    #[test]
+    fn a_label_leading_an_ability_keeps_its_words_and_rules_text_changes() {
+        let rat = change(Word::Subtype(Subtype::Rat), Word::Subtype(Subtype::Goblin));
+        assert_eq!(
+            changed_text("Rat Tail \u{2014} When this Rat dies, create a Treasure token.", "Undercity Dire Rat", rat),
+            "Rat Tail \u{2014} When this Goblin dies, create a Treasure token."
+        );
+        let blue = change(Word::Color(Color::Blue), Word::Color(Color::Red));
+        assert_eq!(
+            changed_text("Blue Magic \u{2014} Counter target blue spell.\nWard\u{2014}Discard a blue card.", "Quistis Trepe", blue),
+            "Blue Magic \u{2014} Counter target red spell.\nWard\u{2014}Discard a red card."
+        );
+        // A mode's name after its bullet; a mode's own text, as a card writes it, starting with its name.
+        let mercenary = change(Word::Subtype(Subtype::Mercenary), Word::Subtype(Subtype::Elf));
+        assert_eq!(
+            changed_text("Choose one \u{2014}\n\u{2022} Hire a Mercenary \u{2014} Create a 3/2 Mercenary token.", "Connections", mercenary),
+            "Choose one \u{2014}\n\u{2022} Hire a Mercenary \u{2014} Create a 3/2 Elf token."
+        );
+        assert_eq!(changed_text("Hire a Mercenary \u{2014} Create a Mercenary.", "Connections", mercenary), "Hire a Mercenary \u{2014} Create an Elf.");
+        // A chapter's numerals and its name; a chapter without one.
+        let dragon = change(Word::Subtype(Subtype::Dragon), Word::Subtype(Subtype::Elf));
+        assert_eq!(
+            changed_text("I, II \u{2014} Dragon Flames \u{2014} Each Dragon gets +1/+0.\nIII \u{2014} Create a Dragon.", "Saga", dragon),
+            "I, II \u{2014} Dragon Flames \u{2014} Each Elf gets +1/+0.\nIII \u{2014} Create an Elf."
+        );
+        // A modal ability's and an activated ability's instruction is rules text; so is the text around a quoted ability,
+        // whose own label keeps its words.
+        let swamp = change(Word::Subtype(Subtype::Swamp), Word::Subtype(Subtype::Island));
+        assert_eq!(
+            changed_text("Whenever a Swamp you control enters, choose one \u{2014}\n{2}, Sacrifice a Swamp: Choose one \u{2014}", "Presence", swamp),
+            "Whenever an Island you control enters, choose one \u{2014}\n{2}, Sacrifice an Island: Choose one \u{2014}"
+        );
+        let cat = change(Word::Subtype(Subtype::Cat), Word::Subtype(Subtype::Elf));
+        assert_eq!(
+            changed_text("Create a green Cat token with \"Cat Nap \u{2014} Whenever a Cat attacks, draw.\"", "Ka-Zar", cat),
+            "Create a green Elf token with \"Cat Nap \u{2014} Whenever an Elf attacks, draw.\""
+        );
+        // A keyword before a spaced dash: the keyword is the label, what follows it rules text.
+        assert_eq!(
+            changed_text("Companion \u{2014} Each creature card in your starting deck is a Cat.", "Kaheera", cat),
+            "Companion \u{2014} Each creature card in your starting deck is an Elf."
+        );
+        assert!(labels("Flying\nWhenever a Cat attacks, draw a card.").is_empty());
+        // A card's own ability text running its modes together: an ability word, its modal instruction, then each mode's name
+        // after the instruction, a semicolon (and "or") or a bullet; a mode's cost after its name is rules text.
+        let goblin = change(Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Elf));
+        assert_eq!(
+            changed_text(
+                "Goblin Tricks \u{2014} Whenever a Goblin attacks, choose one \u{2014} Goblin Net \u{2014} Tap target Goblin; Goblin Bomb \
+                 \u{2014} It deals 2 damage to a Goblin; or Goblin Gift \u{2014} Draw. \u{2022} Goblin Ball \u{2014} Untap a Goblin.",
+                "Hawkeye",
+                goblin
+            ),
+            "Goblin Tricks \u{2014} Whenever an Elf attacks, choose one \u{2014} Goblin Net \u{2014} Tap target Elf; Goblin Bomb \
+             \u{2014} It deals 2 damage to an Elf; or Goblin Gift \u{2014} Draw. \u{2022} Goblin Ball \u{2014} Untap an Elf."
+        );
+        assert_eq!(
+            changed_text("\u{2022} Goblin Fire \u{2014} {0} \u{2014} It deals 1 damage to each Goblin.", "Fire Magic", goblin),
+            "\u{2022} Goblin Fire \u{2014} {0} \u{2014} It deals 1 damage to each Elf."
+        );
+    }
+
+    /// Whether `text` names a word a text change can change, in any case, singular or plural, after "non" or in a landwalk.
+    fn names_a_changeable_word(text: &str) -> bool {
+        let one = |w: &str| {
+            changeable(w)
+                || Color::ALL.iter().any(|c| c.name().eq_ignore_ascii_case(w))
+                || Subtype::ALL.iter().any(|s| changeable(s.name()) && plural(s.name()) == w)
+                || w.to_lowercase().strip_suffix("walk").is_some_and(|land| Subtype::ALL.iter().any(|s| changeable(s.name()) && s.name().eq_ignore_ascii_case(land)))
+        };
+        text.split(|c: char| !(c.is_alphanumeric() || c == '-' || c == '\''))
+            .map(|w| w.split('\'').next().unwrap_or(""))
+            .map(|w| w.trim_start_matches("non-").trim_start_matches("Non-"))
+            .any(|w| !w.is_empty() && (one(w) || w.strip_prefix("non").is_some_and(|c| Color::ALL.iter().any(|x| x.name().eq_ignore_ascii_case(c)))))
+    }
+
+    /// What `labels` decides at every spaced dash of every card's text and its abilities' (each of its faces'): the label
+    /// ending at it, or else the rules text before it from the start of its line, its quotation or the dash before it. Listed,
+    /// the card, that text and the decision, where the text names a word a text change changes, and where it is rules text
+    /// other than a modal instruction (which says "choose"); with how many dashes there are, how many end a label and how many
+    /// an instruction.
+    fn dashed_starts() -> (Vec<String>, usize, usize, usize) {
+        let (mut out, mut labelled, mut all, mut instructions) = (Vec::new(), 0, 0, 0);
+        for def in &crate::cards().cards {
+            let mut faces = vec![*def];
+            faces.extend(def.back.into_iter().chain(def.adventure).chain(def.omen).chain(def.prepare));
+            if let Some((left, right)) = def.split {
+                faces.extend([left, right]);
+            }
+            for (face, text) in faces.iter().flat_map(|f| std::iter::once((f, f.text)).chain(f.abilities.iter().map(move |a| (f, a.text())))) {
+                let found = labels(text);
+                for (dash, _) in text.match_indices(LABEL_DASH) {
+                    let before = &text[..dash];
+                    let from = before.rfind(['\n', '"']).map_or(0, |at| at + 1).max(before.rfind(LABEL_DASH).map_or(0, |at| at + LABEL_DASH.len()));
+                    all += 1;
+                    let (segment, decided) = match found.iter().find(|l| l.end == dash) {
+                        Some(l) => (&text[l.clone()], "label"),
+                        None => (&text[from..dash], "rules text"),
+                    };
+                    labelled += usize::from(decided == "label");
+                    let instruction = segment.split(|c: char| !c.is_alphabetic()).any(|w| w.eq_ignore_ascii_case("choose"));
+                    instructions += usize::from(instruction && decided == "rules text");
+                    if names_a_changeable_word(segment) || (decided == "rules text" && !instruction) {
+                        out.push(format!("{} | {segment} | {decided}", face.name));
+                    }
+                }
+            }
+        }
+        out.sort();
+        out.dedup();
+        (out, labelled, all, instructions)
+    }
+
+    /// #3845: of every card the engine has, wherever its text or an ability's has a spaced dash, what `labels` decides there
+    /// (`dashed_starts`): the ability words, flavor words and modes' names that name a word a text change changes are labels
+    /// and keep their words; a mode's cost after its name is rules text, and so is every modal instruction (counted).
+    #[test]
+    fn every_label_that_names_a_changeable_word() {
+        const DECIDED: &[&str] = &[
+            "Black Market Connections | \u{2022} Hire a Mercenary | label",
+            "Breeches, Eager Pillager | Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn | rules text",
+            "Dathon and Picard at El-Adrel | \u{2022} Shaka, When the Walls Fell | label",
+            "Dread Presence | Whenever a Swamp you control enters, choose one | rules text",
+            "Fire Magic | {0} | rules text",
+            "Fire Magic | {2} | rules text",
+            "Fire Magic | {5} | rules text",
+            "Flash Thompson, Spider-Fan | \u{2022} Hero Worship | label",
+            "G'raha Tia | The Allagan Eye | label",
+            "Green Goblin | Goblin Formula | label",
+            "Ice Magic | {0} | rules text",
+            "Ice Magic | {2} | rules text",
+            "Ice Magic | {5}{U} | rules text",
+            "Kastral, the Windcrested | Whenever one or more Birds you control deal combat damage to a player, choose one | rules text",
+            "Lizard, Connors's Curse | Lizard Formula | label",
+            "Paladin's Arms | Lightbringer and Hero's Shield | label",
+            "Quistis Trepe | Blue Magic | label",
+            "Restoration Magic | {0} | rules text",
+            "Restoration Magic | {1} | rules text",
+            "Restoration Magic | {3}{W} | rules text",
+            "Stegron the Dinosaur Man | Dinosaur Formula | label",
+            "Test of Identity | \u{2022} I Am Klingon | label",
+            "The Unbeatable Squirrel Girl | Do You Like Squirrels? | label",
+            "The Unbeatable Squirrel Girl | I LOVE Squirrels! | label",
+            "Thunder Magic | {0} | rules text",
+            "Thunder Magic | {3} | rules text",
+            "Thunder Magic | {5}{R} | rules text",
+            "Tifa's Limit Break | {0} | rules text",
+            "Tifa's Limit Break | {2} | rules text",
+            "Tifa's Limit Break | {6}{G} | rules text",
+            "Undercity Dire Rat | Rat Tail | label",
+            "Venat, Heart of Hydaelyn | Hero's Sundering | label",
+            "Vincent's Limit Break | {0} | rules text",
+            "Vincent's Limit Break | {1} | rules text",
+            "Vincent's Limit Break | {3} | rules text",
+            "Vincent's Limit Break | \u{2022} Galian Beast | label",
+            "White Widow, Free Agent | When White Widow enters, choose one | rules text",
+        ];
+        let (found, labelled, all, instructions) = dashed_starts();
+        assert_eq!(found, DECIDED, "\n{}\n", found.iter().map(|l| format!("            {l:?},")).collect::<Vec<_>>().join("\n"));
+        assert!(all > 1000 && labelled > 700 && instructions > 50, "{labelled} labels and {instructions} instructions of {all}");
+
+        // As the Oracle text view shows them.
+        let cards = crate::cards();
+        let shown = |name: &str, from: Word, to: Word| {
+            let def = cards.cards.iter().find(|d| d.name == name).expect(name);
+            super::changed_text(def.text, def, cards, change(from, to))
+        };
+        let rat = shown("Undercity Dire Rat", Word::Subtype(Subtype::Rat), Word::Subtype(Subtype::Goblin));
+        assert!(rat.starts_with("Rat Tail \u{2014} When this creature dies"), "{rat}");
+        let quistis = shown("Quistis Trepe", Word::Color(Color::Blue), Word::Color(Color::Red));
+        assert!(quistis.contains("Blue Magic \u{2014}"), "{quistis}");
+        let mercenary = shown("Black Market Connections", Word::Subtype(Subtype::Mercenary), Word::Subtype(Subtype::Elf));
+        assert!(mercenary.contains("\u{2022} Hire a Mercenary \u{2014} Create a 3/2 colorless Shapeshifter"), "{mercenary}");
+        let swamp = shown("Dread Presence", Word::Subtype(Subtype::Swamp), Word::Subtype(Subtype::Island));
+        assert!(swamp.starts_with("Whenever an Island you control enters, choose one"), "{swamp}");
     }
 
     /// Whether `word` is one a text change can change: a color word, a creature type or a basic land type (CR 612.1).

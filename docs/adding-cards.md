@@ -316,7 +316,8 @@ the changed text says. So every color word, basic land type and creature type a 
 through the words of the object whose text it is: `g.words(item.object).color(Color::Blue)` for "if it's blue",
 `view.words(source).subtype(Subtype::Goblin)` in a static ability for "other Goblins", `q.words(asker.source)` in a
 condition. Mana symbols (`{U}`) are not words, and a card's name is never changed (CR 612.2), nor is a keyword's
-reminder text. The layers change the type line, and a token gets the colors and creature types of the text that makes
+reminder text, nor an ability word, a flavor word or a mode's or a chapter's name before its " — " (CR 207.2c-d: "Rat
+Tail", "• Hire a Mercenary"; the text view and captions keep them by their place, `text::labels`). The layers change the type line, and a token gets the colors and creature types of the text that makes
 it without the card doing anything (CR 612.4); a token a keyword's own rules make (For Mirrodin!'s Rebel) is created
 with `create_tokens_worded(.., Words::NONE)`, and so is every keyword's added later (afterlife's Spirits, fabricate's
 Servos). An object that has left the battlefield keeps the words it last had
