@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quiet  # noqa: E402,F401
 from cantrip_ai import distributed, engine, generation, loop, notify, status  # noqa: E402
-from test_generation import root_with  # noqa: E402
+from test_generation import line_root, root_with, snapshot  # noqa: E402
 
 
 def promoted_root(tmp: Path, gen: int = 2, **extra_stages) -> Path:
@@ -1191,6 +1191,55 @@ class MinedTargetsTest(unittest.TestCase):
                     self.assertIn(f"no champion and no {root / 'models' / 'gen0'}: train gen0 first", why)
                     self.assertNotIn("has no model", why)
                     self.assertEqual([m for m, dry in served if not dry], [])
+
+    def test_a_preflight_on_a_root_that_lost_current_says_what_the_real_run_does(self):
+        # Issue #3819: champions/current lost on a root that has promoted (gen1 the champion). The preflight plans the
+        # repair and says it in the real run's words, writing nothing; the real run makes current name gen1 again,
+        # flags it and tells it. Never gen0.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = line_root(Path(tmp))
+            generation._unlink(root / "champions" / "current")
+            _, _, why = generation.plan_champion(root)
+            before = snapshot(root)
+            out = quietly(["--root", str(root), *BASE, "--preflight"], run=lambda *a, **k: "")
+            self.assertIn(f"WARNING: {why}\n", out)
+            self.assertIn("champion gen1", out)
+            self.assertIn("preflight passed", out)
+            self.assertEqual([e for e in snapshot(root) if not e[0].startswith("preflight")], before, "nothing repaired")
+            out = quietly(["--root", str(root), *BASE, "--dry-run"], run=lambda *a, **k: "")  # a plain dry run says it too
+            self.assertIn(f"WARNING: {why}\n", out)
+            self.assertEqual([e for e in snapshot(root) if not e[0].startswith("preflight")], before, "nothing repaired")
+            out = quietly(["--root", str(root), *BASE, "--stop-after", "build"], run=lambda *a, **k: "")
+            self.assertIn(f"WARNING: {why}\n", out)
+            self.assertIn("generation 3 in", out)
+            self.assertIn("champion gen1", out)
+            self.assertEqual(generation.champion(root), (root / "champions" / "gen1").resolve())
+            record = json.loads((root / "gen3" / "generation.json").read_text())
+            self.assertEqual((record["champion"], record["flagged"]), ("gen1", [why]))
+            self.assertIn(why, [n["message"] for n in notifications(root) if n["event"] == "warning"])
+            self.assertEqual([r.get("verdict") for r in json.loads((root / "champions" / "history.json").read_text())],
+                             ["bootstrap", None, None], "no row added")
+        with tempfile.TemporaryDirectory() as tmp:
+            # The evidence disagrees (a champion's directory the history never promoted): the preflight fails in the
+            # real run's words, and neither changes anything.
+            root = line_root(Path(tmp))
+            generation._unlink(root / "champions" / "current")
+            (root / "champions" / "gen5").mkdir()
+            (root / "champions" / "gen5" / "manifest.json").write_text("{}")
+            with self.assertRaises(SystemExit) as caught:
+                generation.plan_champion(root)
+            refused = str(caught.exception.code)
+            before = snapshot(root)
+            for mode in ("--preflight", "--dry-run"):
+                with self.assertRaises(SystemExit) as caught:
+                    quietly(["--root", str(root), *BASE, mode], run=lambda *a, **k: "")
+                self.assertIn("preflight failed; nothing was run", str(caught.exception.code))
+                self.assertIn(refused, str(caught.exception.code))
+            with self.assertRaises(SystemExit) as caught:
+                quietly(["--root", str(root), *BASE, "--stop-after", "build"], run=lambda *a, **k: "")
+            self.assertEqual(str(caught.exception.code), refused)
+            self.assertEqual([e for e in snapshot(root) if not e[0].startswith("preflight")], before)
+            self.assertIsNone(generation.champion(root))
 
 
 class ServingFailuresTest(unittest.TestCase):

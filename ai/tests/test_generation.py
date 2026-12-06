@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -989,6 +990,458 @@ class GenerationTest(unittest.TestCase):
             self.assertIn("| attempt 1 |", (gen1 / "README.md").read_text())
             with self.assertRaises(SystemExit):  # the attempt in progress is not rejected yet
                 generation.retrain(rec, gen1, root / "models" / "gen1", Args)
+
+
+def line_root(tmp: Path) -> Path:
+    """A root as a line leaves it, made by the driver's own functions: gen0 bootstrapped, gen1 promoted (its copy and
+    CHAMPION.json, `current` moved, its history row and its record's promote stage), gen2 rejected against gen1;
+    champions/current names gen1, and gen3 is next."""
+    root = root_with(tmp, gens=(1, 2))
+    for n in (0, 1, 2):
+        model = root / "models" / f"gen{n}"
+        (model / "train").mkdir(parents=True, exist_ok=True)
+        (model / "manifest.json").write_text(f"gen{n}")
+        (model / "train" / "checkpoint.pt").write_bytes(b"pt" * 100)
+    generation.bootstrap(root, log=lambda *_: None)
+    entry = dict(generation=1, accepted=True, against="gen0")
+    generation.copy_whole(root / "models" / "gen1", root / "champions" / "gen1", {"CHAMPION.json": json.dumps(entry)})
+    generation.set_current(root, "gen1")
+    generation.history(root, entry)
+    generation.history(root, dict(generation=2, accepted=False, against="gen1"))
+    for n, ok in ((1, True), (2, False)):
+        path = root / f"gen{n}" / "generation.json"
+        record = json.loads(path.read_text())
+        record["stages"]["promote"] = dict(done=True, accepted=ok, champion="gen1")
+        path.write_text(json.dumps(record))
+    return root
+
+
+def snapshot(root: Path) -> list:
+    """Every entry under `root` as it is: a link by what it names, a file by its bytes (no link followed)."""
+    out = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        for name in dirnames + filenames:
+            p = Path(dirpath) / name
+            target = generation._link_target(p)
+            out.append((str(p.relative_to(root)), target if target is not None else None if p.is_dir() else p.read_bytes()))
+    return sorted(out, key=lambda e: e[0])
+
+
+@contextlib.contextmanager
+def windows_swap(kill: bool = False):
+    """`set_current` as Windows runs it - `os.replace` refusing to put a directory link over another - on any machine,
+    and with `kill`, the driver killed as it renames current.tmp into place (after the old link was removed)."""
+    real_rename, real_replace = os.rename, os.replace
+
+    def replace(src, dst):
+        if Path(dst).name == "current" and os.path.lexists(dst):
+            raise PermissionError(5, "Access is denied")
+        return real_replace(src, dst)
+
+    def rename(src, dst):
+        if kill and Path(src).name == "current.tmp" and Path(dst).name == "current":
+            raise KeyboardInterrupt
+        return real_rename(src, dst)
+
+    with unittest.mock.patch.object(generation, "WINDOWS", True), \
+            unittest.mock.patch.object(generation.os, "replace", replace), \
+            unittest.mock.patch.object(generation.os, "rename", rename):
+        yield
+
+
+def refuse_symlinks(*_, **__):
+    raise OSError("A required privilege is not held by the client")
+
+
+class LostChampionTest(unittest.TestCase):
+    """Issue #3819: a `champions/current` lost on a root that has had a champion is never answered by making gen0 the
+    champion again."""
+
+    def quiet(self):
+        logs = []
+        return logs, logs.append
+
+    def history(self, root: Path) -> list:
+        return json.loads((root / "champions" / "history.json").read_text())
+
+    def test_a_lost_current_is_repaired_to_the_champion_the_root_had_never_gen0(self):
+        def removed(tmp: Path) -> Path:
+            root = line_root(tmp / "line")
+            generation._unlink(root / "champions" / "current")
+            return root
+
+        def moved(tmp: Path) -> Path:
+            # A junction is absolute: as one is, `current` names the champion by its full path, and the root is moved.
+            root = line_root(tmp / "old")
+            generation._unlink(root / "champions" / "current")
+            (root / "champions" / "current").symlink_to(root / "champions" / "gen1", target_is_directory=True)
+            os.rename(root, tmp / "new")
+            return tmp / "new"
+
+        def copied(tmp: Path) -> Path:
+            # The same, the root copied: the old one is still there, and `current` would serve its champion.
+            root = line_root(tmp / "old")
+            shutil.copytree(root, tmp / "new", ignore=lambda d, names: ["current"] if Path(d).name == "champions" else [])
+            (tmp / "new" / "champions" / "current").symlink_to(root / "champions" / "gen1", target_is_directory=True)
+            return tmp / "new"
+
+        def promoted_twice(tmp: Path) -> Path:
+            # A promote stage run again after its history row, before its record: gen1's row twice, against gen0.
+            root = removed(tmp)
+            rows = self.history(root)
+            rows.insert(2, rows[1])
+            (root / "champions" / "history.json").write_text(json.dumps(rows))
+            return root
+
+        for make, state in ((removed, "is missing"), (moved, "which is not there"), (copied, "outside"),
+                            (promoted_twice, "is missing")):
+            with self.subTest(make.__name__), tempfile.TemporaryDirectory() as tmp:
+                root = make(Path(tmp))
+                champions = root / "champions"
+                self.assertIsNone(generation.champion(root))
+                before = self.history(root)
+                kind, found, why = generation.plan_champion(root)
+                self.assertEqual((kind, found), ("repair", champions / "gen1"))
+                self.assertIn(state, why)
+                self.assertIn(f"agree that gen1 is the champion, a whole copy in {champions / 'gen1'}", why)
+                logs, log = self.quiet()
+                warned = []
+                with unittest.mock.patch.object(generation, "copy_whole", side_effect=AssertionError("copied")):
+                    self.assertEqual(generation.bootstrap(root, log=log, warn=warned.append), (champions / "gen1").resolve())
+                self.assertEqual(logs, [f"WARNING: {why}"])
+                self.assertEqual(warned, [why])
+                self.assertEqual(generation.champion(root), (champions / "gen1").resolve())
+                self.assertEqual(self.history(root), before, "no row: nothing was bootstrapped or promoted")
+                self.assertEqual(generation.plan_champion(root)[0], "current")
+                self.assertEqual(generation.bootstrap(root, log=log), (champions / "gen1").resolve())
+                self.assertEqual(len(logs), 1, "repaired once, then healthy")
+
+    def test_a_healthy_root_reached_by_another_path_is_left_as_it_is(self):
+        # A junction holds a path of the machine that made it; the same root reached by another path (a share, an
+        # alias) follows it to its own champion. Here the root is reached through a second link to it, its `current`
+        # an absolute link, and the text stored in that link names a path this machine has not got.
+        with tempfile.TemporaryDirectory() as tmp:
+            real = line_root(Path(tmp) / "real")
+            generation._unlink(real / "champions" / "current")
+            (real / "champions" / "current").symlink_to(real / "champions" / "gen1", target_is_directory=True)
+            root = Path(tmp) / "alias"
+            root.symlink_to(real, target_is_directory=True)
+            before = snapshot(real)
+            stored = "C:\\Users\\someone-else\\ai-data\\champions\\gen1"
+            readlink = os.readlink
+
+            def elsewhere(path, *a, **k):
+                return stored if Path(path).name == "current" else readlink(path, *a, **k)
+
+            with unittest.mock.patch.object(generation.os, "readlink", elsewhere):
+                self.assertEqual(generation.champion(root), (real / "champions" / "gen1").resolve())
+                self.assertEqual(generation.plan_champion(root)[0], "current")
+                with unittest.mock.patch.object(generation, "set_current", side_effect=AssertionError("re-pointed")):
+                    self.assertEqual(generation.bootstrap(root, log=self.fail), (real / "champions" / "gen1").resolve())
+            self.assertEqual(snapshot(real), before)
+
+    def test_a_current_that_leads_to_a_champion_is_never_removed_to_be_repaired(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = line_root(Path(tmp))
+            before = snapshot(root)
+            # Were `champion` ever to misjudge it, the repair refuses to touch a `current` that leads to a champion.
+            with unittest.mock.patch.object(generation, "champion", return_value=None), \
+                    self.assertRaises(SystemExit) as caught:
+                generation.bootstrap(root, log=self.fail)
+            self.assertIn("one of this root's champions, and yet was judged lost: nothing was changed",
+                          str(caught.exception.code))
+            self.assertEqual(snapshot(root), before)
+
+    def test_a_current_that_is_no_link_stops_the_run(self):
+        def directory(current: Path):
+            shutil.copytree(current.parent / "gen1", current)
+            return "is a directory, not a link to a champion"
+
+        def text(current: Path):
+            current.write_text("gen1")  # a checkout without symlinks writes the link's target as a file
+            return "is a file holding 'gen1', not a link to a champion"
+
+        for make in (directory, text):
+            with self.subTest(make.__name__), tempfile.TemporaryDirectory() as tmp:
+                root = line_root(Path(tmp))
+                current = root / "champions" / "current"
+                generation._unlink(current)
+                said = make(current)
+                self.assertIsNone(generation.champion(root))
+                before = snapshot(root)
+                for check in (generation.plan_champion, generation.bootstrap):
+                    with self.assertRaises(SystemExit) as caught:
+                        check(root)
+                    self.assertIn(f"{current} {said}", str(caught.exception.code))
+                    self.assertIn("Nothing was changed", str(caught.exception.code))
+                self.assertEqual(snapshot(root), before)
+
+    def test_a_bootstrapped_root_that_lost_current_gets_gen0_back_and_no_second_bootstrap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = root_with(Path(tmp), gens=())
+            (root / "models" / "gen0" / "model.onnx").write_bytes(b"onnx")
+            generation.bootstrap(root, log=lambda *_: None)
+            generation._unlink(root / "champions" / "current")
+            logs, log = self.quiet()
+            with unittest.mock.patch.object(generation, "copy_whole", side_effect=AssertionError("copied")):
+                self.assertEqual(generation.bootstrap(root, log=log), (root / "champions" / "gen0").resolve())
+            self.assertTrue(logs[0].startswith(f"WARNING: {root / 'champions' / 'current'} is missing"))
+            self.assertEqual([r["verdict"] for r in self.history(root)], ["bootstrap"])
+
+    def test_a_lost_current_whose_evidence_disagrees_stops_and_changes_nothing(self):
+        def stray_directory(root):
+            (root / "champions" / "gen5").mkdir()
+            (root / "champions" / "gen5" / "manifest.json").write_text("{}")
+            return f"{root / 'champions' / 'gen5'} is a champion's directory that"
+
+        def against(root):
+            rows = json.loads((root / "champions" / "history.json").read_text())
+            rows[-1]["against"] = "gen0"
+            (root / "champions" / "history.json").write_text(json.dumps(rows))
+            return "row 3 (generation 2) was played against gen0, but the rows before it leave gen1 the champion"
+
+        def record(root):
+            path = root / "gen2" / "generation.json"
+            data = json.loads(path.read_text())
+            data["stages"]["promote"] = dict(done=True, accepted=True, champion="gen2")
+            path.write_text(json.dumps(data))
+            return "records that gen2 was promoted"
+
+        def last_record(root):
+            path = root / "gen2" / "generation.json"
+            data = json.loads(path.read_text())
+            data["stages"]["promote"]["champion"] = "gen0"
+            path.write_text(json.dumps(data))
+            return "records gen0 as the champion after it"
+
+        def not_whole(root):
+            (root / "models" / "gen1" / "extra.onnx").write_bytes(b"x")
+            return f"is not a whole copy of {root / 'models' / 'gen1'}"
+
+        def no_champion_json(root):
+            (root / "champions" / "gen1" / "CHAMPION.json").unlink()
+            return "has no CHAMPION.json"
+
+        def no_copy(root):
+            shutil.rmtree(root / "champions" / "gen1")
+            return "is not there or has no manifest.json"
+
+        def stray_tmp(root):
+            (root / "champions" / "current.tmp").symlink_to("gen0", target_is_directory=True)
+            return "champions/current.tmp names gen0, which is neither"
+
+        def dangling_elsewhere(root):
+            (root / "champions" / "current").symlink_to("gen7", target_is_directory=True)
+            return "champions/current names gen7, which is neither"
+
+        def no_history(root):
+            (root / "champions" / "history.json").unlink()
+            return "has no rows"
+
+        def unreadable(root):
+            (root / "champions" / "history.json").write_text("[{")
+            return "cannot be read"
+
+        for spoil in (stray_directory, against, record, last_record, not_whole, no_champion_json, no_copy, stray_tmp,
+                      dangling_elsewhere, no_history, unreadable):
+            with self.subTest(spoil.__name__), tempfile.TemporaryDirectory() as tmp:
+                root = line_root(Path(tmp))
+                generation._unlink(root / "champions" / "current")
+                said = spoil(root)
+                before = snapshot(root)
+                for check in (generation.plan_champion, generation.bootstrap):
+                    with self.assertRaises(SystemExit) as caught:
+                        check(root)
+                    why = str(caught.exception.code)
+                    self.assertIn("so gen0 is not made the champion again; but its records do not agree", why)
+                    self.assertIn(said, why)
+                    self.assertIn("Nothing was changed", why)
+                self.assertEqual(snapshot(root), before)
+                self.assertIsNone(generation.champion(root))
+
+    def test_a_fresh_root_is_bootstrapped_as_before_even_with_a_swap_cut_short(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # The bootstrap killed as it renamed current.tmp into place: only current.tmp, naming gen0, and no history.
+            root = root_with(Path(tmp), gens=())
+            (root / "models" / "gen0" / "model.onnx").write_bytes(b"onnx")
+            with unittest.mock.patch.object(generation.os, "replace", side_effect=KeyboardInterrupt), \
+                    self.assertRaises(KeyboardInterrupt):
+                generation.bootstrap(root, log=lambda *_: None)
+            self.assertTrue(os.path.lexists(root / "champions" / "current.tmp"))
+            self.assertIsNone(generation.lost_champion(root), "a root that never had a champion")
+            self.assertEqual(generation.plan_champion(root), ("bootstrap", root / "champions" / "gen0", None))
+            self.assertEqual(generation.bootstrap(root, log=lambda *_: None), (root / "champions" / "gen0").resolve())
+            self.assertFalse(os.path.lexists(root / "champions" / "current.tmp"))
+            self.assertEqual([r["verdict"] for r in self.history(root)], ["bootstrap"])
+
+    def test_a_swap_never_leaves_neither_name(self):
+        unlink = generation._unlink
+
+        def watched(path: Path):
+            other = path.with_name("current.tmp" if path.name == "current" else "current")
+            if path.name in ("current", "current.tmp") and os.path.lexists(path):
+                self.assertTrue(os.path.lexists(other), f"{path.name} removed with no {other.name} there")
+            unlink(path)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("gen0", "gen1", "gen2"):
+                (root / "champions" / name).mkdir(parents=True)
+                (root / "champions" / name / "manifest.json").write_text(name)
+            generation.set_current(root, "gen0")
+            with unittest.mock.patch.object(generation, "_unlink", watched):
+                with windows_swap(kill=True), self.assertRaises(KeyboardInterrupt):
+                    generation.set_current(root, "gen1")
+                self.assertFalse(os.path.lexists(root / "champions" / "current"))
+                self.assertEqual(os.readlink(root / "champions" / "current.tmp"), "gen1")
+                # The next swap renames the one left into place before anything else, then swaps as ever.
+                with windows_swap():
+                    generation.set_current(root, "gen2")
+            self.assertEqual(generation.champion(root).name, "gen2")
+            self.assertFalse(os.path.lexists(root / "champions" / "current.tmp"))
+
+    def test_a_swap_cut_short_on_windows_is_finished_when_it_named_the_champion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = line_root(Path(tmp))
+            with windows_swap(kill=True), self.assertRaises(KeyboardInterrupt):
+                generation.set_current(root, "gen1")
+            self.assertIsNone(generation.champion(root))
+            kind, found, why = generation.plan_champion(root)
+            self.assertEqual((kind, found.name), ("repair", "gen1"))
+            self.assertIn(f"the {root / 'champions' / 'current.tmp'} a swap cut short left is replaced", why)
+            with windows_swap():
+                generation.bootstrap(root, log=lambda *_: None)
+            self.assertEqual(generation.champion(root), (root / "champions" / "gen1").resolve())
+            self.assertFalse(os.path.lexists(root / "champions" / "current.tmp"))
+            self.assertEqual(len(self.history(root)), 3)
+
+    @unittest.skipUnless(sys.platform == "win32", "a junction stands in for a symlink on Windows only")
+    def test_a_junction_cut_short_or_left_by_a_moved_root_is_repaired(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = line_root(Path(tmp) / "old")
+            with unittest.mock.patch.object(Path, "symlink_to", refuse_symlinks):
+                generation.set_current(root, "gen1")  # a junction now
+                self.assertTrue(Path(generation._link_target(root / "champions" / "current")).is_absolute())
+                with windows_swap(kill=True), self.assertRaises(KeyboardInterrupt):
+                    generation.set_current(root, "gen1")
+                self.assertFalse(os.path.lexists(root / "champions" / "current"))
+                self.assertEqual(generation.plan_champion(root)[:2], ("repair", root / "champions" / "gen1"))
+                generation.bootstrap(root, log=lambda *_: None)
+                self.assertEqual(generation.champion(root), (root / "champions" / "gen1").resolve())
+                # The root moved: the junction names the old path.
+                os.rename(root, Path(tmp) / "new")
+                root = Path(tmp) / "new"
+                self.assertIsNone(generation.champion(root))
+                logs, log = self.quiet()
+                generation.bootstrap(root, log=log)
+                self.assertIn("which is not there", logs[0])
+            self.assertEqual(generation.champion(root), (root / "champions" / "gen1").resolve())
+            self.assertEqual(len(self.history(root)), 3)
+
+    def test_a_promotion_cut_short_in_its_swap_is_finished_by_the_next_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            case = GenerationTest("test_a_finished_gate_in_the_log_is_recorded_and_promoted")
+            root = case.gated_root(Path(tmp))
+            shutil.copytree(root / "champions" / "gen0", root / "models" / "gen0", dirs_exist_ok=True)
+            generation.history(root, dict(generation=0, accepted=True, verdict="bootstrap"))
+            with windows_swap(kill=True), self.assertRaises(KeyboardInterrupt):
+                case.promote_gen2(root)
+            champions = root / "champions"
+            self.assertFalse(os.path.lexists(champions / "current"))
+            self.assertEqual(os.readlink(champions / "current.tmp"), "gen2")
+            self.assertTrue((champions / "gen2" / "CHAMPION.json").exists())
+            kind, found, why = generation.plan_champion(root)
+            self.assertEqual((kind, found.name), ("repair", "gen0"))
+            self.assertIn(f"{champions / 'gen2'} is gen2's promotion under way, which its promote stage finishes", why)
+            # Run again: `current` names gen0 again (the history's champion), and the promote stage, not recorded,
+            # promotes gen2 as it would have.
+            with windows_swap():
+                out = case.promote_gen2(root)
+            self.assertIn(f"WARNING: {why}", out)
+            self.assertEqual(generation.champion(root), (champions / "gen2").resolve())
+            self.assertFalse(os.path.lexists(champions / "current.tmp"))
+            self.assertEqual([(r["generation"], r["accepted"]) for r in self.history(root)], [(0, True), (2, True)])
+            record = json.loads((root / "gen2" / "generation.json").read_text())
+            self.assertTrue(record["stages"]["promote"]["accepted"])
+            self.assertIn(why, record["flagged"])
+
+
+class CopyWholeTest(unittest.TestCase):
+    def tree(self, tmp: Path) -> tuple[Path, Path]:
+        src, dest = tmp / "models" / "gen2", tmp / "champions" / "gen2"
+        (src / "train").mkdir(parents=True)
+        (src / "manifest.json").write_text("new")
+        (src / "model.onnx").write_bytes(b"onnx" * 100)
+        (src / "train" / "checkpoint.pt").write_bytes(b"pt" * 100)
+        dest.mkdir(parents=True)
+        (dest / "manifest.json").write_text("old")
+        return src, dest
+
+    def test_a_copy_there_is_removed_only_once_the_new_one_is_whole(self):
+        copytree = shutil.copytree
+
+        def killed(src, dst, **kw):
+            def copy(s, d, **k):
+                if Path(s).name == "model.onnx":
+                    raise KeyboardInterrupt
+                return shutil.copy2(s, d, **k)
+
+            return copytree(src, dst, copy_function=copy, **kw)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dest = self.tree(Path(tmp))
+            # Killed in the copy: the old copy is as it was.
+            with unittest.mock.patch.object(generation.shutil, "copytree", killed), self.assertRaises(KeyboardInterrupt):
+                generation.copy_whole(src, dest, {"CHAMPION.json": "{}"}, replace=True)
+            self.assertEqual([p.name for p in dest.iterdir()], ["manifest.json"])
+            self.assertEqual((dest / "manifest.json").read_text(), "old")
+            # The source gone (a model retired, a copy that fails): the old copy is as it was.
+            with self.assertRaises(FileNotFoundError):
+                generation.copy_whole(src.with_name("gen9"), dest, replace=True)
+            self.assertEqual((dest / "manifest.json").read_text(), "old")
+            # Killed after the old copy was removed, before the rename: the new one is whole in DEST.tmp, and the next
+            # copy makes it again.
+            with unittest.mock.patch.object(generation, "rename_retrying", side_effect=KeyboardInterrupt), \
+                    self.assertRaises(KeyboardInterrupt):
+                generation.copy_whole(src, dest, {"CHAMPION.json": "{}"}, replace=True)
+            self.assertFalse(dest.exists())
+            self.assertTrue(generation.same_tree(src, dest.with_name("gen2.tmp"), ignore=("CHAMPION.json",)))
+            generation.copy_whole(src, dest, {"CHAMPION.json": "{}"}, replace=True)
+            self.assertTrue(generation.same_tree(src, dest, ignore=("CHAMPION.json",)))
+            self.assertEqual((dest / "CHAMPION.json").read_text(), "{}")
+            self.assertFalse(dest.with_name("gen2.tmp").exists())
+
+    def test_a_rename_refused_while_a_file_is_held_is_tried_again_then_fails_loudly(self):
+        real = os.rename
+        for refusals, ok in ((2, True), (99, False)):
+            with self.subTest(refusals=refusals), tempfile.TemporaryDirectory() as tmp:
+                src, dest = self.tree(Path(tmp))
+                shutil.rmtree(dest)
+                left, waited = [refusals], []
+
+                def rename(a, b):
+                    if Path(a).name == "gen2.tmp" and left[0] > 0:
+                        left[0] -= 1
+                        raise PermissionError(32, "The process cannot access the file because it is being used by another process")
+                    return real(a, b)
+
+                with unittest.mock.patch.object(generation.os, "rename", rename), \
+                        unittest.mock.patch.object(generation, "pause", waited.append):
+                    if ok:
+                        generation.copy_whole(src, dest)
+                    else:
+                        with self.assertRaises(SystemExit) as caught:
+                            generation.copy_whole(src, dest)
+                if ok:
+                    self.assertEqual(waited, [0.1, 0.25])
+                    self.assertTrue(generation.same_tree(src, dest))
+                else:
+                    self.assertEqual(waited, list(generation.RENAME_WAITS))
+                    why = str(caught.exception.code)
+                    self.assertIn(f"{dest.with_name('gen2.tmp')} could not be renamed to {dest}, tried 6 times", why)
+                    self.assertIn("being used by another process", why)
+                    self.assertFalse(dest.exists())
+                    self.assertTrue(generation.same_tree(src, dest.with_name("gen2.tmp")), "the whole copy kept")
 
 
 if __name__ == "__main__":

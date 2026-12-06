@@ -254,8 +254,44 @@ def dotnet() -> list[str]:
 
 
 def champion(root: Path) -> Path | None:
+    """The champion in force: `champions/current` as the operating system resolves it, where that is one of this root's
+    champions (`_in_champions`); None where it does not resolve, where it resolves outside them (a junction is an
+    absolute link, so a root copied leaves it naming the old root's champion), or where `current` is no link at all.
+    `plan_champion` decides what a run does then. What the link resolves to is judged, never the text stored in it: a
+    junction's text is a path of the machine that made it, and the same root reached by another path (a share)
+    follows it to its own champion."""
     current = root / "champions" / "current"
-    return current.resolve() if current.exists() else None
+    if not current.exists():
+        return None
+    found = current.resolve()
+    return found if found.name != "current" and _in_champions(root, found) else None
+
+
+def _in_champions(root: Path, found: Path) -> bool:
+    """Whether `found`, a resolved path, is one of `root`'s champions: a directory of its champions/, or what one of
+    them resolves to (a champion's directory may itself be a link to another disk)."""
+    champions = root / "champions"
+    return _same_dir(found.parent, champions) or _same_dir(champions / found.name, found)
+
+
+def _link_target(path: Path) -> str | None:
+    """What the symlink or junction `path` names, as written in it (a junction's `\\\\?\\` prefix taken off): only for
+    naming the champion it meant and saying what it holds, never for finding where it leads. None where `path` is no
+    link."""
+    try:
+        target = os.readlink(path)
+    except (OSError, ValueError):
+        return None
+    for prefix in ("\\\\?\\", "\\??\\"):
+        if target.startswith(prefix):
+            target = target[len(prefix):]
+            if target.upper().startswith("UNC\\"):
+                target = "\\" + target[3:]  # \\?\UNC\server\share: \\server\share
+    return target
+
+
+def _same_dir(a: Path, b: Path) -> bool:
+    return os.path.normcase(str(a.resolve())) == os.path.normcase(str(b.resolve()))
 
 
 def completed(root: Path, gen: int) -> bool:
@@ -491,24 +527,50 @@ def seat_name(mode: str, budget) -> str:
     return f"{base}@{budget}" if budget not in (None, "", 0, "0") else base
 
 
-def copy_whole(src: Path, dest: Path, files: dict[str, str] | None = None):
-    """`src` copied to `dest` (which must not exist), with `files` (name: text) written in it: copied to a sibling
-    `DEST.tmp` (one left by an earlier copy removed first) and renamed into place, a rename being atomic on one volume,
-    so `dest` is never there half made, whenever the copy is interrupted."""
+def copy_whole(src: Path, dest: Path, files: dict[str, str] | None = None, replace: bool = False):
+    """`src` copied to `dest`, with `files` (name: text) written in it: copied to a sibling `DEST.tmp` (one left by an
+    earlier copy removed first) and renamed into place, a rename being atomic on one volume, so `dest` is never there
+    half made, whenever the copy is interrupted. A `dest` there already is removed only with `replace`, and only once
+    the new copy is whole: an interrupted copy, or one that fails, leaves it as it was."""
     tmp = dest.with_name(dest.name + ".tmp")
     if tmp.exists():
         shutil.rmtree(tmp)
     shutil.copytree(src, tmp)
     for name, text in (files or {}).items():
         (tmp / name).write_text(text, encoding="utf-8")
-    os.rename(tmp, dest)
+    if replace and dest.exists():
+        shutil.rmtree(dest)
+    rename_retrying(tmp, dest)
 
 
-def same_tree(a: Path, b: Path) -> bool:
+# Waits before each new try of a rename that Windows refused because something holds a file in it (a virus scanner
+# or an indexer reading the copy just made): about 4 seconds in all, then the rename fails, loudly.
+RENAME_WAITS = (0.1, 0.25, 0.5, 1.0, 2.0)
+pause = time.sleep  # the waits' clock (a test's is fake)
+
+
+def rename_retrying(src: Path, dest: Path):
+    """`os.rename(src, dest)`, tried again after each of `RENAME_WAITS` while it raises PermissionError, then stopped
+    with what to do. Nothing is removed: `src`, a whole copy, is left where it is."""
+    for wait in (*RENAME_WAITS, None):
+        try:
+            os.rename(src, dest)
+            return
+        except PermissionError as e:
+            if wait is None:
+                raise SystemExit(f"{src} could not be renamed to {dest}, tried {len(RENAME_WAITS) + 1} times over "
+                                 f"{sum(RENAME_WAITS):g} s: {e}. Something holds a file in it (a virus scanner, an "
+                                 f"indexer, an Explorer window); the whole copy is left in {src}, and a run once it lets "
+                                 "go copies it again") from e
+            pause(wait)
+
+
+def same_tree(a: Path, b: Path, ignore: tuple[str, ...] = ()) -> bool:
     """Whether `b` holds what `a` does: the same files and directories, each file the same (`filecmp`: a copy's size
-    and time are its source's, as `copytree` keeps them, else its bytes are compared)."""
+    and time are its source's, as `copytree` keeps them, else its bytes are compared). The top-level names in `ignore`
+    are left out of both (a champion's own CHAMPION.json)."""
     def entries(d: Path) -> dict[Path, bool]:
-        return {p.relative_to(d): p.is_dir() for p in d.rglob("*")}
+        return {p.relative_to(d): p.is_dir() for p in d.rglob("*") if p.relative_to(d).parts[0] not in ignore}
 
     ea, eb = entries(a), entries(b)
     return ea == eb and all(is_dir or filecmp.cmp(a / rel, b / rel, shallow=True) for rel, is_dir in ea.items())
@@ -534,15 +596,200 @@ def first_champion(root: Path) -> Path:
     return dest
 
 
-def bootstrap(root: Path, log=print) -> Path:
-    """The first champion: gen0's model, frozen under champions/ (pinned: champions are never retired). The copy is
+def _link_name(path: Path) -> str | None:
+    """The champion's name the link `path` holds (the last part of what it names, whether or not that is there); None
+    where there is no `path`, "" where it is there but is no link that can be read."""
+    if not os.path.lexists(path):
+        return None
+    target = _link_target(path)
+    return Path(target.rstrip("\\/")).name if target else ""
+
+
+def lost_champion(root: Path) -> tuple[str, str] | None:
+    """For a root whose `champions/current` names no champion of it (`champion` is None): None where the root has never
+    had a champion (`bootstrap` makes the first), else the champion to make current again and the line saying so, read
+    from the root's evidence, which must agree:
+
+    - `champions/history.json`: the champion after its last row (an accepted row's generation, else the champion the
+      rows before left), each row's `against` the champion the rows before it left;
+    - the generation records: a recorded promote stage names a promotion the history has, and the last row's
+      generation's agrees with it;
+    - champions/: every champion's directory is one the history promoted (or gen0), but for the promotion under way in
+      the unfinished generation (copied, CHAMPION.json in it, its promote stage not recorded), which its stage finishes;
+      and the champion's is a whole copy: a manifest, its CHAMPION.json, and where its model is still in models/, the
+      same tree;
+    - what `current` named (a dangling link, or a junction into another root) and what a `current.tmp` left by a swap
+      cut short was to name: the champion, or the promotion under way.
+
+    The history is written only after `current` is moved, so its champion is the last one `current` named whole. Where
+    the evidence does not agree, it stops, naming what disagrees and what a person does, and changes nothing: never gen0
+    made the champion again on a root that has had another."""
+    champions = root / "champions"
+    link, tmp = champions / "current", champions / "current.tmp"
+    history_path = champions / "history.json"
+    rows, unreadable = [], None
+    try:
+        rows = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else []
+        if not isinstance(rows, list):
+            rows, unreadable = [], f"{history_path} is not a list of rows"
+    except (OSError, ValueError) as e:
+        unreadable = f"{history_path} cannot be read ({e})"
+    dirs = sorted(p.name for p in champions.iterdir() if p.name not in ("current", "current.tmp")
+                  and not p.name.endswith(".tmp") and p.is_dir()) if champions.is_dir() else []
+    records, bad_records = {}, []
+    for path in sorted(root.glob("gen*/generation.json")):
+        try:
+            records[path.parent.name] = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            bad_records.append(f"{path} cannot be read ({e})")
+
+    def promoted_stage(data: dict) -> dict:
+        p = (data.get("stages") or {}).get("promote") or {}
+        return p if p.get("done") else {}
+
+    gated = sorted(name for name, data in records.items() if promoted_stage(data))
+    evidence = ([f"{history_path}"] if rows or unreadable else []) + [str(champions / d) for d in dirs if d != "gen0"] \
+        + [f"{root / g / 'generation.json'}'s promote stage" for g in gated]
+    if not evidence:
+        return None
+
+    problems = [unreadable] if unreadable else []
+    problems += bad_records
+    held = None  # the champion after each row in turn
+    for i, r in enumerate(rows):
+        against = r.get("against")
+        # (A promotion's row written again, by a promote stage run again after its row and before its record: the same
+        # promotion, the champion it made already in force.)
+        again = r.get("accepted") and f"gen{r.get('generation')}" == held
+        if against is not None and held is not None and against != held and not again:
+            problems.append(f"{history_path}'s row {i + 1} (generation {r.get('generation')}) was played against "
+                            f"{against}, but the rows before it leave {held} the champion")
+            break
+        if r.get("accepted"):
+            held = f"gen{r.get('generation')}"
+    if not unreadable and held is None:
+        problems.append(f"{history_path} has no accepted row" if rows else f"{history_path} has no rows")
+    accepted = {f"gen{r.get('generation')}" for r in rows if r.get("accepted")}
+    for name, data in sorted(records.items()):
+        p = promoted_stage(data)
+        if p.get("accepted") and p.get("champion") not in accepted:
+            problems.append(f"{root / name / 'generation.json'} records that {p.get('champion')} was promoted, and "
+                            f"{history_path} has no accepted row for it")
+    if rows and held is not None:
+        last = records.get(f"gen{rows[-1].get('generation')}")
+        p = promoted_stage(last) if last else {}
+        if p and p.get("champion") != held:
+            problems.append(f"{root / ('gen' + str(rows[-1].get('generation'))) / 'generation.json'} records "
+                            f"{p.get('champion')} as the champion after it, and {history_path}'s last row leaves {held}")
+    flight = None  # the unfinished generation's promotion under way: copied, CHAMPION.json in it, not yet recorded
+    k = next_generation(root)
+    if f"gen{k}" in dirs and f"gen{k}" not in accepted and f"gen{k}" in records \
+            and not promoted_stage(records[f"gen{k}"]):
+        try:
+            made = json.loads((champions / f"gen{k}" / "CHAMPION.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            made = {}
+        if made.get("accepted") and str(made.get("generation")) == str(k):
+            flight = f"gen{k}"
+    for d in dirs:
+        if d != "gen0" and d not in accepted and d != flight:
+            problems.append(f"{champions / d} is a champion's directory that {history_path} has no accepted row for")
+    if held is not None:
+        there, model = champions / held, root / "models" / held
+        if not (there / "manifest.json").exists():
+            problems.append(f"{there}, the champion {history_path} names, is not there or has no manifest.json")
+        elif held != "gen0" and not (there / "CHAMPION.json").exists():
+            problems.append(f"{there}, the champion {history_path} names, has no CHAMPION.json: not a promotion's "
+                            "whole copy")
+        elif model.is_dir() and not same_tree(model, there, ignore=("CHAMPION.json",)):
+            problems.append(f"{there}, the champion {history_path} names, is not a whole copy of {model}")
+    named, pending = _link_name(link), _link_name(tmp)
+    for what, name in (("champions/current", named), ("champions/current.tmp", pending)):
+        if name and name not in (held, flight):
+            problems.append(f"{what} names {name}, which is neither the champion {history_path} names ({held}) nor a "
+                            "promotion under way")
+
+    target = _link_target(link)
+    if not os.path.lexists(link):
+        state = f"{link} is missing"
+    elif link.exists():
+        state = f"{link} names {target}, outside {champions} (a junction left by a root that was moved or copied)"
+    else:
+        state = f"{link} names {target or 'nothing that can be read'}, which is not there"
+    if problems:
+        raise SystemExit(
+            f"{state}, and this root has had a champion ({'; '.join(evidence)}), so gen0 is not made the champion "
+            "again; but its records do not agree which champion is in force:\n"
+            + "\n".join(f"    {x}" for x in problems)
+            + f"\nNothing was changed. Find the champion in force (the last accepted row of {history_path}, its copy in "
+              f"{champions}) and make champions/current name it - in {champions}, `ln -s genN current`, or on Windows "
+              "`mklink /J current genN` - then run again")
+    why = (f"{state}; {history_path}, the generation records and the champions' directories agree that "
+           f"{held} is the champion, a whole copy in {champions / held}, so a run makes champions/current name it "
+           "again (no champion is made, and the history gains no row)")
+    if flight:
+        why += f"; {champions / flight} is gen{k}'s promotion under way, which its promote stage finishes"
+    if pending is not None:
+        why += f"; the {tmp} a swap cut short left is replaced"
+    return held, why
+
+
+def plan_champion(root: Path) -> tuple[str, Path, str | None]:
+    """How a run comes by its champion, decided as `bootstrap` acts on it, writing nothing (the preflight's mirror of
+    it): ("current", the champion, None) where `champions/current` names one of this root's champions; ("repair",
+    champions/NAME, the line saying so) where it does not but the root has had a champion and its evidence agrees
+    which (`lost_champion`); ("bootstrap", the model `first_champion` makes the first champion, None) on a root that
+    has never had one. Anything else stops, naming what is there and what to do, and changes nothing - a `current`
+    that is no link (a directory, or a file), among it."""
+    if (c := champion(root)) is not None:
+        return "current", c, None
+    current = root / "champions" / "current"
+    if os.path.lexists(current) and _link_target(current) is None:
+        if current.is_dir():
+            what = "a directory, not a link to a champion"
+        else:
+            try:
+                text = current.read_text(encoding="utf-8", errors="replace").strip()[:200]
+            except OSError as e:
+                text = f"? ({e})"
+            what = f"a file holding {text!r}, not a link to a champion"
+        raise SystemExit(f"{current} is {what}: a root copied by a tool that followed its links, or a checkout made "
+                         "without symlinks. Nothing was changed; put it aside and make champions/current a link naming "
+                         f"the champion in force (the last accepted row of {root / 'champions' / 'history.json'}) - in "
+                         f"{root / 'champions'}, `ln -s genN current`, or on Windows `mklink /J current genN` - then "
+                         "run again")
+    if (found := lost_champion(root)) is not None:
+        return "repair", root / "champions" / found[0], found[1]
+    return "bootstrap", first_champion(root), None
+
+
+def bootstrap(root: Path, log=print, warn=None) -> Path:
+    """The champion in force (`plan_champion`): the one `champions/current` names; else, on a root that has had one,
+    the one its evidence agrees on, `current` made to name it again with a loud line (logged, and given to `warn`);
+    else the first champion: gen0's model, frozen under champions/ (pinned: champions are never retired). The copy is
     renamed into place whole (`copy_whole`), so an interrupted bootstrap leaves at most a `champions/gen0.tmp`, removed
     and copied again by the next."""
-    if (c := champion(root)) is not None:
-        return c
+    kind, found, why = plan_champion(root)
+    if kind == "current":
+        return found
+    if kind == "repair":
+        current = root / "champions" / "current"
+        if current.exists() and _in_champions(root, current.resolve()):
+            # Never reached while `champion` judges as it does: a `current` the operating system follows to one of
+            # this root's champions is healthy by definition, and is never removed to be "repaired".
+            raise SystemExit(f"{current} leads to {current.resolve()}, one of this root's champions, and yet was judged "
+                             "lost: nothing was changed (a bug in the driver: report it)")
+        log(f"WARNING: {why}")
+        if warn:
+            warn(why)
+        set_current(root, found.name)
+        if champion(root) != found.resolve():
+            raise SystemExit(f"{why}; but champions/current still does not name {found} after it was made to: see to "
+                             f"{root / 'champions'} by hand")
+        return found.resolve()
     model = root / "models" / "gen0"
     dest = root / "champions" / "gen0"
-    if first_champion(root) == model:
+    if found == model:
         dest.parent.mkdir(parents=True, exist_ok=True)
         copy_whole(model, dest)
     set_current(root, "gen0")
@@ -559,28 +806,33 @@ def _unlink(path: Path):
         os.rmdir(path)  # a junction: rmdir removes the link, never the directory it points at
 
 
+WINDOWS = os.name == "nt"
+
+
 def set_current(root: Path, name: str):
-    """`champions/current` to `champions/NAME`: a relative symlink, replaced atomically. Windows makes a symlink only in
-    Developer Mode or as an administrator; without one, a directory junction (absolute, made by any user) stands in,
-    and it is swapped by removing the old one first."""
+    """`champions/current` to `champions/NAME`: a relative symlink made as `current.tmp` and renamed over `current`, so
+    one of the two names is there at every moment. Windows makes a symlink only in Developer Mode or as an
+    administrator; without one, a directory junction (absolute, made by any user) stands in. POSIX replaces the link in
+    one step (`os.replace`). Windows cannot rename a directory link over another: there the old one is removed, then
+    the new renamed into place, and a swap cut short between the two leaves `current.tmp` alone, which the next swap
+    renames into place before anything else (and `lost_champion` reads, should no swap come)."""
     link = root / "champions" / "current"
     tmp = link.with_name("current.tmp")
+    if os.path.lexists(tmp) and not os.path.lexists(link):
+        os.rename(tmp, link)  # a swap cut short: finished first, so the one name there is never removed
     _unlink(tmp)
     try:
         tmp.symlink_to(name, target_is_directory=True)
     except OSError:
-        if os.name != "nt":
+        if not WINDOWS:
             raise
         import _winapi  # noqa: PLC0415 (Windows only)
 
         _winapi.CreateJunction(str((root / "champions" / name).resolve()), str(tmp))
-        _unlink(link)
-        os.rename(tmp, link)
-        return
     try:
         os.replace(tmp, link)
     except OSError:
-        if os.name != "nt":
+        if not WINDOWS:
             raise
         _unlink(link)  # Windows cannot replace a directory link in one step
         os.rename(tmp, link)
@@ -1647,24 +1899,30 @@ def main(argv=None):
                              "`python -m cantrip_ai.status` shows it; `--stop` asks it to stop")
     rec = Record(gen_dir, gen, args.dry_run)
     log = print
-    champ = champion(root) if args.dry_run else bootstrap(root)
-    if champ is None:
-        champ = root / "champions" / "gen0"
+    # The champion, as `bootstrap` comes by it (`plan_champion`). A dry run (and `--preflight`) bootstraps and repairs
+    # nothing: it plans what a real run's `bootstrap` would do and says it in its words. On a root whose `current` was
+    # lost, the champion its evidence agrees on (`lost_champion`); on a root with no champion yet, the one `bootstrap`
+    # would make (`first_champion`): champions/gen0 if a whole copy of gen0's model is there already (a bootstrap that
+    # stopped before making it current), else gen0's model, copied whole under the same name - judged where it is, never
+    # written under champions/. What `bootstrap` would refuse, the preflight fails with, in its words.
+    planned, judged, unbootstrappable, repairing = "current", None, None, None
+    if args.dry_run:
+        try:
+            planned, judged, repairing = plan_champion(root)
+        except SystemExit as e:
+            planned, unbootstrappable = "refused", str(e.code)
+        if repairing:
+            log(f"WARNING: {repairing}")
+        champ = judged if planned in ("current", "repair") else root / "champions" / "gen0"
+    else:
+        # A `current` repaired is flagged in the generation's record (its README's WARNING block) and told.
+        champ = bootstrap(root, warn=lambda why: why in (f := rec.data.setdefault("flagged", [])) or f.append(why))
     rec.data.setdefault("champion", champ.name)
     rec.data["mode"] = args.mode
     champ = root / "champions" / rec.data["champion"]
-    # The model the champion's checks judge. A dry run (and `--preflight`) bootstraps nothing, so on a root with no
-    # champion yet it judges the one a real run's `bootstrap` would make, as `bootstrap` decides it (`first_champion`):
-    # champions/gen0 if a whole copy of gen0's model is there already (a bootstrap that stopped before making it
-    # current), else gen0's model, copied whole under the same name - where it is, never writing it under champions/.
-    # What `bootstrap` would refuse, the preflight fails with, in its words.
-    bootstrapping = args.dry_run and champion(root) is None and champ.name == "gen0"
-    judged, unbootstrappable = champ, None
-    if bootstrapping:
-        try:
-            judged = first_champion(root)
-        except SystemExit as e:
-            unbootstrappable = str(e.code)
+    # The model the champion's checks judge: the champion, or on a root with none yet, what `bootstrap` would make it.
+    if not (planned == "bootstrap" and champ.name == "gen0"):
+        judged = champ
     log(f"generation {gen} in {gen_dir}; champion {champ.name}; {args.mode} mode")
     model_dir = root / "models" / f"gen{gen}"
     seed = gen * 10_000_000
@@ -1977,9 +2235,11 @@ def main(argv=None):
                 reanalyse_model(check=real)
             except SystemExit as e:
                 problems.append(str(e))
-        # The real run would stop at its bootstrap: no gen0 model to make the first champion of, or a champions/gen0
-        # that is not a whole copy of it. Then there is no champion to serve.
-        if real and unbootstrappable:
+        # The real run would stop at its bootstrap: no gen0 model to make the first champion of, a champions/gen0 that
+        # is not a whole copy of it, or a lost champions/current whose root's evidence does not agree which champion it
+        # named (`plan_champion`). Then there is no champion to serve. A plain dry run fails with it too: it is what the
+        # real run would do.
+        if unbootstrappable:
             problems.append(unbootstrappable)
         made = rec.data.setdefault("serving", {})
         if real and server and "start" not in made and not rec.done("selfplay") and not unbootstrappable:
@@ -3042,11 +3302,12 @@ def main(argv=None):
             dest = root / "champions" / f"gen{gen}"
             # Named current already (the driver stopped after that, before the stage was recorded): that copy was whole
             # before it was named, and it is the champion served - never removed to be copied again. Otherwise a copy
-            # there is an interrupted promotion's, which nothing serves; the new one is renamed into place whole.
+            # there is an interrupted promotion's, which nothing serves: it is removed only once the new one is whole
+            # beside it, then the new one is renamed into place.
             if champion(root) != dest.resolve():
                 if dest.exists():
-                    shutil.rmtree(dest)
-                copy_whole(model_dir, dest, {"CHAMPION.json": json.dumps(entry, indent=1)})
+                    log(f"  {dest} is an interrupted promotion's copy, which nothing serves: replaced by a whole one")
+                copy_whole(model_dir, dest, {"CHAMPION.json": json.dumps(entry, indent=1)}, replace=True)
                 set_current(root, dest.name)
         history(root, entry)
         log(f"  {'accepted: gen' + str(gen) + ' is the champion' if ok else 'rejected: ' + champ.name + ' stays'}")

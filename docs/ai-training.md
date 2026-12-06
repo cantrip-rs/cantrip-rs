@@ -124,7 +124,10 @@ Everything below runs on Windows too, from PowerShell or `cmd`, with these diffe
 - The Python environment is a venv whose `python.exe` runs the driver (`.venv\Scripts\python.exe -m cantrip_ai.generation
   ...`); the driver runs `train`, `export` and the server with the same interpreter.
 - `champions/current` is a symlink where Windows allows one (Developer Mode, or an administrator), and otherwise a
-  directory junction, which any user can make. Both are read the same way.
+  directory junction, which any user can make. Both are read the same way. Windows cannot rename a directory link over
+  another, so the old one is removed and then `current.tmp` renamed into place: a driver killed between the two leaves
+  `current.tmp` alone, which the next swap finishes, and a junction left naming a root that was moved is re-pointed by
+  name ("Bootstrap: generation 0").
 - `cantrip_ai.train --workers N` works on Windows as on Linux. Windows starts a worker by spawning, not forking, so
   a worker would be handed its own copy of the loaded data (14 GB for the six-deck gen0, 6 M samples): `train` moves
   the data into named shared memory first (`dataset.share`), and every worker reads the one copy. Measured on that
@@ -226,9 +229,31 @@ python -m cantrip_ai.export --checkpoint ../../ai-data/models/gen0/train/checkpo
 samples: about 2.5 hours on 10 CPU threads, and under an hour on a GPU. The first generation copies `models/gen0` to
 `champions/gen0` and makes it current. A champion (this one, and each one a gate promotes) is copied to
 `champions/NAME.tmp` and renamed into place, so an interrupted copy leaves only the `.tmp`, which the next run removes
-and copies again. A `champions/gen0` with no `champions/current` is made current only if it is a whole copy of
-`models/gen0`; one that is not (a bootstrap interrupted before this was so) stops the run, naming it, and nothing is
-removed: delete it to bootstrap again.
+and copies again; a copy already there that nothing serves (an interrupted promotion's) is removed only once the new
+one is whole beside it. A rename that Windows refuses because something holds a file of the new copy (a virus scanner)
+is tried again for about 4 seconds, then stops the run, naming it. A `champions/gen0` with no `champions/current` is
+made current only if it is a whole copy of `models/gen0`; one that is not (a bootstrap interrupted before this was so)
+stops the run, naming it, and nothing is removed: delete it to bootstrap again.
+
+Only a root that has never had a champion is bootstrapped. On one that has - `champions/history.json` has rows, a
+`champions/genN` other than gen0 is there, or a generation's record has its promote stage - a `champions/current` that
+is missing, names a directory that is not there, or names another root's (a Windows junction is absolute: a root moved
+or copied keeps pointing at the old one) is repaired, not bootstrapped (`lost_champion`). The champion is the one the
+history leaves (its last accepted row; the history is written only after `current` moves); the driver makes `current`
+name it again, says so in a WARNING line that the generation's README flags and the notification tells, and writes no
+history row, when the evidence agrees: each history row was played against the champion the rows before it left, every
+recorded promote stage is in the history and the last row's agrees with it, every champion's directory is one the
+history promoted (or the promotion under way in the unfinished generation: copied, its stage not recorded, which that
+stage finishes), the champion's copy is whole (its manifest, its CHAMPION.json, and the same files as its model where
+`models/` still has it), and what `current` (or a `current.tmp` left by a swap cut short) named is that champion or the
+promotion under way. Otherwise the run stops, listing what disagrees and saying what to do (make `current` name the
+champion in force: `ln -s genN current` in `champions/`, or `mklink /J current genN` on Windows), and changes nothing.
+Where `current` leads is judged as the operating system follows it, never by the path stored in it (a junction's is
+the path of the machine that made it, and a root reached through a share follows it to its own champion); a `current`
+that leads to one of the root's champions is never removed to be repaired. A `current` that is no link at all (a
+directory or a file, as a copy that followed links or a checkout without symlinks leaves it) stops the run, naming it.
+The preflight, and a plain `--dry-run`, plan the same and say it in the same words: the repair as the same WARNING
+line, the stop as their failure.
 
 ## Running generations
 
