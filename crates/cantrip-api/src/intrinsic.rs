@@ -481,19 +481,51 @@ pub fn counter_unless_wording(countered: Target, spell: &'static Question) -> Wo
 
 /// The words a `counter_unless_wording` payment asks with now, `spell` its words for a spell that can be countered.
 pub fn counter_unless_question(g: &dyn Game, countered: Target, spell: &'static Question) -> &'static Question {
-    let on_stack = g.state().stack.iter().any(|i| match countered {
-        Target::Object(object) => i.kind == StackKind::Spell && i.object == object,
-        Target::Ability(serial) => i.kind != StackKind::Spell && i.serial == serial,
-        _ => false,
-    });
-    if !on_stack {
-        return &NOTHING_TO_COUNTER_UNLESS_PAID;
+    match Declined::now(g, countered) {
+        Declined::Countered => spell,
+        Declined::AbilityCountered => &ABILITY_COUNTERED_UNLESS_PAID,
+        Declined::CantBeCountered => &UNCOUNTERABLE_UNLESS_PAID,
+        Declined::AbilityCantBeCountered => &UNCOUNTERABLE_ABILITY_UNLESS_PAID,
+        Declined::NothingLeft => &NOTHING_TO_COUNTER_UNLESS_PAID,
     }
-    match (countered, g.can_be_countered(countered)) {
-        (Target::Ability(_), true) => &ABILITY_COUNTERED_UNLESS_PAID,
-        (Target::Ability(_), false) => &UNCOUNTERABLE_ABILITY_UNLESS_PAID,
-        (_, true) => spell,
-        (_, false) => &UNCOUNTERABLE_UNLESS_PAID,
+}
+
+/// What declining a "counter it unless" payment (CR 118.12a) would do if it were declined now, which every such question's
+/// words say: the payment is offered all the same, and only what the refusal does differs. Judged afresh at every ask - a
+/// mana ability activated while paying, or a choice made while the payment is asked, may change it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Declined {
+    /// A spell on the stack that can be countered is countered.
+    Countered,
+    /// An ability on the stack that can be countered is countered (ward's subject may be one, CR 702.21a).
+    AbilityCountered,
+    /// A spell on the stack that can't be countered stays (CR 101.2): printed, given by a static ability, marked as it was
+    /// cast or taken in by a resolved rule (`Game::can_be_countered`).
+    CantBeCountered,
+    /// An ability on the stack a static ability keeps from being countered stays (CR 101.2, Spider-Punk's).
+    AbilityCantBeCountered,
+    /// What it would counter has left the stack (a second ward on a spell the first countered, a trigger's spell countered in
+    /// response): there is nothing to counter.
+    NothingLeft,
+}
+
+impl Declined {
+    /// What declining would do now to what `countered` names: a spell by its object, an ability by its stack serial.
+    pub fn now(g: &dyn Game, countered: Target) -> Declined {
+        let on_stack = g.state().stack.iter().any(|i| match countered {
+            Target::Object(object) => i.kind == StackKind::Spell && i.object == object,
+            Target::Ability(serial) => i.kind != StackKind::Spell && i.serial == serial,
+            _ => false,
+        });
+        if !on_stack {
+            return Declined::NothingLeft;
+        }
+        match (countered, g.can_be_countered(countered)) {
+            (Target::Ability(_), true) => Declined::AbilityCountered,
+            (Target::Ability(_), false) => Declined::AbilityCantBeCountered,
+            (_, true) => Declined::Countered,
+            (_, false) => Declined::CantBeCountered,
+        }
     }
 }
 

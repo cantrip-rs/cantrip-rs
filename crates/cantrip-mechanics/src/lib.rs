@@ -852,7 +852,8 @@ pub fn counter_target_spell_or_ability(g: &mut dyn Game, item: &StackItem, slot:
 /// What "counter [it] unless [its controller] pays [cost]" asks the payer (CR 118.12a): ward's (CR 702.21a) and the
 /// counterspells' that leave it to the spell's controller (Mana Leak, No More Lies), worded for what declining does as it is
 /// asked - countered, can't be countered, or nothing left to counter - at every ask (`countered_unless_paid`, a `Wording`).
-pub use cantrip_api::intrinsic::{counter_unless_question, counter_unless_wording, countered_unless_paid, COUNTERED_UNLESS_PAID};
+/// `Declined` is that judgment, for a question in other words (ward's other costs, Mana Vortex's sacrifice).
+pub use cantrip_api::intrinsic::{counter_unless_question, counter_unless_wording, countered_unless_paid, Declined, COUNTERED_UNLESS_PAID};
 
 /// "Counter target spell unless its controller pays `cost`" (CR 118.12, 701.6): the spell's controller is asked, and may
 /// make mana for it while asked; the cost is judged as the effect resolves, so a card whose cost depends on the board

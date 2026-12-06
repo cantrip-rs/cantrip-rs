@@ -282,8 +282,11 @@ fn a_counter_unless_question_says_what_declining_does() {
     let asked = |cx: &Cx, countered: Target| counter_unless_wording(countered, &cantrip_mechanics::COUNTERED_AND_EXILED_UNLESS_PAID).words(cx).ask;
     assert_eq!(countered_unless_paid(&cx, Target::Object(plain)).ask, "pay {cost}, or {subject} is countered?");
     assert_eq!(asked(&cx, Target::Object(plain)), "pay {cost}, or {subject} is countered and exiled?");
+    assert_eq!(Declined::now(&cx, Target::Object(plain)), Declined::Countered);
+    assert_eq!(Declined::now(&cx, Target::Ability(ability)), Declined::AbilityCountered);
     for uncounterable in [printed, marked, veiled] {
         assert!(!cx.can_be_countered(Target::Object(uncounterable)));
+        assert_eq!(Declined::now(&cx, Target::Object(uncounterable)), Declined::CantBeCountered);
         assert_eq!(countered_unless_paid(&cx, Target::Object(uncounterable)).ask, "pay {cost}? {subject} can't be countered");
         assert_eq!(asked(&cx, Target::Object(uncounterable)), "pay {cost}? {subject} can't be countered", "nothing is exiled either");
     }
@@ -293,10 +296,12 @@ fn a_counter_unless_question_says_what_declining_does() {
     let id = cx.st().push_obj(Obj::new(shield, P1, Zone::BATTLEFIELD));
     cx.st().zone_push(Zone::BATTLEFIELD, id);
     assert!(!cx.can_be_countered(Target::Ability(ability)));
+    assert_eq!(Declined::now(&cx, Target::Ability(ability)), Declined::AbilityCantBeCountered);
     assert_eq!(countered_unless_paid(&cx, Target::Ability(ability)).ask, "pay {cost}? {subject}'s ability can't be countered");
 
     crate::resolve::counter(&mut cx, plain);
     assert!(!cx.can_be_countered(Target::Object(plain)), "it has left the stack");
+    assert_eq!(Declined::now(&cx, Target::Object(plain)), Declined::NothingLeft);
     assert_eq!(countered_unless_paid(&cx, Target::Object(plain)).ask, "pay {cost}? There is nothing left to counter");
     let at = cx.s().stack.iter().position(|i| i.serial == ability).unwrap();
     cx.st().stack_remove(at);

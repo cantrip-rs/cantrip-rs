@@ -5,20 +5,6 @@ use cantrip_api::*;
 /// "Whenever this creature enlists a creature" (CR 702.154c): enlist's, kept with the keyword.
 pub use crate::enlist::{THIS_ENLISTS, this_enlists};
 
-/// What ward's discard cost asks the player whose spell or ability targeted, the question on that spell or ability.
-const WARD_DISCARD: Question =
-    Question::new("DiscardUnlessCountered", "Discard a card, or {source} is countered?", "Ward: what it targeted can't be targeted for free", "Discard a card", "Let it be countered").no_default();
-
-/// What ward's discard-at-random cost asks: the payer chooses to pay, not which card goes.
-const WARD_DISCARD_AT_RANDOM: Question = Question::new(
-    "DiscardAtRandomUnlessCountered",
-    "Discard a card at random, or {source} is countered?",
-    "Ward: what it targeted can't be targeted for free",
-    "Discard a card at random",
-    "Let it be countered",
-)
-.no_default();
-
 /// "When this enters" (CR 603.6a): the entering object's own zone change onto the battlefield.
 pub fn this_enters(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
@@ -1256,7 +1242,80 @@ fn squad_copies(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// additional cost is the card's `kicker`.
 pub const SQUAD: AbilityDef = triggered(when(EventMask::ZONE_CHANGE, entered_squadded), squad_copies, "Squad: When this creature enters, if its squad cost was paid, create a token that's a copy of it for each time its squad cost was paid.");
 
-use cantrip_api::intrinsic::{ward_counter, ward_matches, ward_targeted_by};
+use cantrip_api::intrinsic::{ward_counter, ward_matches, ward_targeted_by, Declined};
+
+/// A ward cost's question (CR 702.21a, 118.12a) in the words for each thing declining may do (`Declined`): asked of the
+/// player whose spell or ability targeted, about that spell or the ability's source (`ward_targeted_by`). The payment is
+/// offered, and taken, the same in every case (CR 118.12a: "unless that player pays" is offered whatever there is left to
+/// counter); only what the words say declining does differs. One verb for all of them, which the bots read it by.
+struct WardWords {
+    /// A spell that can be countered: declining counters it.
+    countered: Question,
+    /// An ability that can be countered.
+    ability_countered: Question,
+    /// A spell that can't be countered (CR 101.2): declining counters nothing.
+    cant_be_countered: Question,
+    /// An ability a static ability keeps from being countered.
+    ability_cant_be_countered: Question,
+    /// A spell that has left the stack: there is nothing to counter.
+    gone: Question,
+    /// An ability that has left the stack.
+    ability_gone: Question,
+}
+
+impl WardWords {
+    /// The words ward's payment asks with now, about `subject`, the ward ability's "that spell or ability" (`ward_matches`):
+    /// judged as it is asked, as the payment's own choices may have changed it.
+    fn now(&'static self, g: &dyn Game, subject: Target) -> &'static Question {
+        match Declined::now(g, subject) {
+            Declined::Countered => &self.countered,
+            Declined::AbilityCountered => &self.ability_countered,
+            Declined::CantBeCountered => &self.cant_be_countered,
+            Declined::AbilityCantBeCountered => &self.ability_cant_be_countered,
+            Declined::NothingLeft if matches!(subject, Target::Ability(_)) => &self.ability_gone,
+            Declined::NothingLeft => &self.gone,
+        }
+    }
+}
+
+/// A ward cost's `WardWords`: `pay` is what paying does, as the question begins ("Discard a card"); `on` where the targeting
+/// spell's or ability's source is named (`{source}` in a yes-or-no question, `{subject}` in a payment's); `countered` the
+/// detail and the declining button while declining counters; `uncountered` the detail while it counters nothing, with a
+/// "Don't pay" button; `gone` the rest of the question once the spell, or the ability, has left the stack.
+macro_rules! ward_words {
+    (
+        verb: $verb:literal, pay: $pay:literal, on: $on:literal, yes: $yes:literal, amount: $amount:literal, default: $default:literal,
+        countered: ($detail:literal, $no:literal), uncountered: $not:literal, gone: ($gone:literal, $ability_gone:literal) $(,)?
+    ) => {{
+        const fn question(ask: &'static str, detail: &'static str, no: &'static str) -> Question {
+            Question { yes_is_default: $default, ..Question::new($verb, ask, detail, $yes, no).amount($amount) }
+        }
+        WardWords {
+            countered: question(concat!($pay, ", or ", $on, " is countered?"), $detail, $no),
+            ability_countered: question(concat!($pay, ", or ", $on, "'s ability is countered?"), $detail, $no),
+            cant_be_countered: question(concat!($pay, "? ", $on, " can't be countered"), $not, "Don't pay"),
+            ability_cant_be_countered: question(concat!($pay, "? ", $on, "'s ability can't be countered"), $not, "Don't pay"),
+            gone: question(concat!($pay, $gone), $not, "Don't pay"),
+            ability_gone: question(concat!($pay, $ability_gone), $not, "Don't pay"),
+        }
+    }};
+    // A yes-or-no question on the targeting spell or ability (`RequestKind::May`, its source named by `{source}`).
+    (verb: $verb:literal, pay: $pay:literal, yes: $yes:literal, amount: $amount:literal $(,)?) => {
+        ward_words! {
+            verb: $verb, pay: $pay, on: "{source}", yes: $yes, amount: $amount, default: false,
+            countered: ("Ward: what it targeted can't be targeted for free", "Let it be countered"),
+            uncountered: "Declining counters nothing",
+            gone: ("? {source} has left the stack", "? {source}'s ability has left the stack"),
+        }
+    };
+}
+
+/// What ward's discard cost asks the player whose spell or ability targeted, the question on that spell or ability.
+static WARD_DISCARD: WardWords = ward_words! { verb: "DiscardUnlessCountered", pay: "Discard a card", yes: "Discard a card", amount: 0 };
+
+/// What ward's discard-at-random cost asks: the payer chooses to pay, not which card goes.
+static WARD_DISCARD_AT_RANDOM: WardWords =
+    ward_words! { verb: "DiscardAtRandomUnlessCountered", pay: "Discard a card at random", yes: "Discard a card at random", amount: 0 };
 
 /// Ward {N} (CR 702.21a): "Whenever this becomes the target of a spell or ability an opponent controls, counter it
 /// unless that player pays {N}." A creature granted ward (Lavaspur Boots) has it from the granting card's delayed
@@ -1320,21 +1379,26 @@ pub const fn ward_life_equal_to_power(text: &'static str) -> AbilityDef {
         .ward()
 }
 
-/// What ward's collect evidence cost asks the player whose spell or ability targeted (CR 118.12a, 701.59a).
-const WARD_COLLECT_EVIDENCE: Question = Question::new(
-    "Countered",
-    "collect evidence, or {subject} is countered?",
-    "Ward: exile cards from your graveyard with enough total mana value, or it is countered",
-    "Collect evidence",
-    "Let it be countered",
-)
-.no_default();
+/// What ward's collect evidence cost asks the player whose spell or ability targeted (CR 118.12a, 701.59a): a payment,
+/// named after the ward permanent, as ward {N}'s is (`COUNTERED_UNLESS_PAID`).
+static WARD_COLLECT_EVIDENCE: WardWords = ward_words! {
+    verb: "Countered", pay: "collect evidence", on: "{subject}", yes: "Collect evidence", amount: 0, default: false,
+    countered: ("Ward: exile cards from your graveyard with enough total mana value, or it is countered", "Let it be countered"),
+    uncountered: "Declining counters nothing",
+    gone: ("? There is nothing left to counter", "? There is nothing left to counter"),
+};
+
+/// The collect evidence question's words as the payment asks, each time (`Wording`).
+fn ward_collect_evidence_words(g: &dyn Game, subject: Target, _: &'static Question) -> &'static Question {
+    WARD_COLLECT_EVIDENCE.now(g, subject)
+}
 
 fn ward_collect_evidence_effect<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let payer = PlayerId(item.data[0] as u8);
     // The payer chooses the cards as they pay (CR 701.59a); one with too few cards to reach N can't choose to (CR 701.59b),
     // is not asked, and the spell or ability is countered.
-    if !g.may_pay(payer, item.object, ward_targeted_by(item), Cost { collect_evidence: N, ..Cost::NONE }, &WARD_COLLECT_EVIDENCE)? {
+    let wording = Wording::chosen(&WARD_COLLECT_EVIDENCE.countered, item.subject, ward_collect_evidence_words);
+    if !g.may_pay_worded(payer, item.object, ward_targeted_by(item), Cost { collect_evidence: N, ..Cost::NONE }, wording)? {
         ward_counter(g, item);
     }
     Ok(())
@@ -1369,13 +1433,12 @@ pub const fn ward_waterbend<const N: u8>(text: &'static str) -> AbilityDef {
 /// then which card - or, `at_random`, none: the card is taken at random (CR 701.9b).
 fn ward_discard_paid(g: &mut dyn Game, item: &StackItem, by: ObjectId, at_random: bool) -> Result<bool, Suspend> {
     let payer = PlayerId(item.data[0] as u8);
-    if !g.state().zone(Zone::hand(payer)).is_empty()
-        && may_cause(&*g, item.controller, payer, CauseKind::Discard)
-        && matches!(
-            g.ask(payer, RequestKind::May { source: by, purpose: Purpose::Ask(if at_random { &WARD_DISCARD_AT_RANDOM } else { &WARD_DISCARD }) })?,
-            Answer::Yes
-        )
-    {
+    if g.state().zone(Zone::hand(payer)).is_empty() || !may_cause(&*g, item.controller, payer, CauseKind::Discard) {
+        return Ok(false);
+    }
+    let words: &'static WardWords = if at_random { &WARD_DISCARD_AT_RANDOM } else { &WARD_DISCARD };
+    let question = words.now(&*g, item.subject);
+    if matches!(g.ask(payer, RequestKind::May { source: by, purpose: Purpose::Ask(question) })?, Answer::Yes) {
         if at_random {
             crate::discard_at_random(g, payer, 1);
         } else {
@@ -1416,19 +1479,24 @@ pub const fn ward_discard_at_random(text: &'static str) -> AbilityDef {
 
 /// Ward's mana half of "discard a card or pay {N}": declining it is not yet a counter, the discard is offered next to a payer who
 /// can make it, so the question says both ways out and its decline only that the mana is not paid.
-const WARD_PAY_OR_DISCARD: Question = Question::new(
-    "Countered",
-    "pay {cost}, or discard a card, or {subject} is countered?",
-    "Ward: if you don't pay, you may discard a card instead (if you can); otherwise it is countered",
-    "Pay {cost}",
-    "Don't pay",
-);
+static WARD_PAY_OR_DISCARD: WardWords = ward_words! {
+    verb: "Countered", pay: "pay {cost}, or discard a card", on: "{subject}", yes: "Pay {cost}", amount: 0, default: true,
+    countered: ("Ward: if you don't pay, you may discard a card instead (if you can); otherwise it is countered", "Don't pay"),
+    uncountered: "Ward: if you don't pay, you may discard a card instead (if you can); declining both counters nothing",
+    gone: ("? There is nothing left to counter", "? There is nothing left to counter"),
+};
+
+/// The mana half's words as the payment asks, each time (`Wording`).
+fn ward_pay_or_discard_words(g: &dyn Game, subject: Target, _: &'static Question) -> &'static Question {
+    WARD_PAY_OR_DISCARD.now(g, subject)
+}
 
 fn ward_discard_or_pay_effect<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let by = ward_targeted_by(item);
     let payer = PlayerId(item.data[0] as u8);
     // The cost is either one: the payer is asked about the mana first, and about the discard if they decline or can't pay.
-    if g.may_pay(payer, item.object, by, Cost { mana: generic(N as u32), ..Cost::NONE }, &WARD_PAY_OR_DISCARD)? || ward_discard_paid(g, item, by, false)? {
+    let wording = Wording::chosen(&WARD_PAY_OR_DISCARD.countered, item.subject, ward_pay_or_discard_words);
+    if g.may_pay_worded(payer, item.object, by, Cost { mana: generic(N as u32), ..Cost::NONE }, wording)? || ward_discard_paid(g, item, by, false)? {
         return Ok(());
     }
     ward_counter(g, item);
@@ -1444,12 +1512,11 @@ pub const fn ward_discard_or_pay<const N: u8>(text: &'static str) -> AbilityDef 
 }
 
 /// What ward's poison cost asks the player whose spell or ability targeted, the question on that spell or ability.
-fn ward_poison_question(n: u8) -> &'static Question {
-    const DETAIL: &str = "Ward: what it targeted can't be targeted for free";
-    const FIVE: Question =
-        Question::new("PoisonUnlessCountered", "Get five poison counters, or {source} is countered?", DETAIL, "Get five poison counters", "Let it be countered").amount(5).no_default();
-    const ANY: Question =
-        Question::new("PoisonUnlessCountered", "Get the poison counters, or {source} is countered?", DETAIL, "Get the poison counters", "Let it be countered").no_default();
+fn ward_poison_question(n: u8) -> &'static WardWords {
+    static FIVE: WardWords =
+        ward_words! { verb: "PoisonUnlessCountered", pay: "Get five poison counters", yes: "Get five poison counters", amount: 5 };
+    static ANY: WardWords =
+        ward_words! { verb: "PoisonUnlessCountered", pay: "Get the poison counters", yes: "Get the poison counters", amount: 0 };
     match n {
         5 => &FIVE,
         _ => &ANY,
@@ -1460,9 +1527,10 @@ fn ward_poison_effect<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result
     let payer = PlayerId(item.data[0] as u8);
     // A cost of getting counters can be paid by one who can get them (CR 118.3, 122.1, 101.2; Melira, Sylvok Outcast's "you
     // can't get poison counters"); they are asked, and the counters are given by the ward ability like any a player gets.
-    if g.can_get_counters(payer, PlayerCounter::Poison)
-        && matches!(g.ask(payer, RequestKind::May { source: ward_targeted_by(item), purpose: Purpose::Ask(ward_poison_question(N)) })?, Answer::Yes)
-    {
+    if g.can_get_counters(payer, PlayerCounter::Poison) && {
+        let question = ward_poison_question(N).now(&*g, item.subject);
+        matches!(g.ask(payer, RequestKind::May { source: ward_targeted_by(item), purpose: Purpose::Ask(question) })?, Answer::Yes)
+    } {
         g.give_poison(payer, u32::from(N));
         return Ok(());
     }
@@ -1478,34 +1546,12 @@ pub const fn ward_poison<const N: u8>(text: &'static str) -> AbilityDef {
 }
 
 /// What ward's sacrifice cost asks the player whose spell or ability targeted, the question on that spell or ability.
-fn ward_sacrifice_question(n: u8) -> &'static Question {
-    const DETAIL: &str = "Ward: what it targeted can't be targeted for free";
-    const TWO: Question = Question::new(
-        "SacrificeUnlessCountered",
-        "Sacrifice two permanents, or {source} is countered?",
-        DETAIL,
-        "Sacrifice two permanents",
-        "Let it be countered",
-    )
-    .amount(2)
-    .no_default();
-    const THREE: Question = Question::new(
-        "SacrificeUnlessCountered",
-        "Sacrifice three permanents, or {source} is countered?",
-        DETAIL,
-        "Sacrifice three permanents",
-        "Let it be countered",
-    )
-    .amount(3)
-    .no_default();
-    const ANY: Question = Question::new(
-        "SacrificeUnlessCountered",
-        "Sacrifice the permanents, or {source} is countered?",
-        DETAIL,
-        "Sacrifice them",
-        "Let it be countered",
-    )
-    .no_default();
+fn ward_sacrifice_question(n: u8) -> &'static WardWords {
+    static TWO: WardWords =
+        ward_words! { verb: "SacrificeUnlessCountered", pay: "Sacrifice two permanents", yes: "Sacrifice two permanents", amount: 2 };
+    static THREE: WardWords =
+        ward_words! { verb: "SacrificeUnlessCountered", pay: "Sacrifice three permanents", yes: "Sacrifice three permanents", amount: 3 };
+    static ANY: WardWords = ward_words! { verb: "SacrificeUnlessCountered", pay: "Sacrifice the permanents", yes: "Sacrifice them", amount: 0 };
     match n {
         2 => &TWO,
         3 => &THREE,
@@ -1514,20 +1560,12 @@ fn ward_sacrifice_question(n: u8) -> &'static Question {
 }
 
 /// What ward's "sacrifice N nonland permanents" asks the player whose spell or ability targeted.
-fn ward_sacrifice_nonland_question(n: u8) -> &'static Question {
-    const DETAIL: &str = "Ward: what it targeted can't be targeted for free";
-    const THREE: Question = Question::new(
-        "SacrificeNonlandUnlessCountered",
-        "Sacrifice three nonland permanents, or {source} is countered?",
-        DETAIL,
-        "Sacrifice three nonland permanents",
-        "Let it be countered",
-    )
-    .amount(3)
-    .no_default();
-    const ANY: Question =
-        Question::new("SacrificeNonlandUnlessCountered", "Sacrifice the nonland permanents, or {source} is countered?", DETAIL, "Sacrifice them", "Let it be countered")
-            .no_default();
+fn ward_sacrifice_nonland_question(n: u8) -> &'static WardWords {
+    static THREE: WardWords = ward_words! {
+        verb: "SacrificeNonlandUnlessCountered", pay: "Sacrifice three nonland permanents", yes: "Sacrifice three nonland permanents", amount: 3,
+    };
+    static ANY: WardWords =
+        ward_words! { verb: "SacrificeNonlandUnlessCountered", pay: "Sacrifice the nonland permanents", yes: "Sacrifice them", amount: 0 };
     match n {
         3 => &THREE,
         _ => &ANY,
@@ -1544,16 +1582,17 @@ fn ward_sacrifice_among(
     item: &StackItem,
     n: u8,
     kind: fn(&dyn Query, &Asker, ObjectId) -> bool,
-    question: &'static Question,
+    words: &'static WardWords,
 ) -> Result<(), Suspend> {
     let payer = PlayerId(item.data[0] as u8);
     let asker = g.item_asker(item, payer);
     // Only what the payer can sacrifice pays (CR 118.3, `Game::can_sacrifice`): a permanent that can't be sacrificed, or any
     // at all when the ward's controller can't cause them to sacrifice (CR 101.2), is no resource for it.
     let eligible: Vec<ObjectId> = g.permanents_of(payer).into_iter().filter(|&id| kind(&*g, &asker, id) && g.can_sacrifice(payer, id)).collect();
-    if eligible.len() >= n as usize
-        && g.ask(payer, RequestKind::May { source: ward_targeted_by(item), purpose: Purpose::Ask(question) })? == Answer::Yes
-    {
+    if eligible.len() >= n as usize && {
+        let question = words.now(&*g, item.subject);
+        g.ask(payer, RequestKind::May { source: ward_targeted_by(item), purpose: Purpose::Ask(question) })? == Answer::Yes
+    } {
         return crate::sacrifice_one_of(g, payer, item.object, u32::from(n), eligible).map(drop);
     }
     ward_counter(g, item);
@@ -1589,14 +1628,8 @@ pub const fn ward_sacrifice<const N: u8>(text: &'static str) -> AbilityDef {
 }
 
 /// What ward's "sacrifice a Food" asks the player whose spell or ability targeted, the question on that spell or ability.
-const WARD_SACRIFICE_FOOD: Question = Question::new(
-    "SacrificeFoodUnlessCountered",
-    "Sacrifice a Food, or {source} is countered?",
-    "Ward: what it targeted can't be targeted for free",
-    "Sacrifice a Food",
-    "Let it be countered",
-)
-.no_default();
+static WARD_SACRIFICE_FOOD: WardWords =
+    ward_words! { verb: "SacrificeFoodUnlessCountered", pay: "Sacrifice a Food", yes: "Sacrifice a Food", amount: 0 };
 
 fn ward_sacrifice_a_food_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     ward_sacrifice_among(g, item, 1, crate::targets::filters::food, &WARD_SACRIFICE_FOOD)
@@ -1610,14 +1643,8 @@ pub const fn ward_sacrifice_a_food(text: &'static str) -> AbilityDef {
 }
 
 /// What ward's "sacrifice a creature" asks the player whose spell or ability targeted, the question on that spell or ability.
-const WARD_SACRIFICE_CREATURE: Question = Question::new(
-    "SacrificeCreatureUnlessCountered",
-    "Sacrifice a creature, or {source} is countered?",
-    "Ward: what it targeted can't be targeted for free",
-    "Sacrifice a creature",
-    "Let it be countered",
-)
-.no_default();
+static WARD_SACRIFICE_CREATURE: WardWords =
+    ward_words! { verb: "SacrificeCreatureUnlessCountered", pay: "Sacrifice a creature", yes: "Sacrifice a creature", amount: 0 };
 
 fn ward_sacrifice_a_creature_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     ward_sacrifice_among(g, item, 1, crate::targets::filters::creature, &WARD_SACRIFICE_CREATURE)
@@ -1631,14 +1658,9 @@ pub const fn ward_sacrifice_a_creature(text: &'static str) -> AbilityDef {
 }
 
 /// What ward's "sacrifice a legendary artifact or legendary creature" asks the player whose spell or ability targeted.
-const WARD_SACRIFICE_LEGENDARY_ARTIFACT_OR_CREATURE: Question = Question::new(
-    "SacrificeLegendaryUnlessCountered",
-    "Sacrifice a legendary artifact or legendary creature, or {source} is countered?",
-    "Ward: what it targeted can't be targeted for free",
-    "Sacrifice one",
-    "Let it be countered",
-)
-.no_default();
+static WARD_SACRIFICE_LEGENDARY_ARTIFACT_OR_CREATURE: WardWords = ward_words! {
+    verb: "SacrificeLegendaryUnlessCountered", pay: "Sacrifice a legendary artifact or legendary creature", yes: "Sacrifice one", amount: 0,
+};
 
 /// "A legendary artifact or legendary creature" (CR 205.4a): a permanent with the legendary supertype that is an artifact, a
 /// creature or both, as the layers make it now.
