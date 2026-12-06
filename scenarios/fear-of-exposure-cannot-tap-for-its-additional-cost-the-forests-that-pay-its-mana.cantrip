@@ -1,0 +1,40 @@
+# Fear of Exposure ({2}{G}): "As an additional cost to cast this spell, tap two untapped creatures and/or lands you control." Those
+# are tapped as the cost is paid, after the mana abilities (CR 601.2g-h): with four Forests and nothing else, three pay {2}{G} and
+# one is left - not two - so on turn 7 it is not offered. With an Ornithopter cast, it is: three Forests tapped for {G}{G}{G}, the
+# fourth and the Ornithopter for the cost.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Fear of Exposure
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Fear of Exposure.Cast(Mana: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Fear of Exposure.Cast(Tap: Forest#4; Tap: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fear of Exposure.Power = 5
+Bot1.Battlefield.Forest#4.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true

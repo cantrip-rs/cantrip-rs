@@ -7597,12 +7597,15 @@ struct More {
     /// In a choice of the search (`Leaf::with`): for each gang, how many sources the choice spends for it - tapped for its
     /// cost, and its sources tapped by its {T} (`Join`).
     joined: Vec<[u32; 2]>,
+    /// The parts of the cost it was judged for that tap permanents (`Claim`), for what is worked out again from it
+    /// (`Available::tapping`) to keep them too.
+    claims: Vec<Claim>,
 }
 
 impl More {
     /// `None` where it would hold nothing.
-    fn of(gangs: Vec<Gang>, seconds: Vec<Alternative>, joined: Vec<[u32; 2]>) -> Option<Box<More>> {
-        (!gangs.is_empty() || !seconds.is_empty() || !joined.is_empty()).then(|| Box::new(More { gangs, seconds, joined }))
+    fn of(gangs: Vec<Gang>, seconds: Vec<Alternative>, joined: Vec<[u32; 2]>, claims: Vec<Claim>) -> Option<Box<More>> {
+        (!gangs.is_empty() || !seconds.is_empty() || !joined.is_empty() || !claims.is_empty()).then(|| Box::new(More { gangs, seconds, joined, claims }))
     }
 }
 
@@ -7634,6 +7637,29 @@ impl Available {
             most += one * self.gang_most(i);
         }
         Some(most)
+    }
+
+    /// What `player` has to pay with for a cost whose parts `claims` tap permanents of theirs (`Claim`): worked out again with
+    /// those permanents kept for it, where one of them could be spent otherwise - make mana, be tapped or sacrificed by another
+    /// mana ability (`spent`), or, `may_tap`, be tapped to pay for the cost by convoke, improvise or a waterbend cost. `None`
+    /// where none could: then it is as it is, and the permanents are judged apart (`permanent_costs_payable`), as before.
+    fn claiming(&self, cx: &Cx, player: PlayerId, claims: &[Claim], may_tap: bool) -> Option<Available> {
+        if claims.is_empty() || self.unknown {
+            return None;
+        }
+        let shared = claims.iter().any(|claim| {
+            let asker = Asker { instance: None, source: claim.source, controller: player, by: claim.by, spell: false };
+            cx.permanents_of(player).into_iter().any(|t| {
+                !cx.s().obj(t).tapped
+                    && pays_permanents(cx, &claim.cost, &claim.p, &asker, t, None)
+                    && (self.spent.contains(&t) || has_mana_source(cx, t, player) || may_tap && {
+                        let chars = cx.chars(t);
+                        chars.is(CardType::Creature) || chars.is(CardType::Artifact)
+                    })
+            })
+        });
+        let skip = (self.skip != ObjectId::NONE).then_some(self.skip);
+        shared.then(|| available_judged(cx, player, skip, ManaWindow::Payment, true, None, false, claims))
     }
 
     /// The gangs (`More::gangs`).
@@ -7833,6 +7859,9 @@ struct Gang {
     /// be spent for it.
     fodder: u32,
     sources: u32,
+    /// Not a mana ability but a part of the cost being judged (`Claim`): how many of the permanents it could tap it needs, a
+    /// choice of the search passing only where that many are kept for it (`Search::group`). 0 for a mana ability's.
+    need: u32,
 }
 
 impl Gang {
@@ -7993,7 +8022,54 @@ fn available_without(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: 
 /// lands alone: off the ordinary path - for a question a client asks of one proposal (`turn::declaration_payment`), never for
 /// every request. A yield that can't be worked out so leaves the reading not known (`Available::unknown`), as ever.
 pub(crate) fn available_worked_out(cx: &Cx, player: PlayerId) -> Available {
-    available_judged(cx, player, None, ManaWindow::Payment, false, None, true)
+    available_judged(cx, player, None, ManaWindow::Payment, false, None, true, &[])
+}
+
+/// Whether `player` could pay `mana` together with `cost`'s parts that tap permanents (`Claim`), for an ability of `source` - and,
+/// `convoke`, with convoke's creatures besides: the judgment a cast or an activation makes of them, for a test.
+#[cfg(test)]
+pub(crate) fn claimed_covers(cx: &Cx, player: PlayerId, source: ObjectId, cost: &Cost, mana: &ManaCost, convoke: bool) -> bool {
+    let claims = claims_of(&[cost], source, None);
+    let plain = available(cx, player);
+    let claimed = plain.claiming(cx, player, &claims, convoke).unwrap_or(plain);
+    let a = if convoke { claimed.tapping(cx, player, TapFor::spell(PayWith { convoke: true, ..PayWith::NONE })) } else { claimed };
+    a.covers(mana)
+}
+
+/// A part of the cost being judged that taps untapped permanents of its payer's (CR 601.2h, 118.3): Sephara's "tap four untapped
+/// creatures you control with flying", "Tap an untapped creature you control" in an ability's cost - the part, the permanents
+/// it taps (`p`), and what it is paid for (`source`, asked as `by`). The permanents are tapped as the cost is paid, after the
+/// mana abilities (CR 601.2g-h): one tapped for mana, or sacrificed for it, can't be one of them, so the mana judged for that
+/// cost is what is left once `p.count` of them are kept for it (`Available::claiming`, `Gang::need`).
+#[derive(Clone, Copy)]
+struct Claim {
+    cost: Cost,
+    p: PermanentCost,
+    source: ObjectId,
+    by: Option<Linked>,
+}
+
+/// The parts of `costs`, paid together for `source`, that tap untapped permanents (`Claim`): each with whether the source's
+/// own {T} is in any of them, which keeps it out of them (`pays_permanents`). A part whose permanents must already be tapped
+/// pays nothing here, nor does a tap of X permanents (`VariableCost::TapX`): those are judged as they were.
+fn claims_of(costs: &[&Cost], source: ObjectId, by: Option<Linked>) -> Vec<Claim> {
+    fn taps_permanents(cost: &Cost) -> bool {
+        cost.tap_permanents || cost.components.iter().any(taps_permanents)
+    }
+    // Nearly every cost taps none: nothing allocated for it.
+    if !costs.iter().any(|c| taps_permanents(c)) {
+        return Vec::new();
+    }
+    let mut parts = Vec::new();
+    for cost in costs {
+        atomic_costs(cost, &mut parts);
+    }
+    let tap = costs.iter().any(|c| c.tap);
+    parts
+        .into_iter()
+        .filter(|part| part.tap_permanents)
+        .filter_map(|part| part.permanents.filter(|p| !p.tapped && p.count > 0).map(|p| Claim { cost: Cost { tap: part.tap || tap, ..*part }, p, source, by }))
+        .collect()
 }
 
 /// `available_without`. `defer`: each source's own abilities are kept until those that could tap it are known
@@ -8002,12 +8078,16 @@ pub(crate) fn available_worked_out(cx: &Cx, player: PlayerId) -> Available {
 /// such permanent sure to be tapped for it where none of its mana abilities would spend it, and otherwise one more
 /// alternative of what would (its own abilities, the abilities that would tap or sacrifice it).
 fn available_as(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaWindow, defer: bool, tap: Option<TapFor>) -> Available {
-    available_judged(cx, player, skip, window, defer, tap, false)
+    available_judged(cx, player, skip, window, defer, tap, false, &[])
 }
 
 /// `available_as`, a yield not stated worked out where `work_out` (`available_worked_out`) as well as while only lands' mana
-/// may be spent.
-fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaWindow, defer: bool, tap: Option<TapFor>, work_out: bool) -> Available {
+/// may be spent; `claims`, the parts of the cost being judged that tap permanents, each a requirement of the search (`Claim`).
+#[allow(clippy::too_many_arguments)]
+fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaWindow, defer: bool, tap: Option<TapFor>, work_out: bool, claims: &[Claim]) -> Available {
+    // The permanents a part of the cost being judged taps are kept for it as its own abilities are (`Gang::need`): judged
+    // with every source's abilities known, as gangs are.
+    let defer = defer || !claims.is_empty();
     let mut fixed = cx.s().player(player).pool.0;
     // What changes costs, read once for every mana ability judged (empty, so unallocated, in nearly every game).
     let changers = cost_change_sources(cx);
@@ -8093,6 +8173,18 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
     // More gangs or sacrifices after a tap than an alternative can tell apart (`Joined::MOST`, `Then::MOST`): no game has as
     // many, and one that did would be judged as a board whose yield is unknown, every cost payable.
     let mut too_many = false;
+    // Each part of the cost being judged that taps permanents (`Claim`): a gang that makes nothing and needs `p.count` of the
+    // permanents it could tap kept for it (`Gang::need`), as `permanent_costs_payable` reads them.
+    for claim in claims {
+        let asker = Asker { instance: None, source: claim.source, controller: player, by: claim.by, spell: false };
+        let eligible: Vec<ObjectId> = cx
+            .permanents_of(player)
+            .into_iter()
+            .filter(|&t| skip != Some(t) && !cx.s().obj(t).tapped && pays_permanents(cx, &claim.cost, &claim.p, &asker, t, None))
+            .collect();
+        gangs.push(Gang { makes: Vec::new(), taps: 1, sourced: false, fodder: 0, sources: 0, need: claim.p.count });
+        tappable.push(eligible);
+    }
     let given = layers::acquisition_possible(cx.cards(), cx.s());
     // The yields of a land's mana ability worked out while a card is played with the mana of lands alone (`worked_out_yields`).
     let mut worked: Vec<[u32; 6]> = Vec::new();
@@ -8208,7 +8300,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
             // are, apart from the source's own, and is the gang's; the source's own {T}, where it has one, is its alternative.
             let gang = gang_shape(&cost);
             if gang.is_some() && !defer {
-                return available_judged(cx, player, skip, window, true, tap, work_out);
+                return available_judged(cx, player, skip, window, true, tap, work_out, claims);
             }
             let own_alternatives = gang.map(|_| (std::mem::take(&mut alternatives), keeps));
             'yields: {
@@ -8235,7 +8327,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                         }
                         if let Some(repeat) = Repeat::of(&cost, def.colors_from_sacrifice) {
                             if !defer && matches!(repeat, Repeat::Tap(..) | Repeat::Sacrifice(..)) {
-                                return available_judged(cx, player, skip, window, true, tap, work_out);
+                                return available_judged(cx, player, skip, window, true, tap, work_out, claims);
                             }
                             repeatable.push((each, id, repeat, by));
                         } else if !alternatives.contains(&each) {
@@ -8295,7 +8387,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                 // One that taps or sacrifices other permanents shares them with their own abilities: theirs are kept until
                 // it is known (`source_units`).
                 if !defer && matches!(repeat, Repeat::Tap(..) | Repeat::Sacrifice(..)) {
-                    return available_judged(cx, player, skip, window, true, tap, work_out);
+                    return available_judged(cx, player, skip, window, true, tap, work_out, claims);
                 }
                 repeatable.push((alternative, id, repeat, by));
                 break 'yields;
@@ -8324,7 +8416,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
         }
         if !defer {
             if keeps && spends_it || sacrifices_it {
-                let (spending, free) = source_units(&alternatives, &[], &[], &mut seconds, &mut too_many);
+                let (spending, free) = source_units(&alternatives, &[], &[], &[], &mut seconds, &mut too_many);
                 account_uses(&spending, &mut gangs, &seconds, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
                 account(&free, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
             } else {
@@ -8357,11 +8449,14 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
             .collect()
     };
     // So, each permanent a gang's cost could tap (`Gang`): one more alternative of it is being tapped for that cost. One with
-    // no other use is sure to be (`sure`).
-    let joining = |target: ObjectId, into: &mut Vec<Alternative>| {
+    // no other use is sure to be (`sure`). Tapped for a part of the cost being judged (`Claim`) is another, apart: that tap
+    // comes with the cost, after every mana ability (CR 601.2h), so no sacrifice for mana follows it (`source_units`).
+    let needs: Vec<bool> = gangs.iter().map(|g| g.need > 0).collect();
+    let joining = |target: ObjectId, into: &mut Vec<Alternative>, claimed: &mut Vec<Alternative>| {
         for (i, eligible) in tappable.iter().enumerate() {
             if eligible.contains(&target) {
-                into.push(Alternative::joining(Join::Tapped(i as u32)));
+                let join = Alternative::joining(Join::Tapped(i as u32));
+                if needs[i] { claimed.push(join) } else { into.push(join) }
             }
         }
     };
@@ -8392,24 +8487,24 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
     let others = !taps.is_empty() || !gangs.is_empty() || sacrifices;
     for &(id, from, to, split) in &own {
         let alternatives = &kept[from..to];
-        let (mut tap_outlets, mut sacrifice_outlets) = (Vec::new(), Vec::new());
+        let (mut tap_outlets, mut sacrifice_outlets, mut claimed) = (Vec::new(), Vec::new(), Vec::new());
         if others && alternatives.iter().any(Alternative::spends) {
             tap_outlets = tapping(id);
-            joining(id, &mut tap_outlets);
+            joining(id, &mut tap_outlets, &mut claimed);
             if sacrifices {
                 sacrifice_outlets = sacrificing(id);
             }
-            if !tap_outlets.is_empty() || !sacrifice_outlets.is_empty() {
+            if !tap_outlets.is_empty() || !sacrifice_outlets.is_empty() || !claimed.is_empty() {
                 spent.push(id);
             }
         }
-        if tap_outlets.is_empty() && sacrifice_outlets.is_empty() && !split {
+        if tap_outlets.is_empty() && sacrifice_outlets.is_empty() && claimed.is_empty() && !split {
             if !sure(alternatives, &mut gangs) {
                 account(alternatives, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
             }
             continue;
         }
-        let (spending, free) = source_units(alternatives, &tap_outlets, &sacrifice_outlets, &mut seconds, &mut too_many);
+        let (spending, free) = source_units(alternatives, &tap_outlets, &sacrifice_outlets, &claimed, &mut seconds, &mut too_many);
         account(&free, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
         account_uses(&spending, &mut gangs, &seconds, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
     }
@@ -8419,10 +8514,10 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
             if skip == Some(target) || own.iter().any(|&(id, from, to, _)| id == target && kept[from..to].iter().any(Alternative::spends)) {
                 continue;
             }
-            let mut tap_outlets = tapping(target);
-            joining(target, &mut tap_outlets);
+            let (mut tap_outlets, mut claimed) = (tapping(target), Vec::new());
+            joining(target, &mut tap_outlets, &mut claimed);
             let sacrifice_outlets = if sacrifices { sacrificing(target) } else { Vec::new() };
-            if tap_outlets.is_empty() && sacrifice_outlets.is_empty() {
+            if tap_outlets.is_empty() && sacrifice_outlets.is_empty() && claimed.is_empty() {
                 continue;
             }
             spent.push(target);
@@ -8431,7 +8526,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                 alternatives.push(Alternative::tapping(colors));
                 placed.push(target);
             }
-            let (spending, _) = source_units(&alternatives, &tap_outlets, &sacrifice_outlets, &mut seconds, &mut too_many);
+            let (spending, _) = source_units(&alternatives, &tap_outlets, &sacrifice_outlets, &claimed, &mut seconds, &mut too_many);
             account_uses(&spending, &mut gangs, &seconds, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
         }
     }
@@ -8495,7 +8590,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
         bent,
         tap_cap: tap.map_or(0, |t| t.bend),
         guessed: Default::default(),
-        more: More::of(chosen, seconds, Vec::new()),
+        more: More::of(chosen, seconds, Vec::new(), claims.to_vec()),
     }
 }
 
@@ -8535,6 +8630,7 @@ fn source_units(
     alternatives: &[Alternative],
     taps: &[Alternative],
     sacrifices: &[Alternative],
+    claimed: &[Alternative],
     seconds: &mut Vec<Alternative>,
     too_many: &mut bool,
 ) -> (Vec<Alternative>, Vec<Alternative>) {
@@ -8566,6 +8662,9 @@ fn source_units(
     if !free_first {
         spending.extend_from_slice(&sacrifices);
     }
+    // Tapped for a part of the cost being judged (`Claim`): with the cost, after every mana ability (CR 601.2h), so after no
+    // tap for mana and before no sacrifice for it - alone, as convoke's tap is.
+    spending.extend_from_slice(claimed);
     for tap in &first {
         for &sacrifice in &after {
             let j = match seconds.iter().position(|s| *s == sacrifice) {
@@ -8668,7 +8767,7 @@ fn join_gang(
         .into_iter()
         .filter(|&t| skip != Some(t) && !cx.s().obj(t).tapped && pays_permanents(cx, cost, p, &asker, t, Some(CostFor::ManaAbility)))
         .collect();
-    let gang = Gang { makes, taps: p.count.max(1), sourced, fodder: 0, sources: 0 };
+    let gang = Gang { makes, taps: p.count.max(1), sourced, fodder: 0, sources: 0, need: 0 };
     match gangs.iter().zip(tappable.iter()).position(|(g, e)| *g == gang && *e == eligible) {
         Some(i) => i as u32,
         None => {
@@ -9113,7 +9212,8 @@ impl Available {
 
     /// The same, with the artifacts and creatures `tap` names to be tapped for the cost (`available_as`).
     fn tapping(&self, cx: &Cx, player: PlayerId, tap: TapFor) -> Available {
-        available_as(cx, player, (self.skip != ObjectId::NONE).then_some(self.skip), ManaWindow::Payment, false, Some(tap))
+        let claims = self.more.as_ref().map_or(&[][..], |m| &m.claims);
+        available_judged(cx, player, (self.skip != ObjectId::NONE).then_some(self.skip), ManaWindow::Payment, false, Some(tap), false, claims)
     }
 
     /// What of `cost` is left once the permanents sure to be tapped for it (`tapped`) pay what they may of it: each {1} of its
@@ -9303,7 +9403,7 @@ impl Available {
         search.counts = &counts;
         let mut with = self.without_complex();
         // What each choice spends for each gang (`More::joined`): nothing yet.
-        with.more = More::of(Vec::new(), Vec::new(), vec![[0; 2]; self.gangs().len()]);
+        with.more = More::of(Vec::new(), Vec::new(), vec![[0; 2]; self.gangs().len()], Vec::new());
         let held = search.held(&with);
         let covered = search.group(0, &Leaf { with, costed: Vec::new(), held });
         // Out of steps, it answered that the cost might be covered: a guess (`guessed`).
@@ -9335,7 +9435,7 @@ impl Available {
             tap_cap: self.tap_cap,
             guessed: Default::default(),
             // A choice of the search keeps what it spent for each gang (`More::joined`); nothing else of it.
-            more: self.more.as_ref().and_then(|m| More::of(Vec::new(), Vec::new(), m.joined.clone())),
+            more: self.more.as_ref().and_then(|m| More::of(Vec::new(), Vec::new(), m.joined.clone(), Vec::new())),
         }
     }
 
@@ -9597,7 +9697,13 @@ impl Search<'_> {
         let n = match at.checked_sub(self.first_gang) {
             Some(g) => {
                 let [tapped, sources] = leaf.joined(g);
-                self.gangs[g].activations(tapped, sources)
+                let gang = &self.gangs[g];
+                // A part of the cost being judged (`Claim`): the choice passes only with as many permanents kept for it as it
+                // taps, and it makes nothing.
+                if gang.need > 0 {
+                    return gang.fodder + tapped >= gang.need && self.group(at + 1, leaf);
+                }
+                gang.activations(tapped, sources)
             }
             None => self.counts[at],
         };
@@ -10382,16 +10488,26 @@ pub const EXTRA_LOYALTY_ALLOWED: u8 = AbilityRef::EXTRA_LOYALTY_ALLOWED;
 /// mana by another's ability (sacrificed to an altar, tapped by Urza) while paying it. The priority menu offers the
 /// activation by it, and the advice of how much X could be paid judges X by it (`x_available`), so they never part.
 fn activation_available<'a>(cx: &Cx, player: PlayerId, id: ObjectId, def: &ActivatedDef, bend: u32, plain: impl FnOnce() -> &'a Available) -> Option<Available> {
+    // The permanents its cost taps besides its source ("{2}, Tap an untapped creature you control") are kept for it out of
+    // what pays its mana (`Claim`).
+    let claims = claims_of(&[&def.cost], id, None);
+    let skip = def.cost.tap.then_some(id);
     if def.waterbend {
         let tap = TapFor::bending(bend);
-        return Some(available_as(cx, player, def.cost.tap.then_some(id), ManaWindow::Payment, false, Some(tap)));
+        return Some(available_judged(cx, player, skip, ManaWindow::Payment, false, Some(tap), false, &claims));
     }
     // "For each mana in this ability's activation cost, you may tap an untapped creature you control rather than pay that
     // mana" (Heirloom Epic): each untapped creature may be tapped to pay {1} of the generic mana, as the payment offers it
     // (`pay_candidates`), or make mana instead where it could (`TapFor`).
     if def.tap_creatures_for_mana {
         let tap = TapFor { artifacts: false, creatures: true, convoke: false, bend: 0 };
-        return Some(available_as(cx, player, def.cost.tap.then_some(id), ManaWindow::Payment, false, Some(tap)));
+        return Some(available_judged(cx, player, skip, ManaWindow::Payment, false, Some(tap), false, &claims));
+    }
+    if !claims.is_empty() {
+        let plain = plain();
+        let own = (def.cost.tap && (has_mana_source(cx, id, player) || plain.spent.contains(&id))).then(|| available_without(cx, player, Some(id), ManaWindow::Payment));
+        let base = own.as_ref().unwrap_or(plain);
+        return base.claiming(cx, player, &claims, false).or(own);
     }
     (def.cost.tap && (has_mana_source(cx, id, player) || plain().spent.contains(&id))).then(|| available_without(cx, player, Some(id), ManaWindow::Payment))
 }
@@ -11858,7 +11974,12 @@ impl<'a> Offer<'a> {
     #[allow(clippy::too_many_arguments)]
     fn offer(&self, card: ObjectId, face: &'static CardDef, way: u8, route: &Route, base: ManaCost, paid_by: Option<&Given<SpellAlternative>>, options: &mut Vec<ActionOption>) {
         let (cx, player) = (self.cx, self.player);
-        let a = self.available();
+        // The permanents its additional costs tap are kept for them out of what pays its mana (`Claim`): the card's own and what
+        // the permission adds (CR 118.8).
+        let own_additional = face.additional_cost.unwrap_or(Cost::NONE);
+        let claims = claims_of(&[&own_additional, &route.additional], card, None);
+        let claimed = if claims.is_empty() { None } else { self.available().claiming(cx, player, &claims, spell_may_tap(cx, self.available(), player, card, face)) };
+        let a = claimed.as_ref().unwrap_or_else(|| self.available());
         // A waterbend cost the route names instead of the mana cost (CR 701.67a-b, 118.9): an untapped artifact or creature may
         // be tapped for each generic mana of it, and for no other mana (CR 701.67b).
         let bending;
@@ -11986,7 +12107,10 @@ impl<'a> Offer<'a> {
             }
             let mut cost = add_extra_totals(way.cost, route.additional);
             cost.mana.generic += u32::from(route.terms.more);
-            if !way_covered(cx, self.available(), player, card, face, &cost, &way.cost, route.any_mana()) {
+            // The permanents the way taps are kept for it out of what pays its mana (Sephara's fliers, `Claim`).
+            let claims = claims_of(&[&way.cost, &route.additional], card, None);
+            let claimed = if claims.is_empty() { None } else { self.available().claiming(cx, player, &claims, spell_may_tap(cx, self.available(), player, card, face)) };
+            if !way_covered(cx, claimed.as_ref().unwrap_or_else(|| self.available()), player, card, face, &cost, &way.cost, route.any_mana()) {
                 continue;
             }
             let mut option = ActionOption { granted_by: route.by, ..ActionOption::on(ActionKind::CastSpell, card, (n + 1) as u8) };
@@ -12607,6 +12731,13 @@ fn pay_with(cx: &Cx, grantors: &[ObjectId], player: PlayerId, spell: ObjectId, d
         }
     }
     with
+}
+
+/// Whether a spell cast as `def` may have permanents tapped to pay for it: convoke's creatures, improvise's artifacts, a
+/// waterbend cost's (`pay_with`, `waterbend_tap`) - which a part of its cost that taps permanents shares them with (`Claim`).
+fn spell_may_tap(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef) -> bool {
+    let with = pay_with(cx, &a.grantors, player, card, def, face_of(cx, card, def));
+    with.convoke || with.improvise || waterbend_tap(def, 0).is_some()
 }
 
 /// How many of the generic mana of a waterbend cost (CR 701.67a-b) of `generic` the artifacts and creatures `payer` has untapped

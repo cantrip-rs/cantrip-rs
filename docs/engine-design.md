@@ -3102,6 +3102,14 @@ sources' (`Search::group`), of as many activations as the permanents chosen for 
 with {T} no more than the sources chosen. So a creature is tapped for Parents, for its own mana, to convoke or by Urza,
 once. A gang whose permanents have no other use is counted outright, as any source is (`Gang::activations`).
 
+The cost being judged may tap permanents itself: Sephara's alternative cost taps four fliers, Fear of Exposure's additional
+cost two creatures or lands, an ability's "Tap another untapped creature you control". Those are tapped as the cost is paid,
+after the mana abilities (CR 601.2g-h), so each is a `Claim`: a gang that makes nothing and needs that many of its permanents
+(`Gang::need`), a choice of the search passing only where they are kept for it. A permanent it could tap has being tapped
+for it as one more alternative, beside its own mana, the gangs', convoke's - one use - and never followed by a sacrifice for
+mana, which comes first. Worked out only where one of those permanents could be spent otherwise (`Available::claiming`);
+elsewhere the permanents are judged apart, as they were.
+
 ### Mana spent on X
 
 "Spend only black mana on X" (Drain Life, Consume Spirit, Crypt Rats; red for Crimson Hellkite, white for Atalya, Samite

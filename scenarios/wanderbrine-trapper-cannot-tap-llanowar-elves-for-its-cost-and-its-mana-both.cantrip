@@ -1,0 +1,45 @@
+# Wanderbrine Trapper: "{1}, {T}, Tap another untapped creature you control: Tap target creature an opponent controls." The
+# creature is tapped as the cost is paid, after the mana abilities (CR 601.2g-h, 602.2b): with Llanowar Elves Bot1's only other
+# creature and only mana, the Elves can't both make the {1} and be tapped for the cost, so on turn 3 the ability is not
+# offered. With an Ornithopter cast, it is: the Elves tapped for {G}, the Ornithopter for the cost.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wanderbrine Trapper
+Llanowar Elves
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wanderbrine Trapper.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Wanderbrine Trapper.Activate(Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Wanderbrine Trapper.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Wanderbrine Trapper.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Tapped = true

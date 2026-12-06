@@ -489,6 +489,31 @@ fn a_tap_and_sacrifice_ability_is_not_made_after_another_tap() {
     assert!(!pays(&mut g, source, "{U}{2}"), "Urza's {{U}} and its {{C}}{{C}} both");
 }
 
+/// CR 601.2g-h: the permanents a cost itself taps ("Tap an untapped creature you control", "tap two untapped creatures") are
+/// tapped as the cost is paid, after the mana abilities: one tapped for mana, sacrificed for it or tapped to convoke can't be
+/// one of them, nor the other way round - every untapped permanent one use. Two bodies and a Plains pay {2} and a creature
+/// tapped with convoke (one body tapped for the cost, the other convoking), never {3}; an Elf, a body and a Plains, {2}; a Spawn
+/// and a body can't pay {1} and tap two creatures, the Spawn sacrificed for its {C} gone before the cost taps it.
+#[test]
+fn the_permanents_a_cost_taps_are_kept_for_it_out_of_its_mana() {
+    let one = Cost::tap_untapped(1, creature);
+    let two = Cost::tap_untapped(2, creature);
+    let covers = |defs: &[&'static CardDef], cost: &Cost, mana_cost: &str, convoke: bool| {
+        let (mut g, source) = board(defs);
+        crate::actions::claimed_covers(&cx(&mut g), YOU, source, cost, &mana(mana_cost), convoke)
+    };
+    assert!(covers(&[&BODY, &BODY, &PLAINS], &one, "{2}", true));
+    assert!(!covers(&[&BODY, &BODY, &PLAINS], &one, "{3}", true), "a body tapped for the cost and to convoke both");
+    assert!(covers(&[&BODY, &BODY, &BODY, &PLAINS], &one, "{3}", true));
+    assert!(!covers(&[&BODY, &BODY, &BODY, &PLAINS], &one, "{4}", true));
+    assert!(covers(&[&ELF, &BODY, &PLAINS], &one, "{2}", false));
+    assert!(!covers(&[&ELF, &BODY, &PLAINS], &one, "{3}", false), "the Elf tapped for {{G}} and for the cost both");
+    assert!(covers(&[&ELF, &ELF], &one, "{G}", false));
+    assert!(!covers(&[&ELF, &ELF], &one, "{G}{G}", false));
+    assert!(covers(&[&SPAWN, &BODY, &BODY], &two, "{1}", false), "the Spawn's {{C}}, two bodies tapped");
+    assert!(!covers(&[&SPAWN, &BODY], &two, "{1}", false), "the Spawn sacrificed for {{C}} can't be tapped for the cost");
+}
+
 /// Whether `yes` can each be paid on a board of `defs` and `no` can't.
 fn judged(defs: &[&'static CardDef], yes: &[&str], no: &[&str]) {
     let (mut g, source) = board(defs);
@@ -552,4 +577,21 @@ fn large_boards_of_taps_and_sacrifices_are_judged_without_a_guess() {
         }
     }
     assert!(guessed.is_empty(), "boards judged with guesses (heads, creatures, guesses): {guessed:?}");
+}
+
+/// The permanents a cost taps for another object (Sephara's fliers, "Tap an untapped creature you control") may have come
+/// under their controller's control this turn: that tap is no {T} ability of theirs (CR 302.6). A creature whose mana ability
+/// doesn't tap it (Foraging Wickermaw's "{1}: Add ...") is tapped for the cost and still makes its mana. Four creatures cast
+/// this turn and a Plains pay {W} and tap four; one with "{1}: Add {B}" tapped for the cost turns the Plains' {W} into {B}.
+#[test]
+fn a_cost_taps_creatures_cast_this_turn_and_one_whose_mana_does_not_tap_it() {
+    let (mut g, source) = board(&[&PLAINS]);
+    for _ in 0..4 {
+        let id = put(&mut g, &BODY);
+        g.state.update_obj(id, |o| o.controlled_since = 5);
+    }
+    assert!(crate::actions::claimed_covers(&cx(&mut g), YOU, source, &Cost::tap_untapped(4, creature), &mana("{W}"), false));
+    let (mut g, source) = board(&[&FREE, &PLAINS]);
+    assert!(crate::actions::claimed_covers(&cx(&mut g), YOU, source, &Cost::tap_untapped(1, creature), &mana("{B}"), false));
+    assert!(!crate::actions::claimed_covers(&cx(&mut g), YOU, source, &Cost::tap_untapped(1, creature), &mana("{B}{1}"), false));
 }

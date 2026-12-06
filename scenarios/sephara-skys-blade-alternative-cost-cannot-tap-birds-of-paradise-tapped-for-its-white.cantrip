@@ -1,0 +1,40 @@
+# Sephara, Sky's Blade's alternative cost is {W} and four untapped fliers tapped (CR 118.9, 601.2h). The fliers are tapped as the
+# cost is paid, after the mana abilities (CR 601.2g-h): with three Ornithopters and Birds of Paradise, Bot1's only white mana, the
+# Birds can't both make the {W} and be the fourth flier, so on turn 3 the way is not offered. With a fourth Ornithopter cast,
+# it is: the Birds tapped for {W}, the four Ornithopters tapped for the cost.
+
+[Bot1 Deck]
+Sephara, Sky's Blade
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+Birds of Paradise
+Black Lotus
+Plains x13
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Birds of Paradise.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Sephara, Sky's Blade.Cast(Ability: Pay {W}; Mana: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Birds of Paradise.Activate(Color: White)
+Bot1.Hand.Sephara, Sky's Blade.Cast(Ability: Pay {W})
+Bot1.Choose(Ornithopter#1; Ornithopter#2; Ornithopter#3; Ornithopter#4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sephara, Sky's Blade.Tapped = false
+Bot1.Battlefield.Birds of Paradise.Tapped = true
+Bot1.Battlefield.Ornithopter#4.Tapped = true
