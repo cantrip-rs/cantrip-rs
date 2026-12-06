@@ -654,6 +654,29 @@ class EngineTest(unittest.TestCase):
             engine.prune(root, {"aaaa"}, log=lambda *_: None)
             self.assertEqual(sorted(p.name for p in (root / "builds").iterdir()), ["aaaa"])
 
+    def test_a_build_that_cannot_be_deleted_is_an_error_not_a_deletion(self):
+        # Issue #3854: the error names the build and goes up; nothing is logged or returned as deleted after it.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for b in ("b1", "b2", "keep"):
+                (root / "builds" / b).mkdir(parents=True)
+                (root / "builds" / b / "cantrip-selfplay").write_bytes(b"x")
+            real_rmtree, said = shutil.rmtree, []
+
+            def rmtree(path, *a, **k):
+                if Path(path).name == "b1":
+                    raise PermissionError(13, "in use", str(path))
+                real_rmtree(path, *a, **k)
+
+            with unittest.mock.patch.object(shutil, "rmtree", rmtree), self.assertRaises(OSError) as caught:
+                engine.prune(root, {"keep"}, log=said.append)
+            self.assertIn(f"the pinned build {root / 'builds' / 'b1'} could not be deleted", str(caught.exception))
+            self.assertEqual(said, [f"deleting {root / 'builds' / 'b1'} (no kept generation runs this engine)"])
+            self.assertEqual(sorted(p.name for p in (root / "builds").iterdir()), ["b1", "b2", "keep"])
+            # Let go, it goes, with the rest.
+            self.assertEqual(engine.prune(root, {"keep"}, log=said.append), [root / "builds" / "b1", root / "builds" / "b2"])
+            self.assertEqual(sorted(p.name for p in (root / "builds").iterdir()), ["keep"])
+
     def test_the_builds_of_champions_and_pinned_generations_are_kept(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

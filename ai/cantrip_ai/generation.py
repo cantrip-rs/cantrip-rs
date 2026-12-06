@@ -3608,7 +3608,8 @@ def main(argv=None):
         # once - what one run would have recorded - and not only the second run's. Of an earlier run's list only what is
         # gone is carried over: a path it planned and did not reach comes back through this plan when it still goes,
         # and is kept and not counted when this plan keeps it (a larger --keep, a generation pinned since, a build
-        # named since).
+        # named since). A path it cannot delete - a generation's, a model's or a build's (issue #3854) - fails the stage
+        # with the list left saved and nothing counted; the next run deletes it and counts it then.
         retiring = retention.plan_retirement(root, args.keep, set())
         engines = engine.named(root, args.keep) | ({eng.id} if eng.id else set())
         builds = engine.unkept(root, engines)

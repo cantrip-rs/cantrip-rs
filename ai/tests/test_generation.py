@@ -15,7 +15,7 @@ import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from cantrip_ai import generation  # noqa: E402
+from cantrip_ai import generation, status  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quiet  # noqa: E402,F401 (no notification leaves a test, no test reads this repository's engine)
@@ -992,6 +992,53 @@ class GenerationTest(unittest.TestCase):
                 self.assertEqual((retired["deleted"], retired["keep"], retired["runs"]), (len(doomed), 8, 2),
                                  "every path either run deleted, once")
                 self.assertNotIn(generation.RETIRING, record)
+
+    def test_a_build_it_cannot_delete_fails_the_retire_stage_and_is_counted_only_once_gone(self):
+        # Issue #3854: a pinned build held open (on Windows, a binary a leftover process runs) is not deleted, and was
+        # logged and counted as if it were. It fails the stage as a generation it cannot delete does: the error names
+        # it, the saved list stays, nothing is counted; run again once it is let go, the stage deletes it and counts
+        # every path once - or, named by a kept generation since, keeps it and does not count it.
+        real_rmtree = shutil.rmtree
+        for then in ("released", "named"):
+            with self.subTest(then=then), tempfile.TemporaryDirectory() as tmp:
+                root, doomed = self.retiring_root(Path(tmp))
+                held = root / "builds" / "b1"
+
+                def rmtree(path, *a, **k):
+                    if Path(path) == held:
+                        if k.get("ignore_errors"):
+                            return  # what the error, ignored, leaves: the build as it was
+                        raise PermissionError(13, "The process cannot access the file because it is being used by "
+                                                  "another process", str(held / "cantrip-selfplay"))
+                    real_rmtree(path, *a, **k)
+
+                out = io.StringIO()
+                with unittest.mock.patch.object(shutil, "rmtree", rmtree), contextlib.redirect_stdout(out), \
+                        self.assertRaises(OSError) as caught:
+                    generation.main(["--root", str(root), "--generation", "12", "--no-build", "--decks-dir", "",
+                                     "--no-mine", "--gpu-server", "off", "--device", "cpu"])
+                self.assertIn(f"the pinned build {held} could not be deleted", str(caught.exception))
+                self.assertIn("being used by another process", str(caught.exception))
+                self.assertTrue((held / "cantrip-selfplay").exists())
+                said = status.read(root, 12)
+                self.assertEqual((said["state"], said["stage"], said["transient"]), ("failed", "retire", None),
+                                 "a failure, said: not a transient one the loop runs past")
+                self.assertIn(str(held), said["error"])
+                left = json.loads((root / "gen12" / "generation.json").read_text())
+                self.assertNotIn("retire", left["stages"], "nothing counted")
+                self.assertEqual(left[generation.RETIRING], doomed, "the list stays saved for the next run")
+
+                if then == "named":
+                    (root / "gen11" / "generation.json").write_text(json.dumps(dict(generation=11, engine=dict(id="b1"))))
+                record = self.run_retire(root)
+                self.assertNotIn(generation.RETIRING, record)
+                retired = record["stages"]["retire"]
+                if then == "released":
+                    self.assertEqual([p for p in doomed if (root / p).exists()], [])
+                    self.assertEqual((retired["deleted"], retired["runs"]), (len(doomed), 2), "every path, once")
+                else:
+                    self.assertEqual([p for p in doomed if (root / p).exists()], ["builds/b1"])
+                    self.assertEqual(retired["deleted"], len(doomed) - 1, "the build kept is not counted")
 
     def test_only_a_generation_that_promoted_plays_the_ladder(self):
         with tempfile.TemporaryDirectory() as tmp:

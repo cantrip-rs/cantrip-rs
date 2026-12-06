@@ -241,11 +241,22 @@ def unkept(root: Path, keep: set[str]) -> list[Path]:
 
 def prune(root: Path, keep: set[str], log=print, doomed: list[Path] | None = None) -> list[Path]:
     """The pinned builds no kept generation names (or `doomed`, the caller's `unkept` of them), deleted (retention's
-    part for `ROOT/builds`)."""
+    part for `ROOT/builds`).
+
+    A build that cannot be deleted fails as retention's own deletions do (issue #3854): the error goes up, naming it,
+    and nothing is returned as deleted - so the retire stage fails loudly, its saved list stays, nothing is counted, and
+    the driver run again finishes the deletion. No running stage holds such a build: every stage runs its own
+    generation's engine, which is kept (the retire stage adds it to `keep`), and its servers and duels end with it; a
+    process that holds one (on Windows, a binary it still runs) is one left from an earlier run, for somebody to stop."""
     gone = []
     for d in unkept(root, keep) if doomed is None else doomed:
         log(f"deleting {d} (no kept generation runs this engine)")
-        shutil.rmtree(d, ignore_errors=True)
+        try:
+            shutil.rmtree(d)
+        except OSError as e:
+            raise OSError(f"the pinned build {d} could not be deleted ({e}). No kept generation runs it, so a process "
+                          "holding it is one left from an earlier run (on Windows, a binary of it still running): stop "
+                          "it and run the driver again, which finishes the retire stage") from e
         gone.append(d)
     return gone
 
