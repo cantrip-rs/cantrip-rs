@@ -19,6 +19,7 @@ Bot1.Hand.Mox Emerald.Cast
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Hand.Ruby, Daring Tracker.Cast
+Bot1.Pass
 ! Bot1.Battlefield.Ruby, Daring Tracker.Activate(Color: White)
 ! Bot1.Battlefield.Ruby, Daring Tracker.Activate(Color: Blue)
 ! Bot1.Battlefield.Ruby, Daring Tracker.Activate(Color: Black)

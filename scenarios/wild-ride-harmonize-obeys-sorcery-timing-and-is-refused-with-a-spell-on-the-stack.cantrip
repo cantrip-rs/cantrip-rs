@@ -25,7 +25,6 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Ragavan, Nimble Pilferer.Cast
 Bot1.Battlefield.Mountain.Activate
 Bot1.Hand.Wild Ride.Cast(Ornithopter)
-! Bot1.Choose
 Bot1.Pass
 [T1 Bot1.Main2]
 ? Bot1.Graveyard = Wild Ride

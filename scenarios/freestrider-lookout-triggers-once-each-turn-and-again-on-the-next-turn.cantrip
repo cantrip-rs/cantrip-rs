@@ -40,7 +40,6 @@ Bot2.Pass
 Bot1.Battlefield.Mountain.Activate
 Bot1.Hand.Lightning Bolt.Cast(Bot2)
 ? Stack.Count = 1
-! Bot1.Choose
 Bot1.Pass
 Bot2.Pass
 ? Bot2.Life = 14

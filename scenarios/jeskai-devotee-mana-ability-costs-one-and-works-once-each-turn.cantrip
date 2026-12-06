@@ -18,7 +18,8 @@ Bot1.Hand.Mountain.Play
 Bot1.Battlefield.Mountain.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Jeskai Devotee.Cast
-! Bot1.Battlefield.Jeskai Devotee.Activate
+Bot1.Pass
+! Bot1.Battlefield.Jeskai Devotee.Activate(Mana: short)
 Bot1.Hand.Mox Jet.Cast
 Bot1.Battlefield.Mox Jet.Activate
 ? Bot1.Mana = {B}

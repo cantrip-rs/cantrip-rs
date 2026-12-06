@@ -54,6 +54,8 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Break Under Pressure.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
 ! Bot2.Choose
 [T5 Bot1.Main1]
 

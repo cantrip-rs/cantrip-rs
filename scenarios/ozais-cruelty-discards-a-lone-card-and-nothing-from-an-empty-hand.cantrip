@@ -46,6 +46,8 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Black)
 Bot1.Hand.Ozai's Cruelty.Cast(Bot2)
 Bot2.Choose(Mox Sapphire)
 Bot1.Hand.Ozai's Cruelty.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
 ! Bot2.Choose
 
 [Expect]

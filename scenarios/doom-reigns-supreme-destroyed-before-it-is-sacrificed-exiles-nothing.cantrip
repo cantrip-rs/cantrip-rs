@@ -55,6 +55,8 @@ Bot2.Pass
 Bot2.Battlefield.Plains.Activate
 Bot2.Battlefield.Mox Pearl.Activate
 Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Doom Reigns Supreme)
+Bot1.Pass
+Bot1.Pass
 ! Bot1.Choose
 [T5 Bot1.Main2]
 

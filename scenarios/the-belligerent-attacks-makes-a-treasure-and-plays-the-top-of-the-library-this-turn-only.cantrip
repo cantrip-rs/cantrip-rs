@@ -23,8 +23,9 @@ Island
 Forest x15
 
 [Bot2 Deck]
+Island x8
 Shock
-Island x19
+Island x11
 
 [Actions]
 Bot1.Hand.Mox Sapphire.Cast

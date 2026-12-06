@@ -1,7 +1,7 @@
 # "Exile any number of target cards": zero is a number (CR 115.1d). On turn 9, with a Lightning Bolt in the graveyard that it could
 # exile, Quintorius Kand's -6 is activated with no targets (`Bot1.Target()`): it is put on the stack, resolves, adds no {R}
-# (no card was exiled), exiles nothing, and leaves the Bolt where it is (so `! Bot1.Exile.Lightning Bolt.Cast` has nothing to
-# cast). Quintorius is left at loyalty 1.
+# (no card was exiled), exiles nothing, and leaves the Bolt where it is (exile stays empty: there is nothing to cast from it).
+# Quintorius is left at loyalty 1.
 
 [Bot1 Deck]
 Mox Ruby
@@ -44,7 +44,7 @@ Bot1.Pass
 Bot2.Pass
 ? Bot1.Mana =
 ? Bot1.Graveyard = Lightning Bolt
-! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Exile.Count = 0
 
 [Expect]
 Turn = 9

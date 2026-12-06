@@ -1,5 +1,5 @@
-# Wild Ride cast from the hand ({R}, a sorcery) goes to the graveyard when it resolves and asks for no creature to tap: harmonize is
-# only a way of casting it from the graveyard (CR 702.180a). Bot1 casts it for its harmonize cost, {4}{R}, choosing to tap no creature
+# Wild Ride cast from the hand ({R}, a sorcery) goes to the graveyard when it resolves and taps no creature: harmonize is only a way
+# of casting it from the graveyard (CR 702.180a), refused from the hand. Bot1 casts it for its harmonize cost, {4}{R}, choosing to tap no creature
 # (CR 702.180a: "up to one"), so all five mana is paid and neither creature is tapped. It resolves, the Ornithopter gets +3/+0, and the
 # card is exiled instead of going to the graveyard (CR 702.180a).
 
@@ -25,9 +25,10 @@ Bot1.Hand.Mox Jet.Cast
 Bot1.Hand.Ornithopter.Cast
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Ragavan, Nimble Pilferer.Cast
+Bot1.Pass
 Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Wild Ride.Cast(Ornithopter; Ability: Harmonize)
 Bot1.Hand.Wild Ride.Cast(Ornithopter)
-! Bot1.Choose
 Bot1.Pass
 [T1 Bot1.Main2]
 ? Bot1.Graveyard = Wild Ride

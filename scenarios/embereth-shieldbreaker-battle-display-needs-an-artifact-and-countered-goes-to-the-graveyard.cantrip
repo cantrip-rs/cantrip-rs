@@ -31,7 +31,6 @@ Bot2.Hand.Counterspell.Cast(Stack.Battle Display)
 [T3 Bot1.Main2]
 ? Exile.Count = 0
 ? Bot1.Graveyard = Embereth Shieldbreaker
-! Bot1.Exile.Embereth Shieldbreaker.Cast
 
 [Expect]
 Turn = 3

@@ -37,6 +37,8 @@ Bot2.Pass
 [T3 Bot1.Main1]
 Bot1.Battlefield.Daretti, Scrap Savant.Activate(Ability: Sacrifice an artifact; Bot1.Graveyard.Mox Emerald)
 Bot2.Battlefield.Ghost Vacuum.Activate(Bot1.Graveyard.Mox Emerald)
+Bot1.Pass
+Bot1.Pass
 ! Bot1.Choose
 [T3 Bot1.Main2]
 

@@ -24,6 +24,7 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Hand.Triassic Egg.Cast
 ? Bot1.Mana =
+Bot1.Pass
 ! Bot1.Battlefield.Triassic Egg.Activate(Ability: Sacrifice)
 [T3 Bot1.Main1]
 Bot1.Battlefield.Mox Pearl.Activate

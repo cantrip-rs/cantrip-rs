@@ -36,6 +36,7 @@ Bot1.Hand.Chains of Mephistopheles.Cast
 Bot1.Pass
 Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
 ! Bot1.Choose
 [T1 Bot1.Main2]
 

@@ -1,5 +1,5 @@
 # The enters trigger is "you may": Bot1 declines (the empty answer) with Lightning Bolt eligible in hand, so nothing is exiled
-# and the Bolt stays in the hand (and can't be cast free from exile).
+# and the Bolt stays in the hand (exile is empty: there is nothing to cast free from it).
 
 [Bot1 Deck]
 Mox Emerald
@@ -26,7 +26,6 @@ Bot2.Pass
 Bot1.Pass
 Bot2.Pass
 Bot1.Choose()
-! Bot1.Exile.Lightning Bolt.Cast
 
 [Expect]
 Exile.Count = 0

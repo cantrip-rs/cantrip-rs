@@ -22,6 +22,7 @@ Bot1.Hand.Mox Sapphire.Cast
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Three Tree Mascot.Cast
+Bot1.Pass
 Bot1.Battlefield.Mox Ruby.Activate
 ! Bot1.Battlefield.Three Tree Mascot.Activate(Color: Colorless)
 Bot1.Battlefield.Three Tree Mascot.Activate(Color: Green)

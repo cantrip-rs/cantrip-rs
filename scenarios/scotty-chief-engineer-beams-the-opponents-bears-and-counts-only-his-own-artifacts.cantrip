@@ -45,8 +45,8 @@ Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Scotty, Chief Engineer.Cast(Spend: U, U, W, W)
 ? Bot1.Mana =
-! Bot1.Battlefield.Scotty, Chief Engineer.Activate(Bot1.Battlefield.Island)
 Bot1.Pass
+! Bot1.Battlefield.Scotty, Chief Engineer.Activate(Bot1.Battlefield.Island)
 Bot2.Pass
 [T4 Bot2.Main1]
 Bot2.Hand.Forest.Play

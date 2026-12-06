@@ -36,7 +36,7 @@ Bot1.Decline
 ? Bot1.Battlefield.Daredevil, Man Without Fear.Power = 3
 
 [T5 Bot1.Main1]
-! Bot1.Exile.Lightning Bolt.Cast
+? Exile.Count = 0
 
 [Expect]
 Bot2.Life = 12

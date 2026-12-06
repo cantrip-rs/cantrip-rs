@@ -31,9 +31,9 @@ Bot1.Attack(Ragavan, Nimble Pilferer > Bot2)
 Bot1.Pass
 Bot2.Pass
 Bot1.Pass
-! Bot1.Exile.Island.Play
 [T3 Bot1.Main2]
 ? Bot2.Life = 18
+! Bot1.Exile.Island.Play
 
 [Expect]
 Exile = Island

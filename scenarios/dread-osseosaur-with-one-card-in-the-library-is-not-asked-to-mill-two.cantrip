@@ -22,6 +22,8 @@ Bot1.Battlefield.Swamp.Activate
 Bot1.Hand.Mox Jet.Cast
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Visage of Dread.Cast
+Bot1.Pass
+Bot1.Pass
 ! Bot1.Choose
 Bot1.Hand.Ornithopter.Cast
 Bot1.Hand.Ornithopter.Cast

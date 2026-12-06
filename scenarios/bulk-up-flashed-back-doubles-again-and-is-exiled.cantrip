@@ -1,7 +1,7 @@
 # Flashback {4}{R}{R} (CR 702.34a): Bulk Up, cast from the hand at Bot2's Llanowar Elves (1 -> 2), is in the graveyard and can be
 # cast again from there for its flashback cost, doubling the power it has now (2 -> 4). Cast with flashback it is exiled as it
 # leaves the stack instead of going to the graveyard. Flashback costs six: Mountain, the second Mountain, Mox Pearl and Black Lotus
-# (three red). Before the flashback it is refused, as there is nothing to pay it with.
+# (three red). While the card is in the hand, flashback is refused: it casts the card from a graveyard only.
 
 [Bot1 Deck]
 Mountain
@@ -31,7 +31,7 @@ Bot2.Battlefield.Forest.Activate
 Bot2.Hand.Llanowar Elves.Cast
 [T3 Bot1.Main1]
 Bot1.Hand.Mountain.Play
-! Bot1.Graveyard.Bulk Up.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Flashback)
+! Bot1.Hand.Bulk Up.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Flashback)
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Bulk Up.Cast(Bot2.Battlefield.Llanowar Elves)

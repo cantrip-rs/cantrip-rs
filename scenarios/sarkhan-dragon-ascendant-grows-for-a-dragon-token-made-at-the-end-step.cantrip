@@ -1,7 +1,9 @@
 # "Whenever a Dragon you control enters" counts tokens (CR 603.6a, 111.1): Feywild Caretaker's end step trigger on turn 3 creates a
 # 1/1 Faerie Dragon token, which enters under Bot1's control as a Dragon, so Sarkhan gets a +1/+1 counter (3/3) and is a Dragon with
 # flying until the end of that turn - still so when the token enters during the end step. The Caretaker (an Orc Wizard) entering
-# earlier in the turn did nothing: Sarkhan was a 2/2 until the token came. With no Dragon to behold on turn 1 nothing was asked.
+# earlier in the turn did nothing: Sarkhan was a 2/2 until the token came. With no Dragon to behold on turn 1 the hand's
+# Caretaker is refused as the card to behold, nothing is beheld and no Treasure is made (the choice over a hand is asked
+# all the same, CR 400.2).
 
 [Bot1 Deck]
 Mountain
@@ -28,7 +30,8 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mountain.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Sarkhan, Dragon Ascendant.Cast
-! Bot1.Choose
+! Bot1.Choose(Feywild Caretaker)
+Bot1.Choose()
 [T3 Bot1.Main1]
 Bot1.Battlefield.Mountain.Activate
 Bot1.Battlefield.Mox Ruby.Activate

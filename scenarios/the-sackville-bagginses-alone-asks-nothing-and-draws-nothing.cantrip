@@ -21,6 +21,8 @@ Bot1.Hand.Swamp.Play
 Bot1.Battlefield.Swamp.Activate
 Bot1.Battlefield.Swamp#2.Activate
 Bot1.Hand.The Sackville-Bagginses.Cast
+Bot1.Pass
+Bot1.Pass
 ! Bot1.Choose
 [Bot1.Main2]
 

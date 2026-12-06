@@ -33,7 +33,8 @@ Bot2.Hand.Mox Sapphire.Cast
 Bot2.Battlefield.Mox Emerald.Activate
 Bot2.Battlefield.Mox Ruby.Activate
 Bot2.Hand.Beastrider Vanguard.Cast
-! Bot2.Battlefield.Beastrider Vanguard.Activate
+Bot2.Pass
+! Bot2.Battlefield.Beastrider Vanguard.Activate(Mana: short)
 [T4 Bot2.Main1]
 Bot2.Battlefield.Beastrider Vanguard.Activate
 Bot2.Battlefield.Mox Emerald.Activate

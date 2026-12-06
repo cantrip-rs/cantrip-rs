@@ -23,6 +23,7 @@ Bot2.Pass
 Bot2.Hand.Mox Ruby.Cast
 Bot2.Hand.Mox Ruby.Cast
 Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
 Bot2.Battlefield.Mox Ruby#1.Activate
 Bot2.Battlefield.Mox Ruby#2.Activate
 ! Bot2.Battlefield.Ornithopter.Activate(Bot1)

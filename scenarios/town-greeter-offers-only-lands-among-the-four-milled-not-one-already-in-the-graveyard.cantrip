@@ -27,9 +27,9 @@ Bot1.Choose(Island; Ornithopter)
 Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Town Greeter.Cast
-! Bot1.Choose
 Bot1.Pass
-Bot2.Pass
+Bot1.Pass
+! Bot1.Choose
 [T3 Bot1.Main2]
 
 [Expect]

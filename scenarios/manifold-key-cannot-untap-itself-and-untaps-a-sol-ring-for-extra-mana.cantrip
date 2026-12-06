@@ -16,6 +16,7 @@ Bot1.Hand.Sol Ring.Cast
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Manifold Key.Cast
 Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
 ! Bot1.Battlefield.Manifold Key.Activate(Manifold Key; Ability: Untap)
 Bot1.Battlefield.Manifold Key.Activate(Sol Ring; Ability: Untap)
 Bot1.Pass

@@ -39,6 +39,8 @@ Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.Broadside Barrage.Cast(Bot2.Battlefield.Elvish Mystic)
 Bot2.Battlefield.Forest.Activate
 Bot2.Hand.Snakeskin Veil.Cast(Bot2.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot1.Pass
 ! Bot1.Choose
 [T3 Bot1.Upkeep]
 

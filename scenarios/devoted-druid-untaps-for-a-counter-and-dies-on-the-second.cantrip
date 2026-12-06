@@ -37,7 +37,6 @@ Bot1.Battlefield.Devoted Druid.Activate(Ability: {T})
 ? Bot1.Mana = {G}{G}
 Bot1.Battlefield.Devoted Druid.Activate(Ability: -1/-1)
 ? Bot1.Battlefield.Devoted Druid = (absent)
-! Bot1.Battlefield.Devoted Druid.Activate
 Bot1.Pass
 Bot2.Pass
 

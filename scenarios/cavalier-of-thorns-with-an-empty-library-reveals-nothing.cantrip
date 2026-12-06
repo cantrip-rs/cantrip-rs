@@ -19,6 +19,8 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Cavalier of Thorns.Cast
+Bot1.Pass
+Bot1.Pass
 ! Bot1.Choose
 [Bot1.Main2]
 

@@ -14,6 +14,7 @@ Island x17
 
 [Actions]
 Bot1.Hand.Zuran Orb.Cast
+Bot1.Pass
 ! Bot1.Battlefield.Zuran Orb.Activate
 [T2 Bot2.Main1]
 Bot2.Hand.Island.Play

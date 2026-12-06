@@ -35,6 +35,8 @@ Bot2.Hand.Island.Play
 Bot2.Hand.Black Lotus.Cast
 Bot2.Battlefield.Mox Ruby.Activate
 Bot2.Hand.Lightning Bolt.Cast(Sunset Saboteur)
+Bot2.Pass
+Bot1.Pass
 ! Bot2.Accept
 ! Bot2.Choose
 

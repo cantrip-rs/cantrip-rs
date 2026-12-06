@@ -26,10 +26,10 @@ Bot2.Hand.Llanowar Elves.Cast
 Bot2.Hand.Forest.Play
 [T3 Bot1.Main1]
 Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Mental Modulation.Cast(Bot2.Battlefield.Forest)
 Bot1.Hand.Mental Modulation.Cast(Bot2.Battlefield.Llanowar Elves)
 ? Bot1.Mana =
 ? Bot1.Hand.Count = 5
-! Bot1.Hand.Mental Modulation.Cast(Bot2.Battlefield.Forest)
 Bot1.Pass
 Bot2.Pass
 ? Bot2.Battlefield.Llanowar Elves.Tapped = true

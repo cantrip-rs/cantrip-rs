@@ -37,8 +37,8 @@ Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Graveyard.Twinned Vision.Cast(Ability: Flashback)
 Bot1.Choose(Plains)
-! Bot1.Graveyard.Twinned Vision.Cast
 [T3 Bot1.Main2]
+! Bot1.Exile.Twinned Vision.Cast
 
 [Expect]
 Exile = Twinned Vision

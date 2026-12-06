@@ -18,6 +18,7 @@ Island x20
 Bot1.Hand.Mountain.Play
 Bot1.Battlefield.Mountain.Activate
 Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
 ! Bot1.Battlefield.Sol Ring.Activate(Color: Red)
 ! Bot1.Battlefield.Sol Ring.Activate(Color: Green)
 ! Bot1.Battlefield.Sol Ring.Activate(Color: Blue)

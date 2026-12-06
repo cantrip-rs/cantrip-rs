@@ -28,6 +28,8 @@ Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Pearl.Activate
 Bot1.Hand.End of the Hunt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
 ! Bot2.Choose
 [T3 Bot1.Main2]
 

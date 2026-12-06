@@ -26,6 +26,8 @@ Bot1.Hand.Swamp.Play
 Bot1.Battlefield.Swamp.Activate
 Bot1.Battlefield.Swamp#2.Activate
 Bot1.Hand.Strategic Betrayal.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
 ! Bot2.Choose
 [T3 Bot1.Main2]
 

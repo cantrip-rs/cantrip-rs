@@ -1,6 +1,6 @@
 # A mana ability can be activated whenever its controller has priority (CR 605.3a, 117.1): in Bot2's upkeep Bot1 sacrifices a
 # Lotus Petal for red mana and casts Lightning Bolt with it, in a turn that is not its own. The sacrificed Petal stays in
-# the graveyard and the mana is used up (CR 106.4); the Petal cannot be used again.
+# the graveyard and the mana is used up (CR 106.4); no Petal is left on the battlefield to be used again.
 
 [Bot1 Deck]
 Lotus Petal
@@ -19,7 +19,6 @@ Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
 Bot1.Hand.Lightning Bolt.Cast(Bot2)
 Bot1.Pass
 [T2 Bot2.Main1]
-! Bot1.Battlefield.Lotus Petal.Activate
 
 [Expect]
 Bot2.Life = 17

@@ -1,6 +1,6 @@
 # With no land among the five revealed cards (Llanowar Elves, Ornithopter, Birds of Paradise, Elvish Mystic, Walking Ballista)
-# nobody is asked to choose and all five go to the graveyard (CR 701.20a, 608.2c). The sixth card, a Swamp, stays in the
-# library.
+# none may be put onto the battlefield: the revealed cards are shown with nothing to choose (the Ornithopter is refused), and
+# all five go to the graveyard (CR 701.20a, 608.2c). The sixth card, a Swamp, stays in the library.
 
 [Bot1 Deck]
 Black Lotus
@@ -26,7 +26,8 @@ Bot1.Battlefield.Black Lotus.Activate(Color: Green)
 Bot1.Battlefield.Mox Emerald.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Hand.Cavalier of Thorns.Cast
-! Bot1.Choose
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
 [Bot1.Main2]
 
 [Expect]

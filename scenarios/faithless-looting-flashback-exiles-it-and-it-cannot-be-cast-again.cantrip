@@ -1,6 +1,6 @@
 # Faithless Looting cast for {R} (Mox Ruby) goes to the graveyard. On turn 3 it is flashed back for {2}{R} (Mox Ruby, Mox Jet
-# and a Mountain): "then exile it" (CR 702.34a), so it ends in exile and a second flashback is refused (nothing in the
-# graveyard to cast). The refusal's positive control is the flashback just taken.
+# and a Mountain): "then exile it" (CR 702.34a), so it ends in exile, not in the graveyard, and from exile it cannot be cast
+# again (refused, in the second main phase once it has resolved). The refusal's positive control is the flashback just taken.
 
 [Bot1 Deck]
 Mox Ruby
@@ -25,8 +25,8 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Battlefield.Mox Jet.Activate
 Bot1.Battlefield.Mountain.Activate
 Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
-! Bot1.Graveyard.Faithless Looting.Cast
 [T3 Bot1.Main2]
+! Bot1.Exile.Faithless Looting.Cast
 
 [Expect]
 Exile = Faithless Looting

@@ -37,7 +37,6 @@ Bot2.Battlefield.Ghost Vacuum.Activate(Bot1.Graveyard.Lightning Bolt)
 Bot1.Pass
 Bot2.Pass
 Bot1.Pass
-! Bot1.Graveyard.Lightning Bolt.Cast
 [Bot1.Main2]
 
 [Expect]

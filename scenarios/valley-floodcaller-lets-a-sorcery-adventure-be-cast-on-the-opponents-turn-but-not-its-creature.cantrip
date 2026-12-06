@@ -36,6 +36,10 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Embereth Shieldbreaker.Cast(Bot2.Battlefield.Ornithopter; Ability: Adventure)
 Bot1.Pass
 Bot2.Pass
+? Stack = Battle Display
+Bot1.Pass
+Bot2.Pass
+? Exile = Embereth Shieldbreaker
 ! Bot1.Exile.Embereth Shieldbreaker.Cast
 [T3 Bot1.Main1]
 Bot1.Battlefield.Mox Ruby.Activate

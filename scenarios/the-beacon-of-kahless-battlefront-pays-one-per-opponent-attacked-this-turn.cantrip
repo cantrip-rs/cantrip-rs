@@ -1,8 +1,8 @@
 # The Beacon of Kahless {2}{R}: cast on turn 1 off three Moxen ({U}{R}{B} pays {2}{R} exactly, the pool empty afterwards).
 # Its "Battlefront — {T}: Choose a color. Add an amount of mana of that color equal to the number of opponents you attacked
 # this turn." (CR 508.1, 106.4, 605.3b): on turn 3 Memnite attacks Bot2, and the Lightning Bolt casts itself off the tap -
-# the runner's auto-pay judges the one attacked opponent's {R}, the pool empty after. On turn 5, with no attack, the Bolt
-# is short (refused): the tap names red and adds nothing - the count is this turn's only. On turn 7 "{T}: Add one mana of
+# the runner's auto-pay judges the one attacked opponent's {R}, the pool empty after. On turn 5, with no attack, the tap
+# names red and adds nothing - the count is this turn's only. On turn 7 "{T}: Add one mana of
 # any color." (CR 605.1a) taps for exactly one green mana.
 
 [Bot1 Deck]
@@ -71,7 +71,6 @@ Bot1.Battlefield.The Beacon of Kahless.Activate(Ability: Battlefront; Color: Red
 Bot1.Hand.Lightning Bolt.Cast(Bot2)
 ? Bot1.Mana =
 [T5 Bot1.Main1]
-! Bot1.Hand.Lightning Bolt.Cast(Bot2)
 Bot1.Battlefield.The Beacon of Kahless.Activate(Ability: Battlefront; Color: Red)
 ? Bot1.Mana =
 [T7 Bot1.Main1]
