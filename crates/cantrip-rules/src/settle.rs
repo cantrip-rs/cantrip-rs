@@ -772,7 +772,7 @@ pub(crate) fn announce_trigger(cx: &mut Cx, trigger: PendingTrigger, by: Option<
     // Its text as it is put on the stack (CR 603.3, 113.7a): its source's words now, or last, if it has left. A reflexive or
     // delayed ability's are those of the text that made it (`PendingTrigger::words`). Worked out once, for the question a
     // divided total asks and for the item alike.
-    let words = trigger.words.unwrap_or_else(|| cantrip_api::words(cx.s(), trigger.source));
+    let words = trigger.words.unwrap_or_else(|| cantrip_api::words(cx.cards(), cx.s(), trigger.source));
     // Asked as the ability it is (CR 607.5): one an effect gave its source reads only its own links.
     let asker = Asker { instance: Some(AbilityInstance::triggered(trigger.ability)), source: trigger.source, controller: trigger.controller, by: layers::given_link(cx.cards(), cx.s(), trigger.source, trigger.ability, trigger.acquired), spell: false };
     let mut targets = Vec::new();
@@ -983,7 +983,7 @@ fn consider(
         };
         let words = if possible && !layers::surely_its_text(cx.cards(), &chars, slot_of(&chars, nth)) {
             let slot = slot_of(&chars, nth);
-            layers::granted_words(cx.s(), source, ability, givers.get_or_init(|| layers::ability_givers(cx.cards(), cx.s(), &cx.g.log, source))[slot])
+            layers::granted_words(cx.cards(), cx.s(), source, ability, givers.get_or_init(|| layers::ability_givers(cx.cards(), cx.s(), &cx.g.log, source))[slot])
         } else {
             None
         };
@@ -1603,6 +1603,10 @@ impl Query for BoardThen<'_> {
 
     fn card(&self, id: CardId) -> &'static CardDef {
         self.q.card(id)
+    }
+
+    fn card_table(&self) -> &CardTable {
+        self.q.card_table()
     }
 
     fn chars(&self, id: ObjectId) -> Chars {

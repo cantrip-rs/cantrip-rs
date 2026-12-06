@@ -1,0 +1,60 @@
+# Two text changes that undo each other, in the other order, on Lys Alana Huntmaster, an Elf Warrior whose text says "Elf"
+# and "Elf Warrior": Artificial Evolution changes Warrior to Elf, then a second changes Elf to Warrior. Each makes more of
+# the other's word, a dependency loop, so they apply in timestamp order (CR 613.7, 613.8a(b), 613.8b): every Warrior
+# becomes Elf, then every Elf becomes Warrior. Its text says "Whenever you cast a Warrior spell", and it is a Warrior:
+# Elvish Mystic, an Elf Druid, does not trigger it.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Lys Alana Huntmaster
+Mox Sapphire
+Artificial Evolution
+Artificial Evolution
+Elvish Mystic
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lys Alana Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Lys Alana Huntmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Lys Alana Huntmaster.Subtypes = Elf
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Lys Alana Huntmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Warrior)
+? Bot1.Battlefield.Lys Alana Huntmaster.Subtypes = Warrior
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Elvish Mystic.Subtypes = Druid; Elf
+Bot1.Battlefield = Elvish Mystic; Forest; Forest; Lys Alana Huntmaster; Mox Sapphire

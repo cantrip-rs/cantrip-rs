@@ -1487,10 +1487,63 @@ pub enum Word {
     Subtype(Subtype),
 }
 
-/// The words an object's text has now, against the words printed on it (CR 612): the text-changing effects on it in
-/// timestamp order, each replacing every instance of one word with another. Card code names a word in its rules text
-/// through these (`Query::words`), so "a blue spell" asks `words.color(Color::Blue)` and reads red once that word was
-/// changed to red.
+/// The words a text has that a text-changing effect can replace (CR 612.2): its color words and its subtypes used as
+/// subtypes - basic land types, creature types - in its type line and its rules text. What the dependency system judges
+/// one text change against another on (CR 613.8a, `Words::ordered`): a change of "Elf" does something to a text only
+/// while the text has "Elf".
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Default, Debug)]
+pub struct WordSet {
+    pub colors: ColorSet,
+    pub subtypes: SubtypeSet,
+}
+
+impl WordSet {
+    pub const NONE: WordSet = WordSet { colors: ColorSet::NONE, subtypes: SubtypeSet::NONE };
+
+    pub fn has(self, word: Word) -> bool {
+        match word {
+            Word::Color(c) => self.colors.has(c),
+            Word::Subtype(s) => self.subtypes.has(s),
+        }
+    }
+
+    pub fn with(self, word: Word) -> WordSet {
+        match word {
+            Word::Color(c) => WordSet { colors: self.colors.with(c), ..self },
+            Word::Subtype(s) => WordSet { subtypes: self.subtypes.with(s), ..self },
+        }
+    }
+
+    pub fn without(self, word: Word) -> WordSet {
+        match word {
+            Word::Color(c) => WordSet { colors: ColorSet(self.colors.0 & !ColorSet::of(c).0), ..self },
+            Word::Subtype(s) => WordSet { subtypes: self.subtypes.without(s), ..self },
+        }
+    }
+
+    pub fn union(self, other: WordSet) -> WordSet {
+        WordSet { colors: ColorSet(self.colors.0 | other.colors.0), subtypes: self.subtypes.union(other.subtypes) }
+    }
+
+    /// The words of the text once `words` changed it: each of these as `words` read it.
+    pub fn read(self, words: &Words) -> WordSet {
+        if words.is_printed() {
+            return self;
+        }
+        WordSet { colors: words.colors(self.colors), subtypes: words.subtypes(self.subtypes) }
+    }
+}
+
+/// The words an object's text has now, against the words printed on it (CR 612): the text-changing effects on it in the
+/// order they apply to that text (CR 613.7, 613.8, `ordered`), each replacing every instance of one word with another,
+/// so a word reads as the changes take it one after another (`word`). Card code names a word in its rules text through
+/// these (`Query::words`), so "a blue spell" asks `words.color(Color::Blue)` and reads red once that word was changed to
+/// red.
+///
+/// The order is the dependency system's for the whole text the changes apply to, never for one word alone: whether a
+/// change waits for another depends on which words the text has (`ordered`), so the same changes read "Warrior" one way on
+/// a text that also says "Elf" and another on a text that does not. Words that come with an ability or a token made by
+/// a text (a stack item's, an effect's, a token's copiable values) are that text's, in its order.
 ///
 /// Every change is kept, however many an object gets: what a word reads as depends on all of them and their order
 /// (`word`), so none may be dropped or merged. The first `INLINE` are held in the value itself, as every real game's
@@ -1529,7 +1582,8 @@ impl Words {
         self.inline[0].is_none()
     }
 
-    /// The text with every instance of `from` replaced by `to` (CR 612.1), after the changes made so far. A word replaced
+    /// The text with every instance of `from` replaced by `to` (CR 612.1), after the changes made so far: a change that
+    /// applies after them, as `ordered` puts the changes of an object in the order they apply. A word replaced
     /// with itself is no change: it reads as it did whatever comes before or after it (`word` takes it as one step from a
     /// word to the same word), so it is not kept, and text that only such a change touched is printed - amass's "Orcs" read
     /// through a source whose text says "Orcs" (`cantrip_mechanics::amass`) makes the printed Army token.
@@ -1586,32 +1640,65 @@ impl Words {
         read(&all)
     }
 
-    /// The word printed as `printed`, as the text has it now. The changes apply in timestamp order (CR 613.7) unless one
-    /// depends on another (CR 613.8a): a change of "Goblin" depends on a later change that makes a word "Goblin", as
-    /// applying that one changes what the first does, so it waits for it (613.8b). For one word that is: the earliest change
-    /// not yet applied whose word it is now, again and again, each change once. Two changes of the same word each take the
-    /// other's word away, a loop applied in timestamp order: the earlier.
-    pub fn word(&self, printed: Word) -> Word {
-        if self.more != 0 {
-            return self.with_changes(|changes| {
-                let mut word = printed;
-                let mut applied = vec![false; changes.len()];
-                while let Some(i) = (0..changes.len()).find(|&i| !applied[i] && changes[i].0 == word) {
-                    applied[i] = true;
-                    word = changes[i].1;
+    /// `changes`, text changes on one object in timestamp order (CR 613.7), after these words (the object's copiable
+    /// values' - its printed text, CR 612.4, 707.2, which are no changes in the order), in the order they apply to its
+    /// text, whose words, as these words leave them, are `text`. The dependency system for text-changing effects (CR
+    /// 613.8), worked out on the whole text: a change "A -> B" depends on a change "C -> D" if applying that one would
+    /// change what "A -> B" does to the text (613.8a(b)) - it would take away every A ("C" is "A") or make more of them ("D"
+    /// is "A") - which it does only while the text has a C. A change waits for every change it depends on (613.8b); one
+    /// that is in a dependency loop with each change it depends on applies in timestamp order among them, the loop broken
+    /// and every other dependency kept (`docs/rules-exceptions.md`, RX-3, as the layers order every layer); after each, what
+    /// depends on what is judged again on the text it left (613.8c). So "A -> B" then "B -> A" on a text with both words
+    /// (each makes more of the other's word: a loop) leaves every such word A, and on a text with only B, "A -> B" waits
+    /// for "B -> A", leaving it B.
+    ///
+    /// This is the one order of an object's text changes: the layers change its type line and printed keywords with it
+    /// (`cantrip_api::text_changes`), and card code reads every word of its rules text through it (`word`).
+    pub fn ordered(self, text: WordSet, changes: &[(Word, Word)]) -> Words {
+        // Whether applying `b` to a text with `text`'s words changes what `a` does there (CR 613.8a(b)).
+        let depends = |text: WordSet, a: (Word, Word), b: (Word, Word)| b.0 != b.1 && text.has(b.0) && (a.0 == b.0 || a.0 == b.1);
+        let mut remaining: Vec<(Word, Word)> = changes.to_vec();
+        let (mut text, mut words) = (text, self);
+        while !remaining.is_empty() {
+            let m = remaining.len();
+            // The earliest change is ready if it depends on none of the others (CR 613.7).
+            let next = if (1..m).all(|b| !depends(text, remaining[0], remaining[b])) {
+                0
+            } else {
+                let direct: Vec<Vec<bool>> =
+                    (0..m).map(|a| (0..m).map(|b| a != b && depends(text, remaining[a], remaining[b])).collect()).collect();
+                // What each depends on through others: a loop is a set of changes that each depend on the others this way.
+                let mut through = direct.clone();
+                for k in 0..m {
+                    let via = through[k].clone();
+                    for row in through.iter_mut() {
+                        if row[k] {
+                            for (cell, &on) in row.iter_mut().zip(&via) {
+                                *cell |= on;
+                            }
+                        }
+                    }
                 }
-                word
-            });
-        }
-        let mut word = printed;
-        let mut applied = [false; Words::INLINE];
-        while let Some(i) = (0..Words::INLINE).find(|&i| !applied[i] && self.inline[i].is_some_and(|(from, _)| from == word)) {
-            applied[i] = true;
-            if let Some((_, to)) = self.inline[i] {
-                word = to;
+                // Some change always is: one with no dependency outside a loop it is in (a sink of the graph's loops).
+                (0..m).find(|&a| (0..m).all(|b| !direct[a][b] || through[b][a])).unwrap_or(0)
+            };
+            let (from, to) = remaining.remove(next);
+            if text.has(from) {
+                text = text.without(from).with(to);
             }
+            words = words.changed(from, to);
         }
-        word
+        words
+    }
+
+    /// The word printed as `printed`, as the text has it now: taken through each change in turn, in the order they apply
+    /// to the text (`ordered`), as the layers take the text itself (CR 613.1c, 612.1).
+    pub fn word(&self, printed: Word) -> Word {
+        let step = |word: Word, (from, to): (Word, Word)| if word == from { to } else { word };
+        if self.more != 0 {
+            return self.with_changes(|changes| changes.iter().copied().fold(printed, step));
+        }
+        self.inline_changes().fold(printed, step)
     }
 
     /// The color word printed as `printed`, as the text has it now: "destroy target blue permanent" says `color(Blue)`.
@@ -2870,15 +2957,123 @@ mod tests {
         assert!(format!("{leyline:?}").contains("hybrid: [Some((G, W)), Some((G, U)), Some((B, G)), Some((R, G)), None, None],"), "{leyline:?}");
     }
 
+    /// What a text with `text`'s words reads each of them as under `changes`, made in that timestamp order (`ordered`).
+    fn read_under(text: &[Word], changes: &[(Word, Word)]) -> Vec<Word> {
+        let set = text.iter().fold(WordSet::NONE, |s, &w| s.with(w));
+        let words = Words::NONE.ordered(set, changes);
+        text.iter().map(|&w| words.word(w)).collect()
+    }
+
     /// CR 613.7, 613.8a(b): text changes chain whichever order they came in; a loop of two changes of one word applies the
     /// earlier.
     #[test]
     fn text_changes_of_a_word_apply_by_dependency() {
         let (elf, goblin, dragon) = (Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Dragon));
-        assert_eq!(Words::NONE.changed(elf, goblin).changed(goblin, dragon).word(elf), dragon);
-        assert_eq!(Words::NONE.changed(goblin, dragon).changed(elf, goblin).word(elf), dragon);
-        assert_eq!(Words::NONE.changed(elf, goblin).changed(elf, dragon).word(elf), goblin);
-        assert_eq!(Words::NONE.changed(elf, goblin).changed(goblin, elf).word(elf), elf);
+        assert_eq!(read_under(&[elf], &[(elf, goblin), (goblin, dragon)]), [dragon]);
+        assert_eq!(read_under(&[elf], &[(goblin, dragon), (elf, goblin)]), [dragon]);
+        assert_eq!(read_under(&[elf], &[(elf, goblin), (elf, dragon)]), [goblin]);
+        assert_eq!(read_under(&[elf], &[(elf, goblin), (goblin, elf)]), [elf]);
+    }
+
+    /// CR 613.7, 613.8a-c: every chain of two and three changes over the words A, B and C, in every timestamp order, on a text
+    /// with A, with B, and with both - what the dependency system makes of each, worked out from the rules: "X -> Y"
+    /// depends on "U -> V" when the text has U (so that one does something) and X is U (it would take every X away) or V (it
+    /// would make more X); a loop applies in timestamp order, the rest after what they depend on, judged again after each.
+    #[test]
+    fn every_chain_of_text_changes_reads_as_the_dependency_system_orders_it() {
+        let (a, b, c) = (Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Warrior), Word::Subtype(Subtype::Dragon));
+        let (ab, ba, bc, ac) = ((a, b), (b, a), (b, c), (a, c));
+        // (changes in timestamp order, the text's words, what each reads as)
+        let table: &[(&[(Word, Word)], &[Word], &[Word])] = &[
+            // A -> B and B -> A: on a text with one of them, that word goes there and back; with both, each makes more of the
+            // other's word, a loop applied in timestamp order, and every word is what the later one makes. No order leaves
+            // both words.
+            (&[ab, ba], &[a], &[a]),
+            (&[ab, ba], &[b], &[b]),
+            (&[ab, ba], &[a, b], &[a, a]),
+            (&[ba, ab], &[a], &[a]),
+            (&[ba, ab], &[b], &[b]),
+            (&[ba, ab], &[a, b], &[b, b]),
+            // A -> B and B -> C: B -> C waits for A -> B, which makes Bs for it; A -> B never waits. Every word is C.
+            (&[ab, bc], &[a], &[c]),
+            (&[ab, bc], &[b], &[c]),
+            (&[ab, bc], &[a, b], &[c, c]),
+            (&[bc, ab], &[a], &[c]),
+            (&[bc, ab], &[b], &[c]),
+            (&[bc, ab], &[a, b], &[c, c]),
+            // A -> B and A -> C: each takes the other's As away, a loop: the earlier changes A.
+            (&[ab, ac], &[a], &[b]),
+            (&[ab, ac], &[b], &[b]),
+            (&[ab, ac], &[a, b], &[b, b]),
+            (&[ac, ab], &[a], &[c]),
+            (&[ac, ab], &[b], &[b]),
+            (&[ac, ab], &[a, b], &[c, b]),
+            // A -> B, B -> A and B -> C (Elf -> Warrior, Warrior -> Elf, Warrior -> Dragon), in all six orders. On a text with
+            // both words the three are one loop (the first two each make the other's word; the last two each take the other's
+            // Bs away) and the earliest applies; what is left is judged again on the text it leaves.
+            (&[ab, ba, bc], &[a, b], &[a, a]),
+            (&[ab, bc, ba], &[a, b], &[c, c]),
+            (&[ba, ab, bc], &[a, b], &[c, c]),
+            (&[ba, bc, ab], &[a, b], &[c, c]),
+            // B -> C first leaves "A C"; then B -> A waits for A -> B, which makes Bs for it: "B C", then "A C".
+            (&[bc, ab, ba], &[a, b], &[a, c]),
+            (&[bc, ba, ab], &[a, b], &[a, c]),
+            // With A alone, A -> B goes first (the others wait for the Bs it makes), and then B -> A and B -> C, a loop,
+            // in timestamp order.
+            (&[ab, ba, bc], &[a], &[a]),
+            (&[ab, bc, ba], &[a], &[c]),
+            (&[ba, ab, bc], &[a], &[a]),
+            (&[ba, bc, ab], &[a], &[a]),
+            (&[bc, ab, ba], &[a], &[c]),
+            (&[bc, ba, ab], &[a], &[c]),
+            // With B alone, A -> B waits for B -> A, which is in a loop with B -> C: B ends as C whatever the order.
+            (&[ab, ba, bc], &[b], &[c]),
+            (&[ab, bc, ba], &[b], &[c]),
+            (&[ba, ab, bc], &[b], &[c]),
+            (&[ba, bc, ab], &[b], &[c]),
+            (&[bc, ab, ba], &[b], &[c]),
+            (&[bc, ba, ab], &[b], &[c]),
+        ];
+        for &(changes, text, expected) in table {
+            assert_eq!(read_under(text, changes), expected, "{changes:?} on a text with {text:?}");
+        }
+        // A cycle A -> B, B -> C, C -> A on a text with A alone. In that order each comes as the one before made its word, and
+        // A comes back. A dependency is judged on the text as it stands (CR 613.8a, 613.8c), never on what a chain of
+        // changes would make of it later: with C -> A earlier than B -> C, while the text has no B nothing C -> A depends on
+        // could give it a C, so it applies first, changing nothing, and A ends as C.
+        let ca = (c, a);
+        assert_eq!(read_under(&[a], &[ab, bc, ca]), [a]);
+        assert_eq!(read_under(&[a], &[ca, bc, ab]), [c]);
+        assert_eq!(read_under(&[a], &[bc, ca, ab]), [c]);
+        // Changes of words that are no other change's commute: timestamp order, nothing waits.
+        let (blue, red) = (Word::Color(Color::Blue), Word::Color(Color::Red));
+        assert_eq!(read_under(&[a, blue], &[(blue, red), ab]), [b, red]);
+    }
+
+    /// CR 612.1, 613.1c: a color-word chain and a land-type chain order as a creature-type chain does, and the text's words
+    /// after them are the words read one by one (`WordSet::read`), as the layers change the type line with them.
+    #[test]
+    fn color_and_land_type_chains_order_on_the_whole_text() {
+        let (black, red) = (Word::Color(Color::Black), Word::Color(Color::Red));
+        let text = WordSet::NONE.with(black).with(red);
+        // Sleight of Mind black -> red, then red -> black, on "protection from black and from red": both black.
+        let words = Words::NONE.ordered(text, &[(black, red), (red, black)]);
+        assert_eq!((words.word(black), words.word(red)), (black, black));
+        assert_eq!(text.read(&words), WordSet::NONE.with(black));
+        let (forest, plains) = (Word::Subtype(Subtype::Forest), Word::Subtype(Subtype::Plains));
+        let text = WordSet::NONE.with(forest).with(plains);
+        // Magical Hack Plains -> Forest, then Forest -> Plains, on "Sacrifice a Forest or Plains": both Plains.
+        let words = Words::NONE.ordered(text, &[(plains, forest), (forest, plains)]);
+        assert_eq!((words.word(forest), words.word(plains)), (plains, plains));
+        assert_eq!(text.read(&words).subtypes, SubtypeSet::of(&[Subtype::Plains]));
+        // Ordered after a token's copiable words, which are its printed text: "Elf" made "Goblin" by the text that made it,
+        // then on the token Warrior -> Elf: it is a Goblin Elf, and the copiable change does not apply again to the Elf
+        // the later change made.
+        let (elf, goblin, warrior) = (Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Warrior));
+        let base = Words::NONE.changed(elf, goblin);
+        let printed = WordSet::NONE.with(elf).with(warrior);
+        let words = base.ordered(printed.read(&base), &[(warrior, elf)]);
+        assert_eq!((words.word(elf), words.word(warrior)), (goblin, elf));
     }
 
     /// CR 612.1: a change of a word to itself changes nothing - the text is as it was, printed if it was - and around other
@@ -2900,10 +3095,15 @@ mod tests {
         let five = chain.windows(2).fold(Words::NONE, |w, pair| w.changed(pair[0], pair[1]));
         assert_eq!(five.changed(red, red), five);
         assert_eq!(five.word(elf), chain[5]);
-        // A -> B then B -> A: A reads A, and C is untouched. What B reads depends on whether the text also says A (a
-        // dependency loop, CR 613.8b, makes it A), which these words alone do not know (#3850).
+        // A -> B then B -> A, in that order on the text: A and B both read A, and C is untouched. It is the order on a text
+        // that says both (a dependency loop, CR 613.8b, `ordered`); on a text with B alone they apply the other way round.
         let there_and_back = Words::NONE.changed(elf, goblin).changed(goblin, elf);
-        assert_eq!((there_and_back.word(elf), there_and_back.word(dragon)), (elf, dragon));
+        assert_eq!((there_and_back.word(elf), there_and_back.word(goblin), there_and_back.word(dragon)), (elf, elf, dragon));
+        let both = WordSet::NONE.with(elf).with(goblin);
+        assert_eq!(Words::NONE.ordered(both, &[(elf, goblin), (goblin, elf)]), there_and_back);
+        let goblin_alone = Words::NONE.ordered(WordSet::NONE.with(goblin), &[(elf, goblin), (goblin, elf)]);
+        assert_eq!(goblin_alone.word(goblin), goblin);
+        assert_eq!(goblin_alone, Words::NONE.changed(goblin, elf).changed(elf, goblin));
         // A -> B then B -> C: A and B both read C.
         let chained = Words::NONE.changed(elf, goblin).changed(goblin, dragon);
         assert_eq!((chained.word(elf), chained.word(goblin), chained.word(dragon)), (dragon, dragon, dragon));

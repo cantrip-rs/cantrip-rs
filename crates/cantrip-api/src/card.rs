@@ -366,7 +366,7 @@ pub trait LayerQuery {
     }
     /// The words an object's text has now (CR 612): what a static ability names, read through its source's words.
     fn words(&self, id: ObjectId) -> Words {
-        crate::words(self.state(), id)
+        crate::words(self.cards(), self.state(), id)
     }
     /// Who controls an object as the layers stand (CR 613.1b): in layer 2, as the control-changing effects applied so far
     /// leave it - what a control-changing ability whose reach depends on control reads ("each creature an opponent
@@ -5321,13 +5321,20 @@ impl CardDef {
     /// text doesn't name is named for the subtypes the text names now ("Phyrexian Elf Token" once Artificial Evolution
     /// changed Hydra to Elf); `None` when that is its own name, or when the text names it (a name is no subtype, CR 612.2).
     /// Worked out once, as the token is created: its name is part of its copiable values from then on (CR 111.4, 707.2).
+    /// Its name is its subtypes (CR 111.4), each once: "Elf Warrior" with both words made "Elf" names an Elf Token.
     pub fn token_name_under(&self, words: Words) -> Option<&'static str> {
         if self.token_words.is_empty() || words.is_printed() || self.token_words.iter().all(|&s| words.subtype(s) == s) {
             return None;
         }
         let mut name = String::new();
+        let mut named = SubtypeSet::NONE;
         for &s in self.token_words {
-            name.push_str(words.subtype(s).name());
+            let now = words.subtype(s);
+            if named.has(now) {
+                continue;
+            }
+            named = named.with(now);
+            name.push_str(now.name());
             name.push(' ');
         }
         name.push_str("Token");
@@ -5499,6 +5506,9 @@ pub struct CardTable {
     /// A card's characteristics when nothing acts on it (the layers' fast path), made on first use: `[0]` before the
     /// ability layer, `[1]` with the abilities the rules give lands and Sieges. A pure function of the card alone.
     pub printed: Vec<[std::sync::OnceLock<Box<Chars>>; 2]>,
+    /// The words of each card's rules text a text change can change (`rules_text::rules_words`), read from its text on
+    /// first use: only an object with text changes that could depend on one another asks (`text_changes`).
+    pub rules_words: Vec<std::sync::OnceLock<WordSet>>,
     /// Per card: its name is a card's - some definition of that name is a card's (`CardDef::oracle`, or a dungeon) - so a player may
     /// choose it (CR 201.4: "a player may not choose the name of a token unless it's also the name of a card"). False
     /// for a name only a token or an emblem has.
@@ -6239,11 +6249,13 @@ impl CardTable {
             wholes: Vec::new(),
             part_of: Vec::new(),
             printed: Vec::new(),
+            rules_words: Vec::new(),
             source_named: Vec::new(),
             keyword_source_named: KEYWORD_ABILITIES.map(|(_, def)| matches!(def, AbilityDef::Triggered(t) if names_its_source(t.text, &[], false))),
         };
         let count = table.cards.len();
         table.printed = (0..count).map(|_| [std::sync::OnceLock::new(), std::sync::OnceLock::new()]).collect();
+        table.rules_words = (0..count).map(|_| std::sync::OnceLock::new()).collect();
         table.backs = vec![None; count];
         table.halves = vec![None; count];
         table.fronts = vec![None; count];
@@ -6457,6 +6469,26 @@ impl CardTable {
     #[inline]
     pub fn texts<'a>(&self, s: &'a GameState, obj: &'a Obj) -> impl Iterator<Item = CardId> + use<'a> {
         self.texts_of(s, obj, self.current(obj))
+    }
+
+    /// The words of `card`'s rules text a text change can change (`rules_text::rules_words`), read from its text once.
+    pub fn rules_words(&self, card: CardId) -> WordSet {
+        match self.rules_words.get(card.0 as usize) {
+            Some(cell) => *cell.get_or_init(|| crate::rules_text::rules_words(self.get(card), self)),
+            None => crate::rules_text::rules_words(self.get(card), self),
+        }
+    }
+
+    /// The words of the text `obj` has (CR 612.1: its type line and its rules text) that a text change can change, when
+    /// `card` is the definition it has and `copy` its copiable values (CR 707.2): the type line its copiable values give it
+    /// (`copiable_subtypes`), and the rules text of each text it has rules from (`texts_of`: a merged permanent's
+    /// components, a Room's unlocked doors, an exception's text), as its copiable values' words make them (a token's text
+    /// is what the text that made it said, CR 612.4). What its text changes are ordered on (`text_changes`).
+    pub fn text_words(&self, s: &GameState, obj: &Obj, card: CardId, copy: Option<&Copiable>) -> WordSet {
+        let base = copy.map_or(Words::NONE, |c| c.words);
+        let doors = self.unlocked_door_ids(obj, card);
+        let rules = Self::texts_with_exclusions(s, card, doors, copy).fold(WordSet::NONE, |set, (text, _, _)| set.union(self.rules_words(text)));
+        WordSet { subtypes: crate::copiable_subtypes(self.get(card), copy), ..WordSet::NONE }.union(rules.read(&base))
     }
 
     /// The unlocked doors of `obj` when `card` is the Room it has (CR 709.5), left first: none for any other card, and

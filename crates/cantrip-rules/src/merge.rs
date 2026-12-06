@@ -386,6 +386,10 @@ impl Query for AsText<'_> {
         self.q.card(id)
     }
 
+    fn card_table(&self) -> &CardTable {
+        self.q.card_table()
+    }
+
     fn chars(&self, id: ObjectId) -> Chars {
         self.q.chars(id)
     }

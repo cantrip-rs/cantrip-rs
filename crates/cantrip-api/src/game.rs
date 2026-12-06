@@ -5,7 +5,7 @@
 use cantrip_state::*;
 
 use crate::card::{CounterTo, CountersIf, Entering, EntersAs, FaceDown, LibraryPlace, TurnUp, WayDef};
-use crate::card::{AbilityDef, ActivatedDef, Asker, CardDef, CauseKind, PlayerCounter, TriggeredDef};
+use crate::card::{AbilityDef, ActivatedDef, Asker, CardDef, CardTable, CauseKind, PlayerCounter, TriggeredDef};
 use crate::chars::Chars;
 use crate::history::{History, Record};
 use crate::{DamageResult, LeftBattlefield, MillResult, Together};
@@ -417,6 +417,10 @@ pub trait Query {
 
     fn card(&self, id: CardId) -> &'static CardDef;
 
+    /// The card table the game is dealt on: what an object's text is read from beside the state (`words`: the words its
+    /// text has, which order its text changes, `text_changes`).
+    fn card_table(&self) -> &CardTable;
+
     /// The activated ability (CR 602) an ability reference names, if it names one: what an activation recorded in the
     /// history was, or one of an object's abilities (`chars(id).abilities()`) is - a printed one, or one an effect grants
     /// (`AbilityRef::delayed`, in the granting card's `delayed` list: Deconstruction Hammer's). The core's own abilities and
@@ -508,7 +512,7 @@ pub trait Query {
     /// names is read through these, `words(source).subtype(Subtype::Goblin)` for "Goblin", so a text-changing effect
     /// changes what the card does.
     fn words(&self, id: ObjectId) -> Words {
-        crate::words(self.state(), id)
+        crate::words(self.card_table(), self.state(), id)
     }
 
     /// The words of a prospective entering permanent (CR 614.12, 707.5),
@@ -516,7 +520,7 @@ pub trait Query {
     /// from a permanent spell (CR 400.7a). Independent of a resolving ability's
     /// captured text: an entry choice reads the permanent's own text.
     fn words_as_enters(&self, entering: &Entering) -> Words {
-        crate::words_for_entry(self.state(), entering)
+        crate::words_for_entry(self.card_table(), self.state(), entering)
     }
 
     /// The id of a definition in the card table (a token's, an exception's).

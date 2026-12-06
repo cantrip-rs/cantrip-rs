@@ -325,6 +325,10 @@ impl Query for AsSpell<'_> {
         self.q.card(id)
     }
 
+    fn card_table(&self) -> &CardTable {
+        self.q.card_table()
+    }
+
     fn chars(&self, id: ObjectId) -> Chars {
         if id == self.spell { self.chars } else { self.q.chars(id) }
     }
@@ -483,6 +487,10 @@ impl Query for WithWords<'_> {
 
     fn card(&self, id: CardId) -> &'static CardDef {
         self.q.card(id)
+    }
+
+    fn card_table(&self) -> &CardTable {
+        self.q.card_table()
     }
 
     fn chars(&self, id: ObjectId) -> Chars {
@@ -4851,6 +4859,10 @@ impl Query for Announcing<'_> {
         self.q.card(id)
     }
 
+    fn card_table(&self) -> &CardTable {
+        self.q.card_table()
+    }
+
     fn chars(&self, id: ObjectId) -> Chars {
         self.q.chars(id)
     }
@@ -5010,6 +5022,10 @@ impl Query for Watch<'_> {
 
     fn card(&self, id: CardId) -> &'static CardDef {
         self.q.card(id)
+    }
+
+    fn card_table(&self) -> &CardTable {
+        self.q.card_table()
     }
 
     fn chars(&self, id: ObjectId) -> Chars {
@@ -5856,6 +5872,10 @@ impl Query for AsFace<'_> {
 
     fn card(&self, id: CardId) -> &'static CardDef {
         self.cx.card(id)
+    }
+
+    fn card_table(&self) -> &CardTable {
+        self.cx.card_table()
     }
 
     fn chars(&self, id: ObjectId) -> Chars {
@@ -10583,7 +10603,7 @@ pub(crate) fn give_way_spell_effects(cx: &mut Cx, by: Option<Grant>, player: Pla
     if way.what.spell_effects.is_empty() {
         return false;
     }
-    let words = way.words.unwrap_or_else(|| cantrip_api::words(cx.s(), g.object));
+    let words = way.words.unwrap_or_else(|| cantrip_api::words(cx.cards(), cx.s(),g.object));
     for &kind in way.what.spell_effects {
         let timestamp = cx.st().timestamp();
         let kind = kind.worded(words);
@@ -10848,6 +10868,10 @@ impl Query for QueryAsFace<'_> {
         self.q.card(id)
     }
 
+    fn card_table(&self) -> &CardTable {
+        self.q.card_table()
+    }
+
     fn chars(&self, id: ObjectId) -> Chars {
         if id == self.spell { layers::chars_as_face(self.cards, self.q.state(), self.q.events(), id, self.face) } else { self.q.chars(id) }
     }
@@ -11069,6 +11093,10 @@ impl Query for WithX<'_> {
 
     fn card(&self, id: CardId) -> &'static CardDef {
         self.q.card(id)
+    }
+
+    fn card_table(&self) -> &CardTable {
+        self.q.card_table()
     }
 
     fn chars(&self, id: ObjectId) -> Chars {
@@ -15559,7 +15587,7 @@ fn x_mana(declared: XMana, words: impl FnOnce() -> Words) -> XMana {
 /// What may pay the X of the mana cost or kicker of `spell`, cast as `def` (`x_mana`): read through the spell's own words,
 /// which a text change on it as it is cast changes (CR 612.1, 601.2a: Swirl the Mists's "the text of spells").
 pub(crate) fn spell_x_mana(cx: &Cx, spell: ObjectId, def: &CardDef) -> XMana {
-    x_mana(def.x_mana, || cantrip_api::words(cx.s(), spell))
+    x_mana(def.x_mana, || cantrip_api::words(cx.cards(), cx.s(),spell))
 }
 
 /// The words of the text the activated ability `index` of `source` (numbered as its options are) is (CR 612.1): the
@@ -15568,7 +15596,7 @@ pub(crate) fn spell_x_mana(cx: &Cx, spell: ObjectId, def: &CardDef) -> XMana {
 fn activated_words(cx: &Cx, source: ObjectId, index: usize) -> Words {
     let chars = cx.chars(source);
     let slot = chars.abilities.iter().enumerate().filter(|(_, a)| a.is_some()).nth(index).map_or(0, |(slot, _)| slot);
-    layers::granted_words_at(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot).unwrap_or_else(|| cantrip_api::words(cx.s(), source))
+    layers::granted_words_at(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot).unwrap_or_else(|| cantrip_api::words(cx.cards(), cx.s(),source))
 }
 
 /// `cost` as the least it could be announced to come to: each {X} as the least X may be (`least_x`), in generic mana.
@@ -17092,7 +17120,7 @@ fn effect_productions(cx: &Cx, id: ObjectId, player: PlayerId, definition: &Abil
     let chars = cx.chars(id);
     let slot = chars.abilities.iter().enumerate().filter(|(_, a)| a.is_some()).nth(nth).map_or(0, |(slot, _)| slot);
     let words = layers::granted_words_at(cx.cards(), cx.s(), &cx.g.log, id, &chars, slot)
-        .unwrap_or_else(|| cantrip_api::words(cx.s(), id));
+        .unwrap_or_else(|| cantrip_api::words(cx.cards(), cx.s(),id));
     // Only real, still-pending trigger instances supply event context. No matcher is called on an invented event,
     // and a historical triggering that has finished is not treated as pending now (CR 603.3, 608.2h, 106.7).
     let mut contexts: Vec<cantrip_state::PendingTrigger> = if trigger.is_some() {
@@ -18587,7 +18615,7 @@ fn cast_card(cx: &Cx, payer: PlayerId, spell: ObjectId) -> ObjectId {
 pub fn restriction_from(cx: &Cx, source: ObjectId, restriction: ManaRestriction, by: Option<Linked>) -> ManaRestriction {
     // "If that mana is spent on a Dragon creature spell" (Carnelian Orb of Dragonkind): its subtypes read the same way.
     if let ManaRestriction::SubtypeGainsHaste(subtypes) = restriction {
-        let words = cantrip_api::words(cx.s(), source);
+        let words = cantrip_api::words(cx.cards(), cx.s(),source);
         return ManaRestriction::SubtypeGainsHaste(subtypes.iter().fold(SubtypeSet::NONE, |set, t| set.with(words.subtype(t))));
     }
     let ManaRestriction::Subtypes(mut s) = restriction else { return restriction };
@@ -18596,7 +18624,7 @@ pub fn restriction_from(cx: &Cx, source: ObjectId, restriction: ManaRestriction,
         s.subtypes = chosen.map_or(SubtypeSet::NONE, |t| SubtypeSet::of(&[t]));
         s.chosen = false;
     } else {
-        let words = cantrip_api::words(cx.s(), source);
+        let words = cantrip_api::words(cx.cards(), cx.s(),source);
         s.subtypes = s.subtypes.iter().fold(SubtypeSet::NONE, |set, t| set.with(words.subtype(t)));
     }
     ManaRestriction::Subtypes(s)

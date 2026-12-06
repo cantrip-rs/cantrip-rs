@@ -199,14 +199,14 @@ pub fn instance(cards: &CardTable, state: &GameState, log: &[Record], id: Object
 /// source's since; for one another object's static ability grants, that object's words now (or as it last had them), as its
 /// static ability is (Antagonist Incorporator's quoted ability: a text change on the holder changes none of it, one on the
 /// Incorporator does). None for an ability of `id`'s own text.
-pub fn granted_words(state: &GameState, id: ObjectId, ability: AbilityRef, giver: Giver) -> Option<Words> {
+pub fn granted_words(cards: &CardTable, state: &GameState, id: ObjectId, ability: AbilityRef, giver: Giver) -> Option<Words> {
     if giver.by.by != AcquiredBy::Grant {
         return None;
     }
     if let Some(e) = state.effects.iter().find(|e| e.timestamp == giver.by.stamp && e.affected == id && e.kind == EffectKind::AddAbility(ability)) {
         return Some(e.words);
     }
-    (giver.from != ObjectId::NONE && giver.from != id).then(|| cantrip_api::words(state, giver.from))
+    (giver.from != ObjectId::NONE && giver.from != id).then(|| cantrip_api::words(cards, state, giver.from))
 }
 
 /// `granted_words` of the ability in `slot` of `chars`, `id`'s characteristics now, working out its giver only where it may
@@ -216,7 +216,7 @@ pub fn granted_words_at(cards: &CardTable, state: &GameState, log: &[Record], id
     if !acquisition_possible(cards, state) || surely_its_text(cards, chars, slot) {
         return None;
     }
-    granted_words(state, id, ability, ability_givers(cards, state, log, id)[slot])
+    granted_words(cards, state, id, ability, ability_givers(cards, state, log, id)[slot])
 }
 
 /// `ability`, an ability `id` has, acquired `acquired` (`acquired`), as linked abilities know it (CR 607.1, 607.5), where that
@@ -503,13 +503,13 @@ impl LayerQuery for View<'_> {
     }
 
     /// The words of an object's text (CR 612), a read of the object like any other (recorded as `chars` records). The words come
-    /// from the text-changing effects of the state in their own order (`cantrip_api::words`), which no entry of a layer
-    /// after 3 changes, so they are the same at every stage that reads them.
+    /// from the text-changing effects of the state in the order they apply to its text (`cantrip_api::words`,
+    /// `text_changes`), which no entry of a layer after 3 changes, so they are the same at every stage that reads them.
     fn words(&self, id: ObjectId) -> Words {
         if let Some(reads) = self.reads {
             reads.borrow_mut().push(id);
         }
-        cantrip_api::words(self.state, id)
+        cantrip_api::words(self.cards, self.state, id)
     }
 }
 
@@ -1099,6 +1099,15 @@ fn apply_steps(cx: &Ctx, o: &ObjCtx, stage: &Stage, from: usize, snap: &mut Snap
 fn starting(cx: &Ctx, o: &ObjCtx, li: usize, snap: &mut Snap) {
     let layer = LAYERS[li];
     let chars = &mut snap.chars;
+    // CR 612.1, 613.1c, 613.8: the text-changing effects on a permanent or a spell, all together in the order they apply to
+    // its text - the one order its words are read in (`cantrip_api::text_changes`). They depend on one another alone, and
+    // nothing else in layer 3 on them.
+    if layer == Layer::Text && cx.state.text_changed && (o.on_battlefield || o.spell) {
+        let words = cantrip_api::text_changes(cx.cards, cx.state, o.id, o.card, o.copy);
+        if !words.is_printed() {
+            change_text(&words, chars);
+        }
+    }
     // CR 305.6: the abilities a basic land type carries follow from the types layer 4 settled, as the object's
     // own from the start of layer 6.
     if layer == Layer::Ability && chars.is(CardType::Land) {
@@ -1435,9 +1444,9 @@ fn values_colors(cards: &CardTable, state: &GameState, id: ObjectId, values: Opt
 /// (`copy`), with the abilities the card prints.
 fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
     let def = cards.get(card);
-    let (extra_types, extra_subtypes, extra_keywords, colors, pt, no_cost, copy_name, words) = match copy {
-        Some(c) => (c.extra_types, c.extra_subtypes, c.extra_keywords, c.colors, c.pt(), c.has_no_cost(), c.name, c.words),
-        None => (TypeSet::NONE, SubtypeSet::NONE, Keywords::NONE, None, None, false, None, Words::NONE),
+    let (extra_keywords, colors, pt, no_cost, copy_name, words) = match copy {
+        Some(c) => (c.extra_keywords, c.colors, c.pt(), c.has_no_cost(), c.name, c.words),
+        None => (Keywords::NONE, None, None, false, None, Words::NONE),
     };
     // "Except it's legendary" or "except it isn't legendary" (CR 707.9b).
     let legendary = copy.and_then(|c| c.legendary_stated()).unwrap_or(def.supertypes.legendary);
@@ -1454,19 +1463,9 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
     // "Except it's a 5/5 black Demon" (CR 707.9b, 205.1a): the types and subtypes the exception states, instead of the
     // card's; an instant or sorcery stays one, with its spell types. Changeling, which defines the subtypes it replaced,
     // is not copied (CR 707.9d), though an exception may give it again.
-    let stated = copy.is_some_and(|c| c.types_stated());
-    let (types, kept) = if stated {
-        let spell = TypeSet(def.types.0 & TypeSet::of(&[CardType::Instant, CardType::Sorcery]).0);
-        let spell_types = if spell.0 != 0 {
-            def.subtypes.iter().filter(|s| !s.is_creature_type()).fold(SubtypeSet::NONE, SubtypeSet::with)
-        } else {
-            SubtypeSet::NONE
-        };
-        (TypeSet(spell.0 | extra_types.0), spell_types)
-    } else {
-        (TypeSet(def.types.0 | extra_types.0), words.subtypes(def.subtypes))
-    };
-    let subtypes = kept.union(extra_subtypes);
+    let types = cantrip_api::copiable_types(def, copy);
+    // The type line its copiable values give it, the one its text changes are judged on (`cantrip_api::text_changes`).
+    let subtypes = cantrip_api::copiable_subtypes(def, copy);
     let printed_keywords = def.printed_keywords();
     let printed_keywords = if copy.is_some_and(|c| c.excluded_cdas().contains(CdaExclusions::TYPES)) {
         Keywords(printed_keywords.0 & !Keywords::of(&[Keyword::Changeling]).0)
@@ -1528,10 +1527,6 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         lost_all: false,
         text_lost: false,
     };
-    // CR 205.3d, 707.9b: an exception's subtype that corresponds to none of the copy's card types is not gained, and is
-    // not part of its copiable values: a Glasspool Mimic that copies a crewed Vehicle is no Shapeshifter Rogue, even once
-    // it is crewed itself (its ruling).
-    subtypes_follow_types(types, kept, &mut chars);
     changeling(&mut chars);
     chars
 }
@@ -1720,7 +1715,7 @@ pub(crate) fn departing_statics(cards: &CardTable, state: &GameState, log: &[Rec
                         definition: StaticDefinition { card, index: part as u32 },
                         first: first_definition, by, acquired: giver.acquired, activation: giver.activation,
                     }),
-                    duration: Duration::EndOfTurn, words: cantrip_api::words(state, source),
+                    duration: Duration::EndOfTurn, words: cantrip_api::words(cards, state, source),
                 });
             }
             break;
@@ -1788,18 +1783,13 @@ fn one_effect(a: &ContinuousEffect, b: &ContinuousEffect) -> bool {
     a.timestamp == b.timestamp && a.source == b.source && a.affected == b.affected
 }
 
-/// Whether a resolved effect's change of `kind` does something to an object with `chars`: a text change only where its word
-/// is (CR 612.1, 612.2), "all creature types" and a set creature type only on a creature or a Kindred, an added subtype only
+/// Whether a resolved effect's change of `kind` does something to an object with `chars`: "all creature types" and a set
+/// creature type only on a creature or a Kindred, an added subtype only
 /// on an object with a card type it corresponds to (CR 205.3d: a "Spider Hero in addition to its other types" only while
 /// it is a creature or a Kindred), a set land type only on a land (CR 305.7). Every other change does what it says to
 /// whatever it is applied to.
 fn part_applies(kind: &EffectKind, chars: &Chars) -> bool {
     match *kind {
-        EffectKind::ChangeText { from: Word::Subtype(from), .. } => {
-            (chars.subtypes.has(from) && !(from.is_creature_type() && chars.keywords.has(Keyword::Changeling)))
-                || Keyword::landwalk(from).is_some_and(|walk| chars.keywords.matches(walk))
-        }
-        EffectKind::ChangeText { from: Word::Color(from), .. } => chars.hexproof_from.colors().has(from) || chars.protection.has(from),
         EffectKind::AddAllCreatureTypes | EffectKind::SetCreatureType(_) => chars.is(CardType::Creature) || chars.is(CardType::Kindred),
         EffectKind::AddSubtype(s) => s.card_types().0 & chars.types.0 != 0,
         EffectKind::SetLandType(_) => chars.is(CardType::Land),
@@ -1811,8 +1801,7 @@ fn part_applies(kind: &EffectKind, chars: &Chars) -> bool {
 fn guarded(kind: &EffectKind) -> bool {
     matches!(
         kind,
-        EffectKind::ChangeText { .. }
-            | EffectKind::AddAllCreatureTypes
+        EffectKind::AddAllCreatureTypes
             | EffectKind::SetCreatureType(_)
             | EffectKind::AddSubtype(_)
             | EffectKind::SetLandType(_)
@@ -1848,7 +1837,7 @@ const PART_RANKS: u8 = 5;
 /// The parts of the effect `e` is the first of (`Parts`) in `layer`, from the game's effects, in the order made.
 fn parts_of<'s>(state: &'s GameState, e: ContinuousEffect, parts: Parts, layer: Layer) -> impl Iterator<Item = &'s ContinuousEffect> + 's {
     let from = state.effects.get(parts.at as usize..).unwrap_or(&[]);
-    from.iter().filter(move |p| one_effect(&e, p) && effect_layer(p.kind) == Some(layer)).take(parts.n as usize)
+    from.iter().filter(move |p| one_effect(&e, p) && entry_layer(p.kind) == Some(layer)).take(parts.n as usize)
 }
 
 /// Whether a part of one effect does something to an object in its zone (`given_off_the_battlefield`) with `chars`, as the
@@ -2064,7 +2053,7 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
     // are among the entries
     // this loop has pushed under that timestamp.
     let resolved = entries.len();
-    for (i, e) in state.effects.iter().enumerate().filter(|(_, e)| effect_layer(e.kind) == Some(layer)) {
+    for (i, e) in state.effects.iter().enumerate().filter(|(_, e)| entry_layer(e.kind) == Some(layer)) {
         let part_of = entries[resolved..]
             .iter_mut()
             .rev()
@@ -3466,8 +3455,18 @@ pub fn control_order_waiting(
     }
 }
 
-/// The layer a resolved effect of this kind applies in (CR 613.1), as `apply_effect` applies it; none for an effect that
-/// is not a characteristic's.
+/// The layer a resolved effect of this kind is an entry of, ordered and applied one by one (`collect_entries`,
+/// `apply_effect`): its layer (`effect_layer`), but for a text change, which is none. An object's text changes are applied
+/// together as layer 3 begins (`starting`), in the order they apply to its text (CR 613.8, `cantrip_api::text_changes`):
+/// they depend only on one another, as the text of one object they change, and on nothing else in the layer.
+fn entry_layer(kind: EffectKind) -> Option<Layer> {
+    match kind {
+        EffectKind::ChangeText { .. } => None,
+        _ => effect_layer(kind),
+    }
+}
+
+/// The layer a resolved effect of this kind applies in (CR 613.1); none for an effect that is not a characteristic's.
 ///
 /// This is also what counts as an effect that changes a characteristic for `ops::carry_effects` (CR 400.7a: such an
 /// effect on a permanent spell goes on applying to the permanent it becomes; control is carried beside it). Every
@@ -3550,35 +3549,31 @@ fn lose_bands_with_others(cards: &CardTable, chars: &mut Chars) {
     }
 }
 
+/// An object's text changes (CR 612.1, 613.1c), `words`: the text-changing effects on it in the order they apply to its
+/// text (`cantrip_api::text_changes`, CR 613.8), the order card code reads its rules text's words in. Each subtype of its
+/// type line is the word its text says now - a Changeling's creature types stay, as its ability applies after the
+/// layer-3 change - and so is the word of each printed keyword ability that names a land type or a color (CR 612.2: a
+/// landwalk, "forestwalk" to "islandwalk"; "protection from [color]"; "hexproof from [color]"): only the printed abilities
+/// are there yet, as what layer 6 grants comes after and no text change reaches it (CR 612.3).
+fn change_text(words: &Words, chars: &mut Chars) {
+    let changeling = chars.keywords.has(Keyword::Changeling);
+    chars.subtypes = chars
+        .subtypes
+        .iter()
+        .fold(SubtypeSet::NONE, |set, s| set.with(if changeling && s.is_creature_type() { s } else { words.subtype(s) }));
+    chars.keywords = words.keywords(chars.keywords);
+    chars.hexproof_from = chars.hexproof_from.with_colors(words.colors(chars.hexproof_from.colors()));
+    chars.protection = words.colors(chars.protection);
+}
+
 /// A continuous effect a resolved spell or ability created (CR 611.2), applied if it is in `layer`.
 fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, chars: &mut Chars) {
     {
         match (layer, effect.kind) {
-            // CR 612.1: a subtype in the type line is a word of its text; the rules text's words are read by card code.
-            (Layer::Text, EffectKind::ChangeText { from: Word::Subtype(from), to: Word::Subtype(to) }) => {
-                // Changeling's creature types stay: its ability applies after the layer-3 change.
-                if chars.subtypes.has(from) && !(from.is_creature_type() && chars.keywords.has(Keyword::Changeling)) {
-                    chars.subtypes = chars.subtypes.without(from).with(to);
-                }
-                // CR 612.2: the land type of a landwalk ability is a word of the text, "forestwalk" to "islandwalk"; only the
-                // printed abilities are there yet (what layer 6 grants comes after).
-                chars.keywords = Words::NONE.changed(Word::Subtype(from), Word::Subtype(to)).keywords(chars.keywords);
-            }
             // CR 612.8: an effect that sets the name is a text-changing effect; the object loses every name it had.
             (Layer::Text, EffectKind::SetName(name)) => {
                 chars.name = name;
                 chars.name_set = true;
-            }
-            // CR 612.2: a color word of a "hexproof from [color]" or "protection from [color]" ability is a word of the text;
-            // only the printed abilities are there yet (what layer 6 grants comes after).
-            (Layer::Text, EffectKind::ChangeText { from: Word::Color(from), to: Word::Color(to) }) => {
-                let colors = chars.hexproof_from.colors();
-                if colors.has(from) {
-                    chars.hexproof_from = chars.hexproof_from.with_colors(ColorSet(colors.0 & !ColorSet::of(from).0).with(to));
-                }
-                if chars.protection.has(from) {
-                    chars.protection = ColorSet(chars.protection.0 & !ColorSet::of(from).0).with(to);
-                }
             }
             // CR 205.1b: added types are added; a land that becomes a creature is still a land.
             (Layer::Type, EffectKind::AddTypes(types)) => chars.types = TypeSet(chars.types.0 | types.0),
@@ -5045,15 +5040,12 @@ mod tests {
         let mut chars = *printed(&cards, cards.find("Holder").unwrap(), false);
         chars.keywords = Keywords::of(&[Keyword::Swampwalk, Keyword::Flying]);
         chars.protection = ColorSet::of(Color::Black);
-        let swamp = effect(5, EffectKind::ChangeText { from: Word::Subtype(Subtype::Swamp), to: Word::Subtype(Subtype::Island) });
-        apply_effect(&cards, &swamp, Layer::Text, &mut chars);
+        change_text(&Words::NONE.changed(Word::Subtype(Subtype::Swamp), Word::Subtype(Subtype::Island)), &mut chars);
         assert_eq!(chars.keywords, Keywords::of(&[Keyword::Islandwalk, Keyword::Flying]));
-        let black = effect(6, EffectKind::ChangeText { from: Word::Color(Color::Black), to: Word::Color(Color::Red) });
-        apply_effect(&cards, &black, Layer::Text, &mut chars);
+        change_text(&Words::NONE.changed(Word::Color(Color::Black), Word::Color(Color::Red)), &mut chars);
         assert_eq!(chars.protection, ColorSet::of(Color::Red));
         // A creature type is no land type: no landwalk names it.
-        let elf = effect(7, EffectKind::ChangeText { from: Word::Subtype(Subtype::Elf), to: Word::Subtype(Subtype::Goblin) });
-        apply_effect(&cards, &elf, Layer::Text, &mut chars);
+        change_text(&Words::NONE.changed(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin)), &mut chars);
         assert_eq!(chars.keywords, Keywords::of(&[Keyword::Islandwalk, Keyword::Flying]));
     }
 

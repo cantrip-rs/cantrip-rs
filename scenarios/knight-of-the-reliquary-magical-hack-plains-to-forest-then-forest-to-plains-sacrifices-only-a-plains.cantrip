@@ -1,0 +1,56 @@
+# A land-type chain on a text with both words: Knight of the Reliquary says "Sacrifice a Forest or Plains". Magical Hack
+# changes Plains to Forest, then a second changes Forest to Plains. Each makes more of the other's word, a dependency loop,
+# so they apply in timestamp order on the whole text (CR 612.1, 613.7, 613.8a(b), 613.8b): every Plains becomes Forest,
+# then every Forest becomes Plains - "Sacrifice a Plains or Plains". The Forest is not offered to pay the cost; the Plains is.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Knight of the Reliquary
+Mox Sapphire
+Magical Hack
+Magical Hack
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Knight of the Reliquary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Knight of the Reliquary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plains)
+Bot1.Modes(Forest)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Knight of the Reliquary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Plains)
+Bot1.Battlefield.Knight of the Reliquary.Activate
+! Bot1.Choose(Forest)
+Bot1.Choose(Plains)
+Bot1.Search(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Plains; Magical Hack; Magical Hack; Black Lotus
+Bot1.Battlefield = Forest; Knight of the Reliquary; Mountain; Mox Sapphire
+Bot1.Battlefield.Knight of the Reliquary.Power = 3

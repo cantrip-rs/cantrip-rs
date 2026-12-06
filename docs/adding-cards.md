@@ -317,7 +317,10 @@ through the words of the object whose text it is: `g.words(item.object).color(Co
 `view.words(source).subtype(Subtype::Goblin)` in a static ability for "other Goblins", `q.words(asker.source)` in a
 condition. Mana symbols (`{U}`) are not words, and a card's name is never changed (CR 612.2), nor is a keyword's
 reminder text, nor an ability word, a flavor word or a mode's or a chapter's name before its " — " (CR 207.2c-d: "Rat
-Tail", "• Hire a Mercenary"; the text view and captions keep them by their place, `text::labels`). The layers change the type line, and a token gets the colors and creature types of the text that makes
+Tail", "• Hire a Mercenary"; the text view, captions and the engine's reading of a text's words keep them by their place,
+`rules_text::labels`). Several changes on one object apply in one order for its whole text (CR 613.8, `Words::ordered`),
+which the engine works out from the words its Oracle text and type line have (`rules_text`): the card reads each word
+through `words` and gets what the rules give, and never orders or combines changes itself. The layers change the type line, and a token gets the colors and creature types of the text that makes
 it without the card doing anything (CR 612.4); a token a keyword's own rules make (For Mirrodin!'s Rebel) is created
 with `create_tokens_worded(.., Words::NONE)`, and so is every keyword's added later (afterlife's Spirits, fabricate's
 Servos). An object that has left the battlefield keeps the words it last had

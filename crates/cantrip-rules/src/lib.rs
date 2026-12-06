@@ -2648,6 +2648,10 @@ impl Query for Game {
         self.cards.get(id)
     }
 
+    fn card_table(&self) -> &CardTable {
+        self.cards
+    }
+
     fn chars(&self, id: ObjectId) -> Chars {
         layers::source_chars(self.cards, &self.state, &self.log, id)
     }
@@ -2768,6 +2772,10 @@ impl Query for Cx<'_> {
         self.g.cards.get(id)
     }
 
+    fn card_table(&self) -> &CardTable {
+        self.g.cards
+    }
+
     fn chars(&self, id: ObjectId) -> Chars {
         match self.entering {
             Some(e) if e.object == id => e.chars,
@@ -2820,7 +2828,7 @@ impl Query for Cx<'_> {
         {
             return item.words;
         }
-        cantrip_api::words(&self.g.state, id)
+        cantrip_api::words(self.g.cards, &self.g.state, id)
     }
 }
 

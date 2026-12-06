@@ -1,0 +1,65 @@
+# Two text changes that undo each other, on a card whose text has both words: Lys Alana Huntmaster, an Elf Warrior that
+# makes "Elf Warrior" tokens. Artificial Evolution changes Elf to Warrior, then a second changes Warrior to Elf. Each would
+# change what the other does (each makes more of the other's word), a dependency loop, so they apply in timestamp order
+# (CR 613.7, 613.8a(b), 613.8b): every Elf becomes Warrior, then every Warrior becomes Elf. Its text says "Whenever you
+# cast an Elf spell, you may create a 1/1 green Elf Elf creature token", and it is an Elf: its token is an Elf, not a
+# Warrior, named for its subtype, an Elf Token (CR 111.4). No order of the two changes leaves "Elf" and "Warrior" both in
+# its text.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Lys Alana Huntmaster
+Mox Sapphire
+Artificial Evolution
+Artificial Evolution
+Elvish Mystic
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lys Alana Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Lys Alana Huntmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Warrior)
+? Bot1.Battlefield.Lys Alana Huntmaster.Subtypes = Warrior
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Lys Alana Huntmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Lys Alana Huntmaster.Subtypes = Elf
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Mystic.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Elf Token; Elvish Mystic; Forest; Forest; Lys Alana Huntmaster; Mox Sapphire
+Bot1.Battlefield.Elf Token.Subtypes = Elf

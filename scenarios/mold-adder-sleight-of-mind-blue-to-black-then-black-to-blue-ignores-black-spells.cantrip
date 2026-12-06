@@ -1,0 +1,62 @@
+# A color-word chain on a text with both words: Mold Adder says "Whenever an opponent casts a blue or black spell". Sleight
+# of Mind changes blue to black, then a second changes black to blue. Each makes more of the other's word, a dependency
+# loop, so they apply in timestamp order on the whole text (CR 612.1, 613.7, 613.8a(b), 613.8b): every blue becomes black,
+# then every black becomes blue - "a blue or blue spell". Bot2's Dark Ritual (black) does not trigger it; Bot2's Ancestral
+# Recall (blue) does, and Bot1 takes the counter.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mold Adder
+Sleight of Mind
+Sleight of Mind
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Dark Ritual
+Island
+Ancestral Recall
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mold Adder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Mold Adder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Black)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Mold Adder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Mold Adder.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mold Adder.Power = 2
+Bot2.Graveyard = Ancestral Recall; Dark Ritual

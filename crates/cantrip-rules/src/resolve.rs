@@ -381,6 +381,10 @@ impl Query for Given<'_> {
         self.q.card(id)
     }
 
+    fn card_table(&self) -> &CardTable {
+        self.q.card_table()
+    }
+
     fn chars(&self, id: ObjectId) -> Chars {
         self.q.chars(id)
     }
@@ -516,6 +520,10 @@ impl Query for Reader<'_> {
 
     fn card(&self, id: CardId) -> &'static CardDef {
         self.cards.get(id)
+    }
+
+    fn card_table(&self) -> &CardTable {
+        self.cards
     }
 
     /// As the game's own queries read it (`Game`, `Cx`): a phased-out permanent as it last existed phased in, which is

@@ -1,7 +1,7 @@
 //! Computed characteristics (CR 613): what an object is once every continuous effect has been applied.
 
 use cantrip_state::*;
-use crate::CardDef;
+use crate::{CardDef, CardTable};
 
 
 /// One object's characteristics as the layer system computed them.
@@ -75,30 +75,116 @@ pub struct Chars {
     pub text_lost: bool,
 }
 
-/// The words `id`'s text has now (CR 612): the ones its copiable values changed (a token made by changed text), then
-/// each text-changing effect on it in timestamp order. Printed, for nearly every object. An object that has ceased to be
-/// itself - changed zones or ceased to exist - has the words it last had (CR 400.7, 113.7a, 608.2h): a fetch land
-/// sacrificed to its own ability searches for the land types its text named, and the delayed ability of a High Tide whose
-/// "Island" was changed to "Swamp" watches Swamps once High Tide is in the graveyard.
-pub fn words(state: &GameState, id: ObjectId) -> Words {
+/// The words `id`'s text has now (CR 612): the ones its copiable values changed (a token made by changed text, its printed
+/// text, CR 612.4, 707.2), then the text-changing effects on it in the order they apply to its text (`text_changes`).
+/// Printed, for nearly every object. An object that has ceased to be itself - changed zones or ceased to exist - has the
+/// words it last had (CR 400.7, 113.7a, 608.2h): a fetch land sacrificed to its own ability searches for the land types
+/// its text named, and the delayed ability of a High Tide whose "Island" was changed to "Swamp" watches Swamps once High
+/// Tide is in the graveyard.
+pub fn words(cards: &CardTable, state: &GameState, id: ObjectId) -> Words {
     if let Some(last) = state.last_known(id).or_else(|| state.phased_last_known(id)) {
         return last.words;
     }
-    current_words(state, id)
+    current_words(cards, state, id)
 }
 
 /// Current words for projected characteristics, separate from a phased-out source's expected-zone information.
-pub fn current_words(state: &GameState, id: ObjectId) -> Words {
+pub fn current_words(cards: &CardTable, state: &GameState, id: ObjectId) -> Words {
     let obj = state.obj(id);
-    let mut words = if obj.face_down_values().is_some() { Words::NONE } else { obj.copy.as_ref().map_or(Words::NONE, |c| c.words) };
+    let copy = if obj.face_down_values().is_some() { None } else { obj.copy.as_ref() };
+    let base = copy.map_or(Words::NONE, |c| c.words);
+    if !state.text_changed {
+        return base;
+    }
+    after(base, text_changes(cards, state, id, cards.current(obj), copy))
+}
+
+/// `changes` after the copiable values' words `base`.
+fn after(base: Words, changes: Words) -> Words {
+    if changes.is_printed() {
+        base
+    } else if base.is_printed() {
+        changes
+    } else {
+        base.then(changes)
+    }
+}
+
+/// The text-changing effects on `id` (`EffectKind::ChangeText`, CR 612.1, layer 3) in the order they apply to its text
+/// (CR 613.7, 613.8, `Words::ordered`), when `card` is the definition it has and `copy` its copiable values: they are judged
+/// on the words of that text (`CardTable::text_words`) as the copiable values' words make them, and apply after those
+/// (CR 612.4, 707.2: a token's text is what the text that made it said, its printed text, no change in the order). The one
+/// order of an object's text changes: `current_words` reads its words through it, and the layers change its type line and
+/// the words of its printed keywords with it in layer 3 (CR 613.1c), so the two never read the object two ways.
+///
+/// Free in a game with no text change, and nearly so for an object with one, or with changes none of which could depend
+/// on another (none's word is another's): the text is read only where the order could turn on it.
+pub fn text_changes(cards: &CardTable, state: &GameState, id: ObjectId, card: CardId, copy: Option<&Copiable>) -> Words {
+    if !state.text_changed {
+        return Words::NONE;
+    }
+    let mut first = None;
+    let mut changes: Vec<(u32, Word, Word)> = Vec::new();
     for e in &state.effects {
         if let EffectKind::ChangeText { from, to } = e.kind
             && e.affected == id
         {
-            words = words.changed(from, to);
+            match first {
+                None => first = Some((e.timestamp, from, to)),
+                Some(one) => {
+                    if changes.is_empty() {
+                        changes.push(one);
+                    }
+                    changes.push((e.timestamp, from, to));
+                }
+            }
         }
     }
-    words
+    let Some((_, from, to)) = first else { return Words::NONE };
+    if changes.is_empty() {
+        return Words::NONE.changed(from, to);
+    }
+    // CR 613.7: timestamp order, the effects made at once in the order made.
+    changes.sort_by_key(|&(timestamp, _, _)| timestamp);
+    let pairs: Vec<(Word, Word)> = changes.iter().map(|&(_, from, to)| (from, to)).collect();
+    // A change can wait only for one whose word is its own or makes its own (`Words::ordered`).
+    let could_wait = pairs.iter().enumerate().any(|(i, a)| pairs.iter().enumerate().any(|(j, b)| i != j && (a.0 == b.0 || a.0 == b.1)));
+    if !could_wait {
+        return pairs.iter().fold(Words::NONE, |words, &(from, to)| words.changed(from, to));
+    }
+    let obj = state.obj(id);
+    Words::NONE.ordered(cards.text_words(state, obj, card, copy), &pairs)
+}
+
+/// The card types an object of `def` has with copiable values `copy` (CR 707.2): the card's, or those a copy effect's
+/// exception states instead ("except it's a 5/5 black Demon", CR 707.9b, 205.1a; an instant or sorcery stays one), with
+/// those an exception adds. What the layers start an object from (`cantrip_rules::layers`).
+pub fn copiable_types(def: &CardDef, copy: Option<&Copiable>) -> TypeSet {
+    let Some(c) = copy else { return def.types };
+    let kept = if c.types_stated() { def.types.0 & TypeSet::of(&[CardType::Instant, CardType::Sorcery]).0 } else { def.types.0 };
+    TypeSet(kept | c.extra_types.0)
+}
+
+/// The subtypes of the type line an object of `def` has with copiable values `copy` (CR 707.2, 612.1): the card's, as the
+/// copiable values' words make them (CR 612.4), or, where a copy effect's exception states the types instead ("except it's
+/// a 5/5 black Demon", CR 707.9b), an instant's or sorcery's spell types alone; and those an exception adds that correspond
+/// to a card type it has (`copiable_types`) - CR 205.3d, 707.9b: one that corresponds to none is not gained, and is not
+/// part of its copiable values (a Glasspool Mimic that copies a crewed Vehicle is no Shapeshifter Rogue, even once it is
+/// crewed itself, its ruling). What the layers start an object from, and the type line its text changes are judged on
+/// (`text_changes`).
+pub fn copiable_subtypes(def: &CardDef, copy: Option<&Copiable>) -> SubtypeSet {
+    let Some(c) = copy else { return def.subtypes };
+    let kept = if c.types_stated() {
+        if def.types.0 & TypeSet::of(&[CardType::Instant, CardType::Sorcery]).0 != 0 {
+            def.subtypes.iter().filter(|s| !s.is_creature_type()).fold(SubtypeSet::NONE, SubtypeSet::with)
+        } else {
+            SubtypeSet::NONE
+        }
+    } else {
+        c.words.subtypes(def.subtypes)
+    };
+    let types = copiable_types(def, copy);
+    c.extra_subtypes.iter().filter(|s| s.card_types().0 & types.0 != 0).fold(kept, SubtypeSet::with)
 }
 
 /// Whether `id`, about to enter the battlefield, is a permanent spell becoming the permanent it becomes as it resolves
@@ -128,22 +214,23 @@ pub fn enters_as_spell(state: &GameState, id: ObjectId) -> bool {
 
 /// The words of the permanent as it would enter: its prospective copy values, then the text changes it carries as a
 /// permanent spell (CR 400.7a, `enters_as_spell`), as every effect that changes its characteristics carries
-/// (`ops::carry_effects`), never its old copy's words twice. Other old-zone text changes do not affect the new object.
-pub fn words_for_entry(state: &GameState, entering: &crate::Entering) -> Words {
+/// (`ops::carry_effects`), never its old copy's words twice, in the order they apply to the text it enters with
+/// (`text_changes`). Other old-zone text changes do not affect the new object.
+pub fn words_for_entry(cards: &CardTable, state: &GameState, entering: &crate::Entering) -> Words {
     let obj = state.obj(entering.object);
-    let mut words = if obj.face_down_values().is_some() { Words::NONE }
-        else { entering.copy.or(obj.copy).map_or(Words::NONE, |c| c.words) };
-    if state.effects.is_empty() || !enters_as_spell(state, entering.object) {
-        return words;
+    let copy = if obj.face_down_values().is_some() { None } else { entering.copy.or(obj.copy) };
+    let base = copy.map_or(Words::NONE, |c| c.words);
+    if !state.text_changed || state.effects.is_empty() || !enters_as_spell(state, entering.object) {
+        return base;
     }
-    for effect in &state.effects {
-        if let EffectKind::ChangeText { from, to } = effect.kind
-            && effect.affected == entering.object
-        {
-            words = words.changed(from, to);
-        }
-    }
-    words
+    // The definition it enters with (`CardTable::current`, with the prospective copy values): a face-down one has its
+    // face-down values', no text at all (CR 708.2a).
+    let card = match (obj.face_down_values(), copy) {
+        (Some(values), _) => values,
+        (None, Some(c)) if !obj.own_faces(&c) => c.card,
+        _ => cards.face(obj.card, obj.transformed),
+    };
+    after(base, text_changes(cards, state, entering.object, card, copy.as_ref()))
 }
 
 /// The copy values of a token of `card` (`def`) that a text with `words` makes (CR 612.4, 707.2): the colors and subtypes

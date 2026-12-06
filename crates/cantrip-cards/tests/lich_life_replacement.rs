@@ -13,6 +13,7 @@ impl Query for UnusedQuery {
         fn has_granted_way(&self, _: ObjectId) -> bool { unreachable!() }
     fn state(&self) -> &GameState { panic!("predicate does not inspect state") }
     fn card(&self, _: CardId) -> &'static CardDef { panic!("unused") }
+    fn card_table(&self) -> &CardTable { panic!("unused") }
     fn chars(&self, _: ObjectId) -> Chars { panic!("unused") }
     fn token_chars(&self, _: CardId, _: Option<Copiable>) -> Chars { panic!("unused") }
     fn lost_all_abilities(&self, _: ObjectId) -> bool { panic!("unused") }

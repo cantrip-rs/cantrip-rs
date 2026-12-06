@@ -72,6 +72,8 @@ mod tests {
             &ROOM
         }
 
+        fn card_table(&self) -> &CardTable { unreachable!() }
+
         fn chars(&self, id: ObjectId) -> Chars {
             let name = match self.state.obj(id).marks.doors {
                 0 => "",

@@ -3,7 +3,8 @@
 //! never changed (CR 612.2) - the card's, each of its faces', and every name its text gives a card or a token (`names`) -
 //! where the text uses it as the name: a name that is also a type word is that type where the text uses it as one
 //! (`used_as_type`: Aurochs's "each other attacking Aurochs"). Nor is what is no rules text: reminder text, and the label
-//! leading an ability or a mode - an ability word, a flavor word, a mode's or a chapter's name (`labels`).
+//! leading an ability or a mode - an ability word, a flavor word, a mode's or a chapter's name (`labels`). Which words the
+//! text has is `cantrip_api::rules_text`'s reading, the one the engine orders an object's text changes on.
 
 use cantrip_api::*;
 
@@ -19,323 +20,47 @@ pub fn changed_text(text: &str, card: &CardDef, cards: &CardTable, words: Words)
     changed_outside(text, &names, words)
 }
 
-/// The names in `card`'s text that a text-changing effect never changes (CR 612.2, which changes words used as color words,
-/// basic land types or creature types, and the 2004-10-04 Sleight of Mind ruling: "You can't Sleight proper nouns"): the
-/// name of the card and of each of its faces (a back face, an adventure, an omen, a prepare spell, split halves), each
-/// with its short form before a comma ("Hades" for Hades, Sorcerer of Eld), and every name its faces' text gives - a card
-/// or token "named [name]", a token made by name ("create Scion of the Deep, a legendary 8/8 ... token"), and a Role
-/// token by its Role (CR 111.10j-r: "a Young Hero Role token", "a Sorcerer Role token", where "Sorcerer" is the Role's
-/// name and not the creature type). The names of other cards and tokens are those `cards` knows: what a card's text
-/// names is a card or a token the game has. Read only where a text change is in effect, never on a printed text.
-pub fn names(card: &CardDef, cards: &CardTable) -> Vec<String> {
-    let mut faces = vec![card];
-    faces.extend(card.back.into_iter().chain(card.adventure).chain(card.omen).chain(card.prepare));
-    if let Some((left, right)) = card.split {
-        faces.extend([left, right]);
-    }
-    let mut names: Vec<String> = faces.iter().map(|f| f.name.to_string()).collect();
-    for text in faces.iter().map(|f| f.text) {
-        // "named [name]" and "create [name], a ... token": the longest name the game has that the text goes on with there;
-        // "named [name] or [name]" names each (Dragonstorm Forecaster's "a card named Dragonstorm Globe or Boulderborn Dragon").
-        for (at, prefix) in text.match_indices("named ").chain(text.match_indices("create ")).chain(text.match_indices("Create ")) {
-            let mut rest = &text[at + prefix.len()..];
-            let created = prefix != "named ";
-            loop {
-                if !rest.starts_with(char::is_uppercase) {
-                    break;
-                }
-                let found = cards
-                    .cards
-                    .iter()
-                    .map(|def| def.name)
-                    .filter(|name| !name.is_empty() && rest.starts_with(name))
-                    .filter(|name| {
-                        let after = &rest[name.len()..];
-                        if created { after.starts_with(',') } else { !after.starts_with(char::is_alphanumeric) }
-                    })
-                    .max_by_key(|name| name.len());
-                let Some(found) = found else { break };
-                names.push(found.to_string());
-                match rest[found.len()..].strip_prefix(" or ").filter(|_| !created) {
-                    Some(next) => rest = next,
-                    None => break,
-                }
-            }
-        }
-        // "a [Role] Role token": the Role's name, with the word Role after it, as the text says it.
-        for (at, _) in text.match_indices(" Role token") {
-            let before = &text[..at];
-            let role = cards.cards.iter().filter(|def| def.subtypes.has(Subtype::Role)).map(|def| def.name).filter(|name| {
-                !name.is_empty()
-                    && before.ends_with(name)
-                    && !before[..before.len() - name.len()].ends_with(char::is_alphanumeric)
-            });
-            names.extend(role.max_by_key(|name| name.len()).map(|name| format!("{name} Role")));
-        }
-    }
-    let shorts: Vec<String> =
-        names.iter().filter_map(|name| name.split_once(", ").map(|(short, _)| short.to_string())).collect();
-    names.extend(shorts);
-    names.retain(|name| !name.is_empty());
-    names.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b)));
-    names.dedup();
-    names
-}
+pub use cantrip_api::rules_text::{labels, names, plural, used_as_type};
+#[cfg(test)]
+use cantrip_api::rules_text::LABEL_DASH;
+use cantrip_api::rules_text::{scan, Form, Piece, Written};
 
 /// `text` as `words` have it, outside each of `names` (the longest first), the labels that lead its abilities (`labels`)
-/// and parenthesized reminder text.
+/// and parenthesized reminder text: each word a text change can change (`rules_text::scan`, the reading of the text the
+/// engine orders text changes on) as `words` read it.
 fn changed_outside(text: &str, names: &[String], words: Words) -> String {
     if words.is_printed() {
         return text.to_string();
     }
-    let changed: Vec<Subtype> = Subtype::ALL
-        .into_iter()
-        .filter(|&s| words.subtype(s) != s)
-        .collect();
-    let labels = labels(text);
     let mut out = String::with_capacity(text.len());
-    let mut depth = 0usize;
-    let mut i = 0;
-    while i < text.len() {
-        let rest = &text[i..];
-        // An ability word, a flavor word or a mode's or a chapter's name is no rules text: kept as printed (CR 207.2c-d).
-        if let Some(label) = labels.iter().find(|l| l.start == i) {
-            out.push_str(&text[label.clone()]);
-            i = label.end;
-            continue;
-        }
-        // A name is whole words: what comes before it and after it is no letter. A name that is one word a text change
-        // changes (Aurochs, Lizard) is the name only where the text uses it as one (`used_as_type`).
-        let starts_word = !text[..i].ends_with(char::is_alphanumeric);
-        if depth == 0
-            && starts_word
-            && let Some(name) = names.iter().find(|name| {
-                rest.starts_with(name.as_str())
-                    && !rest[name.len()..].starts_with(char::is_alphanumeric)
-                    && !(!name.contains(' ') && replaced(name, words, &changed).is_some() && used_as_type(text, i, name.len()))
-            })
-        {
-            out.push_str(name);
-            i += name.len();
-            continue;
-        }
-        let c = rest.chars().next().unwrap();
-        if !c.is_alphabetic() {
-            match c {
-                '(' => depth += 1,
-                ')' if depth > 0 => depth -= 1,
-                _ => {}
-            }
-            out.push(c);
-            i += c.len_utf8();
-            continue;
-        }
-        let len = rest
-            .find(|ch: char| !(ch.is_alphanumeric() || ch == '\'' || ch == '-'))
-            .unwrap_or(rest.len());
-        let word = &rest[..len];
-        // A word ends before an apostrophe-s ("Goblin's"), which goes on after it unchanged.
-        let (word, len) = match word.find('\'') {
-            Some(at) if !word.contains("'t") => (&word[..at], at),
-            _ => (word, len),
-        };
-        match (depth == 0)
-            .then(|| replaced(word, words, &changed))
-            .flatten()
-        {
+    scan(text, names, |piece| match piece {
+        Piece::Kept(kept) => out.push_str(kept),
+        Piece::Word(written) => match replaced(&written, words) {
             Some(new) => {
                 agree_article(&mut out, &new);
                 out.push_str(&new);
             }
-            None => out.push_str(word),
-        }
-        i += len.max(1);
-    }
+            None => out.push_str(written.text),
+        },
+    });
     out
 }
 
-/// The spaced dash between a label and the ability it leads: "Landfall — Whenever ...".
-const LABEL_DASH: &str = " \u{2014} ";
-
-/// Where `text` has a label leading an ability or a mode, which is no rules text, so a text-changing effect changes no word
-/// in it (CR 612.1, which changes words used as color words, basic land types or creature types): an ability word (CR
-/// 207.2c: "Landfall", "Descend 4"), a flavor word (CR 207.2d: "Rat Tail", "Blue Magic"), a mode's name ("• Hire a
-/// Mercenary") and a chapter's name ("I, II — Rising Flames"). The content marks none of them, so they are told by their
-/// place, as Oracle text writes them: a label is a name ending at the spaced dash after it (" — ") - no sentence (no period,
-/// colon or semicolon), on one line and outside any quotation - where an ability or a mode starts: at a paragraph's start,
-/// in quotation marks (a granted ability), after an inline bullet or "; or " (a mode, as a card's own ability text runs its
-/// modes together), after a Saga's chapter numerals ("I, II — ", themselves a label: the chapter's name), or after a modal
-/// instruction (the first mode's name, "choose one — Repair — ..."). An instruction, where an ability starts and ends at such
-/// a dash, is rules text: it says "choose" (a modal spell's or ability's, CR 700.2: "Whenever a Swamp you control enters,
-/// choose one —", after an ability word too: "Trick Arrows — Whenever ..., choose up to that many — Net — ..."), or it holds a
-/// colon (an activated ability's cost and effect, CR 602.1: "{2}: Choose one —"). Whatever follows a label's dash is rules
-/// text, a mode's cost too ("• Fire — {0} — ..."). A keyword whose cost is written after a dash has no space around it
-/// ("Cycling—Pay 2 life", "Morph—Discard a Zombie card"): that cost is rules text and no label. Where a keyword ability is
-/// written before a spaced dash ("Companion — Each creature card in your starting deck is a Cat ..."), the keyword is the
-/// label and what follows the dash is rules text.
-///
-/// Of every card the engine has, each place its text or an ability's has such a dash where an ability or a mode starts, what
-/// this decides there is listed in `every_label_that_names_a_changeable_word` where it names a word a text change changes,
-/// and wherever it is rules text.
-fn labels(text: &str) -> Vec<std::ops::Range<usize>> {
-    let mut out = Vec::new();
-    if !text.contains(LABEL_DASH) {
-        return out;
+/// What `written` becomes, if `words` change its word: in the form and case it was written in, with the "non" or "non-"
+/// before it (Mind Bend's "nonblack creature" to "nongreen creature", "non-Human creatures"), and as the land type of a
+/// landwalk ability ("forestwalk" to "islandwalk", CR 702.14a).
+fn replaced(written: &Written<'_>, words: Words) -> Option<String> {
+    let now = words.word(written.word);
+    if now == written.word {
+        return None;
     }
-    /// What the segment before the one read was, from where an ability or a mode starts.
-    #[derive(PartialEq)]
-    enum Before {
-        Start,
-        Numerals,
-        Instruction,
-        Label,
-    }
-    let after = |pattern: &'static str| text.match_indices(pattern).map(|(at, p)| at + p.len());
-    let starts = std::iter::once(0)
-        .chain(text.match_indices(['\n', '"']).map(|(at, c)| at + c.len()))
-        .chain(after(" \u{2022} "))
-        .chain(after("; ").map(|at| if text[at..].starts_with("or ") { at + 3 } else { at }));
-    for start in starts {
-        let (mut at, mut before) = (start, Before::Start);
-        while let Some(end) = text[at..].find(LABEL_DASH) {
-            let segment = &text[at..at + end];
-            if segment.is_empty() || segment.contains(['\n', '"']) {
-                break;
-            }
-            if segment.split(|c: char| !c.is_alphabetic()).any(|w| w.eq_ignore_ascii_case("choose")) {
-                // A modal instruction, where an ability starts or after its label: its first mode's name may follow.
-                if before == Before::Instruction {
-                    break;
-                }
-                before = Before::Instruction;
-            } else if segment.contains(['.', ':', ';']) || before == Before::Label {
-                // A sentence, or what follows a label's dash: rules text.
-                break;
-            } else {
-                out.push(at..at + end);
-                before = if before == Before::Start && chapter_numerals(segment) { Before::Numerals } else { Before::Label };
-            }
-            at += end + LABEL_DASH.len();
-        }
-    }
-    out.sort_by_key(|l| l.start);
-    out.dedup();
-    out
-}
-
-/// Whether `label` is a Saga's chapter numerals (CR 714.2b): Roman numerals, or "∞", separated by commas ("I, II, III").
-fn chapter_numerals(label: &str) -> bool {
-    label.split(", ").all(|n| n == "\u{221e}" || (!n.is_empty() && n.chars().all(|c| matches!(c, 'I' | 'V' | 'X'))))
-}
-
-/// The word `word` becomes, if `words` change it: a color word or a subtype, alone, in "non[color]" (Mind Bend's
-/// "nonblack creature" to "nongreen creature"), after "non-" ("non-Human creatures") or in a landwalk ability ("forestwalk" to "islandwalk", CR 702.14a).
-fn replaced(word: &str, words: Words, changed: &[Subtype]) -> Option<String> {
-    // "non-Human creatures": the type after the hyphen.
-    for prefix in ["non-", "Non-"] {
-        if let Some(rest) = word.strip_prefix(prefix) {
-            return replaced(rest, words, changed).map(|new| format!("{prefix}{new}"));
-        }
-    }
-    for prefix in ["non", "Non"] {
-        if let Some(rest) = word.strip_prefix(prefix)
-            && Color::ALL
-                .into_iter()
-                .any(|c| c.name().eq_ignore_ascii_case(rest))
-        {
-            return replaced(rest, words, changed).map(|new| format!("{prefix}{new}"));
-        }
-    }
-    if let Some(land) = word.strip_suffix("walk")
-        && let Some(&s) = changed.iter().find(|s| s.name().eq_ignore_ascii_case(land))
-    {
-        return Some(format!("{}walk", in_case_of(land, words.subtype(s).name())));
-    }
-    if let Some(color) = Color::ALL
-        .into_iter()
-        .find(|c| c.name().eq_ignore_ascii_case(word))
-    {
-        let now = words.color(color);
-        return (now != color).then(|| in_case_of(word, now.name()));
-    }
-    for &s in changed {
-        let now = words.subtype(s);
-        if word == s.name() {
-            return Some(now.name().to_string());
-        }
-        if word == plural(s.name()) {
-            return Some(plural(now.name()));
-        }
-    }
-    None
-}
-
-/// The words before a type word that make it one in Oracle text: an article, a determiner or a quantifier, a number, and
-/// the modifiers a type takes there ("each other attacking Aurochs", "a green Lizard creature", "two tapped Goblins").
-const TYPE_MODIFIERS: [&str; 41] = [
-    "a", "an", "another", "other", "each", "every", "all", "any", "no", "that", "those", "these", "the", "this", "attacking",
-    "blocking", "tapped", "untapped", "legendary", "nonlegendary", "token", "nontoken", "chosen", "enchanted", "equipped",
-    "basic", "snow", "colorless", "multicolored", "monocolored", "one", "two", "three", "four", "five", "six", "seven",
-    "eight", "nine", "ten", "x",
-];
-
-/// The nouns a type word before them modifies: "a Lizard creature", "an Elf card", "a Goblin token".
-const MODIFIED_NOUNS: [&str; 20] = [
-    "creature", "creatures", "card", "cards", "token", "tokens", "spell", "spells", "permanent", "permanents", "source", "sources",
-    "artifact", "artifacts", "enchantment", "enchantments", "land", "lands", "planeswalker", "planeswalkers",
-];
-
-/// Whether the word at `at` of `text`, `len` bytes long - a name of the card's that is a single word a text change can
-/// change, its own (Aurochs) or its short form (Lizard for Lizard, Connors's Curse) - is used there as that word, a type
-/// or a color word, and not as the name (#3837). CR 612.2 changes a word used as a type, never a name, and the content
-/// marks no self-reference, so it is told by its place in the sentence. Oracle text names a card as a proper noun: a noun
-/// phrase by itself, with nothing before it that it needs and no noun after it ("Whenever Rhino attacks", "on Jackal",
-/// "Nightmare's power", "Lizard Formula", a flavor word). A type word is a common noun or a modifier, and in Oracle text it
-/// always has one of these, which is where it is a type:
-/// - the word just before it is an article, a determiner, a quantifier, a number or a modifier of a type
-///   (`TYPE_MODIFIERS`), a numeral or a power and toughness ("4/4"), a color word, or a type ("Elf Lizard"); "target"
-///   too, but not the verb after "that" or "which" ("abilities that target Cloud");
-/// - it is written "non-" ("non-Lizard");
-/// - it goes on a list of types after "or", "and", "and/or" or a comma ("a Cat, Elemental, or Beast");
-/// - the word after it is a noun it modifies (`MODIFIED_NOUNS`) or a type ("Lizard creature", "Lizard Warrior").
-///
-/// Wherever any card the engine has says one of its own one-word names, it finds a type in two places, the two the engine
-/// reads as one: Aurochs's "each other attacking Aurochs" and Lizard, Connors's Curse's "a green Lizard creature"
-/// (`a_cards_own_name_is_kept_only_where_its_text_uses_it_as_the_name`).
-pub fn used_as_type(text: &str, at: usize, len: usize) -> bool {
-    let is_type = |w: &str| Subtype::ALL.iter().any(|s| s.name() == w);
-    let is_color = |w: &str| w.eq_ignore_ascii_case("colorless") || Color::ALL.iter().any(|c| c.name().eq_ignore_ascii_case(w));
-    let before = &text[..at];
-    if before.ends_with("non-") || before.ends_with("Non-") {
-        return true;
-    }
-    // The words just before it, nearest first, each with what comes after it up to the next ("Cat," then "or").
-    let mut previous = before.strip_suffix(' ').unwrap_or("").rsplit(' ');
-    if let Some(prev) = previous.next().filter(|p| !p.is_empty()) {
-        let bare = prev.trim_end_matches(',');
-        let lower = bare.to_ascii_lowercase();
-        if lower == "target" {
-            if !previous.next().is_some_and(|w| w.eq_ignore_ascii_case("that") || w.eq_ignore_ascii_case("which")) {
-                return true;
-            }
-        } else if bare == prev && (TYPE_MODIFIERS.contains(&lower.as_str()) || is_color(bare) || is_type(bare) || number(bare)) {
-            return true;
-        }
-        // A list of types: the item before the conjunction or the comma is one.
-        let item = if bare != prev { Some(bare) } else if ["or", "and", "and/or"].contains(&prev) { previous.next().map(|w| w.trim_end_matches(',')) } else { None };
-        if item.is_some_and(is_type) {
-            return true;
-        }
-    }
-    let after = &text[at + len..];
-    let next = after.strip_prefix(' ').map(|a| a.split(|c: char| !c.is_alphanumeric()).next().unwrap_or(""));
-    next.is_some_and(|n| MODIFIED_NOUNS.contains(&n) || is_type(n))
-}
-
-/// Whether `word` is a numeral ("2") or a power and toughness ("4/4", "X/X", "*/*").
-fn number(word: &str) -> bool {
-    let part = |p: &str| !p.is_empty() && p.chars().all(|c| c.is_ascii_digit() || matches!(c, 'X' | '*' | '+' | '-'));
-    (!word.is_empty() && word.chars().all(|c| c.is_ascii_digit())) || word.split_once('/').is_some_and(|(p, t)| part(p) && part(t))
+    let core = match (now, written.form) {
+        (Word::Subtype(s), Form::Walk) => format!("{}walk", in_case_of(written.core, s.name())),
+        (Word::Color(c), _) => in_case_of(written.core, c.name()),
+        (Word::Subtype(s), Form::Plural) => plural(s.name()),
+        (Word::Subtype(s), Form::Singular) => s.name().to_string(),
+    };
+    Some(format!("{}{core}", written.prefix))
 }
 
 /// The article "a" or "an" written just before a word that was replaced, made to agree with the word it is now: "an Elf"
@@ -362,37 +87,6 @@ fn in_case_of(old: &str, new: &str) -> String {
         new.to_lowercase()
     } else {
         new.to_string()
-    }
-}
-
-/// How a subtype is written in the plural: "Goblins", "Elves", "Plains".
-pub fn plural(name: &str) -> String {
-    match name {
-        "Elf" => "Elves".into(),
-        "Dwarf" => "Dwarves".into(),
-        "Wolf" => "Wolves".into(),
-        "Werewolf" => "Werewolves".into(),
-        "Fungus" => "Fungi".into(),
-        "Ox" => "Oxen".into(),
-        "Mouse" => "Mice".into(),
-        "Cyclops" => "Cyclopes".into(),
-        "Plains" | "Sheep" | "Fish" | "Merfolk" | "Kithkin" | "Moonfolk" | "Samurai" | "Kor"
-        | "Aetherborn" => name.into(),
-        _ if name.ends_with('s')
-            || name.ends_with('x')
-            || name.ends_with("ch")
-            || name.ends_with("sh") =>
-        {
-            format!("{name}es")
-        }
-        _ if name.ends_with('y')
-            && !name.ends_with("ey")
-            && !name.ends_with("ay")
-            && !name.ends_with("oy") =>
-        {
-            format!("{}ies", &name[..name.len() - 1])
-        }
-        _ => format!("{name}s"),
     }
 }
 
@@ -757,6 +451,15 @@ mod tests {
         assert!(mercenary.contains("\u{2022} Hire a Mercenary \u{2014} Create a 3/2 colorless Shapeshifter"), "{mercenary}");
         let swamp = shown("Dread Presence", Word::Subtype(Subtype::Swamp), Word::Subtype(Subtype::Island));
         assert!(swamp.starts_with("Whenever an Island you control enters, choose one"), "{swamp}");
+
+        // Nor is a word of a label a word of the object's text, which its text changes are ordered on (CR 207.2c-d,
+        // 613.8a): the engine reads the words of a text by the reading the view shows it with (`rules_text::scan`).
+        let words = |name: &str| cards.rules_words(cards.find(name).expect(name));
+        assert!(!words("Quistis Trepe").has(Word::Color(Color::Blue)));
+        assert!(!words("Undercity Dire Rat").has(Word::Subtype(Subtype::Rat)));
+        assert!(!words("Black Market Connections").has(Word::Subtype(Subtype::Mercenary)));
+        assert!(words("Black Market Connections").has(Word::Subtype(Subtype::Shapeshifter)));
+        assert!(words("Dread Presence").has(Word::Subtype(Subtype::Swamp)));
     }
 
     /// Whether `word` is one a text change can change: a color word, a creature type or a basic land type (CR 612.1).

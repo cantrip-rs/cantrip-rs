@@ -1,0 +1,66 @@
+# A triggered ability's text is fixed as it is put on the stack (CR 603.3, 113.7a): Lys Alana Huntmaster changed Elf to
+# Goblin by Artificial Evolution triggers for Raging Goblin, a Goblin spell, and its ability says "create a 1/1 green Goblin
+# Warrior creature token". In response a second Artificial Evolution changes Warrior to Elf on the Huntmaster. On its whole
+# text, which has "Elf" and "Warrior", Elf -> Goblin depends on Warrior -> Elf (which makes more Elves for it) and not the
+# other way round, so Warrior -> Elf applies first, then Elf -> Goblin (CR 613.8a-b): the Huntmaster is a Goblin alone,
+# its text now "a 1/1 green Goblin Goblin creature token". The ability on the stack still makes a Goblin Warrior.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Lys Alana Huntmaster
+Mox Sapphire
+Artificial Evolution
+Artificial Evolution
+Mountain
+Raging Goblin
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lys Alana Huntmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Lys Alana Huntmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Lys Alana Huntmaster.Subtypes = Goblin; Warrior
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Lys Alana Huntmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Lys Alana Huntmaster.Subtypes = Goblin
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Forest; Goblin Warrior Token; Lys Alana Huntmaster; Mountain; Mox Sapphire; Raging Goblin
+Bot1.Battlefield.Goblin Warrior Token.Subtypes = Goblin; Warrior
+Bot1.Battlefield.Lys Alana Huntmaster.Subtypes = Goblin

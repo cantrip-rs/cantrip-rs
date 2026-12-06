@@ -440,8 +440,21 @@ searches only the values those players have. An activated ability's defined X is
   existing current-state beginning checks; their arbitrary pre-resolution condition histories are not reconstructed
   by these source-dependent duration types.
 - **Text-changing effects (612, layer 3)** are `EffectKind::ChangeText { from, to }`, a `Word` (a color word or a
-  subtype) replaced by another. The layers change the type line; card code reads every word of its rules text through
-  `Query::words` (`Words`, the changes in timestamp order unless one depends on another), so the card does what its changed text says. A token's
+  subtype) replaced by another. The changes on one object apply to its whole text - type line and rules text - in one
+  order (613.7, 613.8): `cantrip_api::text_changes` orders them on the words that text has (`CardTable::text_words`: the
+  type line its copiable values give it, `copiable_subtypes`, and the color words, land types and creature types of the
+  rules text of each text it has rules from, `rules_text::rules_words`, read once per card from its Oracle text by the
+  reading the client's changed text is written with, `rules_text::scan`), by `Words::ordered`: "A -> B" depends on "C -> D"
+  while the text has a C and A is C (it would take every A away) or D (it would make more As); a loop applies in
+  timestamp order, the rest after what they depend on, judged again after each (613.8b-c, RX-3). So "Elf -> Warrior" then
+  "Warrior -> Elf" on Lys Alana Huntmaster, whose text says both, makes every word Elf, and on a text with only "Warrior"
+  leaves it Warrior. `Words` is the changes in that order, and a word reads as the changes take it one after another
+  (`Words::word`), so a word's reading is decided by the whole text, never by the word alone. The layers apply that same
+  order to the type line and the printed keywords' words at the start of layer 3, and card code reads every word of its
+  rules text through `Query::words`, so the two can never read the object two ways, and the card does what its changed
+  text says. The copiable values' words of a token made by changed text (`Copiable::words`) are its printed text (612.4,
+  707.2): its text changes are ordered on the text they make and apply after them. Only an object with changes whose
+  words could depend on one another reads its text; a game with no text change does no work. A token's
   colors and creature types are those of the text that made it (`Copiable::words`, 612.4), a permanent spell's effects
   go on to the permanent (400.7a), and an object that has left keeps the words it last had (`LastKnown::words`). An
   activated or triggered ability's text is fixed as it is put on the stack (602.2, 603.3, 113.7a): the stack item keeps its
@@ -498,7 +511,9 @@ searches only the values those players have. An activated ability's defined X is
   the position (`GameState::layer_pass`, keyed on `GameState::chars_epoch`, which only writes that could change a
   characteristic move, and on the history's length once a static ability asked about the past); a layer with nothing that
   could depend on anything is in timestamp order and judges nothing. Characteristic-defining abilities apply first and apart
-  (613.3, 613.8a(c)). The words of rules text follow the same order (`Words::word`). With `CANTRIP_VERIFY` one answer in
+  (613.3, 613.8a(c)). An object's text changes are no entries of layer 3: they depend on one another alone, so they are
+  ordered once for its whole text (`cantrip_api::text_changes`, `Words::ordered`) and applied together as layer 3 begins
+  (`starting`, `change_text`), the one order its rules text's words are read in too. With `CANTRIP_VERIFY` one answer in
   sixteen is worked out again in a pass of its own and must agree.
 - **Type-changing effects (613.1d, layer 4)**: `AddTypes`, `SetTypes`, `AddSubtype`,
   `SetCreatureType`, `AddAllCreatureTypes` ("with all creature types", only to a creature or Kindred, 205.3d) and
