@@ -803,6 +803,15 @@ public sealed partial class MainPage
             if (answer is TakeActionAnswer action)
             {
                 action.ManualMana = !AutoManaWanted();
+
+                // A cast or activation the rules take straight back comes back as the same priority with nothing told: noted,
+                // so the dock can say it was taken back (TakenBack.CameBack) rather than look as if the click did nothing.
+                if (priority.Options.Find(option => option.OptionId == action.OptionId && option.Kind == action.Kind
+                        && option.Source == action.Source && option.AbilityIndex == action.AbilityIndex) is
+                    { Kind: ActionKindView.CastSpell or ActionKindView.ActivateAbility } took)
+                {
+                    TakenBack.Taking(client, took, action.ManualMana);
+                }
             }
         }
 

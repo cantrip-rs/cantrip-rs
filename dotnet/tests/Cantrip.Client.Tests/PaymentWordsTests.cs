@@ -92,6 +92,29 @@ public sealed class PaymentWordsTests
     }
 
     [Fact]
+    public void An_action_taken_back_says_what_and_why_and_how_to_have_the_window_for_mana_abilities()
+    {
+        // War Room's draw at 4 life, with auto-mana: the {3} paid from the pool at once and the 5 life not payable (CR 119.4),
+        // so the activation is taken back (CR 733.1). The option's life is none of its own; the reason is said as told.
+        var warRoom = new ActionOptionMessage { Kind = ActionKindView.ActivateAbility, Description = "Draw a card. (costs {3} and 5 life)" };
+        Assert.Equal(
+            "The activation of War Room was taken back: its costs couldn't all be paid  ·  hold Shift as you click it, or turn auto-mana off, to activate a mana ability first",
+            PaymentWords.TakenBack(warRoom, "War Room", 4, "hold Shift as you click it, or turn auto-mana off,"));
+
+        // Life the option says it costs, more than the player has, is the reason.
+        var griselbrand = new ActionOptionMessage { Kind = ActionKindView.ActivateAbility, LifeCost = 7 };
+        Assert.Equal("The activation of Griselbrand was taken back: its 7 life is more than your 5", PaymentWords.TakenBack(griselbrand, "Griselbrand", 5, null));
+        Assert.Equal("The activation of Griselbrand was taken back: its costs couldn't all be paid", PaymentWords.TakenBack(griselbrand, "Griselbrand", null, null));
+
+        // A cast names the spell, the face it casts where the row names one.
+        var adventure = new ActionOptionMessage { Kind = ActionKindView.CastSpell, SpellName = "Stomp" };
+        Assert.Equal("Stomp was taken back: its costs couldn't all be paid", PaymentWords.TakenBack(adventure, "Bonecrusher Giant", 20, string.Empty));
+        Assert.Equal(
+            "Phlage, Titan of Fire's Fury was taken back: its costs couldn't all be paid  ·  click it without holding Shift to activate a mana ability first",
+            PaymentWords.TakenBack(new ActionOptionMessage { Kind = ActionKindView.CastSpell }, "Phlage, Titan of Fire's Fury", 20, "click it without holding Shift"));
+    }
+
+    [Fact]
     public void The_x_button_and_the_question_say_what_is_done()
     {
         Assert.Equal("Cast with X = 2", PaymentWords.ConfirmX(Short(PaysForKinds.Cast)));

@@ -138,7 +138,10 @@ public sealed partial class MainPage
         switch (client.Prompt?.Prompt)
         {
             case PriorityPromptMessage priority:
-                Prompt(Moment(client), OnTopOfStack(client) ?? Available(client, priority));
+                Prompt(
+                    Moment(client),
+                    (TakenBackNote(client, priority) is { } takenBack ? takenBack + "  ·  " : string.Empty)
+                        + (OnTopOfStack(client) ?? Available(client, priority)));
                 _pass = () => Send(client, new PassAnswer());
                 AddButton(PassLabel(client), _pass, primary: true).Tooltip = "Pass priority" + Suffix(PassKey);
                 AddResolveAllButton(client);
@@ -275,8 +278,9 @@ public sealed partial class MainPage
                 break;
         }
 
-        // A spell or ability still being announced can be given up at any of its questions.
-        if (client.Prompt is { MayCancel: true })
+        // A spell or ability still being announced can be given up at any of its questions - with the one Cancel: a dock that
+        // already offers the question's own way to give it up (a payment's CancelCasting) is not given a second (#3858).
+        if (client.Prompt is { MayCancel: true } && _cancel is null)
         {
             AddCancelButton(() => Send(client, new CancelAnnouncementAnswer()));
         }
@@ -325,6 +329,37 @@ public sealed partial class MainPage
             option.ProducesOfAnyOneColor > 0 || option.ProducesOfAnyColorEach > 0 || option.ColorChoices.Count > 0
                 ? Math.Max(option.ColorChoices.Count, 2)
                 : _actions.For(option.Source).Count;
+    }
+
+    /// <summary>
+    /// What the dock says of the cast or activation this page took last, where the rules took it straight back (CR 601.2h,
+    /// 733.1: War Room's 5 life at 4, its {3} paid from the pool at once with auto-mana and given back) and the same priority
+    /// is asked again with nothing told (<see cref="TakenBack.CameBack"/>); null otherwise. Taken with auto-mana while a mana
+    /// ability can be activated, it says how to have the window for mana abilities asked instead (CR 601.2g), as the
+    /// attack's dock says its take-back.
+    /// </summary>
+    private static string? TakenBackNote(GameClient client, PriorityPromptMessage priority)
+    {
+        if (TakenBack.CameBack(client) is not { } took)
+        {
+            return null;
+        }
+
+        ActionOptionMessage option = took.Option;
+        string name = option.Source.Value == 0 && option.GrantedBy.Length > 0
+            ? option.GrantedBy
+            : PaymentWords.Subject(client.Object(option.Source));
+
+        string? windowFirst = null;
+        if (took.ManualMana == false && priority.Options.Exists(AutoMana.IsManaAbility))
+        {
+            KeyBinding key = PlayerSettings.KeyFor(Hotkey.AutoMana);
+            windowFirst = PlayerSettings.AutoManaByDefault
+                ? $"hold {key} as you click it, or turn auto-mana off,"
+                : $"click it without holding {key}";
+        }
+
+        return PaymentWords.TakenBack(option, name, LifeOf(client), windowFirst);
     }
 
     // --- Paying ---

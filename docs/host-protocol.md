@@ -119,7 +119,8 @@ Battlefield Forge, is offered (issue #3320). Announced, it is taken back as it i
 asked the same priority again, with the same action on it and no events (a run given up is told to nobody). An option's
 `Affordable` is true on every action offered and says no more than that. A seat that announces actions by itself must not
 take one again at the same position: the client's bots remember an action taken back with nothing told since and leave it
-alone until an event arrives (`Cantrip.Client.TakenBack`).
+alone until an event arrives (`Cantrip.Client.TakenBack`), and the web page says on its dock that it was taken back, and
+why as far as it knows (`TakenBack.CameBack`, `PaymentWords.TakenBack`), so the click does not look as if it did nothing.
 
 **Auto-mana is the seat's to say.** A pay-costs prompt with `ManaAbilities` is the chance to activate mana abilities before
 a cost is paid (CR 601.2g), for every payment that has one - a cast, an activation, a cost to attack or block, a special

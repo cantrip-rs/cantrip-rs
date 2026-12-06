@@ -60,7 +60,32 @@ public static class PaymentWords
     }
 
     /// <summary>
-    /// The confirming button of a payment with X: "Cast with X = 2", "Activate with X = 2", "Turn face up with X = 1", "Take
+    /// What a page says of an action it took at priority that came straight back (<see cref="Cantrip.Client.TakenBack.CameBack(GameClient)"/>, CR
+    /// 601.2h, 733.1), named <paramref name="name"/>: what was taken back, and why - the life it costs where that is more than
+    /// <paramref name="life"/>, the player's (CR 119.4), else that its costs couldn't all be paid, which is all the seat is
+    /// told - then <paramref name="windowFirst"/>, where the page passes one: how the player has the window for mana abilities
+    /// asked next time (CR 601.2g), which auto-mana leaves out when the pool covers the mana, so as to activate one first (The
+    /// Great Henge's, gaining the life a cost asks besides).
+    /// </summary>
+    public static string TakenBack(ActionOptionMessage option, string name, int? life, string? windowFirst)
+    {
+        ArgumentNullException.ThrowIfNull(option);
+        string what = option.Kind switch
+        {
+            ActionKindView.CastSpell => $"{(option.SpellName.Length > 0 ? option.SpellName : name)} was taken back",
+            ActionKindView.ActivateAbility => $"The activation of {name} was taken back",
+            _ => $"{name}: the action was taken back",
+        };
+        string why = life is { } have && option.LifeCost > have
+            ? $"its {option.LifeCost} life is more than your {have}"
+            : "its costs couldn't all be paid";
+        return windowFirst is { Length: > 0 } how
+            ? $"{what}: {why}  ·  {how} to activate a mana ability first"
+            : $"{what}: {why}";
+    }
+
+    /// <summary>
+    /// The confirming button of a payment with X:"Cast with X = 2", "Activate with X = 2", "Turn face up with X = 1", "Take
     /// the action with X = 1", "Pay with X = 1".
     /// </summary>
     public static string ConfirmX(PayCostsPromptMessage prompt)

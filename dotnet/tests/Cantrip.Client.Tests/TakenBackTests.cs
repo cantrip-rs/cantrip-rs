@@ -73,6 +73,60 @@ public sealed class TakenBackTests
         Assert.Equal(ActionKindView.CastSpell, Assert.IsType<TakeActionAnswer>(table.Sent.OfType<AnswerMessage>().Last().Answer).Kind);
     }
 
+    /// <summary>
+    /// A person's page takes the action as a bot does, and is asked the same priority again with nothing told: it is told the
+    /// action came back (for the dock to say so, with what the answer said of auto-mana), and only then - not where something
+    /// was told since, another answer was sent since (a question of the action's own, given up), or the same question is asked
+    /// again (a refused answer, a resumed connection).
+    /// </summary>
+    [Fact]
+    public void A_page_is_told_the_action_it_took_came_straight_back_and_nothing_else()
+    {
+        var table = new TacticsBoard.Table([]);
+        table.Tell(40);
+
+        void Take(int request, bool manualMana)
+        {
+            table.Ask(request, Escape());
+            ActionOptionMessage option = Escape().Options[0];
+            TakenBack.Taking(table.Client, option, manualMana);
+            table.Client.Answer(new TakeActionAnswer { Kind = option.Kind, Source = option.Source, AbilityIndex = option.AbilityIndex, OptionId = option.OptionId, ManualMana = manualMana });
+        }
+
+        // Nothing asked yet since the answer.
+        Take(101, manualMana: false);
+        Assert.Null(TakenBack.CameBack(table.Client));
+
+        // The same priority, a new question, nothing told: taken back.
+        table.Ask(102, Escape());
+        TakenBack.Took took = Assert.IsType<TakenBack.Took>(TakenBack.CameBack(table.Client));
+        Assert.Equal(Phlage, took.Option.Source);
+        Assert.False(took.ManualMana);
+
+        // Taken again without auto-mana, and back again: said with that.
+        Take(102, manualMana: true);
+        table.Ask(103, Escape());
+        Assert.True(TakenBack.CameBack(table.Client)?.ManualMana);
+
+        // Something told since: the cast was made, or something else happened.
+        Take(103, manualMana: false);
+        table.Tell(41);
+        table.Ask(104, Escape());
+        Assert.Null(TakenBack.CameBack(table.Client));
+
+        // The action asked a question of its own, which was answered (given up): not the rules' take-back.
+        Take(104, manualMana: false);
+        table.Ask(105, new PayCostsPromptMessage { Player = TacticsBoard.Me, ManaAbilities = true });
+        table.Client.Answer(new CancelAnnouncementAnswer());
+        table.Ask(106, Escape());
+        Assert.Null(TakenBack.CameBack(table.Client));
+
+        // The answer's own question asked again (refused, or a resumed connection): not taken back.
+        Take(106, manualMana: false);
+        table.Ask(106, Escape());
+        Assert.Null(TakenBack.CameBack(table.Client));
+    }
+
     [Fact]
     public void A_random_seat_does_not_draw_a_cast_taken_back_again_until_something_is_told()
     {

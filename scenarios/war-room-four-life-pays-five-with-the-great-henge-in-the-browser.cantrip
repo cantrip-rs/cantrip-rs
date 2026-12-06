@@ -4,7 +4,8 @@
 # more than the 4 Bot1 has, a mana ability that gains life may be activated first, and Done takes the activation back
 # (CR 602.2, 733.1: what is undone is the activation, not War Room, which stays where it is). Bot1 clicks The Great Henge
 # ("{T}: Add {G}{G}. You gain 2 life."), goes to 6, and pays the 5, leaving 1.
-# Browser: click War Room's draw, read the open window's caption, then click The Great Henge.
+# Browser: click War Room's draw, read the open window's caption and its buttons - Done and one Cancel (#3858: the
+# payment's own Cancel and the announcement's were both shown), then click The Great Henge.
 # Bot1 plays without auto-mana: with it the pool pays a covered cost at once whatever the life total (owner ruling
 # 2026-12-06, #3838), and the 5 life, not payable, would have the activation taken back.
 # Browser
@@ -58,6 +59,7 @@ Bot1.Battlefield.Black Lotus.Activate(Color: White)
 Bot1.Battlefield.War Room.Activate(Ability: {3})
 ? Client.Bot1.Prompt.Title = Pay for War Room
 ? Client.Bot1.Prompt.Detail = your pool covers {3}  ·  the 5 life is more than your 4  ·  activate a mana ability that gains life first  ·  Done takes the activation back
+? Client.Bot1.Dock = Done; Cancel
 Bot1.Battlefield.The Great Henge.Activate
 Bot1.Choose(Close mana window)
 Bot1.Pass

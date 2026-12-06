@@ -5,7 +5,8 @@ namespace Cantrip.Client;
 
 /// <summary>
 /// An action a seat took at priority that came straight back (CR 733.1), for a seat a bot answers: remembering it, so the
-/// seat does not take it again until something has happened.
+/// seat does not take it again until something has happened - and for a person's page, to say it was taken back
+/// (<see cref="CameBack"/>).
 /// <para>
 /// The engine offers every action it cannot rule out paying for (CR 601.2a, 602.2), and that offer is not exhaustive: what
 /// some mana abilities' own effects could add to a graveyard, a hand or a life total is not worked out ahead of a payment
@@ -27,8 +28,11 @@ public static class TakenBack
 {
     private static readonly ConditionalWeakTable<GameClient, Seat> Seats = new();
 
-    /// <summary>Notes the action a seat takes at priority.</summary>
-    public static void Taking(GameClient client, ActionOptionMessage option)
+    /// <summary>
+    /// Notes the action a seat takes at priority, before the answer is sent: <paramref name="manualMana"/> is what the answer
+    /// says of auto-mana (<see cref="TakeActionAnswer.ManualMana"/>), for <see cref="CameBack"/>.
+    /// </summary>
+    public static void Taking(GameClient client, ActionOptionMessage option, bool? manualMana = null)
     {
         ArgumentNullException.ThrowIfNull(client);
         ArgumentNullException.ThrowIfNull(option);
@@ -36,7 +40,37 @@ public static class TakenBack
         Seat seat = Seats.GetValue(client, _ => new Seat());
         seat.Sync(Where(client));
         seat.Taken = Key(client, option);
+        seat.Last = new Took(option, manualMana, client.Prompt?.RequestId ?? 0, seat.Taken);
     }
+
+    /// <summary>
+    /// The action this seat took with its last answer, where it came straight back (CR 601.2h, 733.1): the seat is asked
+    /// priority again - a new question - with nothing told and nothing else answered since, so no question of the action's
+    /// own was asked and given up. Null otherwise. A person's page says so, since the same priority with nothing told looks
+    /// like a click that did nothing.
+    /// </summary>
+    public static Took? CameBack(GameClient client)
+    {
+        ArgumentNullException.ThrowIfNull(client);
+
+        if (client.Prompt is not { Prompt: PriorityPromptMessage } asked
+            || !Seats.TryGetValue(client, out Seat? seat)
+            || seat.Last is not { } last
+            || asked.RequestId == last.RequestId
+            || client.LastAnswered != last.RequestId)
+        {
+            return null;
+        }
+
+        seat.Sync(Where(client));
+        return seat.Refused.Contains(last.Key) ? last : null;
+    }
+
+    /// <summary>
+    /// An action a seat took at priority: the option, what its answer said of auto-mana (<see cref="TakeActionAnswer.ManualMana"/>:
+    /// null where it said nothing), and the question it answered.
+    /// </summary>
+    public sealed record Took(ActionOptionMessage Option, bool? ManualMana, int RequestId, string Key);
 
     /// <summary>
     /// Whether <paramref name="option"/>, offered at the priority this seat is asked now, is one it took at this same
@@ -76,6 +110,9 @@ public static class TakenBack
 
         /// <summary>The action taken at <see cref="_at"/> and not yet seen back, or null.</summary>
         public string? Taken { get; set; }
+
+        /// <summary>The action taken last, wherever it went.</summary>
+        public Took? Last { get; set; }
 
         /// <summary>The actions taken at <see cref="_at"/> that came back.</summary>
         public HashSet<string> Refused { get; } = new(StringComparer.Ordinal);
