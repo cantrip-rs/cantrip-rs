@@ -329,7 +329,9 @@ keyword's own question, in the keyword's words and not the card's, is `.by_rule(
 are a search's or a choice's caption (`Selection::called`, a part's words, behold's and craft's quality) and a target
 slot's label (`TargetSpec::labelled`): printed, never picked by the changed word, and read through the words where they
 are shown (Gaea's Touch says "basic Forest", shown "basic Island" once its Forest became Island); a caption in a keyword's
-own words is `Selection::by_rule()` (amass's Army).
+own words is `Selection::by_rule()` (amass's Army). So are an attack cost's permanents (`AttackPayment::one`, `many`:
+Leviathan's "Islands") and a replacement or prevention effect's hint (Draconic Visitor's "red Dragon"), each read through
+the words of the text it comes from; a hint in a keyword's own words is `ReplacementDef::by_rule()` (compleated's).
 
 ## Asking about the past: the event history
 

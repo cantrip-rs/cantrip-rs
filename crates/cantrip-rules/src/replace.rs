@@ -402,6 +402,7 @@ static NO_REPLACEMENT: ReplacementDef = ReplacementDef {
     plus: None,
     optional: None,
     in_graveyard: false,
+    by_rule: false,
 };
 
 static NO_PREVENTION: PreventionDef = PreventionDef { hint: "", applies: nothing_prevented, amount: PreventionAmount::All, then: None };
@@ -940,6 +941,44 @@ fn granted<'a>(cx: &'a Cx, timestamp: u32) -> Option<(&'a ContinuousEffect, &'st
     Some((e, &cx.cards().get(card).granted_replacements[index as usize]))
 }
 
+/// The card among `id`'s definitions (`source_text_ids`) whose printed effect is number `index`, each definition holding
+/// `count` of them: what `printed_replacement` and `printed_prevention` number through.
+fn printed_card(cx: &Cx, id: ObjectId, index: u8, count: fn(&CardDef) -> usize) -> Option<CardId> {
+    let mut left = usize::from(index);
+    for card in source_text_ids(cx, id) {
+        let n = count(cx.cards().get(card));
+        if left < n {
+            return Some(card);
+        }
+        left -= n;
+    }
+    None
+}
+
+/// The card and the words of the text an effect's hint is written in, as the effect reads them (CR 612.1,
+/// `RequestKind::ChooseReplacement::hint_words`): a static ability's, its source's words, in the card whose text has it;
+/// a resolved effect's, the words it was made with (CR 611.2c), in its card; an entering permanent's own, its words. None
+/// for a hint in a rule's own words - the core's, and a keyword's (`ReplacementDef::by_rule`).
+fn hint_text(cx: &Cx, c: &Candidate) -> Option<(CardId, Words)> {
+    match c.origin {
+        Origin::Printed if !printed_replacement(cx, c.source, c.index).by_rule => {
+            Some((printed_card(cx, c.source, c.index, |d| d.replacements.len())?, Query::words(cx, c.source)))
+        }
+        Origin::Prevention => Some((printed_card(cx, c.source, c.index, |d| d.preventions.len())?, Query::words(cx, c.source))),
+        Origin::Granted(timestamp) | Origin::GrantedPrevention(timestamp) => {
+            let e = cx.s().effects.iter().find(|e| e.timestamp == timestamp)?;
+            match e.kind {
+                EffectKind::Replacement { card, .. } | EffectKind::ReplacementRule { card, .. } | EffectKind::Prevention { card, .. } => {
+                    Some((card, e.words))
+                }
+                _ => None,
+            }
+        }
+        Origin::Enters(card) => Some((card, Query::words(cx, c.source))),
+        _ => None,
+    }
+}
+
 /// What an effect says it does, for the player who orders several (CR 616.1).
 fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
     match c.origin {
@@ -1131,6 +1170,15 @@ fn choose_among(cx: &mut Cx, proposal: &Proposal, found: &[Candidate], parts: &[
             }
             hint.into()
         }).collect(),
+        // The words each hint's text has (CR 612.1), for the hint to be shown in them: looked up only once a text-changing
+        // effect has been made in the game (`GameState::text_changed`), and kept only where one reads other than printed.
+        hint_words: if cx.s().text_changed {
+            let words: Vec<Option<(CardId, Words)>> =
+                sets.iter().map(|&(i, _)| hint_text(cx, &found[i]).filter(|(_, w)| !w.is_printed())).collect();
+            if words.iter().any(Option::is_some) { words } else { Vec::new() }
+        } else {
+            Vec::new()
+        },
         damage: match proposal {
             Proposal::Damage(d) => Some(DamageAbout { source: d.source, to: d.target, amount: d.amount }),
             _ => None,

@@ -1211,7 +1211,10 @@ impl<'a> Projector<'a> {
             _ if whom.is_empty() => String::new(),
             _ => format!(" to {whom}"),
         };
-        Some(format!("{how} that would be dealt{to}{} ({}).", self.effect_until_text(e), card.name))
+        // The damage in its card's words, as the effect was made with them (CR 611.2c, 612.1): Surge of Salvation's "damage
+        // from black and/or red sources".
+        let what = crate::text::changed_text(&format!("{how} that would be dealt{to}"), card, self.game.cards, e.words);
+        Some(format!("{what}{} ({}).", self.effect_until_text(e), card.name))
     }
 
     /// How long an effect lasts, as `viewer` reads it: " this turn", " until your next turn", " until Bot1's next turn", or
@@ -2044,7 +2047,7 @@ impl<'a> Projector<'a> {
                         let def = game.cards.get(card);
                         let Some(rule) = def.granted_replacements.get(index as usize) else { continue };
                         let text = if rule.text.is_empty() {
-                            format!("{}{}", rule.hint, self.effect_until_text(e))
+                            format!("{}{}", crate::text::changed_text(rule.hint, def, game.cards, e.words), self.effect_until_text(e))
                         } else {
                             crate::text::changed_text(rule.text, def, game.cards, e.words)
                         };

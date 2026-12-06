@@ -161,6 +161,8 @@ pub(crate) fn choose_mana_lost_becomes(cx: &mut Cx, player: PlayerId, becomes: &
         life: None,
         sources: theirs.iter().map(|&(_, id)| id).collect(),
         hints: theirs.iter().map(|&(m, _)| becomes_hint(m).into()).collect(),
+        // Each says what the mana becomes, the type its effect made of it already: no words of a text to read it through.
+        hint_words: Vec::new(),
         damage: None,
         turn: false,
         counters: Vec::new(),
@@ -730,6 +732,9 @@ pub(crate) fn attack_sacrifices(cx: &Cx, eligible: &[ObjectId], targets: &[Targe
     let mut out = Vec::new();
     for (source, controller, def, by) in sources(cx, |d| !d.attack_cost_rules.is_empty()) {
         let asker = Asker { instance: None, source, controller, by, spell: false };
+        // The words the rule reads its permanents by (CR 612.1), for its caption (`AttackSacrifice::words`): looked up only
+        // once a text-changing effect has been made in the game (`GameState::text_changed`).
+        let words = if cx.s().text_changed { Query::words(cx, source) } else { Words::NONE };
         for rule in def.attack_cost_rules {
             let Some(p) = rule.cost.permanents else { continue };
             let mut candidates = None;
@@ -737,7 +742,7 @@ pub(crate) fn attack_sacrifices(cx: &Cx, eligible: &[ObjectId], targets: &[Targe
                 for &target in targets {
                     if (rule.applies)(cx, &asker, attacker, target) {
                         let candidates = candidates.get_or_insert_with(|| crate::actions::sacrifice_candidates(cx, active, source, by, &rule.cost)).clone();
-                        out.push(cantrip_state::AttackSacrifice { attacker, target, source, count: p.count, candidates, one: rule.one, many: rule.many });
+                        out.push(cantrip_state::AttackSacrifice { attacker, target, source, count: p.count, candidates, one: rule.one, many: rule.many, words });
                     }
                 }
             }

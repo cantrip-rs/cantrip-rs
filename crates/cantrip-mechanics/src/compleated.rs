@@ -55,11 +55,13 @@ fn two_fewer_for_each(q: &dyn Query, asker: &Asker, proposal: &mut Proposal) {
 }
 
 /// Compleated (CR 702.150a), as a card prints it. A replacement of its own entering counters, which it makes as it is about
-/// to enter from wherever it is (CR 614.12): `own_everywhere`, and asked only of its own entry.
+/// to enter from wherever it is (CR 614.12): `own_everywhere`, and asked only of its own entry. Its hint is the keyword's
+/// words, whose "Phyrexian" is a mana symbol's and no creature type: `by_rule`.
 pub const COMPLEATED: ReplacementDef = replacement(
     ReplacementKind::Counters,
     applies,
     two_fewer_for_each,
     "compleated: it enters with two fewer loyalty counters for each Phyrexian mana symbol paid for with life",
 )
-.own_everywhere();
+.own_everywhere()
+.by_rule();

@@ -970,6 +970,7 @@ pub(crate) fn ask_of(
             life,
             sources,
             hints,
+            hint_words: _,
             damage,
             turn,
             counters,

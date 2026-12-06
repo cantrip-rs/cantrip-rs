@@ -1467,6 +1467,12 @@ impl ReplacementDef {
         assert!(matches!(self.kind, ReplacementKind::Draw), "an ability of a card in a graveyard replaces only draws");
         ReplacementDef { in_graveyard: true, ..self }
     }
+
+    /// Its hint is in a keyword's own words, never changed by a text-changing effect on its card (`ReplacementDef::by_rule`):
+    /// as `Question::by_rule` and `Selection::by_rule` are for a keyword's question and caption.
+    pub const fn by_rule(self) -> ReplacementDef {
+        ReplacementDef { by_rule: true, ..self }
+    }
 }
 
 /// A replacement effect a resolving spell or ability makes for a while (CR 611.2), about the object it was made for.

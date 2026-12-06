@@ -3407,7 +3407,8 @@ pub struct AttackPayment {
     /// Different rule sources remain separate payments.
     pub grouped: bool,
     /// One permanent of the sacrifice, with its article, and several, as the rule names them ("a land", "lands"): how a
-    /// client says what attacking costs.
+    /// client says what attacking costs. In the card's printed words: shown read through the words of its text (CR 612.1,
+    /// `AttackSacrifice::words`), so Leviathan's "an Island" reads "a Swamp" once its Island became Swamp.
     pub one: &'static str,
     pub many: &'static str,
 }

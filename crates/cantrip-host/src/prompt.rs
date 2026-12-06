@@ -904,6 +904,14 @@ fn worded(game: &Game, source: ObjectId, words: Words, text: &str) -> String {
     crate::text::changed_text(text, game.cards.get(game.chars(source).card), game.cards, words)
 }
 
+/// How an attack's permanent cost names its permanents (`AttackSacrifice::one`, `many`) as the text of the permanent asking
+/// it reads now (CR 612.1): read through the words the rule read them by (`AttackSacrifice::words`), so Leviathan's
+/// "Islands" are "Swamps" once its Island became Swamp. As printed in every game no text-changing effect has touched. The
+/// words are text-changing effects', public, on a permanent on the battlefield.
+fn sacrifice_words(game: &Game) -> impl Fn(&AttackSacrifice, &'static str) -> std::borrow::Cow<'static, str> + '_ {
+    move |s, text| if s.words.is_printed() { text.into() } else { worded(game, s.source, s.words, text).into() }
+}
+
 /// The words of a selection rule's parts that have some (`Part::words`: "with total mana value {n} or less", "a Sphinx"), as
 /// the text asking reads them now: each template read through `words` (`worded`) before its number and any card's name are
 /// filled in, so neither is ever changed (CR 612.2).
@@ -1026,12 +1034,13 @@ pub fn with_attack_payment(game: &mut Game, attacks: &[(ObjectId, Target)], verd
     }
 }
 
-/// What the rules make of `attacks` for `request`, a declaration of attackers (`AttackRules::judge`), as the seat with
-/// `handles` sees it; none for any other question.
-pub fn attacks_verdict_of(request: &Request, attacks: &[(ObjectId, Target)], handles: &mut HandleSpace) -> Option<AttackVerdictView> {
+/// What the rules make of `attacks` for `request`, a declaration of attackers in `game` (`AttackRules::judge`), as the seat
+/// with `handles` sees it, the permanents attacks cost named as their text reads now (`sacrifice_words`); none for any other
+/// question.
+pub fn attacks_verdict_of(game: &Game, request: &Request, attacks: &[(ObjectId, Target)], handles: &mut HandleSpace) -> Option<AttackVerdictView> {
     match &request.kind {
         RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, .. } => Some(attack_verdict_view(
-            &requirements.judge(eligible, &attack_targets(players, planeswalkers, battles), costs, attacks, true),
+            &requirements.judge_in(eligible, &attack_targets(players, planeswalkers, battles), costs, attacks, true, &sacrifice_words(game)),
             handles,
         )),
         _ => None,
@@ -1701,7 +1710,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                         cost: if c.cost.is_zero() { String::new() } else { c.cost.to_string() },
                         mana_value: c.cost.mana_value() as i32,
                         generic: wire(c.cost.generic),
-                        nonmana: requirements.nonmana_words(&[(c.attacker, c.target)]),
+                        nonmana: requirements.nonmana_words_in(&[(c.attacker, c.target)], &sacrifice_words(game)),
                         contains_x: c.contains_x(),
                     })
                     .collect(),
@@ -1711,7 +1720,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 most_requirements: wire(requirements.most),
                 suggested: attack_messages(handles, &requirements.suggested),
                 verdict: attack_verdict_view(
-                    &requirements.judge(eligible, &attack_targets(players, planeswalkers, battles), costs, &[], true),
+                    &requirements.judge_in(eligible, &attack_targets(players, planeswalkers, battles), costs, &[], true, &sacrifice_words(game)),
                     handles,
                 ),
                 taken_back: requirements.taken_back,
@@ -1888,7 +1897,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 occurrence_order: true,
             })
         }
-        RequestKind::ChooseReplacement { subject, life, sources, hints, damage, turn, counters, draw, mana } => {
+        RequestKind::ChooseReplacement { subject, life, sources, hints, hint_words, damage, turn, counters, draw, mana } => {
             PromptPayload::ChooseReplacementPromptMessage(ChooseReplacementPrompt {
                 player,
                 subject: subject.map_or(ViewHandle::NONE, |s| source_handle(game, handles, s)),
@@ -1909,7 +1918,17 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                     (None, None) => String::new(),
                 },
                 sources: sources.iter().map(|&s| source_handle(game, handles, s)).collect(),
-                hints: hints.iter().map(|h| h.to_string()).collect(),
+                // Each hint as the text it is written in reads now (CR 612.1): Draconic Visitor's "red Dragon" tokens are
+                // "blue Goblin" ones once its text says so. The words are text-changing effects', public, on the source
+                // the prompt names beside it.
+                hints: hints
+                    .iter()
+                    .enumerate()
+                    .map(|(i, h)| match hint_words.get(i) {
+                        Some(&Some((card, words))) => crate::text::changed_text(h, game.cards.get(card), game.cards, words),
+                        _ => h.to_string(),
+                    })
+                    .collect(),
                 source_names: sources.iter().map(|&s| source_name(game, request.player, s)).collect(),
                 occurrence_order: false,
             })
@@ -2327,7 +2346,7 @@ mod tests {
         assert_eq!(memnites.len(), 2);
         let before = (game.state.mark(), game.log.len(), game.state.clone());
         let check = |game: &mut Game, attacks: &[(ObjectId, Target)]| {
-            let mut verdict = attacks_verdict_of(&request, attacks, &mut HandleSpace::new()).expect("a verdict");
+            let mut verdict = attacks_verdict_of(game, &request, attacks, &mut HandleSpace::new()).expect("a verdict");
             with_attack_payment(game, attacks, &mut verdict);
             (verdict.complete, verdict.payable, verdict.can_pay_x_costs)
         };
@@ -2350,7 +2369,7 @@ mod tests {
         let bot2 = Target::Player(players[0]);
         let memnites = eligible_named(&game, &request, "Memnite");
         let check = |game: &mut Game, request: &Request, attacks: &[(ObjectId, Target)]| {
-            let mut verdict = attacks_verdict_of(request, attacks, &mut HandleSpace::new()).expect("a verdict");
+            let mut verdict = attacks_verdict_of(game, request, attacks, &mut HandleSpace::new()).expect("a verdict");
             with_attack_payment(game, attacks, &mut verdict);
             (verdict.payable, verdict.unjudged, verdict.can_pay_costs)
         };
@@ -2371,7 +2390,7 @@ mod tests {
         let bot2 = Target::Player(players[0]);
         let (elves, esika) = (eligible_named(&game, &request, "Llanowar Elves")[0], eligible_named(&game, &request, "Esika, God of the Tree")[0]);
         let check = |game: &mut Game, attacks: &[(ObjectId, Target)]| {
-            let mut verdict = attacks_verdict_of(&request, attacks, &mut HandleSpace::new()).expect("a verdict");
+            let mut verdict = attacks_verdict_of(game, &request, attacks, &mut HandleSpace::new()).expect("a verdict");
             with_attack_payment(game, attacks, &mut verdict);
             (verdict.payable, verdict.can_pay_costs)
         };
@@ -3094,7 +3113,7 @@ mod tests {
         let player = game.state.seats().next().unwrap();
         let request = Request { id: 1, player, may_cancel: false, words: None, kind: RequestKind::ChooseReplacement {
             subject: None, life: None, sources: vec![hand[0], hand[0]],
-            hints: vec!["draw instead (value: 1)".into(), "draw instead (value: 3)".into()],
+            hints: vec!["draw instead (value: 1)".into(), "draw instead (value: 3)".into()], hint_words: Vec::new(),
             damage: None, turn: false, counters: Vec::new(), draw: true, mana: false,
         }};
         let (payload, _) = prompt(&game, &request, &mut HandleSpace::new()).unwrap();
@@ -3122,6 +3141,7 @@ mod tests {
                     life: None,
                     sources: vec![elves],
                     hints: vec!["you skip this turn".into()],
+                    hint_words: Vec::new(),
                     damage: None,
                     turn: true,
                     counters: Vec::new(),

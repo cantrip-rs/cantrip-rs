@@ -2,7 +2,9 @@
 //! words of that text as it asks (`Request::words`) - a resolving ability's own text as it was put on the stack (CR 113.7a),
 //! so a text change made in response leaves the question as the ability will act - and the prompt reads the question, its
 //! detail and its buttons through them. A question in a rule's own words (`Question::by_rule`) is never changed. #3826: so
-//! does a search's or a choice's caption (`Selection::kind`) and a target slot's label (`TargetSpec::label`).
+//! does a search's or a choice's caption (`Selection::kind`) and a target slot's label (`TargetSpec::label`). #3846: so do
+//! the permanents an attack costs (`AttackPayment::one`, `many`) and a replacement effect's hint (`ReplacementDef::hint`),
+//! each in the words of the text it comes from.
 
 use cantrip_engine::*;
 use cantrip_host::handles::HandleSpace;
@@ -361,4 +363,274 @@ fn words_are_looked_up_once_a_text_change_has_been_made_and_kept_after_it_ends()
     assert!(g.state.text_changed);
     let r = g.pending().cloned().expect("the second search");
     assert_eq!(r.words().subtype(Subtype::Elf), Subtype::Goblin);
+}
+
+/// "A green Elf" as this rule's source's text names it now (CR 612.1).
+fn green_elf(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    let words = q.words(asker.source);
+    q.chars(id).has_subtype(words.subtype(Subtype::Elf)) && q.chars(id).colors.has(words.color(Color::Green))
+}
+
+fn this_attacks(_: &dyn Query, asker: &Asker, attacker: ObjectId, _: Target) -> bool {
+    attacker == asker.source
+}
+
+/// "This creature can't attack unless you sacrifice a green Elf" (Leviathan's cost, CR 508.1h, worded with a creature type
+/// and a color word).
+static TAXED: CardDef = CardDef {
+    name: "Worded Attack Taxed",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    attack_cost_rules: &[AttackPayment { applies: this_attacks, cost: Cost::sacrifice(1, green_elf), grouped: false, one: "a green Elf", many: "green Elves" }],
+    ..CardDef::BLANK
+};
+
+/// A game at its first declaration of attackers, the Taxed able to attack and `change` made to its text first (none for
+/// printed words): the request and its prompt.
+fn at_the_attack(change: Option<(Word, Word)>) -> (Game, Request, DeclareAttackersPrompt, ObjectId) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &TAXED])));
+    let deck = || vec![table.id_of(&FILLER); 20];
+    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    g.state.update_player(YOU, |p| p.turn_began = 1);
+    let taxed = g.state.push_obj(Obj::new(g.cards.id_of(&TAXED), YOU, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, taxed);
+    if let Some((from, to)) = change {
+        self::change(&mut g, taxed, from, to);
+    }
+    let (r, p) = first_question(&mut g, taxed, &[]);
+    let PromptPayload::DeclareAttackersPromptMessage(p) = p else { panic!("a declaration of attackers: {p:?}") };
+    (g, r, p, taxed)
+}
+
+/// #3846: what an attack costs in permanents is worded as printed (`AttackPayment::one`, `many`) and shown read through the
+/// words its rule read them by (`AttackSacrifice::words`, captured as the declaration is asked): the cost listed on the
+/// prompt, the verdict on a declaration and why it can't be paid. Printed words capture nothing.
+#[test]
+fn an_attack_cost_says_the_permanents_its_text_names_now() {
+    let sacrificed = |r: &Request| match &r.kind {
+        RequestKind::DeclareAttackers { requirements, .. } => requirements.sacrifices.iter().map(|s| s.words).collect::<Vec<_>>(),
+        other => panic!("{other:?}"),
+    };
+    for (change, one) in [
+        (None, "a green Elf"),
+        (Some((Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin))), "a green Goblin"),
+        (Some((Word::Color(Color::Green), Word::Color(Color::Blue))), "a blue Elf"),
+    ] {
+        let (g, r, p, taxed) = at_the_attack(change);
+        assert_eq!(sacrificed(&r).iter().all(Words::is_printed), change.is_none(), "words captured only under a text change");
+        assert_eq!(p.costs.iter().map(|c| c.nonmana.as_str()).collect::<Vec<_>>(), [format!("sacrifice {one}")]);
+        let RequestKind::DeclareAttackers { players, .. } = &r.kind else { unreachable!() };
+        let attack = [(taxed, Target::Player(players[0]))];
+        let verdict = cantrip_host::prompt::attacks_verdict_of(&g, &r, &attack, &mut HandleSpace::new()).expect("a verdict");
+        assert_eq!(verdict.nonmana, format!("sacrifice {one}"));
+        assert_eq!(verdict.issue.map(|i| i.words), Some(format!("can't attack: the cost to sacrifice {one} for it can't be paid")));
+    }
+}
+
+/// "If you would draw a card, ... instead" (CR 614.1a), its hint worded by its card (`ReplacementDef::hint`).
+static HINTED: CardDef = CardDef {
+    name: "Worded Hint Elf Drawer",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::Draw, cantrip_mechanics::replacements::you_would_draw_a_card, cantrip_mechanics::replacements::instead_of_drawing, "draws nothing, a green Elf says instead")],
+    ..CardDef::BLANK
+};
+
+/// The same, its hint in a keyword's own words (`ReplacementDef::by_rule`).
+static BY_RULE: CardDef = CardDef {
+    name: "Worded Hint Rule",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::Draw, cantrip_mechanics::replacements::you_would_draw_a_card, cantrip_mechanics::replacements::instead_of_drawing, "an Elf rule: draws nothing instead").by_rule()],
+    ..CardDef::BLANK
+};
+
+fn draw_one(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    cantrip_mechanics::effects::draw(g, item, 1)?;
+    Ok(())
+}
+
+fn applies_to_your_draw(_: &dyn Query, asker: &Asker, _: ObjectId, p: &Proposal) -> bool {
+    matches!(p, Proposal::Draw(d) if d.player == asker.controller)
+}
+
+fn instead(_: &dyn Query, _: &Asker, _: ObjectId, p: &mut Proposal) {
+    if let Proposal::Draw(d) = p {
+        d.replaced = true;
+    }
+}
+
+/// "{0}: Until end of turn, if you would draw a card, draw nothing instead." (a resolved effect, CR 611.2), and "{0}: Draw a
+/// card."
+fn shield(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let kind = EffectKind::Replacement { card: item.ability.card, index: 0, to: Target::None, into: Target::None, value: 0 };
+    g.add_effect(item.object, item.object, kind, Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "{0}: Prevent all damage from green Elves that would be dealt to this artifact this turn." (CR 615, 611.2)
+fn ward_off(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let kind = EffectKind::Prevention { card: item.ability.card, index: 0, to: Target::Object(item.object), shield: Shield::All };
+    g.add_effect(item.object, item.object, kind, Duration::EndOfTurn);
+    Ok(())
+}
+
+static GRANTER: CardDef = CardDef {
+    name: "Worded Hint Granter",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        ability(Cost::NONE, shield, "{0}: Until end of turn, if you would draw a card, a green Elf says you draw nothing instead."),
+        ability(Cost::NONE, draw_one, "{0}: Draw a card."),
+        ability(Cost::NONE, ward_off, "{0}: Prevent all damage from green Elves that would be dealt to this artifact this turn."),
+    ],
+    granted_replacements: &[granted_replacement(ReplacementKind::Draw, applies_to_your_draw, instead, "draws nothing, a green Elf says instead")],
+    granted_preventions: &[GrantedPreventionDef { damage: "damage from green Elves", ..cantrip_mechanics::prevention::ANY_DAMAGE }],
+    ..CardDef::BLANK
+};
+
+/// Elf becomes Goblin in the Granter's text for as long as this artifact is on the battlefield (CR 611.2b, 612.1).
+fn evolve_the_granter(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let granter = g.state().battlefield().iter().copied().find(|&id| g.chars(id).name == GRANTER.name).expect("the Granter");
+    cantrip_mechanics::text_change::change(g, item.object, granter, (Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin)), Duration::WhileSourceOnBattlefield);
+    Ok(())
+}
+
+static GRANTER_CHANGER: CardDef = CardDef {
+    name: "Worded Hint Changer",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        ability(Cost::NONE, evolve_the_granter, "{0}: Change the Granter's text by replacing all instances of Elf with Goblin for as long as this artifact remains on the battlefield."),
+        ability(SACRIFICE_THIS, nothing, "Sacrifice this artifact: Nothing."),
+    ],
+    ..CardDef::BLANK
+};
+
+/// A game with the Granter and `others` on the battlefield: each one's id, the Granter first.
+fn with_hints(others: &[&'static CardDef]) -> (Game, Vec<ObjectId>) {
+    let mut cards: Vec<&'static CardDef> = vec![&FILLER, &GRANTER];
+    cards.extend(others);
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new(cards.clone())));
+    let deck = || vec![table.id_of(&FILLER); 20];
+    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    g.state.update_player(YOU, |p| p.turn_began = 1);
+    let ids = cards[1..]
+        .iter()
+        .map(|&def| {
+            let id = g.state.push_obj(Obj::new(g.cards.id_of(def), YOU, Zone::BATTLEFIELD));
+            g.state.zone_push(Zone::BATTLEFIELD, id);
+            id
+        })
+        .collect();
+    (g, ids)
+}
+
+/// The hints of the first choice of which replacement effect applies, `acts` taken first (`play`).
+fn hints(g: &mut Game, acts: &[(ObjectId, u8, bool)]) -> (Request, Vec<String>) {
+    let (r, p) = play(g, acts);
+    let PromptPayload::ChooseReplacementPromptMessage(p) = p else { panic!("which replacement applies: {p:?}") };
+    (r, p.hints)
+}
+
+fn hint_words(r: &Request) -> &[Option<(CardId, Words)>] {
+    match &r.kind {
+        RequestKind::ChooseReplacement { hint_words, .. } => hint_words,
+        other => panic!("{other:?}"),
+    }
+}
+
+/// #3846: a replacement effect's hint is worded as printed and shown read through the words of the text it comes from
+/// (`RequestKind::ChooseReplacement::hint_words`, captured as the choice is asked): a static ability's, its source's words
+/// now, under a creature type's change and a color word's; a hint in a keyword's own words never. Printed words capture
+/// nothing.
+#[test]
+fn a_replacement_hint_says_the_words_its_text_has() {
+    for (change, hint) in [
+        (None, "draws nothing, a green Elf says instead"),
+        (Some((Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin))), "draws nothing, a green Goblin says instead"),
+        (Some((Word::Color(Color::Green), Word::Color(Color::Blue))), "draws nothing, a blue Elf says instead"),
+    ] {
+        let (mut g, ids) = with_hints(&[&HINTED, &BY_RULE]);
+        let (granter, hinted, by_rule) = (ids[0], ids[1], ids[2]);
+        if let Some((from, to)) = change {
+            self::change(&mut g, hinted, from, to);
+            self::change(&mut g, by_rule, Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin));
+        }
+        let (r, shown) = hints(&mut g, &[(granter, 1, false)]);
+        assert_eq!(hint_words(&r).is_empty(), change.is_none(), "words captured only under a text change: {:?}", hint_words(&r));
+        assert!(shown.iter().any(|h| h == hint), "{shown:?}");
+        assert!(shown.iter().any(|h| h == "an Elf rule: draws nothing instead"), "a keyword's hint is never changed: {shown:?}");
+    }
+}
+
+/// Activates `object`'s ability `index` on an empty stack and passes until it has resolved and the stack is empty again.
+fn resolve(g: &mut Game, object: ObjectId, index: u8) {
+    let mut acted = false;
+    loop {
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let RequestKind::Priority { options } = &r.kind else { panic!("unexpected {:?}", r.kind) };
+        let answer = if r.player == YOU && g.state.stack.is_empty() {
+            if acted {
+                return;
+            }
+            acted = true;
+            Answer::Act(Action::of(options.iter().find(|o| o.source == Some(object) && o.index == index).expect("offered")))
+        } else {
+            Answer::Pass
+        };
+        g.answer(r.id, r.player, answer).expect("a legal answer");
+    }
+}
+
+/// A resolved effect's hint says the words it was made with (CR 611.2c), whatever its source's text says since: made under
+/// a change that has ended since, it says Goblin; made before a change, Elf.
+#[test]
+fn a_resolved_replacement_hint_keeps_the_words_its_effect_was_made_with() {
+    let granted = |shown: &[String], creature: &str| shown.iter().filter(|h| **h == format!("draws nothing, a green {creature} says instead")).count();
+
+    let (mut g, ids) = with_hints(&[&HINTED, &GRANTER_CHANGER]);
+    let (granter, changer) = (ids[0], ids[2]);
+    resolve(&mut g, changer, 0);
+    resolve(&mut g, granter, 0);
+    resolve(&mut g, granter, 2);
+    resolve(&mut g, changer, 1);
+    assert_eq!(Query::words(&g, granter), Words::NONE, "the change has ended");
+    // The effects shown on the permanent they are about, the replacement by its hint and the prevention by the damage it
+    // prevents, in their words too.
+    let mut handles = HandleSpace::new();
+    let names = ["You".to_string(), "Opponent".to_string()];
+    let empty = std::collections::HashSet::new();
+    let view = cantrip_host::view::player_view(&g, YOU, &mut handles, &names, &[false, false], &empty, &empty, &empty);
+    let on_it = &view.objects.iter().find(|o| o.handle == handles.handle(granter)).expect("the Granter").granted_abilities;
+    assert!(on_it.iter().any(|a| a.text.starts_with("draws nothing, a green Goblin says instead")), "{on_it:?}");
+    assert!(on_it.iter().any(|a| a.text.starts_with("Prevent all damage from green Goblins that would be dealt to it")), "{on_it:?}");
+    let (r, shown) = hints(&mut g, &[(granter, 1, false)]);
+    assert_eq!((granted(&shown, "Goblin"), granted(&shown, "Elf")), (1, 1), "the effect's and the Hinted's own: {shown:?}");
+    assert_eq!(hint_words(&r).iter().filter(|w| w.is_some()).count(), 1, "the effect's words, the Hinted's printed");
+
+    let (mut g, ids) = with_hints(&[&HINTED, &GRANTER_CHANGER]);
+    let (granter, changer) = (ids[0], ids[2]);
+    resolve(&mut g, granter, 0);
+    resolve(&mut g, changer, 0);
+    assert_eq!(Query::words(&g, granter).subtype(Subtype::Elf), Subtype::Goblin, "the Granter's text changed since");
+    let (r, shown) = hints(&mut g, &[(granter, 1, false)]);
+    assert_eq!(granted(&shown, "Elf"), 2, "{shown:?}");
+    assert!(g.state.text_changed && hint_words(&r).is_empty(), "every hint printed: nothing kept");
 }

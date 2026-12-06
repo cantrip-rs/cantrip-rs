@@ -79,9 +79,26 @@ pub struct AttackSacrifice {
     pub count: u32,
     /// The permanents that may pay it, as the declaration is asked.
     pub candidates: Vec<ObjectId>,
-    /// One permanent of it, with its article ("a land"), and several ("lands"), as the rule names them.
+    /// One permanent of it, with its article ("a land"), and several ("lands"), as the rule names them in its card's printed
+    /// words.
     pub one: &'static str,
     pub many: &'static str,
+    /// The words of `source`'s text as the rule read them when the declaration was asked (CR 612.1): what `one` and `many`
+    /// read as there (Leviathan's "Islands" once its Island became Swamp), for whoever shows them (`AttackRules::judge_in`).
+    /// Printed in every game no text-changing effect has touched (`GameState::text_changed`).
+    pub words: crate::Words,
+}
+
+/// How an attack's permanent cost names its permanents where it is shown: `AttackSacrifice::one` or `many`, read through
+/// that part's words (`AttackSacrifice::words`) by whoever renders text. `AttackSacrifice::as_printed` leaves them as the
+/// card printed them.
+pub type SacrificeWords<'a> = &'a dyn Fn(&AttackSacrifice, &'static str) -> std::borrow::Cow<'static, str>;
+
+impl AttackSacrifice {
+    /// `SacrificeWords` that leaves a part's words as printed: the rules' own reading, where nothing is shown.
+    pub fn as_printed(&self, text: &'static str) -> std::borrow::Cow<'static, str> {
+        std::borrow::Cow::Borrowed(text)
+    }
 }
 
 /// What the rules make of a declaration of attackers.
@@ -174,16 +191,22 @@ impl AttackRules {
     /// What `attacks` cost besides mana, in words: "sacrifice a land", "sacrifice 3 lands", each kind of permanent once and
     /// added up, joined by "and"; empty when nothing.
     pub fn nonmana_words(&self, attacks: &[(ObjectId, Target)]) -> String {
-        let mut kinds: Vec<(&'static str, &'static str, u32)> = Vec::new();
+        self.nonmana_words_in(attacks, &AttackSacrifice::as_printed)
+    }
+
+    /// `nonmana_words`, each part's permanents named as `read` has them (`SacrificeWords`): a kind is the words it reads as.
+    pub fn nonmana_words_in(&self, attacks: &[(ObjectId, Target)], read: SacrificeWords) -> String {
+        let mut kinds: Vec<(std::borrow::Cow<'static, str>, std::borrow::Cow<'static, str>, u32)> = Vec::new();
         for s in self.sacrifices.iter().filter(|s| attacks.contains(&(s.attacker, s.target))) {
-            match kinds.iter_mut().find(|k| k.0 == s.one && k.1 == s.many) {
+            let (one, many) = (read(s, s.one), read(s, s.many));
+            match kinds.iter_mut().find(|k| k.0 == one && k.1 == many) {
                 Some(k) => k.2 += s.count,
-                None => kinds.push((s.one, s.many, s.count)),
+                None => kinds.push((one, many, s.count)),
             }
         }
         kinds
             .iter()
-            .map(|&(one, many, n)| if n == 1 { format!("sacrifice {one}") } else { format!("sacrifice {n} {many}") })
+            .map(|(one, many, n)| if *n == 1 { format!("sacrifice {one}") } else { format!("sacrifice {n} {many}") })
             .collect::<Vec<_>>()
             .join(" and ")
     }
@@ -384,13 +407,14 @@ impl AttackRules {
         costs: &[AttackCost],
         attacks: &[(ObjectId, Target)],
         addable: bool,
+        read: SacrificeWords,
     ) -> AttackVerdict {
         let mut base = self.clone();
         base.groups.clear();
         // Base restrictions remain authoritative; group requirements need the
         // exact group solver, rather than the ordinary assignment relaxation.
         base.most = 0;
-        let mut verdict = base.judge(eligible, targets, costs, attacks, false);
+        let mut verdict = base.judge_in(eligible, targets, costs, attacks, false, read);
         let has = |id| attacks.iter().any(|p| p.0 == id);
         let broken = self.groups.iter().find(|g| !g.allows(has));
         if verdict.issue.is_none() {
@@ -429,7 +453,13 @@ impl AttackRules {
     /// What the rules make of `attacks`, a declaration of `eligible` creatures attacking among `targets`, with what attacks
     /// cost (CR 508.1a-d); with `addable`, which attacks may be added on the way to a legal one too.
     pub fn judge(&self, eligible: &[ObjectId], targets: &[Target], costs: &[AttackCost], attacks: &[(ObjectId, Target)], addable: bool) -> AttackVerdict {
-        if !self.groups.is_empty() { return self.judge_groups(eligible, targets, costs, attacks, addable); }
+        self.judge_in(eligible, targets, costs, attacks, addable, &AttackSacrifice::as_printed)
+    }
+
+    /// `judge`, with what the verdict says of the permanents attacks cost - its `nonmana` and why a declaration can't be
+    /// paid - named as `read` has them (`SacrificeWords`): as the text asking reads them now, where a client is shown it.
+    pub fn judge_in(&self, eligible: &[ObjectId], targets: &[Target], costs: &[AttackCost], attacks: &[(ObjectId, Target)], addable: bool, read: SacrificeWords) -> AttackVerdict {
+        if !self.groups.is_empty() { return self.judge_groups(eligible, targets, costs, attacks, addable, read); }
         let issue = |creature, words: &str, other, rule| Some(AttackIssue { creature, words: words.to_string(), other, rule });
         let mut found = None;
         let mut mendable = true;
@@ -462,7 +492,7 @@ impl AttackRules {
         if found.is_none()
             && let Some(creature) = self.unpaid(attacks)
         {
-            let one = self.sacrifice_slots(attacks).find(|s| s.attacker == creature).map_or("a permanent", |s| s.one);
+            let one = self.sacrifice_slots(attacks).find(|s| s.attacker == creature).map_or("a permanent".into(), |s| read(s, s.one));
             found = issue(creature, &format!("can't attack: the cost to sacrifice {one} for it can't be paid"), None, "508.1j");
             mendable = false;
         }
@@ -568,7 +598,7 @@ impl AttackRules {
         }
         // Permanents to sacrifice are room the attacks share, as a cap is: two attacks addable alone may not be payable together.
         let free = self.most == 0 && !self.capped(targets) && self.sacrifices.is_empty();
-        AttackVerdict { complete, addable, issue: found, cost: AttackCost::total(costs, attacks), nonmana: self.nonmana_words(attacks), free }
+        AttackVerdict { complete, addable, issue: found, cost: AttackCost::total(costs, attacks), nonmana: self.nonmana_words_in(attacks, read), free }
     }
 
     /// The creatures of `eligible` that some legal declaration of attackers costing nothing contains (CR 508.1a-d), in
@@ -902,9 +932,9 @@ mod tests {
     fn permanents_attacks_cost_add_up_and_each_needs_its_own() {
         let at = Target::Player(P2);
         let (l1, l2, island) = (ObjectId(20), ObjectId(21), ObjectId(22));
-        let land = |attacker| AttackSacrifice { attacker, target: at, source: ObjectId(9), count: 1, candidates: vec![l1, l2, island], one: "a land", many: "lands" };
+        let land = |attacker| AttackSacrifice { attacker, target: at, source: ObjectId(9), count: 1, candidates: vec![l1, l2, island], one: "a land", many: "lands", words: crate::Words::NONE };
         let r = AttackRules {
-            sacrifices: vec![land(U), land(V), AttackSacrifice { attacker: V, target: at, source: ObjectId(10), count: 1, candidates: vec![island], one: "an Island", many: "Islands" }],
+            sacrifices: vec![land(U), land(V), AttackSacrifice { attacker: V, target: at, source: ObjectId(10), count: 1, candidates: vec![island], one: "an Island", many: "Islands", words: crate::Words::NONE }],
             ..Default::default()
         };
         assert_eq!(r.nonmana_words(&[(U, at)]), "sacrifice a land");
@@ -912,6 +942,23 @@ mod tests {
         assert_eq!(r.unpaid(&[(U, at), (V, at)]), None, "the Island pays its own part, the other two lands the lands");
         let none = AttackRules { sacrifices: vec![AttackSacrifice { candidates: vec![l1], ..land(U) }, AttackSacrifice { candidates: vec![l1], ..land(V) }], ..Default::default() };
         assert_eq!(none.unpaid(&[(U, at), (V, at)]), Some(V), "one land can't be sacrificed twice");
+
+        // Named as the reader has each part (its text's words, #3846): the Island part read as Swamps is its own kind, and
+        // the cost that can't be paid says so in the words read.
+        let swamps = |s: &AttackSacrifice, text: &'static str| -> std::borrow::Cow<'static, str> {
+            match (s.source, text) {
+                (ObjectId(10), "an Island") => "a Swamp".into(),
+                (ObjectId(10), "Islands") => "Swamps".into(),
+                _ => text.into(),
+            }
+        };
+        assert_eq!(r.nonmana_words_in(&[(U, at), (V, at)], &swamps), "sacrifice 2 lands and sacrifice a Swamp");
+        let twice = AttackRules { sacrifices: vec![AttackSacrifice { count: 2, candidates: vec![island], ..r.sacrifices[2].clone() }], ..Default::default() };
+        assert_eq!(twice.nonmana_words_in(&[(V, at)], &swamps), "sacrifice 2 Swamps");
+        let verdict = twice.judge_in(&[V], &[at], &[], &[(V, at)], false, &swamps);
+        assert_eq!(verdict.issue.map(|i| i.words).as_deref(), Some("can't attack: the cost to sacrifice a Swamp for it can't be paid"));
+        assert_eq!(verdict.nonmana, "sacrifice 2 Swamps");
+        assert_eq!(twice.judge(&[V], &[at], &[], &[(V, at)], false).nonmana, "sacrifice 2 Islands", "printed where nothing reads it");
     }
 
     fn capped(at: Target) -> AttackRules {
@@ -1354,7 +1401,7 @@ mod tests {
         assert_eq!(r.free_attackers(&[U, V], &[b, c], &[tax(U), tax(V)]), vec![U, V]);
         // A sacrifice to attack is a cost too, whatever the permanents to give.
         let sac = AttackRules {
-            sacrifices: vec![AttackSacrifice { attacker: U, target: b, source: ObjectId(20), count: 1, candidates: vec![ObjectId(30)], one: "a land", many: "lands" }],
+            sacrifices: vec![AttackSacrifice { attacker: U, target: b, source: ObjectId(20), count: 1, candidates: vec![ObjectId(30)], one: "a land", many: "lands", words: crate::Words::NONE }],
             ..Default::default()
         };
         let costs = [AttackCost { attacker: U, target: b, cost: ManaCost::ZERO, source: ObjectId(20), contains_x: false }];

@@ -859,7 +859,7 @@ const SKIP_NEXT_TURN_HINT: &str = "you skip this turn";
 /// turn, as it skipped none (CR 614.10a). Nothing is asked when nothing applies.
 fn skip_turn(cx: &mut Cx, player: PlayerId) -> R<bool> {
     let pending = cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipNextTurn(player));
-    let mut optional: Vec<(ObjectId, &'static TurnBeginRule)> = Vec::new();
+    let mut optional: Vec<(ObjectId, &'static TurnBeginRule, CardId)> = Vec::new();
     for id in cx.s().battlefield().to_vec() {
         let obj = cx.s().obj(id);
         if obj.controller != player {
@@ -875,13 +875,13 @@ fn skip_turn(cx: &mut Cx, player: PlayerId) -> R<bool> {
             let asker = Asker { instance: None, source: id, controller: player, by, spell: false };
             for rule in cx.card(card).turn_begin {
                 if (rule.applies)(&*cx, &asker, player) {
-                    optional.push((id, rule));
+                    optional.push((id, rule, card));
                 }
             }
         }
     }
     let Some(at) = pending else {
-        for (id, rule) in optional {
+        for (id, rule, _) in optional {
             if cx.ask_rule(player, RequestKind::May { source: id, purpose: Purpose::Ask(rule.question) })? == Some(Answer::Yes) {
                 // A replacement effect's own doing, its controller's (CR 609.1, 614.10).
                 cx.acting_as(player, |cx| (rule.on_skip)(cx, &Asker { instance: None, source: id, controller: player, by: None, spell: false }))?;
@@ -893,14 +893,24 @@ fn skip_turn(cx: &mut Cx, player: PlayerId) -> R<bool> {
     if !optional.is_empty() {
         let mut sources = vec![cx.s().effects[at].source];
         let mut hints = vec![SKIP_NEXT_TURN_HINT.into()];
-        for &(id, rule) in &optional {
+        for &(id, rule, _) in &optional {
             sources.push(id);
             hints.push(rule.hint.into());
         }
-        let ask = RequestKind::ChooseReplacement { subject: None, life: None, sources, hints, damage: None, turn: true, counters: Vec::new(), draw: false, mana: false };
+        // Each rule's hint in the words of its card's text (CR 612.1), looked up only once a text-changing effect has been
+        // made in the game (`GameState::text_changed`); the skip's own is a rule's.
+        let mut hint_words = Vec::new();
+        if cx.s().text_changed {
+            let changed = |&(id, _, card): &(ObjectId, _, CardId)| Some((card, Query::words(&*cx, id))).filter(|(_, w)| !w.is_printed());
+            hint_words = std::iter::once(None).chain(optional.iter().map(changed)).collect();
+            if hint_words.iter().all(Option::is_none) {
+                hint_words = Vec::new();
+            }
+        }
+        let ask = RequestKind::ChooseReplacement { subject: None, life: None, sources, hints, hint_words, damage: None, turn: true, counters: Vec::new(), draw: false, mana: false };
         if let Some(Answer::Index(i)) = cx.ask_rule(player, ask)?
             && i > 0
-            && let Some(&(id, rule)) = optional.get(i as usize - 1)
+            && let Some(&(id, rule, _)) = optional.get(i as usize - 1)
         {
             // A replacement effect's own doing, its controller's (CR 609.1, 614.10).
             cx.acting_as(player, |cx| (rule.on_skip)(cx, &Asker { instance: None, source: id, controller: player, by: None, spell: false }))?;

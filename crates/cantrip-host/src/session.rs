@@ -854,7 +854,7 @@ impl Session {
             return Err(Rejection::new("IllegalAnswer", format!("request {request_id} is not a declaration of attackers")));
         };
         let space = &mut self.handles[answering(&self.game, &request).index()];
-        let mut verdict = crate::prompt::attacks_verdict_of(&request, &pairs, space)
+        let mut verdict = crate::prompt::attacks_verdict_of(&self.game, &request, &pairs, space)
             .ok_or_else(|| Rejection::new("IllegalAnswer", format!("request {request_id} is not a declaration of attackers")))?;
         // Whether its mana could be paid, read with its attackers tapped (CR 508.1f-j): the answer a seat that keeps its attacks
         // within its mana declares only on.

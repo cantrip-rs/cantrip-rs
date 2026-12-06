@@ -611,6 +611,10 @@ pub struct ReplacementDef {
     /// only on that player's draws: the one kind of event such an ability replaces. Never while the card is on the
     /// battlefield.
     pub in_graveyard: bool,
+    /// Its `hint` is in its keyword's own words, not its card's (`ReplacementDef::by_rule`): a text-changing effect on the
+    /// card never changes it (compleated's "Phyrexian mana symbol"). Every card's own hint is in its card's printed words
+    /// and is shown read through the words of its text (CR 612.1).
+    pub by_rule: bool,
 }
 
 /// Whether a replacement effect a spell or ability made (`EffectKind::Replacement`) replaces this event, judged on the board
@@ -812,6 +816,7 @@ impl ReplacementDef {
         plus: None,
         optional: None,
         in_graveyard: false,
+        by_rule: false,
     };
 
     pub fn applies_to(&self, q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {

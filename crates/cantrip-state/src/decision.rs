@@ -760,7 +760,10 @@ pub enum RequestKind {
     /// event is the beginning of the asked player's turn, which effects would skip (CR 614.10); `counters`, for counters
     /// about to be put on `subject` (CR 122.6), how many of each kind as the effects so far have left them; `draw`, whether
     /// the event is a card the asked player would draw (CR 121.6); mana, whether the event is the asked player losing their
-    /// unspent mana (CR 106.4, 500.5).
+    /// unspent mana (CR 106.4, 500.5). `hint_words`, in the order of `hints`, the card and the words of the text each hint is
+    /// written in, where a text-changing effect changed them (CR 612.1): its source's words as the effect reads them, a
+    /// resolved effect's as it was made; None for a hint in a rule's own words. Empty where every hint reads as printed -
+    /// every game no text-changing effect has touched (`GameState::text_changed`) - so no question pays for them.
     /// Which simultaneous event's replacement choice to make next; `CostPayment` is the full-width occurrence index.
     OrderReplacementOccurrences { occurrences: Vec<ReplacementOccurrence> },
     ChooseReplacement {
@@ -768,6 +771,7 @@ pub enum RequestKind {
         life: Option<i32>,
         sources: Vec<ObjectId>,
         hints: Vec<std::borrow::Cow<'static, str>>,
+        hint_words: Vec<Option<(CardId, Words)>>,
         damage: Option<DamageAbout>,
         turn: bool,
         counters: Vec<(CounterKind, i32)>,

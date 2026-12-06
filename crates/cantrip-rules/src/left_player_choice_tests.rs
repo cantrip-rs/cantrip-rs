@@ -86,6 +86,7 @@ fn a_rules_choice_of_a_player_who_left_is_made_by_the_next_player_in_turn_order(
         life: Some(-1),
         sources: vec![trinket, trinket],
         hints: vec!["".into(), "".into()],
+        hint_words: Vec::new(),
         damage: None,
         turn: false,
         counters: Vec::new(),
