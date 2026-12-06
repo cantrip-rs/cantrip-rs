@@ -1082,6 +1082,29 @@ impl<'s> Run<'s> {
                 continue;
             }
 
+            // A `! Bot1.PayCost` of an "unless pays" question - bare, `X:` or `Times:` - that meets the payment of a cast, an
+            // activation or a cost to attack or block first would judge nothing there: that payment offers no `PayCost` to
+            // refuse, so the refusal would hold whatever the rules say. It fails, saying which form says what it means.
+            if let Some(ScriptStep::Refused { action, line, text }) = self.current()
+                && matches!(action.verb, ScriptVerb::PayCost)
+                && action.named("Delve").is_none()
+                && action.named("Mana").is_none()
+                && request.player == player_of(action.bot)
+                && let RequestKind::PayCosts { source, attackers, blockers, .. } = &request.kind
+            {
+                let who = bot(request.player);
+                let what = if !attackers.is_empty() {
+                    "the cost to attack".to_string()
+                } else if blockers.is_some() {
+                    "the cost to block".to_string()
+                } else {
+                    format!("the cast or activation of {}", self.game.known_name(*source))
+                };
+                return fail(format!(
+                    "line {line}: {text} proves nothing: it judges {who}'s next \"unless pays\" question, but {who} was asked first to pay for {what}, which it does not judge. Write it after that payment, where the spell or ability that asks \"unless pays\" resolves (after the passes that resolve it); to say this payment can't be finished, write `! {who}.PayCost(Mana: short)`"
+                ));
+            }
+
             // A refusal naming a cost operation tests the actual component menu, not an effect's object question.
             if let Some(ScriptStep::Refused { action, line, text }) = self.current()
                 && action.verb == ScriptVerb::Choose && request.player == player_of(action.bot)
