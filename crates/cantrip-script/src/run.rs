@@ -63,6 +63,9 @@ fn fail<T>(message: impl Into<String>) -> R<T> {
 struct Casting<'s> {
     player: PlayerId,
     plan: PayPlan,
+    /// The artifacts and creatures the line's `Convoke:` names still to be tapped, one per question in the order written
+    /// (`Run::convoke`): each named as a target is, `#n` the dump's numbering of the ones so named.
+    convoke: VecDeque<String>,
     /// The line named `Delve:` cards to exile, which `! Bot1.PayCost(Delve: 1)` is asked of once they are.
     delving: bool,
     /// The activation line of an ability that is not a mana ability, its source, and the permanents its `Sacrifice:` keys
@@ -82,7 +85,7 @@ struct Casting<'s> {
 
 impl<'s> Casting<'s> {
     fn new(player: PlayerId, x: Option<u32>, spend: VecDeque<Spend>) -> Self {
-        Casting { player, plan: PayPlan::new(x, spend), delving: false, sacrifice: None, step: None, announced: false, cancelled: false }
+        Casting { player, plan: PayPlan::new(x, spend), convoke: VecDeque::new(), delving: false, sacrifice: None, step: None, announced: false, cancelled: false }
     }
 
     /// `new`, for the payment a line's keys plan.
@@ -108,8 +111,8 @@ impl<'s> Casting<'s> {
                 if key == "X" { "X" } else { "number of kicks" }
             ));
         }
-        if !self.plan.convoke.is_empty() {
-            let names: Vec<&str> = self.plan.convoke.iter().map(String::as_str).collect();
+        if !self.convoke.is_empty() {
+            let names: Vec<&str> = self.convoke.iter().map(String::as_str).collect();
             return Some(format!("line {line}: {text} names Convoke: {}, but the payment never offered to tap {}", step.named("Convoke").unwrap_or_default(), names.join(", ")));
         }
         if self.plan.delve > 0 {
@@ -1635,7 +1638,7 @@ impl<'s> Run<'s> {
                 self.colors = colors_of(step)?.map(|colors| (step, colors));
                 let x = x_of(step)?;
                 let mut casting = Casting::of(step, request.player, x, spend_of(step)?);
-                casting.plan.convoke = names_of(step, "Convoke");
+                casting.convoke = names_of(step, "Convoke");
                 casting.plan.delve = match step.named("Delve") {
                     None => 0,
                     Some(text) => match text.trim().parse::<u32>() {
@@ -1675,7 +1678,7 @@ impl<'s> Run<'s> {
             (RequestKind::UnlessPays { .. }, Some(ActionKind::PayCost)) => {
                 self.end_casting()?;
                 let mut casting = Casting::of(step, request.player, None, spend_of(step)?);
-                casting.plan.convoke = names_of(step, "Convoke");
+                casting.convoke = names_of(step, "Convoke");
                 self.casting = Some(casting);
             }
             // A mana ability activated while paying, or as an effect has the player activate it (CR 117.2e): its `Spend:`
@@ -1701,6 +1704,9 @@ impl<'s> Run<'s> {
     /// Paying from the pool without being told (`AutoPay`): `Spend:` first, then any pool mana that pays what is owed
     /// (`cantrip_engine::pay::auto_pay`).
     fn auto_pay(&mut self, request: &Request) -> R<Option<Answer>> {
+        if let Some(tap) = self.convoke(request)? {
+            return Ok(Some(tap));
+        }
         let mut none = PayPlan::default();
         let plan = match self.casting.as_mut() {
             Some(casting) => &mut casting.plan,
@@ -1714,6 +1720,66 @@ impl<'s> Run<'s> {
             casting.announced = true;
         }
         Ok(answer)
+    }
+
+    /// The artifact or creature the payment in progress taps next, as its line's `Convoke:` names it (CR 702.51a, 702.126a,
+    /// 701.67a), at a payment question that offers tapping one: each name is read as a target's is (`Run::objects`), `#n`
+    /// the nth of that name its controller has on the battlefield in the order the dump lists them (`Goblin Token#2`), a
+    /// bare name the first of that name offered. A name with a comma in it (`Eirdu, Carrier of Dawn`) arrives split at the
+    /// comma: when the piece alone names nothing offered, the pieces after it are joined to it until they do. A name that
+    /// names nothing the payment may tap fails the line.
+    fn convoke(&mut self, request: &Request) -> R<Option<Answer>> {
+        let RequestKind::PayCosts { options, announcing: false, .. } = &request.kind else { return Ok(None) };
+        let Some(casting) = self.casting.as_ref().filter(|c| c.player == request.player && !c.convoke.is_empty()) else { return Ok(None) };
+        let Some(step) = casting.step else { return Ok(None) };
+        let offered: Vec<ObjectId> = options.iter().filter(|o| o.kind == ActionKind::TapToPay).filter_map(|o| o.source).collect();
+        if offered.is_empty() {
+            return Ok(None);
+        }
+        let names = &casting.convoke;
+        let found = (1..=names.len()).find_map(|n| {
+            let spec = names.iter().take(n).map(String::as_str).collect::<Vec<_>>().join(", ");
+            self.objects(step, &spec, &offered).ok().and_then(|ids| ids.first().copied()).map(|id| (n, id))
+        });
+        let Some((used, id)) = found else {
+            let wanted = &names[0];
+            let offered_names: Vec<String> = offered.iter().map(|&id| self.label_on_battlefield(id)).collect();
+            let base = split_copy(wanted).map_or_else(|| wanted.clone(), |(base, _)| base);
+            let holder = request.player;
+            let mine = self.same_named(ZoneKind::Battlefield, &base, holder);
+            let why = match split_copy(wanted) {
+                // An index past the permanents of that name, or one naming a permanent the payment may not tap (tapped already).
+                Some((_, n)) if !mine.is_empty() => format!(
+                    "{} has {} {base} on the battlefield, numbered #1 to #{} in the order the dump lists them, and #{n} {}",
+                    bot(holder),
+                    mine.len(),
+                    mine.len(),
+                    if n > mine.len() { "is none of them".to_string() } else { "is not among what the payment may tap".to_string() }
+                ),
+                _ => "it is not among what the payment may tap".to_string(),
+            };
+            return fail(format!(
+                "line {}: {}: Convoke: {wanted} names nothing to tap: {why}; the payment may tap {}",
+                step.line,
+                step.text,
+                offered_names.join(", ")
+            ));
+        };
+        let option = options.iter().find(|o| o.kind == ActionKind::TapToPay && o.source == Some(id)).expect("an offered source");
+        if let Some(casting) = self.casting.as_mut() {
+            casting.convoke.drain(..used);
+        }
+        Ok(Some(Answer::Act(Action::of(option))))
+    }
+
+    /// A permanent's name as a line or the dump writes it, with `#n` where its controller has more than one of that name.
+    fn label_on_battlefield(&self, id: ObjectId) -> String {
+        let name = self.game.known_name(id).to_string();
+        let same = self.same_named(ZoneKind::Battlefield, &name, self.holder(id));
+        match same.iter().position(|&o| o == id) {
+            Some(at) if same.len() > 1 => format!("{name}#{}", at + 1),
+            _ => name,
+        }
     }
 
     /// The cast or activation in progress is over (its player's next priority, or the end of the game): what its line

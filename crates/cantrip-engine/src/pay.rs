@@ -14,24 +14,18 @@ use crate::*;
 pub type Spend = (Mana, Option<ManaRestriction>, Option<String>, Option<bool>, Option<bool>, Option<bool>, Option<Mana>);
 
 /// What a payment is told to do beyond paying what is owed from the pool: the X or kicker count to announce, the pool
-/// mana to spend first, the creatures Convoke taps (in the order the payment asks, CR 702.51a) and how many cards Delve
-/// exiles from the graveyard, the first offered each time (CR 702.66a).
+/// mana to spend first, and how many cards Delve exiles from the graveyard, the first offered each time (CR 702.66a).
+/// (The creatures a scenario line's `Convoke:` taps are the scenario runner's to name, as its other objects are.)
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PayPlan {
     pub x: Option<u32>,
     pub spend: VecDeque<Spend>,
-    pub convoke: VecDeque<String>,
     pub delve: u32,
 }
 
 impl PayPlan {
     pub fn new(x: Option<u32>, spend: VecDeque<Spend>) -> PayPlan {
-        PayPlan {
-            x,
-            spend,
-            convoke: VecDeque::new(),
-            delve: 0,
-        }
+        PayPlan { x, spend, delve: 0 }
     }
 }
 
@@ -44,8 +38,8 @@ pub fn pays(owed: &ManaCost, mana: Mana) -> bool {
 }
 
 /// One answer towards paying a `PayCosts` request from the pool, as `plan` says (`AutoPay`): the X announced, then
-/// Convoke and Delve, then `Spend:`, then any pool mana that pays what is owed, then confirming. `None` where it has
-/// nothing to answer with (more mana is needed); an error where the plan names what is not offered.
+/// Delve, then `Spend:`, then any pool mana that pays what is owed, then confirming. `None` where it has nothing to answer
+/// with (more mana is needed); an error where the plan names what is not offered.
 pub fn auto_pay(
     game: &Game,
     request: &Request,
@@ -71,44 +65,8 @@ pub fn auto_pay(
         let want = plan.x.map_or(*x, u32::from);
         return Ok((*least..=*most).contains(&want).then_some(Answer::Announce(want)));
     }
-    // Convoke taps the creatures it names, one per question, and Delve exiles that many cards from the graveyard, the
-    // first offered each time: what pays the cost instead of mana (CR 601.2h).
-    if !plan.convoke.is_empty() && options.iter().any(|o| o.kind == ActionKind::TapToPay) {
-        let mut wanted = plan.convoke.pop_front().unwrap();
-        // A name with a comma in it (`Eirdu, Carrier of Dawn`) arrives split at the comma: when the piece alone names no
-        // creature offered, the pieces after it are joined to it until they do.
-        let offered_named = |name: &str| {
-            options.iter().any(|o| {
-                o.kind == ActionKind::TapToPay && o.source.is_some_and(|s| game.known_name(s).eq_ignore_ascii_case(name))
-            })
-        };
-        if !offered_named(&wanted)
-            && let Some(joined) = (1..=plan.convoke.len()).find_map(|n| {
-                let name = std::iter::once(wanted.as_str()).chain(plan.convoke.iter().take(n).map(String::as_str)).collect::<Vec<_>>().join(", ");
-                offered_named(&name).then_some((n, name))
-            })
-        {
-            plan.convoke.drain(..joined.0);
-            wanted = joined.1;
-        }
-        let tap = options.iter().find(|o| {
-            o.kind == ActionKind::TapToPay
-                && o.source
-                    .is_some_and(|s| game.known_name(s).eq_ignore_ascii_case(&wanted))
-        });
-        return match tap {
-            Some(o) => Ok(Some(Answer::Act(Action::of(o)))),
-            None => Err(format!(
-                "Convoke: names {wanted}, but the creatures offered are {:?}",
-                options
-                    .iter()
-                    .filter(|o| o.kind == ActionKind::TapToPay)
-                    .filter_map(|o| o.source)
-                    .map(|s| game.known_name(s))
-                    .collect::<Vec<_>>()
-            )),
-        };
-    }
+    // Delve exiles that many cards from the graveyard, the first offered each time: what pays the cost instead of mana (CR
+    // 601.2h).
     if plan.delve > 0
         && let Some(o) = options.iter().find(|o| o.kind == ActionKind::ExileToPay)
     {

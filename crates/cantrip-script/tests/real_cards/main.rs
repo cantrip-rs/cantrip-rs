@@ -3,6 +3,7 @@
 
 mod combat_counts;
 mod concession;
+mod convoke_indexed;
 mod counter_duration_ends;
 mod demonic_hordes_unsacrificeable;
 mod demonic_pact;

@@ -35,7 +35,7 @@ Bot1.Pass
 [T3 Bot1.Main1]
 Bot1.Battlefield.Plains.Activate
 Bot1.Battlefield.Mox Pearl.Activate
-Bot1.Hand.Clever Concealment.Cast(Convoke: Goblin Token, Goblin Token)
+Bot1.Hand.Clever Concealment.Cast(Convoke: Goblin Token#1, Goblin Token#2)
 Bot1.Target(Goblin Token#1)
 Bot1.Pass
 Bot2.Pass
