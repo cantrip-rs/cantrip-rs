@@ -12,8 +12,11 @@ The changes: a number one more and one less; `<` and `<=`, `>` and `>=` swapped,
 `true` and `false`; a `!` dropped; `+` and `-`; a statement that calls the game left out. Each is built and the card's
 scenarios run (`corpus -- --card`, under `CANTRIP_VERIFY` as the test suite runs them): one that fails is CAUGHT, one
 that passes SURVIVED (a missing expectation - or an equivalent change, which the report names as such when you have read
-it), one that does not compile is skipped. The file is restored after every change and at exit; it should be committed
-or staged first all the same (`git checkout -- <file>` restores it).
+it), one that does not compile is skipped. Each change is made as card-check.py makes a break: the file's text held in
+the ledger folder first, the change written and read back, the file put back - verified, and only while it still holds
+the change - before the next, with the worktree held from first run to last (card-check's hold, which a `run mutate`
+already has). A run killed with a change in the file leaves it for the next card-check call to put back; one that
+cannot put it back, or finds the file changed by another hand, stops (exit 4) and says what to do.
 
 A build holds only the cards the card's scenarios play (the `mutate` profile, with `CANTRIP_CARDS_ONLY` naming them, which
 crates/cantrip-cards/build.rs reads): seconds a change, where a build of every card takes most of a minute. The profile keeps
@@ -246,7 +249,9 @@ def main():
     if not os.path.exists(path):
         sys.exit(f"no file {os.path.relpath(path, ROOT)} (a card of characteristics alone has no code to break)")
     rel = os.path.relpath(path, ROOT).replace("\\", "/")
-    original = open(path, encoding="utf-8", newline="").read()
+    with open(path, "rb") as f:
+        original_bytes = f.read()
+    original = original_bytes.decode("utf-8")
     newline = "\r\n" if "\r\n" in original else "\n"
     lines = original.split(newline)
     found = mutants(lines, parse_lines(args.lines, len(lines)))
@@ -258,6 +263,41 @@ def main():
         print(f"{len(found)} changes")
         return 0
 
+    # The worktree is held from the unchanged run to the last restore (card-check's hold: a `run mutate` already holds
+    # it for us), and a break or mutant a killed run left in it is put back first, or the run refuses.
+    check = card_check()
+    refused = check.check_held("run")
+    if refused:
+        return refused
+    try:
+        release = check.take_worktree(args.card, "mutate", ["mutate"])
+    except check.Busy as busy:
+        holder = busy.args[0]
+        print(f"another card-check run is using this worktree: `{holder.get('command', '?')}` for "
+              f"{holder.get('card', '?')} (pid {holder.get('pid', '?')}), and mutants made beside it would be played "
+              f"with its changes. {check.way_out(holder)}")
+        return 5
+    try:
+        return mutate(args, check, path, rel, original_bytes, lines, newline, found)
+    finally:
+        release()
+
+
+def card_check():
+    """card-check.py, whose held text, verified writes and worktree hold every change a tool writes into the tree goes
+    through: a mutant is a break the machine makes."""
+    if not _card_check:
+        spec = importlib.util.spec_from_file_location("card_check", os.path.join(os.path.dirname(__file__), "card-check.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _card_check.append(module)
+    return _card_check[0]
+
+
+_card_check = []
+
+
+def mutate(args, check, path, rel, original_bytes, lines, newline, found):
     dirty = subprocess.run(["git", "diff", "--quiet", "--", path], cwd=ROOT).returncode != 0
     if dirty:
         print(f"note: {rel} has unstaged changes; it is restored to them after each change")
@@ -279,18 +319,35 @@ def main():
     started = time.time()
     try:
         for i, (n, what, new) in enumerate(found, 1):
-            changed = lines[:n - 1] + [new] + lines[n:]
-            with open(path, "w", encoding="utf-8", newline="") as f:
-                f.write(newline.join(changed))
-            verdict, _ = run_scenarios(args.card, few)
+            # Each mutant as card-check makes a break: the file's text held in the ledger folder first (a run killed
+            # with a mutant in the file leaves it for the next card-check call to put back), the mutant written and
+            # read back, and the file put back - verified - only while it still holds the mutant.
+            mutant = newline.join(lines[:n - 1] + [new] + lines[n:]).encode("utf-8")
+            change = f"card-mutate's change {rel}:{n} {what}"
+            held = check.hold_original(args.card, path, change, original_bytes, mutant)
+            written = check.write_verified(path, mutant) is None
+            verdict = None
+            try:
+                if written:
+                    verdict, _ = run_scenarios(args.card, few)
+            finally:
+                voided = check.put_back(path, original_bytes, mutant, held, change, f"{new.strip()!r} on line {n}",
+                                        written)
+            if not written or voided:
+                raise check.RestoreFailed(
+                    f"MUTANT VOID: {change} " + ("could not be written to the file" if not written else
+                                                 f"was undone while its scenarios ran ({rel} was put back by another "
+                                                 "hand)") + f": {rel} is as it was, and the run stops here - nothing "
+                    "after it was tried. Run it again once nothing else writes the file.")
             results[verdict if verdict in results else "no build"] += 1
             mark = {"caught": "caught", "survived": "SURVIVED", "no build": "no build"}.get(verdict, verdict)
             print(f"[{i}/{len(found)}] {rel}:{n} {what}: {mark}", flush=True)
             if verdict == "survived":
                 survived.append((n, what, new))
+    except check.RestoreFailed as failed:  # the file is left as `put_back` says; no tally, so nothing reads as done
+        print(str(failed), flush=True)
+        return 4
     finally:
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            f.write(original)
         # The corpus binary was last built from a mutant: build it again from the restored file, so a scenario run
         # that uses the binary directly afterwards tests the card as it stands.
         rebuilt = subprocess.run(["cargo", "build", "--profile", PROFILE if few else "cards", "-q", "-p", "cantrip-script", "--bin", "corpus"],

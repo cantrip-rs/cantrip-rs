@@ -202,8 +202,8 @@ author. Every check and every break in the loop below goes through it:
   that one. The ledger file itself is never edited.
 - `break --in` takes any file of the tree, a shared mechanics file included: a decision the card leaves to a shared
   function ("you control" inside a shared search) is broken there, and the card's scenarios must catch it.
-- A broken file is always put back: its text from before the break is kept in `.git/cantrip-card-checks/unrestored/`
-  until the restore reads back right. If it cannot be, the call stops with `RESTORE FAILED`, names the file and where
+- A broken file is always put back: its text from before the break (or a card-mutate mutant, made the same way) is
+  kept in `.git/cantrip-card-checks/unrestored/` until the restore reads back right. If it cannot be, the call stops with `RESTORE FAILED`, names the file and where
   its text is kept, records nothing and exits 4: put the file back before anything else (copy the kept text over it,
   then `card-check.py restore`). A run killed between a break and its restore is caught by the next `card-check.py`
   call in the worktree, whatever it is: it restores the file, or refuses (exit 4) and says what to do. `run`, `break`,

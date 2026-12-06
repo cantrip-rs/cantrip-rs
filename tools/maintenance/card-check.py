@@ -332,6 +332,10 @@ def run_check(name, check):
         return code == 0, "\n".join(out.strip().splitlines()[-4:])
     if check == "mutate":
         code, out = run_tool([sys.executable, os.path.join(HERE, "card-mutate.py"), name])
+        # A card-mutate killed with a mutant in the file (its own child killed, say) is put back now, not at the next
+        # call: its record names a process that has ended. One that cannot be put back fails the check, said.
+        if check_held("restore"):
+            return False, "card-mutate left a mutant in the file that could not be put back: see above\n" + out[-1500:]
         tally = re.search(r"(\d+) caught, (\d+) survived[^\n]*", out)
         survivors = "\n".join(l for l in out.splitlines() if l.startswith("SURVIVED") or l.startswith("    "))
         if not tally:
@@ -770,7 +774,7 @@ def recover(record, held):
                 f"back what belongs, then `card-check.py restore --keep \"{record['file']}\"`")
     error = write_verified(path, original)
     if error:
-        return restore_failed(path, record["what"], held, error)
+        return restore_failed(path, f"the break \"{record['what']}\"", held, error)
     release_original(held)
     print(f"restored {record['file']}: {what} was left in it by a card-check run that stopped before its restore",
           flush=True)
@@ -929,6 +933,34 @@ def cmd_restore(args):
     return 5 if left else 0
 
 
+def put_back(path, original, changed, held, what, detail, written=True):
+    """Puts a file back after a change this call wrote to it (a break, a card-mutate mutant) was played - only while it
+    still holds that change: an edit made to it meanwhile is never written over (the change is void, the file left as
+    it is and its held text kept, and the call stops: RestoreFailed, so every call refuses until `restore --keep`), and
+    a file someone else put back meanwhile means the scenarios may not have played the change at all ("put back": the
+    result is void). None once it is restored; RestoreFailed when it cannot be."""
+    try:
+        with open(path, "rb") as f:
+            now_held = f.read()
+    except OSError:
+        now_held = None
+    if written and now_held == original:
+        release_original(held)
+        return "put back"
+    if written and now_held != changed:
+        rel = os.path.relpath(path, ROOT).replace("\\", "/")
+        raise RestoreFailed(
+            f"BREAK VOID: {path} changed while {what} was played; it is left as it is and nothing was recorded. It may "
+            f"still hold the change ({detail}): its text from before is kept in {held[:-5] + '.original'}. Compare the "
+            f"two, put back what belongs, then `card-check.py restore --keep \"{rel}\"`; card-check refuses to run in "
+            "this worktree until then.")
+    error = write_verified(path, original)
+    if error:
+        raise RestoreFailed(restore_failed(path, what, held, error))
+    release_original(held)
+    return None
+
+
 def make_break(card, path, old, new, what, batch=False, missed=None, asked=()):
     """Makes one break, runs the card's scenarios on it, records the outcome and restores the file - certainly: the
     restore is retried and read back, and if it still fails the call stops (RestoreFailed) with the original kept. One
@@ -956,32 +988,13 @@ def make_break(card, path, old, new, what, batch=False, missed=None, asked=()):
         written = error is None
         result, out = play_few(card) if written else (None, "")
     finally:
-        # Put back only a file that still holds the break: an edit made to it while the break was played is never
-        # written over, and a file someone else put back means the scenarios may not have played the break at all.
         try:
-            with open(path, "rb") as f:
-                now_held = f.read()
-        except OSError:
-            now_held = None
-        if written and now_held == original:
-            voided = "put back"
-            release_original(held)
-        elif written and now_held != broken:
-            voided = "changed"  # the record stays: every call refuses until the file is put right
-        else:
-            error = write_verified(path, original)
-            if error:
-                raise RestoreFailed(restore_failed(path, what, held, error))
-            release_original(held)
-        if not batch and os.path.exists(marker):
-            os.remove(marker)
+            voided = put_back(path, original, broken, held, f"the break \"{what}\"", f"{new!r} where {old!r} was",
+                              written)
+        finally:
+            if not batch and os.path.exists(marker):
+                os.remove(marker)
     rel = os.path.relpath(path, ROOT).replace("\\", "/")
-    if voided == "changed":
-        raise RestoreFailed(
-            f"BREAK VOID: {path} changed while the break \"{what}\" was played; it is left as it is and nothing was "
-            f"recorded. It may still hold the break ({new!r} where {old!r} was): its text from before the break is kept "
-            f"in {held[:-5] + '.original'}. Compare the two, put back what belongs, then `card-check.py restore --keep "
-            f"\"{rel}\"`; card-check refuses to run in this worktree until then.")
     if voided == "put back":
         return not_made(card, rel, *recorded, what, f"{rel} was put back while its scenarios ran, so they may not have "
                         "played the break", missed)

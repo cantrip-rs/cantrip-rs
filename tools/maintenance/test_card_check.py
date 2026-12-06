@@ -602,6 +602,31 @@ class Breaks(unittest.TestCase):
         self.assertEqual([e for _, e in results if e.strip()], [])  # no traceback
         self.assertEqual(len(card_check.load("Alpha")["notes"]), 30)
 
+    def test_run_mutate_puts_back_at_once_a_mutant_its_killed_child_left(self):
+        path = os.path.join(self.tree.name, CARD)
+
+        def killed_child(command):  # card-mutate, killed with a mutant in the card's file
+            with open(path, "rb") as f:
+                original = f.read()
+            mutant = original.replace(b"1", b"2")
+            held = card_check.hold_original("Alpha", path, f"card-mutate's change {CARD}:1 1 to 2", original, mutant)
+            with open(held, encoding="utf-8") as f:
+                record = json.load(f)
+            record["pid"], record["started"] = self.dead_pid(), None
+            with open(held, "w", encoding="utf-8") as f:
+                json.dump(record, f)
+            with open(path, "wb") as f:
+                f.write(mutant)
+            return 1, "[1/3] crates/cantrip-cards/src/cards/alpha.rs:1 1 to 2: "
+        saved = card_check.run_tool
+        self.addCleanup(setattr, card_check, "run_tool", saved)
+        card_check.run_tool = killed_child
+        code, out = self.call("run", "Alpha", "mutate")
+        self.assertEqual(code, 1)
+        self.assertIn(f"restored {CARD}: the break \"card-mutate's change", out)
+        self.assertEqual(self.read(CARD), "fn resolve(g: &mut Game) { g.draw(you, 1); }\n")
+        self.assertEqual(self.held(), [])
+
     def test_a_file_edited_while_its_break_is_played_is_not_written_over(self):
         def edit_then_play(card):
             with open(os.path.join(self.tree.name, SHARED), "a", encoding="utf-8") as f:
