@@ -41,10 +41,9 @@ fn player_tap_any_number_untapped(g: &mut dyn Game, item: &StackItem) -> Result<
     let players: Vec<_> = g.state().apnap().collect();
     let color = g.words(item.object).color(Color::White) as u32;
     let plains = g.words(item.object).subtype(Subtype::Plains) as u32;
-    let creature_kind = ["untapped white creature", "untapped blue creature", "untapped black creature", "untapped red creature", "untapped green creature"][color as usize];
-    let land_names = [(Subtype::Plains, "Plains land"), (Subtype::Island, "Island land"), (Subtype::Swamp, "Swamp land"), (Subtype::Mountain, "Mountain land"), (Subtype::Forest, "Forest land")];
-    let land_type = Subtype::ALL[plains as usize];
-    let land_kind = land_names.iter().find(|(kind, _)| *kind == land_type).map_or(land_type.name(), |(_, name)| *name);
+    // The captions are worded as printed and read through this enchantment's words where they are shown (`Request::words`,
+    // CR 612).
+    let (creature_kind, land_kind) = ("untapped white creature", "Plains land");
     let mut chosen_by_player = Vec::new();
     let mut all_tapped = Vec::new();
     cantrip_mechanics::players::each_in_turn(g, &players, |g, player| {

@@ -19,11 +19,10 @@ fn tapped_blue_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
 /// "At the beginning of each player's upkeep, that player may choose any number of tapped blue creatures they control and pay {U} for each creature chosen this way. If the player does, untap those creatures." (CR 608.2d, 118.12).
 fn upkeep(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = item.subject.player() else { return Ok(()) };
-    let kind = ["tapped white creature", "tapped blue creature", "tapped black creature", "tapped red creature", "tapped green creature"]
-        [g.words(item.object).color(Color::Blue) as usize];
+    // Its "blue" is read through this enchantment's words where it is shown (`Request::words`, CR 612).
     let rule = select::cards(select::ANY_NUMBER)
         .with(select::part(&(tapped_blue_creature as SelectFn), 0, ""))
-        .called(kind);
+        .called("tapped blue creature");
     let among = g.permanents_of(player);
     let chosen = choose::select(g, player, item.object, Purpose::Choose, among, rule)?;
     let price = cost("{U}").mana.times(chosen.len() as u32);

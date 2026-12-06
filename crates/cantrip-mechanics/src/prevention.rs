@@ -351,16 +351,14 @@ const COLORED_SOURCES: [&str; 32] = [
 ];
 
 /// "The next time a [color] source of your choice would deal damage to you this turn, prevent that damage" for the colors
-/// `COLORS`, worded in the question as the text of the ability's source words them now (CR 612: a Circle of Protection: Blue
-/// whose "blue" became "red" asks for a red source): `next_time_source_would_damage_you` over `SOURCE` limited by
-/// `source_of_colors`, choosing none, and making no shield, when no source has those colors. The card lists
-/// `from_chosen_source_of_colors::<COLORS>` first (index 0) in its `granted_preventions`. Circle of Protection: Black and
-/// Blue and Greater Realm of Preservation print it.
+/// `COLORS`, worded in the question as printed and shown as the text of the ability's source words it now (`Request::words`,
+/// CR 612: a Circle of Protection: Blue whose "blue" became "red" asks for a red source): `next_time_source_would_damage_you`
+/// over `SOURCE` limited by `source_of_colors`, choosing none, and making no shield, when no source has those colors. The
+/// card lists `from_chosen_source_of_colors::<COLORS>` first (index 0) in its `granted_preventions`. Circle of Protection:
+/// Black and Blue and Greater Realm of Preservation print it.
 pub fn next_time_source_of_colors_would_damage_you<const COLORS: u8>(g: &mut dyn Game, item: &StackItem) -> Result<Option<ObjectId>, Suspend> {
-    let words = g.words(item.object);
-    let said = Color::ALL.into_iter().filter(|&c| ColorSet(COLORS).has(c)).fold(ColorSet::NONE, |set, c| set.with(words.color(c)));
     let rule = SOURCE
-        .called(COLORED_SOURCES[usize::from(said.0 & 31)])
+        .called(COLORED_SOURCES[usize::from(COLORS & 31)])
         .taking(crate::select::as_many_as_can(1))
         .with(crate::select::part(&(source_of_colors::<COLORS> as SelectFn), 0, ""));
     next_time_source_would_damage_you(g, item, 0, rule)

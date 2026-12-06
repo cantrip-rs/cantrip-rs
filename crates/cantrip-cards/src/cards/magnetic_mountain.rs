@@ -21,16 +21,10 @@ fn tapped_blue_creature(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
 fn upkeep(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = item.subject.player() else { return Ok(()) };
     let among = g.permanents_of(player);
-    let kind = match g.words(item.object).color(Color::Blue) {
-        Color::White => "tapped white creature",
-        Color::Blue => "tapped blue creature",
-        Color::Black => "tapped black creature",
-        Color::Red => "tapped red creature",
-        Color::Green => "tapped green creature",
-    };
+    // Its "blue" is read through this permanent's words where it is shown (`Request::words`, CR 612).
     let rule = select::cards(select::up_to(among.len() as u32))
         .with(select::part(&(tapped_blue_creature as SelectFn), 0, ""))
-        .called(kind);
+        .called("tapped blue creature");
     let chosen = choose::select(g, player, item.object, Purpose::Choose, among, rule)?;
     let paid = !chosen.is_empty()
         && g.may_pay(player, item.object, item.object, Cost::mana(generic(4 * chosen.len() as u32)), &PAY_QUESTION)?;

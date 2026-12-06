@@ -785,10 +785,13 @@ impl RequestKind {
         RequestKind::ChooseCards { source, purpose, cards, rule: Box::new(rule) }
     }
 
-    /// The object whose rules text words this question (`Question`), where a text-changing effect on it changes what the
-    /// question says (CR 612.1): a "you may" or a payment its card words, asked with its source. None for any other, and for
-    /// a question in a rule's own words (`Question::by_rule`). The core captures that text's words as it asks
-    /// (`Request::words`).
+    /// The object whose rules text words this question, where a text-changing effect on it changes what the question says
+    /// (CR 612.1): a "you may" or a payment its card words (`Question`); a choice of cards or a search whose cards the card
+    /// calls something (`Selection::kind`, a part's words, behold's quality, CR 701.4a); a choice of targets its card labels
+    /// (`TargetSpec::label`, the words of its rule of the targets together); craft's materials (`quality`, CR 702.167a) - each
+    /// asked with its source. None for any other: a question in a rule's own words (`Question::by_rule`,
+    /// `Selection::by_rule`, a change of targets' own caption, CR 115.7), and one with no caption its card words. The core
+    /// captures that text's words as it asks (`Request::words`).
     pub fn worded_by(&self) -> Option<ObjectId> {
         match self {
             RequestKind::May { source, purpose: Purpose::Ask(q) | Purpose::AskDamage(q, _) | Purpose::AskMove(q, _) }
@@ -797,6 +800,15 @@ impl RequestKind {
             {
                 Some(*source)
             }
+            // Behold's quality is the cost's, shown where the rule names none (CR 701.4a: "behold a Dragon").
+            RequestKind::ChooseCards { source, purpose, rule, .. } if rule.worded() || (*purpose == Purpose::Behold && !rule.by_rule) => Some(*source),
+            RequestKind::SearchLibrary { source, rule, .. } if rule.worded() => Some(*source),
+            RequestKind::ChooseTarget { source, label, together, replacing: None, .. }
+                if !label.is_empty() || together.as_ref().is_some_and(|p| !p.words.is_empty()) =>
+            {
+                Some(*source)
+            }
+            RequestKind::Craft { source, quality, .. } if !quality.is_empty() => Some(*source),
             _ => None,
         }
     }
@@ -1537,7 +1549,13 @@ impl Part {
 
     /// `words`, with `n` where it says `{n}`, and the name of the card whose id is `n` (`card`) where it says `{card}`.
     pub fn worded(&self, card: &dyn Fn(u32) -> String) -> String {
-        let words = self.words.replace("{n}", &self.n.to_string());
+        self.worded_as(self.words, card)
+    }
+
+    /// `worded` with `words` for the part's own: its words as the text asking it reads them now (CR 612.1), so that only
+    /// the template is read through them and never the number or the card's name filled in.
+    pub fn worded_as(&self, words: &str, card: &dyn Fn(u32) -> String) -> String {
+        let words = words.replace("{n}", &self.n.to_string());
         if words.contains("{card}") { words.replace("{card}", &card(self.n)) } else { words }
     }
 }
@@ -1614,17 +1632,22 @@ impl std::hash::Hash for Parts {
 pub struct Selection {
     pub count: Count,
     /// What the asking card calls the cards that may be chosen when it says more than "card" ("basic land", "nonland"):
-    /// the caption's noun. Empty for "card".
+    /// the caption's noun. Empty for "card". Written in the card's printed words: the question's caption is read through
+    /// the words of the text asking it where it is shown (`Request::words`, CR 612.1), as are its parts' words.
     pub kind: &'static str,
     pub parts: Parts,
     /// The only cards that may be chosen, worked out as the question was asked; `None` for any of the question's cards.
     pub among: Option<Vec<ObjectId>>,
+    /// Whether its caption is in a rule's words - a keyword action's own (amass's Army, CR 701.47a) - and not the rules text
+    /// of the card that asks it: a text-changing effect on that card changes none of them (CR 612.1), so it is never read
+    /// through the card's words (`RequestKind::worded_by`), as `Question::by_rule`.
+    pub by_rule: bool,
 }
 
 impl Selection {
     /// `count` cards, any of the question's.
     pub const fn new(count: Count) -> Selection {
-        Selection { count, kind: "", parts: Parts::Static(&[]), among: None }
+        Selection { count, kind: "", parts: Parts::Static(&[]), among: None, by_rule: false }
     }
 
     /// `count` of `eligible`, from among `cards`: a question asked with its eligible cards listed. An `eligible` that is
@@ -1645,13 +1668,24 @@ impl Selection {
     /// `count` cards with exactly `parts`: how a rule is built in a constant (`&[BASIC_LAND]` is kept for the whole
     /// program).
     pub const fn of(count: Count, parts: &'static [Part]) -> Selection {
-        Selection { count, kind: "", parts: Parts::Static(parts), among: None }
+        Selection { count, kind: "", parts: Parts::Static(parts), among: None, by_rule: false }
     }
 
     /// The same rule, its cards called `kind` ("basic land").
     pub const fn called(mut self, kind: &'static str) -> Selection {
         self.kind = kind;
         self
+    }
+
+    /// The same rule, its caption in a rule's words and not the asking card's (`by_rule`).
+    pub const fn by_rule(mut self) -> Selection {
+        self.by_rule = true;
+        self
+    }
+
+    /// Whether the asking card words anything of its caption: its noun or a part's words (`worded_by`).
+    pub fn worded(&self) -> bool {
+        !self.by_rule && (!self.kind.is_empty() || self.parts().any(|p| !p.words.is_empty()))
     }
 
     /// The same rule, taking `count` cards.
@@ -2144,5 +2178,30 @@ mod size_tests {
         assert_eq!(RequestKind::May { source, purpose: Purpose::Ask(&CARDS) }.worded_by(), Some(source));
         assert_eq!(RequestKind::May { source, purpose: Purpose::Ask(&RULES) }.worded_by(), None);
         assert_eq!(RequestKind::May { source, purpose: Purpose::Optional }.worded_by(), None);
+    }
+
+    /// A choice of cards or a search its card calls something, a target slot its card labels and craft's quality read the
+    /// source's words; one with no caption, one in a rule's words and a change of targets' own caption do not.
+    #[test]
+    fn only_a_caption_its_card_words_reads_its_sources_words() {
+        let source = ObjectId(7);
+        let choose = |rule: Selection, purpose: Purpose| RequestKind::ChooseCards { source, purpose, cards: Vec::new(), rule: Box::new(rule) };
+        let search = |rule: Selection| RequestKind::SearchLibrary { source, library: Vec::new(), rule: Box::new(rule), destination: SearchDestination::Hand, zones: ZoneKinds::NONE };
+        let target = |label: &'static str, replacing: Option<Retargeting>| RequestKind::ChooseTarget {
+            source, purpose: Purpose::Targets, candidates: Vec::new(), optional: false, least: 1, count: 1, any_number: false,
+            label, slot_player: None, together: None, replacing, ability: None,
+        };
+        let any = Selection::new(Count::UpTo(1));
+        assert_eq!(choose(any.clone().called("Elf"), Purpose::Choose).worded_by(), Some(source));
+        assert_eq!(choose(any.clone(), Purpose::Choose).worded_by(), None);
+        assert_eq!(choose(any.clone(), Purpose::Behold).worded_by(), Some(source), "behold's quality is the cost's");
+        assert_eq!(choose(any.clone().called("Army").by_rule(), Purpose::Choose).worded_by(), None);
+        assert_eq!(search(any.clone().called("basic Plains")).worded_by(), Some(source));
+        assert_eq!(search(any.clone()).worded_by(), None);
+        assert_eq!(target("Dinosaur you control to deal damage equal to its power", None).worded_by(), Some(source));
+        assert_eq!(target("", None).worded_by(), None);
+        let replacing = Retargeting { index: 0, current: Target::None, copy: None };
+        assert_eq!(target("Choose a new target or none to keep the current one.", Some(replacing)).worded_by(), None);
+        assert_eq!(RequestKind::Craft { source, cards: Vec::new(), minimum: 1, maximum: 1, quality: "Dinosaur" }.worded_by(), Some(source));
     }
 }

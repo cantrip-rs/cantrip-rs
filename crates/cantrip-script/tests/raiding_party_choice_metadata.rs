@@ -1,13 +1,17 @@
-//! Choice captions describe the restrictions, including the ability's text changes.
+//! Choice captions describe the restrictions, including the ability's text changes: the caption is worded as printed and
+//! shown through the words the core captured of the text asking (`Request::words`, CR 612.1), with the Oracle text's renderer.
 use cantrip_engine::*;
 use cantrip_script::{GameScript, run};
 
 fn choice(text: &str) -> (Purpose, Count, String, Vec<String>) {
     let script = GameScript::parse(text, "raiding-party-choice").unwrap();
     let result = run(&script).map_err(|f| f.report).unwrap();
-    let request = result.game.pending().expect("choice");
-    let RequestKind::ChooseCards { purpose, rule, .. } = &request.kind else { panic!("expected card choice") };
-    (*purpose, rule.count, rule.kind.to_string(), rule.words(&|_| String::new()))
+    let game = &result.game;
+    let request = game.pending().expect("choice");
+    let RequestKind::ChooseCards { purpose, rule, source, .. } = &request.kind else { panic!("expected card choice") };
+    let card = game.cards.get(game.chars(*source).card);
+    let shown = |text: &str| cantrip_engine::text::changed_text(text, card, game.cards, request.words());
+    (*purpose, rule.count, shown(rule.kind), rule.parts().filter(|p| !p.words.is_empty()).map(|p| p.worded_as(&shown(p.words), &|_| String::new())).collect())
 }
 
 #[test]

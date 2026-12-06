@@ -904,6 +904,14 @@ fn worded(game: &Game, source: ObjectId, words: Words, text: &str) -> String {
     crate::text::changed_text(text, game.cards.get(game.chars(source).card), game.cards, words)
 }
 
+/// The words of a selection rule's parts that have some (`Part::words`: "with total mana value {n} or less", "a Sphinx"), as
+/// the text asking reads them now: each template read through `words` (`worded`) before its number and any card's name are
+/// filled in, so neither is ever changed (CR 612.2).
+fn rule_words<'a>(game: &Game, source: ObjectId, words: Words, parts: impl Iterator<Item = &'a Part>) -> Vec<String> {
+    let card = |id: u32| game.cards.get(CardId(id as u16)).name.to_string();
+    parts.filter(|p| !p.words.is_empty()).map(|p| p.worded_as(&worded(game, source, words, p.words), &card)).collect()
+}
+
 /// Damage that replacement effects are about to change, in words for the player who orders them (CR 616.1): how much,
 /// from what and to whom as the effects applied so far have left it ("3 damage from Lightning Bolt to you").
 fn damage_words(game: &Game, asked: PlayerId, d: DamageAbout) -> String {
@@ -1248,16 +1256,16 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 cards: cards.iter().map(|&id| offered_handle(game, handles, id)).collect(),
                 count: count_shown(rule.count, &verdict),
                 count_kind: count_kind_view(rule.count),
-                words: rule.words(&|id| game.cards.get(CardId(id as u16)).name.to_string()),
+                words: rule_words(game, *source, request.words(), rule.parts()),
                 mana_values: if tally.is_some() { cards.iter().map(|&c| wire(game.mana_value(c))).collect() } else { Vec::new() },
                 maximum_total_mana_value: tally.map(wire),
                 // Blight (CR 701.68a) is a creature you control; behold (CR 701.4a) names its quality ("Dragon"): the
-                // client says so in its caption. Any other choice is worded as the asking card words it ("nonland"), if it does.
+                // client says so in its caption. Any other choice is worded as the asking card words it ("nonland"), if it does,
+                // in the words that text has now (`worded`).
                 kind: match purpose {
                     Purpose::Blight => "creature".into(),
-                    Purpose::Behold if !kind.is_empty() => (*kind).to_string(),
-                    Purpose::Behold => beheld_quality(game, *source).into(),
-                    _ => (*kind).to_string(),
+                    Purpose::Behold if kind.is_empty() => worded(game, *source, request.words(), beheld_quality(game, *source)),
+                    _ => worded(game, *source, request.words(), kind),
                 },
                 maximum_mana_value: match purpose {
                     Purpose::CastCopyFreeWithin(left) => i32::from(*left),
@@ -1344,7 +1352,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 count: wire(*maximum),
                 count_kind: if minimum < maximum { CountKindView::UpTo } else { CountKindView::Exactly },
                 minimum: if minimum < maximum { wire(*minimum) } else { 0 },
-                kind: (*quality).to_string(),
+                kind: worded(game, *source, request.words(), quality),
                 ..Default::default()
             })
         }
@@ -1363,7 +1371,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             // Each candidate the wire can carry, with its mana value when the targets are limited to a total of them.
             let sent: Vec<(TargetMessage, i32)> = candidates.iter().filter_map(|t| target_message(handles, *t).map(|m| (m, value(t)))).collect();
             // The rule's words and its verdict on none chosen; every other selection is asked of the host (`Check`).
-            let words = together.as_slice().iter().filter(|p| !p.words.is_empty()).map(|p| p.worded(&|id| game.cards.get(CardId(id as u16)).name.to_string())).collect();
+            let words = rule_words(game, *source, request.words(), together.as_slice().iter());
             let verdict = if together.is_none() { None } else { Some(verdict_view(game, request, handles)) };
             PromptPayload::ChooseTargetPromptMessage(ChooseTargetPrompt {
                 player,
@@ -1375,7 +1383,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                         let named = if named.is_empty() { "an ability or unavailable target" } else { &named };
                         format!("Target {} ({named}). {label}", replacing.index + 1)
                     }
-                    None => (*label).to_string(),
+                    // What the slot is for, as its card labels it in the words that text has now (`worded`).
+                    None => worded(game, *source, request.words(), label),
                 },
                 // A copy being made is not what `Source` names (CR 707.10c): the client words its targets as the copy's.
                 copy_of: match replacing.and_then(|r| r.copy) {
@@ -1820,7 +1829,6 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
             })
         }
         RequestKind::SearchLibrary { source, library, rule, destination, zones } => {
-            let _ = source;
             // Whose library it is: the cards in it are all its owner's.
             let owner = library.first().map_or(request.player, |c| game.state.obj(*c).owner);
             let verdict = verdict_view(game, request, handles);
@@ -1828,8 +1836,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 player,
                 count: count_shown(rule.count, &verdict),
                 count_kind: count_kind_view(rule.count),
-                kind: rule.kind.to_string(),
-                words: rule.words(&|id| game.cards.get(CardId(id as u16)).name.to_string()),
+                kind: worded(game, *source, request.words(), rule.kind),
+                words: rule_words(game, *source, request.words(), rule.parts()),
                 verdict,
                 library: handles_of(handles, library),
                 destination: match destination {
@@ -3271,6 +3279,74 @@ mod tests {
         // A creature type of the front face's own text still changes: Emet-Selch is an Elder Wizard, and nothing in its
         // text is one; Lys Alana's Elf is (`a_worded_question_reads_through_the_words_of_the_text_asking_it`).
         assert_eq!(caption(4, Subtype::Wizard, "transform Emet-Selch?"), "transform Emet-Selch?");
+    }
+
+    fn any_card(_: &dyn Query, choice: &cantrip_engine::select::Choice, _: u32) -> cantrip_engine::select::Verdict {
+        cantrip_engine::select::Verdict::each(choice, |_| true)
+    }
+
+    /// #3826: what a search or a choice of cards is "of" (`Selection::kind`, its parts' words) and what a target slot is for
+    /// (`TargetSpec::label`, its rule's words) read through the words the core captured of the text asking (`Request::words`,
+    /// CR 612.1) - a creature type, a basic land type, a color word and a "non" color - with the article agreeing; a card's
+    /// name filled into a part's words is never changed (CR 612.2). Printed words leave each as printed.
+    #[test]
+    fn a_search_a_choice_and_a_target_label_read_through_the_words_of_the_text_asking() {
+        use cantrip_engine::select::{SelectFn, part};
+        let (game, hand) = game_with(&["Forest", "Llanowar Elves"]);
+        let (source, seat) = (hand[0], game.state.seats().next().expect("a seat"));
+        let elves = game.cards.get(game.chars(hand[1]).card);
+        let named = part(&(any_card as SelectFn), u32::from(game.cards.id_of(elves).0), "an Elf or a card named {card}");
+        let rule = |kind: &'static str| Selection::new(Count::UpTo(1)).with(named).called(kind);
+        let request = |kind: RequestKind, words: Words| Request {
+            id: 1, player: seat, may_cancel: false, words: (!words.is_printed()).then(|| Box::new(words)), kind,
+        };
+        let search = |kind: &'static str, words: Words| {
+            let kind = RequestKind::SearchLibrary { source, library: hand.clone(), rule: Box::new(rule(kind)), destination: SearchDestination::Hand, zones: ZoneKinds::of(&[ZoneKind::Library]) };
+            match prompt(&game, &request(kind, words), &mut HandleSpace::new()).expect("a prompt").0 {
+                PromptPayload::SearchLibraryPromptMessage(p) => (p.kind, p.words),
+                other => panic!("{other:?}"),
+            }
+        };
+        let choose = |kind: &'static str, words: Words| {
+            let kind = RequestKind::ChooseCards { source, purpose: Purpose::Choose, cards: hand.clone(), rule: Box::new(rule(kind)) };
+            match prompt(&game, &request(kind, words), &mut HandleSpace::new()).expect("a prompt").0 {
+                PromptPayload::ChooseCardsPromptMessage(p) => (p.kind, p.words),
+                other => panic!("{other:?}"),
+            }
+        };
+        let target = |label: &'static str, words: Words| {
+            let kind = RequestKind::ChooseTarget { replacing: None, ability: None, source, purpose: Purpose::Targets,
+                candidates: hand.iter().map(|&c| Target::Object(c)).collect(), optional: false, least: 1, count: 1, any_number: false,
+                label, slot_player: None, together: Some(named) };
+            match prompt(&game, &request(kind, words), &mut HandleSpace::new()).expect("a prompt").0 {
+                PromptPayload::ChooseTargetPromptMessage(p) => (p.text, p.words),
+                other => panic!("{other:?}"),
+            }
+        };
+        let change = |from: Word, to: Word| Words::NONE.changed(from, to);
+        let goblin = change(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin));
+        let dragon = change(Word::Subtype(Subtype::Dragon), Word::Subtype(Subtype::Elf));
+        let island = change(Word::Subtype(Subtype::Plains), Word::Subtype(Subtype::Island));
+        let red = change(Word::Color(Color::Blue), Word::Color(Color::Red));
+        let white = change(Word::Color(Color::Black), Word::Color(Color::White));
+        let part_words = |s: &str| vec![s.to_string()];
+
+        // A search: a creature type (the article agreeing), a basic land type; the card named keeps its name.
+        assert_eq!(search("Angel, Demon, or Dragon creature", dragon).0, "Angel, Demon, or Elf creature");
+        assert_eq!(search("basic Plains, Swamp, or Forest", island).0, "basic Island, Swamp, or Forest");
+        assert_eq!(search("Elf", goblin), ("Goblin".to_string(), part_words("a Goblin or a card named Llanowar Elves")));
+        assert_eq!(search("basic Plains, Swamp, or Forest", Words::NONE), ("basic Plains, Swamp, or Forest".to_string(), part_words("an Elf or a card named Llanowar Elves")));
+        // A choice of cards: a color word, a "non" color.
+        assert_eq!(choose("tapped blue creature", red).0, "tapped red creature");
+        assert_eq!(choose("nonblack creature", white).0, "nonwhite creature");
+        assert_eq!(choose("Elf", goblin), ("Goblin".to_string(), part_words("a Goblin or a card named Llanowar Elves")));
+        assert_eq!(choose("tapped blue creature", Words::NONE).0, "tapped blue creature");
+        // A target slot's label and its rule's words; the source's name ("Forest") is never changed.
+        let for_the_dragon = "Any target for the Dragon to deal damage to";
+        assert_eq!(target(for_the_dragon, dragon), ("Any target for the Elf to deal damage to".to_string(), part_words("an Elf or a card named Llanowar Elves")));
+        assert_eq!(target("Nonblack creature to destroy", white).0, "Nonwhite creature to destroy");
+        assert_eq!(target("Blue creature to tap", red).0, "Red creature to tap");
+        assert_eq!(target(for_the_dragon, Words::NONE).0, for_the_dragon);
     }
 }
 

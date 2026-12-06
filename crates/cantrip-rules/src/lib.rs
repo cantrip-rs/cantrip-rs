@@ -1792,27 +1792,33 @@ impl<'a> Cx<'a> {
     }
 
     pub fn ask_core(&mut self, player: PlayerId, kind: RequestKind, may_cancel: bool) -> R<Answer> {
+        self.ask_core_in(player, kind, may_cancel, None)
+    }
+
+    /// `ask_core` for a question whose asking text has `text` for words rather than its source's (`Request::words`): a
+    /// reflexive or delayed triggered ability's targets, chosen in the words of the text that made it (CR 603.12, 113.7a).
+    pub(crate) fn ask_core_in(&mut self, player: PlayerId, kind: RequestKind, may_cancel: bool, text: Option<Words>) -> R<Answer> {
         // A question of a required cast's (`required`): asked without its dead answers, and a dead end where every answer is.
         if required::searching(self.g, self.frame) {
-            return self.ask_core_required(player, kind, may_cancel);
+            return self.ask_core_required(player, kind, may_cancel, text);
         }
-        self.ask_core_free(player, kind, may_cancel)
+        self.ask_core_free(player, kind, may_cancel, text)
     }
 
     /// `ask_core` for a question of a required cast's (`required`), off the ordinary path.
     #[cold]
     #[inline(never)]
-    fn ask_core_required(&mut self, player: PlayerId, kind: RequestKind, may_cancel: bool) -> R<Answer> {
+    fn ask_core_required(&mut self, player: PlayerId, kind: RequestKind, may_cancel: bool, text: Option<Words>) -> R<Answer> {
         let Ok(kind) = required::narrow(self.g, self.frame, player, kind) else { return Err(Stop::Cancel) };
         let shape = kind.clone();
-        let answer = self.ask_core_free(player, kind, may_cancel)?;
+        let answer = self.ask_core_free(player, kind, may_cancel, text)?;
         required::walked(self.g, self.frame, &shape, &answer);
         Ok(answer)
     }
 
     /// `ask_core` without a required cast's narrowing: its body, in `ask_core` itself on the ordinary path.
     #[inline(always)]
-    fn ask_core_free(&mut self, player: PlayerId, kind: RequestKind, may_cancel: bool) -> R<Answer> {
+    fn ask_core_free(&mut self, player: PlayerId, kind: RequestKind, may_cancel: bool, text: Option<Words>) -> R<Answer> {
         // A mana ability activated again as a take-back keeps it (`takeback`, CR 733.1): the answer it was given then.
         if let Ok(scripted) = takeback::scripted_answer(self.g) {
             loops::asked(&mut self.g.state, &kind);
@@ -1845,14 +1851,14 @@ impl<'a> Cx<'a> {
             return match cantrip_state::stand_in(&self.g.state, &kind, player) {
                 // No one is asked: a procedure that can tell asks through `ask_rule`.
                 cantrip_state::StandIn::Unpaid | cantrip_state::StandIn::NotAsked => Ok(Answer::Pass),
-                cantrip_state::StandIn::By(other) => self.ask_core(other, kind, may_cancel),
+                cantrip_state::StandIn::By(other) => self.ask_core_in(other, kind, may_cancel, text),
                 cantrip_state::StandIn::Chosen { controller, source, candidates } => {
                     let ask = RequestKind::ChoosePlayer { source, candidates: candidates.clone(), verb: "makes the choice", amount: 0, subject: None };
                     let chosen = match self.ask_core(controller, ask, may_cancel)? {
                         Answer::Player(p) if candidates.contains(&p) => p,
                         _ => candidates[0],
                     };
-                    self.ask_core(chosen, kind, may_cancel)
+                    self.ask_core_in(chosen, kind, may_cancel, text)
                 }
             };
         }
@@ -1904,7 +1910,7 @@ impl<'a> Cx<'a> {
             return Err(Stop::Suspend);
         }
         settle::verify_control(self);
-        let words = self.asking_words(&kind);
+        let words = self.asking_words(&kind, text);
         let id = self.g.state.request_id();
         let at = self.frame;
         let kept = self.log_kept();
@@ -2533,10 +2539,17 @@ impl<'a> Cx<'a> {
 
     /// The words of the text asking `kind` (`Request::words`): its source's, as this run reads them where it asks - a
     /// resolving ability's own text as it was put on the stack (CR 113.7a), a resolved effect's as it was created - for a
-    /// question its card words (`RequestKind::worded_by`). None where they are printed, and for any other question, so no
-    /// other question pays for them and only a text change in effect allocates.
-    fn asking_words(&self, kind: &RequestKind) -> Option<Box<Words>> {
-        let words = Query::words(self, kind.worded_by()?);
+    /// question its card words (`RequestKind::worded_by`) - or `text`, where the asking text's words are not its source's
+    /// (`ask_core_in`). None where they are printed, and for any other question, so no other question pays for them and
+    /// only a text change in effect allocates.
+    fn asking_words(&self, kind: &RequestKind, text: Option<Words>) -> Option<Box<Words>> {
+        // No text has read anything but its printed words in a game no text-changing effect has touched
+        // (`GameState::text_changed`): one branch, and nothing looked up.
+        if !self.g.state.text_changed {
+            return None;
+        }
+        let source = kind.worded_by()?;
+        let words = text.unwrap_or_else(|| Query::words(self, source));
         (!words.is_printed()).then(|| Box::new(words))
     }
 
@@ -2987,7 +3000,7 @@ impl cantrip_api::Game for Cx<'_> {
         // run goes on at the next stage with nothing given - and anything else is asked of the player who makes it instead,
         // once the object's controller has chosen them where they choose.
         let mut player = player;
-        let words = self.asking_words(&kind);
+        let words = self.asking_words(&kind, None);
         if self.g.state.player(player).lost {
             match cantrip_state::stand_in(&self.g.state, &kind, player) {
                 cantrip_state::StandIn::Unpaid | cantrip_state::StandIn::NotAsked => {

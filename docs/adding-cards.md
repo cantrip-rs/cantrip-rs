@@ -324,7 +324,11 @@ Servos). An object that has left the battlefield keeps the words it last had
 its card's printed words and never built from `words`: the core captures the words of the text asking it
 (`Request::words`, a resolving ability's as it was put on the stack) and the prompt reads its question, detail and
 buttons through them, so Lys Alana Huntmaster changed Elf to Goblin asks "create a 1/1 green Goblin Warrior token?". A
-keyword's own question, in the keyword's words and not the card's, is `.by_rule()` (endure's Spirit stays a Spirit).
+keyword's own question, in the keyword's words and not the card's, is `.by_rule()` (endure's Spirit stays a Spirit). So
+are a search's or a choice's caption (`Selection::called`, a part's words, behold's and craft's quality) and a target
+slot's label (`TargetSpec::labelled`): printed, never picked by the changed word, and read through the words where they
+are shown (Gaea's Touch says "basic Forest", shown "basic Island" once its Forest became Island); a caption in a keyword's
+own words is `Selection::by_rule()` (amass's Army).
 
 ## Asking about the past: the event history
 

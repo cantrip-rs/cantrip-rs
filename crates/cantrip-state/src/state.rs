@@ -98,6 +98,12 @@ pub struct GameState {
     /// permanent (CR 122.1j): until one has, the layers skip looking for static sources, and hone counters, at all. Only
     /// ever set, so it can be stale only towards looking.
     pub statics_seen: bool,
+    /// Whether a text-changing effect (`EffectKind::ChangeText`, CR 612) has ever been made in this game. Every word a text
+    /// reads other than its printed one comes from one - an object's text now, the words a spell or ability on the stack, a
+    /// pending trigger, an effect or a copy keeps, last-known information - so until one has, every text reads as printed
+    /// and the core captures no words for a question (`Request::words`) without looking any up. Only ever set, and
+    /// journalled, so undoing and `Game::goto` to before the first change clear it.
+    pub text_changed: bool,
     /// Hands whose current continuous public interval has already been announced to history. One bit per seat.
     pub shown_hands: u8,
     pub agenda: Vec<Frame>,
@@ -477,6 +483,7 @@ pub enum Undo {
     LoopKeyWords(u32, Option<Vec<u64>>),
     LoopKeysSet(Vec<LoopKey>),
     StaticsSeen(bool),
+    TextChanged(bool),
     ShownHands(u8),
     FramePushed,
     FramePopped(Box<Frame>),
@@ -532,6 +539,7 @@ impl Undo {
                 | Undo::Timestamp(_)
                 | Undo::Unsettled(_)
                 | Undo::ShownHands(_)
+                | Undo::TextChanged(_)
                 | Undo::ManaFromPushed
                 | Undo::ManaFromSet(..)
                 | Undo::ManaFromRemoved(..)
@@ -589,6 +597,7 @@ impl GameState {
             outside_supply: Vec::new(),
             minimum_deck_size: 0,
             statics_seen: false,
+            text_changed: false,
             shown_hands: 0,
             agenda: Vec::new(),
             rng: Rng::new(seed),
@@ -1118,6 +1127,9 @@ impl GameState {
     }
 
     pub fn effect_push(&mut self, effect: ContinuousEffect) {
+        if matches!(effect.kind, EffectKind::ChangeText { .. }) {
+            self.see_text_change();
+        }
         self.effects.push(effect);
         self.log(Undo::EffectPushed);
         self.set_unsettled();
@@ -1125,6 +1137,9 @@ impl GameState {
 
     /// Replaces the effect at `at` with `effect`, in its place: a prevention shield reduced (CR 615.7).
     pub fn effect_set(&mut self, at: usize, effect: ContinuousEffect) {
+        if matches!(effect.kind, EffectKind::ChangeText { .. }) {
+            self.see_text_change();
+        }
         let old = std::mem::replace(&mut self.effects[at], effect);
         self.log(Undo::EffectSet(at as u32, Box::new(old)));
         self.set_unsettled();
@@ -1780,6 +1795,14 @@ impl GameState {
         }
         let timestamp = self.timestamp();
         self.update_obj(id, |o| o.timestamp = timestamp);
+    }
+
+    /// Notes that a text-changing effect has been made (`text_changed`).
+    fn see_text_change(&mut self) {
+        if !self.text_changed {
+            self.text_changed = true;
+            self.log(Undo::TextChanged(false));
+        }
     }
 
     pub fn see_statics(&mut self) {
@@ -2485,6 +2508,10 @@ impl GameState {
                 swap(&mut self.statics_seen, &mut old);
                 Undo::StaticsSeen(old)
             }
+            Undo::TextChanged(mut old) => {
+                swap(&mut self.text_changed, &mut old);
+                Undo::TextChanged(old)
+            }
             Undo::ShownHands(mut old) => {
                 swap(&mut self.shown_hands, &mut old);
                 Undo::ShownHands(old)
@@ -2646,6 +2673,7 @@ impl GameState {
                 self.loop_keys = old;
             }
             Undo::StaticsSeen(old) => self.statics_seen = old,
+            Undo::TextChanged(old) => self.text_changed = old,
             Undo::ShownHands(old) => self.shown_hands = old,
             Undo::FramePushed => {
                 self.agenda.pop();
@@ -2752,6 +2780,7 @@ impl GameState {
             Undo::LoopKeyWords(at, _) => Undo::LoopKeyWords(*at, self.loop_keys[*at as usize].words.clone()),
             Undo::LoopKeysSet(_) => Undo::LoopKeysSet(self.loop_keys.clone()),
             Undo::StaticsSeen(_) => Undo::StaticsSeen(self.statics_seen),
+            Undo::TextChanged(_) => Undo::TextChanged(self.text_changed),
             Undo::ShownHands(_) => Undo::ShownHands(self.shown_hands),
             Undo::FramePushed => Undo::FramePopped(Box::new(self.agenda.last().expect("a frame").clone())),
             Undo::FramePopped(_) => Undo::FramePushed,

@@ -51,8 +51,9 @@ pub fn amass_army(
     }
     let army = match candidates.as_slice() {
         [only] => *only,
-        // Several Armies: which gets the counters is chosen, not targeted (CR 701.47a).
-        _ => match choose::cards_from_kind(g, controller, source, Purpose::PutCounters(CounterKind::PlusOne, n.clamp(0, 255) as u8), "Army", candidates.clone(), candidates, 1, false)?.first() {
+        // Several Armies: which gets the counters is chosen, not targeted (CR 701.47a). "Army" is amass's own word, not the
+        // amassing card's: a text change to that card leaves it (`Selection::by_rule`).
+        _ => match choose::select(g, controller, source, Purpose::PutCounters(CounterKind::PlusOne, n.clamp(0, 255) as u8), candidates.clone(), Selection::listed(Count::Exactly(1), &candidates, candidates.clone()).called("Army").by_rule())?.first() {
             Some(&army) => army,
             None => return Ok(None),
         },

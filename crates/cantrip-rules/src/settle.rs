@@ -689,7 +689,8 @@ fn choose_trigger_targets_after(
                 Target::Player(p) if triggered(cx, trigger.ability).subject_chooses_targets && !cx.s().player(p).lost => p,
                 _ => trigger.controller,
             };
-            if let Answer::Targets(chosen) = cx.ask_core(chooser, ask, false)? {
+            // Its label reads in the words of the text it is put on the stack with (`Request::words`).
+            if let Answer::Targets(chosen) = cx.ask_core_in(chooser, ask, false, text.map(|(_, words)| words))? {
                 targets.extend(chosen);
             }
         }

@@ -32,24 +32,32 @@ pub fn names(card: &CardDef, cards: &CardTable) -> Vec<String> {
     }
     let mut names: Vec<String> = faces.iter().map(|f| f.name.to_string()).collect();
     for text in faces.iter().map(|f| f.text) {
-        // "named [name]" and "create [name], a ... token": the longest name the game has that the text goes on with there.
+        // "named [name]" and "create [name], a ... token": the longest name the game has that the text goes on with there;
+        // "named [name] or [name]" names each (Dragonstorm Forecaster's "a card named Dragonstorm Globe or Boulderborn Dragon").
         for (at, prefix) in text.match_indices("named ").chain(text.match_indices("create ")).chain(text.match_indices("Create ")) {
-            let rest = &text[at + prefix.len()..];
-            if !rest.starts_with(char::is_uppercase) {
-                continue;
-            }
+            let mut rest = &text[at + prefix.len()..];
             let created = prefix != "named ";
-            let found = cards
-                .cards
-                .iter()
-                .map(|def| def.name)
-                .filter(|name| !name.is_empty() && rest.starts_with(name))
-                .filter(|name| {
-                    let after = &rest[name.len()..];
-                    if created { after.starts_with(',') } else { !after.starts_with(char::is_alphanumeric) }
-                })
-                .max_by_key(|name| name.len());
-            names.extend(found.map(str::to_string));
+            loop {
+                if !rest.starts_with(char::is_uppercase) {
+                    break;
+                }
+                let found = cards
+                    .cards
+                    .iter()
+                    .map(|def| def.name)
+                    .filter(|name| !name.is_empty() && rest.starts_with(name))
+                    .filter(|name| {
+                        let after = &rest[name.len()..];
+                        if created { after.starts_with(',') } else { !after.starts_with(char::is_alphanumeric) }
+                    })
+                    .max_by_key(|name| name.len());
+                let Some(found) = found else { break };
+                names.push(found.to_string());
+                match rest[found.len()..].strip_prefix(" or ").filter(|_| !created) {
+                    Some(next) => rest = next,
+                    None => break,
+                }
+            }
         }
         // "a [Role] Role token": the Role's name, with the word Role after it, as the text says it.
         for (at, _) in text.match_indices(" Role token") {
@@ -257,9 +265,10 @@ mod tests {
     static HADES: CardDef = CardDef { name: "Hades, Sorcerer of Eld", text: "Sorcerers you control have vigilance.", ..CardDef::BLANK };
     static EMET: CardDef = CardDef { name: "Emet-Selch, Unsundered", text: "You may transform Emet-Selch.", back: Some(&HADES), ..CardDef::BLANK };
     static SEEKER: CardDef = CardDef { name: "Scion Seeker", text: "Search your library for a card named Scion of the Deep or a Scion card.", ..CardDef::BLANK };
+    static FORECASTER: CardDef = CardDef { name: "Scion Forecaster", text: "Search your library for a card named Scion of the Deep or Goblin, then a Scion.", ..CardDef::BLANK };
 
     fn table() -> &'static CardTable {
-        Box::leak(Box::new(CardTable::new([&SCION, &SORCERER_ROLE, &YOUNG_HERO_ROLE, &GOBLIN_TOKEN, &KIORA, &VENDOR, &HADES, &EMET, &SEEKER])))
+        Box::leak(Box::new(CardTable::new([&SCION, &SORCERER_ROLE, &YOUNG_HERO_ROLE, &GOBLIN_TOKEN, &KIORA, &VENDOR, &HADES, &EMET, &SEEKER, &FORECASTER])))
     }
 
     /// #3827: a name is never changed (CR 612.2) - a token the text creates by name, a Role's name, a face's name, a card
@@ -289,6 +298,11 @@ mod tests {
         // A token named for its creature type is no name the text gives: "a Goblin token" is the creature type.
         let goblin = change(Word::Subtype(Subtype::Goblin), Word::Subtype(Subtype::Elf));
         assert_eq!(super::changed_text("Create a Goblin token.", &VENDOR, cards, goblin), "Create an Elf token.");
+        // "Named [name] or [name]" names each (Dragonstorm Forecaster's "Dragonstorm Globe or Boulderborn Dragon").
+        assert_eq!(
+            super::changed_text(FORECASTER.text, &FORECASTER, cards, goblin.changed(Word::Subtype(Subtype::Scion), Word::Subtype(Subtype::Elf))),
+            "Search your library for a card named Scion of the Deep or Goblin, then an Elf."
+        );
 
         // The back face's name, from the front face's caption; the back face's own text still changes.
         assert_eq!(super::changed_text("It becomes Hades, Sorcerer of Eld", &EMET, cards, sorcerer), "It becomes Hades, Sorcerer of Eld");
