@@ -5487,6 +5487,12 @@ pub struct CardTable {
     /// The card a face's abilities are printed on as linked abilities know it (CR 607.1b), by the face's id: a transforming
     /// double-faced card's back face is that card, and so is a Room's door. None for a card that is its own.
     pub wholes: Vec<Option<CardId>>,
+    /// The card a definition is printed on as a part of it, by the part's id, for a part that is no card by itself: a split
+    /// card's half or a Room's door (CR 709.1, 709.5), an adventurer card's Adventure (CR 715.2c), an omen card's Omen (CR
+    /// 720.2c), a preparation card's prepare spell (CR 722.2c), a bestowed Aura face (CR 702.103), and a meld pair's combined
+    /// back face (CR 712.4b: the first card of the pair in the table). None for a card, a double-faced card's back face
+    /// (`fronts`), a token and an emblem. What a decklist's name deals reads it (`cantrip_engine::decklist_card`).
+    pub part_of: Vec<Option<CardId>>,
     /// The Undercity dungeon card, which the initiative ventures into (CR 726.2), if the game has it.
     pub undercity: Option<CardId>,
     /// A card's characteristics when nothing acts on it (the layers' fast path), made on first use: `[0]` before the
@@ -6230,6 +6236,7 @@ impl CardTable {
             halves: Vec::new(),
             fronts: Vec::new(),
             wholes: Vec::new(),
+            part_of: Vec::new(),
             printed: Vec::new(),
             source_named: Vec::new(),
             keyword_source_named: KEYWORD_ABILITIES.map(|(_, def)| matches!(def, AbilityDef::Triggered(t) if names_its_source(t.text, &[], false))),
@@ -6277,6 +6284,23 @@ impl CardTable {
                 // Both doors are printed on the Room card (CR 607.1, 709.5).
                 for door in [ids.0, ids.1].into_iter().flatten() {
                     table.wholes[door.0 as usize] = Some(CardId(front as u16));
+                }
+            }
+        }
+        // Each part printed on a card (`part_of`), found by its name and then as the very definition the card names. A prepare
+        // spell that is a printed card's own characteristics (Emeritus of Conflict's is Lightning Bolt, the card) is that card:
+        // the oracle makes no definition for a prepare spell, so one of its definitions (`CardDef::oracle`) is a card's.
+        table.part_of = vec![None; count];
+        for whole in 0..count {
+            let card = table.cards[whole];
+            let split = card.split.into_iter().flat_map(|(left, right)| [left, right]);
+            let prepare = card.prepare.filter(|p| !p.oracle);
+            let parts = [card.adventure, card.omen, prepare, card.bestow, card.meld.map(|m| m.into)].into_iter().flatten().chain(split);
+            for part in parts.filter(|part| !std::ptr::eq(*part, card)) {
+                let first = table.cards.partition_point(|c| c.name < part.name);
+                let at = table.cards[first..].iter().take_while(|c| c.name == part.name).position(|c| std::ptr::eq(*c, part));
+                if let Some(at) = at {
+                    table.part_of[first + at].get_or_insert(CardId(whole as u16));
                 }
             }
         }

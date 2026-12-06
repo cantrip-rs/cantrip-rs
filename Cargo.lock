@@ -159,6 +159,7 @@ dependencies = [
  "cantrip-cards",
  "cantrip-rules",
  "cantrip-state",
+ "serde_json",
 ]
 
 [[package]]

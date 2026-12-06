@@ -112,11 +112,7 @@ struct Told {
 /// what a deck could reveal, for the deck editor. A card the engine does not have is refused, as a deal refuses it.
 pub fn companions(deck: &[String], sideboard: &[String], minimum: u32) -> Result<Vec<CompanionCheckView>, Rejection> {
     let cards = cards();
-    let id = |name: &String| {
-        card(name)
-            .map(|id| cards.fronts[id.0 as usize].unwrap_or(id))
-            .ok_or_else(|| Rejection::new("InvalidSetup", format!("{name} is not a card the engine has")))
-    };
+    let id = |name: &String| decklist_card(cards, name).map_err(|why| Rejection::new("InvalidSetup", format!("the deck names {name}: {why}")));
     let deck = deck.iter().map(id).collect::<Result<Vec<_>, _>>()?;
     let outside = sideboard.iter().map(id).collect::<Result<Vec<_>, _>>()?;
     let setup = Setup { decks: vec![deck, Vec::new()], sideboards: vec![outside], minimum_deck_size: minimum, shuffle: false, ..Setup::default() };
@@ -203,8 +199,10 @@ impl Session {
             return Err(Rejection::new("InvalidSetup", format!("a game seats at most {MAX_SEATS}")));
         }
         let cards = cards();
+        // Every name is read as the deal reads a decklist (`decklist_card`): a card's, never a part of one or a token's.
         let known = |name: &str, card_name: &str| {
-            card(card_name).ok_or_else(|| Rejection::new("InvalidSetup", format!("{name}'s deck names {card_name}, which is not a card the engine has")))
+            decklist_card(cards, card_name)
+                .map_err(|why| Rejection::new("InvalidSetup", format!("{name}'s deck names {card_name}: {why}")))
         };
         let mut decks = Vec::new();
         let mut sideboards = Vec::new();
@@ -214,16 +212,15 @@ impl Session {
             // engine does not have refuses the deal as one in the deck does.
             let mut outside = Vec::new();
             for card_name in sideboard {
-                let id = card(card_name)
-                    .ok_or_else(|| Rejection::new("InvalidSetup", format!("{name}'s sideboard names {card_name}, which is not a card the engine has")))?;
-                outside.push(cards.fronts[id.0 as usize].unwrap_or(id));
+                outside.push(decklist_card(cards, card_name).map_err(|why| {
+                    Rejection::new("InvalidSetup", format!("{name}'s sideboard names {card_name}: {why}"))
+                })?);
             }
             sideboards.push(outside);
             let mut list = Vec::new();
             let mut shown = Vec::new();
             for card_name in deck {
-                let id = known(name, card_name)?;
-                let front = cards.fronts[id.0 as usize].unwrap_or(id);
+                let front = known(name, card_name)?;
                 shown.push(printed(cards.get(front)));
                 list.push(front);
             }
@@ -247,15 +244,15 @@ impl Session {
         let basic_lands_outside = deal
             .basic_lands_outside
             .iter()
-            .map(|c| card(c).ok_or_else(|| Rejection::new("InvalidSetup", format!("the basic land {c} is not a card the engine has"))))
+            .map(|c| decklist_card(cards, c).map_err(|why| Rejection::new("InvalidSetup", format!("the basic lands outside name {c}: {why}"))))
             .collect::<Result<Vec<_>, _>>()?;
         let mut companions = Vec::new();
         for (at, companion) in deal.companions.iter().enumerate() {
             let name = deal.seats.get(at).map_or("", |s| s.0.as_str());
             companions.push(match companion {
                 None => None,
-                Some(c) => Some(card(c).map(|id| cards.fronts[id.0 as usize].unwrap_or(id)).ok_or_else(|| {
-                    Rejection::new("InvalidSetup", format!("{name}'s companion {c} is not a card the engine has"))
+                Some(c) => Some(decklist_card(cards, c).map_err(|why| {
+                    Rejection::new("InvalidSetup", format!("{name}'s companion is {c}: {why}"))
                 })?),
             });
         }
@@ -263,8 +260,8 @@ impl Session {
         for (at, names) in deal.commanders.iter().enumerate() {
             let owner = deal.seats.get(at).map_or("seat", |s| s.0.as_str());
             commanders.push(names.iter().map(|name| {
-                card(name).map(|id| cards.fronts[id.0 as usize].unwrap_or(id)).ok_or_else(||
-                    Rejection::new("InvalidSetup", format!("{owner}'s commander {name} is not a card the engine has")))
+                decklist_card(cards, name).map_err(|why|
+                    Rejection::new("InvalidSetup", format!("{owner}'s commanders name {name}: {why}")))
             }).collect::<Result<Vec<_>, _>>()?);
         }
         let mut variant = Vec::new();
@@ -326,9 +323,9 @@ impl Session {
         for i in 0..script.decks.len() {
             let mut shown = Vec::new();
             for card_name in script.decklist(i) {
-                let id = card(&card_name)
-                    .ok_or_else(|| Rejection::new("InvalidSetup", format!("{name} names {card_name}, which is not a card the engine has")))?;
-                shown.push(printed(cards.get(cards.fronts[id.0 as usize].unwrap_or(id))));
+                let id = decklist_card(cards, &card_name)
+                    .map_err(|why| Rejection::new("InvalidSetup", format!("{name} names {card_name}: {why}")))?;
+                shown.push(printed(cards.get(id)));
             }
             decklists.push(shown);
         }
@@ -1142,6 +1139,29 @@ mod tests {
     fn deal(first: &[&str], filler: &str, count: usize) -> Deal {
         let deck = |top: &[&str]| top.iter().map(|c| c.to_string()).chain(std::iter::repeat_n(filler.to_string(), count)).collect::<Vec<_>>();
         Deal { seats: vec![("North".into(), deck(first), Vec::new()), ("South".into(), deck(&[]), Vec::new())], basic_lands_outside: Vec::new(), companions: Vec::new(), commanders: Vec::new(), commander: false, minimum_deck_size: 60, seed: 1, shuffle: false, first_player: Some(1), chooser: None, variant: Vec::new() }
+    }
+
+    /// A table's deal reads its decks as every deal does (`decklist_card`): a deck listing a meld pair's back face, an
+    /// Adventure or a token is refused (CR 712.4b, 715.2c, 201.4), saying what the name is; a split card's half deals the
+    /// card (CR 709.4a), and a double-faced card's back face the card front up.
+    #[test]
+    fn a_deck_listing_a_part_of_a_card_or_a_token_is_refused() {
+        for (name, says) in [
+            ("Ragnarok, Divine Deliverance", "combined back face"),
+            ("Stomp", "Adventure of Bonecrusher Giant"),
+            ("Undercity", "dungeon card"),
+        ] {
+            let refused = Session::new(deal(&[name], "Forest", 59)).err().expect(name);
+            assert!(refused.code == "InvalidSetup" && refused.detail.contains(name) && refused.detail.contains(says), "{name}: {}", refused.detail);
+        }
+        let mut sideboard = deal(&[], "Forest", 60);
+        sideboard.seats[0].2.push("Ragnarok, Divine Deliverance".into());
+        assert!(Session::new(sideboard).err().is_some_and(|r| r.detail.contains("combined back face")));
+        let session = Session::new(deal(&["Bedazzle", "Revealing Eye"], "Forest", 58)).ok().expect("dealt");
+        let state = &session.game.state;
+        let held = state.zone(Zone::library(PlayerId(0))).iter().chain(state.zone(Zone::hand(PlayerId(0))));
+        let names: Vec<&str> = held.map(|&c| session.game.name(c)).collect();
+        assert!(names.contains(&"Bedeck // Bedazzle") && names.contains(&"Concealing Curtains"), "{names:?}");
     }
 
     /// A game whose South is controlled by North during South's next turn (CR 723.1): the effect put in place before the

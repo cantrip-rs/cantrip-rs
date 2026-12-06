@@ -58,7 +58,7 @@ impl Prior {
     }
 
     /// Every main deck in the decklists (`.txt`, "N Name" lines up to a "Sideboard" line) under `dir`, each weighted
-    /// 1; a list naming a card this build does not have is left out.
+    /// 1; a list naming a card this build does not have, or a name that deals no card (`decklist_card`), is left out.
     pub fn from_decks(dir: &std::path::Path) -> Result<Prior, String> {
         let mut paths = Vec::new();
         let mut dirs = vec![dir.to_path_buf()];
@@ -82,9 +82,10 @@ impl Prior {
                 if let Some((n, name)) = line.split_once(' ')
                     && let Ok(n) = n.parse::<usize>()
                 {
-                    match card(name.trim()) {
-                        Some(id) => ids.extend(std::iter::repeat_n(id, n)),
-                        None => known = false,
+                    // Read as the deal reads a decklist: the card a name deals, front face up, never a part of one.
+                    match decklist_card(cards(), name.trim()) {
+                        Ok(id) => ids.extend(std::iter::repeat_n(id, n)),
+                        Err(_) => known = false,
                     }
                 }
             }

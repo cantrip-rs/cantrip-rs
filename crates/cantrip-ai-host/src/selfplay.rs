@@ -75,12 +75,9 @@ pub fn load_deck(path: &Path) -> Result<Vec<String>, String> {
             continue;
         };
         let Ok(n) = n.parse::<usize>() else { continue };
-        if card(name.trim()).is_none() {
-            return Err(format!(
-                "{}: no card is named \"{}\"",
-                path.display(),
-                name.trim()
-            ));
+        // Read as the deal reads a decklist (`decklist_card`), which deals these names: a card's, never a part of one.
+        if let Err(why) = decklist_card(cantrip_engine::cards(), name.trim()) {
+            return Err(format!("{}: {why}", path.display()));
         }
         cards.extend(std::iter::repeat_n(name.trim().to_string(), n));
     }

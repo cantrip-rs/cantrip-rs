@@ -2,7 +2,8 @@
 //!
 //! A scenario uses a card when a section that gives a player cards - a `[BotN Deck]`, `[BotN Sideboard]`,
 //! `[BotN Companion]`, `[BotN Commander]` or `[Basic Lands Outside]` - has a line that deals it: its whole name, or
-//! either face's name for a double-faced card, as the deal reads a decklist (`cantrip_engine::decklist_card`). Every
+//! either face's name for a double-faced card or either half's for a split card, as the deal reads a decklist
+//! (`cantrip_engine::decklist_card`; an Adventure's, an Omen's or a meld pair's back face's name deals nothing). Every
 //! card a game holds comes from those sections, so every line that plays the card is about one of them. A comment, an
 //! expectation, a line about another card, or another card's name that holds this one's ("Grapeshot Catapult" for
 //! Grapeshot) is no use of it.
@@ -17,8 +18,8 @@ use std::path::{Path, PathBuf};
 
 use crate::GameScript;
 
-/// Every name a decklist may give the card by: its own and, for a double-faced card, each face's. A name the engine has
-/// no card for is only itself.
+/// Every name a decklist may give the card by: its own and, for a double-faced card, each face's, for a split card each
+/// half's. A name that deals no card is only itself.
 pub fn names_reaching(card: &str) -> Vec<String> {
     let table = cantrip_engine::cards();
     let Ok(dealt) = cantrip_engine::decklist_card(table, card) else {
@@ -75,9 +76,18 @@ fn deals(script: &GameScript, card: &str) -> bool {
 /// status, as "no scenarios".
 pub fn why_none(card: &str) -> (String, i32) {
     let table = cantrip_engine::cards();
-    if let Err(why) = cantrip_engine::decklist_card(table, card) {
-        return (format!("{why}: a misspelling, or a card the engine does not have yet - `--card` takes a card's name, or \
-                         either face's for a double-faced card"), 2);
+    // A meld card's combined back face is dealt by no line (`decklist_card` refuses it), and is made of its pair.
+    if let Err(why) = cantrip_engine::decklist_card(table, card)
+        && made_of(card).is_empty()
+    {
+        // A part of a card (an Adventure, an Omen) is named as what it is; a name no card has may be misspelt.
+        let hint = if why.starts_with("no card is named") {
+            ": a misspelling, or a card the engine does not have yet - `--card` takes a card's name, or either face's for a \
+             double-faced card, or either half's for a split card"
+        } else {
+            ""
+        };
+        return (format!("{why}{hint}"), 2);
     }
     let name = table.find(card).map_or(card, |id| table.get(id).name);
     match made_of(card).as_slice() {
@@ -193,6 +203,17 @@ mod tests {
         assert_eq!(names_reaching("Grapeshot"), vec!["Grapeshot".to_string()]);
     }
 
+    /// A split card has both halves' names (CR 709.4a), so a line naming either deals it; a meld pair's back face is no card
+    /// (CR 712.4b), so a line naming it deals neither card of the pair.
+    #[test]
+    fn either_half_of_a_split_card_names_it_and_a_meld_result_names_no_card() {
+        let names = names_reaching("Bedeck // Bedazzle");
+        assert!(["Bedeck // Bedazzle", "Bedeck", "Bedazzle"].iter().all(|n| names.iter().any(|m| m == n)), "{names:?}");
+        assert!(uses(&script("[Bot1 Deck]\nBedazzle\n\n[Bot2 Deck]\nIsland\n"), "Bedeck // Bedazzle"));
+        assert_eq!(names_reaching("Fang, Fearless l'Cie"), vec!["Fang, Fearless l'Cie".to_string()]);
+        assert!(!uses(&script("[Bot1 Deck]\nRagnarok, Divine Deliverance\n\n[Bot2 Deck]\nIsland\n"), "Fang, Fearless l'Cie"));
+    }
+
     #[test]
     fn a_card_the_engine_does_not_know_is_its_name_alone() {
         let text = "[Bot1 Deck]\nNo Such Card Anywhere\n\n[Bot2 Deck]\nIsland\n";
@@ -225,6 +246,10 @@ mod tests {
         let (why, status) = why_none(RAGNAROK);
         assert_eq!(status, 1);
         assert!(why.starts_with("no scenario deals all of Fang, Fearless l'Cie and Vanille, Cheerful l'Cie, which Ragnarok"), "{why}");
+        // An Adventure is no card a scenario's deck can deal: the run says whose it is.
+        let (why, status) = why_none("Stomp");
+        assert_eq!(status, 2);
+        assert!(why.contains("Adventure of Bonecrusher Giant") && !why.contains("misspelling"), "{why}");
     }
 
     #[test]

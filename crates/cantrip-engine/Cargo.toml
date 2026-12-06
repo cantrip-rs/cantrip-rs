@@ -14,3 +14,6 @@ cantrip-state.workspace = true
 cantrip-api.workspace = true
 cantrip-rules.workspace = true
 cantrip-cards.workspace = true
+
+[dev-dependencies]
+serde_json = "1"

@@ -114,6 +114,27 @@ public sealed class DeckValidationTests
     }
 
     /// <summary>
+    /// A deck holds cards (CR 100.2a), each listed by its card's name, even in Freeform: never the back face a meld pair makes
+    /// (CR 712.4b), an Adventure (CR 715.2c), a split card's half or a double-faced card's back face alone, or a dungeon (CR
+    /// 309.2) - none is a card the catalog has. The cards themselves are dealt.
+    /// </summary>
+    [Fact]
+    public void A_deck_listing_a_part_of_a_card_is_refused_even_in_freeform()
+    {
+        DeckFormat freeform = DeckFormat.Freeform;
+        var judge = new Judge(fulfilled: true);
+        foreach (string part in (string[])["Ragnarok, Divine Deliverance", "Stomp", "Bedazzle", "Revealing Eye", "Undercity"])
+        {
+            Assert.Equal([$"{part} is not a card the engine plays."], DeckValidation.Problems(Deck("freeform", [new(part, 1)]), freeform, Catalog, judge));
+            Assert.Equal([$"{part} is not a card the engine plays."], DeckValidation.Problems(Deck("freeform", Swamps(5), [new(part, 1)]), freeform, Catalog, judge));
+        }
+
+        Assert.Empty(DeckValidation.Problems(Deck("freeform",
+            [new("Fang, Fearless l'Cie", 1), new("Vanille, Cheerful l'Cie", 1), new("Bonecrusher Giant", 1), new("Bedeck // Bedazzle", 1), new("Concealing Curtains", 1)]),
+            freeform, Catalog, judge));
+    }
+
+    /// <summary>
     /// A companion (CR 702.139a) must have companion, and the deck must fulfil its condition as the engine judges it, with the
     /// format's minimum deck size: the server refuses a deck that doesn't, so the case of an unrevealed declared companion never
     /// reaches a game. Lurrus in Vintage; a Lightning Bolt is no companion.

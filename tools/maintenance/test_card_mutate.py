@@ -35,6 +35,12 @@ class NamesReaching(unittest.TestCase):
         self.assertEqual(names_reaching("Revealing Eye", content), ["Concealing Curtains", "Revealing Eye"])
         self.assertEqual(names_reaching("Troll of Khazad-dûm", content), ["Troll of Khazad-dûm"])
         self.assertEqual(names_reaching("No Such Card Anywhere", content), ["No Such Card Anywhere"])
+        # A split card by either half (CR 709.4a); an Adventure or a meld pair's back face is no card's name of its own.
+        split = ["Bedeck // Bedazzle", "Bedeck", "Bedazzle"]
+        self.assertEqual(names_reaching("Bedeck // Bedazzle", content), split)
+        self.assertEqual(names_reaching("Bedazzle", content), split)
+        self.assertEqual(names_reaching("Bonecrusher Giant", content), ["Bonecrusher Giant"])
+        self.assertEqual(names_reaching("Fang, Fearless l'Cie", content), ["Fang, Fearless l'Cie"])
 
     def test_a_meld_card_is_made_of_its_pair(self):
         content = card_mutate.new_card.CONTENT

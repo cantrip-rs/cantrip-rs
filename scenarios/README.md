@@ -42,7 +42,10 @@ game of more than two draws on their first turn (CR 103.8a). A script with no `[
 
 `corpus -- --card "Name"` runs the scenarios that **use** the card: those where a line of a section that gives a player
 cards - `[BotN Deck]`, `[BotN Sideboard]`, `[BotN Companion]`, `[BotN Commander]`, `[Basic Lands Outside]` - deals it,
-by its whole name (any count, `4 Name` or `Name x4`, ASCII case aside) or, for a double-faced card, either face's name.
+by its whole name (any count, `4 Name` or `Name x4`, ASCII case aside) or, for a double-faced card, either face's name,
+or for a split card either half's (CR 709.4a). A deck holds cards, so a name that is no card's is refused as the game is
+dealt, saying what it is and what to list: an Adventure's, an Omen's or a prepare spell's (list its card), a meld pair's
+back face (list the two cards; CR 712.4b), a dungeon (CR 309.2), a token's.
 Every card in a game comes from those sections, so a line that plays the card always has one of them behind it. A
 comment, a line of the actions or the expectations, or another card whose name holds this one's (`Grapeshot Catapult`
 for Grapeshot, `Altar of the Wretched` for The Wretched) is no use of it. Neither is another card that is built from

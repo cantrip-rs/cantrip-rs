@@ -4,8 +4,8 @@ card-check.py, card-mutate.py). What `corpus --card` runs, they name.
 
 A scenario uses a card when a line of a section that gives a player cards - `[BotN Deck]`, `[BotN Sideboard]`,
 `[BotN Companion]`, `[BotN Commander]`, `[Basic Lands Outside]` - deals it: by its whole name or, for a double-faced
-card, either face's, ignoring ASCII case. A comment, a line of the actions or expectations, or another card's name that
-holds this one's is no use of it. A card no line deals, which only ever comes of other cards - a meld card's combined
+card, either face's, or for a split card either half's, ignoring ASCII case. A comment, a line of the actions or
+expectations, or another card's name that holds this one's is no use of it. A card no line deals, which only ever comes of other cards - a meld card's combined
 back face (CR 712.4), the one kind in the content - is used where every card it is made of is dealt (`made_of`).
 
 One difference, on purpose: a file whose text names the card but does not parse. `corpus --card` selects it and reports
@@ -69,11 +69,14 @@ def _card(path):
 
 
 def _faces(card):
-    """The names a card's content deals it by - its own, then its back face's (CR 711.1) - or none."""
+    """The names a card's content deals it by - its own, then its back face's (CR 711.1) or its halves' (a split card has
+    both, CR 709.4a) - or none. An Adventure's, an Omen's, a prepare spell's or a meld card's combined back face's name
+    deals nothing: none is a card (`cantrip_engine::decklist_card`)."""
     if not card:
         return []
     back = (card.get("backFace") or {}).get("name")
-    return [card["name"]] + ([back] if back else [])
+    halves = [h["name"] for h in card.get("halves") or [] if isinstance(h, dict) and h.get("name")]
+    return [card["name"]] + ([back] if back else []) + halves
 
 
 _BY_NAME = {}  # content folder -> {folded name of either face: the card's names}, read once a process
@@ -104,7 +107,7 @@ def _every_face(content):
 
 def names_reaching(name, content):
     """Every name a decklist may give the card by, as the runner's `names_reaching` does: the card's own and its back
-    face's (CR 711.1), asked by either face's name, from its file in `content` (the repository's content/ folder). A card
+    face's (CR 711.1) or halves' (CR 709.4a), asked by any of them, from its file in `content` (the repository's content/ folder). A card
     content/ does not hold is its name alone."""
     return _own_file(name, content) or _every_face(content).get(fold(name), [name])
 

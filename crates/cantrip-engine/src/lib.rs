@@ -45,16 +45,77 @@ pub fn card(name: &str) -> Option<CardId> {
     cards().find(name)
 }
 
-/// The card a line of a decklist (a deck, a sideboard, a companion, a commander) deals, by the name it gives - the one
-/// reading of a deck's names, the deal's and the scenario runner's (`cantrip_script::select`).
+/// The card a line of a decklist (a deck, a sideboard, a companion, a commander, the basic lands outside) deals, by the
+/// name it gives - the one reading of a deck's names: the deal's, the engine host's and the scenario runner's
+/// (`cantrip_script::select`). A deck holds cards (CR 100.2a), so a name deals the card that has it:
+/// - a card's name, ignoring case;
+/// - either face's name for a double-faced card (CR 711.1), which deals the card, front face up;
+/// - either half's name for a split card, which has both names (CR 709.4a): the card, as its whole name does.
+///
+/// Refused, with what it is and what to list instead: a name only a token or an emblem has (CR 201.4, 111.4); a dungeon
+/// card, which is no part of a deck or a sideboard (CR 309.2); and a part printed on a card that is no card by itself - an
+/// Adventure (CR 715.2c, 715.4), an Omen (CR 720.2c, 720.4), a prepare spell (CR 722.2c, 722.4), or the combined back face
+/// a meld pair makes, which exists only as the melded permanent (CR 712.4b, 712.8g).
 pub fn decklist_card(table: &CardTable, name: &str) -> Result<CardId, String> {
-    // Either face of a double-faced card names it (CR 711.1); a deck holds the front.
     let id = table.find(name).ok_or_else(|| format!("no card is named \"{name}\""))?;
-    // A deck holds cards, never a token or an emblem, whose name is no card's (CR 201.4, 111.4: "Spirit Token").
-    if !table.card_named[id.0 as usize] {
-        return Err(format!("no card is named \"{name}\" (a token's or an emblem's name is no card's)"));
+    let found = table.get(id).name;
+    // A deck's card: a card's own definition, or a double-faced card's back face (dealt as its front). Never a prototyped or a
+    // mutating face, each its card's own name after it (CR 718.3b, 702.140a).
+    let dealt = |i: usize| {
+        let def = table.cards[i];
+        table.card_named[i] && def.oracle && def.dungeon.is_empty() && !def.prototyped && !def.mutating && table.part_of[i].is_none()
+    };
+    // Every definition of the name the line found: a card's comes before a part or a token that shares it.
+    let first = table.cards.partition_point(|c| c.name < found);
+    let same = first..first + table.cards[first..].iter().take_while(|c| c.name == found).count();
+    if let Some(i) = same.clone().find(|&i| dealt(i)) {
+        return Ok(table.fronts[i].unwrap_or(CardId(i as u16)));
     }
-    Ok(table.fronts[id.0 as usize].unwrap_or(id))
+    if same.clone().any(|i| !table.cards[i].dungeon.is_empty()) {
+        return Err(format!("\"{found}\" is a dungeon card, which is no part of a deck or a sideboard (CR 309.2): the game brings it in as a player ventures"));
+    }
+    let Some(whole) = same.clone().find_map(|i| table.part_of[i]) else {
+        // A name a token or an emblem has, and no card (CR 201.4, 111.4: "Spirit Token").
+        return Err(format!("no card is named \"{name}\" (a token's or an emblem's name is no card's)"));
+    };
+    let card = table.get(whole);
+    // Either half of a split card names it (CR 709.4a).
+    if card.split.is_some_and(|(left, right)| left.name == found || right.name == found) {
+        return Ok(whole);
+    }
+    // Which part it is, from the first card that prints it, and every card that prints it so (several cards print one prepare
+    // spell: Seed Suture is Blossom-Blessed Angel's and Emergency Phytomedic's). Read only for a refused line.
+    type Part = fn(&CardDef) -> Option<&'static CardDef>;
+    let kinds: [(Part, &str, &str); 5] = [
+        (|c| c.meld.map(|m| m.into), "", ""),
+        (|c| c.adventure, "Adventure", "CR 715.2c"),
+        (|c| c.omen, "Omen", "CR 720.2c"),
+        (|c| c.prepare, "prepare spell", "CR 722.2c"),
+        (|c| c.bestow, "bestowed face", "CR 702.103"),
+    ];
+    let Some(&(part, what, rule)) = kinds.iter().find(|(part, ..)| part(card).is_some_and(|p| p.name == found)) else {
+        return Err(format!("\"{found}\" is no card: it is part of {}; list that card", card.name));
+    };
+    let mut printers: Vec<&str> = (0..table.cards.len())
+        .filter(|&i| table.part_of[i].is_none() && table.cards[i].oracle && part(table.cards[i]).is_some_and(|p| p.name == found))
+        .map(|i| table.cards[i].name)
+        .collect();
+    printers.sort_unstable();
+    printers.dedup();
+    // Card names hold commas ("Fang, Fearless l'Cie"), so three or more are kept apart by semicolons.
+    let of = match printers.as_slice() {
+        [] => card.name.to_string(),
+        [one] => one.to_string(),
+        [first, second] => format!("{first} and {second}"),
+        [rest @ .., last] => format!("{} and {last}", rest.join("; ")),
+    };
+    Err(match (what, printers.len()) {
+        ("", _) => format!(
+            "\"{found}\" is no card: it is the combined back face {of} meld into, which exists only as the melded permanent (CR 712.4b, 712.8g); list {of}"
+        ),
+        (_, 0 | 1) => format!("\"{found}\" is no card: it is the {what} of {of}, which is one card ({rule}); list {of}"),
+        _ => format!("\"{found}\" is no card: it is the {what} of {of}, each one card ({rule}); list the one meant"),
+    })
 }
 
 /// A game from decklists of names, top of the library first.
@@ -371,6 +432,133 @@ fn printed_label_text_in(table: &'static CardTable, label: &Label) -> &'static s
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// What a decklist's name deals (`decklist_card`): a card, by its name or either face's or half's, and never a part of
+    /// one that is no card by itself, a dungeon, or a token.
+    #[test]
+    fn a_decklist_name_deals_a_card_and_never_a_part_of_one() {
+        let table = cards();
+        let name = |id: CardId| table.get(id).name;
+        let deals = |line: &str| decklist_card(table, line).map(name);
+        // A card, ignoring case; a double-faced card by either face, dealt front up (CR 711.1).
+        assert_eq!(deals("Bonecrusher Giant"), Ok("Bonecrusher Giant"));
+        assert_eq!(deals("bonecrusher giant"), Ok("Bonecrusher Giant"));
+        assert_eq!(deals("Revealing Eye"), Ok("Concealing Curtains"));
+        // A printed card is one though another card's prepare spell has its characteristics (Emeritus of Conflict's,
+        // Emeritus of Abundance's).
+        for line in ["Lightning Bolt", "Regrowth"] {
+            let id = decklist_card(table, line).expect(line);
+            assert!(name(id) == line && table.part_of[id.0 as usize].is_none() && table.get(id).oracle, "{line}");
+        }
+        // A split card by its whole name or either half's, each one of its names (CR 709.4a).
+        for line in ["Bedeck // Bedazzle", "Bedeck", "Bedazzle", "bedazzle"] {
+            assert_eq!(deals(line), Ok("Bedeck // Bedazzle"), "{line}");
+        }
+        // Each card of a meld pair is a card; the back face they meld into is not (CR 712.4b, 712.8g).
+        assert_eq!(deals("Fang, Fearless l'Cie"), Ok("Fang, Fearless l'Cie"));
+        assert_eq!(deals("Vanille, Cheerful l'Cie"), Ok("Vanille, Cheerful l'Cie"));
+        let refused = |line: &str, says: &[&str]| {
+            let why = decklist_card(table, line).expect_err(line);
+            assert!(says.iter().all(|s| why.contains(s)), "{line}: {why}");
+        };
+        refused("Ragnarok, Divine Deliverance", &["combined back face", "Fang, Fearless l'Cie", "Vanille, Cheerful l'Cie", "CR 712.4b"]);
+        refused("ragnarok, divine deliverance", &["combined back face"]);
+        // An Adventure, an Omen and a prepare spell are their cards' alternative characteristics, never cards (CR 715.2c,
+        // 720.2c, 722.2c).
+        refused("Stomp", &["Adventure of Bonecrusher Giant", "list Bonecrusher Giant"]);
+        refused("Claim Territory", &["Omen of Bloomvine Regent", "list Bloomvine Regent"]);
+        refused("Heroic Stanza", &["prepare spell of Abigale, Poet Laureate", "list Abigale, Poet Laureate"]);
+        // A part several cards print names each of them: a deck meant one.
+        refused("Seed Suture", &["prepare spell of Blossom-Blessed Angel; Emergency Phytomedic and Vigorbloom Vanguard", "each one card", "list the one meant"]);
+        // A dungeon begins outside the game, no part of a deck (CR 309.2); a name no card has is none.
+        refused("Undercity", &["dungeon card", "CR 309.2"]);
+        refused("No Such Card Anywhere", &["no card is named"]);
+    }
+
+    /// The deal reads its decks, sideboards and companions so (`decklist_card`): a deck listing a meld pair's back face
+    /// is refused, never dealt a library card that is the melded face alone (CR 712.4b).
+    #[test]
+    fn a_deal_refuses_a_deck_listing_a_meld_result() {
+        let named = |names: &[&str]| names.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+        let why = deal(&[named(&["Ragnarok, Divine Deliverance", "Forest"]), named(&["Island"])], 1, false, None).err().expect("refused");
+        assert!(why.contains("combined back face"), "{why}");
+        let sideboards = [named(&["Stomp"]), Vec::new()];
+        let outside = Outside { sideboards: &sideboards, ..Outside::default() };
+        let why = deal_with(&[named(&["Forest"]), named(&["Island"])], &outside, 1, false, None).err().expect("refused");
+        assert!(why.contains("Adventure of Bonecrusher Giant"), "{why}");
+        assert!(deal(&[named(&["Fang, Fearless l'Cie", "Vanille, Cheerful l'Cie", "Bedazzle"]), named(&["Island"])], 1, false, None).is_ok());
+    }
+
+    /// Every name content/ prints, read as a decklist line (`decklist_card`), against the content files themselves: each
+    /// card the engine has is dealt by its own name, in any case, as the definition that is the card (its Adventure, Omen,
+    /// prepare spell, back face, halves and meld pair hang on it); its back face's name and either half's deal it too
+    /// (CR 711.1, 709.4a); an Adventure's, an Omen's, a prepare spell's and a meld pair's back face's name deal nothing
+    /// (CR 715.2c, 720.2c, 722.2c, 712.4b) - unless a card has that name (the 13 prepare spells that are printed cards).
+    #[test]
+    fn every_content_name_deals_its_card_and_no_part_is_dealt() {
+        let table = cards();
+        let content = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
+        let mut files: Vec<serde_json::Value> = Vec::new();
+        for dataset in std::fs::read_dir(&content).expect("content/").flatten() {
+            let Ok(dir) = std::fs::read_dir(dataset.path().join("cards")) else { continue };
+            for file in dir.flatten() {
+                let text = std::fs::read_to_string(file.path()).expect("a content file");
+                files.push(serde_json::from_str(text.strip_prefix('\u{feff}').unwrap_or(&text)).expect("content JSON"));
+            }
+        }
+        let name_of = |v: &serde_json::Value| v.get("name").and_then(|n| n.as_str()).map(str::to_string);
+        let fronts: std::collections::HashSet<String> = files.iter().filter_map(name_of).map(|n| n.to_lowercase()).collect();
+        // The cards that print each part, by its name: several cards may print one prepare spell (Seed Suture).
+        let mut printed_on: std::collections::HashMap<String, Vec<String>> = std::collections::HashMap::new();
+        for card in &files {
+            let inset = ["adventure", "omen", "prepare"].into_iter().filter_map(|k| card.get(k).and_then(name_of));
+            for part in inset.chain(card.get("meld").and_then(|m| m.get("into")).and_then(name_of)) {
+                printed_on.entry(part).or_default().push(name_of(card).expect("a card's name"));
+            }
+        }
+        let (mut dealt, mut parts) = (0, 0);
+        for card in &files {
+            let front = name_of(card).expect("a card's name");
+            let Ok(id) = decklist_card(table, &front) else {
+                // A card the engine does not have yet: nothing of it is in the table but what another card shares.
+                assert!(table.find(&front).is_none_or(|id| !table.get(id).oracle || table.get(id).name != front), "{front} is in the table and refused");
+                continue;
+            };
+            dealt += 1;
+            let def = table.get(id);
+            assert_eq!(def.name, front);
+            assert_eq!(decklist_card(table, &front.to_ascii_uppercase()), Ok(id), "{front}, upper case");
+            assert!(table.fronts[id.0 as usize].is_none() && table.part_of[id.0 as usize].is_none() && !def.prototyped && !def.mutating, "{front}");
+            let has = |key: &str| card.get(key).is_some();
+            assert_eq!(def.adventure.is_some(), has("adventure"), "{front}: the Adventure hangs on the dealt definition");
+            assert_eq!(def.omen.is_some(), has("omen"), "{front}: the Omen");
+            assert_eq!(def.prepare.is_some(), has("prepare"), "{front}: the prepare spell");
+            assert_eq!(def.split.is_some(), has("halves"), "{front}: the halves");
+            assert_eq!(def.meld.is_some(), has("meld"), "{front}: the meld pair");
+            assert_eq!(table.backs[id.0 as usize].is_some(), has("backFace"), "{front}: the back face");
+            // Every other name it prints: a back face or a half deals it; a part that no card is named deals nothing.
+            let half_names = card.get("halves").and_then(|h| h.as_array()).into_iter().flatten().filter_map(name_of);
+            for name in card.get("backFace").and_then(name_of).into_iter().chain(half_names) {
+                assert_eq!(decklist_card(table, &name), Ok(id), "{name} names {front}");
+            }
+            let inset = ["adventure", "omen", "prepare"].into_iter().filter_map(|k| card.get(k).and_then(name_of));
+            let melded = card.get("meld").and_then(|m| m.get("into")).and_then(name_of);
+            for name in inset.chain(melded) {
+                parts += 1;
+                match decklist_card(table, &name) {
+                    Ok(other) if fronts.contains(&name.to_lowercase()) => assert_eq!(table.get(other).name, name, "{name} is a card"),
+                    Ok(other) => panic!("{name}, a part of {front}, deals {}", table.get(other).name),
+                    Err(why) => {
+                        assert!(!fronts.contains(&name.to_lowercase()), "{name} is a card and is refused: {why}");
+                        // Every card the engine has that prints it is named, so a deck that meant any of them is told.
+                        let named = printed_on[&name].iter().filter(|card| decklist_card(table, card).is_ok()).all(|card| why.contains(card.as_str()));
+                        assert!(named && why.contains("is no card") && why.contains("; list "), "{name}: {why}");
+                    }
+                }
+            }
+        }
+        assert!(dealt > 1000 && parts > 50, "dealt {dealt} cards and read {parts} parts: is content/ where the test looks?");
+    }
 
     /// "If you cast it any time a sorcery couldn't have been cast, ..." (`CardDef::untimely_cleanup_rider`) is about a cast by
     /// the card's own "you may cast this spell as though it had flash", which every card that prints it prints first
