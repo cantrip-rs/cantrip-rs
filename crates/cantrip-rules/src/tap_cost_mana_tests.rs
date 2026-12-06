@@ -126,10 +126,49 @@ static SNOW_SPAWN: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn artifact(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Artifact)
+}
+/// "Sacrifice a creature: Add one mana of any color." (Phyrexian Altar.)
+static ANY_ALTAR: CardDef = CardDef {
+    name: "Tap Cost Any Altar",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(Cost::sacrifice(1, creature), add_any_color(1), "Sacrifice a creature: Add one mana of any color.")],
+    ..CardDef::BLANK
+};
+/// "Sacrifice an artifact: Add {C}{C}." (Krark-Clan Ironworks, which may sacrifice itself.)
+static IRONWORKS: CardDef = CardDef {
+    name: "Tap Cost Ironworks",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(Cost::sacrifice(1, artifact), add_n(Mana::C, 2), "Sacrifice an artifact: Add {C}{C}.")],
+    ..CardDef::BLANK
+};
+/// "{T}: Add {G}", an artifact (a Mox).
+static MOX: CardDef = CardDef {
+    name: "Tap Cost Mox",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(TAP, add(Mana::G), "{T}: Add {G}.")],
+    ..CardDef::BLANK
+};
+/// "{T}, Sacrifice this artifact: Add one mana of any color." (A Treasure.)
+static TREASURE: CardDef = CardDef {
+    name: "Tap Cost Treasure",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[mana_ability(TAP.and(SACRIFICE_THIS), add_any_color(1), "{T}, Sacrifice this artifact: Add one mana of any color.")],
+    ..CardDef::BLANK
+};
+/// "{T}: Add one mana of any color." (Birds of Paradise.)
+static ANY_ELF: CardDef = CardDef {
+    name: "Tap Cost Any Elf",
+    types: TypeSet::of(&[CardType::Creature]),
+    abilities: &[mana_ability(TAP, add_any_color(1), "{T}: Add one mana of any color.")],
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
         &FILLER, &PARENTS, &DRUM, &BODY, &ELF, &POLLINATOR, &PLAINS, &MIXED, &FREE, &URZA, &SPAWN, &SPAWN_RITE, &TAP_SACRIFICE, &ALTAR,
-        &RESTRICTED_FILTH, &SNOW_SPAWN,
+        &RESTRICTED_FILTH, &SNOW_SPAWN, &ANY_ALTAR, &IRONWORKS, &MOX, &TREASURE, &ANY_ELF,
     ])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -400,6 +439,46 @@ fn a_permanent_is_sacrificed_once_for_its_own_mana_or_to_an_altar() {
     assert!(!pays(&mut g, source, "{4}"));
 }
 
+/// A sacrifice alone is left out only where a tap that costs nothing can come before it (`source_units`), so a permanent that
+/// can't be tapped - summoning sick for its own {T} (CR 302.6), or tapped already - is still sacrificed alone; tapping it for
+/// another's cost is no {T} ability of its own, so Urza's tap or a Drum's still comes first. A sacrifice is left out for
+/// another only where that one makes at least the same of each type: an altar's mana of any color pays no {C}, so the
+/// Spawn's own {C} stays, and its snow {C} pays {S} that Ashnod's Altar's {C}{C} doesn't.
+#[test]
+fn a_sacrifice_is_judged_alone_where_no_tap_can_come_before_it_and_by_the_mana_of_each_type() {
+    let at = |g: &mut Game, def: &'static CardDef, f: fn(&mut Obj)| {
+        let id = put(g, def);
+        g.state.update_obj(id, f);
+    };
+    let (mut g, source) = board(&[]);
+    at(&mut g, &SPAWN_RITE, |o| o.controlled_since = 5);
+    assert!(pays(&mut g, source, "{1}"), "summoning sick: its sacrifice alone");
+    assert!(!pays(&mut g, source, "{2}"));
+    let (mut g, source) = board(&[]);
+    at(&mut g, &SPAWN_RITE, |o| o.tapped = true);
+    assert!(pays(&mut g, source, "{1}"), "tapped: its sacrifice alone");
+    let (mut g, source) = board(&[&DRUM]);
+    at(&mut g, &SPAWN, |o| o.controlled_since = 5);
+    assert!(pays(&mut g, source, "{W}{1}"), "the Drum taps the sick Spawn, then it is sacrificed");
+    let (mut g, source) = board(&[]);
+    at(&mut g, &DRUM, |o| o.tapped = true);
+    put(&mut g, &SPAWN);
+    assert!(pays(&mut g, source, "{1}"), "the Drum tapped already: the Spawn's own {{C}}");
+    let (mut g, source) = board(&[&URZA]);
+    at(&mut g, &SPAWN_RITE, |o| o.controlled_since = 5);
+    assert!(pays(&mut g, source, "{U}{1}"), "Urza taps the sick Spawn, then it is sacrificed");
+    let (mut g, source) = board(&[&ANY_ALTAR, &SPAWN]);
+    assert!(pays(&mut g, source, "{C}"));
+    assert!(pays(&mut g, source, "{W}"));
+    assert!(!pays(&mut g, source, "{C}{1}"));
+    let (mut g, source) = board(&[&ALTAR, &ANY_ALTAR, &SPAWN]);
+    assert!(pays(&mut g, source, "{C}{C}"));
+    assert!(!pays(&mut g, source, "{W}{C}"), "one sacrifice");
+    let (mut g, source) = board(&[&ALTAR, &SNOW_SPAWN]);
+    assert!(pays(&mut g, source, "{S}"));
+    assert!(pays(&mut g, source, "{2}"));
+}
+
 /// CR 602.2b: an ability whose cost taps and sacrifices its source ({T}, Sacrifice) needs it untapped: tapped by Urza's
 /// ability first it can't be activated, and activated first there is nothing left to tap. One or the other.
 #[test]
@@ -408,4 +487,69 @@ fn a_tap_and_sacrifice_ability_is_not_made_after_another_tap() {
     assert!(pays(&mut g, source, "{2}"), "its own {{C}}{{C}}");
     assert!(pays(&mut g, source, "{U}"));
     assert!(!pays(&mut g, source, "{U}{2}"), "Urza's {{U}} and its {{C}}{{C}} both");
+}
+
+/// Whether `yes` can each be paid on a board of `defs` and `no` can't.
+fn judged(defs: &[&'static CardDef], yes: &[&str], no: &[&str]) {
+    let (mut g, source) = board(defs);
+    for cost in yes {
+        assert!(pays(&mut g, source, cost), "{cost} can be paid");
+    }
+    for cost in no {
+        assert!(!pays(&mut g, source, cost), "{cost} can't be paid");
+    }
+}
+
+/// CR 601.2g, 701.21a: altars share the creatures and artifacts they sacrifice, each sacrificed once, tapped for its own mana
+/// first where it may be - worked out by hand. Five bodies and Ashnod's Altar: ten. Four Elves: {G} then {C}{C} each, twelve.
+/// Ashnod's and Phyrexian Altars and three bodies: six, or {W}{U}{B}, never seven. Krark-Clan Ironworks and a Mox: the Mox's
+/// {G}, then it and the Ironworks itself sacrificed, five. The Ironworks and a Treasure: the Treasure's {T}, Sacrifice or the
+/// Ironworks' sacrifice of it, not both, four. Two Eldrazi Spawns under Cryptolith Rite, a Spawn, a Birds and a body with the
+/// Altar: thirteen, two {G} of it. The two altars and two Birds: {W}{U}{B}{R} or six. Parents, the Altar and two bodies: Parents'
+/// one, then all three sacrificed, seven.
+#[test]
+fn altars_share_what_they_sacrifice_with_every_other_use_of_it() {
+    judged(&[&ALTAR, &BODY, &BODY, &BODY, &BODY, &BODY], &["{10}"], &["{11}"]);
+    judged(&[&ALTAR, &ELF, &ELF, &ELF, &ELF], &["{12}", "{G}{G}{G}{G}{8}"], &["{13}"]);
+    judged(&[&ALTAR, &ANY_ALTAR, &BODY, &BODY, &BODY], &["{6}", "{W}{U}{B}", "{W}{U}{2}"], &["{7}", "{W}{U}{3}", "{W}{U}{B}{1}"]);
+    judged(&[&IRONWORKS, &MOX], &["{5}", "{G}{4}"], &["{6}"]);
+    judged(&[&IRONWORKS, &TREASURE], &["{4}"], &["{5}"]);
+    judged(&[&ALTAR, &SPAWN_RITE, &SPAWN_RITE, &SPAWN, &ANY_ELF, &BODY], &["{G}{G}{W}{10}"], &["{G}{G}{W}{11}", "{G}{G}{G}{W}{9}"]);
+    judged(&[&ALTAR, &ANY_ALTAR, &ANY_ELF, &ANY_ELF], &["{W}{U}{B}{R}", "{6}", "{W}{U}{4}", "{W}{U}{B}{2}"], &["{W}{U}{B}{R}{1}", "{7}", "{W}{U}{B}{3}"]);
+    judged(&[&PARENTS, &ALTAR, &BODY, &BODY], &["{W}{6}"], &["{8}"]);
+}
+
+/// The search stays within its budget (`SEARCH_BUDGET`) on large boards of these: altars and Parents with a dozen or more
+/// creatures of every kind, each judged for twelve costs, none answered by a guess - a tap that a free sacrifice may follow
+/// kept only with it, the pair dominating it (`source_units`).
+#[test]
+fn large_boards_of_taps_and_sacrifices_are_judged_without_a_guess() {
+    use crate::actions::attack_total_payable;
+    let costs = ["{1}", "{5}", "{G}{G}{W}", "{W}{U}{B}{R}{G}", "{10}", "{G}{G}{G}{G}{G}{G}{W}{U}", "{15}", "{20}", "{25}", "{30}", "{40}", "{W}{W}{W}{W}{W}{W}{U}{U}{U}{U}"];
+    let boards: [(&[&'static CardDef], usize); 6] = [
+        (&[&ALTAR], 12),
+        (&[&ALTAR], 20),
+        (&[&ALTAR, &ANY_ALTAR], 12),
+        (&[&ALTAR, &PARENTS], 12),
+        (&[&ALTAR, &ANY_ALTAR, &PARENTS], 16),
+        (&[&PARENTS], 16),
+    ];
+    let mut guessed = Vec::new();
+    for (head, n) in boards {
+        let kinds: [&'static CardDef; 5] = [&ELF, &ANY_ELF, &SPAWN, &SPAWN_RITE, &BODY];
+        let mut defs: Vec<&'static CardDef> = head.to_vec();
+        defs.extend((0..n).map(|i| kinds[i % 5]));
+        defs.push(&PLAINS);
+        let (mut g, _) = board(&defs);
+        let started = std::time::Instant::now();
+        let a = available(&cx(&mut g), YOU);
+        let built = started.elapsed();
+        let started = std::time::Instant::now();
+        let guesses = costs.iter().filter(|cost| attack_total_payable(&cx(&mut g), &a, YOU, &mana(cost), false).is_none()).count();
+        eprintln!("{} heads, {n} creatures: available {built:?}, {:?} per judgment, {guesses} guesses", head.len(), started.elapsed() / costs.len() as u32);
+        if guesses > 0 {
+            guessed.push((head.len(), n, guesses));
+        }
+    }
+    assert!(guessed.is_empty(), "boards judged with guesses (heads, creatures, guesses): {guessed:?}");
 }

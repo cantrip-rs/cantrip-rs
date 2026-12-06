@@ -3084,7 +3084,14 @@ and triggered mana (Mana Flare's on a Swamp Rain of Filth lets be sacrificed) - 
 abilities that neither tap nor sacrifice it (Foraging Wickermaw's "{1}: Add one mana of any color" beside Cryptolith Rite's
 {T}) are a source apart: they may be activated whatever it was spent for. Only a permanent whose uses need it is built so:
 another's ability could tap or sacrifice it, or its own abilities mix those that spend it with those that don't, or one
-only sacrifices it; an ordinary board's are counted as they were.
+only sacrifices it; an ordinary board's are counted as they were. What the pair dominates is left out: a tap alone where a
+sacrifice that costs nothing may follow it, a sacrifice alone where a tap that costs nothing may come before it, and a
+sacrifice another makes at least as much as, unrestricted and for nothing (Ashnod's {C}{C} over a Spawn's own {C}) - each
+spends no more and makes no less, every other use of the permanent is an alternative of the same choice, and more mana never
+makes a cost harder to pay. So a board of altars and Parents with a score of creatures is judged within the search's budget.
+What only such boards have (`actions::More`: the gangs, the sacrifices after a tap, what a choice spent for each gang) sits
+behind one pointer, and an alternative's gang and sacrifice are two-byte indices (`Joined`, `Then`), so the structures
+every judgment copies are the size they were before (pinned by a test).
 
 A cost that taps more than one untapped permanent (Supportive Parents' "Tap two untapped creatures you control", Baylen's two
 tokens), or one besides the source's own {T} (Springleaf Drum's "{T}, Tap an untapped creature you control"), is an

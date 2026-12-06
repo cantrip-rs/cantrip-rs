@@ -7563,8 +7563,9 @@ pub struct Available {
     /// The permanents a mana ability that can be activated again would spend (`Repeat`: sacrifice or tap): one whose own {T}
     /// is in a cost being paid stays for it, so its mana is worked out without it (`available_without`).
     spent: Vec<ObjectId>,
-    /// The permanent left out of it (`available_without`), for `Available::tapping` to leave out too.
-    skip: Option<ObjectId>,
+    /// The permanent left out of it (`available_without`), for `Available::tapping` to leave out too: `ObjectId::NONE` for
+    /// none (no option, so the struct copied for every judgment stays the size it was).
+    skip: ObjectId,
     /// The artifacts and creatures to be tapped for the cost judged rather than make mana for it (`TapFor`), each sure to be
     /// (none of its mana abilities would spend it), by the colors whose symbols it may pay besides generic mana (a bit for
     /// each `Color`, convoke's creatures): those that could make mana instead are `complex` sources, one of whose
@@ -7578,6 +7579,14 @@ pub struct Available {
     /// Set where `Available::exact` ran out of its steps (`SEARCH_BUDGET`) and answered that a cost might be covered: a guess,
     /// not a judgment, which a question that must not claim more than was judged reads (`attack_total_payable`).
     guessed: std::cell::Cell<bool>,
+    /// What only a board with gangs or sacrifices after a tap has (`More`): `None` on nearly every board, so what an ordinary
+    /// board's judgment copies is no larger for it.
+    more: Option<Box<More>>,
+}
+
+/// What `Available` holds besides on a board that has it, kept out of its inline layout.
+#[derive(Clone, Default)]
+struct More {
     /// The mana abilities whose costs tap other permanents that some `complex` source may be spent for (`Join`), each a
     /// group of the search whose size its choices decide (`Search::group`). Empty on nearly every board: one whose
     /// permanents have no other use is counted as it is found.
@@ -7585,6 +7594,16 @@ pub struct Available {
     /// What the sacrifices that may follow a tap make, each once (`Alternative::then`, `source_units`). Empty but where a
     /// permanent could be tapped and then sacrificed for mana.
     seconds: Vec<Alternative>,
+    /// In a choice of the search (`Leaf::with`): for each gang, how many sources the choice spends for it - tapped for its
+    /// cost, and its sources tapped by its {T} (`Join`).
+    joined: Vec<[u32; 2]>,
+}
+
+impl More {
+    /// `None` where it would hold nothing.
+    fn of(gangs: Vec<Gang>, seconds: Vec<Alternative>, joined: Vec<[u32; 2]>) -> Option<Box<More>> {
+        (!gangs.is_empty() || !seconds.is_empty() || !joined.is_empty()).then(|| Box::new(More { gangs, seconds, joined }))
+    }
 }
 
 impl Available {
@@ -7610,36 +7629,46 @@ impl Available {
             let one = alternatives.iter().map(|a| made(a) + self.second(a).map_or(0, made)).max().unwrap_or(0);
             most += one * *n;
         }
-        for (i, gang) in self.gangs.iter().enumerate() {
+        for (i, gang) in self.gangs().iter().enumerate() {
             let one = gang.makes.iter().map(|a| sum(&a.fixed) + a.k + sum(&a.extra) + a.produced).max().unwrap_or(0);
             most += one * self.gang_most(i);
         }
         Some(most)
     }
 
+    /// The gangs (`More::gangs`).
+    fn gangs(&self) -> &[Gang] {
+        self.more.as_ref().map_or(&[], |m| &m.gangs)
+    }
+
+    /// The sacrifices after a tap (`More::seconds`).
+    fn seconds(&self) -> &[Alternative] {
+        self.more.as_ref().map_or(&[], |m| &m.seconds)
+    }
+
     /// The most times gang `i` could be activated (`Gang`): every source that may be spent for it spent so. An upper bound.
     fn gang_most(&self, i: usize) -> u32 {
         let (mut tapped, mut sources) = (0u32, 0u32);
         for (alternatives, n) in &self.complex {
-            if alternatives.iter().any(|a| a.joins == Some(Join::Tapped(i as u32))) {
+            if alternatives.iter().any(|a| a.join() == Some(Join::Tapped(i as u32))) {
                 tapped += n;
             }
-            if alternatives.iter().any(|a| a.joins == Some(Join::Source(i as u32))) {
+            if alternatives.iter().any(|a| a.join() == Some(Join::Source(i as u32))) {
                 sources += n;
             }
         }
-        self.gangs[i].activations(tapped, sources)
+        self.gangs()[i].activations(tapped, sources)
     }
 
     /// The alternatives the search chooses among (`exact`): every `complex` source's, what each gang's activations make, and
     /// the sacrifices that follow a tap.
     fn choosing(&self) -> impl Iterator<Item = &Alternative> {
-        self.complex.iter().flat_map(|(alternatives, _)| alternatives).chain(self.gangs.iter().flat_map(|g| &g.makes)).chain(&self.seconds)
+        self.complex.iter().flat_map(|(alternatives, _)| alternatives).chain(self.gangs().iter().flat_map(|g| &g.makes)).chain(self.seconds())
     }
 
     /// What the sacrifice after `a` makes, where one follows it (`Alternative::then`).
     fn second(&self, a: &Alternative) -> Option<&Alternative> {
-        a.then.map(|j| &self.seconds[j as usize])
+        a.then.map(|j| &self.seconds()[j.get()])
     }
 }
 
@@ -7724,11 +7753,12 @@ struct Alternative {
     sacrificed: bool,
     /// Not mana: the source tapped for the cost being judged (`TapFor`), paying what `Tap` says.
     taps: Option<Tap>,
-    /// Not mana: the source tapped for an activation of a gang's ability, or as its source ({T}) - `Gang`, `Join`.
-    joins: Option<Join>,
+    /// Not mana: the source tapped for an activation of a gang's ability, or as its source ({T}) - `Gang`, `Join`
+    /// (`Alternative::join`).
+    joins: Option<Joined>,
     /// What a sacrifice of its source after it makes besides (`source_units`): an alternative of its own, by its index in
-    /// `Available::seconds` (in `Search::seconds` once its type is chosen), with its own restriction, snow and triggers.
-    then: Option<u32>,
+    /// `More::seconds` (in `Search::seconds` once its type is chosen), with its own restriction, snow and triggers.
+    then: Option<Then>,
 }
 
 /// What a permanent does for the activations of a mana ability whose cost taps other untapped permanents (`Gang`, the index
@@ -7737,6 +7767,49 @@ struct Alternative {
 enum Join {
     Tapped(u32),
     Source(u32),
+}
+
+/// A `Join` as an alternative holds it: the gang's index plus one in the low 15 bits, and whether it is the source's {T} in
+/// the top one - two bytes, so that `Alternative`, copied for every source of every judgment, is no larger for it. No more
+/// gangs than `Joined::MOST` are told apart; a board with more is judged as one whose yield is unknown (`available_judged`),
+/// more gangs than any game could have.
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct Joined(std::num::NonZeroU16);
+
+impl Joined {
+    /// The largest index a `Joined` holds.
+    const MOST: u32 = 0x7FFE;
+
+    fn of(join: Join) -> Joined {
+        let (i, source) = match join {
+            Join::Tapped(i) => (i, 0),
+            Join::Source(i) => (i, 0x8000),
+        };
+        Joined(std::num::NonZeroU16::MIN.saturating_add(i.min(Joined::MOST) as u16) | source)
+    }
+
+    fn get(self) -> Join {
+        let i = u32::from((self.0.get() & 0x7FFF) - 1);
+        if self.0.get() & 0x8000 != 0 { Join::Source(i) } else { Join::Tapped(i) }
+    }
+}
+
+/// The index of a sacrifice after a tap (`Alternative::then`) plus one, in two bytes, as `Joined` is. No more than
+/// `Then::MOST` are told apart: more make the board's yield unknown, or the search's judgment a guess.
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct Then(std::num::NonZeroU16);
+
+impl Then {
+    /// The largest index a `Then` holds.
+    const MOST: usize = 0xFFFE;
+
+    fn of(j: usize) -> Then {
+        Then(std::num::NonZeroU16::MIN.saturating_add(j.min(Then::MOST) as u16))
+    }
+
+    fn get(self) -> usize {
+        usize::from(self.0.get() - 1)
+    }
 }
 
 /// A mana ability whose cost taps other untapped permanents of its controller's besides, at most, its own {T} and mana (CR
@@ -7813,7 +7886,12 @@ impl Alternative {
 
     /// The source tapped for a gang's activations (`Join`) rather than making mana.
     fn joining(join: Join) -> Alternative {
-        Alternative { taps: None, joins: Some(join), ..Alternative::tapping(Tap::Bends) }
+        Alternative { taps: None, joins: Some(Joined::of(join)), ..Alternative::tapping(Tap::Bends) }
+    }
+
+    /// What it is for a gang, if anything (`Joined`).
+    fn join(&self) -> Option<Join> {
+        self.joins.map(Joined::get)
     }
 
     /// The mana it adds (before what its tap triggers) with `chosen` the type of its `k`.
@@ -8012,6 +8090,9 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
     let mut tappable: Vec<Vec<ObjectId>> = Vec::new();
     // What the sacrifices that follow a tap make (`Alternative::then`).
     let mut seconds: Vec<Alternative> = Vec::new();
+    // More gangs or sacrifices after a tap than an alternative can tell apart (`Joined::MOST`, `Then::MOST`): no game has as
+    // many, and one that did would be judged as a board whose yield is unknown, every cost payable.
+    let mut too_many = false;
     let given = layers::acquisition_possible(cx.cards(), cx.s());
     // The yields of a land's mana ability worked out while a card is played with the mana of lands alone (`worked_out_yields`).
     let mut worked: Vec<[u32; 6]> = Vec::new();
@@ -8096,12 +8177,12 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                     linked,
                     complex: Vec::new(),
                     spent: Vec::new(),
-                    skip,
+                    skip: skip.unwrap_or(ObjectId::NONE),
                     tapped: [0; 32],
                     bent: 0,
                     tap_cap: 0,
                     guessed: Default::default(),
-                    gangs: Vec::new(), seconds: Vec::new(),
+                    more: None,
                 };
             }
             let mut alternative = Alternative {
@@ -8226,6 +8307,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                 let makes = std::mem::replace(&mut alternatives, earlier);
                 keeps = kept_before;
                 let i = join_gang(cx, player, skip, id, &cost, &p, by, sourced, makes, &mut gangs, &mut tappable);
+                too_many |= i > Joined::MOST;
                 if sourced {
                     alternatives.push(Alternative::joining(Join::Source(i)));
                 }
@@ -8242,8 +8324,8 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
         }
         if !defer {
             if keeps && spends_it || sacrifices_it {
-                let (spending, free) = source_units(&alternatives, &[], &[], &mut seconds);
-                account(&spending, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
+                let (spending, free) = source_units(&alternatives, &[], &[], &mut seconds, &mut too_many);
+                account_uses(&spending, &mut gangs, &seconds, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
                 account(&free, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
             } else {
                 account(&alternatives, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
@@ -8327,11 +8409,9 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
             }
             continue;
         }
-        let (spending, free) = source_units(alternatives, &tap_outlets, &sacrifice_outlets, &mut seconds);
+        let (spending, free) = source_units(alternatives, &tap_outlets, &sacrifice_outlets, &mut seconds, &mut too_many);
         account(&free, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
-        if !sure(&spending, &mut gangs) {
-            account(&spending, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
-        }
+        account_uses(&spending, &mut gangs, &seconds, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
     }
     if others {
         for target in cx.permanents_of(player) {
@@ -8351,10 +8431,8 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                 alternatives.push(Alternative::tapping(colors));
                 placed.push(target);
             }
-            let (spending, _) = source_units(&alternatives, &tap_outlets, &sacrifice_outlets, &mut seconds);
-            if !sure(&spending, &mut gangs) {
-                account(&spending, 1, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
-            }
+            let (spending, _) = source_units(&alternatives, &tap_outlets, &sacrifice_outlets, &mut seconds, &mut too_many);
+            account_uses(&spending, &mut gangs, &seconds, &mut fixed, &mut flex, &mut restricted, &mut linked, &mut complex);
         }
     }
     // A gang no source may be chosen for (every permanent it could spend sure to be spent for it) is activated as often as
@@ -8364,7 +8442,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
         let mut renumbered: Vec<Option<u32>> = Vec::with_capacity(gangs.len());
         for (i, gang) in gangs.into_iter().enumerate() {
             let i = i as u32;
-            if complex.iter().flat_map(|(alternatives, _)| alternatives).any(|a| matches!(a.joins, Some(Join::Tapped(j) | Join::Source(j)) if j == i)) {
+            if complex.iter().flat_map(|(alternatives, _)| alternatives).any(|a| matches!(a.join(), Some(Join::Tapped(j) | Join::Source(j)) if j == i)) {
                 renumbered.push(Some(chosen.len() as u32));
                 chosen.push(gang);
             } else {
@@ -8373,11 +8451,12 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
             }
         }
         for a in complex.iter_mut().flat_map(|(alternatives, _)| alternatives.iter_mut()) {
-            a.joins = match a.joins {
+            let join = match a.join() {
                 Some(Join::Tapped(j)) => renumbered[j as usize].map(Join::Tapped),
                 Some(Join::Source(j)) => renumbered[j as usize].map(Join::Source),
                 None => None,
             };
+            a.joins = join.map(Joined::of);
         }
     }
     for &(a, source, repeat, _) in &repeatable {
@@ -8401,7 +8480,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
         snow,
         fixed,
         flex,
-        unknown: false,
+        unknown: too_many,
         changers,
         grantors: pay_with_grantors(cx),
         restricted,
@@ -8411,13 +8490,12 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
         linked,
         complex,
         spent,
-        skip,
+        skip: skip.unwrap_or(ObjectId::NONE),
         tapped,
         bent,
         tap_cap: tap.map_or(0, |t| t.bend),
         guessed: Default::default(),
-        gangs: chosen,
-        seconds,
+        more: More::of(chosen, seconds, Vec::new()),
     }
 }
 
@@ -8435,34 +8513,120 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
 /// sacrifices it both are made, the mana abilities of CR 601.2g in the order the player chooses - a permanent sacrificed first
 /// can't be tapped after, but no set needs that order. Not after convoke's tap, which is paid with the cost, after every mana
 /// ability (CR 601.2h), when a permanent sacrificed for mana is gone; nor after an ability that taps and sacrifices it together
-/// ({T}, Sacrifice), which is both. So each tap a sacrifice may follow is an alternative alone and with each sacrifice after
-/// it (`Alternative::then`): the two manas each as its own ability makes it - its restriction, snow, triggered mana - so every
+/// ({T}, Sacrifice), which is both. So each tap a sacrifice may follow is an alternative with each sacrifice after it
+/// (`Alternative::then`): the two manas each as its own ability makes it - its restriction, snow, triggered mana - so every
 /// such pair is one alternative, none left out.
-fn source_units(alternatives: &[Alternative], taps: &[Alternative], sacrifices: &[Alternative], seconds: &mut Vec<Alternative>) -> (Vec<Alternative>, Vec<Alternative>) {
-    let mut spending: Vec<Alternative> =
-        alternatives.iter().copied().filter(Alternative::spends).chain(taps.iter().copied()).chain(sacrifices.iter().copied()).collect();
+///
+/// A tap alone is left out where a sacrifice that costs nothing may follow it, and a sacrifice alone where a tap that costs
+/// nothing may come before it: the pair dominates it. The proof: the pair spends what the one alone spends - the
+/// permanent's tap, its sacrifice, and for a gang's tap (`Join`) one permanent more tapped for that gang, whose activations
+/// never fall as more are tapped for it (`Gang::activations`) - and adds mana to it, costing no mana more. Nothing else
+/// could use what the one alone leaves: every use of this permanent's tap and of its sacrifice is an alternative of this one
+/// choice - its own abilities, the abilities that could tap or sacrifice it, and its tap for the cost judged - and the uses
+/// convoke's tap or a {T}, Sacrifice ability excludes stay beside them, alone. And more mana never makes a cost harder to
+/// pay: what a choice can pay is a flow from the mana to the symbols (`transports`), each restricted unit only to what it
+/// may pay (CR 106.6) and none of it ever owed (no mana burn: unspent mana empties, CR 500.4), a mana ability's own cost
+/// paid with mana there before it (`Search::orders`), X's part in any of the shapes it could be paid in, the permanents tapped
+/// for the cost taken off first (`less_taps`); a unit more only adds a path. Every question asked of it is one of
+/// "could this be paid" or "at most how much" (`covers_for`, `most_for`, `attack_total_payable`), none "exactly", and the
+/// permanents a cost itself taps or sacrifices are judged apart from it (#3848). A tap or sacrifice that costs mana is no
+/// such dominance (it may net nothing, or a color the cost can't use): both are kept.
+fn source_units(
+    alternatives: &[Alternative],
+    taps: &[Alternative],
+    sacrifices: &[Alternative],
+    seconds: &mut Vec<Alternative>,
+    too_many: &mut bool,
+) -> (Vec<Alternative>, Vec<Alternative>) {
     let free: Vec<Alternative> = alternatives.iter().copied().filter(|a| !a.spends()).collect();
-    let after: Vec<Alternative> = alternatives.iter().copied().filter(|a| a.sacrificed && !a.tapped).chain(sacrifices.iter().copied()).collect();
-    if after.is_empty() {
-        return (spending, free);
+    let is_first = |a: &Alternative| a.tapped && !a.sacrificed && a.taps.is_none();
+    let is_after = |a: &Alternative| a.sacrificed && !a.tapped;
+    let all_after: Vec<Alternative> = alternatives.iter().copied().filter(is_after).chain(sacrifices.iter().copied()).collect();
+    // A sacrifice another dominates is left out, as the one alone is below: the other spends the same - this permanent's
+    // sacrifice - and makes at least the same mana, of no fewer kinds, for no more (`sacrifice_dominates`). Of two alike, the
+    // first is kept.
+    let after: Vec<Alternative> = all_after
+        .iter()
+        .enumerate()
+        .filter(|&(i, s)| !all_after.iter().enumerate().any(|(j, by)| j != i && sacrifice_dominates(by, s) && (j < i || !sacrifice_dominates(s, by))))
+        .map(|(_, s)| *s)
+        .collect();
+    let sacrifices: Vec<Alternative> = sacrifices.iter().copied().filter(|s| after.contains(s)).collect();
+    let first: Vec<Alternative> = alternatives.iter().copied().filter(is_first).chain(taps.iter().copied()).collect();
+    let free_after = after.iter().any(|s| s.cost.is_zero());
+    let free_first = !after.is_empty() && first.iter().any(|t| t.cost.is_zero());
+    let mut spending: Vec<Alternative> = alternatives
+        .iter()
+        .copied()
+        .filter(|a| a.spends() && !(free_after && is_first(a)) && !(is_after(a) && (free_first || !after.contains(a))))
+        .collect();
+    if !free_after {
+        spending.extend_from_slice(taps);
     }
-    let first: Vec<Alternative> = alternatives.iter().copied().filter(|a| a.tapped && !a.sacrificed && a.taps.is_none()).chain(taps.iter().copied()).collect();
+    if !free_first {
+        spending.extend_from_slice(&sacrifices);
+    }
     for tap in &first {
         for &sacrifice in &after {
             let j = match seconds.iter().position(|s| *s == sacrifice) {
                 Some(j) => j,
+                None if seconds.len() > Then::MOST => {
+                    *too_many = true;
+                    continue;
+                }
                 None => {
                     seconds.push(sacrifice);
                     seconds.len() - 1
                 }
             };
-            let both = Alternative { then: Some(j as u32), ..*tap };
+            let both = Alternative { then: Some(Then::of(j)), ..*tap };
             if !spending.contains(&both) {
                 spending.push(both);
             }
         }
     }
     (spending, free)
+}
+
+/// Whether sacrifice `by` dominates sacrifice `s` of the same permanent (`source_units`): it costs no mana, and makes at least
+/// as much of each type as `s` does, none of it restricted nor of a type chosen, snow wherever `s`'s is (snow mana pays what
+/// other mana does and {S} besides, CR 107.4h), and neither adds mana by a trigger. Any choice that sacrifices the permanent
+/// for `s` pays no less sacrificing it for `by` instead: the same spent, more mana, the proof `source_units` gives.
+fn sacrifice_dominates(by: &Alternative, s: &Alternative) -> bool {
+    let plain = |a: &Alternative| a.k == 0 && a.extra == [0; 6] && a.extra_snow == [0; 6] && a.produced == 0 && a.produced_snow == 0 && a.then.is_none();
+    plain(by)
+        && plain(s)
+        && by.cost.is_zero()
+        && by.restriction.is_none()
+        && (by.snow || !s.snow)
+        && (0..6).all(|m| by.fixed[m] >= s.fixed[m])
+}
+
+/// Adds a permanent's uses `spending` (`source_units`), one of them, to what the player has to pay with: as any source is
+/// (`account`), but one alone, its only choice, is no choice - its tap counted as sure for a gang (`sure`), and the
+/// sacrifice after it, if any, as a source of its own.
+#[allow(clippy::too_many_arguments)]
+fn account_uses(
+    spending: &[Alternative],
+    gangs: &mut [Gang],
+    seconds: &[Alternative],
+    fixed: &mut [u32; 6],
+    flex: &mut [u32; 64],
+    restricted: &mut Vec<(ManaRestriction, [u32; 6], u32)>,
+    linked: &mut Vec<(u8, u32)>,
+    complex: &mut Vec<(Vec<Alternative>, u32)>,
+) {
+    let [only] = spending else {
+        account(spending, 1, fixed, flex, restricted, linked, complex);
+        return;
+    };
+    let first = [Alternative { then: None, ..*only }];
+    if !sure(&first, gangs) {
+        account(&first, 1, fixed, flex, restricted, linked, complex);
+    }
+    if let Some(j) = only.then {
+        account(&[seconds[j.get()]], 1, fixed, flex, restricted, linked, complex);
+    }
 }
 
 /// Whether a source whose alternatives are `alternatives` is sure to be spent for a gang (`Gang`), its one use: then counted
@@ -8473,7 +8637,7 @@ fn sure(alternatives: &[Alternative], gangs: &mut [Gang]) -> bool {
     if only.fixed != [0; 6] || only.k > 0 || only.then.is_some() {
         return false;
     }
-    match only.joins {
+    match only.join() {
         Some(Join::Tapped(i)) => gangs[i as usize].fodder += 1,
         Some(Join::Source(i)) => gangs[i as usize].sources += 1,
         None => return false,
@@ -8908,7 +9072,7 @@ impl Available {
 
     /// `covers_for` at the cost as it is.
     fn covers_as(&self, cost: &ManaCost, payment: &ManaPayment) -> bool {
-        if !self.complex.is_empty() || !self.gangs.is_empty() {
+        if !self.complex.is_empty() || !self.gangs().is_empty() {
             return self.exact(cost, Some(payment));
         }
         let cost = &self.less_taps(cost);
@@ -8929,12 +9093,12 @@ impl Available {
             linked: self.linked.clone(),
             complex: Vec::new(),
             spent: Vec::new(),
-            skip: None,
+            skip: ObjectId::NONE,
             tapped: [0; 32],
             bent: 0,
             tap_cap: 0,
             guessed: Default::default(),
-            gangs: Vec::new(), seconds: Vec::new(),
+            more: None,
         };
         for (r, fixed, flex) in &self.restricted {
             if r.may_pay(payment) {
@@ -8949,7 +9113,7 @@ impl Available {
 
     /// The same, with the artifacts and creatures `tap` names to be tapped for the cost (`available_as`).
     fn tapping(&self, cx: &Cx, player: PlayerId, tap: TapFor) -> Available {
-        available_as(cx, player, self.skip, ManaWindow::Payment, false, Some(tap))
+        available_as(cx, player, (self.skip != ObjectId::NONE).then_some(self.skip), ManaWindow::Payment, false, Some(tap))
     }
 
     /// What of `cost` is left once the permanents sure to be tapped for it (`tapped`) pay what they may of it: each {1} of its
@@ -9002,7 +9166,7 @@ impl Available {
             .complex
             .iter()
             .map(|(alternatives, n)| one(alternatives).saturating_mul(*n))
-            .chain(self.gangs.iter().enumerate().map(|(i, gang)| one(&gang.makes).saturating_mul(self.gang_most(i))))
+            .chain(self.gangs().iter().enumerate().map(|(i, gang)| one(&gang.makes).saturating_mul(self.gang_most(i))))
             .fold(0u32, u32::saturating_add);
         let snow: u32 = self.snow.iter().filter(|s| pays(s.restriction)).map(|s| s.n).sum();
         let restricted: u32 = self.restricted.iter().filter(|&&(r, ..)| pays(Some(r))).map(|(_, pool, flex)| pool.iter().sum::<u32>() + flex).sum();
@@ -9049,7 +9213,7 @@ impl Available {
         // with that sacrifice's type too: the sacrifice's mana, its type chosen, is one of `seconds`.
         let mut seconds: Vec<Alternative> = Vec::new();
         let mut choices: Vec<Vec<Option<(Alternative, Option<usize>)>>> = Vec::new();
-        for alternatives in self.complex.iter().map(|(alternatives, _)| alternatives.as_slice()).chain(self.gangs.iter().map(|g| g.makes.as_slice())) {
+        for alternatives in self.complex.iter().map(|(alternatives, _)| alternatives.as_slice()).chain(self.gangs().iter().map(|g| g.makes.as_slice())) {
             let mut out = Vec::new();
             if alternatives.iter().any(|a| !a.cost.is_zero() || self.second(a).is_some_and(|s| !s.cost.is_zero())) {
                 out.push(None);
@@ -9067,12 +9231,17 @@ impl Available {
                     let concrete = Alternative { fixed: s.made(chosen), k: 0, types: 0, combination: false, ..s };
                     let j = match seconds.iter().position(|c| *c == concrete) {
                         Some(j) => j,
+                        // More than an alternative tells apart, which no game has: a guess that it is covered.
+                        None if seconds.len() > Then::MOST => {
+                            self.guessed.set(true);
+                            return true;
+                        }
                         None => {
                             seconds.push(concrete);
                             seconds.len() - 1
                         }
                     };
-                    out.extend(firsts.iter().flatten().map(|&(f, chosen)| Some((Alternative { then: Some(j as u32), ..f }, chosen))));
+                    out.extend(firsts.iter().flatten().map(|&(f, chosen)| Some((Alternative { then: Some(Then::of(j)), ..f }, chosen))));
                 }
             }
             if out.is_empty() {
@@ -9092,7 +9261,7 @@ impl Available {
             payment,
             choices: &choices,
             counts: &[],
-            gangs: &self.gangs,
+            gangs: self.gangs(),
             first_gang: self.complex.len(),
             seconds: &seconds,
             // The bound that prunes choices counts mana by its own type (`Search::might`); with mana that may be spent as though
@@ -9124,7 +9293,7 @@ impl Available {
             .collect();
         // A gang's activations: as many as its choices could allow at most, for the bounds (`later`); the choices made say
         // how many there are (`Search::group`).
-        let counts: Vec<u32> = self.complex.iter().map(|&(_, n)| n).chain((0..self.gangs.len()).map(|i| self.gang_most(i))).collect();
+        let counts: Vec<u32> = self.complex.iter().map(|&(_, n)| n).chain((0..self.gangs().len()).map(|i| self.gang_most(i))).collect();
         search.later = vec![[0u32; 128]; choices.len() + 1];
         for g in (0..choices.len()).rev() {
             for i in 0..128 {
@@ -9132,9 +9301,11 @@ impl Available {
             }
         }
         search.counts = &counts;
-        let with = self.without_complex();
+        let mut with = self.without_complex();
+        // What each choice spends for each gang (`More::joined`): nothing yet.
+        with.more = More::of(Vec::new(), Vec::new(), vec![[0; 2]; self.gangs().len()]);
         let held = search.held(&with);
-        let covered = search.group(0, &Leaf { with, costed: Vec::new(), held, joined: vec![[0; 2]; self.gangs.len()] });
+        let covered = search.group(0, &Leaf { with, costed: Vec::new(), held });
         // Out of steps, it answered that the cost might be covered: a guess (`guessed`).
         if covered && search.budget.get() == 0 {
             self.guessed.set(true);
@@ -9158,12 +9329,13 @@ impl Available {
             linked: self.linked.clone(),
             complex: Vec::new(),
             spent: Vec::new(),
-            skip: None,
+            skip: ObjectId::NONE,
             tapped: self.tapped,
             bent: self.bent,
             tap_cap: self.tap_cap,
             guessed: Default::default(),
-            gangs: Vec::new(), seconds: Vec::new(),
+            // A choice of the search keeps what it spent for each gang (`More::joined`); nothing else of it.
+            more: self.more.as_ref().and_then(|m| More::of(Vec::new(), Vec::new(), m.joined.clone())),
         }
     }
 
@@ -9172,7 +9344,7 @@ impl Available {
         if self.unknown || cost.mana_value() == 0 {
             return true;
         }
-        if !self.complex.is_empty() || !self.gangs.is_empty() {
+        if !self.complex.is_empty() || !self.gangs().is_empty() {
             return self.exact(cost, None);
         }
         self.covers_left(&self.less_taps(cost))
@@ -9278,9 +9450,14 @@ struct Leaf {
     costed: Vec<(Alternative, Option<usize>, u32)>,
     /// What it could make at most of each set of types (`Search::held`, `Search::within`).
     held: [u32; 64],
-    /// For each gang (`Available::gangs`), how many sources the choice spends for it: tapped for its cost, and its sources
-    /// tapped by its {T} (`Join`). Empty with no gang.
-    joined: Vec<[u32; 2]>,
+}
+
+impl Leaf {
+    /// How many sources the choice spends for gang `g` (`More::joined`): tapped for its cost, and its sources tapped by its
+    /// {T} (`Join`).
+    fn joined(&self, g: usize) -> [u32; 2] {
+        self.with.more.as_ref().and_then(|m| m.joined.get(g).copied()).unwrap_or([0; 2])
+    }
 }
 
 /// How many steps `Available::exact` takes at most - choices weighed and payments tried - before it stops and answers that
@@ -9355,7 +9532,7 @@ impl Search<'_> {
         // A tap and a sacrifice after it: both manas, each as its own ability makes it.
         if let Some(j) = a.then {
             let first = self.within(Some((Alternative { then: None, ..a }, chosen)), types);
-            return first.saturating_add(self.within(Some((self.seconds[j as usize], None)), types));
+            return first.saturating_add(self.within(Some((self.seconds[j.get()], None)), types));
         }
         // Spent for a gang, it makes no mana of its own: the gang's activations are a group of their own. Tapped for the
         // cost: {1} of its generic mana, or a symbol of the colors it may pay.
@@ -9418,7 +9595,10 @@ impl Search<'_> {
         }
         // A gang's group: as many activations as the sources chosen for it allow, every group that could spend one chosen.
         let n = match at.checked_sub(self.first_gang) {
-            Some(g) => self.gangs[g].activations(leaf.joined[g][0], leaf.joined[g][1]),
+            Some(g) => {
+                let [tapped, sources] = leaf.joined(g);
+                self.gangs[g].activations(tapped, sources)
+            }
             None => self.counts[at],
         };
         self.spread(at, 0, n, leaf)
@@ -9464,14 +9644,18 @@ impl Search<'_> {
             && let Some(j) = a.then
         {
             let first = self.take(leaf, Some((Alternative { then: None, ..a }, chosen)), n);
-            return self.take(&first, Some((self.seconds[j as usize], None)), n);
+            return self.take(&first, Some((self.seconds[j.get()], None)), n);
         }
-        let mut next = Leaf { with: leaf.with.without_complex(), costed: leaf.costed.clone(), held: leaf.held, joined: leaf.joined.clone() };
+        let mut next = Leaf { with: leaf.with.without_complex(), costed: leaf.costed.clone(), held: leaf.held };
         let Some((a, chosen)) = choice.filter(|_| n > 0) else { return next };
-        match a.joins {
-            Some(Join::Tapped(g)) => next.joined[g as usize][0] += n,
-            Some(Join::Source(g)) => next.joined[g as usize][1] += n,
-            None => {}
+        // Spent for a gang: what the choice spends for it (`More::joined`), there wherever a choice may join one.
+        if let Some(join) = a.join()
+            && let Some(more) = next.with.more.as_mut()
+        {
+            match join {
+                Join::Tapped(g) => more.joined[g as usize][0] += n,
+                Join::Source(g) => more.joined[g as usize][1] += n,
+            }
         }
         for (types, held) in next.held.iter_mut().enumerate() {
             *held = held.saturating_add(self.within(choice, types as u8).saturating_mul(n));
@@ -20678,6 +20862,17 @@ mod tests {
     use super::*;
     use crate::Game;
 
+    /// What every judgment of what a player has to pay with copies, source by source and choice by choice: a mana source's
+    /// alternative, the mana at hand and one choice of the search. What only some boards have is held apart (`More`, behind
+    /// one pointer, allocated only where there is some) or packed (`Joined`, `Then`): box or pack what grows, rather than
+    /// raise these.
+    #[test]
+    fn an_alternative_the_mana_at_hand_and_a_choice_keep_their_size() {
+        assert_eq!(std::mem::size_of::<Alternative>(), 424);
+        assert_eq!(std::mem::size_of::<Available>(), 632);
+        assert_eq!(std::mem::size_of::<Leaf>(), 912);
+    }
+
     const ME: PlayerId = PlayerId(0);
     const THEM: PlayerId = PlayerId(1);
 
@@ -21478,12 +21673,12 @@ mod tests {
             linked: Vec::new(),
             complex,
             spent: Vec::new(),
-            skip: None,
+            skip: ObjectId::NONE,
             tapped: [0; 32],
             bent: 0,
             tap_cap: 0,
             guessed: Default::default(),
-            gangs: Vec::new(), seconds: Vec::new(),
+            more: None,
         }
     }
     fn adds(fixed: [u32; 6]) -> Alternative {
