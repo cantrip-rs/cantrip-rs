@@ -3063,6 +3063,7 @@ fn append_fixed_payments<'a>(out: &mut Vec<SpellPayment<'a>>, origin: CostOrigin
 
 /// What one step of a cost's payment may act on (`order_matters`): the objects it may choose or acts on, what it does to
 /// them, and the zones it chooses from and puts cards into.
+#[derive(PartialEq)]
 struct Footprint {
     objects: Vec<ObjectId>,
     reads: u8,
@@ -3085,6 +3086,12 @@ enum Act {
     Removes,
 }
 
+#[cfg(test)]
+thread_local! {
+    /// How many times two steps' footprints have been judged (`Footprint::meets`), for a test to count the work a payment does.
+    pub(crate) static FOOTPRINT_MEETINGS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
 const FOOT_HAND: u8 = 1;
 const FOOT_GRAVEYARD: u8 = 2;
 const FOOT_BATTLEFIELD: u8 = 4;
@@ -3103,6 +3110,8 @@ impl Footprint {
     /// creature it pumps). Otherwise every order pays the same: a tap and a sacrifice of one object are paid tap first,
     /// and choices from fixed candidates are the same in any order.
     fn meets(&self, other: &Footprint, statics: &dyn Fn(ObjectId, &[ObjectId]) -> bool, own: &dyn Fn(ObjectId) -> bool) -> bool {
+        #[cfg(test)]
+        FOOTPRINT_MEETINGS.with(|n| n.set(n.get() + 1));
         let overlap = || self.objects.iter().any(|o| other.objects.contains(o));
         // Taking a permanent away, or tapping one, can change what another object is: a lord's bonus gone, or a
         // characteristic-defining ability or "as long as" ability of the other's that reads the board (Nighthowler counting
@@ -3118,6 +3127,7 @@ impl Footprint {
             // payment: sacrifice a land versus sacrifice an Island. Identical
             // candidate sets still commute and do not add an ordering prompt.
             || (self.act == Act::Removes && other.act == Act::Removes && overlap()
+                && self.objects != other.objects
                 && (self.objects.iter().any(|o| !other.objects.contains(o)) || other.objects.iter().any(|o| !self.objects.contains(o))))
             || ((self.act == Act::Counters || other.act == Act::Counters) && overlap())
             || (matches!((self.act, other.act), (Act::Tap, Act::TakesTapped) | (Act::TakesTapped, Act::Tap)) && overlap())
@@ -3265,7 +3275,21 @@ fn order_matters(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: PaymentS
     let cx: &Cx = cx;
     let statics = |id: ObjectId, others: &[ObjectId]| layers::statics_reach(cx.cards(), cx.s(), &cx.g.log, id, others);
     let own = |id: ObjectId| layers::statics_reach_itself(cx.cards(), cx.s(), &cx.g.log, id);
-    prints.iter().enumerate().any(|(i, a)| prints[i + 1..].iter().any(|b| a.meets(b, &statics, &own)))
+    // Whether any two of the steps meet. `meets` is symmetric and reads nothing but the two footprints and the position, so
+    // equal footprints are judged once, and with themselves only where two steps have them: the many parts of a cost paid
+    // separately (each kick of a multikicker that exiles cards from the graveyard) are as many equal footprints, and judging
+    // every pair of them over the whole graveyard made each step of the payment cost the square of the parts left times
+    // the square of the graveyard (#3823: 65 kicks of Ruthless Radrat's squad cost took 35 s).
+    let mut distinct: Vec<(&Footprint, bool)> = Vec::new();
+    for print in &prints {
+        match distinct.iter_mut().find(|(seen, _)| *seen == print) {
+            Some((_, repeated)) => *repeated = true,
+            None => distinct.push((print, false)),
+        }
+    }
+    distinct.iter().enumerate().any(|(i, &(a, repeated))| {
+        (repeated && a.meets(a, &statics, &own)) || distinct[i + 1..].iter().any(|&(b, _)| a.meets(b, &statics, &own))
+    })
 }
 
 /// Which of the payable steps is paid next where their order cannot matter (`order_matters`): the mana, once the window to
@@ -3637,6 +3661,11 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
         // CR 601.2h: every cost with a random element is paid after all other costs.
         let has_nonrandom = remaining.iter().any(|step| !step.has_random_element());
         let source_tap_pending = remaining.iter().any(|step| matches!(step, SpellPayment::TapSelf { .. }));
+        // What the earlier steps took, looked up once for each candidate of each step still to pay: a payment of many parts
+        // takes many cards, and each step's graveyard searched through all of them made a step cost the parts left times the
+        // graveyard times the cards taken (#3823).
+        let in_order = { let mut sorted = taken.clone(); sorted.sort_unstable(); sorted };
+        let is_taken = |id: &ObjectId| in_order.binary_search(id).is_ok();
         let eligible: Vec<usize> = remaining.iter().enumerate().filter_map(|(i, step)| {
             let (spell, scope) = step.context(spell, scope);
             // Whether `player` controls the permanent `id` (`Query::permanents_of`), asked without listing them.
@@ -3657,18 +3686,18 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
             SpellPayment::ZoneExile { cost, part, .. } => {
                 let available = match part {
                     CostPart::GraveyardExile => {
-                        let eligible: Vec<ObjectId> = graveyard_exiles(cx, player, spell, cost, scope.by()).into_iter().filter(|id| !taken.contains(id)).collect();
+                        let eligible: Vec<ObjectId> = graveyard_exiles(cx, player, spell, cost, scope.by()).into_iter().filter(|id| !is_taken(id)).collect();
                         most_in_one_graveyard(cx, cost, &eligible) >= cost.exile_from_graveyard as usize
                     }
                     CostPart::HandExile => {
                         let (n, filter) = cost.exile_from_hand.expect("hand exile component");
-                        cx.s().zone(Zone::hand(player)).iter().filter(|&&id| id != spell && !taken.contains(&id) && filter(cx, &asker, id)).count() >= n as usize
+                        cx.s().zone(Zone::hand(player)).iter().filter(|&&id| id != spell && !is_taken(&id) && filter(cx, &asker, id)).count() >= n as usize
                     }
                     CostPart::Evidence | CostPart::ExileSymbols => {
                         if let Some((color, n)) = symbol_cost(cx, asker.source, cost) {
-                            symbol_exiles(cx, player, spell, color).into_iter().filter(|id| !taken.contains(id)).map(|id| cx.mana_symbols(id, color)).sum::<u32>() >= u32::from(n)
+                            symbol_exiles(cx, player, spell, color).into_iter().filter(|id| !is_taken(id)).map(|id| cx.mana_symbols(id, color)).sum::<u32>() >= u32::from(n)
                         } else {
-                            cx.s().zone(Zone::graveyard(player)).iter().copied().filter(|id| *id != spell && !taken.contains(id)).map(|id| cx.mana_value(id)).sum::<u32>() >= cost.collect_evidence
+                            cx.s().zone(Zone::graveyard(player)).iter().copied().filter(|id| *id != spell && !is_taken(id)).map(|id| cx.mana_value(id)).sum::<u32>() >= cost.collect_evidence
                         }
                     }
                     _ => false,
@@ -3676,8 +3705,8 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
                 available.then_some(i)
             }
             SpellPayment::Discard { cost, .. } => {
-                let hand: Vec<ObjectId> = cx.s().zone(Zone::hand(player)).iter().copied().filter(|id| *id != spell && !taken.contains(id)).collect();
-                let available = if cost.discard_hand { cx.s().zone(Zone::hand(player)).iter().all(|id| !taken.contains(id) || moving.contains(id)) }
+                let hand: Vec<ObjectId> = cx.s().zone(Zone::hand(player)).iter().copied().filter(|id| *id != spell && !is_taken(id)).collect();
+                let available = if cost.discard_hand { cx.s().zone(Zone::hand(player)).iter().all(|id| !is_taken(id) || moving.contains(id)) }
                     else { hand.len() >= cost.discard_at_random as usize && discards_payable(cx, &asker, &hand, &cost.discard) };
                 (available && !(step.has_random_element() && has_nonrandom)).then_some(i)
             }
@@ -3685,7 +3714,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
                 let variable = cost.variable.expect("variable component");
                 let candidates: Vec<ObjectId> = match variable {
                     VariableCost::TapX(filter) => tap_x_candidates(cx, spell, player, filter, cost.tap, scope.by()),
-                    _ => variable_candidates(cx, spell, player, variable, scope.paid_for(), scope.by()).into_iter().filter(|id| !taken.contains(id)).collect(),
+                    _ => variable_candidates(cx, spell, player, variable, scope.paid_for(), scope.by()).into_iter().filter(|id| !is_taken(id)).collect(),
                 };
                 let available = match variable {
                     VariableCost::SacrificeX(_) | VariableCost::SacrificeAnyNumber { .. } | VariableCost::TapX(_) => candidates.len() >= *amount as usize,
@@ -3705,7 +3734,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
             SpellPayment::ChooseObject { cost, .. } => (!choose_candidates(cx, player, cost, spell, scope.by(), matches!(scope, PaymentScope::Spell)).is_empty()).then_some(i),
             SpellPayment::Behold { cost, .. } => {
                 let n = cost.behold.expect("behold component").0;
-                let have: Vec<ObjectId> = behold_candidates(cx, None, player, cost, spell, scope.by()).into_iter().filter(|id| (!cost.behold_exile || !taken.contains(id)) && !moving.contains(id)).collect();
+                let have: Vec<ObjectId> = behold_candidates(cx, None, player, cost, spell, scope.by()).into_iter().filter(|id| (!cost.behold_exile || !is_taken(id)) && !moving.contains(id)).collect();
                 let available = if cost.behold_type { !behold_types(cx, &have, n).is_empty() } else { have.len() >= usize::from(n) };
                 available.then_some(i)
             }

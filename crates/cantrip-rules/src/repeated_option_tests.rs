@@ -315,6 +315,51 @@ fn a_multikicker_whose_other_parts_are_free_is_bounded_by_its_mana() {
     assert_eq!(g.state.player(YOU).pool.get(Mana::C), 0);
 }
 
+/// A payment of many equal parts judges whether their order matters once for each step it runs, never for each pair of
+/// parts left (#3823): each kick of a multikicker that exiles four cards from the graveyard (Ruthless Radrat's squad cost)
+/// is a step, and every pair of them judged over the whole graveyard made 65 kicks from 262 cards take 35 s. A cast's
+/// payment is run again from its start with each answer, so twenty kicks run 20 · 21 / 2 steps and some more; judging
+/// every pair again would be thousands of judgements. Each kick's cards are still chosen by hand.
+#[test]
+fn a_payment_of_many_equal_parts_judges_their_order_once_a_step() {
+    static FOUR_EACH: CardDef = CardDef {
+        name: "Multikicked Four Test Spell",
+        types: TypeSet::of(&[CardType::Sorcery]),
+        has_cost: true,
+        kicker: multikicker_cost(exile_from_graveyard(4)),
+        ..CardDef::BLANK
+    };
+    const KICKS: u32 = 20;
+    let (mut g, spell) = kicker_game(&FOUR_EACH, 90, 0, &[]);
+    let (most, _, r) = kicks_offered(&mut g, spell);
+    assert_eq!(most, 90 / 4);
+    crate::actions::FOOTPRINT_MEETINGS.with(|n| n.set(0));
+    g.answer(r.id, r.player, Answer::Announce(KICKS)).expect("twenty kicks");
+    let mut chosen = 0;
+    loop {
+        let r = next(&mut g);
+        match &r.kind {
+            RequestKind::ChooseCards { cards, rule, .. } => {
+                let chosen_now: Vec<ObjectId> = cards.iter().copied().filter(|&c| rule.listed_card(c)).take(4).collect();
+                g.answer(r.id, r.player, Answer::Cards(chosen_now)).expect("cards the cost may exile");
+                chosen += 1;
+            }
+            RequestKind::PayCosts { options, .. } => {
+                let o = options.iter().find(|o| o.kind == ActionKind::ConfirmCasting).expect("the payment goes on");
+                g.answer(r.id, r.player, Answer::Act(Action::of(o))).expect("a legal payment");
+            }
+            RequestKind::Priority { .. } => break,
+            other => panic!("unexpected {other:?}"),
+        }
+    }
+    assert_eq!(chosen, KICKS, "each kick's cards are chosen");
+    assert_eq!(g.state.stack.last().expect("the spell is cast").kicked, KICKS);
+    assert_eq!(g.state.zone(Zone::graveyard(YOU)).len(), 90 - 4 * KICKS as usize);
+    let judged = crate::actions::FOOTPRINT_MEETINGS.with(|n| n.get());
+    let steps = (KICKS as usize + 1) * (KICKS as usize + 2) / 2;
+    assert!(judged <= steps, "{judged} judgements of two steps' order for at most {steps} steps run");
+}
+
 /// Answers the rest of a cast's payment: the first cost each time, the cards an exile asks, the pool's mana, until priority.
 fn pay_through(g: &mut Game) {
     loop {
