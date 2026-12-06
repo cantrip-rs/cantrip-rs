@@ -48,11 +48,15 @@ comment, a line of the actions or the expectations, or another card whose name h
 for Grapeshot, `Altar of the Wretched` for The Wretched) is no use of it. Neither is another card that is built from
 this one's definition - a prepare spell, a token or a spell made of it (Emeritus of Woe prepares Demonic Tutor, Mutable
 Explorer makes a Mutavault token, Diabolic Tutor casts Demonic Tutor's spell): those scenarios run this card's code but
-are the other card's, so a change to a definition another card reuses runs that card's scenarios too. A file whose
+are the other card's, so a change to a definition another card reuses runs that card's scenarios too. A card no line
+deals, because it only ever comes of other cards, is used by the scenarios that deal **every** card it is made of: a
+meld card's combined back face (CR 712.4), which exists only as the two cards of its pair melded, so `--card "Ragnarok,
+Divine Deliverance"` runs the scenarios that deal both Vanille, Cheerful l'Cie and Fang, Fearless l'Cie. A file whose
 text names the card but does not parse is run too, and reported failing. The total the run prints is exactly what it
-ran - `N scenarios: N pass` when all is well - and the card tools that list a card's scenarios without running them
-(`new-card.py`, `card-check.py`, `card-mutate.py`) name the same files (`crates/cantrip-script/src/select.rs`,
-`tools/maintenance/card_scenarios.py`).
+ran - `N scenarios: N pass` when all is well. A run that finds none says why on the line after it and fails: exit 2
+for a name no card of the engine has (a misspelling, or a card not implemented yet), 1 for a card no scenario uses
+yet. The card tools that list a card's scenarios without running them (`new-card.py`, `card-check.py`,
+`card-mutate.py`) name the same files (`crates/cantrip-script/src/select.rs`, `tools/maintenance/card_scenarios.py`).
 
 ## Commander games
 

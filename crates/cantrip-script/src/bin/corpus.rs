@@ -7,11 +7,12 @@
 //!   cargo run -p cantrip-script --bin corpus -- --card "Mind Stone"
 //!
 //! `--card` runs only the scenarios that use that card - a line of a deck, sideboard, companion or commander section
-//! deals it (`cantrip_script::select`; a comment or another card's name holding its name is no use) - and says of each
-//! what happened: the full report of a failure, the cards still missing for one that cannot run. `--scenario <part of a
+//! deals it, or deals every card it is made of for a meld card (`cantrip_script::select`; a comment or another card's
+//! name holding its name is no use) - and says of each what happened: the full report of a failure, the cards still missing for one that cannot run. `--scenario <part of a
 //! file name>` runs only the scenarios whose names hold it, reported the same way; `--file <path>` runs one scenario
 //! file from anywhere (a draft in a scratchpad, a reviewer's probe). The total a run prints is what it selected, every
-//! one of them a pass, a failure, a known bug or one that needs cards.
+//! one of them a pass, a failure, a known bug or one that needs cards; a `--card` run that selects none says why in a
+//! line after it, and fails (`select::why_none`).
 //!
 //! For writing a scenario, with `--card` or `--scenario`:
 //!
@@ -190,6 +191,14 @@ fn main() {
         for name in &passed {
             println!("  pass {name}");
         }
+    }
+    // A card no scenario uses ends in a line that says why, not a silent `0 scenarios` (its status: `select::why_none`).
+    if let (Some(card), None, None) = (&card_only, &file, &scenario_only)
+        && files.is_empty()
+    {
+        let (why, status) = select::why_none(card);
+        println!("{why}");
+        std::process::exit(status);
     }
     if only.is_some() {
         if !failed.is_empty() || !fixed.is_empty() {

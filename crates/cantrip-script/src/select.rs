@@ -6,6 +6,12 @@
 //! card a game holds comes from those sections, so every line that plays the card is about one of them. A comment, an
 //! expectation, a line about another card, or another card's name that holds this one's ("Grapeshot Catapult" for
 //! Grapeshot) is no use of it.
+//!
+//! A card no line deals - one that only ever comes of other cards - is used by a scenario that deals every card it is
+//! made of (`made_of`). In the content that is a meld card's combined back face (CR 712.4): Ragnarok, Divine
+//! Deliverance exists only as Vanille, Cheerful l'Cie and Fang, Fearless l'Cie melded (CR 701.42a, 712.4b-c), so the
+//! scenarios that deal both are its. A token is no card (CR 111.1), and a dungeon (CR 309) is written in code, not the
+//! content, and brought into the game by venturing, which many cards do.
 
 use std::path::{Path, PathBuf};
 
@@ -29,8 +35,32 @@ pub fn names_reaching(card: &str) -> Vec<String> {
     names
 }
 
-/// Whether a scenario uses the card: a line of a section that gives a player cards deals it (the module's rule).
+/// The cards a card only ever comes of, by name, sorted: for a meld card's combined back face, the two cards of its pair
+/// (CR 712.4a: each names it as the card it melds into). None for any other card, which a line deals by its own name.
+pub fn made_of(card: &str) -> Vec<String> {
+    let table = cantrip_engine::cards();
+    let Some(id) = table.find(card) else { return Vec::new() };
+    let made = table.get(id).name;
+    let mut parts: Vec<String> = table
+        .cards
+        .iter()
+        .filter(|def| def.meld.is_some_and(|m| m.into.name == made))
+        .map(|def| def.name.to_string())
+        .collect();
+    parts.sort();
+    parts.dedup();
+    parts
+}
+
+/// Whether a scenario uses the card: a line of a section that gives a player cards deals it, or deals every card it is
+/// made of (the module's rule).
 pub fn uses(script: &GameScript, card: &str) -> bool {
+    let parts = made_of(card);
+    deals(script, card) || (!parts.is_empty() && parts.iter().all(|part| deals(script, part)))
+}
+
+/// Whether a line of a section that gives a player cards deals the card, by any name a decklist may give it.
+fn deals(script: &GameScript, card: &str) -> bool {
     let table = cantrip_engine::cards();
     let dealt = cantrip_engine::decklist_card(table, card).ok();
     script.cards().iter().any(|entry| {
@@ -38,16 +68,38 @@ pub fn uses(script: &GameScript, card: &str) -> bool {
     })
 }
 
+/// Why no scenario uses the card, in one line, and the status a `--card` run that found none exits with: 2 for a name
+/// no card of the engine has (a misspelling, or a card not implemented yet - nothing can be run for it as named), 1 for a
+/// card no scenario uses yet. Either is a run with no passing scenario, which is a failure to everything that reads one
+/// (`card-land.py`'s gate, `card-check.py`'s scenarios check); `card-mutate.py` reads the `0 pass, 0 fail` before the
+/// status, as "no scenarios".
+pub fn why_none(card: &str) -> (String, i32) {
+    let table = cantrip_engine::cards();
+    if let Err(why) = cantrip_engine::decklist_card(table, card) {
+        return (format!("{why}: a misspelling, or a card the engine does not have yet - `--card` takes a card's name, or \
+                         either face's for a double-faced card"), 2);
+    }
+    let name = table.find(card).map_or(card, |id| table.get(id).name);
+    match made_of(card).as_slice() {
+        [] => (format!("no scenario deals {name} yet: a card's scenarios are those whose decks deal it (scenarios/README.md, \
+                        \"One card's scenarios\")"), 1),
+        parts => (format!("no scenario deals all of {}, which {name} is made of: it is never dealt itself, and its scenarios \
+                           are those that deal every one of them (scenarios/README.md, \"One card's scenarios\")",
+                          parts.join(" and ")), 1),
+    }
+}
+
 /// The scenarios of `dir` that use the card, sorted; with a file that does not parse among them when its text names the
 /// card (whether it uses it cannot be told, and a run reports it as failing, so a broken scenario is seen). This is the
 /// one way `tools/maintenance/card_scenarios.py` differs: with no parser to call a file broken, it reads the file's
 /// sections as they stand and names it only if one deals the card - the corpus run its tools stand on still fails.
 ///
-/// The files are first narrowed to those whose text holds one of the card's names, asked of git (`git grep`, untracked
-/// files included): a fifth of a second where opening all 30,000 files took a minute or two of every focused run. With
-/// no git to ask, every file is read for the names. Only those few are parsed.
+/// The files are first narrowed to those whose text holds one of the card's names, or of the cards it is made of, asked
+/// of git (`git grep`, untracked files included): a fifth of a second where opening all 30,000 files took a minute or
+/// two of every focused run. With no git to ask, every file is read for the names. Only those few are parsed.
 pub fn scenarios_using(dir: &Path, card: &str) -> Vec<PathBuf> {
-    let names = names_reaching(card);
+    let mut names = names_reaching(card);
+    names.extend(made_of(card).iter().flat_map(|part| names_reaching(part)));
     let candidates = files_naming(dir, &names).unwrap_or_else(|| files_holding(dir, &names));
     let mut using: Vec<PathBuf> = candidates
         .into_iter()
@@ -148,6 +200,33 @@ mod tests {
         assert!(!uses(&script(text), "No Such Card"));
     }
 
+    const RAGNAROK: &str = "Ragnarok, Divine Deliverance";
+
+    #[test]
+    fn a_meld_card_is_used_where_both_cards_of_its_pair_are_dealt() {
+        assert_eq!(made_of(RAGNAROK), vec!["Fang, Fearless l'Cie".to_string(), "Vanille, Cheerful l'Cie".to_string()]);
+        assert_eq!(made_of("ragnarok, divine deliverance"), made_of(RAGNAROK));
+        assert!(made_of("Vanille, Cheerful l'Cie").is_empty() && made_of("Grapeshot").is_empty());
+        let both = "[Bot1 Deck]\nVanille, Cheerful l'Cie\n\n[Bot2 Deck]\nIsland\n\n[Bot2 Sideboard]\n2 Fang, Fearless l'Cie\n";
+        assert!(uses(&script(both), RAGNAROK));
+        let one = "# Fang, Fearless l'Cie is not dealt.\n[Bot1 Deck]\nVanille, Cheerful l'Cie\n\n[Bot2 Deck]\nIsland\n";
+        assert!(!uses(&script(one), RAGNAROK));
+        assert!(uses(&script(one), "Vanille, Cheerful l'Cie"));
+    }
+
+    #[test]
+    fn a_run_that_finds_nothing_says_why() {
+        let (why, status) = why_none("No Such Card Anywhere");
+        assert_eq!(status, 2);
+        assert!(why.starts_with("no card is named \"No Such Card Anywhere\""), "{why}");
+        let (why, status) = why_none("grapeshot");
+        assert_eq!(status, 1);
+        assert!(why.starts_with("no scenario deals Grapeshot yet"), "{why}");
+        let (why, status) = why_none(RAGNAROK);
+        assert_eq!(status, 1);
+        assert!(why.starts_with("no scenario deals all of Fang, Fearless l'Cie and Vanille, Cheerful l'Cie, which Ragnarok"), "{why}");
+    }
+
     #[test]
     fn git_s_nul_separated_names_are_read_as_they_are() {
         let out = "troll-of-khazad-d\u{fb}m-swampcycles.cantrip\0grapeshot.cantrip\0".as_bytes();
@@ -172,6 +251,8 @@ mod tests {
             ("troll-of-khazad-d\u{fb}m-swampcycles.cantrip", troll),
             ("grapeshot.cantrip", "[Bot1 Deck]\nGrapeshot\n\n[Bot2 Deck]\nIsland\n"),
             ("grapeshot-catapult.cantrip", "# not Grapeshot\n[Bot1 Deck]\nGrapeshot Catapult\n\n[Bot2 Deck]\nIsland\n"),
+            ("melded.cantrip", "[Bot1 Deck]\nVanille, Cheerful l'Cie\nFang, Fearless l'Cie\n\n[Bot2 Deck]\nIsland\n"),
+            ("vanille.cantrip", "[Bot1 Deck]\nVanille, Cheerful l'Cie\n\n[Bot2 Deck]\nIsland\n"),
         ]);
         let init = std::process::Command::new("git").current_dir(&dir).args(["init", "-q"]).status();
         assert!(init.is_ok_and(|s| s.success()), "git init");
@@ -180,6 +261,8 @@ mod tests {
         };
         assert_eq!(named(scenarios_using(&dir, "Ornithopter")), vec!["troll-of-khazad-d\u{fb}m-swampcycles.cantrip"]);
         assert_eq!(named(scenarios_using(&dir, "Grapeshot")), vec!["grapeshot.cantrip"]);
+        assert_eq!(named(scenarios_using(&dir, RAGNAROK)), vec!["melded.cantrip"]);
+        assert_eq!(named(scenarios_using(&dir, "Vanille, Cheerful l'Cie")), vec!["melded.cantrip", "vanille.cantrip"]);
         // What git found, its candidates, and what a folder read without git finds are the same files.
         let names = names_reaching("Grapeshot");
         let mut by_git = named(files_naming(&dir, &names).expect("git answers"));

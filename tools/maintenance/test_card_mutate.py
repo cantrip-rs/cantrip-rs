@@ -35,6 +35,15 @@ class NamesReaching(unittest.TestCase):
         self.assertEqual(names_reaching("Troll of Khazad-dûm", content), ["Troll of Khazad-dûm"])
         self.assertEqual(names_reaching("No Such Card Anywhere", content), ["No Such Card Anywhere"])
 
+    def test_a_meld_card_is_made_of_its_pair(self):
+        content = card_mutate.new_card.CONTENT
+        made_of = card_mutate.new_card.card_scenarios.made_of
+        pair = ["Fang, Fearless l'Cie", "Vanille, Cheerful l'Cie"]
+        self.assertEqual(made_of("Ragnarok, Divine Deliverance", content), pair)
+        self.assertEqual(made_of("ragnarok, divine deliverance", content), pair)
+        for card in ("Vanille, Cheerful l'Cie", "Grapeshot", "Revealing Eye", "No Such Card Anywhere"):
+            self.assertEqual(made_of(card, content), [], card)
+
 
 class ScenariosUsing(unittest.TestCase):
     """The runner's rule (`corpus --card`), in a folder of scenarios git does not hold and in one it does."""
@@ -47,7 +56,10 @@ class ScenariosUsing(unittest.TestCase):
                            ("grapeshot.cantrip", "[Bot1 Deck]\n4 Grapeshot\n[Bot2 Deck]\nIsland\n"),
                            ("catapult.cantrip", "# no Grapeshot here\n[Bot1 Deck]\nGrapeshot Catapult\n[Bot2 Deck]\nIsland\n"),
                            ("eye.cantrip", "[Bot1 Deck]\nRevealing Eye\n[Bot2 Deck]\nIsland\n"),
-                           ("actions.cantrip", "[Bot1 Deck]\nIsland\n[Actions]\nGrapeshot\n")):
+                           ("actions.cantrip", "[Bot1 Deck]\nIsland\n[Actions]\nGrapeshot\n"),
+                           ("melded.cantrip", "[Bot1 Deck]\nVanille, Cheerful l'Cie\n[Bot2 Deck]\nIsland\n"
+                                              "[Bot2 Sideboard]\n2 Fang, Fearless l'Cie\n"),
+                           ("vanille.cantrip", "# Fang, Fearless l'Cie is not dealt\n[Bot1 Deck]\nVanille, Cheerful l'Cie\n")):
             with open(os.path.join(self.dir, name), "w", encoding="utf-8") as f:
                 f.write(text)
 
@@ -63,6 +75,9 @@ class ScenariosUsing(unittest.TestCase):
         # Asked by its back face's name, a double-faced card is the same card (the runner resolves it to the front).
         self.assertEqual(self.using("Revealing Eye"), ["eye.cantrip"])
         self.assertEqual(self.using("revealing eye"), ["eye.cantrip"])
+        # A meld card is never dealt: its scenarios deal both cards of its pair.
+        self.assertEqual(self.using("Ragnarok, Divine Deliverance"), ["melded.cantrip"])
+        self.assertEqual(self.using("Vanille, Cheerful l'Cie"), ["melded.cantrip", "vanille.cantrip"])
 
     def test_without_git(self):
         self.check()

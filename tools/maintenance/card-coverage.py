@@ -82,6 +82,8 @@ def main():
          "--no-report", "--", "--card", name],
         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     summary = [l for l in run.stdout.splitlines() if "scenarios:" in l]
+    if summary and summary[-1].strip().startswith("0 scenarios:"):  # the run says why it found none, on its last line
+        sys.exit(f"card-coverage: {name}: {run.stdout.strip().splitlines()[-1]}")
     if run.returncode == 0:
         host = subprocess.run(["rustc", "-vV"], cwd=ROOT, capture_output=True, text=True).stdout
         triple = next((line.removeprefix("host: ") for line in host.splitlines() if line.startswith("host: ")), None)

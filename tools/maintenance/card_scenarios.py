@@ -5,7 +5,8 @@ card-check.py, card-mutate.py). What `corpus --card` runs, they name.
 A scenario uses a card when a line of a section that gives a player cards - `[BotN Deck]`, `[BotN Sideboard]`,
 `[BotN Companion]`, `[BotN Commander]`, `[Basic Lands Outside]` - deals it: by its whole name or, for a double-faced
 card, either face's, ignoring ASCII case. A comment, a line of the actions or expectations, or another card's name that
-holds this one's is no use of it.
+holds this one's is no use of it. A card no line deals, which only ever comes of other cards - a meld card's combined
+back face (CR 712.4), the one kind in the content - is used where every card it is made of is dealt (`made_of`).
 
 One difference, on purpose: a file whose text names the card but does not parse. `corpus --card` selects it and reports
 it failing, so a broken scenario is seen; these tools have no parser to say it is broken, and read its sections as
@@ -56,36 +57,48 @@ def scenario_cards(text):
     return names
 
 
-def _faces(path):
-    """The names a card's content file deals it by - its own, then its back face's (CR 711.1) - or none."""
+def _card(path):
+    """A card's content file, read, or None."""
     try:
         with open(path, encoding="utf-8-sig") as f:
             text = f.read()
         card = json.loads("\n".join(line for line in text.split("\n") if not line.strip().startswith("//")))
     except (OSError, ValueError):
-        return []
-    if not isinstance(card, dict) or not card.get("name"):
+        return None
+    return card if isinstance(card, dict) and card.get("name") else None
+
+
+def _faces(card):
+    """The names a card's content deals it by - its own, then its back face's (CR 711.1) - or none."""
+    if not card:
         return []
     back = (card.get("backFace") or {}).get("name")
     return [card["name"]] + ([back] if back else [])
 
 
 _BY_NAME = {}  # content folder -> {folded name of either face: the card's names}, read once a process
+_MADE_OF = {}  # content folder -> {folded name of a meld card: the cards of its pair, sorted}, read with _BY_NAME
 
 
 def _every_face(content):
-    """Every card of `content` by either face's name: read only for a name whose own file there is none of (a back face,
-    a name whose file is called otherwise), and then once."""
+    """Every card of `content` by either face's name, and the meld cards with the cards they are made of (`_MADE_OF`):
+    read only for a name whose own file there is none of (a back face, a meld card, a name whose file is called
+    otherwise), and then once."""
     if content not in _BY_NAME:
-        by_name = {}
+        by_name, made_of = {}, {}
         for dataset in sorted(os.listdir(content)) if os.path.isdir(content) else []:
             folder = os.path.join(content, dataset, "cards")
             for file in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
                 if file.endswith(".json"):
-                    names = _faces(os.path.join(folder, file))
+                    card = _card(os.path.join(folder, file))
+                    names = _faces(card)
                     for face in names:
                         by_name.setdefault(fold(face), names)
+                    into = ((card or {}).get("meld") or {}).get("into") or {}
+                    if into.get("name"):
+                        made_of.setdefault(fold(into["name"]), set()).add(card["name"])
         _BY_NAME[content] = by_name
+        _MADE_OF[content] = {name: sorted(parts) for name, parts in made_of.items()}
     return _BY_NAME[content]
 
 
@@ -93,20 +106,36 @@ def names_reaching(name, content):
     """Every name a decklist may give the card by, as the runner's `names_reaching` does: the card's own and its back
     face's (CR 711.1), asked by either face's name, from its file in `content` (the repository's content/ folder). A card
     content/ does not hold is its name alone."""
+    return _own_file(name, content) or _every_face(content).get(fold(name), [name])
+
+
+def _own_file(name, content):
+    """The names of the card whose content file is named for `name` (its slug), when that card is it; else none."""
     slug = re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", name)
                                      .encode("ascii", "ignore").decode().lower().replace("'", ""))).strip("-")
     for dataset in sorted(os.listdir(content)) if os.path.isdir(content) else []:
-        names = _faces(os.path.join(content, dataset, "cards", slug + ".json"))
+        names = _faces(_card(os.path.join(content, dataset, "cards", slug + ".json")))
         if names and fold(names[0]) == fold(name):
             return names
-    return _every_face(content).get(fold(name), [name])
+    return []
+
+
+def made_of(name, content):
+    """The cards a card only ever comes of, as the runner's `made_of` says: for a meld card's combined back face (CR
+    712.4a), the two cards of its pair, sorted, which each name it as the card they meld into in `content`. None for any
+    other card, which a line deals by its own name. A card with a file of its own is no meld card, and reads nothing
+    more."""
+    if _own_file(name, content) or fold(name) in _every_face(content):
+        return []
+    return list(_MADE_OF[content].get(fold(name), []))
 
 
 def scenarios_using(name, scripts, content):
-    """The scenario files of `scripts` that use the card, sorted. One `git grep` names the few files whose text holds one
-    of its names (`-z`: a file name that is not ASCII comes back as it is, never quoted as `core.quotepath` writes it on
-    a line); with no git to ask, every file is read for them."""
-    names = names_reaching(name, content)
+    """The scenario files of `scripts` that use the card - deal it, or every card it is made of (`made_of`) - sorted. One
+    `git grep` names the few files whose text holds one of those names (`-z`: a file name that is not ASCII comes back as
+    it is, never quoted as `core.quotepath` writes it on a line); with no git to ask, every file is read for them."""
+    parts = [names_reaching(part, content) for part in made_of(name, content)]
+    names = names_reaching(name, content) + [n for part in parts for n in part]
 
     def read(file):
         with open(os.path.join(scripts, file), encoding="utf-8-sig") as f:
@@ -122,6 +151,10 @@ def scenarios_using(name, scripts, content):
     else:
         folded = [fold(n) for n in names]
         files = [f for f in os.listdir(scripts) if f.endswith(".cantrip") and any(n in fold(read(f)) for n in folded)]
-    wanted = {fold(n) for n in names}
+    own = {fold(n) for n in names_reaching(name, content)}
+    parts = [{fold(n) for n in part} for part in parts]
+
+    def uses(dealt):
+        return bool(own & dealt) or (bool(parts) and all(part & dealt for part in parts))
     return sorted(os.path.normpath(os.path.join(scripts, f)) for f in files
-                  if any(fold(card) in wanted for card in scenario_cards(read(f))))
+                  if uses({fold(card) for card in scenario_cards(read(f))}))
