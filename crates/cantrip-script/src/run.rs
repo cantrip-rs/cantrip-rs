@@ -170,6 +170,9 @@ struct Run<'s> {
     /// The refusal of a kind of question under the cursor (its index) and its window: what has happened since it was
     /// written, which must hold some point where that question could have been asked.
     refusal: Option<(usize, Window)>,
+    /// How many questions other than priority and a payment's mana (`asks_beyond_mana`) have been answered so far: one asked
+    /// in a refusal's window shows that what happened there asked something.
+    questions: u32,
     watch: Watch,
     /// The state before the watched line was answered (`Watch::before_line`).
     before_line: Option<StateDump>,
@@ -183,6 +186,7 @@ struct Window {
     log: usize,
     stack: Vec<u32>,
     header: bool,
+    questions: u32,
 }
 
 pub fn run(script: &GameScript) -> Result<ScriptResult, ScriptFailure> {
@@ -341,6 +345,7 @@ impl<'s> Run<'s> {
             asked: None,
             before: Window::default(),
             refusal: None,
+            questions: 0,
             watch: Watch::default(),
             before_line: None,
         })
@@ -419,6 +424,30 @@ fn engine_step(step: parse::TurnStep) -> Step {
 
 fn player_of(bot: i32) -> PlayerId {
     PlayerId((bot - 1) as u8)
+}
+
+/// A refusal of a kind of question, written bare (`! Bot1.Accept`, `! Bot1.Choose`, a bare `! Bot1.Target` or `! Bot2.Block`):
+/// the player is not asked that kind of question before their next priority.
+fn bare_refusal(action: &ActionStep) -> bool {
+    (action.verb.is_question()
+        && !(matches!(action.verb, ScriptVerb::Choose | ScriptVerb::ChoosePlayer | ScriptVerb::Colors | ScriptVerb::Name | ScriptVerb::Number)
+            && action.positional().next().is_some())
+        && !(matches!(action.verb, ScriptVerb::Choose) && action.text.contains('('))
+        && !(matches!(action.verb, ScriptVerb::Arrange) && !action.raw_arguments.trim().is_empty()))
+        || (matches!(action.verb, ScriptVerb::Target | ScriptVerb::Modes | ScriptVerb::Block | ScriptVerb::Attack | ScriptVerb::Replace)
+            && action.positional().next().is_none()
+            // `! Bot1.Attack()` is the declaration of no attackers, not the absence of the question.
+            && !(action.verb == ScriptVerb::Attack && action.text.contains('('))
+            && action.named("Count").is_none())
+}
+
+/// Whether a question is more than priority or the mana of a payment (its mana abilities, and the colors one of them adds):
+/// a cost's choices, a "you may" as a permanent enters, anything a resolution asks.
+fn asks_beyond_mana(kind: &RequestKind) -> bool {
+    !matches!(
+        kind,
+        RequestKind::Priority { .. } | RequestKind::PayCosts { .. } | RequestKind::ActivateManaAbility { .. } | RequestKind::ChooseColors { .. }
+    )
 }
 
 /// Whether a verb answers a kind of question (`Answers` in the C# runner).
@@ -580,6 +609,10 @@ impl<'s> Run<'s> {
         }
         let noted = Undo::<()>::before(&self.game, request.player, &answer);
         self.before = self.window();
+        // Counted after the window it opens: the answer to the line above a refusal is part of that refusal's window.
+        if asks_beyond_mana(&request.kind) {
+            self.questions += 1;
+        }
         match self.game.answer(request.id, request.player, answer.clone()) {
             // `~`: the engine had to refuse it.
             Ok(()) if step.is_some_and(|s| s.refused) => {
@@ -654,6 +687,32 @@ impl<'s> Run<'s> {
                 self.refusal = Some((self.cursor, window));
             }
             if self.game.is_over() {
+                // A bare refusal of a kind of question still waiting for its player's next priority holds as the game ends:
+                // nothing more is asked (CR 104.1). Its window must still have held a point where it could have been asked, and
+                // the game's end must have cut off nothing that would have come before that priority: it ends as state-based
+                // actions are checked (CR 704.3, 104.4), before the abilities that triggered are put on the stack (CR 117.5) -
+                // so with a trigger pending, a spell or ability on the stack, or a resolution under way (an effect that wins
+                // the game ends it mid-resolution, CR 104.1) the question the refusal means was never reached.
+                if let Some(ScriptStep::Refused { action, line, text }) = self.current()
+                    && bare_refusal(action)
+                {
+                    let s = &self.game.state;
+                    if !s.triggers.is_empty() || !s.stack.is_empty() || s.agenda.iter().any(|f| matches!(f.kind, FrameKind::Resolve { .. })) {
+                        return fail(format!(
+                            "line {line}: {text} proves nothing: the game ended with {} still to come, which could have asked {} that; nothing more is asked once the game is over",
+                            if !s.triggers.is_empty() { "a triggered ability" } else if !s.stack.is_empty() { "a spell or ability on the stack" } else { "a resolution" },
+                            bot(player_of(action.bot))
+                        ));
+                    }
+                    if !self.could_have_asked(action.verb, player_of(action.bot)) {
+                        return fail(format!(
+                            "line {line}: {text} proves nothing: nothing since the line above it could have asked {} that before the game ended",
+                            bot(player_of(action.bot))
+                        ));
+                    }
+                    self.next();
+                    continue;
+                }
                 if let Some(step) = self.current() {
                     return fail(format!("the game ended before line {}: {}", step.line(), step.text()));
                 }
@@ -720,14 +779,7 @@ impl<'s> Run<'s> {
             // `! Bot1.Accept`, `! Bot1.Choose`, a bare `! Bot1.Target` or `! Bot2.Block`...: the player is not asked that kind of question
             // before their next priority (a bare Block: no block is possible, so the declaration is never asked for).
             if let Some(ScriptStep::Refused { action, line, text }) = self.current()
-                && ((action.verb.is_question() && !(matches!(action.verb, ScriptVerb::Choose | ScriptVerb::ChoosePlayer | ScriptVerb::Colors | ScriptVerb::Name | ScriptVerb::Number) && action.positional().next().is_some())
-                    && !(matches!(action.verb, ScriptVerb::Choose) && action.text.contains('('))
-                    && !(matches!(action.verb, ScriptVerb::Arrange) && !action.raw_arguments.trim().is_empty()))
-                    || (matches!(action.verb, ScriptVerb::Target | ScriptVerb::Modes | ScriptVerb::Block | ScriptVerb::Attack | ScriptVerb::Replace)
-                        && action.positional().next().is_none()
-                        // `! Bot1.Attack()` is the declaration of no attackers, not the absence of the question.
-                        && !(action.verb == ScriptVerb::Attack && action.text.contains('('))
-                        && action.named("Count").is_none()))
+                && bare_refusal(action)
                 && request.player == player_of(action.bot)
                 && !(action.verb == ScriptVerb::Choose && action.named("Cost").is_none()
                     && action.positional().next().is_none() && !action.text.contains('(')
@@ -745,6 +797,15 @@ impl<'s> Run<'s> {
                         if !self.could_have_asked(action.verb, request.player) {
                             return fail(format!(
                                 "line {line}: {text} proves nothing: nothing since the line above it could have asked {} that (nothing resolved or left the stack, no step ended, nothing was cast, activated or played); pass priority first, or wait for the step it means",
+                                bot(request.player)
+                            ));
+                        }
+                        if action.verb == ScriptVerb::Choose
+                            && matches!(request.kind, RequestKind::Priority { .. })
+                            && let Some(waiting) = self.waits_on_stack()
+                        {
+                            return fail(format!(
+                                "line {line}: {text} proves nothing: {waiting} is still on the stack, and the choice it would ask comes as it resolves, after this priority; nothing before it could have asked {} to choose cards (a land played, a spell or ability whose cost is mana alone). Pass priority first - a `Pass` line for each player, in turn, who has priority before it resolves - so that it resolves before the refusal is judged",
                                 bot(request.player)
                             ));
                         }
@@ -1004,6 +1065,13 @@ impl<'s> Run<'s> {
             {
                 if let RequestKind::Priority { options } | RequestKind::PayCosts { options, .. } | RequestKind::UnlessPays { options, .. }
                     | RequestKind::ActivateManaAbility { options, .. } = &request.kind {
+                    if let Some(absent) = self.absent_source(action) {
+                        return fail(format!(
+                            "line {line}: {text} proves nothing: {absent}, so nothing it names could be offered whatever the rules say. Judge it where the card is (a spell resolves once its caster passes priority, `{}.Pass`); to show a card is not in a zone, check the zone (`? {}.Graveyard = ...`)",
+                            bot(request.player),
+                            bot(request.player)
+                        ));
+                    }
                     if !self.refused_offered(action, *line, text, options)?.is_empty() {
                         return fail(format!("line {line} says {text} must not be offered, but it is"));
                     }
@@ -3099,7 +3167,12 @@ impl<'s> Run<'s> {
 
     /// The game as it stands, as a refusal's window opens at it.
     fn window(&self) -> Window {
-        Window { log: self.game.log.len(), stack: self.game.state.stack.iter().map(|i| i.serial).collect(), header: false }
+        Window {
+            log: self.game.log.len(),
+            stack: self.game.state.stack.iter().map(|i| i.serial).collect(),
+            header: false,
+            questions: self.questions,
+        }
     }
 
     /// Whether the window of the refusal under the cursor (`! Bot1.Accept`, `! Bot1.Modes`, a bare `! Bot2.Block`) holds a
@@ -3158,6 +3231,112 @@ impl<'s> Run<'s> {
                     }
                     _ => false,
                 }
+        })
+    }
+
+    /// A bare `! Bot1.Choose` judged at its player's priority with a spell or ability its window put on the stack still there
+    /// (the land's enters trigger, the spell just cast): what that object would ask, it asks as it resolves (CR 608.2), after
+    /// this priority (CR 117.3c-d). The refusal then holds only for what happened before, and proves nothing where nothing
+    /// before could have asked a choice of cards by the rules: a land played asks one only through a replacement effect as it
+    /// enters (CR 305.1, 614.12), and the cards that have one ask "you may" first (Choked Estuary's reveal), a question this
+    /// window would hold - so the refusal of the reveal is written after the `Bot1.Accept` that answers it; a spell cast for its
+    /// mana cost with no additional, optional or kicker cost, and an ability whose cost is mana alone, have no cost that chooses
+    /// cards (CR 601.2b-h, 602.2b) - a cast for any other way, an alternative cost (harmonize's creature, CR 702.180a), keeps
+    /// the refusal of that cost's choice; a mana ability's effect asks only what mana it makes (CR 605.3b), but its cost is
+    /// judged as any ability's: one that sacrifices or discards (Ashnod's Altar, Krark-Clan Ironworks) chooses cards, so a
+    /// refusal written after it is kept. Anything else `could_have_asked`
+    /// counts - a spell or ability that resolved or left the stack, a step that ended, any question but priority and mana
+    /// answered - holds the refusal as before. Returns the name of the object waiting on the stack where it proves nothing.
+    fn waits_on_stack(&self) -> Option<String> {
+        let (_, window) = self.refusal.as_ref()?;
+        let g = &self.game;
+        let stack = &g.state.stack;
+        let waiting = stack.iter().filter(|i| !window.stack.contains(&i.serial)).last()?;
+        if window.stack.iter().any(|&serial| !stack.iter().any(|i| i.serial == serial))
+            || g.state.agenda.iter().any(|f| matches!(f.kind, FrameKind::Resolve { .. }))
+            || self.questions > window.questions
+        {
+            return None;
+        }
+        let mana_ability = |ability: AbilityRef| matches!(g.cards.ability(ability), AbilityDef::Activated(d) if d.is_mana_ability());
+        let records = g.log.get(window.log..).unwrap_or(&[]);
+        let point = records.iter().enumerate().any(|(at, r)| {
+            match r.cause {
+                Cause::Spell(_) => return true,
+                Cause::Ability { ability, .. } if !mana_ability(ability) => return true,
+                _ => {}
+            }
+            match r.event {
+                // Its costs: a way other than its mana cost (an alternative cost, CR 118.9), an optional cost it paid, or a
+                // cost the card adds (kicker, "as an additional cost", CR 601.2b).
+                Event::SpellCast { spell, options, .. } => {
+                    let def = g.cards.get(g.state.obj(spell).card);
+                    options != 0
+                        || stack.iter().find(|i| i.object == spell).is_none_or(|i| i.way != 0)
+                        || def.kicker.is_some()
+                        || def.optional_cost.is_some()
+                        || def.additional_cost.is_some()
+                        || !def.additional_choice.is_empty()
+                        || def.cost_of_targets.is_some()
+                }
+                Event::AbilityActivated { ability, .. } => match g.cards.ability(ability) {
+                    // A mana ability's cost too: Ashnod's Altar's sacrifice chooses a creature (CR 602.2b, 605.3a). Mana, {T} and
+                    // sacrificing the source itself (Black Lotus) choose nothing.
+                    AbilityDef::Activated(d) => !Cost { sacrifice_self: false, ..d.cost }.is_mana_only(),
+                    _ => true,
+                },
+                Event::LandPlayed { .. } => false,
+                // A replacement of an entering permanent's own that sacrificed as it entered, a lone candidate unasked.
+                Event::EntrySacrifice { .. } => true,
+                Event::Resolved { .. } | Event::Copied { .. } | Event::TurnedFaceUp { .. } | Event::DoorUnlocked { .. } | Event::TurnBegan { .. } => true,
+                Event::ZoneChange { from, .. } => from.is(ZoneKind::Stack),
+                Event::AttackersDeclared { .. } => true,
+                Event::StepBegan { .. } => !(window.header && at == 0),
+                _ => false,
+            }
+        });
+        (!point).then(|| g.known_name(waiting.object).to_string())
+    }
+
+    /// A refused play, cast or activation named by its card and zone (`! Bot1.Battlefield.Gowron.Activate`) when no object
+    /// is that card there: nothing could be offered, so it holds whatever the rules say - the card still on the stack, a
+    /// spell yet to resolve, or never there at all. Says where objects of that name are instead.
+    fn absent_source(&self, step: &ActionStep) -> Option<String> {
+        if !matches!(step.verb, ScriptVerb::Play | ScriptVerb::Cast | ScriptVerb::Activate | ScriptVerb::Foretell | ScriptVerb::Suspend | ScriptVerb::TakeCompanion) {
+            return None;
+        }
+        let (Some(zone), Some(card)) = (step.zone, step.card.as_deref()) else { return None };
+        let s = &self.game.state;
+        let ids = || (0..s.objects.len()).map(|i| ObjectId(i as u32));
+        if ids().any(|id| self.is_source(step, Some(id))) {
+            return None;
+        }
+        let mut places: Vec<(String, usize)> = Vec::new();
+        for id in ids().filter(|&id| live(s, id) && self.game.known_name(id).eq_ignore_ascii_case(card)) {
+            let who = bot(self.holder(id));
+            let place = match s.obj(id).zone.kind() {
+                ZoneKind::Battlefield => format!("on the battlefield under {who}"),
+                ZoneKind::Stack => "on the stack".to_string(),
+                ZoneKind::Exile => format!("in {who}'s exile"),
+                kind => format!("in {who}'s {}", format!("{kind:?}").to_lowercase()),
+            };
+            match places.iter_mut().find(|(p, _)| *p == place) {
+                Some((_, n)) => *n += 1,
+                None => places.push((place, 1)),
+            }
+        }
+        let many = places.len() > 1 || places.iter().any(|&(_, n)| n > 1);
+        let places: Vec<String> = places.into_iter().map(|(p, n)| if n > 1 { format!("{p} ({n})") } else { p }).collect();
+        let zone = match format!("{zone:?}").to_lowercase() {
+            z if z == "battlefield" || z == "stack" => format!("on the {z}"),
+            z if z == "exile" => "in exile".to_string(),
+            z => format!("in a {z}"),
+        };
+        let copy = step.copy.map(|n| format!(" (as #{n})")).unwrap_or_default();
+        Some(if places.is_empty() {
+            format!("no {card} is {zone}{copy}, nor anywhere else")
+        } else {
+            format!("no {card} is {zone}{copy}: {} {}", if many { "they are" } else { "one is" }, places.join(", "))
         })
     }
 

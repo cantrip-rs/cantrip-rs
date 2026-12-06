@@ -452,7 +452,12 @@ A play, cast or activation is checked the next time that player has priority (a 
 payment that asks for mana, below), without answering it, and fails
 listing what was offered, written as script lines. It is matched as the line would be: the card in that zone, and
 with `Ability:` the option whose text contains it. A refused `Cast` without `Ability:` refuses every way of casting
-the card, not only for its mana cost. A cast or activation the player cannot pay for is not offered at all (CR 601.2g,
+the card, not only for its mana cost. Something of that name must be in that zone where it is judged, or nothing could
+be offered whatever the rules say, and the refusal fails as proving nothing, saying where the card is: a permanent whose
+spell is still on the stack (`Bot1.Hand.Zuran Orb.Cast` then `! Bot1.Battlefield.Zuran Orb.Activate` - write `Bot1.Pass`
+between, so that it resolves first), a card not yet or no longer there. To show that a card is not in a zone - it went
+to the graveyard instead of exile, a copy ceased to exist - check the zone (`? Exile.Count = 0`, `? Bot1.Graveyard =
+...`) rather than refuse a cast from it. A cast or activation the player cannot pay for is not offered at all (CR 601.2g,
 602.2b), so a refusal that holds only for want of mana proves nothing of any other rule: each refused cast or activation
 (special actions too) is judged again with a thousand mana of every type in the player's pool, and one that would then be
 offered fails as proving nothing - give the player the mana, and refuse for the rule in question. Where the cost is what
@@ -612,6 +617,25 @@ does a refusal of a combat damage trigger's question written after the `Attack` 
 declare attackers or blockers step; put it under `[T3 Bot1.CombatDamage]` after a `Bot1.Pass`. The rule sees that
 something happened, not that it was the thing meant: a refusal of a death trigger's question after the pass that resolves
 the removal spell still has the trigger above it, so pass once more.
+
+A bare `! Bot1.Choose` judged at Bot1's priority while a spell or ability its window put on the stack is still there - the
+spell just cast, the enters trigger of the land just played - is judged before that object resolves and asks (CR 608.2),
+and fails as proving nothing where nothing before it could have asked a choice of cards: a land played (the replacement
+effects that ask as a land enters, the reveal lands', ask "you may" first, so a refusal of the reveal is written after the
+`Bot1.Accept` that answers it), a spell cast for its mana cost with no additional, optional or kicker cost, an ability whose
+cost is mana alone, a mana ability. Pass priority first, a `Pass` line for each player who has priority before it
+resolves (`Bot1.Pass`, and `Bot2.Pass` after it for a refusal of Bot2's) - twice for a permanent spell whose enters trigger
+is meant. Written right after a cast for another way (an alternative cost: harmonize's creature, CR 702.180a) or an
+activation whose cost chooses (a sacrifice), it is about that cost, which is asked before the priority, and holds or fails
+by it. To show a cast asks nothing because it is not cast that way, refuse the way instead:
+`! Bot1.Hand.Wild Ride.Cast(Ornithopter; Ability: Harmonize)` (harmonize is only from a graveyard). A check of the stack
+(`? Stack.Count = 0` after the passes) shows that nothing triggered at all.
+
+A bare refusal still waiting for its player's next priority when the game ends holds: nothing more is asked (its window must
+still hold a point where the question could have been asked). But the game ends as state-based actions are checked (CR
+704.3, 104.4), before the abilities that triggered are put on the stack: if it ends with a triggered ability waiting, a spell
+or ability still on the stack, or a resolution under way, the question the refusal means was never reached, and the refusal
+fails as proving nothing (Curiosity's "may" on the damage that killed the opponent) - show it in a game that goes on.
 
 `! Bot1.Arrange(A; B | )` with arguments is a distribution the question must refuse (two cards to a hand that takes one, a
 card left unplaced), judged by the rules' own check of the answer at the next placement question; place it before the
