@@ -94,7 +94,9 @@ line is shown to be reachable by a person clicking. A `# Browser` line puts a sc
 `tools\test.cmd /filter "FullyQualifiedName~ScenarioInBrowser"`); `tools\scenario-in-browser.cmd name` plays any one in a
 window to watch.
 
-A key starting `Client.` is about what the page shows, not the game's state, and is skipped by a headless run:
+A key starting `Client.` is about what the page shows, not the game's state, and is skipped by a headless run. Only the
+browser suite judges it, so a scenario with one must be marked `# Browser` (a line of its own) and played there once: the
+parser refuses a `Client.` check in an unmarked scenario, which nothing would run:
 
 ```
 ? Client.Bot1.Stack.Count = 1            while an equip ability is paid for, the stack row shows it alone
@@ -127,7 +129,8 @@ A key starting `Client.` is about what the page shows, not the game's state, and
 | `Client.Bot1.Menu` | the rows of the menu the last card action opened, empty when it opened none (a card with one thing to do); a row is judged when the menu opens, not after the click |
 | `Client.Bot1.Targeting` | what the dock said while the last card action's targets were picked, its title and its line: `Target for Dragonfire Blade / Costs {1} targeting Dwarven Mauler  ·  1 possible target`; empty for an action with no targets |
 
-Only Bot1 is a page for now, so only `Client.Bot1.` keys can be judged.
+Only Bot1 is a page for now, so only `Client.Bot1.` keys can be judged, and the parser refuses any other; what another
+player sees is a key of the game's state (`BotN.Sees.BotM.Hand`).
 
 ## Known bugs
 

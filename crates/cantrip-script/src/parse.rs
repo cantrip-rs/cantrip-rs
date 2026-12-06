@@ -56,6 +56,9 @@ pub struct GameScript {
     /// The most events the game records before it is a draw, when not the engine's (an `[Event Limit]` section: `5000`;
     /// `cantrip_rules::MAX_GAME_EVENTS`).
     pub event_limit: Option<usize>,
+    /// Whether a line of the file is the `# Browser` marker, which puts the scenario in the browser suite (as
+    /// `ScenarioInBrowserTests.Marked` reads it): the only run that judges its `Client.` checks.
+    pub browser: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -663,6 +666,9 @@ enum Section {
 }
 
 impl GameScript {
+    /// The comment line that puts a scenario in the browser suite, whole on its line.
+    pub const BROWSER: &'static str = "# Browser";
+
     pub fn load(path: &std::path::Path) -> Result<GameScript, ParseError> {
         let text = std::fs::read_to_string(path).map_err(|e| ParseError(format!("{}: {e}", path.display())))?;
         let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
@@ -675,6 +681,7 @@ impl GameScript {
         for (index, raw) in text.split('\n').enumerate() {
             let number = index + 1;
             let line = raw.trim();
+            script.browser |= raw.trim_end() == GameScript::BROWSER;
             if line.is_empty() || line.starts_with('#') || line.starts_with("//") {
                 continue;
             }
@@ -798,7 +805,35 @@ impl GameScript {
                 return Err(ParseError(format!("{name} line {number}: {e}.\n  {line}")));
             }
         }
+        script.check_client_lines(text)?;
         Ok(script)
+    }
+
+    /// A `Client.` check is judged only by a browser page playing the scenario, in Bot1's seat (`ScenarioPlayer`); a
+    /// headless run skips it. One no browser run would judge - in a scenario without the `# Browser` marker, or about a
+    /// seat no page plays - reads as proof of what the page shows and proves nothing, so it is refused.
+    fn check_client_lines(&self, text: &str) -> Result<(), ParseError> {
+        let checks = self.steps.iter().filter_map(|step| match step {
+            ScriptStep::Check { expectation, .. } => Some(expectation),
+            _ => None,
+        });
+        let mut client: Vec<&Expectation> = checks.chain(&self.expectations).filter(|e| e.is_client()).collect();
+        client.sort_by_key(|e| e.line);
+        for expectation in client {
+            let problem = if !expectation.key.starts_with("Client.Bot1.") {
+                "a Client. check is judged by the browser page in Bot1's seat, the only seat a page plays: write Client.Bot1.<what>, \
+                 or check what another player sees in the game's state (BotN.Sees.BotM.Hand)"
+            } else if !self.browser {
+                "a Client. check is judged only by a browser playing the scenario, and this one has no `# Browser` line, so \
+                 nothing would run it: mark the scenario `# Browser` and play it once (tools\\scenario-in-browser.cmd <name>), \
+                 or drop the check where a browser scenario already proves it, or check the game's state instead"
+            } else {
+                continue;
+            };
+            let line = text.split('\n').nth(expectation.line - 1).unwrap_or_default().trim();
+            return Err(ParseError(format!("{} line {}: {problem}.\n  {line}", self.name, expectation.line)));
+        }
+        Ok(())
     }
 
     /// Each deck's card names in order, one entry per copy, top first.
@@ -934,6 +969,28 @@ mod tests {
         assert!(!parse_expectation("Bot1.Library = Island", 3).unwrap().negated);
         assert!(parse_expectation("Client.Bot1.Stack != Island", 3).is_err());
         assert!(parse_expectation("Monarch != (absent)", 3).is_err());
+    }
+
+    #[test]
+    fn a_client_check_needs_the_browser_marker_and_bot1s_page() {
+        let decks = "[Bot1 Deck]\nIsland\n[Bot2 Deck]\nIsland\n";
+        // Judged by the browser suite: a check in the action list and one in [Expect].
+        let marked = GameScript::parse(&format!("# Browser\n{decks}[Actions]\n? Client.Bot1.Stack.Count = 0\n[Expect]\nClient.Bot1.Hand.Count = 1\n"), "x").unwrap();
+        assert!(marked.browser);
+        // Unmarked, nothing runs them: refused at the first, wherever it is.
+        let error = GameScript::parse(&format!("# A scenario.\n{decks}[Actions]\nBot1.Pass\n? Client.Bot1.Stack.Count = 0\n"), "x").unwrap_err().0;
+        assert!(error.starts_with("x line 8: ") && error.contains("# Browser") && error.ends_with("\n  ? Client.Bot1.Stack.Count = 0"), "{error}");
+        let error = GameScript::parse(&format!("{decks}[Expect]\nBot1.Life = 20\n? Client.Bot1.Hand.Count = 1\n"), "x").unwrap_err().0;
+        assert!(error.starts_with("x line 7: ") && error.contains("# Browser"), "{error}");
+        // The marker is a line of its own, as the browser suite reads it; a comment that begins so is not it.
+        let error = GameScript::parse(&format!("# Browser: click it.\n{decks}[Expect]\nClient.Bot1.Hand.Count = 1\n"), "x").unwrap_err().0;
+        assert!(error.contains("# Browser"), "{error}");
+        assert!(GameScript::parse(&format!("# Browser\r\n{decks}[Expect]\nClient.Bot1.Hand.Count = 1\n"), "x").is_ok());
+        // Only Bot1's seat is a page, marked or not.
+        let error = GameScript::parse(&format!("# Browser\n{decks}[Expect]\nClient.Bot2.OpponentHand = Island\n"), "x").unwrap_err().0;
+        assert!(error.starts_with("x line 7: ") && error.contains("Bot1's seat"), "{error}");
+        // A scenario with no Client. check needs no marker.
+        assert!(!GameScript::parse(&format!("{decks}[Expect]\nBot1.Life = 20\n"), "x").unwrap().browser);
     }
 
     #[test]
