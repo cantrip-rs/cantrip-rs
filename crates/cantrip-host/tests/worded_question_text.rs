@@ -4,7 +4,7 @@
 //! detail and its buttons through them. A question in a rule's own words (`Question::by_rule`) is never changed. #3826: so
 //! does a search's or a choice's caption (`Selection::kind`) and a target slot's label (`TargetSpec::label`). #3846: so do
 //! the permanents an attack costs (`AttackPayment::one`, `many`) and a replacement effect's hint (`ReplacementDef::hint`),
-//! each in the words of the text it comes from.
+//! each in the words of the text it comes from. #3851: so does each mode of a choice of modes (`Label::Mode`).
 
 use cantrip_engine::*;
 use cantrip_host::handles::HandleSpace;
@@ -633,4 +633,123 @@ fn a_resolved_replacement_hint_keeps_the_words_its_effect_was_made_with() {
     let (r, shown) = hints(&mut g, &[(granter, 1, false)]);
     assert_eq!(granted(&shown, "Elf"), 2, "{shown:?}");
     assert!(g.state.text_changed && hint_words(&r).is_empty(), "every hint printed: nothing kept");
+}
+
+/// Two modes, the first named (a label leading it, CR 207.2c-d) and naming a creature type and a color word, the second a
+/// basic land type.
+static MODES: ModalDef = modes(&[
+    mode(nothing, "Elf Feast \u{2014} Create a 1/1 green Elf Warrior creature token."),
+    mode(nothing, "Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle."),
+]);
+
+/// "When you do, choose one — ..." (CR 603.12): its modes are chosen as it is put on the stack, in the words of the text
+/// that made it.
+fn when_you_do_choose(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), Target::None);
+    Ok(())
+}
+
+/// Green becomes blue in this object's text (Sleight of Mind's effect, CR 612.1).
+fn bleach(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    cantrip_mechanics::text_change::change(g, item.object, item.object, (Word::Color(Color::Green), Word::Color(Color::Blue)), Duration::Indefinite);
+    Ok(())
+}
+
+/// A modal activated ability (CR 602.2b, 700.2), a change of its own text's Elf, an ability that makes a modal reflexive
+/// one (CR 603.12), and a change of its own text's green.
+static MODAL: CardDef = CardDef {
+    name: "Worded Modes Maker",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        modal_ability(Cost::NONE, &MODES, "{0}: Choose one \u{2014}\n\u{2022} Elf Feast \u{2014} Create a 1/1 green Elf Warrior creature token.\n\u{2022} Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle."),
+        ability(Cost::NONE, evolve, "{0}: Change the text of this artifact by replacing all instances of Elf with Goblin."),
+        ability(Cost::NONE, when_you_do_choose, "{0}: When you do, choose one \u{2014} Elf Feast \u{2014} create a 1/1 green Elf Warrior creature token; or search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle."),
+        ability(Cost::NONE, bleach, "{0}: Change the text of this artifact by replacing all instances of green with blue."),
+    ],
+    delayed: &[modal_delayed_trigger(&MODES, "When you do, choose one \u{2014} Elf Feast \u{2014} create a 1/1 green Elf Warrior creature token; or search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.")],
+    ..CardDef::BLANK
+};
+
+/// A game with the Modes Maker on the battlefield and `changes` made to its text, in order.
+fn modal_game(changes: &[(Word, Word)]) -> (Game, ObjectId) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &MODAL])));
+    let deck = || vec![table.id_of(&FILLER); 20];
+    let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
+    while !g.state.agenda.is_empty() {
+        g.state.frame_remove(0);
+    }
+    g.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    g.state.frame_push(Frame::new(FrameKind::Priority));
+    g.state.update_player(YOU, |p| p.turn_began = 1);
+    let maker = g.state.push_obj(Obj::new(g.cards.id_of(&MODAL), YOU, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, maker);
+    for &(from, to) in changes {
+        change(&mut g, maker, from, to);
+    }
+    (g, maker)
+}
+
+/// The modes of the first choice of modes, `indexes` of the Modes Maker's abilities activated first (`first_question`).
+fn modes_shown(g: &mut Game, maker: ObjectId, indexes: &[u8]) -> (Request, Vec<String>) {
+    let (r, p) = first_question(g, maker, indexes);
+    assert!(matches!(r.kind, RequestKind::ChooseModes { .. }), "a choice of modes: {:?}", r.kind);
+    let PromptPayload::ChooseModesPromptMessage(p) = p else { panic!("a choice of modes: {p:?}") };
+    (r, p.modes)
+}
+
+const FEAST: &str = "Elf Feast \u{2014} Create a 1/1 green Elf Warrior creature token.";
+const FOREST: &str = "Search your library for a basic Forest card, put it onto the battlefield tapped, then shuffle.";
+
+/// #3851: a modal ability's choice of modes, asked as it is activated (CR 602.2b), shows each mode in the words its source
+/// has (`Request::words`, CR 612.1): a creature type, a color word and a basic land type changed, the mode's name before
+/// its dash never (CR 207.2c-d). With no text change in the game, nothing is looked up or captured.
+#[test]
+fn a_choice_of_modes_says_the_words_its_source_has() {
+    let (mut g, maker) = modal_game(&[]);
+    let (r, shown) = modes_shown(&mut g, maker, &[0]);
+    assert!(!g.state.text_changed && r.words.is_none(), "no text change: nothing captured, nothing allocated");
+    assert_eq!(shown, [FEAST, FOREST]);
+
+    for (change, feast, forest) in [
+        ((Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin)), "Elf Feast \u{2014} Create a 1/1 green Goblin Warrior creature token.", FOREST),
+        ((Word::Color(Color::Green), Word::Color(Color::Blue)), "Elf Feast \u{2014} Create a 1/1 blue Elf Warrior creature token.", FOREST),
+        (
+            (Word::Subtype(Subtype::Forest), Word::Subtype(Subtype::Island)),
+            FEAST,
+            "Search your library for a basic Island card, put it onto the battlefield tapped, then shuffle.",
+        ),
+    ] {
+        let (mut g, maker) = modal_game(&[change]);
+        let (r, shown) = modes_shown(&mut g, maker, &[0]);
+        assert_eq!(r.words().word(change.0), change.1, "the core captured the words of the text asking");
+        assert_eq!(shown, [feast, forest]);
+    }
+}
+
+/// A reflexive ability's modes are chosen as it is put on the stack, in the words of the text that made it (CR 603.12,
+/// 113.7a): its maker's as that ability was put on the stack. A change made in response - the source's text changed again
+/// - changes neither what it does nor what it shows.
+#[test]
+fn a_reflexive_choice_of_modes_keeps_the_words_its_maker_was_put_on_the_stack_with() {
+    let (mut g, maker) = modal_game(&[]);
+    let (r, shown) = modes_shown(&mut g, maker, &[2, 1]);
+    assert_eq!(Query::words(&g, maker).subtype(Subtype::Elf), Subtype::Goblin, "the source's text changed in response");
+    assert!(r.words.is_none(), "the maker's words were printed: nothing captured");
+    assert_eq!(shown, [FEAST, FOREST]);
+
+    // Already a Goblin as its maker was put on the stack, then green made blue in response.
+    let (mut g, maker) = modal_game(&[(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin))]);
+    let (r, shown) = modes_shown(&mut g, maker, &[2, 3]);
+    assert_eq!(Query::words(&g, maker).color(Color::Green), Color::Blue, "the source's text changed again in response");
+    assert_eq!((r.words().subtype(Subtype::Elf), r.words().color(Color::Green)), (Subtype::Goblin, Color::Green));
+    assert_eq!(shown, ["Elf Feast \u{2014} Create a 1/1 green Goblin Warrior creature token.", FOREST]);
+
+    // Made blue before: its maker, and so it, says blue.
+    let (mut g, maker) = modal_game(&[(Word::Color(Color::Green), Word::Color(Color::Blue))]);
+    let (_, shown) = modes_shown(&mut g, maker, &[2]);
+    assert_eq!(shown, ["Elf Feast \u{2014} Create a 1/1 blue Elf Warrior creature token.", FOREST]);
 }

@@ -792,8 +792,9 @@ impl RequestKind {
     /// The object whose rules text words this question, where a text-changing effect on it changes what the question says
     /// (CR 612.1): a "you may" or a payment its card words (`Question`); a choice of cards or a search whose cards the card
     /// calls something (`Selection::kind`, a part's words, behold's quality, CR 701.4a); a choice of targets its card labels
-    /// (`TargetSpec::label`, the words of its rule of the targets together); craft's materials (`quality`, CR 702.167a) - each
-    /// asked with its source. None for any other: a question in a rule's own words (`Question::by_rule`,
+    /// (`TargetSpec::label`, the words of its rule of the targets together); craft's materials (`quality`, CR 702.167a); a
+    /// choice of a modal spell's or ability's modes (CR 700.2, 601.2b, 602.2b, 603.3c) or of the ways of paying a cost its text
+    /// names (CR 601.2b, 118.9: `Label::in_asking_words`) - each asked with its source. None for any other: a question in a rule's own words (`Question::by_rule`,
     /// `Selection::by_rule`, a change of targets' own caption, CR 115.7), and one with no caption its card words. The core
     /// captures that text's words as it asks (`Request::words`).
     pub fn worded_by(&self) -> Option<ObjectId> {
@@ -813,6 +814,7 @@ impl RequestKind {
                 Some(*source)
             }
             RequestKind::Craft { source, quality, .. } if !quality.is_empty() => Some(*source),
+            RequestKind::ChooseModes { source, modes, .. } if modes.iter().any(Label::in_asking_words) => Some(*source),
             _ => None,
         }
     }
@@ -2084,6 +2086,16 @@ impl Label {
             other => other,
         }
     }
+
+    /// Whether it is rules text of the spell or ability asking (CR 612.1), read where it is shown through the words the core
+    /// captured of that text (`Request::words`): a modal spell's or ability's mode (CR 700.2; its name before " — " is a label,
+    /// kept, CR 207.2c-d) and a way of paying a cost its own text names - an additional cost's (`Extra`, CR 601.2b), an
+    /// activated ability's (`AbilityExtra`, CR 602.2b), an alternative way to cast it (`Way`, CR 118.9). Not a label another
+    /// card's text gives the question (a permanent's alternative cost, a granted way's choice, a slot's text), whose words are
+    /// that card's.
+    pub fn in_asking_words(&self) -> bool {
+        matches!(self, Label::Mode(..) | Label::Extra(..) | Label::AbilityExtra(..) | Label::Way(..))
+    }
 }
 
 /// One miracle ability of a card (CR 702.94a), named without the object, which a question asked as the card is drawn may not
@@ -2207,5 +2219,23 @@ mod size_tests {
         let replacing = Retargeting { index: 0, current: Target::None, copy: None };
         assert_eq!(target("Choose a new target or none to keep the current one.", Some(replacing)).worded_by(), None);
         assert_eq!(RequestKind::Craft { source, cards: Vec::new(), minimum: 1, maximum: 1, quality: "Dinosaur" }.worded_by(), Some(source));
+    }
+
+    /// #3851: a choice of a modal spell's or ability's modes, or of the ways of paying a cost its text names, reads its
+    /// source's words; a choice of labels another card's text or a rule words does not.
+    #[test]
+    fn only_a_choice_of_modes_or_of_its_own_costs_reads_its_sources_words() {
+        let source = ObjectId(7);
+        let (card, ability) = (CardId(3), AbilityRef { card: CardId(3), index: 0 });
+        let choose = |modes: Vec<Label>| RequestKind::ChooseModes {
+            source, eligible: (0..modes.len() as u8).collect(), modes, count: 1, at_most: 0, affordable: Vec::new(),
+            additional_cost: false, repeat: false, pawprints: Vec::new(),
+        };
+        for label in [Label::Mode(ability, 0), Label::Extra(card, 0), Label::AbilityExtra(ability, 0), Label::Way(card, 0)] {
+            assert_eq!(choose(vec![label.clone(), Label::ManaCost]).worded_by(), Some(source), "{label:?}");
+        }
+        for label in [Label::Card(card, 0), Label::AlternativeCost(card, 0), Label::WayExtra(ability, 0), Label::Name(card), Label::Counter(CounterKind::PlusOne)] {
+            assert_eq!(choose(vec![label.clone(), Label::ManaCost]).worded_by(), None, "{label:?}");
+        }
     }
 }

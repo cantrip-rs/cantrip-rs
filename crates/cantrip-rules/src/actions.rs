@@ -14798,6 +14798,7 @@ fn choose_modes(cx: &mut Cx, player: PlayerId, source: ObjectId, acquisition: Op
         repeat: modal.repeat,
         pawprints: modal.pawprint_weights(),
     };
+    // Each mode is shown in the words the text announcing it has (`Request::words`, `RequestKind::worded_by`, CR 612.1).
     match cx.ask_core(player, ask, true)? {
         Answer::Modes(chosen) => {
             let modes = chosen.iter().fold(0u32, |mask, &i| modal.with(mask, i as usize));

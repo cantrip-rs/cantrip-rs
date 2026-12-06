@@ -334,7 +334,11 @@ slot's label (`TargetSpec::labelled`): printed, never picked by the changed word
 are shown (Gaea's Touch says "basic Forest", shown "basic Island" once its Forest became Island); a caption in a keyword's
 own words is `Selection::by_rule()` (amass's Army). So are an attack cost's permanents (`AttackPayment::one`, `many`:
 Leviathan's "Islands") and a replacement or prevention effect's hint (Draconic Visitor's "red Dragon"), each read through
-the words of the text it comes from; a hint in a keyword's own words is `ReplacementDef::by_rule()` (compleated's).
+the words of the text it comes from; a hint in a keyword's own words is `ReplacementDef::by_rule()` (compleated's). So
+are a modal spell's or ability's modes and the ways of paying a cost its own text names (`Label::in_asking_words`: a
+mode, an additional or activation cost's choice, an alternative way to cast it): the choice of modes is shown in the
+words of the text asking (a triggered ability's as it is put on the stack, CR 113.7a), and a spell's chosen modes on the
+stack in its words now (Black Market Connections' Shapeshifter shown a Goblin, Pyroblast's blue shown green).
 
 ## Asking about the past: the event history
 

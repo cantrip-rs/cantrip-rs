@@ -2548,8 +2548,23 @@ impl<'a> Cx<'a> {
         if !self.g.state.text_changed {
             return None;
         }
+        self.asking_words_changed(kind, text)
+    }
+
+    /// `asking_words` once a text change has been made: out of line so the `#[inline(always)]` asking path keeps only the guard.
+    #[cold]
+    #[inline(never)]
+    fn asking_words_changed(&self, kind: &RequestKind, text: Option<Words>) -> Option<Box<Words>> {
         let source = kind.worded_by()?;
-        let words = text.unwrap_or_else(|| Query::words(self, source));
+        let words = match text {
+            Some(text) => text,
+            // A choice of modes or of the ways of paying a cost its text names is asked as a spell is announced or an ability
+            // activated (CR 601.2b, 602.2b), in the source's own text now - never in that of an ability of it resolving
+            // meanwhile, which `Query::words` reads while its own text is (`own_text`): a mana ability activated as that
+            // ability's cost is paid. A triggered ability's modes are asked in its words (`text`, `settle::announce_trigger`).
+            None if matches!(kind, RequestKind::ChooseModes { .. }) => cantrip_api::words(self.g.cards, &self.g.state, source),
+            None => Query::words(self, source),
+        };
         (!words.is_printed()).then(|| Box::new(words))
     }
 

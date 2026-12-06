@@ -904,6 +904,23 @@ fn worded(game: &Game, source: ObjectId, words: Words, text: &str) -> String {
     crate::text::changed_text(text, game.cards.get(game.chars(source).card), game.cards, words)
 }
 
+/// A label of a choice that is rules text of the spell or ability asking (`Label::in_asking_words`: a mode, a way of paying a
+/// cost its text names) as that text reads now (CR 612.1): read through the words the engine captured of it where it asked
+/// (`Request::words`) - a triggered ability's as it is put on the stack (CR 113.7a) - every name its card's text has kept
+/// (CR 612.2), and a mode's name before its dash with them (CR 207.2c-d). Any other label as printed.
+fn label_in_words(game: &Game, label: &Label, words: Words) -> String {
+    let text = label_text_in(game.cards, label);
+    let card = match *label {
+        Label::Mode(ability, _) | Label::AbilityExtra(ability, _) => ability.card,
+        Label::Extra(card, _) | Label::Way(card, _) => card,
+        _ => return text.into_owned(),
+    };
+    if words.is_printed() {
+        return text.into_owned();
+    }
+    crate::text::changed_text(&text, game.cards.get(card), game.cards, words)
+}
+
 /// How an attack's permanent cost names its permanents (`AttackSacrifice::one`, `many`) as the text of the permanent asking
 /// it reads now (CR 612.1): read through the words the rule read them by (`AttackSacrifice::words`), so Leviathan's
 /// "Islands" are "Swamps" once its Island became Swamp. As printed in every game no text-changing effect has touched. The
@@ -1465,6 +1482,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                                 let name = game.name(id);
                                 if !name.is_empty() { name } else if game.obj(id).face_down { "Face-down permanent" } else { "Nameless permanent" }
                             }).collect::<Vec<_>>().join(", ")),
+                        // A mode, or a way of paying a cost its text names, in the words of the text asking (CR 612.1).
+                        l if l.in_asking_words() => label_in_words(game, l, request.words()),
                         other => label_text_in(game.cards, other).to_string(),
                     })
                     .collect(),
@@ -2833,6 +2852,72 @@ mod tests {
         assert_eq!(prompt.modes, ["1/6 Elf artifact creature with defender", "islandwalk"]);
         assert_eq!(prompt.heading, "Worded Wall: choose 1/6 Elf artifact creature with defender or islandwalk");
         assert_eq!(prompt.detail, "Chosen, not targeted");
+    }
+
+    /// #3851: a modal spell's or ability's modes read through the words the core captured of the text asking
+    /// (`Request::words`, CR 612.1) - a color word (Pyroblast's "blue"), a basic land type (Glimpse the Core's "Forest"), a
+    /// creature type (Black Market Connections' Shapeshifter) - a mode's name before its dash never changed (CR 207.2c-d:
+    /// Battle Menu's "Attack", Black Market Connections' "Hire a Mercenary"). Printed words leave them as printed.
+    #[test]
+    fn a_choice_of_modes_reads_each_mode_through_the_words_of_the_text_asking() {
+        let (game, hand) = game_with(&["Pyroblast", "Glimpse the Core", "Black Market Connections", "Battle Menu"]);
+        let modes = |at: usize, ability: Option<u8>, count: u8, words: Option<Words>| {
+            let card = game.obj(hand[at]).card;
+            // A modal spell's modes are those of the ability `u8::MAX` (`Label::Mode`).
+            let ability = AbilityRef { card, index: ability.unwrap_or(u8::MAX) };
+            let request = Request {
+                id: 1, player: PlayerId(0), may_cancel: false, words: words.map(Box::new),
+                kind: RequestKind::ChooseModes { source: hand[at], modes: (0..count).map(|i| Label::Mode(ability, i)).collect(),
+                    eligible: (0..count).collect(), count: 1, at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false,
+                    pawprints: Vec::new() },
+            };
+            let PromptPayload::ChooseModesPromptMessage(p) = prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt").0
+                else { panic!("a choice of modes") };
+            p.modes
+        };
+        let change = |from: Word, to: Word| Some(Words::NONE.changed(from, to));
+        assert_eq!(modes(0, None, 2, None), ["Counter target spell if it's blue.", "Destroy target permanent if it's blue."]);
+        assert_eq!(
+            modes(0, None, 2, change(Word::Color(Color::Blue), Word::Color(Color::Green))),
+            ["Counter target spell if it's green.", "Destroy target permanent if it's green."]
+        );
+        assert_eq!(
+            modes(1, None, 2, change(Word::Subtype(Subtype::Forest), Word::Subtype(Subtype::Island)))[0],
+            "Search your library for a basic Island card, put that card onto the battlefield tapped, then shuffle."
+        );
+        let mercenary = |words| modes(2, Some(0), 3, words)[2].clone();
+        assert_eq!(mercenary(None), "Hire a Mercenary \u{2014} Create a 3/2 colorless Shapeshifter creature token with changeling. You lose 3 life.");
+        assert_eq!(
+            mercenary(change(Word::Subtype(Subtype::Shapeshifter), Word::Subtype(Subtype::Goblin))),
+            "Hire a Mercenary \u{2014} Create a 3/2 colorless Goblin creature token with changeling. You lose 3 life."
+        );
+        // A mode's name keeps its words; the text after its dash changes.
+        let attack = |words| modes(3, None, 4, words)[0].clone();
+        assert_eq!(attack(change(Word::Color(Color::White), Word::Color(Color::Black))), "Attack \u{2014} Create a 2/2 black Knight creature token.");
+        assert_eq!(attack(change(Word::Subtype(Subtype::Knight), Word::Subtype(Subtype::Zombie))), "Attack \u{2014} Create a 2/2 white Zombie creature token.");
+        // A mode's name that is a changeable word is a label, and kept (#3845): "Hire a Mercenary" under Mercenary -> Elf.
+        assert!(mercenary(change(Word::Subtype(Subtype::Mercenary), Word::Subtype(Subtype::Elf))).starts_with("Hire a Mercenary \u{2014} "));
+
+        // A way of paying a cost the spell's own text names: an additional cost's (Lys Alana Dignitary's behold, CR 601.2b) and
+        // an alternative cost's (Force of Will's, CR 118.9), read through the same words.
+        let (game, hand) = game_with(&["Lys Alana Dignitary", "Force of Will"]);
+        let way = |at: usize, label: Label, words: Option<Words>| {
+            let request = Request {
+                id: 1, player: PlayerId(0), may_cancel: false, words: words.map(Box::new),
+                kind: RequestKind::ChooseModes { source: hand[at], modes: vec![label, Label::ManaCost], eligible: vec![0, 1], count: 1,
+                    at_most: 0, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() },
+            };
+            let PromptPayload::ChooseModesPromptMessage(p) = prompt(&game, &request, &mut HandleSpace::new()).expect("a prompt").0
+                else { panic!("a choice of ways") };
+            p.modes[0].clone()
+        };
+        let (dignitary, force) = (game.obj(hand[0]).card, game.obj(hand[1]).card);
+        assert_eq!(way(0, Label::Extra(dignitary, 0), None), "Behold an Elf");
+        assert_eq!(way(0, Label::Extra(dignitary, 0), change(Word::Subtype(Subtype::Elf), Word::Subtype(Subtype::Goblin))), "Behold a Goblin");
+        assert_eq!(
+            way(1, Label::Way(force, 0), change(Word::Color(Color::Blue), Word::Color(Color::Red))),
+            "Pay 1 life, exile a red card from your hand"
+        );
     }
 
     /// Which permission a spell is cast by, where its text asks (CR 601.3: Necromancy beside Valley Floodcaller): the question

@@ -2175,9 +2175,12 @@ impl<'a> Projector<'a> {
                 }
             }
             if let Some(modal) = def.modal {
+                // Each in the words the spell has now, as its text reads (CR 612.1): a spell reads its own, which a text change
+                // on the stack changes (Sleight of Mind on Pyroblast). A mode's name before its dash is kept (CR 207.2c-d).
+                let words = if item.modes != 0 { Query::words(game, id) } else { Words::NONE };
                 for (i, mode) in modal.modes.iter().enumerate() {
                     if modal.times(item.modes, i) > 0 {
-                        view.chosen_modes.push(mode.text.to_string());
+                        view.chosen_modes.push(crate::text::changed_text(mode.text, def, game.cards, words));
                     }
                 }
             }
@@ -2955,6 +2958,40 @@ mod tests {
         let view = projector.describe(id, handle, Some(item), &mut handles);
         let chosen: Vec<_> = view.choices.iter().map(|c| (c.key.as_str(), c.value.as_str())).collect();
         assert_eq!(chosen, [("creature type", "Druid")]);
+    }
+
+    /// #3851: a modal spell's chosen modes are shown on the stack in the words the spell has now (CR 612.1): Sleight of Mind
+    /// changing Pyroblast's blue to green on the stack changes the mode it shows, as it changes what the spell does.
+    #[test]
+    fn a_spells_chosen_modes_read_through_its_words_on_the_stack() {
+        let cards = cantrip_engine::cards();
+        let deck = vec![cards.find("Pyroblast").expect("the card"); 20];
+        let mut game = cantrip_engine::Game::new(cards, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
+        let id = game.state.zone(Zone::library(PlayerId(0)))[0];
+        let card = game.chars(id).card;
+        let modal = game.cards.get(card).modal.expect("a modal spell");
+        let item = StackItem { chosen: None, event_amount: None, kind: StackKind::Spell, object: id, ability: AbilityRef::spell(card),
+            controller: PlayerId(0), inline_targets: [Target::None; 16], target_count: 0, inline_spec_of: [0; 16], x: 0, kicked: 0,
+            counted: 0, paid: 0, way: 0, modes: modal.with(0, 1), choice: 0, subject: Target::None, data: [0; 2],
+            members: Default::default(), serial: 0, gift: None, shares: StackItem::NO_SHARES, opponent_choosing: None, spill: 0,
+            exile_instead: ExileInsteads::NONE, flashback: false, attacking: false, since: 0, tapped_since: 0, copied: false,
+            cast_known: u32::MAX, acquired: Acquired::OWN, instance: AbilityAcquisition::OWN, words: Words::NONE };
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        let shown = |game: &cantrip_engine::Game| {
+            let projector = Projector { game, viewer: PlayerId(1), names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let handle = handles.handle(id);
+            projector.describe(id, handle, Some(item), &mut handles).chosen_modes
+        };
+        assert_eq!(shown(&game), ["Destroy target permanent if it's blue."]);
+        let timestamp = game.state.timestamp();
+        game.state.effect_push(ContinuousEffect {
+            source: id, controller: PlayerId(1), timestamp, affected: id,
+            kind: EffectKind::ChangeText { from: Word::Color(Color::Blue), to: Word::Color(Color::Green) },
+            duration: Duration::Indefinite, words: Words::NONE,
+        });
+        assert_eq!(shown(&game), ["Destroy target permanent if it's green."]);
     }
 
     /// A token has no mana cost unless the effect that creates it says so (CR 111.3, 202.1b): Stangg Twin shows none,

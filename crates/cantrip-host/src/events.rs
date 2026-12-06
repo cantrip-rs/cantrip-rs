@@ -134,9 +134,11 @@ fn spell_facts(game: &Game, spell: ObjectId) -> (Vec<Target>, Option<i32>, Vec<S
     let def = game.cards.get(game.chars(spell).card);
     let mut modes = Vec::new();
     if let Some(modal) = def.modal {
+        // In the words the spell has (CR 612.1), as its chosen modes are shown on the stack.
+        let words = if item.modes != 0 { Query::words(game, spell) } else { Words::NONE };
         for (i, mode) in modal.modes.iter().enumerate() {
             if modal.times(item.modes, i) > 0 {
-                modes.push(mode.text.to_string());
+                modes.push(crate::text::changed_text(mode.text, def, game.cards, words));
             }
         }
     }

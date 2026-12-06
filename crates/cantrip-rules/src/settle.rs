@@ -806,7 +806,9 @@ pub(crate) fn announce_trigger(cx: &mut Cx, trigger: PendingTrigger, by: Option<
                 repeat: modal.repeat,
                 pawprints: modal.pawprint_weights(),
             };
-            match cx.ask_core(trigger.controller, ask, false)? {
+            // Each mode reads in the words of the text it is put on the stack with (`Request::words`, CR 113.7a): a
+            // reflexive or delayed ability's are those of the text that made it.
+            match cx.ask_core_in(trigger.controller, ask, false, Some(words))? {
                 Answer::Modes(modes) => modes,
                 _ => eligible,
             }
