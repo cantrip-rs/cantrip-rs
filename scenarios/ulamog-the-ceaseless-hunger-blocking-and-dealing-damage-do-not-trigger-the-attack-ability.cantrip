@@ -1,0 +1,55 @@
+# Ulamog, the Ceaseless Hunger: "Whenever Ulamog attacks" - only attacking. Bot1's Ulamog (cast turn 1) blocks Bot2's
+# attacking Memnite on turn 4 and deals combat damage to it (CR 508.1m, 510.2): no ability is put on the stack in the
+# declare blockers or combat damage steps, and no library loses a card (Bot1's 20, Bot2's 19 as they were; nothing in
+# exile), while Memnite dies.
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Island
+Island
+Island x21
+
+[Bot2 Deck]
+Memnite
+Island
+Island x26
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ulamog, the Ceaseless Hunger > Memnite)
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot1.Library.Count = 20
+Bot2.Library.Count = 19
+Bot2.Battlefield.Memnite = (absent)

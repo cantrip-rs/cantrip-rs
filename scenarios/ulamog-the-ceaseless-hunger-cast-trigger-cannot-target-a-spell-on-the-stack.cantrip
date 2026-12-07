@@ -1,0 +1,59 @@
+# Ulamog, the Ceaseless Hunger: "exile two target permanents" - a spell is no permanent (CR 110.1). Turn 3: Bot1 casts
+# Borne Upon a Wind (spells as though they had flash; it draws Memnite), casts Memnite and, holding priority, Ulamog above
+# it. Memnite and Ulamog itself, spells on the stack, are refused as targets of the cast trigger; two of Bot1's Moxes are
+# taken and exiled, and Memnite then resolves untouched.
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Borne Upon a Wind
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Borne Upon a Wind.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Memnite; Ulamog, the Ceaseless Hunger
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+! Bot1.Target(Bot1.Stack.Memnite; Bot1.Stack.Ulamog, the Ceaseless Hunger)
+Bot1.Target(Bot1.Battlefield.Mox Jet; Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mox Jet; Mox Sapphire
+Bot1.Battlefield = Memnite; Mox Pearl; Ulamog, the Ceaseless Hunger

@@ -1,0 +1,47 @@
+# Ulamog, the Ceaseless Hunger: "defending player exiles the top twenty cards of their library" with fewer than twenty
+# (the ruling): Bot2's library holds 12 cards when Ulamog attacks on turn 3, so all twelve are exiled and none
+# remains. Bot2 does not lose the game on the spot - only when it has to draw from the empty library (CR 704.5b) - so its
+# status is still not `Lost` after the trigger and the 10 damage (life 10).
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Library.Count = 12
+Bot1.Attack(Ulamog, the Ceaseless Hunger > Bot2)
+Bot1.Pass
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 0
+Exile.Count = 12
+Bot2.Life = 10
+Bot2.Status = (absent)

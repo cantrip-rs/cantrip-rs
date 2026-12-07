@@ -1,0 +1,73 @@
+# Ulamog, the Ceaseless Hunger: "When you cast this spell, exile two target permanents." With the trigger on the stack
+# above Ulamog (targets Bot1's Memnite and Bot2's Ornithopter), Bot2 Lightning Bolts each of them. Both targets are illegal
+# as the trigger resolves, so it does nothing (CR 608.2b) - nothing is exiled - and Ulamog, uncountered, then resolves
+# onto the battlefield: the trigger's fizzling does not touch the spell.
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Mox Jet; Ulamog, the Ceaseless Hunger

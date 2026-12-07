@@ -1,0 +1,65 @@
+# Ulamog, the Ceaseless Hunger: "Whenever Ulamog attacks, defending player exiles the top twenty cards of their library."
+# Three players: Bot1's Ulamog (cast T1 off Mox Jet and three Black Lotuses; with only the Mox left on the battlefield -
+# Ulamog itself is a spell, not a permanent - the cast trigger cannot have its two targets and is removed, never put on
+# the stack: `Stack.Count = 1` after the cast is the spell alone, CR 110.1, 115.3, 603.3d) attacks Bot2 on turn 4. Bot2's
+# library then holds 21 cards, so exactly twenty leave it (one left: nineteen or twenty-one would show), face up (the
+# ruling: `Exile` names them, a face-down card is `(face down)`, CR 406.3); Bot3, another opponent, and Bot1 are not
+# touched (CR 508.5: the defending player is the one attacked). Memnite (cast after Ulamog resolved) attacks Bot3 beside it,
+# so Ulamog does not attack alone, and only its own trigger is on the stack (Bot3's library is still 21).
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x29
+
+[Bot3 Deck]
+Island x29
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+? Bot1.Mana =
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+? Bot2.Library.Count = 21
+? Bot3.Library.Count = 21
+? Exile.Count = 0
+Bot1.Attack(Ulamog, the Ceaseless Hunger > Bot2; Memnite > Bot3)
+Bot1.Pass
+? Stack.Count = 1
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 1
+Bot3.Library.Count = 21
+Bot1.Library.Count = 18
+Exile.Count = 20
+Exile.FaceDown = (absent)

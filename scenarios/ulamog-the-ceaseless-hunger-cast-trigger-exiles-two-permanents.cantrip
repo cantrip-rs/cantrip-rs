@@ -1,0 +1,71 @@
+# Ulamog, the Ceaseless Hunger {10}, 10/10 Legendary Creature - Eldrazi, colourless. "When you cast this spell, exile two
+# target permanents." Turn 3: nine mana from three Black Lotuses cannot cast it (`Mana: short`, nothing else untapped, the
+# Mox still in hand), the Mox makes ten and the pool is empty after the cast (CR 202.1, 601.2h). The trigger takes exactly two
+# permanents, one of each player's (Bot1's Memnite, Bot2's Ornithopter, CR 115.1) while Mox Jet stays a legal third: a
+# card in a hand is no permanent and one permanent twice is not two (CR 115.3), both refused. It goes on the stack
+# above the spell (`Stack.Count = 2`, CR 603.3), resolves first and exiles the two together, face up (CR 701.13a, 406.3) -
+# Ulamog then resolves, a 10/10 Legendary Eldrazi Creature, indestructible, colourless, and the Mox is not exiled.
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}{B}{B}{B}
+! Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+! Bot1.Target(Bot1.Hand.Island; Bot1.Hand.Island)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot1.Battlefield.Mox Jet)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+? Exile.Count = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 2
+Exile.FaceDown = (absent)
+Bot1.Battlefield = Mox Jet; Ulamog, the Ceaseless Hunger
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Ulamog, the Ceaseless Hunger.Power = 10
+Bot1.Battlefield.Ulamog, the Ceaseless Hunger.Toughness = 10
+Bot1.Battlefield.Ulamog, the Ceaseless Hunger.Supertypes = Legendary
+Bot1.Battlefield.Ulamog, the Ceaseless Hunger.Types = Creature
+Bot1.Battlefield.Ulamog, the Ceaseless Hunger.Subtypes = Eldrazi
+Bot1.Battlefield.Ulamog, the Ceaseless Hunger.Keywords = Indestructible
+Bot1.Battlefield.Ulamog, the Ceaseless Hunger.Colors = (absent)

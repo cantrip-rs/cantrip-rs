@@ -1,0 +1,40 @@
+# Ulamog, the Ceaseless Hunger: "When you cast this spell, exile two target permanents" is not an enters trigger (CR
+# 601.2i, 603.2): put onto the battlefield without being cast - Entomb puts it into the graveyard, Reanimate returns it
+# for 10 life (its mana value) - it triggers nothing. Memnite, Mox Jet and Swamp are legal targets and stay; the stack is
+# empty after Reanimate resolves, and nothing is exiled.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Entomb
+Reanimate
+Memnite
+Island
+Island
+Ulamog, the Ceaseless Hunger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Ulamog, the Ceaseless Hunger)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Ulamog, the Ceaseless Hunger)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ulamog, the Ceaseless Hunger.Power = 10
+
+[Expect]
+Exile.Count = 0
+Bot1.Life = 10
+Bot1.Battlefield = Memnite; Mox Jet; Swamp; Ulamog, the Ceaseless Hunger

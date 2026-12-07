@@ -1,0 +1,62 @@
+# Ulamog, the Ceaseless Hunger: "When you cast this spell, exile two target permanents." Exile is not destruction, so
+# Bot2's indestructible Darksteel Myr is exiled (CR 702.12b, 701.13a), and a token that is exiled ceases to exist (CR
+# 111.7): Bot1's Warrior token (Secure the Wastes, X = 1, turn 1) and the Myr are the two targets, with Mox Pearl,
+# Mox Jet and Mox Pearl legal beside them. After the trigger resolves the Myr is the one card in exile
+# and the token is nowhere.
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Secure the Wastes
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Secure the Wastes.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Warrior Token.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+Bot1.Target(Bot1.Battlefield.Warrior Token; Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Darksteel Myr
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Warrior Token = (absent)
+Bot1.Battlefield = Mox Jet; Mox Pearl; Ulamog, the Ceaseless Hunger

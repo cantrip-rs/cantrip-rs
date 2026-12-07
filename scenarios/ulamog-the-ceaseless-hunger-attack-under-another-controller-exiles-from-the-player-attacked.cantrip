@@ -1,0 +1,62 @@
+# Ulamog, the Ceaseless Hunger: "Whenever Ulamog attacks, defending player exiles the top twenty cards of their library."
+# Three players. Bot1 casts Ulamog on turn 1; on turn 2 Bot2 takes it with Act of Treason (untaps it, gives it haste) and
+# attacks Bot3 with it. The defending player is the one attacked (CR 508.5), neither Ulamog's owner nor its
+# controller: Bot3's library (22 cards, no turn yet) loses twenty, Bot1's own (21: it drew on turn 1) and Bot2's (21)
+# are untouched.
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Island
+Island
+Island x22
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x27
+
+[Bot3 Deck]
+Island x29
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ulamog, the Ceaseless Hunger)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ulamog, the Ceaseless Hunger.Power = 10
+? Bot1.Library.Count = 21
+Bot2.Attack(Ulamog, the Ceaseless Hunger > Bot3)
+Bot2.Pass
+? Stack.Count = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library.Count = 21
+Bot2.Library.Count = 21
+Bot3.Library.Count = 2
+Exile.Count = 20

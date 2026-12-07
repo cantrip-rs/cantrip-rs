@@ -1,0 +1,45 @@
+# Ulamog, the Ceaseless Hunger: "exile two target permanents" with exactly two permanents in the game - Bot1's tapped Mox Jet
+# (the Lotuses were sacrificed for mana) and Bot2's Island (a land is a permanent too) - both are legal and both are taken, none left to choose
+# (CR 115.1, 601.2c): the trigger goes on the stack (`Stack.Count = 2`) and exiles them together, leaving Ulamog alone on
+# the battlefield. Two is enough: the trigger is not lost for want of a third.
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 2
+Bot1.Battlefield = Ulamog, the Ceaseless Hunger
+Bot2.Battlefield.Count = 0

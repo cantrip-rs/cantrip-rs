@@ -1,0 +1,68 @@
+# Ulamog, the Ceaseless Hunger: "Indestructible" (CR 702.12b). Ulamog is a colourless nonartifact creature, so Terror
+# may target it: it resolves and Ulamog is not destroyed (CR 702.12b) and stays on the battlefield. A sacrifice is not
+# destruction (CR 701.21a): Diabolic Edict, resolving after, puts it into the graveyard. Bot1 casts it turn 1 off Mox Jet
+# and three Lotuses (with one permanent left, the cast trigger has fewer than two targets and is not put on the stack).
+
+[Bot1 Deck]
+Ulamog, the Ceaseless Hunger
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Pearl
+Terror
+Diabolic Edict
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ulamog, the Ceaseless Hunger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Ulamog, the Ceaseless Hunger)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ulamog, the Ceaseless Hunger.Power = 10
+? Bot1.Graveyard.Count = 3
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Diabolic Edict.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet
+Bot1.Graveyard.Ulamog, the Ceaseless Hunger.Power = 10
+Bot2.Graveyard.Terror.Colors = Black
