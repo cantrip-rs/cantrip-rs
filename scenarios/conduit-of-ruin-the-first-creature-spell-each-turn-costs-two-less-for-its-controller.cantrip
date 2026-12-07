@@ -1,0 +1,87 @@
+# Conduit of Ruin (CR 601.2f, 118.7): "The first creature spell you cast each turn costs {2} less to cast", generic mana only, for the
+# controller's spells only. Turn 2: Bot2's Hill Giant ({3}{R}) is not discounted by Bot1's Conduit (3 mana short of the 4). Bot2 takes
+# control of Conduit with Act of Treason: Grizzly Bears ({1}{G}) now costs {G} - refused while no green source is there (the colored
+# symbol is not reduced), paid by Mox Emerald alone once it is. Turn 3: Bot1 has Conduit again; a noncreature spell (Mox Sapphire) does
+# not use the discount up, Hill Giant costs {1}{R} (Mox Ruby and Mox Pearl pay it exactly), and the second creature spell, Stonework
+# Puma ({3}), costs its full price: refused with two Moxen left, where the discount would let it be cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Conduit of Ruin
+Hill Giant
+Mox Sapphire
+Stonework Puma
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Act of Treason
+Grizzly Bears
+Hill Giant
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Conduit of Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+! Bot2.Hand.Hill Giant.Cast(Mana: short)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Conduit of Ruin)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Grizzly Bears.Cast(Mana: short)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Stonework Puma.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Conduit of Ruin.Power = 5
+Bot1.Hand = Stonework Puma
+Bot2.Battlefield.Grizzly Bears.Power = 2

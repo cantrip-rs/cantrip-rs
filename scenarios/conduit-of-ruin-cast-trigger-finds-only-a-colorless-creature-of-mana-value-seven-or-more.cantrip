@@ -1,0 +1,72 @@
+# Conduit of Ruin {6} (5/5 Eldrazi): "When you cast this spell, you may search your library for a colorless creature card with mana
+# value 7 or greater, reveal it, then shuffle and put that card on top" (CR 701.23, 701.20, 603.3). Five Moxen are short of its {6}
+# (refused with Mana: short), five Moxen and an Island pay it exactly. The trigger resolves above the spell: Archangel ({5}{W}{W},
+# white, mana value 7), a second Conduit of Ruin (colorless, mana value 6), an Island and Meteor Sword (a colorless noncreature, 7)
+# are refused, and so are two finds at once (Hexplate Golem and Iron Giant, both colorless, 7: one card only). World Breaker
+# ({6}{G}, mana value 7) has devoid, so it is a colorless card in the library (CR 702.114a, 105.2c): it is found, revealed, the
+# library shuffled once, and it is put on top, so Bot1 draws it on turn 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Conduit of Ruin
+Archangel
+Conduit of Ruin
+Hexplate Golem
+Iron Giant
+Meteor Sword
+World Breaker
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Conduit of Ruin.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Conduit of Ruin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Archangel)
+! Bot1.Search(Conduit of Ruin)
+! Bot1.Search(Island)
+! Bot1.Search(Meteor Sword)
+! Bot1.Search(Hexplate Golem; Iron Giant)
+Bot1.Search(World Breaker)
+? Bot1.Revealed = World Breaker
+? Bot1.Shuffles = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Conduit of Ruin.Types = Creature
+? Bot1.Battlefield.Conduit of Ruin.Subtypes = Eldrazi
+? Bot1.Battlefield.Conduit of Ruin.Supertypes = (absent)
+? Bot1.Battlefield.Conduit of Ruin.Power = 5
+? Bot1.Battlefield.Conduit of Ruin.Toughness = 5
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = World Breaker
+Bot1.Battlefield = Conduit of Ruin; Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Library.Count = 13

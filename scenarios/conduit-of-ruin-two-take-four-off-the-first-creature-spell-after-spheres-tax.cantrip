@@ -1,0 +1,88 @@
+# Conduit of Ruin (CR 601.2f, 118.7, 118.7a, 202.3): two of them each apply to the same first creature spell, {4} less (the
+# ruling), and the reductions come after an increase (the ruling). Turn 2: Bot2's Sphere of Resistance makes every spell cost {1}
+# more. Turn 3: the second Conduit, Bot1's first creature spell of the turn, costs {6} + {1} - {2} = {5}, the five Moxen exactly;
+# on the stack its mana value is still 6. Turn 5: Hill Giant ({3}{R}) is {4}{R} with the tax and {R} with both reductions: Mox
+# Ruby alone pays it, the other Moxen left untapped (reduced before the tax it would cost {1}{R}; with one Conduit, {2}{R}). Its
+# mana value on the stack is still 4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Conduit of Ruin
+Mox Ruby
+Mox Emerald
+Conduit of Ruin
+Hill Giant
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Sphere of Resistance
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Conduit of Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sphere of Resistance.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Conduit of Ruin.Cast
+? Bot1.Mana =
+? Stack.Conduit of Ruin#2.ManaValue = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Conduit of Ruin#2.Power = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+? Stack.Hill Giant.ManaValue = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = true

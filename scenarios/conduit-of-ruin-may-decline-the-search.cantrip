@@ -1,0 +1,50 @@
+# Conduit of Ruin, "you may search" (CR 701.23, 603.5): Bot1 declines, so no search is asked and the library is not shuffled: the
+# Hexplate Golem, a legal find, stays where it was - on top of the library - and Bot1 draws it on turn 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Conduit of Ruin
+Hexplate Golem
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Conduit of Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search
+? Bot1.Shuffles = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Hexplate Golem
+Bot1.Library.Count = 12
+Bot1.Revealed = (absent)
+Bot1.Battlefield.Conduit of Ruin.Power = 5

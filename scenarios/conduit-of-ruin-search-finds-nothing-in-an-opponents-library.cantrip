@@ -1,0 +1,59 @@
+# Conduit of Ruin, "your library" (CR 701.23): Bot2's library holds a Hexplate Golem, Bot1's none that fits (Archangel is white, the
+# second Conduit of Ruin has mana value 6). Bot1 accepts, is shown its own library (the Golem is no card
+# of it: a search line naming it is refused by the harness as proving nothing) and may take none of it; it finds nothing, and its
+# library is shuffled anyway (CR 701.24) while Bot2's is not: still 12 cards (after its turn-2 draw), the Golem among them.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Conduit of Ruin
+Archangel
+Conduit of Ruin
+Island x11
+
+[Bot2 Deck]
+Island x8
+Hexplate Golem
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Conduit of Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Archangel)
+! Bot1.Search(Conduit of Ruin)
+Bot1.Search()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = (absent)
+? Bot1.Shuffles = 1
+? Bot2.Shuffles = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Library.Count = 12
+Bot2.Library.Hexplate Golem.Power = 5
+Bot1.Library.Count = 13
+Bot1.Battlefield.Conduit of Ruin.Power = 5
