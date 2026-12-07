@@ -1,0 +1,55 @@
+# Gold Myr costs exactly {2} (CR 202.1): with one Mox out the cast is refused as short; with two it is paid and the pool is
+# empty right after. It is an artifact creature, so its "{T}: Add {W}." needs it not summoning sick (CR 302.6, 605.1a):
+# refused the turn it arrives, offered on turn 3 and adding exactly {W}, then refused again while tapped. The mana
+# ability is also used mid-payment (CR 601.2g, 605.3a): Eager Cadet ({W}) is paid by activating it during the cast.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Gold Myr
+Eager Cadet
+Plains x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+! Bot1.Hand.Gold Myr.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gold Myr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.Main2]
+! Bot1.Battlefield.Gold Myr.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gold Myr.Activate
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Gold Myr.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Battlefield.Gold Myr.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Gold Myr.Tapped = true
+Bot1.Battlefield.Eager Cadet.Power = 1
+Bot1.Battlefield.Gold Myr.Power = 1
+Bot1.Battlefield.Gold Myr.Toughness = 1
+Bot1.Battlefield.Gold Myr.Types = Artifact; Creature
+Bot1.Battlefield.Gold Myr.Subtypes = Myr
+Bot1.Battlefield.Gold Myr.Colors = (absent)

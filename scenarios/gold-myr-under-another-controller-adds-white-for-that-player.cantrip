@@ -1,0 +1,51 @@
+# "{T}: Add {W}." is the controller's ability (CR 602.2, 605.1a): Bot1 casts Gold Myr on turn 1 and has it through its turn 3,
+# so on turn 4 only control can stop Bot1 tapping it (CR 302.6). Bot2 takes it with Act of Treason (control, CR 613.1b; haste,
+# 613.1f): Bot1, given priority while it is untapped, is not offered its ability; in main 2 Bot2 taps it and the {W} goes to
+# Bot2's pool, none to Bot1's.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Gold Myr
+Plains x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Act of Treason
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gold Myr.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Gold Myr)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gold Myr.Activate
+[T4 Bot2.Main2]
+Bot2.Battlefield.Gold Myr.Activate
+? Bot2.Mana = {W}
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Gold Myr.Tapped = true
+Bot1.Mana =

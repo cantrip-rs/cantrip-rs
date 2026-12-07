@@ -1,0 +1,8 @@
+{
+  "name": "Gold Myr",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Myr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {W}."
+}
