@@ -83,7 +83,8 @@ pub fn cast_of(q: &dyn Query, id: ObjectId) -> Option<Cast> {
 /// refers to objects used to pay its costs, it uses the objects used to pay the costs of the original spell". `None` for a
 /// permanent put onto the battlefield, which was never a spell. Unlike `cast_of`, which asks whether `id` itself was cast.
 /// Scarlet Spider, Ben Reilly asks it for the creature returned to pay for the original, and `sneak::cast_through_turn` for the
-/// alternative cost a cast used (sneak, web-slinging and warp: Leonardo, Leader in Blue; Scarlet Spider; Full Bore).
+/// alternative cost a cast used (sneak, web-slinging and warp: Leonardo, Leader in Blue; Scarlet Spider; Full Bore), and
+/// `mayhem::paid` (Sandman's Quicksand).
 pub fn cast_paid_for<'a>(q: &'a dyn Query, id: ObjectId) -> Option<(Cast, &'a Record)> {
     let mut spell = id;
     loop {
@@ -111,8 +112,10 @@ pub fn way_kind_of(q: &dyn Query, cast: Cast) -> Option<WayKind> {
     }
 }
 
-/// The kind of way the spell `id` (or the spell the permanent `id` became) was cast by: `way_kind_of` its `cast_of`. Escape's
-/// "escaped" and mayhem's "mayhem cost was paid" are `Some(WayKind::Escape)` and `Some(WayKind::Mayhem)` of it.
+/// The kind of way the spell `id` (or the spell the permanent `id` became) was cast by: `way_kind_of` its `cast_of`, so nothing
+/// for a copy, which was not cast (CR 707.10). Escape's "escaped" (CR 702.138b: "was cast from a graveyard with an escape
+/// ability") is `Some(WayKind::Escape)` of it. "If this spell's [cost] was paid", which a copy has as the original did, is asked
+/// of `cast_paid_for` instead (`mayhem::paid`).
 pub fn cast_way_kind(q: &dyn Query, id: ObjectId) -> Option<WayKind> {
     way_kind_of(q, cast_of(q, id)?)
 }

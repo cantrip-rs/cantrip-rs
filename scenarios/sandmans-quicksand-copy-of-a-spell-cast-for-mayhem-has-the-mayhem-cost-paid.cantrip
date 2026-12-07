@@ -1,0 +1,69 @@
+# Sandman's Quicksand cast for its mayhem cost {3}{B} from the graveyard (discarded to Faithless Looting this turn), then copied
+# by Narset's Reversal, which returns the original to Bot1's hand: only the copy resolves. A copy copies the alternative cost
+# paid for the original (CR 707.10; Narset's Reversal's ruling: "effects based on any alternative or additional costs that were
+# paid for the original spell are copied as though those same costs were paid for the copy"), so "if this spell's mayhem cost
+# was paid" holds for it: only Bot2's Cogwork Librarian gets -2/-2, and Bot1's 0/2 Ornithopter lives. Read as not paid, every
+# creature would get -2/-2 and the Ornithopter would die.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Sandman's Quicksand
+Ornithopter
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Narset's Reversal
+Swamp
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Cogwork Librarian
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Cogwork Librarian.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Sandman's Quicksand; Swamp)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Sandman's Quicksand.Cast(Ability: Mayhem)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Narset's Reversal.Cast(Stack.Sandman's Quicksand)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Sandman's Quicksand
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot2.Battlefield.Cogwork Librarian.Power = 1
+Bot2.Battlefield.Cogwork Librarian.Toughness = 1
+Stack.Count = 0

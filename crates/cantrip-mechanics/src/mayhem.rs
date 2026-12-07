@@ -48,13 +48,15 @@ fn granted_discarded_this_turn(q: &dyn Query, _: &Asker, card: ObjectId, _: Play
 pub const GRANTED: GrantedWay =
     GrantedWay { text: "Mayhem", cost: granted_cost, condition: Some(granted_discarded_this_turn), kind: WayKind::Mayhem, ..GrantedWay::CAST };
 
-/// Whether `id` was cast for its mayhem cost (CR 702.187a-b): it is a spell, or the permanent a spell became as it resolved
-/// (CR 400.7, 608.3), that was cast from a graveyard by a mayhem way - the card's own, or the one Green Goblin gives every
-/// nonland card in its controller's graveyard, which is a mayhem cost as much as the printed one (CR 702.187b). Another
-/// permission is not (a card cast by Underworld Breach's escape was discarded this turn all the same). Read from the spell's
-/// `Cast` record: a copy of a spell was not cast (CR 707.10) and paid nothing.
+/// "If this spell's mayhem cost was paid" (CR 702.187a-b): `id` is a spell, or the permanent a spell became as it resolved
+/// (CR 400.7, 608.3), cast from a graveyard by a mayhem way - the card's own, or the one Green Goblin gives every nonland card
+/// in its controller's graveyard, which is a mayhem cost as much as the printed one (CR 702.187b) - or a copy of such a spell.
+/// Another permission is not (a card cast by Underworld Breach's escape was discarded this turn all the same). Read from the
+/// `Cast` record of the cast whose costs it has (`history::cast_paid_for`): a copy of a spell was not cast, but it copies the
+/// alternative cost paid for the original (CR 707.10; Narset's Reversal's ruling: "effects based on any alternative or
+/// additional costs that were paid for the original spell are copied as though those same costs were paid for the copy").
 pub fn paid(q: &dyn Query, id: ObjectId) -> bool {
-    crate::history::cast_way_kind(q, id) == Some(WayKind::Mayhem)
+    crate::history::cast_paid_for(q, id).is_some_and(|(cast, _)| crate::history::way_kind_of(q, cast) == Some(WayKind::Mayhem))
 }
 
 /// Mayhem without a cost (CR 702.187c): "you may play this card from your graveyard if you discarded it this turn" - the card,
