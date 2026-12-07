@@ -1,0 +1,22 @@
+# Mortuary Mire entered tapped on turn 1 and untaps on turn 3, where {T}: Add {B} puts exactly one {B} in the pool (CR 605.1a). Nothing is in the graveyard, so its enters trigger has no target.
+
+[Bot1 Deck]
+Mortuary Mire
+Swamp x6
+Swamp x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mortuary Mire.Play
+! Bot1.Battlefield.Mortuary Mire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mortuary Mire.Activate
+? Bot1.Mana = {B}
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Turn = 3

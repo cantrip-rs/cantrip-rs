@@ -1,0 +1,36 @@
+# Mortuary Mire with no creature card in Bot1's graveyard (a Dark Ritual, a noncreature card, is the only card there) has no
+# legal target, so its enters trigger is removed from the stack and no "may" is asked. CR 603.3d.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Dark Ritual
+Mortuary Mire
+Swamp
+Swamp
+Swamp
+Swamp x15
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mortuary Mire.Play
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Dark Ritual
+Bot1.Library.Count = 14
