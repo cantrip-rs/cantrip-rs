@@ -54,6 +54,7 @@ pub mod greatest_power;
 pub mod greatest_toughness;
 pub mod harness;
 pub mod hexproof_from;
+pub mod keep_creatures;
 pub mod job_select;
 pub mod hideaway_play;
 pub mod play_during_resolution;
