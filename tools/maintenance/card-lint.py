@@ -59,7 +59,8 @@ LINE_CHECKS = [
     (LOOK, r"\bbattlefield\(\)\.iter\(\)(?:\.copied\(\))?\.filter\(\|&?\w+\|\s*\w+\.chars\(\*?\w+\)\.is\(CardType::Creature\)",
      "every creature on the battlefield, whoever controls it, is `effects::creatures_on_the_battlefield(g)`; the card"
      " filters that list with its own condition"),
-    (LOOK, r"\bfn\s+\w+\([^)]*\)\s*->\s*bool\s*\{\s*\w+\.chars\(\*?\w+\)\.is\(CardType::\w+\)\s*\}",
+    (LOOK, r"(?:\bfn\s+\w+\([^)]*\)\s*->\s*bool\s*\{\s*\w+\.chars\(\*?\w+\)\.is\(CardType::\w+\)\s*\}"
+           r"|^\s*\w+\.chars\(\*?\w+\)\.is\(CardType::\w+\)\s*$)",
      "a one-type predicate written in the card: `cantrip_mechanics::targets::filters` has it (`filters::creature`,"
      " `filters::land`, `filters::nonland` ...) - a hand-written copy of a shared function is replaced by a call"),
 ]
