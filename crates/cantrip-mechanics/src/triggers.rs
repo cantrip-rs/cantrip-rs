@@ -2571,6 +2571,22 @@ pub fn creature_attacks_you(_: &dyn Query, me: &Asker, event: &Event) -> Option<
 
 pub const CREATURE_ATTACKS_YOU: Trigger = when_asked(EventMask::ATTACKS, creature_attacks_you);
 
+/// "Whenever an opponent attacks you with two or more creatures" (CR 508.3e, 603.2): one declaration of attackers (CR 508.1)
+/// with two or more of them attacking this ability's controller - the player, so a creature attacking a planeswalker or
+/// battle they control is not one of them, and neither is a creature put onto the battlefield attacking (CR 508.3e, 508.4).
+/// The creatures declared attacking you are the attacking player's, an opponent's (CR 506.2). Each declaration is its own:
+/// an additional combat phase's attack triggers it again (Trouble in Pairs's ruling). Everett K. Ross, Hapless Attaché and
+/// Trouble in Pairs print it.
+pub fn an_opponent_attacks_you_with_two_or_more_creatures(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::AttackersDeclared { .. } if q.state().attackers.iter().filter(|a| a.target == Target::Player(me.controller)).count() >= 2 => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+pub const AN_OPPONENT_ATTACKS_YOU_WITH_TWO_OR_MORE_CREATURES: Trigger =
+    when_asked(EventMask::ATTACKERS_DECLARED, an_opponent_attacks_you_with_two_or_more_creatures);
+
 /// "Whenever a creature an opponent controls enters" (CR 603.6a): any creature, token or not, under the control of a player
 /// other than this ability's controller as it entered. The ability is about that player (`Fired::about`), for "deals 1 damage
 /// to that player". Authority of the Consuls and Gideon the Oathless print it.
@@ -3487,6 +3503,20 @@ fn a_player_casts_their_second_spell(_: &dyn Query, _: ObjectId, event: &Event) 
 }
 
 pub const A_PLAYER_CASTS_THEIR_SECOND_SPELL: Trigger = when(EventMask::SPELL_CAST, a_player_casts_their_second_spell);
+
+/// "Whenever an opponent casts their second spell each turn" (CR 601.2i, 603.2): an opponent of this ability's controller
+/// (CR 102.2, 102.3) casting the second spell they cast this turn, counted from the turn's start (`Event::SpellCast::nth`), so the
+/// spells cast before the permanent arrived count too, and so do those countered since (Trouble in Pairs's rulings); a copy
+/// is not cast (CR 707.10). Once for each opponent, since each has a second spell of their own. Howling Moon, Kraum,
+/// Ludevic's Opus, Mangara, the Diplomat, Monologue Tax and Trouble in Pairs print it.
+pub fn an_opponent_casts_their_second_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { player, nth: 2, .. } if q.state().opponents(me.controller).any(|o| o == *player) => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+pub const AN_OPPONENT_CASTS_THEIR_SECOND_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, an_opponent_casts_their_second_spell);
 
 /// "Whenever you cast your Nth spell each turn" (CR 601.2i, 603.2): the source's controller's, counted from the turn's start
 /// (`Event::SpellCast::nth`), so the spells cast before the permanent arrived count too. The spell is the subject, for "that
