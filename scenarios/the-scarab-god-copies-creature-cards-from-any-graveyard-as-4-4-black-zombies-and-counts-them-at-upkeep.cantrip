@@ -1,0 +1,130 @@
+# The Scarab God: "{2}{U}{B}: Exile target creature card from a graveyard. Create a token that's a copy of it, except it's a 4/4 black
+# Zombie." and "At the beginning of your upkeep, each opponent loses X life and you scry X, where X is the number of Zombies you
+# control" (CR 707.9b, 205.1a, 119.3, 701.22a). Both players' Grizzly Bears die on turn 2 (Bolts, so the graveyards also hold
+# two non-creature cards that are no target). Turn 5: the God (cast on turn 3) is the only Zombie-less upkeep, X = 0, nothing lost;
+# it then exiles Bot1's own Bears (the pool is checked empty right after paying exactly {2}{U}{B}) and makes a black 4/4 Zombie
+# that is no longer a Bear. Turn 7: X = 1 (Bot2's Walking Corpse is a Zombie too, but not one Bot1 controls): Bot2 loses 1 and Bot1
+# scries 1; the God then exiles Bot2's Bears. Turn 9: X = 2, Bot2 loses 2 and Bot1 scries 2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+The Scarab God
+Swamp
+Swamp
+Island
+Forest
+Mountain
+Plains
+Swamp x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mountain
+Grizzly Bears
+Lightning Bolt
+Lightning Bolt
+Walking Corpse
+Mountain x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Scarab God.Cast
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Corpse.Cast
+[T5 Bot1.Main1]
+? Bot2.Life = 20
+? Bot1.Graveyard = Grizzly Bears
+? Bot2.Graveyard = Grizzly Bears; Lightning Bolt; Lightning Bolt
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.The Scarab God.Activate(Bot2.Graveyard.Lightning Bolt)
+Bot1.Battlefield.The Scarab God.Activate(Bot1.Graveyard.Grizzly Bears)
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[T7 Bot1.Main1]
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.The Scarab God.Activate(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Mountain)
+[T9 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.The Scarab God.Power = 5
+Bot1.Battlefield.The Scarab God.Toughness = 5
+Exile = Grizzly Bears; Grizzly Bears
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Battlefield.Grizzly Bears#1.Token = true
+Bot1.Battlefield.Grizzly Bears#1.Power = 4
+Bot1.Battlefield.Grizzly Bears#1.Toughness = 4
+Bot1.Battlefield.Grizzly Bears#1.Colors = Black
+Bot1.Battlefield.Grizzly Bears#1.Subtypes = Zombie
+Bot1.Battlefield.Grizzly Bears#1.Types = Creature
+Bot1.Battlefield.Grizzly Bears#2.Power = 4
+Bot1.Battlefield.Grizzly Bears#2.Toughness = 4
+Bot1.Battlefield.Grizzly Bears#2.Colors = Black
+Bot1.Battlefield.Grizzly Bears#2.Subtypes = Zombie
+Bot2.Battlefield.Walking Corpse.Subtypes = Zombie
+Bot1.Hand = Forest; Plains; Swamp; Swamp
+Bot1.Library = Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Island; Mountain

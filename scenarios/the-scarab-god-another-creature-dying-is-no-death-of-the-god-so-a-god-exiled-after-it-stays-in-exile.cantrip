@@ -1,0 +1,61 @@
+# The Scarab God: "When The Scarab God dies, ..." triggers on the God's own death only (CR 700.4, 603.6c), not on another
+# creature's, and on its dying, not on its leaving the battlefield another way. On Bot2's turn 4 a Bolt kills Bot1's Grizzly
+# Bears while the God is out, and then Swords to Plowshares exiles the God (it does not die: no trigger). Had the Bears' death
+# triggered the God's ability, that ability would resolve after the God left and find the card it became in exile, and the
+# next end step would return it to Bot1's hand; so would a trigger on leaving the battlefield. It stays in exile.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+The Scarab God
+Swamp x16
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Bolt
+Swords to Plowshares
+Mountain x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Scarab God.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Grizzly Bears
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.The Scarab God)
+Bot2.Pass
+Bot1.Pass
+? Exile = The Scarab God
+[T5 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Exile = The Scarab God
+Bot1.Hand = Swamp; Swamp
+Bot1.Graveyard = Grizzly Bears
+Bot1.Life = 25

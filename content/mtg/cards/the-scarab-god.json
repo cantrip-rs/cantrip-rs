@@ -1,0 +1,8 @@
+{
+  "name": "The Scarab God",
+  "manaCost": "{3}{U}{B}",
+  "type": "Legendary Creature — God",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "At the beginning of your upkeep, each opponent loses X life and you scry X, where X is the number of Zombies you control.\n{2}{U}{B}: Exile target creature card from a graveyard. Create a token that's a copy of it, except it's a 4/4 black Zombie.\nWhen The Scarab God dies, return it to its owner's hand at the beginning of the next end step."
+}

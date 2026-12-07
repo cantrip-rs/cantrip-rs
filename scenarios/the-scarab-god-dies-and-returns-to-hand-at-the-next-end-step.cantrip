@@ -1,0 +1,73 @@
+# The Scarab God: "When The Scarab God dies, return it to its owner's hand at the beginning of the next end step" (CR 603.7, 603.7c,
+# 400.3). On Bot2's turn 4 it Bolts Bot1's Grizzly Bears while the God is out (another creature dying is no death of the God: the Bears
+# stay in the graveyard), then Terminates the God: it is in Bot1's graveyard once the trigger has resolved and in Bot1's hand at turn
+# 4's own end step (the ruling: the next end step that occurs, not the end step of Bot1's next turn), not before.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+The Scarab God
+Swamp x16
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Terminate
+Lightning Bolt
+Mountain x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Scarab God.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Grizzly Bears
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.The Scarab God)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = The Scarab God; Grizzly Bears
+? Bot1.Hand = Swamp
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Grizzly Bears
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Swamp; Swamp; The Scarab God
+Bot1.Graveyard = Grizzly Bears
+Bot1.Battlefield.The Scarab God = (absent)
+Bot2.Graveyard = Terminate; Lightning Bolt; Mountain
