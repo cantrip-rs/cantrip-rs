@@ -1,0 +1,28 @@
+# Goblin Chieftain costs {1}{R}{R}: black, white and one red mana (three mana, a single R) cannot pay it, and two red plus a
+# black can (the generic part paid by the black).
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mountain
+Goblin Chieftain
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Goblin Chieftain.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Goblin Chieftain.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Goblin Chieftain.Power = 2
+Bot1.Battlefield.Mox Pearl.Tapped = false

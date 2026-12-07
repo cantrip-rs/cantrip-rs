@@ -1,0 +1,49 @@
+# "You control": Bot1's Chieftain pumps and hastes only Bot1's Goblin while Bot1 controls it (Bot2's Raiders stay 1/1, no haste);
+# when Bot2 takes it with Act of Treason (CR 613.1b) the bonus changes sides, Bot2's Raiders 2/2 with haste, Bot1's 1/1.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Goblin Chieftain
+Mons's Goblin Raiders
+Island x20
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mons's Goblin Raiders
+Act of Treason
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mons's Goblin Raiders.Power = 1
+? Bot2.Battlefield.Mons's Goblin Raiders.Keywords = (absent)
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Goblin Chieftain)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Battlefield.Goblin Chieftain.Power = 2
+Bot2.Battlefield.Mons's Goblin Raiders.Power = 2
+Bot2.Battlefield.Mons's Goblin Raiders.Keywords = Haste
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+Bot1.Battlefield.Mons's Goblin Raiders.Keywords = (absent)

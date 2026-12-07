@@ -1,0 +1,37 @@
+# Goblin Chieftain {1}{R}{R} 2/2 Goblin with haste: paid exactly by Black Lotus, it attacks the turn it enters (haste, CR 702.10),
+# and the Raiders cast after it attack at once as 2/2 (+1/+1 and haste, CR 613.4c, 613.1f); the Chieftain itself gets no +1/+1.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Goblin Chieftain
+Mons's Goblin Raiders
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Chieftain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mons's Goblin Raiders.Keywords = Haste
+Bot1.Attack(Goblin Chieftain > Bot2; Mons's Goblin Raiders > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+[Expect]
+Bot1.Battlefield.Goblin Chieftain.Supertypes = (absent)
+Bot1.Battlefield.Goblin Chieftain.Types = Creature
+Bot1.Battlefield.Goblin Chieftain.Subtypes = Goblin
+Bot1.Battlefield.Goblin Chieftain.Power = 2
+Bot1.Battlefield.Goblin Chieftain.Toughness = 2
+Bot1.Battlefield.Goblin Chieftain.Keywords = Haste
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 2
+Bot1.Battlefield.Mons's Goblin Raiders.Toughness = 2
