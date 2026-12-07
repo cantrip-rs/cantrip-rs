@@ -1,0 +1,23 @@
+# Legion Lieutenant costs {W}{B}: two Mox Pearls give {W}{W} and cannot cast it (the {B} is missing), though the same cast is offered
+# once a black source is there (the runner judges every refusal again with mana to spare).
+
+[Bot1 Deck]
+Legion Lieutenant
+Mox Pearl
+Mox Pearl
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Legion Lieutenant.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Legion Lieutenant.Power = 2

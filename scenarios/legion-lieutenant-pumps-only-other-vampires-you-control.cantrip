@@ -1,0 +1,66 @@
+# Legion Lieutenant ({W}{B}, Vampire Knight 2/2): "Other Vampires you control get +1/+1" (CR 613.4c, 205.3m). Bot1 pays it exactly with
+# Mox Pearl and Mox Jet (pool empty right after). It stays 2/2 (other), Bot1's Barony Vampire (3/2) is 4/3, Bot1's Memnite (not a Vampire)
+# stays 1/1, and Bot2's Falkenrath Reaver (a Vampire Bot1 does not control, 2/2) is not pumped.
+
+[Bot1 Deck]
+Legion Lieutenant
+Mox Pearl
+Mox Jet
+Black Lotus
+Barony Vampire
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Falkenrath Reaver
+Mountain x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Legion Lieutenant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Barony Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Legion Lieutenant.Power = 2
+? Bot1.Battlefield.Barony Vampire.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Falkenrath Reaver.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Legion Lieutenant.Power = 2
+Bot1.Battlefield.Legion Lieutenant.Toughness = 2
+Bot1.Battlefield.Barony Vampire.Power = 4
+Bot1.Battlefield.Barony Vampire.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Falkenrath Reaver.Power = 2
+Bot2.Battlefield.Falkenrath Reaver.Toughness = 2

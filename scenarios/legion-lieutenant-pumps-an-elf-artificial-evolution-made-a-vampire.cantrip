@@ -1,0 +1,53 @@
+# A permanent that gains the type: Llanowar Elves (an Elf Druid, 1/1) is not a Vampire, so Legion Lieutenant leaves it 1/1 (checked
+# before). Artificial Evolution (CR 612.1, layer 3) replaces "Elf" with "Vampire" in its type line, so it is a Vampire Druid and
+# Legion Lieutenant's "Other Vampires you control get +1/+1" (CR 205.3m, 613.4c) makes it 2/2; Legion Lieutenant itself stays 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Legion Lieutenant
+Llanowar Elves
+Artificial Evolution
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Legion Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Vampire)
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Subtypes = Druid; Vampire
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Legion Lieutenant.Power = 2
+Bot1.Battlefield.Legion Lieutenant.Toughness = 2

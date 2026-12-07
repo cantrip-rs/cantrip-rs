@@ -1,0 +1,8 @@
+{
+  "name": "Legion Lieutenant",
+  "manaCost": "{W}{B}",
+  "type": "Creature — Vampire Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Vampires you control get +1/+1."
+}

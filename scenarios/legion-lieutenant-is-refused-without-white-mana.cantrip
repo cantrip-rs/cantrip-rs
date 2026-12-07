@@ -1,0 +1,23 @@
+# Legion Lieutenant costs {W}{B}: two Mox Jets give {B}{B} and cannot cast it (the {W} is missing), though the same cast is offered
+# once a white source is there (the runner judges every refusal again with mana to spare).
+
+[Bot1 Deck]
+Legion Lieutenant
+Mox Jet
+Mox Jet
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Legion Lieutenant.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Legion Lieutenant.Power = 2

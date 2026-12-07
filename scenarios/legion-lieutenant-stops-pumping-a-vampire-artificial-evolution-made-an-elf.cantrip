@@ -1,0 +1,53 @@
+# A permanent that loses the type: Barony Vampire (3/2) is 4/3 under Legion Lieutenant (checked before). Artificial Evolution
+# (CR 612.1) replaces "Vampire" with "Elf" in Barony Vampire's own type line, so it is an Elf and no longer a Vampire
+# (CR 205.3m): it is 3/2 again, while Legion Lieutenant, still a Vampire, is 2/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Legion Lieutenant
+Barony Vampire
+Artificial Evolution
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Legion Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Barony Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Barony Vampire.Power = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Barony Vampire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Elf)
+
+[Expect]
+Bot1.Battlefield.Barony Vampire.Subtypes = Elf
+Bot1.Battlefield.Barony Vampire.Power = 3
+Bot1.Battlefield.Barony Vampire.Toughness = 2
+Bot1.Battlefield.Legion Lieutenant.Power = 2
+Bot1.Battlefield.Legion Lieutenant.Toughness = 2
