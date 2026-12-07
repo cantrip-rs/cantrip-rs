@@ -1,0 +1,55 @@
+# Sphere Grid grants reach and trample in the ability layer by its own timestamp (CR 613.1f, 613.7a). Turn 3: Bot1's Greenwood Sentinel hits
+# Bot2 and gets a counter, so it has reach and trample. Then Kenrith's Transformation, newer than the Grid, enchants it: it loses all abilities,
+# the Grid's two keywords with its own vigilance, and is a 3/3 Elk with its counter (4/4). Turn 5: a second Sphere Grid enters, newer than the
+# Transformation, so its grant applies after the loss and the Sentinel has reach and trample again (vigilance stays lost).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Sphere Grid
+Greenwood Sentinel
+Kenrith's Transformation
+Sphere Grid
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sphere Grid.Cast
+Bot1.Hand.Greenwood Sentinel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Greenwood Sentinel > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Greenwood Sentinel.Keywords = Reach; Trample; Vigilance
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kenrith's Transformation.Cast(Greenwood Sentinel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kenrith's Transformation.AttachedTo = Greenwood Sentinel
+? Bot1.Battlefield.Greenwood Sentinel.Keywords = (absent)
+? Bot1.Battlefield.Greenwood Sentinel.Power = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sphere Grid.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Greenwood Sentinel.Keywords = Reach; Trample
+Bot1.Battlefield.Greenwood Sentinel.Power = 4
+Bot1.Battlefield.Greenwood Sentinel.Counters.PlusOnePlusOne = 1

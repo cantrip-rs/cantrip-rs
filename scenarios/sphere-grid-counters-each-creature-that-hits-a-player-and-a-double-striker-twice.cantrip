@@ -1,0 +1,45 @@
+# Sphere Grid triggers for each creature that deals combat damage to a player, not once for the group: on turn 3 Bot1's Balduvian Bears and
+# Fencing Ace (1/1, double strike) attack Bot2 together. In the first-strike damage step the Ace hits Bot2 for 1 and gets a counter (2/2,
+# reach and trample); in the regular damage step the Ace hits for 2 and the Bears for 2, at once, and each gets a counter of its own (CR 510.2,
+# 510.4, 603.2): the Ace has two, the Bears one, and Bot2 took 1 + 2 + 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Sphere Grid
+Balduvian Bears
+Fencing Ace
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sphere Grid.Cast
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fencing Ace.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Balduvian Bears > Bot2; Fencing Ace > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Fencing Ace.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Balduvian Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Balduvian Bears.Keywords = Reach; Trample
+Bot1.Battlefield.Fencing Ace.Keywords = DoubleStrike; Reach; Trample

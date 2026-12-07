@@ -1,0 +1,33 @@
+# Sphere Grid's {1}{G} needs a green mana: the red of Mox Ruby and the black of Mox Jet, tapped, pay the {1} but not the {G}, so the cast
+# is refused (Mox Emerald is still in hand, so nothing else could pay it). Once Mox Emerald is cast and tapped for its green, the same cast works.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Sphere Grid
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Sphere Grid.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sphere Grid.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sphere Grid.Tapped = false
+Bot1.Hand.Sphere Grid = (absent)

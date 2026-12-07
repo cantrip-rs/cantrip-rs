@@ -1,0 +1,99 @@
+# Sphere Grid: "Whenever a creature you control deals combat damage to a player, put a +1/+1 counter on that creature" and "Creatures
+# you control with +1/+1 counters on them have reach and trample". Bot1 casts Sphere Grid, Greenwood Sentinel (vigilance, so it stays untapped
+# to block), and Balduvian Bears on turn 1 (Bear Cub on turn 3). Bot2 has Liliana of the Veil, a Suntail Hawk (flying), a Flying Men (1/1 flying) and a
+# Wall of Wood. Turn 3: the Sentinel hits Bot2 (gets a counter, and with it reach and trample), the Bears hit Liliana (damage to a
+# planeswalker: no counter), the Cub stays home. Turn 4: the Hawk attacks and only the Sentinel (reach) may block it; the Cub, with no
+# counter, may not. Turn 5: the Sentinel (3/3, trample) is blocked by the 1/1 Flying Men and tramples over to Bot2, getting a second
+# counter; the Bears are blocked by the Wall of Wood (damage to a creature: no counter, and no trample).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Sphere Grid
+Greenwood Sentinel
+Balduvian Bears
+Bear Cub
+Forest x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Liliana of the Veil
+Suntail Hawk
+Flying Men
+Wall of Wood
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sphere Grid.Cast
+Bot1.Hand.Greenwood Sentinel.Cast
+Bot1.Hand.Balduvian Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flying Men.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bear Cub.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Greenwood Sentinel > Bot2; Balduvian Bears > Liliana of the Veil)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 1
+? Bot1.Battlefield.Greenwood Sentinel.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Greenwood Sentinel.Keywords = Reach; Trample; Vigilance
+? Bot1.Battlefield.Balduvian Bears.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Balduvian Bears.Keywords = (absent)
+? Bot1.Battlefield.Bear Cub.Keywords = (absent)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Suntail Hawk > Bot1)
+! Bot1.Block(Bear Cub > Suntail Hawk)
+Bot1.Block(Greenwood Sentinel > Suntail Hawk)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Greenwood Sentinel; Balduvian Bears > Bot2)
+Bot2.Block(Flying Men > Greenwood Sentinel; Wall of Wood > Balduvian Bears)
+Bot1.AssignDamage(Greenwood Sentinel > Flying Men: 1; Greenwood Sentinel > Bot2: 2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Greenwood Sentinel.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Balduvian Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bear Cub.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 1
+Bot2.Battlefield.Suntail Hawk = (absent)
+Bot2.Battlefield.Flying Men = (absent)
+Bot2.Battlefield.Wall of Wood.Damage = 2

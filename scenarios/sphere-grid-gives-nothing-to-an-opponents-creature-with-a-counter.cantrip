@@ -1,0 +1,55 @@
+# Sphere Grid's reach and trample reach only the creatures its controller controls, and its counter is for combat damage to a player by
+# your creatures only. Bot1 controls Sphere Grid and a Prodigal Sorcerer: on turn 3 its 1 damage to Bot2 is not combat damage, so it gets no
+# counter. Bot2's Stromkirk Noble (it puts a +1/+1 counter on itself when it hits a player) hits Bot1 on turn 4: it has the one counter its own
+# ability gave it, no second one from Bot1's Sphere Grid, and no reach or trample.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Sphere Grid
+Prodigal Sorcerer
+Forest x16
+
+[Bot2 Deck]
+Mox Ruby
+Stromkirk Noble
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sphere Grid.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Stromkirk Noble.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Prodigal Sorcerer.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Stromkirk Noble > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Stromkirk Noble.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Stromkirk Noble.Keywords = (absent)
+Bot1.Battlefield.Prodigal Sorcerer.Keywords = (absent)
