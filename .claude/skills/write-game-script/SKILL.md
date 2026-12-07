@@ -151,7 +151,14 @@ sweeping seeds (CLAUDE.md).
   one name in a zone list are written by repeating the name (`Treasure Token; Treasure Token`), and `#n` picks one of
   them only in a key or an action. Cards in exile and in hands have few keys (`.Colors`, `.Power`, `.Subtypes`,
   `.Count`; no `.Name`, `.ManaValue`, `.Owner`, `.Types`): `--dump` shows what there is. An empty mana pool is the
-  empty value, `? Bot1.Mana =` with nothing after it - never `(absent)`.
+  empty value, `? Bot1.Mana =` with nothing after it - never `(absent)`. A counter kind an object has none of is no
+  key either (`Counters.PlusOnePlusOne = 0` matches nothing): check its `Power`, or the key `(absent)`.
+- **A question with one answer is not asked.** A trigger or a sacrifice with a single legal target or candidate takes
+  it without a prompt, so a `Target(..)` or `Choose(..)` line for it never becomes possible: pin it with the state
+  instead (`? Stack.Count = 1`, the object gone). To show a trigger did *not* fire a second time, check
+  `? Stack.Count = 0` right after the first answer - a bare `! Bot1.Arrange` is judged at the next priority, too late.
+- **Whose priority.** After attackers are declared the attacking player has priority first: when the opponent attacks,
+  it is `Bot2.Pass` then `Bot1.Pass`, or the other player's question is answered by the default.
 - **Paying.**
   - Tap before casting, or follow the cast with `Activate` lines, which answer the payment prompt - for Bot2's casts
     as much as Bot1's.
