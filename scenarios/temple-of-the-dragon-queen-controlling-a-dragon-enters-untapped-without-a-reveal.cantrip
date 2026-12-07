@@ -1,0 +1,34 @@
+# Temple of the Dragon Queen: "enters tapped unless you revealed a Dragon card this way or you control a Dragon" (CR 614.12).
+# Bot1 casts Dragon Whelp off Mox Ruby and Black Lotus on turn 1, then plays the Temple and declines the reveal: it enters
+# untapped because Bot1 controls a Dragon, though nothing was revealed.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Dragon Whelp
+Temple of the Dragon Queen
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Temple of the Dragon Queen.Play
+Bot1.Decline
+Bot1.Colors(White)
+? Bot1.Revealed = (absent)
+? Bot1.Battlefield.Dragon Whelp.Subtypes = Dragon
+? Bot1.Battlefield.Temple of the Dragon Queen.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Temple of the Dragon Queen.Tapped = false
+Bot1.Battlefield.Temple of the Dragon Queen.ChosenColor = White

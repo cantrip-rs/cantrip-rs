@@ -1,0 +1,27 @@
+# Temple of the Dragon Queen: the reveal question is always asked, whatever the hand holds (CR 400.2, 701.20a), and accepting
+# with nothing to show does what declining does. Bot1's hand holds only Dragonstalker (a Bird Soldier with "Dragon" in its name,
+# so no Dragon card) and Bot2's hand holds a Dragon Whelp, which is not Bot1's to reveal and stays put: no card is revealed,
+# the Temple enters tapped and chooses blue.
+
+[Bot1 Deck]
+Temple of the Dragon Queen
+Dragonstalker
+Island x18
+
+[Bot2 Deck]
+Dragon Whelp x8
+Island x12
+
+[Actions]
+Bot1.Hand.Temple of the Dragon Queen.Play
+Bot1.Accept
+Bot1.Colors(Blue)
+? Bot1.Revealed = (absent)
+? Bot2.Revealed = (absent)
+? Bot1.Battlefield.Temple of the Dragon Queen.Tapped = true
+
+[Expect]
+Bot1.Revealed = (absent)
+Bot1.Hand.Dragonstalker.Power = 3
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Temple of the Dragon Queen.ChosenColor = Blue

@@ -1,0 +1,35 @@
+# Temple of the Dragon Queen: the reveal is a "may" (CR 614.12, 701.20a). Bot1 holds a Dragon Whelp and declines on turn 1: the
+# Temple enters tapped (no Dragon revealed, none controlled), nothing is revealed, and it chooses green. A second copy played on
+# turn 3 declines too and chooses blue on its own: each keeps its own chosen color (CR 607.2d), and on turn 5 the two together
+# add {U}{G}, one mana each.
+
+[Bot1 Deck]
+Temple of the Dragon Queen
+Temple of the Dragon Queen
+Dragon Whelp
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Temple of the Dragon Queen.Play
+Bot1.Decline
+Bot1.Colors(Green)
+? Bot1.Revealed = (absent)
+? Bot1.Battlefield.Temple of the Dragon Queen.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Temple of the Dragon Queen.Play
+Bot1.Decline
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Temple of the Dragon Queen#1.ChosenColor = Green
+? Bot1.Battlefield.Temple of the Dragon Queen#2.ChosenColor = Blue
+? Bot1.Battlefield.Temple of the Dragon Queen#2.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Temple of the Dragon Queen#1.Activate(Color: Green)
+Bot1.Battlefield.Temple of the Dragon Queen#2.Activate(Color: Blue)
+? Bot1.Mana = {U}{G}
+
+[Expect]
+Bot1.Revealed = (absent)
+Bot1.Hand.Dragon Whelp.Power = 2

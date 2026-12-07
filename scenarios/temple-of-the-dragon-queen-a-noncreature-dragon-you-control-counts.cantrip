@@ -1,0 +1,30 @@
+# Temple of the Dragon Queen: "unless ... you control a Dragon" asks for a permanent with the creature type Dragon, creature or
+# not (CR 205.3m, 614.12). Bot1 casts Firdoch Core - a Kindred artifact with changeling, every creature type but no creature -
+# off Black Lotus, then plays the Temple and declines the reveal (no Dragon card is left in hand): it enters untapped.
+
+[Bot1 Deck]
+Black Lotus
+Firdoch Core
+Temple of the Dragon Queen
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact
+Bot1.Hand.Temple of the Dragon Queen.Play
+Bot1.Decline
+Bot1.Colors(Green)
+? Bot1.Revealed = (absent)
+
+[Expect]
+Bot1.Battlefield.Temple of the Dragon Queen.Tapped = false
+Bot1.Battlefield.Temple of the Dragon Queen.ChosenColor = Green

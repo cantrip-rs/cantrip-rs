@@ -1,0 +1,35 @@
+# Temple of the Dragon Queen: "As this land enters, you may reveal a Dragon card from your hand. This land enters tapped unless
+# you revealed a Dragon card this way or you control a Dragon. As this land enters, choose a color. {T}: Add one mana of the
+# chosen color" (CR 614.12, 701.20a, 607.2d, 106.5). Bot1's hand holds Dragon Whelp (a Dragon) and Dragonstalker (a Bird Soldier
+# with "Dragon" in its name: no Dragon card, per the ruling). Dragonstalker is refused, Dragon Whelp is revealed - it stays in the
+# hand - and the Temple enters untapped, with no Dragon in play. It chose red, so on turn 3 it adds one {R} and no other color.
+
+[Bot1 Deck]
+Temple of the Dragon Queen
+Dragon Whelp
+Dragonstalker
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Temple of the Dragon Queen.Play
+Bot1.Accept
+! Bot1.Choose(Dragonstalker)
+Bot1.Choose(Dragon Whelp)
+Bot1.Colors(Red)
+? Bot1.Revealed = Dragon Whelp
+? Bot1.Hand.Dragon Whelp.Power = 2
+? Bot1.Battlefield.Temple of the Dragon Queen.Tapped = false
+? Bot1.Battlefield.Temple of the Dragon Queen.ChosenColor = Red
+? Bot1.Battlefield.Temple of the Dragon Queen.Subtypes = (absent)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Temple of the Dragon Queen.Activate(Color: Blue)
+Bot1.Battlefield.Temple of the Dragon Queen.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Temple of the Dragon Queen.ChosenColor = Red
+Bot1.Battlefield.Temple of the Dragon Queen.Tapped = true
+Bot1.Hand.Dragon Whelp.Power = 2

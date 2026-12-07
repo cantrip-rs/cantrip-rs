@@ -1,0 +1,56 @@
+# Temple of the Dragon Queen entering by another route than being played (CR 614.12): Growth Spiral puts it onto the
+# battlefield from Bot1's hand and both questions are still asked - Bot1 reveals Dragon Whelp, so it enters untapped, and
+# chooses black. Then Bot2 takes it with Conquer ("You control enchanted land"): the mana is of the chosen color still,
+# one {B} for Bot2 on its own turn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Growth Spiral
+Temple of the Dragon Queen
+Dragon Whelp
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Mox Jet
+Conquer
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Growth Spiral.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Temple of the Dragon Queen)
+Bot1.Accept
+Bot1.Choose(Dragon Whelp)
+Bot1.Colors(Black)
+? Bot1.Revealed = Dragon Whelp
+? Bot1.Battlefield.Temple of the Dragon Queen.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Conquer.Cast(Bot1.Battlefield.Temple of the Dragon Queen)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Temple of the Dragon Queen.ChosenColor = Black
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Temple of the Dragon Queen.Activate(Color: Red)
+Bot2.Battlefield.Temple of the Dragon Queen.Activate(Color: Black)
+? Bot2.Mana = {B}
+
+[Expect]
+Bot2.Battlefield.Temple of the Dragon Queen.ChosenColor = Black

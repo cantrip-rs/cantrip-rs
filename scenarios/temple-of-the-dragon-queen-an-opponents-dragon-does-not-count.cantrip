@@ -1,0 +1,38 @@
+# Temple of the Dragon Queen: "you control a Dragon" counts only the Dragons its controller controls (CR 614.12). Bot2 casts a
+# Dragon Whelp on turn 2 (off Mox Ruby and Black Lotus) and keeps a second one in its hand; on turn 3 Bot1 plays the Temple,
+# accepts the reveal with no Dragon card in its own hand, and it enters tapped - Bot2's Dragon on the battlefield does not
+# count, and the one in Bot2's hand cannot be revealed.
+
+[Bot1 Deck]
+Temple of the Dragon Queen
+Island x19
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Dragon Whelp
+Dragon Whelp
+Island x16
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Whelp.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dragon Whelp.Subtypes = Dragon
+[T3 Bot1.Main1]
+Bot1.Hand.Temple of the Dragon Queen.Play
+Bot1.Accept
+Bot1.Colors(Red)
+? Bot1.Revealed = (absent)
+? Bot1.Battlefield.Temple of the Dragon Queen.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Temple of the Dragon Queen.Tapped = true
+Bot2.Hand.Dragon Whelp.Power = 2

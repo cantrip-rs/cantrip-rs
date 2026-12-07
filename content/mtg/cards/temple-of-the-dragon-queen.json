@@ -1,0 +1,5 @@
+{
+  "name": "Temple of the Dragon Queen",
+  "type": "Land",
+  "oracleText": "As this land enters, you may reveal a Dragon card from your hand. This land enters tapped unless you revealed a Dragon card this way or you control a Dragon.\nAs this land enters, choose a color.\n{T}: Add one mana of the chosen color."
+}
