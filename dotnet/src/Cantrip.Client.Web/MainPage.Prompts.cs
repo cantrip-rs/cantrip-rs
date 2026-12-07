@@ -1620,6 +1620,11 @@ public sealed partial class MainPage
             // CR 310.9a, 310.12a: a battle's protector, chosen as it enters, or again when it has none (CR 704.5x).
             Prompt($"{source}: choose who protects it", "Its protector defends it, and can't attack it; anyone else facing them may.");
         }
+        else if (prompt.Verb == "CantBlock")
+        {
+            // The Black Gate: any player with the most life or tied (the chooser too); their creatures can't block the target.
+            Prompt($"{source}: choose a player with the most life or tied for most life", $"Creatures the chosen player controls can't block {subject} this turn.");
+        }
         else if (prompt.Verb == "Define X")
         {
             // The text defines X; the caster chooses which eligible player's

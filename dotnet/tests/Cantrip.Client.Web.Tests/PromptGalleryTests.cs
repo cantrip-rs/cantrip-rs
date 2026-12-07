@@ -274,6 +274,20 @@ public sealed class PromptGalleryTests(WebClient web)
     }
 
     [Fact]
+    public async Task The_Black_Gate_offers_any_player_with_the_most_life_and_names_the_creature_they_cant_block()
+    {
+        await using TablePage table = await TablePage.OpenAsync(
+            web, "prompt=choose-player-cant-block", WebClient.Pictures(nameof(PromptGalleryTests)));
+        TableState opened = await table.SettledAsync(state => state.Fixture == "choose-player-cant-block");
+        Assert.Equal("The Black Gate: choose a player with the most life or tied for most life", opened.Title);
+        Assert.Equal("Creatures the chosen player controls can't block Steel Wall this turn.", opened.Detail);
+        await table.ClickAsync("You", "button");
+        TableState chosen = await table.SettledAsync(state => state.Answered.Length > 0);
+        Assert.Equal("PlayerChosenAnswer 1", chosen.Answered);
+        Assert.Empty(table.Errors);
+    }
+
+    [Fact]
     public async Task Piles_are_separated_with_an_empty_pile_allowed_and_chosen_by_their_contents()
     {
         await using TablePage table = await TablePage.OpenAsync(

@@ -1,0 +1,58 @@
+# The Black Gate: "You" is the controller, not the owner (CR 109.4, 608.2d). Bot1 declines to pay 3 life, so it enters tapped and
+# Bot1 keeps 20 life (CR 614.12a). Bot2's unblocked Orcish Squatters takes it on turn 4 (it untapped on turn 3), and Bot2 activates
+# it with Mox Jet's {B} and Mox Sapphire's {1}: Bot2, not Bot1 as its owner, is asked to choose the player among the two tied at 20
+# life, and chooses itself (a player with the most life may be the one who activates); the pool is empty after the payment, and
+# the target is an opponent's creature (Bot1's Ornithopter), which carries the restriction.
+
+[Bot1 Deck]
+The Black Gate
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Orcish Squatters
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.The Black Gate.Play
+Bot1.Decline
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Battlefield.The Black Gate.Tapped = true
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Orcish Squatters.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Orcish Squatters > Bot1)
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.The Black Gate.Tapped = false
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.The Black Gate.Activate(Bot1.Battlefield.Ornithopter; Ability: {1}{B})
+? Bot2.Mana =
+Bot2.ChoosePlayer(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.The Black Gate.Tapped = true
+Bot1.Battlefield.Ornithopter.BlockRestriction = Can't be blocked by creatures that player 2 controls

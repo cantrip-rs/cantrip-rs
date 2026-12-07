@@ -316,6 +316,7 @@ public static class PromptFixtures
         "choose-player-defined-x",
         "choose-player-bottom",
         "choose-player-protection",
+        "choose-player-cant-block",
         "choose-player-gift",
         "choose-player-protector",
         "choose-color",
@@ -2315,6 +2316,20 @@ public static class PromptFixtures
                     Candidates = [Rival, 3],
                     Verb = "PutOnBottomOfYourLibrary",
                     Amount = 2,
+                };
+
+            case "choose-player-cant-block":
+                // The Black Gate's ability: the player with the most life or tied (here either seat, the viewer included) whose
+                // creatures can't block the target creature this turn.
+                Announce(view, "The Black Gate", "{1}{B}", "{1}{B}, {T}: Choose a player with the most life or tied for most life. Target creature can't be blocked by creatures that player controls this turn.", Viewer, CardTypeView.Land);
+                Object(view, MyBrute).Name = "Steel Wall";
+                return new ChoosePlayerPromptMessage
+                {
+                    Player = Viewer,
+                    Source = new ViewHandle(OnStack),
+                    Candidates = [Viewer, Rival],
+                    Verb = "CantBlock",
+                    Subject = new ViewHandle(MyBrute),
                 };
 
             case "choose-player-protection":

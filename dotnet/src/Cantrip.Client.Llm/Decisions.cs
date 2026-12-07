@@ -1818,7 +1818,11 @@ public sealed class Decisions
         {
             // A verb the rules word is what the player chosen does ("chooses its targets", CR 601.7a; "makes the choice", CR 800.4g);
             // a card's names an action ("Draw").
-            Heading = $"{GameText.Named(client, prompt.Source)}: choose a player"
+            Heading = prompt.Verb == "CantBlock"
+                // The Black Gate: any player with the most life or tied (the chooser too); their creatures can't block the subject.
+                ? $"{GameText.Named(client, prompt.Source)}: choose a player with the most life or tied for most life;"
+                    + $" creatures that player controls can't block {GameText.Named(client, prompt.Subject)} this turn."
+                : $"{GameText.Named(client, prompt.Source)}: choose a player"
                 + (prompt.Verb.Length > 0 && char.IsLower(prompt.Verb[0])
                     ? $", who {prompt.Verb}"
                     : prompt.Verb.Length > 0

@@ -1,0 +1,37 @@
+# The Black Gate's "a player with the most life or tied for most life" is among the players still in the game (CR 800.4a,
+# 702.105a): in a game of three, Bot2 has the most life (25) as Bot1 activates the Gate on turn 4, and concedes with the
+# ability on the stack. As it resolves, Bot2's last life total counts against nobody: Bot1 and Bot3, both at 20, are tied for
+# the most life, and Bot1 chooses Bot3, whose creatures can't block the Ornithopter this turn.
+
+[Life]
+Bot2: 25
+
+[Bot1 Deck]
+The Black Gate
+Mox Jet
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.The Black Gate.Play
+Bot1.Decline
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.The Black Gate.Activate(Ornithopter; Ability: {1}{B})
+Bot1.Pass
+Bot2.Concede
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+
+[Expect]
+Bot1.Battlefield.Ornithopter.BlockRestriction = Can't be blocked by creatures that player 3 controls

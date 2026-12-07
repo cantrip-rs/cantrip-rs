@@ -700,6 +700,21 @@ public sealed class DecisionTests
     }
 
     [Fact]
+    public void Asks_the_black_gates_player_as_any_with_the_most_life_and_names_the_creature()
+    {
+        var chooser = new ScriptedChooser([0]);
+
+        AnswerPayload answer = new Decisions(chooser).Answer(
+            Seated(Creature(1, "The Black Gate", 0, 0), Creature(2, "Grizzly Bears", 2, 2)),
+            new ChoosePlayerPromptMessage { Player = Me, Source = Handle(1), Candidates = [Me, Them], Verb = "CantBlock", Subject = Handle(2) });
+
+        Assert.Equal(Me, Assert.IsType<PlayerChosenAnswer>(answer).Player);
+        Assert.EndsWith(
+            ": choose a player with the most life or tied for most life; creatures that player controls can't block Grizzly Bears #2 this turn.",
+            chooser.Asked[0].Heading, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Asks_a_counter_payments_x_as_counters_up_to_those_on_the_source()
     {
         // Tetravus: "you may remove any number of +1/+1 counters from this creature" (CR 118.3). X is counters removed, up to

@@ -1,0 +1,149 @@
+# The Black Gate (Legendary Land - Gate): "As The Black Gate enters, you may pay 3 life. If you don't, it enters tapped. {T}: Add {B}.
+# {1}{B}, {T}: Choose a player with the most life or tied for most life. Target creature can't be blocked by creatures that player
+# controls this turn." (CR 614.12a, 509.1b, 611.2a, 608.2d). Three players: Bot1 pays the life and is at 17, Bot2 starts at 26 and
+# Bot3 at 25. Turn 7: Bot1 activates it on Isamaru and in response Bot3 bolts Bot2 (23), so as it resolves only Bot3 (25) has the most
+# life - Bot2, who had it when it was activated, is not offered - and Bot1 chooses Bot3. Then Bot1 bolts Bot3 (22, under Bot2's 23),
+# and Bot3 flashes in a Zealous Guardian: Isamaru attacking Bot3 still can't be blocked by Bot3's Ornithopter, by the Ornithopter
+# Bot2 owns and Bot3's Preacher took on turn 6 (creatures that player controls, not owns), or by the Guardian that was not there
+# when the ability resolved. Turn 10, the effect over, Bot2 has the most life and is chosen, and Bot3's Ornithopter blocks
+# Isamaru. The activation is paid exactly (Jet's {B} and the land's {1}); with Jet tapped (turn 4: no {B} to be had) it is refused,
+# and with only Jet and the Gate untapped (turn 10: no {1}) it is too. Only Isamaru, one's own creature, is targeted here; an
+# opponent's creature is the target in the Gate-stolen scenario.
+
+[Life]
+Bot2: 26
+Bot3: 25
+
+[Bot1 Deck]
+The Black Gate
+Mox Jet
+Mox Ruby
+Mox Pearl
+Isamaru, Hound of Konda
+Lightning Bolt
+Plains x21
+
+[Bot2 Deck]
+Ornithopter x20
+
+[Bot3 Deck]
+Ornithopter
+Mox Ruby
+Mox Pearl
+Zealous Guardian
+Lightning Bolt
+Preacher
+Plains
+Ornithopter x20
+
+[Actions]
+Bot1.Hand.The Black Gate.Play
+Bot1.Accept
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 17
+? Bot1.Battlefield.The Black Gate.Tapped = false
+Bot1.Battlefield.The Black Gate.Activate(Ability: {T}: Add {B})
+? Bot1.Mana = {B}
+? Bot1.Battlefield.The Black Gate.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Plains.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Preacher.Cast
+Bot3.Battlefield.Plains.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T4 Bot1.Main1]
+! Bot1.Battlefield.The Black Gate.Activate(Isamaru, Hound of Konda; Ability: {1}{B}; Mana: short)
+[T6 Bot3.Main1]
+Bot3.Battlefield.Preacher.Activate
+Bot3.ChoosePlayer(Bot2)
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.The Black Gate.Activate(Bot1.Battlefield.Plains; Ability: {1}{B})
+Bot1.Battlefield.The Black Gate.Activate(Isamaru, Hound of Konda; Ability: {1}{B})
+? Bot1.Mana =
+? Bot1.Battlefield.The Black Gate.Tapped = true
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.ChoosePlayer(Bot1)
+! Bot1.ChoosePlayer(Bot2)
+Bot1.ChoosePlayer(Bot3)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 23
+? Bot3.Life = 22
+[T7 Bot1.BeginCombat]
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Zealous Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot3)
+! Bot3.Block(Ornithopter#1 > Isamaru, Hound of Konda)
+! Bot3.Block(Ornithopter#2 > Isamaru, Hound of Konda)
+! Bot3.Block(Zealous Guardian > Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 20
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Isamaru, Hound of Konda.BlockRestriction = Can't be blocked by creatures that player 3 controls
+[T10 Bot1.Upkeep]
+? Bot1.Battlefield.Isamaru, Hound of Konda.BlockRestriction = (absent)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T10 Bot1.Main1]
+! Bot1.Battlefield.The Black Gate.Activate(Isamaru, Hound of Konda; Ability: {1}{B}; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.The Black Gate.Activate(Isamaru, Hound of Konda; Ability: {1}{B})
+? Bot1.Mana =
+Bot1.ChoosePlayer(Bot2)
+[T10 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot3)
+Bot3.Block(Ornithopter > Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.The Black Gate.Types = Land
+Bot1.Battlefield.The Black Gate.Subtypes = Gate
+Bot1.Battlefield.The Black Gate.Supertypes = Legendary
+Bot1.Battlefield.The Black Gate.Power = (absent)
+Bot3.Life = 20
+Bot3.Graveyard = Lightning Bolt

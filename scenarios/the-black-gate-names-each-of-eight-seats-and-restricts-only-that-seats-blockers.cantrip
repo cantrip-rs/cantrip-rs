@@ -1,0 +1,183 @@
+# The Black Gate's restriction names a seat: in a game of eight, the most a game deals, each player in turn (turns 9 to 16) activates
+# their Gate on their Ornithopter and chooses the next player, Bot8 choosing Bot1 (CR 608.2d, 509.1b). All eight are tied at 20 life
+# (each Gate was declined, CR 614.12a, so nobody paid), and each seat's Ornithopter is refused as a blocker of the attacker that
+# targeted it, so each of the eight seats is the restricted one once. Only the target is restricted: Bot1's second Ornithopter,
+# attacking Bot2 beside it, is blocked by Bot2's.
+
+[Bot1 Deck]
+The Black Gate
+Mox Jet
+Ornithopter
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+The Black Gate
+Mox Jet
+Ornithopter
+Plains x20
+
+[Bot3 Deck]
+The Black Gate
+Mox Jet
+Ornithopter
+Plains x20
+
+[Bot4 Deck]
+The Black Gate
+Mox Jet
+Ornithopter
+Plains x20
+
+[Bot5 Deck]
+The Black Gate
+Mox Jet
+Ornithopter
+Plains x20
+
+[Bot6 Deck]
+The Black Gate
+Mox Jet
+Ornithopter
+Plains x20
+
+[Bot7 Deck]
+The Black Gate
+Mox Jet
+Ornithopter
+Plains x20
+
+[Bot8 Deck]
+The Black Gate
+Mox Jet
+Ornithopter
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.The Black Gate.Play
+Bot1.Decline
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.The Black Gate.Play
+Bot2.Decline
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.The Black Gate.Play
+Bot3.Decline
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot4.Main1]
+Bot4.Hand.The Black Gate.Play
+Bot4.Decline
+Bot4.Hand.Ornithopter.Cast
+Bot4.Hand.Mox Jet.Cast
+[T5 Bot5.Main1]
+Bot5.Hand.The Black Gate.Play
+Bot5.Decline
+Bot5.Hand.Ornithopter.Cast
+Bot5.Hand.Mox Jet.Cast
+[T6 Bot6.Main1]
+Bot6.Hand.The Black Gate.Play
+Bot6.Decline
+Bot6.Hand.Ornithopter.Cast
+Bot6.Hand.Mox Jet.Cast
+[T7 Bot7.Main1]
+Bot7.Hand.The Black Gate.Play
+Bot7.Decline
+Bot7.Hand.Ornithopter.Cast
+Bot7.Hand.Mox Jet.Cast
+[T8 Bot8.Main1]
+Bot8.Hand.The Black Gate.Play
+Bot8.Decline
+Bot8.Hand.Ornithopter.Cast
+Bot8.Hand.Mox Jet.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.The Black Gate.Activate(Bot1.Battlefield.Ornithopter#1; Ability: {1}{B})
+Bot1.ChoosePlayer(Bot2)
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter#1 > Bot2; Ornithopter#2 > Bot2)
+! Bot2.Block(Ornithopter > Bot1.Battlefield.Ornithopter#1)
+Bot2.Block(Ornithopter > Bot1.Battlefield.Ornithopter#2)
+Bot1.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.The Black Gate.Activate(Bot2.Battlefield.Ornithopter; Ability: {1}{B})
+Bot2.ChoosePlayer(Bot3)
+[T10 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot3)
+! Bot3.Block(Ornithopter > Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+[T11 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Plains.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.The Black Gate.Activate(Bot3.Battlefield.Ornithopter; Ability: {1}{B})
+Bot3.ChoosePlayer(Bot4)
+[T11 Bot3.DeclareAttackers]
+Bot3.Attack(Ornithopter > Bot4)
+! Bot4.Block(Ornithopter > Bot3.Battlefield.Ornithopter)
+Bot3.Pass
+[T12 Bot4.Main1]
+Bot4.Hand.Plains.Play
+Bot4.Battlefield.Plains.Activate
+Bot4.Battlefield.Mox Jet.Activate
+Bot4.Battlefield.The Black Gate.Activate(Bot4.Battlefield.Ornithopter; Ability: {1}{B})
+Bot4.ChoosePlayer(Bot5)
+[T12 Bot4.DeclareAttackers]
+Bot4.Attack(Ornithopter > Bot5)
+! Bot5.Block(Ornithopter > Bot4.Battlefield.Ornithopter)
+Bot4.Pass
+[T13 Bot5.Main1]
+Bot5.Hand.Plains.Play
+Bot5.Battlefield.Plains.Activate
+Bot5.Battlefield.Mox Jet.Activate
+Bot5.Battlefield.The Black Gate.Activate(Bot5.Battlefield.Ornithopter; Ability: {1}{B})
+Bot5.ChoosePlayer(Bot6)
+[T13 Bot5.DeclareAttackers]
+Bot5.Attack(Ornithopter > Bot6)
+! Bot6.Block(Ornithopter > Bot5.Battlefield.Ornithopter)
+Bot5.Pass
+[T14 Bot6.Main1]
+Bot6.Hand.Plains.Play
+Bot6.Battlefield.Plains.Activate
+Bot6.Battlefield.Mox Jet.Activate
+Bot6.Battlefield.The Black Gate.Activate(Bot6.Battlefield.Ornithopter; Ability: {1}{B})
+Bot6.ChoosePlayer(Bot7)
+[T14 Bot6.DeclareAttackers]
+Bot6.Attack(Ornithopter > Bot7)
+! Bot7.Block(Ornithopter > Bot6.Battlefield.Ornithopter)
+Bot6.Pass
+[T15 Bot7.Main1]
+Bot7.Hand.Plains.Play
+Bot7.Battlefield.Plains.Activate
+Bot7.Battlefield.Mox Jet.Activate
+Bot7.Battlefield.The Black Gate.Activate(Bot7.Battlefield.Ornithopter; Ability: {1}{B})
+Bot7.ChoosePlayer(Bot8)
+[T15 Bot7.DeclareAttackers]
+Bot7.Attack(Ornithopter > Bot8)
+! Bot8.Block(Ornithopter > Bot7.Battlefield.Ornithopter)
+Bot7.Pass
+[T16 Bot8.Main1]
+Bot8.Hand.Plains.Play
+Bot8.Battlefield.Plains.Activate
+Bot8.Battlefield.Mox Jet.Activate
+Bot8.Battlefield.The Black Gate.Activate(Bot8.Battlefield.Ornithopter; Ability: {1}{B})
+Bot8.ChoosePlayer(Bot1)
+[T16 Bot8.DeclareAttackers]
+Bot8.Attack(Ornithopter > Bot1)
+! Bot1.Block(Ornithopter#3 > Bot8.Battlefield.Ornithopter)
+Bot8.Pass
+
+[Expect]
+Turn = 16
