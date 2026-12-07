@@ -1,0 +1,48 @@
+# Nothing in the text limits whom the damage is dealt to: Bot1's own Lava Dart deals 1 damage to Bot1 and Ghyrson deals Bot1 2 more
+# (20 -> 17); on turn 3 the flashed-back Dart deals 1 damage to Ghyrson Starn itself - the damage is dealt to a permanent, whoever
+# it belongs to - and Ghyrson's 2 makes 3, killing the 3/2 (Ward {2} is about opponents' spells and abilities, not Bot1's own).
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mountain
+Lava Dart
+Mountain x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lava Dart.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+[T3 Bot1.Main1]
+Bot1.Graveyard.Lava Dart.Cast(Bot1.Battlefield.Ghyrson Starn, Kelermorph; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Ghyrson Starn, Kelermorph = (absent)
+Bot1.Graveyard = Ghyrson Starn, Kelermorph; Mountain

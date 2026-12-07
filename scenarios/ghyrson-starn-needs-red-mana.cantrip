@@ -1,0 +1,26 @@
+# The {R} of {1}{U}{R} is coloured: Mox Sapphire, Mox Jet and Mox Emerald make three mana, blue among them, and Ghyrson Starn can't be
+# cast with them (CR 601.2f-h), nor is it offered.
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mountain x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Ghyrson Starn, Kelermorph.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Ghyrson Starn, Kelermorph.Power = 3

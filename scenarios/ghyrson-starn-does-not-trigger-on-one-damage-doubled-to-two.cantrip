@@ -1,0 +1,51 @@
+# The amount is the damage as dealt (CR 120.4b), not the amount a spell names: with Furnace of Rath out, Lava Dart's 1 damage is 2
+# damage to Bot2, so Ghyrson does not trigger (20 - 2 = 18; one trigger would make it 16 - or 14, Ghyrson's own 2 being doubled too).
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mountain
+Mountain
+Furnace of Rath
+Lava Dart
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Furnace of Rath.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 18

@@ -1,0 +1,88 @@
+# "Whenever another source you control deals exactly 1 damage to a permanent or player, Ghyrson Starn deals 2 damage to that
+# permanent or player." The amount that counts is the damage as it is dealt, after prevention (CR 120.4b, 120.8): Lava Dart's 1
+# triggers it (T1, 20 -> 17: 1 + Ghyrson's 2); Shock's 2 does not (T3, 17 -> 15, so one less or more than 1 is not enough); Shock's 2 with
+# 1 prevented by Amulet of Kroog is 1 and does (T5, 15 -> 12); Lava Dart's 1 prevented to nothing is no damage and does not (T7,
+# stays 12, Prevented lists it).
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mountain
+Lava Dart
+Amulet of Kroog
+Shock
+Shock
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Amulet of Kroog.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Amulet of Kroog.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Amulet of Kroog.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 12
+Prevented = 1 Shock > Bot2 by Amulet of Kroog; 1 Lava Dart > Bot2 by Amulet of Kroog

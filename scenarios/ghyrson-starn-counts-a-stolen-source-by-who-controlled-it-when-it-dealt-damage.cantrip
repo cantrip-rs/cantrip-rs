@@ -1,0 +1,90 @@
+# "a source you control" is the source's controller as it deals the damage, not its owner, and a source that is gone by
+# the time the trigger is checked (sacrificed to its own ability) still counts. Turn 2: Bot2 takes Bot1's Fanatical Firebrand with Act of
+# Treason and sacrifices it to deal 1 damage to Bot1: it is Bot1's card but Bot2's source, so Bot1's Ghyrson does not trigger
+# (Bot1 20 -> 19). Turn 5 (Bot2 cast its own Firebrand on turn 4): Bot1 takes Bot2's Firebrand and sacrifices it, 1 damage to Bot2: Bot2's card, Bot1's source, so it does
+# (Bot2 20 -> 17).
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Fanatical Firebrand
+Mountain
+Act of Treason
+Mountain x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Fanatical Firebrand
+Act of Treason
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Fanatical Firebrand)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Fanatical Firebrand.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fanatical Firebrand.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Fanatical Firebrand)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Fanatical Firebrand.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 19

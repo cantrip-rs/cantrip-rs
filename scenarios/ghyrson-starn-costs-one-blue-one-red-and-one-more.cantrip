@@ -1,0 +1,38 @@
+# Ghyrson Starn, Kelermorph costs {1}{U}{R} (3 mana: one more or one less is wrong) and is a 3/2 legendary Tyranid Human creature,
+# blue and red. With only Mox Sapphire and Mox Ruby it can't be cast (two mana short); Mox Jet pays the {1} and the pool is empty
+# right after (exactly {1}{U}{R} spent, no other source left to pay a larger cost with).
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mountain x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ghyrson Starn, Kelermorph.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = true
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Ghyrson Starn, Kelermorph.Power = 3
+Bot1.Battlefield.Ghyrson Starn, Kelermorph.Toughness = 2
+Bot1.Battlefield.Ghyrson Starn, Kelermorph.Supertypes = Legendary
+Bot1.Battlefield.Ghyrson Starn, Kelermorph.Types = Creature
+Bot1.Battlefield.Ghyrson Starn, Kelermorph.Subtypes = Human; Tyranid
+Bot1.Battlefield.Ghyrson Starn, Kelermorph.Colors = Blue; Red

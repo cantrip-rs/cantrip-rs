@@ -1,0 +1,86 @@
+# "a source you control" is read against Ghyrson's controller as the damage is dealt. Bot1 owns and controls Ghyrson; on turn 2 Bot2's
+# Lava Dart deals 1 to Bot1 and does not trigger it (Bot1 20 -> 19). Bot2 then takes Ghyrson with Act of Treason, and its Lava
+# Dart flashed back (1 damage to Bot1) does: Ghyrson, now Bot2's, deals the 2 damage to Bot1 (19 -> 16). Bot2 itself is not hit.
+# Act of Treason targets Ghyrson, so its Ward {2} (CR 702.21a) asks Bot2 to pay {2}: Bot2 taps two more Moxen and pays, and its
+# pool is empty right after (the declined case is ghyrson-starn-ward-two-counters-a-spell-when-only-one-mana-is-left).
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mountain x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Lava Dart
+Act of Treason
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lava Dart.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Stack.Count = 0
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ghyrson Starn, Kelermorph)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.PayCost
+? Bot2.Mana =
+? Bot2.Battlefield.Mox Pearl.Tapped = true
+? Bot2.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ghyrson Starn, Kelermorph.Power = 3
+? Bot1.Battlefield.Ghyrson Starn, Kelermorph = (absent)
+Bot2.Graveyard.Lava Dart.Cast(Bot1; Ability: Flashback)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 20

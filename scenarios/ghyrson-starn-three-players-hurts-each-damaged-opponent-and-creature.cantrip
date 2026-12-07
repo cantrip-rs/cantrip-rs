@@ -1,0 +1,72 @@
+# Three players: Bot1 controls Ghyrson Starn and casts Tectonic Hazard on turn 4, which deals 1 damage at once to each opponent and
+# to each creature they control: Bot2, Bot3 and their Phyrexian Walkers (0/3) each take it, so there are four triggers (one for
+# each recipient, CR 603.2c; the ruling), and each recipient - not Bot1 - is dealt Ghyrson's 2 damage: both opponents 20 -> 17, and
+# both Walkers have 3 damage and die.
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Tectonic Hazard
+Mountain x25
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x30
+
+[Bot3 Deck]
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Phyrexian Walker.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tectonic Hazard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Triggers(Ghyrson Starn, Kelermorph; Ghyrson Starn, Kelermorph; Ghyrson Starn, Kelermorph; Ghyrson Starn, Kelermorph)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot2.Graveyard = Phyrexian Walker
+Bot3.Graveyard = Phyrexian Walker

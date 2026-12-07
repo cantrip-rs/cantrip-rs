@@ -1,0 +1,71 @@
+# "a permanent or player": the 2 damage goes to the same permanent the 1 damage went to. Turn 3: Lava Dart's 1 damage to Wrenn and Six
+# (3 loyalty) is followed by Ghyrson's 2, 3 loyalty counters in all, and it is put into the graveyard; then the flashed-back Dart's 1
+# damage kills a 0/1 Kobold before the trigger resolves, so Ghyrson's 2 has no permanent to be dealt to: Bot2 is not hurt.
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mountain
+Lava Dart
+Mountain x25
+
+[Bot2 Deck]
+Wrenn and Six
+Mox Ruby
+Mox Emerald
+Crimson Kobolds
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wrenn and Six.Counters.Loyalty = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2.Battlefield.Wrenn and Six)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wrenn and Six = (absent)
+? Bot2.Graveyard = Wrenn and Six
+Bot1.Graveyard.Lava Dart.Cast(Bot2.Battlefield.Crimson Kobolds; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Crimson Kobolds = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Crimson Kobolds; Wrenn and Six

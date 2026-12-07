@@ -1,0 +1,67 @@
+# Ghyrson Starn triggers on any damage of exactly 1 from another source Bot1 controls, combat or not, to a creature or a player, once
+# for each recipient. Turn 3: Fanatical Firebrand, sacrificed as it deals 1 damage to Bot2, no longer on the battlefield, still
+# triggers it (20 -> 17); then Bot1's two Memnites (1/1) attack, Phyrexian Walker (0/3) blocks one and the other is unblocked, so one
+# combat damage step deals 1 to Walker (1 + Ghyrson's 2 kills it) and 1 to Bot2 (17 -> 14): two triggers, one for each.
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Memnite
+Memnite
+Fanatical Firebrand
+Mountain x25
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Fanatical Firebrand.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Graveyard = Fanatical Firebrand
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Triggers(Ghyrson Starn, Kelermorph; Ghyrson Starn, Kelermorph)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot2.Graveyard = Phyrexian Walker

@@ -1,0 +1,67 @@
+# "a source you control" holds for a source that is gone as the trigger is checked: Bot1's Soldier token (1/1) is blocked by Bot2's
+# Staunch Shieldmate (1/3); both deal combat damage at once, the token dies and ceases to exist, and its 1 damage to the Shieldmate
+# still triggers Ghyrson (the damage was dealt by a source Bot1 controlled): 1 + Ghyrson's 2 is 3 damage, and the Shieldmate dies too.
+[Bot1 Deck]
+Ghyrson Starn, Kelermorph
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Resolute Reinforcements
+Mountain x25
+
+[Bot2 Deck]
+Mox Pearl
+Staunch Shieldmate
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ghyrson Starn, Kelermorph.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Resolute Reinforcements.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Staunch Shieldmate.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Soldier Token > Bot2)
+Bot2.Block(Staunch Shieldmate > Soldier Token)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token = (absent)
+Bot2.Battlefield.Staunch Shieldmate = (absent)
+Bot2.Graveyard = Staunch Shieldmate
