@@ -1,0 +1,58 @@
+# Klauth, Unrivaled Ancient: "Whenever Klauth attacks, add X mana in any combination of colors, where X is the total power of
+# attacking creatures. Spend this mana only to cast spells. Until end of turn, you don't lose this mana as steps and phases
+# end" (CR 106.4, 106.6, 500.5, 508.1). Turn 1: Black Lotus and four Moxen pay its {5}{R}{G} exactly (the pool is empty
+# after), and with haste it attacks alone, so X = 4, a unit of each of four colors chosen one by one. The mana stays through
+# combat into the second main phase, where one {R} pays for Lightning Bolt, still there in the end step (restricted still),
+# and is lost with the turn's end (empty on turn 2).
+[Bot1 Deck]
+Klauth, Unrivaled Ancient
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Klauth, Unrivaled Ancient.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Klauth, Unrivaled Ancient > Bot2)
+Bot1.Colors(White; Black; Red; Green)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Mana = {W} (Spells lasting {W}) {B} (Spells lasting {B}) {R} (Spells lasting {R}) {G} (Spells lasting {G})
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Spend: R Spells)
+? Bot1.Mana = {W} (Spells lasting {W}) {B} (Spells lasting {B}) {G} (Spells lasting {G})
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Bot1.Mana = {W} (Spells lasting {W}) {B} (Spells lasting {B}) {G} (Spells lasting {G})
+[T2 Bot2.Upkeep]
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Klauth, Unrivaled Ancient.Tapped = true

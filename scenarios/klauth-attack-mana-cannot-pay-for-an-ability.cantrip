@@ -1,0 +1,51 @@
+# Klauth, Unrivaled Ancient: "Spend this mana only to cast spells" (CR 106.6). Turn 1: Black Lotus and four Moxen pay for
+# Klauth, which attacks alone with haste for X = 4 mana of colors chosen one by one (two blue, red, green) - all that is in the
+# pool in the second main phase, and none of it pays the {2} of Fountain of Youth's ability, which is therefore not offered
+# (nothing else could pay it: every Mox is tapped and the Lotus is gone; with the restriction broken the refusal goes red).
+
+[Bot1 Deck]
+Klauth, Unrivaled Ancient
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Fountain of Youth
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Fountain of Youth.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Klauth, Unrivaled Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Klauth, Unrivaled Ancient > Bot2)
+Bot1.Colors(Blue; Blue; Red; Green)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Mana = {U}{U} (Spells lasting {U}{U}) {R} (Spells lasting {R}) {G} (Spells lasting {G})
+! Bot1.Battlefield.Fountain of Youth.Activate(Mana: short)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Fountain of Youth.Tapped = false

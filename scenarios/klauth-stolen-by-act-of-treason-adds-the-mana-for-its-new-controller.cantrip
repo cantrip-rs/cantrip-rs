@@ -1,0 +1,64 @@
+# Klauth, Unrivaled Ancient: the mana is added to the controller of the ability (CR 106.4, 603.3a, 608.2). Bot1 casts Klauth
+# on turn 1 and does not attack. On turn 2 Bot2 pays Act of Treason with Black Lotus and takes it (untapped, with haste) and
+# attacks Bot1 with it: X = 4 and the mana, lasting and for spells only, is Bot2's, none of it Bot1's; it pays Bot2's Lightning
+# Bolt in the second main phase, aimed at Klauth itself: 3 damage on a 4/4 does not kill it.
+
+[Bot1 Deck]
+Klauth, Unrivaled Ancient
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Klauth, Unrivaled Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Klauth, Unrivaled Ancient)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Klauth, Unrivaled Ancient > Bot1)
+Bot2.Colors(Red; Red; Red; Red)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot1.Mana =
+? Bot2.Mana = {R}{R}{R}{R} (Spells lasting {R}{R}{R}{R})
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Klauth, Unrivaled Ancient; Spend: R Spells)
+? Bot2.Mana = {R}{R}{R} (Spells lasting {R}{R}{R})
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot2.Battlefield.Klauth, Unrivaled Ancient.Damage = 3

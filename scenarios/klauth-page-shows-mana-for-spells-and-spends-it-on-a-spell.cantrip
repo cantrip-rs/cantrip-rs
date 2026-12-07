@@ -1,0 +1,53 @@
+# Browser
+# What the page shows of Klauth's mana, "Spend this mana only to cast spells ... until end of turn, you don't lose this mana
+# as steps and phases end" (CR 106.4, 106.6), and that a person can spend it on a spell. Klauth, paid with Black Lotus and four
+# Moxen, attacks with haste on turn 1 and X = 4: the page answers the color question, each unit shows as a chip for spells,
+# the chips are still there in the second main phase after the combat steps ended, and a click on the red one pays Lightning
+# Bolt, leaving the other three.
+
+[Bot1 Deck]
+Klauth, Unrivaled Ancient
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Klauth, Unrivaled Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Klauth, Unrivaled Ancient > Bot2)
+Bot1.Colors(White; Black; Red; Green)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Client.Bot1.Mana = 1 White (spells); 1 Black (spells); 1 Red (spells); 1 Green (spells)
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Spend: R Spells)
+Bot1.Pass
+Bot2.Pass
+? Client.Bot1.Mana = 1 White (spells); 1 Black (spells); 1 Green (spells)
+
+[Expect]
+Bot2.Life = 13

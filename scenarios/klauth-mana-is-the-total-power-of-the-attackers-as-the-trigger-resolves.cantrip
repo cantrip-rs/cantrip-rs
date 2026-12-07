@@ -1,0 +1,84 @@
+# Klauth, Unrivaled Ancient: "add X mana in any combination of colors, where X is the total power of attacking creatures"
+# (CR 106.4, 608.2h, 508.1). Turn 1: Black Lotus and four Moxen pay for Klauth, and Memnite (1/1) comes in free. Turn 3: both
+# attack, X = 4 + 1 = 5, five blue chosen one by one, and the pool is gone when Bot2's turn begins; Bot2's Memnite, untouched at
+# home, is not counted and cannot block the flier. Turn 5: both attack again and Lightning Bolt (paid by Mox Ruby) kills Memnite
+# in response to the trigger, so X is read as it resolves: 4, not 5. Defense Force Aggressor (2/1, cast on turn 3) stays home on
+# turns 3 and 5, so it is not counted (a creature of Bot1's that is not attacking); on turn 7 it attacks alone, Klauth does not,
+# and Klauth's trigger (it triggers only when Klauth itself attacks) adds nothing.
+
+[Bot1 Deck]
+Klauth, Unrivaled Ancient
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Memnite
+Defense Force Aggressor
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Klauth, Unrivaled Ancient.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Defense Force Aggressor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Klauth, Unrivaled Ancient > Bot2; Memnite > Bot2)
+Bot1.Colors(Blue; Blue; Blue; Blue; Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{U}{U}{U}{U} (Spells lasting {U}{U}{U}{U}{U})
+! Bot2.Block(Memnite > Klauth, Unrivaled Ancient)
+[T4 Bot2.Upkeep]
+? Bot1.Mana =
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Klauth, Unrivaled Ancient > Bot2; Memnite > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green; Green; Green; Green)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}{G}{G} (Spells lasting {G}{G}{G}{G})
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Defense Force Aggressor > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Colors
+[T7 Bot1.Main2]
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite; Lightning Bolt; Black Lotus
