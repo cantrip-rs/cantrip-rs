@@ -1,0 +1,75 @@
+# Jetmir, Nexus of Revels under another controller (CR 604.1, 613.1b, 611.3a): "you" is whoever controls it. Bot1 casts Jetmir and
+# a Memnite on turn 1 (two creatures: no tier). On turn 2 Bot2 casts two Memnites (four creatures on the battlefield, but no
+# Jetmir of Bot2's: unchanged 1/1s), then Act of Treason (paid with Black Lotus) on Jetmir. Bot2 now controls three creatures,
+# exactly the first tier only by counting Jetmir itself: their Memnites are 2/1 with vigilance and Jetmir is 6/4 with vigilance.
+# Bot1 controls one creature, so its Memnite stays 1/1 with no keyword: the creatures that count and the creatures that are
+# affected both follow the controller.
+
+[Bot1 Deck]
+Jetmir, Nexus of Revels
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Memnite
+Memnite
+Mountain x15
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Memnite x3
+Island x2
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jetmir, Nexus of Revels.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite#1.Power = 1
+? Bot2.Battlefield.Memnite#1.Keywords = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Jetmir, Nexus of Revels)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jetmir, Nexus of Revels.Power = 6
+? Bot2.Battlefield.Jetmir, Nexus of Revels.Toughness = 4
+? Bot2.Battlefield.Jetmir, Nexus of Revels.Keywords = Haste; Vigilance
+? Bot2.Battlefield.Memnite#1.Power = 2
+? Bot2.Battlefield.Memnite#1.Toughness = 1
+? Bot2.Battlefield.Memnite#1.Keywords = Vigilance
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield.Jetmir, Nexus of Revels.Power = 6
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite#2.Power = 2
+Bot2.Battlefield.Memnite#2.Keywords = Vigilance

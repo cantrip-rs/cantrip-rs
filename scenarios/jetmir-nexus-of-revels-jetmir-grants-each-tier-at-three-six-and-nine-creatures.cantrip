@@ -1,0 +1,140 @@
+# Jetmir, Nexus of Revels {1}{R}{G}{W} (5/4): each tier of its three static abilities turns on exactly at its count of creatures
+# its controller controls (CR 604.1, 611.3a) and stacks on the earlier ones ("also"). Turn 1: Jetmir is cast with Ruby, Emerald, Pearl
+# and Jet for exactly {1}{R}{G}{W} (pool empty afterwards), then one Memnite (1/1): two creatures, no tier, though Bot1 controls
+# six permanents with the Moxen (only creatures count). Turn 2: Bot2 casts three Memnites, which do not count for Bot1 (Bot1 has
+# two creatures, five with theirs) and are not pumped by Bot1's Jetmir. Then one Memnite is added a turn: three, Jetmir itself
+# among them (tier 1: +1/+0 and vigilance), four, five (still tier 1: no trample), six (tier 2: +1/+0 and trample
+# on top), seven, eight (no double strike), nine (tier 3: +1/+0 and double strike on top). Each check reads both halves of the
+# Memnite (the toughness stays 1) and the creature count by Jetmir's own power and keywords.
+
+[Bot1 Deck]
+Jetmir, Nexus of Revels
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Memnite
+Memnite
+Memnite x6
+Mountain x8
+
+[Bot2 Deck]
+Memnite x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jetmir, Nexus of Revels.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 5
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Toughness = 4
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 5
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite#1.Power = 1
+? Bot2.Battlefield.Memnite#1.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 2
+? Bot1.Battlefield.Memnite#1.Toughness = 1
+? Bot1.Battlefield.Memnite#1.Keywords = Vigilance
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 6
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Toughness = 4
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Keywords = Vigilance
+? Bot2.Battlefield.Memnite#1.Power = 1
+? Bot2.Battlefield.Memnite#1.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 2
+? Bot1.Battlefield.Memnite#1.Keywords = Vigilance
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 6
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 3
+? Bot1.Battlefield.Memnite#1.Toughness = 1
+? Bot1.Battlefield.Memnite#1.Keywords = Trample; Vigilance
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 7
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Keywords = Trample; Vigilance
+? Bot2.Battlefield.Memnite#1.Power = 1
+[T9 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 3
+? Bot1.Battlefield.Memnite#1.Keywords = Trample; Vigilance
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 7
+[T13 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 4
+Bot1.Battlefield.Memnite#1.Toughness = 1
+Bot1.Battlefield.Memnite#1.Keywords = DoubleStrike; Trample; Vigilance
+Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 8
+Bot1.Battlefield.Jetmir, Nexus of Revels.Toughness = 4
+Bot1.Battlefield.Jetmir, Nexus of Revels.Keywords = DoubleStrike; Trample; Vigilance
+Bot2.Battlefield.Memnite#1.Power = 1
+Bot2.Battlefield.Memnite#1.Keywords = (absent)
+Bot1.Battlefield.Count = 13

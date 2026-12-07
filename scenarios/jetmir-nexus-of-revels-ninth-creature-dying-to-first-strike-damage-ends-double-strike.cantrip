@@ -1,0 +1,86 @@
+# Jetmir, Nexus of Revels's ruling (2022-04-29; CR 510.4, 702.4c): when Bot1's ninth creature dies in the first-strike combat
+# damage step, the rest lose the third tier (double strike, +1/+0) and deal no damage in the regular combat damage step. Turn 1:
+# Bot1 casts Jetmir with its four Moxen and Black Lotus. Turn 3: Secure the Wastes for X = 7 (Plains, Moxen, Lotus) makes seven
+# Warriors: eight creatures, tier 2 (3/1 trample and vigilance). Turn 4: Bot2 casts White Knight (2/2 first strike). Turn 5: a
+# Memnite makes nine, tier 3: the Warriors are 4/1 with double strike. Two Warriors attack; White Knight blocks one, and in the
+# first-strike step each kills the other (all 4 of the blocked Warrior's damage assigned to the Knight) while the unblocked one
+# deals 4 to Bot2. Bot1 is down to eight creatures, so the unblocked Warrior, a 3/1 without double strike, deals nothing in the
+# regular step: Bot2 ends at 16 (13 if it dealt its 3 again, 12 if double strike and the +1/+0 had stayed).
+
+[Bot1 Deck]
+Jetmir, Nexus of Revels
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Black Lotus
+Secure the Wastes
+Plains
+Memnite
+Plains x10
+
+[Bot2 Deck]
+White Knight
+Plains
+Plains
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jetmir, Nexus of Revels.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Secure the Wastes.Cast(X: 7)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Warrior Token#1.Power = 3
+? Bot1.Battlefield.Warrior Token#1.Keywords = Trample; Vigilance
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Warrior Token#1.Power = 4
+? Bot1.Battlefield.Warrior Token#1.Keywords = DoubleStrike; Trample; Vigilance
+Bot1.Attack(Warrior Token#1 > Bot2; Warrior Token#2 > Bot2)
+Bot2.Block(White Knight > Warrior Token#1)
+Bot1.AssignDamage(Warrior Token#1 > White Knight: 4)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+? Bot2.Graveyard = White Knight
+? Bot1.Battlefield.Warrior Token#1.Power = 3
+? Bot1.Battlefield.Warrior Token#1.Keywords = Trample; Vigilance
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 7
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Count = 13

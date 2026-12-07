@@ -1,0 +1,62 @@
+# Jetmir, Nexus of Revels counts creatures as the earlier layers make them (CR 613.1d, 604.1): a land that becomes a creature counts
+# while it is one, and is affected too. Turn 1: Bot1 plays Mutavault and casts Jetmir with its four Moxen and a Memnite: two
+# creatures, no tier, and Mutavault (a land) is not counted. Turn 3: Mutavault becomes a 2/2 creature ({1} from Mox Ruby): three
+# creatures, so tier 1 turns on (Memnite 2/1, Mutavault 3/2, Jetmir 6/4, each with vigilance). On turn 4 the animation has ended
+# at cleanup: two creatures again, and Memnite is a 1/1 with no keyword.
+
+[Bot1 Deck]
+Jetmir, Nexus of Revels
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Memnite
+Mutavault
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Jetmir, Nexus of Revels.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mutavault.Activate(Ability: {1})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mutavault.Types = Land; Creature
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+? Bot1.Battlefield.Mutavault.Power = 3
+? Bot1.Battlefield.Mutavault.Toughness = 2
+? Bot1.Battlefield.Mutavault.Keywords = Vigilance
+? Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 6
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Mutavault.Types = Land
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Jetmir, Nexus of Revels.Power = 5
+Bot1.Battlefield.Memnite.Power = 1
