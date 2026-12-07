@@ -74,6 +74,18 @@ pub fn power_and_toughness(g: &mut dyn Game, source: ObjectId, creature: ObjectI
     g.add_effect(source, creature, EffectKind::Pump(power, toughness), Duration::EndOfTurn);
 }
 
+/// "Double the power of each [creature]" until end of turn over `creatures` (CR 701.10b-c), one instruction (CR 608.2c): every
+/// creature's power is read before any is doubled (CR 608.2h) and each gets +X/+0 for its own X. Thrakkus the Butcher and
+/// Double Trouble print it.
+pub fn power_of_each(g: &mut dyn Game, source: ObjectId, creatures: &[ObjectId]) {
+    let pumps: Vec<(ObjectId, i32)> = creatures.iter().map(|&id| (id, g.chars(id).power.unwrap_or(0))).collect();
+    instruction(g, |g| {
+        for (creature, power) in pumps {
+            g.add_effect(source, creature, EffectKind::Pump(power, 0), Duration::EndOfTurn);
+        }
+    });
+}
+
 /// "Double the power and toughness of each creature you control until end of turn" over `creatures` (CR 701.10a-b), one
 /// instruction (CR 608.2c): the doubling begins to apply to all of them at once, so every creature's power and toughness is
 /// read before any is doubled (CR 608.2h) - one creature's doubling never changes what another's is read as, where its
