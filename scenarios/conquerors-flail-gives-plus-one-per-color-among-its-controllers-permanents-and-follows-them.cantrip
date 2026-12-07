@@ -1,0 +1,135 @@
+# Conqueror's Flail gives the equipped creature +1/+1 per color among permanents its controller controls, counted continuously
+# through the layers (CR 613.4c, 105.2, 301.5): Equip {2} is refused one mana short and paid with exactly two. Memnite is 1/1 with
+# no colors among Bot1's permanents even though Bot2 controls a red Dwarven Trader (an opponent's colors don't count); Eager Cadet
+# makes one color (2/2); Bot2's Turn to Frog on Memnite (base 1/1, now blue) leaves the Flail's bonus on top, the two colors W
+# and U (3/3 - the equipped creature's own new color counts, the Flail is no ability it lost); the three-color Kederekt Creeper makes four (U, B, R + W: 5/5, one permanent counted once per color).
+# Llanowar Elves makes five, the most, 6/6 - and equipped to the green Elves itself, its own color counts (6/6, Memnite back to 1/1).
+# On Bot2's turn Bolt puts 3 damage on the 6/6 Elves, then a second Bolt kills the Creeper: only white and green are left, the Elves
+# are 3/3 at once with 3 damage marked, which is lethal, so they are destroyed (the Flail's third ruling).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Memnite
+Conqueror's Flail
+Mox Jet
+Mox Ruby
+Eager Cadet
+Kederekt Creeper
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Dwarven Trader
+Island x4
+Turn to Frog
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Conqueror's Flail.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Conqueror's Flail.Activate(Ability: Equip; Memnite; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dwarven Trader.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Conqueror's Flail.Activate(Ability: Equip; Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Conqueror's Flail.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kederekt Creeper.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 5
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 6
+? Bot1.Battlefield.Memnite.Toughness = 6
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Conqueror's Flail.Activate(Ability: Equip; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 6
+? Bot1.Battlefield.Llanowar Elves.Toughness = 6
+[T8 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Llanowar Elves.Damage = 3
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kederekt Creeper)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Kederekt Creeper = (absent)
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Conqueror's Flail.AttachedTo = (absent)
+Bot1.Battlefield.Memnite.Power = 1

@@ -1,0 +1,87 @@
+# Conqueror's Flail reads "you" and "your opponents" from whoever controls the Equipment now (CR 109.5, 101.2, 613.4c). Bot1 equips
+# it to Llanowar Elves, whose own green is the one color among Bot1's permanents: 2/2. Harmless Offering hands the Flail to Bot2
+# while it stays on Bot1's Elves. The Elves are then 3/3: the colors among Bot2's permanents (white Eager Cadet, red Dwarven
+# Trader), not Bot1's - the equipped creature's own green no longer counts (4/4 if it did). On T6, Bot2's turn, Bot1 - now an
+# opponent of the Flail's controller - can't cast its Shock (Ruby untapped, Bot2 a legal target); on T7, Bot1's own turn, Bot1
+# casts it and Bot2, the controller, casts Lightning Bolt in response: the Flail's controller is not held on anyone's turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Llanowar Elves
+Conqueror's Flail
+Harmless Offering
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Eager Cadet
+Dwarven Trader
+Lightning Bolt
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Conqueror's Flail.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Eager Cadet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dwarven Trader.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Conqueror's Flail.Activate(Ability: Equip; Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Conqueror's Flail.AttachedTo = Llanowar Elves
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Conqueror's Flail)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Conqueror's Flail.AttachedTo = Llanowar Elves
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 3
+[T6 Bot2.Main1]
+! Bot1.Hand.Shock.Cast(Bot2)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 17
