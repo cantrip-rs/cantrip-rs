@@ -1,0 +1,47 @@
+# Read the Bones {2}{B}: "Scry 2, then draw two cards. You lose 2 life." The top two cards are Lightning Bolt and Counterspell;
+# Bot1 scries, putting Bolt on the bottom and keeping Counterspell on top, then the draw takes Counterspell and the card under
+# the two scried ones (Giant Growth) - so the scry happened first (CR 701.22, 608.2c) and drew exactly two cards (CR 121.1).
+# Bot1 loses exactly 2 life (CR 119.3); Bot2, who did none of it, keeps 20 life and its whole library. Bolt, the one card scried
+# away, is at the bottom of the library.
+
+[Bot1 Deck]
+Read the Bones
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp x3
+Lightning Bolt
+Counterspell
+Giant Growth
+Dark Ritual
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Read the Bones.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Counterspell | Lightning Bolt)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Hand = Counterspell; Giant Growth; Swamp; Swamp; Swamp
+Bot1.Graveyard = Read the Bones
+Bot1.Library = Dark Ritual; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Swamp; Lightning Bolt
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 13

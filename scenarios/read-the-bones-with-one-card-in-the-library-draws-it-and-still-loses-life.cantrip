@@ -1,0 +1,45 @@
+# Read the Bones with a one-card library: the scry looks at only the one card there is (CR 701.22a), the draw takes it and the
+# second draw finds nothing (CR 121.4), and the life is lost whatever the draws did (CR 119.3), so Bot1 is at 18 as well as
+# having lost the game for drawing from an empty library (CR 704.5b). Before that, its cost and type are pinned: with three
+# untapped non-black Moxes it cannot be cast, though three mana of any color would pay a generic {3} ({2}{B}: CR 601.2g), and
+# with Dark Ritual on the stack it cannot be cast either, though Mox Jet and the three Moxes could pay for it: a sorcery
+# needs an empty stack (CR 307.1).
+
+[Bot1 Deck]
+Read the Bones
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Dark Ritual
+Swamp
+Lightning Bolt
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Hand.Read the Bones.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+! Bot1.Hand.Read the Bones.Cast
+Bot1.Pass
+Bot1.Hand.Read the Bones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | )
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand = Lightning Bolt
+Bot1.Library.Count = 0
+Bot1.Status = Lost
