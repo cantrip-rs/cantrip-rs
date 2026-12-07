@@ -1,0 +1,6 @@
+{
+  "name": "Strionic Resonator",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy. (A triggered ability uses the words \"when,\" \"whenever,\" or \"at.\")"
+}

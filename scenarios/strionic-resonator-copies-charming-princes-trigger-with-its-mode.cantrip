@@ -1,0 +1,54 @@
+# Strionic Resonator on a modal triggered ability (the ruling: "the mode is copied and can't be changed"; CR 707.10). On turn 3
+# Bot1 casts Charming Prince and chooses "You gain 3 life" for its enters trigger, then copies the trigger with the Resonator
+# (Mox Ruby and Mox Sapphire). No mode is asked for the copy: it and the original each gain 3, and Bot1 is at 26. A copy that
+# chose afresh, or took the first mode (scry 2), would leave Bot1 at 23.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Strionic Resonator
+Charming Prince
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Strionic Resonator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Charming Prince.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(You gain 3 life)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Charming Prince)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Stack.Count = 0

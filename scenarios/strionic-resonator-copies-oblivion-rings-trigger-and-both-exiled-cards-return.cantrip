@@ -1,0 +1,72 @@
+# Strionic Resonator on a linked ability (the ruling: "if Fiend Hunter's enters-the-battlefield ability is copied and two creatures
+# are exiled, they both return when Fiend Hunter leaves the battlefield"; CR 607.2a, 707.10). On turn 3 Bot1 casts Oblivion Ring,
+# its enters trigger aimed at Bot2's first Ornithopter, and copies the trigger with the Resonator ({2}: Black Lotus's blue and the
+# Mox Sapphire), choosing Bot2's second Ornithopter for the copy. Both are exiled with the Ring. Bot1 then Boomerangs its own Ring
+# (the {U}{U} left in the pool): the Ring's leaves ability returns both Ornithopters, not only the one its own trigger exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Strionic Resonator
+Oblivion Ring
+Boomerang
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strionic Resonator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Oblivion Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Oblivion Ring)
+Bot1.Target(Bot2.Battlefield.Ornithopter#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield =
+? Exile = Ornithopter; Ornithopter
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Oblivion Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Ornithopter; Ornithopter
+Exile =
+Bot1.Hand = Oblivion Ring

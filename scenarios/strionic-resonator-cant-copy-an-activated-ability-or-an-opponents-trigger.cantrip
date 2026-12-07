@@ -1,0 +1,70 @@
+# Strionic Resonator: "Copy target triggered ability you control." Bot1 keeps Mox Jet and Mox Ruby untapped (the {2}) and the Resonator
+# untapped through turns 3 and 4. On turn 3 its own Mishra's Bauble activated ability is on the stack and on turn 4 Bot2's Flametongue
+# Kavu enters trigger is: the first is not a triggered ability (CR 113.3b), the second is not Bot1's, so neither is a legal target
+# although the Resonator and the mana are there, and nothing is copied (Bot1's Ornithopter takes 4 damage once). Its own cost,
+# {2}: on turn 1 the Resonator can't be cast with the Mox Pearl alone (Mana: short), and with the Pearl and the Jet tapped it is
+# paid exactly, leaving the pool empty.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Strionic Resonator
+Mishra's Bauble
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Flametongue Kavu
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Strionic Resonator.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Strionic Resonator.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mishra's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mishra's Bauble.Activate(Bot2)
+! Bot1.Battlefield.Strionic Resonator.Activate(Stack.Mishra's Bauble)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Flametongue Kavu.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+! Bot1.Battlefield.Strionic Resonator.Activate(Stack.Flametongue Kavu)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Strionic Resonator.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot2.Battlefield.Flametongue Kavu.Damage = 0

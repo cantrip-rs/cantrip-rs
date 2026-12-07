@@ -1,0 +1,87 @@
+# Strionic Resonator under Bot2: "Copy target triggered ability you control" means the Resonator's controller. On turn 3 Bot1's
+# Flametongue Kavu trigger is on the stack and Bot2 has the Resonator and {2} (Mox Ruby, Mox Sapphire) ready, but the trigger is Bot1's,
+# so it can't be targeted. On turn 4 Bot2's own Kavu trigger aims at Bot1's Ornithopter and Bot2 copies it, choosing Bot1's Kavu for the
+# copy: Bot2 makes the choice and controls the copy, which Bot2's Kavu (the source) deals, so both of Bot1's creatures die.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Flametongue Kavu
+Ornithopter
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Strionic Resonator
+Ornithopter
+Ornithopter
+Flametongue Kavu
+Island x11
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Strionic Resonator.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flametongue Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter#1)
+! Bot2.Battlefield.Strionic Resonator.Activate(Stack.Flametongue Kavu)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Flametongue Kavu.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Strionic Resonator.Activate(Stack.Flametongue Kavu)
+Bot2.Target(Bot1.Battlefield.Flametongue Kavu)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Flametongue Kavu = (absent)
+Bot2.Battlefield.Strionic Resonator.Tapped = true
+Bot2.Battlefield.Flametongue Kavu.Damage = 0

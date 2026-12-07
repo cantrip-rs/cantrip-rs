@@ -1,0 +1,67 @@
+# Strionic Resonator: "{2}, {T}: Copy target triggered ability you control. You may choose new targets for the copy." On turn 3 Bot1
+# casts the Resonator (an artifact: no summoning sickness) and then Flametongue Kavu, whose enters trigger aims 4 damage at Bot2's
+# Ornithopter. In response it pays {2} and taps the Resonator, choosing the Kavu for the copy (the Resonator is refused as a new target:
+# not a creature, CR 707.10c). The pool is empty after paying exactly {2}, the Resonator is tapped so it can't be activated
+# again with mana to spare, and the copy and the original each deal their 4 damage: both die.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Strionic Resonator
+Flametongue Kavu
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Strionic Resonator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flametongue Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Flametongue Kavu)
+! Bot1.Target(Bot1.Battlefield.Strionic Resonator)
+Bot1.Target(Bot1.Battlefield.Flametongue Kavu)
+? Bot1.Mana =
+? Bot1.Battlefield.Strionic Resonator.Tapped = true
+? Stack.Count = 2
+! Bot1.Battlefield.Strionic Resonator.Activate(Stack.Flametongue Kavu)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield =
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Flametongue Kavu = (absent)
+Bot1.Graveyard = Flametongue Kavu; Black Lotus

@@ -1,0 +1,53 @@
+# Strionic Resonator on a delayed triggered ability (CR 603.7, 707.10): Barbed Sextant's "Draw a card at the beginning of the next
+# turn's upkeep" is Bot1's, though its source was sacrificed to make it and has left the battlefield (CR 113.7a). On turn 3 Bot1
+# sacrifices the Sextant (Mox Pearl's {1}); in Bot2's upkeep on turn 4 the delayed ability triggers, still Bot1's, and Bot1 copies it
+# with the Resonator (Mox Jet and Mox Ruby): the copy and the original each draw - four cards in hand, not three.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Strionic Resonator
+Barbed Sextant
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Barbed Sextant.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strionic Resonator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Barbed Sextant.Activate(Color: Blue)
+? Bot1.Hand.Count = 2
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Barbed Sextant)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Barbed Sextant
+Stack.Count = 0

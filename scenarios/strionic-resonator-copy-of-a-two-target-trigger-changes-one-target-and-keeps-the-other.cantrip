@@ -1,0 +1,67 @@
+# Strionic Resonator: "You may choose new targets for the copy" target by target (CR 707.10c, 115.7d): any number of them may be
+# kept. Dai Li Agents' "When this creature enters, earthbend 1, then earthbend 1" has two targets, "target land you control" each;
+# on turn 5 Bot1 aims both at its first Forest and copies the trigger with the Resonator (Mox Pearl and Mox Ruby), keeping the
+# copy's first target and changing its second to the other Forest - Bot2's Mountain is refused, not a land Bot1 controls. The copy
+# puts one counter on each Forest, then the original two on the first: 3 and 1 (keeping both would be 4 and 0, changing both 2 and 2).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Black Lotus
+Strionic Resonator
+Forest
+Dai Li Agents
+Forest x11
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strionic Resonator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dai Li Agents.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Forest#1)
+Bot1.Target(Bot1.Battlefield.Forest#1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Dai Li Agents)
+Bot1.Target()
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Bot1.Battlefield.Forest#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Forest#2.Counters.PlusOnePlusOne = 1
+Stack.Count = 0
