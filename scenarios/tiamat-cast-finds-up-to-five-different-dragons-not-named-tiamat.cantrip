@@ -1,0 +1,75 @@
+# Tiamat cast on turn 1 (Mox Pearl, Sapphire, Jet, Ruby and a Black Lotus of green pay its {2}{W}{U}{B}{R}{G} exactly, the
+# pool empty after): its enters trigger searches Bot1's library for up to five Dragon cards not named Tiamat that each have
+# different names (CR 701.23, 201.2b). Refused: Tiamat itself still in the library, Dragonstalker (a name with "Dragon" in it,
+# not a Dragon card), two Stormscale Scions (the same name), and six Dragons. The five found are revealed and put into the hand;
+# Bot1's other Stormscale Scion and Atarka, and Bot2's Dragons in its hand and library, stay put. It is a 7/7 flying legendary
+# Dragon God creature.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Tiamat
+Forest
+Dragonstalker
+Tiamat
+Stormscale Scion
+Stormscale Scion
+Scavenger Regent
+Utvara Hellkite
+Firespitter Whelp
+Ganax, Astral Hunter
+Atarka, World Render
+Forest x10
+
+[Bot2 Deck]
+Stormscale Scion
+Atarka, World Render
+Island x5
+Utvara Hellkite
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tiamat.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tiamat.Supertypes = Legendary
+? Bot1.Battlefield.Tiamat.Types = Creature
+? Bot1.Battlefield.Tiamat.Subtypes = Dragon; God
+? Bot1.Battlefield.Tiamat.Power = 7
+? Bot1.Battlefield.Tiamat.Toughness = 7
+? Bot1.Battlefield.Tiamat.Keywords = Flying
+! Bot1.Search(Tiamat)
+! Bot1.Search(Dragonstalker)
+! Bot1.Search(Stormscale Scion; Stormscale Scion)
+! Bot1.Search(Stormscale Scion; Scavenger Regent; Utvara Hellkite; Firespitter Whelp; Ganax, Astral Hunter; Atarka, World Render)
+Bot1.Search(Stormscale Scion; Scavenger Regent; Utvara Hellkite; Firespitter Whelp; Ganax, Astral Hunter)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Firespitter Whelp; Forest; Ganax, Astral Hunter; Scavenger Regent; Stormscale Scion; Utvara Hellkite
+Bot1.Revealed = Firespitter Whelp; Ganax, Astral Hunter; Scavenger Regent; Stormscale Scion; Utvara Hellkite
+Bot1.Library.Count = 14
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 14

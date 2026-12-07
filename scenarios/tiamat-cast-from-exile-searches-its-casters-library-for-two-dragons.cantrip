@@ -1,0 +1,45 @@
+# Tiamat is Bot2's, exiled by Inside Information and cast by Bot1 from exile for 7 life (ruling: any zone counts as cast;
+# CR 603.4). "Your library" and "your hand" are the controller's, Bot1's, not the owner's: Bot1 finds two Dragons of the up to
+# five (fewer is allowed, CR 701.23b) in its own library and they go to its hand, while Bot2's library keeps its Dragons (Atarka,
+# Stormscale Scion).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Inside Information
+Forest x4
+Stormscale Scion
+Scavenger Regent
+Forest x13
+
+[Bot2 Deck]
+Island x7
+Tiamat
+Atarka, World Render
+Stormscale Scion
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Inside Information.Cast(Bot2; X: 1)
+Bot1.Pass
+Bot1.Exile.Tiamat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Stormscale Scion; Scavenger Regent)
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 13
+Bot1.Battlefield.Tiamat.Power = 7
+Bot1.Hand = Forest; Forest; Forest; Forest; Scavenger Regent; Stormscale Scion
+Bot1.Library.Count = 13
+Bot2.Library.Count = 12

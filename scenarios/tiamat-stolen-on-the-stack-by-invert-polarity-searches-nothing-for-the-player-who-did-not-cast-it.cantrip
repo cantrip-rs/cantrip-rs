@@ -1,0 +1,80 @@
+# Tiamat cast by Bot1, then taken over on the stack by Bot2's Invert Polarity (the flip won, the first face): it enters under
+# Bot2's control, and "you" in "When Tiamat enters, if you cast it, search your library ..." is its enters trigger's controller -
+# the permanent's controller as it entered, Bot2 (CR 109.5, 603.3a) - who did not cast it. The intervening "if" is false, so
+# nothing triggers (CR 603.4) and Bot2 never searches its library, though Stormscale Scion and Scavenger Regent are there to find.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Tiamat
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Invert Polarity
+Island
+Island
+Island
+Island
+Island
+Stormscale Scion
+Scavenger Regent
+Island x10
+
+[Dice]
+1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tiamat.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Invert Polarity.Cast(Stack.Tiamat)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Tiamat.Power = 7
+? Stack.Count = 0
+! Bot2.Search
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Library.Count = 12

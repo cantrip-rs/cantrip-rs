@@ -1,0 +1,39 @@
+# "If you cast it": Tiamat put into the graveyard with Entomb and onto the battlefield with Reanimate was not cast, so its
+# trigger never happens (CR 603.4; ruling). Bot1 pays 7 life, its library keeps its Dragons and its hand has no new card.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Entomb
+Reanimate
+Forest x3
+Tiamat
+Stormscale Scion
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Tiamat)
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Tiamat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 13
+Bot1.Battlefield.Tiamat.Power = 7
+Bot1.Hand = Forest; Forest; Forest
+Bot1.Library.Count = 16

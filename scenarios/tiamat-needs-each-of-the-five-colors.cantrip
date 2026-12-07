@@ -1,0 +1,77 @@
+# Tiamat's {2}{W}{U}{B}{R}{G} needs every colour (CR 202.1, 601.2f): five Moxen and two Sol Rings, so that on turns 3, 5, 7, 9
+# and 11 one Mox is tapped in the upkeep (its mana gone by the main phase) and still seven mana - four colours and four
+# colourless - are left, and the cast is refused for the missing colour alone. On turn 13 the five Moxen and one Sol Ring pay
+# for it exactly (the pool empty after) and it enters; its search may find nothing though a Dragon is there (CR 701.23b), and the
+# Stormscale Scion stays in the library.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sol Ring
+Sol Ring
+Tiamat
+Forest x13
+Stormscale Scion
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Tiamat.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Tiamat.Cast(Mana: short)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T7 Bot1.Main1]
+! Bot1.Hand.Tiamat.Cast(Mana: short)
+[T9 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T9 Bot1.Main1]
+! Bot1.Hand.Tiamat.Cast(Mana: short)
+[T11 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T11 Bot1.Main1]
+! Bot1.Hand.Tiamat.Cast(Mana: short)
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Hand.Tiamat.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T13 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Tiamat.Power = 7
+Bot1.Mana =
+Bot1.Searches = 1
+Bot1.Library.Count = 9
