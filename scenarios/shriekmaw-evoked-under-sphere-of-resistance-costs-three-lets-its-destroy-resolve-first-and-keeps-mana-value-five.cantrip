@@ -1,0 +1,53 @@
+# Shriekmaw evoked under Bot2's Sphere of Resistance: the total cost is the evoke cost {1}{B} plus the {1} increase
+# (CR 601.2f, 118.9, the ruling), so the mana of Mox Jet and Mox Ruby alone is short and a Swamp, played after, pays it exactly (pool
+# empty right after). On the stack its mana value is still 5, from its mana cost alone (CR 202.3, the ruling). Bot1 orders its
+# two enters triggers so the destroy resolves first (CR 603.3b, the ruling): Bot2's Willow Elf is destroyed while Shriekmaw is
+# still on the battlefield with the evoke sacrifice trigger on the stack, and only then is Shriekmaw sacrificed (CR 702.74a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Shriekmaw
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Willow Elf
+Sphere of Resistance
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Willow Elf.Cast
+Bot2.Hand.Sphere of Resistance.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Shriekmaw.Cast(Ability: Evoke; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shriekmaw.Cast(Ability: Evoke)
+? Bot1.Mana =
+? Stack.Shriekmaw.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(sacrifice; destroy)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Willow Elf; Black Lotus
+? Stack.Count = 1
+? Bot1.Battlefield.Shriekmaw.Power = 3
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Shriekmaw
+Bot2.Graveyard = Willow Elf; Black Lotus
+Bot2.Battlefield = Sphere of Resistance
+Stack.Count = 0

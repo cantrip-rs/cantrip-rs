@@ -1,0 +1,44 @@
+# Shriekmaw put onto the battlefield by Reanimate was not cast, so its evoke cost was not paid: its enters trigger destroys
+# Bot2's Llanowar Elves, the only legal target, but the evoke sacrifice trigger does not trigger (CR 702.74a, 603.4) - only
+# one ability goes on the stack - and Shriekmaw stays. Bot1 loses 5 life (its mana value).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Entomb
+Reanimate
+Swamp x4
+Shriekmaw
+Swamp x11
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Shriekmaw)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Shriekmaw)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Shriekmaw.Power = 3
+Bot1.Life = 15
+Bot1.Graveyard = Reanimate; Entomb
+Bot2.Graveyard = Llanowar Elves
+Stack.Count = 0

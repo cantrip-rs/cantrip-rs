@@ -1,0 +1,63 @@
+# "Nonblack" is a color word of Shriekmaw's text (CR 612.1): Bot1 evokes Shriekmaw and, with it on the stack, casts Sleight of
+# Mind on it, changing black to blue. Its enters trigger then destroys target nonartifact, nonblue creature: Muck Rats (black)
+# is now a legal target, Fugitive Wizard (blue) is not, and Willow Elf (green) is. The {B} of the evoke cost is a mana symbol,
+# not a word, so it is unchanged and Mox Jet still pays it. Bot2 has no mana up on turn 3, so nothing is regenerated.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Sleight of Mind
+Shriekmaw
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Mox Sapphire
+Muck Rats
+Fugitive Wizard
+Willow Elf
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Willow Elf.Cast
+Bot2.Hand.Muck Rats.Cast
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shriekmaw.Cast(Ability: Evoke)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Shriekmaw)
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(destroy; sacrifice)
+! Bot1.Target(Bot2.Battlefield.Fugitive Wizard)
+Bot1.Target(Bot2.Battlefield.Muck Rats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Muck Rats
+Bot2.Battlefield = Forest; Fugitive Wizard; Mox Jet; Mox Sapphire; Willow Elf
+Bot1.Graveyard = Shriekmaw; Sleight of Mind

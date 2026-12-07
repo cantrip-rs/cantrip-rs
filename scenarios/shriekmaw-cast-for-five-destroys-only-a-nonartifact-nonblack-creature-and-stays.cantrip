@@ -1,0 +1,85 @@
+# Shriekmaw cast for {4}{B} (CR 601.2f): four Moxen and a Mountain give five mana but no black, so the cast is refused (Mana: short); after
+# Mox Jet it is paid exactly (pool empty right after). Its enters trigger destroys target nonartifact, nonblack creature: Bot2
+# controls Muck Rats (black) and Memnite (an artifact creature), which are not legal targets, and Willow Elf and Trained Jackal
+# (green), which are. Bot1 targets Willow Elf. Cast for its mana cost it is not evoked and stays: a 3/2 Elemental creature with
+# fear (CR 702.36a). On turn 5 it attacks: Bot2's Trained Jackal (green, not an artifact) cannot block it, Memnite (an
+# artifact creature) can, and dies to its 3 damage (CR 702.36b).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Shriekmaw
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Willow Elf
+Trained Jackal
+Muck Rats
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Willow Elf.Cast
+Bot2.Hand.Trained Jackal.Cast
+Bot2.Hand.Muck Rats.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Shriekmaw.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shriekmaw.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Muck Rats)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Willow Elf)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+? Bot1.Battlefield.Shriekmaw.Keywords = Fear
+? Bot1.Battlefield.Shriekmaw.Types = Creature
+? Bot1.Battlefield.Shriekmaw.Subtypes = Elemental
+? Bot1.Battlefield.Shriekmaw.Power = 3
+? Bot1.Battlefield.Shriekmaw.Toughness = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Shriekmaw > Bot2)
+! Bot2.Block(Trained Jackal > Bot1.Battlefield.Shriekmaw)
+Bot2.Block(Memnite > Bot1.Battlefield.Shriekmaw)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Forest; Mox Emerald; Mox Jet; Muck Rats; Trained Jackal
+Bot2.Graveyard = Memnite; Willow Elf
+Bot2.Life = 20
+Bot1.Battlefield.Shriekmaw.Damage = 1
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,42 @@
+# Evoke {1}{B} (CR 702.74a, 118.9): Bot1 has Mox Emerald and Mox Ruby, which pay two mana but no black, so the evoke cast is
+# refused (Mana: short); after Mox Jet and a Willow Elf (cast with the Emerald) the Jet and Ruby pay it exactly (pool empty
+# right after). Willow Elf is Bot1's own creature and the only legal target (Shriekmaw is black): "target nonartifact, nonblack
+# creature" does not say "an opponent's", so it is destroyed. The evoke trigger sacrifices Shriekmaw. Fear is on the card.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Willow Elf
+Shriekmaw
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Shriekmaw.Cast(Ability: Evoke; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shriekmaw.Cast(Ability: Evoke)
+? Bot1.Mana =
+Bot1.Triggers(destroy; sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Willow Elf; Shriekmaw
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby
+Stack.Count = 0

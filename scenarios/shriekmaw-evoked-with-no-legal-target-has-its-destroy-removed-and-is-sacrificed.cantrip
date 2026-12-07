@@ -1,0 +1,43 @@
+# Shriekmaw evoked when the only creatures are Bot2's Muck Rats (black), Memnite (an artifact) and Shriekmaw itself (black):
+# both enters abilities trigger and are ordered (CR 603.3b), but "destroy target nonartifact, nonblack creature" has no legal
+# target, so that trigger is removed from the stack (CR 603.3d) and only the evoke sacrifice trigger is there; it sacrifices
+# Shriekmaw (CR 702.74a). Nothing of Bot2's is destroyed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Shriekmaw
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Muck Rats
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shriekmaw.Cast(Ability: Evoke)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(sacrifice; destroy)
+? Stack.Count = 1
+? Stack = Shriekmaw
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Shriekmaw
+Bot2.Battlefield = Memnite; Muck Rats; Swamp
+Bot2.Graveyard.Count = 0
+Stack.Count = 0

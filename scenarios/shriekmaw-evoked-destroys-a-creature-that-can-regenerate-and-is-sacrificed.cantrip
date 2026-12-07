@@ -1,0 +1,49 @@
+# Shriekmaw's destroy lets the creature regenerate (CR 701.8a; it does not say "can't be regenerated"): Bot2 regenerates its
+# Llanowar Elves with Yavimaya Hollow in response to the enters trigger (CR 701.19a), so the Elves are tapped and stay. Bot1
+# evoked Shriekmaw for {1}{B} (CR 702.74a), paid from Mox Jet and Mox Ruby, so the evoke trigger sacrifices it. Bot2's Forest
+# and Hollow are untapped on Bot1's turn 5, so the regeneration is affordable.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Shriekmaw
+Plains x25
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Yavimaya Hollow
+Forest x4
+Forest x3
+Swamp
+Forest x9
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Yavimaya Hollow.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shriekmaw.Cast(Ability: Evoke)
+Bot1.Triggers(destroy; sacrifice)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Yavimaya Hollow.Activate(Bot2.Battlefield.Llanowar Elves; Ability: Regenerate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Shriekmaw
+Bot2.Battlefield = Forest; Llanowar Elves; Yavimaya Hollow
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Graveyard.Count = 0
