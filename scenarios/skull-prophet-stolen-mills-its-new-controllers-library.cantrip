@@ -1,0 +1,59 @@
+# Skull Prophet stolen with Act of Treason: "you" is the controller, not the owner. Turn 1 Bot1 casts it: with Mox Jet and Mox Ruby
+# only (no {G}) the {B}{G} cast is refused, then Mox Emerald makes the {G}. On turn 2 Bot2 takes it (it untaps and has haste, so its
+# summoning sickness does not stop the tap) and taps it for "{T}: Mill two cards." - Bot2's library loses the Forest and the Swamp
+# on top of it, Bot1's library and graveyard are untouched.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Skull Prophet
+Island x3
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Act of Treason
+Island x3
+Island
+Forest
+Swamp
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Step = Main1
+? Stack.Count = 0
+! Bot1.Hand.Skull Prophet.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skull Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Skull Prophet)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Skull Prophet.Activate(Ability: Mill)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Graveyard = Swamp; Forest; Act of Treason
+Bot2.Library.Count = 8
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 12
+Bot2.Battlefield.Skull Prophet.Tapped = true

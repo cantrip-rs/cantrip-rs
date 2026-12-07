@@ -1,0 +1,74 @@
+# Skull Prophet, a {B}{G} 3/1 Human Druid. Turn 1: with Mox Emerald and Mox Ruby only ({G} but no {B}) the cast is refused, then Mox Jet
+# makes {B}, and the cast pays exactly {B}{G} (the Mox Ruby stays untapped, the pool is empty). It is summoning sick, so neither
+# {T} ability is offered. Turn 3 it taps for {B} (and never {R}); turn 5 it taps for {G} while Giant Growth's cost is being paid
+# (a mana ability, CR 605.3a; the untapped Mox Emerald is not used); on turn 7 "{T}: Mill two cards." goes on the stack
+# (not a mana ability: nothing is milled until it resolves), then puts the Mountain and the Forest on top of the library
+# into the graveyard (CR 701.17), and the card is tapped.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Skull Prophet
+Island x3
+Giant Growth
+Island x2
+Mountain
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Step = Main1
+? Stack.Count = 0
+! Bot1.Hand.Skull Prophet.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skull Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Skull Prophet.Types = Creature
+? Bot1.Battlefield.Skull Prophet.Subtypes = Druid; Human
+? Bot1.Battlefield.Skull Prophet.Supertypes = (absent)
+? Bot1.Battlefield.Skull Prophet.Power = 3
+? Bot1.Battlefield.Skull Prophet.Toughness = 1
+? Bot1.Battlefield.Skull Prophet.Colors = Black; Green
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+! Bot1.Battlefield.Skull Prophet.Activate(Ability: Add; Color: Black)
+! Bot1.Battlefield.Skull Prophet.Activate(Ability: Mill)
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Skull Prophet.Activate(Ability: Add; Color: Red)
+Bot1.Battlefield.Skull Prophet.Activate(Ability: Add; Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Skull Prophet.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Skull Prophet)
+Bot1.Battlefield.Skull Prophet.Activate(Ability: Add; Color: Green)
+? Stack.Count = 1
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skull Prophet.Power = 6
+[T7 Bot1.Main1]
+? Bot1.Library.Count = 10
+Bot1.Battlefield.Skull Prophet.Activate(Ability: Mill)
+? Stack.Count = 1
+? Bot1.Library.Count = 10
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Forest; Mountain; Giant Growth
+Bot1.Library.Count = 8
+Bot1.Battlefield.Skull Prophet.Tapped = true
+Bot1.Mana =
