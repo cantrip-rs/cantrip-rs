@@ -1,0 +1,74 @@
+# Misdirection targets only "a spell with a single target" (CR 115.7a): Untimely Malfunction with two targets is refused.
+# Its alternative cost, "exile a blue card from your hand", is refused for Bot2, whose hand holds no blue card (only
+# Islands, Misdirection itself being on the stack as it is cast; Bot1's hand holds a blue Brainstorm, which is not Bot2's
+# to exile).
+# "May": Bot2 then pays the mana cost {3}{U}{U} - Black Lotus (UUU), Mox Sapphire and Mox Jet, exactly five - and the
+# pool is empty right after. Bot2 chooses the new target for the single-target Lightning Bolt: Bot1, so Bot2 takes nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Untimely Malfunction
+Lightning Bolt
+Brainstorm
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Misdirection
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Untimely Malfunction.Cast
+Bot1.Modes(3)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2)
+Bot1.Pass
+! Bot2.Hand.Misdirection.Cast(Stack.Untimely Malfunction)
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+! Bot2.Hand.Misdirection.Cast(Stack.Lightning Bolt; Ability: exile a blue card)
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Misdirection.Cast(Stack.Lightning Bolt)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot2.Graveyard = Misdirection; Black Lotus
+Bot1.Graveyard = Lightning Bolt; Untimely Malfunction
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Hand.Brainstorm.Colors = Blue

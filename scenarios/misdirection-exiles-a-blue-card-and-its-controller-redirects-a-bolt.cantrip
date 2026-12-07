@@ -1,0 +1,48 @@
+# Misdirection: "You may exile a blue card from your hand rather than pay this spell's mana cost" (CR 118.9) and "Change the
+# target of target spell with a single target" (CR 115.7a). Bot1 casts Lightning Bolt at Bot2; Bot2 holds a blue card
+# (Brainstorm), a red one (a second Bolt) and a colorless one (Mox Sapphire) and exiles Brainstorm - only that one is
+# offered - for nothing. The new target is chosen by Misdirection's controller as it resolves, from the other legal targets:
+# Bot1 or Bot1's Ornithopter (two, so the choice is asked); the Bolt then hits Bot1's Ornithopter and Bot2 is untouched.
+# Only a card of the exiling player's own hand is exiled (CR 118.9 "from your hand"): Bot2's Lightning Bolt and Mox
+# Sapphire stay in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Misdirection
+Brainstorm
+Lightning Bolt
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Hand.Misdirection.Cast(Stack.Lightning Bolt; Ability: exile a blue card)
+! Bot2.Choose(Lightning Bolt)
+! Bot2.Choose(Mox Sapphire)
+Bot2.Choose(Brainstorm)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Exile = Brainstorm
+Bot2.Graveyard = Misdirection; Island
+Bot1.Graveyard = Ornithopter; Lightning Bolt
+Bot2.Hand.Count = 5
+Bot2.Hand.Lightning Bolt.Colors = Red

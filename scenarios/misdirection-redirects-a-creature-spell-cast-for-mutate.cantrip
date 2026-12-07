@@ -1,0 +1,43 @@
+# Misdirection (exiling Brainstorm) changes the target of a creature spell with a single target - Cubwarden cast for mutate
+# onto Ornithopter - to Bot1's Memnite (CR 702.140a, 115.7a), as Deflection does: "target spell" covers a creature spell
+# as well as an instant. The spell merges with Memnite, not Ornithopter.
+[Bot1 Deck]
+Cubwarden
+Ornithopter
+Memnite
+Black Lotus
+Mox Pearl
+Mox Pearl
+Plains x20
+[Bot2 Deck]
+Misdirection
+Brainstorm
+Island x20
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Cubwarden.Cast(Bot1.Battlefield.Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot2.Hand.Misdirection.Cast(Stack.Cubwarden; Ability: exile a blue card)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(1)
+[T3 Bot1.Main2]
+[Expect]
+Exile = Brainstorm
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Cubwarden.Toughness = 5
+Bot1.Battlefield.Cubwarden.Keywords = Lifelink; Mutate
+Bot1.Battlefield.Cat Token#1.Toughness = 1

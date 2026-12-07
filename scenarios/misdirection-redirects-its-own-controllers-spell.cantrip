@@ -1,0 +1,36 @@
+# Misdirection may target its own controller's spell: Bot1 casts Lightning Bolt at Bot2, then Misdirects it (exiling the
+# blue Brainstorm) to Bot2's Ornithopter, the only other legal target besides Bot1 itself - Bot1 picks it (CR 115.7a). Bot2 keeps
+# its 20 life, Bot1 too, and the Ornithopter dies.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Misdirection
+Brainstorm
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Misdirection.Cast(Stack.Lightning Bolt; Ability: exile a blue card)
+Bot1.Choose(Brainstorm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Exile = Brainstorm
+Bot2.Graveyard = Ornithopter

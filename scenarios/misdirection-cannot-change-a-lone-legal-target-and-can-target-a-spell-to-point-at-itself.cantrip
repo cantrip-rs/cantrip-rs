@@ -1,0 +1,60 @@
+# Misdirection with no other legal target changes nothing (ruling 2004-10-04, CR 115.7a): Bot1's Giant Growth targets its
+# lone creature, the only creature there is, so Misdirection (exiling Brainstorm) leaves it and the Ornithopter (0/2) is 3/5.
+# Then a spell that targets a spell: Bot2 casts Ornithopter, Bot1 Counterspells it, Bot2 Misdirects the Counterspell. The
+# only other legal target for Counterspell is Misdirection itself on the stack (it may be made to target the Misdirection
+# that is changing it, ruling 2004-10-04; never at itself, CR 115.5 - so with that lone choice Bot2 is asked nothing), so
+# the Counterspell is turned on Misdirection, which has resolved by then, and does nothing: Bot2's Ornithopter resolves.
+# Neither Misdirection pays for itself (CR 601.2a moves it to the stack first): the two Brainstorms are what is exiled.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Sapphire
+Ornithopter
+Giant Growth
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Misdirection
+Misdirection
+Brainstorm
+Brainstorm
+Ornithopter
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Hand.Misdirection.Cast(Stack.Giant Growth; Ability: exile a blue card)
+Bot2.Choose(Brainstorm)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Exile = Brainstorm
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Ornithopter)
+Bot2.Hand.Misdirection.Cast(Stack.Counterspell; Ability: exile a blue card)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Counterspell; Giant Growth
+Exile = Brainstorm; Brainstorm
