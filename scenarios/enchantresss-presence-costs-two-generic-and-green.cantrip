@@ -1,0 +1,38 @@
+# Enchantress's Presence costs {2}{G}: three mana of three colors, one of them green, pay it exactly (the pool is empty
+# right after the cast, so the cost is not {1}{G} with mana left over, and not {1}{G}{G}, which this pool cannot pay);
+# a pool of three blue mana (Black Lotus for blue) cannot pay it, so the generic part is not all of the cost.
+# Enchantress's Presence {2}{G}: Enchantment
+
+[Bot1 Deck]
+Enchantress's Presence x2
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Enchantress's Presence.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Enchantress's Presence.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Enchantress's Presence.Tapped = false

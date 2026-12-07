@@ -1,0 +1,58 @@
+# Enchantress's Presence draws its controller a card for each enchantment spell they cast, and for nothing else.
+# Bot1 casts Presence itself (an enchantment spell, but it is not on the battlefield yet: no draw), Mox Sapphire and
+# Mox Jet (noncreature, nonenchantment: no draw), then Flood (an enchantment spell: Bot1 draws Plains, and the trigger
+# resolves while Flood is still on the stack, CR 601.2i, 603.3). On turn 2 Bot2 casts its own Flood: not "you", Bot1
+# draws nothing. Bot1 ends Forest, Plains: a draw for any other spell would add Swamp or Island.
+# Enchantress's Presence {2}{G}: Enchantment
+#   Whenever you cast an enchantment spell, draw a card.
+
+[Bot1 Deck]
+Enchantress's Presence
+Black Lotus
+Mox Sapphire
+Mox Jet
+Flood
+Forest
+Island
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Flood
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Enchantress's Presence.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Flood; Forest; Island
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Flood
+? Bot1.Hand = Forest; Island; Plains
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Forest; Island; Plains
+Bot2.Battlefield.Flood.Tapped = false

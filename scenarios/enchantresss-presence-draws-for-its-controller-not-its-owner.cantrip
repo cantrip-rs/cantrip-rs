@@ -1,0 +1,66 @@
+# Enchantress's Presence's "you" is its controller (CR 109.5), not its owner: Bot1 casts it, then gives it to Bot2 with
+# Harmless Offering. On turn 2 Bot2 casts Flood, an enchantment spell: Bot2 draws (Forest for its turn, Plains for the
+# trigger). On turn 3 Bot1 casts Flood: Bot1 no longer controls the Presence, so it draws only Plains for its turn (a
+# draw for the owner would add Swamp), and Bot2 draws nothing for a spell it did not cast.
+# Enchantress's Presence {2}{G}: Enchantment
+#   Whenever you cast an enchantment spell, draw a card.
+
+[Bot1 Deck]
+Black Lotus
+Enchantress's Presence
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Harmless Offering
+Flood
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Flood
+Island x5
+Forest
+Plains
+Swamp
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Enchantress's Presence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Enchantress's Presence)
+[T1 Bot1.Main2]
+? Bot2.Battlefield = Enchantress's Presence
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand = Forest; Island; Island; Island; Island; Island; Plains
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Battlefield.Flood.Tapped = false
+Bot2.Hand = Forest; Island; Island; Island; Island; Island; Plains

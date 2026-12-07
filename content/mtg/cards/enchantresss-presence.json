@@ -1,0 +1,6 @@
+{
+  "name": "Enchantress's Presence",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast an enchantment spell, draw a card."
+}

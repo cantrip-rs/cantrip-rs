@@ -1,0 +1,50 @@
+# Enchantress's Presence's draw is its own ability on the stack, independent of the spell that triggered it (CR 601.2i,
+# 603.3; ruling 2021-06-18: "if the enchantment spell is countered ... you'll still draw a card"). On turn 3 Bot1 casts
+# Flood, the trigger goes above it, and Bot2 counters Flood: Flood is countered, and Bot1 still draws (Plains for its
+# turn-3 draw, Swamp for the trigger).
+# Enchantress's Presence {2}{G}: Enchantment
+#   Whenever you cast an enchantment spell, draw a card.
+
+[Bot1 Deck]
+Enchantress's Presence
+Black Lotus
+Mox Sapphire
+Flood
+Forest x3
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Counterspell
+Mox Sapphire x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Enchantress's Presence.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Flood)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Plains; Swamp
+Bot1.Graveyard = Flood; Black Lotus
+Bot2.Graveyard = Counterspell
