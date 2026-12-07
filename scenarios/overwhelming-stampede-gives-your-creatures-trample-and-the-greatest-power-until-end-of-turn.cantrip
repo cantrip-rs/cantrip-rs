@@ -1,0 +1,97 @@
+# Overwhelming Stampede ({3}{G}{G} sorcery): X is the greatest power among creatures YOU control (Devilthorn Fox 3; Bot2's
+# Keral Keep Disciples is 4 and does not count). Dryad Arbor (a land creature, taps for G) is the only green source until
+# Mox Emerald: on turn 3 Bot1 has five mana but one G, so the cast is refused (Mana: short); it is refused at instant timing
+# on turn 4 (a sorcery, CR 307.1) with Emerald and six sources untapped; on turn 5 it is paid with exactly five and the sixth
+# source is left. It resolves: Dryad Arbor (1/1) becomes 4/4 and Devilthorn Fox (3/1) 6/4, both with trample, while the
+# Disciples stays 4/3 with no trample. Memnite, cast afterwards, is a plain 1/1 (CR 611.2c). The Fox attacks and Bot2 blocks it
+# with the Disciples: 6 trample damage, 3 to its toughness, 3 to Bot2 (CR 702.19b). The pump ends with the turn: Dryad Arbor is
+# 1/1 again on turn 7 (CR 514.2).
+
+[Bot1 Deck]
+Dryad Arbor
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Devilthorn Fox
+Overwhelming Stampede
+Mox Emerald
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Keral Keep Disciples
+Island x12
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devilthorn Fox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Keral Keep Disciples.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Overwhelming Stampede.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+! Bot1.Hand.Overwhelming Stampede.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Overwhelming Stampede.Cast
+Bot1.Battlefield.Dryad Arbor.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+? Stack.Overwhelming Stampede.ManaValue = 5
+? Stack.Overwhelming Stampede.Subtypes = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dryad Arbor.Power = 4
+? Bot1.Battlefield.Dryad Arbor.Toughness = 4
+? Bot1.Battlefield.Dryad Arbor.Keywords = Trample
+? Bot1.Battlefield.Devilthorn Fox.Power = 6
+? Bot1.Battlefield.Devilthorn Fox.Toughness = 4
+? Bot1.Battlefield.Devilthorn Fox.Keywords = Trample
+? Bot2.Battlefield.Keral Keep Disciples.Power = 4
+? Bot2.Battlefield.Keral Keep Disciples.Toughness = 3
+? Bot2.Battlefield.Keral Keep Disciples.Keywords = (absent)
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Devilthorn Fox > Bot2)
+Bot2.Block(Keral Keep Disciples > Devilthorn Fox)
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Dryad Arbor.Power = 1
+? Bot1.Battlefield.Dryad Arbor.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
+Bot1.Battlefield.Dryad Arbor.Toughness = 1

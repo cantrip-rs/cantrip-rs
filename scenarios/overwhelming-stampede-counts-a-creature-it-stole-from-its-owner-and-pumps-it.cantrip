@@ -1,0 +1,81 @@
+# Overwhelming Stampede reads and pumps the creatures its CONTROLLER controls, not the ones they own, and only the creatures
+# there are as it resolves. Turn 2 Bot2 casts Keral Keep Disciples (4/3). On turn 7 Bot1 steals it with Act of Treason
+# (Black Lotus), then casts the Stampede (Forest, Mox Emerald, Mishra's Factory, Mox Ruby, Mox Jet): Bot1 controls the
+# Disciples (4) and Memnite (1), so X is 4: the Disciples is 8/7 and Memnite 5/5, both with trample. Mishra's Factory, a
+# land that is no creature as the Stampede resolves, is animated afterwards (Mox Pearl): a plain 2/2, no +4/+4, no trample
+# (CR 108.4, 110.2, 611.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mishra's Factory
+Memnite
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Forest
+Act of Treason
+Overwhelming Stampede
+Island x10
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Keral Keep Disciples
+Island x12
+
+[Actions]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Keral Keep Disciples.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Keral Keep Disciples)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: Add)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Overwhelming Stampede.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Keral Keep Disciples.Power = 8
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mishra's Factory.Types = Land; Artifact; Creature
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Keral Keep Disciples.Power = 8
+Bot1.Battlefield.Keral Keep Disciples.Toughness = 7
+Bot1.Battlefield.Keral Keep Disciples.Keywords = Haste; Trample
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Battlefield.Memnite.Keywords = Trample
+Bot1.Battlefield.Mishra's Factory.Power = 2
+Bot1.Battlefield.Mishra's Factory.Toughness = 2
+Bot1.Battlefield.Mishra's Factory.Keywords = (absent)
