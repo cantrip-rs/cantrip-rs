@@ -3822,41 +3822,11 @@ pub fn copy_spell_as(cx: &mut Cx, spell: ObjectId, copier: PlayerId, new_targets
     item.since = cx.g.log.len() as u32;
     cx.st().zone_push(Zone::STACK, copy);
     cx.st().stack_push(item);
-    copy_end_step_riders(cx, spell, copy, copier);
     let item = *cx.s().stack.last().expect("the copy was just put on the stack");
     let targets = cx.s().targets(&item).to_vec();
     became_targets(cx, targets, &item);
     cx.emit(Event::Copied { copy, original: spell, player: copier });
     Ok(Some(copy))
-}
-
-/// What the alternative cost paid for `spell` leaves to happen at the next end step is the copy's too (CR 707.10, 608.3g): the
-/// copy has the spell's abilities - "if this spell's dash cost was paid, return the permanent this spell becomes to its owner's
-/// hand", blitz's sacrifice, warp's exile (CR 702.109a, 702.152a, 702.185a) - and the alternative cost paid for it, so the
-/// permanent it becomes, a token (CR 707.10f), is returned, sacrificed or exiled at the next end step as the card is (and,
-/// returned or exiled, ceases to exist, CR 111.7). They are the delayed abilities the cast set up about `spell` for its own
-/// way (`CardDef::end_step_riders`): each is made again about the copy, which `Obj::became` follows to its token, controlled by
-/// the copy's controller. A copy of a copy takes them from the copy it copies. A spell cast for no such way has none, and its
-/// copy none. Nor does a spell cast for a way a permanent gave it (`GrantedWay::end_step_rider`, Tannuk, Steadfast Second's
-/// warp): that keyword is the card's by an effect, kept by the spell the card became (CR 400.7g), and a copy has only the
-/// copiable values, which are the printed text and not what effects grant (CR 707.2), so the copy has no "if this spell's warp
-/// cost was paid, exile ..." to make the delayed ability with, though the cost is paid for it too.
-fn copy_end_step_riders(cx: &mut Cx, spell: ObjectId, copy: ObjectId, copier: PlayerId) {
-    let cards = cx.cards();
-    let rider = |d: &cantrip_state::Delayed| {
-        d.source == spell
-            && d.subject == Target::Object(spell)
-            && d.ability.is_delayed()
-            && {
-                let n = d.ability.index - AbilityRef::DELAYED;
-                cards.get(d.ability.card).end_step_riders.iter().any(|&(_, rider)| rider == n)
-            }
-    };
-    let riders: Vec<cantrip_state::Delayed> = cx.s().delayed.iter().filter(|d| rider(d)).copied().collect();
-    let since = cx.g.log.len() as u32;
-    for d in riders {
-        cx.st().delayed_push(cantrip_state::Delayed { source: copy, controller: copier, subject: Target::Object(copy), since, ..d });
-    }
 }
 
 /// Copies the activated or triggered ability on the stack that `ability` names (`Target::Ability`, its serial) for

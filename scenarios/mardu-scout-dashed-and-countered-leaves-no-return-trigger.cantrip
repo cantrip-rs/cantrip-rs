@@ -1,0 +1,49 @@
+# Mardu Scout cast by Bot1 for its dash cost {1}{R} and countered by Bot2's Counterspell. Dash's return is a delayed ability the
+# spell's static ability creates as the permanent it becomes enters (CR 702.109a, 608.3g); the spell never resolved, so none was
+# created (CR 603.7a): no delayed ability waits once it is countered, and nothing triggers at Bot1's end step: the stack is empty
+# there.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mardu Scout
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Counterspell
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mardu Scout.Cast(Ability: Dash)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Mardu Scout)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Mardu Scout; Black Lotus
+? Delayed.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mardu Scout; Black Lotus

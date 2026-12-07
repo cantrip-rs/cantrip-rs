@@ -1,0 +1,42 @@
+# Tannuk, Steadfast Second gives the artifact cards in Bot1's hand warp {2}{R}, and Bot1 casts Mox Diamond for it. Warp's exile is
+# a delayed ability the spell's static ability creates as the permanent it becomes is put onto the battlefield (CR 702.185a,
+# 608.3g). With no land card in hand Mox Diamond's replacement puts it into its owner's graveyard instead of letting it enter (its
+# ruling: "Mox Diamond never enters"), so the spell became no permanent and no delayed ability was created (CR 603.7a): none waits
+# once it has resolved, and nothing triggers at the end step.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby x4
+Tannuk, Steadfast Second
+Mox Diamond
+Mountain x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tannuk, Steadfast Second.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Hand.Mox Diamond.Cast(Ability: Warp)
+? Delayed.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Mox Diamond; Black Lotus
+? Delayed.Count = 0
+[T1 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Mox Diamond; Black Lotus
+Bot1.Battlefield = Mox Ruby; Mox Ruby; Mox Ruby; Mox Ruby; Tannuk, Steadfast Second

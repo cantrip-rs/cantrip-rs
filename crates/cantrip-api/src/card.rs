@@ -2843,7 +2843,7 @@ pub struct GrantedWay {
     pub enters_attacking: bool,
     /// As `CardDef::end_step_riders` for a card's own way: the index in the granting card's `delayed` abilities of the one
     /// the way leaves behind to happen at the beginning of the next end step (CR 608.3g, 603.7a), about the permanent the
-    /// spell becomes, created as the spell is cast by the way. Warp given to a hand's cards (CR 702.185a: "exile this
+    /// spell cast by the way becomes, created as that permanent enters. Warp given to a hand's cards (CR 702.185a: "exile this
     /// permanent at the beginning of the next end step"): Tannuk, Steadfast Second.
     pub end_step_rider: Option<u8>,
     /// What is owed on top of the cost of every cast by a way that is a `permission` (CR 118.8, 601.2b): "by paying 1 life in
@@ -4440,9 +4440,10 @@ pub struct CardDef {
     /// What its text says of the X of its mana cost (CR 107.3, 601.2b, `XRule`): a bound on the X announced, or the player
     /// X is read of. None for an X its caster announces freely.
     pub x_rule: Option<XRule>,
-    /// Delayed abilities created as it is cast for a way, with no stack item of their own (CR 608.3g, 603.7a): a pair
-    /// of the way (as `ways[n - 1]`) and the index in `delayed`. The ability triggers at the beginning of the next end
-    /// step, aimed at the permanent the spell becomes: dash's "return it to its owner's hand" (CR 702.109a), blitz's.
+    /// Delayed abilities a spell cast for a way creates as the permanent it becomes is put onto the battlefield, with no
+    /// stack item of their own (CR 608.3g, 603.7a): a pair of the way (as `ways[n - 1]`) and the index in `delayed`. The
+    /// ability triggers at the beginning of the next end step, aimed at that permanent: dash's "return it to its owner's
+    /// hand" (CR 702.109a), blitz's.
     pub end_step_riders: &'static [(u8, u8)],
     /// A cost it always adds to its mana cost (CR 118.8, 601.2b): Tinker's "sacrifice an artifact".
     pub additional_cost: Option<Cost>,

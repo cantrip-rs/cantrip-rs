@@ -3,8 +3,9 @@
 //!
 //! A card with warp lists `way(cost, text)` as its only alternative cost, `EXILE` among its `delayed` abilities as the
 //! first, and `RIDERS` as its `end_step_riders`: the way casts it, and the core creates the delayed ability without
-//! the stack as the spell is cast for it (CR 608.3g, 603.7a), about the permanent the spell becomes - and again for each copy
-//! of the spell, which has the warp cost paid too (CR 707.10), about the token the copy becomes. A permanent that
+//! the stack as the permanent the spell becomes is put onto the battlefield (CR 608.3g, 603.7a), about that permanent, for
+//! the player who controlled the spell as it resolved (CR 603.7d) - and so for the token a copy of the spell becomes, which
+//! has the warp cost paid too (CR 707.10). A spell countered creates none. A permanent that
 //! gives warp lists `granted(cost)` among its granted ways and `EXILE` as its first `delayed` ability (Tannuk, Steadfast
 //! Second); a copy of a spell cast for a warp so given does not have that warp (CR 707.2, 400.7g) and its token stays.
 
@@ -41,8 +42,9 @@ pub fn spell_was_warped_this_turn(q: &dyn Query) -> bool {
 
 /// Warp a permanent gives cards in its controller's hand (CR 702.185a, 113.6, 604): "artifact cards and red creature cards
 /// in your hand have warp {2}{R}" (Tannuk, Steadfast Second). `cost` is the warp cost of each card, or none for one without
-/// it. The granting card lists `EXILE` as its first `delayed` ability: the core sets it up as the spell is cast by this
-/// way (`GrantedWay::end_step_rider`), about the permanent the spell becomes, as it does for a card's own warp.
+/// it. The granting card lists `EXILE` as its first `delayed` ability: the core creates it for a spell cast by this way
+/// (`GrantedWay::end_step_rider`) as the permanent the spell becomes enters, about that permanent, as it does for a card's
+/// own warp.
 pub const fn granted(cost: GrantedCost) -> GrantedWay {
     GrantedWay { text: "Warp", cost, from: ZoneKind::Hand, kind: WayKind::Warp, end_step_rider: Some(0), ..GrantedWay::CAST }
 }

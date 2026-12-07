@@ -1,6 +1,6 @@
 # Tannuk, Steadfast Second: "Artifact cards ... in your hand have warp {2}{R}" (CR 702.185a): a noncreature artifact too.
 # Bot1 casts Sol Ring for the warp Tannuk gives (three Mox Rubies), taps it for {C}{C}, and at the beginning of the end step
-# the Ring is exiled by warp's delayed ability, which Tannuk set up as it was cast.
+# the Ring is exiled by warp's delayed ability, which the spell created as the Ring entered (CR 608.3g).
 
 [Bot1 Deck]
 Black Lotus
@@ -27,6 +27,7 @@ Bot1.Battlefield.Mox Ruby#3.Activate
 Bot1.Battlefield.Mox Ruby#4.Activate
 Bot1.Hand.Sol Ring.Cast(Ability: Warp)
 Bot1.Pass
+Bot2.Pass
 ? Delayed = Sol Ring
 Bot1.Battlefield.Sol Ring.Activate
 ? Bot1.Mana = {C}{C}

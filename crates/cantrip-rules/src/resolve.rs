@@ -12,6 +12,65 @@ fn face(state: &GameState, spell: ObjectId) -> CardId {
     obj.copied_card().unwrap_or(obj.card)
 }
 
+/// The delayed abilities the static abilities of the permanent spell `item` create as the permanent it becomes is put onto
+/// the battlefield (CR 608.3g): "if this spell's dash cost was paid, return the permanent this spell becomes to its owner's
+/// hand at the beginning of the next end step", blitz's sacrifice, warp's exile (CR 702.109a, 702.152a, 702.185a). Called once
+/// that permanent - the card's, or the token a copy of the spell becomes (CR 608.3f, 707.10f) - is on the battlefield, so a
+/// spell that never resolves (countered, CR 701.6a) or whose permanent never enters (an Aura that can't enchant what it
+/// targeted, CR 303.4i; one a static ability keeps out, CR 608.3e; a replacement that puts it elsewhere, CR 614.6) creates
+/// none (CR 603.7a). Their source is the spell and their controller the
+/// player who controlled it as it resolved (CR 603.7d), whoever cast it and whoever controls the permanent; they are about the
+/// permanent it became, which `Obj::became` follows from the spell, and only that object (CR 400.7, 603.7c).
+///
+/// Which: the card's own for the way its alternative cost was paid by (`CardDef::end_step_riders`, by the `cast_way` the spell
+/// carries - a copy has the original's, CR 707.10), or the one a way a permanent gave it leaves (`GrantedWay::end_step_rider`,
+/// Tannuk, Steadfast Second's warp), named by the cast's record (`Cast::by`). That way is the card's by an effect, kept by the
+/// spell the card became (CR 400.7g); a copy has only the copiable values (CR 707.2), which are the printed text and not what
+/// effects grant, and was not cast, so it has none of it.
+fn end_step_riders(cx: &mut Cx, item: &StackItem) {
+    let spell = item.object;
+    let face = face(cx.s(), spell);
+    let way = cx.s().obj(spell).cast_way;
+    // The card's own ways are numbered from 1 (`ways[n - 1]`); a spell cast for its mana cost, or by a way a permanent gave
+    // it, has none of them.
+    let own = cx.card(face).end_step_riders.iter().filter(move |&&(rider_way, _)| rider_way == way).map(move |&(_, n)| AbilityRef::delayed(face, n));
+    // A spell that was cast, and not a copy (`StackItem::cast_known`, CR 707.10): a copy has no `Cast` record, so this spares
+    // it a search of the whole history that would find nothing.
+    let given = if item.cast_known != u32::MAX { granted_end_step_rider(cx, spell) } else { None };
+    for ability in given.into_iter().chain(own) {
+        let since = cx.g.log.len() as u32;
+        cx.st().delayed_push(cantrip_state::Delayed { chosen: None,
+            when: DelayedWhen::Step { step: Step::End, on_turn_of: None },
+            source: spell,
+            controller: item.controller,
+            ability,
+            subject: Target::Object(spell),
+            members: cantrip_state::Span::default(),
+            since,
+            acquired: Acquired::OWN,
+            words: None,
+            unless: None,
+        });
+    }
+}
+
+/// The delayed ability the way a permanent gave the spell `spell` was cast by leaves behind (`GrantedWay::end_step_rider`):
+/// that way is the grant its `Cast` record names, a way of the granting card's (`GrantedWay`, given as it is or lasting). None
+/// for a spell cast by no such way.
+fn granted_end_step_rider(cx: &Cx, spell: ObjectId) -> Option<AbilityRef> {
+    let cast = cx.history().all().iter().rev().find_map(|r| match &r.event {
+        Event::Cast(c) if c.spell == spell => Some(*c),
+        _ => None,
+    })?;
+    let grant = cast.granted_by()?;
+    let card = cx.cards().get(grant.ability.card);
+    let way = match grant.ability.as_lasting_way() {
+        Some(k) => card.lasting_ways.get(k),
+        None => card.permanent_way(grant.ability),
+    }?;
+    way.end_step_rider.map(|n| AbilityRef::delayed(grant.ability.card, n))
+}
+
 fn target_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> &'static [TargetSpec] {
     match item.kind {
         StackKind::Spell => {
@@ -792,6 +851,9 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
                 // A copy of a permanent spell becomes a token as it resolves (CR 707.10f).
                 if let Some(at) = on_stack(cx) {
                     ops::resolve_copy_as_token(cx, &item, at)?;
+                    if cx.s().obj(item.object).became.is_some_and(|token| cx.s().obj(token).zone.is(ZoneKind::Battlefield)) {
+                        end_step_riders(cx, &item);
+                    }
                 }
             } else {
                 // A permanent spell whose sneak cost was paid enters tapped and attacking what the creature returned to
@@ -873,6 +935,7 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
                     if attacking {
                         ops::enter_attacking(cx, &[new], item.subject);
                     }
+                    end_step_riders(cx, &item);
                     // "If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes
                     // sacrifices it at the beginning of the next cleanup step": a static ability that functions on the stack
                     // creates the rules' delayed triggered ability as the permanent is put onto the battlefield (CR 608.3g,

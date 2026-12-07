@@ -1,0 +1,39 @@
+# Leyline of Anticipation lets Bot1 cast spells as though they had flash, and Bot1 casts Mardu Scout for its dash cost {1}{R} in
+# Bot2's end step. Dash returns "the permanent this spell becomes ... at the beginning of the next end step" (CR 702.109a), a delayed
+# ability created as the Scout enters (CR 608.3g): in Bot2's end step, after it began, so it waits for the next end step to begin
+# (CR 603.7a, 603.7b) - Bot1's, on turn 3. The Scout stays through Bot2's end step and Bot1's turn, and is returned then.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Mox Ruby
+Mardu Scout
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mardu Scout.Cast(Ability: Dash)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Leyline of Anticipation; Mountain; Mox Ruby; Mardu Scout
+? Delayed = Mardu Scout
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Leyline of Anticipation; Mountain; Mox Ruby; Mardu Scout
+? Delayed = Mardu Scout
+[T3 Bot1.End]
+? Stack.Count = 1
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Leyline of Anticipation; Mountain; Mox Ruby
+Bot1.Hand = Mardu Scout; Mountain; Mountain; Mountain; Mountain

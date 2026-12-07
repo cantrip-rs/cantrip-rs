@@ -1,0 +1,42 @@
+# Tannuk, Steadfast Second gives the artifact cards in Bot1's hand warp {2}{R}, and Bot1 casts Mox Diamond for it on turn 3. Its
+# replacement discards a land card (the Mountain drawn) and puts it onto the battlefield as the spell resolves: that is the
+# permanent the spell becomes, put onto the battlefield in the spell's resolution (CR 608.3a, 614.6), so warp's exile is created
+# then (CR 702.185a, 608.3g) - not as the spell is cast - and exiles it at the beginning of the end step.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby x3
+Tannuk, Steadfast Second
+Mox Diamond
+Mountain x17
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tannuk, Steadfast Second.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Mox Diamond.Cast(Ability: Warp)
+? Delayed.Count = 0
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Mountain)
+? Bot1.Battlefield.Mox Diamond.Tapped = false
+? Delayed = Mox Diamond
+[T3 Bot1.End]
+? Stack.Count = 1
+
+[Expect]
+Exile = Mox Diamond
+Bot1.Graveyard = Mountain; Black Lotus

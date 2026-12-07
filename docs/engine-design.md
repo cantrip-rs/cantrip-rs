@@ -2461,10 +2461,14 @@ cast with the way's `Grant`, which the spell's `Cast` record keeps (`Cast::by`):
 it and the way it names (`GrantedWay::kind`, as `WayDef::kind` for the card's own ways), so a card escaped by Underworld
 Breach's escape escaped as one cast by its own (`escape::escaped`, CR 702.138b), and one warped by Tannuk, Steadfast
 Second's warp was warped (`history::way_kind_of`, `warp::was_cast_for_warp`). A way whose keyword leaves a delayed
-ability as the spell is cast, as a card's own way does through `CardDef::end_step_riders`, names it among the granting
-card's `delayed` abilities (`GrantedWay::end_step_rider`: warp's "exile this permanent at the beginning of the next end
-step", CR 702.185a), and the core creates it about the spell as it is cast, so it happens whether or not the granting
-permanent is still there. One that is a permission (`GrantedWay::permission`: Lurrus, Serra Paragon, The Holodeck's from a
+ability behind, as a card's own way does through `CardDef::end_step_riders`, names it among the granting card's `delayed`
+abilities (`GrantedWay::end_step_rider`: warp's "exile this permanent at the beginning of the next end step", CR
+702.185a). The spell's static ability creates either as the permanent the spell becomes is put onto the battlefield (CR
+608.3g, `resolve::end_step_riders`), controlled by the player who controlled the spell as it resolved (CR 603.7d) and about
+that permanent, which the spell's `became` names - none for a spell countered or whose permanent never entered. A granted
+way's is found through the cast's `Cast::by`, so it happens whether or not the granting permanent is still there; the token
+a copy of the spell becomes gets the card's own (its `cast_way` is the original's, CR 707.10) and never a granted way's (a
+copy has only copiable values, CR 707.2). One that is a permission (`GrantedWay::permission`: Lurrus, Serra Paragon, The Holodeck's from a
 graveyard or from outside the game) is a route: the card
 is cast by it for its mana cost or any alternative cost, as by any permission. Any other is an ability the permanent gives
 the card (CR 113.6): its cost says which cards have it, and its `condition` when it may be used (mayhem's discard this

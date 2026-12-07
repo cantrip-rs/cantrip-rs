@@ -1,0 +1,62 @@
+# Mardu Scout cast by Bot1 for its dash cost {1}{R}, then taken over on the stack by Bot2's Invert Polarity (the flip won): it
+# resolves under Bot2's control. Dash's "return the permanent this spell becomes to its owner's hand at the beginning of the
+# next end step" is a static ability of the spell whose delayed ability is created as the permanent enters (CR 702.109a,
+# 608.3g), by the spell as it resolves, so its controller is the player who controlled the spell then (CR 603.7d): Bot2. At
+# Bot1's end step the return is Bot2's trigger, and the Scout goes back to its owner Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mardu Scout
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Invert Polarity
+Island
+Island
+Island
+Island x20
+
+[Dice]
+1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mardu Scout.Cast(Ability: Dash)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Invert Polarity.Cast(Stack.Mardu Scout)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Island; Mox Ruby; Mox Sapphire; Mardu Scout
+[T3 Bot1.End]
+? Stack.Count = 1
+? Stack.Mardu Scout.Controller = Bot2
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Island; Mox Ruby; Mox Sapphire
+Bot1.Hand = Mardu Scout; Mountain; Mountain; Mountain; Mountain; Mountain
