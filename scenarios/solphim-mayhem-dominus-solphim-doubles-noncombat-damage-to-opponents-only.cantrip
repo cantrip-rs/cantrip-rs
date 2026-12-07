@@ -1,0 +1,103 @@
+# Solphim, Mayhem Dominus: "If a source you control would deal noncombat damage to an opponent or a permanent an opponent
+# controls, it deals double that damage to that player or permanent instead." (CR 614.1a, 120.3.) Bot1 casts it on turn 1 with
+# four Moxen: with Mox Ruby, Mox Ruby and Mox Jet tapped (3 mana) it is refused for mana, then with Mox Pearl too, {2}{R}{R} is
+# paid exactly (CR 601.2h): the pool is empty after. It is a legendary Phyrexian Horror creature, 5/4.
+# Turn 2: Bot2 (not its controller) bolts Bot1 for the printed 3 (20 to 17), and casts Horned Turtle (1/4).
+# Turn 3: Bot1's Lightning Bolt to Bot2 deals 6 (20 to 14); to Bot1's own face only 3 (17 to 14); Solphim's own 5 combat damage
+# is not doubled (14 to 9). Turn 5: a Bolt to Bot2's Horned Turtle (toughness 4) deals 6 and kills it (3 would not).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Pearl
+Solphim, Mayhem Dominus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Horned Turtle
+Lightning Bolt
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Solphim, Mayhem Dominus.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Solphim, Mayhem Dominus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Solphim, Mayhem Dominus.Types = Creature
+? Bot1.Battlefield.Solphim, Mayhem Dominus.Subtypes = Horror; Phyrexian
+? Bot1.Battlefield.Solphim, Mayhem Dominus.Supertypes = Legendary
+? Bot1.Battlefield.Solphim, Mayhem Dominus.Power = 5
+? Bot1.Battlefield.Solphim, Mayhem Dominus.Toughness = 4
+? Bot1.Battlefield.Solphim, Mayhem Dominus.Colors = Red
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Horned Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+Bot1.Attack(Solphim, Mayhem Dominus > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 9
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Horned Turtle)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 9
+Bot1.Life = 14
+Bot2.Battlefield.Horned Turtle = (absent)
+Bot2.Graveyard = Horned Turtle; Lightning Bolt

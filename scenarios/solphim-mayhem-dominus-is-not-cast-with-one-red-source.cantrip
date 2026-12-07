@@ -1,0 +1,31 @@
+# Solphim, Mayhem Dominus costs {2}{R}{R} (CR 202.1): with four mana of which only one is red (Mox Ruby, Mox Jet, Mox Pearl,
+# Mox Emerald), the cast is refused for want of the second {R} alone; a second Mox Ruby in place of the Emerald would pay it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Solphim, Mayhem Dominus
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Solphim, Mayhem Dominus.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand = Island; Island; Solphim, Mayhem Dominus
