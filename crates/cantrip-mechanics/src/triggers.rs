@@ -1059,6 +1059,24 @@ pub fn you_attack(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     }
 }
 
+/// "Whenever you attack a player" (CR 508.1m, 506.2): once for each player the controller attacks, however many of their
+/// creatures attack that player - the declaration's first creature attacking that player is the event (a creature attacking a
+/// planeswalker or battle is not attacking a player, CR 508.1b). Each declaration is its own: an additional combat phase's
+/// attack on the same player triggers it again (CR 508.1m), and a creature put onto the battlefield attacking was never
+/// declared (CR 508.4) and triggers nothing. The ability is about the player attacked ("that player"). Horizon Explorer (its
+/// ruling: it triggers once for each player you attack) and Karazikar, the Eye Tyrant print it.
+pub fn you_attack_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, defender: Target::Player(p), .. }
+            if q.controller(*attacker) == me.controller
+                && q.state().attackers.iter().find(|a| a.target == Target::Player(*p)).is_some_and(|a| a.id == *attacker) =>
+        {
+            Fired::about(Target::Player(*p))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever you attack with creatures with total power `N` or greater" (CR 508.1m, 603.2): the controller declared attackers
 /// whose powers, as they stood when the declaration was made, add up to `N` or more (signed, CR 107.1b). The declaration is
 /// the event: the creatures attacking now are those it declared (none put onto the battlefield attacking, CR 508.4), and no
@@ -3541,6 +3559,7 @@ pub const EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT: Trigger =
     when(EventMask::DAMAGE, equipped_creature_deals_combat_damage_to_player_event);
 pub const EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger = EQUIPPED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER_EVENT;
 pub const ENCHANTED_PLAYER_ATTACKED: Trigger = when(EventMask::ATTACKS, enchanted_player_attacked);
+pub const YOU_ATTACK_A_PLAYER: Trigger = when_asked(EventMask::ATTACKS, you_attack_a_player);
 pub const YOU_ATTACK: Trigger = when_asked(EventMask::ATTACKERS_DECLARED, you_attack);
 pub const INSTANT_OR_SORCERY_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_instant_or_sorcery);
 pub const YOU_CAST_A_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_a_spell);
