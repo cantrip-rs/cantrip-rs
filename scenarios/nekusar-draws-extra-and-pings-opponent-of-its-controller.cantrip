@@ -1,0 +1,95 @@
+# Nekusar, the Mindrazer ({2}{U}{B}{R}, Legendary Creature - Zombie Wizard 2/4) cast turn 1 off five Moxen (paid
+# exactly: the pool is empty after the cast). In Bot2's turn-2 draw step Bot2 draws an additional card (CR 504.1) and
+# takes 1 damage for each of the two cards drawn, the turn's own and the additional one (CR 120.3, 603.2), while Bot1,
+# its controller, takes none. Then Bot2 steals Nekusar with Caught Red-Handed in Bot1's turn-3 upkeep: now Bot1 is the
+# opponent of Nekusar's controller, so Bot1's two draws in its draw step each deal it 1 damage (Nekusar still makes
+# every player draw the additional card), and Bot2 takes none (the controller, not the owner, decides who is an
+# opponent). Nekusar goes back to Bot1 at end of turn: Bot2's turn-4 draws cost it 2 more life, and Bot1's turn-5
+# draws, as Nekusar's controller, cost it nothing.
+# Nekusar, the Mindrazer
+#   At the beginning of each player's draw step, that player draws an additional card.
+#   Whenever an opponent draws a card, Nekusar deals 1 damage to that player.
+
+[Bot1 Deck]
+Nekusar, the Mindrazer
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Caught Red-Handed
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nekusar, the Mindrazer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(additional card; 1 damage)
+? Bot1.Battlefield.Nekusar, the Mindrazer.Types = Creature
+? Bot1.Battlefield.Nekusar, the Mindrazer.Supertypes = Legendary
+? Bot1.Battlefield.Nekusar, the Mindrazer.Subtypes = Wizard; Zombie
+? Bot1.Battlefield.Nekusar, the Mindrazer.Power = 2
+? Bot1.Battlefield.Nekusar, the Mindrazer.Toughness = 4
+? Bot1.Battlefield.Nekusar, the Mindrazer.Colors = Black; Blue; Red
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 9
+? Bot2.Life = 18
+? Bot1.Life = 20
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Caught Red-Handed.Cast(Bot1.Battlefield.Nekusar, the Mindrazer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Triggers(additional card; 1 damage)
+? Bot2.Battlefield.Nekusar, the Mindrazer.Power = 2
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+? Bot1.Life = 18
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+? Bot2.Life = 16
+? Bot1.Life = 18
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 5
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 16

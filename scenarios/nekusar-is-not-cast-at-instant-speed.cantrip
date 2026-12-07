@@ -1,0 +1,45 @@
+# Nekusar is a creature spell, so it can be cast only in its controller's main phase with an empty stack (CR 117.1a): Bot1 plays five Moxen turn 1 and leaves them untapped, and on Bot2's turn 2, with all five mana
+# tapped for mana in that step, the cast is refused. On Bot1's own turn 3 the same cast is offered.
+[Bot1 Deck]
+Nekusar, the Mindrazer
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp x2
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Nekusar, the Mindrazer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nekusar, the Mindrazer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nekusar, the Mindrazer.Power = 2

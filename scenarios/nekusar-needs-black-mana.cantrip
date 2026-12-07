@@ -1,0 +1,34 @@
+# Nekusar's {2}{U}{B}{R}: with five mana in the pool but no black (Black Lotus for green, Mox Sapphire, Mox Ruby) the
+# cast is refused (CR 601.2h); a Mox Jet then supplies the black and the same cast is offered.
+[Bot1 Deck]
+Nekusar, the Mindrazer
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Swamp x22
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{R}{G}{G}{G}
+! Bot1.Hand.Nekusar, the Mindrazer.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nekusar, the Mindrazer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nekusar, the Mindrazer.Power = 2

@@ -1,0 +1,79 @@
+# Nekusar in a game of three deals its damage to the opponent who drew - not to each opponent, and not to the player
+# whose turn it is - and it is damage, not loss of life. Bot1 casts it turn 1. In Bot2's turn-2 draw step Bot2 draws the
+# turn's card and the additional one (CR 504.1) and takes 2; Bot3 and Bot1 take none. In Bot3's turn 3 Bot3's own two
+# draws cost it 2. Then, in Bot3's main phase, Bot2 shields itself with Healing Salve and casts Brainstorm: its three
+# draws are three triggers (CR 121.2), each 1 damage from Nekusar to Bot2 that the shield prevents (CR 120.3, 615.1),
+# while Bot3, the active player, takes nothing more.
+# Nekusar, the Mindrazer
+#   At the beginning of each player's draw step, that player draws an additional card.
+#   Whenever an opponent draws a card, Nekusar deals 1 damage to that player.
+
+[Bot1 Deck]
+Nekusar, the Mindrazer
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Healing Salve
+Brainstorm
+Island x23
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nekusar, the Mindrazer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 9
+? Bot2.Life = 18
+? Bot3.Life = 20
+? Bot1.Life = 20
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+? Bot3.Hand.Count = 9
+? Bot3.Life = 18
+? Bot2.Life = 18
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Brainstorm.Cast
+Bot2.Pass
+Bot2.Choose(Island; Island)
+[T3 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Bot2.Hand.Count = 6
+Prevented = 1 Nekusar, the Mindrazer > Bot2 by Healing Salve; 1 Nekusar, the Mindrazer > Bot2 by Healing Salve; 1 Nekusar, the Mindrazer > Bot2 by Healing Salve
+Stack.Count = 0

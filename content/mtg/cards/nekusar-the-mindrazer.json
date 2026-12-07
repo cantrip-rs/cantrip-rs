@@ -1,0 +1,8 @@
+{
+  "name": "Nekusar, the Mindrazer",
+  "manaCost": "{2}{U}{B}{R}",
+  "type": "Legendary Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "At the beginning of each player's draw step, that player draws an additional card.\nWhenever an opponent draws a card, Nekusar deals 1 damage to that player."
+}

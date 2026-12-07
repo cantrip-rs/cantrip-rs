@@ -1,0 +1,59 @@
+# Nekusar on the battlefield before the starting player's first draw step, which that player skips (CR 103.8a): the step
+# does not begin, so its "at the beginning of each player's draw step" trigger does not trigger and Bot1 draws nothing.
+# Bot1 begins the game with Leyline of Anticipation on the battlefield and, flashing, casts five Moxen and Nekusar in its
+# turn-1 upkeep. Bot2's turn-2 draw step is not skipped: Bot2 draws two and takes 2.
+# Nekusar, the Mindrazer
+#   At the beginning of each player's draw step, that player draws an additional card.
+#   Whenever an opponent draws a card, Nekusar deals 1 damage to that player.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Nekusar, the Mindrazer
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Accept
+[T1 Bot1.Upkeep]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nekusar, the Mindrazer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nekusar, the Mindrazer.Power = 2
+? Bot1.Hand.Count = 0
+[T1 Bot1.Main1]
+? Bot1.Hand.Count = 0
+? Stack.Count = 0
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 9
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Life = 20
