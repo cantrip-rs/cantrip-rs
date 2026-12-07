@@ -1,0 +1,49 @@
+# Steel Overseer under another controller (CR 608.2): "each artifact creature you control" is read from whoever controls the
+# ability's source. Turn 1 Bot1 casts Overseer beside its Memnite. On turn 2 Bot2 casts its own Memnite and Act of Treason ({2}{R},
+# gain control until end of turn, untap, haste) on Overseer, then activates it: the counters go on the Overseer, now Bot2's, and
+# on Bot2's Memnite, and none on Bot1's Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Steel Overseer
+Memnite
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Memnite
+Act of Treason
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Steel Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Steel Overseer)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Steel Overseer.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Steel Overseer.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

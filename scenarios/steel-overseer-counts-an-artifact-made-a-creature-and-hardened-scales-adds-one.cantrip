@@ -1,0 +1,54 @@
+# Steel Overseer: "each artifact creature" means both types together (CR 205.2a), whatever made them so, and the counters are put
+# through a replacement effect (CR 614.1, 122.6). Turn 5 Bot1 has Hardened Scales ({G}: one more +1/+1 counter on a creature) and
+# makes Mox Pearl (a noncreature artifact) a Dinosaur artifact creature with Relic's Roar ({U}) before activating the Overseer. It
+# puts two counters (one, plus one from the Scales) on Overseer, Memnite and Mox Pearl; Mox Jet (artifact only) and Dryad Arbor
+# (creature only) get none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Steel Overseer
+Memnite
+Dryad Arbor
+Mox Emerald
+Hardened Scales
+Mox Sapphire
+Relic's Roar
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Steel Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Relic's Roar.Cast(Bot1.Battlefield.Mox Pearl)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Types = Artifact; Creature
+Bot1.Battlefield.Steel Overseer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Steel Overseer.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Pearl.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Dryad Arbor.Counters.PlusOnePlusOne = (absent)

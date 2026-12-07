@@ -1,0 +1,70 @@
+# Steel Overseer puts its counters on every artifact creature you control at once: one event, so a "one or more ... on one or
+# more" trigger fires once for the lot (CR 603.2c, 122.6). Bot1 has Invisible Woman, Sue Storm ("Whenever you put one or more
+# +1/+1 counters on one or more other Heroes you control"), and two Barkform Harvesters, artifact creatures that are every
+# creature type (changeling) and so Heroes. On turn 5 Steel Overseer's ability puts a counter on itself (a Construct, no Hero)
+# and on each Harvester: Invisible Woman triggers once and Bot1 makes a single Wall (it accepts), not one per Harvester.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Invisible Woman, Sue Storm
+Steel Overseer
+Barkform Harvester
+Barkform Harvester
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invisible Woman, Sue Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steel Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Barkform Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Barkform Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Steel Overseer.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Barkform Harvester; Barkform Harvester; Invisible Woman, Sue Storm; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Steel Overseer; Wall Token
+Bot1.Battlefield.Steel Overseer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Barkform Harvester#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Barkform Harvester#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Invisible Woman, Sue Storm.Counters.PlusOnePlusOne = (absent)

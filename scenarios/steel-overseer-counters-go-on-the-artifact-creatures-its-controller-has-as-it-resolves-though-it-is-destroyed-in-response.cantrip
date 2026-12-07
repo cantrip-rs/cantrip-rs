@@ -1,0 +1,68 @@
+# Steel Overseer: the artifact creatures are those its controller controls as the ability resolves (CR 608.2, 608.2h), and the
+# ability exists apart from its source (CR 113.7a). Turn 3 Bot1 activates it, holding priority casts Mouser Attack! (a 1/1 Robot
+# artifact creature token) and Bot2 casts Shatter on Steel Overseer. Shatter resolves first: Overseer is destroyed. Then the Robot
+# enters. Then the ability resolves: Memnite and the Robot (which was not there when it was activated) each get one +1/+1 counter,
+# and Dryad Arbor (a creature, not an artifact) and Bot2's Memnite get none; the Overseer being gone stops nobody else's.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Steel Overseer
+Memnite
+Dryad Arbor
+Mox Ruby
+Mox Sapphire
+Mouser Attack!
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Memnite
+Shatter
+Island x25
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Steel Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Steel Overseer.Activate
+Bot1.Hand.Mouser Attack!.Cast
+Bot1.Modes(Create a 1/1 colorless Robot artifact creature token.)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Steel Overseer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Steel Overseer = (absent)
+Bot1.Graveyard = Mouser Attack!; Steel Overseer
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Robot Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Robot Token.Power = 2
+Bot1.Battlefield.Dryad Arbor.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Ruby.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

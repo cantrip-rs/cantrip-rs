@@ -1,0 +1,8 @@
+{
+  "name": "Steel Overseer",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Put a +1/+1 counter on each artifact creature you control."
+}

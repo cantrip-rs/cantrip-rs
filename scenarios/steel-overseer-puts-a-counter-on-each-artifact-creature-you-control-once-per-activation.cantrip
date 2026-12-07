@@ -1,0 +1,66 @@
+# Steel Overseer: "{T}: Put a +1/+1 counter on each artifact creature you control." (CR 602.2, 122.1, 608.2, 302.6, 205.2a).
+# Turn 1 Bot1 casts it for {2} from exactly Mox Pearl and Mox Jet (one Mox short is refused; the pool is empty right after),
+# beside Memnite (an artifact creature), Dryad Arbor (a creature that is not an artifact) and the two Moxen (artifacts that are
+# not creatures); Bot2 has its own Memnite. It is printed 1/1 and, summoning-sick, its {T} ability is refused on turn 1.
+# On turn 3 the activation puts one counter on Overseer itself and on Memnite and on nothing else: not Arbor, not a Mox, not
+# Bot2's Memnite; it is then tapped and the ability refused. On turn 5 a second activation makes two counters on each.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Steel Overseer
+Memnite
+Dryad Arbor
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Steel Overseer.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Steel Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Steel Overseer.Types = Artifact; Creature
+? Bot1.Battlefield.Steel Overseer.Subtypes = Construct
+? Bot1.Battlefield.Steel Overseer.Power = 1
+? Bot1.Battlefield.Steel Overseer.Toughness = 1
+! Bot1.Battlefield.Steel Overseer.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Steel Overseer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steel Overseer.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Steel Overseer.Power = 2
+? Bot1.Battlefield.Steel Overseer.Toughness = 2
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Dryad Arbor.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Mox Pearl.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+! Bot1.Battlefield.Steel Overseer.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Steel Overseer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Steel Overseer.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Steel Overseer.Power = 3
+Bot1.Battlefield.Steel Overseer.Toughness = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Dryad Arbor.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Pearl.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
