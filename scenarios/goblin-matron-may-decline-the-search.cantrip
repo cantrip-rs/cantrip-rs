@@ -1,0 +1,36 @@
+# Goblin Matron: "you may search". Bot1 declines: no search is made (so no shuffle, which belongs to the search), nothing is
+# taken, and the Goblin Assailant stays in the library of eleven cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Goblin Matron
+Island x3
+Goblin Assailant
+Island x10
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Matron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 11
+Bot1.Searches = 0
+Bot1.Shuffles = 0

@@ -1,0 +1,70 @@
+# Goblin Matron's "you" is the controller of the trigger, not the Matron's owner. Bot2 casts it on turn 2 and declines the search,
+# Bot1 kills it with Terminate on turn 3 and returns it from Bot2's graveyard with Animate Dead: it enters under Bot1's control, and
+# Bot1 searches Bot1's own library (the Goblin Assailant found), never Bot2's, whose Goblin Assailant stays put. (Animate Dead's
+# -1/-0 makes the Matron a 0/1.)
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Terminate
+Animate Dead
+Island
+Island x3
+Goblin Assailant
+Island x8
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Goblin Matron
+Island x4
+Goblin Assailant
+Island x8
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Goblin Matron.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Terminate.Cast(Bot2.Battlefield.Goblin Matron)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Animate Dead.Cast(Bot2.Graveyard.Goblin Matron)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Goblin Assailant)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Goblin Matron.Power = 0
+Bot2.Battlefield.Goblin Matron = (absent)
+Bot1.Hand = Goblin Assailant; Island; Island
+Bot1.Revealed = Goblin Assailant
+Bot1.Searches = 1
+Bot2.Library.Count = 9
+Bot2.Searches = 0

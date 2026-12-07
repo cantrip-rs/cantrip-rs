@@ -1,0 +1,37 @@
+# Goblin Matron finds any card with the subtype Goblin, not only one that prints it: a Changeling Wayfinder (a Shapeshifter with
+# changeling, every creature type, CR 702.73) in the library is a Goblin card (CR 205.3m), and an Elf is not.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Goblin Matron
+Island x3
+Llanowar Elves
+Changeling Wayfinder
+Island x8
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Matron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Changeling Wayfinder)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Changeling Wayfinder; Island; Island; Island
+Bot1.Revealed = Changeling Wayfinder

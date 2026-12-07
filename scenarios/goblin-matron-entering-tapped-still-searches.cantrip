@@ -1,0 +1,55 @@
+# Goblin Matron's trigger is "When this creature enters", whatever way it enters and tapped or not: Bot2 counters the cast with Force
+# of Will (no search - it never entered), then Bot1 returns it from the graveyard with Dance of the Dead, which puts it onto the
+# battlefield tapped, and its trigger finds the Goblin Assailant.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Goblin Matron
+Mox Jet
+Mox Emerald
+Dance of the Dead
+Goblin Assailant
+Island x9
+
+[Bot2 Deck]
+Force of Will
+Brainstorm
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Matron.Cast
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Stack.Goblin Matron; Ability: exile a blue card)
+Bot2.Choose(Brainstorm)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Goblin Matron
+Bot1.Hand.Dance of the Dead.Cast(Bot1.Graveyard.Goblin Matron)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Goblin Assailant)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Goblin Matron.Tapped = true
+Bot1.Hand = Goblin Assailant
+Bot1.Revealed = Goblin Assailant
+Bot1.Searches = 1

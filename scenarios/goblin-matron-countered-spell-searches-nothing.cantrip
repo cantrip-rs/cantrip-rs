@@ -1,0 +1,41 @@
+# Goblin Matron's search is an enters trigger, not a cast trigger: Bot2 counters the spell with Force of Will (alternative cost,
+# no mana) before it enters, so it never enters, nothing is searched for, and the Goblin Assailant stays in the library.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Goblin Matron
+Island x3
+Goblin Assailant
+Island x10
+
+[Bot2 Deck]
+Force of Will
+Brainstorm
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Matron.Cast
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Stack.Goblin Matron; Ability: exile a blue card)
+Bot2.Choose(Brainstorm)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Goblin Matron
+Bot1.Hand = Island; Island; Island
+Bot1.Library.Count = 11
+Bot1.Searches = 0

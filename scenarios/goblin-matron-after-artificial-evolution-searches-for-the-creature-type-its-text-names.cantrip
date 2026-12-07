@@ -1,0 +1,50 @@
+# Goblin Matron's "a Goblin card" names a creature type with a word of its text (CR 612.2): with the Matron spell on the stack
+# Artificial Evolution changes "Goblin" to "Elf" in its text, the permanent it becomes keeps the change (CR 400.7a, and
+# Artificial Evolution's ruling), so its trigger searches for an Elf card. The Goblin Assailant is refused and the Llanowar
+# Elves is found.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Goblin Matron
+Artificial Evolution
+Island
+Goblin Assailant
+Llanowar Elves
+Island x9
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Matron.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Goblin Matron)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Goblin Assailant)
+Bot1.Search(Llanowar Elves)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Llanowar Elves
+Bot1.Revealed = Llanowar Elves
+Bot1.Battlefield.Goblin Matron.Subtypes = Elf

@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Matron",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may search your library for a Goblin card, reveal that card, put it into your hand, then shuffle."
+}
