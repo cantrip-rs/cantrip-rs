@@ -1,0 +1,37 @@
+# Descendants' Path costs {2}{G}: three mana. With a Mox Emerald and a Mox Pearl in play and tapped (G and W, two mana, and no other
+# source on the battlefield) it is refused for being one mana short; with Mox Sapphire cast and tapped (G W U) it is paid exactly
+# and the pool is empty afterwards.
+
+[Bot1 Deck]
+Descendants' Path
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Forest
+Forest
+Forest
+Forest x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{G}
+! Bot1.Hand.Descendants' Path.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Descendants' Path.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Descendants' Path.Types = Enchantment
+Bot1.Mana =

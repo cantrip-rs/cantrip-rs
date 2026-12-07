@@ -1,0 +1,62 @@
+# Descendants' Path lets its controller cast the revealed card only if it is a creature card sharing a creature type with a
+# creature they control; everything else is put on the bottom of the library without a question (the ruling). Bot1 controls
+# Mons's Goblin Raiders (Goblin), Bot2 controls Memnite (Construct). Turn 3: Phyrexian Walker (Construct) shares a type only
+# with Bot2's creature, so it is not offered and goes to the bottom. Turn 5: Tarfire (Goblin, but an instant, not a creature
+# card) shares a type with Bot1's Goblin, is castable for nothing, yet is not offered either and goes to the bottom.
+
+[Bot1 Deck]
+Descendants' Path
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mons's Goblin Raiders
+Forest
+Phyrexian Walker
+Island
+Tarfire
+Forest
+Forest
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Descendants' Path.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Library = Island; Tarfire; Forest; Forest; Phyrexian Walker
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Library = Forest; Forest; Phyrexian Walker; Tarfire
+
+[Expect]
+Bot1.Library = Forest; Forest; Phyrexian Walker; Tarfire
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Tarfire = (absent)
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+Bot2.Battlefield.Memnite.Power = 1

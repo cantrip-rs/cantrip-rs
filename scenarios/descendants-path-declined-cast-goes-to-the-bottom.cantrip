@@ -1,0 +1,46 @@
+# A creature card sharing a creature type with a creature Bot1 controls is revealed by Descendants' Path, and Bot1 declines
+# to cast it: "If you don't cast it, put it on the bottom of your library" (CR 401.4), so Phyrexian Walker is under the other
+# cards, not on top and not in a graveyard or hand. The same card was offered (a positive control in
+# descendants-path-casts-a-sharing-creature-free): here the answer is no.
+
+[Bot1 Deck]
+Descendants' Path
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Forest
+Forest
+Phyrexian Walker
+Plains
+Swamp
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Descendants' Path.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Library = Plains; Swamp; Island; Phyrexian Walker
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Phyrexian Walker = (absent)
+Bot1.Hand.Phyrexian Walker = (absent)

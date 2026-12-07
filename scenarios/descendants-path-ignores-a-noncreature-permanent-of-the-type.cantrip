@@ -1,0 +1,60 @@
+# "A creature you control": Firdoch Core is an artifact with changeling (every creature type) but not a creature, so
+# Crimson Kobolds, a creature card, shares a creature type with no creature Bot1 controls (CR 205.3m: a creature type is
+# shared by two objects that have it; the card asks for a creature you control, not a permanent). Turn 3's upkeep reveals Island
+# (nothing to cast, bottom); on turn 3 Firdoch Core is cast; turn 5's upkeep reveals Crimson Kobolds, which is not offered and
+# goes to the bottom.
+
+[Bot1 Deck]
+Descendants' Path
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Firdoch Core
+Forest
+Forest
+Island
+Forest
+Crimson Kobolds
+Swamp
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Descendants' Path.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Library = Forest; Crimson Kobolds; Swamp; Swamp; Island
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Library = Swamp; Swamp; Island; Crimson Kobolds
+
+[Expect]
+Bot1.Battlefield.Firdoch Core.Power = (absent)
+Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact
+Bot1.Hand.Crimson Kobolds = (absent)
+Bot1.Battlefield.Crimson Kobolds = (absent)

@@ -1,0 +1,51 @@
+# The revealed card is shown to every player while the ability goes on (CR 701.20a), so a card that cannot be cast at all is
+# not asked about: a hidden card would be (a "you may" about it would tell the table something of it, CR 400.2). Grafdigger's Cage
+# stops spells being cast from a library, so Phyrexian Walker, a creature card sharing a type with Bot1's Memnite, is revealed at turn
+# 3's upkeep, no question is asked, and it goes to the bottom of the library.
+
+[Bot1 Deck]
+Descendants' Path
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Forest
+Grafdigger's Cage
+Phyrexian Walker
+Plains
+Swamp
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Descendants' Path.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Library = Plains; Swamp; Island; Phyrexian Walker
+
+[Expect]
+Bot1.Battlefield.Grafdigger's Cage.Types = Artifact
+Bot1.Battlefield.Phyrexian Walker = (absent)
+Bot1.Library = Plains; Swamp; Island; Phyrexian Walker

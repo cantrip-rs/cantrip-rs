@@ -1,0 +1,54 @@
+# Descendants' Path reveals the top card of its controller's library at their upkeep; a creature card that shares a creature
+# type with a creature they control may be cast for nothing (CR 608.2g, 118.9). Memnite (Construct) is on Bot1's side, Bot2's
+# upkeep (turn 2) shows "your upkeep" does not reach the opponent's turn, and on turn 3 the top card, Phyrexian Walker (Phyrexian
+# Construct), is revealed and cast free: the pool stays empty, the library loses it from the top and nothing goes to the bottom.
+
+[Bot1 Deck]
+Descendants' Path
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Forest
+Forest
+Phyrexian Walker
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Descendants' Path.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Library.Top = Phyrexian Walker
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Library.Count = 12
+Bot1.Library.Top = Forest
+Bot1.Mana =

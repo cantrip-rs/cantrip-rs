@@ -1,0 +1,46 @@
+# A changeling creature card is every creature type in every zone (CR 702.73a, 604.3), so on top of the library it shares a
+# creature type with any creature its controller controls (CR 205.3m): Three Tree Mascot (printed Shapeshifter only) is
+# revealed by Descendants' Path at Bot1's upkeep with only Memnite (Construct) on Bot1's side, is offered and is cast for
+# nothing (CR 608.2g, 118.9).
+
+[Bot1 Deck]
+Descendants' Path
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Forest
+Forest
+Three Tree Mascot
+Forest x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Descendants' Path.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Three Tree Mascot.Power = 2
+Bot1.Library.Count = 5
+Bot1.Mana =
