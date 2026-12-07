@@ -1,0 +1,101 @@
+# Gleeful Arsonist {2}{R}: Creature - Human Wizard 1/2. Whenever an opponent casts a noncreature spell, it deals damage
+# equal to its power to that player. Undying.
+# Bot1 pays it exactly (Mox Ruby for the {R}, two other Moxen for the generic mana; a cast with no red is refused with the
+# pool at W, U, B) and casts it a second time at instant timing, refused. Its controller's own noncreature spell (Mox Emerald)
+# triggers nothing. On turn 2 Bot2's creature spell (Ornithopter) triggers nothing and its noncreature spells (Mox Ruby, then
+# Lightning Bolt at Bot1) each cost Bot2 1 life; the Bolt's trigger resolves before the Bolt does (CR 603.3, 120.3).
+# Then Bot2 casts Black Lotus (1 damage) and Eerie Interference (1 damage, resolving before it); once the Interference
+# has resolved, the Arsonist's damage, from a creature, is prevented, so Bot2's Mox Jet costs nothing: damage, not life loss.
+
+[Bot1 Deck]
+Gleeful Arsonist
+Gleeful Arsonist
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Ruby
+Lightning Bolt
+Mox Jet
+Black Lotus
+Eerie Interference
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Gleeful Arsonist.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gleeful Arsonist.Cast(Spend: R, W, U)
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot2.Pass
+? Bot1.Battlefield.Gleeful Arsonist.Types = Creature
+? Bot1.Battlefield.Gleeful Arsonist.Subtypes = Human; Wizard
+? Bot1.Battlefield.Gleeful Arsonist.Supertypes = (absent)
+? Bot1.Battlefield.Gleeful Arsonist.Colors = Red
+? Bot1.Battlefield.Gleeful Arsonist.Power = 1
+? Bot1.Battlefield.Gleeful Arsonist.Toughness = 2
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+! Bot1.Hand.Gleeful Arsonist.Cast
+? Stack.Count = 2
+? Bot2.Life = 19
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Life = 18
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Eerie Interference.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 16
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Life = 16
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Life = 17
+Bot1.Battlefield.Gleeful Arsonist.Counters.PlusOnePlusOne = (absent)
