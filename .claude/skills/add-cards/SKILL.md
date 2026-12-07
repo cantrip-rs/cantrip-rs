@@ -301,7 +301,12 @@ its own code decides. The report gives that `status` output in place of a retell
    function in that function's own file (the type and the "you control"), and shows each "without the condition"
    expectation able to fail. A break that does not build is rewritten, never dropped; one called uncatchable is
    first searched for among the implemented cards (`git grep -l -i -F "<text>" -- content/mtg/cards`: an effect that
-   removes a card type, grants a keyword or changes a controller usually exists). Each sentence a scenario's header
+   removes a card type, grants a keyword or changes a controller usually exists; Firdoch Core is a noncreature with
+   every creature type, Swift Reconfiguration makes a creature stop being one, Act of Treason gives a permanent to
+   another player). An ability that reads "you", "you control" or "an opponent" from a permanent is scenario'd with
+   that permanent under another player's control; a card that counts or asks "each opponent" is scenario'd with
+   three players (the harness plays `Bot3`); the kind of every counter or mana the code names has a break (the
+   -1/-1 counter for the +1/+1). Each sentence a scenario's header
    claims has its own break, and the header is read again against the actions after the last edit. A card's choice
    of shared trigger or filter is broken to each sibling of it (`git grep -n "pub \(fn\|const\|static\) .*_dies" --
    crates/cantrip-mechanics/src/triggers.rs` lists a matcher's family: nontoken, another, you control, an opponent
