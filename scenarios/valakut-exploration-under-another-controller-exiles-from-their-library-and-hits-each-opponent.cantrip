@@ -1,0 +1,84 @@
+# Valakut Exploration in a three-player game (CR 603.2, 406.3, 109.5, 611.2a, 120.3a, 102.3). Bot1's Mountain exiles Bot1's Swamp,
+# then Harmless Offering gives Valakut Exploration to Bot2. The permission to play the Swamp was given to Bot1 as the ability
+# resolved and stays Bot1's: Bot2, the new controller, cannot play it on turn 2 with its land drop unused. "You" is its
+# controller now: on turn 2 Bot2's Mountain exiles the top card
+# of Bot2's library (a Lightning Bolt, not Bot1's) and Bot2, not Bot1, may play it - the Bolt is cast at Bot3 (17). At Bot2's end
+# step the one card still exiled with it, Bot1's Swamp, is put into its owner's graveyard (Bot1's), not the controller's, and
+# Bot2 deals 1 damage to each opponent, Bot1 (19) and Bot3 (16); Bot2 itself stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Valakut Exploration
+Harmless Offering
+Mountain
+Island
+Swamp
+Island x10
+
+[Bot2 Deck]
+Mountain x8
+Lightning Bolt
+Mountain x11
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Valakut Exploration.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Valakut Exploration)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield = Valakut Exploration
+? Exile.Count = 1
+[T2 Bot2.Main1]
+! Bot2.Exile.Swamp.Play
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Exile.Count = 2
+Bot2.Battlefield.Mountain.Activate
+Bot2.Exile.Lightning Bolt.Cast(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot3.Life = 17
+? Exile.Count = 1
+[T3 Bot3.Main1]
+? Exile.Count = 0
+? Bot1.Graveyard.Count = 3
+? Bot2.Graveyard.Count = 1
+? Bot1.Life = 19
+? Bot3.Life = 16
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Life = 19
+Bot3.Life = 16
+Bot2.Life = 20
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard.Count = 1

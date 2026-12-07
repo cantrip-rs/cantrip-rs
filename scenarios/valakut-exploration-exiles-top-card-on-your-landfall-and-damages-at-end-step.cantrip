@@ -1,0 +1,76 @@
+# Valakut Exploration on Bot1's turn 1 (CR 603.2, 406.3, 305.2b, 603.4, 120.3a). It costs {2}{R} exactly: two mana is short, and
+# Ruby, Pearl and Sapphire pay it to an empty pool. Mountain entering exiles Bot1's top card (Lightning Bolt, face up) and
+# Explore's extra land drop lets a second land enter, exiling the next (Forest). That Forest cannot be played (the land
+# drops are used up, ruling 2020-09-25). Neither card is played: at Bot1's end step both cards exiled with it are put into
+# their owner's graveyard and it deals that much damage - 2, one for each card - to Bot2 (18). Bot2's own Island entering on
+# turn 2 is not "a land you control": nothing is exiled from Bot1's library (Exile is empty).
+
+[Bot1 Deck]
+Valakut Exploration
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Explore
+Mountain
+Lightning Bolt
+Mountain
+Forest
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Valakut Exploration.Cast(; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Valakut Exploration.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+? Bot1.Exile.Lightning Bolt.Colors = Red
+? Bot1.Library.Count = 13
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Explore.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+! Bot1.Exile.Forest.Play
+[T2 Bot2.Main1]
+? Exile.Count = 0
+? Bot1.Graveyard.Count = 3
+? Bot2.Graveyard.Count = 0
+? Bot2.Life = 18
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Valakut Exploration.Types = Enchantment
+Bot1.Battlefield.Valakut Exploration.Subtypes = (absent)
+Bot1.Battlefield.Valakut Exploration.Supertypes = (absent)
+Bot1.Battlefield.Valakut Exploration.Power = (absent)
+Bot1.Battlefield.Valakut Exploration.Toughness = (absent)
+Exile.Count = 0
+Bot1.Library.Count = 10

@@ -1,0 +1,52 @@
+# Valakut Exploration on Bot1's turn 1 (CR 611.2b, 607.2a, 603.4, 305.1), ruling 2020-09-25. Mountain entering exiles a Forest, then
+# Bot1 destroys Valakut Exploration with Disenchant. It no longer triggers at Bot1's end step: the Forest is not put into the
+# graveyard and Bot2 takes no damage. The Forest "remains exiled" and is still playable on turn 3, where it is played from exile
+# as that turn's land drop (a land is played, not only cast).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Valakut Exploration
+Disenchant
+Mountain
+Island
+Forest
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Valakut Exploration.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Valakut Exploration)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Valakut Exploration = (absent)
+[T2 Bot2.Main1]
+? Exile.Count = 1
+? Bot2.Life = 20
+[T3 Bot1.Main1]
+Bot1.Exile.Forest.Play
+? Exile.Count = 0
+? Bot1.Battlefield.Forest.Types = Land
+
+[Expect]
+Bot2.Life = 20
+Exile.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Forest.Types = Land

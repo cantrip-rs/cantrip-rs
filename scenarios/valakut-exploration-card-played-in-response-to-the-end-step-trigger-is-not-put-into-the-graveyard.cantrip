@@ -1,0 +1,57 @@
+# Valakut Exploration on Bot1's turn 1 (CR 603.4, 400.7, 601.3, 120.3a), ruling 2020-09-25. Bot1's {R} is missing: Pearl, Sapphire and
+# Emerald make three mana and cannot pay {2}{R} (`Mana: short`); Ruby then pays it. Mountain entering exiles Lightning Bolt. At
+# Bot1's end step the trigger is on the stack and Bolt is still exiled with it; in response Bolt is cast from exile (the Mountain's
+# {R}), so it is no longer exiled with Valakut Exploration: when the trigger resolves nothing is put into a graveyard and no
+# damage is dealt beyond the Bolt's own 3 (Bot2 is at 17, not 16).
+
+[Bot1 Deck]
+Valakut Exploration
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mountain
+Island
+Lightning Bolt
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Valakut Exploration.Cast(; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Valakut Exploration.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T1 Bot1.End]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Exile.Count = 0
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Valakut Exploration.Types = Enchantment
