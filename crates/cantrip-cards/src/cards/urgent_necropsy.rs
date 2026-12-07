@@ -2,11 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
-/// "Target planeswalker" (CR 115.1): a planeswalker on the battlefield.
-fn planeswalker(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!(t, Target::Object(id) if targets::permanent(q, id) && q.chars(id).is(CardType::Planeswalker))
-}
-
 /// "As an additional cost to cast this spell, collect evidence X, where X is the total mana value of the permanents this
 /// spell targets" (CR 701.59a, 601.2f): worked out once the targets are announced, each permanent counted once however many
 /// of the spell's slots chose it (an artifact creature targeted as the artifact and as the creature), at its mana value now.
@@ -31,7 +26,7 @@ pub static CARD: CardDef = CardDef {
             targets::ARTIFACT.between(0, 1),
             targets::CREATURE.between(0, 1),
             targets::ENCHANTMENT.between(0, 1),
-            target(planeswalker).between(0, 1),
+            targets::PLANESWALKER.between(0, 1),
         ],
         destroy_each,
     ),
