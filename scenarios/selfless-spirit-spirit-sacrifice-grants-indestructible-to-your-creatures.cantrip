@@ -1,0 +1,94 @@
+# Selfless Spirit {1}{W}, Flying: "Sacrifice this creature: Creatures you control gain indestructible until end of turn." Its cost has
+# no tap symbol, so it is activated the turn the Spirit enters (CR 302.6), and at instant speed (CR 117.1b): in response to Bot2's
+# Terminate on Savannah Lions. The Spirit is sacrificed as its cost, paid on activation (CR 602.1a, 601.2h), so it is not among the
+# creatures; the creatures are those Bot1 controls as the ability resolves (CR 611.2c): Savannah Lions gains indestructible and survives
+# Terminate (CR 702.12b), Bot2's Ornithopter does not gain it, and Zephyr Sprite, cast after the ability resolved, does not either and
+# dies to Terminate. "Until end of turn" (CR 611.2a): on Bot2's next turn the Lions no longer has it and a Terminate destroys it.
+
+[Bot1 Deck]
+Selfless Spirit
+Savannah Lions
+Zephyr Sprite
+Mox Pearl
+Mox Sapphire
+Plains
+Island
+Plains x20
+
+[Bot2 Deck]
+Terminate x3
+Mox Jet x2
+Mox Ruby
+Ornithopter
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Selfless Spirit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Selfless Spirit.Keywords = Flying
+Bot1.Pass
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Battlefield.Selfless Spirit.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Selfless Spirit = (absent)
+? Bot1.Battlefield.Savannah Lions.Keywords = Indestructible
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Savannah Lions.Keywords = Indestructible
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Zephyr Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zephyr Sprite.Keywords = Flying
+Bot1.Pass
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Zephyr Sprite)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Savannah Lions.Keywords = Indestructible
+? Bot1.Battlefield.Zephyr Sprite = (absent)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Savannah Lions.Keywords = Indestructible
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Savannah Lions; Zephyr Sprite; Selfless Spirit

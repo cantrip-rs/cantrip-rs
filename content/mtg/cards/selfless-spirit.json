@@ -1,0 +1,11 @@
+{
+  "name": "Selfless Spirit",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Spirit Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nSacrifice this creature: Creatures you control gain indestructible until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
