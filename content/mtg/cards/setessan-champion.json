@@ -1,0 +1,8 @@
+{
+  "name": "Setessan Champion",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Warrior",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Constellation — Whenever an enchantment you control enters, put a +1/+1 counter on this creature and draw a card."
+}

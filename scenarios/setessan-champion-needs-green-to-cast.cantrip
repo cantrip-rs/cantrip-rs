@@ -1,0 +1,44 @@
+# Setessan Champion costs {2}{G}: three Moxen of white, red and blue pay the three mana but not the green symbol, so the cast
+# is refused (Mana: short) until Mox Emerald is tapped too, and then it is offered and made. Champion itself is not an
+# enchantment, so its own entering puts no counter on it and draws nothing (Constellation, CR 603.6a): it is 1/3 and the
+# hand is the two Islands still in it, with no card drawn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Setessan Champion
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Setessan Champion.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Setessan Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Setessan Champion.Power = 1
+? Bot1.Battlefield.Setessan Champion.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Setessan Champion.Power = 1
+Bot1.Battlefield.Setessan Champion.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand = Island; Island

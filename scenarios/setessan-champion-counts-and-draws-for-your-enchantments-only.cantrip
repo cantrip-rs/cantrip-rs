@@ -1,0 +1,87 @@
+# Setessan Champion: "Whenever an enchantment you control enters, put a +1/+1 counter on this creature and draw a card."
+# Turn 1: Champion is cast (not an enchantment: nothing), then Mox Emerald (an artifact, not an enchantment: nothing; library
+# stays 21), then Flood (an enchantment): one +1/+1 counter and one card (library 20; Champion 2/4), which is Fang of Shigeki,
+# cast next: an enchantment creature (the 2020-01-24 ruling), so another counter and card (3/5, library 19), then Holy Strength
+# (an Aura) on Fang: a third (4/6, library 18). Turn 2: Bot2 casts its own Flood, an enchantment an opponent controls, and
+# nothing happens to the Champion or Bot1's library (the "you control" half).
+# Constellation is an ability word with no rules meaning (CR 207.2c); the trigger is CR 603.6a.
+
+[Bot1 Deck]
+Black Lotus
+Setessan Champion
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Flood
+Holy Strength
+Fang of Shigeki
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Flood
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Setessan Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 21
+? Bot1.Battlefield.Setessan Champion.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 20
+? Bot1.Battlefield.Setessan Champion.Power = 2
+? Bot1.Battlefield.Setessan Champion.Toughness = 4
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fang of Shigeki.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 19
+? Bot1.Battlefield.Setessan Champion.Power = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Fang of Shigeki)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 18
+? Bot1.Battlefield.Setessan Champion.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Setessan Champion.Power = 4
+Bot1.Battlefield.Setessan Champion.Toughness = 6
+Bot1.Battlefield.Setessan Champion.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Fang of Shigeki.Power = 2
+Bot1.Hand = Island; Island
+Bot1.Library.Count = 18

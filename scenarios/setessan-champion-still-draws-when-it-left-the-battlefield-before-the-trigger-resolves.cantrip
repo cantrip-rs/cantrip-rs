@@ -1,0 +1,49 @@
+# Setessan Champion, official ruling (2020-01-24): "If Setessan Champion leaves the battlefield after its ability has
+# triggered, you still draw a card even though you won't put a +1/+1 counter on Setessan Champion." Bot1 casts Flood, the
+# trigger is on the stack (? Stack.Count = 1), and Bot1 kills its own 1/3 Champion in response with Lightning Bolt. The trigger
+# then resolves: Bot1 draws (library 20 to 19) and no counter goes on the Champion, which stays in the graveyard as the new
+# object the rules make of a card that moved (CR 400.7), so nothing is put on a different object.
+
+[Bot1 Deck]
+Black Lotus
+Setessan Champion
+Mox Ruby
+Mox Sapphire
+Flood
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Setessan Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Setessan Champion)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Setessan Champion = (absent)
+? Stack.Count = 1
+? Bot1.Library.Count = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 19
+Bot1.Graveyard = Setessan Champion; Lightning Bolt; Black Lotus
+Bot1.Battlefield.Flood.Tapped = False

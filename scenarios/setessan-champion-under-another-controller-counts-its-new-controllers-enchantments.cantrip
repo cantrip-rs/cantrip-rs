@@ -1,0 +1,49 @@
+# Setessan Champion's "an enchantment you control" reads its controller as the trigger event happens: Bot1 casts Champion on
+# turn 1; on turn 2 Bot2 takes it with Act of Treason and casts its own Flood. Bot2 now controls both the Champion and the
+# enchantment, so the Champion triggers: it gets a +1/+1 counter (2/4) and Bot2 draws a card (library 21 after its
+# turn draw, 20 after this one), while Bot1's library stays 20. The Champion is Bot1's card but the ability is Bot2's (CR 603.3a, 603.6a).
+
+[Bot1 Deck]
+Black Lotus
+Setessan Champion
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Act of Treason
+Flood
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Setessan Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Setessan Champion)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Setessan Champion.Power = 1
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Setessan Champion.Power = 2
+Bot2.Battlefield.Setessan Champion.Toughness = 4
+Bot2.Battlefield.Setessan Champion.Counters.PlusOnePlusOne = 1
+Bot1.Library.Count = 20
+Bot2.Library.Count = 20

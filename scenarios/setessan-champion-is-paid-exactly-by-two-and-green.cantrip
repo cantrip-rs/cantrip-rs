@@ -1,0 +1,39 @@
+# Setessan Champion costs {2}{G} exactly: Black Lotus tapped for three green pays it and the pool is empty after the cast
+# (one mana too much would leave some; the cost is three, not four). Before that, Mox Emerald and Mox Pearl alone (green and
+# white, two mana in all) cannot pay the generic part: refused with Mana: short, with the Lotus still in hand so that no
+# other source is missed; they stay untapped, the pool paying the cast.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Setessan Champion
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Setessan Champion.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Setessan Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Mox Emerald.Tapped = False
+Bot1.Battlefield.Mox Pearl.Tapped = False
+Bot1.Battlefield.Setessan Champion.Toughness = 3
+Bot1.Battlefield.Setessan Champion.Types = Creature
+Bot1.Battlefield.Setessan Champion.Subtypes = Human; Warrior
