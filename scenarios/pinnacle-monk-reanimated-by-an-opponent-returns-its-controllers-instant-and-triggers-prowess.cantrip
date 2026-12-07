@@ -1,0 +1,74 @@
+# "Your graveyard" in Pinnacle Monk's enters trigger is its controller's, not its owner's (CR 603.3a), and the trigger works when it
+# enters without being cast. Bot1 Bolts Bot2 on turn 1 (its Lightning Bolt is in Bot1's graveyard); Bot2 Entombs its own Monk on
+# turn 2 (its Entomb, an instant, is in Bot2's graveyard). Turn 3 Bot1 Necromancies the Monk onto the battlefield under its control
+# (CR 110.2): Bot1's Bolt returns to Bot1's hand, and Bot2's Entomb stays in Bot2's graveyard. Then Bot1 casts the Bolt (a noncreature
+# spell) and prowess (CR 702.108a) makes the 2/2 a 3/3 until end of turn; putting the Monk onto the battlefield was no spell, so
+# it was a 2/2 before.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Necromancy
+Lightning Bolt
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island x7
+Pinnacle Monk
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Pinnacle Monk)
+? Bot2.Graveyard = Entomb; Pinnacle Monk
+? Bot1.Graveyard = Lightning Bolt
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Necromancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Island; Island; Lightning Bolt
+? Bot2.Graveyard = Entomb
+? Bot1.Battlefield.Pinnacle Monk.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pinnacle Monk.Power = 3
+? Bot1.Battlefield.Pinnacle Monk.Toughness = 3
+
+[Expect]
+Bot1.Hand = Island; Island
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard = Entomb
+Bot2.Life = 14
+Bot1.Battlefield.Pinnacle Monk.Power = 3
+Bot1.Battlefield.Pinnacle Monk.Toughness = 3

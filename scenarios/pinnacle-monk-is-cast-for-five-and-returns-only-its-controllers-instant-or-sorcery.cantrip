@@ -1,0 +1,82 @@
+# Pinnacle Monk ({3}{R}{R}, 2/2 Djinn Monk): "When this creature enters, return target instant or sorcery card from your graveyard to
+# your hand." (CR 603.6a, 115.1). Bot1's graveyard holds its Flame Lash (an instant of mana value 4, cast turn 1) and its Mox
+# Emerald (an artifact Bot2 Shattered on turn 2, so not an instant or sorcery); Bot2's graveyard holds its Shatter (a sorcery, not
+# in Bot1's graveyard). Turn 3 Bot1 taps exactly five sources (Ruby, Jet, Sapphire and two Mountains: {U}{B}{R}{R}{R}) and casts the
+# Monk: the pool is empty after paying exactly {3}{R}{R}. The Flame Lash is the one legal target, so no target is asked
+# (`! Bot1.Target`: with the Emerald or Shatter legal too it would be); it returns, and the Emerald and Bot2's Shatter stay put.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mountain
+Flame Lash
+Pinnacle Monk
+Mountain
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Shatter
+Island x4
+Mountain x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Flame Lash.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Emerald)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Mox Emerald; Flame Lash
+? Bot2.Life = 16
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Bot1.Mana = {U}{B}{R}{R}{R}
+Bot1.Hand.Pinnacle Monk.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Flame Lash
+
+[Expect]
+Bot1.Hand = Flame Lash
+Bot1.Graveyard = Mox Emerald
+Bot2.Graveyard = Shatter
+Bot1.Battlefield.Pinnacle Monk.Types = Creature
+Bot1.Battlefield.Pinnacle Monk.Subtypes = Djinn; Monk
+Bot1.Battlefield.Pinnacle Monk.Supertypes = (absent)
+Bot1.Battlefield.Pinnacle Monk.Power = 2
+Bot1.Battlefield.Pinnacle Monk.Toughness = 2
+Bot1.Battlefield.Pinnacle Monk.ManaValue = 5
+Bot1.Battlefield.Pinnacle Monk.Colors = Red

@@ -1,0 +1,14 @@
+{
+  "name": "Pinnacle Monk",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Djinn Monk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nWhen this creature enters, return target instant or sorcery card from your graveyard to your hand.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Mystic Peak",
+    "type": "Land",
+    "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {R}."
+  }
+}
