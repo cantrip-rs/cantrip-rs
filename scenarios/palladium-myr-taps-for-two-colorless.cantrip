@@ -1,0 +1,47 @@
+# Palladium Myr {3}: Artifact Creature - Myr, 2/2, "{T}: Add {C}{C}." Its cost is {3}: two Moxen are one short
+# (refused with Mana: short, then offered with the third), three pay it exactly and leave the pool empty. As a
+# creature it cannot use its {T} ability the turn it came under Bot1's control (CR 302.6, 602.5a); on Bot1's
+# next turn tapping it adds exactly {C}{C} (CR 605.1a, 106.3), checked at once, before any step ends.
+# The Myr is the only mana source then, so the {C}{C} in the pool is its own.
+
+[Bot1 Deck]
+Palladium Myr
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Palladium Myr.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Palladium Myr.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Palladium Myr.Power = 2
+? Bot1.Battlefield.Palladium Myr.Toughness = 2
+? Bot1.Battlefield.Palladium Myr.Types = Artifact; Creature
+? Bot1.Battlefield.Palladium Myr.Subtypes = Myr
+! Bot1.Battlefield.Palladium Myr.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Palladium Myr.Activate
+? Bot1.Mana = {C}{C}
+? Bot1.Battlefield.Palladium Myr.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Palladium Myr.Tapped = true
+Bot1.Mana = {C}{C}

@@ -1,0 +1,8 @@
+{
+  "name": "Palladium Myr",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Myr",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Add {C}{C}."
+}
