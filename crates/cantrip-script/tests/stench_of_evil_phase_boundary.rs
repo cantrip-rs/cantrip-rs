@@ -21,7 +21,8 @@ fn phased_jihad_triggers_before_stench_payment() {
         .replace("Assassin's Trophy\n", "Black Lotus\nStench of Evil\n")
         .replace("Bot1.Battlefield.Swamp.Activate\nBot1.Battlefield.Forest.Activate\nBot1.Hand.Assassin's Trophy.Cast(Bot2.Battlefield.Stench Test Oubliette)\nBot2.Accept\nBot2.Search(Forest)",
             "Bot1.Hand.Black Lotus.Cast\nBot1.Battlefield.Black Lotus.Activate(Color: Black)\nBot1.Battlefield.Swamp.Activate\nBot1.Hand.Stench of Evil.Cast\n[Handover Bot2.Decline]");
-    let text = text.split("[Expect]").next().unwrap();
+    // The script ends at the handover: the scenario's closing step label after it would never be played.
+    let text = text.split("[T15 Bot1.Main2]").next().unwrap();
     let result = run_on(&GameScript::parse(text, "stench phase boundary").unwrap(), table).map_err(|e| e.report).unwrap();
     assert!(matches!(result.game.pending().map(|r| &r.kind), Some(RequestKind::UnlessPays { .. })));
     assert!(result.game.state.triggers.iter().any(|t| result.game.name(t.source) == "Jihad"),

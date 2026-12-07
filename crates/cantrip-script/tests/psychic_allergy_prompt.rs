@@ -77,8 +77,12 @@ Bot1.Modes(Mountain)
     let game = run(&script).map_err(|f| f.report).unwrap().game;
     let request = game.pending().expect("payment question");
     let RequestKind::UnlessPays { question, options, .. } = &request.kind else { panic!("expected payment question") };
-    assert_eq!(question.ask, format!("sacrifice two {}, or destroy {{subject}}?", if land == "Plains" { "Plains".to_owned() } else { format!("{land}s") }));
-    assert_eq!(question.yes, format!("Sacrifice two {}", if land == "Plains" { "Plains".to_owned() } else { format!("{land}s") }));
+    // The question is written once, in the card's printed words; the core captures the words of the text asking it
+    // (`Request::words`, CR 612.1) and every reader says the question through them (#3736).
+    assert_eq!(question.ask, "sacrifice two Islands, or destroy {subject}?");
+    assert_eq!(question.yes, "Sacrifice two Islands");
+    let changed = match land { "Mountain" => Subtype::Mountain, "Plains" => Subtype::Plains, "Swamp" => Subtype::Swamp, _ => Subtype::Forest };
+    assert_eq!(request.words().subtype(Subtype::Island), changed, "the question is asked in the changed words: {land}");
     assert!(options.iter().any(|o| o.kind == ActionKind::PayCost));
     assert!(options.iter().any(|o| o.kind == ActionKind::DeclineCost));
     }
