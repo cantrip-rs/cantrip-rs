@@ -1,0 +1,6 @@
+{
+  "name": "Spiteful Visions",
+  "manaCost": "{2}{B/R}{B/R}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each player's draw step, that player draws an additional card.\nWhenever a player draws a card, this enchantment deals 1 damage to that player."
+}

@@ -1,0 +1,42 @@
+# Spiteful Visions in play from turn 1: in each player's draw step that player draws an extra card (here Bot2's turn 2,
+# then Bot1's turn 3), and every card drawn - the turn's own and the additional one - deals 1 damage to that player, so
+# each takes 2 in their own draw step and the other player takes nothing. Bot1 skips the draw of the first turn and
+# casts it after (CR 103.8a), so it has dealt nothing by turn 2. CR 121.1, 504.1, 120.3, 603.2.
+# Spiteful Visions {2}{B/R}{B/R}: Enchantment
+#   At the beginning of each player's draw step, that player draws an additional card.
+#   Whenever a player draws a card, this enchantment deals 1 damage to that player.
+
+[Bot1 Deck]
+Spiteful Visions
+Black Lotus
+Mox Pearl
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spiteful Visions.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot2.Life = 20
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+? Bot2.Hand.Count = 9
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+? Bot1.Life = 18
+? Bot1.Hand.Count = 6
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
