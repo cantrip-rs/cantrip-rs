@@ -1,0 +1,51 @@
+# Papalymo Totolymo's trigger is damage that Papalymo deals, not life loss (CR 120.3, 120.3a): with Spirit Link on it, each point it deals to an
+# opponent gains Spirit Link's controller that much life. Bot1 casts Spirit Link on Papalymo (that cast's trigger resolves first, before the Aura is
+# attached: Bot2 20 -> 19, Bot1 20 -> 21), then Mox Ruby; Bot2 counters Mox Ruby with Pact of Negation above the trigger, and the trigger still
+# resolves after it (the ruling: it resolves even if the spell that caused it to trigger is countered): Bot2 19 -> 18, Bot1 gains 1 and Spirit
+# Link's 1, 21 -> 23. Life loss in its place would leave Bot1 at 22.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Papalymo Totolymo
+Plains
+Spirit Link
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Pact of Negation
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Papalymo Totolymo.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Spirit Link.Cast(Bot1.Battlefield.Papalymo Totolymo)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Life = 21
+? Bot2.Life = 19
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Pact of Negation.Cast(Stack.Mox Ruby)
+? Stack = Pact of Negation; Papalymo Totolymo; Mox Ruby
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Mox Ruby
+? Bot1.Life = 21
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 18
+Bot1.Graveyard = Mox Ruby
+Bot2.Graveyard = Pact of Negation

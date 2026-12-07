@@ -1,0 +1,8 @@
+{
+  "name": "Papalymo Totolymo",
+  "manaCost": "{W}{B}",
+  "type": "Legendary Creature — Dwarf Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a noncreature spell, Papalymo Totolymo deals 1 damage to each opponent and you gain 1 life.\n{4}, {T}, Sacrifice Papalymo Totolymo: Each opponent who lost life this turn sacrifices a creature with the greatest power among creatures they control."
+}

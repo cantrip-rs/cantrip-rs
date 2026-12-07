@@ -1,0 +1,78 @@
+# Papalymo Totolymo's {4}, {T}, Sacrifice ability has no timing restriction, so Bot1 activates it on Bot2's turn 5 (CR 117.1b: an activated ability may be activated any time its controller has priority; Papalymo has
+# been under Bot1's control since before turn 4 began). Bot2 had lost no life this turn when the ability was activated; it loses 1 in response, by tapping its own City of Brass (its trigger resolves first), and the opponents who lost life are read as the ability resolves, so Bot2 is one of them. Bot3 loses none that turn (both lost 2 on turn 1 to Papalymo's trigger on Mox Ruby and Mox Emerald, which must not count): only Bot2 sacrifices, and what it sacrifices is its creature with the greatest power -
+# the Memnite (power 1), not the Ornithopter (power 0) - while Bot3's Memnite stays. Mox Pearl pays {W}{B}: with only the {W} in the pool the cast is refused (the {B} symbol is pinned), {W}{B} then pays it exactly.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Papalymo Totolymo
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+City of Brass
+Mountain x20
+
+[Bot3 Deck]
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Papalymo Totolymo.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Papalymo Totolymo.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.City of Brass.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Papalymo Totolymo.Activate
+? Bot1.Mana =
+Bot1.Pass
+? Bot2.Life = 18
+Bot2.Battlefield.City of Brass.Activate(Color: R)
+? Stack = City of Brass; Papalymo Totolymo
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 17
+? Bot2.Battlefield = City of Brass; Memnite; Ornithopter
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 18
+Bot1.Graveyard = Papalymo Totolymo
+Bot2.Battlefield = City of Brass; Ornithopter
+Bot2.Graveyard = Memnite
+Bot3.Battlefield = Memnite
+Bot3.Graveyard =

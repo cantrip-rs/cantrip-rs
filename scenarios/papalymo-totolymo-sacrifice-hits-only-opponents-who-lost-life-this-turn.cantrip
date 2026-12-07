@@ -1,0 +1,99 @@
+# Papalymo Totolymo's "{4}, {T}, Sacrifice": each opponent who lost life THIS turn sacrifices a creature with the greatest power among creatures they control (CR 119.3, 701.21a, 101.4). Three
+# players. On turn 1 Papalymo's trigger on Crash Through (a sorcery) drains both opponents (Bot2 and Bot3 to 19): an earlier turn, which must not count. On turn 4 only Bot2 loses life (Bot1's Memnite hits it
+# for 1, to 18): Bot2 sacrifices one of its Memnite and Llanowar Elves (both power 1, the Ornithopter at power 0 refused), Bot3 keeps its lone greatest creature, Memnite. The cost is {4} generic:
+# three Moxen are refused (short), the fourth source - a City of Brass played after the refusal - pays it exactly, the pool left empty. Bot1 lost life this turn too (City of Brass's damage trigger, put on the stack above the ability the City helped pay for, CR 603.3b, and so resolved before it), yet as the controller
+# it sacrifices nothing - its Memnite stays: only opponents sacrifice.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Papalymo Totolymo
+Memnite
+Crash Through
+City of Brass
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Emerald
+Llanowar Elves
+Mountain x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Papalymo Totolymo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crash Through.Cast
+Bot1.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Papalymo Totolymo.Activate(Mana: short)
+Bot1.Hand.City of Brass.Play
+Bot1.Battlefield.Papalymo Totolymo.Activate
+Bot1.Battlefield.City of Brass.Activate(Color: R)
+? Stack = City of Brass; Papalymo Totolymo
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Ornithopter)
+Bot2.Choose(Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 18
+Bot3.Life = 19
+Bot1.Graveyard = Papalymo Totolymo; Crash Through
+Bot2.Battlefield = Llanowar Elves; Mox Emerald; Ornithopter
+Bot2.Graveyard = Memnite
+Bot3.Battlefield = Memnite; Ornithopter
+Bot3.Graveyard =
