@@ -1,0 +1,91 @@
+# Rosie Cotton of South Lane {2}{W}, Legendary Creature - Halfling Peasant 1/1: "When Rosie Cotton enters, create a Food token."
+# and "Whenever you create a token, put a +1/+1 counter on target creature you control other than Rosie Cotton."
+# Turn 1: with four Moxen out and none of them white Rosie is refused (Mana: short), the right mana is then there (Mox Pearl)
+# and Fugitive Wizard is cast. Bot2 gets a Dwarven Trader. Turn 3 Muck Rats is cast, then Rosie for exactly {2}{W} (Pearl,
+# Ruby, Emerald: pool empty after, Sapphire left untapped). Her own enters trigger makes the Food, and the Food sets
+# off her second ability while she is on the battlefield (CR 701.7a, 603.2): Rosie herself, Bot2's Dwarven Trader and the
+# Food (no creature) are refused as its target beside Fugitive Wizard and Muck Rats (CR 115.1); the Wizard gets one +1/+1
+# counter, Rosie and the Rats none (CR 122.1a). On turn 5 the Food is used: {2}, {T}, sacrifice it: gain 3 life.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Fugitive Wizard
+Rosie Cotton of South Lane
+Muck Rats
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Dwarven Trader
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Rosie Cotton of South Lane.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dwarven Trader.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Muck Rats.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rosie Cotton of South Lane.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Food Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+? Bot1.Battlefield.Food Token.Subtypes = Food
+! Bot1.Target(Rosie Cotton of South Lane)
+! Bot1.Target(Bot2.Battlefield.Dwarven Trader)
+! Bot1.Target(Food Token)
+Bot1.Target(Fugitive Wizard)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Food Token.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+
+[Expect]
+Bot1.Battlefield.Fugitive Wizard.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Fugitive Wizard.Power = 2
+Bot1.Battlefield.Rosie Cotton of South Lane.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Muck Rats.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Dwarven Trader.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Rosie Cotton of South Lane.Power = 1
+Bot1.Battlefield.Rosie Cotton of South Lane.Toughness = 1
+Bot1.Battlefield.Rosie Cotton of South Lane.Supertypes = Legendary
+Bot1.Battlefield.Rosie Cotton of South Lane.Subtypes = Halfling; Peasant
+Bot1.Battlefield.Food Token = (absent)

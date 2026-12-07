@@ -1,0 +1,57 @@
+# Rosie Cotton of South Lane: "Whenever you create a token, put a +1/+1 counter on target creature you control other than
+# Rosie Cotton." Eager Cadet is the only legal target of the trigger her Food sets off. With the trigger on the stack Bot2
+# Lightning Bolts the Cadet: the target is gone as it would resolve, so the ability does not resolve (CR 608.2b) and
+# no counter goes on Rosie, the only other creature.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Eager Cadet
+Rosie Cotton of South Lane
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Eager Cadet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rosie Cotton of South Lane.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Eager Cadet)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Eager Cadet = (absent)
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Rosie Cotton of South Lane.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Rosie Cotton of South Lane.Power = 1

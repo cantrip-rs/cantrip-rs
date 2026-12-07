@@ -1,0 +1,97 @@
+# Rosie Cotton of South Lane: "Whenever you create a token, put a +1/+1 counter on target creature you control other
+# than Rosie Cotton." Rosie is cast alone on turn 1 (Pearl, Jet, Emerald): her own Food is a token but no creature of
+# Bot1's other than Rosie is there, so there is no legal target and nothing goes on the stack (CR 603.3d). Bot1's Dragon
+# Fodder on turn 3 makes two Goblin tokens at once: one trigger for each token (CR 603.2c; the ruling), two on the
+# stack, the tokens being legal targets themselves once on the battlefield, each Goblin takes one counter (and Rosie
+# none). Bot2's Dragon Fodder on turn 4, with Bot1's Goblins there to be targeted, makes two tokens that Bot2 creates:
+# nothing (CR 111.2). Hunted Bonebrute on turn 5, Bot1's own spell, has Bot2 create two Dog tokens: nothing for Bot1
+# (CR 111.2). Each "nothing" is read after one more pass, which only a priority answers (CR 117.3d), so a trigger still
+# being ordered or targeted (CR 603.3b, 603.3d) cannot pass for none.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Rosie Cotton of South Lane
+Dragon Fodder
+Hunted Bonebrute
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Dragon Fodder
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rosie Cotton of South Lane.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Fodder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Goblin Token#1)
+Bot1.Target(Goblin Token#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Dragon Fodder.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Count = 4
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hunted Bonebrute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 6
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goblin Token#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Rosie Cotton of South Lane.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Hunted Bonebrute.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Goblin Token#1.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Dog Token#1.Counters.PlusOnePlusOne = (absent)
