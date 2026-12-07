@@ -17,9 +17,9 @@ fn mill_then_may_sacrifice(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 }
 
 /// "Another target permanent card in your graveyard": the land just sacrificed, which the ability's source became (CR 400.7), is
-/// not another card.
+/// not another card, nor is any other card of it if it was a merged permanent (CR 730.3c).
 fn another_permanent_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::permanent_card_in_your_graveyard(q, asker, t) && Some(t) != q.obj(asker.source).became.map(Target::Object)
+    targets::another_card_in_your_graveyard(q, asker, t, &targets::PERMANENT_CARD_TYPES)
 }
 
 pub static CARD: CardDef = CardDef {

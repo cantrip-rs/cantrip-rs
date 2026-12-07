@@ -1663,6 +1663,25 @@ pub fn card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target, types: &[
     }
 }
 
+/// "Another target [type] card from your graveyard" (CR 115.1, 109.5, 603.3a): `card_in_your_graveyard` ("your" is the controller
+/// of the ability) other than the source and every card the source became when it left the battlefield (CR 400.7e): a merged
+/// permanent becomes each of its component cards, and an effect that finds them finds all of them (CR 730.3c). Myr Retriever,
+/// Junk Diver and Workshop Assistant print it with artifact cards, Cavalier of Thorns with any card, Morcant's Loyalist with
+/// Elf cards, Jackdaw Savior with creature cards and Eden, Seat of the Sanctum with permanent cards.
+pub fn another_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target, types: &[CardType]) -> bool {
+    card_in_your_graveyard(q, asker, t, types)
+        && t != Target::Object(asker.source)
+        && matches!(t, Target::Object(id) if !q.found_all_after_move(asker.source).contains(&id))
+}
+
+/// "Another target artifact card from your graveyard" (CR 115.1, 400.7e, 730.3c): Myr Retriever, Junk Diver and Workshop Assistant
+/// print it.
+pub const ANOTHER_ARTIFACT_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(another_artifact_card_in_your_graveyard);
+
+fn another_artifact_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    another_card_in_your_graveyard(q, asker, t, &[CardType::Artifact])
+}
+
 /// "Target artifact card from your graveyard" (CR 115.1, 404.1): Argivian Archaeologist,
 /// Call Damage Control, Daretti, Scrap Savant, Does Machines, Emry and Brilliance Unleashed use the same restriction.
 fn artifact_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -1893,7 +1912,7 @@ fn creature_card_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Targe
 pub const CREATURE_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_in_your_graveyard_filter);
 
 fn another_creature_card_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    creature_card_in_your_graveyard_filter(q, asker, t) && t != Target::Object(asker.source)
+    another_card_in_your_graveyard(q, asker, t, &[CardType::Creature])
 }
 
 /// "Another target creature card from your graveyard" (CR 115.1, 601.2c): a creature card in your graveyard other than the

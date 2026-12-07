@@ -7,8 +7,8 @@ use cantrip_oracle as oracle;
 /// card itself (the new object it became, CR 400.7, in that graveyard as the trigger is put on the stack - every card of it, if it
 /// was a merged permanent, CR 730.3c). "Elf" is a word of this card's text (CR 612).
 fn another_elf_card_in_your_graveyard(q: &dyn Query, me: &Asker, t: Target) -> bool {
-    targets::card_in_your_graveyard(q, me, t, &[])
-        && matches!(t, Target::Object(id) if !q.found_all_after_move(me.source).contains(&id) && q.chars(id).has_subtype(q.words(me.source).subtype(Subtype::Elf)))
+    targets::another_card_in_your_graveyard(q, me, t, &[])
+        && matches!(t, Target::Object(id) if q.chars(id).has_subtype(q.words(me.source).subtype(Subtype::Elf)))
 }
 
 /// "When this creature dies, return another target Elf card from your graveyard to your hand." (CR 400.7: it becomes a new

@@ -1,0 +1,58 @@
+# Eden, Seat of the Sanctum: "{5}, {T}: Mill two cards. Then you may sacrifice this land. When you do, return another target permanent card from your graveyard to your hand."
+# Eden, animated by a bargained Brave the Wilds and mutated with Cubwarden put under it, is sacrificed to its own ability. Both cards go to the graveyard (CR 730.3); "another" must leave out
+# every new object the merged permanent became (CR 400.7e, 730.3c), so Cubwarden's card is refused as well as Eden's, and the Mox Jet is returned.
+
+[Bot1 Deck]
+Eden, Seat of the Sanctum
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Brave the Wilds
+Cubwarden
+Plains
+Black Lotus x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Eden, Seat of the Sanctum.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Brave the Wilds.Cast
+Bot1.Modes(Bargain:)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Choose(Mox Jet)
+Bot1.Search(Plains)
+? Bot1.Battlefield.Eden, Seat of the Sanctum.Types = Land; Creature
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{W}
+Bot1.Hand.Cubwarden.Cast(Bot1.Battlefield.Eden, Seat of the Sanctum; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Pass
+? Bot1.Battlefield.Eden, Seat of the Sanctum.Keywords = Haste; Lifelink; Mutate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Eden, Seat of the Sanctum.Activate(Ability: #2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Graveyard.Cubwarden.Power = 3
+! Bot1.Target(Graveyard.Cubwarden)
+! Bot1.Target(Graveyard.Eden, Seat of the Sanctum)
+Bot1.Target(Graveyard.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Mox Jet
+Bot1.Graveyard.Cubwarden.Power = 3

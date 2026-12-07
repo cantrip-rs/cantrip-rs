@@ -17,8 +17,7 @@ fn this_or_another_flying_creature_you_control_dies(q: &dyn Query, me: &Asker, e
 /// graveyard whose mana value is less than that of the creature that died, as it last existed. "Another" excludes the card the
 /// dying source became (CR 400.7): a copy's mana value (CR 707.2) can exceed that of its own card, so "lesser" does not.
 fn creature_card_with_lesser_mana_value_in_your_graveyard(q: &dyn Query, me: &Asker, t: Target) -> bool {
-    targets::card_in_your_graveyard(q, me, t, &[CardType::Creature])
-        && matches!(t, Target::Object(id) if !q.found_all_after_move(me.source).contains(&id))
+    targets::another_card_in_your_graveyard(q, me, t, &[CardType::Creature])
         && matches!((t, q.event_subject()), (Target::Object(id), Target::Object(dead)) if q.mana_value(id) < q.mana_value(dead))
 }
 

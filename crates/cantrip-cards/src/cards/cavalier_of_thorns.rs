@@ -16,7 +16,7 @@ fn reveal_five(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// as the new object it became (CR 400.7) when the trigger is put on the stack - every card, if it was a merged permanent
 /// (CR 730.3c).
 fn another_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::card_in_your_graveyard(q, asker, t, &[]) && matches!(t, Target::Object(id) if !q.found_all_after_move(asker.source).contains(&id))
+    targets::another_card_in_your_graveyard(q, asker, t, &[])
 }
 
 /// "When this creature dies, you may exile it. If you do, put another target card from your graveyard on top of your
