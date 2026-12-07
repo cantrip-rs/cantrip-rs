@@ -1,0 +1,89 @@
+# In the Darkness Bind Them, chapter IV: a target that changes controllers before the ability resolves is no longer a legal
+# target (it is no longer a creature "that player controls"), and an ability whose every chosen target is illegal does not
+# resolve at all (CR 608.2b): nothing is taken and the Ring does not tempt (rulings 2023-06-16). On turn 7 Bot1 targets Bot2's
+# Grizzly Bears, then takes them first with Caught Red-Handed in response; chapter IV then leaves the stack with Bot1 tempted
+# three times still (the three Wraiths' temptations), and the Saga is sacrificed once it has (CR 714.4).
+
+[Bot1 Deck]
+In the Darkness Bind Them
+Caught Red-Handed
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.In the Darkness Bind Them.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token#2)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token#3)
+? Bot1.RingTempted = 3
+[T7 Bot1.Main1]
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Caught Red-Handed.Cast(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Grizzly Bears.Keywords = CantBlock; Haste; Menace
+? Bot1.Battlefield.In the Darkness Bind Them.Counters.Lore = 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.RingTempted = 3
+? Bot1.Battlefield.In the Darkness Bind Them = (absent)
+
+[Expect]
+Bot1.RingTempted = 3
+Bot1.Battlefield.Wraith Token#3.RingBearer = true
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Count = 2

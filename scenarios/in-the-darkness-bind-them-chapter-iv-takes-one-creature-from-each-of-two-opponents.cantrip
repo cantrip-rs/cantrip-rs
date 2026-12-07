@@ -1,0 +1,108 @@
+# In the Darkness Bind Them, chapter IV in a game of three: "For each opponent, gain control of up to one target creature that player
+# controls until end of turn" (CR 601.2c, 115.1, 611.2a). Each of Bot2 and Bot3 has Grizzly Bears and a Memnite, so each slot
+# is a real choice; Bot1 takes Bot2's Bears and Bot3's Memnite, untapped and hasty (a creature of its own, a Wraith, is no candidate
+# for either slot; Bot3's Memnite is none for Bot2's slot, and with Bot2's Bears chosen Bot2's Memnite is none for Bot3's). Bot2's Memnite and Bot3's Bears stay where they were. Chapter IV is Bot1's fourth turn, turn 10; the
+# Ring then tempts Bot1, who makes the stolen Memnite the Ring-bearer, and the Saga is sacrificed (CR 714.4).
+
+[Bot1 Deck]
+In the Darkness Bind Them
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Memnite
+Forest
+Mox Emerald
+Forest x20
+
+[Bot3 Deck]
+Grizzly Bears
+Memnite
+Forest
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.In the Darkness Bind Them.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Pass
+Bot1.Pass
+Bot3.Battlefield.Forest.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Grizzly Bears.Cast
+Bot3.Pass
+Bot1.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token#2)
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token#3)
+[T10 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Wraith Token#1)
+! Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Wraith Token#2)
+Bot1.Target(Bot3.Battlefield.Memnite)
+? Bot1.Battlefield.In the Darkness Bind Them.Counters.Lore = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 4
+? Bot1.Battlefield.In the Darkness Bind Them = (absent)
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+? Bot1.Battlefield.Memnite.Keywords = Haste
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Memnite.RingBearer = true
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot3.Battlefield.Grizzly Bears.Power = 2
+Bot3.Battlefield.Memnite = (absent)

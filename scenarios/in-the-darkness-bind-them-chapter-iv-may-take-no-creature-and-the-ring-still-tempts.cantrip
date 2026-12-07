@@ -1,0 +1,73 @@
+# In the Darkness Bind Them, chapter IV: "up to one" may be none (CR 115.1, 601.2c) and the ability still resolves, so the Ring still
+# tempts (ruling 2023-06-16: "you can choose to target no creatures just so that the Ring tempts you"). Bot2 has a Grizzly Bears
+# to take and Bot1 chooses no target on turn 7: the Bears stay Bot2's, untouched (no haste), the Ring has tempted Bot1 four
+# times (one Wraith made and chosen at each of chapters I-III, then the fourth temptation: a Wraith again), and the Saga is gone.
+
+[Bot1 Deck]
+In the Darkness Bind Them
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.In the Darkness Bind Them.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token#2)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token#3)
+[T7 Bot1.Main1]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token#1)
+? Bot1.RingTempted = 4
+? Bot1.Battlefield.In the Darkness Bind Them = (absent)
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Wraith Token#1.RingBearer = true
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2

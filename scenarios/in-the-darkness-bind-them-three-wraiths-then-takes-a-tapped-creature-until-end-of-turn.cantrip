@@ -1,0 +1,129 @@
+# In the Darkness Bind Them {2}{U}{B}{R} (a Saga): chapters I, II, III each create a 3/3 black Wraith with menace, then the Ring tempts
+# Bot1 (CR 714.2, 701.54a); chapter IV takes up to one creature of Bot2 until end of turn, untaps it, gives it haste and the Ring
+# tempts again, and the Saga is sacrificed (CR 714.4). Bot1 casts it on turn 1 off five Moxen (so the cost is paid exactly: pool empty
+# after the cast); each lore counter comes in Bot1's precombat main after its draw step. Bot2 has Grizzly Bears and Hill Giant, so the
+# target is chosen; its Bears attack on turn 6 and stay tapped, so chapter IV on turn 7 shows the untap and the haste: the taken Bears
+# attack at once (2 combat damage, and 3 more from the Ring's fourth ability, since the stolen Bears are chosen as Ring-bearer: Bot2
+# ends on 15). Bot1's own Wraiths are not candidates (the slot is for a creature an opponent controls). On turn 8 the Bears
+# are Bot2's again, and Bot2's Hill Giant never changed hands.
+
+[Bot1 Deck]
+In the Darkness Bind Them
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Hill Giant
+Forest
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.In the Darkness Bind Them.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.In the Darkness Bind Them.Counters.Lore = 1
+? Bot1.Battlefield.Wraith Token.Types = Creature
+? Bot1.Battlefield.Wraith Token.Subtypes = Wraith
+? Bot1.Battlefield.Wraith Token.Colors = Black
+? Bot1.Battlefield.Wraith Token.Power = 3
+? Bot1.Battlefield.Wraith Token.Toughness = 3
+? Bot1.Battlefield.Wraith Token.Keywords = Menace
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Wraith Token.RingBearer = true
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token#2)
+? Bot1.Battlefield.In the Darkness Bind Them.Counters.Lore = 2
+? Bot1.RingTempted = 2
+? Bot1.Battlefield.Wraith Token#1.RingBearer = (absent)
+? Bot1.Battlefield.Wraith Token#2.RingBearer = true
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token#3)
+? Bot1.Battlefield.In the Darkness Bind Them.Counters.Lore = 3
+? Bot1.RingTempted = 3
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Grizzly Bears > Bot1)
+[T7 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Wraith Token#1)
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Battlefield.In the Darkness Bind Them.Counters.Lore = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears.RingBearer = true
+? Bot1.RingTempted = 4
+? Bot1.Battlefield.In the Darkness Bind Them = (absent)
+? Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Attack(Grizzly Bears > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 15
+[T8 Bot2.Upkeep]
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 15
+Bot1.Life = 18

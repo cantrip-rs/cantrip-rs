@@ -1,0 +1,57 @@
+# In the Darkness Bind Them: "you" is the Saga's controller, not its owner. Bot1 casts it (chapter I: Bot1's Wraith, Bot1 tempted)
+# and gives it to Bot2 with Harmless Offering; on Bot2's turn 2 the lore counter comes in after Bot2's draw step and chapter II makes
+# the Wraith for Bot2, and the Ring tempts Bot2 (CR 714.2, 701.54a, 603.3a): Bot1 keeps its one Wraith and has been tempted once.
+# Two Black Lotuses pay for both spells: the Saga with Sapphire, Jet and one Lotus, the Offering with the other.
+
+[Bot1 Deck]
+In the Darkness Bind Them
+Harmless Offering
+Mox Sapphire
+Mox Jet
+Black Lotus
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.In the Darkness Bind Them.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wraith Token)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(In the Darkness Bind Them)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Wraith Token)
+[T2 Bot2.Main2]
+? Bot2.Battlefield.In the Darkness Bind Them.Counters.Lore = 2
+? Bot2.RingTempted = 1
+? Bot2.Battlefield.Wraith Token.RingBearer = true
+
+[Expect]
+Bot1.Battlefield.In the Darkness Bind Them = (absent)
+Bot1.Battlefield.Wraith Token.Power = 3
+Bot1.RingTempted = 1
+Bot2.Battlefield.Wraith Token.Power = 3
+Bot2.Battlefield.Wraith Token.Keywords = Menace
