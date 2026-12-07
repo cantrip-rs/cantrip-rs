@@ -1,0 +1,44 @@
+# Raise the Palisade costs {4}{U} (CR 601.2f). Bot1 taps Black Lotus for three black and Mox Jet and Mox Ruby: five mana,
+# enough in amount but none of it blue, so the cast is refused for the missing {U} (Mana: short). Mox Sapphire, still in hand, is then
+# cast and tapped in the same step and the cast is offered and resolves: Elf is chosen, so Bot2's Ornithopter (no creature type)
+# returns to Bot2's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Raise the Palisade
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Raise the Palisade.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Raise the Palisade.Cast
+Bot1.Modes(Elf)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Raise the Palisade; Black Lotus
+Bot2.Hand.Ornithopter.Power = 0
+Bot2.Battlefield.Count = 0

@@ -1,0 +1,64 @@
+# Raise the Palisade asks its controller for a creature type as it resolves and judges each creature by the types it has
+# then. Artificial Evolution first changes Bot2's Llanowar Elves from Elf to Goblin (CR 612.1), so its type line says Goblin
+# Druid. As Raise the Palisade resolves, Forest (a land type) and Equipment (an artifact type) are refused: only a creature
+# type may be chosen (CR 205.3m). Elf is chosen: Bot2's Elvish Mystic, an Elf, stays, and the changed Llanowar Elves, no
+# longer an Elf, returns to Bot2's hand as a new object with its printed text (CR 400.7).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Jet
+Artificial Evolution
+Raise the Palisade
+Island x9
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Elvish Mystic
+Forest x11
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+? Bot2.Battlefield.Llanowar Elves.Subtypes = Druid; Goblin
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raise the Palisade.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(Forest)
+! Bot1.Modes(Equipment)
+Bot1.Modes(Elf)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Elvish Mystic; Forest; Mox Emerald
+Bot2.Hand = Forest; Forest; Forest; Forest; Llanowar Elves
+Bot2.Hand.Llanowar Elves.Subtypes = Druid; Elf
+Bot1.Graveyard = Raise the Palisade; Black Lotus; Artificial Evolution

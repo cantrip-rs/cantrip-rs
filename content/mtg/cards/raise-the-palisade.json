@@ -1,0 +1,6 @@
+{
+  "name": "Raise the Palisade",
+  "manaCost": "{4}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose a creature type. Return all creatures that aren't of the chosen type to their owners' hands."
+}

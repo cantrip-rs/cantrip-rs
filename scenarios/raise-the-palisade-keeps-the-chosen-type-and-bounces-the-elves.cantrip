@@ -1,0 +1,76 @@
+# Raise the Palisade, Goblin chosen as it resolves (CR 608.2d): the same board as the Elf case, the other way round. Bot2's
+# two Goblin tokens from Dragon Fodder are of the chosen type and stay, Bot1's Universal Automaton (a changeling, every
+# creature type, CR 702.73a) stays, and the Elves - Bot1's Llanowar Elves and Bot2's Elvish Mystic - return to their owners'
+# hands with both Ornithopters. Bot2's Bitterblossom is not a creature and stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Llanowar Elves
+Universal Automaton
+Raise the Palisade
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Elvish Mystic
+Dragon Fodder
+Bitterblossom
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bitterblossom.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raise the Palisade.Cast
+Bot1.Modes(Goblin)
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Universal Automaton; Mox Emerald; Mox Jet; Mox Sapphire
+Bot2.Battlefield = Bitterblossom; Goblin Token; Goblin Token; Mox Emerald; Mox Jet
+Bot1.Hand = Llanowar Elves; Ornithopter
+Bot2.Hand = Elvish Mystic; Ornithopter; Mox Ruby
