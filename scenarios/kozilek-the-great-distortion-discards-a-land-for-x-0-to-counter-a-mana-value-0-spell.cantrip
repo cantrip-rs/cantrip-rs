@@ -1,0 +1,71 @@
+# Kozilek, the Great Distortion: "Discard a card with mana value X: Counter target spell with mana value X." X is announced
+# first (CR 601.2b by way of 602.2b), the target chosen against it (CR 601.2c) and a card of exactly that mana value discarded
+# as the cost is paid (CR 601.2h). On turn 1 Bot1 Entombs Kozilek and Reanimates it: put onto the battlefield without being
+# cast, its cast trigger does not trigger (CR 603.2), and the three cards left in hand stay three. On turn 2 Bot2 casts
+# Memnite (a creature spell, mana value 0) and then Lightning Bolt (mana value 1) at Bot1. Bot1 holds an Island and a Swamp
+# (lands, mana value 0, CR 202.3a) and Wear // Tear: a split card in the hand has its halves' mana costs combined, {1}{R}{W},
+# mana value 3 (CR 709.4b), though Tear alone is {W}. X = 1 can target the Bolt, but no card in hand has mana value 1: the
+# activation can't be paid and is taken back (CR 733.1, the ruling), nothing discarded. With X = 0 the Bolt is refused as a
+# target (mana value 1), Memnite is chosen; Wear // Tear is refused for the discard and the Island is discarded. Memnite is
+# countered; the Bolt resolves.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Jet
+Reanimate
+Island
+Wear // Tear
+Swamp
+Kozilek, the Great Distortion
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Kozilek, the Great Distortion)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Kozilek, the Great Distortion)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 3
+? Bot1.Life = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Kozilek, the Great Distortion.Activate(X: 1)
+Bot1.Target(Bot2.Stack.Lightning Bolt)
+? Stack = Lightning Bolt; Memnite
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Kozilek, the Great Distortion.Activate(X: 0)
+! Bot1.Target(Bot2.Stack.Lightning Bolt)
+Bot1.Target(Bot2.Stack.Memnite)
+! Bot1.Choose(Wear // Tear)
+Bot1.Choose(Island)
+? Bot1.Graveyard = Island; Reanimate; Entomb
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 7
+Bot1.Hand = Wear // Tear; Swamp
+Bot1.Graveyard = Island; Reanimate; Entomb
+Bot2.Graveyard = Lightning Bolt; Memnite
+Bot2.Battlefield = Mox Ruby

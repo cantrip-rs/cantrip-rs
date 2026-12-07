@@ -1,0 +1,72 @@
+# Kozilek, the Great Distortion: "When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the
+# difference." A cast trigger exists apart from the spell (CR 601.2i, 603.2), so it resolves though Kozilek is countered, and
+# the difference is counted as it resolves (CR 608.2h). Turn 1 Bot1 plays an Island, Sol Ring and two Mox Jets; turn 3 it draws
+# Ancestral Recall, casts two Black Lotuses and casts Kozilek with ten mana, keeping the Island: one card (Recall) is left in
+# hand, so it triggers. In response Bot1 casts Ancestral Recall on itself (hand 0), and Bot2 counters Kozilek with
+# Counterspell. Counterspell resolves, then Recall draws three, then the trigger draws four - seven less the three in hand
+# then, not seven less the one at the cast. Kozilek is in the graveyard.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Jet
+Mox Jet
+Black Lotus
+Black Lotus
+Kozilek, the Great Distortion
+Ancestral Recall
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Kozilek, the Great Distortion.Cast
+? Bot1.Hand = Ancestral Recall
+? Stack.Count = 2
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Bot1.Stack.Kozilek, the Great Distortion)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Kozilek, the Great Distortion; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Graveyard = Ancestral Recall; Kozilek, the Great Distortion; Black Lotus; Black Lotus
+Stack.Count = 0

@@ -1,0 +1,57 @@
+# Kozilek, the Great Distortion: "When you cast this spell, if you have fewer than seven cards in hand, ..." is an intervening
+# "if" (CR 603.4): with seven cards in hand once Kozilek is cast - it is on the stack, not in the hand (the ruling) - the
+# ability does not trigger at all. On turn 1 Bot1 casts Sol Ring (paid by Mox Jet), a second Mox Jet and three Black Lotuses,
+# then cracks one Lotus for Wheel of Fortune, which draws seven, Kozilek among them. On turn 3 it draws an eighth card and
+# casts Kozilek with the two Mox Jets, two Lotuses and Sol Ring: seven cards stay in hand, only Kozilek goes on the stack,
+# and it resolves with the hand still seven.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Wheel of Fortune
+Kozilek, the Great Distortion
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Kozilek, the Great Distortion.Cast
+? Bot1.Hand.Count = 7
+? Stack = Kozilek, the Great Distortion
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Battlefield.Kozilek, the Great Distortion.Power = 12
+Stack.Count = 0

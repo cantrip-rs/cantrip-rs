@@ -1,0 +1,84 @@
+# Kozilek, the Great Distortion: "Discard a card with mana value X: Counter target spell with mana value X." The rulings: an {X}
+# in the mana cost of the target spell has the value chosen as it was cast (CR 202.3e), and an {X} in the cost of the card
+# discarded is 0 (CR 107.3g). The cost is a discard (CR 701.9), so madness sees it (CR 702.35). Turn 1 Bot1 Entombs and
+# Reanimates Kozilek (Entomb's shuffle kept as it is, so that the Lightning Bolt below Kozilek is drawn on turn 3) and casts Mox
+# Ruby. Turn 2 Bot2 casts Fireball with X = 2 at Bot1: mana value 3. Bot1 taps Mox Ruby,
+# announces X = 3 and targets the Fireball; its own Fireball ({X}{R}: mana value 1 in hand) is refused for the discard and
+# Fiery Temper (mana value 3) is discarded. Madness exiles it instead, and Bot1 casts it for {R} at Bot2: cast for its madness
+# cost, an alternative cost, it is still mana value 3 on the stack (the ruling, CR 118.9c). The Temper resolves,
+# then the Fireball is countered. Turn 3 Bot1 casts its own Lightning Bolt (mana value 1) at Bot2 and counters it with X = 1,
+# discarding the Fireball.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Jet
+Reanimate
+Mox Ruby
+Fiery Temper
+Fireball
+Kozilek, the Great Distortion
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Fireball
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Kozilek, the Great Distortion)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Kozilek, the Great Distortion)
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fireball.Cast(X: 2)
+Bot2.Target(Bot1)
+? Stack.Fireball.ManaValue = 3
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Kozilek, the Great Distortion.Activate(X: 3)
+Bot1.Target(Bot2.Stack.Fireball)
+! Bot1.Choose(Fireball)
+Bot1.Choose(Fiery Temper)
+? Exile = Fiery Temper
+Bot1.Accept
+Bot1.Target(Bot2)
+? Bot1.Mana =
+? Stack = Fiery Temper; Kozilek, the Great Distortion; Fireball
+? Stack.Fiery Temper.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Fireball; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Kozilek, the Great Distortion.Activate(X: 1)
+Bot1.Target(Bot1.Stack.Lightning Bolt)
+Bot1.Choose(Fireball)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Fireball; Fiery Temper; Reanimate; Entomb
+Bot1.Hand.Count = 0
+Bot2.Graveyard = Fireball; Black Lotus
+Stack.Count = 0

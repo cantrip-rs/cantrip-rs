@@ -1,0 +1,56 @@
+# Kozilek, the Great Distortion: "When you cast this spell, if you have fewer than seven cards in hand, draw cards equal to the
+# difference." Six cards left in hand is fewer than seven (CR 603.4), and the difference is one. As in the scenario where seven
+# stay, Bot1 Wheels into Kozilek on turn 1; on turn 3 it draws an eighth card, plays a Swamp (seven) and casts Kozilek, leaving
+# six: the ability triggers above Kozilek and draws exactly one card.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Wheel of Fortune
+Kozilek, the Great Distortion
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Kozilek, the Great Distortion.Cast
+? Bot1.Hand.Count = 6
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Battlefield.Kozilek, the Great Distortion.Power = 12
+Stack.Count = 0

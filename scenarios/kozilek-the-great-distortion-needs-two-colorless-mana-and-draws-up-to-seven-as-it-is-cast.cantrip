@@ -1,0 +1,75 @@
+# Kozilek, the Great Distortion costs {8}{C}{C}: each {C} only colorless mana pays (CR 107.4c, 106.1b). On turn 1 Bot1 plays
+# Wastes and cracks three Black Lotuses for nine black mana: ten mana with one colorless source is refused (Mana: short), as
+# the second {C} has nothing to pay it. Mox Jet makes the tenth black, Sol Ring is cast with one of it and adds {C}{C}: Kozilek
+# is cast with the two colorless and eight of the black, leaving one black and the Wastes untapped. Its "When you cast this
+# spell, if you have fewer than seven cards in hand, draw cards equal to the difference" triggers with the hand empty (CR
+# 603.4: Kozilek is on the stack, not in the hand) and draws seven. Kozilek resolves a legendary Eldrazi 12/12 with menace.
+# On turn 2 Bot2 casts two Memnites; on turn 3 Kozilek attacks, and with menace one Memnite alone can't block it (CR
+# 702.110b): both block it, and both die.
+
+[Bot1 Deck]
+Wastes
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Sol Ring
+Kozilek, the Great Distortion
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}{B}{B}{B}
+! Bot1.Hand.Kozilek, the Great Distortion.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}{B}{B}{B}{C}{C}
+Bot1.Hand.Kozilek, the Great Distortion.Cast
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Wastes.Tapped = false
+? Bot1.Hand.Count = 0
+? Stack = Kozilek, the Great Distortion; Kozilek, the Great Distortion
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kozilek, the Great Distortion > Bot2)
+! Bot2.Block(Memnite > Kozilek, the Great Distortion)
+Bot2.Block(Memnite#1 > Kozilek, the Great Distortion; Memnite#2 > Kozilek, the Great Distortion)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot2.Life = 20
+Bot2.Graveyard = Memnite; Memnite
+Bot1.Battlefield.Kozilek, the Great Distortion.Power = 12
+Bot1.Battlefield.Kozilek, the Great Distortion.Toughness = 12
+Bot1.Battlefield.Kozilek, the Great Distortion.Supertypes = Legendary
+Bot1.Battlefield.Kozilek, the Great Distortion.Subtypes = Eldrazi
+Bot1.Battlefield.Kozilek, the Great Distortion.Keywords = Menace
+Stack.Count = 0
