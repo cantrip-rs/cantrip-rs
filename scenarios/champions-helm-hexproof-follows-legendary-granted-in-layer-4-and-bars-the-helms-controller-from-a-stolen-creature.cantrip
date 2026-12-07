@@ -1,0 +1,72 @@
+# Champion's Helm: "As long as equipped creature is legendary, it has hexproof." The test reads the creature as the earlier layers
+# leave it (CR 613.1d, 613.1f), and "opponent" is the opponent of the creature's controller (CR 702.11b; ruling 2011-09-22).
+# Turn 1: Bot1 equips the nonlegendary Memnite (3/3, no hexproof) with the Helm, leaving a Mox Ruby untapped. Turn 2: Bot2
+# casts Act of Treason on Memnite (it has no hexproof: it targets), then Super-Soldier Serum on it, which makes it a legendary
+# Soldier in layer 4. Memnite now has hexproof from the Helm that Bot1 still controls, though its controller is Bot2: Bot1's
+# Lightning Bolt, with the Ruby untapped, may not target it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Plains
+Champion's Helm
+Memnite
+Lightning Bolt
+Plains x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Act of Treason
+Super-Soldier Serum
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Champion's Helm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Champion's Helm.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = Haste
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Super-Soldier Serum.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Supertypes = Legendary
+? Bot2.Battlefield.Memnite.Keywords = FirstStrike; Haste; Hexproof; Vigilance
+! Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 5
+Bot2.Battlefield.Memnite.Toughness = 5
+Bot1.Battlefield.Champion's Helm.AttachedTo = Memnite
+Bot2.Graveyard = Act of Treason

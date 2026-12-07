@@ -1,0 +1,87 @@
+# Champion's Helm {3}, Equip {1}: "Equipped creature gets +2/+2. As long as equipped creature is legendary, it has hexproof."
+# Turn 1: with two mana the Helm (a colorless {3}) is refused short, then it is cast for exactly three Moxen and the pool is
+# empty; the equip {1} is refused with nothing to pay it, then paid exactly by the fifth Mox. The legendary Isamaru is 4/4 and has
+# hexproof: on turn 2 Bot2, with a Mox Ruby untapped, may not target it with Lightning Bolt (CR 702.11b). On turn 3 the Helm moves
+# to the nonlegendary Memnite (3/3): Isamaru is 2/2 and has no hexproof now; Memnite has none, and Bot2's Bolt targets and kills it
+# on turn 4 (the positive control for the refusal).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Isamaru, Hound of Konda
+Champion's Helm
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {B}
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {B}{R}
+! Bot1.Hand.Champion's Helm.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Champion's Helm.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Champion's Helm.Activate(Ability: Equip; Isamaru, Hound of Konda; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Champion's Helm.Activate(Ability: Equip; Isamaru, Hound of Konda)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Hexproof
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Champion's Helm.Activate(Ability: Equip; Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Champion's Helm.Types = Artifact
+Bot1.Battlefield.Champion's Helm.Subtypes = Equipment
+Bot1.Battlefield.Champion's Helm.Supertypes = (absent)
+Bot1.Battlefield.Champion's Helm.AttachedTo = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Lightning Bolt
