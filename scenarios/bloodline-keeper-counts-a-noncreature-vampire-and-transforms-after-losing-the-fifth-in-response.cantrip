@@ -1,0 +1,80 @@
+# Bloodline Keeper's "Activate only if you control five or more Vampires" counts Vampire permanents, not only creatures
+# (CR 109.2: "Vampires" means permanents with that subtype), and is checked only as the ability is activated (CR 602.5:
+# a player can't begin to activate it otherwise). Firdoch Core is a Kindred Artifact with changeling, every creature type (CR 205.3m, 702.73a), and no creature. On turn 3
+# Keeper's token makes four Vampires with Firdoch Core (Keeper, Cordial Vampire, the token, Firdoch Core): the transform is
+# refused with {B} in the pool; Vampire of the Dire Moon makes five, four of them creatures, and the transform is offered and
+# activated with Firdoch Core's own {B}. In response Bot2 bolts Vampire of the Dire Moon: four Vampires, yet the ability
+# resolves and Keeper transforms (the restriction is not checked again). Cordial Vampire's trigger for the death puts a +1/+1
+# counter on each Vampire Bot1 controls before the transform, and Lord of Lineage keeps it (same object, CR 712.18): 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Bloodline Keeper
+Cordial Vampire
+Firdoch Core
+Swamp
+Vampire of the Dire Moon
+Swamp x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodline Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cordial Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Create a 2/2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Transform)
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Firdoch Core.Activate(Color: Black)
+? Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact
+Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vampire of the Dire Moon)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Vampire of the Dire Moon = (absent)
+? Bot1.Battlefield.Lord of Lineage = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lord of Lineage.Transformed = true
+Bot1.Battlefield.Lord of Lineage.Power = 6
+Bot1.Battlefield.Lord of Lineage.Toughness = 6
+Bot1.Battlefield.Cordial Vampire.Power = 4
+Bot1.Battlefield.Vampire Token.Power = 5

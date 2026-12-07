@@ -1,0 +1,87 @@
+# Bloodline Keeper's abilities belong to whoever controls it (CR 602.5b, 111.2). Bot1 casts Keeper and three other Vampires on
+# turn 1 (four of the five Vampires on the battlefield once Bot2's own Vampire of the Dire Moon is there). On turn 2 Bot2 takes
+# Keeper with Act of Treason (haste, untapped) and has Keeper plus its own Vampire: two Vampires, so "five or more Vampires"
+# is false for Bot2 although five are on the battlefield and Bot1 controls the other three; Bot2's {T} ability makes the
+# Vampire token, which is Bot2's, not Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Bloodline Keeper
+Cordial Vampire
+Kalastria Highborn
+Vampire of the Dire Moon
+Swamp x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Act of Treason
+Vampire of the Dire Moon
+Swamp
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodline Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cordial Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kalastria Highborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Bloodline Keeper)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire of the Dire Moon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+? Bot2.Mana = {B}
+! Bot2.Battlefield.Bloodline Keeper.Activate(Ability: Transform)
+Bot2.Battlefield.Bloodline Keeper.Activate(Ability: Create a 2/2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Bloodline Keeper.Tapped = true
+Bot2.Battlefield.Vampire Token.Power = 2
+Bot1.Battlefield.Vampire Token = (absent)
+Bot2.Mana = {B}

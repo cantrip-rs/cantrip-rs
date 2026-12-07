@@ -1,0 +1,51 @@
+# Bloodline Keeper costs {2}{B}{B} (CR 202.1, 601.2f). Four Moxen of white, red, green and blue (four mana, no black) cannot cast it;
+# adding Mox Jet makes five mana with one black, still one {B} short, so it is refused; a Swamp's second black makes it
+# castable and it is paid with the two blacks and two others, leaving exactly the other two mana in the pool.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Bloodline Keeper
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{R}{G}
+! Bot1.Hand.Bloodline Keeper.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+! Bot1.Hand.Bloodline Keeper.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bloodline Keeper.Cast(Spend: B, B, W, R)
+Bot1.Pass
+? Bot1.Mana = {U}{G}
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloodline Keeper.Power = 3

@@ -1,0 +1,24 @@
+{
+  "name": "Bloodline Keeper",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{T}: Create a 2/2 black Vampire creature token with flying.\n{B}: Transform this creature. Activate only if you control five or more Vampires.",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Lord of Lineage",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Vampire",
+    "power": 5,
+    "toughness": 5,
+    "oracleText": "Flying\nOther Vampire creatures you control get +2/+2.\n{T}: Create a 2/2 black Vampire creature token with flying.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

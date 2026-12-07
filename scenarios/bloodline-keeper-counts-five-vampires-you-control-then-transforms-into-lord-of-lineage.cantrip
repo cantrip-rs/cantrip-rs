@@ -1,0 +1,122 @@
+# Bloodline Keeper: "{B}: Transform this creature. Activate only if you control five or more Vampires" (CR 602.5, 701.27a). Bot1
+# casts Keeper, Cordial Vampire, Kalastria Highborn and Vampire of the Dire Moon (four Vampires) off three Black Lotuses on turn 1;
+# on turn 2 Bot2 casts its own Vampire of the Dire Moon: five Vampires on the battlefield, four of them Bot1's, so the
+# activation is refused with {B} in the pool (only your own Vampires count, the card itself among them). Keeper's {T}
+# ability is refused the turn it came under Bot1's control (CR 302.6), works on turn 3 (a 2/2 black Vampire token with flying: the
+# fifth Vampire, which counts once it is there) and is then refused while Keeper is tapped. Transforming is the same object:
+# still tapped, not summoning sick (CR 712.18), and Lord of Lineage (CR 712.8) is a black 5/5 with flying, mana value 4 (CR 712.8e),
+# that gives other Vampire creatures Bot1 controls +2/+2 (not Bot2's, not itself) and makes a token on turn 5 with its own ability;
+# it has no way back (no transform ability, and none is offered on turn 5).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Bloodline Keeper
+Cordial Vampire
+Kalastria Highborn
+Vampire of the Dire Moon
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mox Jet
+Vampire of the Dire Moon
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Bloodline Keeper.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Mana = {B}{B}{B}{B}{B}{B}
+Bot1.Hand.Bloodline Keeper.Cast
+? Bot1.Mana = {B}{B}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cordial Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kalastria Highborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vampire of the Dire Moon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Create a 2/2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vampire of the Dire Moon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Transform)
+Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Create a 2/2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodline Keeper.Tapped = true
+? Bot1.Battlefield.Bloodline Keeper.Types = Creature
+? Bot1.Battlefield.Bloodline Keeper.Power = 3
+? Bot1.Battlefield.Bloodline Keeper.Toughness = 3
+? Bot1.Battlefield.Bloodline Keeper.Colors = Black
+? Bot1.Battlefield.Bloodline Keeper.Keywords = Flying
+? Bot1.Battlefield.Bloodline Keeper.ManaValue = 4
+? Bot1.Battlefield.Vampire Token.Power = 2
+? Bot1.Battlefield.Vampire Token.Toughness = 2
+? Bot1.Battlefield.Vampire Token.Colors = Black
+? Bot1.Battlefield.Vampire Token.Subtypes = Vampire
+? Bot1.Battlefield.Vampire Token.Types = Creature
+? Bot1.Battlefield.Vampire Token.Keywords = Flying
+? Bot2.Battlefield.Vampire Token = (absent)
+! Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Create a 2/2)
+Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Transform)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Lineage.Transformed = true
+? Bot1.Battlefield.Lord of Lineage.Power = 5
+? Bot1.Battlefield.Lord of Lineage.Toughness = 5
+? Bot1.Battlefield.Lord of Lineage.Colors = Black
+? Bot1.Battlefield.Lord of Lineage.Keywords = Flying
+? Bot1.Battlefield.Lord of Lineage.Tapped = true
+? Bot1.Battlefield.Lord of Lineage.ManaValue = 4
+? Bot1.Battlefield.Lord of Lineage.Types = Creature
+? Bot1.Battlefield.Lord of Lineage.Subtypes = Vampire
+? Bot1.Battlefield.Cordial Vampire.Power = 3
+? Bot1.Battlefield.Kalastria Highborn.Power = 4
+? Bot1.Battlefield.Vampire of the Dire Moon.Power = 3
+? Bot1.Battlefield.Vampire Token.Power = 4
+? Bot1.Battlefield.Vampire Token.Toughness = 4
+? Bot2.Battlefield.Vampire of the Dire Moon.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Lord of Lineage.Activate(Ability: Transform)
+Bot1.Battlefield.Lord of Lineage.Activate(Ability: Create a 2/2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vampire Token#1.Power = 4
+Bot1.Battlefield.Vampire Token#2.Power = 4
+Bot1.Battlefield.Vampire Token#2.Toughness = 4
+Bot1.Battlefield.Lord of Lineage.Power = 5
+Bot1.Battlefield.Lord of Lineage.Tapped = true
+Bot2.Battlefield.Vampire of the Dire Moon.Power = 1

@@ -1,0 +1,93 @@
+# Artificial Evolution replaces Vampire with Goblin in Bloodline Keeper's text and type line (CR 612.1-2, 612.2a). Keeper is then a
+# Goblin, not a Vampire, and every creature-type word of its text says Goblin on both faces (the change belongs to the
+# permanent, which transforming keeps, CR 712.18): with four Goblin tokens from two Dragon Fodders it controls five Goblins,
+# so after the change {B}: Transform is refused on turn 5 with only {R} in the pool (the cost is {B}, not any mana) and offered
+# on turn 7 with a Swamp's {B} (read as printed it would find no Vampire); its {T} ability makes a black Goblin token with
+# flying, not a Vampire; and as Lord of Lineage it gives the other Goblin creatures +2/+2, the red Goblin tokens and its own.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Bloodline Keeper
+Mox Sapphire
+Mox Ruby
+Dragon Fodder
+Dragon Fodder
+Artificial Evolution
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodline Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Bloodline Keeper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Bloodline Keeper.Subtypes = Goblin
+Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Create a 2/2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#5.Colors = Black
+? Bot1.Battlefield.Goblin Token#5.Subtypes = Goblin
+? Bot1.Battlefield.Goblin Token#5.Power = 2
+? Bot1.Battlefield.Goblin Token#5.Keywords = Flying
+? Bot1.Battlefield.Vampire Token = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Transform; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bloodline Keeper.Activate(Ability: Transform)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of Lineage.Subtypes = Goblin
+? Bot1.Battlefield.Goblin Token#1.Power = 3
+? Bot1.Battlefield.Goblin Token#5.Power = 4
+? Bot1.Battlefield.Lord of Lineage.Power = 5
+Bot1.Battlefield.Lord of Lineage.Activate(Ability: Create a 2/2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token#6.Colors = Black
+Bot1.Battlefield.Goblin Token#6.Subtypes = Goblin
+Bot1.Battlefield.Goblin Token#6.Power = 4
+Bot1.Battlefield.Vampire Token = (absent)
