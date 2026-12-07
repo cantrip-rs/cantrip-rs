@@ -1,0 +1,58 @@
+# Archaeomancer's Map: the trigger needs the entering land's controller to control more lands than Map's controller (CR 603.4). Bot1
+# plays an Island on turn 1. On turn 2 Bot2's first Island ties it (1 to 1): nothing triggers. On turn 4 Bot2's second Island makes
+# 2 to 1, so it triggers; Bot1 declines ("may"), keeping the Forest in hand. Bot2 then casts Mox Ruby, an artifact and no land, which
+# triggers nothing though Bot2 still controls more lands.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Archaeomancer's Map
+Forest
+Ornithopter
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Archaeomancer's Map.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+! Bot1.Choose
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+! Bot1.Choose
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Archaeomancer's Map; Island; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Hand = Forest; Island; Ornithopter
+Bot2.Battlefield = Island; Island; Mox Ruby

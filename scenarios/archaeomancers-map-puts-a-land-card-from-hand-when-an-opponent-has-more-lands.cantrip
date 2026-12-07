@@ -1,0 +1,45 @@
+# Archaeomancer's Map: "Whenever a land an opponent controls enters, if that player controls more lands than you, you may put a land
+# card from your hand onto the battlefield" (CR 603.4, 305.4). Bot2 plays its first Island while Bot1 controls no land, so it controls
+# more; Bot1 may put only a land card from its own hand - the Ornithopter is refused - and puts the Forest, which enters. The Islands
+# in Bot2's hand are not Bot1's to put, so naming one is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Archaeomancer's Map
+Forest
+Ornithopter
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Archaeomancer's Map.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Ornithopter)
+! Bot1.Choose(Island)
+Bot1.Choose(Forest)
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Archaeomancer's Map; Forest; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Hand = Ornithopter; Ornithopter
+Bot2.Battlefield = Island

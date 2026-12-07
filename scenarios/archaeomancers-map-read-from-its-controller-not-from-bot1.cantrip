@@ -1,0 +1,49 @@
+# Archaeomancer's Map cast by Bot2: "you" and "an opponent" are read from the Map's controller. Bot2 casts it on turn 2 with three
+# Moxen; on turn 3 Bot1's Island is an opponent's land entering, 1 land to Bot2's none, so Bot2 (not Bot1) may put a land card from
+# its hand: the Forest enters under Bot2's control, and Bot1, which holds a Forest of its own, is not asked.
+
+[Bot1 Deck]
+Forest
+Island x19
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Archaeomancer's Map
+Forest
+Ornithopter
+Ornithopter
+Island x13
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Archaeomancer's Map.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search()
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Ornithopter)
+Bot2.Choose(Forest)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Island
+Bot1.Hand.Count = 7
+Bot2.Battlefield = Archaeomancer's Map; Forest; Mox Jet; Mox Pearl; Mox Ruby
+Bot2.Hand = Island; Ornithopter; Ornithopter

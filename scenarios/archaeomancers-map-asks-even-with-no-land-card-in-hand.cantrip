@@ -1,0 +1,41 @@
+# Archaeomancer's Map: "you may put a land card from your hand onto the battlefield" is asked even when the hand holds no land card,
+# with nothing that can be chosen: asking only when one is there would tell the other players what the hand holds (CR 400.2). Bot2
+# plays its first Island while Bot1 controls no land, so the ability triggers and resolves; Bot1's hand is three Ornithopters, none
+# of which may be put, and Bot1 answers the question with nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Archaeomancer's Map
+Ornithopter x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Archaeomancer's Map.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose()
+
+[Expect]
+Turn = 2
+Bot1.Battlefield = Archaeomancer's Map; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Hand = Ornithopter; Ornithopter; Ornithopter
+Bot2.Battlefield = Island

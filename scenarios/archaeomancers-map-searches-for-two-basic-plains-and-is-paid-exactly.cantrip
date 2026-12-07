@@ -1,0 +1,54 @@
+# Archaeomancer's Map {2}{W}: "When this artifact enters, search your library for up to two basic Plains cards, reveal them, put
+# them into your hand, then shuffle" (CR 701.23, 701.20a, 701.24a). On turn 1 Mox Pearl and Mox Ruby are tapped for only two mana, so
+# the cast is refused as short. On turn 3 it is paid exactly with Pearl (the {W}), Ruby and Jet, the pool empty after. Bot1's library
+# holds three basic Plains, a Sacred Foundry (a Plains, but not basic), a Mountain and Islands; the search refuses the Foundry, the
+# Mountain and three Plains at once (up to two), and takes two Plains, which are revealed and reach the hand, one stays in the
+# library, which is shuffled. Bot2's library holds Plains too and none is taken.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Archaeomancer's Map
+Island x3
+Island
+Plains
+Sacred Foundry
+Plains
+Plains
+Mountain
+Island x8
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Archaeomancer's Map.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Archaeomancer's Map.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Sacred Foundry)
+! Bot1.Search(Mountain)
+! Bot1.Search(Plains; Plains; Plains)
+Bot1.Search(Plains; Plains)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Archaeomancer's Map; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Hand = Island; Island; Island; Island; Plains; Plains
+Bot1.Revealed = Plains; Plains
+Bot1.Library.Count = 11
+Bot2.Library.Count = 12

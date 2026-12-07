@@ -1,0 +1,6 @@
+{
+  "name": "Archaeomancer's Map",
+  "manaCost": "{2}{W}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, search your library for up to two basic Plains cards, reveal them, put them into your hand, then shuffle.\nWhenever a land an opponent controls enters, if that player controls more lands than you, you may put a land card from your hand onto the battlefield."
+}

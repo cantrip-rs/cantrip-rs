@@ -1,0 +1,36 @@
+# Archaeomancer's Map: "search your library for up to two basic Plains cards" (CR 701.23b): a search for a quality may find fewer
+# than the most. Bot1's library holds three basic Plains; the search takes only one, which is revealed and reaches the hand, and the
+# two others stay in the library with the Islands.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Archaeomancer's Map
+Island x3
+Plains x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Archaeomancer's Map.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Plains
+Bot1.Revealed = Plains
+Bot1.Library.Count = 12

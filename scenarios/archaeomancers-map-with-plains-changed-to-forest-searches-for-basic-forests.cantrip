@@ -1,0 +1,49 @@
+# CR 612: Magical Hack replaces Plains with Forest in Archaeomancer's Map's text while it is a spell on the stack, and the permanent it
+# becomes has that text (CR 400.7a). Its enters trigger is put on the stack with the changed text, so its search for "up to two basic
+# Plains cards" reads "up to two basic Forest cards": it refuses a basic Plains and takes two basic Forests. The Map's {W} is a mana
+# symbol, not a word, so Mox Pearl still pays it; Magical Hack's {U} is paid with Mox Sapphire.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Archaeomancer's Map
+Magical Hack
+Island
+Plains
+Forest
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Archaeomancer's Map.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Archaeomancer's Map)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plains)
+Bot1.Modes(Forest)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains)
+Bot1.Search(Forest; Forest)
+
+[Expect]
+Bot1.Hand = Forest; Forest; Island
+Bot1.Revealed = Forest; Forest
