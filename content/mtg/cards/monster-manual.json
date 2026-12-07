@@ -1,0 +1,12 @@
+{
+  "name": "Monster Manual",
+  "manaCost": "{3}{G}",
+  "type": "Artifact — Book",
+  "oracleText": "{1}{G}, {T}: You may put a creature card from your hand onto the battlefield.",
+  "adventure": {
+    "name": "Zoological Study",
+    "manaCost": "{2}{G}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Mill five cards, then return a creature card milled this way to your hand. (Then exile this card. You may cast the artifact later from exile.)"
+  }
+}

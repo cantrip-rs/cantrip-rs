@@ -1,0 +1,68 @@
+# Zoological Study {2}{G} (a Sorcery - Adventure, CR 715): "Mill five cards, then return a creature card milled this way to your
+# hand." Black Lotus is cast on turn 1 and Study refused on Bot2's turn 2 (a sorcery, CR 307.1; the Lotus could pay). On turn 3
+# Study mills Grizzly Bears, Memnite and three Forests: one creature card must be chosen (a Forest is no answer, an empty choice
+# is refused), Memnite goes to the hand and Grizzly Bears stays milled. The Study is exiled on its Adventure (CR 715.3d) and the
+# Manual is then cast from exile for {3}{G} (CR 715.3d), the four non-green Moxen refused (green is needed).
+
+[Bot1 Deck]
+Monster Manual
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Forest
+Grizzly Bears
+Memnite
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Hand.Monster Manual.Cast(Ability: Zoological Study)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Monster Manual.Cast(Ability: Zoological Study)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.Graveyard = Forest; Forest; Forest; Grizzly Bears; Black Lotus
+? Bot1.Hand = Mox Emerald; Mox Pearl; Mox Jet; Mox Ruby; Mox Sapphire; Forest; Memnite
+? Exile = Monster Manual
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Exile.Monster Manual.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Monster Manual.Cast(Spend: G, W, U, B)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Monster Manual.Types = Artifact
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Monster Manual; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Exile =
+Bot1.Hand = Forest; Memnite

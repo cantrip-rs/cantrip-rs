@@ -1,0 +1,74 @@
+# Monster Manual {3}{G}: an Artifact - Book whose "{1}{G}, {T}: You may put a creature card from your hand onto the battlefield" is
+# asked as it resolves (CR 608.2d) about the activator's hand alone: Bot2's Memnite in hand stays there. Turn 1: the card costs
+# four, and green is needed (four non-green Moxen refuse it, then Mox Emerald makes it payable, one mana left over). Turn 3: {1}{G}
+# is paid exactly (Mox Emerald and Mox Pearl; the colour refusal is in the given-to-an-opponent scenario); Forest is refused (not
+# a creature card) and Grizzly Bears is put onto the battlefield, Bot1's hand creature, not Bot2's. Turn 5: the "may" is declined
+# (an empty choice), Ornithopter stays in hand.
+
+[Bot1 Deck]
+Monster Manual
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Grizzly Bears
+Forest
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Monster Manual.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Monster Manual.Cast(Spend: G, W, U, B)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Monster Manual.Types = Artifact
+? Bot1.Battlefield.Monster Manual.Subtypes = Book
+? Bot1.Battlefield.Monster Manual.Supertypes = (absent)
+? Bot1.Battlefield.Monster Manual.Colors = Green
+? Bot1.Battlefield.Monster Manual.Power = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Monster Manual.Activate(Spend: G, W)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Mana =
+? Bot1.Battlefield.Grizzly Bears.Types = Creature
+? Bot1.Battlefield.Monster Manual.Tapped = true
+? Bot1.Hand = Forest
+? Bot2.Hand.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Monster Manual.Activate(Spend: G, W)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Monster Manual; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Hand = Forest; Ornithopter
+Bot2.Hand.Memnite.Power = 1
+Bot2.Battlefield.Count = 0

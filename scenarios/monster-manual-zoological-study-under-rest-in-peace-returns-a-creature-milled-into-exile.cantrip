@@ -1,0 +1,50 @@
+# Zoological Study's "Mill five cards, then return a creature card milled this way to your hand" under Bot1's Rest in Peace,
+# with three cards left in Bot1's library. Bot1 mills as many as it can, all three (CR 701.17b), and they go to exile instead of
+# the graveyard (CR 614.1a). Exile is a public zone, so the cards milled this way are found there (CR 701.17c): Island is no
+# answer and neither is none, and Grizzly Bears goes from exile to Bot1's hand while Memnite and Island stay exiled. On the
+# stack the spell is the Adventure alone (CR 715.3b): mana value 3, subtype Adventure.
+
+[Bot1 Deck]
+Monster Manual
+Black Lotus
+Rest in Peace
+Mox Pearl
+Mox Jet
+Forest
+Forest
+Memnite
+Grizzly Bears
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Monster Manual.Cast(Ability: Zoological Study)
+Bot1.Pass
+Bot2.Pass
+? Exile = Black Lotus; Grizzly Bears; Island; Memnite
+? Bot1.Library.Count = 0
+? Stack.Zoological Study.Subtypes = Adventure
+? Stack.Zoological Study.ManaValue = 3
+! Bot1.Choose(Island)
+! Bot1.Choose()
+Bot1.Choose(Grizzly Bears)
+? Bot1.Hand = Forest; Forest; Grizzly Bears
+
+[Expect]
+Bot1.Hand = Forest; Forest; Grizzly Bears
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 0
+Exile = Black Lotus; Island; Memnite; Monster Manual
