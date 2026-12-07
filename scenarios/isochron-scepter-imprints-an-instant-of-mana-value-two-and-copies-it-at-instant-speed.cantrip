@@ -1,0 +1,66 @@
+# Isochron Scepter: "Imprint -- When this artifact enters, you may exile an instant card with mana value 2 or less from your hand.
+# {2}, {T}: You may copy the exiled card. If you do, you may cast the copy without paying its mana cost."
+# Bot1's hand when the Scepter is cast holds Lightning Helix (an instant, mana value exactly 2: the limit), Quick Study (an instant,
+# mana value 3: one past it) and Sign in Blood (a sorcery, mana value 2: the wrong type); only the Helix may be chosen (CR 607.2a). It is
+# exiled with the Scepter. Bot2's own hand holds a Lightning Bolt, which is not Bot1's to exile. The Scepter's ability costs exactly {2}:
+# one Mox untapped is one short (refused), and on Bot2's turn 4 (an ability, so at instant speed) two Moxen tapped first pay it, the pool
+# is then empty, and Bot1 copies the exiled Helix and casts the copy for free at Bot2: 3 damage, 3 life for Bot1. The Helix card stays
+# exiled (the copy is not the card, and ceases to exist, CR 707.10a, 704.5e).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Isochron Scepter
+Lightning Helix
+Quick Study
+Sign in Blood
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Pass
+! Bot1.Choose(Quick Study)
+! Bot1.Choose(Sign in Blood)
+Bot1.Choose(Lightning Helix)
+Bot1.Pass
+Bot1.Pass
+? Exile = Lightning Helix
+? Bot1.Hand = Quick Study; Sign in Blood
+? Bot2.Hand = Island; Island; Island; Island; Island; Island; Lightning Bolt
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Isochron Scepter.Activate(Mana: short)
+[T4 Bot2.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Helix)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot1.Life = 23
+Exile = Lightning Helix
+Bot1.Battlefield.Isochron Scepter.Tapped = true
+Bot1.Battlefield.Isochron Scepter.Types = Artifact
+Bot1.Battlefield.Isochron Scepter.Subtypes = (absent)
+Bot1.Battlefield.Isochron Scepter.Supertypes = (absent)
+Bot1.Battlefield.Isochron Scepter.Power = (absent)
+Bot1.Battlefield.Isochron Scepter.Toughness = (absent)
+Stack.Count = 0

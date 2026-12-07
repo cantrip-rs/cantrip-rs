@@ -1,0 +1,46 @@
+# Isochron Scepter ruling: "If you cast a spell 'without paying its mana cost,' you can't choose to cast it for any alternative costs. You
+# can, however, pay additional costs. If the card has any mandatory additional costs, those must be paid" (CR 601.2b, 601.2f, 118.9d).
+# Thrill of Possibility ({1}{R}, mana value 2: "As an additional cost to cast this spell, discard a card. Draw two cards.") is imprinted.
+# On turn 3 the copy is cast for free but Bot1 still discards a card (the Forest chosen, not another) and draws two:
+# 3 cards in hand, one drawn for the turn, one discarded, two drawn: 5.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Isochron Scepter
+Thrill of Possibility
+Island
+Forest
+Swamp
+Plains
+Mountain x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Choose(Thrill of Possibility)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Thrill of Possibility)
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Thrill of Possibility
+Bot1.Hand.Forest = (absent)
+Bot1.Graveyard = Forest
+Bot1.Hand.Count = 5
+Stack.Count = 0

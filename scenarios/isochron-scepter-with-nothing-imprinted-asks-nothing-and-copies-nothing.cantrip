@@ -1,0 +1,46 @@
+# Isochron Scepter: "you may exile an instant card ..." answered no. Bot1's hand holds Lightning Helix, which could be imprinted; Bot1
+# chooses nothing (`Bot1.Choose()` fails if nothing is asked), so nothing is exiled and the Helix stays in hand. The Scepter's ability
+# can still be activated (the {2}, {T} cost is all it needs) but with no exiled card there is nothing to copy: no question is asked and
+# no spell is cast, so both players stay at 20.
+
+# The Scepter costs exactly {2}: with one Mox's mana it is refused (`Mana: short`), with two it is cast and the pool is then empty.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Isochron Scepter
+Lightning Helix
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Isochron Scepter.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Choose()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+? Bot1.Hand = Island; Island; Island; Lightning Helix
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Lightning Helix
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Isochron Scepter.Tapped = true
+Stack.Count = 0

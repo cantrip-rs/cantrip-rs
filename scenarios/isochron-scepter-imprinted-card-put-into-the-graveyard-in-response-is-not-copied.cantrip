@@ -1,0 +1,70 @@
+# Isochron Scepter ruling: "if the imprinted card leaves the exile zone while the activated ability is on the stack, the copy can't be
+# made" (CR 400.7, 607.2a). Bot1 imprints Lightning Helix on turn 1. On Bot2's turn 2 Bot2 casts Borne Upon a Wind (spells as though
+# they had flash), Bot1 activates the Scepter, and in response Bot2 casts Binding Negotiation at Bot1, takes nothing from the hand and
+# puts the face-up exiled Helix into Bot1's graveyard. The Scepter's ability then resolves with no card exiled with it: no question is
+# asked (an Accept is refused while it would still be answering one) and nothing is cast, so both players stay at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Isochron Scepter
+Lightning Helix
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Borne Upon a Wind
+Binding Negotiation
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Choose(Lightning Helix)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Borne Upon a Wind.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Hand.Binding Negotiation.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose()
+Bot2.Choose(Lightning Helix)
+? Bot1.Graveyard = Lightning Helix
+? Exile.Count = 0
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 20
+Exile.Count = 0
+Bot1.Graveyard = Lightning Helix
+Bot1.Battlefield.Isochron Scepter.Tapped = true
+Stack.Count = 0

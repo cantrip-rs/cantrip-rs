@@ -1,0 +1,62 @@
+# Isochron Scepter under Panharmonicon: its imprint triggers twice (CR 603.2d) and exiles Lightning Helix, then Lightning Bolt, with
+# the Scepter. "The exiled card" is each of them (CR 607.3), and the player "can cast none, one, or both of the copies"
+# (Panharmonicon's ruling; CR 707.12a: each copy's cast is chosen on its own). On turn 5 Bot1 activates the Scepter, copies both,
+# casts the Helix's copy at Bot2 and then declines the Bolt's, which ceases to exist (CR 707.10a, 704.5e): Bot2 takes 3 (17) and
+# Bot1 gains 3 (23), with no Bolt damage. Only the two cards are left in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Panharmonicon
+Isochron Scepter
+Lightning Helix
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Isochron Scepter; Isochron Scepter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Helix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Helix)
+Bot1.Target(Bot2)
+Bot1.Choose()
+? Stack = Lightning Helix
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 23
+Exile = Lightning Bolt; Lightning Helix
+Stack.Count = 0

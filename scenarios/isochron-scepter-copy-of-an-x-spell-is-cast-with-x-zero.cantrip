@@ -1,0 +1,43 @@
+# Isochron Scepter ruling: "If a spell has {X} in its mana cost, you must choose 0 as the value of X when casting it without paying its
+# mana cost" (CR 107.3b, 601.2b). Biomass Mutation ({X}{G/U}{G/U}, mana value 2 in a hand) is imprinted (CR 202.3). On turn 3 Bot1
+# activates the Scepter, copies it and casts the copy: X is 0, so Bot1's Isamaru, Hound of Konda (2/2) has base power and toughness 0/0
+# and dies (CR 704.5f) -- with any greater X it would live. The Mutation card stays in exile.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Isochron Scepter
+Isamaru, Hound of Konda
+Biomass Mutation
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Choose(Biomass Mutation)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Biomass Mutation)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Biomass Mutation
+Bot1.Graveyard = Isamaru, Hound of Konda
+Stack.Count = 0

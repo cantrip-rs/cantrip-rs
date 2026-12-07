@@ -1,0 +1,72 @@
+# Isochron Scepter under Panharmonicon: its imprint triggers twice (CR 603.2d), and each instance exiles one instant with the
+# Scepter - Lightning Helix by the first, Lightning Bolt by the second. Both instances are linked to the copy ability, so "the exiled
+# card" is each of them (CR 607.3; Panharmonicon's ruling: "you create copies of both cards and can cast none, one, or both of the
+# copies in any order"). On turn 5 Bot1 activates the Scepter, says yes once to "you may copy the exiled card", and is offered
+# both copies; it casts the Bolt's copy first and the Helix's second, both at Bot2, without paying their mana costs (CR 707.12a).
+# The Helix is on top of the stack and resolves first. Bot2 takes 3 + 3 (14), Bot1 gains 3 (23); the two cards stay exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Panharmonicon
+Isochron Scepter
+Lightning Helix
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Isochron Scepter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Isochron Scepter; Isochron Scepter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Helix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Exile = Lightning Bolt; Lightning Helix
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Isochron Scepter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Lightning Bolt)
+Bot1.Target(Bot2)
+Bot1.Choose(Lightning Helix)
+Bot1.Target(Bot2)
+? Stack = Lightning Helix; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 23
+? Stack = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 23
+Exile = Lightning Bolt; Lightning Helix
+Stack.Count = 0
