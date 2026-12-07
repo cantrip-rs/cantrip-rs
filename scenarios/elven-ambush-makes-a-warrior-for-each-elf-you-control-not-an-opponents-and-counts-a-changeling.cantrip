@@ -1,0 +1,69 @@
+# Elven Ambush (CR 111.1, 608.2h) makes one 1/1 green Elf Warrior for each Elf its caster controls as it resolves: Bot1's two
+# Llanowar Elves and Firdoch Core (a noncreature artifact that is every creature type, CR 702.73a) are three, Bot2's Llanowar
+# Elves is not counted, and the tokens it makes are not counted (three tokens, not more). It costs {3}{G}: Black Lotus (three
+# green), Mox Emerald and a Forest pay turn 1's two Llanowar Elves and the Core; on turn 4, Bot2's, it is cast as an instant, paid exactly by
+# the Forest, the Emerald and the two Elves, so the pool is empty after the cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Llanowar Elves
+Llanowar Elves
+Firdoch Core
+Elven Ambush
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves#1.Activate
+Bot1.Battlefield.Llanowar Elves#2.Activate
+Bot1.Hand.Elven Ambush.Cast
+? Bot1.Mana =
+? Turn = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Elven Ambush; Black Lotus
+Bot1.Battlefield.Elf Warrior Token#1.Power = 1
+Bot1.Battlefield.Elf Warrior Token#1.Toughness = 1
+Bot1.Battlefield.Elf Warrior Token#1.Colors = Green
+Bot1.Battlefield.Elf Warrior Token#1.Subtypes = Elf; Warrior
+Bot1.Battlefield.Elf Warrior Token#2.Power = 1
+Bot1.Battlefield.Elf Warrior Token#3.Power = 1
+Bot1.Battlefield.Elf Warrior Token#4 = (absent)
+Bot2.Battlefield.Elf Warrior Token = (absent)

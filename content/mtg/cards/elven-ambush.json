@@ -1,0 +1,6 @@
+{
+  "name": "Elven Ambush",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "Create a 1/1 green Elf Warrior creature token for each Elf you control."
+}

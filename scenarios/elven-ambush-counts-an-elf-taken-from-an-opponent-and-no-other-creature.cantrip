@@ -1,0 +1,67 @@
+# Elven Ambush counts the Elves its caster controls as it resolves (CR 608.2h), not the ones they own (CR 108.4, 110.2): Bot1
+# takes Bot2's Llanowar Elves with Act of Treason, so with its own Llanowar Elves it controls two Elves and gets two Elf
+# Warrior tokens; its Dwarven Trader, a creature that is not an Elf, is not counted. Black Lotus (three green), Mox Ruby, Mox
+# Emerald, the Forest and its Elves pay Act of Treason {2}{R} and Elven Ambush {3}{G} on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Forest
+Llanowar Elves
+Dwarven Trader
+Act of Treason
+Elven Ambush
+Island x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dwarven Trader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves#2.Power = 1
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Llanowar Elves#1.Activate
+Bot1.Hand.Elven Ambush.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Elf Warrior Token#1.Power = 1
+Bot1.Battlefield.Elf Warrior Token#2.Power = 1
+Bot1.Battlefield.Elf Warrior Token#3 = (absent)
+Bot2.Battlefield.Llanowar Elves = (absent)
