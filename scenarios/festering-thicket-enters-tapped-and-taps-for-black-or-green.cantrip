@@ -1,0 +1,26 @@
+# Festering Thicket is a Swamp Forest, so its basic land types give it the intrinsic mana abilities (CR 305.6), and it
+# enters tapped (CR 614.1d): played on turn 1 it is tapped, and from turn 3 it makes black and then green. Its types
+# are Land with the subtypes Swamp and Forest, and no supertype (it is not basic).
+
+[Bot1 Deck]
+Festering Thicket
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Festering Thicket.Play
+? Bot1.Battlefield.Festering Thicket.Tapped = true
+? Bot1.Battlefield.Festering Thicket.Types = Land
+? Bot1.Battlefield.Festering Thicket.Subtypes = Forest; Swamp
+? Bot1.Battlefield.Festering Thicket.Supertypes = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Festering Thicket.Activate(Ability: Add {B})
+? Bot1.Mana = {B}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Festering Thicket.Activate(Ability: Add {G})
+
+[Expect]
+? Bot1.Mana = {G}
