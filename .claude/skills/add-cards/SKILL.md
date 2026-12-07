@@ -306,7 +306,13 @@ its own code decides. The report gives that `status` output in place of a retell
    another player). An ability that reads "you", "you control" or "an opponent" from a permanent is scenario'd with
    that permanent under another player's control; a card that counts or asks "each opponent" is scenario'd with
    three players (the harness plays `Bot3`); the kind of every counter or mana the code names has a break (the
-   -1/-1 counter for the +1/+1). Each sentence a scenario's header
+   -1/-1 counter for the +1/+1). A colour word, land type or creature type the card's text names has one scenario
+   under a text change (Artificial Evolution for a creature type) and the break "read as printed"; a text that says
+   "a Goblin" and not "a Goblin creature" has the break that adds the creature check; a mana ability with a cost is
+   paid once while a spell is being cast (`ashnods-altar-pays-a-spell-...` is the model); a target is broken to its
+   `OTHER_`/`ANOTHER_` neighbour and one of the permanents its own cost taps is targeted. A break that survives is
+   never "equivalent" because the scenario shows no difference: find the game that tells the two apart, or show
+   from the code why none can. Each sentence a scenario's header
    claims has its own break, and the header is read again against the actions after the last edit. A card's choice
    of shared trigger or filter is broken to each sibling of it (`git grep -n "pub \(fn\|const\|static\) .*_dies" --
    crates/cantrip-mechanics/src/triggers.rs` lists a matcher's family: nontoken, another, you control, an opponent
