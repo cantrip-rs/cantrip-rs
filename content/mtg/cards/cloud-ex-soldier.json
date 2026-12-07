@@ -1,0 +1,11 @@
+{
+  "name": "Cloud, Ex-SOLDIER",
+  "manaCost": "{2}{R}{G}{W}",
+  "type": "Legendary Creature — Human Soldier Mercenary",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Haste\nWhen Cloud enters, attach up to one target Equipment you control to it.\nWhenever Cloud attacks, draw a card for each equipped attacking creature you control. Then if Cloud has power 7 or greater, create two Treasure tokens.",
+  "keywords": [
+    "Haste"
+  ]
+}

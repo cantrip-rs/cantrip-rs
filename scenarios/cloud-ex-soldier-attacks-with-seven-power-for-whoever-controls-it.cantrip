@@ -1,0 +1,106 @@
+# Cloud, Ex-SOLDIER (power read as the trigger resolves, CR 608.2c, 301.5a): turn 3 Bot1 casts Cloud with the pool {R}{G}{W}{C}{C}.
+# The enters trigger refuses Bot2's Skullclamp ("you control") and attaches Bot1's Bloodforged Battle-Axe (+2/+0) to Cloud; the
+# other Skullclamp is equipped for {1}: Cloud is a 7/3, power exactly 7, so the haste attack draws one card (Cloud is the one
+# equipped attacking creature) and then makes two Treasures. Turn 4 Bot2 takes Cloud with Act of Treason and attacks with it: the
+# Equipment is still Bot1's and attached, Cloud is still 7/3, and the trigger is Bot2's: Bot2 draws the card and makes the
+# Treasures, Bot1 gets nothing more (Bot1 keeps its two; its Axe's own combat-damage copy is the second Battle-Axe). Bot2 is at
+# 13 from Cloud's turn-3 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Sol Ring
+Mountain
+Bloodforged Battle-Axe
+Skullclamp
+Cloud, Ex-SOLDIER
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Act of Treason
+Skullclamp
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bloodforged Battle-Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skullclamp.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Skullclamp.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Cloud, Ex-SOLDIER.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Skullclamp)
+Bot1.Target(Bot1.Battlefield.Bloodforged Battle-Axe)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodforged Battle-Axe.AttachedTo = Cloud, Ex-SOLDIER
+? Bot1.Battlefield.Cloud, Ex-SOLDIER.Power = 6
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Skullclamp.Activate(Bot1.Battlefield.Cloud, Ex-SOLDIER; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cloud, Ex-SOLDIER.Power = 7
+? Bot1.Battlefield.Cloud, Ex-SOLDIER.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cloud, Ex-SOLDIER > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield = Bloodforged Battle-Axe; Cloud, Ex-SOLDIER; Mountain; Mox Emerald; Mox Pearl; Mox Ruby; Skullclamp; Sol Ring; Treasure Token; Treasure Token
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Cloud, Ex-SOLDIER)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Cloud, Ex-SOLDIER.Power = 7
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Cloud, Ex-SOLDIER > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 5
+
+[Expect]
+Bot2.Life = 13
+Bot1.Hand.Count = 1
+Bot1.Battlefield = Bloodforged Battle-Axe; Bloodforged Battle-Axe; Mountain; Mox Emerald; Mox Pearl; Mox Ruby; Skullclamp; Sol Ring; Treasure Token; Treasure Token
+Bot1.Battlefield.Bloodforged Battle-Axe#1.AttachedTo = Cloud, Ex-SOLDIER
+Bot1.Battlefield.Skullclamp.AttachedTo = Cloud, Ex-SOLDIER
+Bot2.Battlefield = Cloud, Ex-SOLDIER; Mox Jet; Mox Ruby; Mox Sapphire; Skullclamp; Treasure Token; Treasure Token
+Bot2.Battlefield.Cloud, Ex-SOLDIER.Power = 7
+Bot2.Hand.Count = 5
+Bot2.Battlefield.Treasure Token#1.Tapped = false
+Bot2.Battlefield.Treasure Token#2.Tapped = false

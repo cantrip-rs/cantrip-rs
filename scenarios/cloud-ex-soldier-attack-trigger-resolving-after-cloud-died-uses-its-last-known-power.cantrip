@@ -1,0 +1,77 @@
+# Cloud, Ex-SOLDIER's attack trigger counts as it resolves (CR 608.2c, 608.2h): Bot1's Cloud is a 7/3 (Axe and Skullclamp) and
+# attacks on turn 3. In response to the trigger Bot2 kills it with Lightning Bolt. As the trigger resolves Cloud is gone, so no
+# creature Bot1 controls is an equipped attacker and Cloud's trigger draws nothing (the two cards in hand are Skullclamp's own
+# "equipped creature dies" draw), but "Cloud has power 7 or greater" uses Cloud's last known power, 7, and Bot1 still makes two
+# Treasures.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Sol Ring
+Mountain
+Bloodforged Battle-Axe
+Skullclamp
+Cloud, Ex-SOLDIER
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bloodforged Battle-Axe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skullclamp.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Cloud, Ex-SOLDIER.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Bloodforged Battle-Axe)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Skullclamp.Activate(Bot1.Battlefield.Cloud, Ex-SOLDIER; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cloud, Ex-SOLDIER.Power = 7
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cloud, Ex-SOLDIER > Bot2)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cloud, Ex-SOLDIER)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Cloud, Ex-SOLDIER = (absent)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield = Bloodforged Battle-Axe; Mountain; Mox Emerald; Mox Pearl; Mox Ruby; Skullclamp; Sol Ring; Treasure Token; Treasure Token
+Bot2.Life = 20

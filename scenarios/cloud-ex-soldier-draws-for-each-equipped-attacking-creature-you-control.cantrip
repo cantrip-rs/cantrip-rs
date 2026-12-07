@@ -1,0 +1,88 @@
+# Cloud, Ex-SOLDIER "draw a card for each equipped attacking creature you control" (CR 301.5a, 508.1k): Bot1's Ornithopter wears a
+# Skullclamp, and the enters trigger attaches the Bloodforged Battle-Axe to Cloud, who is then a 6/4: power 6, one under the
+# limit, so there are no Treasures. Turn 3 both attack and the trigger draws two, one for each equipped attacker. Turn 5 Cloud
+# attacks alone: the equipped Ornithopter stays home and the trigger draws only one, and again no Treasures (the Axe's copy
+# tokens, made when Cloud hits, are Battle-Axes, not Treasures). Casting Memnite on turn 5, with Cloud already on the
+# battlefield, asks for no Equipment (the enters trigger is Cloud's own). On turn 7 the Ornithopter attacks without Cloud:
+# nothing is drawn (the attack trigger is Cloud's own). On turn 9 Cloud and the unequipped Memnite attack with the equipped
+# Ornithopter home: one card, for Cloud alone.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Sol Ring
+Ornithopter
+Skullclamp
+Bloodforged Battle-Axe
+Cloud, Ex-SOLDIER
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bloodforged Battle-Axe.Cast
+Bot1.Hand.Skullclamp.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Skullclamp.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Cloud, Ex-SOLDIER.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Bloodforged Battle-Axe)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cloud, Ex-SOLDIER.Power = 6
+? Bot1.Hand.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cloud, Ex-SOLDIER > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield = Bloodforged Battle-Axe; Cloud, Ex-SOLDIER; Mox Emerald; Mox Pearl; Mox Ruby; Ornithopter; Skullclamp; Sol Ring
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Bot1.Hand.Count = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Cloud, Ex-SOLDIER > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Cloud, Ex-SOLDIER > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Battlefield.Skullclamp.AttachedTo = Ornithopter
+Bot1.Battlefield.Bloodforged Battle-Axe#1.AttachedTo = Cloud, Ex-SOLDIER
+Bot1.Battlefield.Cloud, Ex-SOLDIER.Power = 6
+Bot1.Hand.Count = 6
