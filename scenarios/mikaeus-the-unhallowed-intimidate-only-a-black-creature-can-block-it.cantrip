@@ -1,0 +1,55 @@
+# Mikaeus, the Unhallowed has intimidate (CR 702.13b: blocked only by artifact creatures and/or creatures sharing a color): on turn 3
+# Bot1 attacks with it; Bot2's green Grizzly Bears cannot block it, so it connects for 5 (Bot2 at 15). On turn 5 Bot2's black Gilacorn,
+# which shares its color, can block it, and its deathtouch kills Mikaeus.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mikaeus, the Unhallowed
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Gilacorn
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mikaeus, the Unhallowed.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gilacorn.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mikaeus, the Unhallowed > Bot2)
+! Bot2.Block(Grizzly Bears > Mikaeus, the Unhallowed)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Mikaeus, the Unhallowed > Bot2)
+Bot2.Block(Gilacorn > Mikaeus, the Unhallowed)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Mikaeus, the Unhallowed = (absent)
+Bot2.Battlefield.Gilacorn = (absent)

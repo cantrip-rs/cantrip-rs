@@ -1,0 +1,82 @@
+# "Human" is a creature type word in Mikaeus, the Unhallowed's second and third abilities (CR 612.2): on turn 3 Bot1 casts
+# Artificial Evolution on it, replacing Human with Elf (CR 612.1, layer 3). Bot1's Prodigal Sorcerer, a Human, is now one of the "other
+# non-Elf creatures" and is a 2/2 instead of a 1/1; on turn 4 Bot2's Prodigal Sorcerer pings Bot1 and is left alone, while its
+# Llanowar Elves, an Elf, attacks Bot1 unblocked and is destroyed (Bot1 at 18 after the ping and the Elves' 1 damage).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mikaeus, the Unhallowed
+Prodigal Sorcerer
+Artificial Evolution
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Llanowar Elves
+Prodigal Sorcerer
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mikaeus, the Unhallowed.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prodigal Sorcerer.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Mikaeus, the Unhallowed)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prodigal Sorcerer.Power = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Prodigal Sorcerer.Tapped = true
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Prodigal Sorcerer.Power = 2

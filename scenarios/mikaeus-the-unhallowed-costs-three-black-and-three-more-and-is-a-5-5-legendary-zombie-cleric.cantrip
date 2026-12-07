@@ -1,0 +1,59 @@
+# Mikaeus, the Unhallowed costs {3}{B}{B}{B} (CR 202.1a): on turn 1, with only two black sources (two Mox Jet) and four Mox Ruby untapped,
+# six mana in all, it is refused for want of the third {B}; on turn 3 the third Mox Jet arrives, three Jet and three Ruby are tapped
+# and the cast takes exactly all of it (the pool is empty after), leaving the fourth Ruby untapped. It is a black 5/5 legendary
+# Zombie Cleric creature with intimidate.
+
+[Bot1 Deck]
+Mikaeus, the Unhallowed
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mikaeus, the Unhallowed.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Mikaeus, the Unhallowed.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mikaeus, the Unhallowed.Types = Creature
+? Bot1.Battlefield.Mikaeus, the Unhallowed.Supertypes = Legendary
+? Bot1.Battlefield.Mikaeus, the Unhallowed.Subtypes = Cleric; Zombie
+? Bot1.Battlefield.Mikaeus, the Unhallowed.Colors = Black
+? Bot1.Battlefield.Mikaeus, the Unhallowed.Power = 5
+? Bot1.Battlefield.Mikaeus, the Unhallowed.Toughness = 5
+? Bot1.Battlefield.Mikaeus, the Unhallowed.Keywords = Intimidate
+
+[Expect]
+Bot1.Battlefield.Mox Ruby#4.Tapped = false
+Bot1.Battlefield.Mikaeus, the Unhallowed.Power = 5

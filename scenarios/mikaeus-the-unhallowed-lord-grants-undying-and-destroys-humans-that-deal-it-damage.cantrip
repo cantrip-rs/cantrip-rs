@@ -1,0 +1,100 @@
+# Mikaeus, the Unhallowed (cast off four Black Lotus on turn 1, with Bot1's Grizzly Bears and Prodigal Sorcerer): "Other non-Human
+# creatures you control get +1/+1 and have undying" - the Bears are 3/3 while the Human Sorcerer stays 1/1 (CR 613.4c, 205.3m), and
+# Mikaeus himself is a 5/5. Bot2's Lightning Bolt kills the Bears (3 damage, 3 toughness): undying returns them with a +1/+1 counter,
+# 4/4 with Mikaeus's bonus (CR 702.93a; the bonus is not a counter, so undying triggers). "Whenever a Human deals damage to you,
+# destroy it" (CR 603.2, 120.2): on turn 3 Bot1's own Sorcerer pings Bot1 and is destroyed (a Human you control counts); on turn 4
+# Bot2's Sorcerer pings Bot1 (noncombat damage) and its other Sorcerer attacks unblocked: both are destroyed. Bot1 ends on 17.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mikaeus, the Unhallowed
+Grizzly Bears
+Prodigal Sorcerer
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Prodigal Sorcerer
+Prodigal Sorcerer
+Lightning Bolt
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mikaeus, the Unhallowed.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mikaeus, the Unhallowed.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Prodigal Sorcerer.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prodigal Sorcerer = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Prodigal Sorcerer#1.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Prodigal Sorcerer > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Battlefield.Mikaeus, the Unhallowed.Power = 5
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard.Count = 5
+Bot2.Graveyard.Count = 6
+Bot2.Battlefield.Count = 0
