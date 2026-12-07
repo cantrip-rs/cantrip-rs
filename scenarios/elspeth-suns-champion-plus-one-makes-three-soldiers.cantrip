@@ -1,0 +1,116 @@
+# Elspeth, Sun's Champion {4}{W}{W}, legendary, loyalty 4: cast with exactly six mana (Black Lotus WWW, Mox Pearl, Mox Jet,
+# Mox Ruby; the pool is empty right after), +1 makes three 1/1 white Soldier creature tokens at once (CR 701.7a, 111.1) and
+# takes her to 5. A second loyalty ability that turn is refused (CR 606.3), and so is one in Bot2's turn (CR 606.3).
+# Turn 3, after both players have a 4/2 Frenzied Raptor, a 3/1 Devilthorn Fox and Bot1's three Soldiers in play, the -3
+# destroys every creature with power 4 or greater, whoever controls it, and spares the Fox (power 3, one under the limit)
+# and the 1/1 Soldiers (CR 701.8a, 608.2c). Bot1's own 4/2 dies too: "all" is not "target an opponent's". Power is read
+# through the layers as the ability resolves (CR 608.2h): the Soldier Bot1 made 4/4 with Giant Growth dies with them.
+[Bot1 Deck]
+Elspeth, Sun's Champion
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Frenzied Raptor
+Giant Growth
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Frenzied Raptor
+Devilthorn Fox
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elspeth, Sun's Champion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elspeth, Sun's Champion.Types = Planeswalker
+? Bot1.Battlefield.Elspeth, Sun's Champion.Subtypes = Elspeth
+? Bot1.Battlefield.Elspeth, Sun's Champion.Supertypes = Legendary
+? Bot1.Battlefield.Elspeth, Sun's Champion.Counters.Loyalty = 4
+Bot1.Battlefield.Elspeth, Sun's Champion.Activate(Ability: Create three)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elspeth, Sun's Champion.Counters.Loyalty = 5
+? Bot1.Battlefield.Soldier Token#1.Power = 1
+? Bot1.Battlefield.Soldier Token#1.Toughness = 1
+? Bot1.Battlefield.Soldier Token#1.Colors = White
+? Bot1.Battlefield.Soldier Token#3.Subtypes = Soldier
+? Bot1.Battlefield.Soldier Token#4 = (absent)
+! Bot1.Battlefield.Elspeth, Sun's Champion.Activate(Ability: Create three)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+! Bot1.Battlefield.Elspeth, Sun's Champion.Activate(Ability: Create three)
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Frenzied Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Devilthorn Fox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Soldier Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#1.Power = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frenzied Raptor.Power = 4
+? Bot2.Battlefield.Frenzied Raptor.Power = 4
+? Bot2.Battlefield.Devilthorn Fox.Power = 3
+Bot1.Battlefield.Elspeth, Sun's Champion.Activate(Ability: Destroy all)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Elspeth, Sun's Champion.Counters.Loyalty = 2
+Bot1.Battlefield.Frenzied Raptor = (absent)
+Bot2.Battlefield.Frenzied Raptor = (absent)
+Bot2.Battlefield.Devilthorn Fox.Power = 3
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Soldier Token#3 = (absent)
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Count = 7

@@ -1,0 +1,60 @@
+# Elspeth, Sun's Champion's +1 creates the Soldiers under "you", her controller (CR 111.2, 606.2): Bot1 casts her on turn 1
+# and gives her to Bot2 on turn 3 with Rules of Acquisition's 98th Rule; Bot2's +1 on turn 4 then makes the three tokens for
+# Bot2, the new controller, and none for Bot1, who still owns her (CR 108.3).
+[Bot1 Deck]
+Elspeth, Sun's Champion
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rules of Acquisition
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elspeth, Sun's Champion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rules of Acquisition.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Elspeth, Sun's Champion)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elspeth, Sun's Champion.Counters.Loyalty = 4
+[T4 Bot2.Main1]
+Bot2.Battlefield.Elspeth, Sun's Champion.Activate(Ability: Create three)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Battlefield.Elspeth, Sun's Champion.Counters.Loyalty = 5
+Bot2.Battlefield.Soldier Token#1.Power = 1
+Bot2.Battlefield.Soldier Token#3.Colors = White
+Bot2.Battlefield.Soldier Token#4 = (absent)
+Bot1.Battlefield.Soldier Token = (absent)

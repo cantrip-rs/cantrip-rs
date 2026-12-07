@@ -1,0 +1,95 @@
+# Elspeth, Sun's Champion's -7 needs seven loyalty: three +1s take her from 4 to 7 (turns 1, 3, 5), and at six loyalty the -7 is
+# refused. On turn 5 Bot1 then gives her to Bot2 with Rules of Acquisition's 98th Rule (CR 110.2, 608.2c). On turn 6 Bot2
+# controls her and pays the -7 with her seven loyalty: she goes to her owner's graveyard (CR 704.5i) and Bot2 gets the emblem
+# (CR 114.1), not Bot1, whose Soldiers stay 1/1 without flying ("Creatures you control", CR 114.4). It makes Bot2's 3/1
+# Devilthorn Fox a 5/3 with flying from the command zone (CR 613.4c, 613.1f).
+[Bot1 Deck]
+Elspeth, Sun's Champion
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rules of Acquisition
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Pearl
+Devilthorn Fox
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elspeth, Sun's Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elspeth, Sun's Champion.Activate(Ability: Create three)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Devilthorn Fox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Elspeth, Sun's Champion.Activate(Ability: Create three)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elspeth, Sun's Champion.Counters.Loyalty = 6
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Elspeth, Sun's Champion.Activate(Ability: emblem)
+Bot1.Battlefield.Elspeth, Sun's Champion.Activate(Ability: Create three)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elspeth, Sun's Champion.Counters.Loyalty = 7
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rules of Acquisition.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Elspeth, Sun's Champion)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elspeth, Sun's Champion.Counters.Loyalty = 7
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Devilthorn Fox.Power = 3
+Bot2.Battlefield.Elspeth, Sun's Champion.Activate(Ability: emblem)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Emblems.Count = 1
+Bot1.Emblems.Count = 0
+Bot2.Battlefield.Elspeth, Sun's Champion = (absent)
+Bot1.Graveyard.Elspeth, Sun's Champion.Colors = White
+Bot2.Battlefield.Devilthorn Fox.Power = 5
+Bot2.Battlefield.Devilthorn Fox.Toughness = 3
+Bot2.Battlefield.Devilthorn Fox.Keywords = Flying
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#1.Keywords = (absent)

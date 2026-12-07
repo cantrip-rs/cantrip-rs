@@ -1,0 +1,43 @@
+# Elspeth, Sun's Champion costs {4}{W}{W}: six mana with no white in it cannot cast her, and neither can seven mana with only
+# one white (Mox Pearl) among it - each {W} is a coloured symbol only white pays (CR 202.1, 601.2f). Both refusals sit in
+# the first main phase with the stack empty and every source tapped or still in hand, so only the cost refuses them.
+[Bot1 Deck]
+Elspeth, Sun's Champion
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{B}{R}{R}{R}{R}
+! Bot1.Hand.Elspeth, Sun's Champion.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{U}{B}{R}{R}{R}{R}
+! Bot1.Hand.Elspeth, Sun's Champion.Cast(Mana: short)
+[Expect]
+Bot1.Hand.Elspeth, Sun's Champion.Colors = White
+Bot1.Battlefield.Elspeth, Sun's Champion = (absent)
