@@ -5820,7 +5820,7 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
         .collect();
     for p in cx.s().seats() {
         let pl = cx.s().player(p);
-        if !pl.lost && (pl.poison() > 0 || pl.energy() > 0 || pl.experience() > 0) {
+        if !pl.lost && (pl.poison() > 0 || pl.energy() > 0 || pl.experience() > 0 || pl.rad() > 0) {
             candidates.push(Target::Player(p));
         }
     }
@@ -5855,7 +5855,7 @@ pub fn proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> R<()> {
                 let p = cx.s().player(recipient);
                 players.push(counters::PlayerPlacement {
                     player: recipient, by: player,
-                    counts: counters::PlayerCounts { poison: one(p.poison()), energy: one(p.energy()), experience: one(p.experience()) },
+                    counts: counters::PlayerCounts { poison: one(p.poison()), energy: one(p.energy()), experience: one(p.experience()), rad: one(p.rad()) },
                 });
             }
             _ => {}

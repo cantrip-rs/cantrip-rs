@@ -511,6 +511,10 @@ impl StateDump {
             if player.experience() > 0 {
                 d.set(format!("{b}.Experience"), player.experience());
             }
+            // Rad counters (CR 122.1i, 728): absent while the player has none.
+            if player.rad() > 0 {
+                d.set(format!("{b}.Rad"), player.rad());
+            }
             d.set(format!("{b}.LandsPlayed"), player.lands_played);
             // "Skips their next N turns" (CR 500.11, 614.10): the turns still to skip, one effect each.
             let skips = s.effects.iter().filter(|e| e.kind == EffectKind::SkipNextTurn(p)).count();
@@ -1228,7 +1232,7 @@ const GAME_KEYS: &[&str] = &[
 
 /// The keys the dump writes of a player, after `BotN.`.
 const PLAYER_KEYS: &[&str] = &[
-    "Life", "Poison", "Energy", "Experience", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing",
+    "Life", "Poison", "Energy", "Experience", "Rad", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing",
     "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "RingTempted", "TurnsToSkip", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "DiceRolled", "Shuffles", "Searches",
     "Sees", "Hand", "Revealed", "Crimes", "Chose", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
 ];

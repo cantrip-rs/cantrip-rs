@@ -449,7 +449,7 @@ pub enum Event {
     /// Filed with the counters put (`EventMask::COUNTERS`), which is what an ability listening for either is asked of.
     CountersRemoved { object: ObjectId, kind: CounterKind, amount: i32, total: i32, by: Option<PlayerId> },
     /// `amount` counters of `kind` were put on `player` (CR 122.1): the player "gets" them - poison counters
-    /// (CR 122.1f), energy (CR 107.14), experience - as many as the replacement effects left (CR 614.1a: Melira, the Living
+    /// (CR 122.1f), energy (CR 107.14), experience, rad (CR 122.1i) - as many as the replacement effects left (CR 614.1a: Melira, the Living
     /// Cure's "one instead" is what is recorded), never none. `CountersPut`'s sibling for a player, recorded the same way:
     /// one for each kind of each placement, with the other results of the instruction or damage that put them (CR 603.2c),
     /// so proliferating several players and permanents is one batch, a record for each. `total` is how many of that kind

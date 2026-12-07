@@ -2697,7 +2697,8 @@ controller's, so it is a putter given to the verb and never `Cx::acting_as`; the
 counter", CR 714.3c), the controller of a source whose damage puts -1/-1 or gives poison counters (CR 120.3b, 120.3d), or
 for a permanent entering, its controller (CR 122.6a) - its intrinsic loyalty, defense and lore counters (CR 306.5b, 310.4b,
 714.3a) included, a token copy's too. The storage is private to `cantrip-state` (`Obj::counters`, `Player::poison`,
-`energy`, `experience`); reading and removing are open, and the one adder, `put_path_add`, is called from the put path
+`energy`, `experience`, `rad`); reading and removing are open (a player's through `counters::remove_from_player`, card code's
+`Game::remove_player_counters`, as many as there are), and the one adder, `put_path_add`, is called from the put path
 alone, which a test (`only_the_put_path_puts_counters`) holds to. No scenario writes counters either: they are played on.
 The putter an effect names (`add_counters_by`, 2026-10-30) left the benchmark in the noise: 15.47 us per decision after
 against 16.02 us before, on a shared machine.
@@ -2717,7 +2718,7 @@ The preparation/application split is `counters::Batch`, used by ordinary placeme
 in that selection and interleaves their preparation with `prepare_next`. `retain_allowed` checks every permanent and
 player before `place` applies anything through the single journalled put path. Player poison is not given while damage
 assignments are still being replaced. Proliferate uses `put_mixed_together`: one additional counter of **every** existing
-kind per chosen recipient, one player placement for poison, energy and experience together, and no type-by-type
+kind per chosen recipient, one player placement for poison, energy, experience and rad together, and no type-by-type
 application. Contagion Clasp, Contagion Engine and Tezzeret's Gambit therefore use the same ordering procedure as damage.
 A later replacement continuation or concession cannot leave an already-prepared placement on a departed recipient or
 one now prohibited from getting those counters.
@@ -4021,6 +4022,23 @@ host lists "Can attack as though it didn't have defender" with the creature's gr
 effect's duration), which the tactical bot reads where it guesses who can attack. The benchmark is unchanged within the
 noise (2026-10-16, alternating with the build before: 6.61, 7.81, 7.52, 6.38 us before and 7.05, 6.52, 7.79, 6.29 us
 after).
+
+### Rad counters
+
+Rad counters (CR 122.1i, 728) are a player's counters like poison, energy and experience (`Player::rad`, `PlayerCounter::Rad`):
+given through the put path (`Game::give_rad`, and `give_rad_together` for "each player gets N", one simultaneous placement -
+`cantrip_mechanics::rad::each_player_gets`), so the replacements of counters put on a player, "can't get counters",
+proliferate and `Event::PlayerCountersPut` apply to them as to the others; taken off with `Game::remove_player_counters`. Their
+inherent triggered ability has no source and is controlled by the active player (CR 728.1, an exception to CR 113.8): the
+rules' own `intrinsic::RADIATION`, found by `designations::inherent_triggers` at `StepBegan { PrecombatMain }` (only the
+first main phase of a turn, CR 505.1a) when the active player has a rad counter, and asked again as it resolves (its
+intervening "if", CR 603.4). It mills through `Game::mill`, so mill replacements (The Water Crystal) and triggers see it, and
+counts the nonland cards among those the mill returns - the ones in a graveyard or, by a replacement, in exile (CR
+701.17c) - losing that much life at once and removing that many rad counters, at most those there are. The check is one
+comparison of the active player's count at the beginning of each precombat main phase. The engine has no shared team turns,
+so the ruling's one trigger for each player of the active team does not arise. The host sends rad counters among a player's
+named counters (`PlayerSummaryView::counters`, "rad"), which the client draws beside the life total; the dump key is
+`BotN.Rad`.
 
 ### Speed
 

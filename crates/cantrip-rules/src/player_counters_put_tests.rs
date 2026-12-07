@@ -1,4 +1,4 @@
-//! Counters put on a player (CR 122.1): poison, energy and experience counters a player gets are recorded as they
+//! Counters put on a player (CR 122.1): poison, energy, experience and rad counters a player gets are recorded as they
 //! are put (`Event::PlayerCountersPut`), as many as the replacement effects left (CR 614.1a), with the player who gave them
 //! (CR 608.2c, 120.3b), so "whenever you get one or more {E}" triggers on it (CR 603.2) and the history answers how many a player
 //! got. Paying energy (CR 107.14) is not getting counters, and a placement of none records nothing. Over test cards:
@@ -103,6 +103,7 @@ fn twice(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
         c.poison *= 2;
         c.energy *= 2;
         c.experience *= 2;
+        c.rad *= 2;
     }
 }
 
@@ -125,9 +126,21 @@ static NO_POISON: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Players can't get counters" (Solemnity's).
+fn no_counters(_: &dyn Query, _: &Asker, _: PlayerId, _: PlayerCounter) -> bool {
+    true
+}
+
+static NO_COUNTERS: CardDef = CardDef {
+    name: "Player Counters None",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    player_counter_bans: &[no_counters],
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
-        &ENERGY_WATCHER, &POISON_WATCHER, &PLAYER_WATCHER, &BEAR, &BLIGHTER, &ONE_ENERGY, &DOUBLER, &NO_POISON,
+        &ENERGY_WATCHER, &POISON_WATCHER, &PLAYER_WATCHER, &BEAR, &BLIGHTER, &ONE_ENERGY, &DOUBLER, &NO_POISON, &NO_COUNTERS,
     ])));
     let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -336,4 +349,42 @@ fn proliferating_players_records_each_kind_in_one_batch() {
     assert_eq!(waiting(&g, energy_watcher), vec![(Target::None, [1, 0])]);
     let players: Vec<Target> = waiting(&g, player_watcher).into_iter().map(|(subject, _)| subject).collect();
     assert_eq!(players, vec![Target::Player(YOU), Target::Player(THEM)], "one for each player");
+}
+
+/// Rad counters (CR 122.1i) are counters a player gets as the other kinds are: "each player gets two" is one placement for
+/// both players, recorded with who gave them, one batch that "whenever a player gets one or more counters" sees once for each
+/// player (CR 603.2c); a replacement of counters put on a player doubles them (CR 614.1a), proliferate adds one (CR 701.34a),
+/// and a player who can't get counters gets none (CR 101.2). Removing them takes off as many as there are, at most, and
+/// records nothing: losing counters is not getting them.
+#[test]
+fn rad_counters_are_given_together_replaced_proliferated_and_removed() {
+    let mut g = game();
+    let watcher = put(&mut g, &PLAYER_WATCHER, YOU);
+    cantrip_api::Game::give_rad_together(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, &[(YOU, 2), (THEM, 2)]);
+    assert_eq!((g.state.player(YOU).rad(), g.state.player(THEM).rad()), (2, 2));
+    assert_eq!(announced(&g), vec![(YOU, PlayerCounter::Rad, 2, 2, YOU), (THEM, PlayerCounter::Rad, 2, 2, YOU)]);
+    let players: Vec<Target> = waiting(&g, watcher).into_iter().map(|(subject, _)| subject).collect();
+    assert_eq!(players, vec![Target::Player(YOU), Target::Player(THEM)], "one batch, once for each player");
+    clear_triggers(&mut g);
+
+    put(&mut g, &DOUBLER, YOU);
+    cantrip_api::Game::give_rad(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, THEM, 3);
+    assert_eq!(g.state.player(THEM).rad(), 8, "three doubled to six");
+
+    let bear = put(&mut g, &BEAR, YOU);
+    g.state.update_frame(0, |f| f.answers.push((Some(YOU), Answer::Targets(vec![Target::Player(YOU)]))));
+    assert!(ops::proliferate(&mut cx(&mut g), YOU, bear).is_ok());
+    assert_eq!(g.state.player(YOU).rad(), 4, "proliferate's one, doubled to two");
+
+    let records = g.log.len();
+    assert_eq!(cantrip_api::Game::remove_player_counters(&mut cx(&mut g), YOU, PlayerCounter::Rad, 3), 3);
+    assert_eq!(g.state.player(YOU).rad(), 1);
+    assert_eq!(cantrip_api::Game::remove_player_counters(&mut cx(&mut g), THEM, PlayerCounter::Rad, u32::MAX), 8, "all of them");
+    assert_eq!(cantrip_api::Game::remove_player_counters(&mut cx(&mut g), THEM, PlayerCounter::Rad, 1), 0, "none left to remove");
+    assert_eq!(g.state.player(THEM).rad(), 0);
+    assert_eq!(g.log.len(), records, "removing counters records nothing");
+
+    put(&mut g, &NO_COUNTERS, THEM);
+    cantrip_api::Game::give_rad_together(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, &[(YOU, 1), (THEM, 1)]);
+    assert_eq!((g.state.player(YOU).rad(), g.state.player(THEM).rad()), (1, 0), "Solemnity's ban holds for rad counters");
 }

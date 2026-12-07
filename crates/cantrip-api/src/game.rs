@@ -1741,6 +1741,19 @@ pub trait Game: Query {
     fn give_poison(&mut self, player: PlayerId, amount: u32);
     /// `player` gets experience counters (CR 122.1).
     fn give_experience(&mut self, player: PlayerId, amount: u32);
+    /// `player` gets rad counters (CR 122.1i): at the beginning of their precombat main phase the rules' own triggered
+    /// ability mills them (CR 728.1).
+    fn give_rad(&mut self, player: PlayerId, amount: u32) {
+        self.give_rad_together(&[(player, amount)]);
+    }
+    /// Several players get rad counters at once (CR 122.1i, 101.4): "each player gets two rad counters" - each pair a player
+    /// and how many, all put in one simultaneous placement, one batch of events (CR 603.2c), the replacement effects of
+    /// each player's applied in APNAP order as for any counters put together (CR 616.1).
+    fn give_rad_together(&mut self, gifts: &[(PlayerId, u32)]);
+    /// `player` removes `amount` counters of `kind` from themselves, or loses them (CR 122.1): as many as they have, if
+    /// fewer ("target player loses all rad counters", Survivor's Med Kit; Leeches' poison). How many came off. Not paying
+    /// energy, which is a cost's (`change_energy`).
+    fn remove_player_counters(&mut self, player: PlayerId, kind: PlayerCounter, amount: u32) -> u32;
     /// `count` extra turns for `player` after the current one (CR 500.7); the most recently created is taken first.
     fn add_extra_turns(&mut self, player: PlayerId, count: u32);
     /// One extra turn for `player` after the current one (CR 500.7), and the number naming it, for an ability that says

@@ -1,11 +1,12 @@
-//! The players' inherent triggered abilities - the monarch's, the initiative's and speed's (CR 725.2, 726.2, 702.179d) - found
+//! The players' inherent triggered abilities - the monarch's, the initiative's, speed's and rad counters' (CR 725.2, 726.2,
+//! 702.179d, 728.1) - found
 //! from events like any triggered ability (`designations::inherent_triggers`, `settle::inherent`), over test cards: a rule that
 //! stops every triggered ability stops each of them, and leaves nothing behind; the initiative's "one or more creatures"
 //! triggers once for one player's creatures; speed's once each turn, a stopped one not counting; and the initiative passes on
 //! when its holder leaves the game (CR 726.4).
 
 use crate::{Cx, Game, Setup};
-use cantrip_api::intrinsic::{INITIATIVE_TAKEN, INITIATIVE_VENTURE, MONARCH_TAKEN, SPEED_UP};
+use cantrip_api::intrinsic::{INITIATIVE_TAKEN, INITIATIVE_VENTURE, MONARCH_TAKEN, RADIATION, SPEED_UP};
 use cantrip_api::*;
 
 const A: PlayerId = PlayerId(0);
@@ -58,6 +59,11 @@ fn waiting(game: &Game) -> Vec<(u8, PlayerId)> {
     game.state.triggers.iter().filter(|t| t.ability.card == intrinsic).map(|t| (t.ability.index, t.controller)).collect()
 }
 
+/// `player` gets `n` rad counters (CR 122.1i), put through the put path as an effect's are.
+fn give_rad(game: &mut Game, player: PlayerId, n: u32) {
+    crate::counters::put_on_player(&mut cx(game), player, crate::counters::PlayerCounts { rad: n, ..Default::default() }, player);
+}
+
 fn combat_damage(source: ObjectId, victim: PlayerId) -> Event {
     Event::Damage { source, target: Target::Player(victim), amount: 2, kind: DamageKind::new(true, ColorSet::default()), controller: A, recipient_excess: 0, known: u32::MAX }
 }
@@ -67,7 +73,7 @@ fn combat_damage(source: ObjectId, victim: PlayerId) -> Event {
 #[test]
 fn a_rule_that_stops_triggered_abilities_stops_the_inherent_ones() {
     for hush in [false, true] {
-        let cases: [(&str, fn(&mut Game) -> Vec<Event>, (u8, PlayerId)); 5] = [
+        let cases: [(&str, fn(&mut Game) -> Vec<Event>, (u8, PlayerId)); 6] = [
             ("the monarch's combat damage", |g| {
                 g.state.update_player(B, |p| p.monarch = true);
                 let bear = put(g, &BEAR, A);
@@ -87,6 +93,10 @@ fn a_rule_that_stops_triggered_abilities_stops_the_inherent_ones() {
                 g.state.update_player(A, |p| p.speed = Some(1));
                 vec![Event::LifeChange { player: B, delta: -1 }]
             }, (SPEED_UP, A)),
+            ("rad counters at the precombat main phase", |g| {
+                give_rad(g, A, 1);
+                vec![Event::StepBegan { step: Step::PrecombatMain }]
+            }, (RADIATION, A)),
         ];
         for (name, setup, expected) in cases {
             let mut g = game(2);
@@ -234,4 +244,32 @@ fn a_concession_leaves_the_game_at_once_and_stays() {
     }
     assert!(g.state.player(B).lost && g.state.player(A).monarch, "answering wound the concession back");
     assert!(!g.state.is_over(), "two players are left");
+}
+
+/// Rad counters' ability (CR 728.1) triggers at the beginning of the precombat main phase of the player whose turn it is, if
+/// that player has one or more rad counters, and is controlled by them: not for another player who has some, not for a
+/// player with none, and not at the beginning of the postcombat main phase (CR 505.1a) or any other step. Its intervening
+/// "if" is asked again as it resolves (CR 603.4): a player who has lost every rad counter by then has it do nothing.
+#[test]
+fn rad_counters_trigger_for_the_active_player_at_their_precombat_main_phase_only() {
+    let main = Event::StepBegan { step: Step::PrecombatMain };
+    let mut g = game(2);
+    give_rad(&mut g, B, 3);
+    cx(&mut g).emit(main);
+    assert_eq!(waiting(&g), Vec::new(), "another player's rad counters triggered on the active player's turn");
+
+    give_rad(&mut g, A, 2);
+    for step in [Step::Upkeep, Step::Draw, Step::BeginCombat, Step::PostcombatMain, Step::End] {
+        cx(&mut g).emit(Event::StepBegan { step });
+    }
+    assert_eq!(waiting(&g), Vec::new(), "rad counters triggered at another step or phase");
+    cx(&mut g).emit(main);
+    assert_eq!(waiting(&g), vec![(RADIATION, A)], "one trigger, the active player's, controlled by them");
+
+    let ability = AbilityRef { card: g.cards.intrinsic, index: RADIATION };
+    let source = g.state.triggers[0].source;
+    let item = crate::actions::stack_item(StackKind::Triggered, source, ability, A, &[]);
+    assert!(crate::settle::still_holds(&cx(&mut g), &item), "the intervening if fails with rad counters");
+    cantrip_api::Game::remove_player_counters(&mut cx(&mut g), A, PlayerCounter::Rad, 2);
+    assert!(!crate::settle::still_holds(&cx(&mut g), &item), "the intervening if holds with no rad counters left");
 }

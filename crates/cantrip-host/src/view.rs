@@ -726,12 +726,13 @@ impl<'a> Projector<'a> {
             speed: player.speed.map(i32::from),
             energy: crate::prompt::wire(player.energy()),
             // The player's other counters, by name (CR 122.1): experience counters, which cards like Meren of Clan Nel Toth
-            // count. Poison and energy are sent apart above.
-            counters: if player.experience() > 0 {
-                vec![CounterView { name: "experience".to_string(), count: crate::prompt::wire(player.experience()) }]
-            } else {
-                Vec::new()
-            },
+            // count, and rad counters (CR 122.1i), which mill the player at the beginning of their precombat main phase (CR
+            // 728.1). Poison and energy are sent apart above.
+            counters: [("experience", player.experience()), ("rad", player.rad())]
+                .into_iter()
+                .filter(|&(_, n)| n > 0)
+                .map(|(name, n)| CounterView { name: name.to_string(), count: crate::prompt::wire(n) })
+                .collect(),
             // Asked of the history: every completion is recorded (CR 309.7).
             dungeons_completed: crate::prompt::wire(count_u32(game.history().select(EventQuery::kind(EventMask::DUNGEON_COMPLETED).player(p)).count())),
             ..Default::default()

@@ -781,8 +781,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   until they have
 - `BotN.ManaFrom` (with `.Count`), the pool's mana by the source that produced it (CR 106.3), restricted mana too and without
   its restriction: `{W} Barracks of the Thousand; {W}{W} Plains` (`none` for a player's own mana ability; Channel's {C}, made by its special action, is Channel's); absent while the pool is empty
-- `BotN.Experience` — counters on the player by name (CR 122.1), one key per kind and only for a kind they have any
-  of, spelled as `CounterKind.Token` spells it (`.Experience`, `.Rad`). Poison and energy keep their own keys above.
+- `BotN.Experience`, `BotN.Rad` — counters on the player by name (CR 122.1): experience counters, and rad counters (CR
+  122.1i, 728), one key per kind and only for a kind they have any of. Poison and energy keep their own keys above.
 - `BotN.CitysBlessing` and `BotN.EnduringStory` (`true`), once the player has the designation (CR 702.131c, 702.195b) and
   absent until then
 - `BotN.TurnsToSkip` (`3`), the turns an effect still makes the player skip (CR 500.11, 614.10), absent when none

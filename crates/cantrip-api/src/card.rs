@@ -3944,6 +3944,8 @@ pub enum PlayerCounter {
     Poison,
     Energy,
     Experience,
+    /// Rad counters (CR 122.1i, 728).
+    Rad,
 }
 
 /// A static ability that says a player can't get counters of a kind (CR 122.1, 101.2): true for `player` and `kind`.

@@ -431,7 +431,7 @@ static REVIEW_SONIC: CardDef = CardDef {
 fn review_double_all_counters(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     match proposal {
         Proposal::Counters(c) => c.counts.iter_mut().for_each(|n| *n *= 2),
-        Proposal::PlayerCounters(c) => { c.poison *= 2; c.energy *= 2; c.experience *= 2; }
+        Proposal::PlayerCounters(c) => { c.poison *= 2; c.energy *= 2; c.experience *= 2; c.rad *= 2; }
         _ => {}
     }
 }
@@ -1122,7 +1122,7 @@ fn proliferate_mixed_counter_kinds_are_prepared_together_and_replay_once() {
         initial[CounterKind::Shield as usize] = 2;
         crate::counters::put_all(&mut cx(&mut g), creature, initial, FIRST, crate::counters::How::Effect);
         crate::counters::put_on_player(&mut cx(&mut g), ACTIVE,
-            crate::counters::PlayerCounts { poison: 1, energy: 2, experience: 3 }, FIRST);
+            crate::counters::PlayerCounts { poison: 1, energy: 2, experience: 3, rad: 4 }, FIRST);
         put(&mut g, &REVIEW_TALENT, ACTIVE);
         put(&mut g, &REVIEW_TALENT, ACTIVE);
         let source = put(&mut g, &REVIEW_CLASP, ACTIVE);
@@ -1141,7 +1141,7 @@ fn proliferate_mixed_counter_kinds_are_prepared_together_and_replay_once() {
             assert_eq!(request.player, player);
             assert!(matches!(request.kind, RequestKind::ChooseReplacement { .. }));
             let p = g.state.player(ACTIVE);
-            assert_eq!((p.poison(), p.energy(), p.experience()), (1, 2, 3));
+            assert_eq!((p.poison(), p.energy(), p.experience(), p.rad()), (1, 2, 3, 4));
             assert_eq!(g.state.obj(creature).counters(CounterKind::PlusOne), 1);
             assert_eq!(g.state.obj(creature).counters(CounterKind::Shield), 2);
             assert_eq!(g.log.iter().filter(|r| matches!(r.event, Event::CountersPut { .. })).count(), 2);
@@ -1151,7 +1151,7 @@ fn proliferate_mixed_counter_kinds_are_prepared_together_and_replay_once() {
         let after = g.at;
         let completed = g.log.clone();
         let p = g.state.player(ACTIVE);
-        assert_eq!((p.poison(), p.energy(), p.experience()), (5, 6, 7));
+        assert_eq!((p.poison(), p.energy(), p.experience(), p.rad()), (5, 6, 7, 8));
         assert_eq!(g.state.obj(creature).counters(CounterKind::PlusOne), 5);
         assert_eq!(g.state.obj(creature).counters(CounterKind::Shield), 6);
         assert_eq!(g.log.iter().filter(|r| matches!(r.event,
@@ -1163,6 +1163,7 @@ fn proliferate_mixed_counter_kinds_are_prepared_together_and_replay_once() {
         g.goto(after);
         assert_eq!(g.log, completed);
         assert_eq!(g.state.player(ACTIVE).experience(), 7);
+        assert_eq!(g.state.player(ACTIVE).rad(), 8);
         assert_eq!(g.state.obj(creature).counters(CounterKind::Shield), 6);
     }
 }

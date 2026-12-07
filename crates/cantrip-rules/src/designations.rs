@@ -1,8 +1,8 @@
 //! Player designations and the dungeon: the monarch (CR 725), the initiative (CR 726) and venturing into the Undercity
-//! (CR 701.49, 309). Their abilities have no source object: the rules put them on the stack themselves, from an
+//! (CR 701.49, 309); and the triggered ability of rad counters (CR 728). Their abilities have no source object: the rules put them on the stack themselves, from an
 //! object of the rules' own that is in no zone.
 
-use cantrip_api::intrinsic::{INITIATIVE_TAKEN, INITIATIVE_VENTURE, MONARCH_DRAW, MONARCH_TAKEN};
+use cantrip_api::intrinsic::{INITIATIVE_TAKEN, INITIATIVE_VENTURE, MONARCH_DRAW, MONARCH_TAKEN, RADIATION};
 use cantrip_api::*;
 use cantrip_state::{PendingTrigger, Span};
 
@@ -71,8 +71,8 @@ pub fn initiative_left(cx: &mut Cx) {
     }
 }
 
-/// The inherent triggered abilities of the monarch and the initiative (CR 725.2, 726.2) and of a player with speed (CR
-/// 702.179d) that `event` triggers: each the intrinsic ability's index, its controller and what it is about. No object has
+/// The inherent triggered abilities of the monarch and the initiative (CR 725.2, 726.2), of a player with speed (CR
+/// 702.179d) and of rad counters (CR 728.1) that `event` triggers: each the intrinsic ability's index, its controller and what it is about. No object has
 /// them, so the rules put them on their way to the stack from an object of their own (`queue`) - but they are triggered
 /// abilities like any other (CR 603.2), looked for over the events as `settle::collect_batch` looks for the others, so what
 /// stops abilities triggering or makes them trigger again applies to them (CR 603.2d) and they see the history as it was before
@@ -88,6 +88,12 @@ pub(crate) fn inherent_triggers(cx: &Cx, event: &Event) -> Vec<(u8, PlayerId, Ta
         // "At the beginning of the upkeep of the player who has the initiative, that player ventures into Undercity."
         Event::StepBegan { step: Step::Upkeep } if cx.s().player(active).initiative && in_game(cx, active) => {
             found.push((INITIATIVE_VENTURE, active, Target::None));
+        }
+        // "At the beginning of each player's precombat main phase, if that player has one or more rad counters, ..." (CR
+        // 728.1): the player whose phase it is is the active player, who controls it; the intervening "if" is asked here and
+        // again as it resolves (CR 603.4). Only the first main phase of a turn is a precombat one (CR 505.1a).
+        Event::StepBegan { step: Step::PrecombatMain } if cx.s().player(active).rad() > 0 && in_game(cx, active) => {
+            found.push((RADIATION, active, Target::None));
         }
         // Taking the initiative ventures into Undercity (CR 726.2), even for one who had it (CR 726.5).
         Event::TookInitiative { player } if in_game(cx, player) => found.push((INITIATIVE_VENTURE, player, Target::None)),

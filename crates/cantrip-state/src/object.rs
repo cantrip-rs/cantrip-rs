@@ -3003,6 +3003,9 @@ pub struct Player {
     energy: u32,
     /// Experience counters (CR 122.1): a player's own store, only ever gained.
     experience: u32,
+    /// Rad counters (CR 122.1i, 728.1): gained, and removed by the rules' own triggered ability at the beginning of the
+    /// player's precombat main phase or by an effect (`take_off`).
+    rad: u32,
     /// The city's blessing (CR 702.131): had for the rest of the game once gained.
     pub citys_blessing: bool,
     /// An enduring story (CR 702.195b): had for the rest of the game once gained.
@@ -3936,24 +3939,40 @@ impl Player {
         self.experience
     }
 
+    /// Rad counters (CR 122.1i, 728.1).
+    pub fn rad(&self) -> u32 {
+        self.rad
+    }
+
     /// Pays `n` energy (CR 107.14): energy counters taken off. A player pays only energy they have (CR 118.3, 107.14), which
     /// every caller has checked. Not putting counters.
     pub fn pay_energy(&mut self, n: u32) {
         self.energy -= n;
     }
 
+    /// Takes counters off the player, each kind's number at most what they have: only `cantrip_rules::counters` calls this,
+    /// which works out how many come off (`counters::remove_from_player`).
+    #[doc(hidden)]
+    pub fn take_off(&mut self, poison: u32, energy: u32, experience: u32, rad: u32) {
+        self.poison -= poison;
+        self.energy -= energy;
+        self.experience -= experience;
+        self.rad -= rad;
+    }
+
     /// Takes every counter off the player: a normal form, for comparing positions (`cantrip_rules::loops`).
     pub fn clear_counters(&mut self) {
-        (self.poison, self.energy, self.experience) = (0, 0, 0);
+        (self.poison, self.energy, self.experience, self.rad) = (0, 0, 0, 0);
     }
 
     /// The write of the put path for a player's counters: only `cantrip_rules::counters` calls this (see
     /// `Obj::put_path_add`).
     #[doc(hidden)]
-    pub fn put_path_add(&mut self, poison: u32, energy: u32, experience: u32) {
+    pub fn put_path_add(&mut self, poison: u32, energy: u32, experience: u32, rad: u32) {
         self.poison += poison;
         self.energy += energy;
         self.experience += experience;
+        self.rad += rad;
     }
 
     /// Spends `n` mana of one kind from the pool, the ordinary mana of that kind before the mana that lasts.

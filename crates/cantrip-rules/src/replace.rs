@@ -2524,11 +2524,11 @@ pub(crate) fn player_counters(cx: &mut Cx, player: PlayerId, putter: PlayerId, c
     if !possible(cx, None) {
         return counts;
     }
-    let crate::counters::PlayerCounts { poison, energy, experience } = counts;
-    let mut proposal = Proposal::PlayerCounters(PlayerCounters { player, putter, poison, energy, experience });
+    let crate::counters::PlayerCounts { poison, energy, experience, rad } = counts;
+    let mut proposal = Proposal::PlayerCounters(PlayerCounters { player, putter, poison, energy, experience, rad });
     apply(cx, &mut proposal);
     match proposal {
-        Proposal::PlayerCounters(c) => crate::counters::PlayerCounts { poison: c.poison, energy: c.energy, experience: c.experience },
+        Proposal::PlayerCounters(c) => crate::counters::PlayerCounts { poison: c.poison, energy: c.energy, experience: c.experience, rad: c.rad },
         _ => unreachable!("an effect cannot change the kind of the event"),
     }
 }

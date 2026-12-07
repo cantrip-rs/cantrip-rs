@@ -524,12 +524,13 @@ pub(crate) fn hypothetical(o: &mut Obj, counts: &[i32; CounterKind::COUNT]) {
     o.put_path_add(&counts);
 }
 
-/// Counters of a player's kinds (CR 122.1): poison, energy, experience.
+/// Counters of a player's kinds (CR 122.1): poison, energy, experience, rad (CR 122.1i).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct PlayerCounts {
     pub poison: u32,
     pub energy: u32,
     pub experience: u32,
+    pub rad: u32,
 }
 
 /// One occurrence of counters given to a player, kept separate from other sources' occurrences (CR 120.3b, 120.3g).
@@ -545,6 +546,13 @@ pub(crate) struct PlayerPlacement {
 /// that doesn't happen applies.
 pub fn put_on_player(cx: &mut Cx, player: PlayerId, counts: PlayerCounts, by: PlayerId) {
     put_mixed_together(cx, &[], &[PlayerPlacement { player, counts, by }], How::Effect);
+}
+
+/// Counters put on several players at once by `by` (CR 122.6, 101.4): one simultaneous placement, as `put_on_player`'s for
+/// each, the players' replacement effects scheduled as counters put together are (CR 616.1), announced as one batch.
+pub fn put_on_players(cx: &mut Cx, players: impl IntoIterator<Item = (PlayerId, PlayerCounts)>, by: PlayerId) {
+    let placements: Vec<PlayerPlacement> = players.into_iter().map(|(player, counts)| PlayerPlacement { player, counts, by }).collect();
+    put_mixed_together(cx, &[], &placements, How::Effect);
 }
 
 /// Prepare, but do not give, one source's player counters (CR 120.4c, 614.6). Damage schedules this alongside every
@@ -576,6 +584,9 @@ pub(crate) fn retain_players_allowed(cx: &Cx, placements: &mut [PlayerPlacement]
         if banned(counts.experience, PlayerCounter::Experience) {
             counts.experience = 0;
         }
+        if banned(counts.rad, PlayerCounter::Rad) {
+            counts.rad = 0;
+        }
     }
 }
 
@@ -586,17 +597,18 @@ pub(crate) fn retain_players_allowed(cx: &Cx, placements: &mut [PlayerPlacement]
 pub(crate) fn place_players_prepared(cx: &mut Cx, placements: &[PlayerPlacement]) -> Vec<Event> {
     let mut events = Vec::new();
     for placement in placements {
-        let PlayerCounts { poison, energy, experience } = placement.counts;
+        let PlayerCounts { poison, energy, experience, rad } = placement.counts;
         if placement.counts == PlayerCounts::default() {
             continue;
         }
         let player = placement.player;
-        cx.st().update_player(player, |p| p.put_path_add(poison, energy, experience));
+        cx.st().update_player(player, |p| p.put_path_add(poison, energy, experience, rad));
         let p = cx.s().player(player);
         for (kind, amount, total) in [
             (PlayerCounter::Poison, poison, p.poison()),
             (PlayerCounter::Energy, energy, p.energy()),
             (PlayerCounter::Experience, experience, p.experience()),
+            (PlayerCounter::Rad, rad, p.rad()),
         ] {
             if amount > 0 {
                 events.push(Event::PlayerCountersPut { player, kind, amount, total, by: placement.by });
@@ -604,6 +616,30 @@ pub(crate) fn place_players_prepared(cx: &mut Cx, placements: &[PlayerPlacement]
         }
     }
     events
+}
+
+/// How many counters of `kind` `player` has (CR 122.1).
+pub fn player_has(player: &cantrip_state::Player, kind: PlayerCounter) -> u32 {
+    match kind {
+        PlayerCounter::Poison => player.poison(),
+        PlayerCounter::Energy => player.energy(),
+        PlayerCounter::Experience => player.experience(),
+        PlayerCounter::Rad => player.rad(),
+    }
+}
+
+/// `player` removes `amount` counters of `kind` from themselves, or loses them (CR 122.1): as many as they have, if fewer.
+/// How many came off. Losing counters is not getting them: no replacement of counters being put applies, nothing stops it,
+/// and no event records it (`Event::PlayerCountersPut`'s note) - no printed card asks about it.
+pub fn remove_from_player(cx: &mut Cx, player: PlayerId, kind: PlayerCounter, amount: u32) -> u32 {
+    let off = amount.min(player_has(cx.s().player(player), kind));
+    if off == 0 {
+        return 0;
+    }
+    let one = |k: PlayerCounter| if k == kind { off } else { 0 };
+    let (poison, energy, experience, rad) = (one(PlayerCounter::Poison), one(PlayerCounter::Energy), one(PlayerCounter::Experience), one(PlayerCounter::Rad));
+    cx.st().update_player(player, |p| p.take_off(poison, energy, experience, rad));
+    off
 }
 
 #[cfg(test)]

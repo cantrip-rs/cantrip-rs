@@ -3730,6 +3730,17 @@ impl cantrip_api::Game for Cx<'_> {
         counters::put_on_player(self, player, counters::PlayerCounts { experience: amount, ..Default::default() }, by);
     }
 
+    fn give_rad_together(&mut self, gifts: &[(PlayerId, u32)]) {
+        // As experience: the effect's controller puts them (CR 122.6, 608.2), and what replaces counters being put on a
+        // player, or says they can't get them, applies.
+        let by = self.doer();
+        counters::put_on_players(self, gifts.iter().map(|&(player, rad)| (player, counters::PlayerCounts { rad, ..Default::default() })), by);
+    }
+
+    fn remove_player_counters(&mut self, player: PlayerId, kind: PlayerCounter, amount: u32) -> u32 {
+        counters::remove_from_player(self, player, kind, amount)
+    }
+
     fn give_poison(&mut self, player: PlayerId, amount: u32) {
         let by = self.doer();
         ops::give_poison(self, player, amount, by);

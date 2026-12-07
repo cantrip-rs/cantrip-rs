@@ -63,6 +63,9 @@ pub const UNTIMELY_SACRIFICE: u8 = 17;
 /// Plot (CR 702.170a, 116.2k) as a rule gives it to a card in a library (`PlayRule::LibraryTopPlot`): a special action whose
 /// cost is the card's mana cost, read off the card by the rules (`actions::special_action_printed_cost`).
 pub const PLOT_FROM_LIBRARY: u8 = 18;
+/// The triggered ability associated with rad counters (CR 728.1): no source, controlled by the active player, whose
+/// precombat main phase it is.
+pub const RADIATION: u8 = 19;
 /// The highest speed, max speed (CR 702.179e): "once your speed reaches 4 ... [you] can't increase it any higher" (the
 /// Aetherdrift release notes).
 pub const MAX_SPEED: u8 = 4;
@@ -255,6 +258,32 @@ fn siege_defeated(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+/// "If that player has one or more rad counters" (CR 728.1): the intervening "if" (CR 603.4), asked as it triggers
+/// (`cantrip_rules::designations::inherent_triggers`) and again as it resolves. "That player" is the player whose precombat
+/// main phase it is, the active player, who controls the ability.
+fn has_rad_counters(q: &dyn Query, asker: &Asker) -> bool {
+    q.state().player(asker.controller).rad() > 0
+}
+
+/// "That player mills a number of cards equal to the number of rad counters they have. For each nonland card milled this
+/// way, that player loses 1 life and removes one rad counter from themselves." (CR 728.1) The number is read as it resolves,
+/// and the mill is the rules' mill (CR 701.17), so what replaces a mill or triggers on one sees it; a library with fewer cards
+/// mills them all (CR 701.17b). "Milled this way" are the cards the mill put into a graveyard, or into exile instead by a
+/// replacement effect (CR 701.17c: a milled card is found in the public zone it moved to), each judged there; a land among
+/// them counts for nothing. The life loss is one loss of that much, "from radiation" (CR 728.1a), and with it the counters
+/// come off - as many as there are, should a replacement have milled more nonland cards than the player had counters.
+fn radiation(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let player = item.controller;
+    let count = g.state().player(player).rad();
+    let milled = g.mill(player, count);
+    let nonland = milled.iter().filter(|&&card| !g.chars(card).is(CardType::Land)).count() as u32;
+    if nonland > 0 {
+        g.lose_life(player, nonland as i32);
+        g.remove_player_counters(player, PlayerCounter::Rad, nonland);
+    }
+    Ok(())
+}
+
 /// Index `Mana::W as u8` and on: "{T}: Add {W}." for Plains, and so on (CR 305.6).
 pub static INTRINSIC: CardDef = CardDef {
     name: "(rules)",
@@ -300,6 +329,11 @@ pub static INTRINSIC: CardDef = CardDef {
         .condition(speed_below_max),
         inherent("At the beginning of the next cleanup step, the controller of the permanent it became sacrifices it.", untimely_sacrifice),
         ability(Cost::NONE, plot_from_library, "Plot. The plot cost is equal to this card's mana cost.").sorcery_speed().from(ZoneKind::Library).plot(),
+        inherent(
+            "At the beginning of each player's precombat main phase, if that player has one or more rad counters, that player mills a number of cards equal to the number of rad counters they have. For each nonland card milled this way, that player loses 1 life and removes one rad counter from themselves.",
+            radiation,
+        )
+        .condition(has_rad_counters),
     ],
     lasting: &[Lasting { text: "you control {source}", holds: caster_controls }],
     labels: &["+1/+1 counter", "Haste"],
