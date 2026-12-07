@@ -1398,6 +1398,26 @@ pub static VAMPIRE_LIFELINK: CardDef = CardDef {
     ..token!(Vampire)
 };
 
+/// A 2/2 black Vampire creature token with flying (CR 111). Bloodline Keeper and Sorin, Solemn Visitor create this exact token. It
+/// shares its name with the 1/1 white [`VAMPIRE_LIFELINK`].
+pub static VAMPIRE_FLYING_2_2: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Vampire)
+};
+
+/// "Create a 2/2 black Vampire creature token with flying" (CR 111.1, 701.7) as an ability's whole effect: one `VAMPIRE_FLYING_2_2`
+/// under the ability's controller, the card file listing it in its `EXTRA`. Bloodline Keeper (both faces' {T} abilities) and Sorin, Solemn
+/// Visitor (its -2) print it.
+pub fn create_a_vampire_2_2_with_flying(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &VAMPIRE_FLYING_2_2, 1)?;
+    Ok(())
+}
+
 /// A 1/2 white Moogle creature token with lifelink (CR 111). Moogles' Valor and Mog, Moogle Warrior create this exact token.
 pub static MOOGLE_1_2_LIFELINK: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
