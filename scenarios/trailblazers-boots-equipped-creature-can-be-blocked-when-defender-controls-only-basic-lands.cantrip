@@ -1,0 +1,55 @@
+# Trailblazer's Boots: nonbasic landwalk (CR 702.14c) does nothing against a defender who controls only basic lands, in a
+# three-player game where another opponent controls a nonbasic land: only the defending player's lands count. Bot2 controls
+# an Island and a Memnite, Bot3 a Tundra; the Boots-equipped Memnite attacks Bot2 and can be blocked by Bot2's Memnite (the
+# block is made and both Memnites die).
+# The Boots are cast and equipped on turn 1 with Moxen (the second pair of mana from Mox Pearl and Mox Jet).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Memnite
+Trailblazer's Boots
+Island x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Bot3 Deck]
+Tundra
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trailblazer's Boots.Cast
+Bot1.Pass
+Bot1.Battlefield.Trailblazer's Boots.Activate(Ability: Equip; Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Tundra.Play
+[T4 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Memnite.Keywords = NonbasicLandwalk
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot3.Battlefield.Tundra.Tapped = false
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)

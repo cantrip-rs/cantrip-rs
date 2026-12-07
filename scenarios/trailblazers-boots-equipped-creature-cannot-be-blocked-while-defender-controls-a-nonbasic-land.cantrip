@@ -1,0 +1,58 @@
+# Trailblazer's Boots: an artifact Equipment costing {2} (a one-Mox pool is short, two Moxen pay it exactly), equip {2} paid exactly by
+# two Moxen at sorcery speed (CR 702.6). Equipped Memnite has nonbasic landwalk (CR 702.14c): Bot2 controls Tundra, a nonbasic
+# land, so Bot2's Ornithopter cannot block it (refusal), while it still can block the unequipped Ornithopter (positive
+# control: the grant is the equipped creature's alone). Bot1 casts everything on turn 1 and equips on turn 3; until then the
+# unattached Boots grant the Memnite nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Memnite
+Ornithopter
+Trailblazer's Boots
+Island x20
+
+[Bot2 Deck]
+Tundra
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Trailblazer's Boots.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trailblazer's Boots.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trailblazer's Boots.Types = Artifact
+? Bot1.Battlefield.Trailblazer's Boots.Subtypes = Equipment
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Trailblazer's Boots.Activate(Ability: Equip; Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = NonbasicLandwalk
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Ornithopter > Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Trailblazer's Boots.AttachedTo = Memnite
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Keywords = NonbasicLandwalk
