@@ -31,6 +31,14 @@ use cantrip_script::{GameScript, Watch, known_bug, run_watched, select};
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    // A flag this runner does not know is refused: with none it knows, a run is the whole corpus, and `--help` or a
+    // misspelt `--card` played all 30,000 scenarios where a line of usage was wanted.
+    const FLAGS: [&str; 10] =
+        ["--failing", "--list", "--card", "--scenario", "--dump", "--diff", "--next", "--brief", "--file", "--missing"];
+    if let Some(unknown) = args.iter().skip(1).find(|a| a.starts_with("--") && !FLAGS.contains(&a.as_str())) {
+        eprintln!("corpus: no flag {unknown}. It takes {}; with none of them it runs every scenario.", FLAGS.join(", "));
+        std::process::exit(2);
+    }
     let show_failing = args.iter().any(|a| a == "--failing");
     let list = args.iter().any(|a| a == "--list");
     let card_only: Option<String> = args.iter().position(|a| a == "--card").and_then(|i| args.get(i + 1)).cloned();
