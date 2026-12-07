@@ -1,0 +1,64 @@
+# It That Heralds the End's ruling: the total cost is the mana cost plus every increase, then less every reduction (CR 601.2f).
+# Turn 1: Bot1 casts It That Heralds the End and two Midnight Tillings, which mill eight Lightning Bolts: ten instant and
+# sorcery cards in its graveyard. Turn 2: Bot2's Sphere of Resistance makes every spell cost {1} more. Turn 3: The Dawning
+# Archaic (colorless, mana value 10, "costs {1} less for each instant and sorcery card in your graveyard") costs
+# {10} + {1} - {10} - {1} = {0}, so the {G} Bot1 made first is still in its pool. Reductions taken before the tax would waste
+# It That Heralds the End's {1} below zero and leave {1} to pay; without its reduction the Archaic would cost {1} too.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Sol Ring
+It That Heralds the End
+Midnight Tilling
+Midnight Tilling
+Lightning Bolt x8
+The Dawning Archaic
+Forest x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Sol Ring
+Sphere of Resistance
+Mountain x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.It That Heralds the End.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Midnight Tilling.Cast
+Bot1.Pass
+Bot1.Hand.Midnight Tilling.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sphere of Resistance.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Dawning Archaic.Cast
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.The Dawning Archaic.Power = 8
+Bot1.Battlefield.It That Heralds the End.Power = 2
+Bot2.Battlefield.Sphere of Resistance.Types = Artifact

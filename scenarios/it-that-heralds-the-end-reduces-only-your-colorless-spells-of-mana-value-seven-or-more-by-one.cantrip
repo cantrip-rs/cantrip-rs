@@ -1,0 +1,105 @@
+# It That Heralds the End: "Colorless spells you cast with mana value 7 or greater cost {1} less to cast." (CR 601.2f, 118.7a,
+# 202.3). Turn 1: Bot1 casts it ({1}{C}) with Sol Ring's {C}{C}; two Moxen alone ({B}{R}) cannot pay the {C}. Turn 2: Bot2's
+# Hexplate Golem (colorless, mana value 7) costs its full {7} - six mana is short (her controller's spells only). Turn 3: Bot1's
+# Hexplate Golem costs {6}: five mana is short, six is exact and leaves the pool empty. Turn 5: Bot1's Obsianus Golem (colorless,
+# mana value 6, just under the limit) costs its full {6}, and Trained Orgg (red, mana value 7) its full {7}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sol Ring
+It That Heralds the End
+Hexplate Golem
+Forest
+Obsianus Golem
+Mox Pearl
+Trained Orgg
+Forest x6
+Mountain x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Sol Ring
+Hexplate Golem
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.It That Heralds the End.Cast(Mana: short)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.It That Heralds the End.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+! Bot2.Hand.Hexplate Golem.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Hexplate Golem.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hexplate Golem.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Obsianus Golem.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Trained Orgg.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.It That Heralds the End.Types = Creature
+Bot1.Battlefield.It That Heralds the End.Subtypes = Drone; Eldrazi
+Bot1.Battlefield.It That Heralds the End.Supertypes = (absent)
+Bot1.Battlefield.It That Heralds the End.Power = 2
+Bot1.Battlefield.It That Heralds the End.Toughness = 2
+Bot1.Battlefield.It That Heralds the End.Colors = (absent)
+Bot1.Battlefield.Hexplate Golem.Power = 6
+Bot1.Battlefield.Hexplate Golem.Toughness = 8
+Bot1.Battlefield.Obsianus Golem.Power = 5
+Bot1.Battlefield.Obsianus Golem.Toughness = 7

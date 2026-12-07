@@ -1,0 +1,103 @@
+# It That Heralds the End: "Other colorless creatures you control get +1/+1" (CR 613.4c) and "colorless spells you cast ... cost {1}
+# less" (CR 601.2f, 105.2c), both read through "you" and through the layers. Turn 1: Bot1's Memnite (colorless, 1/1) is 2/2 while
+# Bot1 controls it; the source itself stays 2/2. Turn 3: Harmless Offering gives it to Bot2: Bot1's Memnite is 1/1 again and the
+# source is still 2/2 under Bot2 (never its own "other"). Turn 4: Bot2's Hexplate Golem (colorless, 5/7, mana value 7) is 6/8 and
+# costs {6}, paid by Bot2's six mana exactly. Turn 5: Bot1's Painter's Servant (blue) makes every spell and permanent blue: the
+# Golem is 5/7, and on turn 6 Bot2's second Hexplate Golem, a blue spell, costs its full {7} and six mana is short.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Sol Ring
+It That Heralds the End
+Harmless Offering
+Memnite
+Forest
+Painter's Servant
+Forest x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Sol Ring
+Hexplate Golem
+Hexplate Golem
+Forest
+Forest x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.It That Heralds the End.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.It That Heralds the End.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(It That Heralds the End)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.It That Heralds the End.Power = 2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hexplate Golem.Cast
+Bot2.Pass
+? Bot2.Mana =
+Bot1.Pass
+? Bot2.Battlefield.Hexplate Golem.Power = 6
+? Bot2.Battlefield.Hexplate Golem.Toughness = 8
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot1.Colors(Blue)
+Bot2.Pass
+? Bot2.Battlefield.Hexplate Golem.Power = 5
+? Bot2.Battlefield.Hexplate Golem.Toughness = 7
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Forest.Activate
+! Bot2.Hand.Hexplate Golem.Cast(Mana: short)
+
+[Expect]
+Bot2.Battlefield.It That Heralds the End.Power = 2
+Bot2.Battlefield.Hexplate Golem.Colors = Blue

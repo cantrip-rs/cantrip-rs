@@ -1,0 +1,8 @@
+{
+  "name": "It That Heralds the End",
+  "manaCost": "{1}{C}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Colorless spells you cast with mana value 7 or greater cost {1} less to cast.\nOther colorless creatures you control get +1/+1."
+}

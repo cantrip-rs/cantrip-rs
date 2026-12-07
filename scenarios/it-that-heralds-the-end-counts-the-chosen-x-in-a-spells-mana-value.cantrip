@@ -1,0 +1,75 @@
+# It That Heralds the End: "Colorless spells you cast with mana value 7 or greater cost {1} less to cast." For a spell with {X}
+# in its cost, the X chosen counts toward its mana value (CR 202.3, 107.3). Walking Ballista costs {X}{X}. Turn 3: with six mana,
+# X = 3 (mana value 6, below the limit) costs its full {6} and empties the pool. Turn 5: with seven mana, X = 4 costs {8} less
+# {1} = {7} and empties the pool. Turn 7: Perfected Theory makes the first Ballista's base power and toughness 1/1 (layer 7b),
+# and the +1/+1 of "other colorless creatures" (layer 7c) comes after it: with its three +1/+1 counters it is 5/5, as the second
+# Ballista (four counters, +1/+1) is.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Sol Ring
+It That Heralds the End
+Walking Ballista
+Walking Ballista
+Forest
+Forest
+Perfected Theory
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.It That Heralds the End.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 3)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 4)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Perfected Theory.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1.Battlefield.Walking Ballista#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista#1.Power = 5
+? Bot1.Battlefield.Walking Ballista#1.Toughness = 5
+? Bot1.Battlefield.Walking Ballista#2.Power = 5
+? Bot1.Battlefield.Walking Ballista#2.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Walking Ballista#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Walking Ballista#2.Counters.PlusOnePlusOne = 4
