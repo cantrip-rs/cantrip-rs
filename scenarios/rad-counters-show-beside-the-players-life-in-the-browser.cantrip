@@ -1,0 +1,34 @@
+# Browser
+# Rad counters are counters on a player (CR 122.1i), on no card, so the page shows them beside the player's life total, by
+# name. Before Contaminated Drink resolves Bot1's page shows nothing there; once it has (X = 3) it says "2 rad" beside
+# Bot1's life and nothing beside Bot2's.
+
+[Bot1 Deck]
+Contaminated Drink
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island x3
+Island x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+? Client.Bot1.Facts =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 3)
+[T1 Bot1.Main2]
+? Bot1.Rad = 2
+? Client.Bot1.Facts = 2 rad
+? Client.Bot1.OpponentFacts =
+
+[Expect]
+Bot1.Rad = 2
+Client.Bot1.Facts = 2 rad
+Client.Bot1.OpponentFacts =
