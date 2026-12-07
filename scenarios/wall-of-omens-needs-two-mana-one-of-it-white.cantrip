@@ -1,0 +1,30 @@
+# Wall of Omens costs {1}{W} (CR 202.1): with only Mox Pearl on the battlefield (one white mana) the cast is refused for want of
+# mana, and with Mox Jet beside it (two mana) the same cast is offered and made, the pool empty right after.
+
+[Bot1 Deck]
+Wall of Omens
+Mox Pearl
+Mox Jet
+Plains x4
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Wall of Omens.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of Omens.Cast
+? Bot1.Mana =
+Bot1.Pass
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Wall of Omens

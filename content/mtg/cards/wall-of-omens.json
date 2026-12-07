@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Omens",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Defender"
+  ]
+}

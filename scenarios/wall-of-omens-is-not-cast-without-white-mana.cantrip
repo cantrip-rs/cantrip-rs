@@ -1,0 +1,33 @@
+# Wall of Omens costs {1}{W} (CR 202.1): Mox Jet and Mox Sapphire make two mana, but black and blue, so the cast is refused
+# for want of mana. Mox Pearl then joins them and the same cast is offered and made, paid by Pearl and Mox Jet.
+
+[Bot1 Deck]
+Wall of Omens
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Plains x4
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Wall of Omens.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wall of Omens.Cast
+Bot1.Pass
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire; Wall of Omens

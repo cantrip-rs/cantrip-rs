@@ -1,0 +1,38 @@
+# Wall of Omens cast by Bot2 on Bot2's turn 2: its controller, Bot2, draws the card ("you" on the ability is
+# its controller, CR 109.5), and Bot1 draws nothing. Bot2's hand: 7, +1 for the draw step = 8, -3 cast = 5, +1 for the trigger = 6.
+
+[Bot1 Deck]
+Island x20
+
+[Bot2 Deck]
+Wall of Omens
+Mox Pearl
+Mox Sapphire
+Plains x4
+Mountain
+Plains x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 6
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Mox Sapphire; Wall of Omens
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 7

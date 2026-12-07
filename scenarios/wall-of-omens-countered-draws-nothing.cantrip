@@ -1,0 +1,48 @@
+# A countered Wall of Omens never enters, so its enters trigger never happens (CR 603.6a) and no card is drawn. Bot2 casts it
+# on turn 2 and Bot1 counters it with Counterspell, paid by Island and Mox Sapphire. Bot2's hand: 7, +1 draw step = 8,
+# -3 cast = 5, and stays 5; the Wall is in Bot2's graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x4
+Island x14
+
+[Bot2 Deck]
+Wall of Omens
+Mox Pearl
+Mox Sapphire
+Plains x4
+Mountain
+Plains x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Hand.Counterspell.Cast(Stack.Wall of Omens)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 5
+
+[Expect]
+Bot2.Graveyard = Wall of Omens
+Bot2.Battlefield = Mox Pearl; Mox Sapphire
+Bot2.Hand.Count = 5

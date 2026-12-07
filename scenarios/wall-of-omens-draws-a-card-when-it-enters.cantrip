@@ -1,0 +1,37 @@
+# Wall of Omens: "When this creature enters, draw a card." Cast on turn 1 off Mox Pearl ({W}) and Mox Sapphire for its {1}{W},
+# exactly; the pool is empty right after. When it resolves and enters (CR 603.6a) its controller draws exactly one card
+# (CR 121.1): the Mountain on top of the library. Bot1 does not draw on turn 1 (CR 103.8a), so the Mountain is the Wall's alone.
+# It is a 0/4 Wall with defender.
+
+[Bot1 Deck]
+Wall of Omens
+Mox Pearl
+Mox Sapphire
+Plains x4
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wall of Omens.Cast
+? Bot1.Mana =
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 4
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Wall of Omens
+Bot1.Battlefield.Wall of Omens.Power = 0
+Bot1.Battlefield.Wall of Omens.Toughness = 4
+Bot1.Battlefield.Wall of Omens.Subtypes = Wall
+Bot1.Hand = Mountain; Plains; Plains; Plains; Plains
+Bot1.Library.Count = 10

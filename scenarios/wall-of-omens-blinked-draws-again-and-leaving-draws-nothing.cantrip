@@ -1,0 +1,46 @@
+# Wall of Omens enters, draws one; Splash Portal exiles it (leaving the battlefield draws nothing) and returns it as a new
+# object (CR 400.7), so its enters trigger fires again (CR 603.6a) and draws one more: two draws in all, never three.
+# Turn 1: Island and Mox Pearl pay the Wall's {1}{W}; Mox Sapphire is kept for Splash Portal's {U}.
+
+[Bot1 Deck]
+Wall of Omens
+Mox Pearl
+Mox Sapphire
+Island
+Splash Portal
+Plains x2
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wall of Omens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Splash Portal.Cast(Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire; Wall of Omens
+Exile =
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12

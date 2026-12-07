@@ -1,0 +1,43 @@
+# Wall of Omens has defender (CR 702.3b): on Bot1's turn 3, when it is no longer summoning sick, it is refused as an attacker
+# while Savannah Lions, cast on the same turn 1, attacks Bot2 (the positive control: Bot2 takes 2).
+
+[Bot1 Deck]
+Wall of Omens
+Mox Pearl
+Mox Sapphire
+Plains
+Savannah Lions
+Plains x2
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wall of Omens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Attack(Wall of Omens > Bot2)
+Bot1.Attack(Savannah Lions > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Wall of Omens.Tapped = false
