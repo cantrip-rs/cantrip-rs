@@ -1,0 +1,63 @@
+# "When Kozilek is put into a graveyard from anywhere, its owner shuffles their graveyard into their library": the
+# owner, not the controller (the trigger functions from the graveyard, CR 113.6k, where the card's controller is its
+# owner, CR 108.4a). Bot1 puts Kozilek, its own card, onto the battlefield with Show and Tell (Black Lotus pays
+# {2}{U}); on turn 4 Bot2 takes it with Act of Treason, and Bot1 destroys it with Pongify, so Bot2 controls it as it dies.
+# Bot1, the owner, shuffles its graveyard (Show and Tell, Black Lotus, Pongify, Kozilek) into the library; Bot2's
+# graveyard, Act of Treason, is left alone, and Bot2 gets the Ape for Pongify.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Show and Tell
+Kozilek, Butcher of Truth
+Pongify
+Island
+Island x14
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Act of Treason
+Mountain x3
+Mountain x12
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot1.Choose(Kozilek, Butcher of Truth)
+Bot1.Pass
+? Bot1.Battlefield.Kozilek, Butcher of Truth.Power = 12
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Kozilek, Butcher of Truth)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Kozilek, Butcher of Truth.Power = 12
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pongify.Cast(Bot2.Battlefield.Kozilek, Butcher of Truth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Graveyard.Count = 0
+? Bot2.Graveyard = Act of Treason
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Act of Treason
+Bot2.Battlefield.Ape Token.Power = 3

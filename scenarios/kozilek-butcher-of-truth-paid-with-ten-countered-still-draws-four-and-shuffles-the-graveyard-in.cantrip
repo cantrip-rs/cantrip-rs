@@ -1,0 +1,71 @@
+# Kozilek, Butcher of Truth costs {10} (CR 202.1) and "When you cast this spell, draw four cards" (CR 603.2). Bot1's
+# sources are Sol Ring (two), five Moxen and Black Lotus (three): with Mox Emerald still in hand there are only nine, so
+# the cast is refused "short"; with it, all ten mana pay it exactly and the pool is empty afterwards. Bot2 counters
+# Kozilek with Counterspell; the cast trigger, put on the stack above the spell, resolves anyway and Bot1 draws four (hand
+# of five: the Island drawn on turn 5 plus the four). Kozilek goes from the stack to the graveyard (countered), and its
+# trigger shuffles Bot1's graveyard, Black Lotus (sacrificed for mana) and Kozilek, into the library (CR 701.24a); Bot2's
+# graveyard keeps its Counterspell (the owner of Kozilek is Bot1).
+
+[Bot1 Deck]
+Sol Ring
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Kozilek, Butcher of Truth
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+! Bot1.Hand.Kozilek, Butcher of Truth.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Kozilek, Butcher of Truth.Cast
+? Bot1.Mana =
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Kozilek, Butcher of Truth)
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 5
+? Bot2.Graveyard = Counterspell
+? Bot1.Graveyard.Count = 0
+? Bot1.Library.Count = 18
+
+[Expect]
+Bot1.Battlefield.Kozilek, Butcher of Truth = (absent)
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Counterspell

@@ -1,0 +1,72 @@
+# Kozilek, Butcher of Truth, a legendary colorless 12/12 Eldrazi creature, is put onto the battlefield by Sneak Attack,
+# not cast, so its "when you cast" trigger never happens: Bot1's hand stays at two cards. Hasty from Sneak Attack, it
+# attacks, and "Annihilator 4" (CR 702.86a) makes Bot2, the defending player, sacrifice four of its six permanents
+# before blockers; it keeps Sol Ring and Black Lotus, the two Bot2 does not choose. Unblocked, Kozilek deals 12 (Bot2 at
+# 8). At the end step Sneak Attack sacrifices Kozilek, and as it goes to the graveyard its trigger shuffles Bot1's
+# graveyard (Black Lotus, Kozilek) into the library.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Sneak Attack
+Kozilek, Butcher of Truth
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Island
+Sol Ring
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Choose(Kozilek, Butcher of Truth)
+Bot1.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Kozilek, Butcher of Truth.Types = Creature
+? Bot1.Battlefield.Kozilek, Butcher of Truth.Subtypes = Eldrazi
+? Bot1.Battlefield.Kozilek, Butcher of Truth.Supertypes = Legendary
+? Bot1.Battlefield.Kozilek, Butcher of Truth.Power = 12
+? Bot1.Battlefield.Kozilek, Butcher of Truth.Toughness = 12
+? Bot1.Battlefield.Kozilek, Butcher of Truth.Colors = (absent)
+Bot1.Attack(Kozilek, Butcher of Truth > Bot2)
+Bot2.Choose(Island; Mox Pearl; Mox Jet; Mox Ruby)
+[T3 Bot1.Main2]
+? Bot2.Life = 8
+? Bot2.Battlefield = Sol Ring; Black Lotus
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Battlefield = Sol Ring; Black Lotus
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 14

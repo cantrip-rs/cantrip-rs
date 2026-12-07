@@ -1,0 +1,43 @@
+# Under Bot2's Rest in Peace, Kozilek discarded to the hand size on turn 3 (CR 514.1) is exiled instead of being put into
+# the graveyard (CR 614.1a, 614.6): it is never put into a graveyard, so "when Kozilek is put into a graveyard from
+# anywhere" never triggers. Bot1's library, five basic land types twice in a known order less the turn-3 draw, keeps that
+# order: no shuffle happened.
+
+[Bot1 Deck]
+Kozilek, Butcher of Truth
+Island x6
+Plains
+Island
+Swamp
+Mountain
+Forest
+Plains
+Island
+Swamp
+Mountain
+Forest
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Rest in Peace
+Island x14
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Rest in Peace.Cast
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Discard(Kozilek, Butcher of Truth)
+[T4 Bot2.Upkeep]
+
+[Expect]
+Exile = Kozilek, Butcher of Truth
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 7
+Bot1.Library = Island; Swamp; Mountain; Forest; Plains; Island; Swamp; Mountain; Forest
