@@ -257,23 +257,43 @@ pub fn enters_tapped_unless_you_control_either<const A: u16, const B: u16>(g: &m
 /// (Shineshadow, Frostboil, Furycalm, Vineglimmer) print it.
 pub fn enters_tapped_unless_you_reveal<const A: u16, const B: u16>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     let (a, b) = (word(g, entering.object, A), word(g, entering.object, B));
-    let controller = entering.controller;
-    let mut revealed = false;
-    if effects::ask_may(g, controller, entering.object, Purpose::Optional)? {
-        let candidates: Vec<ObjectId> = {
-            let q: &dyn Query = g;
-            q.state()
-                .zone(Zone::hand(controller))
-                .iter()
-                .copied()
-                .filter(|&id| !q.state().obj(id).token && !q.state().obj(id).card_copy && (q.chars(id).has_subtype(a) || q.chars(id).has_subtype(b)))
-                .collect()
-        };
-        let chosen = choose::select(g, controller, entering.object, Purpose::Reveal, candidates, select::Selection::of(select::Count::AsManyAsCan(1), &[]))?;
-        g.reveal(controller, &chosen);
-        revealed = !chosen.is_empty();
+    if !may_reveal_from_hand(g, entering, &[a, b])? {
+        entering.tapped = true;
     }
-    if !revealed {
+    Ok(())
+}
+
+/// "As this land enters, you may reveal a [type] card from your hand" (CR 614.12, 701.20a): always asked, whatever the hand
+/// holds (CR 400.2); accepting with no such card to show reveals nothing. Whether a card was revealed. Used by
+/// `enters_tapped_unless_you_reveal` and `enters_tapped_unless_you_reveal_or_control`.
+fn may_reveal_from_hand(g: &mut dyn Game, entering: &Entering, types: &[Subtype]) -> Result<bool, Suspend> {
+    let controller = entering.controller;
+    if !effects::ask_may(g, controller, entering.object, Purpose::Optional)? {
+        return Ok(false);
+    }
+    let candidates: Vec<ObjectId> = {
+        let q: &dyn Query = g;
+        q.state()
+            .zone(Zone::hand(controller))
+            .iter()
+            .copied()
+            .filter(|&id| !q.state().obj(id).token && !q.state().obj(id).card_copy && types.iter().any(|&t| q.chars(id).has_subtype(t)))
+            .collect()
+    };
+    let chosen = choose::select(g, controller, entering.object, Purpose::Reveal, candidates, select::Selection::of(select::Count::AsManyAsCan(1), &[]))?;
+    g.reveal(controller, &chosen);
+    Ok(!chosen.is_empty())
+}
+
+/// "As this land enters, you may reveal a [creature type] card from your hand. This land enters tapped unless you revealed a
+/// [creature type] card this way or you control a [creature type]" (CR 614.12, 614.1d, 701.20a): the reveal is asked first and
+/// always; the control is read on the battlefield through the layers as the land enters, so the land itself is not counted and
+/// only `entering.controller`'s permanents are. The type is read through the land's words (CR 612.2). Fortified Beachhead
+/// (Soldier) and Temple of the Dragon Queen (Dragon) print it.
+pub fn enters_tapped_unless_you_reveal_or_control<const TYPE: u16>(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let creature_type = word(g, entering.object, TYPE);
+    let revealed = may_reveal_from_hand(g, entering, &[creature_type])?;
+    if !revealed && !controls_land_type(g, entering.controller, creature_type) {
         entering.tapped = true;
     }
     Ok(())
