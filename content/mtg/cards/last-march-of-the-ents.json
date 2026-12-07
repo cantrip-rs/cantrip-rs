@@ -1,0 +1,9 @@
+{
+  "name": "Last March of the Ents",
+  "manaCost": "{6}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "This spell can't be countered.\nDraw cards equal to the greatest toughness among creatures you control, then put any number of creature cards from your hand onto the battlefield.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}

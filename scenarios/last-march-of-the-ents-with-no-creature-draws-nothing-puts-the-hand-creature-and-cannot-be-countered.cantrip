@@ -1,0 +1,58 @@
+# Last March of the Ents with no creature of your own (Bot2 controls a Mox that is no creature): greatest toughness is 0, so
+# nothing is drawn (CR 107.1b), and the rest still happens - the Ornithopter already in hand is put onto the battlefield and the
+# Plains drawn for the turn stays. Bot2's Counterspell targets the March and does nothing: "This spell can't be countered" (CR 101.2);
+# the Counterspell is spent and the March resolves. Before the Lotus is cast the March is not offered with five mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Sol Ring
+Ornithopter
+Last March of the Ents
+Plains x14
+
+[Bot2 Deck]
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Last March of the Ents.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Last March of the Ents.Cast
+? Bot1.Mana =
+Bot2.Hand.Counterspell.Cast(Stack.Last March of the Ents)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Library.Count = 13
+Bot2.Graveyard = Counterspell
+Stack.Count = 0

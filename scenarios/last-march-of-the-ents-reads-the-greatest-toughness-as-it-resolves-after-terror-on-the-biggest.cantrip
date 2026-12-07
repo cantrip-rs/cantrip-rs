@@ -1,0 +1,63 @@
+# Last March of the Ents: the greatest toughness is read as the spell resolves, not when it is cast. Bot1 controls Yoked Ox (0/4)
+# and Ornithopter (0/2); Bot2 kills the Ox with Terror in response, so only 2 cards are drawn, not 4 (CR 608.2, 208.1). The
+# cards drawn are Plains, which stay in hand. The hand then holds no creature card, and the choice of creature cards is still
+# asked - the other seats see who is asked, so asking only with a creature card in hand would tell them one is there (CR 400.2) -
+# and offers no card: a Plains can't be chosen, and nothing is put.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Sol Ring
+Yoked Ox
+Last March of the Ents
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mox Jet
+Terror
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Last March of the Ents.Cast
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Yoked Ox)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Plains)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Last March of the Ents; Yoked Ox; Black Lotus
+Bot1.Hand = Plains; Plains
+Bot1.Battlefield.Ornithopter.Power = 0
+Stack.Count = 0

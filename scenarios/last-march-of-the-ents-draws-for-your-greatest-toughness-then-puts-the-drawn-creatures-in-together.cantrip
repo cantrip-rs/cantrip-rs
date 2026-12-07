@@ -1,0 +1,77 @@
+# Last March of the Ents: draw cards equal to the greatest toughness among creatures YOU control (Skybeast Tracker 2/4 against
+# the opponent's 1/6 Fortress Crab: four cards, not six), then put any number of creature cards from the hand - the cards just
+# drawn included - onto the battlefield together (CR 608.2d, 603.6a). Two Soul Wardens put in together each see the other enter
+# (4 life with Moss Monster, not 3 one after the other). The Plains stays in hand, the cards past the fourth stay in the library,
+# and nothing is cast: Skybeast Tracker's "whenever you cast a spell with mana value 5 or greater" makes one Food for the March
+# itself and none for Moss Monster, a mana value 5 creature card put onto the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Sol Ring
+Skybeast Tracker
+Last March of the Ents
+Plains
+Soul Warden
+Soul Warden
+Moss Monster
+Plains
+Kraken Hatchling
+Ornithopter
+Plains x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Fortress Crab
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skybeast Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Fortress Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Last March of the Ents.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Plains)
+Bot1.Choose(Soul Warden#1; Soul Warden#2; Moss Monster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains
+Bot1.Battlefield.Soul Warden#1.Power = 1
+Bot1.Battlefield.Soul Warden#2.Power = 1
+Bot1.Battlefield.Moss Monster.Power = 3
+Bot1.Battlefield = Food Token; Moss Monster; Mox Emerald; Mox Jet; Mox Pearl; Skybeast Tracker; Sol Ring; Soul Warden; Soul Warden
+Bot1.Library.Count = 12
+Bot1.Life = 24
+Stack.Count = 0

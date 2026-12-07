@@ -1,0 +1,60 @@
+# Last March of the Ents: the greatest toughness is read as the spell resolves, with modifiers counted (CR 208.1, 613). Bot1 controls
+# Yoked Ox (0/4) and Ornithopter (0/2); Bot2 casts Giant Growth on the Ornithopter in response, making it 0/5, the greatest, so 5
+# cards are drawn, not 4. The cards drawn are Plains, which stay in hand. It is a sorcery: with the Ornithopter spell on the stack
+# and all eight mana in the pool it is not offered, and it is cast once the stack is empty (CR 307.1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Sol Ring
+Yoked Ox
+Last March of the Ents
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Mox Emerald
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoked Ox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Ornithopter.Cast
+! Bot1.Hand.Last March of the Ents.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Last March of the Ents.Cast
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot1.Battlefield.Ornithopter.Toughness = 5
+Stack.Count = 0

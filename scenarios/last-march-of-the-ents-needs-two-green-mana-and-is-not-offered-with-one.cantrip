@@ -1,0 +1,35 @@
+# Last March of the Ents costs {6}{G}{G}: with eight mana of which only one is green (Black Lotus for blue, Mox Emerald, Mox Pearl,
+# Mox Jet and Sol Ring) it is not offered, though it is offered with mana to spare (CR 118.1, 202.1). The pool is held while the
+# refusal is judged, so the sources are all tapped but the Emerald.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Sol Ring
+Last March of the Ents
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Hand.Last March of the Ents.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand = Last March of the Ents; Plains; Plains

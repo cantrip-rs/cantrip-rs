@@ -1,0 +1,68 @@
+# Last March of the Ents cast by Bot2: the greatest toughness is Bot2's own (its Ornithopter, 0/2: two cards), not Bot1's Skybeast
+# Tracker (4); Bot2 draws, and puts its own creature card (Kraken Hatchling) onto the battlefield under its own control. Bot1's
+# Ornithopter card stays in Bot1's hand.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Sol Ring
+Skybeast Tracker
+Ornithopter
+Plains x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Sol Ring
+Ornithopter
+Last March of the Ents
+Plains
+Plains
+Plains
+Kraken Hatchling
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skybeast Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Last March of the Ents.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Kraken Hatchling)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand = Plains; Plains; Plains
+Bot2.Battlefield.Kraken Hatchling.Power = 0
+Bot1.Hand = Ornithopter; Plains; Plains
+Bot1.Battlefield.Kraken Hatchling = (absent)
+Stack.Count = 0

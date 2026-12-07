@@ -1,0 +1,58 @@
+# Last March of the Ents: the creature cards are put onto the battlefield together, by one event (CR 603.6a), so Luxknight
+# Breacher ("enters with a +1/+1 counter on it for each other creature and/or artifact you control", a replacement effect, CR
+# 614.1c, 614.12) counts what was there before - Skybeast Tracker, three Moxen, Sol Ring and the Food the Tracker made for the
+# March: six counters, an 8/8 - and not the Ornithopter that entered with it (seven; its ruling). The Ornithopter is chosen
+# first, so putting the chosen cards one at a time would put it in before the Breacher. The Breacher and the Ornithopter are
+# cards drawn by the March, then put in, not cast, and untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Sol Ring
+Skybeast Tracker
+Last March of the Ents
+Plains
+Luxknight Breacher
+Ornithopter
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skybeast Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Last March of the Ents.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter; Luxknight Breacher)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains
+Bot1.Battlefield.Luxknight Breacher.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Luxknight Breacher.Power = 8
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Tapped = false
+Stack.Count = 0
