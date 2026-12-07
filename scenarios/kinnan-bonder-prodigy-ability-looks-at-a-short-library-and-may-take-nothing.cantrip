@@ -1,0 +1,46 @@
+# Kinnan, Bonder Prodigy's "You may put a non-Human creature card from among them onto the battlefield": the choice is up to one.
+# With only four cards left in the library (CR 609.3: it looks at what there is) Bot1 looks at Grizzly Bears, Mother of
+# Runes and two Plains, chooses none, and all four stay in the library (put on the bottom, which is all of it) with nothing
+# new on the battlefield. Paid as in the scenario of the ability's cost: Mox Emerald, Mox Sapphire, Mox Ruby and a Forest.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Kinnan, Bonder Prodigy
+Forest
+Plains
+Plains
+Plains
+Grizzly Bears
+Mother of Runes
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Kinnan, Bonder Prodigy.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Looked = Grizzly Bears; Mother of Runes; Plains; Plains
+Bot1.Library.Count = 4
+Bot1.Battlefield = Forest; Kinnan, Bonder Prodigy; Mox Emerald; Mox Ruby; Mox Sapphire

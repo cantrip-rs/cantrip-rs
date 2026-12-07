@@ -1,0 +1,64 @@
+# Kinnan, Bonder Prodigy: "{5}{G}{U}: Look at the top five cards of your library. You may put a non-Human creature card from
+# among them onto the battlefield. Put the rest on the bottom of your library in a random order." Turn 3: Mox Emerald, Mox
+# Sapphire and Mox Ruby each add one extra mana (Kinnan) for six in the pool, one short - the ability is refused with `Mana:
+# short` - and the Forest, a land that adds nothing extra, makes the seventh: exactly {5}{G}{U}, the pool empty right after.
+# The top five are Mother of Runes (a Human creature, refused), Lightning Bolt (not a creature, refused), Grizzly Bears (taken),
+# Llanowar Elves and a Plains; the Serra Angel under them, sixth, is not looked at and stays on top once the four others go
+# to the bottom. The opponent holds a Grizzly Bears to show the other library is not looked at.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Kinnan, Bonder Prodigy
+Forest
+Plains
+Plains
+Plains
+Mother of Runes
+Lightning Bolt
+Grizzly Bears
+Llanowar Elves
+Plains
+Serra Angel
+Plains x6
+
+[Bot2 Deck]
+Grizzly Bears x10
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {U}{U}{R}{R}{G}{G}
+! Bot1.Battlefield.Kinnan, Bonder Prodigy.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {U}{U}{R}{R}{G}{G}{G}
+Bot1.Battlefield.Kinnan, Bonder Prodigy.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mother of Runes)
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Grizzly Bears; Llanowar Elves)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Library.Top = Serra Angel
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Looked = Mother of Runes; Lightning Bolt; Grizzly Bears; Llanowar Elves; Plains
+Bot1.Library.Top = Serra Angel
+Bot1.Library.Count = 11
+Bot2.Library.Count = 12

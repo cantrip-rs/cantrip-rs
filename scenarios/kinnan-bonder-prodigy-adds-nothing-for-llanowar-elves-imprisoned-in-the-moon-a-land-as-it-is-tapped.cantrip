@@ -1,0 +1,46 @@
+# Kinnan, Bonder Prodigy's "nonland permanent" is judged as the permanent is now, through its effects (CR 613.1d), not as
+# printed. Turn 3: Mox Emerald's {G}{G} (Kinnan's extra {G}) casts Llanowar Elves, and Mox Sapphire's {U}{U} with the {G}
+# left puts Imprisoned in the Moon on the Elves: a colorless land with "{T}: Add {C}" and no other card type. Tapped for
+# mana, the Elves add their {C} alone - a land now, Kinnan adds nothing for them.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Kinnan, Bonder Prodigy
+Island
+Llanowar Elves
+Imprisoned in the Moon
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{U}{G}
+Bot1.Hand.Imprisoned in the Moon.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Llanowar Elves.Types = Land
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Types = Land

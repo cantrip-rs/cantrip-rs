@@ -276,7 +276,8 @@ pub fn land_tapped_for_mana(q: &dyn Query, event: &Event) -> Option<(ObjectId, P
 /// The trigger of "that player adds one mana of any type that land produced": about the land, with the player who tapped
 /// it (`data[0]`) and the types of mana it produced (`data[1]`, a bit for each `Mana` it produced), which the ability
 /// resolving reads (`add_one_mana_of_any_type_that_land_produced`). None when it produced nothing, which triggers nothing
-/// (CR 106.12a).
+/// (CR 106.12a). Nothing in it is about lands: the matcher decides which permanents count, and Roxanne, Starfall Savant
+/// ("that artifact token") and Kinnan, Bonder Prodigy ("that permanent", a nonland one) hand it theirs.
 pub fn that_land_produced(land: ObjectId, player: PlayerId, produced: ManaTally) -> Option<Fired> {
     if produced.is_empty() {
         return None;
@@ -291,7 +292,9 @@ pub fn that_land_produced(land: ObjectId, player: PlayerId, produced: ManaTally)
 /// - and colorless is a type (CR 106.1b). With more than one, the player who adds it chooses (Mana Flare's, Vorinclex's
 /// rulings). The mana is plain: no restriction or rider of the land's mana comes with it (Mana Flare's, Mirari's Wake's
 /// rulings). Lavaleaper, Mana Flare, Heartbeat of Spring, Dictate of Karametra, Zendikar Resurgent, Mirari's Wake and
-/// Vorinclex, Voice of Hunger print it.
+/// Vorinclex, Voice of Hunger print it; nothing in it is about lands, and Roxanne, Starfall Savant ("that artifact token")
+/// and Kinnan, Bonder Prodigy ("that permanent", a nonland one, whose ruling also says its mana has no restriction or
+/// rider) print it for other permanents.
 pub fn add_one_mana_of_any_type_that_land_produced(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = PlayerId(item.data[0] as u8);
     let types: Vec<Mana> = Mana::ALL.into_iter().filter(|&m| item.data[1] & 1 << m as u32 != 0).collect();

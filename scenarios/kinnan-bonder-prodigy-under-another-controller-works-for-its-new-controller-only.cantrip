@@ -1,0 +1,73 @@
+# Kinnan, Bonder Prodigy under another player's control: "you" is Kinnan's controller now (CR 109.5). Bot1 casts Kinnan on
+# turn 1; on turn 2 Bot2 takes it with Act of Treason ({2}{R} from Black Lotus {R}{R}{R}), taps Mox Emerald, Mox Sapphire,
+# Mox Ruby and a Forest for {G}{G}{U}{U}{R}{R}{G} (an extra mana for each Mox, none for the Forest) and pays Kinnan's "{5}{G}{U}"
+# with it. With that on the stack Bot1 taps its own Mox Ruby for {R} alone - Kinnan is not Bot1's any more. The ability looks at
+# the top five of Bot2's library (its Grizzly Bears is put onto the battlefield, Bot2's, the Llanowar Elves goes to the bottom),
+# not Bot1's, which keeps its Grizzly Bears on top.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Kinnan, Bonder Prodigy
+Plains
+Plains
+Plains
+Grizzly Bears
+Plains x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Act of Treason
+Forest
+Plains
+Plains
+Grizzly Bears
+Llanowar Elves
+Plains
+Plains
+Plains
+Plains x7
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Kinnan, Bonder Prodigy)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {U}{U}{R}{R}{G}{G}{G}
+Bot2.Battlefield.Kinnan, Bonder Prodigy.Activate
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Library.Top = Grizzly Bears
+Bot1.Library.Count = 13
+Bot2.Library.Top = Plains

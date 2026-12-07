@@ -1,0 +1,65 @@
+# Kinnan, Bonder Prodigy's "{5}{G}{U}" ability has no timing restriction: Bot1 activates it in Bot2's upkeep on turn 4 (its Moxen
+# untapped on turn 3). Once
+# activated, the ability exists on the stack independently of Kinnan, with the text it was put there with (CR 113.7a,
+# 612.1): Artificial Evolution changing Human to Elf in Kinnan's text in response changes Kinnan, not the ability, which
+# still puts a non-Human creature card - Llanowar Elves (an Elf Druid) is chosen and Mother of Runes (a Human Cleric) is
+# refused. Mox Emerald, Mox Sapphire and Mox Jet (an extra mana each) and the Forest make the seven; Black Lotus's
+# {U}{U}{U} and Kinnan's extra {U} pay Artificial Evolution's {U}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Black Lotus
+Kinnan, Bonder Prodigy
+Forest
+Artificial Evolution
+Plains
+Mother of Runes
+Llanowar Elves
+Plains
+Plains
+Plains
+Serra Angel
+Plains x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {U}{U}{B}{B}{G}{G}{G}
+Bot1.Battlefield.Kinnan, Bonder Prodigy.Activate
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kinnan, Bonder Prodigy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Kinnan, Bonder Prodigy.Subtypes = Druid; Elf
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Mother of Runes)
+Bot1.Choose(Llanowar Elves)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Kinnan, Bonder Prodigy.Subtypes = Druid; Elf
+Bot1.Library.Top = Serra Angel

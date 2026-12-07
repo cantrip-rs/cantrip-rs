@@ -1,0 +1,57 @@
+# Kinnan, Bonder Prodigy: the "Human" of "non-Human creature card" is read through the words of its own text (CR 612.1), so after
+# Artificial Evolution changes Human to Elf in Kinnan's text, a Human is allowed and an Elf is not: Mother of Runes (a Human
+# Cleric) is chosen and Llanowar Elves (an Elf Druid) is refused. Turn 3, with Black Lotus {U}{U}{U}{U} (Kinnan's extra {U})
+# paying Artificial Evolution's {U} and the Moxen's {G}{G}{U}{U} the rest of the seven: the pool is {G}{G}{U}{U}{U}{U}{U}
+# before the ability and empty after.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Kinnan, Bonder Prodigy
+Artificial Evolution
+Plains
+Plains
+Plains
+Mother of Runes
+Llanowar Elves
+Plains
+Plains
+Plains
+Serra Angel
+Plains x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}{U}
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kinnan, Bonder Prodigy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{U}{U}{U}{U}{G}{G}
+Bot1.Battlefield.Kinnan, Bonder Prodigy.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Mother of Runes)
+
+[Expect]
+Bot1.Battlefield.Mother of Runes.Power = 1
+Bot1.Battlefield.Kinnan, Bonder Prodigy.Subtypes = Druid; Elf
+Bot1.Library.Top = Serra Angel

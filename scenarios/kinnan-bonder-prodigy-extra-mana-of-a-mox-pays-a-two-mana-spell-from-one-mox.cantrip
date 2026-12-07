@@ -1,0 +1,34 @@
+# Kinnan, Bonder Prodigy: tapping a nonland permanent for mana is worth the mana it produced, once more, in what the player
+# can pay (CR 601.2g, 605.1b). With Kinnan on the battlefield from turn 1, a lone untapped Mox Ruby pays Blood Knight's {R}{R}:
+# the cast is offered, the Mox tapped during the payment, and the pool is empty right after with the Knight on the stack
+# and then the battlefield. The Moxen that cast Kinnan are tapped, so Mox Ruby is the one source.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Kinnan, Bonder Prodigy
+Mox Ruby
+Blood Knight
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blood Knight.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blood Knight.Power = 2
+Bot1.Battlefield.Mox Ruby.Tapped = true

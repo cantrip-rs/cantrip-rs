@@ -1,0 +1,36 @@
+# Kinnan, Bonder Prodigy costs {G}{U}: two green mana do not cast it, nor do two blue (the exact {G}{U} that does is in the
+# scenario of its extra mana). Turn 1: two Mox Emeralds' {G}{G} - refused with `Mana: short`. Turn 3: the Emeralds are tapped
+# in the upkeep (their mana gone by the main phase) and two Mox Sapphires' {U}{U} - refused likewise.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Sapphire
+Mox Sapphire
+Kinnan, Bonder Prodigy
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+? Bot1.Mana = {G}{G}
+! Bot1.Hand.Kinnan, Bonder Prodigy.Cast(Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+? Bot1.Mana = {U}{U}
+! Bot1.Hand.Kinnan, Bonder Prodigy.Cast(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Hand.Kinnan, Bonder Prodigy.Colors = Blue; Green

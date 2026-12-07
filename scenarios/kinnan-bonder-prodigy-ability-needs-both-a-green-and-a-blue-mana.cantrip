@@ -1,0 +1,55 @@
+# Kinnan, Bonder Prodigy's "{5}{G}{U}": seven mana of which one is green and one blue, so seven mana without either colour
+# does not pay it (the seven-mana pool that does is in the scenario that uses the ability). Turn 3: the Mox Sapphire is tapped in
+# the upkeep (its mana is gone by the main phase) and Mox Emerald {G}{G}, Mox Ruby {R}{R}, Mox Jet {B}{B} and a Forest {G}
+# make seven with no blue - refused with `Mana: short`. Turn 5: Mox Emerald and the Forest are tapped in the upkeep instead, and Mox
+# Sapphire {U}{U}, Ruby, Jet and an Island {U} make seven with no green - refused likewise.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Kinnan, Bonder Prodigy
+Forest
+Island
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {B}{B}{R}{R}{G}{G}{G}
+! Bot1.Battlefield.Kinnan, Bonder Prodigy.Activate(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{U}{U}{B}{B}{R}{R}
+! Bot1.Battlefield.Kinnan, Bonder Prodigy.Activate(Mana: short)
+
+[Expect]
+Turn = 5

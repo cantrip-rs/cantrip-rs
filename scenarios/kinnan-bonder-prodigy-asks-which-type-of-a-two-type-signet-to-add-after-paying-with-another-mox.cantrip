@@ -1,0 +1,43 @@
+# Kinnan, Bonder Prodigy: a permanent that produced more than one type of mana (Simic Signet's {G}{U}) lets Kinnan's
+# controller choose one type that was produced and add one mana of it (CR 106.1b, 605.1b; Mirari's Wake's ruling, the same
+# shared ability). Turn 1: Kinnan is cast off Mox Emerald and Mox Sapphire; Mox Ruby's {R}{R} (Kinnan's extra {R} included)
+# pay the Signet's {2}. The Signet is then activated, {1} paid by Mox Jet's {B}{B}, leaving {B}: Bot1 is asked which type and
+# chooses {U}, the second, not the first, so the pool is {B}{G}{U} of the Signet and one more {U} - and the ability is
+# the Signet's {T} ability with another cost, {1}, as well as {T}. The Signet's mana adds one, not two.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Kinnan, Bonder Prodigy
+Mox Ruby
+Mox Jet
+Simic Signet
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Simic Signet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Simic Signet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Modes(1; 2)
+Bot1.Modes({U})
+? Bot1.Mana = {U}{U}{B}{G}
+
+[Expect]
+Bot1.Battlefield.Simic Signet.Tapped = true
