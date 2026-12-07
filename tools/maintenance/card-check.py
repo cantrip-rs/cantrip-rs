@@ -1229,6 +1229,8 @@ def cmd_drop(args):
         # Two breaks can share a description (one written wrong, then remade): a break is also named by its id, which
         # `status` shows beside each that shares its description, and which stays the same while the ledger changes.
         found = [(k, e) for k, e in pool if kind == "breaks" and break_id(e, k) == text.strip().lstrip("#").lower()]
+        # The whole description names one before words of it do: one description can be the start of another's.
+        found = found or [(k, e) for k, e in pool if text.strip().lower() == e.get(key, "").strip().lower()]
         found = found or [(k, e) for k, e in pool if text.lower() in e.get(key, "").lower()]
         if len(found) == 1:
             where, entry = found[0]
@@ -1257,8 +1259,10 @@ def cmd_status(args):
     ledger, current = load(args.card), inputs(args.card)
     described = collections.Counter(e["what"].lower() for k in ("breaks", "not_made") for e in ledger.get(k, []))
 
-    def named(e, kind="breaks"):  # what `drop --break` takes for a break whose description another shares
-        return f"  (drop: --break {break_id(e, kind)})" if described[e["what"].lower()] > 1 else ""
+    def named(e, kind="breaks"):  # what `drop --break` takes: for one NOT MADE, or whose words another's hold
+        what = e["what"].lower()
+        shared = sum(n for other, n in described.items() if what in other) > 1
+        return f"  (drop: --break {break_id(e, kind)})" if shared or kind == "not_made" else ""
     print(f"{args.card}: {len(impl_files(args.card))} implementation file(s), {len(scenario_files(args.card))} scenario(s)")
     for check in ORDER:
         entry = ledger["checks"].get(check)
