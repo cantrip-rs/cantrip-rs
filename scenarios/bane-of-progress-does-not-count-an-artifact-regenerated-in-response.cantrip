@@ -1,0 +1,51 @@
+# Bane of Progress counts what is destroyed as the ability resolves, not what was there when it triggered, and
+# not a permanent that regeneration saved (official ruling; CR 701.19a): with the trigger on the stack Bot2 sacrifices
+# Welding Jar to regenerate its own Mox Sapphire. Bot1's three Moxen are destroyed and counted, Mox Sapphire stays (tapped
+# by its regeneration), and the Jar, sacrificed before, is not counted: Bane of Progress becomes a 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Bane of Progress
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Welding Jar
+Island x16
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Welding Jar.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bane of Progress.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Mox Sapphire)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Bane of Progress
+Bot1.Battlefield.Bane of Progress.Power = 5
+Bot1.Battlefield.Bane of Progress.Toughness = 5
+Bot1.Battlefield.Bane of Progress.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield = Mox Sapphire
+Bot2.Battlefield.Mox Sapphire.Tapped = true
+Bot2.Graveyard = Welding Jar

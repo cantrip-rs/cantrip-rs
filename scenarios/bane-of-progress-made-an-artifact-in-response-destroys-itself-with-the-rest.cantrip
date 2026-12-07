@@ -1,0 +1,61 @@
+# Bane of Progress made an artifact with its trigger on the stack (Bot1's Liquimetal Torque, CR 613.1d) is one of the
+# artifacts its ability destroys: it goes to the graveyard with Bot1's Moxen and Torque and Bot2's Ornithopter, all at once
+# (CR 701.8a), and the +1/+1 counters it would get have nowhere to go - the card in the graveyard is a new object
+# (CR 400.7) - so nothing else changes and the game goes on.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Liquimetal Torque
+Bane of Progress
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Liquimetal Torque.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bane of Progress.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot1.Battlefield.Bane of Progress)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bane of Progress.Types = Creature; Artifact
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield =
+Bot2.Battlefield =
+Bot1.Graveyard.Count = 8
+Bot1.Graveyard.Bane of Progress.Counters.PlusOnePlusOne = (absent)
+Bot2.Graveyard = Ornithopter

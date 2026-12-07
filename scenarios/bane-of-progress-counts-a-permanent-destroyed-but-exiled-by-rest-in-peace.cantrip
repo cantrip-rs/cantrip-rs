@@ -1,0 +1,54 @@
+# Bane of Progress counts each permanent destroyed this way even when a replacement effect sends it elsewhere than the
+# graveyard (the official ruling; CR 701.8a destroy is the event, the zone it ends in is not): Bot2's Rest in Peace exiles
+# what would be put into a graveyard, so the destroyed Moxen of Bot1, Bot2's Ornithopter and Rest in Peace itself (all
+# destroyed together) go to exile and still count, five in all: Bane of Progress becomes a 7/7. Both Black
+# Lotuses are in exile too (Rest in Peace exiled Bot2's graveyard as it entered, Bot1's was sacrificed after): seven cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Bane of Progress
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Rest in Peace
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Rest in Peace.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bane of Progress.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bane of Progress
+Bot1.Battlefield.Bane of Progress.Power = 7
+Bot1.Battlefield.Bane of Progress.Toughness = 7
+Bot1.Battlefield.Bane of Progress.Counters.PlusOnePlusOne = 5
+Bot2.Battlefield =
+Bot1.Graveyard =
+Bot2.Graveyard =
+Exile.Count = 7

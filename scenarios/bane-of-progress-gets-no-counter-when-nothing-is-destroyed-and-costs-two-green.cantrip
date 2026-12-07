@@ -1,0 +1,65 @@
+# Bane of Progress ({4}{G}{G}) with only an indestructible artifact (Bot2's Vibranium Energy Daggers) to destroy: nothing is
+# destroyed, so it gets no counter and stays a 2/2 (the amount is zero, not one). Cost: on turn 11 Bot1 has six lands but
+# only one of them a Forest, and cannot cast it (each coloured symbol is needed); on turn 13 it
+# plays a second Forest, and a creature spell is not cast at instant speed (turn 14, Bot2's, with every land untapped);
+# on turn 15 it casts it tapping exactly six of its seven lands, leaving the pool empty. The Daggers survive.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Island
+Island
+Island
+Bane of Progress
+Forest
+Island x14
+
+[Bot2 Deck]
+Vibranium Energy Daggers
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Vibranium Energy Daggers.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Bane of Progress.Cast(Mana: short)
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T14 Bot2.Main1]
+! Bot1.Hand.Bane of Progress.Cast
+[T15 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bane of Progress.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bane of Progress.Power = 2
+Bot1.Battlefield.Bane of Progress.Toughness = 2
+Bot1.Battlefield.Bane of Progress.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Vibranium Energy Daggers.Types = Artifact
+Bot2.Battlefield.Vibranium Energy Daggers.Subtypes = Equipment

@@ -1,0 +1,77 @@
+# Bane of Progress (a green Elemental creature, 2/2, {4}{G}{G}): when it enters it destroys every artifact and every
+# enchantment of both players at once (CR 701.8a), and gets a +1/+1 counter for each (CR 608.2c). Bot2 has an enchantment
+# (Concordant Crossroads), an artifact creature (Ornithopter), an artifact (Mox Sapphire) and a creature (Llanowar Elves)
+# that Bot1's Liquimetal Torque makes an artifact until end of turn (CR 613.1d: read through the layers, not as printed).
+# Bot1's own Moxen and Torque are destroyed too (ten permanents in all); Bot1's Black Lotus is sacrificed for the mana
+# and is not counted, and Bane of Progress, a creature only, is not destroyed. Bot2 pays for its permanents with a Black Lotus.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Liquimetal Torque
+Bane of Progress
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Concordant Crossroads
+Llanowar Elves
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Liquimetal Torque.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Types = Creature; Artifact
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bane of Progress.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bane of Progress.Types = Creature
+? Bot1.Battlefield.Bane of Progress.Subtypes = Elemental
+? Bot1.Battlefield.Bane of Progress.Supertypes = (absent)
+? Bot1.Battlefield.Bane of Progress.Colors = Green
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bane of Progress
+Bot1.Battlefield.Bane of Progress.Power = 12
+Bot1.Battlefield.Bane of Progress.Toughness = 12
+Bot1.Battlefield.Bane of Progress.Counters.PlusOnePlusOne = 10
+Bot2.Battlefield =
+Bot2.Graveyard.Count = 5
+Bot1.Graveyard.Count = 7

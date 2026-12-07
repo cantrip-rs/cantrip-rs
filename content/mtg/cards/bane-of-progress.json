@@ -1,0 +1,8 @@
+{
+  "name": "Bane of Progress",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Elemental",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, destroy all artifacts and enchantments. Put a +1/+1 counter on this creature for each permanent destroyed this way."
+}
