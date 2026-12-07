@@ -1,0 +1,109 @@
+# Zhulodok, Void Gorger reads a spell's mana value and color as the spell is on the stack (CR 202.3e, 601.2i, 613.1e):
+# Zhulodok is cast on turn 1 with Sol Ring's {C}{C} and four Moxen, Thran Dynamo on turn 3. On turn 5 Walking Ballista
+# ({X}{X}, colorless, mana value 0 in the hand) is cast from the hand for X = 4: mana value 8 on the stack, so it has both
+# cascades (CR 702.85c). Bot2 counters the Ballista in response, and both cascades still resolve (the ruling), comparing
+# with its mana value of 8 as it last was on the stack (CR 113.7a): the first exiles Painter's Servant (mana value 2) and
+# casts it, naming blue; the second exiles an Island and Ornithopter and casts it. On turn 7 Sire of Seven Deaths ({7}, a colorless card) is cast from the hand, but
+# Painter's Servant makes it a blue spell: not colorless, so no cascade - after both players pass, a Memnite on top of
+# the library (a nonland card a cascade would stop at) is never offered (`! Accept`) nor taken.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Sol Ring
+Zhulodok, Void Gorger
+Thran Dynamo
+Walking Ballista
+Painter's Servant
+Island
+Ornithopter
+Sire of Seven Deaths
+Memnite
+Island x10
+
+[Bot2 Deck]
+Counterspell
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zhulodok, Void Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zhulodok, Void Gorger.Power = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thran Dynamo.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Thran Dynamo.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 4)
+Bot1.Triggers(Walking Ballista; Walking Ballista)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Walking Ballista)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Walking Ballista
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Painter's Servant.Power = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Thran Dynamo.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sire of Seven Deaths.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Battlefield.Sire of Seven Deaths.Colors = Blue
+
+[Expect]
+Bot1.Battlefield.Sire of Seven Deaths.Power = 7
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Library.Count = 12
+Exile.Count = 0

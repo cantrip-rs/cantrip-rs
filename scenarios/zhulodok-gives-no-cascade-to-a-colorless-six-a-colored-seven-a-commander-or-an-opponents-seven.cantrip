@@ -1,0 +1,147 @@
+# Zhulodok, Void Gorger: only colorless spells you cast from your hand with mana value 7 or greater have cascade. On turn 1
+# six colored mana from Black Lotus and three Moxen, with a fourth Mox untapped, cannot pay Zhulodok's {C} (refused; Sol
+# Ring is still in the hand). On turn 3 Sol Ring's {C}{C} and four Moxen pay {5}{C} exactly. Then, with Zhulodok on the
+# battlefield, nothing cascades for Bot2's own Sire of Seven Deaths ({7}, colorless) cast from its hand (Bot2 is not "you"),
+# Chardalyn Dragon ({6}, colorless, mana value 6: one short), Trained Orgg ({6}{R}, red, mana value 7), nor Sire of Seven
+# Deaths cast from the command zone (CR 903.8) rather than a hand. After each a pass by both players has let any trigger
+# onto the stack and resolve: no cascade asks to cast anything (`! Accept`), no library lost a card and nothing sits in
+# exile (CR 702.85a). A Memnite (mana value 0, a nonland card a cascade would stop at and offer to cast) lies below the
+# next Islands of each library, so a cascade that wrongly happened would ask (the refusal), and an accepted or defaulted
+# one would shrink the library (checked after each cast).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Sire of Seven Deaths
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Sol Ring
+Zhulodok, Void Gorger
+Chardalyn Dragon
+Mox Emerald
+Trained Orgg
+Island
+Memnite
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Sire of Seven Deaths
+Island x3
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Zhulodok, Void Gorger.Cast(Mana: short)
+Bot1.Hand.Sol Ring.Cast(Spend: R)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zhulodok, Void Gorger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zhulodok, Void Gorger.Power = 7
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sire of Seven Deaths.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Sire of Seven Deaths.ManaValue = 7
+? Bot2.Library.Count = 13
+? Exile.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Chardalyn Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chardalyn Dragon.ManaValue = 6
+? Bot1.Library.Count = 13
+? Exile.Count = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Trained Orgg.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trained Orgg.ManaValue = 7
+? Bot1.Library.Count = 12
+? Exile.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Sire of Seven Deaths.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Sire of Seven Deaths.ManaValue = 7
+Bot1.Library.Count = 11
+Exile.Count = 0
+Bot1.Battlefield.Zhulodok, Void Gorger.Power = 7

@@ -1,0 +1,102 @@
+# Zhulodok, Void Gorger: "spells you cast" means its controller's, not its owner's. Bot1 owns and casts Zhulodok on turn 1
+# (Sol Ring's {C}{C} and four Moxen). On turn 6 Bot2 takes it with Act of Treason ({2}{R}, from Black Lotus) and casts
+# Sire of Seven Deaths ({7}, colorless) from its hand with the five Moxen and two Islands: Bot2 is now "you", so the Sire has
+# two cascades (CR 702.85a) - the first exiles an Island and Ornithopter and casts it, the second a Forest, Hexplate Golem
+# (mana value 7, not less than 7: passed over) and Memnite, and casts it - while Bot1's library, its owner's, is not touched.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Sol Ring
+Zhulodok, Void Gorger
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Act of Treason
+Sire of Seven Deaths
+Island
+Island
+Island
+Ornithopter
+Forest
+Hexplate Golem
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zhulodok, Void Gorger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zhulodok, Void Gorger.Power = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Zhulodok, Void Gorger)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Zhulodok, Void Gorger.Power = 7
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Sire of Seven Deaths.Cast
+? Bot2.Mana =
+Bot2.Triggers(Sire of Seven Deaths; Sire of Seven Deaths)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Sire of Seven Deaths.Power = 7
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature
+Bot2.Battlefield.Memnite.Types = Artifact; Creature
+Bot2.Library.Count = 13
+Bot2.Hand =
+Bot1.Library.Count = 18
+Exile.Count = 0

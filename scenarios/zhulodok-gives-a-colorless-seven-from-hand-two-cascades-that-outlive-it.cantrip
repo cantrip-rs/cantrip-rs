@@ -1,0 +1,103 @@
+# Zhulodok, Void Gorger: "Colorless spells you cast from your hand with mana value 7 or greater have 'Cascade, cascade.'"
+# Zhulodok ({5}{C}, a colorless 7/4 Legendary Creature - Eldrazi) is cast on turn 1 with the {C}{C} of Sol Ring and four
+# Moxen. On turn 3 Bot1 casts Sire of Seven Deaths ({7}, colorless, mana value exactly 7) from its hand and Bot2 answers the
+# two cascade triggers with Swords to Plowshares on Zhulodok: both still resolve (the ruling: the spell has the abilities
+# once it is cast, CR 601.2i, 702.85c). The first exiles an Island and Ornithopter (mana value 0), face up (the ruling), and casts it; the second
+# exiles a Forest and Hexplate Golem (mana value 7, not less than the Sire's 7: passed over) and Memnite and casts it; the
+# two passed-over cards go to the bottom (CR 702.85a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Sol Ring
+Zhulodok, Void Gorger
+Sire of Seven Deaths
+Island
+Ornithopter
+Forest
+Hexplate Golem
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Zhulodok, Void Gorger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zhulodok, Void Gorger.Power = 7
+? Bot1.Battlefield.Zhulodok, Void Gorger.Toughness = 4
+? Bot1.Battlefield.Zhulodok, Void Gorger.Types = Creature
+? Bot1.Battlefield.Zhulodok, Void Gorger.Subtypes = Eldrazi
+? Bot1.Battlefield.Zhulodok, Void Gorger.Supertypes = Legendary
+? Bot1.Battlefield.Zhulodok, Void Gorger.ManaValue = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sire of Seven Deaths.Cast
+? Bot1.Mana =
+Bot1.Triggers(Sire of Seven Deaths; Sire of Seven Deaths)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Zhulodok, Void Gorger)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Zhulodok, Void Gorger = (absent)
+? Bot1.Life = 27
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Exile = Island; Ornithopter; Zhulodok, Void Gorger
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 27
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter; Sire of Seven Deaths; Sol Ring
+Bot1.Battlefield.Sire of Seven Deaths.Types = Creature
+Bot1.Battlefield.Sire of Seven Deaths.Subtypes = Eldrazi
+Bot1.Battlefield.Sire of Seven Deaths.Power = 7
+Bot1.Battlefield.Sire of Seven Deaths.Toughness = 7
+Bot1.Hand =
+Bot1.Library.Count = 13
+Bot1.Library.Hexplate Golem.Power = 5
+Bot1.Library.Forest.Colors =
+Exile.Count = 1
