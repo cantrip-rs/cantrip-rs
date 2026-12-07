@@ -1,0 +1,44 @@
+# Skirk Prospector's cost sacrifices a Goblin you control (CR 701.21a, 109.4), never the opponent's: Bot2's Raging Goblin and
+# Bot1's Memnite (not a Goblin) stay, and the only Goblin Bot1 can sacrifice is Skirk Prospector itself, which makes {R}.
+# Bot2 casts its Goblin on turn 2; Bot1 then activates on turn 3 (a mana ability, CR 605.1a) with a lone Goblin to pay with.
+
+[Bot1 Deck]
+Skirk Prospector
+Mox Ruby
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Skirk Prospector.Activate
+? Bot1.Mana = {R}
+Bot1.Pass
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Graveyard = Skirk Prospector
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Raging Goblin.Power = 1

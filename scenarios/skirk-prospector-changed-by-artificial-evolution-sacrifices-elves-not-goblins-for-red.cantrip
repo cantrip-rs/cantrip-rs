@@ -1,0 +1,56 @@
+# Artificial Evolution changes Goblin to Elf in Skirk Prospector's text (CR 612.1, 612.2): its cost now sacrifices an Elf,
+# so Llanowar Elves is offered where it was refused before, and Raging Goblin is refused. The {R} it adds is a mana symbol,
+# not a creature type word, and stays {R}.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Skirk Prospector
+Llanowar Elves
+Artificial Evolution
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Llanowar Elves)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Skirk Prospector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Raging Goblin)
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Llanowar Elves)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Graveyard = Llanowar Elves; Artificial Evolution
+Bot1.Battlefield.Raging Goblin.Power = 1

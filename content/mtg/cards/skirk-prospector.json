@@ -1,0 +1,8 @@
+{
+  "name": "Skirk Prospector",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice a Goblin: Add {R}."
+}

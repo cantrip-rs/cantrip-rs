@@ -1,0 +1,46 @@
+# Skirk Prospector's "Sacrifice a Goblin: Add {R}." is a mana ability (CR 605.1a) whose cost sacrifices any Goblin you control
+# (CR 701.21a), itself included, and adds exactly {R} each time. Raging Goblin (a Goblin) is sacrificed first, then Skirk
+# Prospector itself last (the ruling), for {R}{R}; Memnite, not a Goblin, is never sacrificed and stays.
+# Two Mox Rubies pay for the two creatures first (the pool is checked empty after each cast, so the {R} later is the ability's).
+
+[Bot1 Deck]
+Skirk Prospector
+Mox Ruby
+Mox Ruby
+Raging Goblin
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Raging Goblin)
+? Bot1.Mana = {R}
+? Bot1.Graveyard = Raging Goblin
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Skirk Prospector)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+
+[Expect]
+Bot1.Mana = {R}{R}
+Bot1.Graveyard = Skirk Prospector; Raging Goblin
+Bot1.Battlefield.Memnite.Power = 1

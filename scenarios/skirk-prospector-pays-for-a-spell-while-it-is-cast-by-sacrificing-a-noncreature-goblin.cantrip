@@ -1,0 +1,43 @@
+# Skirk Prospector's ability is a mana ability (CR 605.1a), so it is activated in the middle of paying for a spell
+# (CR 605.3a), and "a Goblin" is any Goblin permanent, not only a creature: Firdoch Core, a noncreature artifact, is every
+# creature type by changeling (CR 702.73a). Lightning Bolt is cast with an empty pool and its {R} is paid by sacrificing
+# the Core (named among two Goblins, the Prospector being the other), which goes to the graveyard (CR 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Skirk Prospector
+Firdoch Core
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Firdoch Core)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Firdoch Core; Black Lotus
+Bot1.Battlefield = Mox Ruby; Skirk Prospector
