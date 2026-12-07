@@ -1,0 +1,6 @@
+{
+  "name": "Tower Defense",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +0/+5 and gain reach until end of turn."
+}
