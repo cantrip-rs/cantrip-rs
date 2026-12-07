@@ -29,7 +29,10 @@ fn search_reveal_and_split(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     let zones = if may_search { ZoneKinds::of(&[ZoneKind::Sideboard, ZoneKind::Library]) } else { ZoneKinds::of(&[ZoneKind::Sideboard]) };
     let request = RequestKind::SearchLibrary { source: item.object, library: shown, rule: Box::new(rule), destination: SearchDestination::Hand, zones };
     let found = if let Answer::Cards(cards) = g.ask(you, request)? { cards } else { Vec::new() };
-    g.searched(you, you);
+    // Only a search made is recorded (CR 701.23): under an opponent's Ashiok only outside the game was searched (CR 101.2).
+    if may_search {
+        g.searched(you, you);
+    }
     g.reveal(you, &found);
     let taken = choose::opponent_chooses(g, you, item.object, Purpose::PutIntoHand, found.clone(), 2)?;
     let (from_outside, from_library): (Vec<ObjectId>, Vec<ObjectId>) = taken.iter().partition(|&&card| outside.contains(&card));

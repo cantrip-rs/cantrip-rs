@@ -1,0 +1,65 @@
+# Turtles Forever under an opponent's Ashiok, Dream Render ("Spells and abilities your opponents control can't cause their
+# controller to search their library"; CR 101.2, 701.23): Bot1 searches only outside the game (CR 701.23j) - Kaheera and Lurrus
+# in its library are not offered, Lutri and Isamaru from its sideboard are - so no library is searched and Bot2's Wan Shi
+# Tong, Librarian ("whenever an opponent searches their library") gets no counter and draws nothing. Bot2 still chooses two of
+# the found cards for Bot1's hand and the library is shuffled. Wan Shi Tong is cast with X = 0 so any counter is a search.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Turtles Forever
+Plains x4
+Kaheera, the Orphanguard
+Lurrus of the Dream-Den
+Plains x10
+
+[Bot1 Sideboard]
+Lutri, the Spellchaser
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Black Lotus
+Wan Shi Tong, Librarian
+Ashiok, Dream Render
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wan Shi Tong, Librarian.Cast(X: 0)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ashiok, Dream Render.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Turtles Forever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lutri, the Spellchaser; Isamaru, Hound of Konda)
+? Bot1.Revealed = Isamaru, Hound of Konda; Lutri, the Spellchaser
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Wan Shi Tong, Librarian.Power = 1
+Bot2.Battlefield.Wan Shi Tong, Librarian.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Lutri, the Spellchaser.Colors = Blue; Red
+Bot1.Hand.Isamaru, Hound of Konda.Colors = White
+Bot1.Library.Count = 11
+Bot1.Sideboard.Count = 0
