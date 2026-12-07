@@ -85,10 +85,12 @@ pub fn another_creature_or_planeswalker_you_control_enters(q: &dyn Query, source
     }
 }
 
-/// "When this enters, if you cast it" (CR 603.4, 603.6a): the permanent entered as the spell that resolved, and that spell
-/// was cast - the history says so. A permanent put onto the battlefield, or a copy of a permanent spell (a token, CR 707.10f),
-/// was not cast. Lutri, The One Ring and Uldaros Theorix print it.
-pub fn this_enters_if_cast(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+/// "When this enters, if it was cast" (CR 603.4, 603.6a), with no "you": the permanent entered as the spell that resolved, and
+/// that spell was cast, by anyone - the history says so. A permanent put onto the battlefield, or a copy of a permanent spell (a
+/// token, CR 707.10f), was not cast. Whose control it entered under, and who controls the ability or a copy of it, does not
+/// matter, and the fact cannot change once it triggers, so the trigger alone is the whole condition. Doomsday Excruciator and
+/// Anti-Venom, Horrifying Healer print it. "If you cast it" is `THIS_ENTERS` with the condition `if_you_cast_it`.
+pub fn this_enters_if_it_was_cast(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { old, new, to, reason: ZoneReason::Resolve, .. }
             if *new == source && to.is(ZoneKind::Battlefield) && q.history().cast_of(*old).is_some() =>
@@ -97,6 +99,18 @@ pub fn this_enters_if_cast(q: &dyn Query, source: ObjectId, event: &Event) -> Op
         }
         _ => None,
     }
+}
+
+/// "When this enters, if you cast it" (CR 603.4, 109.5, 603.3a), the intervening "if" of a `THIS_ENTERS` ability: the ability's
+/// controller is the player who cast the spell this permanent was (`history::cast_of`, the caster recorded as it became cast,
+/// CR 601.2i - whoever owns the card). Asked as it triggers, where "you" is the permanent's controller as it entered, so a spell
+/// cast by one player and taken over on the stack (Invert Polarity) enters under a player who did not cast it, and nothing
+/// triggers; and asked again as it resolves (CR 603.4), where "you" is the controller of the ability on the stack, so a copy of
+/// it put on the stack by another player (Return the Favor, CR 707.10) does nothing. A permanent put onto the battlefield, or a
+/// copy of a permanent spell (a token, CR 707.10f), was not cast. Tiamat, Lutri, The One Ring and Uldaros Theorix print it; Ran
+/// and Shaw ask it with more conditions.
+pub fn if_you_cast_it(q: &dyn Query, asker: &Asker) -> bool {
+    crate::history::cast_of(q, asker.source).is_some_and(|cast| cast.player == asker.controller)
 }
 
 /// "Whenever this creature attacks for the first time each turn" (CR 508.1, 603.2): it was declared as an attacker and no
@@ -3383,7 +3397,7 @@ pub const THIS_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, this_becomes_ta
 pub const ATTACHED_PERMANENT_BECOMES_TAPPED: Trigger = when(EventMask::TAPPED, attached_permanent_becomes_tapped);
 pub const YOU_TAP_AN_UNTAPPED_CREATURE_AN_OPPONENT_CONTROLS: Trigger =
     when_asked(EventMask::TAPPED, you_tap_an_untapped_creature_an_opponent_controls);
-pub const THIS_ENTERS_IF_CAST: Trigger = when(EventMask::ZONE_CHANGE, this_enters_if_cast);
+pub const THIS_ENTERS_IF_IT_WAS_CAST: Trigger = when(EventMask::ZONE_CHANGE, this_enters_if_it_was_cast);
 pub const LANDFALL: Trigger = when_asked(EventMask::ZONE_CHANGE, landfall);
 pub const YOU_UNLOCK_THIS_RIGHT_DOOR: Trigger = when(EventMask::DOOR_UNLOCKED, you_unlock_this_right_door);
 pub const YOU_UNLOCK_THIS_LEFT_DOOR: Trigger = when(EventMask::DOOR_UNLOCKED, you_unlock_this_left_door);

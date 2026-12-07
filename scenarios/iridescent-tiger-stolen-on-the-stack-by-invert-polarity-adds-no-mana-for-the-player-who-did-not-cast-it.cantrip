@@ -1,0 +1,78 @@
+# Iridescent Tiger cast by Bot1, then taken over on the stack by Bot2's Invert Polarity (the flip won, the first face): it
+# enters under Bot2's control, and "you" in "When this creature enters, if you cast it, add {W}{U}{B}{R}{G}" is its enters
+# trigger's controller - the permanent's controller as it entered, Bot2 (CR 109.5, 603.3a) - who did not cast it, so the
+# intervening "if" is false and nothing triggers (CR 603.4). Had the condition asked only whether the spell was cast, by anyone,
+# Bot2 would get {W}{U}{B}{R}{G}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Iridescent Tiger
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Invert Polarity
+Island
+Island
+Island
+Island x20
+
+[Dice]
+1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Iridescent Tiger.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Invert Polarity.Cast(Stack.Iridescent Tiger)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Iridescent Tiger.Power = 3
+? Stack.Count = 0
+? Bot2.Mana =
+? Bot1.Mana =
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Island; Mox Ruby; Mox Sapphire; Iridescent Tiger
+Bot2.Graveyard = Invert Polarity
+Bot2.Mana =

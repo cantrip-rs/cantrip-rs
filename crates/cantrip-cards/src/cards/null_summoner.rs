@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{hand::choose_from_revealed_hand_of_kind, targets, threshold, triggers::THIS_ENTERS_IF_CAST};
+use cantrip_mechanics::{hand::choose_from_revealed_hand_of_kind, targets, threshold, triggers::{if_you_cast_it, THIS_ENTERS}};
 use cantrip_oracle as oracle;
 
 /// "When this creature enters, if you cast it, target opponent reveals their hand. You choose a nonland card from it. Exile
@@ -26,10 +26,11 @@ fn may_cast_the_exiled_card(q: &dyn Query, asker: &Asker, card: ObjectId, player
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        THIS_ENTERS_IF_CAST,
+        THIS_ENTERS,
         exile_a_nonland_card,
         "When this creature enters, if you cast it, target opponent reveals their hand. You choose a nonland card from it. Exile that card.",
     )
+    .condition(if_you_cast_it)
     .targets(&[targets::OPPONENT])],
     // "... and mana of any type can be spent to cast that spell" (CR 609.4b).
     exile_casts: &[ExileCast { text: "Threshold: you may cast this with mana of any type", from: ZoneKind::Exile, allows: may_cast_the_exiled_card, additional: Cost::NONE, any_type: true, any_color: false, lands: false, life_for_mana_value: false, instead: None, spell_replacement: None }],

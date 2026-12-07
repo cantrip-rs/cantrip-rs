@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::THIS_ENTERS_IF_CAST;
+use cantrip_mechanics::triggers::{if_you_cast_it, THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// "When this creature enters, if you cast it, destroy all nonartifact creatures." The intervening-if condition is
@@ -22,9 +22,10 @@ fn destroy_nonartifact_creatures(g: &mut dyn Game, _: &StackItem) -> Result<(), 
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        THIS_ENTERS_IF_CAST,
+        THIS_ENTERS,
         destroy_nonartifact_creatures,
         "When this creature enters, if you cast it, destroy all nonartifact creatures.",
-    )],
+    )
+    .condition(if_you_cast_it)],
     ..oracle::CRYSTALLINE_ENTITY
 };

@@ -1,0 +1,65 @@
+# Doomsday Excruciator cast by Bot1, then taken over on the stack by Bot2's Invert Polarity (the flip won, the first face): it
+# enters under Bot2's control. Its trigger says "if it was cast", with no "you" - the spell was cast, by Bot1, and whose control
+# it entered under does not matter - so it triggers under Bot2 (CR 603.3a, 603.4) and each player exiles all but the bottom six
+# cards of their library face down. "If you cast it" (Tiamat, Iridescent Tiger) would not have triggered here.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Doomsday Excruciator
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Invert Polarity
+Island
+Island
+Island
+Island x20
+
+[Dice]
+1
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Doomsday Excruciator.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Invert Polarity.Cast(Stack.Doomsday Excruciator)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Doomsday Excruciator.Power = 6
+? Stack.Count = 1
+? Bot1.Library.Count = 15
+? Bot2.Library.Count = 18
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 6
+Bot2.Library.Count = 6
+Exile.Count = 21
+Bot2.Battlefield = Island; Mox Ruby; Mox Sapphire; Doomsday Excruciator

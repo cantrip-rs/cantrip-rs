@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, targets, triggers::THIS_ENTERS_IF_CAST};
+use cantrip_mechanics::{library, targets, triggers::{if_you_cast_it, THIS_ENTERS}};
 use cantrip_oracle as oracle;
 
 /// "Return target creature card with mana value 3 or less from your graveyard to the battlefield": it enters under the
@@ -12,10 +12,11 @@ fn return_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        THIS_ENTERS_IF_CAST,
+        THIS_ENTERS,
         library::mill_then_reflexive_trigger::<4>,
         "When this creature enters, if you cast it, mill four cards. When you do, return target creature card with mana value 3 or less from your graveyard to the battlefield.",
-    )],
+    )
+    .condition(if_you_cast_it)],
     delayed: &[delayed_trigger(
         return_creature,
         "When you do, return target creature card with mana value 3 or less from your graveyard to the battlefield.",

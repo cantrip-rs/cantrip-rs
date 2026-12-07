@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::THIS_ENTERS_IF_CAST;
+use cantrip_mechanics::triggers::{if_you_cast_it, THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// "Add {W}{U}{B}{R}{G}" from a triggered ability: not a mana ability (CR 605.1b), so it uses the stack and can be responded to,
@@ -12,6 +12,6 @@ fn add_one_mana_of_each_color(g: &mut dyn Game, item: &StackItem) -> Result<(), 
 }
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(THIS_ENTERS_IF_CAST, add_one_mana_of_each_color, "When this creature enters, if you cast it, add {W}{U}{B}{R}{G}.")],
+    abilities: &[triggered(THIS_ENTERS, add_one_mana_of_each_color, "When this creature enters, if you cast it, add {W}{U}{B}{R}{G}.").condition(if_you_cast_it)],
     ..oracle::IRIDESCENT_TIGER
 };

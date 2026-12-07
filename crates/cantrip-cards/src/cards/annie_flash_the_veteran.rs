@@ -12,10 +12,11 @@ fn exile_top_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            triggers::THIS_ENTERS_IF_CAST,
+            triggers::THIS_ENTERS,
             effects::return_first_target_to_battlefield_tapped,
             "When Annie Flash enters, if you cast it, return target permanent card with mana value 3 or less from your graveyard to the battlefield tapped.",
         )
+        .condition(triggers::if_you_cast_it)
         .targets(&[targets::PERMANENT_CARD_WITH_MANA_VALUE_3_OR_LESS_IN_YOUR_GRAVEYARD]),
         triggered(
             triggers::THIS_BECOMES_TAPPED,

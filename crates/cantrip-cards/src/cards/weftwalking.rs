@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::shuffle_hands_and_graveyards_in_and_draw_seven;
-use cantrip_mechanics::triggers::THIS_ENTERS_IF_CAST;
+use cantrip_mechanics::triggers::{if_you_cast_it, THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// "Shuffle your hand and graveyard into your library, then draw seven cards" (CR 701.24, 121.1): the hand and graveyard move
@@ -21,10 +21,11 @@ fn first_spell_in_own_turn(q: &dyn Query, _: &Asker, _: ObjectId, player: Player
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        THIS_ENTERS_IF_CAST,
+        THIS_ENTERS,
         shuffle_in_and_draw_seven,
         "When this enchantment enters, if you cast it, shuffle your hand and graveyard into your library, then draw seven cards.",
-    )],
+    )
+    .condition(if_you_cast_it)],
     spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: first_spell_in_own_turn, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
     ..oracle::WEFTWALKING
 };

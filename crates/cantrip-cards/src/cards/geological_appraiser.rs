@@ -10,6 +10,6 @@ fn discover_3(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(triggers::THIS_ENTERS_IF_CAST, discover_3, "When this creature enters, if you cast it, discover 3.")],
+    abilities: &[triggered(triggers::THIS_ENTERS, discover_3, "When this creature enters, if you cast it, discover 3.").condition(triggers::if_you_cast_it)],
     ..oracle::GEOLOGICAL_APPRAISER
 };

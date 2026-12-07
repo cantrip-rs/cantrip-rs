@@ -10,9 +10,10 @@ fn fetch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        triggers::THIS_ENTERS_IF_CAST,
+        triggers::THIS_ENTERS,
         fetch,
         "When this creature enters, if you cast it, you may put a card you own from outside the game into your hand.",
-    )],
+    )
+    .condition(triggers::if_you_cast_it)],
     ..oracle::NORTH_WIND_AVATAR
 };

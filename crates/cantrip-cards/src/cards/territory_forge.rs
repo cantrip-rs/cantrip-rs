@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{statics, targets, triggers::THIS_ENTERS_IF_CAST};
+use cantrip_mechanics::{statics, targets, triggers::{if_you_cast_it, THIS_ENTERS}};
 use cantrip_oracle as oracle;
 
 /// "Target artifact or land" (CR 115.1): a permanent that is either.
@@ -24,7 +24,7 @@ fn grant_abilities(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
 }
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(THIS_ENTERS_IF_CAST, exile_target, "When this artifact enters, if you cast it, exile target artifact or land.").targets(&[target(artifact_or_land)])],
+    abilities: &[triggered(THIS_ENTERS, exile_target, "When this artifact enters, if you cast it, exile target artifact or land.").condition(if_you_cast_it).targets(&[target(artifact_or_land)])],
     statics: &[static_ability(Layer::Ability, statics::itself, grant_abilities, "This artifact has all activated abilities of the exiled card.")],
     ..oracle::TERRITORY_FORGE
 };

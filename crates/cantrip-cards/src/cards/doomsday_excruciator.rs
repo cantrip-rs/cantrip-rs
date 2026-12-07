@@ -18,7 +18,7 @@ fn exile_all_but_bottom_six(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspe
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            triggers::THIS_ENTERS_IF_CAST,
+            triggers::THIS_ENTERS_IF_IT_WAS_CAST,
             exile_all_but_bottom_six,
             "When this creature enters, if it was cast, each player exiles all but the bottom six cards of their library face down.",
         ),

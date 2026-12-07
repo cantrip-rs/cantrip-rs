@@ -17,7 +17,7 @@ fn put_that_many_counters(g: &mut dyn Game, asker: &Asker, before: &Proposal, _:
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        triggers::THIS_ENTERS_IF_CAST,
+        triggers::THIS_ENTERS_IF_IT_WAS_CAST,
         effects::return_first_target_to_battlefield,
         "When Anti-Venom enters, if he was cast, return target creature card from your graveyard to the battlefield.",
     )

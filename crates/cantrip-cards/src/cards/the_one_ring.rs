@@ -29,7 +29,8 @@ fn add_burden_and_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(cantrip_mechanics::triggers::THIS_ENTERS_IF_CAST, protect_you, "When The One Ring enters, if you cast it, you gain protection from everything until your next turn."),
+        triggered(cantrip_mechanics::triggers::THIS_ENTERS, protect_you, "When The One Ring enters, if you cast it, you gain protection from everything until your next turn.")
+            .condition(cantrip_mechanics::triggers::if_you_cast_it),
         triggered(cantrip_mechanics::triggers::YOUR_UPKEEP, lose_life_for_burden, "At the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring."),
         ability(TAP, add_burden_and_draw, "{T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring."),
     ],

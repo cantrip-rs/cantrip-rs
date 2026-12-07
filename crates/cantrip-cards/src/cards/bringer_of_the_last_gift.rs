@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::THIS_ENTERS_IF_CAST;
+use cantrip_mechanics::triggers::{if_you_cast_it, THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// "When this creature enters, if you cast it, each player sacrifices all other creatures they control. Then each player
@@ -30,6 +30,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static CARD: CardDef = CardDef {
-    abilities: &[triggered(THIS_ENTERS_IF_CAST, effect, "When this creature enters, if you cast it, each player sacrifices all other creatures they control. Then each player returns all creature cards from their graveyard that weren't put there this way to the battlefield.")],
+    abilities: &[triggered(THIS_ENTERS, effect, "When this creature enters, if you cast it, each player sacrifices all other creatures they control. Then each player returns all creature cards from their graveyard that weren't put there this way to the battlefield.")
+        .condition(if_you_cast_it)],
     ..oracle::BRINGER_OF_THE_LAST_GIFT
 };

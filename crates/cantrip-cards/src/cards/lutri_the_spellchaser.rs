@@ -11,7 +11,8 @@ fn nonland_cards_named_apart(q: &dyn Query, deck: &StartingDeck) -> bool {
 
 pub static CARD: CardDef = CardDef {
     companion: Some(nonland_cards_named_apart),
-    abilities: &[triggered(cantrip_mechanics::triggers::THIS_ENTERS_IF_CAST, copy::copy_target_spell, "When Lutri, the Spellchaser enters, if you cast it, copy target instant or sorcery spell you control. You may choose new targets for the copy.")
+    abilities: &[triggered(cantrip_mechanics::triggers::THIS_ENTERS, copy::copy_target_spell, "When Lutri, the Spellchaser enters, if you cast it, copy target instant or sorcery spell you control. You may choose new targets for the copy.")
+        .condition(cantrip_mechanics::triggers::if_you_cast_it)
         .targets(&[targets::INSTANT_OR_SORCERY_SPELL_YOU_CONTROL])],
     ..oracle::LUTRI_THE_SPELLCHASER
 };

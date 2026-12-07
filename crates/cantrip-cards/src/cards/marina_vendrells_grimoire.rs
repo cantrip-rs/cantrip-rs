@@ -23,10 +23,11 @@ fn discard_that_many_then_lose_on_an_empty_hand(g: &mut dyn Game, item: &StackIt
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            triggers::THIS_ENTERS_IF_CAST,
+            triggers::THIS_ENTERS,
             |g, item| effects::draw(g, item, 5),
             "When Marina Vendrell's Grimoire enters, if you cast it, draw five cards.",
-        ),
+        )
+        .condition(triggers::if_you_cast_it),
         triggered(triggers::YOU_GAIN_LIFE, draw_that_much, "Whenever you gain life, draw that many cards."),
         triggered(
             triggers::YOU_LOSE_LIFE,

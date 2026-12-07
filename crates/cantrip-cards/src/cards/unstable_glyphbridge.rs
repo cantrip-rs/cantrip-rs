@@ -1,5 +1,4 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::THIS_ENTERS_IF_CAST;
 use cantrip_mechanics::{choose, craft, effects, select, triggers};
 use cantrip_oracle as oracle;
 
@@ -75,10 +74,11 @@ pub static BACK: CardDef = CardDef {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            THIS_ENTERS_IF_CAST,
+            triggers::THIS_ENTERS,
             destroy_all_but_a_small_creature_of_each_player,
             "When this artifact enters, if you cast it, for each player, choose a creature with power 2 or less that player controls. Then destroy all creatures except creatures chosen this way.",
-        ),
+        )
+        .condition(triggers::if_you_cast_it),
         craft::ability(mana("{3}{W}{W}"), &craft::ARTIFACT, "Craft with artifact {3}{W}{W}"),
     ],
     back: Some(&BACK),

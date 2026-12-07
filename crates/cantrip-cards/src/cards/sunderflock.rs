@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::triggers::THIS_ENTERS_IF_CAST;
+use cantrip_mechanics::triggers::{if_you_cast_it, THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// "This spell costs {X} less to cast, where X is the greatest mana value among Elementals you control" (CR 601.2f, 118.7a):
@@ -39,9 +39,10 @@ fn return_the_non_elementals(g: &mut dyn Game, item: &StackItem) -> Result<(), S
 pub static CARD: CardDef = CardDef {
     own_cost_changes: &[costs_less_for_the_greatest_elemental],
     abilities: &[triggered(
-        THIS_ENTERS_IF_CAST,
+        THIS_ENTERS,
         return_the_non_elementals,
         "When this creature enters, if you cast it, return all non-Elemental creatures to their owners' hands.",
-    )],
+    )
+    .condition(if_you_cast_it)],
     ..oracle::SUNDERFLOCK
 };
