@@ -1,0 +1,45 @@
+# Contagion Clasp entering without being cast still triggers ("When this artifact enters", CR 603.6a): Bot1's Show and
+# Tell puts the Clasp from its hand onto the battlefield while Bot2 puts its Mother of Runes (1/1) in at the same time. The
+# enters trigger is on the stack once Show and Tell has resolved, targets the Mother (not Bot1's Ornithopter), and its -1/-1
+# counter leaves her a 0/0, put into her owner's graveyard as a state-based action (CR 704.5f).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Show and Tell
+Contagion Clasp
+Ornithopter
+Island
+Island x10
+
+[Bot2 Deck]
+Mother of Runes
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Contagion Clasp)
+Bot2.Choose(Mother of Runes)
+Bot1.Target(Bot2.Battlefield.Mother of Runes)
+? Stack.Count = 1
+? Bot2.Battlefield.Mother of Runes.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Island; Ornithopter; Mox Sapphire; Mox Sapphire; Contagion Clasp
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)
+Bot1.Graveyard = Show and Tell
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Mother of Runes

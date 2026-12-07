@@ -1,0 +1,91 @@
+# Contagion Clasp {2} (CR 603.6a, 122.1a, 701.34a). Turn 1 Bot1 casts an Ornithopter; on turn 2 Bot2 casts a Kraken Hatchling
+# (0/4) and a kicked Everflowing Chalice (one charge counter). On turn 3 Bot1 can't cast the Clasp with one Mox ({2} short),
+# then pays exactly {2} (Pearl and Island: the pool is empty after). Its enters trigger may target either creature (the Mox
+# Pearl, not a creature, is refused) and takes Bot2's Hatchling: one -1/-1 counter (-1/3), Bot1's Ornithopter has none.
+# "{4}, {T}: Proliferate" can't be activated while only three Moxen are out (Emerald still in hand), and on Bot2's upkeep
+# (instant speed, no timing restriction) four Moxen pay it exactly: Bot1 chooses only the Hatchling, a second -1/-1 counter
+# (-2/2), while the Chalice's charge counter stays at one.
+
+[Bot1 Deck]
+Ornithopter
+Contagion Clasp
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island
+Mox Emerald
+Island x12
+
+[Bot2 Deck]
+Island
+Kraken Hatchling
+Mox Ruby
+Mox Jet
+Everflowing Chalice
+Island x2
+Island x12
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Contagion Clasp.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Contagion Clasp.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 1
+? Bot2.Battlefield.Kraken Hatchling.Power = -1
+? Bot2.Battlefield.Kraken Hatchling.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Contagion Clasp.Activate(Ability: Proliferate; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Contagion Clasp.Activate(Ability: Proliferate)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Kraken Hatchling)
+
+[Expect]
+Turn = 4
+Step = Upkeep
+Bot1.Battlefield.Contagion Clasp.Types = Artifact
+Bot1.Battlefield.Contagion Clasp.Subtypes = (absent)
+Bot1.Battlefield.Contagion Clasp.Supertypes = (absent)
+Bot1.Battlefield.Contagion Clasp.Tapped = true
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 2
+Bot2.Battlefield.Kraken Hatchling.Power = -2
+Bot2.Battlefield.Kraken Hatchling.Toughness = 2
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)
