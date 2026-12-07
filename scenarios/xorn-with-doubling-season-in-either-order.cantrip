@@ -1,0 +1,62 @@
+# Xorn and Doubling Season both replace Bot1's creation of a Treasure; Bot1 chooses which applies first (CR 616.1), and here the
+# order matters. Turn 3, Doubling Season first: one Treasure is doubled to two, and Xorn, not yet applied, adds one to the event -
+# three. Turn 5, Xorn first: two Treasures, and Doubling Season, not yet applied, doubles both - four (CR 616.1f). Seven in all.
+# Turn 1 Xorn (Ruby, Jet, Pearl); turn 3 Doubling Season (Black Lotus, Ruby, Jet) and Ancestors' Aid (Mountain, Pearl); turn 5
+# Ancestors' Aid again (Ruby, Jet).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Xorn
+Black Lotus
+Doubling Season
+Ancestors' Aid
+Mountain
+Ancestors' Aid
+Plains x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Xorn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Doubling Season)
+? Bot1.Battlefield = Doubling Season; Mountain; Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token; Treasure Token; Xorn
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Xorn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Xorn)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Doubling Season; Mountain; Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Xorn

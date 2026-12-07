@@ -1,0 +1,8 @@
+{
+  "name": "Xorn",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "If you would create one or more Treasure tokens, instead create those tokens plus an additional Treasure token."
+}

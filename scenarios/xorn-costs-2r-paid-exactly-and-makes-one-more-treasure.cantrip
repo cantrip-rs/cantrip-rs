@@ -1,0 +1,59 @@
+# Xorn: a 3/2 red Elemental creature for {2}{R}, "If you would create one or more Treasure tokens, instead create those tokens
+# plus an additional Treasure token" (CR 614.1a). Turn 1 Bot1 pays Xorn exactly with Mox Ruby, Mox Jet and Mox Pearl (pool empty
+# after). Turn 3 Ancestors' Aid ("Create a Treasure token") makes two Treasures with Xorn out: both are predefined Treasures,
+# each able to tap and be sacrificed for one mana of any colour (CR 111.10a). Mox Emerald waits in hand until then so it cannot
+# pay for Xorn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Xorn
+Mox Emerald
+Ancestors' Aid
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xorn.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Xorn.Power = 3
+? Bot1.Battlefield.Xorn.Toughness = 2
+? Bot1.Battlefield.Xorn.Types = Creature
+? Bot1.Battlefield.Xorn.Subtypes = Elemental
+? Bot1.Battlefield.Xorn.Colors = Red
+? Bot1.Battlefield.Treasure Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Xorn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token; Xorn
+? Bot1.Battlefield.Treasure Token#1.Types = Artifact
+? Bot1.Battlefield.Treasure Token#1.Subtypes = Treasure
+? Bot1.Battlefield.Treasure Token#2.Types = Artifact
+? Bot1.Battlefield.Treasure Token#2.Subtypes = Treasure
+Bot1.Battlefield.Treasure Token.Activate(Color: G)
+Bot1.Battlefield.Treasure Token.Activate(Color: U)
+? Bot1.Mana = {U}{G}
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Xorn

@@ -1,0 +1,63 @@
+# Xorn and Academy Manufactor ("If you would create a Clue, Food, or Treasure token, instead create one of each") both replace
+# Bot1's creation of a Treasure; Bot1 chooses the order (CR 616.1). Turn 3, Manufactor first: a Clue, a Food and a Treasure are
+# created in place of it, and Xorn, not yet applied, meets the Treasure among them and adds one - a Clue, a Food and two Treasures.
+# Turn 5, Xorn first: two Treasures, and Manufactor, not yet applied, makes one of each for each of them (CR 616.1f) - two Clues,
+# two Food and two Treasures. Three Clues, three Food and four Treasures in all. Turn 1 Xorn (Ruby, Jet, Pearl), turn 3
+# Manufactor ({3}: Ruby, Jet, Pearl) and Ancestors' Aid (Mountain, Mox Emerald), turn 5 Ancestors' Aid again (Ruby, Jet).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Xorn
+Academy Manufactor
+Ancestors' Aid
+Mox Emerald
+Mountain
+Ancestors' Aid
+Plains x12
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Academy Manufactor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Xorn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Academy Manufactor)
+? Bot1.Battlefield = Academy Manufactor; Clue Token; Food Token; Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token; Xorn
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Xorn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Xorn)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Academy Manufactor; Clue Token; Clue Token; Clue Token; Food Token; Food Token; Food Token; Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Xorn

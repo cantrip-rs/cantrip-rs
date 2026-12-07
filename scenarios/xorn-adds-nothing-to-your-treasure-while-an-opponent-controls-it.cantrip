@@ -1,0 +1,44 @@
+# Xorn replaces only its controller's creations (CR 614.1a, 111.2). Bot2 casts Xorn on turn 2 (Ruby, Jet, Pearl); on turn 3
+# Bot1, who has no Xorn, casts Ancestors' Aid on it ({1}{R}: Mox Ruby, Mox Jet) and creates the one Treasure the spell says - not two.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Ancestors' Aid
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Xorn
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Xorn.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Xorn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby; Treasure Token
+Bot2.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Xorn

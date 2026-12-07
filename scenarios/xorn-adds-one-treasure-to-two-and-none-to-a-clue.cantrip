@@ -1,0 +1,53 @@
+# Xorn: "one or more Treasure tokens ... plus an additional Treasure token" (CR 614.1a) is one more for the event, however many it
+# makes: Big Score ("create two Treasure tokens") makes three, not four. Thraben Inspector's Clue is another kind of token: no
+# Treasure comes with it. Turn 1 Xorn is paid with Mox Ruby, Jet and Pearl; turn 3 Inspector ({W}, Pearl) and Big Score ({3}{R}:
+# Ruby, Jet, Sapphire and a Mountain), its discard cost paid with a Plains.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Xorn
+Mox Sapphire
+Thraben Inspector
+Big Score
+Mountain
+Plains x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Clue Token; Mountain; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Thraben Inspector; Xorn
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Big Score.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Clue Token; Mountain; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Thraben Inspector; Treasure Token; Treasure Token; Treasure Token; Xorn

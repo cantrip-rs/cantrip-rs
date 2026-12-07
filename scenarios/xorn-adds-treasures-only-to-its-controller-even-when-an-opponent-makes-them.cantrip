@@ -1,0 +1,55 @@
+# Xorn: "If you would create one or more Treasure tokens" - the player who creates a token is the one who controls it (CR 111.2),
+# and only that player's creations are replaced. Bot1 has Xorn (turn 1: Ruby, Jet, Pearl) and a Mox Sapphire left untapped; each
+# player holds An Offer You Can't Refuse ("Counter target noncreature spell. Its controller creates two Treasure tokens").
+# Turn 2 Bot2 casts Mox Jet and Bot1, the one with Xorn, counters it: Bot2 creates the two Treasures, so there are two - Xorn
+# adds none to a creation that is Bot2's even though Bot1's effect caused it. Turn 3 Bot1 casts Mox Emerald and Bot2 counters it:
+# Bot1 creates them, Bot2's spell causing it, and with Xorn there are three.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Xorn
+Mox Sapphire
+An Offer You Can't Refuse
+Mox Emerald
+Plains x12
+
+[Bot2 Deck]
+Island
+An Offer You Can't Refuse
+Mox Jet
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.An Offer You Can't Refuse.Cast(Stack.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Island; Treasure Token; Treasure Token
+? Bot1.Battlefield.Treasure Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.An Offer You Can't Refuse.Cast(Stack.Mox Emerald)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Treasure Token; Treasure Token; Treasure Token; Xorn
+Bot2.Battlefield = Island; Treasure Token; Treasure Token

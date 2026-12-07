@@ -1,0 +1,34 @@
+# Xorn costs {2}{R}: with three Moxen that make no red mana (Jet, Pearl, Sapphire: {B}{W}{U}, three mana in all) it is refused
+# as `Mana: short`, a short colour and not a short amount; once Mox Ruby is cast and tapped the pool holds {R} too and the same
+# cast is offered and made. Bot2 does nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Xorn
+Plains x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{B}
+! Bot1.Hand.Xorn.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Xorn.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Xorn.Power = 3

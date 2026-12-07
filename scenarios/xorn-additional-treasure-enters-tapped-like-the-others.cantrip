@@ -1,0 +1,47 @@
+# Xorn: the additional Treasure is created as the others are (CR 614.1a), so what the creating effect says of them it says of it
+# (the Worldwalker Helm ruling on the same template: "Anything else specified in the effect creating the token (such as tapped
+# ...) applies to both the original tokens and the Map").
+# Death to Our Enemies creates a tapped Treasure token each time Bot1 casts a noncreature spell; with Xorn out (turn 1) both
+# Treasures enter tapped. Turn 3 Bot1 casts Death to Our Enemies (Ruby, Jet, Pearl), then Mox Emerald, a noncreature spell.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Xorn
+Death to Our Enemies
+Mox Emerald
+Plains x14
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Death to Our Enemies.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token#1.Tapped = true
+Bot1.Battlefield.Treasure Token#2.Tapped = true
+Bot1.Battlefield.Death to Our Enemies.Counters.Plan = 1
+Bot1.Battlefield = Death to Our Enemies; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token; Xorn

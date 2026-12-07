@@ -1,0 +1,71 @@
+# Xorn's "you" is its controller (CR 109.5), not its owner. Bot1 casts Xorn on turn 1. Turn 2 Bot2 casts Act of Treason on it
+# (Ruby, Jet, Pearl), then Ancestors' Aid (Mountain, Mox Emerald): Bot2 controls Xorn and its one Treasure is two, while Bot1, who owns
+# it, has none. Turn 3 Xorn is back under Bot1 (Act of Treason lasts until end of turn) and Bot1's own Ancestors' Aid (Ruby,
+# Jet) makes two for it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Xorn
+Ancestors' Aid
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Act of Treason
+Mox Emerald
+Ancestors' Aid
+Mountain
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Xorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Xorn)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Ancestors' Aid.Cast(Xorn)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token; Xorn
+? Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Xorn)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token; Xorn
+Bot2.Battlefield = Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Treasure Token; Treasure Token
