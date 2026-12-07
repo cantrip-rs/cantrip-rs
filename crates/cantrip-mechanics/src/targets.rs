@@ -563,6 +563,15 @@ pub fn your_activated_or_triggered_ability_filter(q: &dyn Query, asker: &Asker, 
 }
 pub const YOUR_ACTIVATED_OR_TRIGGERED_ABILITY: TargetSpec = target(your_activated_or_triggered_ability_filter);
 
+/// "Target triggered ability you control" (CR 115.1, 113.3c): a triggered ability on the stack whose controller is the asker. An
+/// activated ability is not one, nor is a spell, nor a triggered ability an opponent controls. Kirol, Attentive First-Year and
+/// Strionic Resonator copy one.
+pub fn your_triggered_ability_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    let Target::Ability(serial) = t else { return false };
+    q.state().stack.iter().any(|i| i.kind == StackKind::Triggered && i.serial == serial && i.controller == asker.controller)
+}
+pub const YOUR_TRIGGERED_ABILITY: TargetSpec = target(your_triggered_ability_filter);
+
 /// "Target spell or ability with a single target" (CR 115.1, 115.7a): exactly one target across every slot, counted with
 /// repeats, as the item was announced; re-asked as the spell resolves (CR 608.2b). Untimely Malfunction and Bolt Bend print it.
 pub const SPELL_OR_ABILITY_WITH_A_SINGLE_TARGET: TargetSpec = target(spell_or_ability_with_a_single_target_filter);
