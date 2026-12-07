@@ -1,0 +1,80 @@
+# "This spell can't be countered." and "Indestructible": Bot1 plays Forest and three Moxen on turn 1, and on turn 3 casts Toski, Bearer of
+# Secrets. Bot2 (Island, Mox Sapphire, Mox Jet) answers with Counterspell, which resolves and does nothing: Toski still resolves (CR 101.2).
+# On turn 4 Bot2 casts Terror on Toski; Toski is indestructible (CR 702.12b), so it is not destroyed and Terror goes to the graveyard.
+# Toski, cast on turn 3, is summoning sick and so does not attack that turn although it attacks each combat if able (Bot2 stays at 20,
+# Toski untapped). Toski is a legendary green Squirrel creature, 1/1, costing {3}{G}: the pool is checked right after the cast.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Toski, Bearer of Secrets
+Forest x2
+Forest x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Counterspell
+Terror
+Island x3
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Toski, Bearer of Secrets.Cast
+? Bot1.Mana =
+? Stack = Toski, Bearer of Secrets
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Toski, Bearer of Secrets)
+? Stack = Counterspell; Toski, Bearer of Secrets
+Bot2.Pass
+Bot1.Pass
+? Stack = Toski, Bearer of Secrets
+? Bot2.Graveyard = Counterspell
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Toski, Bearer of Secrets.Types = Creature
+? Bot1.Battlefield.Toski, Bearer of Secrets.Subtypes = Squirrel
+? Bot1.Battlefield.Toski, Bearer of Secrets.Supertypes = Legendary
+? Bot1.Battlefield.Toski, Bearer of Secrets.Power = 1
+? Bot1.Battlefield.Toski, Bearer of Secrets.Toughness = 1
+? Bot1.Battlefield.Toski, Bearer of Secrets.Colors = Green
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Terror.Cast(Toski, Bearer of Secrets)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Toski, Bearer of Secrets.Keywords = CantBeCountered; Indestructible
+Bot1.Graveyard.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Toski, Bearer of Secrets.Tapped = false
+Bot2.Graveyard = Terror; Counterspell

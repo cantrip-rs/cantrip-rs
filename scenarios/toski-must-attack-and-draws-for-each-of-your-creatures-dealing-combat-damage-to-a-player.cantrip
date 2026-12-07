@@ -1,0 +1,90 @@
+# "Toski attacks each combat if able" (CR 508.1d) and "Whenever a creature you control deals combat damage to a player, draw a card."
+# Turn 1 Bot1 casts Llanowar Elves and Toski. Turn 2 Bot2 casts its own Llanowar Elves. Turn 3 declaring no attackers is refused;
+# Toski and Bot1's Elves attack and both are unblocked, so each triggers once and Bot1 draws two (hand 1 -> 3, Bot2 18). Turn 4 Bot2's
+# Elves hit Bot1 and Bot1 draws nothing (an opponent's creature does not count). Turn 5 Bot2's second Elves block Toski, which must
+# still attack: damage to a creature is not damage to a player, so Bot1 draws nothing, and Toski, indestructible, survives.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Toski, Bearer of Secrets
+Llanowar Elves
+Forest x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x3
+Llanowar Elves
+Forest x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Toski, Bearer of Secrets.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+? Bot1.Hand.Count = 1
+! Bot1.Attack()
+Bot1.Attack(Toski, Bearer of Secrets; Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+? Bot1.Hand.Count = 3
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Attackers]
+? Bot1.Hand.Count = 4
+! Bot1.Attack()
+Bot1.Attack(Toski, Bearer of Secrets > Bot2)
+Bot2.Block(Llanowar Elves#2 > Toski, Bearer of Secrets)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Life = 18
+Bot1.Life = 19
+Bot1.Battlefield.Toski, Bearer of Secrets.Damage = 1
+Bot2.Graveyard = Llanowar Elves

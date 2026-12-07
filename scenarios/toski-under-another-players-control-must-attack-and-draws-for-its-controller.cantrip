@@ -1,0 +1,73 @@
+# "You" is the controller, not the owner. Bot1 casts Toski on turn 1 with the four Moxen and a Forest: with the Moxen alone the green in
+# {3}{G} is missing, so the cast is refused (Mana: short) until the Forest is played. On turn 2 Bot2 steals Toski with Act of Treason
+# (untapped, with haste): Toski attacks each combat if able for its new controller (declaring no attackers is refused), deals 1 damage to
+# Bot1, and Bot2 draws a card, not Bot1 (Bot2's hand 4 -> 5, Bot1's stays at 1).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Toski, Bearer of Secrets
+Forest
+Forest x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Act of Treason
+Island x3
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+! Bot1.Hand.Toski, Bearer of Secrets.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Toski, Bearer of Secrets.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Toski, Bearer of Secrets)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Attackers]
+? Bot2.Battlefield.Toski, Bearer of Secrets.Types = Creature
+! Bot2.Attack()
+Bot2.Attack(Toski, Bearer of Secrets > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Hand.Count = 5
+? Bot1.Hand.Count = 1
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot1.Hand.Count = 1
+Bot1.Life = 19

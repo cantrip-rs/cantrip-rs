@@ -1,0 +1,62 @@
+# "Toski attacks each combat if able" yields to "can't attack" (CR 508.1d: a requirement a creature can't obey is no requirement;
+# the rulings). Bot1 casts Llanowar Elves and Toski on turn 1; on turn 2 Bot2 enchants Toski with Pacifism. On turn 3 attacking with
+# Toski is refused and declaring no attackers is legal (without Pacifism it is refused: the scenario
+# toski-must-attack-and-draws-for-each-of-your-creatures-dealing-combat-damage-to-a-player): Toski stays untapped, Bot2 at 20.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Toski, Bearer of Secrets
+Llanowar Elves
+Forest x12
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Pacifism
+Plains x3
+Plains x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Toski, Bearer of Secrets.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Toski, Bearer of Secrets)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+! Bot1.Attack(Toski, Bearer of Secrets > Bot2)
+Bot1.Attack()
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Toski, Bearer of Secrets.Tapped = false
+? Bot2.Life = 20
+
+[Expect]
+Bot2.Battlefield.Pacifism.AttachedTo = Toski, Bearer of Secrets
+Bot1.Battlefield.Toski, Bearer of Secrets.Tapped = false
+Bot2.Life = 20
