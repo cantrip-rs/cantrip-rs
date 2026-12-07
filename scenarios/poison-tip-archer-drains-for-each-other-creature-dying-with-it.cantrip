@@ -1,0 +1,73 @@
+# Poison-Tip Archer: "Whenever another creature dies, each opponent loses 1 life." Toxic Deluge (X = 3) kills the Archer (2/3),
+# Bot1's Ornithopter and Bot2's two Goblin tokens from Dragon Fodder at once. The ability looks back in time (CR 603.10a), so the
+# Archer, dying in the same event, triggers for each of the three others, whoever controlled them and tokens too (the ruling), once
+# apiece (CR 603.2c), and not for itself ("another"): Bot1 orders its three triggers (CR 603.3b) and Bot2 loses exactly 3 (a trigger
+# for the Archer too would make 4, one for Bot1's creature only 1, for Bot2's creatures only or for nontoken creatures only 2), and
+# Bot1, the Archer's controller, loses only the 3 life it paid.
+# The Archer is cast for {2}{B}{G} off four Moxen (a pool of exactly that cost, empty after).
+
+[Bot1 Deck]
+Poison-Tip Archer
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Toxic Deluge
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Island
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Poison-Tip Archer.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Toxic Deluge.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Poison-Tip Archer; Poison-Tip Archer; Poison-Tip Archer)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Life = 17
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield.Count = 2

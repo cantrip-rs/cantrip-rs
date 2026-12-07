@@ -1,0 +1,58 @@
+# Poison-Tip Archer has reach and deathtouch. Bot2's Seacoast Drake (1/3, flying) attacks on turn 4; the Archer (2/3) can block it
+# only with reach (CR 702.17b), and its 2 damage is less than the Drake's toughness 3, so only deathtouch kills it (CR 702.2b, 704.5h).
+# The Drake dying is "another creature dies": Bot2, its controller and the Archer's opponent, loses exactly 1 (CR 603.10a). The Drake
+# deals 1 to the Archer, which survives. The Archer is cast for {2}{B}{G} off four Moxen on turn 1.
+
+[Bot1 Deck]
+Poison-Tip Archer
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Seacoast Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Poison-Tip Archer.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Seacoast Drake.Cast
+Bot2.Pass
+[T4 Bot2.Attackers]
+Bot2.Attack(Seacoast Drake > Bot1)
+Bot1.Block(Poison-Tip Archer > Seacoast Drake)
+[T4 Bot2.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 19
+Bot2.Battlefield.Seacoast Drake = (absent)
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Poison-Tip Archer.Damage = 1

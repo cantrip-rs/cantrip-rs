@@ -1,0 +1,12 @@
+{
+  "name": "Poison-Tip Archer",
+  "manaCost": "{2}{B}{G}",
+  "type": "Creature — Elf Archer",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nDeathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever another creature dies, each opponent loses 1 life.",
+  "keywords": [
+    "Reach",
+    "Deathtouch"
+  ]
+}
