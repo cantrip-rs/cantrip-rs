@@ -1,0 +1,76 @@
+# Regal Behemoth: Bot1 casts it on turn 1 (Black Lotus and three Moxen) and becomes the monarch (CR 725.1). On turn 3 its
+# Forest taps for {G} and the Behemoth's triggered mana ability (CR 605.1b) adds one more mana of a color Bot1 chooses, {U}:
+# a Mox Ruby, an artifact, adds only its own {R}; Bot2's own Forest on turn 4 gives Bot1 nothing ("you tap"). The 5/5
+# trample Behemoth attacks, Bot2 chump-blocks with a 1/1 Mystic and 4 damage tramples over (CR 702.19b). Bot2's other Mystic
+# then deals combat damage to Bot1, the monarch (CR 725.2): on turn 5 Bot1 is no longer the monarch, "while you're the
+# monarch" is false and its Forest adds only {G}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Regal Behemoth
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Black Lotus
+Elvish Mystic
+Elvish Mystic
+Forest x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Regal Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Elvish Mystic.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Colors(Blue)
+? Bot1.Mana = {U}{G}
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Colors
+? Bot1.Mana = {U}{R}{G}
+Bot1.Attack(Regal Behemoth > Bot2)
+Bot2.Block(Elvish Mystic > Regal Behemoth)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot2.Battlefield = Elvish Mystic
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+! Bot1.Colors
+? Bot2.Mana = {G}
+? Bot1.Mana =
+Bot2.Attack(Elvish Mystic > Bot1)
+[T4 Bot2.Main2]
+? Monarch = Bot2
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Colors
+? Bot1.Mana = {G}
+
+[Expect]
+Monarch = Bot2
+Bot1.Life = 19

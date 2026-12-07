@@ -1,0 +1,54 @@
+# Regal Behemoth: "Whenever you tap a land for mana while you're the monarch, add an additional one mana of any color." A
+# triggered mana ability (CR 605.1b) resolves as the land's mana is made (CR 605.4a), so it pays for the cast that taps the
+# land: a cast only it makes affordable is offered before anything is tapped (CR 601.2g). Turn 1: Bot1 casts the first
+# Behemoth with Black Lotus and three Moxen and becomes the monarch. Turn 3: two Forests and three Moxen make five mana alone,
+# seven with the Behemoth's mana of any color for each Forest - and the second Behemoth ({4}{G}{G}) is offered, then paid
+# with the Forests, the Behemoth's two {G} and two of the Moxen.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Regal Behemoth
+Forest
+Regal Behemoth
+Forest x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Regal Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Regal Behemoth.Cast
+? Turn = 3
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Colors(Green)
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Colors(Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Regal Behemoth; Regal Behemoth; Forest; Forest; Mox Emerald; Mox Ruby; Mox Jet
+Bot1.Battlefield.Mox Jet.Tapped = false

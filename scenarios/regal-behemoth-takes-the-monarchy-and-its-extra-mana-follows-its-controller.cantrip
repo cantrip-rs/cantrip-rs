@@ -1,0 +1,119 @@
+# Regal Behemoth ({4}{G}{G}, a green 5/5 Dinosaur creature): turn 1, seven mana with one green (three Moxen, a Forest and
+# Black Lotus's {R}{R}{R}) can't cast it; turn 3, exactly {U}{B}{R}{G}{G}{G} does, and nothing is left. Bot2, whose own
+# Behemoth made it the monarch on turn 2, loses the monarchy when Bot1's enters: "you become the monarch" takes it
+# (CR 725.1, 725.3). Turn 4: Bot2 gains control of Bot1's Behemoth with Control Magic. "You" is now Bot2 (CR 109.5), who is
+# not the monarch: on turn 5 the Plains that pays for its Ephemerate adds only {W}; and Bot1, the monarch, controls no
+# Behemoth, so its Forest adds only {G}. Bot2's Ephemerate, cast while Bot1's end step draw is on the stack, flickers Bot2's
+# own Behemoth, which makes Bot2 the monarch, and Bot1 still draws (CR 725.2: the monarch's ruling). Turn 6: Bot2, the
+# monarch, taps an Island and both Behemoths it controls, the stolen one included, add one more mana each (CR 605.1b).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Black Lotus
+Forest
+Regal Behemoth
+Mox Emerald
+Forest x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Regal Behemoth
+Island
+Control Magic
+Plains
+Ephemerate
+Island x11
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}
+! Bot1.Hand.Regal Behemoth.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Regal Behemoth.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Mana = {U}{B}{R}{G}{G}{G}
+Bot1.Hand.Regal Behemoth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+? Bot1.Battlefield.Regal Behemoth.Types = Creature
+? Bot1.Battlefield.Regal Behemoth.Subtypes = Dinosaur
+? Bot1.Battlefield.Regal Behemoth.Colors = Green
+? Bot1.Battlefield.Regal Behemoth.Power = 5
+? Bot1.Battlefield.Regal Behemoth.Toughness = 5
+? Bot1.Battlefield.Regal Behemoth.ManaValue = 6
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Regal Behemoth)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Forest; Forest; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+? Monarch = Bot1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Colors
+? Bot1.Mana = {G}
+[T5 Bot1.End]
+? Bot1.Hand.Count = 2
+Bot2.Hand.Ephemerate.Cast(Bot2.Battlefield.Regal Behemoth#1)
+Bot2.Battlefield.Plains.Activate
+! Bot2.Colors
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+? Bot1.Hand.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 3
+Bot2.Decline
+[T6 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Colors(Red)
+Bot2.Colors(Black)
+? Bot2.Mana = {U}{B}{R}
+
+[Expect]
+Monarch = Bot2
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
