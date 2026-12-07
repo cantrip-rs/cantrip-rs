@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{cost_reduction, tokens};
+use cantrip_mechanics::{cost_reduction, history, tokens};
 use cantrip_oracle as oracle;
 
 /// "Creature spells you cast cost {2} less to cast." (CR 601.2f, 604.1).
@@ -22,9 +22,14 @@ fn creature_you_control_enters_if_you_cast_it(q: &dyn Query, me: &Asker, event: 
 }
 
 /// "Destroy that creature, then create a 2/2 black Zombie Druid creature token" (CR 701.8, 111.1, 608.2c): the token is made
-/// whether or not the creature was destroyed (indestructible) or is still there.
+/// whether or not the creature was destroyed (indestructible) or is still there. "If you cast it" is asked again first (CR 603.4),
+/// of the ability's controller: a copy of the ability put on the stack by another player (Return the Favor, CR 707.10) is
+/// controlled by a player who did not cast the creature, and does nothing.
 fn destroy_it_then_create_a_zombie_druid(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(entered) = item.subject.object() else { return Ok(()) };
+    if !history::cast_of(g, entered).is_some_and(|cast| cast.player == item.controller) {
+        return Ok(());
+    }
     g.destroy(entered);
     tokens::create(g, item.controller, &tokens::ZOMBIE_DRUID, 1)?;
     Ok(())

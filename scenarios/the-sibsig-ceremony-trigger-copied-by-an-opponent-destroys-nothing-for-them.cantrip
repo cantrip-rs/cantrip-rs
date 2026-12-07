@@ -1,0 +1,67 @@
+# The Sibsig Ceremony: "Whenever a creature you control enters, if you cast it, destroy that creature, then create a 2/2 black
+# Zombie Druid creature token." Bot1 casts Hill Giant and the Ceremony triggers. Bot2 copies the trigger with Return the Favor:
+# the copy is Bot2's (CR 707.10), and its intervening "if" is asked again as it resolves (CR 603.4) with "you" meaning Bot2
+# (CR 109.5), who did not cast the Giant - so the copy does nothing and Bot2 gets no token. Bot1's own trigger then destroys the
+# Giant and makes Bot1's Zombie Druid.
+
+[Bot1 Deck]
+Black Lotus
+The Sibsig Ceremony
+Mox Ruby
+Mox Pearl
+Hill Giant
+Swamp x15
+
+[Bot2 Deck]
+Black Lotus
+Return the Favor
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.The Sibsig Ceremony.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Return the Favor.Cast
+Bot2.Modes(Copy target)
+Bot2.Target(Stack.The Sibsig Ceremony)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Bot2.Battlefield.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield.Zombie Druid Token.Power = 2
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Return the Favor; Black Lotus
