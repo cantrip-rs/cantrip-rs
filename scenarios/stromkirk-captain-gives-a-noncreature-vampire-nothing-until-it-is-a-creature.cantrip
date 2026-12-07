@@ -1,0 +1,54 @@
+# Stromkirk Captain: "Other Vampire creatures you control get +1/+1 and have first strike." Firdoch Core, a Kindred Artifact
+# with Changeling (CR 702.73a), is a Vampire without being a creature, so the ability does not affect it: no first strike
+# (CR 613.1f). Once "{4}: This artifact becomes a 4/4 artifact creature until end of turn" makes it one (layer 4), it is a
+# Vampire creature the Captain's ability affects: first strike in layer 6, and +1/+1 in layer 7c over its base 4/4 (layer
+# 7b) - 5/5 (CR 613.4b, 613.4c, 613.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Stromkirk Captain
+Firdoch Core
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stromkirk Captain.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling
+? Bot1.Battlefield.Firdoch Core.Power = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: {4})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Firdoch Core.Power = 5
+Bot1.Battlefield.Firdoch Core.Toughness = 5
+Bot1.Battlefield.Firdoch Core.Keywords = Changeling; FirstStrike
