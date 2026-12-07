@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, select};
+use cantrip_mechanics::{effects, hand, select};
 use cantrip_oracle as oracle;
 
 /// I, II, III: "Draw two cards, then exile a card from your hand." (CR 608.2c: the draw is done before the choice is
@@ -8,9 +8,7 @@ fn draw_two_then_exile(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     let player = item.controller;
     g.draw(player, 2);
     g.end_sentence();
-    let hand = g.state().zone(Zone::hand(player)).to_vec();
-    let cards = choose::select(g, player, item.object, Purpose::Exile, hand, select::cards(select::exactly(1)))?;
-    g.exile_with(&cards, g.linked(item), false);
+    hand::exile_from_your_hand_with(g, item, select::cards(select::exactly(1)))?;
     Ok(())
 }
 

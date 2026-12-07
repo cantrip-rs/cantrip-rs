@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, history, select};
+use cantrip_mechanics::{hand, history, select};
 use cantrip_oracle as oracle;
 
 /// Where the noting ability is in the card's list: "{X}, {T}: ... note the type and amount of mana spent to pay this
@@ -21,9 +21,7 @@ fn no_charge_counters(q: &dyn Query, asker: &Asker) -> bool {
 /// (`Event::Resolved`), read back by the mana ability (`history::last_noted_mana`).
 fn exile_and_charge(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let hand = g.state().zone(Zone::hand(you)).to_vec();
-    let chosen = choose::select(g, you, item.object, Purpose::Exile, hand, select::NONLAND_CARD)?;
-    for card in g.exile_with(&chosen, g.linked(item), false) {
+    for card in hand::exile_from_your_hand_with(g, item, select::NONLAND_CARD)? {
         g.allow_play(card, you, PlayGrant::CAST);
     }
     g.add_counters(item.object, CounterKind::Charge, 1);

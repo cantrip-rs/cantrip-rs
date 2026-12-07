@@ -1,6 +1,7 @@
 //! Looking into a player's hand and taking a card from it (CR 701.9, 701.17).
 
 use crate::choose;
+use crate::select::Selection;
 use cantrip_api::*;
 
 /// "Target player reveals their hand. You choose a card from it [that passes `eligible`]": the hand is revealed, and the
@@ -352,6 +353,19 @@ pub fn discard_of<'a>(q: &'a dyn Query, card: ObjectId) -> Option<&'a Event> {
 /// (`discarded_card`): none when it is undefined (CR 701.9c), or no discard put it there.
 pub fn discarded_chars(q: &dyn Query, card: ObjectId) -> Option<Chars> {
     discard_of(q, card).and_then(|e| discarded_card(q, e)).and_then(|(_, chars)| chars)
+}
+
+/// "[You may] exile a [kind of] card from your hand" as an ability resolves, the card exiled with the ability's source so the
+/// abilities linked to this one find it (CR 607.2a, `exiled_with`): `rule` says the kind and how many - up to one for "you may",
+/// exactly one for "exile a card". The choice is over the whole hand, asked whenever it holds a card, so being asked tells the
+/// other players nothing of what is in it (CR 400.2); with no card that qualifies nothing is chosen and nothing is exiled. "Your"
+/// is the controller of the ability, not the owner. The objects the cards became in exile. Chrome Mox (a nonartifact, nonland
+/// card) and Isochron Scepter (an instant card with mana value 2 or less) print it on an enters trigger, Ice Cauldron (a nonland
+/// card) on an activated ability, and All Good Things... (any card, not optional) on its chapters.
+pub fn exile_from_your_hand_with(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<Vec<ObjectId>, Suspend> {
+    let hand = g.state().zone(Zone::hand(item.controller)).to_vec();
+    let cards = choose::select(g, item.controller, item.object, Purpose::Exile, hand, rule)?;
+    Ok(g.exile_with(&cards, g.linked(item), false))
 }
 
 /// "Each card type among cards discarded this way" (CR 205.2a, `discarded_chars`): how many card types the cards a discard put

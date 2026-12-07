@@ -1,7 +1,7 @@
 use cantrip_api::select::part;
 use cantrip_api::*;
 use cantrip_mechanics::select::{self, Part, Selection};
-use cantrip_mechanics::{choose, mana, triggers::THIS_ENTERS};
+use cantrip_mechanics::{hand, mana, triggers::THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 /// "A nonartifact, nonland card" (CR 205.2a): a card that has neither of those card types.
@@ -17,13 +17,9 @@ const NONARTIFACT_NONLAND: Part = part(&(nonartifact_nonland as SelectFn), 0, ""
 /// "You may exile a card": up to one.
 const EXILE_UP_TO_ONE: Selection = Selection::of(select::up_to(1), &[NONARTIFACT_NONLAND]).called("nonartifact, nonland");
 
-/// Imprint (CR 607.2a): "you may exile a nonartifact, nonland card from your hand", exiled with this artifact. The choice is
-/// over the whole hand, asked whenever it holds a card, so being asked tells the other players nothing of what is in it
-/// (CR 400.2); with no card that qualifies, nothing can be chosen and nothing is exiled. Their own hand is not revealed.
+/// Imprint (CR 607.2a): "you may exile a nonartifact, nonland card from your hand", exiled with this artifact.
 fn imprint(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let hand = g.state().zone(Zone::hand(item.controller)).to_vec();
-    let cards = choose::select(g, item.controller, item.object, Purpose::Exile, hand, EXILE_UP_TO_ONE)?;
-    g.exile_with(&cards, g.linked(item), false);
+    hand::exile_from_your_hand_with(g, item, EXILE_UP_TO_ONE)?;
     Ok(())
 }
 
