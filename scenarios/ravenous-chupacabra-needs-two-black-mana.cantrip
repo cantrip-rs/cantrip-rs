@@ -1,0 +1,32 @@
+# Ravenous Chupacabra costs {2}{B}{B}: Bot1 has five mana but only one black source (Swamp plus four colored Moxen), all
+# tapped for mana so nothing is left to pay with, and the cast is refused as short. The positive control (exactly {2}{B}{B}
+# from two black sources) is ravenous-chupacabra-destroys-only-a-creature-an-opponent-controls.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Ravenous Chupacabra
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Plains x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Ravenous Chupacabra.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 2

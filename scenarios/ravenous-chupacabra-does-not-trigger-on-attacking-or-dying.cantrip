@@ -1,0 +1,57 @@
+# Ravenous Chupacabra triggers only when it enters. Cast on turn 3 it destroys Bot2's Ornithopter (Memnite lives). On turn 5
+# it attacks and Bot2 then Lightning Bolts it in response to nothing on the stack: attacking and dying put nothing on the
+# stack, so Bot2's Memnite is still there after the Chupacabra is in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ravenous Chupacabra
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Memnite
+Lightning Bolt
+Plains x11
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravenous Chupacabra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Ravenous Chupacabra > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ravenous Chupacabra)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ravenous Chupacabra
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Ruby; Memnite
+Bot2.Graveyard = Lightning Bolt; Ornithopter

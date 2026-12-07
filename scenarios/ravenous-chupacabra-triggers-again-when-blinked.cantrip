@@ -1,0 +1,53 @@
+# The Chupacabra's trigger is on entering, not on being cast: Bot1 casts it (destroying Bot2's Ornithopter), then Essence Flux
+# exiles it and returns it as a new object (CR 400.7), which enters again and destroys Bot2's Memnite, the only creature
+# left (so the second trigger takes its one target without asking). Both of Bot2's creatures are gone, the Chupacabra is back.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Ravenous Chupacabra
+Essence Flux
+Swamp x10
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Plains x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravenous Chupacabra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Essence Flux.Cast(Bot1.Battlefield.Ravenous Chupacabra)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite; Ornithopter
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Ravenous Chupacabra.Power = 2

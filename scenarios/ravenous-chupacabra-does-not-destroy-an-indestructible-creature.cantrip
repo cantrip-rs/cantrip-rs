@@ -1,0 +1,54 @@
+# Ravenous Chupacabra destroys (CR 701.8), so an indestructible creature chosen as its target survives (CR 702.12b): Bot2's
+# Darksteel Myr is targeted beside a Memnite (the second candidate that makes the trigger ask) and stays on the battlefield
+# with nothing in the graveyard; exile or sacrifice would have removed it.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ravenous Chupacabra
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Darksteel Myr
+Memnite
+Plains x11
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravenous Chupacabra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Mox Ruby; Mox Jet; Darksteel Myr; Memnite
+Bot2.Graveyard.Count = 0

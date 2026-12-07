@@ -1,0 +1,44 @@
+# "An opponent" is read from the Chupacabra's controller: Bot2 casts it on turn 2 and the trigger refuses Bot2's own
+# Ornithopter and destroys Bot1's Memnite (Bot1's Ornithopter survives). Opposite side from the other scenarios, so a
+# filter that reads Bot1 as the opponent fails.
+
+[Bot1 Deck]
+Ornithopter
+Memnite
+Plains x13
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ornithopter
+Ravenous Chupacabra
+Swamp x10
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ravenous Chupacabra.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target(Bot2.Battlefield.Ornithopter)
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Ornithopter
+Bot1.Graveyard = Memnite
+Bot2.Battlefield = Swamp; Mox Jet; Mox Ruby; Mox Pearl; Ornithopter; Ravenous Chupacabra

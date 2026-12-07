@@ -1,0 +1,62 @@
+# Ravenous Chupacabra {2}{B}{B}: "When this creature enters, destroy target creature an opponent controls." Cast on turn 3 off
+# Mox Jet, Swamp, Mox Ruby, Mox Pearl (exactly {2}{B}{B}, the pool empty after the cast). Bot1's own Ornithopter is refused
+# (an opponent controls), Bot2's Mox Pearl and Ajani Resolute are refused (not creatures), Bot2's Ornithopter is chosen and destroyed while its
+# Memnite (the second candidate that makes the trigger ask) lives. The Chupacabra, also a creature, stays (CR 701.8).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ornithopter
+Ravenous Chupacabra
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Ajani Resolute
+Ornithopter
+Memnite
+Plains x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ajani Resolute.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravenous Chupacabra.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Mox Pearl)
+! Bot1.Target(Bot2.Battlefield.Ajani Resolute)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+? Bot2.Battlefield = Mox Pearl; Mox Ruby; Ajani Resolute; Memnite
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Mox Ruby; Mox Pearl; Ornithopter; Ravenous Chupacabra
+Bot1.Battlefield.Ravenous Chupacabra.Power = 2
+Bot1.Battlefield.Ravenous Chupacabra.Toughness = 2
+Bot1.Battlefield.Ravenous Chupacabra.Subtypes = Beast; Horror

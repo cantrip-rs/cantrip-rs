@@ -1,0 +1,42 @@
+# Ravenous Chupacabra's enters trigger needs a target (CR 603.3d): Bot2 controls only a Mox Pearl (not a creature); the only
+# creatures are Bot1's own Ornithopter and the Chupacabra itself, neither one an opponent controls. The trigger is removed
+# from the stack with no target asked (`! Bot1.Target`) and nothing is destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ornithopter
+Ravenous Chupacabra
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mox Pearl
+Plains x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ravenous Chupacabra.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Mox Ruby; Mox Pearl; Ornithopter; Ravenous Chupacabra
+Bot2.Battlefield = Mox Pearl
+Bot1.Graveyard.Count = 0

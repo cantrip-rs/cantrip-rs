@@ -1,0 +1,8 @@
+{
+  "name": "Ravenous Chupacabra",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Beast Horror",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, destroy target creature an opponent controls."
+}
