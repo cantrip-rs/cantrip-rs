@@ -1,0 +1,50 @@
+# Crime Novelist adds {R} only when "you sacrifice an artifact" (CR 603.10a: the permanent as it last was), and the advice of
+# what Bot1 can pay counts it only for an artifact a mana ability's cost could sacrifice (CR 601.2g, 605.1b). Turn 1: Black
+# Lotus pays for the Novelist, three Moxen for Ashnod's Altar ("Sacrifice a creature: Add {C}{C}"). Turn 3: the Moxen make
+# {W}{U}{B} and the Altar {C}{C} for the Novelist, which is no artifact: no red, so Lightning Bolt is not offered for want of
+# mana. Once Ornithopter, an artifact creature, is on the battlefield, the Altar sacrificing it makes {C}{C} and the
+# Novelist's {R}: the Bolt is offered, and paid with that {R}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Ashnod's Altar
+Crime Novelist
+Lightning Bolt
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crime Novelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Lightning Bolt.Cast(Bot2; Mana: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ornithopter)
+? Bot1.Mana = {C}{C}
+? Bot1.Battlefield.Crime Novelist.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 17

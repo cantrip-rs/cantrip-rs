@@ -1,0 +1,37 @@
+# Crime Novelist's {R} for an artifact sacrificed to pay a mana ability's cost (CR 605.1b, 605.4a) is counted where that
+# cost sacrifices a permanent chosen as it is paid, as well as one of its own (CR 601.2g): Phyrexian Tower's "{T}, Sacrifice
+# a creature: Add {B}{B}" with Ornithopter, an artifact creature, to sacrifice. Turn 1: Black Lotus pays for the Novelist; the
+# Tower and two Moxen make no red but by the Novelist - and Lightning Bolt is offered, and paid with the Novelist's {R}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Crime Novelist
+Phyrexian Tower
+Ornithopter
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Tower.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crime Novelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Phyrexian Tower.Activate(Ability: Sacrifice; Sacrifice: Ornithopter)
+? Bot1.Mana = {B}{B}
+? Bot1.Battlefield.Crime Novelist.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot2.Life = 17

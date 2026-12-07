@@ -1,0 +1,46 @@
+# Crime Novelist: "Whenever you sacrifice an artifact, put a +1/+1 counter on this creature and add {R}." A Treasure
+# sacrificed for its mana is the cost of a mana ability, so the trigger is a triggered mana ability (CR 605.1b) that resolves
+# as the Treasure's mana is made (CR 605.4a): a cast only its {R} makes affordable is offered before anything is sacrificed
+# (CR 601.2g). Turn 1: Black Lotus pays for the Novelist; Mox Ruby and Mox Jet for Reckless Ransacking, which makes a
+# Treasure. The Treasure is Bot1's only source left: one mana alone, two red with the Novelist's - and Blood Knight
+# ({R}{R}) is offered, then paid with the Treasure's {R} and the Novelist's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Crime Novelist
+Reckless Ransacking
+Blood Knight
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crime Novelist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reckless Ransacking.Cast(Bot1.Battlefield.Crime Novelist)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+Bot1.Hand.Blood Knight.Cast
+? Turn = 1
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Blood Knight.Power = 2
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Crime Novelist.Counters.PlusOnePlusOne = 1

@@ -12,14 +12,14 @@ fn counter_and_red(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         // A triggered mana ability (CR 605.1b) where the sacrifice pays a mana ability's cost (a Treasure's, CR 605.4a): it
-        // resolves at once, with no stack. Triggered by anything else, it is an ordinary triggered ability that adds its
-        // mana when it resolves. The advice cannot say which a sacrifice will be, so it counts no mana for it.
+        // resolves at once, with no stack, and the advice of what can be paid counts its {R} for each artifact such a cost
+        // could sacrifice. Triggered by anything else, it is an ordinary triggered ability that adds its mana when it resolves.
         triggered(
             triggers::YOU_SACRIFICE_AN_ARTIFACT,
             counter_and_red,
             "Whenever you sacrifice an artifact, put a +1/+1 counter on this creature and add {R}.",
         )
-        .mana_ability(TriggeredMana::Unstated),
+        .mana_ability(TriggeredMana::One(Mana::R)),
     ],
     ..oracle::CRIME_NOVELIST
 };
