@@ -1,0 +1,70 @@
+# Trouble in Pairs: "If an opponent would begin an extra turn, that player skips that turn instead" (CR 614.10, 500.7).
+# Bot1 casts it ({2}{W}{W}: refused with one white source among four, then paid exactly with four white) and then Time
+# Walk: Bot1's own extra turn (turn 2) is not an opponent's, and is taken. On turn 3 Bot2 casts two Time Walks: both extra
+# turns are skipped as each would begin - the effect is never used up - and they are not counted, so turn 4 is Bot1's and
+# turn 5 Bot2's ordinary turn. Without the skips turns 4 and 5 would be Bot2's.
+
+[Bot1 Deck]
+Trouble in Pairs
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Time Walk
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Time Walk
+Time Walk
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Hand.Trouble in Pairs.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trouble in Pairs.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Time Walk.Cast
+Bot1.Pass
+[T2 Bot1.Main1]
+? ActivePlayer = Bot1
+? Bot1.Battlefield.Trouble in Pairs.Types = Enchantment
+? Bot1.Battlefield.Trouble in Pairs.Subtypes = (absent)
+? Bot1.Battlefield.Trouble in Pairs.Supertypes = (absent)
+[T3 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Time Walk.Cast
+Bot2.Pass
+Bot2.Hand.Time Walk.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 3
+[T4 Bot1.Main1]
+? ActivePlayer = Bot1
+[T5 Bot2.Main1]
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot2

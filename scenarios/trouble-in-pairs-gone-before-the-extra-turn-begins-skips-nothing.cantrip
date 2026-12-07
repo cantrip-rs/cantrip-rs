@@ -1,0 +1,50 @@
+# Trouble in Pairs's ruling: "Extra turns can still be created while Trouble in Pairs is on the battlefield. They're not
+# skipped until they would begin, so if Trouble in Pairs leaves the battlefield before that happens, the extra turns will be
+# unaffected" (CR 614.10: the replacement applies as the turn would begin). On turn 2 Bot2 casts Time Walk while Bot1's
+# Trouble in Pairs is on the battlefield, then destroys it with Disenchant: turn 3 is Bot2's extra turn, taken.
+
+[Bot1 Deck]
+Trouble in Pairs
+Black Lotus
+Mox Pearl
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Time Walk
+Disenchant
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trouble in Pairs.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Time Walk.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Trouble in Pairs.Tapped = False
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Trouble in Pairs)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Trouble in Pairs; Black Lotus
+[T3 Bot2.Main1]
+? ActivePlayer = Bot2
+
+[Expect]
+Turn = 3
+ActivePlayer = Bot2

@@ -1,0 +1,70 @@
+# Trouble in Pairs in a three-player game (CR 614.10, 500.7): "an opponent" is either other player. On turn 2 Bot2's Time
+# Warp gives Bot3 an extra turn, which would come before Bot3's own turn 3: it is skipped, so turn 3 is Bot3's ordinary turn
+# and turn 4 would be Bot1's. On turn 3 Bot3's Time Warp gives Bot1, Trouble in Pairs's controller, an extra turn: it is
+# taken (turn 4), and turn 5 is Bot1's ordinary turn. Without the skip, turns 3 and 4 would both be Bot3's; with every
+# player's extra turn skipped, turn 4 would be Bot1's ordinary turn and turn 5 Bot2's.
+
+[Bot1 Deck]
+Trouble in Pairs
+Black Lotus
+Mox Pearl
+Plains x4
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Time Warp
+Island x3
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Time Warp
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trouble in Pairs.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Time Warp.Cast(Bot3)
+Bot2.Pass
+[T3 Bot3.Main1]
+? ActivePlayer = Bot3
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Time Warp.Cast(Bot1)
+Bot3.Pass
+[T4 Bot1.Main1]
+? ActivePlayer = Bot1
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+ActivePlayer = Bot1

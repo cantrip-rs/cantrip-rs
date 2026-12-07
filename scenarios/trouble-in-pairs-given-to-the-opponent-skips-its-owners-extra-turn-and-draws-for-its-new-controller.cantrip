@@ -1,0 +1,70 @@
+# Trouble in Pairs's "an opponent" and "you" are its controller's (CR 109.5), not its owner's. Bot1 casts it on turn 1.
+# On turn 3 Bot1 casts Time Walk, its first spell, then Harmless Offering, its second: Bot1 controls Trouble in Pairs as
+# that spell is cast, and is not its own opponent, so nothing triggers (Bot1's hand is empty after). The Offering gives
+# it to Bot2, and as Bot1's extra turn would begin Bot1 is an opponent of its controller: the turn is skipped, and turn 4
+# is Bot2's. On turn 5 Bot1 draws its first card in its draw step and its second with Ancestral Recall (its first spell of
+# the turn): Bot2, the controller now, draws one card - once, for the second card alone, not the third or fourth.
+
+[Bot1 Deck]
+Trouble in Pairs
+Mox Pearl
+Plains
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Harmless Offering
+Time Walk
+Ancestral Recall
+Plains x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Trouble in Pairs.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Time Walk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Trouble in Pairs)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Trouble in Pairs.Tapped = False
+? Bot1.Hand.Count = 0
+[T4 Bot2.Main1]
+? ActivePlayer = Bot2
+[T5 Bot1.Main1]
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 8
+
+[Expect]
+Turn = 5
+Bot2.Hand.Count = 8

@@ -1,0 +1,94 @@
+# Trouble in Pairs: "Whenever an opponent attacks you with two or more creatures, ... you draw a card" (CR 508.3e: creatures
+# declared attacking you, the player). On turn 2 Bot2 attacks with two hasty Raging Goblins, one at Bot1 and one at Bot1's
+# planeswalker Ajani Resolute: only one attacks Bot1, so nothing triggers. On turn 4 Bot2 casts Full Throttle (two
+# additional combat phases, its attackers untapped at the beginning of each) and both Goblins attack Bot1 in each of the
+# three combats: it triggers each time (the ruling on additional combat phases), and Bot1 draws three. Bot1's hand: 1 after
+# turn 1, 2 with the draw for Bot2's second spell (its second Mox Ruby), 3 with turn 3's draw, 4 with the draw for Bot2's
+# second spell of turn 4 (Mox Jet), 5, 6 and 7 after the attacks. Life: 20 - 1 - 2 - 2 - 2 = 13.
+
+[Bot1 Deck]
+Trouble in Pairs
+Black Lotus
+Mox Pearl
+Plains
+Mox Jet
+Ajani Resolute
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Raging Goblin
+Raging Goblin
+Black Lotus
+Mox Jet
+Full Throttle
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trouble in Pairs.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ajani Resolute.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Ajani Resolute)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+[T4 Bot2.Main1]
+? Bot1.Hand.Count = 3
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 4
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Full Throttle.Cast
+Bot2.Pass
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 5
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 6
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 7
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 13
+Bot1.Hand.Count = 7
+Bot1.Battlefield.Ajani Resolute.Counters.Loyalty = 1
