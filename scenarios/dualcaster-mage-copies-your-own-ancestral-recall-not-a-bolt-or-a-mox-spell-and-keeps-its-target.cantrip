@@ -1,0 +1,70 @@
+# Dualcaster Mage costs {1}{R}{R}: on turn 1 it is refused with one Mox (3 mana short) and with Mox Ruby, Mox Jet, Mox Sapphire (one red
+# short). On turn 3 Bot1 has Mox Pearl (an artifact spell, no legal target: it is no instant or sorcery), Lightning Bolt at Bot2 and
+# Ancestral Recall on the stack, then flashes in the Mage with Black Lotus's red. It targets Ancestral Recall, not the Bolt or the Pearl
+# (CR 115.1); the copy is not cast (CR 707.10) and keeps its target, Bot1 (new targets are optional, CR 707.10c): Bot1 draws 3 for the
+# copy and 3 for the original, Bolt still deals 3 to Bot2, and the Pearl resolves last.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Black Lotus
+Lightning Bolt
+Ancestral Recall
+Dualcaster Mage
+Mox Pearl
+Island x14
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Dualcaster Mage.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Dualcaster Mage.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Hand.Dualcaster Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+! Bot1.Target(Stack.Mox Pearl)
+Bot1.Target(Stack.Ancestral Recall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Mox Pearl.Types = Artifact
+Stack.Count = 0

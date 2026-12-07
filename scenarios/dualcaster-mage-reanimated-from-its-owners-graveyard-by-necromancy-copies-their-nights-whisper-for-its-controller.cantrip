@@ -1,0 +1,79 @@
+# Dualcaster Mage under the control of a player who does not own it: its enters trigger is controlled by its controller
+# (CR 603.3a), and so is the copy (CR 707.10), whose "you" is the copy's controller (ruling). Bot2's Mage is Bolted on turn 2.
+# On turn 4 Bot2 casts Night's Whisper ("you draw two cards and lose 2 life"); in response Bot1 casts Necromancy (as though it
+# had flash) and puts the Mage from Bot2's graveyard onto the battlefield under Bot1's control. Its trigger copies Night's
+# Whisper for Bot1: Bot1 draws two and loses 2, then the original makes Bot2 draw two and lose 2.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Lightning Bolt
+Necromancy
+Swamp
+Swamp
+Swamp
+Swamp x13
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Dualcaster Mage
+Swamp
+Night's Whisper
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Dualcaster Mage.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Dualcaster Mage)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Dualcaster Mage
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Night's Whisper.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Hand.Necromancy.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dualcaster Mage.Types = Creature
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+? Bot1.Life = 18
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Dualcaster Mage.Types = Creature

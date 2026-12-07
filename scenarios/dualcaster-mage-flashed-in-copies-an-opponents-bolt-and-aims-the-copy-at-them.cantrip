@@ -1,0 +1,49 @@
+# Dualcaster Mage: "Flash. When this creature enters, copy target instant or sorcery spell. You may choose new targets for the
+# copy." (CR 707.10, 707.10c). Bot2 casts Lightning Bolt at Bot1 on turn 2; Bot1 flashes in Dualcaster Mage in response (an opponent's
+# spell is a legal target, and Bot1 controls the copy). The copy is aimed at Bot2: both players take 3. The Mage is a 2/2 Human Wizard
+# creature that costs {1}{R}{R} (a Mountain and Mox Ruby for {R}{R} and Mox Jet for the {1} pay it exactly), and it has flash.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Dualcaster Mage
+Island x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dualcaster Mage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Battlefield.Dualcaster Mage.Types = Creature
+Bot1.Battlefield.Dualcaster Mage.Subtypes = Human; Wizard
+Bot1.Battlefield.Dualcaster Mage.Power = 2
+Bot1.Battlefield.Dualcaster Mage.Toughness = 2
+Bot1.Battlefield.Dualcaster Mage.Keywords = Flash

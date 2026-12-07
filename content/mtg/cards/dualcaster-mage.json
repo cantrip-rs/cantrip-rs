@@ -1,0 +1,11 @@
+{
+  "name": "Dualcaster Mage",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, copy target instant or sorcery spell. You may choose new targets for the copy.",
+  "keywords": [
+    "Flash"
+  ]
+}
