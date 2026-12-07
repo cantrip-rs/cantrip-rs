@@ -1,0 +1,87 @@
+# General Chang's "each Klingon you control" is read through his words once (CR 612.1, 612.2, 613.8). Three Artificial
+# Evolutions on him, in this timestamp order: Warrior to Officer, Klingon to Elf, Elf to Warrior. His text has Klingon,
+# Warrior and Officer, so the first change is not made to depend on the others (it makes no Elf or Klingon, which the
+# others read) and the third waits for the second (which makes the Elf it changes): the text is applied in the order
+# Warrior to Officer, Klingon to Elf, Elf to Warrior, and the Klingon of the ability has become a Warrior. Read once the
+# ability puts the counter on each Warrior: Dromoka Warrior and Chang himself (Warrior Officer now). Read twice, the
+# Warrior it gave would be read again as Warrior to Officer, and Starfleet Crew (an Officer) would get it and Dromoka
+# Warrior would not; not read, the Klingon Warship Flight Crew would. Dromoka Warrior alone is a Warrior and no Officer,
+# Starfleet Crew alone an Officer, and Warship Flight Crew alone a Klingon, so each reading is a different set of counters.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+General Chang, Cold Warrior
+Warship Flight Crew
+Artificial Evolution
+Artificial Evolution
+Artificial Evolution
+Starfleet Crew
+Dromoka Warrior
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.General Chang, Cold Warrior.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Warship Flight Crew.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(General Chang, Cold Warrior)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Officer)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(General Chang, Cold Warrior)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Klingon)
+Bot1.Modes(Elf)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(General Chang, Cold Warrior)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Warrior)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Starfleet Crew.Cast
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dromoka Warrior.Cast
+[T13 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.General Chang, Cold Warrior.Subtypes = Officer; Warrior
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.General Chang, Cold Warrior.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 13
+Stack.Count = 0
+Bot1.Battlefield.General Chang, Cold Warrior.Power = 2
+Bot1.Battlefield.Dromoka Warrior.Power = 4
+Bot1.Battlefield.Starfleet Crew.Power = 2
+Bot1.Battlefield.Warship Flight Crew.Power = 2
