@@ -1,0 +1,71 @@
+# Alchemist's Refuge: a nonbasic land with no subtypes. "{G}{U}, {T}: You may cast spells this turn as though they had flash."
+# Turn 1: with only Mox Emerald {G} and Mox Jet {B} in play the ability is refused for want of {U} (CR 602.2b, 601.2h); then Mox
+# Sapphire arrives. On Bot2's upkeep (turn 2) Bot1 cannot cast its sorcery Duress (CR 307.5); it pays {G}{U} with Emerald and Sapphire
+# (the pool is empty after) and taps the land as part of the cost, which does not sacrifice it. The ability is no mana ability: it
+# waits on the stack, where it can be responded to (CR 605.1a, 602.2a), and Duress still cannot be cast while it does. As it resolves
+# the permission begins (CR 702.8a, 601.3, 611.2c) and Duress is cast on the opponent's upkeep, taking Lightning Bolt. On turn 3 Emerald is tapped in
+# the upkeep and the ability is refused in the draw step for want of {G} (Sapphire's {U} and Jet's {B} are there). On turn 4 the
+# permission is gone with the turn (CR 514.2): the second Duress, with Mox Jet's {B} untapped, cannot be cast on Bot2's upkeep.
+
+[Bot1 Deck]
+Alchemist's Refuge
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Duress
+Duress
+Island
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Alchemist's Refuge.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alchemist's Refuge.Types = Land
+? Bot1.Battlefield.Alchemist's Refuge.Subtypes = (absent)
+? Bot1.Battlefield.Alchemist's Refuge.Supertypes = (absent)
+! Bot1.Battlefield.Alchemist's Refuge.Activate(Ability: flash; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+! Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Alchemist's Refuge.Activate(Ability: flash)
+? Bot1.Mana =
+? Bot1.Battlefield.Alchemist's Refuge.Tapped = true
+? Stack = Alchemist's Refuge
+? Stack.Alchemist's Refuge.Controller = Bot1
+! Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Bot2.Hand.Count = 6
+? Bot2.Graveyard = Lightning Bolt
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Draw]
+? Bot1.Battlefield.Alchemist's Refuge.Tapped = false
+! Bot1.Battlefield.Alchemist's Refuge.Activate(Ability: flash; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Alchemist's Refuge.Activate(Ability: Add)
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Alchemist's Refuge.Tapped = true
+[T4 Bot2.Upkeep]
+! Bot1.Hand.Duress.Cast(Bot2)
+
+[Expect]
+Turn = 4
+Bot1.Hand = Duress; Island; Island
+Bot2.Life = 20

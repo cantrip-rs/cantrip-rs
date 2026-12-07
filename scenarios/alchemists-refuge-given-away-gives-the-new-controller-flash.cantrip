@@ -1,0 +1,64 @@
+# Alchemist's Refuge, "You may cast spells this turn as though they had flash": "you" is the controller, not the owner. Bot1 gives
+# the Refuge to Bot2 with Harmless Offering on turn 1. In Bot1's upkeep (turn 3) Bot2 activates it with its own Mox Emerald and Mox
+# Sapphire and then casts its sorcery Boltwave there (CR 702.8a, 601.3): the permission is Bot2's alone, so Bot1, with Mox Jet's {B}
+# untapped, still cannot cast its sorcery Duress (CR 307.5).
+
+[Bot1 Deck]
+Alchemist's Refuge
+Mox Ruby
+Mox Jet
+Mox Pearl
+Harmless Offering
+Duress
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Boltwave
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Alchemist's Refuge.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Alchemist's Refuge)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Alchemist's Refuge
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Alchemist's Refuge.Activate(Ability: flash)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Boltwave.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+! Bot1.Hand.Duress.Cast(Bot2)
+
+[Expect]
+Turn = 3
+Step = Upkeep
+Bot1.Life = 17
+Bot2.Battlefield.Alchemist's Refuge.Tapped = true
+Bot2.Graveyard = Boltwave
