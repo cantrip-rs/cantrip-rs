@@ -144,7 +144,6 @@ def gate_and_land(args):
     if not m:
         raise SystemExit(conflict(synced) or f"could not sync the lease's slot:\n{synced.stdout}{synced.stderr}")
     slot = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
-    unknown_cards(slot, args.card)
     base = git("rev-parse", "origin/main")
     room(slot, 80 if args.workspace else 20)
     for lease in args.train:
@@ -153,6 +152,7 @@ def gate_and_land(args):
         # Its cards are still named for the gate, and would fail it as cards with no scenarios - after the type-check.
         raise SystemExit("a lease was left out (above): nothing landed. Run this again without it, and without its "
                          "--card, --issue and --also; it lands on its own once it applies.")
+    unknown_cards(slot, args.card)  # after the train is coupled: its cards are in this slot only then
     commits = git("rev-list", "--reverse", f"{base}..HEAD", cwd=slot).split()
     if not commits:
         raise SystemExit(f"{m.group(1)} holds no commit that is not on origin/main")
