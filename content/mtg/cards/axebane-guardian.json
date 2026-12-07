@@ -1,0 +1,11 @@
+{
+  "name": "Axebane Guardian",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Druid",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender\n{T}: Add X mana in any combination of colors, where X is the number of creatures you control with defender.",
+  "keywords": [
+    "Defender"
+  ]
+}

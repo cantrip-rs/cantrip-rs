@@ -1,0 +1,70 @@
+# Axebane Guardian's X is "the number of creatures you control with defender", each read as the layers make it when the
+# mana ability resolves (CR 605.3b, 613.1d, 613.1f, 702.3). Turn 1: the Guardian off Black Lotus, Wall of Wood off Mox
+# Emerald, Memnite. Turn 3: Swift Reconfiguration makes the Wall a Vehicle artifact that is no longer a creature, its
+# defender kept (the Aura removes card types, not abilities): it is a permanent with defender but not a creature, so it is
+# not counted and the Guardian adds one mana, {R}. Turn 5: Spider-Man No More gives Memnite defender, so it is counted
+# though its card has none, and the Guardian adds two, {B}{B}.
+
+[Bot1 Deck]
+Black Lotus
+Axebane Guardian
+Wall of Wood
+Memnite
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Swift Reconfiguration
+Spider-Man No More
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Axebane Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Wall of Wood)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Wood.Types = Artifact
+? Bot1.Battlefield.Wall of Wood.Keywords = Defender
+Bot1.Battlefield.Axebane Guardian.Activate
+Bot1.Colors(Red)
+? Bot1.Mana = {R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spider-Man No More.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Defender
+Bot1.Battlefield.Axebane Guardian.Activate
+Bot1.Colors(Black; Black)
+? Bot1.Mana = {B}{B}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Axebane Guardian.Tapped = true

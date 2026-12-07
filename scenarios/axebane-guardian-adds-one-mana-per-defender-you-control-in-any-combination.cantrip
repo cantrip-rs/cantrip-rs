@@ -1,0 +1,54 @@
+# Axebane Guardian: "Defender / {T}: Add X mana in any combination of colors, where X is the number of creatures you
+# control with defender." On turn 1 it can't be tapped: summoning sick (CR 302.6). On turn 3 Bot1 controls it, a Wall of
+# Wood (defender) and an Alpine Grizzly (no defender, not counted); Bot2's Steel Wall (defender) is not "you control" and
+# is not counted. X is therefore 2 (the Guardian counts itself): the mana ability (no stack, CR 605.3b) adds {W}{U}, the
+# colors chosen as it resolves, and the {T} cost leaves nothing else in the pool.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Axebane Guardian
+Forest
+Wall of Wood
+Alpine Grizzly
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Steel Wall
+Island x5
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Axebane Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Axebane Guardian.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Steel Wall.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Axebane Guardian.Activate
+Bot1.Colors(White; Blue)
+? Bot1.Mana = {W}{U}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Axebane Guardian.Tapped = true
+Bot1.Battlefield.Axebane Guardian.Keywords = Defender
+Bot1.Battlefield.Wall of Wood.Keywords = Defender
+Bot2.Battlefield.Steel Wall.Keywords = Defender
