@@ -1,0 +1,41 @@
+# Grim Tutor ({1}{B}{B} sorcery): "Search your library for a card, put that card into your hand, then shuffle. You lose 3
+# life." (CR 701.23, 119.3). A Black Lotus pays exactly BBB (pool empty after). Bot2's library holds a Black Lotus too,
+# which stays there while Bot1's goes to Bot1's hand; Bot1 loses exactly 3 life (20 -> 17), Bot2 none. A sorcery, it
+# is refused on Bot2's turn (instant timing).
+
+[Bot1 Deck]
+Grim Tutor
+Black Lotus
+Grim Tutor
+Island x4
+Mox Jet
+Black Lotus
+Island x8
+
+[Bot2 Deck]
+Island x7
+Black Lotus
+Island x8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Grim Tutor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Search(Black Lotus)
+[T1 Bot1.Main2]
+? Bot1.Life = 17
+? Bot2.Life = 20
+? Bot2.Library.Count = 9
+? Bot1.Hand.Count = 6
+[T2 Bot2.Main1]
+! Bot1.Hand.Grim Tutor.Cast
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Grim Tutor; Black Lotus
+Bot1.Graveyard = Grim Tutor; Black Lotus
+Bot1.Library.Count = 9
+Bot2.Library.Count = 8

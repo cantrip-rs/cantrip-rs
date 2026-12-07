@@ -1,0 +1,45 @@
+# Grim Tutor's "You lose 3 life" is life loss, not damage (CR 119.3 against 120): a Shield of the Ages, activated before the
+# spell resolves, would prevent the next 1 damage dealt to Bot1 this turn (CR 615), but prevents none of this, so Bot1
+# ends at 17, not 18. Mox Ruby and Mox Sapphire cast the Shield, Mox Pearl and Mox Jet activate it, a Black Lotus pays
+# {1}{B}{B}.
+
+[Bot1 Deck]
+Grim Tutor
+Shield of the Ages
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Island x9
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shield of the Ages.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Shield of the Ages.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Grim Tutor.Cast
+Bot1.Pass
+Bot1.Search(Island)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Grim Tutor; Black Lotus

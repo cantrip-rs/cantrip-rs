@@ -1,0 +1,25 @@
+# Grim Tutor with nothing to find (CR 701.23): Bot1's whole deck is the opening hand, so the library is empty when the
+# spell resolves; the search finds nothing and the controller still loses 3 life (CR 119.3), the second sentence.
+# A Black Lotus pays {1}{B}{B}.
+
+[Bot1 Deck]
+Grim Tutor
+Black Lotus
+Island x5
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Grim Tutor.Cast
+Bot1.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 0
+Bot1.Life = 17
+Bot1.Graveyard = Grim Tutor; Black Lotus

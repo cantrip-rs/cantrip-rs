@@ -1,0 +1,28 @@
+# Grim Tutor costs {1}{B}{B}: Mox Jet, Mox Ruby and Mox Sapphire make three mana of which only one is black, so the cast
+# is refused for the second {B} ("Mana: short"), though three mana is there.
+
+[Bot1 Deck]
+Grim Tutor
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x3
+Island x8
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Grim Tutor.Cast(Mana: short)
+
+[Expect]
+Bot1.Mana = {U}{B}{R}
+Bot1.Hand.Count = 4

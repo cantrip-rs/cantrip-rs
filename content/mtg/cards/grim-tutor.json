@@ -1,0 +1,6 @@
+{
+  "name": "Grim Tutor",
+  "manaCost": "{1}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a card, put that card into your hand, then shuffle. You lose 3 life."
+}
