@@ -1,0 +1,44 @@
+# Wizard Class, level 1: "You have no maximum hand size" (CR 402.2, 514.1; 716.3: the top-section ability applies at all times,
+# at level 1). Bot1 casts the Class on turn 1 and plays nothing after, so its hand grows by one each turn: it holds 8 cards after
+# the turn-7 cleanup and 9 after the turn-9 one (no limit, not eight), while Bot2 (not the Class's controller) discards down to
+# seven at every one of its cleanups. Bot2 then destroys the Class on turn 10, and Bot1's next cleanup (turn 11, ten cards in
+# hand) discards down to seven again.
+
+[Bot1 Deck]
+Island
+Wizard Class
+Island x18
+
+[Bot2 Deck]
+Disenchant
+Mox Pearl
+Mox Jet
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wizard Class.Cast
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 7
+? Bot2.Hand.Count = 7
+[T8 Bot2.Main1]
+? Bot1.Hand.Count = 8
+[T10 Bot2.Main1]
+? Bot1.Hand.Count = 9
+? Bot2.Hand.Count = 8
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Wizard Class)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wizard Class = (absent)
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot1.Battlefield = Island

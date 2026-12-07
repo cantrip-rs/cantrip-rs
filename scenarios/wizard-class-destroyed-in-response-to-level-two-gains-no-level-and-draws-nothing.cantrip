@@ -1,0 +1,55 @@
+# Wizard Class's "{2}{U}: Level 2" is an ability on the stack (CR 716.2a): it can be responded to. Turn 3: Bot1 activates it
+# ({U}{B}{R} from three Moxen), and Bot2 answers with Disenchant on the Class (Mox Pearl and Mox Jet, cast turn 2). The Class
+# is gone before the ability resolves: it gains no level, "when this Class becomes level 2" never happens, and Bot1 draws
+# nothing (hand stays at 3 cards, library untouched).
+
+[Bot1 Deck]
+Wizard Class
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island
+Island
+Mox Pearl
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Disenchant
+Mox Pearl
+Mox Jet
+Island x17
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wizard Class.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Wizard Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Wizard Class)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wizard Class = (absent)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Top = Mox Pearl

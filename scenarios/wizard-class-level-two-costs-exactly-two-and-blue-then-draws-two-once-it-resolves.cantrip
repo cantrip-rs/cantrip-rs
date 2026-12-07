@@ -1,0 +1,51 @@
+# Wizard Class, "{2}{U}: Level 2" and "When this Class becomes level 2, draw two cards" (CR 716.2a). Turn 1: Bot1 casts the
+# Class off an Island and taps two Moxen, {U}{B}: one mana short, so Level 2 is refused (Mana: short). With a third Mox
+# tapped the pool is {U}{B}{R}, and activating pays exactly {2}{U} (the pool is empty right after). Gaining the level is an
+# ability on the stack: the Class is still level 1 while it waits, and a card is drawn only after it resolved and the
+# "becomes level 2" trigger resolved in turn (hand 2 -> 2 -> 4: two cards, not one or three).
+
+[Bot1 Deck]
+Wizard Class
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island
+Mox Pearl
+Mox Emerald
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wizard Class.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Wizard Class.Activate(Ability: Level 2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {U}{B}{R}
+Bot1.Battlefield.Wizard Class.Activate(Ability: Level 2)
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Battlefield.Wizard Class.ClassLevel = (absent)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wizard Class.ClassLevel = 2
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Hand = Island; Island; Mox Emerald; Mox Pearl
+Bot1.Battlefield.Wizard Class.ClassLevel = 2

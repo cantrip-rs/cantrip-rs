@@ -1,0 +1,97 @@
+# Wizard Class, "{4}{U}: Level 3" and "Whenever you draw a card, put a +1/+1 counter on target creature you control" (CR 716.2a,
+# 603.2). Turn 1: the Class gets to level 2 off a Black Lotus, drawing two cards with Bot1's Memnite in play: nothing triggers
+# (the draw ability is level 3's). Turn 3: four Moxen tapped, {U}{B}{R}{W}, are one mana short of {4}{U} (refused,
+# Mana: short); with the fifth tapped the pool pays it exactly and is empty. Turn 4: Bot2 draws and nothing triggers (only
+# your draws). Turn 5: the draw step's draw triggers, and Bot1 chooses its own Memnite - Bot2's Memnite is no target - then
+# Ancestral Recall draws three cards: three triggers, one per card, each with its own target.
+
+[Bot1 Deck]
+Wizard Class
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Memnite
+Mox Emerald
+Island
+Ornithopter
+Ancestral Recall
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wizard Class.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Wizard Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Wizard Class.Activate(Ability: Level 3; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Battlefield.Wizard Class.Activate(Ability: Level 3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wizard Class.ClassLevel = 3
+[T4 Bot2.Main1]
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot1.Upkeep]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Memnite.Power = 1

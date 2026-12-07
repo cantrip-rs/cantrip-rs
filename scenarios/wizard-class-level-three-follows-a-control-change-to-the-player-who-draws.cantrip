@@ -1,0 +1,75 @@
+# Wizard Class at level 3 under another player's control: "Whenever you draw a card, put a +1/+1 counter on target creature you
+# control" reads "you" from the Class's controller (CR 109.5). Bot1 raises the Class to level 3 (turns 1 and 3), then on turn 5
+# casts Iroh, Tea Master and has Bot2 gain control of the Class at the beginning of combat. On turn 6 Bot2's own draw triggers it
+# and its Memnite grows (1 -> 2); on turn 7 Bot1's draw triggers nothing: its Iroh and Ally token get no counter (the Ally
+# is 2/2 only from Iroh's own count of the permanents Bot1 owns that Bot2 controls). The Class keeps level 3 under Bot2.
+
+[Bot1 Deck]
+Wizard Class
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Mox Emerald
+Island
+Island
+Iroh, Tea Master
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wizard Class.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Wizard Class.Activate(Ability: Level 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wizard Class.Activate(Ability: Level 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wizard Class.ClassLevel = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Iroh, Tea Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Wizard Class)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wizard Class.ClassLevel = 3
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Power = 2
+[T7 Bot1.Main1]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Ally Token.Power = 2
+Bot1.Battlefield.Iroh, Tea Master.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ally Token.Counters.PlusOnePlusOne = 1

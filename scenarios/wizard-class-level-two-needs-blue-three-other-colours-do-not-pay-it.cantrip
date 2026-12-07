@@ -1,0 +1,30 @@
+# Wizard Class, "{2}{U}: Level 2": the {U} is a blue mana, not any mana. Turn 1: Bot1 casts the Class off an Island and taps three
+# Moxen of other colours, {W}{B}{R}: three mana, the right amount, and Level 2 is still refused (Mana: short) for want of {U}.
+# (The same cost paid with {U}{B}{R} is gained in wizard-class-level-two-costs-exactly-two-and-blue-then-draws-two-once-it-resolves.)
+
+[Bot1 Deck]
+Wizard Class
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Wizard Class.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{B}{R}
+! Bot1.Battlefield.Wizard Class.Activate(Ability: Level 2; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Wizard Class.ClassLevel = (absent)
