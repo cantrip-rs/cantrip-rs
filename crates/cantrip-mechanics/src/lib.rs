@@ -138,6 +138,7 @@ pub mod prepare;
 pub mod prototype;
 pub mod prevention;
 pub mod protection;
+pub mod rad;
 pub mod raid;
 pub mod ravenous;
 pub mod recruit;
