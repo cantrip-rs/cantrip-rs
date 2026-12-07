@@ -1,0 +1,89 @@
+# Intangible Virtue: "Creature tokens you control get +1/+1 and have vigilance." (CR 613.4c, 702.20, 111.) Bot1 casts it
+# for {1}{W} (refused with only {G}). Bot2's Ajani makes a Cat Warrior token on turn 2 (2/1, no vigilance: Bot2 does not
+# control the Virtue). On turn 3 Bot1's own token is 3/2 with vigilance while Ajani, not a token, stays 1/2. On turn 5
+# Act of Treason takes Bot2's token, which Bot2 owns: under Bot1's control it is 3/2 with vigilance and attacks
+# untapped, so "you control" reads the controller.
+
+[Bot1 Deck]
+Plains
+Mox Emerald
+Mox Ruby
+Intangible Virtue
+Plains
+Ajani, Nacatl Pariah
+Act of Treason
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Ajani, Nacatl Pariah
+Plains x4
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Intangible Virtue.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Intangible Virtue.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ajani, Nacatl Pariah.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Cat Warrior Token.Power = 2
+? Bot2.Battlefield.Cat Warrior Token.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ajani, Nacatl Pariah.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cat Warrior Token.Power = 3
+? Bot1.Battlefield.Cat Warrior Token.Toughness = 2
+? Bot1.Battlefield.Cat Warrior Token.Keywords = Vigilance
+? Bot1.Battlefield.Ajani, Nacatl Pariah.Power = 1
+? Bot1.Battlefield.Ajani, Nacatl Pariah.Toughness = 2
+? Bot1.Battlefield.Ajani, Nacatl Pariah.Keywords = (absent)
+? Bot2.Battlefield.Ajani, Nacatl Pariah.Power = 1
+? Bot2.Battlefield.Cat Warrior Token.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Cat Warrior Token)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cat Warrior Token#1.Power = 3
+? Bot1.Battlefield.Cat Warrior Token#1.Toughness = 2
+? Bot1.Battlefield.Cat Warrior Token#1.Keywords = Haste; Vigilance
+Bot1.Attack(Cat Warrior Token#1 > Bot2; Cat Warrior Token#2 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot1.Battlefield.Cat Warrior Token#1.Tapped = false
+Bot1.Battlefield.Cat Warrior Token#2.Tapped = false
+Bot1.Battlefield.Intangible Virtue.Types = Enchantment
+Bot1.Battlefield.Intangible Virtue.Subtypes = (absent)
+Bot1.Battlefield.Intangible Virtue.Supertypes = (absent)
+Bot1.Battlefield.Intangible Virtue.Power = (absent)

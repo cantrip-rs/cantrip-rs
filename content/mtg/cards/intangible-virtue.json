@@ -1,0 +1,6 @@
+{
+  "name": "Intangible Virtue",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creature tokens you control get +1/+1 and have vigilance."
+}
