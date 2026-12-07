@@ -30,7 +30,7 @@ pub static CARD: CardDef = CardDef {
             enchanted_lands_controller_adds_one_mana_of_any_color,
             "Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any color.",
         )
-        .mana_ability(TriggeredMana::Unstated),
+        .mana_ability(TriggeredMana::OneOfAnyColor),
     ],
     ..oracle::BURIED_IN_THE_GARDEN
 };

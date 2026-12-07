@@ -1,0 +1,42 @@
+# Buried in the Garden's extra mana comes only from "enchanted land", to its controller, and the advice of what a player
+# can pay counts it only for that land (CR 601.2g, 605.1b): turn 3, Bot1 enchants Bot2's Island. Turn 5: Bot1's Forest, two
+# Moxen, Island and Mountain make five mana, none of them enchanted - Groundchuck & Dirtbag ({4}{G}{G}) is not offered for
+# want of mana, as it is with the Aura on Bot1's Forest
+# (`buried-in-the-garden-extra-mana-makes-a-cast-it-alone-pays-for-offered`).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Emerald
+Buried in the Garden
+Island
+Mountain
+Groundchuck & Dirtbag
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Buried in the Garden.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Buried in the Garden.AttachedTo = Island
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Groundchuck & Dirtbag.Cast(Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Buried in the Garden.AttachedTo = Island

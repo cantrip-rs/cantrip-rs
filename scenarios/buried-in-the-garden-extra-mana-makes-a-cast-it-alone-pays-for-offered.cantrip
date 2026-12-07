@@ -1,0 +1,50 @@
+# Buried in the Garden: "Whenever enchanted land is tapped for mana, its controller adds an additional one mana of any
+# color." A triggered mana ability (CR 605.1b) resolves as the land's mana is made (CR 605.4a), so a cast only its mana makes
+# affordable is offered before anything is tapped (CR 601.2g). Turn 3: Bot1 enchants its own Forest. Turn 5: the Forest,
+# two Moxen, an Island and a Mountain make five mana alone, six with the Aura's - and Groundchuck & Dirtbag ({4}{G}{G}) is
+# offered, then paid with all of it.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Emerald
+Buried in the Garden
+Island
+Mountain
+Groundchuck & Dirtbag
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Buried in the Garden.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Buried in the Garden.AttachedTo = Forest
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Groundchuck & Dirtbag.Cast
+? Turn = 5
+Bot1.Battlefield.Forest.Activate
+Bot1.Colors(Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Groundchuck & Dirtbag.Power = 8
