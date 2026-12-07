@@ -1,0 +1,55 @@
+# Mesmeric Orb {2}: Artifact
+#   Whenever a permanent becomes untapped, that permanent's controller mills a card.
+# Three players. Bot3's Island untaps in Bot3's untap step on turn 6, and the Orb's trigger, Bot1's, waits for the upkeep
+# (CR 502.4). With it on the stack Bot3 concedes (CR 104.3a): the Island leaves the game with its owner (CR 800.4a) and the trigger,
+# whose source is Bot1's, stays on the stack (CR 113.7a). It resolves naming Bot3, who has left the game, so nobody mills and
+# nothing fails: Bot1's graveyard stays at the two cards its Moxen milled on turn 4, and Bot2's at the two cards it discarded
+# to hand size at its cleanups on turns 2 and 5. The game goes on between Bot1 and Bot2.
+
+[Bot1 Deck]
+Mesmeric Orb
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mesmeric Orb.Cast
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Battlefield.Island.Activate
+[T4 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 2
+[T6 Bot3.Upkeep]
+? Stack.Count = 1
+? Bot2.Graveyard.Count = 2
+Bot3.Concede
+? Bot3.Status = Lost
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Result = InProgress
+Bot3.Status = Lost
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2

@@ -1,0 +1,63 @@
+# Probe A: Ray of Command untaps Bot2's tapped Aegis Turtle, then Bot1 gains control of it in the same instruction. The
+# Orb's trigger resolves after Ray of Command: "that permanent's controller" is read then (CR 608.2h, 113.7a) - Bot1 mills
+# the fourth card (two Moxen on turn 3, the Turtle's untap, Ray of Command itself), Bot2 mills nothing more.
+
+[Bot1 Deck]
+Mesmeric Orb
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Ray of Command
+Island x20
+
+[Bot2 Deck]
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mesmeric Orb.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 1
+[T4 Bot2.Main1]
+Bot2.Attack(Aegis Turtle > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ray of Command.Cast(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aegis Turtle.Tapped = false
+? Bot1.Graveyard.Count = 4
+? Bot2.Graveyard.Count = 1
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Count = 1

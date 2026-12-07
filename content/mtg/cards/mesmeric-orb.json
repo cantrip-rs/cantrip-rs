@@ -1,0 +1,6 @@
+{
+  "name": "Mesmeric Orb",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "Whenever a permanent becomes untapped, that permanent's controller mills a card."
+}

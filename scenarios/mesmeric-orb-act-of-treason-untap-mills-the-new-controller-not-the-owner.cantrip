@@ -1,0 +1,65 @@
+# Mesmeric Orb {2}: Artifact
+#   Whenever a permanent becomes untapped, that permanent's controller mills a card.
+# The permanent's controller, not its owner, mills (CR 701.17a, 110.2, 108.4): Bot2's Aegis Turtle attacked on turn 4 and
+# stays tapped through Bot1's turn 5, where Act of Treason gains control of it and untaps it. Bot1, its controller, mills one
+# card from Bot1's library; Bot2, its owner, mills none. (Bot2's Island untapped on turn 4, which milled Bot2 once: the
+# graveyard of 1 is that card, and stays 1.) Bot1's Moxen untapped on turn 3 for two cards, so Bot1's graveyard is 2, then
+# 3 with the untap, then 4 with Act of Treason itself.
+
+[Bot1 Deck]
+Mesmeric Orb
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Aegis Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mesmeric Orb.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+? Bot2.Graveyard.Count = 0
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 2
+? Bot2.Graveyard.Count = 1
+[T4 Bot2.Main1]
+Bot2.Attack(Aegis Turtle > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aegis Turtle.Tapped = false
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Count = 1
