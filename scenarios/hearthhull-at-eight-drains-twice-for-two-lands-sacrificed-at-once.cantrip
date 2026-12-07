@@ -1,0 +1,72 @@
+# Hearthhull, the Worldseed with eight charge counters: "Whenever you sacrifice a land, each opponent loses 2 life"
+# (CR 721.2a, 701.21a, 603.2c). Bot1 stations Garruk's Gorehorn (7) and a Memnite (1) on turn 3. Turn 5: Bot1 plays Lotus Field,
+# whose enters trigger sacrifices two lands, the Island and Lotus Field itself, at once: each land is its own trigger and
+# Bot2 loses 2 for each (20 to 16).
+
+[Bot1 Deck]
+Hearthhull, the Worldseed
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Black Lotus
+Garruk's Gorehorn
+Memnite
+Lotus Field
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Hearthhull, the Worldseed.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Garruk's Gorehorn.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hearthhull, the Worldseed.Activate(Ability: Station)
+Bot1.Choose(Garruk's Gorehorn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hearthhull, the Worldseed.Activate(Ability: Station)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hearthhull, the Worldseed.Counters.Charge = 8
+[T5 Bot1.Main1]
+Bot1.Hand.Lotus Field.Play
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Graveyard.Count = 3
