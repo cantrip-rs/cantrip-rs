@@ -1,0 +1,62 @@
+# Pearl Medallion's reduction comes after cost increases (CR 601.2f, ruling 2023-07-28): under Bot1's own Thalia, Guardian of Thraben ("noncreature spells cost
+# {1} more"), Swords to Plowshares ({W}) is {1}{W} with the tax and {W} once reduced. Turn 1: Mox Jet and Mox Ruby pay for the Medallion; Mox Pearl pays
+# Thalia (a white creature, {W} reduced). Turn 3: the colorless Mind Stone ({2}) costs {3} under the tax, paid exactly by the three Moxen; Swords is paid by
+# the Plains alone and nothing is left (reduced before the tax, its {W} would have no generic to lose and cost {1}{W}). Bot2 gains 2 life for its Savannah Lions.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Pearl Medallion
+Thalia, Guardian of Thraben
+Swords to Plowshares
+Mind Stone
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pearl Medallion.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thalia, Guardian of Thraben.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mind Stone.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Savannah Lions)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mind Stone.Tapped = false
+Bot2.Battlefield.Savannah Lions = (absent)
+Bot2.Life = 22

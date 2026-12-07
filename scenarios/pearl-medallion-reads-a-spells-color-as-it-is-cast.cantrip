@@ -1,0 +1,62 @@
+# Pearl Medallion reads a spell's color as it is cast (CR 105.2, 601.2f), not the symbols of its mana cost. Turn 1: Mox Pearl and Mox Sapphire pay for the Medallion.
+# Turn 3: War Behemoth ({5}{W}, a white card) cast face down is a colorless spell (CR 708.2, 708.4) costing {3}, paid in full by Mox Jet, Mox Emerald and Mox Ruby
+# (a reduced one would leave a mana); Painter's Servant ({2}, paid by Pearl and Sapphire) chooses white. Turn 5: Immolation Shaman ({1}{R}) is a white spell now and costs {R}: Mox Ruby and
+# Mox Pearl make {R}{W} and the {W} is left.
+
+[Bot1 Deck]
+Pearl Medallion
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+War Behemoth
+Painter's Servant
+Immolation Shaman
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pearl Medallion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.War Behemoth.Cast(Ability: Morph)
+? Stack..FaceDown = true
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Immolation Shaman.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Painter's Servant.ChosenColor = White
+Bot1.Battlefield.Immolation Shaman.Power = 1

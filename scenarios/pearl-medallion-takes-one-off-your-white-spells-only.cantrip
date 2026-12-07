@@ -1,0 +1,61 @@
+# Pearl Medallion (CR 601.2f, 118.7): "White spells you cast cost {1} less to cast". Turn 1: Plains and Mox Pearl, Mox Jet and Mox Ruby; Mox Jet and Mox Ruby pay
+# for the Medallion. Turn 3: Bot1's white Armored Pegasus ({1}{W}) is paid with the one Plains - nothing is left in the pool - but the colorless Mind Stone ({2})
+# is not reduced: Mox Pearl and the second Plains pay all of it (a reduced Stone would leave one mana). Turn 4: Bot2's own white Armored Pegasus is not
+# reduced - the Medallion is Bot1's - so both of its Plains pay it in full (a reduced Pegasus would leave {W}).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Pearl Medallion
+Mind Stone
+Armored Pegasus
+Plains
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Armored Pegasus
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pearl Medallion.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Armored Pegasus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Mind Stone.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Armored Pegasus.Cast
+? Bot2.Mana =
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Armored Pegasus.Power = 1
+Bot1.Battlefield.Mind Stone.Tapped = false
+Bot2.Battlefield.Armored Pegasus.Power = 1

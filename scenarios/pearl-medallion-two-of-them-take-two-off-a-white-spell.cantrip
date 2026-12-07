@@ -1,0 +1,46 @@
+# Two Pearl Medallions each apply (CR 601.2f): Bot1's Martial Coup with X = 2 totals {2}{W}{W} and costs {2} less, {W}{W}. Turn 1: Plains and three Moxen pay for
+# both Medallions. Turn 3: Plains, Mox Pearl and Mox Ruby make {W}{W}{R}; the Coup leaves the {R} in the pool (with one Medallion applied, {1}{W}{W} would take all
+# three). Two Soldier tokens.
+
+[Bot1 Deck]
+Pearl Medallion
+Pearl Medallion
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Plains
+Martial Coup
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pearl Medallion.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pearl Medallion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Martial Coup.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#2.Power = 1

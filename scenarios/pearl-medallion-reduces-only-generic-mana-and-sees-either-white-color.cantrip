@@ -1,0 +1,53 @@
+# Pearl Medallion reduces only the generic part of a cost (CR 118.7a) and a multicolored spell that is white is a white spell (CR 105.2). Turn 1: Plains and three
+# Moxen; Mox Jet and Mox Ruby pay for the Medallion. Turn 3: Mox Pearl pays Savannah Lions ({W}, no generic mana): the pool is empty afterwards (a Lions reduced to
+# nothing would leave {W}). Anguished Unmaking ({1}{W}{B}, white-black) then costs {W}{B}: Plains, Mox Jet and Mox Ruby make {W}{B}{R} and {R} is left (unreduced it
+# would take all three). Bot1 loses 3 life.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Pearl Medallion
+Savannah Lions
+Anguished Unmaking
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pearl Medallion.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Anguished Unmaking.Cast(Bot2.Battlefield.Mox Jet)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Mox Jet = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Life = 17

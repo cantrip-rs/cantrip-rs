@@ -1,0 +1,39 @@
+# Pearl Medallion with an X spell (CR 601.2f, ruling 2023-07-28): X is chosen first, then the total {X}{W}{W} is reduced. Turn 1: Plains pays with Mox Ruby for the
+# Medallion. Turn 3: Bot1 casts Martial Coup for X=2: the total {2}{W}{W} costs {1} less, so Plains, Mox Ruby and Mox Pearl (the only three sources, {W}{W} and one
+# other) pay it all and nothing is left (an unreduced one could not be paid). Two Soldier tokens.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Pearl Medallion
+Martial Coup
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pearl Medallion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Martial Coup.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Count = 6

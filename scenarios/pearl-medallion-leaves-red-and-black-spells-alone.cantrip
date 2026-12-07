@@ -1,0 +1,49 @@
+# Pearl Medallion reduces white spells and no other color (CR 601.2f). Turn 1: Mox Sapphire and Mox Emerald pay for the Medallion. Turn 3: the red Immolation Shaman
+# ({1}{R}) is paid exactly by Mox Ruby and Mox Sapphire and the black Walking Corpse ({1}{B}) exactly by Mox Jet and Mox Emerald - the pool is empty after each
+# (a reduced spell would leave one mana).
+
+[Bot1 Deck]
+Pearl Medallion
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Jet
+Immolation Shaman
+Walking Corpse
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pearl Medallion.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Immolation Shaman.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Corpse.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Immolation Shaman.Power = 1
+Bot1.Battlefield.Walking Corpse.Power = 2

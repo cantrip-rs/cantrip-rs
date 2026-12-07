@@ -1,0 +1,46 @@
+# Pearl Medallion applies to alternative costs such as flashback (ruling 2023-07-28): Lingering Souls is white, so its flashback {1}{B} costs {B}.
+# Turn 1: Mox Ruby and Mox Sapphire pay for the Medallion. Turn 3: Mox Pearl and Mox Ruby pay {1}{W} for the spell from hand ({2}{W} reduced), then Mox Jet - the only
+# untapped source - pays the flashback (an unreduced {1}{B} could not be paid, so it would not be offered). Four Spirit tokens in all.
+
+[Bot1 Deck]
+Pearl Medallion
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Lingering Souls
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pearl Medallion.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lingering Souls.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Lingering Souls.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 9
+Exile = Lingering Souls
