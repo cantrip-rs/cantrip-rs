@@ -1,4 +1,4 @@
-//! "Untap up to N lands" (CR 701.26a).
+//! "Untap up to N lands" (CR 701.26b).
 
 use crate::choose;
 use cantrip_api::*;
