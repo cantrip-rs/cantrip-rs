@@ -1,0 +1,39 @@
+# Sai, Master Thopterist costs {2}{U}: three Moxen that make no blue mana cannot pay it (refused for mana, offered
+# once an Island is played) and Island, Mox Jet and Mox Ruby pay it exactly, leaving only Mox Pearl untapped (CR 202.1a,
+# 107.4a, 601.2h).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Sai, Master Thopterist
+Island
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sai, Master Thopterist.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sai, Master Thopterist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sai, Master Thopterist.Types = Creature
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = true

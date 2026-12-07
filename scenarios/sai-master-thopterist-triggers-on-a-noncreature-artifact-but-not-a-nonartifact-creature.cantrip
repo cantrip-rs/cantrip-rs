@@ -1,0 +1,52 @@
+# Sai, Master Thopterist: "artifact spell" means any artifact, creature or not. Mox Ruby (an artifact that is no creature)
+# cast after Sai makes a Thopter, while Mons's Goblin Raiders (a creature that is no artifact) makes none (CR 603.2, 300.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sai, Master Thopterist
+Mox Ruby
+Mons's Goblin Raiders
+Island
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sai, Master Thopterist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Mons's Goblin Raiders.Types = Creature
+Bot1.Battlefield.Thopter Token.Types = Artifact; Creature

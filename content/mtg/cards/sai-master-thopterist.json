@@ -1,0 +1,8 @@
+{
+  "name": "Sai, Master Thopterist",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Whenever you cast an artifact spell, create a 1/1 colorless Thopter artifact creature token with flying.\n{1}{U}, Sacrifice two artifacts: Draw a card."
+}

@@ -1,0 +1,78 @@
+# Sai, Master Thopterist: casting Sai herself (not on the battlefield, and not an artifact) makes nothing; a nonartifact
+# spell she sees cast makes nothing; Bot2's artifact spell makes nothing for Bot1; Bot1's artifact creature spell makes a
+# 1/1 colorless Thopter artifact creature token with flying that arrives while the spell is still on the stack, because
+# the trigger resolves first (CR 603.2, 603.3b, 111.1; the 2018-07-13 ruling). The Thopter token entering is not a cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sai, Master Thopterist
+Ornithopter
+Brainstorm
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sai, Master Thopterist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+? Bot2.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Count = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Brainstorm.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Thopter Token.Power = 1
+? Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Thopter Token.Toughness = 1
+Bot1.Battlefield.Thopter Token.Colors = (absent)
+Bot1.Battlefield.Thopter Token.Types = Artifact; Creature
+Bot1.Battlefield.Thopter Token.Subtypes = Thopter
+Bot1.Battlefield.Thopter Token.Keywords = Flying
+Bot1.Battlefield.Sai, Master Thopterist.Power = 1
+Bot1.Battlefield.Sai, Master Thopterist.Toughness = 4
+Bot1.Battlefield.Sai, Master Thopterist.Types = Creature
+Bot1.Battlefield.Sai, Master Thopterist.Supertypes = Legendary
+Bot1.Battlefield.Sai, Master Thopterist.Subtypes = Artificer; Human
+Bot2.Battlefield.Count = 1

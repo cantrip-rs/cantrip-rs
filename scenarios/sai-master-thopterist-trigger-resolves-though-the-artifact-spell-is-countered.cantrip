@@ -1,0 +1,59 @@
+# Sai, Master Thopterist: the Thopter is made when the artifact spell is cast, so Bot2 countering that spell (with
+# the Thopter trigger still on the stack beneath the Counterspell) does not undo it: Ornithopter is countered, the
+# Thopter exists (CR 603.2, 603.3b; the 2018-07-13 ruling).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Sai, Master Thopterist
+Ornithopter
+Island x22
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sai, Master Thopterist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Ornithopter
+? Bot1.Battlefield.Thopter Token = (absent)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Thopter Token.Power = 1
+? Bot1.Graveyard = Ornithopter
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Graveyard = Ornithopter
+Bot2.Graveyard = Counterspell; Black Lotus

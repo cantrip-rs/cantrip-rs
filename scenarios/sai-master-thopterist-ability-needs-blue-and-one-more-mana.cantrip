@@ -1,0 +1,50 @@
+# Sai, Master Thopterist: "{1}{U}" - one Mountain is one mana short, two Mountains are two mana with no blue, and Island
+# plus Mountain pays it exactly (pool empty right after), so two artifacts (Ornithopter and its Thopter) are sacrificed
+# and one card is drawn (CR 107.4a, 202.1a, 602.2b).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Island
+Black Lotus
+Sai, Master Thopterist
+Ornithopter
+Island x22
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sai, Master Thopterist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thopter Token.Power = 1
+! Bot1.Battlefield.Sai, Master Thopterist.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Sai, Master Thopterist.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Sai, Master Thopterist.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Choose(Ornithopter; Thopter Token)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot1.Battlefield.Thopter Token = (absent)

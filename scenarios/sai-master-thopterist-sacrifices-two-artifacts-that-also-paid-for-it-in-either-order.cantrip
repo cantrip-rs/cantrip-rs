@@ -1,0 +1,73 @@
+# Sai, Master Thopterist: "{1}{U}, Sacrifice two artifacts: Draw a card." Two artifacts are needed, the artifacts being
+# the sacrificed ones (Sai is not an artifact, so she cannot be one of the two); the cost is exactly {1}{U}. On Bot1's
+# turn the {1} comes from Mox Jet tapped while the ability is being paid for, then sacrificed along with the Thopter
+# token (a tapped artifact is a fine sacrifice); on Bot2's turn (no timing restriction) it comes from Mox Ruby tapped
+# before the activation and then sacrificed with Ornithopter. Each activation draws exactly one card (CR 602.2b,
+# 701.21a, 121.1).
+
+[Bot1 Deck]
+Island
+Island
+Mox Jet
+Mox Ruby
+Sai, Master Thopterist
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sai, Master Thopterist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thopter Token.Power = 1
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Sai, Master Thopterist.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Choose(Sai, Master Thopterist)
+! Bot1.Choose(Island)
+Bot1.Choose(Mox Jet; Thopter Token)
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Jet = (absent)
+? Bot1.Battlefield.Thopter Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sai, Master Thopterist.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Choose(Mox Ruby; Ornithopter)
+? Bot1.Mana =
+? Step = Upkeep
+? Turn = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Count = 3
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Ornithopter; Mox Ruby; Mox Jet
+Bot1.Hand.Count = 4

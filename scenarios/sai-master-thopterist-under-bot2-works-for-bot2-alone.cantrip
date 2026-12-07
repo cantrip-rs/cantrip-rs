@@ -1,0 +1,69 @@
+# Sai, Master Thopterist under Bot2's control: Sai costs {2}{U} (two mana, Mox Sapphire and Mox Jet, is short; three Moxen
+# including the blue one pay it exactly). Bot1's artifact spell makes no Thopter for anyone; Bot2's own makes one that
+# Bot2 controls, and Bot2 (not Bot1) pays {1}{U} and sacrifices two of its own artifacts, Bot1's Mox Pearl being
+# no choice, to draw (CR 603.2, 109.5, 602.2b).
+
+[Bot1 Deck]
+Mox Pearl
+Island x22
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Sai, Master Thopterist
+Ornithopter
+Island
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Sai, Master Thopterist.Cast(Mana: short)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sai, Master Thopterist.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Bot2.Battlefield.Thopter Token = (absent)
+? Bot1.Battlefield.Thopter Token = (absent)
+[T4 Bot2.Main1]
+? Bot2.Hand.Count = 5
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Thopter Token.Power = 1
+? Bot1.Battlefield.Thopter Token = (absent)
+? Bot2.Hand.Count = 4
+Bot2.Battlefield.Sai, Master Thopterist.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+! Bot2.Choose(Mox Pearl)
+Bot2.Choose(Ornithopter; Thopter Token)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 5
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Thopter Token = (absent)
+Bot1.Battlefield.Mox Pearl.Types = Artifact
