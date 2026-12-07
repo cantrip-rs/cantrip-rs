@@ -1,0 +1,46 @@
+# Rite of Flame costs exactly {R}, is a sorcery and a spell that uses the stack, and the mana it adds empties with the step
+# (CR 106.4, 117.1a, 307.1). With only a Mox Pearl it cannot be cast (white does not pay {R}); with a Mox Ruby it is paid
+# exactly (the pool is empty right after the cast), waits on the stack, and adds {R}{R} when it resolves, gone by the
+# second main phase. On the opponent's turn it cannot be cast, though Bot1's second Mox Ruby is untapped; on turn 3 the second one
+# adds {R}{R} and {R} for the one in the graveyard.
+
+[Bot1 Deck]
+Rite of Flame
+Rite of Flame
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Rite of Flame.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rite of Flame.Cast
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Mana =
+[T2 Bot2.Main1]
+! Bot1.Hand.Rite of Flame.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Rite of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+
+[Expect]
+Bot1.Graveyard = Rite of Flame; Rite of Flame

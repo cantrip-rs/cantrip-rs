@@ -1,0 +1,71 @@
+# Rite of Flame adds {R}{R}, then {R} for each card named Rite of Flame in each graveyard (CR 608.2c, 201.2a). Three players
+# each cast one on their own turn, and Bot1 casts a second on turn 4: the first adds only the base (the spell still on the
+# stack is not in a graveyard, CR 608.2n), Bot2's sees Bot1's in an opponent's graveyard, Bot3's sees two (both opponents'),
+# and Bot1's second sees one in its own graveyard and one in each opponent's - three. A Lightning Bolt sits in Bot1's
+# graveyard throughout: another name adds nothing.
+
+[Bot1 Deck]
+Rite of Flame
+Rite of Flame
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Rite of Flame
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Rite of Flame
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Rite of Flame.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {R}{R}
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Rite of Flame.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Mana = {R}{R}{R}
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot1.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Rite of Flame.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Mana = {R}{R}{R}{R}
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Rite of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard = Rite of Flame
+Bot3.Graveyard = Rite of Flame

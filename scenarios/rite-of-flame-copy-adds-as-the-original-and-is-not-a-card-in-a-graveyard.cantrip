@@ -1,0 +1,45 @@
+# A copy of Rite of Flame made by Fork resolves like the spell: {R}{R} and {R} for the one card named Rite of Flame in the
+# graveyard (turn 1's). The copy is not a card and never reaches a graveyard (CR 707.10, 707.10a), so the original, resolving
+# after it, still counts one: {R}{R}{R} twice.
+
+[Bot1 Deck]
+Rite of Flame
+Rite of Flame
+Fork
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Rite of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Rite of Flame.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Fork.Cast(Stack.Rite of Flame)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R}
+
+[Expect]
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Rite of Flame",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Add {R}{R}, then add {R} for each card named Rite of Flame in each graveyard."
+}

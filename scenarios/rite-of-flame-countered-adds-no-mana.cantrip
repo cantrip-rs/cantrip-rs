@@ -1,0 +1,35 @@
+# A Rite of Flame countered by Daze (return an Island, unpaid) adds nothing (CR 701.6a): Bot1 has one in its graveyard and
+# casts a second on turn 3; Bot2 counters it, Bot1 has no mana for Daze's {1}, and the pool stays empty.
+
+[Bot1 Deck]
+Rite of Flame
+Rite of Flame
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Daze
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rite of Flame.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rite of Flame.Cast
+Bot2.Hand.Daze.Cast(Stack.Rite of Flame; Ability: Return)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Rite of Flame; Rite of Flame
+Bot2.Graveyard = Daze
