@@ -1,0 +1,131 @@
+# Summon: Yojimbo in a three-player game. Bot1 casts it on turn 1; on turn 4 chapter II resolves, then two Experimental
+# Auguries proliferate its lore counters to 3 and 4, so chapter III resolves too - two effects, each "creatures can't attack
+# you unless their controller pays {2} for each of those creatures" - and chapter IV: "create X Treasure tokens, where X is
+# the number of opponents who control a creature with power 4 or greater", counted as it resolves (CR 608.2h): Bot2 with an
+# Alpine Grizzly at exactly 4, and Bot3 with two Elvish Rangers, counted once - 2, while Bot1's own 5-power Yojimbo is not an
+# opponent's. The Saga is then sacrificed (CR 714.4), and its effects outlive it (CR 611.2a). Turn 5: Bot2's Alpine Grizzly
+# attacks Bot1 and its Grizzly Bears attack Bot3. Only the attack on Bot1 costs, and both effects tax it: {4} (CR 508.1h).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Summon: Yojimbo
+Experimental Augury
+Experimental Augury
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Alpine Grizzly
+Grizzly Bears
+Island x12
+
+[Bot3 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Elvish Ranger
+Elvish Ranger
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Summon: Yojimbo.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Pass
+Bot3.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot3.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot3.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot3.Hand.Elvish Ranger.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot3.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot3.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot3.Hand.Elvish Ranger.Cast
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Summon: Yojimbo.Counters.Lore = 2
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Experimental Augury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Summon: Yojimbo)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Summon: Yojimbo.Counters.Lore = 3
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Experimental Augury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Summon: Yojimbo)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard = Summon: Yojimbo; Experimental Augury; Experimental Augury
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Treasure Token; Treasure Token
+[T5 Bot2.Main1]
+Bot2.Attack(Alpine Grizzly > Bot1; Grizzly Bears > Bot3)
+? Combat.AttackCost = {4}
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot3.Life = 18
+Bot2.Mana =
+Bot2.Battlefield.Gleemox#5.Tapped = false
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Treasure Token; Treasure Token

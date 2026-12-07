@@ -1,0 +1,11 @@
+{
+  "name": "Summon: Yojimbo",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment Creature — Saga Samurai",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI — Exile target artifact, enchantment, or tapped creature an opponent controls.\nII, III — Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.\nIV — Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or greater.\nVigilance",
+  "keywords": [
+    "Vigilance"
+  ]
+}

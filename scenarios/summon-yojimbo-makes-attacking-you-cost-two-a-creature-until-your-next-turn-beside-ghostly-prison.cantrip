@@ -1,0 +1,143 @@
+# Summon: Yojimbo ({3}{W}, a 5/5 Saga creature with vigilance), its whole life on Bot1's side. Turn 1: four Gleemoxen tapped
+# for blue can't cast it (Mana: short of {W}); a fifth for white casts it and {U} is left. Chapter I finds no target: Bot1's
+# own Gleemoxen are artifacts, but not an opponent's, so nothing is exiled. Turn 3, chapter II: "until your next turn,
+# creatures can't attack you unless their controller pays {2} for each of those creatures" (CR 508.1d, 508.1h, 611.2c), and
+# Yojimbo attacks and stays untapped (vigilance). Turn 4: Bot2 declares Red Herring and Devilthorn Fox ({4}, {2} each), gives
+# the payment up and the declaration is taken back (CR 508.1, 733); Red Herring "attacks each combat if able" but may stay
+# home, since attacking Bot1 costs (CR 508.1d and the card's ruling), and the Fox attacks alone for {2}, paid exactly. Turn 5:
+# chapter II's effect ended as Bot1's turn began, chapter III makes a new one, and Bot1 casts Ghostly Prison: on turn 6 Red
+# Herring costs {4}, the Prison's {2} and chapter III's {2} (CR 508.1h). Turn 7, chapter IV: no opponent controls a creature
+# with power 4 or greater (the Fox has 3; Bot2's Fire Nation Warship has 4 but, uncrewed, is no creature), so no Treasure,
+# and the Saga is sacrificed after its final chapter (CR 714.4).
+# Turn 8: chapter III's effect is over, so the two attackers cost the Prison's {2} each, {4} in all.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Summon: Yojimbo
+Gleemox
+Ghostly Prison
+Plains x12
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Red Herring
+Devilthorn Fox
+Fire Nation Warship
+Gleemox
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+! Bot1.Hand.Summon: Yojimbo.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Summon: Yojimbo.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Exile =
+? Bot1.Battlefield.Summon: Yojimbo.Counters.Lore = 1
+? Bot1.Battlefield.Summon: Yojimbo.Types = Enchantment; Creature
+? Bot1.Battlefield.Summon: Yojimbo.Subtypes = Saga; Samurai
+? Bot1.Battlefield.Summon: Yojimbo.Supertypes = (absent)
+? Bot1.Battlefield.Summon: Yojimbo.Power = 5
+? Bot1.Battlefield.Summon: Yojimbo.Toughness = 5
+? Bot1.Battlefield.Summon: Yojimbo.Keywords = Vigilance
+[T2 Bot2.Main2]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Red Herring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+Bot2.Hand.Devilthorn Fox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Summon: Yojimbo.Counters.Lore = 2
+Bot1.Attack(Summon: Yojimbo > Bot2)
+? Bot1.Battlefield.Summon: Yojimbo.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Attack(Red Herring; Devilthorn Fox > Bot1)
+? Combat.AttackCost = {4}
+Bot2.Cancel
+? Bot2.Battlefield.Red Herring.Tapped = false
+Bot2.Attack(Devilthorn Fox > Bot1)
+? Combat.AttackCost = {2}
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+? Bot2.Mana =
+? Bot2.Battlefield.Gleemox#3.Tapped = false
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Hand.Fire Nation Warship.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Summon: Yojimbo.Counters.Lore = 3
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Ghostly Prison.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Red Herring > Bot1)
+? Combat.AttackCost = {4}
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+[T6 Bot2.Main2]
+? Bot1.Life = 15
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Summon: Yojimbo
+? Bot1.Battlefield.Treasure Token = (absent)
+? Bot2.Battlefield.Fire Nation Warship.Types = Artifact
+[T8 Bot2.Main1]
+Bot2.Attack(Red Herring; Devilthorn Fox > Bot1)
+? Combat.AttackCost = {4}
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 10
+Bot2.Life = 15
+Bot1.Graveyard = Summon: Yojimbo
+Bot1.Battlefield.Ghostly Prison.Types = Enchantment

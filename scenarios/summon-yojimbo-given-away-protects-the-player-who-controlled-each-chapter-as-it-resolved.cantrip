@@ -1,0 +1,109 @@
+# Summon: Yojimbo's "you" is the controller of each chapter ability as it resolves, and the player an effect protects stays
+# the one it named whoever controls the Saga later. Turn 3: Bot1 casts it and chapter I exiles Bot2's Gleemox (an artifact
+# an opponent controls). Turn 5: chapter II protects Bot1 until Bot1's next turn, then Bot1 gives the Saga to Bot2 with
+# Harmless Offering. Turn 6: Bot2 puts the lore counter on it and chapter III protects Bot2; Yojimbo, now Bot2's, attacks
+# Bot1 for chapter II's {2} alone (not {4}: chapter III protects Bot2, not the Saga's owner), and stays untapped (vigilance).
+# Turn 7: chapter II's effect has ended, and Bot1's Devilthorn Fox attacking Bot2 costs chapter III's {2}. Turn 8: chapter
+# IV triggers for Bot2 while Bot1, Bot2's only opponent, controls no creature with power 4 or greater (the Fox has 3); in
+# response Bot1's Giant Growth makes the Fox 6/4, and X, counted as the chapter resolves (CR 608.2h, the ruling), is 1: one
+# Treasure for Bot2. The Saga then goes to its owner's graveyard.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Devilthorn Fox
+Summon: Yojimbo
+Harmless Offering
+Giant Growth
+Plains x12
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Flood
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Devilthorn Fox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Hand.Flood.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Summon: Yojimbo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Gleemox)
+Bot1.Pass
+Bot2.Pass
+? Exile = Gleemox
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Summon: Yojimbo.Counters.Lore = 2
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Summon: Yojimbo)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Summon: Yojimbo.Counters.Lore = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Summon: Yojimbo.Counters.Lore = 3
+Bot2.Attack(Summon: Yojimbo > Bot1)
+? Combat.AttackCost = {2}
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+[T6 Bot2.Main2]
+? Bot1.Life = 15
+? Bot2.Battlefield.Summon: Yojimbo.Tapped = false
+? Bot2.Mana =
+[T7 Bot1.Main1]
+Bot1.Attack(Devilthorn Fox > Bot2)
+? Combat.AttackCost = {2}
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+[T7 Bot1.Main2]
+? Bot2.Life = 17
+[T8 Bot2.Main1]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Devilthorn Fox)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devilthorn Fox.Power = 6
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Flood; Gleemox; Gleemox; Gleemox; Treasure Token
+Bot1.Graveyard = Summon: Yojimbo; Giant Growth; Harmless Offering
+Bot1.Life = 15
+Bot2.Life = 17
