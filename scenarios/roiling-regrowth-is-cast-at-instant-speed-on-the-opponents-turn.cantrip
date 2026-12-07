@@ -1,0 +1,44 @@
+# Roiling Regrowth is an instant: Bot1 casts it during Bot2's turn 2 upkeep, with the Moxen's mana, sacrificing its only
+# land (the Forest) and finding two basic lands tapped (CR 701.21a, 701.23, 304.1 / 117.1a for instant timing).
+# A sorcery-speed card could not be cast then: the expectation of the cast on turn 2 would never become possible.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Roiling Regrowth
+Elvish Mystic
+Elvish Mystic
+Elvish Mystic
+Elvish Mystic
+Plains
+Swamp
+Elvish Mystic x9
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Roiling Regrowth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains; Swamp)
+? Turn = 2
+? Bot1.Battlefield.Plains.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Plains; Swamp
+Bot1.Graveyard = Roiling Regrowth; Forest
