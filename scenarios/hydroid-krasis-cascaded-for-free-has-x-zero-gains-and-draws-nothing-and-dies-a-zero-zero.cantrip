@@ -1,0 +1,45 @@
+# Hydroid Krasis cast by cascade: Bloodbraid Elf's cascade (CR 702.85a) reveals the Krasis (mana value 2 in the library, less
+# than the Elf's 4) and Bot1 casts it without paying its mana cost, so X is 0 (CR 107.3b). It is still cast, so "When you
+# cast this spell" triggers (CR 603.2): the trigger goes on the stack above it (three objects: the Elf, the Krasis and the
+# trigger) and resolves for half of 0 - no life, no card (20 life, a hand of the four Islands). The Krasis enters with 0
+# +1/+1 counters (CR 614.1c) as a 0/0 and is put into the graveyard at once (CR 704.5f); the Elf resolves after it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Bloodbraid Elf
+Island x4
+Hydroid Krasis
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bloodbraid Elf.Cast
+Bot1.Accept
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Life = 20
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Hydroid Krasis; Black Lotus
+? Bot1.Battlefield.Hydroid Krasis = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Mox Emerald; Bloodbraid Elf
+Bot1.Graveyard = Hydroid Krasis; Black Lotus
+Bot1.Library.Count = 10

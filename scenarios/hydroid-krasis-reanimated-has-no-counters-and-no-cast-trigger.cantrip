@@ -1,0 +1,39 @@
+# Hydroid Krasis: "This creature enters with X +1/+1 counters on it" and "When you cast this spell, you gain half X life and
+# draw half X cards." Put onto the battlefield without being cast, X is 0 (CR 107.3g, 107.3m): it enters with no counters
+# and, a 0/0, dies at once (CR 704.5f), and the cast trigger never happens. Bot1 Entombs it and Reanimates it with Mox Jet
+# and Black Lotus: Reanimate loses Bot1 life equal to its mana value, 2 in the graveyard (X is 0, CR 202.3e), so 18 life; no
+# life was gained and no card drawn by a trigger (the hand is the three Islands left).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Entomb
+Reanimate
+Island x3
+Hydroid Krasis
+Island x10
+
+[Bot2 Deck]
+Island x7
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Hydroid Krasis)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Hydroid Krasis)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Hydroid Krasis = (absent)
+Bot1.Graveyard.Hydroid Krasis.Power = 0

@@ -1,0 +1,60 @@
+# Hydroid Krasis ({X}{G}{U}): "When you cast this spell, you gain half X life and draw half X cards. Round down each time.
+# Flying, trample. This creature enters with X +1/+1 counters on it." Bot1 casts it for X = 5 (seven mana: Mox Emerald,
+# Mox Sapphire, Black Lotus, Mox Ruby, Mox Jet) - an odd X, so each half rounds down: 5 / 2 = 2, not 3 and not 5. The trigger
+# resolves before the spell does (CR 603.2, 608.2): with the trigger resolved and the Krasis still on the stack, Bot1 has
+# 22 life and has drawn two cards (hand: Mox Pearl + 2); after the spell resolves it is a 5/5 Jellyfish Hydra Beast
+# with five +1/+1 counters, flying and trample, green and blue with mana value 2 on the battlefield (X is 0 there, CR 107.3g).
+# Bot2, holding nothing of this, has 20 life and its hand unchanged: "you" is the caster. Seven mana paid exactly.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mox Ruby
+Mox Jet
+Hydroid Krasis
+Mox Pearl
+Grizzly Bears
+Island
+Island x10
+
+[Bot2 Deck]
+Island x7
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hydroid Krasis.Cast(X: 5)
+Bot1.Pass
+? Bot1.Mana =
+? Stack.Count = 2
+Bot2.Pass
+? Bot1.Life = 22
+? Bot2.Life = 20
+? Bot1.Hand.Count = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydroid Krasis.Counters.PlusOnePlusOne = 5
+? Bot1.Battlefield.Hydroid Krasis.Power = 5
+? Bot1.Battlefield.Hydroid Krasis.Toughness = 5
+? Bot1.Battlefield.Hydroid Krasis.Keywords = Flying; Trample
+? Bot1.Battlefield.Hydroid Krasis.Subtypes = Beast; Hydra; Jellyfish
+? Bot1.Battlefield.Hydroid Krasis.Colors = Blue; Green
+? Bot1.Battlefield.Hydroid Krasis.ManaValue = 2
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
+Bot2.Library.Count = 10

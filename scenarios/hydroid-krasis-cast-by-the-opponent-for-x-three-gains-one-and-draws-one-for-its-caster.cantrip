@@ -1,0 +1,43 @@
+# Hydroid Krasis: "When you cast this spell, you gain half X life and draw half X cards." "You" is the player who cast it
+# (CR 109.5, 603.2), not the card's owner or whoever has priority. On turn 2 Bot2 casts it for X = 3 (five mana: Mox
+# Emerald, Mox Sapphire and Black Lotus): an odd X, 3 / 2 rounds down to 1, so Bot2 gains 1 life (21) and draws 1 card, and
+# Bot1 gains and draws nothing (20 life, seven cards). It enters as a 3/3 with three +1/+1 counters.
+
+[Bot1 Deck]
+Island x7
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Hydroid Krasis
+Island x3
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hydroid Krasis.Cast(X: 3)
+Bot2.Pass
+? Bot2.Mana =
+Bot1.Pass
+? Bot2.Life = 21
+? Bot1.Life = 20
+? Bot2.Hand.Count = 5
+? Bot1.Hand.Count = 7
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hydroid Krasis.Counters.PlusOnePlusOne = 3
+? Bot2.Battlefield.Hydroid Krasis.Power = 3
+
+[Expect]
+Bot2.Life = 21
+Bot1.Life = 20
+Bot2.Hand.Count = 5

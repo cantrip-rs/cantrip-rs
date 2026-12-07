@@ -1,0 +1,60 @@
+# Hydroid Krasis: "When you cast this spell, you gain half X life and draw half X cards." The trigger exists apart from the spell
+# (CR 603.2, 113.7a) and goes on the stack above it, so a response that counters the spell resolves first and the trigger
+# still resolves afterwards, with the X the spell was cast with (CR 608.2h; the ruling "It resolves even if Hydroid Krasis is
+# countered"). On turn 3 Bot1 casts it for X = 4 (Mox Emerald, Mox Sapphire, Black Lotus, Mox Ruby: six mana); Bot2's
+# Counterspell counters it in response to the trigger. Bot1 still gains 2 and draws 2 (an even X, 4 / 2): hand 3 + the draw
+# for the turn - the Krasis + 2 = 5, life 22. Nothing enters: it ends in Bot1's graveyard with no counters, so the trigger
+# is a cast trigger and not an enters trigger (an enters trigger would never happen).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mox Ruby
+Hydroid Krasis
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x4
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hydroid Krasis.Cast(X: 4)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Hand.Counterspell.Cast(Bot1.Stack.Hydroid Krasis)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Hydroid Krasis; Black Lotus
+Bot1.Battlefield.Count = 3
+Bot2.Graveyard = Counterspell
+Bot2.Life = 20

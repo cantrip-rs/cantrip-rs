@@ -1,0 +1,40 @@
+# Hydroid Krasis: "you gain half X life and draw half X cards. Round down each time." X = 1 is the smallest odd X: half of 1
+# rounded down is 0 (CR 107.1a), so Bot1 gains no life and draws no card (20 life, a hand of the three Islands),
+# and the Krasis enters with one +1/+1 counter as a 1/1 that stays on the battlefield. Three mana paid exactly (Mox Emerald,
+# Mox Sapphire and Mox Ruby for {1}{G}{U}).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Hydroid Krasis
+Island x3
+Island x10
+
+[Bot2 Deck]
+Island x7
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hydroid Krasis.Cast(X: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydroid Krasis.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Hydroid Krasis.Power = 1
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Hydroid Krasis.Toughness = 1
