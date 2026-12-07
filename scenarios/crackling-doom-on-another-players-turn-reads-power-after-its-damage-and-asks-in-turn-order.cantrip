@@ -1,0 +1,107 @@
+# Crackling Doom cast at instant speed on Bot3's turn: its two sentences are followed in order (CR 608.2c), so "the greatest power among creatures that player controls" is read after the 2 damage
+# was dealt, and the opponents choose in turn order starting with the active player (CR 101.4; the rulings), Bot3 before Bot2. Bot3 starts at 3 life ([Life]) and its Ornithopter carries Aettir
+# and Priwen ("base power and toughness X/X, where X is your life total"): 3/3 beside a Memnite (1/1) as the spell is cast. The damage takes Bot3 to 1, the Ornithopter to 1/1, and the two tie:
+# Bot3 is asked and sacrifices the Memnite. Read before the damage, the Ornithopter would be the one creature with the greatest power and be sacrificed with no question. Bot2's Memnite and
+# Llanowar Elves (power 1) tie too, and Bot2 is asked after Bot3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Crackling Doom
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Llanowar Elves
+Mountain x20
+
+[Bot3 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mountain
+Aettir and Priwen
+Memnite
+Ornithopter
+Island x20
+
+[Life]
+Bot3: 3
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Pass
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Aettir and Priwen.Cast
+Bot3.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Aettir and Priwen.Activate(Ability: Equip; Ornithopter)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Ornithopter.Power = 3
+? Bot3.Battlefield.Memnite.Power = 1
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crackling Doom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot3.Choose(Aettir and Priwen)
+Bot3.Choose(Memnite)
+Bot2.Choose(Llanowar Elves)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 1
+Bot3.Battlefield.Ornithopter.Power = 1
+Bot3.Graveyard = Memnite
+Bot3.Battlefield = Aettir and Priwen; Mountain; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Ornithopter
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield = Memnite; Mox Emerald
+Bot1.Graveyard = Crackling Doom

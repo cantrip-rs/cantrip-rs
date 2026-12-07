@@ -1,0 +1,24 @@
+# Crackling Doom costs {R}{W}{B}: with a white, a black and a blue source (three mana, but no red) it is not offered; red is not payable by the blue Mox, so {R} is a coloured part of the cost, not generic.
+# (The three-player scenarios show the cast paid by Mox Ruby, Mox Pearl and Mox Jet.)
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Crackling Doom
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Crackling Doom.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire
