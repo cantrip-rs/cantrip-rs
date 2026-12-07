@@ -1,0 +1,74 @@
+# Damning Verdict destroys every creature with no counters on it, whoever controls it, and leaves one with a counter of any
+# kind (CR 122.1): Bot1's own Ornithopter and Bot2's two die; Bot1's Walking Ballista (a +1/+1 counter) and Mai, Jaded Edge
+# (a double strike counter) stay. Bot2's Darksteel Myr, with no counter, stays too: the spell destroys, and an indestructible
+# creature is not destroyed (CR 701.8a, 702.12b). Black Lotus pays {3}, the Plains and Mox Pearl {W}{W}; Mox Ruby and Mox
+# Sapphire stay untapped.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mai, Jaded Edge
+Walking Ballista
+Ornithopter
+Black Lotus
+Damning Verdict
+Plains x13
+
+[Bot2 Deck]
+Ornithopter x2
+Darksteel Myr
+Mox Sapphire x3
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mai, Jaded Edge.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mai, Jaded Edge.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{W}{W}{W}{W}
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Mai, Jaded Edge.Counters.DoubleStrike = 1
+Bot1.Hand.Damning Verdict.Cast
+? Bot1.Mana =
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Mai, Jaded Edge; Mox Pearl; Mox Ruby; Mox Sapphire; Plains; Walking Ballista
+Bot1.Graveyard = Damning Verdict; Ornithopter; Black Lotus
+Bot2.Battlefield = Darksteel Myr; Mox Sapphire; Mox Sapphire; Mox Sapphire
+Bot2.Battlefield.Darksteel Myr.Keywords = Indestructible
+Bot2.Graveyard = Ornithopter; Ornithopter
+Stack.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Damning Verdict",
+  "manaCost": "{3}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures with no counters on them."
+}

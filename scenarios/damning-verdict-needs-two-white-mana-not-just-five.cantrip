@@ -1,0 +1,31 @@
+# Damning Verdict costs {3}{W}{W}: six mana with only one of them white (Black Lotus for blue, Mox Sapphire, Mox Ruby and a
+# Plains) is not offered, though {3}{W}{1} would be paid. (The cast with two white mana is the other scenario.)
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Damning Verdict
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{U}{U}{U}{U}{R}
+? Step = Main1
+! Bot1.Hand.Damning Verdict.Cast(Mana: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Damning Verdict; Plains; Plains
+Stack.Count = 0
