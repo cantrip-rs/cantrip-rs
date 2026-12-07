@@ -1,0 +1,70 @@
+# Elvish Promenade makes all its tokens at once (CR 111.1, 701.7a, 603.2c): Bot1 controls Llanowar Elves, Dwynen's Elite and the Elf
+# Warrior token the Elite made - three Elves - so the Promenade makes three tokens, together, and Kambal's "Whenever one or more
+# tokens you control enter, each opponent loses 1 life and you gain 1 life" triggers once for them, not three times. Bot2 is at
+# 19 from the Elite's own token entering on turn 1 and 18 after the Promenade (it would be 16 if the tokens came one by one).
+# Turn 1: Black Lotus (three green), the Forest, Mox Pearl and Mox Jet pay the Elves, Kambal and the Elite; turn 3: the Forest,
+# both Moxen and the Elves pay Elvish Promenade exactly.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Forest
+Llanowar Elves
+Kambal, Profiteering Mayor
+Dwynen's Elite
+Elvish Promenade
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kambal, Profiteering Mayor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dwynen's Elite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Warrior Token.Power = 1
+? Bot2.Life = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Elvish Promenade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Elf Warrior Token#1.Power = 1
+Bot1.Battlefield.Elf Warrior Token#2.Power = 1
+Bot1.Battlefield.Elf Warrior Token#3.Power = 1
+Bot1.Battlefield.Elf Warrior Token#4.Power = 1
+Bot1.Battlefield.Elf Warrior Token#5 = (absent)
+Bot2.Life = 18

@@ -1,0 +1,51 @@
+# Elvish Promenade is a Kindred Sorcery - Elf (CR 205.2a, 308.1, 307.1, 308.2): Bot1 may not cast it in Bot2's upkeep (a sorcery
+# is cast only in its controller's main phase with the stack empty), and on the stack it is a spell with the subtype Elf. Kindred
+# is a card type that card-type counts see (the 2024-06-07 rulings): Tarmogoyf, with only Black Lotus (artifact) and the Promenade
+# (kindred, sorcery) in the graveyards - Bot2 plays its eighth card, an Island, so discards none - is 3/4, not 2/3. The
+# Promenade, an Elf as a card and a spell but not a permanent, never counts itself: Bot1 controls no Elf as it resolves, so it
+# makes no token. Turn 1: the Forest and Mox Emerald pay Tarmogoyf; turn 3: Black Lotus (three green) and the Forest pay the
+# Promenade.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Forest
+Tarmogoyf
+Elvish Promenade
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tarmogoyf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+! Bot1.Hand.Elvish Promenade.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Elvish Promenade.Cast
+? Stack.Elvish Promenade.Subtypes = Elf
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Elvish Promenade; Black Lotus
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Tarmogoyf.Power = 3
+Bot1.Battlefield.Tarmogoyf.Toughness = 4
+Bot1.Battlefield.Elf Warrior Token = (absent)

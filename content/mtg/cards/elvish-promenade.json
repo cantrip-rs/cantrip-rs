@@ -1,0 +1,6 @@
+{
+  "name": "Elvish Promenade",
+  "manaCost": "{3}{G}",
+  "type": "Kindred Sorcery — Elf",
+  "oracleText": "Create a 1/1 green Elf Warrior creature token for each Elf you control."
+}
