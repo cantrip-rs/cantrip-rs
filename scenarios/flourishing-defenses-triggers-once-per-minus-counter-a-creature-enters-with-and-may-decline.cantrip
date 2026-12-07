@@ -1,0 +1,67 @@
+# Flourishing Defenses {4}{G} (Enchantment): "Whenever a -1/-1 counter is put on a creature, you may create a 1/1 green Elf Warrior
+# creature token" (CR 122.6, 603.2c, 603.10, 701.7a). Cost: five black and white mana from Black Lotus, Mox Jet and Mox Pearl cannot
+# pay the {G} (refused Mana: short), and with Mox Emerald's {G} the cast is paid for five of the six, one mana left. Gnarlbark Elm enters
+# with two -1/-1 counters (the 2008-05-01 ruling: a creature entering with them counts): two triggers, one for each counter, so
+# Bot1 accepts the first (a token) and declines the second ("you may": no second token).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Flourishing Defenses
+Gnarlbark Elm
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}{B}{B}{B}
+! Bot1.Hand.Flourishing Defenses.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Flourishing Defenses.Cast(Spend: G, W, B, B, B)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Flourishing Defenses.Types = Enchantment
+? Bot1.Battlefield.Flourishing Defenses.Subtypes = (absent)
+? Bot1.Battlefield.Flourishing Defenses.Power = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gnarlbark Elm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Gnarlbark Elm.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Elf Warrior Token.Power = 1
+Bot1.Battlefield.Elf Warrior Token.Toughness = 1
+Bot1.Battlefield.Elf Warrior Token.Colors = Green
+Bot1.Battlefield.Elf Warrior Token.Types = Creature
+Bot1.Battlefield.Elf Warrior Token.Subtypes = Elf; Warrior
+Bot1.Battlefield.Count = 6
+Bot2.Battlefield.Count = 0

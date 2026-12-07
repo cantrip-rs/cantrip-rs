@@ -1,0 +1,76 @@
+# Flourishing Defenses: "a -1/-1 counter is put on a creature" (CR 122.6, 603.10): the permanent must be a creature as the counter is put.
+# Bot1's Gnarlbark Elm enters with two -1/-1 counters (two triggers, both declined), then Swift Reconfiguration makes it a Vehicle
+# artifact that is no longer a creature, and Tezzeret's Gambit proliferates a third -1/-1 counter onto it: no trigger: the stack is
+# empty after the Gambit resolves and no Elf Warrior exists. (Swift Reconfiguration {W} is paid by Mox Pearl.)
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Flourishing Defenses
+Gnarlbark Elm
+Swift Reconfiguration
+Tezzeret's Gambit
+Mox Emerald
+Mox Pearl
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flourishing Defenses.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gnarlbark Elm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Flourishing Defenses; Flourishing Defenses)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gnarlbark Elm.Counters.MinusOneMinusOne = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Gnarlbark Elm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tezzeret's Gambit.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Gnarlbark Elm)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Gnarlbark Elm.Counters.MinusOneMinusOne = 3
+
+[Expect]
+Bot1.Battlefield.Gnarlbark Elm.Counters.MinusOneMinusOne = 3
+Bot1.Battlefield.Gnarlbark Elm.Types = Artifact
+Bot1.Battlefield.Elf Warrior Token = (absent)

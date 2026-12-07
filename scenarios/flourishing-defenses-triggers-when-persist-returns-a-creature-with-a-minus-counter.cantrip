@@ -1,0 +1,75 @@
+# Flourishing Defenses: a creature entering with a -1/-1 counter triggers it (CR 122.6, 603.2c; the 2008-05-01 ruling "This includes when
+# a creature returns to the battlefield as a result of persist"). Bot1 casts it on turn 1; Bot2's Kitchen Finks (persist) dies to Lightning
+# Bolt on turn 3 and returns with a -1/-1 counter: two triggers wait (the Finks's life gain and ours), and Bot1 accepts and gets one Elf Warrior token. The first Finks's
+# arrival (turn 2) had no counter and made no token: only the one token exists.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Flourishing Defenses
+Mox Ruby
+Lightning Bolt
+Island
+Island x13
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Kitchen Finks
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flourishing Defenses.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Kitchen Finks.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Elf Warrior Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Kitchen Finks)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Kitchen Finks.Counters.MinusOneMinusOne = 1
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Elf Warrior Token.Power = 1
+Bot2.Battlefield.Kitchen Finks.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Kitchen Finks.Power = 2

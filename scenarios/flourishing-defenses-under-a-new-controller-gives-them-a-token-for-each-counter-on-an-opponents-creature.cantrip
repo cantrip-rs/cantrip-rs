@@ -1,0 +1,103 @@
+# Flourishing Defenses: "Whenever a -1/-1 counter is put on a creature, you may create a 1/1 green Elf Warrior creature token"
+# (CR 603.2c, 122.6, 109.5, 701.7a). Bot2 casts it; on turn 3 Bot1 takes it with Rules of Acquisition, so "you" is Bot1, who controls
+# it and does not own it. On turn 4 Bot2's Dockworker Drone enters with a +1/+1 counter: not a -1/-1 counter, no trigger for anyone.
+# On turn 5 Bot1's Blight Rot puts four -1/-1 counters on that Drone (Bot2's creature, not Bot1's): four triggers, Bot1 accepts two and
+# declines two, so Bot1 gets two Elf Warriors and Bot2, the owner, none (the Drone dies, but the counters were put).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Rules of Acquisition
+Blight Rot
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Flourishing Defenses
+Mox Jet
+Mox Pearl
+Dockworker Drone
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Flourishing Defenses.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rules of Acquisition.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Flourishing Defenses)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flourishing Defenses.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Dockworker Drone.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blight Rot.Cast(Bot2.Battlefield.Dockworker Drone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Flourishing Defenses; Flourishing Defenses; Flourishing Defenses; Flourishing Defenses)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Dockworker Drone = (absent)
+Bot1.Battlefield.Elf Warrior Token#1.Power = 1
+Bot1.Battlefield.Elf Warrior Token#2.Power = 1
+Bot1.Battlefield.Count = 8
+Bot2.Battlefield.Count = 4
