@@ -1,0 +1,52 @@
+# Unearth's "exile it at the beginning of the next end step" is a delayed triggered ability the unearth ability made, so it is
+# controlled by the player who controlled that ability as it resolved (CR 603.7e, 702.84a), whoever controls the creature by
+# then. Dregscape Zombie, discarded to Faithless Looting and unearthed, is handed to Bot2 with Harmless Offering; at the end
+# step the trigger is Bot1's, and it still exiles the Zombie from under Bot2's control.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Dregscape Zombie
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Harmless Offering
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Dregscape Zombie; Island)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Dregscape Zombie.Activate(Ability: Unearth)
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Dregscape Zombie)
+Bot1.Pass
+[Bot1.End]
+? Stack = Dregscape Zombie
+? Stack.Dregscape Zombie.Controller = Bot1
+? Bot2.Battlefield = Dregscape Zombie
+
+[Expect]
+Exile = Dregscape Zombie
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Harmless Offering; Faithless Looting; Island

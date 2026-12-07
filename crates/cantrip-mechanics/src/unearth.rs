@@ -22,7 +22,7 @@ fn unearth(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let this = g.obj(returned).card;
     g.delayed_trigger(
         DelayedWhen::Step { step: Step::End, on_turn_of: None },
-        returned,
+        card,
         item.controller,
         AbilityRef::delayed(this, 0),
         Target::Object(returned),
