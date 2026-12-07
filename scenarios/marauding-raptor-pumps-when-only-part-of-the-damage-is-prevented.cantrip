@@ -1,0 +1,54 @@
+# Marauding Raptor's pump needs a Dinosaur dealt damage, not all 2 of it (CR 120.3, 615.7): on turn 3 Bot1's Frenzied Raptor, a
+# 4/2 Dinosaur, enters, and with the trigger on the stack Bot1 casts Heal on it, preventing the next 1 damage. The trigger's
+# 2 damage is cut to 1: the Frenzied Raptor is dealt 1 and lives, and the Marauding Raptor is a 4/3 until end of turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Marauding Raptor
+Frenzied Raptor
+Heal
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marauding Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heal.Cast(Bot1.Battlefield.Frenzied Raptor)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Frenzied Raptor.Damage = 1
+? Bot1.Battlefield.Marauding Raptor.Power = 4
+? Bot1.Battlefield.Marauding Raptor.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Frenzied Raptor.Damage = 1
+Bot1.Battlefield.Marauding Raptor.Power = 4
+Bot1.Graveyard = Heal

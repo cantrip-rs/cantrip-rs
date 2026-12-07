@@ -1,0 +1,71 @@
+# Marauding Raptor's "If a Dinosaur is dealt damage this way" reads whoever was actually dealt the damage (CR 120.3, 614.6,
+# 614.9): redirected damage is still the Raptor's, dealt by its instruction. Bot1's Arcane Adaptation names Dinosaur, so
+# its Ancient Adamantoise is a Turtle Dinosaur, and the Adamantoise has all damage that would be dealt to Bot1's other
+# permanents dealt to it instead. On turn 5 Frenzied Raptor enters; the 2 damage the Marauding Raptor would deal it is dealt
+# to the Adamantoise, a Dinosaur, so the Marauding Raptor gets +2/+0 until end of turn: a 4/3, with the Frenzied Raptor
+# undamaged.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Show and Tell
+Ancient Adamantoise
+Arcane Adaptation
+Marauding Raptor
+Frenzied Raptor
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ancient Adamantoise)
+Bot2.Choose()
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+? Bot1.Battlefield.Ancient Adamantoise.Subtypes = Dinosaur; Turtle
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marauding Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ancient Adamantoise.Damage = 2
+? Bot1.Battlefield.Frenzied Raptor.Damage = 0
+? Bot1.Battlefield.Marauding Raptor.Power = 4
+
+[Expect]
+Bot1.Battlefield.Ancient Adamantoise.Damage = 2
+Bot1.Battlefield.Frenzied Raptor.Damage = 0
+Bot1.Battlefield.Marauding Raptor.Toughness = 3

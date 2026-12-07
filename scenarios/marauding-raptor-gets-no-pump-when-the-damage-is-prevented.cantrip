@@ -1,0 +1,52 @@
+# Marauding Raptor's pump needs the Dinosaur to be dealt damage (CR 120.3, 615.1): on turn 3 Bot1's Surge of Salvation prevents
+# all damage red and/or black sources would deal to its creatures this turn, the Raptor (red) a source of it. Frenzied Raptor, a
+# Dinosaur, enters and is dealt no damage, so it lives, undamaged, and the Marauding Raptor stays a 2/3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Marauding Raptor
+Frenzied Raptor
+Surge of Salvation
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marauding Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Surge of Salvation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frenzied Raptor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Frenzied Raptor.Damage = 0
+? Bot1.Battlefield.Marauding Raptor.Power = 2
+
+[Expect]
+Bot1.Battlefield.Frenzied Raptor.Damage = 0
+Bot1.Battlefield.Marauding Raptor.Power = 2
+Bot1.Battlefield.Marauding Raptor.Toughness = 3

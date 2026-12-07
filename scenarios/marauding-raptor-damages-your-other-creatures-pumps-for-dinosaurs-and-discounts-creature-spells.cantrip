@@ -1,0 +1,110 @@
+# Marauding Raptor {1}{R} 2/3: "Creature spells you cast cost {1} less to cast. Whenever another creature you control enters, this
+# creature deals 2 damage to it. If a Dinosaur is dealt damage this way, this creature gets +2/+0 until end of turn." (CR 601.2f, 120.3)
+# T1: Bot1's Raptor itself costs the full {R} plus generic: short with the Jet and Emerald tapped (no red), and its own
+#     entering deals it no damage.
+# T2: Bot2's Grizzly Bears {1}{G} get no discount (short with one Mox) and, a creature an opponent of the Raptor's controller
+#     controls, take no damage.
+# T3: Hill Giant {3}{R} costs {2}{R}: the Ruby, Jet and Emerald pay it exactly (the untapped Sapphire stays untapped, the pool is empty).
+#     The Giant, no Dinosaur, takes 2 damage and the Raptor stays 2/3.
+# T5: Looming Altisaur {3}{W} (a 1/7 Dinosaur) costs {2}{W}: the reduction takes no coloured mana, so four Moxen without white are
+#     short. It takes 2 damage and the Raptor is a 4/3 until end of turn; on Bot2's turn 6 the +2/+0 is gone, the damage worn off.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Marauding Raptor
+Hill Giant
+Mox Pearl
+Looming Altisaur
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Marauding Raptor.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Marauding Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Marauding Raptor.Damage = 0
+? Bot1.Battlefield.Marauding Raptor.Power = 2
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+! Bot2.Hand.Grizzly Bears.Cast(Mana: short)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Grizzly Bears.Damage = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Damage = 2
+? Bot1.Battlefield.Marauding Raptor.Power = 2
+? Bot1.Battlefield.Marauding Raptor.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Looming Altisaur.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Looming Altisaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Looming Altisaur.Damage = 2
+? Bot1.Battlefield.Marauding Raptor.Power = 4
+? Bot1.Battlefield.Marauding Raptor.Toughness = 3
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Marauding Raptor.Power = 2
+? Bot1.Battlefield.Looming Altisaur.Damage = 0
+
+[Expect]
+Bot1.Battlefield.Marauding Raptor.Power = 2
+Bot1.Battlefield.Marauding Raptor.Toughness = 3
+Bot1.Battlefield.Hill Giant.Damage = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2

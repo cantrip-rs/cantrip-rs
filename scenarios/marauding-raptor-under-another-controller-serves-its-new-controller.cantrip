@@ -1,0 +1,70 @@
+# Marauding Raptor under another controller (CR 109.5, 611.2): Bot1 casts it, then Bot2's Act of Treason takes it for the turn.
+# "Creature spells you cast" and "another creature you control" now read Bot2: Bot2's Frenzied Raptor {2}{R} costs {1}{R}
+# (Mountain and Pearl pay it, the pool is empty), is dealt 2 damage and dies, and the Raptor is a 4/3 until end of turn.
+# (The Act itself, a sorcery, takes {2}{R} in full: Ruby, Jet and Emerald.)
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Marauding Raptor
+Mountain x22
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Act of Treason
+Frenzied Raptor
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marauding Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Marauding Raptor)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Marauding Raptor.Power = 2
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Frenzied Raptor.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Frenzied Raptor; Act of Treason
+? Bot2.Battlefield.Marauding Raptor.Power = 4
+? Bot2.Battlefield.Marauding Raptor.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Marauding Raptor.Power = 4
+Bot2.Battlefield.Marauding Raptor.Toughness = 3

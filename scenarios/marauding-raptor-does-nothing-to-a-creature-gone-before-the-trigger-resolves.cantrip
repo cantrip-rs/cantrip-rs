@@ -1,0 +1,53 @@
+# Marauding Raptor's trigger finds its creature gone (CR 400.7): Bot1's Frenzied Raptor, a Dinosaur, enters on turn 3 and
+# Bot2 answers the trigger with Lightning Bolt on it. The Frenzied Raptor is dead before the trigger resolves, no damage is
+# dealt to it, and so the Marauding Raptor does not get +2/+0 and stays a 2/3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Marauding Raptor
+Frenzied Raptor
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Marauding Raptor.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marauding Raptor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Frenzied Raptor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Frenzied Raptor
+? Bot1.Battlefield.Marauding Raptor.Power = 2
+? Bot1.Battlefield.Marauding Raptor.Damage = 0
+
+[Expect]
+Bot1.Battlefield.Marauding Raptor.Power = 2
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,60 @@
+# Marauding Raptor's pump needs a Dinosaur to be dealt the damage (CR 120.3, 614.9): Bot1's Ancient Adamantoise, a Turtle,
+# has all damage that would be dealt to Bot1's other permanents dealt to it instead. On turn 3 Frenzied Raptor, a Dinosaur,
+# enters; the 2 damage the Marauding Raptor would deal it is dealt to the Adamantoise, so no Dinosaur is dealt damage this
+# way: the Frenzied Raptor is undamaged and the Marauding Raptor stays a 2/3.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Show and Tell
+Ancient Adamantoise
+Mox Ruby
+Mox Jet
+Marauding Raptor
+Frenzied Raptor
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ancient Adamantoise)
+Bot2.Choose()
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marauding Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Ancient Adamantoise; Marauding Raptor; Mox Jet; Mox Ruby; Mox Sapphire
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ancient Adamantoise.Damage = 2
+? Bot1.Battlefield.Frenzied Raptor.Damage = 0
+? Bot1.Battlefield.Marauding Raptor.Power = 2
+
+[Expect]
+Bot1.Battlefield.Ancient Adamantoise.Damage = 2
+Bot1.Battlefield.Frenzied Raptor.Damage = 0
+Bot1.Battlefield.Marauding Raptor.Power = 2
+Bot1.Battlefield.Marauding Raptor.Toughness = 3

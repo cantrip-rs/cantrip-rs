@@ -1,0 +1,69 @@
+# Marauding Raptor's "If a Dinosaur is dealt damage this way" names a creature type of its own text (CR 612.1, 612.2): Bot1's
+# Artificial Evolution changes Dinosaur to Thopter in the Raptor's text. Its type line is a Thopter now. Ornithopter (a Thopter)
+# is dealt 2 damage and the Raptor is a 4/3 until end of turn; on turn 3 Frenzied Raptor, a Dinosaur, is dealt 2 damage and
+# the Raptor stays 2/3 - the Dinosaur it names no longer matters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Marauding Raptor
+Artificial Evolution
+Ornithopter
+Frenzied Raptor
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marauding Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Artificial Evolution.Cast(Marauding Raptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Thopter)
+? Bot1.Battlefield.Marauding Raptor.Subtypes = Thopter
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Marauding Raptor.Power = 4
+? Bot1.Battlefield.Marauding Raptor.Toughness = 3
+? Bot1.Graveyard = Ornithopter; Artificial Evolution
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frenzied Raptor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Frenzied Raptor; Ornithopter; Artificial Evolution
+? Bot1.Battlefield.Marauding Raptor.Power = 2
+
+[Expect]
+Bot1.Battlefield.Marauding Raptor.Subtypes = Thopter
+Bot1.Battlefield.Marauding Raptor.Power = 2
+Bot1.Battlefield.Marauding Raptor.Toughness = 3
