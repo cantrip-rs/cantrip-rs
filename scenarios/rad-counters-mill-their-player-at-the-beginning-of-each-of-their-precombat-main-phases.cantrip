@@ -1,0 +1,76 @@
+# Rad counters (CR 122.1i, 728.1). Bot1's Contaminated Drink (X = 3) gives Bot1 two rad counters in its first main phase,
+# which has begun already: nothing triggers that turn. Bot2 has none: nothing triggers in Bot2's precombat main phase.
+# At the beginning of Bot1's next precombat main phase - not its upkeep or draw step - the rules' own ability triggers,
+# with no source, controlled by Bot1, the active player. It mills Bot1 two cards, exactly as many as Bot1 has rad
+# counters: Grizzly Bears, a nonland card, and Plains, a land, which counts for nothing - so Bot1 loses 1 life and removes
+# one rad counter. Two turns later the one counter left mills Ornithopter, a nonland card: the last counter comes off with
+# a life, and on Bot1's turn after that nothing triggers.
+
+[Bot1 Deck]
+Contaminated Drink
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island x3
+Island x3
+Island
+Grizzly Bears
+Plains
+Island
+Ornithopter
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 3)
+[T1 Bot1.Main2]
+? Bot1.Rad = 2
+? Bot1.Life = 20
+? Bot1.Graveyard = Contaminated Drink; Black Lotus
+[T2 Bot2.Main1]
+? Stack.Count = 0
+? Bot2.Rad = (absent)
+? Bot2.Graveyard.Count = 0
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Stack = (rules)
+? Stack.(rules).Controller = Bot1
+? Bot1.Rad = 2
+? Bot1.Library.Top = Grizzly Bears
+[T3 Bot1.Main2]
+? Stack.Count = 0
+? Bot1.Graveyard = Plains; Grizzly Bears; Contaminated Drink; Black Lotus
+? Bot1.Library.Top = Island
+? Bot1.Life = 19
+? Bot1.Rad = 1
+? Bot2.Life = 20
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+? Stack = (rules)
+[T5 Bot1.Main2]
+? Bot1.Graveyard = Ornithopter; Plains; Grizzly Bears; Contaminated Drink; Black Lotus
+? Bot1.Life = 18
+? Bot1.Rad = (absent)
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Rad = (absent)
+Bot1.Graveyard = Ornithopter; Plains; Grizzly Bears; Contaminated Drink; Black Lotus
+Bot2.Life = 20
+Bot2.Library.Count = 20

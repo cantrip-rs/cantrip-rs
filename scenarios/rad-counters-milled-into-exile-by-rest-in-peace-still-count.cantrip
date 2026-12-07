@@ -1,0 +1,48 @@
+# The cards rad counters mill are counted where the mill put them (CR 701.17c): with Bot2's Rest in Peace on the battlefield
+# the two cards Bot1 mills - Grizzly Bears and a Plains - are exiled instead of put into the graveyard, and they are still
+# milled: Grizzly Bears, a nonland card, costs Bot1 1 life and one of its two rad counters (CR 728.1).
+
+[Bot1 Deck]
+Contaminated Drink
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island x3
+Island x3
+Island
+Grizzly Bears
+Plains
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Rest in Peace
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 3)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Rest in Peace.Cast
+[T2 Bot2.Main2]
+? Bot2.Battlefield = Plains; Mox Pearl; Rest in Peace
+? Bot1.Rad = 2
+[T3 Bot1.Main1]
+? Stack = (rules)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Exile = Contaminated Drink; Black Lotus; Grizzly Bears; Plains
+Bot1.Life = 19
+Bot1.Rad = 1

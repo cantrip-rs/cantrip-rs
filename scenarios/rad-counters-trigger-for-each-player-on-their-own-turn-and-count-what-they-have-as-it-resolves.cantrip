@@ -1,0 +1,86 @@
+# Two players with rad counters (CR 728.1): each one's ability triggers only at the beginning of their own precombat main
+# phase, controlled by them, the active player. Bot1 drinks Contaminated Drink (X = 1) for one rad counter; Bot2 drinks its
+# own in its first main phase, which has begun, so nothing triggers for Bot2 that turn. In Bot1's next precombat main phase
+# one ability triggers, Bot1's - none for Bot2's counter. In response Bot1 drinks another (X = 2), for a second counter:
+# no second trigger, and the ability counts the counters as it resolves, milling two, Grizzly Bears and Ornithopter, both
+# nonland - 2 life and both counters. Bot2's counter mills Bot2 in Bot2's next precombat main phase.
+
+[Bot1 Deck]
+Contaminated Drink
+Contaminated Drink
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island
+Island
+Island
+Island x2
+Grizzly Bears
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Contaminated Drink
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest x3
+Forest
+Forest
+Forest
+Grizzly Bears
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 1)
+[T1 Bot1.Main2]
+? Bot1.Rad = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Contaminated Drink.Cast(X: 1)
+[T2 Bot2.Main2]
+? Bot2.Rad = 1
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Stack = (rules)
+? Stack.(rules).Controller = Bot1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 2)
+Bot1.Pass
+? Stack = Contaminated Drink; (rules)
+Bot2.Pass
+? Bot1.Rad = 2
+? Stack = (rules)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+? Bot1.Graveyard = Ornithopter; Grizzly Bears; Contaminated Drink; Contaminated Drink
+? Bot1.Life = 18
+? Bot1.Rad = (absent)
+? Bot2.Rad = 1
+? Bot2.Graveyard = Contaminated Drink
+[T4 Bot2.Main1]
+? Stack = (rules)
+? Stack.(rules).Controller = Bot2
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Contaminated Drink
+Bot2.Life = 19
+Bot2.Rad = (absent)
+Bot1.Life = 18

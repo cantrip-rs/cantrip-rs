@@ -1,0 +1,52 @@
+# Rad counters' ability mills through the rules' mill (CR 701.17, 728.1), so Bot2's The Water Crystal makes it "that many
+# cards plus four" (CR 614.1a): Bot1, with two rad counters, mills six. Every card milled this way counts: four of them are
+# nonland cards, so Bot1 loses 4 life - and removes one rad counter for each, as many as it has: both.
+
+[Bot1 Deck]
+Contaminated Drink
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island x3
+Island x3
+Island
+Grizzly Bears
+Ornithopter
+Plains
+Memnite
+Plains
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+The Water Crystal
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 3)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.The Water Crystal.Cast
+[T2 Bot2.Main2]
+? Bot2.Battlefield = Mox Sapphire; The Water Crystal
+? Bot1.Rad = 2
+[T3 Bot1.Main1]
+? Stack = (rules)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Llanowar Elves; Plains; Memnite; Plains; Ornithopter; Grizzly Bears; Contaminated Drink; Black Lotus
+Bot1.Library.Top = Island
+Bot1.Life = 16
+Bot1.Rad = (absent)

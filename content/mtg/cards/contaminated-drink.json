@@ -1,0 +1,6 @@
+{
+  "name": "Contaminated Drink",
+  "manaCost": "{X}{U}{B}",
+  "type": "Instant",
+  "oracleText": "Draw X cards, then you get half X rad counters, rounded up."
+}

@@ -1,0 +1,47 @@
+# Rad counters are counters a player has (CR 122.1i), so proliferate gives a player with one another (CR 701.34a; the
+# ruling): Bot1's one rad counter from Contaminated Drink (X = 1) becomes two when Bot1's land enters under Evolution Sage,
+# and Bot1's next precombat main phase mills two cards.
+
+[Bot1 Deck]
+Contaminated Drink
+Evolution Sage
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Island
+Island
+Island
+Grizzly Bears
+Plains
+Island x10
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 1)
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Evolution Sage.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+? Bot1.Rad = 1
+Bot1.Target(Bot1)
+[T1 Bot1.Main2]
+? Bot1.Rad = 2
+[T3 Bot1.Main1]
+? Stack = (rules)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Plains; Grizzly Bears; Black Lotus; Contaminated Drink
+Bot1.Life = 19
+Bot1.Rad = 1

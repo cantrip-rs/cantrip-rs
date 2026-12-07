@@ -1,0 +1,47 @@
+# The mill of rad counters is a mill (CR 701.17, 728.1) that what watches a library see: Bot1's one rad counter mills a
+# Plains, and Hedge Shredder's "whenever one or more land cards are put into your graveyard from your library" puts it onto
+# the battlefield tapped. A land milled is no nonland card: Bot1 loses no life and keeps its rad counter.
+
+[Bot1 Deck]
+Contaminated Drink
+Hedge Shredder
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Island
+Plains
+Island x10
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 1)
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hedge Shredder.Cast
+[T1 Bot1.Main2]
+? Bot1.Rad = 1
+? Bot1.Battlefield = Hedge Shredder; Mox Sapphire; Mox Jet; Mox Ruby; Mox Emerald
+[T3 Bot1.Main1]
+? Stack = (rules)
+? Bot1.Library.Top = Plains
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Graveyard = Black Lotus; Contaminated Drink
+Bot1.Life = 20
+Bot1.Rad = 1

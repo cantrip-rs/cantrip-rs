@@ -1,0 +1,46 @@
+# A player with more rad counters than cards in their library mills as many as they can (CR 701.17b, 728.1: the ruling).
+# Contaminated Drink with X = 5 draws five and gives Bot1 three rad counters (half of five, rounded up). At the beginning
+# of Bot1's next precombat main phase only two cards are left: Mox Pearl, a nonland artifact, and Dryad Arbor, a land
+# creature card - a land, which counts for nothing. Bot1 loses 1 life and removes one of the three counters.
+
+[Bot1 Deck]
+Contaminated Drink
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Island x5
+Island
+Mox Pearl
+Dryad Arbor
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Contaminated Drink.Cast(X: 5)
+[T1 Bot1.Main2]
+? Bot1.Hand.Count = 6
+? Bot1.Rad = 3
+[T3 Bot1.Main1]
+? Stack = (rules)
+? Bot1.Library = Mox Pearl; Dryad Arbor
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 0
+Bot1.Graveyard = Dryad Arbor; Mox Pearl; Contaminated Drink; Black Lotus
+Bot1.Life = 19
+Bot1.Rad = 2
