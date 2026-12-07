@@ -1,0 +1,78 @@
+# Rocket-Powered Goblin Glider: "When this Equipment enters, if it was cast from your graveyard, attach it to target creature you
+# control." Bot1 casts it from its own graveyard for mayhem, and its trigger targets Grizzly Bears. Bot2 copies the trigger with
+# Return the Favor and aims the copy at its own Ornithopter. The copy is Bot2's (CR 707.10), and its intervening "if" is asked
+# again as it resolves (CR 603.4) with "your" meaning Bot2 (CR 109.5): the Glider was not cast from Bot2's graveyard, so the copy
+# does nothing and the Glider is never attached to the Ornithopter. Bot1's own trigger then attaches it to the Bears.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Rocket-Powered Goblin Glider
+Mox Pearl
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Return the Favor
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Rocket-Powered Goblin Glider; Island)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Rocket-Powered Goblin Glider.Cast(Ability: Mayhem)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Return the Favor.Cast
+Bot2.Modes(Copy target)
+Bot2.Target(Stack.Rocket-Powered Goblin Glider)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Ornithopter.Power = 0
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Rocket-Powered Goblin Glider.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Graveyard = Return the Favor; Black Lotus
