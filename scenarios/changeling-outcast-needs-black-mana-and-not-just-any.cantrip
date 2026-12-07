@@ -1,0 +1,28 @@
+# Changeling Outcast costs {B}: with only an Island's blue mana it is not offered (Mana: short), and with a Swamp too, on
+# turn 3, the same cast is offered and paid exactly - the pool is empty right after.
+
+[Bot1 Deck]
+Island
+Swamp
+Changeling Outcast
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Changeling Outcast.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Changeling Outcast.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Changeling Outcast.Power = 1
+Bot1.Battlefield.Changeling Outcast.Keywords = CantBeBlocked; CantBlock; Changeling

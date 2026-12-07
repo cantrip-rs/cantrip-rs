@@ -1,0 +1,36 @@
+# Changeling Outcast: "This creature can't block". Bot2's Llanowar Elves attacks on turn 4; Bot1's untapped Outcast may not
+# block it (CR 509.1b), while Bot1's own Ornithopter, the positive control, may: the Elves deal their 1 damage to the
+# Ornithopter, none to Bot1 and none to the Outcast.
+
+[Bot1 Deck]
+Swamp
+Changeling Outcast
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+! Bot1.Block(Changeling Outcast > Llanowar Elves)
+Bot1.Block(Ornithopter > Llanowar Elves)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Changeling Outcast.Damage = 0

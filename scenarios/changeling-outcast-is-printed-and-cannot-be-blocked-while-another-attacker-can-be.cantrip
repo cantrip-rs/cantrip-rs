@@ -1,0 +1,41 @@
+# Changeling Outcast, {B} 1/1 Shapeshifter: cast with exactly one Swamp (pool empty after), its printed characteristics and
+# every creature type (CR 702.73a). On turn 3 it attacks beside Bot1's Ornithopter; Bot2's untapped Ornithopter may not
+# block the Outcast (CR 509.1b) but may block Bot1's Ornithopter, so the restriction is the Outcast's alone: only the
+# Outcast's 1 damage reaches Bot2.
+
+[Bot1 Deck]
+Swamp
+Changeling Outcast
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Changeling Outcast.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T2 Bot2.End]
+? Bot1.Battlefield.Changeling Outcast.Power = 1
+? Bot1.Battlefield.Changeling Outcast.Toughness = 1
+? Bot1.Battlefield.Changeling Outcast.Colors = Black
+? Bot1.Battlefield.Changeling Outcast.Types = Creature
+? Bot1.Battlefield.Changeling Outcast.Subtypes = (every creature type)
+[T3 Bot1.Attackers]
+Bot1.Attack(Changeling Outcast > Bot2; Ornithopter > Bot2)
+! Bot2.Block(Ornithopter > Changeling Outcast)
+Bot2.Block(Ornithopter > Ornithopter)
+[Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot2.Battlefield.Ornithopter.Damage = 0

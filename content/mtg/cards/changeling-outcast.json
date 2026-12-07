@@ -1,0 +1,12 @@
+{
+  "name": "Changeling Outcast",
+  "manaCost": "{B}",
+  "type": "Creature — Shapeshifter",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Changeling (This card is every creature type.)\nThis creature can't block and can't be blocked.",
+  "keywords": [
+    "Changeling",
+    "CantBeBlocked"
+  ]
+}
