@@ -1,0 +1,88 @@
+# Seraph Sanctuary: played as a land (the land drop is used) it gains its controller 1 life when it enters (21), and taps for
+# exactly one {C}. A non-Angel Mox Jet entering puts nothing on the stack. Bot1's Segovian Angel entering gains 1 (22). Bot2's
+# own Sanctuary and Angel gain Bot2 alone: Bot1's Sanctuary ignores Bot2's Angel ("you control") and Bot2's ignores Bot1's.
+# On turn 3 a second Sanctuary gains only its own 1 (23: the first is not an Angel and not "this land"), then one Angel
+# entering triggers each of the two Sanctuaries: 25 (CR 603.2, 603.3b). Rules: 603.6a, 119.3, 305.2.
+
+[Bot1 Deck]
+Mox Pearl
+Seraph Sanctuary
+Plains
+Mox Jet
+Segovian Angel
+Segovian Angel
+Seraph Sanctuary
+Plains x13
+
+[Bot2 Deck]
+Mox Pearl
+Seraph Sanctuary
+Segovian Angel
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Seraph Sanctuary.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+! Bot1.Hand.Plains.Play
+Bot1.Battlefield.Seraph Sanctuary.Activate
+? Bot1.Mana = {C}
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Segovian Angel.Cast
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Seraph Sanctuary.Play
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 21
+? Bot1.Life = 22
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Segovian Angel.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 22
+? Bot1.Life = 22
+[T3 Bot1.Main1]
+Bot1.Hand.Seraph Sanctuary.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Segovian Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Seraph Sanctuary; Seraph Sanctuary)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 25
+Bot2.Life = 22

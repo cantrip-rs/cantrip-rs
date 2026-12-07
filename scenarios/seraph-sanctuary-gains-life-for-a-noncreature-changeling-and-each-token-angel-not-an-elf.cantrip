@@ -1,0 +1,70 @@
+# Seraph Sanctuary: "Whenever an Angel you control enters" says nothing of creatures, so Firdoch Core (a noncreature artifact
+# with changeling, every creature type, CR 702.73a) entering gains 1 (22); a Llanowar Elves (an Elf) puts nothing on the stack.
+# Then Arcane Adaptation makes each creature of Bot1's an Angel in addition: Lingering Souls' two Spirit tokens enter at once,
+# each an Angel, and each triggers the Sanctuary (CR 603.2c): 24. Rules: 603.6a, 205.3m.
+
+[Bot1 Deck]
+Seraph Sanctuary
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Firdoch Core
+Arcane Adaptation
+Lingering Souls
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Seraph Sanctuary.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T3 Bot1.Main1]
+Bot1.Battlefield.Seraph Sanctuary.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: {T}; Color: U)
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot1.Modes(Angel)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Seraph Sanctuary.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: {T}; Color: W)
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Seraph Sanctuary; Seraph Sanctuary)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact

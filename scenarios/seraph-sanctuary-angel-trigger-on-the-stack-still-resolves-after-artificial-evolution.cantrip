@@ -1,0 +1,58 @@
+# Segovian Angel enters and Seraph Sanctuary's Angel trigger is on the stack. In response Artificial Evolution replaces Angel
+# with Elf in the Sanctuary's text: the trigger is already on the stack, so it still resolves (CR 113.7a) and gains 1 (22), the
+# life still 21 while it waits. A Llanowar Elves entering afterwards triggers the changed text (CR 612.1): 23.
+
+[Bot1 Deck]
+Seraph Sanctuary
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Artificial Evolution
+Llanowar Elves
+Segovian Angel
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Seraph Sanctuary.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Segovian Angel.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Artificial Evolution.Cast(Seraph Sanctuary)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Seraph Sanctuary.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+Bot1.Modes(Elf)
+? Stack.Count = 1
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23

@@ -1,0 +1,5 @@
+{
+  "name": "Seraph Sanctuary",
+  "type": "Land",
+  "oracleText": "When this land enters, you gain 1 life.\nWhenever an Angel you control enters, you gain 1 life.\n{T}: Add {C}."
+}
