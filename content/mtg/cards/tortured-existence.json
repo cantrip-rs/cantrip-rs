@@ -1,0 +1,6 @@
+{
+  "name": "Tortured Existence",
+  "manaCost": "{B}",
+  "type": "Enchantment",
+  "oracleText": "{B}, Discard a creature card: Return target creature card from your graveyard to your hand."
+}
