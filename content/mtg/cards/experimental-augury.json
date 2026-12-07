@@ -1,0 +1,6 @@
+{
+  "name": "Experimental Augury",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Look at the top three cards of your library. Put one of them into your hand and the rest on the bottom of your library in any order. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+}

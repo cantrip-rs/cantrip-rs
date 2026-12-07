@@ -1,0 +1,32 @@
+# Experimental Augury with only two cards left in the library and no counter on any permanent or player: the two are
+# looked at (CR 609.3: as much as possible), exactly one (Ornithopter) goes to the hand and the other to the bottom, and
+# the proliferate has nothing to choose, so nothing is asked (! Bot1.Target, where a candidate would be offered) - the
+# spell still resolves into the graveyard (CR 701.34a, "any number" includes none; the instructions in order, CR 608.2c).
+
+[Bot1 Deck]
+Gleemox x2
+Experimental Augury
+Island x4
+Mox Jet
+Ornithopter
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Experimental Augury.Cast
+! Bot1.Arrange( | Mox Jet; Ornithopter)
+Bot1.Arrange(Ornithopter | Mox Jet)
+! Bot1.Target
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Experimental Augury
+Bot1.Hand = Island; Island; Island; Island; Ornithopter
+Bot1.Library = Mox Jet

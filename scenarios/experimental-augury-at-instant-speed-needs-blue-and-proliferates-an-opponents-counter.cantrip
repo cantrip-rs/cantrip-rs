@@ -1,0 +1,59 @@
+# Experimental Augury is an instant costing {1}{U}. Bot1 holds Mox Jet and Mox Ruby: no blue, so the cast is refused for
+# mana (Mox Sapphire still in hand); with Mox Sapphire it is offered. On Bot2's turn 2, once Bot2's Walking Ballista
+# (X=1, one +1/+1 counter) has resolved, Bot1 casts it at instant speed with Mox Sapphire and Mox Jet (exactly {1}{U}, the
+# pool empty after), takes Mox Ruby and bottoms the other two, and proliferates the opponent's Ballista to two counters
+# (CR 701.34a: any permanent with a counter, an opponent's included). Bot2's hand and library are not touched.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Experimental Augury
+Island x3
+Mox Ruby
+Ornithopter
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Walking Ballista
+Mountain x4
+Mountain x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Experimental Augury.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Experimental Augury.Cast
+? Bot1.Mana =
+? Turn = 2
+Bot1.Arrange(Mox Ruby | Ornithopter; Mox Jet)
+Bot1.Target(Walking Ballista)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Experimental Augury
+Bot1.Hand = Island; Island; Island; Mox Ruby
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot2.Hand.Count = 5
