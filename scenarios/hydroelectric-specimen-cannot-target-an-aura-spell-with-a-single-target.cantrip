@@ -1,0 +1,42 @@
+# The Specimen's trigger needs an instant or sorcery spell: Pacifism, an Aura spell with one target (Bot2's Ornithopter), is a
+# permanent spell, neither an instant nor a sorcery (CR 205.2a), and not a legal target for it, though it has a single target
+# (an Aura spell targets what it will enchant, CR 303.4a). The Specimen, flashed
+# in with Black Lotus's blue mana, finds no target and its trigger never goes on the stack (CR 603.3d): only Pacifism is on the
+# stack when the Specimen has resolved.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Pacifism
+Hydroelectric Specimen
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hydroelectric Specimen.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hydroelectric Specimen.Damage = 0

@@ -1,0 +1,51 @@
+# "You may change the target": the trigger's "you" is its controller, the player who controlled the Specimen as it entered
+# (CR 603.3a), not its owner. Bot2 Entombs its own Hydroelectric Specimen, then casts Lightning Bolt at Bot1. In response Bot1
+# casts Necromancy as though it had flash and puts the Specimen onto the battlefield under its control (CR 110.2); the
+# Specimen's enters trigger, Bot1's, targets the Bolt, and Bot1 is the one asked: it accepts, and the Bolt deals its 3 damage to
+# the Specimen. Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Necromancy
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Entomb
+Lightning Bolt
+Island x5
+Hydroelectric Specimen
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Hydroelectric Specimen)
+? Bot2.Graveyard = Entomb; Hydroelectric Specimen
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Necromancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Hydroelectric Specimen; Necromancy
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Hydroelectric Specimen.Damage = 3
+Bot2.Graveyard = Lightning Bolt; Entomb

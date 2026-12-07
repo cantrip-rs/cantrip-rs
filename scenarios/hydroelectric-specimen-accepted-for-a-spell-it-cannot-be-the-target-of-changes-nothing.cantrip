@@ -1,0 +1,44 @@
+# The Specimen's trigger may target an instant with a single target that the Specimen can't be the new target of (ruling
+# 2024-06-07: the target changes only if it is a legal target for that spell): Ancestral Recall targets a player, a creature
+# is not one. Bot1 accepts; nothing changes, and Bot2, the target, still draws three cards (7 + a draw for the turn, minus the
+# Mox and Ancestral Recall, plus 3 is 9).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Hydroelectric Specimen
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hydroelectric Specimen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Hand.Count = 9
+Bot2.Graveyard = Ancestral Recall
+Bot1.Battlefield.Hydroelectric Specimen.Damage = 0

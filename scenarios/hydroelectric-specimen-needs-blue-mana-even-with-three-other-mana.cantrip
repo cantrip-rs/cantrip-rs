@@ -1,0 +1,35 @@
+# Hydroelectric Specimen costs {2}{U} (CR 202.1): Mox Pearl, Mox Jet and Mox Ruby make three mana but none of it blue, so the
+# cast is refused. Mox Sapphire is not on the battlefield, so no untapped source could make the blue. Cast and tapped, it makes
+# the cast possible, the {U} paid with its mana.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Hydroelectric Specimen
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Hydroelectric Specimen.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hydroelectric Specimen.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hydroelectric Specimen.Types = Creature

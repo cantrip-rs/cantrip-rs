@@ -1,0 +1,42 @@
+# Hydroelectric Specimen's trigger needs an instant or sorcery spell with a single target (CR 115.1, 601.2c; ruling 2024-06-07: a spell
+# with multiple targets can't be targeted). On the stack are Zealous Guardian, a creature spell with no target, and Twin Bolt with two
+# targets (Bot1 and Bot2, 1 damage each): neither can be targeted, so the trigger has no target and is never put on the stack (CR 603.3d).
+# Only the two spells are on the stack after the Specimen resolves.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Black Lotus
+Zealous Guardian
+Twin Bolt
+Hydroelectric Specimen
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Zealous Guardian.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Twin Bolt.Cast
+Bot1.Divide(Bot1: 1; Bot2: 1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hydroelectric Specimen.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hydroelectric Specimen.Damage = 0

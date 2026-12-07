@@ -1,0 +1,51 @@
+# Hydroelectric Specimen, a 1/4 Weird creature with flash costing {2}{U} (CR 702.8a), is cast on Bot2's turn in response to
+# Lightning Bolt aimed at Bot1. Mox Sapphire, Mox Pearl and Mox Jet pay exactly {2}{U}.
+# Its enters trigger targets the Bolt, an instant with a single target; Bot1 accepts and the Bolt's target changes to the
+# Specimen (CR 115.7a): Bot1 keeps 20 life and the Specimen, with toughness 4, survives 3 damage. Bot2 is the Bolt's controller,
+# the spell is not Bot1's, and it is Bot1 who is asked.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Hydroelectric Specimen
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hydroelectric Specimen.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Hydroelectric Specimen.Damage = 3
+Bot1.Battlefield.Hydroelectric Specimen.Types = Creature
+Bot1.Battlefield.Hydroelectric Specimen.Subtypes = Weird
+Bot1.Battlefield.Hydroelectric Specimen.Power = 1
+Bot1.Battlefield.Hydroelectric Specimen.Toughness = 4
+Bot1.Battlefield.Hydroelectric Specimen.Keywords = Flash

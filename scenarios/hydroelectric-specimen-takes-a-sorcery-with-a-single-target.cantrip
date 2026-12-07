@@ -1,0 +1,41 @@
+# "Instant or sorcery spell": a sorcery counts as much as an instant (CR 205.2a). Bot1's Firebolt, a sorcery aimed at Bot2,
+# is the only legal target for the Specimen's trigger, flashed in while Firebolt is on the stack with Mox Ruby, Mox Sapphire,
+# Mox Pearl and Mox Jet paying for both. Bot1 accepts and Firebolt's 2 damage lands on the Specimen: Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Firebolt
+Hydroelectric Specimen
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firebolt.Cast(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hydroelectric Specimen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Hydroelectric Specimen.Damage = 2
+Bot1.Graveyard = Firebolt

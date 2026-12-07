@@ -1,0 +1,39 @@
+# "Target instant or sorcery spell with a single target" (CR 601.2c: the number of targets is fixed as it is cast): Bot1's own Twin Bolt, cast with one target (Bot2), is such a
+# spell, though the card allows two. In response Bot1 flashes in Hydroelectric Specimen with Black Lotus's red mana and the rest
+# paying exactly {2}{U}; it accepts, and the 2 damage meant for Bot2 is dealt to the Specimen, a creature, instead: Bot2 stays
+# at 20 and the Specimen, a 1/4, has 2 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Twin Bolt
+Hydroelectric Specimen
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Twin Bolt.Cast
+Bot1.Divide(Bot2: 2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hydroelectric Specimen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Hydroelectric Specimen.Damage = 2
+Bot1.Graveyard = Twin Bolt; Black Lotus
