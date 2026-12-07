@@ -1,0 +1,11 @@
+{
+  "name": "Thrakkus the Butcher",
+  "manaCost": "{3}{R}{G}",
+  "type": "Legendary Creature — Dragon Peasant",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Trample\nWhenever Thrakkus attacks, double the power of each Dragon you control until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

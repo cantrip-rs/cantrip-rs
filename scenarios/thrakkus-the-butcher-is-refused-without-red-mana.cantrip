@@ -1,0 +1,37 @@
+# Thrakkus the Butcher costs {3}{R}{G}: five mana from Moxen of green, white, blue and black only (two Mox Pearls) is
+# five mana but no {R}, so the cast is refused for mana (offered with mana to spare, by the harness), never for timing -
+# it is turn 1, first main phase, empty stack.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Thrakkus the Butcher
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{W}{U}{B}{G}
+! Bot1.Hand.Thrakkus the Butcher.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Thrakkus the Butcher = (absent)

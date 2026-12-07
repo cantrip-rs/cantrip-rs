@@ -1,0 +1,63 @@
+# Thrakkus the Butcher doubles each Dragon's power as it is when the ability resolves (its ruling, CR 701.10b, 608.2h), a
+# negative power doubling down (CR 701.10c: -X/-0), and each resolution reads it anew. Isshin, Two Heavens as One makes
+# the attack trigger twice (CR 603.2d). With both on the stack Bot1 casts Depower on the attacking Thrakkus (-4/-0, {2}
+# less, so {U}): 3 -> -1. The first trigger makes it -2 (not 2, the +3 of its power as the trigger was put on the stack;
+# not -1, a negative power read as nothing to double), the second -4 (each resolution reads the power it has then: the
+# doublings compound). Thrakkus deals no combat damage (CR 510.1a): Bot2 stays at 20.
+# Turn 1: the five Moxen cast Thrakkus. Turn 3: Isshin (Ruby, Pearl, Jet); in combat Depower (Sapphire).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Thrakkus the Butcher
+Isshin, Two Heavens as One
+Depower
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thrakkus the Butcher.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isshin, Two Heavens as One.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thrakkus the Butcher > Bot2)
+Bot1.Triggers(Thrakkus the Butcher; Thrakkus the Butcher)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Depower.Cast(Bot1.Battlefield.Thrakkus the Butcher)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thrakkus the Butcher.Power = -1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thrakkus the Butcher.Power = -2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thrakkus the Butcher.Power = -4
+? Bot1.Battlefield.Thrakkus the Butcher.Toughness = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Thrakkus the Butcher.Power = -4
+Bot2.Life = 20
+Bot1.Graveyard = Depower

@@ -1,0 +1,65 @@
+# Thrakkus the Butcher's attack trigger keeps the words it was put on the stack with (CR 113.7a): Artificial Evolution
+# cast in response to it (Dragon -> Elf on Thrakkus, CR 612.1) changes Thrakkus's type line and text, not the ability's,
+# which still doubles the power of each Dragon you control. Thrakkus, now an Elf Peasant, is no Dragon and stays 3;
+# Firespitter Whelp, a Dragon, goes 2 -> 4. (Cast before the attack, the Evolution changes the trigger too:
+# thrakkus-the-butcher-text-changed-to-elf-doubles-elves-not-dragons.) Bot2 takes 1 from the Whelp's trigger (the
+# Evolution is a noncreature spell) and 3 from Thrakkus: 16.
+# Turn 1: the five Moxen cast Thrakkus. Turn 3: the Whelp (Ruby, Pearl, Jet); in combat the Evolution (Sapphire).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Thrakkus the Butcher
+Firespitter Whelp
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thrakkus the Butcher.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firespitter Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thrakkus the Butcher > Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Thrakkus the Butcher)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Thrakkus the Butcher.Subtypes = Elf; Peasant
+? Bot1.Battlefield.Thrakkus the Butcher.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thrakkus the Butcher.Power = 3
+? Bot1.Battlefield.Firespitter Whelp.Power = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Battlefield.Firespitter Whelp.Power = 4
+Bot1.Battlefield.Thrakkus the Butcher.Power = 3

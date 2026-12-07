@@ -1,0 +1,72 @@
+# "Each Dragon you control" is the Dragons of the ability's controller (CR 109.5, 603.3a): Bot2 takes Thrakkus the Butcher
+# with Act of Treason and attacks Bot1 with it, so Thrakkus (3 -> 6) and Bot2's Firespitter Whelp (2 -> 4) are doubled,
+# and Bot1's own Whelp - the owner's - is not (2). Bot1 takes 1 from Bot2's Whelp (Act of Treason is a noncreature spell)
+# and 6 from Thrakkus: 13.
+# Turn 1: Bot1's five Moxen cast Thrakkus. Turn 2: Bot2's Whelp (three Moxen). Turn 3: Bot1's Whelp (Ruby, Pearl, Jet).
+# Turn 4: Act of Treason (Bot2's three Moxen).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Thrakkus the Butcher
+Firespitter Whelp
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Firespitter Whelp
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thrakkus the Butcher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Firespitter Whelp.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firespitter Whelp.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Thrakkus the Butcher)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Thrakkus the Butcher.Power = 3
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Thrakkus the Butcher > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Thrakkus the Butcher.Power = 6
+? Bot2.Battlefield.Firespitter Whelp.Power = 4
+? Bot1.Battlefield.Firespitter Whelp.Power = 2
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 13

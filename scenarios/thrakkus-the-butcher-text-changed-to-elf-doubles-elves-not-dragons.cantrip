@@ -1,0 +1,62 @@
+# "Dragon" is a creature type word in Thrakkus the Butcher's type line and in "double the power of each Dragon you control"
+# (CR 612.2), so Artificial Evolution (Dragon -> Elf, CR 612.1) makes Thrakkus an Elf Peasant whose attack trigger doubles
+# the power of each Elf you control: Thrakkus itself goes 3 -> 6, while Bot1's Firespitter Whelp, a Dragon, stays 2. Bot2
+# is hit for 6 (20 - 6 = 14). The Whelp is cast after the Evolution so its own trigger (a noncreature spell cast) is not in play.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Thrakkus the Butcher
+Artificial Evolution
+Firespitter Whelp
+Mountain x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thrakkus the Butcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Thrakkus the Butcher)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firespitter Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thrakkus the Butcher.Subtypes = Elf; Peasant
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thrakkus the Butcher > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thrakkus the Butcher.Power = 6
+? Bot1.Battlefield.Firespitter Whelp.Power = 2
+[T3 Bot1.Damage]
+
+[Expect]
+Bot2.Life = 14
