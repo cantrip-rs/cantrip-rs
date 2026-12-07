@@ -494,14 +494,14 @@ pub fn split_copy(name: &str) -> Option<(String, usize)> {
 }
 
 pub fn bot_index(name: &str) -> Result<i32, ParseError> {
-    bot_id(name).ok_or_else(|| ParseError(format!("\"{name}\" is not a player; use Bot1, Bot2, Bot3 or Bot4")))
+    bot_id(name).ok_or_else(|| ParseError(format!("\"{name}\" is not a player; use Bot1 to Bot8")))
 }
 
 /// Bot1 → 1, Bot2 → 2, anything else → None.
 pub fn bot_id(text: &str) -> Option<i32> {
     let upper = text.trim().to_ascii_uppercase();
     match upper.strip_prefix("BOT")?.parse::<i32>() {
-        Ok(n @ 1..=4) => Some(n),
+        Ok(n @ 1..=8) => Some(n),
         _ => None,
     }
 }
@@ -747,7 +747,7 @@ impl GameScript {
                     Section::Opening => script.chooser = opening_line(line)?,
                     Section::Life => {
                         let (key, value) = line.split_once(':').unwrap_or(("", ""));
-                        let seat = key.trim().to_ascii_uppercase().strip_prefix("BOT").and_then(|n| n.parse::<usize>().ok()).filter(|n| (1..=4).contains(n));
+                        let seat = key.trim().to_ascii_uppercase().strip_prefix("BOT").and_then(|n| n.parse::<usize>().ok()).filter(|n| (1..=8).contains(n));
                         match (seat, value.trim().parse::<i32>()) {
                             (Some(seat), Ok(life)) => script.life.push((seat - 1, life)),
                             _ => return Err(ParseError("a [Life] section gives a starting life total per player, as Bot1: 3".into())),
@@ -755,7 +755,7 @@ impl GameScript {
                     }
                     Section::Variant => {
                         let (key, value) = line.split_once(':').unwrap_or(("", ""));
-                        let Some(seat) = key.trim().to_ascii_uppercase().strip_prefix("BOT").and_then(|n| n.parse::<usize>().ok()).filter(|n| (1..=4).contains(n)) else {
+                        let Some(seat) = key.trim().to_ascii_uppercase().strip_prefix("BOT").and_then(|n| n.parse::<usize>().ok()).filter(|n| (1..=8).contains(n)) else {
                             return Err(ParseError("a [Variant] line names a player, as Bot1: life 30; hand 5; maximum 9; emblem <name>".into()));
                         };
                         if script.variant.len() < seat {
@@ -780,7 +780,7 @@ impl GameScript {
                     },
                     Section::AutoMana => {
                         let (key, value) = line.split_once(':').unwrap_or(("", ""));
-                        let seat = key.trim().to_ascii_uppercase().strip_prefix("BOT").and_then(|n| n.parse::<usize>().ok()).filter(|n| (1..=4).contains(n));
+                        let seat = key.trim().to_ascii_uppercase().strip_prefix("BOT").and_then(|n| n.parse::<usize>().ok()).filter(|n| (1..=8).contains(n));
                         match (seat, value.trim().to_ascii_lowercase().as_str()) {
                             (Some(seat), "off") if !script.auto_mana_off.contains(&(seat - 1)) => script.auto_mana_off.push(seat - 1),
                             (Some(seat), "on") if !script.auto_mana_off.contains(&(seat - 1)) => {}
@@ -895,18 +895,18 @@ fn section_header(line: &str) -> Option<Section> {
             let rest = other.strip_prefix("[BOT")?;
             if let Some(seat) = rest.strip_suffix(" SIDEBOARD]") {
                 let seat = seat.parse::<usize>().ok()?;
-                return (1..=4).contains(&seat).then_some(Section::Sideboard(seat - 1));
+                return (1..=8).contains(&seat).then_some(Section::Sideboard(seat - 1));
             }
             if let Some(seat) = rest.strip_suffix(" COMPANION]") {
                 let seat = seat.parse::<usize>().ok()?;
-                return (1..=4).contains(&seat).then_some(Section::Companion(seat - 1));
+                return (1..=8).contains(&seat).then_some(Section::Companion(seat - 1));
             }
             if let Some(seat) = rest.strip_suffix(" COMMANDER]") {
                 let seat = seat.parse::<usize>().ok()?;
-                return (1..=4).contains(&seat).then_some(Section::Commander(seat - 1));
+                return (1..=8).contains(&seat).then_some(Section::Commander(seat - 1));
             }
             let seat = rest.strip_suffix(" DECK]")?.parse::<usize>().ok()?;
-            (1..=4).contains(&seat).then_some(Section::Deck(seat - 1))
+            (1..=8).contains(&seat).then_some(Section::Deck(seat - 1))
         }
     }
 }
@@ -983,7 +983,7 @@ mod tests {
         let script = GameScript::parse(&format!("[Auto Mana]\nBot2: off\nBot1: On\n{decks}"), "x").unwrap();
         assert_eq!(script.auto_mana_off, vec![1]);
         assert!(GameScript::parse(decks, "x").unwrap().auto_mana_off.is_empty(), "every seat has it unless the scenario says");
-        for bad in ["Bot1: no", "Bot5: off", "off", "Bot1: off\nBot1: on"] {
+        for bad in ["Bot1: no", "Bot9: off", "off", "Bot1: off\nBot1: on"] {
             assert!(GameScript::parse(&format!("[Auto Mana]\n{bad}\n{decks}"), "x").is_err(), "{bad}");
         }
     }
@@ -1037,6 +1037,22 @@ mod tests {
     fn a_concession_is_a_line_of_its_player() {
         let step = ActionStep::parse("Bot3.Concede", 1).unwrap();
         assert_eq!((step.verb, step.bot), (ScriptVerb::Concede, 3));
+    }
+
+    /// A game deals as many as eight seats (`MAX_SEATS`), so a script names `Bot8` - its deck and every per-player section -
+    /// and no `Bot9`.
+    #[test]
+    fn a_script_names_up_to_eight_players() {
+        let step = ActionStep::parse("Bot8.Concede", 1).unwrap();
+        assert_eq!((step.verb, step.bot), (ScriptVerb::Concede, 8));
+        assert!(ActionStep::parse("Bot9.Concede", 1).is_err());
+        let decks: String = (1..=8).map(|n| format!("[Bot{n} Deck]\nIsland x7\n")).collect();
+        assert_eq!(GameScript::parse(&decks, "x").unwrap().decks.len(), 8);
+        let sections = "[Bot8 Sideboard]\nIsland\n[Bot8 Companion]\nLurrus of the Dream-Den\n[Bot8 Commander]\nIsland\n[Life]\nBot8: 3\n[Variant]\nBot8: hand 5\n[Auto Mana]\nBot8: off\n";
+        let script = GameScript::parse(&format!("{decks}{sections}"), "x").unwrap();
+        assert_eq!((script.sideboards.len(), script.companions.len(), script.commanders.len()), (8, 8, 8));
+        assert_eq!((script.life.as_slice(), script.variant.len(), script.auto_mana_off.as_slice()), (&[(7, 3)][..], 8, &[7][..]));
+        assert!(GameScript::parse(&format!("{decks}[Life]\nBot9: 3\n"), "x").is_err());
     }
 
     #[test]
