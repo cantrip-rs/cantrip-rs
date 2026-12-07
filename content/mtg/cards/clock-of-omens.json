@@ -1,0 +1,6 @@
+{
+  "name": "Clock of Omens",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Tap two untapped artifacts you control: Untap target artifact."
+}
