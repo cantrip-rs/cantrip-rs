@@ -291,10 +291,15 @@ def _face(face, names, index, core):
         if face.get(key) and not (station and key in ("power", "toughness")):
             out[key] = _stat(face[key])
     out["oracleText"] = face["oracle_text"]
-    words = [ab.keyword for ab in index.split_abilities(face["oracle_text"], names) if ab.keyword]
+    # A station card's keywords printed in a striation, and every line after it, are its bands' (CR 721.2a-b): the
+    # permanent has them only with the counters, granted by the card's file, never as core keywords. Hearthhull was
+    # drafted with the vigilance and haste of its 8+ band.
+    band = re.search(r"^\d+\+ \|", face.get("oracle_text", ""), re.M)
+    always = face["oracle_text"][:band.start()] if band else face["oracle_text"]
+    words = [ab.keyword for ab in index.split_abilities(always, names) if ab.keyword]
     keywords = [core[w] for w in dict.fromkeys(words) if w in core]
     # Whole lines the core plays as a keyword of its own (every card in content that prints one has it).
-    for line in index.clean(face["oracle_text"], names).split("\n"):
+    for line in index.clean(always, names).split("\n"):
         for pattern, keyword in index.TEXT_KEYWORDS:
             if re.fullmatch(pattern, line.strip(), re.I) and keyword not in keywords:
                 keywords.append(keyword)
