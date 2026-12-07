@@ -1,0 +1,55 @@
+# Scarlet Spider, Ben Reilly cast for its web-slinging {R}{G} under Reflections of Littjara (Spider chosen), returning the Llanowar
+# Elves tapped for the {G}. The copy of the spell copies the alternative cost (CR 707.10), so the token it becomes as it resolves
+# (CR 707.10f, 608.3f) "was cast using web-slinging", and "the returned creature" is the one returned to pay for the original
+# (CR 707.10: "If an effect of the copy refers to objects used to pay its costs, it uses the objects used to pay the costs of the
+# original spell"): the token enters with one +1/+1 counter, the Elves' mana value, before the original resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Black Lotus
+Reflections of Littjara
+Forest
+Llanowar Elves
+Scarlet Spider, Ben Reilly
+Mox Ruby
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Spider)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Scarlet Spider, Ben Reilly.Cast(Ability: Web-slinging {R}{G})
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scarlet Spider, Ben Reilly.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Scarlet Spider, Ben Reilly.Power = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Llanowar Elves
+Stack.Count = 0

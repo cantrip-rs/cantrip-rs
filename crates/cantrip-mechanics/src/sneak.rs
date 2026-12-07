@@ -100,23 +100,9 @@ pub fn sneak_cast_turn(q: &dyn Query, id: ObjectId) -> Option<u32> {
 /// `None` if it was cast another way or not at all: for a copy of a spell (no `Cast` of its own, CR 707.10), the turn of the cast
 /// it copied, whose alternative cost the copy has paid. Sneak, web-slinging and warp ask it.
 pub fn cast_through_turn(q: &dyn Query, id: ObjectId, kind: WayKind) -> Option<u32> {
-    // The spell the permanent was, and, for a copy of a spell (no `Cast` of its own, CR 707.10), the spell it copied, back to
-    // the one that was cast: a copy copies the alternative cost paid for it.
-    let mut spell = id;
-    let cast = loop {
-        let is_it = |s: ObjectId| s == spell || q.obj(s).became == Some(spell);
-        let cast = q.history().all().iter().rev().find_map(|r| match &r.event {
-            Event::Cast(c) if is_it(c.spell) => Some(Ok((*c, r.turn))),
-            Event::Copied { copy, original, .. } if is_it(*copy) => Some(Err(*original)),
-            _ => None,
-        });
-        match cast {
-            Some(Ok(cast)) => break cast,
-            Some(Err(original)) => spell = original,
-            None => return None,
-        }
-    };
-    let (cast, turn) = cast;
+    // A copy copies the alternative cost paid for the spell it copied.
+    let (cast, record) = crate::history::cast_paid_for(q, id)?;
+    let turn = record.turn;
     // An alternative cost a permanent gave every spell it applies to, from whatever zone (`SpellAlternative::kind`): the
     // web-slinging Amazing Spider-Man gives, recorded with the cast (`Event::PaidAlternative`).
     let paid = q.history().all().iter().rev().find_map(|r| match r.event {

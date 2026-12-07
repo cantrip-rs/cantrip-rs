@@ -1,15 +1,17 @@
 use cantrip_api::*;
-use cantrip_mechanics::web_slinging;
+use cantrip_mechanics::{history, web_slinging};
 use cantrip_oracle as oracle;
 
 /// The creature returned to its owner's hand to pay for casting `spell` by web-slinging (CR 702.188a, 601.2h), as it last
 /// existed on the battlefield: the last permanent the history shows leaving the battlefield for a hand before the spell
 /// became cast (CR 601.2i). Its costs are paid after every mana ability activated while casting it has resolved (CR
 /// 601.2g-h), and web-slinging's return is the first of them paid, so a permanent a mana ability bounced is earlier than it;
-/// the spell has no other cost that returns a permanent. As Kazuul's Fury reads its sacrifice.
+/// the spell has no other cost that returns a permanent. As Kazuul's Fury reads its sacrifice. For a copy of the spell, and the
+/// token it becomes, the creature returned to pay for the original (CR 707.10: "it uses the objects used to pay the costs of the
+/// original spell").
 fn returned_creature(q: &dyn Query, spell: ObjectId) -> Option<ObjectId> {
+    let cast = history::cast_paid_for(q, spell)?.1.serial;
     let history = q.history();
-    let cast = history.all().iter().rev().find(|r| matches!(r.event, Event::Cast(c) if c.spell == spell))?.serial;
     let returned = history
         .select(EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).to(ZoneKind::Hand))
         .rev()

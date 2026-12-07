@@ -77,6 +77,29 @@ pub fn cast_of(q: &dyn Query, id: ObjectId) -> Option<Cast> {
     })
 }
 
+/// The cast whose choices and costs the spell `id`, or the permanent `id` became, has (CR 707.10), with the record it is in: its own
+/// `Cast`, and for a copy of a spell (no `Cast` of its own) the cast of the spell it copied, back through each `Copied` to the
+/// one that was cast - a copy copies the alternative and additional costs paid for the original, and "if an effect of the copy
+/// refers to objects used to pay its costs, it uses the objects used to pay the costs of the original spell". `None` for a
+/// permanent put onto the battlefield, which was never a spell. Unlike `cast_of`, which asks whether `id` itself was cast.
+/// Scarlet Spider, Ben Reilly asks it for the creature returned to pay for the original, and `sneak::cast_through_turn` for the
+/// alternative cost a cast used (sneak, web-slinging and warp: Leonardo, Leader in Blue; Scarlet Spider; Full Bore).
+pub fn cast_paid_for<'a>(q: &'a dyn Query, id: ObjectId) -> Option<(Cast, &'a Record)> {
+    let mut spell = id;
+    loop {
+        let is_it = |s: ObjectId| s == spell || q.obj(s).became == Some(spell);
+        let found = q.history().all().iter().rev().find_map(|r| match &r.event {
+            Event::Cast(c) if is_it(c.spell) => Some(Ok((*c, r))),
+            Event::Copied { copy, original, .. } if is_it(*copy) => Some(Err(*original)),
+            _ => None,
+        });
+        match found? {
+            Ok(cast) => return Some(cast),
+            Err(original) => spell = original,
+        }
+    }
+}
+
 /// What kind of way a cast used (`WayKind`): the way a permanent gave it (`GrantedWay::kind`), or else the card's own way it was
 /// cast by; `None` for the card's mana cost (no way) or a way no keyword's. Escape (CR 702.138b), mayhem (CR 702.187) and sneak
 /// (CR 702.190) ask it. A way a permanent gave casts the face for its cost; the card's own ways are not open under another
