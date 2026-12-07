@@ -1,0 +1,70 @@
+# Mount Doom's last ability sacrifices "Mount Doom and a legendary artifact": two permanents. Under Mycosynth Lattice
+# (all permanents are artifacts) Mount Doom is itself a legendary artifact, and still cannot be both: on turn 5, with seven
+# mana (five Moxen and two Islands) and no other legendary permanent, the ability is not offered (CR 602.2b, 118.3). On
+# turn 7 Bot1 casts Rograkh, Son of Rohgahh, a legendary artifact creature under Lattice, and activates it: Mount Doom and
+# Rograkh are sacrificed and Bot2's Crimson Kobolds is destroyed, there being no other creature to keep.
+
+[Bot1 Deck]
+Mount Doom
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mycosynth Lattice
+Island
+Island
+Rograkh, Son of Rohgahh
+Island x10
+
+[Bot2 Deck]
+Crimson Kobolds
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mount Doom.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mycosynth Lattice.Cast
+Bot1.Battlefield.Mount Doom.Activate(Ability: Add; Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Mount Doom.Activate(Ability: Choose up to two)
+[T7 Bot1.Main1]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot1.Battlefield.Mount Doom.Activate(Ability: Choose up to two)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Choose(Mount Doom)
+Bot1.Choose(Rograkh, Son of Rohgahh)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mount Doom = (absent)
+Bot1.Battlefield.Rograkh, Son of Rohgahh = (absent)
+Bot2.Battlefield =
+Bot1.Graveyard.Count = 2

@@ -1,0 +1,22 @@
+# Mount Doom's last ability has {T} in its cost beside the sacrifice of itself: with Mount Doom tapped (for {B}, paying 1
+# life) and a legendary artifact, Mox Amber, to sacrifice, the ability is not offered, even with mana to spare (CR 602.2b,
+# 118.3, 701.26a).
+
+[Bot1 Deck]
+Mount Doom
+Mox Amber
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mount Doom.Play
+Bot1.Hand.Mox Amber.Cast
+Bot1.Pass
+Bot1.Battlefield.Mount Doom.Activate(Ability: Add; Color: Black)
+! Bot1.Battlefield.Mount Doom.Activate(Ability: Choose up to two)
+
+[Expect]
+Bot1.Battlefield.Mount Doom.Tapped = true
+Bot1.Battlefield.Mox Amber.Tapped = false

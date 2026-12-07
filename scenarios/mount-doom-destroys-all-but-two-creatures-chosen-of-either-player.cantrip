@@ -1,0 +1,69 @@
+# Mount Doom's last ability: "Choose up to two creatures, then destroy the rest. Activate only as a sorcery." Bot1 pays
+# {5}{B}{R} (Mox Jet, Mox Ruby, Mox Sapphire, an Island and Black Lotus' three), taps Mount Doom and sacrifices it and its
+# one legendary artifact, Mox Amber (the other Moxen are artifacts that are not legendary). It chooses two creatures, one
+# of each player's, as it resolves, and the other three are destroyed together (CR 608.2c, 701.8a). None of them is a
+# target (the ruling): Bot1 keeps Bot2's hexproof Gladecover Scout (CR 115.10, 702.11b). Not offered on Bot2's turn
+# (CR 602.5d). Choosing three is refused (up to two).
+
+[Bot1 Deck]
+Mount Doom
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Amber
+Crimson Kobolds
+Crookshank Kobolds
+Island
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Kobolds of Kher Keep
+Rograkh, Son of Rohgahh
+Forest
+Gladecover Scout
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mount Doom.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Amber.Cast
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Crookshank Kobolds.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Kobolds of Kher Keep.Cast
+Bot2.Hand.Rograkh, Son of Rohgahh.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Mount Doom.Activate(Ability: Choose up to two)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mount Doom.Activate(Ability: Choose up to two)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Crimson Kobolds; Crookshank Kobolds; Bot2.Battlefield.Gladecover Scout)
+Bot1.Choose(Crimson Kobolds; Bot2.Battlefield.Gladecover Scout)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Crimson Kobolds; Island; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Mount Doom = (absent)
+Bot1.Graveyard.Count = 4
+Bot2.Battlefield = Forest; Gladecover Scout
+Bot2.Graveyard.Count = 2

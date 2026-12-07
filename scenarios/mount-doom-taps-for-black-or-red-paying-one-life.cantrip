@@ -1,0 +1,22 @@
+# Mount Doom: "{T}, Pay 1 life: Add {B} or {R}." Bot1 taps it for {B} on turn 1 (20 to 19 life), and for {R} on turn 3,
+# when it has untapped (19 to 18): each use pays exactly 1 life and adds one mana of the colour named, never the other.
+
+[Bot1 Deck]
+Mount Doom
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mount Doom.Play
+Bot1.Battlefield.Mount Doom.Activate(Ability: Add; Color: Black)
+? Bot1.Mana = {B}
+? Bot1.Life = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mount Doom.Activate(Ability: Add; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Mount Doom.Tapped = true

@@ -1,0 +1,34 @@
+# Mount Doom's last ability sacrifices "Mount Doom and a legendary artifact". Bot1 has seven mana (Mox Jet, Mox Ruby, Mox
+# Sapphire, Mox Pearl and Black Lotus' three) and the artifacts Mox Jet, Ruby, Sapphire and Pearl (artifacts, but not
+# legendary), Black Lotus (the same) and Rograkh, Son of Rohgahh (legendary, but no artifact), and Mount Doom (a legendary land)
+# itself: none is a legendary artifact, so the ability is not offered even with mana to spare (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Mount Doom
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Rograkh, Son of Rohgahh
+Island
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Mount Doom.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+! Bot1.Battlefield.Mount Doom.Activate(Ability: Choose up to two)
+
+[Expect]
+Bot1.Battlefield.Mount Doom.Tapped = false

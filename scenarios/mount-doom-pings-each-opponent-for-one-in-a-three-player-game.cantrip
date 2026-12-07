@@ -1,0 +1,44 @@
+# Mount Doom: "{1}{B}{R}, {T}: Mount Doom deals 1 damage to each opponent." In a three-player game Bot1 pays it with Mox Jet
+# ({B}), Mox Ruby ({R}) and Mox Sapphire ({1}) - the pool is empty right after, so the cost is exactly {1}{B}{R} - and taps
+# Mount Doom: Bot2 and Bot3 each take 1 (19), Bot1 takes none (20). Bot2's 0/1 creature would die to a point of damage, and
+# lives: the damage is dealt to players only (CR 120.3).
+
+[Bot1 Deck]
+Mount Doom
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mount Doom.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mount Doom.Activate(Ability: deals 1 damage)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
+Bot2.Battlefield.Crimson Kobolds.Tapped = false
+Bot1.Battlefield.Mount Doom.Tapped = true
