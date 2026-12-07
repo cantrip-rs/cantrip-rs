@@ -1349,6 +1349,16 @@ pub static HUMAN: CardDef = CardDef {
     ..token!(Human)
 };
 
+/// The 1/1 white Halfling creature token (CR 111.4). Farmer Cotton, Field-Tested Frying Pan, Of Herbs and Stewed Rabbit and
+/// Saradoc, Master of Buckland make it.
+pub static HALFLING: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Halfling)
+};
+
 /// A 2/2 red Dwarf creature token (CR 111). Fíli the Pathfinder, The Lonely Mountain, An Unexpected Party and Dwarven
 /// Shortsword create this exact token.
 pub static DWARF: CardDef = CardDef {
