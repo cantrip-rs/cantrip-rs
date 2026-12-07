@@ -1,0 +1,48 @@
+# CR 113.7a: Artificial Evolution changes the Matron's Goblin to Elf in response to its trigger, which was put on the
+# stack with the text it had then: the ability searches for a Goblin card still (Goblin Assailant found, Llanowar Elves
+# refused), though the permanent now says Elf.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Goblin Matron
+Artificial Evolution
+Island
+Goblin Assailant
+Llanowar Elves
+Island x9
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Matron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Goblin Matron)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Goblin Assailant)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Goblin Assailant; Island
+Bot1.Revealed = Goblin Assailant
+Bot1.Battlefield.Goblin Matron.Subtypes = Elf
