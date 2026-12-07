@@ -1,0 +1,75 @@
+# Long River Lurker's enters ability triggers twice with Panharmonicon (CR 603.2d), and both instances choose Grizzly Bears: two
+# delayed triggered abilities watch the same creature (CR 603.7), so its one combat damage triggers both - two triggers, not one,
+# though they share the Lurker as source, the card's ability and the creature. Bot1 accepts the first: the Bears are exiled and
+# return, a new object (CR 400.7), so the second finds nothing to exile and asks nothing. Bot2 takes 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Panharmonicon
+Island
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Raging Goblin
+Long River Lurker
+Island x20
+
+[Bot2 Deck]
+Plains x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Long River Lurker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Long River Lurker; Long River Lurker)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.CombatDamage]
+Bot1.Triggers(Long River Lurker; Long River Lurker)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 18
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Tapped = false
