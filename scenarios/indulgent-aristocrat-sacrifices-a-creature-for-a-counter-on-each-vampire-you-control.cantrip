@@ -1,0 +1,78 @@
+# Indulgent Aristocrat {B} 1/1 Vampire Noble, Lifelink; {2}, Sacrifice a creature: Put a +1/+1 counter on each Vampire you control.
+# Bot1 controls the Aristocrat, a Vampire Neonate, a Memnite, an Ornithopter and Firdoch Core (a noncreature artifact with changeling, so a
+# Vampire, CR 205.3m, 702.73a); Bot2 controls a Vampire Neonate. With one mana short of {2} the ability is refused (CR 118.3), and paid with
+# exactly {2} (the pool empty right after, CR 602.2b) it sacrifices Memnite as a cost (CR 701.21a; the Core is no creature, so not
+# offered): the counters land on the Aristocrat, Bot1's Neonate and the Core - a Vampire that is no creature - and on neither Bot2's Neonate
+# (not "you control") nor the Ornithopter (not a Vampire) (CR 122.1). Then the 2/2 Aristocrat attacks and its lifelink gains 2 life.
+
+[Bot1 Deck]
+Indulgent Aristocrat
+Vampire Neonate
+Memnite
+Firdoch Core
+Black Lotus
+Gleemox
+Gleemox
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Vampire Neonate
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Indulgent Aristocrat.Cast
+Bot1.Pass
+Bot1.Hand.Vampire Neonate.Cast
+Bot1.Pass
+? Bot1.Mana = {B}
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Indulgent Aristocrat.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Vampire Neonate.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Indulgent Aristocrat.Activate
+! Bot1.Choose(Firdoch Core)
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Indulgent Aristocrat.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Indulgent Aristocrat > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Indulgent Aristocrat.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Indulgent Aristocrat.Power = 2
+Bot1.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Firdoch Core.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = (absent)
+Bot1.Life = 22
+Bot2.Life = 18

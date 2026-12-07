@@ -1,0 +1,58 @@
+# Artificial Evolution replaces Vampire with Elf in Indulgent Aristocrat's text (CR 612.1, 612.2), its type line included, so the
+# ability puts a counter on each Elf Bot1 controls - the Aristocrat itself and Llanowar Elves - and not on Vampire Neonate, still a
+# Vampire. Printed, it would count the Aristocrat and the Neonate and leave the Elves out: the two counts name different creatures.
+# Bot1 casts the three creatures on turn 1 off three Gleemoxes, and on turn 3 the instant ({U}) and the ability ({2}) off the same three.
+
+[Bot1 Deck]
+Indulgent Aristocrat
+Vampire Neonate
+Llanowar Elves
+Memnite
+Gleemox
+Gleemox
+Gleemox
+Artificial Evolution
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Indulgent Aristocrat.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Vampire Neonate.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Indulgent Aristocrat)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Indulgent Aristocrat.Activate
+Bot1.Choose(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite; Artificial Evolution
+Bot1.Battlefield.Indulgent Aristocrat.Subtypes = Elf; Noble
+Bot1.Battlefield.Indulgent Aristocrat.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = (absent)

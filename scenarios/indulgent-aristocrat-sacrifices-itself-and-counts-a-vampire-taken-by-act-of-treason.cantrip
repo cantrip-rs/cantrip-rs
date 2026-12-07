@@ -1,0 +1,62 @@
+# Indulgent Aristocrat can sacrifice itself to pay its own cost (ruling 2016-04-08, CR 701.21a), and the counters are put on each
+# Vampire Bot1 controls as the ability resolves (CR 122.1) - the Aristocrat is gone by then. Bot2's Vampire Neonate, taken until
+# end of turn by Act of Treason (CR 108.4, 110.2), is controlled by Bot1 and so gets a counter though Bot2 owns it. Bot1 casts the
+# Aristocrat on turn 1, and on turn 3 pays {2}{R} for Act of Treason and {2} for the ability off five Gleemoxes.
+
+[Bot1 Deck]
+Indulgent Aristocrat
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Act of Treason
+Swamp x20
+
+[Bot2 Deck]
+Vampire Neonate
+Gleemox
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Indulgent Aristocrat.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Vampire Neonate.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Vampire Neonate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Indulgent Aristocrat.Activate
+Bot1.Choose(Indulgent Aristocrat)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Indulgent Aristocrat; Act of Treason
+Bot1.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = 1
