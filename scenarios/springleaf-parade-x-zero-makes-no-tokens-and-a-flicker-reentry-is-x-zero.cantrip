@@ -1,0 +1,41 @@
+# Springleaf Parade cast with X = 0 ({G}{G}) enters and makes no tokens (CR 107.3m). Flickerwisp exiles it on turn 3 and it returns at the
+# next end step without being cast: no spell became it, so X is 0 then too (CR 107.3m, 107.3g), and it makes none. Black Lotus pays {G}{G}
+# (one {G} floats and empties). (springleaf-parade-a-flicker-reentry-after-x-one-makes-no-more-tokens shows the re-entry with an X cast.)
+
+[Bot1 Deck]
+Black Lotus
+Springleaf Parade
+Flickerwisp
+Plains
+Mox Pearl
+Forest
+Forest
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Springleaf Parade.Cast(X: 0)
+[T1 Bot1.Main2]
+? Bot1.Battlefield = Mox Pearl; Plains; Springleaf Parade
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Flickerwisp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Springleaf Parade)
+[T3 Bot1.End]
+? Exile.Count = 1
+[T4 Bot2.Upkeep]
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Flickerwisp; Forest; Mox Pearl; Plains; Springleaf Parade

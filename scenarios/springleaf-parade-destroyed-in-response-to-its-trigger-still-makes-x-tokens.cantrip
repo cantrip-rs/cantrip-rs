@@ -1,0 +1,45 @@
+# Springleaf Parade cast with X = 2 ({2}{G}{G}: Black Lotus and a Forest) is destroyed by its controller's Disenchant in response to its
+# enters trigger. The trigger still resolves and its X is still the X the spell was cast with (CR 107.3m, 113.7a): Bot1 has two Shapeshifter
+# tokens, though the Parade is gone - and so they have no mana ability (refused on turn 3).
+
+[Bot1 Deck]
+Black Lotus
+Springleaf Parade
+Disenchant
+Forest
+Mox Pearl
+Mox Jet
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Springleaf Parade.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Forest; Mox Jet; Mox Pearl; Springleaf Parade
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disenchant.Cast(Springleaf Parade)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Forest; Mox Jet; Mox Pearl
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Shapeshifter Token#1.Activate(Color: Blue)
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Jet; Mox Pearl; Shapeshifter Token; Shapeshifter Token
+Bot1.Graveyard = Disenchant; Springleaf Parade; Black Lotus
+Bot1.Battlefield.Shapeshifter Token#1.Tapped = false

@@ -1,0 +1,48 @@
+# Springleaf Parade cast with X = 2 ({2}{G}{G}: Black Lotus and Mox Emerald pay exactly) makes two 1/1 colorless Shapeshifter creature tokens
+# with changeling, all at once (CR 701.7, 111.2): Kambal, Profiteering Mayor ("whenever one or more tokens you control enter") triggers
+# once, so Bot2 loses exactly 1 life and Bot1 gains exactly 1 - twice would be 18 and 22. X is the one the spell was cast with (CR 107.3m).
+
+[Bot1 Deck]
+Black Lotus
+Springleaf Parade
+Kambal, Profiteering Mayor
+Mox Pearl
+Mox Jet
+Mox Emerald
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kambal, Profiteering Mayor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Springleaf Parade.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Forest; Kambal, Profiteering Mayor; Mox Emerald; Mox Jet; Mox Pearl; Shapeshifter Token; Shapeshifter Token; Springleaf Parade
+Bot1.Battlefield.Shapeshifter Token#1.Keywords = Changeling
+Bot1.Battlefield.Shapeshifter Token#2.Keywords = Changeling
+Bot1.Battlefield.Shapeshifter Token#1.Colors = (absent)
+Bot1.Battlefield.Shapeshifter Token#2.Power = 1
+Bot1.Battlefield.Shapeshifter Token#2.Toughness = 1
+Bot2.Life = 19
+Bot1.Life = 21

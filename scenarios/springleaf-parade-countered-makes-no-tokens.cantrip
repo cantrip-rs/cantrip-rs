@@ -1,0 +1,44 @@
+# Springleaf Parade's tokens come from a trigger of the enchantment entering (CR 603.6a), not from its being cast: Bot1 casts it with X = 1 on
+# turn 3 and Bot2 counters it with Counterspell, so it never enters and Bot1 has no Shapeshifter token.
+
+[Bot1 Deck]
+Springleaf Parade
+Mox Emerald
+Forest
+Forest
+Forest x12
+Island x5
+
+[Bot2 Deck]
+Counterspell
+Mox Sapphire
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Springleaf Parade.Cast(X: 1)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Springleaf Parade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Springleaf Parade
+Bot1.Battlefield = Forest; Forest; Mox Emerald
+Stack.Count = 0

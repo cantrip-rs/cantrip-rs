@@ -1,0 +1,72 @@
+# Springleaf Parade, X = 1: "Creature tokens you control have '{T}: Add one mana of any color.'" On turn 1 Bot1 has the Parade, its one
+# Shapeshifter token, a Goblin token made later by Dragon Fodder (the grant reaches tokens that enter afterwards), a nontoken Thraben
+# Inspector and the Clue token the Inspector investigated for (a token, but not a creature). All of them are summoning sick (CR 302.6);
+# on turn 3 the Shapeshifter taps for {U} and the Goblin for {R} - one mana each, the colour chosen - and the pool is exactly {U}{R}
+# (CR 605.1a). Neither the nontoken Inspector, nor the noncreature Clue, nor Bot2's own Goblin token (Bot2 controls no Parade) has it.
+
+[Bot1 Deck]
+Black Lotus
+Springleaf Parade
+Forest
+Mox Ruby
+Mox Pearl
+Dragon Fodder
+Thraben Inspector
+Ancestral Recall
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Dragon Fodder
+Island x17
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Springleaf Parade.Cast(X: 1)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Clue Token; Forest; Goblin Token; Goblin Token; Mox Pearl; Mox Ruby; Shapeshifter Token; Springleaf Parade; Thraben Inspector
+! Bot1.Battlefield.Shapeshifter Token.Activate(Color: Blue)
+! Bot1.Battlefield.Goblin Token#1.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shapeshifter Token.Activate(Color: Blue)
+Bot1.Battlefield.Goblin Token#1.Activate(Color: Red)
+? Bot1.Mana = {U}{R}
+! Bot1.Battlefield.Thraben Inspector.Activate(Color: Blue)
+! Bot1.Battlefield.Clue Token.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Goblin Token#1.Activate(Color: Blue)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Shapeshifter Token.Tapped = true
+Bot1.Battlefield.Goblin Token#1.Tapped = true
+Bot1.Battlefield.Thraben Inspector.Tapped = false
+Bot1.Battlefield.Shapeshifter Token.Keywords = Changeling
+Bot1.Battlefield.Shapeshifter Token.Power = 1
+Bot1.Battlefield.Shapeshifter Token.Toughness = 1
+Bot1.Battlefield.Shapeshifter Token.Colors = (absent)
