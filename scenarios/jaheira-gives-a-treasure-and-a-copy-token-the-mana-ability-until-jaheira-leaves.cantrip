@@ -1,0 +1,87 @@
+# Jaheira, Friend of the Forest: "Tokens you control have '{T}: Add {G}.'" A Treasure (Seize the Spoils) has it beside its own mana
+# ability: it taps for {G} and stays on the battlefield, and on a later turn uses its own ability for {R}. A token that is a copy of a
+# nontoken creature (Electroduplicate's hasty copy of Vinereap Mentor) is a token (CR 111.1, 707.2: token status is not a copiable
+# value) and taps for {G}. Once Lightning Bolt kills Jaheira, the ability is gone at once (CR 113.6, 611.3b): the untapped Food can no
+# longer tap for {G}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Jaheira, Friend of the Forest
+Vinereap Mentor
+Seize the Spoils
+Forest
+Electroduplicate
+Forest x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jaheira, Friend of the Forest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vinereap Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Seize the Spoils.Cast
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token.Activate(Ability: Add {G})
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Electroduplicate.Cast(Bot1.Battlefield.Vinereap Mentor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vinereap Mentor#2.Token = true
+Bot1.Battlefield.Vinereap Mentor#2.Activate(Ability: Add {G})
+? Bot1.Mana = {G}
+Bot1.Battlefield.Food Token#2.Activate(Ability: Add {G})
+? Bot1.Mana = {G}{G}
+Bot1.Battlefield.Treasure Token.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R}{G}{G}
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jaheira, Friend of the Forest)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Jaheira, Friend of the Forest = (absent)
+! Bot1.Battlefield.Food Token#1.Activate(Ability: Add {G})
+
+[Expect]
+Bot1.Battlefield.Food Token#1.Tapped = false
+Bot1.Battlefield.Food Token#2.Tapped = true
+Bot1.Battlefield.Treasure Token = (absent)

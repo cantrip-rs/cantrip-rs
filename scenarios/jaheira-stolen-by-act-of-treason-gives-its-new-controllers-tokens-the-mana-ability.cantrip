@@ -1,0 +1,73 @@
+# Jaheira, Friend of the Forest: "Tokens you control" is read by control, not ownership (CR 613.1b). Bot1 casts Jaheira (Black Lotus) and
+# a Vinereap Mentor for a Food token; Bot2 makes its own Food token with a Vinereap Mentor, which has no mana ability while Bot1 controls
+# Jaheira. Bot2 then steals Jaheira with Act of Treason: Bot2's Food taps for {G} and Bot1's Food, untapped and still its own, can no longer be.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Jaheira, Friend of the Forest
+Vinereap Mentor
+Forest x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Act of Treason
+Vinereap Mentor
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jaheira, Friend of the Forest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vinereap Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vinereap Mentor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Food Token.Activate(Ability: Add {G})
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Jaheira, Friend of the Forest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Food Token.Activate(Ability: Add {G})
+? Bot2.Mana = {G}
+Bot2.Pass
+! Bot1.Battlefield.Food Token.Activate(Ability: Add {G})
+
+[Expect]
+Bot2.Battlefield.Food Token.Tapped = true
+Bot1.Battlefield.Food Token.Tapped = false

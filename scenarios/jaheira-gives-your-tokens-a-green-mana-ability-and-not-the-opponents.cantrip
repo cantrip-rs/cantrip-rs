@@ -1,0 +1,76 @@
+# Jaheira, Friend of the Forest: "Tokens you control have '{T}: Add {G}.'" Bot1 pays Jaheira's {2}{G} exactly with a Black Lotus (the pool
+# is empty after), makes a Food token (Vinereap Mentor) and a Goblin token (Dragon Fodder). The Food, a noncreature token, taps at once for
+# {G} (it has no summoning sickness, CR 302.6) and pays half of Dragon Fodder; the Goblin token, a creature, is refused as summoning sick;
+# the nontoken Vinereap Mentor never has the ability. Bot2 makes its own Food token with a Vinereap Mentor and its Food has no mana ability.
+# Type line, P/T and mana cost are checked on the battlefield (CR 613.1f layer 6 for the granted ability).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Jaheira, Friend of the Forest
+Vinereap Mentor
+Dragon Fodder
+Forest x13
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Vinereap Mentor
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Jaheira, Friend of the Forest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vinereap Mentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vinereap Mentor.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Food Token.Activate(Ability: Add {G})
+? Bot1.Mana = {R}{G}
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Tapped = true
+! Bot1.Battlefield.Goblin Token#1.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Vinereap Mentor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Food Token.Activate(Ability: Add {G})
+
+[Expect]
+Bot1.Battlefield.Jaheira, Friend of the Forest.Types = Creature
+Bot1.Battlefield.Jaheira, Friend of the Forest.Supertypes = Legendary
+Bot1.Battlefield.Jaheira, Friend of the Forest.Subtypes = Druid; Elf; Human
+Bot1.Battlefield.Jaheira, Friend of the Forest.Colors = Green
+Bot1.Battlefield.Jaheira, Friend of the Forest.Power = 2
+Bot1.Battlefield.Jaheira, Friend of the Forest.Toughness = 3
+Bot1.Battlefield.Food Token.Tapped = true
+Bot1.Battlefield.Goblin Token#1.Tapped = false
+Bot2.Battlefield.Food Token.Tapped = false

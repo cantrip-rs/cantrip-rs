@@ -1,0 +1,8 @@
+{
+  "name": "Jaheira, Friend of the Forest",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Human Elf Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Tokens you control have \"{T}: Add {G}.\"\nChoose a Background (You can have a Background as a second commander.)"
+}
