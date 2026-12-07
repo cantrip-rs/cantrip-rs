@@ -136,9 +136,22 @@ def gate_and_land(args):
     print(f"{m.group(1)}: {len(commits)} commit(s) on {base[:9]}", flush=True)
     for line in git("log", "--format=  %h %s", f"{base}..HEAD", cwd=slot).splitlines():
         print(line)
+    in_the_way(slot, base)
 
     gate(args, slot, wide=True)
     return land(args, slot, base, commits)
+
+
+def in_the_way(slot, base):
+    """Refuses, before the gate and not after it, a landing one of whose new files is an untracked file of the main
+    checkout: the pick onto main would stop there. (An agent's stray, empty copy of a scenario cost a five-card
+    landing its whole gate.)"""
+    added = git("diff", "--name-only", "--diff-filter=A", f"{base}..HEAD", cwd=slot).splitlines()
+    stray = [f for f in added if os.path.exists(os.path.join(ROOT, f))
+             and run(["git", "ls-files", "--error-unmatch", f], ROOT).returncode]
+    if stray:
+        raise SystemExit("could not land: the main checkout holds untracked files this landing adds - look at each, "
+                         "then delete or move it:\n  " + "\n  ".join(stray))
 
 
 def couple(args, slot, lease):
@@ -155,7 +168,14 @@ def couple(args, slot, lease):
     other = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
     before = git("rev-parse", "HEAD", cwd=slot)
     picked = git("rev-list", "--reverse", "origin/main..HEAD", cwd=other).split()
+    # A landing run again after it failed finds the slot already holding what the first run picked (the pool's sync
+    # keeps a slot's commits): such a commit is passed over, not picked onto itself - that left four reviewed
+    # leases out of a second run, which then landed nothing.
+    held = {line[2:] for line in git("cherry", "HEAD", git("rev-parse", "HEAD", cwd=other), "origin/main",
+                                     cwd=slot).splitlines() if line.startswith("- ")}
     for c in picked:
+        if c in held:
+            continue
         if run(["git", "cherry-pick", c], slot).returncode:
             run(["git", "cherry-pick", "--abort"], slot)
             git("reset", "-q", "--hard", before, cwd=slot)
