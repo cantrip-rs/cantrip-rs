@@ -1,0 +1,53 @@
+# Talisman of Unity prints two mana abilities (CR 605.1a): "{T}: Add {C}." costs nothing, while "{T}: Add {G} or {W}.
+# This artifact deals 1 damage to you." deals the damage as it resolves (a mana ability has no stack, CR 605.3b), whichever
+# color is chosen. Cast for {2} on turn 1 off Sol Ring's {C}{C} (the pool left empty pins the cost: {1} would leave {C}, a
+# colored cost could not be paid), Bot1 taps it for {C} on turn 3 and stays at 20, for {G} on turn 5 and for {W} on turn 7,
+# one damage each. The colored ability refuses blue, black, red and colorless (the {G} and {W} activations are the positive
+# controls), and the colorless ability takes no color at all.
+
+[Bot1 Deck]
+Mox Jet
+Sol Ring
+Talisman of Unity
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Talisman of Unity.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Talisman of Unity.Types = Artifact
+? Bot1.Battlefield.Talisman of Unity.Subtypes = (absent)
+? Bot1.Battlefield.Talisman of Unity.Supertypes = (absent)
+! Bot1.Battlefield.Talisman of Unity.Activate(Ability: {C}; Color: Green)
+Bot1.Battlefield.Talisman of Unity.Activate(Ability: {C})
+? Bot1.Mana = {C}
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Talisman of Unity.Activate(Ability: {G} or {W}; Color: Blue)
+! Bot1.Battlefield.Talisman of Unity.Activate(Ability: {G} or {W}; Color: Black)
+! Bot1.Battlefield.Talisman of Unity.Activate(Ability: {G} or {W}; Color: Red)
+! Bot1.Battlefield.Talisman of Unity.Activate(Ability: {G} or {W}; Color: Colorless)
+Bot1.Battlefield.Talisman of Unity.Activate(Ability: {G} or {W}; Color: Green)
+? Bot1.Mana = {G}
+? Bot1.Life = 19
+[T7 Bot1.Main1]
+Bot1.Battlefield.Talisman of Unity.Activate(Ability: {G} or {W}; Color: White)
+? Bot1.Mana = {W}
+? Bot1.Life = 18
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Talisman of Unity.Tapped = true
+Bot1.Life = 18
+Bot2.Life = 20
