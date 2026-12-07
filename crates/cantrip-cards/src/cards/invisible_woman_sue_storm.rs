@@ -14,14 +14,16 @@ const ASK: Question = Question::new(
 /// "Whenever you put one or more +1/+1 counters on one or more other Heroes you control" (CR 122.6a, 603.2c): the counters are put
 /// by this ability's controller (the event's `by`, CR 122.6a: an opponent's effect putting them on your Hero does not trigger it),
 /// on a Hero its controller controls other than this creature - the type read through the words of this card's text (CR 612) -
-/// including one that enters with them. Counters put at the same time on several Heroes are one batch, so it triggers once
-/// (`once_per_batch`).
+/// including one that enters with them. A Hero you control is a permanent (CR 109.2, 122.6): a counter put on a Hero card in another
+/// zone is put on no Hero you control. Triggers are collected as the event is recorded, so the object is asked as the counters were
+/// put; the core announces only counters that were put, never none. Counters put at the same time on several Heroes are one batch,
+/// so it triggers once (`once_per_batch`).
 fn you_put_plus_one_counters_on_another_hero_you_control(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::CountersPut { object, kind: CounterKind::PlusOne, amount, by, .. }
-            if *amount > 0
-                && *by == me.controller
+        Event::CountersPut { object, kind: CounterKind::PlusOne, by, .. }
+            if *by == me.controller
                 && *object != me.source
+                && q.is_on_battlefield(*object)
                 && q.controller(*object) == me.controller
                 && q.chars(*object).has_subtype(q.words(me.source).subtype(Subtype::Hero)) =>
         {
