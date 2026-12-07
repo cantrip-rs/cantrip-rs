@@ -1,0 +1,84 @@
+# Ancient Silver Dragon's trigger is "deals combat damage to a player" (CR 510.1, 603.2): on turn 3 it attacks Bot2's
+# planeswalker and deals it combat damage, and on turn 5 it attacks Bot2 and is blocked by a creature with reach, dealing
+# its damage to that creature. Neither is damage to a player, so no die is rolled and nothing is drawn (the die would have
+# shown 17): Bot1 holds only its two turn draws.
+# Ancient Silver Dragon {6}{U}{U}: Creature - Elder Dragon
+#   Flying
+#   Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game.
+
+[Bot1 Deck]
+Ancient Silver Dragon
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Island x40
+
+[Bot2 Deck]
+Ajani, Caller of the Pride
+Sporecap Spider
+Mox Pearl
+Mox Jet
+Plains
+Forest
+Island x20
+
+[Dice]
+17; 17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancient Silver Dragon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ajani, Caller of the Pride.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ancient Silver Dragon > Bot2.Battlefield.Ajani, Caller of the Pride)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ajani, Caller of the Pride = (absent)
+? Bot2.Life = 20
+? Bot1.Hand.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sporecap Spider.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Ancient Silver Dragon > Bot2)
+Bot2.Block(Sporecap Spider > Ancient Silver Dragon)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 2
+Bot1.Hand.Count = 2
+Bot1.DiceRolled = (absent)

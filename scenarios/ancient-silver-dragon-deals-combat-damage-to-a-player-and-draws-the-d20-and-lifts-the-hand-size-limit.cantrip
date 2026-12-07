@@ -1,0 +1,82 @@
+# Ancient Silver Dragon flies over a ground blocker and deals combat damage to Bot2: its trigger rolls a d20, fixed at 17,
+# and Bot1 draws that many cards (CR 706.2, 121.2), 17 being a face no smaller die shows; Bot2 draws nothing extra. Bot1 then
+# has no maximum hand size for the rest of the game (CR 402.2, 611.2a): at the end of turn 3 it holds 18 cards and is not asked
+# to discard; on turn 4 Bot2 Unsummons the dragon back to Bot1's hand (19), and the effect, Bot1's and not the dragon's, goes
+# on without it: Bot1 holds all 20 after its turn-5 draw and cleanup, at turn 6. The cost {6}{U}{U} is eight mana: seven from Lotus and four
+# Moxen can't cast it; with an Island, it is cast and the pool is empty. Its two blue pips make it blue, and only blue (CR 202.2).
+# Ancient Silver Dragon {6}{U}{U}: Creature - Elder Dragon
+#   Flying
+#   Whenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game.
+
+[Bot1 Deck]
+Ancient Silver Dragon
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Island x40
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest
+Unsummon
+Island x20
+
+[Dice]
+17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Ancient Silver Dragon.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancient Silver Dragon.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ancient Silver Dragon > Bot2)
+! Bot2.Block(Grizzly Bears > Ancient Silver Dragon)
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 18
+? Bot1.Battlefield.Ancient Silver Dragon.Keywords = Flying
+? Bot1.Battlefield.Ancient Silver Dragon.Colors = Blue
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Ancient Silver Dragon)
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Ancient Silver Dragon = (absent)
+? Bot1.Hand.Count = 19
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Hand.Count = 20
+Bot1.DiceRolled = d20: 17
+Bot2.DiceRolled = (absent)

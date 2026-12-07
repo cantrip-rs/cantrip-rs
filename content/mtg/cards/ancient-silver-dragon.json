@@ -1,0 +1,11 @@
+{
+  "name": "Ancient Silver Dragon",
+  "manaCost": "{6}{U}{U}",
+  "type": "Creature — Elder Dragon",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, roll a d20. Draw cards equal to the result. You have no maximum hand size for the rest of the game.",
+  "keywords": [
+    "Flying"
+  ]
+}
