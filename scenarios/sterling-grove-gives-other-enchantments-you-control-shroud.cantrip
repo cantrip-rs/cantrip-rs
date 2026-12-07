@@ -1,0 +1,96 @@
+# Sterling Grove: "Other enchantments you control have shroud" (CR 702.18a, 613.1f). Bot1's Grove and Concordant Crossroads
+# are on the battlefield, Bot2 has its own Flood. While the Grove is there neither Bot2 nor Bot1 itself may target the
+# Crossroads with Break the Spell (shroud, not hexproof: its own controller is stopped too), Bot2 may target its own
+# Flood (the other side's enchantments get none: "you control"), and Bot1 may target the Grove itself ("other": it has
+# no shroud). Bot1's Mox Emerald, not an enchantment, is targeted by Shatter. Once the Grove is destroyed, the Crossroads
+# can be targeted on Bot2's next turn.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Sterling Grove
+Concordant Crossroads
+Mox Jet
+Break the Spell
+Forest x10
+
+[Bot2 Deck]
+Plains
+Mox Sapphire
+Mox Pearl
+Flood
+Break the Spell x2
+Shatter
+Mox Ruby
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{B}
+! Bot1.Hand.Sterling Grove.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{B}{G}
+Bot1.Hand.Sterling Grove.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Break the Spell.Cast(Bot1.Battlefield.Concordant Crossroads)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Emerald)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mox Emerald = (absent)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Break the Spell.Cast(Bot2.Battlefield.Flood)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Flood = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Break the Spell.Cast(Bot1.Battlefield.Concordant Crossroads)
+Bot1.Hand.Break the Spell.Cast(Bot1.Battlefield.Sterling Grove)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sterling Grove = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Break the Spell.Cast(Bot1.Battlefield.Concordant Crossroads)
+Bot2.Pass
+Bot1.Pass
+[Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Concordant Crossroads = (absent)
+Bot1.Graveyard = Concordant Crossroads; Break the Spell; Sterling Grove; Mox Emerald

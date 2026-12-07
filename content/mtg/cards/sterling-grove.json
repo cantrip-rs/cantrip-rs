@@ -1,0 +1,6 @@
+{
+  "name": "Sterling Grove",
+  "manaCost": "{G}{W}",
+  "type": "Enchantment",
+  "oracleText": "Other enchantments you control have shroud. (They can't be the targets of spells or abilities.)\n{1}, Sacrifice this enchantment: Search your library for an enchantment card, reveal it, then shuffle and put that card on top."
+}

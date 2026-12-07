@@ -1,0 +1,57 @@
+# Sterling Grove's {1}, Sacrifice: search for an enchantment card, reveal it, shuffle and put it on top (CR 701.23, 701.24,
+# 118.3, 602.2b). Bot1 pays {G}{W} with Mox Emerald and Mox Pearl (a pool of only green mana cannot cast it, the {W} is
+# pinned), keeps one {G} over, and pays the ability's {1} with exactly that (the pool is empty right after). A Forest
+# card is refused (only an enchantment card may be found); Flood is found while Bot2's library also holds an
+# enchantment, which stays where it is (the search is of Bot1's own library); the Grove is in the graveyard (it was a cost).
+# The found card is on top of the library, not in hand.
+
+[Bot1 Deck]
+Sterling Grove
+Mox Emerald
+Mox Pearl
+Forest x4
+Concordant Crossroads
+Flood
+Forest x10
+
+[Bot2 Deck]
+Island x7
+Revelation
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {G}{G}
+! Bot1.Hand.Sterling Grove.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sterling Grove.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}
+Bot1.Battlefield.Sterling Grove.Activate
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Search(Forest)
+Bot1.Search(Flood)
+Bot1.Pass
+[Bot1.Main2]
+? Bot1.Hand = Forest; Forest; Forest
+? Bot1.Library.Count = 12
+? Bot2.Library.Count = 11
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Sterling Grove
+Bot1.Battlefield.Sterling Grove = (absent)
+Bot1.Hand = Flood; Forest; Forest; Forest
+Bot1.Library.Count = 11
+Bot1.Revealed = Flood
+Bot2.Revealed = (absent)

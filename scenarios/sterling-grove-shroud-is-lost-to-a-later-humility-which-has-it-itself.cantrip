@@ -1,0 +1,49 @@
+# Sterling Grove's shroud is an ability its other enchantments gain in layer 6 at the Grove's timestamp (CR 613.1f, 613.7). Bot1's
+# Fang of Shigeki, an enchantment creature, has deathtouch and shroud; Humility, cast after the Grove, makes all creatures lose all
+# abilities with a later timestamp, so the Fang has neither, while Humility, an enchantment and not a creature, has shroud.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Black Lotus
+Mox Jet
+Sterling Grove
+Fang of Shigeki
+Humility
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sterling Grove.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fang of Shigeki.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fang of Shigeki.Keywords = Deathtouch; Shroud
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Humility.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fang of Shigeki.Keywords = (absent)
+Bot1.Battlefield.Fang of Shigeki.Power = 1
+Bot1.Battlefield.Humility.Keywords = Shroud
+Bot1.Battlefield.Sterling Grove.Keywords = (absent)

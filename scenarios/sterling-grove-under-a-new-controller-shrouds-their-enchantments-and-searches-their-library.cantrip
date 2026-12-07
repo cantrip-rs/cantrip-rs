@@ -1,0 +1,103 @@
+# Sterling Grove under another controller (CR 702.18a, 613.1b, 613.1f, 602.2, 701.23). Bot1's Grove is an Enchantment with no
+# subtype or supertype, green and white, and has no shroud itself; Bot1's Fang of Shigeki, an enchantment creature, has shroud
+# beside its deathtouch. Bot2 takes the Grove with Confiscate (the Grove can be targeted): at once Bot2's own Confiscate has shroud
+# and Bot1's Fang has lost it (by control, not ownership), so Act of Treason may target the Fang on Bot2's next turn - and the Fang,
+# Bot1's card under Bot2's control, has shroud again. In Bot2's end step (not a main phase: the ability is not sorcery-speed)
+# Bot2 pays {1} and sacrifices the Grove, which goes to its owner Bot1's graveyard, and searches Bot2's own library (Bot1's holds
+# Flood): Revelation is revealed and put on top, Bot2 draws it, and the Fang, still Bot2's until cleanup, has lost shroud.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Sterling Grove
+Fang of Shigeki
+Forest x2
+Forest x5
+Flood
+Forest x5
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Confiscate
+Island
+Island
+Act of Treason
+Island x5
+Revelation
+Island x5
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sterling Grove.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fang of Shigeki.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sterling Grove.Types = Enchantment
+? Bot1.Battlefield.Sterling Grove.Subtypes = (absent)
+? Bot1.Battlefield.Sterling Grove.Supertypes = (absent)
+? Bot1.Battlefield.Sterling Grove.Colors = Green; White
+? Bot1.Battlefield.Sterling Grove.Keywords = (absent)
+? Bot1.Battlefield.Fang of Shigeki.Types = Enchantment; Creature
+? Bot1.Battlefield.Fang of Shigeki.Keywords = Deathtouch; Shroud
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Sterling Grove)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Confiscate.AttachedTo = Sterling Grove
+? Bot2.Battlefield.Sterling Grove.Keywords = (absent)
+? Bot2.Battlefield.Confiscate.Keywords = Shroud
+? Bot1.Battlefield.Fang of Shigeki.Keywords = Deathtouch
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Fang of Shigeki)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Fang of Shigeki.Keywords = Deathtouch; Haste; Shroud
+[T4 Bot2.End]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Sterling Grove.Activate
+? Bot2.Mana =
+? Bot1.Graveyard = Sterling Grove
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Revelation)
+? Bot2.Revealed = Revelation
+? Bot1.Revealed = (absent)
+? Bot2.Graveyard = Confiscate; Act of Treason; Black Lotus
+? Bot2.Battlefield.Fang of Shigeki.Keywords = Deathtouch; Haste
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Fang of Shigeki.Keywords = Deathtouch
+Bot2.Hand = Island; Revelation
