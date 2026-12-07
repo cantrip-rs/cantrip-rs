@@ -4,8 +4,9 @@ use cantrip_oracle as oracle;
 
 /// "Target creature gets +2/+0 until end of turn for each card discarded this way. Whenever that creature deals combat
 /// damage to a player this turn, you draw a card": the count is the batch the trigger saw (CR 603.2c), and the delayed
-/// ability (CR 603.7b) is fixed on that creature, which is its source, so its trigger asks only whether that creature dealt
-/// combat damage to a player. A target that is no longer legal gets neither (CR 608.2b).
+/// ability (CR 603.7b) watches that creature, so its trigger asks only whether that creature dealt combat damage to a
+/// player; its source is Captain Howler, the source of the ability that made it (CR 603.7e). A target that is no longer
+/// legal gets neither (CR 608.2b).
 fn pump_and_watch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     let discarded = g.event_objects(item).len() as i32;
