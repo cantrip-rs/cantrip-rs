@@ -1,0 +1,83 @@
+# Emet-Selch of the Third Seat: when an opponent loses life (Lightning Bolt, 3), its controller may cast a target instant or
+# sorcery card from their own graveyard (CR 603.2c, 608.2g), and that spell is exiled instead of going to the graveyard.
+# Glimmerburst {3}{U} cast from the graveyard costs {1}{U} (CR 601.2f, 118.7a: {2} less, from the generic part): paid with
+# exactly a Mox Sapphire and an Island, the pool empty after. Bot2's own Lightning Bolt lies in Bot2's graveyard and is
+# no target. A turn-1 Glimmerburst is cast from the hand at full price, and never reduced (Emet is not out yet).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Glimmerburst
+Mox Ruby
+Black Lotus
+Emet-Selch of the Third Seat
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Glimmerburst.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Emet-Selch of the Third Seat.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Glimmerburst)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Exile = Glimmerburst
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot1.Hand.Count = 3
+Bot2.Graveyard = Lightning Bolt

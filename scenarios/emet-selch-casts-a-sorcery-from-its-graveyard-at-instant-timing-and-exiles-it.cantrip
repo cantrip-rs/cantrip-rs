@@ -1,0 +1,64 @@
+# Emet-Selch of the Third Seat: "target instant or sorcery card" takes a sorcery as well, cast while Emet's trigger resolves,
+# whatever the timing restrictions of its type (the ruling; CR 608.2g), for {2} less (Acid Rain {3}{U} as {1}{U}: a Mox
+# Sapphire and a Mox Pearl, the pool empty after) and exiled instead of going to the graveyard. Acid Rain is first cast from
+# the hand on turn 3 (Black Lotus for blue and a Mox Jet), at full price; Lightning Bolt, an instant, is the other target.
+
+[Bot1 Deck]
+Emet-Selch of the Third Seat
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Lightning Bolt
+Acid Rain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Emet-Selch of the Third Seat.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Acid Rain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Acid Rain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Exile = Acid Rain
+Bot1.Graveyard = Lightning Bolt; Black Lotus
