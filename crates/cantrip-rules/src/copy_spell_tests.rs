@@ -80,3 +80,81 @@ fn a_copy_of_a_spell_with_exceptions_has_them_on_the_stack_and_as_its_token() {
     assert!(!chars(&game, token).supertypes.legendary);
     assert_eq!(game.state.obj(token).counters(CounterKind::Loyalty), 5, "it enters with the excepted loyalty");
 }
+
+/// Its entry as the copy test card's `enters` sees it: a +1/+1 counter if the spell it comes from (the one copy `Copied` made)
+/// has become it already, a time counter for each kick and a charge counter for each point of X.
+fn sees_its_spell(g: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    let linked = g.history().all().iter().any(|r| matches!(r.event, Event::Copied { copy, .. } if g.obj(copy).became == Some(entering.object)));
+    let kicked = g.obj(entering.object).kicked;
+    entering.counters[CounterKind::PlusOne as usize] += i32::from(linked);
+    entering.counters[CounterKind::Time as usize] += kicked as i32;
+    entering.counters[CounterKind::Charge as usize] += entering.x as i32;
+    Ok(())
+}
+
+static SEER: CardDef = CardDef {
+    name: "Copy Test Seer",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    enters: Some(sees_its_spell),
+    ..CardDef::BLANK
+};
+
+/// Its own replacement sends it to the graveyard instead of the battlefield (CR 614.1a), as Mox Diamond's may.
+fn goes_elsewhere(_: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
+    entering.instead = Some(Zone::graveyard(entering.controller));
+    Ok(())
+}
+
+static VANISHER: CardDef = CardDef {
+    name: "Copy Test Vanisher",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    enters: Some(goes_elsewhere),
+    ..CardDef::BLANK
+};
+
+/// A copy of `card`'s spell, kicked twice with X 3, put on the stack and resolved: the copy and the game.
+fn resolve_a_copy(card: &'static CardDef) -> (Game, ObjectId) {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([card])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    let spell = game.state.push_obj(Obj::new(table.id_of(card), YOU, Zone::STACK));
+    game.state.zone_push(Zone::STACK, spell);
+    game.state.update_obj(spell, |o| (o.kicked, o.x) = (2, 3));
+    let mut item = stack_item(StackKind::Spell, spell, AbilityRef { card: table.id_of(card), index: u8::MAX }, YOU, &[]);
+    (item.kicked, item.x) = (2, 3);
+    game.state.stack_push(item);
+    game.state.update_turn(|t| {
+        t.active = YOU;
+        t.priority = YOU;
+        t.set_step(Step::PrecombatMain);
+    });
+    let copy = ops::copy_spell(&mut cx(&mut game), spell, YOU, false).ok().flatten().expect("the spell is copied");
+    let at = game.state.stack.len() - 1;
+    let item = game.state.stack[at];
+    ops::resolve_copy_as_token(&mut cx(&mut game), &item, at).expect("the copy resolves");
+    (game, copy)
+}
+
+/// The token a copy of a permanent spell becomes (CR 707.10f, 608.3f) is judged as it enters as the permanent that spell becomes:
+/// the spell has become it already (so "if you cast it", CR 614.1c, 707.12, finds the spell's cast), and it has the kicks and
+/// the X the copy copied (CR 707.10).
+#[test]
+fn the_token_a_copy_becomes_enters_as_the_spell_it_was() {
+    let (game, copy) = resolve_a_copy(&SEER);
+    let token = *game.state.battlefield().iter().find(|&&id| game.state.obj(id).token).expect("the copy became a token");
+    assert_eq!(game.state.obj(copy).became, Some(token));
+    let counters = |kind| game.state.obj(token).counters(kind);
+    assert_eq!((counters(CounterKind::PlusOne), counters(CounterKind::Time), counters(CounterKind::Charge)), (1, 2, 3));
+    assert_eq!((game.state.obj(token).kicked, game.state.obj(token).x), (2, 3));
+}
+
+/// A copy whose token never arrives - sent elsewhere instead, it would cease to exist (CR 111.7) - became nothing.
+#[test]
+fn a_copy_whose_token_does_not_arrive_became_nothing() {
+    let (game, copy) = resolve_a_copy(&VANISHER);
+    assert!(!game.state.battlefield().iter().any(|&id| game.state.obj(id).token), "no token entered");
+    assert_eq!(game.state.obj(copy).became, None);
+}

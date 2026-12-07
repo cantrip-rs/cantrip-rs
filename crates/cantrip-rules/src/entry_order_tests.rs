@@ -327,7 +327,9 @@ fn resolve_until(g: &mut Game, spell: ObjectId, answer: impl Fn(&Request) -> Opt
     let mut asked = 0;
     for _ in 0..40 {
         g.run();
-        if g.state.obj(spell).became.is_some() {
+        // A copy of a permanent spell becomes its token before the token's entry is worked out (`ops::create_tokens_entering`),
+        // which may still ask: resolved once the token is there.
+        if g.state.obj(spell).became.is_some_and(|new| !g.state.obj(new).zone.is(ZoneKind::Gone)) {
             return asked;
         }
         let r = g.pending().cloned().expect("a question");

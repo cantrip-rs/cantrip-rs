@@ -3310,8 +3310,9 @@ fn create_tokens_batch_attacking(cx: &mut Cx, tokens: &[(CardId, PlayerId)], tap
 /// Creates tokens whose text has `words` (CR 612.4): `create_tokens_batch` with the words given, not the creating text's.
 /// `spell` is the copy of a permanent spell, as it resolves, the token is the permanent of (CR 707.10f), if it is: such a token is not
 /// created (CR 111.13) but enters from the stack as the spell resolves, so its `ZoneChange` is `old: spell, from: Stack,
-/// reason: Resolve`, as any permanent spell's is, and the spell `became` the token as it enters, so "if you cast it" (CR 707.12,
-/// 603.4) finds the copy's cast from either.
+/// reason: Resolve`, as any permanent spell's is, and the spell `became` the token as the token is made, before its entry is
+/// worked out (and became nothing if the token does not arrive), so "if you cast it" (CR 707.12, 614.1c, 603.4) finds the copy's
+/// cast from either.
 /// An Aura spell's token enters attached to what the spell targeted, wherever that is (CR 303.4f, 608.3b, 707.10c): a
 /// creature card in a graveyard for Animate Dead (CR 303.4a), as the Aura card itself would.
 #[allow(clippy::too_many_arguments)]
@@ -3428,17 +3429,29 @@ fn create_tokens_entering(
         token.token = true;
         token.controlled_since = turn;
         token.timestamp = timestamp;
-        // The token a copy of a permanent spell becomes was promised the gift the spell was (CR 707.10, ruling 2024-07-26).
-        token.gift = spell.and_then(|s| s.gift);
+        // The token a copy of a permanent spell becomes has what was chosen and paid for the spell, as a card's permanent has
+        // its spell's (`move_together`): the copy copied the original's X, kicks, other additional costs, gift and alternative
+        // cost (CR 707.10; the Gatekeeper of Malakir ruling: "the token the copy of that spell becomes ... is also kicked"),
+        // and a copy that was cast (CR 707.12) has its own; the mana spent, none for a copy that was not cast.
+        if let Some(spell) = spell {
+            let spell = cx.s().obj(spell.object);
+            (token.kicked, token.paid, token.gift, token.spent, token.cast_way, token.x) =
+                (spell.kicked, spell.paid, spell.gift, spell.spent, spell.cast_way, spell.x);
+        }
         let id = cx.st().push_obj(token);
         // The token a copy of a permanent spell becomes is "the permanent that spell becomes" (CR 608.3f, 707.10f): the
         // effects of spells and abilities that changed the copy on the stack go on applying to it (CR 400.7a), and it is
         // judged with them as it enters (CR 614.12), as a card's spell is - carried to it now, before its entry is worked out.
+        // The spell becomes it now too, so that its entry is judged as the spell's: a replacement asking whether the entering
+        // permanent was cast ("enters with ... if you cast it", CR 614.1c, 707.12) finds the copy's cast through the link
+        // (`cantrip_mechanics::history::cast_of`), as a card's spell is the entering object itself. A token that does not
+        // arrive after all takes the link back (below).
         if let Some(spell) = spell {
             carry_effects(cx, spell.object, id);
+            cx.st().update_obj(spell.object, |o| o.became = Some(id));
         }
         let aura = spell.filter(|_| cx.card(card).enchant.is_some());
-        let mut entering = Entering { object: id, controller, tapped, counters: entry_counters(with), copy, prepared: false, chosen_color: None, chosen_subtype: None, chosen_subtype_pair: None, chosen_player: None, chosen_card: None, chosen_option: None, chosen_number: None, chosen_object: None, emblem: None, attach: aura.and_then(|i| i.target(0).object()), attach_player: aura.and_then(|i| i.target(0).player()), x: 0 , transformed: back_up, protector: None, read_ahead: None, riot_haste: false, instead: None, becomes: None, own: None, melded: None, counters_if: None };
+        let mut entering = Entering { object: id, controller, tapped, counters: entry_counters(with), copy, prepared: false, chosen_color: None, chosen_subtype: None, chosen_subtype_pair: None, chosen_player: None, chosen_card: None, chosen_option: None, chosen_number: None, chosen_object: None, emblem: None, attach: aura.and_then(|i| i.target(0).object()), attach_player: aura.and_then(|i| i.target(0).player()), x: spell.map_or(0, |s| s.x), transformed: back_up, protector: None, read_ahead: None, riot_haste: false, instead: None, becomes: None, own: None, melded: None, counters_if: None };
         prepare_entry(cx, &mut entering)?;
         // A token that would be a copy of an instant or sorcery card is not created (CR 111.5), nor one with such a face up
         // (CR 712.13a: a copy of a double-faced permanent spell turned over as it would enter).
@@ -3562,13 +3575,16 @@ fn create_tokens_entering(
             *room_left(cx.s(), &mut rooms, made_for) -= 1;
         }
     }
+    // The copy of a permanent spell becomes one token (CR 707.10f, 608.3f), linked as it was made (above), so that its entry,
+    // and what triggers on it, finds the spell it was and the spell's cast ("if you cast it", CR 707.12, 603.4). A token that
+    // did not arrive - not a permanent after all, kept out, an Aura with nothing to enchant, sent elsewhere instead - never
+    // existed (CR 111.7, 303.4g), and the spell became nothing.
+    if let Some(spell) = spell
+        && arriving.is_empty()
+    {
+        cx.st().update_obj(spell.object, |o| o.became = None);
+    }
     for (id, controller, entering, put_by, place) in arriving {
-        // The copy of a permanent spell becomes this token as it enters (CR 707.10f, 608.3f), as a card's spell becomes its
-        // permanent as it moves: set before the entry is announced, so what triggers on it finds the spell it was, and the
-        // spell's cast (`cantrip_mechanics::history::cast_of`, "if you cast it", CR 707.12, 603.4), as the trigger is asked.
-        if let Some(spell) = spell {
-            cx.st().update_obj(spell.object, |o| o.became = Some(id));
-        }
         let chosen = keep_chosen(cx, &entering);
         cx.st().update_obj(id, |o| {
             o.zone = Zone::BATTLEFIELD;
@@ -4213,7 +4229,7 @@ pub fn resolve_copy_as_token(cx: &mut Cx, item: &StackItem, at: usize) -> R<()> 
     // that enters tapped and attacking what the original's returned creature attacked (CR 702.190b), unless the rules keep
     // it out of combat (`enter_attacking`, CR 506.3b: its controller is not the attacking player).
     let attacking = item.attacking;
-    // The spell becomes the token as it enters (CR 707.10f, `create_tokens_entering`), as a card's spell becomes its permanent:
+    // The spell becomes the token as the token is made, before its entry is worked out (CR 707.10f, `create_tokens_entering`):
     // what the copy was cast for, which a copy copies, is found through the copy's `Copied` event (`sneak::was_cast_for_sneak`).
     // What spells and abilities did to the permanent spell (Spider-Verse's haste for the copy it makes) went on to the token as
     // it was made, to judge it with as it entered (CR 400.7a, 614.12).

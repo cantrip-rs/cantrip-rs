@@ -1,0 +1,49 @@
+# Gnarlid Colony cast kicked under Reflections of Littjara (Beast chosen): the copy of the spell copies its kicker (CR 707.10: "all
+# decisions made for it, including ... additional or alternative costs"), and the token the copy becomes as it resolves (CR 707.10f,
+# 608.3f) was kicked too (the Gatekeeper of Malakir ruling, 2024-11-08) - "If this creature was kicked, it enters with two +1/+1
+# counters on it" (CR 702.33d, 614.1c) holds for both. The copy was not cast, but kicked-ness is not a question of casting.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Black Lotus
+Mox Emerald
+Reflections of Littjara
+Gnarlid Colony
+Forest
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Beast)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gnarlid Colony.Cast(Kicked: 1)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gnarlid Colony.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Gnarlid Colony#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Gnarlid Colony#2.Counters.PlusOnePlusOne = 2
+Stack.Count = 0

@@ -1,0 +1,47 @@
+# Nine-Lives Familiar: "This creature enters with eight revival counters on it if you cast it" (CR 614.1c), for a copy of it that
+# is cast (CR 707.12). Bot1 Entombs the Familiar on turn 1 and, on turn 5, casts Uldaros Theorix with Black Lotus: his ability
+# exiles the sacrificed Lotus (an artifact) and the Familiar (a creature), and Bot1 casts a copy of the Familiar for free. The copy
+# was cast, and as it resolves it becomes a token (CR 707.10f, 608.3f) - the permanent that spell becomes, whose entry asks whether
+# it was cast: the token enters with eight revival counters.
+
+[Bot1 Deck]
+Swamp
+Dark Ritual
+Entomb
+Black Lotus
+Uldaros Theorix
+Swamp
+Swamp
+Nine-Lives Familiar
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Nine-Lives Familiar)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Uldaros Theorix.Cast
+Bot1.Target(Black Lotus)
+Bot1.Target(Bot1.Graveyard.Nine-Lives Familiar)
+Bot1.Choose(Nine-Lives Familiar)
+Bot1.Choose()
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Swamp; Uldaros Theorix; Nine-Lives Familiar
+Bot1.Battlefield.Nine-Lives Familiar.Counters.Revival = 8
+Exile = Black Lotus; Nine-Lives Familiar
+Stack.Count = 0

@@ -1,0 +1,43 @@
+# Overlord of the Mistmoors cast for its impending cost {2}{W}{W} under Reflections of Littjara (Avatar chosen): the copy of the
+# spell has the alternative cost paid for the original (CR 707.10: "additional or alternative costs"), so the token it becomes as it
+# resolves (CR 707.10f, 608.3f) is a permanent whose impending cost was paid (CR 702.176a): it enters with four time counters and is
+# no creature, as the Overlord does. Each makes its two Insects.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Black Lotus
+Mox Pearl
+Reflections of Littjara
+Overlord of the Mistmoors
+Mox Pearl
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Avatar)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Overlord of the Mistmoors.Cast(Ability: Impending)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Overlord of the Mistmoors#1.Counters.Time = 4
+Bot1.Battlefield.Overlord of the Mistmoors#1.Types = Enchantment
+Bot1.Battlefield.Overlord of the Mistmoors#2.Counters.Time = 4
+Bot1.Battlefield.Overlord of the Mistmoors#2.Types = Enchantment
+Bot1.Battlefield = Insect Token; Insect Token; Insect Token; Insect Token; Mox Pearl; Mox Pearl; Mox Sapphire; Overlord of the Mistmoors; Overlord of the Mistmoors; Reflections of Littjara; Sol Ring
+Stack.Count = 0

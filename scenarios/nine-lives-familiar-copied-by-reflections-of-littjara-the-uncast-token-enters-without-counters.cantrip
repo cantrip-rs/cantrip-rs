@@ -1,0 +1,48 @@
+# Nine-Lives Familiar cast under Reflections of Littjara (Cat chosen): the copy of the spell was not cast (CR 707.10: "a copy of a
+# spell isn't cast"), so the token it becomes as it resolves (CR 707.10f, 608.3f) enters without the eight revival counters "if you
+# cast it" gives (CR 614.1c); the Familiar that was cast has them.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Black Lotus
+Mox Jet
+Reflections of Littjara
+Nine-Lives Familiar
+Mox Jet
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Cat)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nine-Lives Familiar.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Sapphire; Sol Ring; Mox Jet; Mox Jet; Reflections of Littjara; Nine-Lives Familiar
+? Bot1.Battlefield.Nine-Lives Familiar.Counters.Revival = (absent)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Nine-Lives Familiar#1.Counters.Revival = (absent)
+Bot1.Battlefield.Nine-Lives Familiar#2.Counters.Revival = 8
+Stack.Count = 0
