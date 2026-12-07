@@ -1,0 +1,67 @@
+# Panharmonicon makes Collector's Cage's hideaway trigger twice as the Cage enters (CR 603.2d): the first instance hides Mox
+# Ruby, the second Mox Emerald. Both are linked to the Cage's last ability (CR 607.2a; Panharmonicon's rulings: "additional
+# instances of that triggered ability are also linked to that second ability. If the second ability refers to 'the exiled
+# card,' it refers to all cards exiled by instances of the triggered ability"), so "you may play the exiled card" performs
+# its action on each of them (CR 607.3), in the order Bot1 likes (Elite Arcanist's example in the same rulings: "none, one,
+# or both ... in any order"), each its own "you may". With powers 0, 1 and 2 on turn 5, Bot1 takes Mox Emerald first and
+# declines it, and is still asked about Mox Ruby, which it plays; Mox Emerald stays exiled face down.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Panharmonicon
+Collector's Cage
+Ornithopter
+Mox Ruby
+Plains
+Plains
+Plains
+Plains
+Mox Emerald
+Plains
+Plains
+Plains
+Plains
+Memnite
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Collector's Cage.Cast
+Bot1.Arrange(Mox Ruby | Plains; Plains; Plains; Plains)
+Bot1.Arrange(Mox Emerald | Plains; Plains; Plains; Plains)
+[T1 Bot1.Main2]
+? Exile.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Collector's Cage.Activate(Bot1.Battlefield.Memnite#2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Choose(Mox Emerald)
+Bot1.Decline
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Exile = (face down)
+Exile.FaceDown = Mox Emerald
+Bot1.Battlefield.Mox Ruby.Types = Artifact
+Bot1.Battlefield.Mox Emerald = (absent)
+Bot1.Battlefield.Memnite#2.Power = 2
