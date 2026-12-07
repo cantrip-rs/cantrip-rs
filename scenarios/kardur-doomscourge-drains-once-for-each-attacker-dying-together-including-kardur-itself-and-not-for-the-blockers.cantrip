@@ -1,0 +1,92 @@
+# Kardur, Doomscourge attacks beside Bot1's Raging Goblin on turn 4, into Bot2's Hill Giant and Savannah Lions (cast on turn
+# 2, summoning-sick then, so Bot2 had no attack to make). Hill Giant blocks Kardur and Lions blocks the Goblin: all four die
+# at once. Kardur's ability triggers for each attacking creature that died - the Goblin, and Kardur itself, which sees its own
+# death (CR 603.10a) - and not for the two blockers: two triggers, so each opponent loses exactly 2 and Bot1 gains 2.
+# Bot3's Goblin hit Bot2 for 1 on turn 3, forced to attack a player other than Bot1.
+
+[Bot1 Deck]
+Kardur, Doomscourge
+Black Lotus
+Mox Jet
+Mox Ruby
+Raging Goblin
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Hill Giant
+Savannah Lions
+Island x20
+
+[Bot3 Deck]
+Mountain
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Kardur, Doomscourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Raging Goblin.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot3.Attack(Raging Goblin > Bot1)
+Bot3.Attack(Raging Goblin > Bot2)
+[T4 Bot1.Attackers]
+Bot1.Attack(Kardur, Doomscourge > Bot2; Raging Goblin > Bot2)
+Bot2.Block(Hill Giant > Kardur, Doomscourge; Savannah Lions > Raging Goblin)
+[T4 Bot1.CombatDamage]
+Bot1.Triggers(Kardur, Doomscourge; Kardur, Doomscourge)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 17
+Bot3.Life = 18
+Bot1.Graveyard = Kardur, Doomscourge; Raging Goblin; Black Lotus
+Bot2.Graveyard = Savannah Lions; Hill Giant; Black Lotus
+Stack.Count = 0

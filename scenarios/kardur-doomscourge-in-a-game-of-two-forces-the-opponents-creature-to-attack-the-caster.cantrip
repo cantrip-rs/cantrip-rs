@@ -1,0 +1,59 @@
+# Kardur, Doomscourge in a game of two: a creature that can't attack a player other than Bot1 must still attack, and attacks
+# Bot1 (the rulings). Bot2's Raging Goblin, cast after Kardur's enters trigger resolved, may not stay home on turn 2. It
+# survives combat and Bot1 Lightning Bolts it in Bot2's second main phase: it attacked this turn but is no longer an
+# attacking creature (combat is over, CR 511.3), so it dies without draining anyone.
+
+[Bot1 Deck]
+Kardur, Doomscourge
+Black Lotus
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kardur, Doomscourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Attack()
+Bot2.Attack(Raging Goblin > Bot1)
+[T2 Bot2.Main2]
+? Bot1.Life = 19
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Graveyard = Raging Goblin
+Stack.Count = 0
+Bot1.Battlefield.Kardur, Doomscourge.Colors = Black; Red
+Bot1.Battlefield.Kardur, Doomscourge.ManaValue = 4
+Bot1.Battlefield.Kardur, Doomscourge.Power = 4
+Bot1.Battlefield.Kardur, Doomscourge.Toughness = 3
+Bot1.Battlefield.Kardur, Doomscourge.Types = Creature
+Bot1.Battlefield.Kardur, Doomscourge.Supertypes = Legendary
+Bot1.Battlefield.Kardur, Doomscourge.Subtypes = Berserker; Demon

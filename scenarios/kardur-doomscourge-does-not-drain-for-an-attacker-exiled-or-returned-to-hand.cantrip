@@ -1,0 +1,80 @@
+# Kardur, Doomscourge's "Whenever an attacking creature dies": only a death (battlefield to graveyard, CR 700.4). Bot2's two
+# Raging Goblins, forced to attack Bot3 by Kardur (cast turn 1), are removed from the battlefield while attacking: one is
+# exiled by Swords to Plowshares, one returned to its owner's hand by Unsummon. Neither dies, so nobody drains: Bot1 and
+# Bot3 keep 20 and Bot2 has only Swords' 1 life (its controller gains life equal to its power, the spell's own text).
+
+[Bot1 Deck]
+Kardur, Doomscourge
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Raging Goblin
+Raging Goblin
+Swords to Plowshares
+Unsummon
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kardur, Doomscourge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin#1 > Bot3; Raging Goblin#2 > Bot3)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Raging Goblin#1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot2.Hand.Raging Goblin.Colors = Red
+? Exile = Raging Goblin
+? Bot1.Life = 20
+? Bot3.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 21
+Bot3.Life = 20
+Stack.Count = 0

@@ -1,0 +1,77 @@
+# Kardur, Doomscourge cast by Bot1 on turn 1; Bot2 takes it with Act of Treason on turn 2. "Creatures your opponents control"
+# is read with Bot1 as "you" (the enters trigger resolved under Bot1) and as attackers are declared (CR 611.2c): Kardur,
+# now Bot2's, is an opponent's creature and must attack (CR 508.1d), not Bot1. Bot2 attacks Bot3 and Lightning Bolts its
+# attacking Kardur: it dies attacking, sees its own death (CR 603.10a), and its ability is controlled by Bot2, so Bot2 gains
+# 1 and Bot1 and Bot3 each lose 1. Kardur goes to Bot1's graveyard, its owner's.
+
+[Bot1 Deck]
+Kardur, Doomscourge
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Act of Treason
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Kardur, Doomscourge.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kardur, Doomscourge.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Kardur, Doomscourge)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Kardur, Doomscourge.Tapped = false
+! Bot2.Attack()
+! Bot2.Attack(Kardur, Doomscourge > Bot1)
+Bot2.Attack(Kardur, Doomscourge > Bot3)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Kardur, Doomscourge)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot1.Graveyard = Kardur, Doomscourge
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 21
+Bot3.Life = 19
+Bot1.Graveyard = Kardur, Doomscourge
+Stack.Count = 0
