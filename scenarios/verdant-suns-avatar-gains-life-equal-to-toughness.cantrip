@@ -1,0 +1,72 @@
+# Verdant Sun's Avatar gains its controller life equal to the toughness of each creature that enters under their control,
+# itself included (CR 603.6a), and none for an opponent's creature. Turn 1 Bot1 casts the Avatar (toughness 5): 20 -> 25.
+# Turn 2 Bot2's Crimson Kobolds (toughness 1) enter: Bot1's life stays 25 ("you control"). Turn 5 Bot1's Phyrexian Walker
+# (0/3) enters and, with the trigger on the stack, Giant Growth makes it 6/6: the toughness is read as the ability
+# resolves (CR 608.2h), so Bot1 gains 6, not 3, ending at 31.
+# Bot1 has Forest untapped for Giant Growth only on turn 5, after the Avatar's seven mana is spent on turn 1.
+
+[Bot1 Deck]
+Verdant Sun's Avatar
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Giant Growth
+Island
+Phyrexian Walker
+Forest x20
+
+[Bot2 Deck]
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Verdant Sun's Avatar.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Verdant Sun's Avatar.Toughness = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+[T2 Bot2.Main1]
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Crimson Kobolds.Toughness = 1
+? Bot1.Life = 25
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 31
+Bot2.Life = 20
+Bot1.Battlefield.Phyrexian Walker.Toughness = 6

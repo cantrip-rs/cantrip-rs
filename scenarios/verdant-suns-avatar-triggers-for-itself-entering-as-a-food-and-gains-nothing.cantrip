@@ -1,0 +1,73 @@
+# Verdant Sun's Avatar's "this creature" is that object whatever it is as it enters (CR 700.7), not "a creature you
+# control": Bot1's Avatar (20 -> 25 as it enters) dies to Bot2's Terror, and Bot2's Supper for Spiders returns it under Bot2's
+# control as a Food artifact and nothing else, keeping its abilities (the Supper for Spiders ruling of 2026-06-29). Its own
+# ability triggers for its new controller, Bot2, though Bot1 owns it; as the ability resolves the Avatar is no creature and
+# has no toughness (CR 208.3), so Bot2 gains nothing and stays at 20.
+
+[Bot1 Deck]
+Verdant Sun's Avatar
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Terror
+Supper for Spiders
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Verdant Sun's Avatar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Verdant Sun's Avatar)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Verdant Sun's Avatar; Black Lotus
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Supper for Spiders.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack = Verdant Sun's Avatar
+? Bot2.Battlefield.Verdant Sun's Avatar.Types = Artifact
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Verdant Sun's Avatar.Types = Artifact
+Bot2.Battlefield.Verdant Sun's Avatar.Subtypes = Food
+Bot1.Life = 25
+Bot2.Life = 20
