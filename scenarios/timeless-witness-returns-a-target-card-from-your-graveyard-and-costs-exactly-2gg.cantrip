@@ -1,0 +1,90 @@
+# Timeless Witness costs {2}{G}{G}: on turn 1 only one green source is untapped among four sources, so the cast is
+# refused for the colour (Mana: short); on turn 3 Forest, Forest and Sol Ring pay it exactly (pool empty after). Its
+# enters trigger is mandatory (no "may": no Accept/Decline is asked) and its target is a card in YOUR graveyard only: Bot2's
+# graveyard holds a Lightning Bolt (it bolted Bot1 on turn 2) that is refused as a target, and Bot1 returns Faithless
+# Looting while Bot1's other graveyard cards (Island, Forest) stay (CR 603.3d, 608.2c). Bot2's Blind Obedience makes it
+# enter tapped, and it triggers all the same: "When this creature enters" has no "untapped" condition (CR 603.6a). On
+# turn 5 another creature (Ornithopter) enters and nothing triggers: the stack is empty after both pass and the hand is
+# unchanged.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Sol Ring
+Faithless Looting
+Timeless Witness
+Island
+Forest
+Forest
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mox Pearl
+Mox Jet
+Blind Obedience
+Island x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+! Bot1.Hand.Timeless Witness.Cast(Mana: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Island; Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blind Obedience.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Timeless Witness.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Faithless Looting)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Timeless Witness.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Timeless Witness.Power = 2
+Bot1.Battlefield.Timeless Witness.Toughness = 1
+Bot1.Hand = Faithless Looting
+Bot1.Graveyard = Forest; Island
+Bot2.Graveyard = Lightning Bolt

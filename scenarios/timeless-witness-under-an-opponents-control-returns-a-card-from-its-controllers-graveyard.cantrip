@@ -1,0 +1,47 @@
+# "Your graveyard" is the graveyard of the trigger's controller, not of Timeless Witness's owner. Bot1 discards Timeless
+# Witness (and an Island) to Faithless Looting; Bot2 reanimates it with Reanimate, so Bot2 controls the enters trigger,
+# which targets Reanimate in Bot2's own graveyard (the only candidate, so it is taken without a question) and returns it
+# to Bot2's hand, while Bot1's Faithless Looting and Island in Bot1's graveyard stay put.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Timeless Witness
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Reanimate
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Timeless Witness; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Reanimate.Cast(Timeless Witness)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Mox Jet; Timeless Witness
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Reanimate
+Bot2.Graveyard =
+Bot1.Graveyard = Faithless Looting; Island
+Bot2.Life = 16

@@ -1,0 +1,76 @@
+# Eternalize {5}{G}{G} (CR 702.129a): Faithless Looting discards Timeless Witness on turn 1. On turn 3, with Mox Emerald
+# tapped for a second Sol Ring, only one green source is left among eight mana, so eternalize is refused (Mana: short);
+# on turn 5 Forest, Forest, Sol Ring, Mox Ruby, Mox Sapphire and Mox Jet pay it exactly (pool empty after). The card is
+# exiled as a cost (already in exile while the ability waits on the stack), and the token is a copy that is a black 4/4 Zombie Human Shaman with no mana cost (CR 707.9b), a
+# new object that enters, so its own "When this creature enters" trigger returns a card from its controller's graveyard
+# (Faithless Looting, chosen over Island: the exiled card is no longer a candidate).
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Sol Ring
+Faithless Looting
+Timeless Witness
+Island
+Sol Ring
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot1.Choose(Timeless Witness; Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+! Bot1.Graveyard.Timeless Witness.Activate(Ability: Eternalize; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Timeless Witness.Activate(Ability: Eternalize)
+? Bot1.Mana =
+? Stack.Count = 1
+? Exile = Timeless Witness
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Faithless Looting)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Exile = Timeless Witness
+Bot1.Battlefield.Timeless Witness.Power = 4
+Bot1.Battlefield.Timeless Witness.Toughness = 4
+Bot1.Battlefield.Timeless Witness.Colors = Black
+Bot1.Battlefield.Timeless Witness.Subtypes = Human; Shaman; Zombie
+Bot1.Battlefield.Timeless Witness.ManaValue = 0
+Bot1.Battlefield.Timeless Witness.Token = true
+Bot1.Hand = Faithless Looting
+Bot1.Graveyard = Island
