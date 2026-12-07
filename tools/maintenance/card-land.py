@@ -298,8 +298,36 @@ def land(args, slot, base, commits):
 
 def land_gated(args, slot, base, commits):
     """The gate passed in the slot; main only merges and pushes - one landing at a time, under a lock that is never
-    held across a build."""
+    held across a build.
+
+    A landing that changes shared code has four tries, and each card landed under it costs one (the runner and the
+    cards again): three cards passing review while it settled failed a gate that had passed. So while it settles
+    it leaves a mark, and a card-only landing waits for the mark to go before it pushes - a quarter of an hour at
+    most, and never for a mark nobody has touched in that long (a landing that died)."""
+    settling = os.path.join(ROOT, ".git", "cantrip-land-settling")
+    if not args.workspace:
+        began = time.time()
+        while time.time() - began < 900:
+            try:
+                if time.time() - os.path.getmtime(settling) > 900:
+                    break
+            except OSError:
+                break
+            time.sleep(10)
+        return land_settled(args, slot, base, commits)
+    try:
+        return land_settled(args, slot, base, commits, settling)
+    finally:
+        try:
+            os.remove(settling)
+        except OSError:
+            pass
+
+
+def land_settled(args, slot, base, commits, settling=None):
     for _ in range(4):
+        if settling:
+            open(settling, "w").close()
         lock = take_lock()
         try:
             git("fetch", "-q")
