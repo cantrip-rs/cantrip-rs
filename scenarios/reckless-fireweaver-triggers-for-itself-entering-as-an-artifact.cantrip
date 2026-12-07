@@ -1,0 +1,43 @@
+# "Whenever an artifact you control enters" does not say "another", so Reckless Fireweaver sees itself enter (CR 603.6a, 603.10)
+# when it is an artifact as it enters: under Mycosynth Lattice (all permanents are artifacts) it is, and its own entering pings
+# Bot2 once (19). Without the Lattice, its entering pings nothing (the first scenario's Fireweaver cast).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Mycosynth Lattice
+Mox Ruby
+Reckless Fireweaver
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mycosynth Lattice.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot2.Life = 20
+Bot1.Hand.Reckless Fireweaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20

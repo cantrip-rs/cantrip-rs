@@ -1,0 +1,63 @@
+# Reckless Fireweaver's ability deals damage (CR 120.3) and does not target: Bot2 has hexproof (Metropolis Reformer, "You have
+# hexproof"), yet the Mox Pearl entering still pings it (20 to 19). With the Ornithopter's trigger on the stack Bot2 casts
+# Healing Salve to prevent the next 3 damage to itself (CR 615.7): the 1 damage is prevented, so it stays at 19 (damage, not
+# loss of life).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Reckless Fireweaver
+Mox Pearl
+Ornithopter
+Island x11
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Mox Ruby
+Metropolis Reformer
+Healing Salve
+Island x9
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless Fireweaver.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Metropolis Reformer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(2)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot2.Battlefield.Metropolis Reformer.Damage = 0

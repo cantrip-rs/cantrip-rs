@@ -1,0 +1,40 @@
+# Artifact tokens count, and each artifact entering triggers once (CR 603.6a): Carnage Interpreter investigates four times,
+# each investigate creating one Clue token (CR 701.16a), so four Clues enter one after another and Reckless Fireweaver pings
+# Bot2 once for each (20 to 16); the Interpreter itself is a creature, not an artifact, and adds nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Jet
+Mox Pearl
+Reckless Fireweaver
+Carnage Interpreter
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reckless Fireweaver.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Carnage Interpreter.Cast
+Bot1.Triggers(Reckless Fireweaver; Reckless Fireweaver; Reckless Fireweaver; Reckless Fireweaver)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield = Carnage Interpreter; Clue Token; Clue Token; Clue Token; Clue Token; Mox Jet; Mox Jet; Mox Pearl; Mox Ruby; Mox Ruby; Reckless Fireweaver

@@ -1,0 +1,57 @@
+# Reckless Fireweaver ({1}{R}, a 1/3 Human Artificer): paid exactly by Mox Ruby and Mox Jet (a pool of only {B} is refused
+# with Mana: short). "Whenever an artifact you control enters, this creature deals 1 damage to each opponent" (CR 603.6a):
+# in a three-player game Bot2 and Bot3 each take 1 per artifact (a noncreature Mox Pearl, an artifact creature Ornithopter),
+# Bot1 takes none, and Fireweaver entering (a creature, not an artifact) and Bot2's own Mox Sapphire (not Bot1's) do nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Reckless Fireweaver
+Mox Pearl
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mox Sapphire
+Island x14
+
+[Bot3 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Reckless Fireweaver.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless Fireweaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot2.Life = 20
+? Bot3.Life = 20
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+? Bot2.Life = 18
+? Bot3.Life = 18
+Bot2.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Reckless Fireweaver.Power = 1
+Bot1.Battlefield.Reckless Fireweaver.Toughness = 3
+Bot1.Battlefield.Reckless Fireweaver.Types = Creature
+Bot1.Battlefield.Reckless Fireweaver.Subtypes = Artificer; Human

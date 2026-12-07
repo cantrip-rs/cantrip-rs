@@ -1,0 +1,45 @@
+# "You" and "each opponent" are read from the ability's controller (CR 109.5): Bot2 takes Bot1's Reckless Fireweaver
+# with Act of Treason, then casts Mox Sapphire. The artifact enters under Bot2's control, so the Fireweaver (owned by Bot1)
+# pings Bot2's opponents: Bot1 goes to 19 and Bot2, its controller, stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Reckless Fireweaver
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Act of Treason
+Mox Sapphire
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless Fireweaver.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Reckless Fireweaver)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Reckless Fireweaver
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20

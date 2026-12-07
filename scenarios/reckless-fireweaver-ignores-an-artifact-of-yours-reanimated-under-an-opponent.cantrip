@@ -1,0 +1,52 @@
+# The other side of "an artifact you control": Bot1 owns an Ornithopter, which Bot2 kills with Lightning Bolt and Reanimates
+# from Bot1's graveyard, so it enters under Bot2's control. Reckless Fireweaver (Bot1's) does not trigger for it, though Bot1
+# owns it (CR 603.6a, 108.3). Bot2 is at 19 from the Ornithopter's own entering under Bot1, and stays there.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Reckless Fireweaver
+Ornithopter
+Island x11
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Reanimate
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless Fireweaver.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Ornithopter
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Reanimate.Cast(Bot1.Graveyard.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Jet; Mox Ruby; Ornithopter
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Ruby; Reckless Fireweaver

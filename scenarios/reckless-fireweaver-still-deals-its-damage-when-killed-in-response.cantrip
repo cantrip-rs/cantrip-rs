@@ -1,0 +1,43 @@
+# The trigger is independent of its source (CR 113.7a): with Reckless Fireweaver's ability on the stack from Bot1's Mox Pearl
+# entering, Bot2 kills the Fireweaver with Lightning Bolt (3 damage to a 1/3). The ability still resolves and the
+# Fireweaver, as it last existed, deals its 1 damage: Bot2 ends at 19, not 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Reckless Fireweaver
+Mox Pearl
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless Fireweaver.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reckless Fireweaver)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Reckless Fireweaver = (absent)
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Graveyard = Reckless Fireweaver

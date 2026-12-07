@@ -1,0 +1,49 @@
+# "An artifact you control" is read by who controls it as it enters, not who owns it (CR 603.6a, 108.3): Bot2's Ornithopter does
+# nothing when Bot2 casts it (Bot2 stays at 20), but once Bot1 kills it with Lightning Bolt and Reanimates it from Bot2's
+# graveyard it enters under Bot1's control and Bot1's Reckless Fireweaver pings Bot2 (19). Reanimate's life loss is its mana
+# value, 0, so Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Reckless Fireweaver
+Lightning Bolt
+Reanimate
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Reckless Fireweaver.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Ornithopter
+? Bot2.Life = 20
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot2.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Ruby; Ornithopter; Reckless Fireweaver
+Bot2.Battlefield =
