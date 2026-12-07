@@ -1,0 +1,61 @@
+# Yawgmoth, Thran Physician's "Protection from Humans" names its creature type as a word of its own text (CR 702.16a,
+# 612.2). Artificial Evolution changes Human to Elf in it (CR 612.1), its type line included: it is an Elf Cleric with
+# protection from Elves. Attacking on turn 3, Bot2's Llanowar Elves cannot block it and Elite Vanguard, a Human, now can:
+# its 2 damage is dealt (CR 702.16e no longer applies) and Yawgmoth's destroys it.
+
+[Bot1 Deck]
+Yawgmoth, Thran Physician
+Black Lotus
+Gleemox
+Mox Sapphire
+Artificial Evolution
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Elite Vanguard
+Llanowar Elves
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yawgmoth, Thran Physician.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Yawgmoth, Thran Physician)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Yawgmoth, Thran Physician.ProtectionFromSubtypes = Elf
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Yawgmoth, Thran Physician > Bot2)
+! Bot2.Block(Llanowar Elves > Yawgmoth, Thran Physician)
+Bot2.Block(Elite Vanguard > Yawgmoth, Thran Physician)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Yawgmoth, Thran Physician.Damage = 2
+Bot2.Battlefield.Elite Vanguard = (absent)
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Life = 20

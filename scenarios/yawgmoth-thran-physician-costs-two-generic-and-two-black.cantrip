@@ -1,0 +1,45 @@
+# Yawgmoth, Thran Physician costs {2}{B}{B} (CR 202.1). On turn 1 Bot1 taps Mox Pearl, Mox Emerald, Mox Ruby and Mox Jet:
+# four mana, but only one of them black, so the cast is refused (CR 107.4a: both {B} must be paid with black mana). On turn 3
+# Pearl, Emerald, Jet and a Gleemox (black) pay it exactly: the pool is empty right after.
+
+[Bot1 Deck]
+Yawgmoth, Thran Physician
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Jet
+Gleemox
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Yawgmoth, Thran Physician.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yawgmoth, Thran Physician.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Yawgmoth, Thran Physician.Power = 2
+Bot1.Battlefield.Mox Ruby.Tapped = false

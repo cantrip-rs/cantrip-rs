@@ -1,0 +1,41 @@
+# Yawgmoth, Thran Physician's first ability targets before its costs are paid (CR 602.2b, 601.2c then 601.2h), so its one
+# target may be the very creature then sacrificed for it. Bot1 targets Phyrexian Walker and sacrifices it: by resolution
+# the ability's only target is gone, so it does not resolve (CR 608.2b) and no card is drawn (the 2021-03-19 ruling) -
+# unlike choosing no target at all, which still draws. The life was paid all the same (20 -> 19).
+
+[Bot1 Deck]
+Yawgmoth, Thran Physician
+Black Lotus
+Gleemox
+Phyrexian Walker
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yawgmoth, Thran Physician.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Sacrifice: Phyrexian Walker; Phyrexian Walker)
+? Bot1.Life = 19
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Phyrexian Walker; Black Lotus
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)

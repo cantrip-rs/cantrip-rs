@@ -1,0 +1,76 @@
+# Yawgmoth, Thran Physician: "Pay 1 life, Sacrifice another creature: Put a -1/-1 counter on up to one target creature and
+# draw a card." Both are costs paid as the ability is activated (CR 602.2, 119.4, 701.21); "another" leaves Yawgmoth out of
+# what can be sacrificed. Four activations on Bot2's turn 2, each paying 1 life (20 -> 16) and drawing exactly one card:
+# one targets an opponent's creature (Bot2's Ornithopter), one targets Bot1's own Phyrexian Walker (not Yawgmoth: it has
+# protection from Humans and is a Human itself, so its own ability cannot target it), one chooses no target
+# ("up to one", CR 601.2c) and still draws (the 2021-03-19 ruling), and the last sacrifices the Walker to give the
+# Ornithopter its second counter. Then no other creature is left to sacrifice. Counters are -1/-1, one each (CR 122.1).
+
+[Bot1 Deck]
+Yawgmoth, Thran Physician
+Black Lotus
+Gleemox
+Ornithopter x3
+Phyrexian Walker
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yawgmoth, Thran Physician.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Yawgmoth, Thran Physician.Power = 2
+? Bot1.Battlefield.Yawgmoth, Thran Physician.Toughness = 4
+! Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Bot1.Battlefield.Yawgmoth, Thran Physician)
+Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Sacrifice: Ornithopter; Bot2.Battlefield.Ornithopter)
+! Bot1.Choose(Yawgmoth, Thran Physician)
+? Bot1.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+? Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Sacrifice: Ornithopter; Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 2
+Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Sacrifice: Phyrexian Walker; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Ability: Sacrifice another creature)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Gleemox; Yawgmoth, Thran Physician
+Bot1.Graveyard.Count = 5
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter

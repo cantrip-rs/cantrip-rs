@@ -1,0 +1,52 @@
+# Yawgmoth, Thran Physician under another player's control: Bot2 takes it with Act of Treason on turn 2. The costs and the
+# draw belong to whoever activates it (CR 602.2, 119.4): Bot2 pays the life and sacrifices a creature it controls, which can
+# only be its own Ornithopter - Bot1's Ornithopter is not offered ("another creature" is one the controller sacrifices, CR
+# 701.21a) - puts the -1/-1 counter on Bot1's Ornithopter and draws; Bot1 loses nothing and draws nothing.
+
+[Bot1 Deck]
+Yawgmoth, Thran Physician
+Black Lotus
+Gleemox
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yawgmoth, Thran Physician.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Yawgmoth, Thran Physician)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Yawgmoth, Thran Physician.Activate(Sacrifice: Bot2.Battlefield.Ornithopter; Bot1.Battlefield.Ornithopter)
+! Bot2.Choose(Bot1.Battlefield.Ornithopter)
+? Bot2.Life = 19
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 6

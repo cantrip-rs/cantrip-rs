@@ -1,0 +1,74 @@
+# Yawgmoth, Thran Physician: "{B}{B}, Discard a card: Proliferate." On Bot2's turn 2 Bot1 puts a -1/-1 counter on Bot2's
+# Ornithopter (Bot2's Walking Ballista has a +1/+1 counter of its own). With Mox Pearl and one Gleemox untapped Bot1 has
+# one source of {B} too few: the activation is refused, whichever the generic mana (the colour of the cost, CR 107.4a).
+# On Bot1's turn 3 only two Gleemox are untapped (the Pearl and the third Gleemox were tapped in the upkeep, their mana gone), which pays {B}{B}
+# exactly and leaves the pool empty (CR 118.3). Bot1 discards an Island as a cost (CR 701.9a) and proliferates (CR
+# 701.34a): it chooses only Bot2's Ornithopter, which gets a second -1/-1 counter and dies; the Ballista, with a counter
+# too, is not chosen and keeps one (the rulings: any number of permanents, an opponent's included).
+
+[Bot1 Deck]
+Yawgmoth, Thran Physician
+Black Lotus
+Mox Pearl
+Gleemox x3
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Walking Ballista
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Yawgmoth, Thran Physician.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Sacrifice: Ornithopter; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+! Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Ability: Proliferate; Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Yawgmoth, Thran Physician.Activate(Ability: Proliferate)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter; Black Lotus
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1

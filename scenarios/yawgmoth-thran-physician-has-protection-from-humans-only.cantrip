@@ -1,0 +1,67 @@
+# Yawgmoth, Thran Physician has "Protection from Humans" (CR 702.16a-b, e-f): it is a Human Cleric itself, and the Humans of
+# the other side are Bot2's Elite Vanguard and Prodigal Sorcerer. On turn 3 Yawgmoth attacks: Elite Vanguard cannot block
+# it, Bot2's Ornithopter (not a Human) can, and does. On turn 4 Prodigal Sorcerer's ability cannot target Yawgmoth, but
+# can target Bot1's Ornithopter; on turn 6 (Yawgmoth has untapped) Elite Vanguard attacks, Yawgmoth blocks it and the damage
+# it would deal to Yawgmoth is prevented while Yawgmoth's destroys it.
+
+[Bot1 Deck]
+Yawgmoth, Thran Physician
+Black Lotus
+Gleemox
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Prodigal Sorcerer
+Elite Vanguard
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Yawgmoth, Thran Physician.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Yawgmoth, Thran Physician > Bot2)
+! Bot2.Block(Elite Vanguard > Yawgmoth, Thran Physician)
+Bot2.Block(Bot2.Battlefield.Ornithopter > Yawgmoth, Thran Physician)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter = (absent)
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Yawgmoth, Thran Physician)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Damage = 1
+[T6 Bot2.BeginCombat]
+Bot2.Attack(Elite Vanguard > Bot1)
+Bot1.Block(Yawgmoth, Thran Physician > Elite Vanguard)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Yawgmoth, Thran Physician.Damage = 0
+Bot2.Battlefield.Elite Vanguard = (absent)
+Bot1.Life = 20
