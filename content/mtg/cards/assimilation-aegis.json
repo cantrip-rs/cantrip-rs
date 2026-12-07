@@ -2,8 +2,5 @@
   "name": "Assimilation Aegis",
   "manaCost": "{1}{W}{U}",
   "type": "Artifact — Equipment",
-  "oracleText": "When this Equipment enters, exile up to one target creature until this Equipment leaves the battlefield.\nWhenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, that creature becomes a copy of a creature card exiled with this Equipment.\nEquip {2}",
-  "keywords": [
-    "Equip"
-  ]
+  "oracleText": "When this Equipment enters, exile up to one target creature until this Equipment leaves the battlefield.\nWhenever this Equipment becomes attached to a creature, for as long as this Equipment remains attached to it, that creature becomes a copy of a creature card exiled with this Equipment.\nEquip {2}"
 }

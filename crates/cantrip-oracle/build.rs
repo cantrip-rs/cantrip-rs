@@ -4,7 +4,8 @@
 //! cards crate adds its behavior with struct update syntax: `CardDef { spell: ..., ..oracle::LIGHTNING_BOLT }`.
 //!
 //! Adding a card is adding its JSON; nothing is checked in that this writes. Every subtype a card prints must be in
-//! `cantrip-state/src/subtypes.rs` (rules data, CR 205.3), or the build fails naming the card and the subtype.
+//! `cantrip-state/src/subtypes.rs` (rules data, CR 205.3), or the build fails naming the card and the subtype; every word in
+//! a card's `keywords` must be one this writes into the card, or the build fails naming the card and the word.
 
 use std::collections::HashSet;
 use std::fmt::Write;
@@ -420,6 +421,22 @@ fn face_fields(card: &Card, is_back: bool, source: &str, known: &HashSet<String>
     }
     let types: Vec<String> = words.iter().filter(|w| TYPES.contains(&w.as_str())).map(|t| format!("CardType::{t}")).collect();
     let has = |w: &str| words.iter().any(|x| x == w);
+    // Every word in `keywords` is one this build writes into the card: a core keyword (KEYWORDS), riot or toxic N (counts
+    // of their own, below), or Scryfall's "Landwalk", which stands for the exact landwalk the Oracle text prints (read
+    // below). Any other word would be dropped without a trace, and the ability it names with it - Storied Veteran listed
+    // "CantBlock" and could block - so it stops the build: a keyword the core has but this build does not write is set
+    // by the card's file (`keywords: Keywords::of(&[Keyword::CantBlock])`), and one that is a mechanic (equip,
+    // firebending) is the card file's ability.
+    for word in card.get("keywords").and_then(Value::as_array).into_iter().flatten() {
+        let known = word.as_str().is_some_and(|k| KEYWORDS.contains(&k) || k == "Riot" || k == "Landwalk" || toxic_n(k).is_some());
+        if !known {
+            panic!(
+                "{source}: {name} lists the keyword {word} in `keywords`, which the oracle build does not read, so the card would \
+                 be built without it: set it in the card's file (`keywords: Keywords::of(&[Keyword::...])`, or the mechanic's \
+                 ability), and take it out of `keywords`"
+            );
+        }
+    }
     let mut keywords: Vec<String> = card
         .get("keywords")
         .and_then(Value::as_array)
@@ -624,6 +641,35 @@ mod landwalk_tests {
         let fields = face_fields(card.as_object().unwrap(), false, "probe", &HashSet::new()).unwrap();
         assert!(fields.contains(&"    keywords: Keywords::of(&[Keyword::Desertwalk]),".into()));
         assert!(!is_plain(card.as_object().unwrap()), "the prevention still needs card behavior");
+    }
+}
+
+#[cfg(test)]
+mod keyword_list_tests {
+    use super::*;
+    use serde_json::json;
+
+    fn fields_of(keywords: Value, text: &str) -> std::thread::Result<Vec<String>> {
+        let card = json!({"name": "Keyword probe", "type": "Creature", "oracleText": text, "keywords": keywords});
+        std::panic::catch_unwind(|| face_fields(card.as_object().unwrap(), false, "probe.json", &HashSet::new()).unwrap())
+    }
+
+    #[test]
+    fn every_word_it_writes_is_taken() {
+        let fields = fields_of(json!(["Flying", "CantBeBlocked"]), "Flying\nThis creature can't be blocked.").unwrap();
+        assert!(fields.contains(&"    keywords: Keywords::of(&[Keyword::Flying, Keyword::CantBeBlocked]),".into()), "{fields:?}");
+        assert!(fields_of(json!(["Toxic 2", "Riot"]), "Riot\nToxic 2").unwrap().contains(&"    toxic: 2,".into()));
+        assert!(fields_of(json!(["Landwalk"]), "Swampwalk").is_ok());
+    }
+
+    #[test]
+    fn a_word_it_would_drop_stops_the_build() {
+        // Storied Veteran listed "CantBlock", a core keyword this build does not write, and was built able to block.
+        for word in ["CantBlock", "Equip", "Firebending", "Food", "Forage", "flying"] {
+            let refused = fields_of(json!([word]), "This creature can't block.").expect_err(word);
+            let message = refused.downcast_ref::<String>().cloned().unwrap_or_default();
+            assert!(message.contains("probe.json: Keyword probe") && message.contains(&format!("\"{word}\"")), "{message}");
+        }
     }
 }
 
