@@ -302,7 +302,14 @@ its own code decides. The report gives that `status` output in place of a retell
    expectation able to fail. A break that does not build is rewritten, never dropped; one called uncatchable is
    first searched for among the implemented cards (`git grep -l -i -F "<text>" -- content/mtg/cards`: an effect that
    removes a card type, grants a keyword or changes a controller usually exists). Each sentence a scenario's header
-   claims has its own break, and the header is read again against the actions after the last edit.
+   claims has its own break, and the header is read again against the actions after the last edit. A card's choice
+   of shared trigger or filter is broken to each sibling of it (`git grep -n "pub \(fn\|const\|static\) .*_dies" --
+   crates/cantrip-mechanics/src/triggers.rs` lists a matcher's family: nontoken, another, you control, an opponent
+   controls, per event or per counter) - a sibling that survives names the object the scenario lacks (a token, the
+   card itself, the other player's). A keyword that feeds the card's own ability (lifelink into "whenever you gain
+   life") is broken where it acts, keeping the keyword: the JSON break alone goes red on the `Keywords` line first.
+   A trigger-order question is answered (`BotN.Triggers(..)`), never left to the default: the line counts the
+   triggers. `card-check.py run`'s verdict is its `ok` / `NOT OK` line - the summary always holds the word "fail".
 
    **The breaks of meaning are made by hand and run, every one.** card-mutate's list is not the work: a card that is
    only data (a static `CardDef`, a cost, a filter, an equip) gives it nothing to mutate and still owes every break
