@@ -1,0 +1,69 @@
+# Ancient Gold Dragon deals combat damage to Bot2 on T3 and its trigger goes on the stack; in response Bot2 exiles the
+# Dragon with Swords to Plowshares. The ability exists independently of its source (CR 113.7a): it still resolves, Bot1
+# rolls the d20 (fixed at 5) and creates five Faerie Dragon tokens, though the Dragon is gone.
+# Ancient Gold Dragon {5}{W}{W}: Creature - Elder Dragon
+#   Flying
+#   Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result.
+
+[Bot1 Deck]
+Ancient Gold Dragon
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swords to Plowshares
+Mox Pearl
+Plains
+Island x20
+
+[Dice]
+5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ancient Gold Dragon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ancient Gold Dragon > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Ancient Gold Dragon)
+Bot2.Pass
+Bot1.Pass
+? Exile = Ancient Gold Dragon
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.DiceRolled = d20: 5
+Exile = Ancient Gold Dragon
+Bot1.Life = 27
+Bot1.Battlefield.Faerie Dragon Token#5.Keywords = Flying
+Bot1.Battlefield.Faerie Dragon Token#6 = (absent)

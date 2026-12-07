@@ -1,0 +1,73 @@
+# Bot2 takes Bot1's Ancient Gold Dragon with Act of Treason on T4 (it untaps and has haste, CR 613.1b, 702.10) and attacks
+# Bot1 with it: it deals combat damage to Bot1, so its trigger is Bot2's - Bot2 rolls the d20 (fixed at 3) and creates the
+# three Faerie Dragon tokens; Bot1, who owns the Dragon, rolls nothing and gets none (CR 603.3a, 706.2, 111.2: a token is
+# created under the control of the ability's controller).
+# Ancient Gold Dragon {5}{W}{W}: Creature - Elder Dragon
+#   Flying
+#   Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result.
+
+[Bot1 Deck]
+Ancient Gold Dragon
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Act of Treason
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain
+Mountain x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ancient Gold Dragon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ancient Gold Dragon)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Ancient Gold Dragon > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 13
+Bot2.DiceRolled = d20: 3
+Bot1.DiceRolled = (absent)
+Bot2.Battlefield.Faerie Dragon Token#3.Keywords = Flying
+Bot2.Battlefield.Faerie Dragon Token#4 = (absent)
+Bot1.Battlefield.Faerie Dragon Token#1 = (absent)
+Bot2.Battlefield.Ancient Gold Dragon.Tapped = true

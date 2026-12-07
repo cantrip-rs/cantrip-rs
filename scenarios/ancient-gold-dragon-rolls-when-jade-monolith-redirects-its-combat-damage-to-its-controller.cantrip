@@ -1,0 +1,89 @@
+# Ancient Gold Dragon's trigger is "deals combat damage to a player" - any player, its own controller too. Bot1 attacks
+# Bot2 with the Dragon on T3 and Bot2 blocks with Sporecap Spider (reach). Bot1 activates its own Jade Monolith targeting
+# the Spider and chooses the Dragon as the source: the Dragon's 7 combat damage to the Spider is dealt to Bot1 instead,
+# the same damage (CR 614.9), so it is still combat damage, dealt by the Dragon to a player (CR 510.2, 603.2). The
+# trigger fires: Bot1 rolls the d20 (fixed at 4) and creates four Faerie Dragon tokens. Bot2 is dealt nothing and the
+# Spider no damage. A trigger read as "to an opponent" would roll nothing here.
+# Ancient Gold Dragon {5}{W}{W}: Creature - Elder Dragon
+#   Flying
+#   Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result.
+
+[Bot1 Deck]
+Ancient Gold Dragon
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Jade Monolith
+Plains x20
+
+[Bot2 Deck]
+Sporecap Spider
+Mox Emerald
+Mox Jet
+Forest
+Island x20
+
+[Dice]
+4
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ancient Gold Dragon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sporecap Spider.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jade Monolith.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ancient Gold Dragon > Bot2)
+Bot2.Block(Sporecap Spider > Ancient Gold Dragon)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Jade Monolith.Activate(Bot2.Battlefield.Sporecap Spider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ancient Gold Dragon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 13
+Bot2.Life = 20
+Bot2.Battlefield.Sporecap Spider.Damage = 0
+Bot1.DiceRolled = d20: 4
+Bot2.DiceRolled = (absent)
+Bot1.Battlefield.Faerie Dragon Token#4.Keywords = Flying
+Bot1.Battlefield.Faerie Dragon Token#5 = (absent)
+Bot2.Battlefield.Faerie Dragon Token#1 = (absent)

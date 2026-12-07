@@ -1,0 +1,101 @@
+# Ancient Gold Dragon's trigger is "deals combat damage to a player" (CR 603.2). On T7 it enters under Bot1's Warstorm
+# Surge and deals 7 damage to Bot2 - noncombat damage to a player. On T9 it attacks Bot2's planeswalker Ajani and deals it combat
+# damage, and on T11 it attacks Bot2 and is blocked by Sporecap Spider (reach), dealing its damage to that creature. None of the
+# three is combat damage to a player, so no d20 is rolled (the die would show 17) and no Faerie Dragon is made. Each is
+# read after the next priority, where a wrongly triggered ability would be on the stack or resolved.
+
+[Bot1 Deck]
+Ancient Gold Dragon
+Warstorm Surge
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mox Pearl
+Plains
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Ajani, Caller of the Pride
+Sporecap Spider
+Mox Pearl
+Mox Jet
+Plains
+Forest
+Island x20
+
+[Dice]
+17; 17; 17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Warstorm Surge.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ajani, Caller of the Pride.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sporecap Spider.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ancient Gold Dragon.Cast
+Bot1.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.DiceRolled = (absent)
+[T9 Bot1.Main1]
+Bot1.Attack(Ancient Gold Dragon > Bot2.Battlefield.Ajani, Caller of the Pride)
+[T9 Bot1.Main2]
+? Bot2.Battlefield.Ajani, Caller of the Pride = (absent)
+? Bot2.Life = 13
+[T11 Bot1.Main1]
+Bot1.Attack(Ancient Gold Dragon > Bot2)
+Bot2.Block(Sporecap Spider > Ancient Gold Dragon)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot2.Graveyard = Sporecap Spider; Ajani, Caller of the Pride
+Bot1.Battlefield.Count = 9
+Bot1.DiceRolled = (absent)

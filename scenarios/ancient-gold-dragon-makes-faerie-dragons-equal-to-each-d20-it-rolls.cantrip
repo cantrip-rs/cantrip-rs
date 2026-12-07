@@ -1,0 +1,96 @@
+# Ancient Gold Dragon {5}{W}{W} (7/10 white Elder Dragon, flying) is cast with exactly seven mana, two of it white: a pool
+# with one white among seven mana can't cast it (Mana: short), and a Plains added it is cast, the one mana over left in
+# the pool. It flies over Bot2's ground blocker (CR 702.9b) and deals combat damage to Bot2 on T3: its trigger rolls Bot1's
+# d20, fixed at 20, and Bot1 creates that many 1/1 blue Faerie Dragon creature tokens with flying, together (CR 706.2,
+# 111.1, 101.4) - the highest face. On T5 it hits again and the die shows 1, the lowest face: one more token, so the count
+# follows the result and is no constant. Two different results, so "equal to the result" is read each time. A Faerie
+# Dragon token attacks beside it on T5 and deals its 1 combat damage to Bot2 too: only the Dragon's own damage triggers,
+# so the die is rolled once on T5.
+# Ancient Gold Dragon {5}{W}{W}: Creature - Elder Dragon
+#   Flying
+#   Whenever this creature deals combat damage to a player, roll a d20. You create a number of 1/1 blue Faerie Dragon creature tokens with flying equal to the result.
+
+[Bot1 Deck]
+Ancient Gold Dragon
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Grizzly Bears
+Mox Emerald
+Forest
+Island x20
+
+[Dice]
+20; 1
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ancient Gold Dragon.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ancient Gold Dragon.Cast(Spend: W, W, U, U, U, U, B)
+Bot1.Pass
+? Bot1.Mana = {R}
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ancient Gold Dragon > Bot2)
+! Bot2.Block(Grizzly Bears > Ancient Gold Dragon)
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+? Bot1.DiceRolled = d20: 20
+? Bot1.Battlefield.Faerie Dragon Token#20.Power = 1
+? Bot1.Battlefield.Faerie Dragon Token#21 = (absent)
+? Bot1.Battlefield.Count = 26
+[T5 Bot1.Main1]
+Bot1.Attack(Ancient Gold Dragon; Faerie Dragon Token > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 5
+Bot1.DiceRolled = d20: 20; d20: 1
+Bot2.DiceRolled = (absent)
+Bot1.Battlefield.Count = 27
+Bot1.Battlefield.Faerie Dragon Token#21.Power = 1
+Bot1.Battlefield.Faerie Dragon Token#22 = (absent)
+Bot1.Battlefield.Faerie Dragon Token#1.Colors = Blue
+Bot1.Battlefield.Faerie Dragon Token#1.Types = Creature
+Bot1.Battlefield.Faerie Dragon Token#1.Subtypes = Dragon; Faerie
+Bot1.Battlefield.Faerie Dragon Token#1.Power = 1
+Bot1.Battlefield.Faerie Dragon Token#1.Toughness = 1
+Bot1.Battlefield.Faerie Dragon Token#1.Keywords = Flying
+Bot1.Battlefield.Faerie Dragon Token#1.Tapped = true
+Bot1.Battlefield.Faerie Dragon Token#2.Tapped = false
+Bot1.Battlefield.Ancient Gold Dragon.Keywords = Flying
+Bot1.Battlefield.Ancient Gold Dragon.Colors = White
+Bot1.Battlefield.Ancient Gold Dragon.Types = Creature
+Bot1.Battlefield.Ancient Gold Dragon.Subtypes = Dragon; Elder
+Bot1.Battlefield.Ancient Gold Dragon.Power = 7
+Bot1.Battlefield.Ancient Gold Dragon.Toughness = 10
+Bot1.Battlefield.Ancient Gold Dragon.ManaValue = 7
