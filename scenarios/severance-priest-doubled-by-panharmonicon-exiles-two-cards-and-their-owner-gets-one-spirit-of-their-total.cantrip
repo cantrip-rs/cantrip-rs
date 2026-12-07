@@ -1,0 +1,56 @@
+# Panharmonicon makes Severance Priest's enters ability trigger twice (CR 603.2d): Bot1 exiles Mind Stone (mana value 2) from
+# Bot2's hand with one instance and Sol Ring (mana value 1) with the other. Both are "the exiled card" of the leaves-the-
+# battlefield ability (CR 607.2a, 607.3; Panharmonicon's rulings: "If these answers are being used to determine the value of
+# a variable, the sum is used"), and their one owner creates one token, not one for each card (Skyclave Apparition's rulings,
+# the same words: "If [the] first ability exiled more than one card owned by a single player, that player creates a token
+# with power and toughness equal to the sum of those cards' mana values"). Bot2 bolts the Priest: one 3/3 Spirit.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Panharmonicon
+Severance Priest
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Mind Stone
+Sol Ring
+Lightning Bolt
+Island x3
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Severance Priest.Cast
+Bot1.Choose(Mind Stone)
+Bot1.Choose(Sol Ring)
+[T1 Bot1.Main2]
+? Exile = Mind Stone; Sol Ring
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Severance Priest)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Severance Priest; Black Lotus
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Emerald; Mox Sapphire; Panharmonicon
+Bot2.Battlefield = Mox Ruby; Spirit Token
+Bot2.Battlefield.Spirit Token.Power = 3
+Bot2.Battlefield.Spirit Token.Toughness = 3

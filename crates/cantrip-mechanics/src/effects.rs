@@ -3054,16 +3054,29 @@ pub fn return_exiled_to_battlefield(g: &mut dyn Game, item: &StackItem) -> Resul
 }
 
 /// "The exiled card's owner creates an X/X [token], where X is the mana value of the exiled card" (CR 607.2a, 111.4): the
-/// card exiled with the ability's source, as `exile_first_target_with_this` or `exile_with` linked it; with none exiled,
-/// no one creates anything. The token is `token` X/X as it is made (CR 111.4: the effect that creates it defines its
-/// characteristics, and those are its copiable values, CR 707.2), never a 0/0 for a moment, so what triggers on it
-/// entering sees an X/X; it is what the ability's text says, a text change of it included (CR 612.4, `tokens::create_sized`).
-/// Skyclave Apparition (a blue Illusion) and Severance Priest (a white Spirit) print it.
+/// cards exiled with the ability's source, as `exile_first_target_with_this` or `exile_with` linked them; with none exiled,
+/// no one creates anything. When the linked ability exiled more than one (it triggered again, Panharmonicon), "the exiled
+/// card" is each of them (CR 607.3): X is the sum of all their mana values, and each player who owns one of them creates
+/// one such token, together (CR 101.4) - Skyclave Apparition's rulings. The token is `token` X/X as it is made (CR 111.4:
+/// the effect that creates it defines its characteristics, and those are its copiable values, CR 707.2), never a 0/0 for
+/// a moment, so what triggers on it entering sees an X/X; it is what the ability's text says, a text change of it included
+/// (CR 612.4, `tokens::create_sized`). Skyclave Apparition (a blue Illusion) and Severance Priest (a white Spirit) print it.
 pub fn exiled_cards_owner_creates_x_x(g: &mut dyn Game, item: &StackItem, token: &'static CardDef) -> Result<(), Suspend> {
-    let Some(&card) = g.exiled_with(g.linked(item)).first() else { return Ok(()) };
-    let owner = g.obj(card).owner;
-    let x = g.mana_value(card) as i32;
-    crate::tokens::create_sized(g, item.object, owner, token, (x, x), 1)?;
+    let cards = g.exiled_with(g.linked(item));
+    if cards.is_empty() {
+        return Ok(());
+    }
+    let x: i32 = cards.iter().map(|&card| g.mana_value(card) as i32).sum();
+    let mut owners: Vec<PlayerId> = Vec::new();
+    for &card in &cards {
+        let owner = g.obj(card).owner;
+        if !owners.contains(&owner) {
+            owners.push(owner);
+        }
+    }
+    let values = crate::tokens::sized_values(g, item.object, token, (x, x));
+    let tokens: Vec<(Copiable, PlayerId)> = owners.into_iter().map(|owner| (values, owner)).collect();
+    g.create_token_copies_together(&tokens)?;
     Ok(())
 }
 

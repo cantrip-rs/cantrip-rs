@@ -887,9 +887,15 @@ pub fn create_sized(
     (power, toughness): (i32, i32),
     count: u32,
 ) -> Result<Vec<ObjectId>, Suspend> {
-    let card = g.card_id(def);
-    let values = g.token_copy(card, source).unwrap_or(Copiable::of(card)).sized(power, toughness);
+    let values = sized_values(g, source, def, (power, toughness));
     g.create_token_copies_of(values, controller, count)
+}
+
+/// The copiable values of a [`power`/`toughness`] `def` token that `source`'s text makes (`create_sized`), for an effect that
+/// gives one such token to each of several players together (`Game::create_token_copies_together`).
+pub fn sized_values(g: &mut dyn Game, source: ObjectId, def: &'static CardDef, (power, toughness): (i32, i32)) -> Copiable {
+    let card = g.card_id(def);
+    g.token_copy(card, source).unwrap_or(Copiable::of(card)).sized(power, toughness)
 }
 
 /// Creates `count` tokens of `def` under `controller`, a token whose characteristics a rule defines and no printed text:

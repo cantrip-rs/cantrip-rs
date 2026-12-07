@@ -1,0 +1,78 @@
+# Panharmonicon makes Skyclave Apparition's enters ability trigger twice (CR 603.2d). One instance exiles Bot1's own
+# Llanowar Elves (mana value 1), which Bot2 controls with Control Magic; the other Bot2's Mind Stone (mana value 2). Both
+# are "the exiled card" of the leaves-the-battlefield ability (CR 607.2a, 607.3; Panharmonicon's rulings), and Skyclave
+# Apparition's rulings say: "If the first ability exiled cards owned by more than one player, each of those players
+# creates a token with power and toughness equal to the sum of the mana values of all cards exiled by the first ability."
+# Lightning Bolt kills the Apparition: Bot1 and Bot2 each create a 3/3 Illusion.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Black Lotus
+Mox Pearl
+Mox Jet
+Panharmonicon
+Skyclave Apparition
+Plains
+Plains x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Control Magic
+Mind Stone
+Lightning Bolt
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mind Stone.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Panharmonicon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Skyclave Apparition.Cast
+Bot1.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Mind Stone)
+[T3 Bot1.Main2]
+? Exile = Llanowar Elves; Mind Stone
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Skyclave Apparition)
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Skyclave Apparition; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Control Magic; Black Lotus
+Bot1.Battlefield.Illusion Token.Power = 3
+Bot1.Battlefield.Illusion Token.Toughness = 3
+Bot2.Battlefield.Illusion Token.Power = 3
+Bot2.Battlefield.Illusion Token.Toughness = 3
