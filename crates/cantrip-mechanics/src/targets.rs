@@ -579,7 +579,8 @@ pub const SPELL_OR_ABILITY_WITH_A_SINGLE_TARGET: TargetSpec = target(spell_or_ab
 /// `SPELL_OR_ABILITY_WITH_A_SINGLE_TARGET` counts them. Deflection and Reflecting Mirror print it.
 pub const SPELL_WITH_A_SINGLE_TARGET: TargetSpec = target(spell_with_a_single_target_filter);
 
-fn spell_with_a_single_target_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+/// The filter of `SPELL_WITH_A_SINGLE_TARGET`, for a card that narrows it further (Hydroelectric Specimen: instant or sorcery).
+pub fn spell_with_a_single_target_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(_)) && spell_or_ability_with_a_single_target_filter(q, asker, t)
 }
 /// "Target spell or permanent" (CR 115.1): Artificial Evolution and Venser, Shaper Savant print it.
@@ -1514,7 +1515,8 @@ pub fn card_in_defending_players_graveyard(q: &dyn Query, asker: &Asker, t: Targ
 /// "Target card from defending player's graveyard": see `card_in_defending_players_graveyard`.
 pub const CARD_IN_DEFENDING_PLAYERS_GRAVEYARD: TargetSpec = target(card_in_defending_players_graveyard);
 
-fn instant_or_sorcery_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+/// The filter of `INSTANT_OR_SORCERY_SPELL`, for a card that narrows it further (Hydroelectric Specimen: with a single target).
+pub fn instant_or_sorcery_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     spell_filter(q, asker, t) && matches!(t, Target::Object(id) if { let c = q.chars(id); c.is(CardType::Instant) || c.is(CardType::Sorcery) })
 }
 
