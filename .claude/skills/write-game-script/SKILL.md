@@ -149,8 +149,9 @@ sweeping seeds (CLAUDE.md).
   `{R}{W}`); an empty zone is `Exile =` (not `(absent)`, which is for a key that is not there); colour and subtype
   lists are sorted alphabetically and joined with `; ` (`Black; Blue; Red`, `Human; Soldier`); several objects with
   one name in a zone list are written by repeating the name (`Treasure Token; Treasure Token`), and `#n` picks one of
-  them only in a key or an action. Cards in exile and in hands have few keys (`.Colors`; no `.ManaValue`, `.Owner`,
-  `.Types`): `--dump` shows what there is.
+  them only in a key or an action. Cards in exile and in hands have few keys (`.Colors`, `.Power`, `.Subtypes`,
+  `.Count`; no `.Name`, `.ManaValue`, `.Owner`, `.Types`): `--dump` shows what there is. An empty mana pool is the
+  empty value, `? Bot1.Mana =` with nothing after it - never `(absent)`.
 - **Paying.**
   - Tap before casting, or follow the cast with `Activate` lines, which answer the payment prompt - for Bot2's casts
     as much as Bot1's.
