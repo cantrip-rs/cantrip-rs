@@ -4,6 +4,5 @@
   "type": "Creature — Klingon Advisor",
   "power": 2,
   "toughness": 1,
-  "keywords": ["CantBlock"],
   "oracleText": "This creature can't block.\nYou may cast this card from your graveyard. If you do, it enters with a finality counter on it."
 }

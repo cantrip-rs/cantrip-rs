@@ -1,0 +1,34 @@
+# Storied Veteran: "This creature can't block." (CR 509.1b, 604.1). Bot2's Llanowar Elves, which has no evasion, attacks on
+# turn 4; Bot1's untapped Storied Veteran may not block it (refused), while Bot1's Ornithopter, the positive control, does in
+# the same combat: the Elves deal their 1 damage to the Ornithopter and none to Bot1 or the Veteran.
+
+[Bot1 Deck]
+Swamp
+Storied Veteran
+Ornithopter
+Island x17
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Storied Veteran.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+! Bot1.Block(Storied Veteran > Llanowar Elves)
+Bot1.Block(Ornithopter > Llanowar Elves)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Storied Veteran.Damage = 0
+Bot2.Battlefield.Llanowar Elves.Damage = 0
