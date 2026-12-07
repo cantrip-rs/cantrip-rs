@@ -1,0 +1,57 @@
+# Gyre Sage counts +1/+1 counters only. Bot1 enchants it with Unstable Mutation (+3/+3; each of its controller's upkeeps a
+# -1/-1 counter goes on it). On Bot1's turn 3 the upkeep trigger puts one -1/-1 counter on the Sage (4/5 -> 3/4) and it has no +1/+1
+# counter, so tapping it - still offered, as it is a mana ability with a cost it can pay - adds nothing: the pool is empty.
+# Kinnan, Bonder Prodigy (2/4: neither stat greater than the 3/4 Sage's, so no evolve) is cast first: tapping the Sage for no
+# mana is no tap for mana that "whenever you tap a nonland permanent for mana" triggers on (CR 106.12a: the ability has to
+# produce mana), so Kinnan adds nothing either; Mox Ruby, tapped next, shows Kinnan's trigger live ({R}{R}).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Gyre Sage
+Unstable Mutation
+Kinnan, Bonder Prodigy
+Forest x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gyre Sage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unstable Mutation.Cast(Gyre Sage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gyre Sage.Power = 4
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Gyre Sage.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Gyre Sage.Power = 3
+? Bot1.Battlefield.Gyre Sage.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kinnan, Bonder Prodigy.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Gyre Sage.Activate
+? Bot1.Mana =
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Battlefield.Gyre Sage.Tapped = true
+Bot1.Battlefield.Gyre Sage.Toughness = 4

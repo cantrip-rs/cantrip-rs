@@ -1,0 +1,81 @@
+# Gyre Sage evolves twice: Aegis Turtle (0/5) beats the 1/2 Sage in toughness only; Mouser Mark III (2/3) equals the 2/3 Sage in
+# both and does not trigger it; Hill Giant (3/3) beats it in power only (toughness equal): the Sage is 3/4 with two +1/+1
+# counters. On turn 5 Grizzly Bears (2/2) has neither greater, so evolve does not trigger (the stack stays empty). The Sage's mana
+# ability is used while Grizzly Bears' {1}{G} is being paid, adds {G}{G}, exactly what the cost takes: the pool is empty right
+# after. Black Lotus (red) and Mox Ruby pay the Giant's {3}{R}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Gyre Sage
+Aegis Turtle
+Mouser Mark III
+Hill Giant
+Black Lotus
+Grizzly Bears
+Forest x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gyre Sage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aegis Turtle.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gyre Sage.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mouser Mark III.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mouser Mark III.Power = 2
+? Bot1.Battlefield.Gyre Sage.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gyre Sage.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Gyre Sage.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Gyre Sage.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Gyre Sage.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Gyre Sage.Power = 3
+Bot1.Battlefield.Gyre Sage.Toughness = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2

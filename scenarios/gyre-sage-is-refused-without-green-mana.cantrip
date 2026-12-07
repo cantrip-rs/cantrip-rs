@@ -1,0 +1,35 @@
+# Gyre Sage costs {1}{G}: Mox Ruby and Mox Pearl make {W}{R}, which is two mana but no green, so the cast is refused (Mana: short)
+# in Bot1's first main phase, where the same cast is offered once Mox Emerald's {G} is in the pool (the second part of the scenario).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Gyre Sage
+Forest x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{R}
+!Bot1.Hand.Gyre Sage.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{R}{G}
+Bot1.Hand.Gyre Sage.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gyre Sage.Power = 1

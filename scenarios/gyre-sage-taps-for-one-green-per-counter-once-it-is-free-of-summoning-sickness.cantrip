@@ -1,0 +1,63 @@
+# Gyre Sage ({1}{G}, a 1/2 Elf Druid) is paid exactly with Mox Emerald and Mox Ruby (pool empty right after). Antiquities on the
+# Loose makes two 2/2 Spirits at once, each with greater power than the Sage, so evolve triggers twice; the first puts a counter
+# on the Sage (2/3), and as the second tries to resolve neither stat of its Spirit is greater, so it does nothing (CR 603.4): one
+# counter, not two. "{T}: Add {G} for each +1/+1 counter" is refused the turn it enters (summoning sickness, CR 302.6) and
+# offered on Bot1's next turn, adding exactly {G} for the one counter. Black Lotus (white) pays the Antiquities' {1}{W}{W}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Black Lotus
+Gyre Sage
+Antiquities on the Loose
+Forest x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gyre Sage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gyre Sage.Power = 1
+? Bot1.Battlefield.Gyre Sage.Toughness = 2
+? Bot1.Battlefield.Gyre Sage.Types = Creature
+? Bot1.Battlefield.Gyre Sage.Subtypes = Druid; Elf
+? Bot1.Battlefield.Gyre Sage.Colors = Green
+! Bot1.Battlefield.Gyre Sage.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Antiquities on the Loose.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Evolve; Evolve)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gyre Sage.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Gyre Sage.Counters.PlusOnePlusOne = 1
+! Bot1.Battlefield.Gyre Sage.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gyre Sage.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Gyre Sage.Power = 2
+Bot1.Battlefield.Gyre Sage.Toughness = 3
+Bot1.Battlefield.Gyre Sage.Tapped = true

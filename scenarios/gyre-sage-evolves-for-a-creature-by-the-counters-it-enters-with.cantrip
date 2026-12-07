@@ -1,0 +1,50 @@
+# Evolve compares a creature that enters with +1/+1 counters by its power and toughness with them (the ruling: "a 1/1 that
+# enters with two +1/+1 counters"): Walking Ballista cast for X=2 is a 0/0 that enters with two counters, a 2/2, whose power is
+# greater than the 1/2 Gyre Sage's, so evolve triggers (CR 702.100a, 603.4) and the Sage gets a counter. Mox Emerald and Mox Ruby
+# pay the Sage; Black Lotus (red) and Mox Pearl pay the Ballista's {X}{X}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Black Lotus
+Gyre Sage
+Walking Ballista
+Forest x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gyre Sage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gyre Sage.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gyre Sage.Power = 2
+Bot1.Battlefield.Gyre Sage.Toughness = 3
