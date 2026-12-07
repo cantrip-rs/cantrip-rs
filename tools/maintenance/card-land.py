@@ -23,6 +23,8 @@ rebases, builds the runner and runs its cards again (a new card is all that can 
 it runs the whole gate again. Run from the main checkout, by whoever holds the lease, with no member in the slot.
 """
 import argparse
+import glob
+import json
 import os
 import re
 import shutil
@@ -66,6 +68,7 @@ def main():
                     help="another reviewed lease landed in the same turn: its commits are picked onto this slot, the "
                          "gate (name every lease's cards and runs) is run once over all of them (repeat)")
     args = ap.parse_args()
+    args.card = [c.strip() for c in args.card]
     args.joined = []
     if not args.card and not args.also:
         raise SystemExit("name at least one --card (or an --also run): a landing with no gate is not one")
@@ -116,12 +119,32 @@ def conflict(synced):
             "slot rebases it (`git rebase origin/main`), resolves and tests; then run this again.")
 
 
+def unknown_cards(slot, cards):
+    """A `--card` name no card file has stops the landing before anything is built: the scenario runner refuses
+    such a name only at the end of the gate, after the builds - two landings lost half an hour each to one wrong
+    name. A name (a card's, or one of its faces' or halves') is looked for as the JSON files spell it."""
+    wanted = {json.dumps(c, ensure_ascii=False): c for c in cards}
+    for folder in glob.glob(os.path.join(slot, "content", "*", "cards")):
+        for entry in os.scandir(folder):
+            if not wanted:
+                return
+            if entry.name.endswith(".json"):
+                with open(entry.path, encoding="utf-8") as f:
+                    text = f.read()
+                for spelled in [s for s in wanted if f'"name": {s}' in text]:
+                    del wanted[spelled]
+    if wanted:
+        raise SystemExit("no card is named " + ", ".join(repr(c) for c in wanted.values())
+                         + ": a misspelling, or stray whitespace - nothing was built or landed")
+
+
 def gate_and_land(args):
     synced = pool("sync", args.lease)
     m = re.search(r"(pool-\d+) is rebased onto origin/main", synced.stdout)
     if not m:
         raise SystemExit(conflict(synced) or f"could not sync the lease's slot:\n{synced.stdout}{synced.stderr}")
     slot = os.path.join(ROOT, ".claude", "worktrees", m.group(1))
+    unknown_cards(slot, args.card)
     base = git("rev-parse", "origin/main")
     room(slot, 80 if args.workspace else 20)
     for lease in args.train:
