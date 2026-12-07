@@ -1,0 +1,8 @@
+{
+  "name": "Circle of Dreams Druid",
+  "manaCost": "{G}{G}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G} for each creature you control."
+}

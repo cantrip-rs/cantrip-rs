@@ -1,0 +1,54 @@
+# Circle of Dreams Druid costs {G}{G}{G}: on turn 3 Bot1 has Forest, Island and Mox Emerald (three mana, only two of it green), so the
+# cast is refused for want of mana; on turn 5 Forest, Forest and Mox Emerald pay it exactly (pool empty right after). The Druid is
+# 2/1 green Elf Druid. Its {T} ability is refused the turn it enters (summoning sickness, CR 302.6, 602.5a) and offered on turn 7,
+# where it adds {G} for itself alone: Bot2's Llanowar Elves is not counted ("you control").
+
+[Bot1 Deck]
+Forest
+Island
+Mox Emerald
+Circle of Dreams Druid
+Forest
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Circle of Dreams Druid.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Circle of Dreams Druid.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Circle of Dreams Druid.SummoningSick = true
+! Bot1.Battlefield.Circle of Dreams Druid.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Circle of Dreams Druid.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Circle of Dreams Druid.Power = 2
+Bot1.Battlefield.Circle of Dreams Druid.Toughness = 1
+Bot1.Battlefield.Circle of Dreams Druid.Colors = Green
+Bot1.Battlefield.Circle of Dreams Druid.Subtypes = Druid; Elf
+Bot1.Battlefield.Circle of Dreams Druid.Tapped = true
+Bot1.Battlefield.Circle of Dreams Druid.SummoningSick = false

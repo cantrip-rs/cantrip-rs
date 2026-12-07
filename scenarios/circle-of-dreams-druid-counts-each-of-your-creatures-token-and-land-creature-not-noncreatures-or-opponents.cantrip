@@ -1,0 +1,53 @@
+# "Add {G} for each creature you control": on turn 3 Bot1 controls the Druid itself, Dwynen's Elite, the Elf Warrior token the Elite
+# makes (because the Druid is another Elf) and Dryad Arbor, a land that is a creature: four creatures, so {G}{G}{G}{G}. Mox Jet (a
+# noncreature artifact), Mox Emerald are not counted, nor are Bot2's two Llanowar Elves. The mana is
+# added at once as the mana ability is activated (CR 605.3b), and it is green.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Circle of Dreams Druid
+Dwynen's Elite
+Dryad Arbor
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Circle of Dreams Druid.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dwynen's Elite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Warrior Token.Subtypes = Elf; Warrior
+Bot1.Battlefield.Circle of Dreams Druid.Activate
+? Bot1.Mana = {G}{G}{G}{G}
+
+[Expect]
+Bot1.Battlefield.Circle of Dreams Druid.Tapped = true
+Bot2.Mana =

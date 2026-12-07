@@ -1,0 +1,56 @@
+# Bot1 controls the Druid, Elvish Mystic and Ornithopter. Bot2 takes the Druid with Act of Treason (it gains haste), so Bot2
+# controls one creature and Bot1 two: tapping it adds {G} to Bot2's pool, one green for the one creature Bot2 controls (CR 613.1b,
+# control; the Bot1 pool stays empty). It is a mana ability, so Bot2 activates it while casting Llanowar Elves ({G}) to pay for it
+# (CR 605.3a): the Elves are still on the stack, so one creature is counted and the pool is empty after the cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Circle of Dreams Druid
+Elvish Mystic
+Ornithopter
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Forest
+Act of Treason
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Circle of Dreams Druid.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Circle of Dreams Druid)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Circle of Dreams Druid.Keywords = Haste
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Circle of Dreams Druid.Activate
+? Bot2.Mana =
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Circle of Dreams Druid.Tapped = true
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Mana =
+Bot1.Mana =
