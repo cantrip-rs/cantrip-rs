@@ -146,9 +146,10 @@ Every card worked on is a GitHub issue, claimed before any work on it (`claims.m
 every worktree), so nothing is checked twice - not by the author after a break, and not by the reviewer after the
 author. Every check and every break in the loop below goes through it:
 
-- `card-check.py run "Card Name" scenarios lint citations dupes coverage mutate` (or `all`) runs each tool and records
-  its result; one that is already CLEAN is skipped. Run it in two calls - `scenarios lint citations dupes`, then
-  `coverage mutate` - so neither passes the three minutes after which a command is moved to the background. The
+- `card-check.py run "Card Name" scenarios lint citations dupes coverage mutate layers` (or `all`) runs each tool and
+  records its result; one that is already CLEAN is skipped. Run it in two calls - `scenarios lint citations dupes`,
+  then `coverage mutate layers` (`layers` is the layer contract check, run only for a card whose file declares a
+  static ability and recorded "not run" for any other) - so neither passes the three minutes after which a command is moved to the background. The
   scenarios are run this way too (`run "Card Name" scenarios`), not by a bare `cargo run`, so the run is recorded and
   can be waited for.
 - `card-check.py wait "Card Name" <the checks asked for>` is how a run that was moved to the background is waited
@@ -294,8 +295,14 @@ its own code decides. The report gives that `status` output in place of a retell
    lists the ones that SURVIVED; the breaks of meaning it cannot make (another filter, the other player's objects, an
    earlier turn) are still yours. A break no scenario catches is a missing expectation, or a change that means the
    same (say which: a mutant that means the same is proposed with `card-check.py settle ... --by author`). The report lists each test point with the scenario line that catches it, and what you broke.
-   A card that adds or grants a static ability also runs the layer contract check:
-   `cargo test --profile checked -p cantrip-script --test layer_pass_cases`.
+   A card that adds or grants a static ability also runs the layer contract check, `card-check.py run "Card Name"
+   layers` (`cargo test --profile checked -p cantrip-script --test layer_pass_cases`, recorded; `status` shows it
+   MISSING until it is run). A card of declarations alone breaks each half of every filter it leaves to a shared
+   function in that function's own file (the type and the "you control"), and shows each "without the condition"
+   expectation able to fail. A break that does not build is rewritten, never dropped; one called uncatchable is
+   first searched for among the implemented cards (`git grep -l -i -F "<text>" -- content/mtg/cards`: an effect that
+   removes a card type, grants a keyword or changes a controller usually exists). Each sentence a scenario's header
+   claims has its own break, and the header is read again against the actions after the last edit.
 
    **The breaks of meaning are made by hand and run, every one.** card-mutate's list is not the work: a card that is
    only data (a static `CardDef`, a cost, a filter, an equip) gives it nothing to mutate and still owes every break

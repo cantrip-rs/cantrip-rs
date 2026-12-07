@@ -70,9 +70,10 @@ DEPS = {
     "scenarios": ("impl", "scen", "engine"),
     "coverage": ("impl", "scen", "engine"),
     "mutate": ("impl", "scen"),
+    "layers": ("impl", "engine"),
 }
 BREAK_DEPS = ("impl", "scen")
-ORDER = ["scenarios", "lint", "citations", "dupes", "coverage", "mutate"]
+ORDER = ["scenarios", "lint", "citations", "dupes", "coverage", "mutate", "layers"]
 
 
 def stem(name):
@@ -338,7 +339,21 @@ def has_code(name):
                for f in impl_files(name) if f.endswith(".rs"))
 
 
+def has_statics(name):
+    """Whether the card's file declares a static ability: the layer contract check is owed by a card that adds or
+    grants one (SKILL.md, the loop's step 5), and says nothing about any other card."""
+    return any(re.search(r"\bstatics\s*:", open(f, encoding="utf-8").read())
+               for f in impl_files(name) if f.endswith(".rs"))
+
+
 def run_check(name, check):
+    if check == "layers":
+        if not has_statics(name):
+            return True, "not run: the card's file declares no static ability"
+        code, out = run_tool(["cargo", "test", "--profile", "checked", "-p", "cantrip-script", "--test",
+                              "layer_pass_cases"])
+        tally = re.search(r"test result: [^\n]*", out)
+        return code == 0, tally.group(0) if tally else out.strip()[-1500:]
     if check in ("coverage", "mutate") and not has_code(name):
         return True, ("not run: the card's file is declarations alone - no line to measure and nothing to mutate; "
                       "every decision it makes is a break made with `break`")
