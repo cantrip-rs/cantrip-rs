@@ -1,0 +1,64 @@
+# Artificial Evolution replaces the creature type Vampire with Elf in Sanctum Seeker's text (CR 612.1): "whenever a Vampire
+# you control attacks" now means Elves. Seeker is now an Elf, so she triggers herself when she attacks alone on turn 5
+# (Bot2: 20 - 3 - 1 = 16, Bot1 21), while Bot1's Vampire Interloper attacking alone on turn 7 does not (Bot2: 16 - 2 = 14,
+# Bot1 still 21).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Black Lotus
+Sanctum Seeker
+Vampire Interloper
+Artificial Evolution
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sanctum Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vampire Interloper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Sanctum Seeker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Attack(Sanctum Seeker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Life = 21
+? Bot2.Life = 16
+[T7 Bot1.Main1]
+Bot1.Attack(Vampire Interloper > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 14

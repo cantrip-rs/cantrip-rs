@@ -1,0 +1,39 @@
+# Sanctum Seeker costs {2}{B}{B} (CR 202.1): four Moxen with no black source cannot pay it (both {B} missing), and four
+# plus Mox Jet (only one {B}, five mana) cannot either (the second {B} missing). Bot1's mana is all tapped into the pool
+# first, in the first main phase, so each refusal is for want of black and not of timing. The exact payment is in
+# sanctum-seeker-each-attacking-vampire-drains-each-opponent-not-a-human.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Sanctum Seeker
+Plains x15
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Sanctum Seeker.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sanctum Seeker.Cast(Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Sanctum Seeker.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Sanctum Seeker.Power = 3

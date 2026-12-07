@@ -1,0 +1,47 @@
+# Sanctum Seeker: "Whenever a Vampire you control attacks" (CR 603.2): a Vampire an opponent attacks with does not trigger it.
+# Bot1 casts Seeker on turn 1 (Black Lotus B + Mox Ruby); Bot2 casts Vampire Interloper on turn 2 and attacks with it on
+# turn 4: Bot1 takes only the 2 combat damage (20 - 2 = 18) and neither loses nor gains from the ability; Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Sanctum Seeker
+Plains x17
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Vampire Interloper
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sanctum Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Vampire Interloper.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Vampire Interloper > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

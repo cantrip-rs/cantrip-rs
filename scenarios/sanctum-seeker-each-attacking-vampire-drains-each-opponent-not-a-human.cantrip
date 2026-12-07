@@ -1,0 +1,68 @@
+# Sanctum Seeker: "Whenever a Vampire you control attacks, each opponent loses 1 life and you gain 1 life" (CR 508.1m, 603.2,
+# 119.3). Three players. Bot1 casts Seeker ({2}{B}{B}, paid exactly by Black Lotus (B) and Mox Ruby, pool empty after),
+# Vampire Interloper and Elite Vanguard (a Human) on turn 1 and attacks Bot2 with all three on turn 4: the two Vampires
+# (Seeker herself included) trigger once each, the Human not at all, so BOTH opponents lose 2 and Bot1 gains 2. Bot2 also
+# takes 3 + 2 + 2 combat damage: 20 - 2 - 7 = 11; Bot3 20 - 2 = 18; Bot1 20 + 2 = 22.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Lotus
+Sanctum Seeker
+Vampire Interloper
+Elite Vanguard
+Plains x14
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sanctum Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vampire Interloper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Sanctum Seeker > Bot2; Vampire Interloper > Bot2; Elite Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 11
+Bot3.Life = 18
+Bot1.Battlefield.Sanctum Seeker.Types = Creature
+Bot1.Battlefield.Sanctum Seeker.Subtypes = Knight; Vampire
+Bot1.Battlefield.Sanctum Seeker.Power = 3
+Bot1.Battlefield.Sanctum Seeker.Toughness = 4

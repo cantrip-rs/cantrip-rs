@@ -1,0 +1,8 @@
+{
+  "name": "Sanctum Seeker",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Vampire Knight",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Whenever a Vampire you control attacks, each opponent loses 1 life and you gain 1 life."
+}
