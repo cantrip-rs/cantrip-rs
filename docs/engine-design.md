@@ -3591,6 +3591,25 @@ emitted in the declaration's batch, so the linked ability - whose trigger the co
 the stack with the attack triggers, about the creature enlisted; "whenever this creature enlists a creature"
 (`cantrip_mechanics::enlist::THIS_ENLISTS`) reads the same event. Enlist's +X/+0 reads X as it resolves (CR 608.2h).
 
+### Several defending players
+
+Each attacker's `Attacker::defending` (CR 508.5) names the player who may block it: the player it attacks, the controller
+of the planeswalker it attacks, or the protector of the battle it attacks. `turn::declare_blockers` has each such player
+declare blockers in APNAP order, turn order from the active player (CR 802.4, 101.4), through `turn::declare_blocks_of`:
+that player's untapped creatures, the attackers whose `defending` they are and no others (CR 802.4a), and the
+restrictions, requirements, caps and costs among those alone (CR 802.4b) - menace counts only that player's blockers,
+a "must be blocked if able" attacker is a requirement only on the player it attacks, and Caverns of Despair's "no more than
+two creatures can block" ignores the blocking creatures of other players. Each declaration's blocks are made before the
+next player is asked ("the first defending player declares all their blocks, then the second"), so a later defending
+player sees them (CR 101.4b); a declaration whose cost to block isn't paid is taken back to the start of that player's
+declaration only. The blocks' events of every declaration are announced together once the last is made, then the
+unblocked attackers (CR 509.1g-i, 509.2a), so a "one or more creatures block" trigger triggers once for the step (Tide of
+War's ruling: "triggers only once each combat"). A replacement of the declaration (Camouflage's "each defending player")
+and another player choosing the blocks (Melee) apply to each defending player's declaration in turn. A two-player game has
+one defending player and plays exactly as a lone declaration. The benchmark (128 games, three runs each, alternating
+builds, median): 25.15 us per decision before, 25.32 us after (2026-12-07, a shared machine: the runs of each build spread
+over 24.2-26.3 us), the same games to the decision and the same 22.01 KB allocated per decision.
+
 ### Blocked by at most one creature
 
 "Can't be blocked by more than one creature" (CR 509.1b) is `Keyword::CantBeBlockedByMoreThanOne`, an evasion ability when
@@ -3615,7 +3634,7 @@ Tower of Coireall and Joven's Tools therefore use the text which created the res
 their source or an unrelated text change on the targeted creature (CR 611.2c, 612.1).
 `Chars::maximum_blockers` is the counterpart of `minimum_blockers`: a declaration giving an
 attacker more blockers is refused (`validate`, CR 509.1b), and an attacker whose minimum is above its maximum (menace as well:
-the restrictions are cumulative) is offered no block at all (`turn::declare_blockers`). The question carries both per attacker
+the restrictions are cumulative) is offered no block at all (`turn::declare_blocks_of`). The question carries both per attacker
 (`DeclareBlockersPrompt::maximum_blockers`, 0 for any number); the web client sends at most that many of the creatures picked up
 at the attacker clicked and says why the rest are still held; the tactical, random, automatic and language-model seats never
 declare more. A multi-pair refusal in a scenario is judged by the engine's check of that declaration.
@@ -3653,7 +3672,7 @@ does so") is `EffectKind::BlockersInstead { card, index }`, made by `Game::block
 of the `CardDef::blockers_instead` of the card that made it: a `BlockersInstead { text, blocks }`, whose `blocks` carries out
 the card's own procedure (its questions, its random choices) over a `DefendingCreatures` - the defending player, the
 attackers they defend against, and each creature they control with its capacity (`turn::block_capacity`) - and names the
-blocks it means to happen. `turn::declare_blockers` asks it instead of the defending player, and keeps of what it names the
+blocks it means to happen. `turn::declare_blocks_of` asks it instead of each defending player in turn, and keeps of what it names the
 blocks the restrictions allow (the same `allowed` pairs a declaration is offered: CR 509.1b), then, with those blocks as the
 requirements and nothing else (there is no declaration for Lure's to apply to), as many of them as the restrictions on the
 whole allow (`solve`: menace, "can't be blocked by more than one creature"); only where no declaration has every one of them is
@@ -3662,8 +3681,8 @@ made and announced, and the unblocked attackers named (CR 509.1g-h), exactly as 
 
 Another player making the declaration (CR 509.1, 101.1: Melee's "you choose which creatures block this combat and how those
 creatures block"; Master Warcraft, Berserker's Frenzy and Odric, Master Tactician print it) is `EffectKind::ChoosesBlocks`, a
-player effect about no object: while it lasts, `turn::declare_blockers` asks the ordinary `DeclareBlockers` question - the
-same eligible creatures, allowed blocks, restrictions and requirements - of the effect's controller instead of the defending
+player effect about no object: while it lasts, `turn::declare_blocks_of` asks the ordinary `DeclareBlockers` question - the
+same eligible creatures, allowed blocks, restrictions and requirements - of the effect's controller instead of each defending
 player (`turn::blocks_chosen_by`; of several, the one created last, as with control of a player, CR 723.1a). Nothing else
 changes: the blocks are the defending player's creatures', made and announced as after any declaration. A block that costs
 something (CR 509.1d-f) is paid for by the defending player, whose creature it is, and if they don't pay, the chooser
@@ -3862,7 +3881,7 @@ normalized loop key include blocking status; scenarios can assert `Combat.Blocke
 The combat state is the one truth of what is attacked. An `Attacker` names what it attacks (`target`) and its defending
 player (`defending`, CR 508.5), fixed as it begins attacking. A planeswalker or battle being attacked is removed from
 combat the moment the rules say (CR 506.4), and the creatures attacking it go on attacking nothing - `target` becomes
-`Target::None`, `defending` stays - so they may still be blocked (by that player, `declare_blockers`) and, unblocked,
+`Target::None`, `defending` stays - so they may still be blocked (by that player, `declare_blocks_of`) and, unblocked,
 assign no combat damage (CR 506.4c, 510.1b): the damage step asks nothing of the permanent again, and one that is a
 planeswalker again, or its first controller's again, by then is still not attacked. `ops::remove_from_combat` is the
 one place combat forgets a permanent - leaving the battlefield, phasing out, regenerating while attacking or blocking,

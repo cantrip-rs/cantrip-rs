@@ -1774,14 +1774,49 @@ pub(crate) fn block_reassignment_allowed(cx: &Cx, ending: &[(ObjectId, ObjectId)
     rules.solve(&allowed,&[],Some(count_u32(graph.len())),false).is_some()
 }
 
+/// The declare blockers step's turn-based action (CR 509.1). Each defending player - each player an attacker attacks, or
+/// whose planeswalker it attacks, or the protector of the battle it attacks, its `Attacker::defending` (CR 508.5; one
+/// attacking a planeswalker or battle removed from combat keeps it and may still be blocked, CR 506.4c) - declares blockers
+/// in APNAP order (CR 802.4), for the attackers attacking them alone (CR 802.4a), each declaration judged apart from the
+/// others (CR 802.4b): the first defending player declares all their blocks, then the second, and so on, each seeing the
+/// blocks before theirs (CR 101.4b). Every block is announced once all are declared, together, and then the unblocked
+/// attackers (CR 509.1g-i), so an ability that triggers on blockers being declared triggers once for the step (CR 509.2a;
+/// Tide of War's ruling: "triggers only once each combat"). In a two-player game there is one defending player.
 fn declare_blockers(cx: &mut Cx) -> R<()> {
-    let attackers: Vec<ObjectId> = cx.s().attackers.iter().map(|a| a.id).collect();
-    if attackers.is_empty() {
+    if cx.s().attackers.is_empty() {
         return Ok(());
     }
-    // The defending player of the first attacker (CR 508.5): one attacking a planeswalker or battle removed from combat
-    // still has one, and may still be blocked (CR 506.4c).
-    let defender = cx.s().attackers[0].defending;
+    let mut events: Vec<Event> = Vec::new();
+    // The defending players in turn order from the active player (CR 101.4); a player who has left the game blocks with
+    // nothing and is passed over (CR 800.4a).
+    for defender in cx.s().apnap() {
+        if cx.s().attackers.iter().any(|a| a.defending == defender) {
+            declare_blocks_of(cx, defender, &mut events)?;
+        }
+    }
+    if !events.is_empty() {
+        cx.emit_batch(&events, None);
+    }
+    // CR 509.1h: the attackers nothing blocked are unblocked, announced together.
+    let unblocked: Vec<Event> = cx
+        .s()
+        .attackers
+        .iter()
+        .filter(|a| !a.blocked)
+        .map(|a| Event::Unblocked { attacker: a.id, defender: a.target })
+        .collect();
+    if !unblocked.is_empty() {
+        cx.emit_batch(&unblocked, None);
+    }
+    Ok(())
+}
+
+/// One defending player's declaration of blockers (CR 509.1a-h, 802.4): `defender`'s untapped creatures, the attackers
+/// attacking them, their planeswalkers or the battles they protect, and the restrictions, requirements and costs among
+/// those alone (CR 802.4b). The blocks are made at once, so a later defending player sees them; their events are added to
+/// `events`, announced with every defending player's (`declare_blockers`).
+fn declare_blocks_of(cx: &mut Cx, defender: PlayerId, events: &mut Vec<Event>) -> R<()> {
+    let attackers: Vec<ObjectId> = cx.s().attackers.iter().filter(|a| a.defending == defender).map(|a| a.id).collect();
     let eligible: Vec<ObjectId> = cx
         .s()
         .battlefield()
@@ -1848,9 +1883,10 @@ fn declare_blockers(cx: &mut Cx) -> R<()> {
         // CR 509.1g: the blockers are declared together, a "blocks" event for each attacker each blocks; only its first
         // declared block is marked as declared - not the others of a band it blocks through banding, nor the other attackers
         // a creature that can block several was declared to block - so "whenever this creature blocks" triggers once
-        // (CR 509.3a) and "whenever it blocks a creature" once for each (CR 509.3b).
-        let mut events: Vec<Event> = Vec::with_capacity(blocks.len());
-        let mut list: Vec<Block> = Vec::new();
+        // (CR 509.3a) and "whenever it blocks a creature" once for each (CR 509.3b). The blocks of the defending players
+        // before this one stay (CR 802.4).
+        events.reserve(blocks.len());
+        let mut list: Vec<Block> = cx.s().blocks.clone();
         let mut attackers = cx.s().attackers.clone();
         for (blocker, attacker) in blocks {
             // An attacker removed from combat (CR 506.4) while a cost to block was paid is blocked by nothing.
@@ -1892,20 +1928,6 @@ fn declare_blockers(cx: &mut Cx) -> R<()> {
         }
         cx.st().set_attackers(attackers);
         cx.st().set_blocks(list);
-        if !events.is_empty() {
-            cx.emit_batch(&events, None);
-        }
-    }
-    // CR 509.1h: the attackers nothing blocked are unblocked, announced together.
-    let unblocked: Vec<Event> = cx
-        .s()
-        .attackers
-        .iter()
-        .filter(|a| !a.blocked)
-        .map(|a| Event::Unblocked { attacker: a.id, defender: a.target })
-        .collect();
-    if !unblocked.is_empty() {
-        cx.emit_batch(&unblocked, None);
     }
     Ok(())
 }

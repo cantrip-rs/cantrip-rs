@@ -1,0 +1,48 @@
+# Bot2 casts Invasion of Gobakhan and chooses Bot3 to protect it. Bot1 attacks Bot2 with one Memnite and the Siege with
+# the other. A battle's protector is the defending player of a creature attacking it and may block that creature; creatures
+# of other players can't, its controller's included (CR 310.9c, 310.9d, 802.4a). Bot2 declares first (CR 802.4), offered
+# only the Memnite attacking Bot2: its Ornithopter is refused the one attacking the Siege and blocks the other. Bot3 then
+# blocks the Memnite attacking the Siege, so its defense stays 3 and Bot2 loses no life.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Invasion of Gobakhan
+Plains x16
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Invasion of Gobakhan.Cast
+Bot2.ChoosePlayer(Bot3)
+Bot2.Target(Bot1)
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2.Battlefield.Invasion of Gobakhan)
+! Bot2.Block(Ornithopter > Bot1.Battlefield.Memnite#2)
+Bot2.Block(Ornithopter > Bot1.Battlefield.Memnite#1)
+Bot3.Block(Ornithopter > Bot1.Battlefield.Memnite#2)
+? Combat.Blocks.Count = 2
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 20
+Bot2.Battlefield.Invasion of Gobakhan.Counters.Defense = 3

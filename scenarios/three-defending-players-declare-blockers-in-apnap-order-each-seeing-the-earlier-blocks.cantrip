@@ -1,0 +1,47 @@
+# Four players. On Bot3's turn, Bot3 attacks Bot4, Bot1 and Bot2, one Memnite each. The defending players declare blockers
+# in APNAP order, turn order from the active player (CR 802.4, 101.4): Bot4, then Bot1, then Bot2 - not seat order - each
+# only for the Memnite attacking them (CR 802.4a). Each declaration is made before the next player is asked, so each later
+# defender sees the blocks before theirs (802.4: "The first defending player declares all their blocks, then the second
+# defending player, and so on"; CR 101.4b): one block as Bot1 is asked, two as Bot2 is. Every Memnite is blocked.
+[Bot1 Deck]
+Phyrexian Walker
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Bot3 Deck]
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Bot4 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Memnite.Cast
+[T4 Bot4.Main1]
+Bot4.Hand.Ornithopter.Cast
+[T7 Bot3.DeclareAttackers]
+Bot3.Attack(Memnite#1 > Bot4; Memnite#2 > Bot1; Memnite#3 > Bot2)
+Bot4.Block(Ornithopter > Bot3.Battlefield.Memnite#1)
+? Combat.Blocks = Ornithopter > Memnite
+Bot1.Block(Phyrexian Walker > Bot3.Battlefield.Memnite#2)
+? Combat.Blocks.Count = 2
+Bot2.Block(Ornithopter > Bot3.Battlefield.Memnite#3)
+? Combat.Blocks.Count = 3
+[T7 Bot3.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot4.Life = 20

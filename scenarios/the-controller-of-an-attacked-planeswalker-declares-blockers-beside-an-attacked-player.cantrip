@@ -1,0 +1,41 @@
+# Bot1 attacks Bot3 with one Memnite and Bot2's Liliana of the Veil with the other. A player who controls a planeswalker
+# being attacked is a defending player and declares blockers too (CR 802.4, 509.1a), though the first attacker attacks
+# Bot3, who has no creature to block with: Bot2's Ornithopter blocks the Memnite attacking Liliana, so her loyalty stays 3.
+# Bot3's Memnite is unblocked and deals 1.
+[Bot1 Deck]
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Liliana of the Veil
+Ornithopter
+Swamp x16
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot3; Memnite#2 > Liliana of the Veil)
+Bot2.Block(Ornithopter > Bot1.Battlefield.Memnite#2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot3.Life = 19
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3

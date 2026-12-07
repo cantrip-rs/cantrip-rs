@@ -1,0 +1,56 @@
+# Block restrictions and requirements are judged for each defending player's declaration apart (CR 802.4b, 509.1b-c).
+# Bot1 attacks Bot2 with Goblin Trailblazer (menace) and Memnite, and Bot3 with Fear of Being Hunted ("must be blocked if
+# able"). Bot2's lone Ornithopter can't block the Trailblazer: menace counts only Bot2's blockers, not Bot3's Ornithopter
+# too (CR 702.111b). The Fear is no requirement on Bot2, whose question doesn't hold it (CR 802.4a), so Bot2 blocks the
+# Memnite. Bot3 must block the Fear (CR 509.1c): declaring no block is refused. The Trailblazer deals 2 to Bot2, and the
+# Fear (4/2) kills Bot3's Ornithopter (0/2).
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Fear of Being Hunted
+Goblin Trailblazer
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Bot3 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Fear of Being Hunted.Cast
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Goblin Trailblazer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Trailblazer > Bot2; Memnite > Bot2; Fear of Being Hunted > Bot3)
+! Bot2.Block(Ornithopter > Goblin Trailblazer)
+Bot2.Block(Ornithopter > Memnite)
+! Bot3.Block(Count: 0)
+Bot3.Block(Ornithopter > Fear of Being Hunted)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot3.Graveyard = Ornithopter
