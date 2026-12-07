@@ -1,0 +1,8 @@
+{
+  "name": "Animar, Soul of Elements",
+  "manaCost": "{G}{U}{R}",
+  "type": "Legendary Creature — Elemental",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Protection from white and from black\nWhenever you cast a creature spell, put a +1/+1 counter on Animar.\nCreature spells you cast cost {1} less to cast for each +1/+1 counter on Animar."
+}

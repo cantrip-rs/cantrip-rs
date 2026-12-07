@@ -1,0 +1,84 @@
+# Animar has protection from white and from black (CR 702.16b): on turn 4 Bot2, holding all three Moxen it needs, cannot target Animar
+# with Swords to Plowshares (white) or with Terror (black, "nonartifact, nonblack" - Animar is neither, so only protection stops it),
+# though each is legal on another creature: Swords on Muck Rats (black), Terror on Devoted Hero (white). Bot1's creature spells are
+# cast after Animar, so a second target exists for each spell.
+
+[Bot1 Deck]
+Animar, Soul of Elements
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Devoted Hero
+Muck Rats
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Swords to Plowshares
+Terror
+Island x2
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Animar, Soul of Elements.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Muck Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Animar, Soul of Elements)
+! Bot2.Hand.Terror.Cast(Bot1.Battlefield.Animar, Soul of Elements)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Muck Rats)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Devoted Hero)
+Bot2.Pass
+Bot1.Pass
+[Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Animar, Soul of Elements.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Muck Rats = (absent)
+Bot1.Battlefield.Devoted Hero = (absent)
+Bot1.Exile.Muck Rats.Power = 1
+Bot1.Graveyard = Devoted Hero

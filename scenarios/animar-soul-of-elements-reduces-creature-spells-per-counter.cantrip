@@ -1,0 +1,98 @@
+# Animar grows with each creature spell Bot1 casts and discounts Bot1's creature spells by {1} per +1/+1 counter on it (CR 601.2f,
+# 118.7a). Bot1 casts Animar on turn 1 off the three Moxen. On turn 3 the first creature spell (Alaborn Trooper {2}{W}) pays full price
+# with no counter yet (the pool is empty after it: a discount would leave mana floating), and its cast trigger gives Animar its first
+# counter, which does not discount that spell (ruling 2018-03-16). Barony Vampire {2}{B} then costs {1}{B} (exactly two Moxen), the
+# second counter follows, and on turn 5 Alpine Grizzly {2}{G} costs {G} (two counters, generic mana only: Mox Emerald alone pays it).
+# A noncreature spell (Mox Jet, turn 3) earns no counter. On turn 4 Bot2 casts Armored Whirl Turtle {2}{U} at full price: two Islands cannot pay it, though Animar has two counters, and three
+# sources pay it exactly. Bot2's spell neither earns nor uses Animar's counters.
+
+[Bot1 Deck]
+Animar, Soul of Elements
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Alaborn Trooper
+Barony Vampire
+Alpine Grizzly
+Forest x20
+
+[Bot2 Deck]
+Island x4
+Mox Sapphire
+Armored Whirl Turtle
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Animar, Soul of Elements.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Animar, Soul of Elements.Counters.PlusOnePlusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Animar, Soul of Elements.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alaborn Trooper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Animar, Soul of Elements.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Barony Vampire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Animar, Soul of Elements.Counters.PlusOnePlusOne = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Armored Whirl Turtle.Cast(Mana: short)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Armored Whirl Turtle.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Animar, Soul of Elements.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Animar, Soul of Elements.Power = 4
+Bot1.Battlefield.Alpine Grizzly.Power = 4
+Bot1.Battlefield.Barony Vampire.Power = 3
+Bot2.Battlefield.Armored Whirl Turtle.Toughness = 5
