@@ -208,7 +208,8 @@ pub fn attached_object_during_your_turn(view: &dyn LayerQuery, source: ObjectId,
 /// "Equipped creature ... can't be blocked" (CR 509.1b) as a `CardDef::block_rules` entry: no "has", so a rule of the
 /// Equipment's, not an ability the creature gains (CR 113.1a). A creature that loses all its abilities is still under it
 /// (CR 613.1f), and it is no ability of the creature's for anything that asks ("creatures with no abilities"). Cryptic Coat
-/// and My Precious print it.
+/// and My Precious print it. It reads only what the source is attached to, so an Aura's "Enchanted creature can't be
+/// blocked" is the same rule (Aqueous Form).
 pub fn equipped_creature_cant_be_blocked(q: &dyn Query, source: ObjectId, _: ObjectId, attacker: ObjectId) -> bool {
     q.obj(source).attached_to != Some(attacker)
 }

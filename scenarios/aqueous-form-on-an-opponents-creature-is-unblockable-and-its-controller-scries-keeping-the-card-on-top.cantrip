@@ -1,0 +1,49 @@
+# Aqueous Form enchants "creature", not "creature you control" (CR 303.4): Bot1 puts it on Bot2's Memnite. "Enchanted creature can't be blocked"
+# is the Aura's rule whoever controls the creature (CR 509.1b): Bot1's Ornithopter may not block Memnite when Bot2 attacks. "Whenever enchanted
+# creature attacks, scry 1" is the Aura's controller's scry (CR 603.3a, 701.22a): Bot1 looks at the Forest and keeps it on top, drawn on turn 5; Bot2, who attacks, scries nothing.
+
+[Bot1 Deck]
+Black Lotus
+Aqueous Form
+Ornithopter
+Island
+Island
+Island
+Island
+Mountain
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aqueous Form.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Library.Top = Forest
+Bot1.Arrange(Forest)
+! Bot1.Block(Ornithopter > Memnite)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot1.Hand = Forest; Island; Island; Island; Island; Mountain

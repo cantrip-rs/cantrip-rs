@@ -1,0 +1,52 @@
+# Aqueous Form {U}: "Enchanted creature can't be blocked. Whenever enchanted creature attacks, scry 1." (CR 509.1b, 701.22a)
+# Turn 1: Bot1 puts the Aura on Memnite from one of Black Lotus's three {U}; the Phyrexian Walker beside it is not enchanted. Turn 3: both
+# attack. Bot2's Ornithopter may block the Walker but not Memnite (the Aura's rule, not an ability), which deals Bot2 1. The Aura's trigger
+# is for Memnite only: Bot1 scries the Forest (the Mountain was drawn on turn 3) and puts it on the bottom, so the card drawn on turn 5 is the
+# Swamp below it; with two attackers a trigger per attacker would still be on the stack after the first scry (`? Stack.Count = 0`).
+
+[Bot1 Deck]
+Black Lotus
+Aqueous Form
+Memnite
+Phyrexian Walker
+Island
+Island
+Island
+Mountain
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aqueous Form.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Forest
+Bot1.Attack(Memnite; Phyrexian Walker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+? Stack.Count = 0
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Ornithopter > Phyrexian Walker)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Island; Island; Island; Mountain; Swamp
+Bot2.Life = 19
