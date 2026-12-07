@@ -1,0 +1,76 @@
+# Mirror Entity affects only creatures you control. Bot1's Ornithopter (0/2) is made a non-creature Vehicle by Swift Reconfiguration,
+# and a Firdoch Core (a noncreature artifact with every creature type) is on the battlefield. On turn 5 X = 5 (four Moxen and the
+# Core's own mana, the pool empty after) makes the Entity 5/5 and nothing else: the Vehicle is not a creature (CR 613.4b only
+# sets what is a creature), so when the 5-power Entity crews it (crew 5, CR 702.122a) it is a creature with its own 0 power, not 5.
+# Then X = 0 (free) makes the creatures 0/0 (CR 613.4b): the Entity and the now crewed Ornithopter die (CR 704.5f, and its Aura with it, CR 704.5m), the Core stays.
+# The Entity's cast taps Pearl, Jet and Ruby: {2}{W} is three mana.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mirror Entity
+Ornithopter
+Firdoch Core
+Swift Reconfiguration
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mirror Entity.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Tapped = true
+? Bot1.Battlefield.Mox Jet.Tapped = true
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: Add one mana; Color: G)
+Bot1.Battlefield.Mirror Entity.Activate(X: 5)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Mirror Entity.Power = 5
+? Bot1.Battlefield.Ornithopter.Types = Artifact
+Bot1.Battlefield.Ornithopter.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirror Entity.Tapped = true
+? Bot1.Battlefield.Ornithopter.Types = Artifact; Creature
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Mirror Entity.Activate(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Swift Reconfiguration; Mirror Entity; Ornithopter
+Bot1.Battlefield = Firdoch Core; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire

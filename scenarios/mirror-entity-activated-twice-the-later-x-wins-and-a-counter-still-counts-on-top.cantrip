@@ -1,0 +1,59 @@
+# Mirror Entity's rulings: its ability "overwrites any effects that previously set a creature's base power and/or toughness", and
+# "existing effects or counters that raise or lower a creature's power and/or toughness continue to apply" on top (CR 613.4b, 613.4c,
+# 613.7b). Bot1 has the Entity and a Walking Ballista cast for X = 1 (base 0/0, one +1/+1 counter). On turn 3 X = 2 (Sapphire and
+# Emerald) makes the Entity 2/2 and the Ballista 3/3 - base 2/2 and its counter; then X = 1 (Pearl) sets them again, the later
+# timestamp applied last in layer 7b: the Entity 1/1 and the Ballista 2/2, not the first activation's 2/2 and 3/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mirror Entity
+Walking Ballista
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mirror Entity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Walking Ballista.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mirror Entity.Activate(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirror Entity.Power = 2
+? Bot1.Battlefield.Walking Ballista.Power = 3
+? Bot1.Battlefield.Walking Ballista.Toughness = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mirror Entity.Activate(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Mirror Entity.Power = 1
+Bot1.Battlefield.Mirror Entity.Toughness = 1
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Walking Ballista.Power = 2
+Bot1.Battlefield.Walking Ballista.Toughness = 2

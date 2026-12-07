@@ -1,0 +1,87 @@
+# Mirror Entity: "{X}: Until end of turn, creatures you control have base power and toughness X/X and gain all creature types."
+# Bot1 casts it on turn 1 (Pearl, Jet and Ruby pay {2}{W}) beside a Memnite (1/1 artifact Construct). On turn 3 X = 2 (exactly
+# Sapphire and Emerald, the pool empty after) makes the Entity and the Memnite 2/2 of every creature type (CR 613.4b, 613.1d), the
+# Entity's own 1/1 included. Bot2's Hill Giant (3/3) is not "you control" and stays 3/3 and a Giant. An Ornithopter (0/2) cast
+# after the ability resolved is not affected (CR 611.2c). On Bot2's turn 4 the effects are gone (CR 514.2): both are 1/1 again,
+# the Memnite a Construct only.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mirror Entity
+Memnite
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Island
+Mox Emerald
+Hill Giant
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mirror Entity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mirror Entity.Power = 1
+? Bot1.Battlefield.Mirror Entity.Subtypes = (every creature type)
+? Bot1.Battlefield.Memnite.Subtypes = Construct
+? Bot2.Battlefield.Hill Giant.Subtypes = Giant
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mirror Entity.Activate(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirror Entity.Power = 2
+? Bot1.Battlefield.Mirror Entity.Toughness = 2
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Subtypes = (every creature type)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Subtypes = Thopter
+? Bot2.Battlefield.Hill Giant.Power = 3
+? Bot2.Battlefield.Hill Giant.Subtypes = Giant
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Mirror Entity.Power = 1
+? Bot1.Battlefield.Mirror Entity.Toughness = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Subtypes = Construct
+
+[Expect]
+Bot1.Battlefield.Mirror Entity.Toughness = 1
