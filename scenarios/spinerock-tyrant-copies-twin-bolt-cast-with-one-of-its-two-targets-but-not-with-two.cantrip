@@ -1,0 +1,79 @@
+# Spinerock Tyrant: "Whenever you cast an instant or sorcery spell with a single target ..." - the number of targets is fixed
+# as the spell is cast (CR 601.2c). Twin Bolt ("2 damage divided as you choose among one or two targets") cast with one target,
+# Bot2, has a single target: the Tyrant triggers, Bot1 copies it and keeps the copy's target, and the copy (with the original's
+# division, CR 707.10) and the Bolt each deal 2 to Bot2. Cast with two targets, Bot2 and Bot1, in response to Bot2's Lightning
+# Bolt (a spell with a single target, under it on the stack), it does not trigger the Tyrant: the trigger asks of the spell
+# cast, not of another on the stack, and no trigger joins the two spells there. Bot1 takes 1 and then 3; Bot2 takes 1.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Spinerock Tyrant
+Twin Bolt
+Twin Bolt
+Mountain
+Mountain
+Mountain
+Island x11
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spinerock Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Twin Bolt#1.Cast
+Bot1.Divide(Bot2: 2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target()
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Twin Bolt.Cast
+Bot1.Divide(Bot2: 1; Bot1: 1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Life = 19
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 15
+Bot1.Graveyard = Twin Bolt; Twin Bolt; Black Lotus

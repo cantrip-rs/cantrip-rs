@@ -1,0 +1,62 @@
+# Spinerock Tyrant: "Whenever you cast an instant or sorcery spell with a single target ..." - a spell's targets are the ones
+# announced as it is cast (CR 601.2c, 115.1). Meager Meal ("Put a +1/+1 counter on up to one target creature. Target player
+# gains 2 life.") cast with no creature chosen and Bot1 as the player has a single target: the unchosen "up to one" slot before
+# the player's announces no target. The Tyrant triggers, Bot1 copies it and keeps the copy's target, and each spell gives Bot1
+# 2 life (24). Cast again with the Tyrant as the creature and Bot1 as the player, it has two targets and does not trigger the
+# Tyrant: the Meal is alone on the stack, and the Tyrant gets one counter.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Mox Jet
+Spinerock Tyrant
+Gollum, Silent Slinker
+Gollum, Silent Slinker
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spinerock Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gollum, Silent Slinker#1.Cast(Ability: Meager Meal)
+Bot1.Target()
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target()
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 24
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gollum, Silent Slinker.Cast(Ability: Meager Meal)
+Bot1.Target(Spinerock Tyrant)
+Bot1.Target(Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Spinerock Tyrant.Counters.PlusOnePlusOne = 1
+Exile = Gollum, Silent Slinker; Gollum, Silent Slinker

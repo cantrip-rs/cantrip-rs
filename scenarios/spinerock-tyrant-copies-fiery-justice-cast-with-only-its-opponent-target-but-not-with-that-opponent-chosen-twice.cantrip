@@ -1,0 +1,68 @@
+# Spinerock Tyrant: "Whenever you cast an instant or sorcery spell with a single target ..." - a spell's targets are the ones
+# announced as it is cast (CR 601.2c, 115.1). Fiery Justice ("... divided as you choose among any number of targets. Target
+# opponent gains 5 life.") cast first with Bot2 as a damage target and as the opponent has two targets, though both are the
+# same player, so it does not trigger the Tyrant: the Justice is alone on the stack. Cast again with no damage targets, it
+# has a single target, Bot2, the opponent: the empty "any number" slot before it announces no target. The Tyrant triggers,
+# Bot1 copies it (the copy's opponent can only be Bot2, so no new target is asked), and both spells give Bot2 five life:
+# 20 - 5 + 5, then + 5 + 5.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Lotus
+Spinerock Tyrant
+Fiery Justice
+Fiery Justice
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Spinerock Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fiery Justice#1.Cast
+Bot1.Divide(Bot2: 5)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fiery Justice.Cast
+Bot1.Divide()
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 25
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 30
+Bot1.Graveyard = Fiery Justice; Fiery Justice; Black Lotus

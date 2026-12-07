@@ -2,7 +2,7 @@ use cantrip_api::*;
 use cantrip_oracle as oracle;
 
 /// "Whenever you cast an instant or sorcery spell with a single target" (CR 115.1): the spell has exactly one target, as it
-/// was announced (CR 601.2c).
+/// was announced (CR 601.2c) - an unchosen "up to one" slot is none, the same object chosen twice is two.
 fn you_cast_an_instant_or_sorcery_with_a_single_target(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     let Event::SpellCast { spell, player, .. } = event else { return None };
     let chars = q.chars(*spell);
@@ -11,7 +11,7 @@ fn you_cast_an_instant_or_sorcery_with_a_single_target(q: &dyn Query, source: Ob
     }
     let state = q.state();
     let item = state.stack.iter().find(|i| i.kind == StackKind::Spell && i.object == *spell).or_else(|| state.left_stack(*spell))?;
-    if state.targets(item).len() != 1 {
+    if !cantrip_mechanics::targets::has_a_single_target(q, item) {
         return None;
     }
     Fired::about(Target::Object(*spell))

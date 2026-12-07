@@ -502,11 +502,17 @@ fn spell_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// "Target spell you control" (CR 115.1, 109.5): a spell on the stack, of any kind, that the ability's controller controls.
 /// Slick Imitator and Overloaded Mage-Ring (Invasion of Vryn's back face) print it.
 pub const SPELL_YOU_CONTROL: TargetSpec = target(spell_you_control_filter);
+
+/// "A spell or ability with a single target" (CR 115.1, 601.2c): exactly one target across every slot, as the item was
+/// announced, counted with repeats - the same object chosen for two slots is two targets. An unchosen optional slot keeps its
+/// position with None; it announces no target (CR 601.2c). Untimely Malfunction's target and Spinerock Tyrant's trigger ask it.
+pub fn has_a_single_target(q: &dyn Query, item: &StackItem) -> bool {
+    q.state().targets(item).iter().filter(|&&target| target != Target::None).take(2).count() == 1
+}
+
 fn spell_or_ability_with_a_single_target_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    let state = q.state();
-    let stack = &state.stack;
-    // An unchosen optional slot keeps its position with None; it announces no target (CR 115.1, 115.7a).
-    let single = |item: &StackItem| state.targets(item).iter().filter(|&&target| target != Target::None).take(2).count() == 1;
+    let stack = &q.state().stack;
+    let single = |item: &StackItem| has_a_single_target(q, item);
     match t {
         Target::Object(id) => stack.iter().any(|i| i.kind == StackKind::Spell && i.object == id && single(i)),
         Target::Ability(serial) => stack.iter().any(|i| i.kind != StackKind::Spell && i.serial == serial && single(i)),
