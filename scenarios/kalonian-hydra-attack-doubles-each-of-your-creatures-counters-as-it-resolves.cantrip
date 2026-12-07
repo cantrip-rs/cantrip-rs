@@ -1,0 +1,86 @@
+# Kalonian Hydra enters with four +1/+1 counters. On turn 3 Bot1 also has Walking Ballista (X = 2: two counters) and
+# Haywire Mite (no counters); Bot2 has its own Walking Ballista (X = 1: one counter). When the Hydra attacks, in response
+# Bot1 removes one Ballista counter to ping Bot2 (Bot2 19): the doubling reads the count as the trigger resolves, so the
+# Ballista goes 1 -> 2 (read when it triggered, two more would be put on the one left: 3). The Hydra goes 4 -> 8; with the Ballista's 1 -> 2 a
+# "+4" instead of doubling gives 8 and 5, so the two differ. The Mite stays at none, Bot2's Ballista (an opponent's
+# creature with a counter) stays at one. The 8/8 trampler is blocked by Bot2's Ballista (toughness 1): 7 damage tramples
+# over, 19 - 7 = 12; without trample it would be 19, without the doubling 16 (4 power, 3 over).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Kalonian Hydra
+Walking Ballista
+Haywire Mite
+Forest x14
+
+[Bot2 Deck]
+Island
+Mox Jet
+Mox Ruby
+Walking Ballista
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kalonian Hydra.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Haywire Mite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Attack(Kalonian Hydra > Bot2)
+Bot1.Battlefield.Walking Ballista.Activate(Ability: Remove a +1/+1 counter; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 8
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Haywire Mite.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot2.Block(Walking Ballista > Kalonian Hydra)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot2.Battlefield.Walking Ballista = (absent)

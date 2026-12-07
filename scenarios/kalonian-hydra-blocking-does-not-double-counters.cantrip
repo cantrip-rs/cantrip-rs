@@ -1,0 +1,58 @@
+# Kalonian Hydra triggers "whenever this creature attacks", not when it blocks: Bot1's Hydra (four counters) blocks
+# Bot2's attacking Walking Ballista on turn 4 and nothing is put on the stack or doubled: the Hydra keeps four (the
+# attack trigger would make 8). Bot2's Ballista (X = 1) is cast on turn 2 and attacks on turn 4.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Kalonian Hydra
+Forest x14
+
+[Bot2 Deck]
+Island
+Mox Jet
+Mox Ruby
+Walking Ballista
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kalonian Hydra.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Walking Ballista > Bot1)
+Bot1.Block(Kalonian Hydra > Walking Ballista)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 4
+
+[Expect]
+Bot1.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Kalonian Hydra.Power = 4

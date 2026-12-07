@@ -1,0 +1,71 @@
+# "Each creature you control" is read from the trigger's controller. Bot2 takes Bot1's Kalonian Hydra with Act of Treason
+# on turn 4 (it has haste) and attacks with it; Bot2's own Walking Ballista (X = 1) goes 1 -> 2 and the Hydra 4 -> 8,
+# while Bot1's Walking Ballista (X = 1), which Bot2 does not control, keeps its one counter.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Kalonian Hydra
+Walking Ballista
+Forest x14
+
+[Bot2 Deck]
+Mountain
+Mountain
+Black Lotus
+Act of Treason
+Walking Ballista
+Mountain x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kalonian Hydra.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Kalonian Hydra)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 4
+Bot2.Attack(Kalonian Hydra > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 8
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1

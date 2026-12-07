@@ -1,0 +1,46 @@
+# Kalonian Hydra costs {3}{G}{G}: five mana. With a Forest and three Moxen tapped (GG and two more, four mana) the cast is
+# refused with Mana: short, the Mox Pearl still in hand; with the Pearl cast and tapped it is paid with exactly five and
+# the pool is empty after. It enters with four +1/+1 counters, a 4/4 green Hydra with trample (its printed 0/0).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Kalonian Hydra
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {B}{R}{G}{G}
+! Bot1.Hand.Kalonian Hydra.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kalonian Hydra.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Kalonian Hydra.Power = 4
+? Bot1.Battlefield.Kalonian Hydra.Toughness = 4
+? Bot1.Battlefield.Kalonian Hydra.Subtypes = Hydra
+? Bot1.Battlefield.Kalonian Hydra.Keywords = Trample
+? Bot1.Battlefield.Kalonian Hydra.Colors = Green
+
+[Expect]
+Bot1.Mana =

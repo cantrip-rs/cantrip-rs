@@ -1,0 +1,60 @@
+# The attack trigger is independent of its source: Bot1's Hydra and Walking Ballista (X = 1: one counter) go to turn 3
+# and the Hydra attacks; in response Bot2 exiles the Hydra with Swords to Plowshares. The trigger still resolves and
+# doubles the Ballista's counters, 1 -> 2 (the Hydra itself is gone, not on the battlefield).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Kalonian Hydra
+Walking Ballista
+Forest x14
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Plains x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kalonian Hydra.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Attack(Kalonian Hydra > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Kalonian Hydra)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Kalonian Hydra = (absent)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Kalonian Hydra = (absent)

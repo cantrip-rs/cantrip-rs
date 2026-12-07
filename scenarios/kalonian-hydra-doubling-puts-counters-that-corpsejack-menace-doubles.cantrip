@@ -1,0 +1,52 @@
+# The doubling puts counters on the creature (ruling 2013-07-01, CR 701.10e), so Corpsejack Menace ("twice that many
+# +1/+1 counters are put on it instead", CR 122.6) applies to it: with Corpsejack Menace on the battlefield the Hydra
+# enters with 8 counters (twice four), and attacking puts 8 more, doubled to 16: 24 in all, not 16. Corpsejack Menace
+# attacks with it, so the Hydra attacks with another creature (it triggers when it attacks, not only alone).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Corpsejack Menace
+Kalonian Hydra
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Corpsejack Menace.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kalonian Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 8
+[T5 Bot1.Main1]
+Bot1.Attack(Kalonian Hydra; Corpsejack Menace > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 24

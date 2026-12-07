@@ -1,0 +1,35 @@
+# Kalonian Hydra costs {3}{G}{G}: with five mana but only one green (a Forest and Mox Jet, Ruby, Pearl, Sapphire, all
+# tapped for {G}{B}{R}{W}{U}) the cast is refused with Mana: short; the size is met, so the second {G} is the reason.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Kalonian Hydra
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+! Bot1.Hand.Kalonian Hydra.Cast(Mana: short)
+
+[Expect]
+Bot1.Mana = {W}{U}{B}{R}{G}

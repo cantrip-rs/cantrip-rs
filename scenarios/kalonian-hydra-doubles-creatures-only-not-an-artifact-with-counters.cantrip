@@ -1,0 +1,70 @@
+# "Each creature you control": Bot1's Mox Jet is a noncreature artifact with +1/+1 counters (Ozolith, the Shattered Spire
+# puts one on it, and adds one more: two) and is not doubled when the Hydra attacks on turn 5, so it keeps two. Ozolith's
+# replacement also applies to the counters the doubling puts on the Hydra (CR 701.10e: the doubling gives counters; 614.1a, the 2013 ruling: effects that
+# interact with counters change the number): four more plus one is nine, not eight. Only +1/+1 counters are doubled:
+# Bot1's Devoted Druid (cast on turn 5, a 0/2) has one -1/-1 counter only, paid for its untap, and keeps exactly that one
+# (doubled, it would have two and die as a 0/2 with two -1/-1 counters).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Kalonian Hydra
+Ozolith, the Shattered Spire
+Devoted Druid
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kalonian Hydra.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ozolith, the Shattered Spire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ozolith, the Shattered Spire.Activate(Ability: Put a +1/+1 counter; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Devoted Druid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Devoted Druid.Activate(Ability: -1/-1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devoted Druid.Counters.MinusOneMinusOne = 1
+Bot1.Attack(Kalonian Hydra > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Kalonian Hydra.Counters.PlusOnePlusOne = 9
+Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Devoted Druid.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Devoted Druid.Toughness = 1
