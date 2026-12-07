@@ -429,7 +429,7 @@ pub fn cast_this_spell(_: &dyn Query, source: ObjectId, event: &Event) -> Option
     }
 }
 
-/// "Whenever you draw a card" (CR 120.3, 603.2): the source's controller drew. Sheoldred, the Apocalypse, Teferi, Hero of
+/// "Whenever you draw a card" (CR 121.2, 603.2c): the source's controller drew. Sheoldred, the Apocalypse, Teferi, Hero of
 /// Dominaria's emblem and Shang-Chi and the Ten Rings print it.
 pub fn you_draw_a_card(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
@@ -438,7 +438,7 @@ pub fn you_draw_a_card(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired
     }
 }
 
-/// "Whenever an opponent draws a card" (CR 120.3, 603.2): once for each card an opponent of the source's controller draws
+/// "Whenever an opponent draws a card" (CR 121.2, 603.2c): once for each card an opponent of the source's controller draws
 /// (a draw a replacement effect replaced was not made, CR 614.6), that player the trigger's subject. Sheoldred, the
 /// Apocalypse and Consecrated Sphinx print it.
 pub fn an_opponent_draws_a_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -2163,7 +2163,7 @@ fn your_step(q: &dyn Query, me: &Asker, event: &Event, step: Step) -> Option<Fir
     }
 }
 
-/// "Whenever you draw your second card each turn" (CR 120.3, 603.2): the draw of a card by the controller when exactly one
+/// "Whenever you draw your second card each turn" (CR 121.2, 603.2c): the draw of a card by the controller when exactly one
 /// card was drawn by them earlier this turn (the history holds the draws before the one being matched), in any step. Raven
 /// Eagle and Tiger-Seal print it.
 pub fn you_draw_your_second_card(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
