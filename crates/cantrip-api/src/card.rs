@@ -3259,6 +3259,20 @@ pub enum LastingRuleKind {
     /// too, read under their current controller and types as attackers are declared. Battles stay attackable. Sandswirl
     /// Wanderglyph's "they can't attack you or planeswalkers you control this turn".
     CantAttackYouOrPlaneswalkers,
+    /// "Can't attack you unless their controller pays [this] for each of those creatures" (CR 508.1d, 508.1h, 611.2c): a
+    /// resolved rule about an open set that makes each creature it takes in, as attackers are declared, cost this much to
+    /// declare as an attacker of the player the effect's words named (its "you", the rule's `about`) - that player alone,
+    /// never the planeswalkers they control or the battles they protect (Ghostly Prison's ruling: "a creature that can't
+    /// attack you can still attack a planeswalker you control"). Gathered, totalled, locked in and paid with the static
+    /// abilities' costs to attack (`CardDef::attack_costs`; `static_rules::attack_costs`, `lock_attack_costs`), so each such
+    /// effect adds its own cost - two of them, or one beside Propaganda, add up - and a cost is never a requirement (CR
+    /// 508.1d). The cost is printed, so it is the rule's own; each effect the rule makes is its own effect, which is how
+    /// two add up. It is no ability, so it outlives the source and holds whatever abilities the source loses (CR 611.2a,
+    /// 613.1f), and the player it protects is the one named as it resolved, whoever controls the source later. Summon:
+    /// Yojimbo's "until your next turn, creatures can't attack you unless their controller pays {2} for each of those
+    /// creatures". Forbidding Spirit's "... you or planeswalkers you control ..." would be its planeswalker sibling, as
+    /// `CantAttackYouOrPlaneswalkers` is `CantAttackYou`'s; War Tax's {X}, fixed as its ability resolves, is no printed cost.
+    AttackingYouCosts(ManaCost),
     /// "[That player] can't play [that card]" (CR 101.2, 601.3, 305.1, 701.18b): the player the rule's words named (its `about`,
     /// `Target::Player`) may not cast a card the set takes in as a spell or play it as a land, from wherever it is and by
     /// whatever lets them - a restriction takes precedence over every permission (CR 101.2). Another player an effect lets play

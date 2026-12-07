@@ -1209,7 +1209,9 @@ pub struct AttackCost {
     pub target: Target,
     /// What it comes to: an {X} its text defines is in the generic mana already (`ManaCost::defined_x`), and its `x` is 0.
     pub cost: ManaCost,
-    /// The first permanent whose static ability asks it: what the payment is shown as being for.
+    /// The first permanent whose static ability asks it, or the source of the first rule a resolved spell or ability made
+    /// that does (`LastingRuleKind::AttackingYouCosts`, which may have left the battlefield): what the payment is shown as
+    /// being for.
     pub source: ObjectId,
     /// Some ability's cost in it contains {X} (CR 107.3c: Sphere of Safety's "{X} for each of those creatures"), which
     /// `cost` no longer shows (`contains_x`).

@@ -929,13 +929,20 @@ impl<'a> Projector<'a> {
         // A rule a resolved spell or ability gives an open set of objects (CR 611.2c: "creatures without flying can't block this
         // turn"): about no one object, and reaching ones that arrive later, so the page says it beside its controller's life
         // total too, in the card's words and named for it. The other seat is told whose it is. A rule made once for each of
-        // several players (Memory Vessel's "they can't play cards from their hand") is said once.
+        // several players (Memory Vessel's "they can't play cards from their hand") is said once, for the first of them; one
+        // made twice about the same player (Summon: Yojimbo's chapters II and III, whose costs add up) is said twice.
         for (i, e) in s.effects.iter().enumerate().filter(|(_, e)| e.controller == p) {
-            if let EffectKind::LastingRule { card, index, .. } = e.kind
+            if let EffectKind::LastingRule { card, index, about } = e.kind
                 && let Some(rule) = game.cards.get(card).lasting_rules.get(index as usize)
-                && !s.effects.iter().take(i).any(|o| {
-                    o.source == e.source && o.controller == p && matches!(o.kind, EffectKind::LastingRule { card: c, index: n, .. } if c == card && n == index)
-                })
+                && s.effects
+                    .iter()
+                    .take(i)
+                    .find_map(|o| match o.kind {
+                        EffectKind::LastingRule { card: c, index: n, about: first }
+                            if o.source == e.source && o.controller == p && c == card && n == index => Some(first),
+                        _ => None,
+                    })
+                    .is_none_or(|first| first == about)
             {
                 let name = game.cards.get(card).name;
                 let text = crate::text::changed_text(rule.text, game.cards.get(card), game.cards, e.words);
@@ -2406,6 +2413,52 @@ mod tests {
         let handle = handles.handle(card);
         let on_card: Vec<String> = projector.describe(card, handle, None, &mut handles).granted_abilities.into_iter().map(|a| a.text).collect();
         assert_eq!(on_card, vec!["Players can't play cards from their hand. (Each Player Projection Source)".to_string()]);
+        // Made again for each player (a second resolution): two effects, said twice.
+        for p in [PlayerId(0), PlayerId(1)] {
+            let timestamp = game.state.timestamp();
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(p) };
+            game.state.effect_push(ContinuousEffect { source, controller: PlayerId(0), timestamp, affected: source, kind, duration: Duration::UntilNextTurnOf(PlayerId(0)), words: Words::NONE });
+        }
+        let projector = Projector { game: &game, viewer: PlayerId(0), names: &names, conceded: &[false, false], faces: &faces };
+        let summary = projector.summarise(PlayerId(0), &mut handles);
+        let said = summary.pending_effects.iter().filter(|s| s.as_str() == "Each Player Projection Source: Players can't play cards from their hand.").count();
+        assert_eq!(said, 2, "{:?}", summary.pending_effects);
+    }
+
+    /// A resolved rule made twice about the same player (Summon: Yojimbo's chapters II and III, whose costs to attack add up,
+    /// CR 508.1h) is two effects, said twice beside its controller's life.
+    #[test]
+    fn a_rule_made_twice_about_one_player_is_said_twice() {
+        fn creatures(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
+            q.chars(id).is(CardType::Creature)
+        }
+        static SOURCE: CardDef = CardDef {
+            name: "Toll Projection Source",
+            types: TypeSet::of(&[CardType::Enchantment]),
+            lasting_rules: &[LastingRule {
+                text: "Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.",
+                rule: LastingRuleKind::AttackingYouCosts(mana("{2}")),
+                applies: creatures,
+            }],
+            ..CardDef::BLANK
+        };
+        let cards = Box::leak(Box::new(CardTable::new([&SOURCE])));
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let source = game.state.push_obj(Obj::new(cards.id_of(&SOURCE), PlayerId(0), Zone::graveyard(PlayerId(0))));
+        game.state.zone_push(Zone::graveyard(PlayerId(0)), source);
+        for _ in 0..2 {
+            let timestamp = game.state.timestamp();
+            let kind = EffectKind::LastingRule { card: cards.id_of(&SOURCE), index: 0, about: Target::Player(PlayerId(0)) };
+            game.state.effect_push(ContinuousEffect { source, controller: PlayerId(0), timestamp, affected: source, kind, duration: Duration::UntilNextTurnOf(PlayerId(0)), words: Words::NONE });
+        }
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        for (viewer, said) in [(PlayerId(0), "Toll Projection Source: "), (PlayerId(1), "Their Toll Projection Source's effect: ")] {
+            let projector = Projector { game: &game, viewer, names: &names, conceded: &[false, false], faces: &faces };
+            let summary = projector.summarise(PlayerId(0), &mut HandleSpace::new());
+            let line = format!("{said}Until your next turn, creatures can't attack you unless their controller pays {{2}} for each of those creatures.");
+            assert_eq!(summary.pending_effects.iter().filter(|s| **s == line).count(), 2, "{:?}", summary.pending_effects);
+        }
     }
 
     /// A player's hexproof from qualities a resolved effect gave them (CR 702.11d: Veil of Summer) is said beside their life,

@@ -588,14 +588,56 @@ pub(crate) fn attack_haste_sources(cx: &Cx) -> Vec<(Asker, &'static CardDef)> {
         .map(|(source, controller, def, by)| (Asker { source, controller, by, spell: false, instance: None }, def)).collect()
 }
 
+/// A rule a resolved spell or ability made that attacking a player costs mana (CR 508.1d, 508.1h, 611.2c;
+/// `LastingRuleKind::AttackingYouCosts`): the effect, the player it protects (named as it resolved), its cost for each
+/// creature, and the set of creatures it takes in.
+struct LastingAttackCost<'a> {
+    effect: &'a ContinuousEffect,
+    player: PlayerId,
+    cost: ManaCost,
+    applies: OpenSet,
+}
+
+impl LastingAttackCost<'_> {
+    /// Whether `attacker` attacking `target` pays this rule's cost: an attack on the protected player itself (never one on
+    /// their planeswalkers or battles), by a creature the rule's set takes in as attackers are declared (CR 611.2c).
+    fn taxes(&self, q: &dyn Query, attacker: ObjectId, target: Target) -> bool {
+        target == Target::Player(self.player) && {
+            let reads = WithWords::effect(q, self.effect);
+            (self.applies)(&reads, &Asker::new(self.effect.source, self.effect.controller), Target::Player(self.player), attacker)
+        }
+    }
+}
+
+/// The rules resolved spells and abilities made that attacking a player costs mana, in force now: one for each such effect,
+/// so two of them add up. A scan of the game's continuous effects, empty (and unallocated) in nearly every game.
+fn lasting_attack_costs<'a>(q: &'a dyn Query, cards: &'static CardTable) -> Vec<LastingAttackCost<'a>> {
+    q.state()
+        .effects
+        .iter()
+        .filter_map(|effect| match effect.kind {
+            EffectKind::LastingRule { card, index, about: Target::Player(player) } => match cards.get(card).lasting_rules.get(index as usize) {
+                Some(&LastingRule { rule: LastingRuleKind::AttackingYouCosts(cost), applies, .. }) => {
+                    Some(LastingAttackCost { effect, player, cost, applies })
+                }
+                _ => None,
+            },
+            _ => None,
+        })
+        .collect()
+}
+
 /// What each attack open to the active player's creatures costs to declare (CR 508.1d, 508.1h): for each of `eligible`
 /// and each of `targets`, every static ability of a permanent on the battlefield that makes that attack cost something
 /// (`CardDef::attack_costs`: Propaganda's "creatures can't attack you unless their controller pays {2} for each creature
-/// they control that's attacking you"), added up, with the first such permanent named as the cost's source. Attacks that
-/// cost nothing have no entry. A board with no such permanent, nearly every board, makes no list.
+/// they control that's attacking you"), and every rule a resolved spell or ability made that does (CR 611.2c,
+/// `LastingRuleKind::AttackingYouCosts`: Summon: Yojimbo's), added up, with the first such permanent - or the first such
+/// rule's source - named as the cost's source. Attacks that cost nothing have no entry. A board with no such permanent and
+/// a game with no such rule, nearly every game, makes no list.
 pub fn attack_costs(cx: &Cx, eligible: &[ObjectId], targets: &[Target]) -> Vec<AttackCost> {
     let taxes: Vec<(ObjectId, PlayerId, &'static CardDef, Option<Linked>)> = sources(cx, |d| !d.attack_costs.is_empty() || !d.attack_cost_rules.is_empty()).collect();
-    if taxes.is_empty() {
+    let lasting = lasting_attack_costs(cx, cx.cards());
+    if taxes.is_empty() && lasting.is_empty() {
         return Vec::new();
     }
     let mut out = Vec::new();
@@ -619,6 +661,12 @@ pub fn attack_costs(cx: &Cx, eligible: &[ObjectId], targets: &[Target]) -> Vec<A
                         // A zero mana total can still owe a nonmana cost.
                         first.get_or_insert(id);
                     }
+                }
+            }
+            for rule in &lasting {
+                if rule.taxes(cx, attacker, target) {
+                    total = total.plus(&rule.cost);
+                    first.get_or_insert(rule.effect.source);
                 }
             }
             if let Some(source) = first {
@@ -716,6 +764,17 @@ pub(crate) fn lock_attack_costs(cx: &Cx, attacks: &[(ObjectId, Target)]) -> Lock
             }
             if taxed {
                 total.source.get_or_insert(source);
+                if !total.attackers.contains(&attacker) { total.attackers.push(attacker); }
+            }
+        }
+    }
+    // The rules resolved spells and abilities made (`LastingRuleKind::AttackingYouCosts`), each its own cost for each creature
+    // it taxes, locked in with the rest (CR 508.1h): the rule ending, or its source leaving, while mana is made changes nothing.
+    for rule in lasting_attack_costs(cx, cx.cards()) {
+        for &(attacker, target) in attacks {
+            if rule.taxes(cx, attacker, target) {
+                total.mana = total.mana.plus(&rule.cost);
+                total.source.get_or_insert(rule.effect.source);
                 if !total.attackers.contains(&attacker) { total.attackers.push(attacker); }
             }
         }

@@ -3536,7 +3536,12 @@ cost to attack (CR 508.1d, 508.1h), a `CardDef::attack_costs` entry (`AttackCost
 the battlefield with its abilities, of each creature that may attack and each player, planeswalker or battle it may
 attack: the cost of that one attack, or nothing. `cantrip_mechanics::statics` has "attacking you" (Ghostly Prison,
 Propaganda, Windborn Muse; Dáin, Lord of the Iron Hills while its controller has an enduring story) and "attacking you or
-planeswalkers you control" (Baird, Steward of Argive, Archon of Absolution). The declaration (`turn::declare_attackers`)
+planeswalkers you control" (Baird, Steward of Argive, Archon of Absolution). The same cost made by a resolving spell or
+ability for a duration (CR 611.2c: Summon: Yojimbo's "until your next turn, creatures can't attack you unless their
+controller pays {2} for each of those creatures") is a lasting rule, `LastingRuleKind::AttackingYouCosts(cost)`, about the
+player its words named as it resolved: `static_rules::attack_costs` and `lock_attack_costs` read those effects beside the
+permanents' static costs, each effect its own cost (two chapters, or one beside Ghostly Prison, add up), an attack on that
+player alone (never their planeswalkers or battles), and it outlives its source. The declaration (`turn::declare_attackers`)
 follows CR 508.1: the question carries each attack's cost (`RequestKind::DeclareAttackers::costs`, every ability's
 added up, so two Ghostly Prisons ask {4} a creature, and `can_pay`, advice on the unrestricted mana the player could pay,
 with `can_pay_total`, the most that could pay a total without {X} and with it, restricted mana that may be spent on it
@@ -3721,6 +3726,9 @@ controls don't untap during their next untap step"; "target player", for Headlin
 beside each per-object effect (`static_rules::lasting_rules_on`: `turn::attack_rules`, `cant_block`, `untap_step`), from the effects and not from any object's abilities, so neither the source's nor the permanent's losing
 abilities ends it, and it outlives its source. `LastingRule` also captures its creation-time `Words`, read through `WithWords` by both `lasting_rules_on` and
 `lasting_rules_barring_attacks`. The objects' characteristics remain live; only the rule's words are fixed.
+`AttackingYouCosts(cost)` (CR 508.1d, 508.1h) is a cost to attack, not a restriction: read with the static costs to attack
+(`static_rules::attack_costs`, `lock_attack_costs`; "Costs to attack" above). A kind carries data only where it is printed
+(`AdditionalBlocks(n)`, this cost); each effect made is its own, so two of one rule add up.
 `AttackingDoesntCauseTap` (CR 508.1f) is read as a declaration taps its attackers, of each of them before any is tapped, beside
 vigilance (CR 702.20b) but no ability: Johan's "attacking doesn't cause creatures you control to tap this combat if Johan is
 untapped", whose set asks whether Johan is still the untapped permanent it was.

@@ -34,8 +34,25 @@ static OPEN_WALKERS: CardDef = CardDef {
     }],
     ..CardDef::BLANK
 };
+// Summon: Yojimbo's rule: attacking the player costs {2} for each creature.
+static TOLL: CardDef = CardDef {
+    name: "Lasting Attack Toll",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    lasting_rules: &[LastingRule {
+        text: "Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.",
+        rule: LastingRuleKind::AttackingYouCosts(mana("{2}")),
+        applies: every_creature,
+    }],
+    ..CardDef::BLANK
+};
+fn one_to_attack_you(_: &dyn Query, asker: &Asker, _: ObjectId, target: Target) -> Option<ManaCost> {
+    (target == Target::Player(asker.controller)).then_some(mana("{1}"))
+}
+// Dáin-like static cost of {1}, to add to the resolved rule's.
+static STATIC_TOLL: CardDef =
+    CardDef { name: "Lasting Attack Static Toll", types: TypeSet::of(&[CardType::Enchantment]), attack_costs: &[one_to_attack_you], ..CardDef::BLANK };
 fn game() -> Game {
-    let cards = Box::leak(Box::new(CardTable::new([&BEAR, &WALKER, &BATTLE, &OPEN, &OPEN_WALKERS])));
+    let cards = Box::leak(Box::new(CardTable::new([&BEAR, &WALKER, &BATTLE, &OPEN, &OPEN_WALKERS, &TOLL, &STATIC_TOLL])));
     let mut g = Game::new(cards, &Setup { decks: vec![Vec::new(); 3], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -200,4 +217,78 @@ fn open_set_with_planeswalkers_bars_the_player_and_their_current_planeswalkers_o
     assert!(!crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[2]]));
     assert!(crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[3]]));
     assert!(crate::static_rules::attack_rules_allow_any(&g, g.cards, bear, || vec![targets[4]]));
+}
+
+/// A resolved toll (`LastingRuleKind::AttackingYouCosts`) about `you`, as Summon: Yojimbo's chapter II makes it.
+fn toll(g: &mut Game, source: ObjectId, you: PlayerId) {
+    let timestamp = g.state.timestamp();
+    let card = g.cards.id_of(&TOLL);
+    g.state.effect_push(ContinuousEffect {
+        source,
+        controller: you,
+        timestamp,
+        affected: source,
+        kind: EffectKind::LastingRule { card, index: 0, about: Target::Player(you) },
+        duration: Duration::UntilNextTurnOf(you),
+        words: Words::NONE,
+    });
+}
+fn costs(g: &mut Game, creatures: &[ObjectId], targets: &[Target]) -> Vec<(ObjectId, Target, ManaCost, ObjectId)> {
+    crate::static_rules::attack_costs(&cx(g), creatures, targets).into_iter().map(|c| (c.attacker, c.target, c.cost, c.source)).collect()
+}
+
+#[test]
+fn a_resolved_toll_costs_each_creature_attacking_the_player_alone_and_outlives_its_source() {
+    let mut g = game();
+    let source = put(&mut g, &TOLL, P0);
+    let first = put(&mut g, &BEAR, P1);
+    let walker = put(&mut g, &WALKER, P0);
+    let battle = put(&mut g, &BATTLE, P0);
+    assert!(costs(&mut g, &[first], &[Target::Player(P0)]).is_empty(), "no rule, no cost");
+    toll(&mut g, source, P0);
+    cantrip_api::Game::exile_all(&mut cx(&mut g), &[source]);
+    // CR 611.2c: a rule of the game, so a creature that arrives after it began is taxed too.
+    let second = put(&mut g, &BEAR, P2);
+    let targets = [Target::Player(P0), Target::Player(P2), Target::Object(walker), Target::Object(battle)];
+    assert_eq!(costs(&mut g, &[first, second], &targets), vec![(first, targets[0], mana("{2}"), source), (second, targets[0], mana("{2}"), source)]);
+    // A cost, never a restriction (CR 508.1c-d): nothing is barred.
+    assert!(barred(&g, &[first, second], &targets).is_empty());
+}
+
+#[test]
+fn two_tolls_and_a_static_cost_add_up_for_each_creature_and_are_locked_in_together() {
+    let mut g = game();
+    let saga = put(&mut g, &TOLL, P0);
+    put(&mut g, &STATIC_TOLL, P0);
+    let a = put(&mut g, &BEAR, P1);
+    let b = put(&mut g, &BEAR, P1);
+    toll(&mut g, saga, P0);
+    toll(&mut g, saga, P0);
+    let at = Target::Player(P0);
+    assert_eq!(costs(&mut g, &[a], &[at, Target::Player(P2)]).iter().map(|c| (c.1, c.2)).collect::<Vec<_>>(), vec![(at, mana("{5}"))]);
+    // CR 508.1h: the declaration's total, each creature attacking the player paying each rule's cost.
+    let locked = crate::static_rules::lock_attack_costs(&cx(&mut g), &[(a, at), (b, at)]);
+    assert!(locked.mana == mana("{10}"), "{:?}", locked.mana);
+    assert_eq!(locked.attackers, vec![a, b]);
+    let locked = crate::static_rules::lock_attack_costs(&cx(&mut g), &[(a, at), (b, Target::Player(P2))]);
+    assert!(locked.mana == mana("{5}"), "{:?}", locked.mana);
+    assert_eq!(locked.attackers, vec![a]);
+    // An attack on another player pays nothing.
+    let locked = crate::static_rules::lock_attack_costs(&cx(&mut g), &[(b, Target::Player(P2))]);
+    assert!(locked.mana.is_zero() && locked.source.is_none() && locked.attackers.is_empty());
+}
+
+#[test]
+fn the_protected_player_is_the_one_named_as_it_resolved_whoever_controls_the_source_later() {
+    let mut g = game();
+    let saga = put(&mut g, &TOLL, P0);
+    let bear = put(&mut g, &BEAR, P2);
+    toll(&mut g, saga, P0);
+    cantrip_api::Game::add_effect(&mut cx(&mut g), saga, saga, EffectKind::Control(P1), Duration::Indefinite);
+    cantrip_api::Game::add_effect(&mut cx(&mut g), saga, saga, EffectKind::LoseAllAbilities, Duration::Indefinite);
+    assert_eq!(g.state.obj(saga).controller, P1);
+    let targets = [Target::Player(P0), Target::Player(P1)];
+    assert_eq!(costs(&mut g, &[bear], &targets), vec![(bear, targets[0], mana("{2}"), saga)]);
+    let locked = crate::static_rules::lock_attack_costs(&cx(&mut g), &[(bear, targets[0])]);
+    assert!(locked.mana == mana("{2}") && locked.source == Some(saga));
 }
