@@ -56,3 +56,35 @@ fn delayed_watcher_marks_only_the_captured_battlefield_object_for_both_seats() {
         }
     }
 }
+
+/// One watching a creature until its controller's next turn (`DelayedWhen::WatchingUntilNextTurnOf`, Tamiyo, Field
+/// Researcher's +1) marks that creature with how long it lasts, as each seat says it: "until your next turn" to the player
+/// whose turn ends it, "until You's next turn" to the other.
+#[test]
+fn a_watcher_until_a_players_next_turn_says_whose_turn_ends_it() {
+    let cards = Box::leak(Box::new(CardTable::new([&SOURCE, &BODY])));
+    let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+    let you = PlayerId(0);
+    let mut put = |def, zone| {
+        let id = game.state.push_obj(Obj::new(cards.id_of(def), you, zone));
+        game.state.zone_push(zone, id);
+        id
+    };
+    let source = put(&SOURCE, Zone::graveyard(you));
+    let watched = put(&BODY, Zone::BATTLEFIELD);
+    game.state.delayed_push(Delayed { chosen: None,
+        when: DelayedWhen::WatchingUntilNextTurnOf(you), source, controller: you,
+        ability: AbilityRef::delayed(cards.id_of(&SOURCE), 0), subject: Target::Object(watched),
+        members: Span::default(), since: 0, acquired: Acquired::OWN, words: None, unless: None,
+    });
+    let empty = HashSet::new();
+    let names = ["You".to_string(), "Opponent".to_string()];
+    for (viewer, lasts) in [(PlayerId(0), "(until your next turn)"), (PlayerId(1), "(until You's next turn)")] {
+        let mut handles = HandleSpace::new();
+        let view = player_view(&game, viewer, &mut handles, &names, &[false, false], &empty, &empty, &empty);
+        let affected = handles.handle(watched);
+        let ours = view.objects.iter().find(|o| o.handle == affected).unwrap();
+        let mark = &ours.granted_abilities.iter().find(|a| a.text.contains("Pending delayed ability")).unwrap().text;
+        assert!(mark.contains("Public delayed spell") && mark.contains(lasts) && !mark.contains("(this turn)"), "{mark}");
+    }
+}

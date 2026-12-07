@@ -143,6 +143,21 @@ pub fn this_turn_watching(g: &mut dyn Game, item: &StackItem, watched: ObjectId)
     g.delayed_trigger(DelayedWhen::WatchingThisTurn, item.object, item.controller, AbilityRef::delayed(card, 0), Target::Object(watched));
 }
 
+/// Sets up the card's delayed ability number `ability` to trigger "until your next turn, whenever [that object] [event]"
+/// (CR 603.7b-e, 611.2a): each time its `listens`/`matches` accept an event of `watched`, from now until the resolving
+/// ability's controller's next turn begins, through every other player's turn (`DelayedWhen::WatchingUntilNextTurnOf`).
+/// Its source is the spell, or the source of the ability, that made it, and its controller that ability's controller (CR
+/// 603.7d-e): "you" is that player whoever controls `watched`, and it goes on working after its source has left the
+/// battlefield (Tamiyo, Field Researcher's ruling). It watches that object alone (CR 400.7): the same one after a change
+/// of control, never what it becomes after leaving the battlefield. Its trigger is about `watched` (`item.subject`) unless
+/// its event names something else. One for each object it watches, so two of them dealing combat damage at once are two
+/// triggers (Tamiyo's ruling). Tamiyo, Field Researcher and Kang Dynasty print it. The ability is the card's as the
+/// resolving ability has it, the card it copies for a copy.
+pub fn until_your_next_turn_watching(g: &mut dyn Game, item: &StackItem, ability: u8, watched: ObjectId) {
+    let card = ability_card(g, item);
+    g.delayed_trigger(DelayedWhen::WatchingUntilNextTurnOf(item.controller), item.object, item.controller, AbilityRef::delayed(card, ability), Target::Object(watched));
+}
+
 /// "Target creature gets +`P`/+`T` until end of turn. When that creature leaves the battlefield this turn, sacrifice this creature."
 /// (CR 611.2a, 603.7c): the pump, its sentence ended, then the delayed ability 0 watching that creature (`triggers::THIS_LEAVES`
 /// into `effects::sacrifice_self`). Nothing if the target is no longer legal. Kjeldoran Elite Guard (+2/+2) and Kjeldoran Guard

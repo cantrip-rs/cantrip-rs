@@ -1839,7 +1839,7 @@ pub(crate) fn delayed_fires(q: &dyn Query, d: &cantrip_state::Delayed, t: &Trigg
     let about = if d.when == DelayedWhen::ThisTurn { d.subject } else { Target::None };
     let own = crate::resolve::Given { q, earlier: &[], subject: about, slot_player: None, gift: false, x: None, data: [u32::MAX; 2],
         text: d.words.map(|w| (d.watched(), w)), chosen: d.chosen };
-    if d.when == DelayedWhen::WatchingThisTurn {
+    if d.when.watching() {
         let source_asker = Asker { source: d.source, ..*asker };
         let source_text = crate::resolve::Given { text: d.words.map(|w| (d.source, w)), ..own };
         if t.only_if.is_some_and(|c| !c(&source_text, &source_asker))
@@ -1902,6 +1902,9 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
     // The cut is lifted however the look ends: a host that catches a panic goes on with the game (`cantrip_host::host`).
     let looked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         let mut found: Found = Vec::new();
+        // The delayed ability each of the triggerings in `found` that one made is, by its place there (in order): each is
+        // an ability of its own (CR 603.7), however many share a source and a card's ability.
+        let mut delayed_found: Vec<(usize, cantrip_state::Delayed)> = Vec::new();
         let mut statics = TriggerStatics::new(before);
         statics.before_effects = then.filter(|t| t.taken).map(|t| t.trigger_effects.as_slice());
         statics.before_then = then.filter(|t| t.taken);
@@ -2025,6 +2028,8 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                                 },
                             ))
                     {
+                        // Which delayed ability each of these is, for a batch's triggers to be told apart below.
+                        let at = found.len();
                         // Once for each mana of it spent ("when that mana is spent", above), and once for each counter of a
                         // trigger on each counter (CR 603.2c, `TriggeredDef::occurrences`); once otherwise. Each the same.
                         push_occurrences(&mut found, times * t.occurrences(event), (
@@ -2035,8 +2040,9 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                                 // "Until" and "when [event]" are about the object they were made for (CR 603.7c), and the objects it
                                 // carries (`delayed_trigger_about`) go with it; so is any delayed ability made about one: a step
                                 // beginning is about no object, so a "next combat" ability keeps the creature it was made for.
-                                // One watching an object for the turn is about what its event is about, else that object.
-                                subject: if d.when == DelayedWhen::WatchingThisTurn {
+                                // One watching an object for the turn, or until a player's next turn, is about what its event
+                                // is about, else that object.
+                                subject: if d.when.watching() {
                                     if fired.subject == Target::None { Target::Object(d.watched()) } else { fired.subject }
                                 } else if matches!(d.when, DelayedWhen::UntilEvent | DelayedWhen::WhenEvent) || d.subject != Target::None {
                                     d.subject
@@ -2055,6 +2061,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                             t,
                             Again::new(),
                         ));
+                        delayed_found.extend((at..found.len()).map(|i| (i, d)));
                         // "Until" is used up by the event that ends the wait (CR 603.7b), and "when you next" and "when
                         // [event]" by the event they trigger on (CR 603.7b).
                         if d.when.once()
@@ -2190,12 +2197,12 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                 trigger.cause.get_or_insert(cantrip_state::TriggerCause { kind: mask.bit(), about_source: event.is_about(trigger.source) });
             }
         }
-        found
+        (found, delayed_found)
     }));
     // The triggerings are counted in the history as it now is (`Event::Triggered`).
     cx.g.history_end = outer;
     cx.g.own_text.set(own_text);
-    let found = match looked {
+    let (found, delayed_found) = match looked {
         Ok(found) => found,
         Err(panic) => std::panic::resume_unwind(panic),
     };
@@ -2210,16 +2217,22 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
     // One trigger per "one or more" ability and source for the batch, keeping the first; the rest add their subjects, and the
     // static abilities that make it trigger again for their events (CR 603.2d).
     let mut kept: Vec<(PendingTrigger, &'static TriggeredDef, Vec<ObjectId>, Again)> = Vec::with_capacity(found.len());
-    for (trigger, def, again) in found {
+    // The delayed ability each kept triggering is, if a delayed ability made it (`delayed_found`): two delayed abilities with
+    // the same source and the same card's ability are two abilities (CR 603.7), each triggering once for the batch -
+    // Tamiyo, Field Researcher's two watched creatures dealing combat damage at once trigger twice (its ruling).
+    let mut kept_from: Vec<Option<cantrip_state::Delayed>> = Vec::with_capacity(found.len());
+    for (at, (trigger, def, again)) in found.into_iter().enumerate() {
         // Quantity was captured while matching, never reconstructed from the
         // later board or an approximate interval of event history.
+        let from = delayed_found.binary_search_by_key(&at, |&(i, _)| i).ok().map(|i| delayed_found[i].1);
 
         if def.once_per_batch
-            && let Some(existing) =
-                kept.iter_mut().find(|(k, d, _, _)| {
+            && let Some((existing, _)) =
+                kept.iter_mut().zip(&kept_from).find(|((k, d, _, _), f)| {
                     d.once_per_batch
                         && k.source == trigger.source
                         && k.ability == trigger.ability
+                        && **f == from
                         && (!d.batch_by_data || k.data[1] == trigger.data[1])
                 })
         {
@@ -2235,8 +2248,8 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
         // condition's recipient is dealt at once (`TriggeredDef::sums`).
         let kind = |t: &PendingTrigger| t.cause.map(|c| c.kind);
         if def.sums(kind(&trigger))
-            && let Some(existing) = kept.iter_mut().find(|(k, d, _, _)| {
-                d.sums(kind(k)) && k.source == trigger.source && k.ability == trigger.ability && k.subject == trigger.subject
+            && let Some((existing, _)) = kept.iter_mut().zip(&kept_from).find(|((k, d, _, _), f)| {
+                d.sums(kind(k)) && k.source == trigger.source && k.ability == trigger.ability && **f == from && k.subject == trigger.subject
             })
         {
             if def.damage_amount {
@@ -2256,6 +2269,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
             members.push(member);
         }
         kept.push((trigger, def, members, again));
+        kept_from.push(from);
     }
 
     for (mut trigger, def, members, again) in kept {
@@ -2394,6 +2408,7 @@ pub fn step_began(cx: &mut Cx, step: Step) {
             | DelayedWhen::WatchingThisTurn
             | DelayedWhen::UntilEvent
             | DelayedWhen::UntilNextTurnOf(_)
+            | DelayedWhen::WatchingUntilNextTurnOf(_)
             | DelayedWhen::ThroughNextTurnOf { .. }
             | DelayedWhen::NextThisTurn
             | DelayedWhen::WhenEvent

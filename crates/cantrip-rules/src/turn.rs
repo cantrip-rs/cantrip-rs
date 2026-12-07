@@ -462,7 +462,8 @@ fn turn_would_have_begun(s: &mut GameState, p: PlayerId) {
     // A permission to play cards that lasts until their next turn too (`Expiry::UntilNextTurnOf`).
     s.permissions_retain(|perm| perm.grant.expiry != Expiry::UntilNextTurnOf(p));
     for at in (0..s.delayed.len()).rev() {
-        if matches!(s.delayed[at].when, DelayedWhen::UntilNextTurnOf(q) | DelayedWhen::NextTurnStep { player: q, .. } | DelayedWhen::ThroughNextTurnOf { player: q, .. } if q == p)
+        if s.delayed[at].when.until_next_turn_of() == Some(p)
+            || matches!(s.delayed[at].when, DelayedWhen::NextTurnStep { player: q, .. } | DelayedWhen::ThroughNextTurnOf { player: q, .. } if q == p)
             || matches!(s.delayed[at].when, DelayedWhen::StepOfNextTurn { of: Some(player), .. } if player == p) {
             s.delayed_remove(at);
         }
@@ -693,9 +694,9 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             if cx.s().permissions.iter().any(|p| p.grant.expiry == Expiry::UntilNextTurnOf(active)) {
                 cx.st().permissions_retain(|p| p.grant.expiry != Expiry::UntilNextTurnOf(active));
             }
-            // The same for a delayed ability that lasts until then (CR 603.7b).
+            // The same for a delayed ability that lasts until then (CR 603.7b), one watching an object too.
             for at in (0..cx.s().delayed.len()).rev() {
-                if cx.s().delayed[at].when == DelayedWhen::UntilNextTurnOf(active) {
+                if cx.s().delayed[at].when.until_next_turn_of() == Some(active) {
                     cx.st().delayed_remove(at);
                 }
             }

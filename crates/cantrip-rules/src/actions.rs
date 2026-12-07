@@ -18782,7 +18782,7 @@ fn delayed_mana_abilities(cx: &mut Cx, event: &Event, statics: &mut crate::settl
         }
         let mut item = stack_item(StackKind::Triggered, d.source, d.ability, d.controller, &[]);
         // "When [event]" is about the object it was made for (CR 603.7c).
-        item.subject = if d.when == DelayedWhen::WhenEvent { d.subject } else if d.when == DelayedWhen::WatchingThisTurn && fired.subject == Target::None { Target::Object(d.watched()) } else { fired.subject };
+        item.subject = if d.when == DelayedWhen::WhenEvent { d.subject } else if d.when.watching() && fired.subject == Target::None { Target::Object(d.watched()) } else { fired.subject };
         item.data = fired.data;
         item.acquired = d.acquired;
         let outer = cx.mana_source.replace(d.source);

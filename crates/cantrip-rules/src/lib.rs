@@ -302,6 +302,8 @@ mod mana_counter_cost_tests;
 #[cfg(test)]
 mod next_turn_delayed_tests;
 #[cfg(test)]
+mod watching_until_next_turn_tests;
+#[cfg(test)]
 mod blocking_status_tests;
 #[cfg(test)]
 mod end_combat_phase_tests;

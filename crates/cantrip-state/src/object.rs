@@ -2777,6 +2777,16 @@ pub enum DelayedWhen {
     UntilEvent,
     /// "Until your next turn, whenever [event]" (CR 603.7b, 611.2b): as `ThisTurn`, until that player's next turn begins.
     UntilNextTurnOf(PlayerId),
+    /// "Until your next turn, whenever [that object] [event]" (CR 603.7b-e, 400.7): as `WatchingThisTurn` - its `matches` is
+    /// asked of the object it was made for, its `subject` (`Delayed::watched`), and its conditions of its source, the creating
+    /// spell or ability's - for as long as `UntilNextTurnOf`, through every other player's turn until that player's next turn
+    /// begins (or would have, for a player who has left, CR 800.4m). It is no ability of its source or of the object it
+    /// watches: it goes on after its source has left the battlefield, it watches the same object whoever controls it, and
+    /// once that object has left its zone what comes back is a new object it does not watch (CR 400.7). Tamiyo, Field
+    /// Researcher's "until your next turn, whenever either of those creatures deals combat damage, you draw a card" and Kang
+    /// Dynasty's "until your next turn, whenever any of those creatures deals combat damage to a player, draw a card", one
+    /// for each creature, so two dealing combat damage at once trigger it twice (Tamiyo's ruling).
+    WatchingUntilNextTurnOf(PlayerId),
     /// "Until the end of your next turn, whenever [event]" (CR 603.7b, 611.2a, 514.2): as `ThisTurn`, through the rest of the
     /// turn it was made in (turn number `after`) and the whole of `player`'s first turn to begin after it, cleanup step
     /// included; it ends as that turn does, or as it would have begun for a player who has left (CR 800.4m). Season of the
@@ -2837,12 +2847,29 @@ impl DelayedWhen {
                 | DelayedWhen::WatchingThisTurn
                 | DelayedWhen::UntilEvent
                 | DelayedWhen::UntilNextTurnOf(_)
+                | DelayedWhen::WatchingUntilNextTurnOf(_)
                 | DelayedWhen::ThroughNextTurnOf { .. }
                 | DelayedWhen::NextThisTurn
                 | DelayedWhen::WhenEvent
                 | DelayedWhen::ThatMana(_)
                 | DelayedWhen::AnyOfObjectsLeaves
         )
+    }
+
+    /// Whether it triggers on every event of the object it watches for as long as it lasts (CR 603.7b-c): "whenever [that
+    /// object] [event] this turn" or "until your next turn" (`WatchingThisTurn`, `WatchingUntilNextTurnOf`). Its `matches`
+    /// is asked of that object and its conditions of its source, and its trigger is about that object unless its event says
+    /// otherwise.
+    pub fn watching(self) -> bool {
+        matches!(self, DelayedWhen::WatchingThisTurn | DelayedWhen::WatchingUntilNextTurnOf(_))
+    }
+
+    /// The player whose next turn beginning ends it, for one that lasts "until your next turn" (CR 611.2a, 603.7b).
+    pub fn until_next_turn_of(self) -> Option<PlayerId> {
+        match self {
+            DelayedWhen::UntilNextTurnOf(p) | DelayedWhen::WatchingUntilNextTurnOf(p) => Some(p),
+            _ => None,
+        }
     }
 
     /// Whether the first event it triggers on uses it up (CR 603.7b): "until", "when you next" and "when [event]".
@@ -2853,11 +2880,11 @@ impl DelayedWhen {
 
 impl Delayed {
     /// The object whose events its ability's `matches` is asked about: the object a "when [event]" or "whenever [it] … this
-    /// turn" ability watches, its `subject` (`DelayedWhen::WhenEvent`, `DelayedWhen::WatchingThisTurn`); for any other, its
-    /// source.
+    /// turn" or "until your next turn" ability watches, its `subject` (`DelayedWhen::WhenEvent`, `DelayedWhen::watching`);
+    /// for any other, its source.
     pub fn watched(&self) -> ObjectId {
-        match (self.when, self.subject) {
-            (DelayedWhen::WhenEvent | DelayedWhen::WatchingThisTurn, Target::Object(id)) => id,
+        match self.subject {
+            Target::Object(id) if self.when == DelayedWhen::WhenEvent || self.when.watching() => id,
             _ => self.source,
         }
     }

@@ -1257,7 +1257,13 @@ that event, Doublecast's ruling), or the next one of an object it watches, whene
 land dies or is put into exile, return it", earthbend, CR 701.66a; its `matches` is asked of its `subject`,
 `Delayed::watched`, it is stopped as any triggered ability is, and nothing the object loses or gains changes it, CR
 603.7c; dropped as a turn begins once that object has changed zones). Only the end of an "until" wait (`UntilEvent`) is
-no triggered ability (CR 610.3), so nothing stops it.
+no triggered ability (CR 610.3), so nothing stops it. One watching an object on every event for as long as it lasts
+(`DelayedWhen::watching`) is asked its `matches` of that object and its conditions of its source, this turn
+(`WatchingThisTurn`: The Inner Light) or until a player's next turn begins (`WatchingUntilNextTurnOf`, made by
+`cantrip_mechanics::delayed::until_your_next_turn_watching`: Tamiyo, Field Researcher's "until your next turn, whenever
+either of those creatures deals combat damage", one for each creature). Each delayed ability is an ability of its own: a
+"one or more" or summed one is batched per delayed ability, never merged with another that shares its source and card
+ability (two watched creatures dealing combat damage at once are two triggers, Tamiyo's ruling).
 
 A repeating event ability limited to the combat uses `DelayedWhen::ThisCombat`
 (Goblin Flotilla and Melee). It remains active through priority in the

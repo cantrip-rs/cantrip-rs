@@ -1000,6 +1000,7 @@ impl<'a> Projector<'a> {
                         | DelayedWhen::StepOfNextTurn { .. }
                         | DelayedWhen::NextThisTurn
                         | DelayedWhen::UntilNextTurnOf(_)
+                        | DelayedWhen::WatchingUntilNextTurnOf(_)
                         | DelayedWhen::ThroughNextTurnOf { .. }
                         | DelayedWhen::EachStep { .. }
                         | DelayedWhen::ExtraTurnStep { .. }
@@ -1912,16 +1913,21 @@ impl<'a> Projector<'a> {
         // "Can't attack", "can't block", "can't be blocked [except by ...]" and "blocks if able" from a resolved effect (CR 508.1c, 509.1b-c), with how long they last: no ability
         // of the creature says so, so its face does.
         if on_battlefield {
-            // A delayed trigger can watch a particular permanent this turn (CR 603.7c); identify that object, even when
-            // another permanent has the same name. The originating ability and its frozen words remain public.
+            // A delayed trigger can watch a particular permanent this turn or until a player's next turn (CR 603.7c);
+            // identify that object, even when another permanent has the same name. The originating ability and its frozen
+            // words remain public.
             for d in &s.delayed {
-                if d.when != DelayedWhen::WatchingThisTurn || d.watched() != id { continue; }
+                if !d.when.watching() || d.watched() != id { continue; }
                 let ability_card = game.cards.get(d.ability.card);
                 let source = game.cards.get(game.chars(d.source).card).name;
                 let words = d.words.unwrap_or_else(|| Query::words(game, d.source));
                 let text = crate::text::changed_text(game.cards.ability(d.ability).text(), ability_card, game.cards, words);
+                let lasts = match d.when.until_next_turn_of() {
+                    Some(p) => self.until_text(Duration::UntilNextTurnOf(p)).trim_start().to_string(),
+                    None => "this turn".to_string(),
+                };
                 view.granted_abilities.push(AbilityTextView {
-                    text: format!("Pending delayed ability from {source} (this turn): {text}"), spent: false,
+                    text: format!("Pending delayed ability from {source} ({lasts}): {text}"), spent: false,
                 });
             }
             // A step-delayed ability can carry particular objects for its later instructions (CR 603.7c): show it on
