@@ -1,0 +1,97 @@
+# Archangel of Thune: Bot1 has an Archangel and a Memnite, Bot2 a Memnite. Bot2 gaining 3 life (Healing Salve, turn 2) changes
+# nothing: only its controller's life gain triggers it (Bot2's Memnite stays 1/1 throughout, so it also shows "you control").
+# Bot1's own Salve on turn 3 makes one trigger however much life (3), a counter on each of its creatures (Archangel 4/5, Memnite
+# 2/2: "each", not just itself). The Archangel then attacks with lifelink (flying, so the Memnite cannot block it): 4 damage
+# is one life gain event, one more counter on each (5/6, 3/3), and 3 + 4 life gained, 27. CR 603.2c, 702.15.
+
+[Bot1 Deck]
+Archangel of Thune
+Black Lotus
+Mox Pearl
+Gleemox
+Memnite
+Healing Salve
+Plains
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Healing Salve
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Archangel of Thune.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Archangel of Thune.Keywords = Flying; Lifelink
+? Bot1.Battlefield.Archangel of Thune.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+? Stack.Count = 0
+? Bot1.Battlefield.Archangel of Thune.Power = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Stack.Count = 0
+? Bot1.Battlefield.Archangel of Thune.Power = 4
+? Bot1.Battlefield.Archangel of Thune.Toughness = 5
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Archangel of Thune > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 27
+Bot2.Life = 19
+Bot1.Battlefield.Archangel of Thune.Power = 5
+Bot1.Battlefield.Archangel of Thune.Toughness = 6
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
