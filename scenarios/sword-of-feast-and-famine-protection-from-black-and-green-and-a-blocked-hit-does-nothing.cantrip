@@ -1,0 +1,106 @@
+# Sword of Feast and Famine gives the equipped Memnite (1/1, now 3/3) protection from black and from green (CR 702.16b, 702.16f):
+# Bot2's Bitter Triumph (black) and Giant Growth (green) cannot target it, and the black Disowned Ancestor and the green
+# Wall of Wood cannot block it, while the blue Aegis Turtle (0/5) can and does. The Memnite's 3 combat damage goes to the
+# Turtle, not to a player, so nothing triggers (CR 603.2): after the damage step the stack is empty, Bot2 has discarded
+# nothing and Bot1's tapped Island stays tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Sword of Feast and Famine
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Disowned Ancestor
+Aegis Turtle
+Wall of Wood
+Bitter Triumph
+Giant Growth
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sword of Feast and Famine.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Disowned Ancestor.Cast
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sword of Feast and Famine.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T5 Bot1.BeginCombat]
+! Bot2.Hand.Bitter Triumph.Cast(Bot1.Battlefield.Memnite)
+! Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Disowned Ancestor > Memnite)
+! Bot2.Block(Wall of Wood > Memnite)
+Bot2.Block(Aegis Turtle > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = EndCombat
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Aegis Turtle.Damage = 3
+Bot2.Hand = Bitter Triumph; Giant Growth; Island
+Bot2.Graveyard =
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Sword of Feast and Famine.AttachedTo = Memnite

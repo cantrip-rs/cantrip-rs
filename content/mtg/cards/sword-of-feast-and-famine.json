@@ -1,0 +1,6 @@
+{
+  "name": "Sword of Feast and Famine",
+  "manaCost": "{3}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +2/+2 and has protection from black and from green.\nWhenever equipped creature deals combat damage to a player, that player discards a card and you untap all lands you control.\nEquip {2}"
+}
