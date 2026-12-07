@@ -1224,8 +1224,9 @@ pub enum VariableCost {
     TapX(ObjectFilter),
     /// An activated ability's cost that takes objects whose measure is X, X announced as the ability is activated (CR 107.3a,
     /// 601.2b by way of 602.2b: "Exile X artifact cards from your graveyard", "Sacrifice a creature you control with mana value
-    /// X", "Exile one or more other artifacts you control with total mana value X"). X is the ability's X (`StackItem::x`, one
-    /// value for every X of it, CR 107.3i), which its effect and targets read. Which objects pay is chosen as the
+    /// X", "Exile one or more other artifacts you control with total mana value X", "Discard a card with mana value X"). X is
+    /// the ability's X (`StackItem::x`, one value for every X of it, CR 107.3i), which its effect and targets read. Which
+    /// objects pay is chosen as the
     /// cost is paid (CR 601.2h), the measure read then; X is announced up to what the candidates could measure, and a value
     /// they can't make (no creature of that mana value) is an announcement that can't be paid, taken back (CR 733.1).
     Measured(MeasuredCost),
@@ -1240,6 +1241,10 @@ pub enum CostTake {
     ExilePermanents,
     /// "Exile [cards] from your graveyard" (CR 118.3).
     ExileFromGraveyard,
+    /// "Discard [cards]" from your hand (CR 701.9): a discard, made by the discard verb, so madness and "whenever you discard"
+    /// see it. Each card pays an instruction that names a characteristic of it, its mana value or the filter's (CR 701.9c).
+    /// Kozilek, the Great Distortion and Knollspine Invocation's "Discard a card with mana value X".
+    Discard,
 }
 
 /// What the objects a [`VariableCost::Measured`] cost takes must come to, X being what was announced or chosen.
@@ -1286,6 +1291,7 @@ impl VariableCost {
             VariableCost::SacrificeX(_) | VariableCost::SacrificeOneOrMore(_) => "the number of permanents you sacrifice",
             VariableCost::Measured(m) => match m.measure {
                 CostMeasure::Count => "the number of objects you take",
+                CostMeasure::ManaValue if matches!(m.take, CostTake::Discard) => "the mana value of the card you discard",
                 CostMeasure::ManaValue => "the mana value of the object you take",
                 CostMeasure::TotalManaValue => "the total mana value of the objects you take",
             },

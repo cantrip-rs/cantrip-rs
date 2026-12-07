@@ -1057,7 +1057,12 @@ fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &
         let hand = cx.s().zone(Zone::hand(controller)).iter().filter(|&&c| c != source).count();
         cost_parts.iter().map(|part| {
             let mut n = part.discard.count() as usize;
-            if part.discard_hand || matches!(part.variable, Some(VariableCost::DiscardOneOrMore(_))) { n = hand; }
+            match part.variable {
+                Some(VariableCost::Measured(MeasuredCost { take: CostTake::Discard, measure: CostMeasure::ManaValue, .. })) => n += 1,
+                Some(VariableCost::DiscardOneOrMore(_) | VariableCost::Measured(MeasuredCost { take: CostTake::Discard, .. })) => n = hand,
+                _ => {}
+            }
+            if part.discard_hand { n = hand; }
             if part.discard_self { n += 1; }
             n
         }).sum::<usize>() + discarded_elsewhere()
@@ -1113,7 +1118,7 @@ fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &
         && !variable_payable(cx, source, controller, variable, paid)
         && !match variable {
             VariableCost::ExileFromGraveyardWithTypes(_) => fed().graveyard_may_grow(),
-            VariableCost::DiscardOneOrMore(_) => fed().hand_may_grow(),
+            VariableCost::DiscardOneOrMore(_) | VariableCost::Measured(MeasuredCost { take: CostTake::Discard, .. }) => fed().hand_may_grow(),
             _ => false,
         }
     {
@@ -2456,15 +2461,17 @@ fn variable_candidates(cx: &Cx, source: ObjectId, player: PlayerId, variable: Va
     }
 }
 
-/// The objects a measured cost may take (CR 601.2h): `player`'s permanents or the other cards of their graveyard that pass its
-/// filter, a sacrifice a static ability forbids for `paid` none of them (CR 101.2, `may_sacrifice_for`).
+/// The objects a measured cost may take (CR 601.2h): `player`'s permanents, or the other cards of their graveyard or of their
+/// hand, that pass its filter, a sacrifice a static ability forbids for `paid` none of them (CR 101.2, `may_sacrifice_for`).
 fn measured_candidates(cx: &Cx, source: ObjectId, player: PlayerId, measured: MeasuredCost, paid: Option<CostFor>, by: Option<Linked>) -> Vec<ObjectId> {
     let asker = Asker { instance: None, source, controller: player, by, spell: false };
     let filter = measured.filter;
+    let cards_of = |zone: Zone| -> Vec<ObjectId> { cx.s().zone(zone).iter().copied().filter(|&c| c != source && filter(cx, &asker, c)).collect() };
     match measured.take {
         CostTake::Sacrifice => cx.permanents_of(player).into_iter().filter(|&id| filter(cx, &asker, id) && may_sacrifice_for(cx, player, id, paid)).collect(),
         CostTake::ExilePermanents => cx.permanents_of(player).into_iter().filter(|&id| filter(cx, &asker, id)).collect(),
-        CostTake::ExileFromGraveyard => cx.s().zone(Zone::graveyard(player)).iter().copied().filter(|&c| c != source && filter(cx, &asker, c)).collect(),
+        CostTake::ExileFromGraveyard => cards_of(Zone::graveyard(player)),
+        CostTake::Discard => cards_of(Zone::hand(player)),
     }
 }
 
@@ -2502,6 +2509,7 @@ fn measured_label(measured: MeasuredCost, x: u32) -> String {
         CostTake::Sacrifice => ("Sacrifice", "permanent"),
         CostTake::ExilePermanents => ("Exile", "permanent"),
         CostTake::ExileFromGraveyard => ("Exile", "card"),
+        CostTake::Discard => ("Discard", "card"),
     };
     match measured.measure {
         CostMeasure::Count => format!("{verb} {x} {things}{}", if x == 1 { "" } else { "s" }),
@@ -2621,16 +2629,66 @@ fn choose_variable_by(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &Co
         }
         return Ok((Vec::new(), Vec::new(), Discarding { paying: cards.clone(), cards }));
     }
+    if let VariableCost::Measured(measured) = variable {
+        let chosen = choose_measured(cx, player, source, measured, candidates, x)?;
+        return Ok(match measured.take {
+            CostTake::Sacrifice => (chosen, Vec::new(), Discarding::default()),
+            CostTake::ExilePermanents | CostTake::ExileFromGraveyard => (Vec::new(), chosen, Discarding::default()),
+            // Each card pays an instruction that names a characteristic of it, its mana value (CR 701.9c).
+            CostTake::Discard => (Vec::new(), Vec::new(), Discarding { paying: chosen.clone(), cards: chosen }),
+        });
+    }
     let (sacrifices, exiles) = choose_variable_permanents(cx, player, source, variable, candidates, x)?;
     Ok((sacrifices, exiles, Discarding::default()))
+}
+
+/// What a measured cost takes at X = `x`, chosen as the cost is paid (CR 601.2h) from `candidates`. The measure is read then,
+/// after the mana abilities of CR 601.2g that may have changed what the candidates are worth: X announced that they can no
+/// longer make is taken back (CR 733.1). A discard is chosen from the hand shown whole, the cards that may pay it eligible.
+fn choose_measured(cx: &mut Cx, player: PlayerId, source: ObjectId, measured: MeasuredCost, candidates: Vec<ObjectId>, x: u32) -> R<Vec<ObjectId>> {
+    if !measured_reaches(measured.measure, &mana_values(cx, &candidates), x) {
+        return Err(Stop::Cancel);
+    }
+    let purpose = match measured.take {
+        CostTake::Sacrifice => Purpose::SacrificeCost,
+        CostTake::ExilePermanents | CostTake::ExileFromGraveyard => Purpose::ExileToPay,
+        CostTake::Discard => Purpose::Discard,
+    };
+    let ask = |cx: &mut Cx, eligible: Vec<ObjectId>, count: usize, up_to: bool| -> R<Vec<ObjectId>> {
+        let shown = if measured.take == CostTake::Discard { cx.s().zone(Zone::hand(player)).to_vec() } else { eligible.clone() };
+        let ask = RequestKind::choose_cards(source, purpose, shown, eligible, count_u32(count), up_to, "");
+        match cx.ask_core(player, ask, true)? {
+            Answer::Cards(cards) => Ok(cards),
+            _ => Err(Stop::Cancel),
+        }
+    };
+    Ok(match measured.measure {
+        CostMeasure::Count if x == 0 => Vec::new(),
+        CostMeasure::Count => ask(cx, candidates, x as usize, false)?,
+        CostMeasure::ManaValue => {
+            let eligible: Vec<ObjectId> = candidates.into_iter().filter(|&id| cx.mana_value(id) == x).collect();
+            ask(cx, eligible, 1, false)?
+        }
+        CostMeasure::TotalManaValue => {
+            let count = candidates.len();
+            let chosen = ask(cx, candidates, count, true)?;
+            let total: u64 = chosen.iter().map(|&id| u64::from(cx.mana_value(id))).sum();
+            // A choice that doesn't come to X does not pay: the announcement is rewound.
+            if total != u64::from(x) || chosen.is_empty() {
+                return Err(Stop::Cancel);
+            }
+            chosen
+        }
+    })
 }
 
 /// `choose_variable`'s sacrifices and exiles.
 fn choose_variable_permanents(cx: &mut Cx, player: PlayerId, source: ObjectId, variable: VariableCost, candidates: Vec<ObjectId>, x: u32) -> R<(Vec<ObjectId>, Vec<ObjectId>)> {
     match variable {
         // The counters are put by `pay_blight`, on the creature `choose_blight` chose.
-        // A tap X cost is a tap cost by the time anything is chosen (`activate`).
-        VariableCost::DiscardOneOrMore(_) | VariableCost::RemoveAnyNumberOfCounters(_) | VariableCost::BlightX | VariableCost::TapX(_) => Ok((Vec::new(), Vec::new())),
+        // A tap X cost is a tap cost by the time anything is chosen (`activate`). A discard and a measured cost are chosen by
+        // `choose_variable_by` and `choose_measured`.
+        VariableCost::DiscardOneOrMore(_) | VariableCost::RemoveAnyNumberOfCounters(_) | VariableCost::BlightX | VariableCost::TapX(_) | VariableCost::Measured(_) => Ok((Vec::new(), Vec::new())),
         VariableCost::SacrificeX(_) | VariableCost::SacrificeAnyNumber { .. } => {
             if x == 0 {
                 return Ok((Vec::new(), Vec::new()));
@@ -2679,33 +2737,6 @@ fn choose_variable_permanents(cx: &mut Cx, player: PlayerId, source: ObjectId, v
             let chosen = if count == 0 { Vec::new() } else { ask_cards(cx, player, source, Purpose::ExileToPay, candidates, count, true)? };
             if !(spec.valid)(cx, &asker, &chosen) { return Err(Stop::Cancel); }
             Ok((Vec::new(), chosen))
-        }
-        VariableCost::Measured(measured) => {
-            // The measure is read as the cost is paid (CR 601.2h), after the mana abilities of CR 601.2g that may have changed
-            // what the candidates are worth: X announced that they can no longer make is taken back (CR 733.1).
-            if !measured_reaches(measured.measure, &mana_values(cx, &candidates), x) {
-                return Err(Stop::Cancel);
-            }
-            let purpose = if measured.take == CostTake::Sacrifice { Purpose::SacrificeCost } else { Purpose::ExileToPay };
-            let chosen = match measured.measure {
-                CostMeasure::Count if x == 0 => Vec::new(),
-                CostMeasure::Count => ask_cards(cx, player, source, purpose, candidates, x as usize, false)?,
-                CostMeasure::ManaValue => {
-                    let eligible: Vec<ObjectId> = candidates.into_iter().filter(|&id| cx.mana_value(id) == x).collect();
-                    ask_cards(cx, player, source, purpose, eligible, 1, false)?
-                }
-                CostMeasure::TotalManaValue => {
-                    let count = candidates.len();
-                    let chosen = ask_cards(cx, player, source, purpose, candidates, count, true)?;
-                    let total: u64 = chosen.iter().map(|&id| u64::from(cx.mana_value(id))).sum();
-                    // A choice that doesn't come to X does not pay: the announcement is rewound.
-                    if total != u64::from(x) || chosen.is_empty() {
-                        return Err(Stop::Cancel);
-                    }
-                    chosen
-                }
-            };
-            if measured.take == CostTake::Sacrifice { Ok((chosen, Vec::new())) } else { Ok((Vec::new(), chosen)) }
         }
         VariableCost::ExileFromGraveyardWithTypes(n) => {
             if types_among(cx, &candidates) < n.max(1) as usize {
@@ -3186,7 +3217,7 @@ fn footprint(cx: &Cx, player: PlayerId, spell: ObjectId, scope: PaymentScope, ta
         SpellPayment::Variable { cost, .. } => match cost.variable {
             Some(VariableCost::TapX(filter)) => Footprint::of(tap_x_candidates(cx, spell, player, filter, cost.tap, scope.by()), FOOT_BATTLEFIELD, 0, Act::Tap),
             Some(VariableCost::ExileFromGraveyardWithTypes(_)) => Footprint::of(graveyard(), FOOT_GRAVEYARD, 0, Act::Removes),
-            Some(VariableCost::DiscardOneOrMore(_)) => Footprint::of(hand(), FOOT_HAND, FOOT_GRAVEYARD, Act::Removes),
+            Some(VariableCost::DiscardOneOrMore(_) | VariableCost::Measured(MeasuredCost { take: CostTake::Discard, .. })) => Footprint::of(hand(), FOOT_HAND, FOOT_GRAVEYARD, Act::Removes),
             Some(variable @ VariableCost::Measured(MeasuredCost { take: CostTake::ExileFromGraveyard, .. })) => Footprint::of(variable_candidates(cx, spell, player, variable, scope.paid_for(), scope.by()), FOOT_GRAVEYARD, 0, Act::Removes),
             Some(variable @ VariableCost::Measured(MeasuredCost { take: CostTake::ExilePermanents, .. })) => Footprint::of(variable_candidates(cx, spell, player, variable, scope.paid_for(), scope.by()), FOOT_BATTLEFIELD, 0, Act::Removes),
             Some(VariableCost::BlightX) => Footprint::of(blight_candidates(cx, player), FOOT_BATTLEFIELD, 0, Act::Counters),
@@ -3860,7 +3891,11 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
                         VariableCost::SacrificeOneOrMore(_) => ("Sacrifice one or more permanents".into(), CostPaymentKind::Sacrifice),
                         VariableCost::ExileFromGraveyardWithTypes(n) => (format!("Exile cards with {n} card types"), CostPaymentKind::Exile),
                         VariableCost::ExileAnyNumber(_) => ("Exile chosen objects".into(), CostPaymentKind::Exile),
-                        VariableCost::Measured(m) => (measured_label(m, *amount), if m.take == CostTake::Sacrifice { CostPaymentKind::Sacrifice } else { CostPaymentKind::Exile }),
+                        VariableCost::Measured(m) => (measured_label(m, *amount), match m.take {
+                            CostTake::Sacrifice => CostPaymentKind::Sacrifice,
+                            CostTake::ExilePermanents | CostTake::ExileFromGraveyard => CostPaymentKind::Exile,
+                            CostTake::Discard => CostPaymentKind::Discard,
+                        }),
                         VariableCost::DiscardOneOrMore(_) => ("Discard one or more cards".into(), CostPaymentKind::Discard),
                         _ => unreachable!("other variable costs are not scheduled here"),
                     };
@@ -4039,7 +4074,10 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
                 taken.extend_from_slice(&all);
                 let part = Later::Variable { player, spell, scope, sacrifices, exiles, discards, origin, component };
                 if defers && all.iter().any(|&id| hidden(cx, id)) {
-                    let to = match cost.variable { Some(VariableCost::DiscardOneOrMore(_)) => FOOT_GRAVEYARD, _ => FOOT_GRAVEYARD | FOOT_EXILE };
+                    let to = match cost.variable {
+                        Some(VariableCost::DiscardOneOrMore(_) | VariableCost::Measured(MeasuredCost { take: CostTake::Discard, .. })) => FOOT_GRAVEYARD,
+                        _ => FOOT_GRAVEYARD | FOOT_EXILE,
+                    };
                     let wait = wait(cx, &taken, remaining, &Moves::of(cx, &all, to));
                     pay_or_defer(cx, later, part, wait)?;
                 } else {

@@ -401,6 +401,17 @@ static ABILITY_EXILING_TOTAL_X: CardDef = CardDef {
     abilities: &[ability(measured(CostTake::ExilePermanents, CostMeasure::TotalManaValue, is_creature), gain_x, "Exile creatures you control with total mana value X: You gain X life.")],
     ..CardDef::BLANK
 };
+fn any_card(_: &dyn Query, _: &Asker, _: ObjectId) -> bool {
+    true
+}
+/// "Discard a card with mana value X: You gain X life." (Kozilek, the Great Distortion's cost.)
+static ABILITY_DISCARDING_MANA_VALUE_X: CardDef = CardDef {
+    name: "Cost Test Discard Mana Value X", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(measured(CostTake::Discard, CostMeasure::ManaValue, any_card), gain_x, "Discard a card with mana value X: You gain X life.")],
+    ..CardDef::BLANK
+};
+/// A creature card costing {X}{2}: mana value 2 in a hand, its X 0 off the stack (CR 107.3g, 202.3e).
+static MEASURE_X_2: CardDef = CardDef { cost: ManaCost { generic: 2, x: 1, ..ManaCost::ZERO }, ..measure_creature("Cost Test Measure X 2", 2) };
 /// "{X}, Pay X life: You gain X life." (Krumar Initiate's cost.)
 static ABILITY_PAYING_X_LIFE: CardDef = CardDef {
     name: "Cost Test Pay X Life", types: TypeSet::of(&[CardType::Artifact]),
@@ -956,7 +967,7 @@ static EXILING_MANA: CardDef = CardDef {
 
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_SEVEN_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &EXILING_MANA])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_SEVEN_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_DISCARDING_MANA_VALUE_X, &MEASURE_X_2, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &EXILING_MANA])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -3425,6 +3436,100 @@ fn an_abilitys_sacrifice_of_mana_value_x_must_choose_a_creature() {
     answer(&mut g, &r, Answer::Cards(vec![three]));
     resolve_all(&mut g);
     assert!(g.state.obj(three).became.is_some());
+}
+
+/// `game` with `YOU`'s opening hand exiled, so that what is in the hand is only what a test puts there.
+fn game_with_empty_hand() -> Game {
+    let mut g = game();
+    for id in g.state.zone(Zone::hand(YOU)).to_vec() {
+        g.state.zone_remove(Zone::hand(YOU), id);
+        g.state.update_obj(id, |o| o.zone = Zone::exile(YOU));
+        g.state.zone_push(Zone::exile(YOU), id);
+    }
+    g
+}
+
+/// The card `card` became by the discard `YOU` made of it (CR 701.9a, 400.7), its characteristics defined (CR 701.9c).
+fn discarded_as(g: &Game, card: ObjectId) -> ObjectId {
+    let new = g.state.obj(card).became.expect("the card left the hand");
+    assert!(g.log.iter().any(|r| matches!(r.event, Event::Discarded { player: YOU, card: c, undefined: false } if c == new)), "it was discarded");
+    assert!(g.state.obj(new).zone.is(ZoneKind::Graveyard), "into the graveyard");
+    new
+}
+
+#[test]
+fn an_abilitys_discard_of_mana_value_x_discards_a_card_of_that_mana_value_chosen_from_the_hand() {
+    let mut g = game_with_empty_hand();
+    let source = put(&mut g, &ABILITY_DISCARDING_MANA_VALUE_X, Zone::BATTLEFIELD);
+    let land = put(&mut g, &FILLER, Zone::hand(YOU));
+    let one = put(&mut g, &MEASURE_1, Zone::hand(YOU));
+    let three = put(&mut g, &MEASURE_3, Zone::hand(YOU));
+    let life = g.state.player(YOU).life;
+    // Up to the greatest mana value in the hand (CR 107.3a, 601.2b); the card is chosen as the cost is paid (CR 601.2h).
+    let r = announce_measured(&mut g, source, (0, 3), "the mana value of the card you discard", 3);
+    let RequestKind::ChooseCards { purpose: Purpose::Discard, cards, .. } = &r.kind else { panic!("the card is chosen as the cost is paid: {:?}", r.kind) };
+    assert_eq!(cards, &vec![land, one, three], "the hand is shown whole");
+    assert!(g.answer(r.id, r.player, Answer::Cards(vec![one])).is_err(), "a card of another mana value does not pay");
+    answer(&mut g, &r, Answer::Cards(vec![three]));
+    resolve_all(&mut g);
+    discarded_as(&g, three);
+    assert!(g.state.obj(one).became.is_none() && g.state.obj(land).became.is_none(), "the others stay");
+    assert_eq!(g.state.player(YOU).life, life + 3, "the effect reads the X announced");
+}
+
+#[test]
+fn an_abilitys_discard_of_mana_value_zero_discards_a_land() {
+    let mut g = game_with_empty_hand();
+    let source = put(&mut g, &ABILITY_DISCARDING_MANA_VALUE_X, Zone::BATTLEFIELD);
+    let land = put(&mut g, &FILLER, Zone::hand(YOU));
+    let life = g.state.player(YOU).life;
+    // A land has no mana cost and mana value 0 (CR 202.3a): X = 0 is still a discard of one card (CR 118.3).
+    let r = announce_measured(&mut g, source, (0, 0), "the mana value of the card you discard", 0);
+    assert!(matches!(&r.kind, RequestKind::ChooseCards { purpose: Purpose::Discard, .. }), "{:?}", r.kind);
+    answer(&mut g, &r, Answer::Cards(vec![land]));
+    resolve_all(&mut g);
+    discarded_as(&g, land);
+    assert_eq!(g.state.player(YOU).life, life);
+}
+
+#[test]
+fn an_abilitys_discard_of_mana_value_x_reads_an_x_in_a_cards_mana_cost_as_zero() {
+    let mut g = game_with_empty_hand();
+    let source = put(&mut g, &ABILITY_DISCARDING_MANA_VALUE_X, Zone::BATTLEFIELD);
+    let card = put(&mut g, &MEASURE_X_2, Zone::hand(YOU));
+    let life = g.state.player(YOU).life;
+    // {X}{2} in a hand is mana value 2 (CR 107.3g, 202.3e).
+    let r = announce_measured(&mut g, source, (0, 2), "the mana value of the card you discard", 2);
+    answer(&mut g, &r, Answer::Cards(vec![card]));
+    resolve_all(&mut g);
+    discarded_as(&g, card);
+    assert_eq!(g.state.player(YOU).life, life + 2);
+}
+
+#[test]
+fn an_abilitys_discard_of_a_mana_value_no_card_in_hand_has_is_an_announcement_taken_back() {
+    let mut g = game_with_empty_hand();
+    let source = put(&mut g, &ABILITY_DISCARDING_MANA_VALUE_X, Zone::BATTLEFIELD);
+    let one = put(&mut g, &MEASURE_1, Zone::hand(YOU));
+    let three = put(&mut g, &MEASURE_3, Zone::hand(YOU));
+    // No card has mana value 2, so X of 2 can't be paid (CR 118.3, 733.1).
+    announce_measured(&mut g, source, (0, 3), "the mana value of the card you discard", 2);
+    assert_taken_back(&mut g, source);
+    assert!(g.state.obj(one).became.is_none() && g.state.obj(three).became.is_none(), "nothing was discarded");
+}
+
+#[test]
+fn an_abilitys_discard_of_mana_value_x_is_not_offered_with_an_empty_hand() {
+    // "a card" is one card at least, whatever X is (CR 118.3).
+    for in_hand in [false, true] {
+        let mut g = game_with_empty_hand();
+        let source = put(&mut g, &ABILITY_DISCARDING_MANA_VALUE_X, Zone::BATTLEFIELD);
+        if in_hand {
+            put(&mut g, &FILLER, Zone::hand(YOU));
+        }
+        let r = next(&mut g);
+        assert_eq!(option_of(&g, &r, source).is_some(), in_hand, "offered only with a card to discard");
+    }
 }
 
 #[test]
