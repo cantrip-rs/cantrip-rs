@@ -1,0 +1,55 @@
+# Valgavoth, Harrower of Souls, the 2024-09-20 ruling (CR 603.2): Bot2's City of Brass tap on turn 2 is its first life loss that turn. Only then does
+# Bot1 cast Valgavoth, with Borne Upon a Wind (cast, resolved, then Valgavoth). Bot2 then Bolts Valgavoth and pays its ward's 2 life - a loss that is
+# not the turn's first (the one before Valgavoth entered counts), so no counter: it stays 4/4 after the Bolt (3 damage) and Bot1's hand is unchanged.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Valgavoth, Harrower of Souls
+Borne Upon a Wind
+Swamp x14
+
+[Bot2 Deck]
+City of Brass
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.City of Brass.Play
+Bot2.Battlefield.City of Brass.Activate(Color: R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Borne Upon a Wind.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Valgavoth, Harrower of Souls.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Valgavoth, Harrower of Souls)
+Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Valgavoth, Harrower of Souls.Power = 4
+Bot1.Battlefield.Valgavoth, Harrower of Souls.Toughness = 4
+Bot1.Battlefield.Valgavoth, Harrower of Souls.Damage = 3

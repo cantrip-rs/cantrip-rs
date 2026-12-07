@@ -1,0 +1,83 @@
+# Valgavoth, Harrower of Souls (CR 603.2, 119.3): Bot2 on its turn 2 pays its ward's 2 life (a Bolt at Valgavoth) - its first life loss that
+# turn - so Valgavoth gets a +1/+1 counter (5/5) and Bot1 draws; a Bolt from Bot1 at Bot2 later in turn 2 is a second loss that turn and does
+# nothing (the Bolt cast with a priority-only pass before the check). On Bot1's own turn 3 a Bolt at Bot2 is a loss, but not on Bot2's turn: nothing.
+# On Bot2's turn 4 a City of Brass tap (1 damage to Bot2) is the first loss of that turn again: 6/6, another card. Valgavoth is also checked:
+# flying, a legendary Elder Demon 4/4 for {2}{B}{R}, paid exactly.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Valgavoth, Harrower of Souls
+Lightning Bolt
+Lightning Bolt
+Swamp x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+City of Brass
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Valgavoth, Harrower of Souls.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Valgavoth, Harrower of Souls.Power = 4
+? Bot1.Battlefield.Valgavoth, Harrower of Souls.Types = Creature
+? Bot1.Battlefield.Valgavoth, Harrower of Souls.Subtypes = Demon; Elder
+? Bot1.Battlefield.Valgavoth, Harrower of Souls.Supertypes = Legendary
+? Bot1.Battlefield.Valgavoth, Harrower of Souls.Toughness = 4
+? Bot1.Battlefield.Valgavoth, Harrower of Souls.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Valgavoth, Harrower of Souls)
+Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Valgavoth, Harrower of Souls.Power = 5
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 15
+? Bot1.Battlefield.Valgavoth, Harrower of Souls.Power = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+? Bot1.Battlefield.Valgavoth, Harrower of Souls.Power = 5
+[T4 Bot2.Main1]
+Bot2.Hand.City of Brass.Play
+Bot2.Battlefield.City of Brass.Activate(Color: R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 11
+Bot1.Battlefield.Valgavoth, Harrower of Souls.Power = 6
+Bot1.Battlefield.Valgavoth, Harrower of Souls.Toughness = 6

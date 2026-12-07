@@ -1,0 +1,11 @@
+{
+  "name": "Valgavoth, Harrower of Souls",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Elder Demon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWard—Pay 2 life.\nWhenever an opponent loses life for the first time during each of their turns, put a +1/+1 counter on Valgavoth and draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}

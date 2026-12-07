@@ -1,0 +1,62 @@
+# Valgavoth, Harrower of Souls has flying (CR 702.9b): attacking on turn 3, it can't be blocked by Bot2's Elite Vanguard, a creature
+# without flying or reach, and is blocked by Bot2's Flying Men, which has flying. The Flying Men takes 4 and dies, Valgavoth takes 1,
+# and Bot2 loses no life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Valgavoth, Harrower of Souls
+Swamp x15
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Flying Men
+Elite Vanguard
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Valgavoth, Harrower of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flying Men.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Valgavoth, Harrower of Souls > Bot2)
+! Bot2.Block(Elite Vanguard > Valgavoth, Harrower of Souls)
+Bot2.Block(Flying Men > Valgavoth, Harrower of Souls)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Flying Men
+Bot2.Battlefield.Elite Vanguard.Tapped = false
+Bot1.Battlefield.Valgavoth, Harrower of Souls.Damage = 1

@@ -1,0 +1,122 @@
+# Valgavoth, Harrower of Souls, three players (CR 603.2, 109.5): "an opponent" is read against its controller. Bot2 takes control of it with
+# Control Magic on turn 2, paying its ward's 2 life (Bot2's first loss that turn: a counter while Bot1 still controls it, 5/5). Under Bot2, turn 3
+# Bot3's City of Brass tap is Bot3's first loss (6/6) and turn 4 Bot1's, its owner, is too (7/7, Bot2 draws); turn 5 Bot2's own City tap, on its own
+# turn but as the controller, is not (the pass before the check puts a wrong trigger on the stack). On turn 4, before Bot1's tap, Bot3 Bolts itself
+# on Bot1's turn: a loss, but not on Bot3's own turn, so no counter (6/6 holds).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Valgavoth, Harrower of Souls
+City of Brass
+Swamp x14
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Control Magic
+City of Brass
+Island x14
+
+[Bot3 Deck]
+City of Brass
+Mox Ruby
+Lightning Bolt
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Valgavoth, Harrower of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Valgavoth, Harrower of Souls)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Valgavoth, Harrower of Souls.Power = 5
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.City of Brass.Play
+Bot3.Battlefield.City of Brass.Activate(Color: R)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Valgavoth, Harrower of Souls.Power = 6
+[T4 Bot1.Main1]
+Bot3.Hand.Lightning Bolt.Cast(Bot3)
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Life = 16
+? Bot2.Battlefield.Valgavoth, Harrower of Souls.Power = 6
+? Bot2.Hand.Count = 4
+Bot1.Hand.City of Brass.Play
+Bot1.Battlefield.City of Brass.Activate(Color: R)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Valgavoth, Harrower of Souls.Power = 7
+? Bot2.Hand.Count = 5
+[T5 Bot2.Main1]
+Bot2.Hand.City of Brass.Play
+Bot2.Battlefield.City of Brass.Activate(Color: R)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Valgavoth, Harrower of Souls.Power = 7
+Bot2.Battlefield.Valgavoth, Harrower of Souls.Toughness = 7
+Bot3.Life = 16
+Bot1.Life = 19
