@@ -2692,17 +2692,13 @@ impl<'s> Run<'s> {
                 .into_iter()
                 .filter(|&b| self.game.state.obj(b).controller == defender && !self.game.state.obj(b).tapped && self.game.chars(b).is(CardType::Creature))
                 .collect();
-            let attacking: Vec<ObjectId> = self
-                .game
-                .state
-                .attackers
-                .iter()
-                .filter(|a| matches!(a.target, Target::Player(p) if p == defender))
-                .map(|a| a.id)
-                .collect();
+            // The attackers that player is the defending player of: those attacking them, a planeswalker they control or a
+            // battle they protect (CR 508.5, 802.4a).
+            let attacking: Vec<ObjectId> =
+                self.game.state.attackers.iter().filter(|a| a.defending == defender).map(|a| a.id).collect();
             let attackers = self.objects(action, parts[1].trim(), &attacking)?;
             if blockers.is_empty() || attackers.is_empty() {
-                return fail(format!("line {line}: {text} proves nothing: the blocker must be an untapped creature of the defender and the attacker must be attacking that player"));
+                return fail(format!("line {line}: {text} proves nothing: the blocker must be an untapped creature of the defender and the attacker must be attacking that player, a planeswalker of theirs or a battle they protect"));
             }
             if self.game.state.blocks.iter().any(|b| blockers.contains(&b.blocker) && attackers.contains(&b.attacker)) {
                 return fail(format!("line {line} says {text} must not be allowed, but the block was made"));
@@ -2777,9 +2773,6 @@ impl<'s> Run<'s> {
                     }
                     let blockers = self.objects(action, parts[0].trim(), eligible)?;
                     let targets = self.objects(action, parts[1].trim(), attackers)?;
-                    if targets.is_empty() {
-                        return fail(format!("line {line}: {text} proves nothing: the attacker must be in the question"));
-                    }
                     // A blocker left out of the question is a refusal only if it is an untapped creature of the player
                     // asked, so that it is an effect ("can't block") that keeps it out and not a tapped or absent creature.
                     if blockers.is_empty() {
@@ -2794,6 +2787,20 @@ impl<'s> Run<'s> {
                         if self.objects(action, parts[0].trim(), &mine)?.is_empty() {
                             return fail(format!("line {line}: {text} proves nothing: the blocker must be an untapped creature of the defender"));
                         }
+                    }
+                    if targets.is_empty() {
+                        // An attacker attacking another defending player, a planeswalker they control or a battle they
+                        // protect is in that player's question and never this one's (CR 802.4a): the refusal holds.
+                        let combat = &self.game.state.attackers;
+                        let defender = combat.iter().find(|a| attackers.contains(&a.id)).map(|a| a.defending);
+                        let elsewhere: Vec<ObjectId> =
+                            combat.iter().filter(|a| defender.is_some_and(|d| d != a.defending)).map(|a| a.id).collect();
+                        if !self.objects(action, parts[1].trim(), &elsewhere)?.is_empty() {
+                            continue;
+                        }
+                        return fail(format!("line {line}: {text} proves nothing: the attacker must be in the question, or attacking another player"));
+                    }
+                    if blockers.is_empty() {
                         continue;
                     }
                     if blockers.iter().any(|&b| targets.iter().any(|&a| allowed.contains(&(b, a)))) {

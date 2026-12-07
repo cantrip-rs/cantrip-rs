@@ -100,3 +100,32 @@ fn a_bare_refusal_of_a_trigger_the_game_s_end_cut_off_proves_nothing() {
 fn a_bare_refusal_still_waiting_as_the_game_ends_holds() {
     play("Bot1.Hand.Mountain.Play\nBot1.Battlefield.Mountain.Activate\nBot1.Hand.Lightning Bolt.Cast(Bot2)\nBot1.Pass\nBot2.Pass\n! Bot2.Choose", 3, 0).unwrap();
 }
+
+/// Three players: Bot1 attacks Bot2 with one Memnite and Bot3 with the other; Bot2 and Bot3 each have an Ornithopter. Bot2's
+/// question offers only the Memnite attacking Bot2 (CR 802.4a); `refusal` (line 23) is judged there, then Bot2 blocks it.
+fn two_defenders(refusal: &str) -> Result<(), ScriptFailure> {
+    let text = format!(
+        "[Bot1 Deck]\nMemnite\nMemnite\nPlains x20\n\n[Bot2 Deck]\nOrnithopter\nPlains x20\n\n[Bot3 Deck]\nOrnithopter\nPlains x20\n\n[Actions]\nBot1.Hand.Memnite.Cast\nBot1.Hand.Memnite.Cast\n[T2 Bot2.Main1]\nBot2.Hand.Ornithopter.Cast\n[T3 Bot3.Main1]\nBot3.Hand.Ornithopter.Cast\n[T4 Bot1.DeclareAttackers]\nBot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)\n{refusal}\nBot2.Block(Ornithopter > Bot1.Battlefield.Memnite#1)\n[T4 Bot1.Main2]\n\n[Expect]\nBot2.Life = 20\nBot3.Life = 19\n"
+    );
+    run(&GameScript::parse(&text, "refusals-judged-in-place").unwrap()).map(|_| ())
+}
+
+#[test]
+fn a_refused_block_of_a_creature_attacking_another_defending_player_holds_only_for_a_real_pair() {
+    // The Memnite attacking Bot3 is in Bot3's question, never Bot2's: refusing it to Bot2's Ornithopter holds.
+    two_defenders("! Bot2.Block(Ornithopter > Bot1.Battlefield.Memnite#2)").unwrap();
+    // An attacker named that no one is attacking with proves nothing.
+    let f = two_defenders("! Bot2.Block(Ornithopter > Bot1.Battlefield.Ornithopter)").expect_err("no such attacker");
+    assert!(f.message.contains("line 23: ! Bot2.Block(Ornithopter > Bot1.Battlefield.Ornithopter) proves nothing: the attacker must be in the question, or attacking another player"), "{}", f.report);
+    // Nor does a blocker that is not the player's: Bot3's Ornithopter is no creature of Bot2's.
+    let f = two_defenders("! Bot2.Block(Bot3.Battlefield.Ornithopter > Bot1.Battlefield.Memnite#2)").expect_err("not Bot2's creature");
+    assert!(f.message.contains("proves nothing: the blocker must be an untapped creature of the defender"), "{}", f.report);
+}
+
+#[test]
+fn a_refused_block_never_asked_judges_an_attacker_attacking_the_players_planeswalker() {
+    // Bot1's Ornithopter (flying) attacks Bot2's Liliana of the Veil; Bot2's Memnite can't block it, so no question comes.
+    // Bot2 is its defending player (CR 508.5): the refusal holds, judged at priority in the declare blockers step.
+    let text = "[Bot1 Deck]\nOrnithopter\nIsland x20\n\n[Bot2 Deck]\nSwamp\nMox Jet\nMox Ruby\nLiliana of the Veil\nMemnite\nSwamp x16\n\n[Actions]\nBot1.Hand.Ornithopter.Cast\n[T2 Bot2.Main1]\nBot2.Hand.Swamp.Play\nBot2.Hand.Mox Jet.Cast\nBot2.Hand.Mox Ruby.Cast\nBot2.Hand.Memnite.Cast\nBot2.Battlefield.Swamp.Activate\nBot2.Battlefield.Mox Jet.Activate\nBot2.Battlefield.Mox Ruby.Activate\nBot2.Hand.Liliana of the Veil.Cast\n[T3 Bot1.DeclareAttackers]\nBot1.Attack(Ornithopter > Liliana of the Veil)\n! Bot2.Block(Memnite > Ornithopter)\n[T3 Bot1.Main2]\n\n[Expect]\nBot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3\n";
+    run(&GameScript::parse(text, "refusals-judged-in-place").unwrap()).map(|_| ()).unwrap();
+}

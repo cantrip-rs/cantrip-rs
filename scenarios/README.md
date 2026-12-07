@@ -530,11 +530,15 @@ Written anywhere else, or naming another cast, it is an ordinary refusal of the 
 
 A block, `! Bot2.Block(Blocker > Attacker)`, is checked the next time that player declares blockers, and fails if
 that pair is allowed. Both creatures must be in the question (an untapped blocker, an attacker attacking that
-player), or the refusal fails as proving nothing. The engine does not ask for blockers when no block is possible at
+player), or the refusal fails as proving nothing - except an attacker attacking another player, their planeswalker or a
+battle they protect: with several defending players each declares in turn order, asked only about the attackers attacking
+them (CR 802.4, 802.4a), so a block of a creature attacking someone else holds as refused, and the lines of the
+defenders' declarations are written in that order. The engine does not ask for blockers when no block is possible at
 all, so a refusal of the only possible block needs some other attacker the defender could block. The one exception is a
 block an effect forbids outright (Headliner Scarlett's "creatures target player controls can't block"): when the question
 never comes, the refusal holds if, with priority in the declare-blockers step, the blocker is an untapped creature of that
-player, the attacker is attacking that player, and no such block was made; otherwise it fails as proving nothing.
+player, the attacker is attacking that player, a planeswalker they control or a battle they protect, and no such block was
+made; otherwise it fails as proving nothing.
 The pairs of one refusal are one declaration: `! Bot2.Block(Bear > Moonshadow)` holds for an attacker with menace (a lone blocker is not
 legal, CR 702.110b), while naming two blockers for it, `! Bot2.Block(Bear#1 > Moonshadow; Bear#2 > Moonshadow)`, would fail.
 Pairs each allowed alone are judged together by the engine's own check of the declaration: `! Bot2.Block(Bear#1 > Rover; Bear#2 >
