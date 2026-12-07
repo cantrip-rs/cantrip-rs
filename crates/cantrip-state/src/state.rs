@@ -804,7 +804,9 @@ impl GameState {
     }
 
     /// Adds `n` mana of one kind that `source` produced (CR 106.3) to `player`'s pool (CR 106.4): mana `restriction` limits,
-    /// if it has one (CR 106.6), kept apart; mana that lasts as `lasts` says (CR 500.5a), which no restricted mana does.
+    /// if it has one (CR 106.6), kept apart; mana that lasts as `lasts` says (CR 106.4, 500.5), restricted or not - Klauth,
+    /// Unrivaled Ancient's mana is both spent only to cast spells and not lost as steps and phases end until end of turn.
+    /// How long each of it lasts is its entry's in `mana_from`, which the pools' emptying reads (`empty_mana_keeping`).
     pub fn add_mana(&mut self, player: PlayerId, mana: Mana, n: u32, source: ObjectId, restriction: Option<ManaRestriction>, lasts: ManaLasts, snow: bool) {
         self.add_mana_riding(player, mana, n, source, restriction, lasts, snow, 0);
     }
@@ -832,7 +834,6 @@ impl GameState {
                 p.pool.0[m] += n;
             }),
         }
-        let lasts = if restriction.is_none() { lasts } else { ManaLasts::Step };
         match self.mana_from.iter().position(|e| e.player == player && e.restriction == restriction && e.source == source && e.lasts == lasts && e.snow == snow && e.rider == rider) {
             Some(at) => {
                 let old = self.mana_from[at];
@@ -910,10 +911,11 @@ impl GameState {
         self.empty_mana_keeping(player, ending, [false; 6], None);
     }
 
-    /// The ordinary mana in `player`'s pool that lasts past `ending` (CR 500.5a): what emptying the pool as it ends leaves.
-    fn mana_lasting_past(&self, player: PlayerId, ending: ManaLasts) -> ManaPool {
+    /// The mana of `restriction` in `player`'s pool - ordinary mana for none - that lasts past `ending` (CR 106.4, 500.5): what
+    /// emptying the pool as it ends leaves of it.
+    pub fn mana_lasting_past(&self, player: PlayerId, restriction: Option<ManaRestriction>, ending: ManaLasts) -> ManaPool {
         let mut lasting = ManaPool::default();
-        for e in self.mana_from.iter().filter(|e| e.player == player && e.restriction.is_none() && e.lasts > ending) {
+        for e in self.mana_from.iter().filter(|e| e.player == player && e.restriction == restriction && e.lasts > ending) {
             for (k, n) in lasting.0.iter_mut().zip(e.pool.0) {
                 *k += n;
             }
@@ -926,9 +928,13 @@ impl GameState {
     /// (CR 614.1a) has nothing to replace, and no one is asked which applies (CR 616.1), when this is false.
     pub fn would_lose_mana(&self, player: PlayerId, ending: ManaLasts, kept: [bool; 6]) -> bool {
         let pool = &self.players[player.index()].pool;
-        let lasting = if pool.is_empty() { ManaPool::default() } else { self.mana_lasting_past(player, ending) };
+        let lasting = if pool.is_empty() { ManaPool::default() } else { self.mana_lasting_past(player, None, ending) };
         let ordinary = (0..6).any(|m| !kept[m] && pool.0[m] > lasting.0[m]);
-        ordinary || self.restricted_mana.iter().any(|r| r.player == player && (0..6).any(|m| !kept[m] && r.pool.0[m] > 0))
+        ordinary
+            || self.restricted_mana.iter().filter(|r| r.player == player).any(|r| {
+                let lasting = self.mana_lasting_past(player, Some(r.restriction), ending);
+                (0..6).any(|m| !kept[m] && r.pool.0[m] > lasting.0[m])
+            })
     }
 
     /// `empty_mana`, except for the types of mana `kept` names (indexed by `Mana`). A static ability says the player doesn't
@@ -941,7 +947,7 @@ impl GameState {
     /// Mana already of that type becomes what it was, so it simply stays.
     pub fn empty_mana_keeping(&mut self, player: PlayerId, ending: ManaLasts, kept: [bool; 6], becomes: Option<Mana>) {
         if !self.players[player.index()].pool.is_empty() || !self.players[player.index()].lasting.is_empty() {
-            let lasting = self.mana_lasting_past(player, ending);
+            let lasting = self.mana_lasting_past(player, None, ending);
             self.update_player(player, |pl| {
                 for (m, &keep) in kept.iter().enumerate() {
                     if !keep {
@@ -955,7 +961,7 @@ impl GameState {
                 pl.lasting = lasting;
             });
         }
-        self.empty_restricted_mana(player, kept, becomes);
+        self.empty_restricted_mana(player, ending, kept, becomes);
         if self.mana_from.iter().any(|e| e.player == player && e.lasts <= ending) {
             let old = self.mana_from.clone();
             let mut after: Vec<ManaFrom> = Vec::with_capacity(old.len());
@@ -1028,18 +1034,23 @@ impl GameState {
         take
     }
 
-    /// Empties `player`'s restricted mana (CR 106.4) but for the types `kept` names, the rest becoming `becomes` where it is
+    /// Empties `player`'s restricted mana as `ending` ends (CR 106.4, 500.5) but for what lasts past it (`ManaLasts`, read from
+    /// `mana_from` before `empty_mana_keeping` rewrites it) and the types `kept` names, the rest becoming `becomes` where it is
     /// given: the pool alone (`empty_mana_keeping`).
-    fn empty_restricted_mana(&mut self, player: PlayerId, kept: [bool; 6], becomes: Option<Mana>) {
+    fn empty_restricted_mana(&mut self, player: PlayerId, ending: ManaLasts, kept: [bool; 6], becomes: Option<Mana>) {
         if !self.has_restricted_mana(player) {
             return;
         }
         let old = self.restricted_mana.clone();
-        for r in self.restricted_mana.iter_mut().filter(|r| r.player == player) {
+        let lasting: Vec<ManaPool> =
+            old.iter().map(|r| if r.player == player { self.mana_lasting_past(player, Some(r.restriction), ending) } else { ManaPool::default() }).collect();
+        for (r, lasting) in self.restricted_mana.iter_mut().zip(lasting).filter(|(r, _)| r.player == player) {
             let mut lost = 0;
-            for (n, &keep) in r.pool.0.iter_mut().zip(kept.iter()) {
+            for ((n, &keep), stays) in r.pool.0.iter_mut().zip(kept.iter()).zip(lasting.0) {
                 if !keep {
-                    lost += std::mem::take(n);
+                    let gone = n.saturating_sub(stays);
+                    *n -= gone;
+                    lost += gone;
                 }
             }
             if let Some(into) = becomes {
@@ -3161,5 +3172,73 @@ mod tests {
         assert_eq!(s.player(p).pool.get(Mana::R), 0);
         assert!(!s.has_restricted_mana(p));
         assert_eq!(s.mana_from_of(p).count(), 0);
+    }
+
+    /// CR 106.4, 106.6, 500.5 (Klauth, Unrivaled Ancient): restricted mana that lasts until end of combat or of turn stays,
+    /// still restricted, through the endings it outlasts, while the same restriction's step mana empties; it is spent after
+    /// that step mana; and a rollback across an emptying brings back what was lost.
+    #[test]
+    fn restricted_mana_that_lasts_stays_restricted_until_its_ending() {
+        let mut s = GameState::new(2, 1);
+        let p = PlayerId(0);
+        let spells = Some(ManaRestriction::INSTANT_OR_SORCERY_SPELLS);
+        let restricted = |s: &GameState| s.restricted_of(p).find(|&(r, _)| Some(r) == spells).map_or(ManaPool::default(), |(_, pool)| pool);
+        s.add_mana(p, Mana::G, 1, ObjectId(1), spells, ManaLasts::Step, false);
+        s.add_mana(p, Mana::G, 2, ObjectId(2), spells, ManaLasts::Turn, false);
+        s.add_mana(p, Mana::R, 1, ObjectId(3), spells, ManaLasts::Combat, false);
+        s.add_mana(p, Mana::U, 1, ObjectId(1), None, ManaLasts::Step, false);
+        assert_eq!(s.mana_lasting_past(p, spells, ManaLasts::Step), ManaPool([0, 0, 0, 1, 2, 0]));
+        assert!(s.would_lose_mana(p, ManaLasts::Step, [false; 6]));
+
+        // A step ends: the restricted step {G} and the ordinary {U} are lost, the lasting restricted mana stays, restricted.
+        let before = s.mark();
+        let pool_before = restricted(&s);
+        s.empty_mana(p, ManaLasts::Step);
+        assert_eq!(restricted(&s), ManaPool([0, 0, 0, 1, 2, 0]));
+        assert_eq!(s.player(p).pool, ManaPool::default());
+        assert_eq!(s.mana_from_of(p).map(|e| (e.restriction, e.lasts)).collect::<Vec<_>>(), vec![(spells, ManaLasts::Turn), (spells, ManaLasts::Combat)]);
+        // Nothing more is lost as another step ends.
+        assert!(!s.would_lose_mana(p, ManaLasts::Step, [false; 6]));
+
+        // Undone, the step's mana is back as it was.
+        s.rollback(before);
+        assert_eq!(restricted(&s), pool_before);
+        assert_eq!(s.player(p).pool.get(Mana::U), 1);
+        assert_eq!(s.mana_from_of(p).count(), 4);
+        s.empty_mana(p, ManaLasts::Step);
+
+        // On a later step, one {G} of the restriction is spent from the mana that lasts until end of turn.
+        let mut taken = Vec::new();
+        assert_eq!(s.spend_mana(p, spells, Mana::G, 1, ManaPick::Any, &mut taken), 1);
+        assert_eq!(restricted(&s), ManaPool([0, 0, 0, 1, 1, 0]));
+
+        // The combat phase ends: the {R} that lasted until then is lost; the turn's {G} stays.
+        assert!(s.would_lose_mana(p, ManaLasts::Combat, [false; 6]));
+        s.empty_mana(p, ManaLasts::Combat);
+        assert_eq!(restricted(&s), ManaPool([0, 0, 0, 0, 1, 0]));
+        // An effect that turns lost mana into another type has nothing of it to turn (CR 614.1a): it outlasts the step.
+        s.empty_mana_keeping(p, ManaLasts::Step, [false; 6], Some(Mana::B));
+        assert_eq!(restricted(&s), ManaPool([0, 0, 0, 0, 1, 0]));
+
+        // The turn ends: it is lost.
+        s.empty_mana(p, ManaLasts::Turn);
+        assert!(!s.has_restricted_mana(p));
+        assert_eq!(s.mana_from_of(p).count(), 0);
+    }
+
+    /// Restricted step mana and restricted lasting mana of one kind: spending takes the step mana first, so the lasting mana is
+    /// what is left as the step ends (CR 106.4: never worse for the player).
+    #[test]
+    fn restricted_step_mana_is_spent_before_restricted_lasting_mana() {
+        let mut s = GameState::new(2, 1);
+        let p = PlayerId(0);
+        let spells = Some(ManaRestriction::INSTANT_OR_SORCERY_SPELLS);
+        s.add_mana(p, Mana::G, 1, ObjectId(2), spells, ManaLasts::Turn, false);
+        s.add_mana(p, Mana::G, 1, ObjectId(1), spells, ManaLasts::Step, false);
+        let mut taken = Vec::new();
+        assert_eq!(s.spend_mana(p, spells, Mana::G, 1, ManaPick::Any, &mut taken), 1);
+        assert_eq!(taken[0].0, ObjectId(1));
+        s.empty_mana(p, ManaLasts::Step);
+        assert_eq!(s.restricted_of(p).map(|(_, pool)| pool.get(Mana::G)).sum::<u32>(), 1);
     }
 }

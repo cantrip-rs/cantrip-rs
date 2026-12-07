@@ -3399,8 +3399,10 @@ Every unit of mana has a source (CR 106.3): the source of the ability that produ
 triggered mana ability's source (Mana Flare's additional mana is Mana Flare's, not the land's), the spell or ability
 resolving, the spell whose effect allowed a special action that adds mana (Channel's) - or none for a player's own mana
 ability (CR 605.1a, `ObjectId::NONE`). The pools keep it beside the counts:
-`GameState::mana_from` breaks each player's pool and restricted mana down by source (and by restriction, and whether it
-lasts until end of combat), written only by the state's mana methods (`add_mana`, `spend_mana`, `empty_mana` and `empty_mana_keeping`),
+`GameState::mana_from` breaks each player's pool and restricted mana down by source (and by restriction, and how long it
+lasts - `ManaLasts`: its step, until end of combat or until end of turn, restricted mana as well as ordinary, CR 106.4,
+500.5: Klauth, Unrivaled Ancient's mana is spent only to cast spells and not lost as steps and phases end until end of
+turn; what of each restriction outlasts an ending is `GameState::mana_lasting_past`), written only by the state's mana methods (`add_mana`, `spend_mana`, `empty_mana` and `empty_mana_keeping`),
 which write the counts too, so the two cannot disagree; each entry is undone on its own (`Undo::ManaFromSet` and its
 kin), not by copying the list. Card code still says `g.add_mana(player, mana, n)`: `Cx::mana_source` says whose it is.
 

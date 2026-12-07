@@ -2134,6 +2134,17 @@ pub trait Game: Query {
     /// independently choose each unit, in successive wire-sized requests. Wizard's Rockets and
     /// Vivi Ornitier use this exact procedure. It never summarizes an opaque caller's later steps.
     fn add_mana_in_any_combination(&mut self, asker: &Asker, colors: ColorSet, count: u32) -> Result<(), Suspend>;
+    /// `add_mana_in_any_combination`, all of the mana limited by `restriction` if it has one (CR 106.6) and lasting as `lasts`
+    /// says (CR 106.4, 500.5): Klauth, Unrivaled Ancient's "add X mana in any combination of colors. Spend this mana only to
+    /// cast spells. Until end of turn, you don't lose this mana as steps and phases end."
+    fn add_mana_in_any_combination_with(
+        &mut self,
+        asker: &Asker,
+        colors: ColorSet,
+        count: u32,
+        restriction: Option<ManaRestriction>,
+        lasts: ManaLasts,
+    ) -> Result<(), Suspend>;
     /// The player loses all unspent mana (CR 106.4, 609.1): normal, restricted and extended-duration mana alike.
     /// Unlike step/phase emptying, this ignores rules keeping mana as steps and phases end. Returns the lost types,
     /// within the native per-type quantity bound, for an instruction such as Drain Power's "add the mana lost".
@@ -2151,6 +2162,11 @@ pub trait Game: Query {
     fn add_mana_until_end_of_turn(&mut self, player: PlayerId, mana: Mana, amount: u32);
     /// Adds mana that can only be spent as `restriction` allows (CR 106.6).
     fn add_restricted_mana(&mut self, player: PlayerId, mana: Mana, amount: u32, restriction: ManaRestriction);
+    /// Adds mana limited by `restriction` if it has one (CR 106.6) that lasts as `lasts` says (CR 106.4, 500.5): lost as the
+    /// step it was added in ends (`ManaLasts::Step`, plain `add_mana` and `add_restricted_mana`), as the combat phase ends
+    /// (CR 500.5a) or as the turn's cleanup step ends ("until end of turn, you don't lose this mana as steps and phases end").
+    /// Restricted mana that lasts is still spent only as its restriction allows on every later step it stays for.
+    fn add_mana_with(&mut self, player: PlayerId, mana: Mana, amount: u32, restriction: Option<ManaRestriction>, lasts: ManaLasts);
     /// Puts `amount` counters of one kind on an object, as the effect being carried out does (CR 609.1, 122.6): put by the
     /// player whose effect it is (CR 608.2, 122.6a) - the controller of the spell or ability resolving, of the replacement
     /// effect applying, or the player doing the action - and through the replacement effects of counters being put

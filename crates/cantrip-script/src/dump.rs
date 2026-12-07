@@ -547,17 +547,25 @@ impl StateDump {
             let mut restricted: Vec<(ManaRestriction, ManaPool)> = s.restricted_of(p).collect();
             restricted.sort_by_key(|(r, _)| ManaRestriction::NAMED.iter().position(|(n, _)| n == r).unwrap_or(usize::MAX));
             for &(restriction, pool) in &restricted {
+                // What of it outlasts its step (CR 106.4, 500.5), as ordinary mana's "lasting" says.
+                let lasting = s.mana_lasting_past(p, Some(restriction), ManaLasts::Step);
                 for m in Mana::ALL {
                     let n = pool.get(m);
                     if n > 0 {
                         let mut one = ManaPool::default();
                         one.0[m as usize] = n;
                         // Mana for one card names it: "{R}{R} (Card Lightning Bolt)", "(Card none)" for a card that never was.
-                        let name = match restriction.names_card() {
+                        let mut name = match restriction.names_card() {
                             Some(card) if card == ObjectId::NONE => format!("{} none", restriction.name()),
                             Some(card) => format!("{} {}", restriction.name(), game.known_name(card)),
                             None => restriction.name(),
                         };
+                        // "{G}{G}{G} (ArtifactSpells lasting {G}{G})".
+                        if lasting.get(m) > 0 {
+                            let mut lasts = ManaPool::default();
+                            lasts.0[m as usize] = lasting.get(m);
+                            name = format!("{name} lasting {}", mana_text(&lasts));
+                        }
                         mana = format!("{mana} {} ({name})", mana_text(&one)).trim().to_string();
                     }
                 }

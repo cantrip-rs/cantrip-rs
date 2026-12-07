@@ -3008,7 +3008,8 @@ pub struct Player {
 }
 
 /// Mana in a player's pool with a restriction on what it may be spent on (CR 106.6): one entry per player and
-/// restriction, kept in `GameState::restricted_mana` apart from the player, so that a player stays plain data.
+/// restriction, kept in `GameState::restricted_mana` apart from the player, so that a player stays plain data. How long each
+/// of it lasts (`ManaLasts`) is its entries' in `GameState::mana_from` (`GameState::mana_lasting_past`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct RestrictedMana {
     pub player: PlayerId,
@@ -3039,8 +3040,9 @@ pub struct ManaFrom {
 
 /// How long mana added to a pool lasts before it is lost (CR 106.4): as the step it was added in ends (CR 500.4), as the combat
 /// phase ends ("until end of combat", CR 500.5a: firebending), or as the turn ends ("until end of turn, you don't lose this
-/// mana as steps and phases end": Raphael, Ninja Destroyer). Ordered by how long, so that mana lasts through an ending that is
-/// shorter than it.
+/// mana as steps and phases end": Raphael, Ninja Destroyer). Restricted mana (CR 106.6) lasts as long as it says too, its
+/// restriction kept on every step it stays for (Klauth, Unrivaled Ancient). Ordered by how long, so that mana lasts through
+/// an ending that is shorter than it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub enum ManaLasts {
     #[default]

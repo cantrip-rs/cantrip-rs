@@ -2435,16 +2435,6 @@ impl<'a> Cx<'a> {
         }
     }
 
-    /// Adds unrestricted mana that lasts past the end of its step, as `lasts` says (CR 106.4, 500.5a).
-    fn add_lasting_mana(&mut self, player: PlayerId, mana: Mana, amount: u32, lasts: ManaLasts) {
-        let snow = self.mana_is_snow();
-        if self.hold(Produced { to: player, mana, amount, restriction: None, lasts, snow }) {
-            return;
-        }
-        let source = self.mana_source();
-        takeback::produced(self.g, source);
-        self.g.state.add_mana_riding(player, mana, amount, source, None, lasts, snow, self.g.mana_rider);
-    }
 
     /// Runs one immediate mana ability with its own history interval and activation X. Restores the enclosing
     /// activation even if this one suspends or cannot pay its costs (CR 605.3, 107.3k, 611.2b).
@@ -3914,17 +3904,32 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn add_mana(&mut self, player: PlayerId, mana: Mana, amount: u32) {
+        self.add_mana_with(player, mana, amount, None, ManaLasts::Step);
+    }
+
+    fn add_mana_with(&mut self, player: PlayerId, mana: Mana, amount: u32, restriction: Option<ManaRestriction>, lasts: ManaLasts) {
         let snow = self.mana_is_snow();
-        if self.hold(Produced { to: player, mana, amount, restriction: None, lasts: ManaLasts::Step, snow }) {
+        if self.hold(Produced { to: player, mana, amount, restriction, lasts, snow }) {
             return;
         }
         let source = self.mana_source();
         takeback::produced(self.g, source);
-        self.g.state.add_mana_riding(player, mana, amount, source, None, ManaLasts::Step, snow, self.g.mana_rider);
+        self.g.state.add_mana_riding(player, mana, amount, source, restriction, lasts, snow, self.g.mana_rider);
     }
 
     fn add_mana_in_any_combination(&mut self, asker: &Asker, colors: ColorSet, count: u32) -> Result<(), Suspend> {
-        actions::add_in_any_combination(self, asker, colors, count)
+        actions::add_in_any_combination(self, asker, colors, count, None, ManaLasts::Step)
+    }
+
+    fn add_mana_in_any_combination_with(
+        &mut self,
+        asker: &Asker,
+        colors: ColorSet,
+        count: u32,
+        restriction: Option<ManaRestriction>,
+        lasts: ManaLasts,
+    ) -> Result<(), Suspend> {
+        actions::add_in_any_combination(self, asker, colors, count, restriction, lasts)
     }
 
     fn empty_mana_pool(&mut self, player: PlayerId) -> ManaPool {
@@ -3968,21 +3973,15 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn add_mana_until_end_of_combat(&mut self, player: PlayerId, mana: Mana, amount: u32) {
-        self.add_lasting_mana(player, mana, amount, ManaLasts::Combat);
+        self.add_mana_with(player, mana, amount, None, ManaLasts::Combat);
     }
 
     fn add_mana_until_end_of_turn(&mut self, player: PlayerId, mana: Mana, amount: u32) {
-        self.add_lasting_mana(player, mana, amount, ManaLasts::Turn);
+        self.add_mana_with(player, mana, amount, None, ManaLasts::Turn);
     }
 
     fn add_restricted_mana(&mut self, player: PlayerId, mana: Mana, amount: u32, restriction: ManaRestriction) {
-        let snow = self.mana_is_snow();
-        if self.hold(Produced { to: player, mana, amount, restriction: Some(restriction), lasts: ManaLasts::Step, snow }) {
-            return;
-        }
-        let source = self.mana_source();
-        takeback::produced(self.g, source);
-        self.g.state.add_mana_riding(player, mana, amount, source, Some(restriction), ManaLasts::Step, snow, self.g.mana_rider);
+        self.add_mana_with(player, mana, amount, Some(restriction), ManaLasts::Step);
     }
 
     fn add_counters(&mut self, object: ObjectId, kind: CounterKind, amount: i32) {
@@ -4597,6 +4596,9 @@ mod copy_retarget_tests;
 #[cfg(test)]
 #[path = "empty_mana_tests.rs"]
 mod empty_mana_tests;
+
+#[cfg(test)]
+mod lasting_restricted_mana_tests;
 
 #[cfg(test)]
 mod untap_limit_tests;

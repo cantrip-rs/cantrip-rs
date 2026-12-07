@@ -17648,8 +17648,17 @@ fn activate_mana_as(
 
 /// Adds every unit of a color combination (CR 106.4, 608.2d), its full quantity in one question, in the order of the
 /// answers. Wizard's Rockets and Vivi Ornitier use this same rules procedure. It executes normally even inside opaque
-/// callbacks; only an outer generated terminal instruction can be summarized by the stack resolver for CR 106.7.
-pub(crate) fn add_in_any_combination(cx: &mut Cx, asker: &Asker, colors: ColorSet, count: u32) -> Result<(), Suspend> {
+/// callbacks; only an outer generated terminal instruction can be summarized by the stack resolver for CR 106.7. All of it
+/// is limited by `restriction`, if it has one (CR 106.6), and lasts as `lasts` says (CR 106.4, 500.5): Klauth, Unrivaled
+/// Ancient's.
+pub(crate) fn add_in_any_combination(
+    cx: &mut Cx,
+    asker: &Asker,
+    colors: ColorSet,
+    count: u32,
+    restriction: Option<ManaRestriction>,
+    lasts: ManaLasts,
+) -> Result<(), Suspend> {
     if count == 0 {
         return Ok(());
     }
@@ -17657,7 +17666,7 @@ pub(crate) fn add_in_any_combination(cx: &mut Cx, asker: &Asker, colors: ColorSe
         source: asker.source, choices: colors, count, purpose: ColorUse::AddMana,
     })? else { unreachable!("the core answers a color choice with colors") };
     for color in chosen {
-        Game::add_mana(cx, asker.controller, color.mana(), 1);
+        Game::add_mana_with(cx, asker.controller, color.mana(), 1, restriction, lasts);
     }
     Ok(())
 }
