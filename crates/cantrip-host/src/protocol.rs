@@ -421,6 +421,9 @@ pub enum ManaSpendFilterView {
     /// Only on costs that contain {X} (CR 107.3): a spell's total cost, an activation cost, a special action's or a cost paid
     /// as a spell or ability resolves, any part of it (Rosheen Meanderer).
     XCosts,
+    /// Only to cast spells, any spell (CR 106.6, 601.2g-h): "spend this mana only to cast spells" (Klauth, Unrivaled
+    /// Ancient, Leyline Immersion, Piracy) - never an ability, a special action or a cost paid as something resolves.
+    Spells,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

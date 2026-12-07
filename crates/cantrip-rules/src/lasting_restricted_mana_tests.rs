@@ -31,14 +31,30 @@ static PROBE: CardDef = CardDef {
 static SORCERY: CardDef = CardDef { name: "Lasting-mana sorcery", cost: mana("{G}{G}"), spell: spell(&[], nothing), ..PROBE };
 static ARTIFACT: CardDef = CardDef { name: "Lasting-mana artifact", cost: mana("{G}"), has_cost: true, types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
 
+/// Klauth, Unrivaled Ancient's mana: two in any combination of colors, only to cast spells, until end of turn.
+fn add_for_spells(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.add_mana_in_any_combination_with(&Asker::new(item.object, item.controller), ColorSet(0b11111), 2, Some(ManaRestriction::SPELLS), ManaLasts::Turn)
+}
+static SPELLS_PROBE: CardDef = CardDef { name: "Spells mana probe", spell: spell(&[], add_for_spells), ..PROBE };
+static PUMP: CardDef = CardDef {
+    name: "Spells-mana ability",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(cost("{G}"), nothing, "{G}: Nothing happens.")],
+    ..CardDef::BLANK
+};
+
 fn game() -> (Game, ObjectId, ObjectId, ObjectId) {
-    let cards = Box::leak(Box::new(CardTable::new([&LAND, &PROBE, &SORCERY, &ARTIFACT])));
-    let mut deck = vec![cards.id_of(&PROBE), cards.id_of(&SORCERY), cards.id_of(&ARTIFACT)];
+    game_of(&PROBE)
+}
+
+fn game_of(probe: &'static CardDef) -> (Game, ObjectId, ObjectId, ObjectId) {
+    let cards = Box::leak(Box::new(CardTable::new([&LAND, &PROBE, &SORCERY, &ARTIFACT, &SPELLS_PROBE, &PUMP])));
+    let mut deck = vec![cards.id_of(probe), cards.id_of(&SORCERY), cards.id_of(&ARTIFACT)];
     deck.extend(vec![cards.id_of(&LAND); 20]);
     let mut g = Game::new(cards, &Setup { decks: vec![deck, vec![cards.id_of(&LAND); 23]], ..Default::default() });
     g.verify = true;
     let in_hand = |def: &'static CardDef| *g.state.zone(Zone::hand(YOU)).iter().find(|&&id| g.state.obj(id).card == g.cards.id_of(def)).expect("in the opening hand");
-    let (probe, sorcery, artifact) = (in_hand(&PROBE), in_hand(&SORCERY), in_hand(&ARTIFACT));
+    let (probe, sorcery, artifact) = (in_hand(probe), in_hand(&SORCERY), in_hand(&ARTIFACT));
     (g, probe, sorcery, artifact)
 }
 
@@ -80,6 +96,37 @@ fn cast(g: &mut Game, r: &Request, card: ObjectId) {
 
 fn restricted(g: &Game) -> ManaPool {
     g.state.restricted_of(YOU).filter(|&(r, _)| r == SPELLS).map(|(_, pool)| pool).next().unwrap_or_default()
+}
+
+/// "Spend this mana only to cast spells" (CR 106.6, 601.2g-h): Klauth's mana casts an artifact spell and a sorcery on a
+/// later phase, and never pays for an activated ability.
+#[test]
+fn mana_only_for_spells_casts_any_spell_and_activates_nothing() {
+    let (mut g, probe, sorcery, artifact) = game_of(&SPELLS_PROBE);
+    let pump = g.state.push_obj(Obj::new(g.cards.id_of(&PUMP), YOU, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, pump);
+    g.state.see_statics();
+    let activatable = |r: &Request| {
+        let RequestKind::Priority { options } = &r.kind else { return false };
+        options.iter().any(|o| o.kind == ActionKind::ActivateAbility && o.source == Some(pump))
+    };
+    let r = until(&mut g, your_priority_in(Step::PrecombatMain));
+    cast(&mut g, &r, probe);
+    let r = until(&mut g, |_, r| matches!(r.kind, RequestKind::ChooseColors { .. }));
+    g.answer(r.id, r.player, Answer::Colors(vec![Color::Green, Color::Green])).unwrap();
+    let r = until(&mut g, your_priority_in(Step::PrecombatMain));
+    let spells = |g: &Game| g.state.restricted_of(YOU).filter(|&(r, _)| r == ManaRestriction::SPELLS).map(|(_, pool)| pool.get(Mana::G)).sum::<u32>();
+    assert_eq!(spells(&g), 2);
+    assert!(castable(&r, artifact) && castable(&r, sorcery), "any spell");
+    assert!(!activatable(&r), "no activated ability");
+
+    let r = until(&mut g, your_priority_in(Step::PostcombatMain));
+    assert_eq!(spells(&g), 2, "until end of turn");
+    assert!(!activatable(&r));
+    cast(&mut g, &r, artifact);
+    let r = until(&mut g, |g, r| g.state.stack.is_empty() && your_priority_in(Step::PostcombatMain)(g, r));
+    assert_eq!(spells(&g), 1, "the artifact spell was paid with it");
+    assert!(!activatable(&r), "the {{G}} left still activates nothing");
 }
 
 #[test]

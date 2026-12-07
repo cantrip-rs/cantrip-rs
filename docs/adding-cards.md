@@ -527,7 +527,8 @@ asked at sorcery speed (it may be paid anyway) and owed without asking when the 
   Courtyard), `ManaRestriction::NONCREATURE_SPELLS` "spend this mana only to cast a noncreature
   spell", `ManaRestriction::COLORLESS_SPELLS` "spend this mana only to cast colorless spells" (Shrine of the Forsaken Gods:
   colorless as the spell is on the stack; a part of an `AnyOf` union for "a colorless spell or ..."),
-  `ManaRestriction::mana_value_at_least(4)` "spells with mana value 4 or greater" (and `mana_value_at_least_or_x(5)`
+  `ManaRestriction::SPELLS` "spend this mana only to cast spells" (any spell; Klauth, Unrivaled Ancient, Leyline Immersion,
+  Piracy), `ManaRestriction::mana_value_at_least(4)` "spells with mana value 4 or greater" (and `mana_value_at_least_or_x(5)`
   "... or spells with {X} in their mana costs"), `LegendarySpells` "spend this mana only to cast a legendary spell", and `NotNonartifactSpells`, `GainsHaste` and `LegendaryUncounterable` the
   rest. A mana ability's subtype is read through its source's words and its chosen type as it is activated; an effect
   that adds the mana reads `g.words(item.object).subtype(..)` itself. A new restriction of card types is added to

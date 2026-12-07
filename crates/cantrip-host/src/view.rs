@@ -175,6 +175,7 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         // Told apart on the wire by their effects.
         ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells => ManaSpendFilterView::LegendarySpells,
         ManaRestriction::YourCommander => ManaSpendFilterView::YourCommander,
+        r if r == ManaRestriction::SPELLS => ManaSpendFilterView::Spells,
         r if r == ManaRestriction::ARTIFACT_SPELLS => ManaSpendFilterView::ArtifactSpells,
         r if r == ManaRestriction::ENCHANTMENT_SPELLS => ManaSpendFilterView::EnchantmentSpells,
         r if r == ManaRestriction::UNLOCK_DOORS => ManaSpendFilterView::UnlockingDoors,

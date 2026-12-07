@@ -514,6 +514,11 @@ public enum ManaSpendFilterView
     /// a spell or ability resolves, any part of it (Rosheen Meanderer).
     /// </summary>
     XCosts = 42,
+    /// <summary>
+    /// Only to cast spells, any spell (CR 106.6, 601.2g-h): "spend this mana only to cast spells" (Klauth, Unrivaled Ancient,
+    /// Leyline Immersion, Piracy) - never an ability, a special action or a cost paid as something resolves.
+    /// </summary>
+    Spells = 43,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

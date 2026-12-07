@@ -362,6 +362,12 @@ colorless as it is on the stack, of any card type and subtype - the layers' colo
 effect's color counted - and never an ability. The pool chip reads "colorless spells", its tooltip "Spend this mana only to
 cast colorless spells." Version 253.
 
+**Mana for spells.** Mana that may be spent only to cast spells (CR 106.6, 601.2g-h: Klauth, Unrivaled Ancient, Leyline
+Immersion and Piracy's "Spend this mana only to cast spells") is the `ManaSpendFilterView` `Spells` (43): any part of the
+total cost of casting any spell - its mana cost or alternative cost and every additional cost, a face-down spell's
+included - and never an activated ability (a mana ability's included), a special action, cumulative upkeep or a cost paid
+as a spell or ability resolves. The pool chip reads "spells", its tooltip "Spend this mana only to cast spells." Version 260.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -593,3 +599,6 @@ zones searched (CR 701.23a), in the order `Library` lists their cards - `["Libra
 search can't be made (Ashiok, Dream Render), only the other zones then being searched. A zone searched is named even when
 it holds no card, so the client titles the search by the zones searched ("Search Bot2's graveyard, hand and library"),
 never by the cards it happens to list. The request's `RequestKind::SearchLibrary` carries them as `zones`.
+
+Protocol 260 adds the spells mana spend filter (`Spells`, 43; CR 106.6, 601.2g-h): "Spend this mana only to cast spells"
+(Klauth, Unrivaled Ancient). Prior filter values are unchanged.
