@@ -57,6 +57,14 @@ fn choose_army(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
+/// "Search your library for an Elf card", judged by a rule that reads the type through the words of the text asking
+/// (`select::subtype_card`, CR 612.2) rather than a caption alone.
+fn search_an_elf_card(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    static ELF_CARD: [Part; 1] = [cantrip_mechanics::select::subtype_card(Subtype::Elf)];
+    cantrip_mechanics::library::find_to_hand(g, item.controller, item.object, Selection::of(Count::UpTo(1), &ELF_CARD), false)?;
+    Ok(())
+}
+
 fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
@@ -81,6 +89,7 @@ static MAKER: CardDef = CardDef {
         ability(Cost::NONE, choose_green_elf, "{0}: Choose a green Elf artifact you control."),
         ability(Cost::NONE, when_you_do, "{0}: When you do, choose any target for the Elf to deal damage to."),
         ability(Cost::NONE, choose_army, "{0}: Amass Elves 1."),
+        ability(Cost::NONE, search_an_elf_card, "{0}: Search your library for an Elf card, put it into your hand, then shuffle."),
     ],
     delayed: &[delayed_trigger(nothing, "When you do, choose any target for the Elf to deal damage to.")
         .targets(&[cantrip_mechanics::targets::ANY.labelled("Any target for the Elf to deal damage to")])],
@@ -106,8 +115,11 @@ static CHANGER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+static ELF: CardDef = CardDef { name: "Worded Question Elf", types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::of(&[Subtype::Elf]), ..CardDef::BLANK };
+static GOBLIN: CardDef = CardDef { name: "Worded Question Goblin", types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::of(&[Subtype::Goblin]), ..CardDef::BLANK };
+
 fn game() -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &MAKER, &CHANGER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &MAKER, &CHANGER, &ELF, &GOBLIN])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -288,6 +300,39 @@ fn a_search_and_a_reflexive_label_keep_the_words_their_ability_was_put_on_the_st
     assert!(r.words.is_none(), "the reflexive ability's words are its maker's, printed");
     let PromptPayload::ChooseTargetPromptMessage(p) = p else { panic!("targets") };
     assert_eq!(p.text, "Any target for the Elf to deal damage to");
+}
+
+/// #3912: a search's rule judges the cards in the words of the text asking it, as the core captured them (CR 612.2) - a
+/// resolving ability's as it was put on the stack (CR 113.7a) - wherever it is judged: the cards offered
+/// (`first_choices`, `selection_verdict`, the client's check) and the answer (`check_answer`), not the source's text now.
+/// Changed in response, the Maker's ability still finds an Elf card and refuses a Goblin card; changed before it was put on
+/// the stack, it finds a Goblin card and refuses the Elf.
+#[test]
+fn a_searchs_rule_judges_the_cards_in_the_words_its_ability_was_put_on_the_stack_with() {
+    for before in [false, true] {
+        let (mut g, maker) = game();
+        let mut card = |def: &'static CardDef| {
+            let id = g.state.push_obj(Obj::new(g.cards.id_of(def), YOU, Zone::library(YOU)));
+            g.state.zone_push(Zone::library(YOU), id);
+            id
+        };
+        let (elf, goblin) = (card(&ELF), card(&GOBLIN));
+        if before {
+            elf_to_goblin(&mut g, maker);
+        }
+        let (r, _) = first_question(&mut g, maker, if before { &[7] } else { &[7, 2] });
+        assert!(matches!(r.kind, RequestKind::SearchLibrary { .. }), "{r:?}");
+        assert_eq!(Query::words(&g, maker).subtype(Subtype::Elf), Subtype::Goblin, "the Maker's text says Goblin now");
+        let (wanted, other) = if before { (goblin, elf) } else { (elf, goblin) };
+        assert_eq!(first_choices(&g, &r), vec![wanted], "before {before}");
+        assert!(selection_verdict(&g, &r, &[wanted]).is_some_and(|(_, v)| v.complete));
+        assert!(!selection_verdict(&g, &r, &[other]).is_some_and(|(_, v)| v.complete));
+        assert!(check_answer(&g, &r, &Answer::Cards(vec![other])).is_err(), "before {before}");
+        g.answer(r.id, r.player, Answer::Cards(vec![wanted])).expect("the card the ability's words name");
+        g.run();
+        let found = if before { GOBLIN.name } else { ELF.name };
+        assert!(g.state.zone(Zone::hand(YOU)).iter().any(|&id| g.cards.get(g.state.obj(id).card).name == found), "{found} found");
+    }
 }
 
 /// A choice in a rule's own words (`Selection::by_rule`: amass's Army) captures nothing and is never changed.

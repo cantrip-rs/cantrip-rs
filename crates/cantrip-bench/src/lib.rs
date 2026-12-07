@@ -221,13 +221,13 @@ pub fn decide(game: &Game, random: &mut Random, request: &Request) -> Answer {
                 let parts = together.as_slice();
                 let mut kept: Vec<Target> = Vec::new();
                 for t in chosen {
-                    let verdict = cantrip_engine::select::judge_targets(game, parts, request.player, *source, candidates, &kept);
+                    let verdict = cantrip_engine::as_asked(game, request, |q| cantrip_engine::select::judge_targets(q, parts, request.player, *source, candidates, &kept));
                     if candidates.iter().position(|&c| c == t).is_some_and(|i| verdict.addable.get(i)) {
                         kept.push(t);
                     }
                 }
                 if kept.len() < *least as usize {
-                    kept = cantrip_engine::select::first_targets(game, together.as_ref(), request.player, *source, candidates, *least as usize).unwrap_or_default();
+                    kept = cantrip_engine::as_asked(game, request, |q| cantrip_engine::select::first_targets(q, together.as_ref(), request.player, *source, candidates, *least as usize)).unwrap_or_default();
                 }
                 Answer::Targets(kept)
             }

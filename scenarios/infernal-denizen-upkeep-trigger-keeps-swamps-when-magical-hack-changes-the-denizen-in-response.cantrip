@@ -1,0 +1,45 @@
+# A triggered ability exists on the stack independently of its source, with the text it was put there with (CR 113.7a,
+# 612.1): with Infernal Denizen's upkeep ability on the stack, Magical Hack changes the Denizen's Swamp word to Forest. The
+# Denizen now says "sacrifice two Forests", but the ability still sacrifices Swamps: the Forest is refused and the one Swamp
+# Bot1 has is sacrificed, and with fewer than two the Denizen is tapped, and Bot2 declines to take a creature.
+[Bot1 Deck]
+Forest
+Swamp
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Infernal Denizen
+Magical Hack
+Island x20
+[Bot2 Deck]
+Island x25
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Infernal Denizen.Cast
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Infernal Denizen)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Forest)
+! Bot1.Choose(Forest)
+Bot1.Choose(Swamp)
+Bot2.Decline
+[T5 Bot1.Main1]
+[Expect]
+Bot1.Graveyard = Swamp; Magical Hack; Black Lotus; Black Lotus
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Infernal Denizen.Tapped = true

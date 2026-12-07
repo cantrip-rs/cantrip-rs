@@ -116,6 +116,22 @@ pub fn default_name(cards: &CardTable, kind: NameKind, suggestion: Option<CardId
     suggestion.or_else(|| nameable(cards, kind).min_by(|&a, &b| cards.get(a).name.cmp(cards.get(b).name)))
 }
 
+/// `f` of `game` as a question's rule reads it: its source's text through the words that text had where the core asked
+/// (`Request::words`, CR 612.1) - a triggered ability's as it went on the stack, whatever has changed its source's text since
+/// (CR 113.7a), as the ability itself reads them while it resolves (`Cx::own_text`); printed where none were captured
+/// (`Request::words`). `game` itself for a question no text words (`RequestKind::worded_by`). What anything that judges a
+/// question's cards or targets by its rule reads the game through (`cantrip_api::select`): this module, a client or a
+/// script answering for its player.
+pub fn as_asked<T>(game: &Game, request: &Request, f: impl FnOnce(&dyn Query) -> T) -> T {
+    // No text has read anything but its printed words in a game no text-changing effect has touched: the game as it is.
+    match request.kind.worded_by() {
+        Some(source) if game.state.text_changed => {
+            f(&crate::actions::WithWords { q: game, source, words: request.words(), into: Target::None, value: 0, player: None })
+        }
+        _ => f(game),
+    }
+}
+
 /// Why a selection of `n` cards a rule refuses is refused, in its words: the count it takes, and what its parts ask.
 fn refusal(game: &Game, rule: &Selection, n: usize) -> String {
     let wanted = match rule.count {
@@ -141,14 +157,14 @@ pub fn selection_verdict(game: &Game, request: &Request, selected: &[ObjectId]) 
     let source = request.kind.source().unwrap_or(ObjectId::NONE);
     let (cards, verdict) = match &request.kind {
         RequestKind::ChooseCards { cards, rule, .. } | RequestKind::SearchLibrary { library: cards, rule, .. } => {
-            let verdict = select::judge(game, rule, &Choice { chooser: request.player, source, candidates: cards, selected });
+            let verdict = as_asked(game, request, |q| select::judge(q, rule, &Choice { chooser: request.player, source, candidates: cards, selected }));
             (cards.clone(), verdict)
         }
         // The slot's own count beside its rule (CR 601.2c): complete within `least` to `count`, and nothing addable past it.
         RequestKind::ChooseTarget { candidates, least, count, together, .. } if together.is_some() => {
             let objects: Vec<ObjectId> = candidates.iter().filter_map(|t| if let Target::Object(id) = *t { Some(id) } else { None }).collect();
             let chosen: Vec<Target> = selected.iter().map(|&c| Target::Object(c)).collect();
-            let judged = select::judge_targets(game, together.as_slice(), request.player, source, candidates, &chosen);
+            let judged = as_asked(game, request, |q| select::judge_targets(q, together.as_slice(), request.player, source, candidates, &chosen));
             let n = selected.len();
             let room = n < *count as usize;
             let addable = Bits::of(objects.len(), |i| {
@@ -218,7 +234,7 @@ pub fn check(game: &Game, request: &Request, answer: &Answer) -> Result<(), Reje
             let source = request.kind.source().unwrap_or(ObjectId::NONE);
             if !distinct(cards) || !cards.iter().all(|c| candidates.contains(c) && rule.listed_card(*c)) {
                 no("not among the cards that may be chosen")
-            } else if !select::answers(game, rule, request.player, source, candidates, cards) {
+            } else if !as_asked(game, request, |q| select::answers(q, rule, request.player, source, candidates, cards)) {
                 no(refusal(game, rule, cards.len()))
             } else {
                 Ok(())
@@ -230,7 +246,7 @@ pub fn check(game: &Game, request: &Request, answer: &Answer) -> Result<(), Reje
                 no("not among the candidates")
             } else if n > *count as usize || n < *least as usize {
                 no(format!("{n} chosen, {least} to {count} wanted (CR 601.2c)"))
-            } else if together.is_some() && !select::judge_targets(game, together.as_slice(), request.player, *source, candidates, targets).complete {
+            } else if together.is_some() && !as_asked(game, request, |q| select::judge_targets(q, together.as_slice(), request.player, *source, candidates, targets)).complete {
                 // The rule of the slot's targets together judges them as it judged each pick (`selection_verdict`).
                 let words: Vec<String> = together.as_slice().iter().filter(|p| !p.words.is_empty()).map(|p| p.worded(&|id| game.cards.get(CardId(id as u16)).name.to_string())).collect();
                 no(format!("targets that are not {} together (CR 601.2c)", words.join(", ")))

@@ -1,0 +1,58 @@
+# A triggered ability exists on the stack independently of its source, with the text it was put there with (CR 113.7a,
+# 612.1): with Lotuslight Dancers' enters trigger on the stack Bot1 changes the Dancers' "black" to "red" with Sleight of
+# Mind. The Dancers now say "a red card", but the ability still searches for a black card, a green card and a blue card:
+# Lightning Bolt (red) is refused, and Bot1 takes Dark Ritual, Giant Growth and Ancestral Recall. Everything happens on
+# Bot1's second turn, when the draw has given the sixth mana.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Lotuslight Dancers
+Sleight of Mind
+Island
+Dark Ritual
+Giant Growth
+Ancestral Recall
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lotuslight Dancers.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Lotuslight Dancers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Dark Ritual; Giant Growth; Ancestral Recall)
+? Bot1.Graveyard.Dark Ritual.Colors.Count = 1
+? Bot1.Graveyard.Lightning Bolt = (absent)
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Graveyard.Lightning Bolt = (absent)
+Bot1.Graveyard.Ancestral Recall.Colors.Count = 1

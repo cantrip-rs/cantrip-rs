@@ -460,7 +460,10 @@ searches only the values those players have. An activated ability's defined X is
   activated or triggered ability's text is fixed as it is put on the stack (602.2, 603.3, 113.7a): the stack item keeps its
   source's words then (`StackItem::words`), and while its own condition, targets and instructions are read
   (`Cx::own_text`, `resolve::Given::text`) `Query::words` of its source answers those - the engine turns that off while it
-  asks other abilities in the middle of them (triggers, replacement effects, state triggers). A spell reads its own words
+  asks other abilities in the middle of them (triggers, replacement effects, state triggers). A question it asks keeps the
+  words it was asked in (`Request::words`, printed where none were captured), and a choice of cards, a search or a target
+  slot's rule is judged in them wherever it is judged - the cards offered, the answer, a client's or a script's pick
+  (`validate::as_asked`) - never in its source's text now (#3912). A spell reads its own words
   (a text change on the stack changes it); static abilities read their source's words now. A resolved replacement or
   prevention also retains its creating text in `ContinuousEffect::words` (611.2c, 612.1), for matching, applying and its
   follow-up instructions. The objects it examines keep their current qualities; other abilities asked during its

@@ -2177,7 +2177,7 @@ impl<'s> Run<'s> {
             RequestKind::ChooseCards { purpose: Purpose::Pair, .. } => Answer::Cards(Vec::new()),
             // The first cards offered, as many as the rule lets be taken one after another.
             RequestKind::ChooseCards { source, cards, rule, .. } => {
-                Answer::Cards(select::first_answer(&self.game, rule, request.player, *source, cards, true).unwrap_or_default())
+                Answer::Cards(cantrip_engine::as_asked(&self.game, request, |q| select::first_answer(q, rule, request.player, *source, cards, true)).unwrap_or_default())
             }
             // A creature an effect requires to attack attacks whether or not the script says so (CR 508.1d): the engine's own
             // declaration, which obeys as many requirements as any can without paying a cost to attack.
@@ -2202,7 +2202,7 @@ impl<'s> Run<'s> {
             // The fewest it takes; for a slot whose targets together are judged ("with total mana value X or less"), the first
             // of them that its rule allows together.
             RequestKind::ChooseTarget { source, candidates, least, together, .. } if together.is_some() => Answer::Targets(
-                cantrip_engine::select::first_targets(&self.game, together.as_ref(), request.player, *source, candidates, *least as usize).unwrap_or_default(),
+                cantrip_engine::as_asked(&self.game, request, |q| cantrip_engine::select::first_targets(q, together.as_ref(), request.player, *source, candidates, *least as usize)).unwrap_or_default(),
             ),
             RequestKind::ChooseTarget { candidates, least, .. } => {
                 Answer::Targets(candidates.iter().take(*least as usize).copied().collect())
@@ -2252,7 +2252,7 @@ impl<'s> Run<'s> {
             // Nothing found where finding nothing is allowed (CR 701.23b); otherwise the first cards offered, as few as the rule
             // takes.
             RequestKind::SearchLibrary { source, library, rule, .. } => {
-                Answer::Cards(select::first_answer(&self.game, rule, request.player, *source, library, false).unwrap_or_default())
+                Answer::Cards(cantrip_engine::as_asked(&self.game, request, |q| select::first_answer(q, rule, request.player, *source, library, false)).unwrap_or_default())
             }
         })
     }

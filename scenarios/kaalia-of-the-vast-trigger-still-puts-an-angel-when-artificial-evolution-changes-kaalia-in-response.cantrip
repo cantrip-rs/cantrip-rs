@@ -1,0 +1,60 @@
+# A triggered ability exists on the stack independently of its source, with the text it was put there with (CR 113.7a,
+# 612.1): Kaalia of the Vast attacks Bot2, and with its trigger on the stack Artificial Evolution replaces Angel with Elf in
+# Kaalia's text. Kaalia now says "an Elf, Demon, or Dragon creature card", but the ability still puts an Angel, Demon or
+# Dragon: from the hand, Llanowar Elves is refused and Segovian Angel is put onto the battlefield tapped and attacking Bot2.
+# The choice of cards is judged through the words the ability went on the stack with, not Kaalia's text now.
+
+[Bot1 Deck]
+Kaalia of the Vast
+Mox Ruby
+Mox Pearl
+Mox Jet
+Island
+Artificial Evolution
+Segovian Angel
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kaalia of the Vast.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kaalia of the Vast > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Kaalia of the Vast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Kaalia of the Vast.Subtypes = Cleric; Human
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Segovian Angel)
+? Combat.Attackers = Kaalia of the Vast > Bot2; Segovian Angel > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Hand = Llanowar Elves
+Bot1.Graveyard = Artificial Evolution
+Bot1.Battlefield.Segovian Angel.Tapped = true
+Bot1.Battlefield.Kaalia of the Vast.Subtypes = Cleric; Human

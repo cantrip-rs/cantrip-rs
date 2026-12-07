@@ -292,9 +292,10 @@ fn each_answer(kind: &RequestKind, f: &mut dyn FnMut(Answer) -> bool) -> Option<
 }
 
 /// Whether `kind`, asked of `player`, has an answer the game accepts (`validate::check`) that is not one of `dead`. A question
-/// no step of casting asks (`each_answer` None) is never recorded, so no answer of it is ever dead: it has its own.
-fn alive(g: &Game, player: PlayerId, kind: &RequestKind, dead: &[&Answer]) -> bool {
-    let request = Request { id: 0, player, kind: kind.clone(), may_cancel: false, words: None };
+/// no step of casting asks (`each_answer` None) is never recorded, so no answer of it is ever dead: it has its own. Judged in
+/// `words`, those of the text asking it where it is asked (`Request::words`), as the question asked will be.
+fn alive(g: &Game, player: PlayerId, kind: &RequestKind, dead: &[&Answer], words: Option<Box<Words>>) -> bool {
+    let request = Request { id: 0, player, kind: kind.clone(), may_cancel: false, words };
     let mut found = false;
     let decided = each_answer(kind, &mut |a| {
         if crate::validate::check(g, &request, &a).is_err() {
@@ -343,7 +344,7 @@ fn dead_here(s: &Search) -> Vec<&Answer> {
 /// never that of all the answers there could be (a division of 16 among 15 creatures, an X of thousands). The validator is
 /// the only judge, so a question whose shape the walk can't follow exactly (targets "together", a selection of qualities)
 /// may pass candidates it then refuses on the way.
-pub(crate) fn narrow(g: &Game, frame: usize, player: PlayerId, kind: RequestKind) -> Result<RequestKind, ()> {
+pub(crate) fn narrow(g: &Game, frame: usize, player: PlayerId, kind: RequestKind, words: Option<Box<Words>>) -> Result<RequestKind, ()> {
     let Some(s) = of(g, frame) else { return Ok(kind) };
     let dead = dead_here(s);
     if dead.is_empty() {
@@ -385,7 +386,7 @@ pub(crate) fn narrow(g: &Game, frame: usize, player: PlayerId, kind: RequestKind
         }
         other => other,
     };
-    if alive(g, player, &narrowed, &dead) { Ok(narrowed) } else { Err(()) }
+    if alive(g, player, &narrowed, &dead, words) { Ok(narrowed) } else { Err(()) }
 }
 
 /// The answer just taken to `kind` in `frame` is the next step of the attempt's path.

@@ -1,0 +1,58 @@
+# A triggered ability exists on the stack independently of its source, with the text it was put there with (CR 113.7a,
+# 612.1): Wood Elves' enters trigger is on the stack when Magical Hack replaces Forest with Island in the Elves' text. The
+# Elves now say "search your library for an Island card", but the ability still searches for a Forest card: the Island is
+# refused and the Forest found, and it enters untapped. The selection rule of the search is judged through the words the
+# ability went on the stack with wherever it is judged - the offer, the refusal and the answer - not the Elves' text now.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Wood Elves
+Magical Hack
+Plains
+Island
+Forest
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wood Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Wood Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+Bot1.Search(Forest)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Wood Elves
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Graveyard = Magical Hack
+Bot1.Hand = Plains
+Bot1.Library.Count = 11

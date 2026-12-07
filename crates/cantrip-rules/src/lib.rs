@@ -454,7 +454,7 @@ use cantrip_api::*;
 use cantrip_state::{Frame, FrameKind, Mark, Rng};
 
 pub use actions::{mana_special_action, own_special_actions, own_special_action_cost, OwnSpecialAction, activation_alternative, activation_costs, revealed_companion, cast_face_of, cast_total, describe, exile_cast_texts, granted_cast_cost, life_for_cast, option_costs, OptionCosts, Advice, advice_copies, special_action_costs, sacrifices_for_reduction, most_affordable_x, replaced_mana_yields, worked_out_mana_yields, options_with_mana_to_spare, payment_mana_options_with_mana_to_spare, spend_as_though_now};
-pub use validate::{check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, first_choices, attack_targets};
+pub use validate::{as_asked, check as check_answer, default_name, distribution_problem, name_problem, nameable, selection_verdict, first_choices, attack_targets};
 pub use turn::{counted_mulligans, eligible_companions};
 pub use layers::{ApplyContract, apply_contract_check, chars, control_order, live, summoning_sick};
 
@@ -1824,7 +1824,8 @@ impl<'a> Cx<'a> {
     #[cold]
     #[inline(never)]
     fn ask_core_required(&mut self, player: PlayerId, kind: RequestKind, may_cancel: bool, text: Option<Words>) -> R<Answer> {
-        let Ok(kind) = required::narrow(self.g, self.frame, player, kind) else { return Err(Stop::Cancel) };
+        let words = self.asking_words(&kind, text);
+        let Ok(kind) = required::narrow(self.g, self.frame, player, kind, words) else { return Err(Stop::Cancel) };
         let shape = kind.clone();
         let answer = self.ask_core_free(player, kind, may_cancel, text)?;
         required::walked(self.g, self.frame, &shape, &answer);
@@ -1899,7 +1900,7 @@ impl<'a> Cx<'a> {
                 .get(self.cursor)
                 .filter(|(by, _)| by.is_none_or(|by| by == player))
                 .map(|(_, answer)| answer)
-                .filter(|answer| !changed || validate::check(&*self.g, &Request { id: 0, player, kind: kind.clone(), may_cancel, words: None }, answer).is_ok())
+                .filter(|answer| !changed || validate::check(&*self.g, &Request { id: 0, player, kind: kind.clone(), may_cancel, words: self.asking_words(&kind, text) }, answer).is_ok())
                 .cloned()
         };
         if replay.is_none() && self.cursor < self.g.state.agenda[self.frame].answers.len() {
@@ -2574,8 +2575,9 @@ impl<'a> Cx<'a> {
     /// The words of the text asking `kind` (`Request::words`): its source's, as this run reads them where it asks - a
     /// resolving ability's own text as it was put on the stack (CR 113.7a), a resolved effect's as it was created - for a
     /// question its card words (`RequestKind::worded_by`) - or `text`, where the asking text's words are not its source's
-    /// (`ask_core_in`). None where they are printed, and for any other question, so no other question pays for them and
-    /// only a text change in effect allocates.
+    /// (`ask_core_in`). None where they are printed - which the question is then judged in (`validate::as_asked`), whatever
+    /// its source's text says now - and for any other question, so no other question pays for them and only a text change in
+    /// effect allocates.
     fn asking_words(&self, kind: &RequestKind, text: Option<Words>) -> Option<Box<Words>> {
         // No text has read anything but its printed words in a game no text-changing effect has touched
         // (`GameState::text_changed`): one branch, and nothing looked up.

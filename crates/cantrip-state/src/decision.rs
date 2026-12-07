@@ -160,9 +160,12 @@ pub struct Request {
     /// The words of the text asking it (CR 612), for a question its card words (`RequestKind::worded_by`): what that text
     /// reads now, as the engine read it where it asked - a resolving ability's text as it was put on the stack (CR 113.7a).
     /// The question's caption is read through them where it is shown, so it names what the changed text does: "create a
-    /// 1/1 green Goblin Warrior token?" once Artificial Evolution made Lys Alana Huntmaster's Elf a Goblin. The core
-    /// fills it in as it asks; `None` for printed words and every other question, so a question costs a pointer for it and
-    /// allocates nothing unless a text change is in effect (`Request::words` reads it).
+    /// 1/1 green Goblin Warrior token?" once Artificial Evolution made Lys Alana Huntmaster's Elf a Goblin; and a selection
+    /// rule judges the cards in them wherever it is judged, the offer and the answer (`cantrip_rules::validate`): a Forest
+    /// card still, for Wood Elves' trigger once Magical Hack made the Elves' Forest an Island after it went on the stack
+    /// (CR 113.7a). The core fills it in
+    /// as it asks; `None` for printed words, whatever the source's text says now, and every other question, so a question
+    /// costs a pointer for it and allocates nothing unless a text change is in effect (`Request::words` reads it).
     pub words: Option<Box<Words>>,
 }
 
@@ -795,7 +798,8 @@ impl RequestKind {
 
     /// The object whose rules text words this question, where a text-changing effect on it changes what the question says
     /// (CR 612.1): a "you may" or a payment its card words (`Question`); a choice of cards or a search whose cards the card
-    /// calls something (`Selection::kind`, a part's words, behold's quality, CR 701.4a); a choice of targets its card labels
+    /// calls something or judges by a rule of its own (`Selection::kind`, its parts, behold's quality, CR 701.4a), which
+    /// judges them in those words wherever it is judged (`cantrip_rules::validate`); a choice of targets its card labels
     /// (`TargetSpec::label`, the words of its rule of the targets together); craft's materials (`quality`, CR 702.167a); a
     /// choice of a modal spell's or ability's modes (CR 700.2, 601.2b, 602.2b, 603.3c) or of the ways of paying a cost its text
     /// names (CR 601.2b, 118.9: `Label::in_asking_words`) - each asked with its source. None for any other: a question in a rule's own words (`Question::by_rule`,
@@ -1693,9 +1697,11 @@ impl Selection {
         self
     }
 
-    /// Whether the asking card words anything of its caption: its noun or a part's words (`worded_by`).
+    /// Whether the asking card's text words anything of it (`worded_by`): its noun, or a part - whose caption is that
+    /// text's, and which may read that text's words to judge the cards, a creature type or a color it names (CR 612.2), in
+    /// those words as the text read them where it asked: a triggered ability's as it went on the stack (CR 113.7a).
     pub fn worded(&self) -> bool {
-        !self.by_rule && (!self.kind.is_empty() || self.parts().any(|p| !p.words.is_empty()))
+        !self.by_rule && (!self.kind.is_empty() || !self.parts.is_empty())
     }
 
     /// The same rule, taking `count` cards.
@@ -2203,8 +2209,9 @@ mod size_tests {
         assert_eq!(RequestKind::May { source, purpose: Purpose::Optional }.worded_by(), None);
     }
 
-    /// A choice of cards or a search its card calls something, a target slot its card labels and craft's quality read the
-    /// source's words; one with no caption, one in a rule's words and a change of targets' own caption do not.
+    /// A choice of cards or a search its card calls something or judges by a rule of its own, a target slot its card labels
+    /// and craft's quality read the source's words; one with neither, one in a rule's words and a change of targets' own
+    /// caption do not.
     #[test]
     fn only_a_caption_its_card_words_reads_its_sources_words() {
         let source = ObjectId(7);
@@ -2221,6 +2228,11 @@ mod size_tests {
         assert_eq!(choose(any.clone().called("Army").by_rule(), Purpose::Choose).worded_by(), None);
         assert_eq!(search(any.clone().called("basic Plains")).worded_by(), Some(source));
         assert_eq!(search(any.clone()).worded_by(), None);
+        // A rule of the card's own with no caption of its own: its parts may read the card's words (a Forest card).
+        static PARTS: [Part; 1] = [Part::erased(&0u8, 0, "", Tally::Nothing)];
+        assert_eq!(search(Selection::of(Count::UpTo(1), &PARTS)).worded_by(), Some(source));
+        assert_eq!(choose(Selection::of(Count::UpTo(1), &PARTS), Purpose::Choose).worded_by(), Some(source));
+        assert_eq!(choose(Selection::of(Count::UpTo(1), &PARTS).by_rule(), Purpose::Choose).worded_by(), None);
         assert_eq!(target("Dinosaur you control to deal damage equal to its power", None).worded_by(), Some(source));
         assert_eq!(target("", None).worded_by(), None);
         let replacing = Retargeting { index: 0, current: Target::None, copy: None };

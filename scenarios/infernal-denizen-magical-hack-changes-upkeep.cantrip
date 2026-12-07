@@ -1,4 +1,6 @@
-# Magical Hack changes the Denizen's Swamp word to Forest before upkeep resolves (CR 612.2).
+# Magical Hack changes the Denizen's Swamp word to Forest on Bot1's second turn, before its upkeep ability triggers on the
+# third (CR 612.2): the ability goes on the stack with the changed text (CR 113.7a) and sacrifices Forests - the one Forest
+# Bot1 has, not the Swamp - and with fewer than two sacrificed the Denizen is tapped, and Bot2 declines to take a creature.
 [Bot1 Deck]
 Forest
 Swamp
@@ -22,15 +24,18 @@ Bot1.Hand.Swamp.Play
 Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
 Bot1.Battlefield.Black Lotus.Activate(Color: Black)
 Bot1.Battlefield.Mox Jet.Activate
-Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
 Bot1.Hand.Infernal Denizen.Cast
-[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
 Bot1.Battlefield.Mox Sapphire.Activate
 Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Infernal Denizen)
 Bot1.Pass
 Bot2.Pass
 Bot1.Modes(Swamp)
 Bot1.Modes(Forest)
+[T5 Bot1.Upkeep]
+! Bot1.Choose(Swamp)
 Bot1.Choose(Forest)
 Bot2.Decline
 [T5 Bot1.Main1]
