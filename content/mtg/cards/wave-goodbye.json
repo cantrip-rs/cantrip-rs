@@ -1,0 +1,6 @@
+{
+  "name": "Wave Goodbye",
+  "manaCost": "{2}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return each creature without a +1/+1 counter on it to its owner's hand."
+}

@@ -1,0 +1,79 @@
+# Wave Goodbye returns each creature without a +1/+1 counter, whoever controls it, and leaves the ones with a counter.
+# Each player has a Dockworker Drone (enters with a +1/+1 counter) and a plain creature (no counter); Bot2 also has a
+# Moonlit Lamenter, whose -1/-1 counter is not a +1/+1 counter, so it is returned too; all played with Black Lotus on
+# their own turn; Bot1 then casts Wave Goodbye on turn 3. CR 608.2f, 400.3 (simultaneous, to owners' hands).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Dockworker Drone
+Expedition Envoy
+Island
+Island
+Wave Goodbye
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Dockworker Drone
+Elite Vanguard
+Moonlit Lamenter
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Expedition Envoy.Cast
+Bot1.Pass
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot2.Hand.Dockworker Drone.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Moonlit Lamenter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+? Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Moonlit Lamenter.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Expedition Envoy.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Wave Goodbye.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Dockworker Drone; Island; Island; Mox Jet; Mox Sapphire
+Bot2.Battlefield = Dockworker Drone; Island
+Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Expedition Envoy = (absent)
+Bot2.Battlefield.Elite Vanguard = (absent)
+Bot2.Battlefield.Moonlit Lamenter = (absent)
+Bot2.Hand.Moonlit Lamenter.Power = 2
+Bot1.Hand.Expedition Envoy.Power = 2
+Bot2.Hand.Elite Vanguard.Power = 2
