@@ -1,0 +1,11 @@
+{
+  "name": "Wall of Blossoms",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Plant Wall",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Defender\nWhen this creature enters, draw a card.",
+  "keywords": [
+    "Defender"
+  ]
+}

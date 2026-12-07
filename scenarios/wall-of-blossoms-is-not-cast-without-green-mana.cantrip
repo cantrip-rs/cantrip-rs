@@ -1,0 +1,27 @@
+# Wall of Blossoms costs {1}{G}: Mox Jet and Mox Ruby make {B}{R}, two mana but no green, so the cast is refused (nothing
+# else is untapped - Mox Emerald is still in the library). Paid with Jet and Emerald it is cast in the other scenario.
+
+[Bot1 Deck]
+Wall of Blossoms
+Mox Jet
+Mox Ruby
+Plains x4
+Mox Emerald
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {B}{R}
+! Bot1.Hand.Wall of Blossoms.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot1.Hand.Count = 5

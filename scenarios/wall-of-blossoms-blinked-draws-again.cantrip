@@ -1,0 +1,42 @@
+# Wall of Blossoms flickered with Ephemerate: it returns as a new object (CR 400.7) and enters again, so its trigger
+# draws a second card (CR 603.6a). Cast turn 1 for Mox Jet + Mox Emerald (first draw: Mountain), then Ephemerate off the
+# Plains (second draw: Swamp). Bot1 skips its first draw (CR 103.8a), so these two are its only draws.
+
+[Bot1 Deck]
+Wall of Blossoms
+Mox Jet
+Mox Emerald
+Ephemerate
+Plains x3
+Mountain
+Swamp
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Blossoms.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ephemerate.Cast(Wall of Blossoms)
+Bot1.Pass
+Bot1.Pass
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Jet; Plains; Wall of Blossoms
+Bot1.Hand = Mountain; Plains; Plains; Swamp
+Exile.Count = 1

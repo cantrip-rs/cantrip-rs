@@ -1,0 +1,43 @@
+# Wall of Blossoms cast by Bot2 on turn 2 and resolving: "draw a card" is for the controller of the trigger (CR 109.5,
+# 121.1), Bot2, not for Bot1 or the player whose turn it is not. Bot2 draws the Swamp that follows its turn-2 draw (the
+# Mountain on top), Bot1's hand is untouched. Bot1 holds a Counterspell it never casts.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Wall of Blossoms
+Mox Jet
+Mox Emerald
+Mountain x4
+Mountain
+Swamp
+Mountain x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Blossoms.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Mox Emerald; Mox Jet; Wall of Blossoms
+Bot2.Hand = Mountain; Mountain; Mountain; Mountain; Mountain; Swamp
+Bot1.Hand.Count = 5

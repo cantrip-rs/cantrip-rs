@@ -1,0 +1,50 @@
+# Wall of Blossoms: {1}{G} 0/4 Plant Wall, Defender, "When this creature enters, draw a card." Cast on turn 1 for exactly
+# Mox Jet ({1}) and Mox Emerald ({G}) (pool empty right after); when it enters (CR 603.6a) its controller draws exactly one
+# card (CR 121.1): the Mountain on top (Bot1 skips the first draw, CR 103.8a). Willow Elf, paid by the Forest, is the
+# creature that can attack on turn 3: Defender (CR 702.3b) refuses the Wall alone, the Elf is the positive control.
+
+[Bot1 Deck]
+Wall of Blossoms
+Willow Elf
+Mox Jet
+Mox Emerald
+Forest x3
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Willow Elf.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Blossoms.Cast
+? Bot1.Mana =
+Bot1.Pass
+? Bot1.Hand.Count = 2
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+? Bot1.Hand.Count = 3
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Wall of Blossoms > Bot2)
+Bot1.Attack(Willow Elf > Bot2)
+? Bot1.Battlefield.Wall of Blossoms.Power = 0
+? Bot1.Battlefield.Wall of Blossoms.Toughness = 4
+? Bot1.Battlefield.Wall of Blossoms.Keywords = Defender
+? Bot1.Battlefield.Wall of Blossoms.Colors = Green
+? Bot1.Battlefield.Wall of Blossoms.Types = Creature
+? Bot1.Battlefield.Wall of Blossoms.Subtypes = Plant; Wall
+[Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Life = 19
