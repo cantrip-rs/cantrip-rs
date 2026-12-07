@@ -1,0 +1,69 @@
+# Commander ninjutsu also functions from the hand (CR 702.49a, 702.49d). Bot1 casts its commander Yuriko from the command zone on
+# turn 1 (Mox Jet, Mox Sapphire, Mox Ruby), Bot2's Unsummon returns her to Bot1's hand on turn 2 and Bot1 declines the command
+# zone (CR 903.9b), so on turn 3 she is in the hand and the command zone is empty. With the unblocked Ornithopter attacking Bot2
+# she is put onto the battlefield from the hand by commander ninjutsu, paid with Mox Jet's {B} and Mox Sapphire's {U} (pool empty
+# right after), tapped and attacking Bot2; the Ornithopter is back in hand and her trigger drains Bot2 for the revealed
+# Counterspell's mana value: 40 - 1 - 2 = 37.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Yuriko, the Tiger's Shadow
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Island
+Island
+Island
+Island
+Counterspell
+Island x30
+
+[Bot2 Deck]
+Unsummon
+Island x39
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Yuriko, the Tiger's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Yuriko, the Tiger's Shadow)
+Bot1.Decline
+? Bot1.Command =
+? Bot1.Hand = Island; Island; Island; Yuriko, the Tiger's Shadow
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yuriko, the Tiger's Shadow.Tapped = true
+? Combat.Attackers = Yuriko, the Tiger's Shadow > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 37
+Bot1.Hand = Counterspell; Island; Island; Island; Island; Ornithopter
+Bot1.Commander.Yuriko, the Tiger's Shadow.CastCount = 1

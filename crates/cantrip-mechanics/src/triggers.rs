@@ -3113,7 +3113,9 @@ pub fn modified_creature_you_control_deals_combat_damage_to_player(q: &dyn Query
 /// "Whenever one or more [subtype]s you control deal combat damage to a player" (CR 510.2, 603.2c): the subtype is the
 /// number `lands::sub` gives, read as a word of the source's own text (CR 612.2), so a text-changing effect changes it. One
 /// trigger for each player the batch damaged, with that player the trigger's subject (the ability uses `sums_per_subject`).
-/// Captain Janeway, Endgame (Officers) and Feline Sovereign (Cats) print it.
+/// Captain Janeway, Endgame (Officers) and Feline Sovereign (Cats) print it. Without `sums_per_subject` it is "whenever a
+/// [subtype] you control deals combat damage to a player" (CR 603.2): one trigger for each such creature and player - Curious
+/// Altisaur (Dinosaurs), Sauron, the Dark Lord (Armies) and Yuriko, the Tiger's Shadow (Ninjas).
 pub fn subtype_you_control_deal_combat_damage_to_player<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::Damage { source, .. } if q.chars(*source).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) => {

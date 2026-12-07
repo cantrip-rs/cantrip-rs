@@ -1,0 +1,48 @@
+# Commander ninjutsu {U}{B} (CR 702.49d) needs a mana of each colour, from the command zone of either player. Bot1 attacks on turn 3
+# with an unblocked Ornithopter and only Mox Jet's {B} (its {U} source is not there): refused with "Mana: short". Bot2, in the same
+# position on turn 4 with only Mox Sapphire's {U}, is refused too, each time with the unblocked attacker there and the pool as the
+# only mana. Paying both is the other Yuriko scenarios'.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Yuriko, the Tiger's Shadow
+
+[Bot2 Commander]
+Yuriko, the Tiger's Shadow
+
+[Bot1 Deck]
+Mox Jet
+Ornithopter
+Island x35
+
+[Bot2 Deck]
+Mox Sapphire
+Ornithopter
+Island x35
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Command.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu; Mana: short)
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Blockers]
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Command.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu; Mana: short)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Command = Yuriko, the Tiger's Shadow
+Bot2.Command = Yuriko, the Tiger's Shadow

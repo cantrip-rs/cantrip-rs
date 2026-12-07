@@ -1,0 +1,74 @@
+# Commander ninjutsu {U}{B} (CR 702.49d) from the command zone, and Yuriko's trigger. Bot1 attacks on turn 3 with Ornithopter and
+# Memnite, Bot2 has no blockers. It is refused in the first main phase (no attacker) and in the declare attackers step (nothing is
+# unblocked before blockers are declared); in the declare blockers step it is paid exactly with Mox Jet's {B} and Mox Sapphire's
+# {U} (pool empty after), returns the unblocked Ornithopter to hand, and Yuriko enters tapped and attacking Bot2 (CR 702.49c).
+# Activating it is no cast: her cast count stays 0. Her trigger fires once, for Yuriko alone (a Ninja): Memnite, a Construct, also
+# deals combat damage and does not trigger it. The top card, Counterspell, is revealed into Bot1's hand and Bot2 (not Bot1) loses 2
+# (its mana value): 40 - 1 (Yuriko) - 1 (Memnite) - 2 = 36.
+# Browser: the Command zone button on Bot1's rail is dark while nothing in it is offered, and lit - "1 playable" - for the commander
+# ninjutsu in the declare blockers step, from which a click opens the zone and takes the ability.
+# Browser
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Yuriko, the Tiger's Shadow
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Ornithopter
+Memnite
+Island
+Island
+Island
+Island
+Counterspell
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Command.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+? Client.Bot1.Command.Lit = false
+? Client.Bot1.Command.Caption = Command zone  1
+Bot1.Attack(Ornithopter; Memnite > Bot2)
+! Bot1.Command.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Client.Bot1.Command.Lit = true
+? Client.Bot1.Command.Caption = Command zone  1  ·  1 playable
+Bot1.Command.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+? Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Command =
+? Bot1.Battlefield.Yuriko, the Tiger's Shadow.Tapped = true
+? Combat.Attackers = Memnite > Bot2; Yuriko, the Tiger's Shadow > Bot2
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 36
+Bot1.Life = 40
+Bot1.Hand = Counterspell; Island; Island; Island; Island; Ornithopter
+Bot1.Revealed = Counterspell
+Bot1.Commander.Yuriko, the Tiger's Shadow.CastCount = 0
+Bot1.Commander.Yuriko, the Tiger's Shadow.DamageTo.Bot2 = 1

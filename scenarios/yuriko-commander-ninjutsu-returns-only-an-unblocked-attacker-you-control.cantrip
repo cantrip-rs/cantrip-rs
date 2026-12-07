@@ -1,0 +1,49 @@
+# Commander ninjutsu returns "an unblocked attacker you control" (CR 702.49d, 509.1h) and has nothing else to return here. On turn 3
+# Bot1's lone attacker, Memnite, is blocked by Bot2's Ornithopter: with Mox Jet's {B} and Mox Sapphire's {U} in the pool, the ability is
+# refused (the cost's mana is there, so it is the missing unblocked attacker that refuses it). On turn 4 Bot2's Ornithopter attacks Bot1 and
+# is not blocked: it is unblocked, but not Bot1's, and the ability, with the mana again, is refused again. Yuriko stays in the command zone.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Yuriko, the Tiger's Shadow
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Memnite
+Island x35
+
+[Bot2 Deck]
+Ornithopter
+Island x39
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Command.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Command.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Command = Yuriko, the Tiger's Shadow

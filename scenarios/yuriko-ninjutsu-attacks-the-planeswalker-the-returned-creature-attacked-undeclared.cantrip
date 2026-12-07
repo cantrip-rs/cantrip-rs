@@ -1,0 +1,75 @@
+# Ninjutsu puts Yuriko onto the battlefield attacking the same planeswalker as the returned creature (CR 702.49c), and she was
+# never declared as an attacker (ruling 2020-11-10, CR 508.4): Bot1's Connecting the Dots exiles the top card face down for the
+# Ornithopter's attack on Bot2's Ajani Resolute and not again for Yuriko (one card exiled). Her combat damage goes to the
+# planeswalker (Ajani's two loyalty down to 1), not to a player, so her trigger does not fire: the Counterspell on top of Bot1's
+# library stays there, Bot2's life is untouched and nothing is on the stack at the next priority. Yuriko is cast from Bot1's hand.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Connecting the Dots
+Yuriko, the Tiger's Shadow
+Island
+Island
+Island
+Counterspell
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Ajani Resolute
+Island x37
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Connecting the Dots.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2.Battlefield.Ajani Resolute)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Yuriko, the Tiger's Shadow > Ajani Resolute
+? Exile.Count = 1
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1
+Bot2.Life = 20
+Bot1.Revealed = Yuriko, the Tiger's Shadow
+Bot1.Library.Top = Counterspell
+Bot1.Hand = Island; Island; Ornithopter

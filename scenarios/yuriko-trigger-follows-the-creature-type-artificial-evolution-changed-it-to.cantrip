@@ -1,0 +1,62 @@
+# Artificial Evolution changes "Ninja" to "Construct" in Yuriko's text (CR 612.1, indefinitely) before combat damage: the trigger is now
+# "Whenever a Construct you control deals combat damage to a player", read through her words, and her type line follows (a Construct
+# Human). Bot1 attacks with Ornithopter and two Memnites (Constructs); Yuriko comes in by ninjutsu from the hand in place of the
+# Ornithopter, then Bot1 changes her text. Damage is dealt at once: each Memnite and Yuriko, now a Construct, triggers it - one
+# trigger per creature (CR 603.2), three in all, three cards revealed. As printed the Memnites would trigger nothing. The top
+# three cards go to Bot1's hand: Fireball, whose {X} counts as 0 in a library (mana value 1), Bedeck // Bedazzle, a split card whose
+# mana value in a library is both halves' together (2 + 6 = 8) and Counterspell (2). Bot2: 20 - 3 (three 1-power creatures) - 11 = 6.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Ornithopter
+Memnite
+Memnite
+Artificial Evolution
+Yuriko, the Tiger's Shadow
+Island
+Fireball
+Bedeck // Bedazzle
+Counterspell
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter; Memnite#1; Memnite#2 > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Yuriko, the Tiger's Shadow)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ninja)
+Bot1.Modes(Construct)
+[T3 Bot1.CombatDamage]
+Bot1.Triggers(Yuriko, the Tiger's Shadow; Yuriko, the Tiger's Shadow; Yuriko, the Tiger's Shadow)
+? Stack.Count = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Bot1.Revealed = Bedeck // Bedazzle; Counterspell; Fireball; Yuriko, the Tiger's Shadow
+Bot1.Hand = Bedeck // Bedazzle; Counterspell; Fireball; Ornithopter
+Bot1.Battlefield.Yuriko, the Tiger's Shadow.Subtypes = Construct; Human

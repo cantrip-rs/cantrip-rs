@@ -1,0 +1,45 @@
+# With no card in the library there is nothing to reveal and no mana value to lose life for (CR 701.20): Bot1's eight-card deck is
+# empty after its turn 3 draw, and Yuriko, put onto the battlefield by ninjutsu from the hand, deals her 1 damage; her trigger
+# changes nothing - Bot1 does not lose for it, and Bot2 loses only the damage: 20 - 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Ornithopter
+Yuriko, the Tiger's Shadow
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Library.Count = 0
+Bot1.Revealed = Yuriko, the Tiger's Shadow
+Bot1.Hand = Island; Island; Island; Island; Ornithopter

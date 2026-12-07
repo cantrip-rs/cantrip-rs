@@ -1,0 +1,80 @@
+# Yuriko, the Tiger's Shadow is a {1}{U}{B} 1/3 Legendary Human Ninja. Bot1 cannot cast her with three Moxen that make no {U}
+# (Mox Jet, Mox Ruby, Mox Pearl on turn 1), and Bot2 cannot with none that make {B} (Mox Sapphire, Mox Ruby, Mox Pearl on turn 2):
+# both "Mana: short". On turn 3 Bot1 casts Mox Sapphire and then Yuriko, paying exactly with Mox Jet, Mox Sapphire and Mox Ruby (Mox Pearl stays
+# untapped; the pool is empty right after). On turn 4 Bot2's Act of Treason takes her: she has haste, attacks Bot1, and her
+# trigger is Bot2's - Bot2 (her controller) reveals the top card of its own library, Counterspell, into its hand and Bot1, its
+# opponent, loses 2: 20 - 1 - 2 = 17. Bot1's library and hand are left alone.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Yuriko, the Tiger's Shadow
+Swamp
+Swamp
+Island x30
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Yuriko, the Tiger's Shadow
+Act of Treason
+Island
+Island
+Island
+Island
+Counterspell
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Yuriko, the Tiger's Shadow.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+! Bot2.Hand.Yuriko, the Tiger's Shadow.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yuriko, the Tiger's Shadow.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yuriko, the Tiger's Shadow.Power = 1
+? Bot1.Battlefield.Yuriko, the Tiger's Shadow.Toughness = 3
+? Bot1.Battlefield.Yuriko, the Tiger's Shadow.Supertypes = Legendary
+? Bot1.Battlefield.Yuriko, the Tiger's Shadow.Subtypes = Human; Ninja
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Yuriko, the Tiger's Shadow)
+Bot1.Pass
+Bot2.Pass
+Bot2.Attack(Yuriko, the Tiger's Shadow > Bot1)
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Revealed = Counterspell
+Bot1.Revealed = (absent)
+Bot2.Life = 20
+Bot2.Hand = Counterspell; Island; Island; Island; Island; Yuriko, the Tiger's Shadow

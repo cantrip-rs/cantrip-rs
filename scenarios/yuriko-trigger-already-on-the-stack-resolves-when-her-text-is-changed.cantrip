@@ -1,0 +1,54 @@
+# A triggered ability is independent of its source once on the stack (CR 113.7a): Yuriko, put onto the battlefield by ninjutsu, deals her
+# combat damage and her trigger waits on the stack; in response Bot1 changes "Ninja" to "Construct" in her text with Artificial Evolution.
+# The trigger still resolves: the top card, a Swamp, is revealed into Bot1's hand and its mana value, 0 (a land), costs Bot2 nothing,
+# so only her damage counts: 20 - 1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Ornithopter
+Artificial Evolution
+Yuriko, the Tiger's Shadow
+Island
+Island
+Island
+Swamp
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Yuriko, the Tiger's Shadow)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ninja)
+Bot1.Modes(Construct)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Revealed = Swamp; Yuriko, the Tiger's Shadow
+Bot1.Hand = Island; Island; Ornithopter; Swamp

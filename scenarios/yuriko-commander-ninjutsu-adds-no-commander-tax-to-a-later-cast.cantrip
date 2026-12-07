@@ -1,0 +1,66 @@
+# Commander ninjutsu is no cast (ruling 2020-11-10, CR 903.8): Bot1 puts its commander Yuriko onto the battlefield from the command
+# zone by ninjutsu on turn 3 (Mox Jet and Mox Sapphire, returning the unblocked Ornithopter), so no commander tax is paid and
+# none is added. Bot2's Lightning Bolt kills her on turn 4 and Bot1 returns her to the command zone (CR 903.9a). On turn 5 she is
+# cast from the command zone for exactly {1}{U}{B} - Mox Jet, Mox Sapphire and Mox Ruby, the pool empty right after - not {3}
+# more, and her cast count is 1: the cast, not the ninjutsu, is the only one.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Yuriko, the Tiger's Shadow
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Island
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x37
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Command.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Commander.Yuriko, the Tiger's Shadow.CastCount = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Yuriko, the Tiger's Shadow)
+Bot1.Accept
+? Bot1.Command = Yuriko, the Tiger's Shadow
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Yuriko, the Tiger's Shadow.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Command =
+Bot1.Battlefield.Yuriko, the Tiger's Shadow.SummoningSick = true
+Bot1.Commander.Yuriko, the Tiger's Shadow.CastCount = 1

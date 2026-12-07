@@ -1,0 +1,50 @@
+# "Each opponent loses life equal to that card's mana value": in a three-player game Yuriko, put onto the battlefield by ninjutsu from
+# Bot1's hand on Bot1's turn 4 (the first player of a game of more than two draws on turn 1), deals 1 to Bot2. The revealed
+# Fell the Profane, a modal double-faced card whose mana value in a library is its front face's {2}{B}{B} (CR 712.8a, 202.3:
+# 4, not its back face Fell Mire's 0), goes to Bot1's hand and both opponents lose 4: Bot2 20 - 1 - 4 = 15, Bot3 16, and Bot1
+# (her controller) loses nothing. Life is lost, not damage: Bot3 was dealt none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Ornithopter
+Yuriko, the Tiger's Shadow
+Island
+Island
+Island
+Island
+Island
+Fell the Profane
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Ornithopter > Bot2)
+[T4 Bot1.Blockers]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Yuriko, the Tiger's Shadow.Activate(Ability: Commander ninjutsu)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Revealed = Fell the Profane; Yuriko, the Tiger's Shadow
+Bot2.Life = 15
+Bot3.Life = 16
+Bot1.Hand = Fell the Profane; Island; Island; Island; Island; Island; Ornithopter
