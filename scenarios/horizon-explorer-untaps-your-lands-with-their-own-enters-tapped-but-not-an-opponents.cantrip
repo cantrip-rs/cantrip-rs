@@ -1,0 +1,60 @@
+# Horizon Explorer: "Lands you control enter untapped" (CR 614.1d). Bot1's Opulent Palace says "This land enters tapped";
+# Bot1, whose land it is, orders the two replacements (CR 616.1): its own first, the Explorer's last, leaves it untapped
+# (the ruling). Bot2's Opulent Palace, played on its turn, enters under no Explorer of Bot2's, so it stays tapped.
+# The Explorer's cost {2}{G} is refused with only black, red and blue mana (Jet, Ruby, Sapphire tapped) and then paid
+# from those and a Forest, leaving one mana of the four; its type line and stats are checked on the battlefield. A
+# Diregraf Ghoul (a creature, not a land) still enters tapped under it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Forest
+Horizon Explorer
+Opulent Palace
+Diregraf Ghoul
+Forest x18
+
+[Bot2 Deck]
+Opulent Palace
+Plains x3
+Plains x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Horizon Explorer.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Horizon Explorer.Cast(Spend: G, B, R)
+Bot1.Pass
+? Bot1.Mana = {U}
+Bot2.Pass
+? Bot1.Battlefield.Horizon Explorer.Types = Creature
+? Bot1.Battlefield.Horizon Explorer.Subtypes = Insect; Scout
+? Bot1.Battlefield.Horizon Explorer.Supertypes = (absent)
+? Bot1.Battlefield.Horizon Explorer.Power = 2
+? Bot1.Battlefield.Horizon Explorer.Toughness = 4
+? Bot1.Battlefield.Horizon Explorer.Colors = Green
+[T2 Bot2.Main1]
+Bot2.Hand.Opulent Palace.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Diregraf Ghoul.Tapped = true
+Bot1.Hand.Opulent Palace.Play
+Bot1.Replace(This land enters tapped)
+? Bot1.Battlefield.Opulent Palace.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Opulent Palace.Tapped = false
+Bot2.Battlefield.Opulent Palace.Tapped = true

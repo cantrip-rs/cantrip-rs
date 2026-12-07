@@ -1,0 +1,53 @@
+# Horizon Explorer: "Whenever you attack a player, create a Lander token" triggers once for each player attacked (the
+# ruling, CR 508.1m), however many creatures attack that player. In a three-player game Bot1 attacks Bot2 with the Explorer
+# and a Memnite and Bot3 with a second Memnite: two triggers, so two Lander tokens, not three and not one.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Horizon Explorer
+Memnite
+Memnite
+Forest x3
+Forest x15
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Horizon Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Horizon Explorer > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot3)
+Bot1.Triggers(Horizon Explorer; Horizon Explorer)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Horizon Explorer; Lander Token; Lander Token; Memnite; Memnite; Mox Emerald; Mox Jet; Mox Ruby
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield.Count = 0

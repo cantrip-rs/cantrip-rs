@@ -1,0 +1,54 @@
+# Horizon Explorer: "Whenever you attack a player" is a creature attacking the player, not a planeswalker they control.
+# Bot1 attacks Bot2's Ajani Resolute (2 loyalty) with the Explorer and a Memnite and Bot2 itself with nothing: no
+# trigger, no Lander, though Bot2 is the defending player (CR 508.5). Ajani dies, Bot2 keeps 20 life.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Horizon Explorer
+Memnite
+Forest x3
+Forest x15
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Ajani Resolute
+Plains x3
+Plains x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Horizon Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horizon Explorer > Bot2.Battlefield.Ajani Resolute; Memnite > Bot2.Battlefield.Ajani Resolute)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Horizon Explorer; Memnite; Mox Emerald; Mox Jet; Mox Ruby
+Bot2.Life = 20
+Bot2.Graveyard = Ajani Resolute

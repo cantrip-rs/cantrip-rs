@@ -1,0 +1,43 @@
+# Horizon Explorer: "Whenever you attack a player" is its controller attacking. Bot1 controls the Explorer; on turn 4 it is
+# Bot2 who attacks Bot1 with a Memnite (CR 508.1m: the trigger is for its controller's declaration). Right after the
+# declaration the stack is empty, and Bot1 has no Lander and Bot2 has none either.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Horizon Explorer
+Forest x3
+Forest x15
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Horizon Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Horizon Explorer; Mox Emerald; Mox Jet; Mox Ruby
+Bot2.Battlefield = Memnite
+Bot1.Life = 19

@@ -1,0 +1,62 @@
+# Horizon Explorer: "Whenever you attack a player" is each declaration of attackers (CR 508.1m), not each turn. Bot1 casts
+# World at War on turn 3 and attacks Bot2 with the Explorer: one Lander. In the additional combat World at War adds, the
+# Explorer, untapped by it, attacks Bot2 again: the same player attacked a second time this turn triggers it again, a
+# second Lander. Bot2 takes 2 twice.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Sol Ring
+Horizon Explorer
+World at War
+Mountain
+Mountain
+Mountain x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Horizon Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.World at War.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Horizon Explorer > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horizon Explorer.Tapped = false
+Bot1.Attack(Horizon Explorer > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.EndCombat]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Horizon Explorer; Lander Token; Lander Token; Mountain; Mox Emerald; Mox Ruby; Sol Ring
+Bot2.Life = 16
