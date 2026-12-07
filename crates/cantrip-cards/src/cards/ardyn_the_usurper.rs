@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{targets, triggers};
+use cantrip_mechanics::{copy, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Exile up to one target creature card from a graveyard. If you exiled a card this way, create a token that's a copy of
@@ -10,16 +10,7 @@ use cantrip_oracle as oracle;
 /// "Black" and "Demon" are words of Ardyn's text (CR 612). If the exile did not happen (the target was illegal, or a
 /// replacement effect sent the card elsewhere), no token is made.
 fn exile_and_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    let words = g.words(item.object);
-    let values = g
-        .copiable_values(card)
-        .typed(TypeSet::of(&[CardType::Creature]), SubtypeSet::of(&[words.subtype(Subtype::Demon)]))
-        .colored(ColorSet::of(words.color(Color::Black)))
-        .sized(5, 5);
-    let exiled = g.exile_all(&[card]);
-    g.create_token_copies_of(values, item.controller, exiled.len() as u32)?;
-    Ok(())
+    copy::exile_first_target_creature_card_and_create_token_copy_stated(g, item, Subtype::Demon, Color::Black, 5, 5)
 }
 
 /// "Demons you control" (CR 613.1f, layer 6): creatures under the source's controller's control with the Demon type, as the
