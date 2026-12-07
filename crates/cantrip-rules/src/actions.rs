@@ -2528,6 +2528,33 @@ fn measured_most(measure: CostMeasure, values: &[u32]) -> u32 {
     }
 }
 
+/// The most X a measured cost may be announced as (CR 601.2b by way of 602.2b), `most` being what its candidates measure
+/// now. X is announced before the mana abilities of CR 601.2g are activated and the cards are chosen after them (CR 601.2h),
+/// so "Exile X [cards] from your graveyard" may take a card one of those abilities puts there - Lotus Petal sacrificed for
+/// mana is an artifact card Winter, Cursed Rider's cost may exile: for it, the most is more by the cards they could put
+/// there (`ManaFeed::graveyard`, what the offer's allowance `graveyard_may_grow` reads), where the total may include mana -
+/// the activation cost has some (`mana`), or a cost change may add it (CR 601.2f). A count of cards, which every seat may
+/// know; an upper bound, as the allowance is: an X the cards then chosen can't pay is taken back whole (`choose_measured`,
+/// CR 733.1). The other kinds take what no mana ability adds to while a cost is paid - permanents (none creates a token,
+/// puts a permanent onto the battlefield or gives one a type) and cards in a hand (none activated then returns one:
+/// Grinning Ignus's only as a sorcery) - and are read as they stand.
+fn measured_most_fed(cx: &Cx, player: PlayerId, measured: MeasuredCost, most: u32, mana: bool) -> u32 {
+    if measured.take != CostTake::ExileFromGraveyard || measured.measure != CostMeasure::Count || !mana && cost_change_sources(cx).is_empty() {
+        return most;
+    }
+    let feed = mana_feed(cx, player);
+    // An ability whose effect may do anything may put there any card of its controller's outside their library (which a
+    // mana ability never moves a card from, CR 605.1a) and graveyard.
+    most + if feed.opaque { graveyard_reach(cx, player) } else { feed.graveyard }
+}
+
+/// How many cards `player` owns outside their library and graveyard (`cards_represented`): what a mana ability whose effect
+/// may do anything (`ManaFeed::opaque`) could put into that graveyard.
+fn graveyard_reach(cx: &Cx, player: PlayerId) -> u32 {
+    let zones = [Zone::hand(player), Zone::exile(player), Zone::BATTLEFIELD, Zone::PHASED_OUT, Zone::STACK, Zone::COMMAND];
+    zones.iter().flat_map(|&zone| cx.s().zone(zone).iter().copied()).map(|id| cards_represented(cx, player, id).0).sum()
+}
+
 /// Whether some X could pay a measured cost: X may be 0 for a count (CR 107.3a), but a mana value or a total of X needs an
 /// object to take.
 fn measured_payable(measure: CostMeasure, values: &[u32]) -> bool {
@@ -16951,7 +16978,10 @@ fn activate(
     // A cost sized by X (`VariableCost::TapX`, `Measured`): the most X may be announced as, what its candidates could pay.
     let sized = match whole.variable {
         Some(variable @ VariableCost::TapX(filter)) => Some((variable, tap_x_candidates(cx, source, player, filter, whole.tap, by).len() as u32)),
-        Some(variable @ VariableCost::Measured(measured)) => Some((variable, measured_most(measured.measure, &mana_values(cx, &measured_candidates(cx, source, player, measured, paid, by))))),
+        Some(variable @ VariableCost::Measured(measured)) => {
+            let most = measured_most(measured.measure, &mana_values(cx, &measured_candidates(cx, source, player, measured, paid, by)));
+            Some((variable, measured_most_fed(cx, player, measured, most, !mana.is_zero() || mana.x > 0)))
+        }
         _ => None,
     };
     // An X the text defines is not announced (CR 107.3c): it is determined with the total cost, below.

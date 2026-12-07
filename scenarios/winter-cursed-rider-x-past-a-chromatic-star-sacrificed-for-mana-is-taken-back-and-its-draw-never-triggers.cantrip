@@ -1,0 +1,76 @@
+# Winter, Cursed Rider's X = 3 announced with one artifact card in Bot1's graveyard (a Mishra's Bauble), a Chromatic Star
+# and a Lotus Petal that could be sacrificed for mana (CR 601.2b by way of 602.2b, 601.2g). Bot1 sacrifices the Star and
+# taps an Island for the rest: two artifact cards can't be three (CR 118.3, 601.2h), and the activation is taken back
+# whole (CR 733.1) - the Star back on the battlefield and its "draw a card" never triggered (no abilities trigger as a
+# result of an undone action), the Island and Winter untapped, the pool {U}{U}{B} again. Then the Star and the Petal are
+# both sacrificed, and the three are exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Winter, Cursed Rider
+Mishra's Bauble
+Chromatic Star
+Lotus Petal
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Winter, Cursed Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mishra's Bauble.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chromatic Star.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Winter, Cursed Rider.Activate(Ability: Exhaust; X: 3)
+Bot1.Battlefield.Chromatic Star.Activate(Color: Black)
+Bot1.Battlefield.Island#2.Activate
+? Stack.Count = 0
+? Exile.Count = 0
+? Bot1.Graveyard = Mishra's Bauble
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield.Chromatic Star.Tapped = false
+? Bot1.Battlefield.Lotus Petal.Tapped = false
+? Bot1.Battlefield.Island#2.Tapped = false
+? Bot1.Battlefield.Winter, Cursed Rider.Tapped = false
+? Bot1.Mana = {U}{U}{B}
+Bot1.Battlefield.Winter, Cursed Rider.Activate(Ability: Exhaust; X: 3)
+Bot1.Battlefield.Chromatic Star.Activate(Color: Black)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Choose(Mishra's Bauble; Chromatic Star; Lotus Petal)
+? Stack = Chromatic Star; Winter, Cursed Rider
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mishra's Bauble; Chromatic Star; Lotus Petal
+Bot1.Battlefield.Island#2.Tapped = false
+Bot1.Hand.Count = 2

@@ -1,0 +1,60 @@
+# A Chromatic Star sacrificed for mana while Winter, Cursed Rider's cost is paid (CR 601.2g) is an artifact card in the
+# graveyard when the cards are exiled (CR 601.2h), so with one Mishra's Bauble there X = 2 (announced first, CR 601.2b by
+# way of 602.2b) exiles the Bauble and the Star. The Star's "When this artifact is put into a graveyard from the
+# battlefield, draw a card" waits until a player would receive priority (CR 603.3), after the ability is activated
+# (CR 602.2), so it goes on the stack above Winter's ability and resolves first.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Winter, Cursed Rider
+Mishra's Bauble
+Chromatic Star
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Winter, Cursed Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mishra's Bauble.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chromatic Star.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Winter, Cursed Rider.Activate(Ability: Exhaust; X: 2)
+Bot1.Battlefield.Chromatic Star.Activate(Color: Black)
+Bot1.Battlefield.Island#2.Activate
+Bot1.Choose(Mishra's Bauble; Chromatic Star)
+? Stack = Chromatic Star; Winter, Cursed Rider
+? Exile = Mishra's Bauble; Chromatic Star
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Winter, Cursed Rider
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mishra's Bauble; Chromatic Star
+Bot1.Hand.Count = 3

@@ -389,6 +389,32 @@ static ABILITY_EXILING_X_FROM_GRAVEYARD: CardDef = CardDef {
     abilities: &[ability(measured(CostTake::ExileFromGraveyard, CostMeasure::Count, is_creature), gain_x, "Exile X creature cards from your graveyard: You gain X life.")],
     ..CardDef::BLANK
 };
+/// "{1}, Exile X creature cards from your graveyard: You gain X life.": a mana payment, so mana abilities while it is paid.
+static ABILITY_EXILING_X_WITH_MANA: CardDef = CardDef {
+    name: "Cost Test Exile X With Mana", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(cost("{1}").and(measured(CostTake::ExileFromGraveyard, CostMeasure::Count, is_creature)), gain_x, "{1}, Exile X creature cards from your graveyard: You gain X life.")],
+    ..CardDef::BLANK
+};
+/// "{X}, Exile X creature cards from your graveyard: You gain X life.": a mana payment only by its {X}.
+static ABILITY_EXILING_X_PAYING_X: CardDef = CardDef {
+    name: "Cost Test Exile X Paying X", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(Cost { mana: ManaCost { x: 1, ..ManaCost::ZERO }, ..measured(CostTake::ExileFromGraveyard, CostMeasure::Count, is_creature) }, gain_x, "{X}, Exile X creature cards from your graveyard: You gain X life.")],
+    ..CardDef::BLANK
+};
+/// A creature card a mana ability sacrifices: a creature card in the graveyard once it is activated.
+static CREATURE_SACRIFICED_FOR_MANA: CardDef = CardDef {
+    name: "Cost Test Creature Sacrificed For Mana", types: TypeSet::of(&[CardType::Creature]), power: Some(1), toughness: Some(1),
+    abilities: &[mana_ability(SACRIFICE_THIS, add(Mana::G), "Sacrifice this: Add {G}.")], ..CardDef::BLANK
+};
+/// "Abilities of Cost Test Exile X cost {1} more to activate" (CR 601.2f by way of 602.2b): a mana payment added to a cost
+/// that had none.
+fn exile_x_mana_tax(q: &dyn Query, _: ObjectId, _: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    match costed {
+        Costed::Ability(source, ..) if q.chars(source).name == "Cost Test Exile X" => CostDelta::more(1),
+        _ => CostDelta::NONE,
+    }
+}
+static EXILE_X_MANA_TAX: CardDef = CardDef { name: "Cost Test Exile X Mana Tax", types: TypeSet::of(&[CardType::Enchantment]), cost_changes: &[exile_x_mana_tax], ..CardDef::BLANK };
 /// "Sacrifice a creature with mana value X: You gain X life." (Sidisi, Regent of the Mire's cost.)
 static ABILITY_SACRIFICING_MANA_VALUE_X: CardDef = CardDef {
     name: "Cost Test Sacrifice Mana Value X", types: TypeSet::of(&[CardType::Artifact]),
@@ -967,7 +993,7 @@ static EXILING_MANA: CardDef = CardDef {
 
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_SEVEN_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_DISCARDING_MANA_VALUE_X, &MEASURE_X_2, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &EXILING_MANA])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_SEVEN_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_DISCARDING_MANA_VALUE_X, &MEASURE_X_2, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &EXILING_MANA, &ABILITY_EXILING_X_WITH_MANA, &ABILITY_EXILING_X_PAYING_X, &CREATURE_SACRIFICED_FOR_MANA, &EXILE_X_MANA_TAX])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -3323,6 +3349,60 @@ fn an_abilitys_exile_x_is_not_announced_past_the_cards_there_are_and_x_of_zero_t
     resolve_all(&mut g);
     assert!(g.state.obj(card).became.is_none(), "X = 0 exiles nothing");
     assert_eq!(g.state.player(YOU).life, life);
+}
+
+/// A cost with no mana payment opens no window for mana abilities (CR 601.2g), so a creature card one of them could
+/// sacrifice is no part of the most X an exile from the graveyard may be announced as.
+#[test]
+fn an_abilitys_exile_x_with_no_mana_to_pay_counts_no_card_a_mana_ability_could_put_into_the_graveyard() {
+    let mut g = game();
+    let source = put(&mut g, &ABILITY_EXILING_X_FROM_GRAVEYARD, Zone::BATTLEFIELD);
+    put(&mut g, &MEASURE_1, Zone::graveyard(YOU));
+    put(&mut g, &CREATURE_SACRIFICED_FOR_MANA, Zone::BATTLEFIELD);
+    announce_measured(&mut g, source, (0, 1), "the number of objects you take", 0);
+}
+
+/// X is announced before the mana abilities of CR 601.2g are activated and the cards chosen after them (CR 601.2b, 601.2h
+/// by way of 602.2b): a creature card sacrificed for the cost's {1} may be one of the X.
+#[test]
+fn an_abilitys_exile_x_takes_a_card_a_mana_ability_put_into_the_graveyard_while_its_mana_was_paid() {
+    let mut g = game();
+    let source = put(&mut g, &ABILITY_EXILING_X_WITH_MANA, Zone::BATTLEFIELD);
+    let card = put(&mut g, &MEASURE_1, Zone::graveyard(YOU));
+    let creature = put(&mut g, &CREATURE_SACRIFICED_FOR_MANA, Zone::BATTLEFIELD);
+    let life = g.state.player(YOU).life;
+    let r = announce_measured(&mut g, source, (0, 2), "the number of objects you take", 2);
+    let sacrifice = option_of(&g, &r, creature).expect("the mana ability is offered while the cost is paid");
+    answer(&mut g, &r, Answer::Act(Action::of(&sacrifice)));
+    let r = next(&mut g);
+    let RequestKind::ChooseCards { purpose: Purpose::ExileToPay, .. } = &r.kind else { panic!("the cards are chosen once the mana is paid: {:?}", r.kind) };
+    let sacrificed = g.state.obj(creature).became.expect("the creature was sacrificed");
+    answer(&mut g, &r, Answer::Cards(vec![card, sacrificed]));
+    resolve_all(&mut g);
+    assert!(g.state.obj(card).became.is_some() && g.state.obj(sacrificed).became.is_some(), "both are exiled");
+    assert_eq!(g.state.player(YOU).life, life + 2);
+}
+
+/// An {X} in the cost is a mana payment (CR 601.2g), whatever X is announced: the card a mana ability could sacrifice counts.
+#[test]
+fn an_abilitys_exile_x_paid_with_x_mana_counts_a_card_a_mana_ability_could_put_into_the_graveyard() {
+    let mut g = game();
+    let source = put(&mut g, &ABILITY_EXILING_X_PAYING_X, Zone::BATTLEFIELD);
+    put(&mut g, &MEASURE_1, Zone::graveyard(YOU));
+    put(&mut g, &CREATURE_SACRIFICED_FOR_MANA, Zone::BATTLEFIELD);
+    announce_measured_x(&mut g, source, 2, 0);
+}
+
+/// A cost increase that adds mana to a cost with none makes the total include a mana payment (CR 601.2f-g by way of 602.2b):
+/// the card a mana ability could sacrifice then counts.
+#[test]
+fn an_abilitys_exile_x_a_cost_increase_adds_mana_to_counts_a_card_a_mana_ability_could_put_into_the_graveyard() {
+    let mut g = game();
+    let source = put(&mut g, &ABILITY_EXILING_X_FROM_GRAVEYARD, Zone::BATTLEFIELD);
+    put(&mut g, &MEASURE_1, Zone::graveyard(YOU));
+    put(&mut g, &CREATURE_SACRIFICED_FOR_MANA, Zone::BATTLEFIELD);
+    put(&mut g, &EXILE_X_MANA_TAX, Zone::BATTLEFIELD);
+    announce_measured(&mut g, source, (0, 2), "the number of objects you take", 0);
 }
 
 #[test]

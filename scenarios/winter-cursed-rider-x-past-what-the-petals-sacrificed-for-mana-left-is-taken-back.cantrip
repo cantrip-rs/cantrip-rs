@@ -1,0 +1,65 @@
+# Winter, Cursed Rider's X counts what the mana abilities activated while its cost is paid could put into the graveyard
+# (CR 601.2b by way of 602.2b, 601.2g), so X = 3 may be announced with one artifact card there (a Mishra's Bauble) and two
+# Lotus Petals that could be sacrificed for mana. Bot1, with {U}{B} in its pool, sacrifices one Petal and taps the Island
+# for the rest: the cards are chosen once the mana is paid (CR 601.2h), two artifact cards can't be three (CR 118.3), and
+# the activation is taken back whole (CR 733.1) - nothing exiled, the Petal back on the battlefield, the Island and Winter
+# untapped, the pool {U}{B} again. Then X = 3 is announced again, both Petals are sacrificed for the mana, and the Bauble
+# and the two Petals are exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Winter, Cursed Rider
+Mishra's Bauble
+Lotus Petal
+Lotus Petal
+Island
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Winter, Cursed Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mishra's Bauble.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Winter, Cursed Rider.Activate(Ability: Exhaust; X: 3)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+? Stack.Count = 0
+? Exile.Count = 0
+? Bot1.Graveyard = Mishra's Bauble
+? Bot1.Battlefield = Island; Lotus Petal; Lotus Petal; Mox Jet; Mox Sapphire; Winter, Cursed Rider
+? Bot1.Battlefield.Island.Tapped = false
+? Bot1.Battlefield.Winter, Cursed Rider.Tapped = false
+? Bot1.Mana = {U}{B}
+Bot1.Battlefield.Winter, Cursed Rider.Activate(Ability: Exhaust; X: 3)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Choose(Mishra's Bauble; Lotus Petal; Lotus Petal)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mishra's Bauble; Lotus Petal; Lotus Petal
+Bot1.Battlefield.Island.Tapped = false

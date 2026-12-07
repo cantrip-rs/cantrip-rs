@@ -1,0 +1,58 @@
+# Winter, Cursed Rider's X is announced before the mana abilities that pay it are activated (CR 601.2b by way of 602.2b,
+# 601.2g), so the most it may be counts what they could put into the graveyard first. An Underground River's colored mana
+# ability does more than add mana (it deals 1 damage to its controller), which the engine does not work out ahead, so its
+# presence lets X = 2 be announced with one artifact card in Bot1's graveyard (a Mishra's Bauble). Paid with the River's
+# {B} - which puts nothing there - the cost can't exile two cards (CR 118.3, 601.2h), and the activation is taken back
+# whole (CR 733.1): the River untapped, Bot1's life 20 again, the pool {U}{U}{B}, nothing exiled. X = 1 then exiles the
+# Bauble, and the River's damage stands.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Winter, Cursed Rider
+Mishra's Bauble
+Island
+Underground River
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Winter, Cursed Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mishra's Bauble.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Underground River.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Winter, Cursed Rider.Activate(Ability: Exhaust; X: 2)
+Bot1.Battlefield.Underground River.Activate(Ability: {U} or {B}; Color: Black)
+? Stack.Count = 0
+? Exile.Count = 0
+? Bot1.Graveyard = Mishra's Bauble
+? Bot1.Battlefield.Underground River.Tapped = false
+? Bot1.Battlefield.Winter, Cursed Rider.Tapped = false
+? Bot1.Life = 20
+? Bot1.Mana = {U}{U}{B}
+Bot1.Battlefield.Winter, Cursed Rider.Activate(Ability: Exhaust; X: 1)
+Bot1.Battlefield.Underground River.Activate(Ability: {U} or {B}; Color: Black)
+Bot1.Choose(Mishra's Bauble)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mishra's Bauble
+Bot1.Life = 19

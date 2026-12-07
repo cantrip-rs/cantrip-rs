@@ -1,0 +1,54 @@
+# Winter, Cursed Rider's "{2}{U}{B}, {T}, Exile X artifact cards from your graveyard" announces X before the mana abilities
+# that pay it are activated (CR 601.2b by way of 602.2b, 601.2g), and the cards are exiled after them (CR 601.2h): a Lotus
+# Petal sacrificed for the cost's last mana is an artifact card in the graveyard by then, so it may be one of the X.
+# Bot1 has one artifact card in its graveyard (a Mishra's Bauble), an untapped Lotus Petal and {U}{B}{U} in its pool:
+# X = 2 is announced (X = 3 is refused: the Bauble and the Petal make two), the Petal is sacrificed for {B} while the cost
+# is paid, and the Bauble and the Petal are both exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Winter, Cursed Rider
+Mishra's Bauble
+Lotus Petal
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Winter, Cursed Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mishra's Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mishra's Bauble.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+? Bot1.Graveyard = Mishra's Bauble
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Winter, Cursed Rider.Activate(Ability: Exhaust; X: 2)
+! Bot1.Battlefield.Winter, Cursed Rider.Activate(Ability: Exhaust; X: 3)
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Choose(Mishra's Bauble; Lotus Petal)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mishra's Bauble; Lotus Petal
+Bot1.Graveyard.Count = 0
