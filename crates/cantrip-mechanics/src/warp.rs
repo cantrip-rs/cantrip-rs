@@ -3,9 +3,10 @@
 //!
 //! A card with warp lists `way(cost, text)` as its only alternative cost, `EXILE` among its `delayed` abilities as the
 //! first, and `RIDERS` as its `end_step_riders`: the way casts it, and the core creates the delayed ability without
-//! the stack as the spell is cast for it (CR 608.3g, 603.7a), about the permanent the spell becomes. A permanent that
+//! the stack as the spell is cast for it (CR 608.3g, 603.7a), about the permanent the spell becomes - and again for each copy
+//! of the spell, which has the warp cost paid too (CR 707.10), about the token the copy becomes. A permanent that
 //! gives warp lists `granted(cost)` among its granted ways and `EXILE` as its first `delayed` ability (Tannuk, Steadfast
-//! Second).
+//! Second); a copy of a spell cast for a warp so given does not have that warp (CR 707.2, 400.7g) and its token stays.
 
 use cantrip_api::*;
 

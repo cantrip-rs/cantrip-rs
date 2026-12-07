@@ -1,0 +1,53 @@
+# Hill Giant cast for the warp {2}{R} Tannuk, Steadfast Second gives it, under Reflections of Littjara (Giant chosen). The spell
+# keeps the warp Tannuk gave the card in hand (CR 400.7g), and with it "if this spell's warp cost was paid, exile the permanent
+# this spell becomes at the beginning of the next end step" (CR 702.185a, 608.3g). The copy copies the alternative cost paid for
+# the original (CR 707.10) but only the copiable values, the printed text, and not abilities an effect grants (CR 707.2): it has
+# no warp, so nothing exiles the token it becomes (CR 707.10f). At the end step the card is exiled and the token stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Tannuk, Steadfast Second
+Sol Ring
+Mox Sapphire
+Reflections of Littjara
+Hill Giant
+Mountain x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tannuk, Steadfast Second.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Giant)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Hill Giant.Cast(Ability: Warp)
+[T5 Bot1.Main2]
+? Bot1.Battlefield = Hill Giant; Hill Giant; Mox Ruby; Mox Ruby; Mox Ruby; Mox Sapphire; Reflections of Littjara; Sol Ring; Tannuk, Steadfast Second
+? Delayed.Count = 1
+[T5 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Mox Ruby; Mox Ruby; Mox Ruby; Mox Sapphire; Reflections of Littjara; Sol Ring; Tannuk, Steadfast Second
+Exile = Hill Giant
+Delayed.Count = 0
+Stack.Count = 0

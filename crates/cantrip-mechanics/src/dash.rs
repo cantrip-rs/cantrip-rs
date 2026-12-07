@@ -5,7 +5,8 @@
 //! A card with dash lists `way(cost, text)` as its only alternative cost, `RIDERS` as its `end_step_riders`, `RETURN`
 //! among its `delayed` abilities as the first, and `HASTE` among its `statics`: the way casts it, and the core creates
 //! the delayed ability without the stack as the spell is cast for it (CR 608.3g, 603.7a), about the permanent the
-//! spell becomes.
+//! spell becomes - and again for each copy of the spell, which has the dash cost paid too (CR 707.10), about the token the
+//! copy becomes.
 
 use cantrip_api::*;
 

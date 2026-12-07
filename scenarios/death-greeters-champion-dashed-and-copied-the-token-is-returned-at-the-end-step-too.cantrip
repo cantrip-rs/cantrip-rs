@@ -1,0 +1,44 @@
+# Death-Greeter's Champion cast for its dash cost {3}{R} under Reflections of Littjara (Warrior chosen). The copy has the spell's
+# abilities and the alternative cost paid for it (CR 707.10), so "if this spell's dash cost was paid, return the permanent this
+# spell becomes to its owner's hand at the beginning of the next end step" (CR 702.109a) is the copy's too, its delayed ability
+# created about the token the copy becomes (CR 608.3g, 707.10f). At the end step both Champions leave the battlefield: the card
+# to Bot1's hand, the token to its owner's hand, where it ceases to exist (CR 111.7, 704.5d).
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Black Lotus
+Mox Ruby
+Reflections of Littjara
+Death-Greeter's Champion
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Warrior)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Death-Greeter's Champion.Cast(Ability: Dash)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Death-Greeter's Champion; Death-Greeter's Champion; Mox Ruby; Mox Sapphire; Reflections of Littjara; Sol Ring
+? Delayed.Count = 2
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Reflections of Littjara; Sol Ring
+Bot1.Hand = Death-Greeter's Champion; Island; Island
+Delayed.Count = 0
+Stack.Count = 0

@@ -1,0 +1,39 @@
+# Mulldrifter cast for its evoke cost {2}{U} under Reflections of Littjara (Elemental chosen). The copy copies the alternative cost
+# paid for the original (CR 707.10), so the token it becomes (CR 707.10f) is a permanent whose evoke cost was paid: "when this
+# permanent enters, if its evoke cost was paid, its controller sacrifices it" (CR 702.74a) triggers for it as for the card. Each
+# Mulldrifter draws two cards and each is sacrificed: the card to the graveyard, the token gone (CR 111.7, 704.5d).
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Black Lotus
+Mox Ruby
+Reflections of Littjara
+Mulldrifter
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reflections of Littjara.Cast
+Bot1.Modes(Elemental)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mulldrifter.Cast(Ability: Evoke)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Reflections of Littjara; Sol Ring
+Bot1.Graveyard = Mulldrifter; Black Lotus
+Bot1.Hand.Count = 6
+Stack.Count = 0
