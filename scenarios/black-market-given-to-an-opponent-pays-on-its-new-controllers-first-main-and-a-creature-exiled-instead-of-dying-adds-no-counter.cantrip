@@ -1,0 +1,89 @@
+# Black Market: a creature exiled instead of dying does not die and adds no counter (CR 700.4, 614.1a), and "your first main
+# phase" is the first main phase of the Market's controller at the time (CR 109.5, 505.1a). Bot1's Leyline of the Void, begun
+# in play, exiles Bot2's cards that would go to its graveyard. T3: Bot1's Pyroclasm kills both Ornithopters at once - Bot1's
+# dies (one counter), Bot2's is exiled instead (none). T5: Bot1's first main phase adds {B}, which pays for Harmless Offering,
+# giving the Market to Bot2. T6: Bot2's first main phase adds {B} to Bot2's pool, which empties as the phase ends (CR 106.4, 500.5).
+# T7: Bot1's first main phase adds nothing.
+
+[Bot1 Deck]
+Leyline of the Void
+Mox Jet
+Mox Ruby
+Mox Pearl
+Black Lotus
+Black Market
+Ornithopter
+Pyroclasm
+Harmless Offering
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Island x6
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Market.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+? Bot1.Graveyard = Ornithopter; Pyroclasm; Black Lotus
+? Bot1.Battlefield.Black Market.Counters.Charge = 1
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Black Market)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Black Market.Counters.Charge = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {B}
+? Bot1.Mana =
+[T6 Bot2.BeginCombat]
+? Bot2.Mana =
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Black Market.Counters.Charge = 1
+Bot1.Battlefield.Black Market = (absent)
+Bot2.Graveyard.Count = 0

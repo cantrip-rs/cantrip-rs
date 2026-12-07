@@ -1,0 +1,6 @@
+{
+  "name": "Black Market",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature dies, put a charge counter on this enchantment.\nAt the beginning of your first main phase, add {B} for each charge counter on this enchantment."
+}

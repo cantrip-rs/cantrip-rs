@@ -1,0 +1,122 @@
+# Black Market: every creature that dies adds a charge counter, whoever controls it, and each one dying at once counts
+# (CR 700.4, 603.6c); at the beginning of its controller's first main phase it adds {B} per counter (CR 106.4).
+# T1: five Moxen make five mana with a single {B}, so {3}{B}{B} is refused (Mana: short). T3: Black Lotus {B}{B}{B} plus
+# Mox Jet and Mox Pearl pay exactly five, leaving the pool empty. T6: Bot2's Flame Slash kills Bot1's Ornithopter (one
+# counter) on T6; T5's first main phase, with no counter yet, pays nothing, and T7's pays {B}. T7: Pyroclasm kills Bot1's
+# second Ornithopter and both of Bot2's at once (three more counters, four in all), and T9 pays {B}{B}{B}{B}. Bot2's own
+# first main phase (T8, four counters on the Market) pays Bot1 nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Black Market
+Black Lotus
+Ornithopter
+Ornithopter
+Pyroclasm
+Forest x12
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Ornithopter
+Flame Slash
+Mountain x4
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Black Market.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Market.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Market.Counters.Charge = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Black Market.Counters.Charge = 1
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Market.Counters.Charge = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Market.Counters.Charge = 4
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}{B}{B}
+
+[Expect]
+Bot1.Battlefield.Black Market.Types = Enchantment
+Bot1.Battlefield.Black Market.Subtypes = (absent)
+Bot1.Battlefield.Black Market.Supertypes = (absent)
+Bot1.Battlefield.Black Market.Colors = Black
+Bot1.Battlefield.Black Market.Power = (absent)
+Bot1.Battlefield.Black Market.Toughness = (absent)
+Bot1.Battlefield.Black Market.Counters.Charge = 4
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Ornithopter = (absent)
