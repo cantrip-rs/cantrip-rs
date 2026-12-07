@@ -1,0 +1,54 @@
+# Tamiyo, Field Researcher costs {1}{G}{W}{U} (CR 202.1a, 601.2f-h): four mana in the pool with one of its colors missing does not
+# cast her. Turn 1 the pool is {R}{B}{W}{U} with Mox Emerald still in hand: no green. Turn 3, Mox Pearl tapped in the upkeep, the
+# pool is {R}{B}{G}{U}: no white. Turn 5, Mox Sapphire and the Island tapped in the upkeep, the pool is {R}{B}{G}{W}: no blue.
+# Each refusal holds only if she would be cast with the mana to spare; the cast with every color is in her other scenarios.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Tamiyo, Field Researcher
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{B}{R}
+! Bot1.Hand.Tamiyo, Field Researcher.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{B}{R}{G}
+! Bot1.Hand.Tamiyo, Field Researcher.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}{R}{G}
+! Bot1.Hand.Tamiyo, Field Researcher.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Tamiyo, Field Researcher = (absent)

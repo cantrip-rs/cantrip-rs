@@ -1,0 +1,92 @@
+# Elvish Mystic, a third creature, shows "up to two": choosing all three is refused. Staunch Shieldmate and Elvish Mystic both block
+# the Lions, which divide their 2 damage between them: that is still one trigger for the Lions (CR 603.2c, 510.2: one damage step).
+# Tamiyo, Field Researcher's +1 (CR 603.7b-e): "Choose up to two target creatures. Until your next turn, whenever either
+# of those creatures deals combat damage, you draw a card." Turn 1 she comes down (loyalty 4) and +1 chooses nobody (up to two:
+# none; loyalty 5). Turn 3 she chooses Bot1's Staunch Shieldmate and Bot2's Savannah Lions (6): on turn 4 the Lions attack, Staunch Shieldmate blocks and
+# both deal combat damage in one step - two triggers, two draws for Bot1 (the ruling), though one creature is the opponent's and
+# the Lions die in that same step. Turn 5 begins Bot1's next turn: the effect has ended, so Staunch Shieldmate's combat damage to Bot2 on
+# turn 5 draws nothing. Bot1's library: 21 at the start, a draw on turns 3 and 5, two from Tamiyo on turn 4 = 17; Bot2's, two
+# draw steps of its own, 18.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Tamiyo, Field Researcher
+Staunch Shieldmate
+Island
+Elvish Mystic
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tamiyo, Field Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Tamiyo, Field Researcher.Counters.Loyalty = 4
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Field Researcher.Counters.Loyalty = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Staunch Shieldmate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: +1)
+! Bot1.Target(Bot1.Battlefield.Staunch Shieldmate; Bot1.Battlefield.Elvish Mystic; Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot1.Battlefield.Staunch Shieldmate; Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Field Researcher.Counters.Loyalty = 6
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Pass
+Bot1.Block(Staunch Shieldmate > Savannah Lions; Elvish Mystic > Savannah Lions)
+Bot2.AssignDamage(Savannah Lions > Elvish Mystic: 1; Savannah Lions > Staunch Shieldmate: 1)
+[T4 Bot2.CombatDamage]
+Bot1.Triggers(Tamiyo, Field Researcher; Tamiyo, Field Researcher)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Library.Count = 18
+? Bot2.Battlefield.Savannah Lions = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Staunch Shieldmate > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 17
+Bot2.Library.Count = 18
+Bot2.Life = 19

@@ -1,0 +1,97 @@
+# Tamiyo, Field Researcher's -7 (CR 114.2, 118.9, 107.3b): "Draw three cards. You get an emblem with 'You may cast spells from your
+# hand without paying their mana costs.'" She starts at 4 and +1 on turns 1, 3 and 5 makes 7 (-7 is refused at 6). On turn 7 every
+# source Bot1 has is tapped in the upkeep, so the main phase has no mana and an empty pool; -7 draws three (she is gone, 0
+# loyalty) and the emblem outlives her: Lightning Bolt and Think
+# Twice are cast from hand for nothing, the pool empty after each, but not at instant speed: the emblem gives no flash (Walking Ballista is refused on Bot2's turn 8, and on turn 9 cast free from hand, X is 0, so it enters with no counters and dies). Think Twice's flashback, cast from the graveyard, is not from
+# the hand and still costs mana, as does a Bonecrusher Giant cast from exile after its Adventure, Stomp, was cast free from hand. Bot2, whose hand holds a Lightning Bolt, has no emblem and no land: it cannot cast it.
+# Bot1's library: 24 at the start, draws on turns 3, 5, 7 and 9, three from -7, one from Think Twice = 16.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Tamiyo, Field Researcher
+Lightning Bolt
+Island
+Walking Ballista
+Think Twice
+Island
+Bonecrusher Giant
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Plains x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tamiyo, Field Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: Draw three cards)
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Field Researcher.Counters.Loyalty = 7
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T7 Bot1.Main1]
+? Bot1.Mana =
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: Draw three cards)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+? Bot1.Battlefield.Tamiyo, Field Researcher = (absent)
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Mana =
+Bot1.Hand.Think Twice.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Bonecrusher Giant.Cast(Bot2; Ability: Adventure)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+? Bot1.Mana =
+! Bot1.Exile.Bonecrusher Giant.Cast(Mana: short)
+! Bot1.Graveyard.Think Twice.Cast(Ability: Without paying)
+! Bot1.Graveyard.Think Twice.Cast(Ability: Flashback; Mana: short)
+[T8 Bot2.Upkeep]
+! Bot1.Hand.Walking Ballista.Cast(Ability: Without paying)
+[T8 Bot2.Main1]
+! Bot2.Hand.Lightning Bolt.Cast(Bot1; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Walking Ballista.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard = Walking Ballista; Think Twice; Lightning Bolt; Tamiyo, Field Researcher
+
+[Expect]
+Bot1.Library.Count = 16
+Bot1.Life = 20

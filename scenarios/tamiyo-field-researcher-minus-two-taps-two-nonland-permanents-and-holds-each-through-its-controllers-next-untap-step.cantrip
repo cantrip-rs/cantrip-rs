@@ -1,0 +1,74 @@
+# Tamiyo, Field Researcher's -2 (CR 701.26a, 502.3, 611.2a): "Tap up to two target nonland permanents. They don't untap during
+# their controller's next untap step." Turn 1 she comes down (4) and +1 (5). Turn 3, with Mox Pearl already tapped for mana, -2
+# chooses it (Bot1's, already tapped) and Bot2's Savannah Lions (an opponent's, untapped): lands are not legal targets, the Lions
+# become tapped (loyalty 3), and each stays tapped through its own controller's next untap step - the Lions' on turn 4 (not Bot1's
+# turn 5), the Mox's on turn 5 (not Bot2's turn 4) - and untaps at the one after. Turn 5 a second -2 with a single target (up to
+# two: fewer than the most), Mox Emerald, which stays tapped on turn 7 and untaps on turn 9 (loyalty 1).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Tamiyo, Field Researcher
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tamiyo, Field Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: Tap up to two)
+! Bot1.Target(Bot1.Battlefield.Island#1; Bot2.Battlefield.Plains)
+! Bot1.Target(Bot2.Battlefield.Savannah Lions; Bot1.Battlefield.Mox Pearl; Bot1.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Savannah Lions; Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Field Researcher.Counters.Loyalty = 3
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: Tap up to two)
+Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Field Researcher.Counters.Loyalty = 1
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Savannah Lions.Tapped = false
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Tamiyo, Field Researcher.Counters.Loyalty = 1

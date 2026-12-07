@@ -1,0 +1,48 @@
+# Tamiyo, Field Researcher's +1 (CR 603.7b, 702.4b, 510.4): "whenever either of those creatures deals combat damage, you draw a
+# card" triggers in each combat damage step the creature deals damage in. Turn 1 Bot1 casts Fencing Ace (double strike) and Tamiyo;
+# turn 3 her +1 chooses the Ace (loyalty 5) and the Ace attacks unblocked: it deals 1 in the first-strike damage step and 1 in the
+# regular one, so Bot1 draws twice (library 20 - turn 3's draw - two = 17) and Bot2 is at 18.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Fencing Ace
+Tamiyo, Field Researcher
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Fencing Ace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tamiyo, Field Researcher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tamiyo, Field Researcher.Activate(Ability: +1)
+Bot1.Target(Bot1.Battlefield.Fencing Ace)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tamiyo, Field Researcher.Counters.Loyalty = 5
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fencing Ace > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Library.Count = 17
+Bot2.Life = 18
