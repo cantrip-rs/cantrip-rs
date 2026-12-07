@@ -470,13 +470,14 @@ fn player_of(bot: i32) -> PlayerId {
     PlayerId((bot - 1) as u8)
 }
 
-/// A refusal of a kind of question, written bare (`! Bot1.Accept`, `! Bot1.Choose`, a bare `! Bot1.Target` or `! Bot2.Block`):
-/// the player is not asked that kind of question before their next priority.
+/// A refusal of a kind of question, written bare (`! Bot1.Accept`, `! Bot1.Choose`, `! Bot1.Search`, a bare `! Bot1.Target` or
+/// `! Bot2.Block`): the player is not asked that kind of question before their next priority. `! Bot1.Search()` and
+/// `! Bot1.Search(Plains)` are refusals of answers to the next search instead.
 fn bare_refusal(action: &ActionStep) -> bool {
     (action.verb.is_question()
         && !(matches!(action.verb, ScriptVerb::Choose | ScriptVerb::ChoosePlayer | ScriptVerb::Colors | ScriptVerb::Name | ScriptVerb::Number)
             && action.positional().next().is_some())
-        && !(matches!(action.verb, ScriptVerb::Choose) && action.text.contains('('))
+        && !(matches!(action.verb, ScriptVerb::Choose | ScriptVerb::Search) && action.text.contains('('))
         && !(matches!(action.verb, ScriptVerb::Arrange) && !action.raw_arguments.trim().is_empty()))
         || (matches!(action.verb, ScriptVerb::Target | ScriptVerb::Modes | ScriptVerb::Block | ScriptVerb::Attack | ScriptVerb::Replace)
             && action.positional().next().is_none()
@@ -863,6 +864,7 @@ impl<'s> Run<'s> {
             // question to them holds once the stack they might have been asked about has emptied, with no such question put.
             if let Some(ScriptStep::Refused { action, .. }) = self.current()
                 && action.verb.is_question()
+                && (action.verb != ScriptVerb::Search || bare_refusal(action))
                 && self.game.state.player(player_of(action.bot)).lost
                 && stack_empty
                 && matches!(request.kind, RequestKind::Priority { .. })

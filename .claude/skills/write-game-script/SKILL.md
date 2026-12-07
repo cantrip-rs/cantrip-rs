@@ -216,8 +216,10 @@ sweeping seeds (CLAUDE.md).
   test does not apply — or it can pass for the wrong reason.
 - **Refusals that name targets or questions.** `! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Figure of Fable)` refuses only the
   option announceable with that target (how a hexproof or protection limit is proved). A bare `! Bot1.Choose` (also `Decline`,
-  `Colors`, `Name`, `Arrange`, `ChoosePlayer`, `Modes`, `Target`) fails if that question is asked before the player's next priority
-  (or the question the next line answers). It also fails as "proves nothing" unless something since the line above it could
+  `Colors`, `Name`, `Arrange`, `ChoosePlayer`, `Modes`, `Target`, `Search`) fails if that question is asked before the player's next
+  priority (or the question the next line answers). A bare `! Bot1.Search` after the last `Bot1.Search(..)` a resolution should
+  ask shows no further search was asked - an unscripted search finds nothing, so a search too many is otherwise invisible;
+  `! Bot1.Search()` (parentheses) is instead the refusal of finding nothing at the next search. It also fails as "proves nothing" unless something since the line above it could
   have asked it (scenarios/README.md, "Refusals"): for `Accept`, `Choose` and the like, something left the stack or resolved,
   a step ended, or a spell or ability was cast or activated - not a priority reached with the trigger that would ask still on
   the stack. Right after a step header or an `Attack`/`Block` line, write `Bot1.Pass` (and the opponent's `Bot2.Pass` when the

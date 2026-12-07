@@ -259,7 +259,7 @@ pub enum ScriptVerb {
 
 impl ScriptVerb {
     /// The verbs whose refusal, written bare (`! Bot1.Choose`), says that kind of question must not be asked of the player before
-    /// their next priority: `Accept` is any "you may", the others the question they answer.
+    /// their next priority: `Accept` is any "you may", the others the question they answer (`Search`, a library search).
     pub fn is_question(self) -> bool {
         matches!(
             self,
@@ -272,6 +272,7 @@ impl ScriptVerb {
                 | ScriptVerb::Name
                 | ScriptVerb::Arrange
                 | ScriptVerb::ChoosePlayer
+                | ScriptVerb::Search
         )
     }
 

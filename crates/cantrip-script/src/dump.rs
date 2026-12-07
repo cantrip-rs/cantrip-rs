@@ -462,6 +462,7 @@ impl StateDump {
             d.set(format!("{b}.Life"), player.life);
             d.set(format!("{b}.Poison"), player.poison());
             d.set(format!("{b}.Shuffles"), game.history().count(EventQuery::kind(EventMask::SHUFFLED).player(p)));
+            d.set(format!("{b}.Searches"), game.history().count(EventQuery::kind(EventMask::SEARCHED).player(p)));
             if player.lost {
                 d.set(format!("{b}.Status"), "Lost");
             }
@@ -1226,7 +1227,7 @@ const GAME_KEYS: &[&str] = &[
 /// The keys the dump writes of a player, after `BotN.`.
 const PLAYER_KEYS: &[&str] = &[
     "Life", "Poison", "Energy", "Experience", "Status", "CantWin", "MayLookAtLibraryTop", "LostTo", "Mana", "ManaFrom", "LandsPlayed", "CitysBlessing",
-    "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "RingTempted", "TurnsToSkip", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "DiceRolled", "Shuffles",
+    "Exertions", "Taps", "EnduringStory", "Speed", "Dungeon", "DungeonsCompleted", "RingTempted", "TurnsToSkip", "ControlledBy", "NextTurnControlledBy", "Looked", "Surveilled", "DiceRolled", "Shuffles", "Searches",
     "Sees", "Hand", "Revealed", "Crimes", "Chose", "Library", "Library.Top", "Companion", "Sideboard", "Graveyard", "Emblems", "Emblems.MadeBy", "Emblems.ExiledWithMakers", "Command", "Commanders", "CommanderColorIdentity", "Battlefield", "PhasedOut",
 ];
 

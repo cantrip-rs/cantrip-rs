@@ -1,6 +1,7 @@
 //! `! BotN.Search()`: finding nothing is an answer the search must refuse. "Search your library for a card" has no quality
 //! to fail at, so it takes one while the library has any; "a creature card" may always find nothing (CR 701.23b), so the
-//! refusal of finding nothing fails there.
+//! refusal of finding nothing fails there. `! BotN.Search`, bare: the player is asked no library search before their next
+//! priority.
 use std::sync::OnceLock;
 
 use cantrip_api::Game as Rules;
@@ -30,6 +31,17 @@ static TUTOR: CardDef = CardDef {
     ..CardDef::BLANK
 };
 static CREATURE_TUTOR: CardDef = CardDef { name: "Probe Creature Tutor", spell: spell(&[], creature_card), ..TUTOR };
+
+/// "Search your library for a card, put that card into your hand, then shuffle. Search your library for a card, put that card
+/// into your hand, then shuffle.": two searches, each asked.
+fn two_cards(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
+    find_to_hand(g, item.controller, item.object, select::CARD, false)?;
+    g.shuffle(item.controller);
+    find_to_hand(g, item.controller, item.object, select::CARD, false)?;
+    g.shuffle(item.controller);
+    Ok(())
+}
+static TWICE_TUTOR: CardDef = CardDef { name: "Probe Twice Tutor", spell: spell(&[], two_cards), ..TUTOR };
 static BEAR: CardDef = CardDef {
     name: "Probe Bear",
     oracle: true,
@@ -44,10 +56,16 @@ static FILLER: CardDef = CardDef { name: "Search Filler", oracle: true, types: T
 /// `tutor` cast from an opening hand, with Probe Bear among the library's cards, `refusal` said of its search, and the Bear
 /// found.
 fn play(tutor: &str, refusal: &str) -> Result<(), ScriptFailure> {
+    play_around(tutor, refusal, "", 7)
+}
+
+/// `play`, with `after` written after the line that finds the Bear, and `hand` the cards in the hand at the end.
+fn play_around(tutor: &str, refusal: &str, after: &str, hand: u32) -> Result<(), ScriptFailure> {
     static TABLE: OnceLock<CardTable> = OnceLock::new();
-    let table = TABLE.get_or_init(|| CardTable::new([&TUTOR, &CREATURE_TUTOR, &BEAR, &FILLER]));
+    let table = TABLE.get_or_init(|| CardTable::new([&TUTOR, &CREATURE_TUTOR, &TWICE_TUTOR, &BEAR, &FILLER]));
+    let library = 19 - hand;
     let text = format!(
-        "[Bot1 Deck]\n{tutor}\nSearch Filler x6\nProbe Bear\nSearch Filler x12\n\n[Bot2 Deck]\nSearch Filler x20\n\n[Actions]\nBot1.Hand.{tutor}.Cast\nBot1.Pass\nBot2.Pass\n{refusal}\nBot1.Search(Probe Bear)\n[T1 Bot1.Main2]\n\n[Expect]\nBot1.Hand.Count = 7\nBot1.Library.Count = 12\n"
+        "[Bot1 Deck]\n{tutor}\nSearch Filler x6\nProbe Bear\nSearch Filler x12\n\n[Bot2 Deck]\nSearch Filler x20\n\n[Actions]\nBot1.Hand.{tutor}.Cast\nBot1.Pass\nBot2.Pass\n{refusal}\nBot1.Search(Probe Bear)\n{after}\n[T1 Bot1.Main2]\n\n[Expect]\nBot1.Hand.Count = {hand}\nBot1.Library.Count = {library}\n"
     );
     run_on(&GameScript::parse(&text, "search-refusal").unwrap(), table).map(|_| ())
 }
@@ -61,4 +79,25 @@ fn a_search_for_a_card_refuses_finding_nothing() {
 fn a_search_for_a_card_with_a_quality_may_find_nothing() {
     let failure = play("Probe Creature Tutor", "! Bot1.Search()").expect_err("finding nothing is allowed (CR 701.23b)");
     assert!(failure.message.contains("must not be an answer the search accepts"), "{}", failure.report);
+}
+
+/// `! Bot1.Search`, bare: the player is asked no library search before their next priority. After the tutor's one search it
+/// holds; written where the search is still to come it fails, whatever the search may find - it is no refusal of finding
+/// nothing, which `! Bot1.Search()` is.
+#[test]
+fn a_bare_search_refusal_holds_when_no_further_search_is_asked() {
+    play_around("Probe Tutor", "", "! Bot1.Search", 7).unwrap();
+}
+
+#[test]
+fn a_bare_search_refusal_fails_when_a_search_is_asked() {
+    let failure = play("Probe Tutor", "! Bot1.Search").expect_err("the tutor asks a search");
+    assert!(failure.message.contains("but the player was asked that question"), "{}", failure.report);
+}
+
+#[test]
+fn a_bare_search_refusal_fails_when_the_resolution_asks_another_search() {
+    play_around("Probe Twice Tutor", "", "", 8).unwrap();
+    let failure = play_around("Probe Twice Tutor", "", "! Bot1.Search", 8).expect_err("the second search is asked");
+    assert!(failure.message.contains("but the player was asked that question"), "{}", failure.report);
 }

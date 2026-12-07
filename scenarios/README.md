@@ -567,7 +567,8 @@ a quality may always find nothing (CR 701.23b), so this is the only way to show 
 is still answered by the next line, `Bot1.Search()` or another card. Several names that are all among the cards it may
 find are instead one answer, which the search's rule must refuse: `! Bot1.Search(A; B; C)` for "up to two", or two cards
 with a name in common for "with different names". `! Bot1.Search()` says finding nothing is an answer the search must
-refuse: "a card", which has no quality to fail at (CR 701.23b), takes one while the library has any.
+refuse: "a card", which has no quality to fail at (CR 701.23b), takes one while the library has any. Without parentheses,
+`! Bot1.Search` is the bare refusal below: no library search is asked of Bot1 at all.
 
 `Choose(..)` and `Search(..)` lines are answered through the question's own selection rule (docs/engine-design.md,
 "Selection rules"), as a player picks: each name is the first card of that name that may be added to the ones named before
@@ -632,6 +633,12 @@ of question before their next priority: a discard, a search result, a placement 
 empty hand, a lone candidate, nothing to reveal). Pair each with a scenario that does ask it. A bare `! Bot1.Replace` is the
 same for the order of replacement effects (CR 616.1): it fails if Bot1 is asked which of several applies first, showing that
 an effect does not apply to an event alongside another one that does.
+
+`! Bot1.Search`, bare, is the same for a library search: it fails if Bot1 is asked to search a library before their next
+priority (or before the question the line after it answers). An unscripted search finds nothing, which an effect that asks a
+search and one that asks none can leave looking alike; written after the last `Bot1.Search(..)` a resolution should ask, it
+shows no further search was asked (a "for each" that counts one player too many). It is not `! Bot1.Search()`, the refusal
+of finding nothing at the next search, nor `! Bot1.Search(Plains)`.
 
 With a player, `! Bot1.ChoosePlayer(Bot1)` is judged at that player's next player choice instead: it fails if the question
 would accept that player (Shinryu, Transcendent Rival's "choose an opponent" refuses its controller). Put it before the line
@@ -756,6 +763,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   everything; a player's view does not)
 - `BotN.Life`, `.Poison`, `.Energy`, `.Status` (`Lost`, once the player has lost the game and absent until then), `.CantWin` (`true` while an effect keeps the player from winning the game, CR 104.2b - Platinum Angel's "your opponents can't win" - absent otherwise), `.Mana` (`{U}{U}`; restricted mana after it with its restriction, `{R} (GainsHaste)`, and what of it outlasts its step after that, `{G}{G} (InstantOrSorcerySpells lasting {G})` (CR 106.4, 500.5), and mana limited to one card with that card's name, `{R} (Card Lightning Bolt)`, or `(Card none)` for a card that never was - Ice Cauldron's), `.LandsPlayed`
 - `BotN.Shuffles`, the number of times that player's library has been shuffled (CR 701.24), from the game history
+- `BotN.Searches`, the number of times that player has searched a library (CR 701.23), from the game history: a search a spell
+  or ability can't cause (CR 101.2) is not one
 - `BotN.LostTo` (`Life`, `EmptyLibrary`, `Poison`, `Effect`), how the player lost the game (CR 104.3), from the history; absent
   until they have
 - `BotN.ManaFrom` (with `.Count`), the pool's mana by the source that produced it (CR 106.3), restricted mana too and without
