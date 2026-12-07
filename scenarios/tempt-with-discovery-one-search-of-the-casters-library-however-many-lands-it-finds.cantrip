@@ -1,0 +1,46 @@
+# CR 701.23h: Bot1 searches its library for a land and, after Bot2 searches, for one more before it shuffles. That is one search, not
+# two: Bot1.Searches is 1, and Bot2's Wan Shi Tong, Librarian (an opponent searching) triggers once - one +1/+1 counter.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Tempt with Discovery
+Island x4
+Grizzly Bears
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Wan Shi Tong, Librarian
+Island x5
+Mountain
+Forest
+Island x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Wan Shi Tong, Librarian.Cast(X: 0)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tempt with Discovery.Cast
+Bot1.Search(Swamp)
+Bot2.Accept
+Bot2.Search(Forest)
+Bot1.Search(Plains)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Forest; Swamp; Plains
+Bot2.Battlefield = Wan Shi Tong, Librarian; Forest
+Bot1.Searches = 1
+Bot2.Battlefield.Wan Shi Tong, Librarian.Counters.PlusOnePlusOne = 1

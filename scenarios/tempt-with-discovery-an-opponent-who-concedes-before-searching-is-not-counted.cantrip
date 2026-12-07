@@ -1,0 +1,51 @@
+# Bot2 and Bot3 accept; Bot3 concedes as Bot2 is searching, before its own search (CR 800.4a). Bot3 never searched a library this
+# way, so one opponent searched and Bot1 searches once more (the Plains), not twice: its Forest stays in the library (the
+# count is of opponents who searched, not who accepted). Bot1 is asked no third search, which an unscripted one finding
+# nothing would hide.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Tempt with Discovery
+Island x4
+Grizzly Bears
+Swamp
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x7
+Mountain
+Island x12
+
+[Bot3 Deck]
+Island x7
+Mountain
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tempt with Discovery.Cast
+Bot1.Search(Swamp)
+Bot2.Accept
+Bot3.Accept
+Bot3.Concede
+Bot2.Search(Mountain)
+Bot1.Search(Plains)
+! Bot1.Search
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Forest; Swamp; Plains
+Bot1.Library.Count = 11
+Bot2.Battlefield = Mountain
+Bot1.Searches = 1
+Bot2.Searches = 1
+Bot3.Searches = 0
+Bot2.Shuffles = 1
+Bot3.Shuffles = 0

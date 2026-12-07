@@ -1,0 +1,43 @@
+# Tempt with Discovery: Bot2 declines the offer, so Bot2 searches nothing and does not shuffle (CR 701.24, "each player who
+# searched a library this way"), and Bot1 has no "for each opponent" search: it gets the one Swamp and shuffles once. Bot2's
+# library keeps its Mountain. Bot1 takes the Swamp, not the Plains below it, and is asked no second search (the further
+# searches are for each opponent who searched, not each opponent), which an unscripted one finding nothing would hide.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Tempt with Discovery
+Island x4
+Grizzly Bears
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Mountain
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tempt with Discovery.Cast
+Bot1.Search(Swamp)
+Bot2.Decline
+! Bot1.Search
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Forest; Swamp
+Bot2.Battlefield =
+Bot1.Library.Count = 12
+Bot2.Library.Count = 13
+Bot1.Searches = 1
+Bot2.Searches = 0
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

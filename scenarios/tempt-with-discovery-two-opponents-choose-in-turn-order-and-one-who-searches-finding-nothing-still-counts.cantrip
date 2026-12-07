@@ -1,0 +1,55 @@
+# Tempt with Discovery in a three-player game: Bot1 gets its Swamp, then its opponents decide in turn order starting on its
+# left (the ruling): Bot2 first, accepting, then Bot3, knowing Bot2's answer, declining. Bot2 searches but chooses to find
+# no land although its Mountain is there (CR 701.23b): it still searched a library this way, so it counts for Bot1's further
+# search - one opponent searched, so Bot1 gets exactly one more land, the Plains - and Bot2 shuffles. Bot3, who declined,
+# neither searches nor shuffles, and does not count. The first player of a game of three draws on turn 1 (CR 103.8a): Bot1's
+# Grizzly Bears.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Tempt with Discovery
+Island x4
+Grizzly Bears
+Swamp
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x7
+Mountain
+Island x12
+
+[Bot3 Deck]
+Island x7
+Mountain
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tempt with Discovery.Cast
+Bot1.Search(Swamp)
+Bot2.Accept
+Bot3.Decline
+Bot2.Search()
+Bot1.Search(Plains)
+[T1 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Forest; Swamp; Plains
+Bot1.Library.Count = 11
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Battlefield =
+Bot2.Library.Count = 13
+Bot2.Searches = 1
+Bot2.Shuffles = 1
+Bot3.Battlefield =
+Bot3.Library.Count = 13
+Bot3.Searches = 0
+Bot3.Shuffles = 0

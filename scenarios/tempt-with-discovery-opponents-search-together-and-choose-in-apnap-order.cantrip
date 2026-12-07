@@ -1,0 +1,58 @@
+# Tempt with Discovery, cast by Bot1 (Leyline of Anticipation) during Bot3's turn 3. Bot2 and Bot3 both accept, deciding in turn order
+# from Bot1's left (Bot2, then Bot3). Their searches are simultaneous, so they choose in APNAP order (CR 701.23i, 101.4): Bot3,
+# the active player, chooses its Forest before Bot2 chooses its Mountain - a script line for Bot3 first is only matched if Bot3
+# is the one asked first. Two opponents searched, so Bot1, who searched its library once (CR 701.23h), finds its Swamp and then two
+# more lands, the Plains and the Mountain, and shuffles once.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Forest
+Black Lotus
+Tempt with Discovery
+Island x3
+Island
+Swamp
+Plains
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x7
+Island x3
+Mountain
+Island x10
+
+[Bot3 Deck]
+Island x7
+Island x3
+Forest
+Island x10
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot3.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tempt with Discovery.Cast
+Bot1.Search(Swamp)
+Bot2.Accept
+Bot3.Accept
+Bot3.Search(Forest)
+Bot2.Search(Mountain)
+Bot1.Search(Plains)
+Bot1.Search(Mountain)
+[T3 Bot3.Main1]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Leyline of Anticipation; Forest; Swamp; Plains; Mountain
+Bot2.Battlefield = Mountain
+Bot3.Battlefield = Forest
+Bot1.Searches = 1
+Bot2.Searches = 1
+Bot3.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1
+Bot3.Shuffles = 1

@@ -1,0 +1,57 @@
+# Ashiok, Dream Render stops the spells and abilities of its controller's opponents from causing their controller to search
+# (CR 101.2). Bot2's Ashiok keeps Bot1's Tempt with Discovery from searching: Bot1 finds no land, is asked nothing, and
+# since it searched no library does not shuffle (it is the "each player who searched a library this way"), while Bot2, whose
+# own searching Bot1's spell cannot stop, accepts, gets its Mountain and shuffles. Bot1 has no search to repeat for the
+# opponent who searched: its library keeps the Swamp and the Plains.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Tempt with Discovery
+Island x4
+Grizzly Bears
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Island
+Ashiok, Dream Render
+Island x3
+Grizzly Bears
+Mountain
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ashiok, Dream Render.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tempt with Discovery.Cast
+Bot2.Accept
+Bot2.Search(Mountain)
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot2.Battlefield = Island; Mox Jet; Mox Sapphire; Ashiok, Dream Render; Mountain
+Bot1.Library.Count = 12
+Bot2.Library.Count = 11
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot2.Shuffles = 1

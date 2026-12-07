@@ -1,0 +1,51 @@
+# Tempt with Discovery: Bot1 searches for a land card (the Grizzly Bears in its library is not one) and gets a Swamp; Bot2,
+# the only opponent, accepts the offer and gets a Mountain from its own library; then, for the one opponent who searched,
+# Bot1 finds a land again, the Plains - a land card again, the Grizzly Bears still not one - as part of its one search of
+# its library (CR 701.23h). Both players searched, so each shuffled once, after everything (Bot1 once, not once per find). The cost {3}{G} is paid exactly: Black Lotus for green and the Forest, Bot1's pool is empty.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Tempt with Discovery
+Island x4
+Grizzly Bears
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Mountain
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tempt with Discovery.Cast
+? Bot1.Mana =
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Swamp)
+Bot2.Accept
+! Bot2.Search(Grizzly Bears)
+Bot2.Search(Mountain)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Plains)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Swamp; Plains
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Graveyard = Tempt with Discovery; Black Lotus
+Bot2.Battlefield = Mountain
+Bot2.Battlefield.Mountain.Tapped = false
+Bot1.Library.Count = 11
+Bot2.Library.Count = 12
+Bot1.Searches = 1
+Bot2.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Shuffles = 1
