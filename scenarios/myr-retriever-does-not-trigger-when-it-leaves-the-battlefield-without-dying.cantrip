@@ -1,0 +1,42 @@
+# Myr Retriever: "When this creature dies, ..." (CR 700.4). Bot1's graveyard holds a Memnite (an artifact card the trigger could return), put there by Entomb before the Myr is cast. Bot2 returns the
+# Myr to its owner's hand with Unsummon on turn 2: it left the battlefield but did not die, so nothing triggers (read at the first priority after Unsummon resolves, when a trigger would be on the stack) and
+# the Memnite stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Myr Retriever
+Swamp x4
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x5
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Hand.Myr Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Myr Retriever)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Hand.Myr Retriever.Power = 1
+
+[Expect]
+Bot1.Graveyard.Memnite.Power = 1
+Bot1.Graveyard.Count = 3
+Bot1.Hand.Myr Retriever.Power = 1
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Count = 0

@@ -1,0 +1,49 @@
+# Myr Retriever: "When this creature dies, return another target artifact card from your graveyard to your hand." (CR 603.3a: the trigger's controller is the one who controlled the Myr as it died; "you" is that player.)
+# Bot1 owns the Myr; Bot1's graveyard holds a Memnite and the sacrificed Black Lotus. Bot2 takes the Myr with Act of Treason and bolts it: the Myr goes to its owner Bot1's graveyard, but the
+# trigger is Bot2's, so "your graveyard" is Bot2's own, where its sacrificed Black Lotus is the one legal target (Bot1's artifact cards are refused). The Lotus goes to Bot2's hand; Bot1's graveyard keeps everything.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Myr Retriever
+Swamp x4
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Act of Treason
+Lightning Bolt
+Island x3
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Hand.Myr Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Myr Retriever)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Myr Retriever)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand = Black Lotus; Island; Island; Island; Island
+Bot1.Graveyard.Memnite.Power = 1
+Bot1.Graveyard.Count = 4
+Bot1.Graveyard.Myr Retriever.Power = 1
+Bot1.Hand.Count = 4

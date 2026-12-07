@@ -1,0 +1,47 @@
+# Myr Retriever: "When this creature dies, return another target artifact card from your graveyard to your hand." (CR 608.2b: a target that is no longer in the zone it was chosen in is illegal.)
+# Bot1's graveyard holds a Memnite and the sacrificed Black Lotus; Bot2 has a Tormod's Crypt. Bot2 bolts the Myr, Bot1 chooses the Memnite as the trigger's target, and Bot2 responds by
+# sacrificing the Crypt to exile Bot1's graveyard. The trigger's only target is gone, so it does nothing: the Memnite is exiled and Bot1's hand gains no card.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Myr Retriever
+Swamp x4
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Tormod's Crypt
+Lightning Bolt
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Hand.Myr Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Myr Retriever)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile.Count = 4
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp

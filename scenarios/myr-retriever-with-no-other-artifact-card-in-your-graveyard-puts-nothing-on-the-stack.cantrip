@@ -1,0 +1,55 @@
+# Myr Retriever: "When this creature dies, return another target artifact card from your graveyard to your hand." (CR 603.3d: an ability with no legal target is removed from the stack).
+# Bot1's graveyard holds nothing else but the Myr itself and an Entombed Grizzly Bears (not an artifact), and Bot2's graveyard holds a Memnite (not Bot1's graveyard). Bot2 destroys the Myr on
+# turn 4 with Shatter (it is an artifact): no legal target, so at the first priority after Shatter resolves nothing is on the stack, and the Memnite stays where it was.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Entomb
+Myr Retriever
+Swamp x3
+Swamp
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Entomb
+Shatter
+Island x3
+Island x3
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Myr Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Memnite)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Myr Retriever)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Myr Retriever.Power = 1
+Bot2.Graveyard.Memnite.Power = 1

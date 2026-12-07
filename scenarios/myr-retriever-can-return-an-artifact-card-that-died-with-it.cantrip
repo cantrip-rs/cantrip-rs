@@ -1,0 +1,45 @@
+# Myr Retriever: "When this creature dies, return another target artifact card from your graveyard to your hand." Ruling 2020-08-07: "If Myr Retriever dies at the same time as another artifact you own,
+# its ability can target that other artifact card." (CR 603.10a: the trigger looks back at the Myr; it goes on the stack with both creatures already in the graveyard.)
+# Bot1 controls the Myr and a Memnite (the sacrificed Black Lotus is in the graveyard as well). Bot2's Pyroclasm kills both at once. The Myr's own card is refused as a target; the Memnite
+# card that died with it is chosen over the Lotus and goes to Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Myr Retriever
+Memnite
+Swamp x4
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Pyroclasm
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Myr Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Myr Retriever)
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Memnite; Swamp; Swamp; Swamp; Swamp
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Myr Retriever.Power = 1
+Bot1.Graveyard.Memnite = (absent)
+Bot1.Graveyard.Count = 2

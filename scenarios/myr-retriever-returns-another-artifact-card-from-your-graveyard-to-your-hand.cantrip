@@ -1,0 +1,74 @@
+# Myr Retriever {2} (1/1 artifact creature): "When this creature dies, return another target artifact card from your graveyard to your hand." (CR 700.4, 603.6c, 115.1)
+# Bot1's Black Lotus pays for two Entombs (Memnite and Grizzly Bears into the graveyard; the sacrificed Lotus is there too) and, with a Mox Jet, for the Myr: {2} exactly (one mana short is
+# refused, the pool is empty after). Entering does nothing. Bot2's graveyard holds a Memnite of its own. Bot2 bolts the Myr on turn 2: the Myr itself (just put there), Grizzly Bears (a
+# creature card, not an artifact) and Bot2's Memnite (an opponent's graveyard) are refused as targets; the Black Lotus is chosen over Bot1's Memnite and goes to Bot1's hand,
+# not the battlefield, while everything else stays where it was.
+
+[Bot1 Deck]
+Black Lotus
+Entomb
+Entomb
+Myr Retriever
+Mox Jet
+Swamp
+Swamp
+Memnite
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Entomb
+Lightning Bolt
+Island x3
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+? Bot1.Mana = {B}
+! Bot1.Hand.Myr Retriever.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Myr Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Swamp; Swamp
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Myr Retriever)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Myr Retriever)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Black Lotus; Swamp; Swamp
+Bot1.Battlefield.Count = 1
+Bot1.Graveyard.Myr Retriever.Power = 1
+Bot1.Graveyard.Myr Retriever.Toughness = 1
+Bot1.Graveyard.Myr Retriever.Subtypes = Myr
+Bot1.Graveyard.Memnite.Power = 1
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot2.Graveyard.Memnite.Power = 1
+Bot2.Hand.Count = 4
