@@ -3310,7 +3310,8 @@ fn create_tokens_batch_attacking(cx: &mut Cx, tokens: &[(CardId, PlayerId)], tap
 /// Creates tokens whose text has `words` (CR 612.4): `create_tokens_batch` with the words given, not the creating text's.
 /// `spell` is the copy of a permanent spell, as it resolves, the token is the permanent of (CR 707.10f), if it is: such a token is not
 /// created (CR 111.13) but enters from the stack as the spell resolves, so its `ZoneChange` is `old: spell, from: Stack,
-/// reason: Resolve`, as any permanent spell's is, and "if you cast it" (`cast_of(old)`, CR 707.12, 603.4) finds the copy's cast.
+/// reason: Resolve`, as any permanent spell's is, and the spell `became` the token as it enters, so "if you cast it" (CR 707.12,
+/// 603.4) finds the copy's cast from either.
 /// An Aura spell's token enters attached to what the spell targeted, wherever that is (CR 303.4f, 608.3b, 707.10c): a
 /// creature card in a graveyard for Animate Dead (CR 303.4a), as the Aura card itself would.
 #[allow(clippy::too_many_arguments)]
@@ -3562,6 +3563,12 @@ fn create_tokens_entering(
         }
     }
     for (id, controller, entering, put_by, place) in arriving {
+        // The copy of a permanent spell becomes this token as it enters (CR 707.10f, 608.3f), as a card's spell becomes its
+        // permanent as it moves: set before the entry is announced, so what triggers on it finds the spell it was, and the
+        // spell's cast (`cantrip_mechanics::history::cast_of`, "if you cast it", CR 707.12, 603.4), as the trigger is asked.
+        if let Some(spell) = spell {
+            cx.st().update_obj(spell.object, |o| o.became = Some(id));
+        }
         let chosen = keep_chosen(cx, &entering);
         cx.st().update_obj(id, |o| {
             o.zone = Zone::BATTLEFIELD;
@@ -4206,14 +4213,11 @@ pub fn resolve_copy_as_token(cx: &mut Cx, item: &StackItem, at: usize) -> R<()> 
     // that enters tapped and attacking what the original's returned creature attacked (CR 702.190b), unless the rules keep
     // it out of combat (`enter_attacking`, CR 506.3b: its controller is not the attacking player).
     let attacking = item.attacking;
+    // The spell becomes the token as it enters (CR 707.10f, `create_tokens_entering`), as a card's spell becomes its permanent:
+    // what the copy was cast for, which a copy copies, is found through the copy's `Copied` event (`sneak::was_cast_for_sneak`).
+    // What spells and abilities did to the permanent spell (Spider-Verse's haste for the copy it makes) went on to the token as
+    // it was made, to judge it with as it entered (CR 400.7a, 614.12).
     let tokens = create_tokens_worded(cx, &[(values.card, item.controller)], attacking, copy, &[], words, Some(item), attacking.then_some(item.subject))?;
-    // The spell became that token (CR 707.10f), as a card's spell becomes its permanent: what the copy was cast for, which a
-    // copy copies, is found through the copy's `Copied` event (`sneak::was_cast_for_sneak`). What spells and abilities did to
-    // the permanent spell (Spider-Verse's haste for the copy it makes) went on to the token as it was made, to judge it with
-    // as it entered (CR 400.7a, 614.12, `create_tokens_entering`).
-    if let Some(&token) = tokens.first() {
-        cx.st().update_obj(item.object, |o| o.became = Some(token));
-    }
     for token in tokens.into_iter().filter(|_| door != 0) {
         unlock_door(cx, token, door, item.controller);
     }
