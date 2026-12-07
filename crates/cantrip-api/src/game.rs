@@ -1878,7 +1878,9 @@ pub trait Game: Query {
     fn may_search(&self, searcher: PlayerId, library: PlayerId) -> bool;
     /// Records that `player` searched the library of `library` (CR 701.23: a player may search another player's
     /// library, and "searches their library" is only the case where the two are the same), for whatever
-    /// watches searches.
+    /// watches searches. Called for every search instruction: one that the resolving spell or ability gives again, of the
+    /// same library to the same player before that library is shuffled, is part of the search already made and records
+    /// nothing (CR 701.23h), which the engine decides from the history.
     fn searched(&mut self, player: PlayerId, library: PlayerId);
     /// Records that `player` scried `count`, having looked at `looked` cards (CR 701.22a, 701.22d), for whatever watches
     /// scries: `cantrip_mechanics::scry` calls it once the scry is complete, and never for scry 0 (CR 701.22b).

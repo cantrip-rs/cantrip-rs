@@ -272,6 +272,8 @@ mod instant_sorcery_entering_tests;
 #[cfg(test)]
 mod instructing_tests;
 #[cfg(test)]
+mod search_once_tests;
+#[cfg(test)]
 mod attached_entry_tests;
 #[cfg(test)]
 mod enters_as_tests;
@@ -2504,6 +2506,33 @@ impl<'a> Cx<'a> {
         s.stack.iter().rev().find(|i| i.serial == serial).or_else(|| s.left_stack.iter().rev().find(|i| i.serial == serial))
     }
 
+    /// Whether a search of `library`'s library by `player` now is part of a search the effect being carried out has already
+    /// had them make (`Game::searched`): "An effect may instruct a player to search a library for one or more cards more than
+    /// once before instructing a player to shuffle that library. This is the same as a single instruction for that player to
+    /// search that library for all those cards. The player searches that library only once." (CR 701.23h). The effect is the
+    /// resolving spell's or ability's own instructions (`instructing`): a search a replacement effect or a mana ability has a
+    /// player make in the middle of it is another effect's. Asked of the history, back from now: a search of that library by
+    /// that player that this resolution recorded (its cause, `Cx::cause`) says yes, unless a shuffle of that library came
+    /// after it, whatever shuffled it; an earlier resolution of the same ability - two activations resolving one after the
+    /// other, each its own effect - ends at its `Event::Resolved`, recorded with the same cause, and the walk stops there, as it
+    /// does where the item was put on the stack (`StackItem::since`). A search of another library, or another player's
+    /// search, in between changes nothing: the rule is of one player and one library.
+    pub(crate) fn search_goes_on(&self, player: PlayerId, library: PlayerId) -> bool {
+        let Some(item) = self.instructing() else { return false };
+        let since = (item.since as usize).min(self.g.log.len());
+        let cause = self.cause();
+        cantrip_api::history::note_read();
+        for r in self.g.log[since..].iter().rev() {
+            match r.event {
+                Event::Shuffled { player: shuffled, .. } if shuffled == library => return false,
+                Event::Searched { player: p, library: l } if r.cause == cause && p == player && l == library => return true,
+                Event::Resolved { .. } if r.cause == cause => return false,
+                _ => {}
+            }
+        }
+        false
+    }
+
     /// The spell or ability resolving while its own instructions are carried out (CR 608.2c, `Query::instructing`): not while
     /// a mana ability resolves in the middle of it (CR 605.3b), nor while a replacement or prevention effect does what it
     /// does besides changing the event (CR 614.1a, 615.5).
@@ -3736,7 +3765,11 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn searched(&mut self, player: PlayerId, library: PlayerId) {
-        self.emit(Event::Searched { player, library });
+        // CR 701.23h: a further search of the same library by the same player that the same effect instructs before that
+        // library is shuffled is part of the search already made, which is recorded once.
+        if !self.search_goes_on(player, library) {
+            self.emit(Event::Searched { player, library });
+        }
     }
 
     fn scried(&mut self, player: PlayerId, count: u32, looked: u32) {

@@ -764,7 +764,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
 - `BotN.Life`, `.Poison`, `.Energy`, `.Status` (`Lost`, once the player has lost the game and absent until then), `.CantWin` (`true` while an effect keeps the player from winning the game, CR 104.2b - Platinum Angel's "your opponents can't win" - absent otherwise), `.Mana` (`{U}{U}`; restricted mana after it with its restriction, `{R} (GainsHaste)`, and what of it outlasts its step after that, `{G}{G} (InstantOrSorcerySpells lasting {G})` (CR 106.4, 500.5), and mana limited to one card with that card's name, `{R} (Card Lightning Bolt)`, or `(Card none)` for a card that never was - Ice Cauldron's), `.LandsPlayed`
 - `BotN.Shuffles`, the number of times that player's library has been shuffled (CR 701.24), from the game history
 - `BotN.Searches`, the number of times that player has searched a library (CR 701.23), from the game history: a search a spell
-  or ability can't cause (CR 101.2) is not one
+  or ability can't cause (CR 101.2) is not one, and the searches one effect instructs of one library before it is shuffled
+  are one (CR 701.23h: Tempt with Discovery's two sentences, Claim Jumper's repeat)
 - `BotN.LostTo` (`Life`, `EmptyLibrary`, `Poison`, `Effect`), how the player lost the game (CR 104.3), from the history; absent
   until they have
 - `BotN.ManaFrom` (with `.Count`), the pool's mana by the source that produced it (CR 106.3), restricted mana too and without

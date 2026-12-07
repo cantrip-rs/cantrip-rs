@@ -19,7 +19,8 @@ pub fn searched_cards(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
 /// order chosen. The whole library is shown, and the searcher is told the cards found go to `destination`. Asked whenever
 /// the library has cards, even when the rule can take none of them: to search a zone is to look at all the cards in it
 /// (CR 701.23a), so a search for zero cards, as Settle the Wreckage can make, still shows the library. The search is
-/// recorded either way. A search the spell or ability can't cause (`Game::may_search`, CR 101.2) is not made: nothing is
+/// recorded either way (`Game::searched`: a further search of the library that the same effect makes before it is shuffled
+/// is part of the first, and the engine records it once, CR 701.23h). A search the spell or ability can't cause (`Game::may_search`, CR 101.2) is not made: nothing is
 /// asked or found and no search is recorded, and the caller's "then shuffle" still shuffles (Ashiok, Dream Render's
 /// ruling). What becomes of the cards, and the shuffle, are the caller's.
 pub fn search(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: ObjectId, destination: SearchDestination, rule: Selection) -> Result<Vec<ObjectId>, Suspend> {
