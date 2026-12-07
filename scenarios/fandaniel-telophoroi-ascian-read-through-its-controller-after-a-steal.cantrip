@@ -1,0 +1,76 @@
+# Bot1 owns Fandaniel; on T2 Bot2 steals it with Act of Treason and then casts Lightning Bolt. "You" is the controller, not the
+# owner (CR 109.5, 603.3a): Bot2's Bolt makes Bot2 surveil (and Bot1 is asked nothing), and at Bot2's end step - the trigger is
+# Bot2's - the opponents are Bot1 and Bot3. With the trigger on the stack Bot2 casts Rapid Hybridization on Bot1's Ornithopter,
+# so that Bot1's only creature is the Frog Lizard token and Fandaniel, still Bot2's: Bot1 has no nontoken creature to sacrifice,
+# is asked nothing, and loses life; so does Bot3, who controls nothing. The count is taken as the ability resolves (CR 608.2h),
+# with Rapid Hybridization already in Bot2's graveyard: 2 for each of Act of Treason, the Bolt and Rapid Hybridization - not the
+# Black Lotus and Swamp there - 6 (4 had it been counted as the ability triggered). Bot1's graveyard holds no instant or
+# sorcery, so reading the owner's graveyard would give 0.
+# Fandaniel, Telophoroi Ascian {4}{B}: Legendary Creature - Elder Wizard 4/5
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Fandaniel, Telophoroi Ascian
+Ornithopter
+Swamp x21
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Act of Treason
+Lightning Bolt
+Rapid Hybridization
+Swamp x21
+
+[Bot3 Deck]
+Swamp x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fandaniel, Telophoroi Ascian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Fandaniel, Telophoroi Ascian)
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Arrange(| Swamp)
+! Bot1.Arrange
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+[T2 Bot2.End]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Rapid Hybridization.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Arrange(Swamp |)
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Bot1.Battlefield.Frog Lizard Token.Token = true
+? Bot1.Life = 17
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose
+! Bot3.Choose
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot1.Battlefield.Frog Lizard Token.Power = 3
+Bot1.Life = 11
+Bot2.Life = 20
+Bot3.Life = 14
+Bot2.Graveyard = Rapid Hybridization; Lightning Bolt; Swamp; Act of Treason; Black Lotus

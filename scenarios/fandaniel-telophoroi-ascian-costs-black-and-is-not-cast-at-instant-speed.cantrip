@@ -1,0 +1,38 @@
+# Fandaniel {4}{B} is a creature without flash: on Bot2's turn, with Black Lotus and four Moxen untapped (any colour of
+# mana available), Bot1 is not offered it (CR 307.1, 117.1a). On Bot1's turn T3 its mana is Lotus's three red, Ruby, Pearl,
+# Sapphire and Emerald: seven mana and no black, so the {B} of the cost is short (CR 202.1) - refused, though the generic
+# part alone is more than covered.
+# Fandaniel, Telophoroi Ascian {4}{B}: Legendary Creature - Elder Wizard 4/5
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Fandaniel, Telophoroi Ascian
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+! Bot1.Hand.Fandaniel, Telophoroi Ascian.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{U}{R}{R}{R}{R}{G}
+! Bot1.Hand.Fandaniel, Telophoroi Ascian.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 4

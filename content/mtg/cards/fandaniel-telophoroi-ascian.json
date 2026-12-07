@@ -1,0 +1,8 @@
+{
+  "name": "Fandaniel, Telophoroi Ascian",
+  "manaCost": "{4}{B}",
+  "type": "Legendary Creature — Elder Wizard",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Whenever you cast an instant or sorcery spell, surveil 1.\nAt the beginning of your end step, each opponent may sacrifice a nontoken creature of their choice. Each opponent who doesn't loses 2 life for each instant and sorcery card in your graveyard."
+}

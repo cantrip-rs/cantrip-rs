@@ -1,0 +1,104 @@
+# Fandaniel's controller Bot1, three players. Cast with Lotus (BBB), Jet and Ruby: {4}{B} paid exactly, and refused one mana short.
+# "Whenever you cast an instant or sorcery spell, surveil 1": Bot1's Ornithopter (a creature spell) and Bot2's Lightning Bolt ask
+# nothing, nor does Bot1's Mox Sapphire (a noncreature spell, not an instant or sorcery); Bot1's own Lightning Bolt asks and keeps the Brazen Borrower on top; Sign in Blood asks, puts the Brazen Borrower into the graveyard,
+# and only then draws (the trigger resolves first, ruling): Bot1's hand gets the two Swamps beneath it, not the Brazen Borrower.
+# "At the beginning of your end step, each opponent may sacrifice a nontoken creature": at Bot1's T4 end step Bot2 sacrifices
+# Memnite and loses nothing; Bot3 has Memnite and a Rat token, is not offered the token (! Bot3.Choose(Rat Token)), and declines,
+# so loses 2 for each of the two instant and sorcery cards in Bot1's graveyard - the Bolt and Sign in Blood, not the Black Lotus
+# there, nor the Brazen Borrower, whose Adventure is an instant but which in the graveyard is only a creature card (CR 715.4),
+# and not Bot2's own Lightning Bolt in its graveyard: 4, never 2 or 6. At the first end step (T1) there were no such cards, so
+# nobody lost life.
+# Fandaniel, Telophoroi Ascian {4}{B}: Legendary Creature - Elder Wizard 4/5
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Fandaniel, Telophoroi Ascian
+Swamp
+Lightning Bolt
+Sign in Blood
+Ornithopter
+Mox Sapphire
+Brazen Borrower
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Memnite
+Lightning Bolt
+Swamp x20
+
+[Bot3 Deck]
+Mox Jet
+Memnite
+Rat Out
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Fandaniel, Telophoroi Ascian.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fandaniel, Telophoroi Ascian.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Rat Out.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Arrange
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Arrange
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Arrange(Brazen Borrower |)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sign in Blood.Cast(Bot1)
+Bot1.Arrange(| Brazen Borrower)
+[T4 Bot1.End]
+! Bot2.Choose(Mox Ruby)
+! Bot2.Choose(Memnite#1; Memnite#2)
+Bot2.Choose(Memnite#1)
+! Bot3.Choose(Rat Token)
+Bot3.Choose()
+
+[Expect]
+Bot1.Battlefield.Fandaniel, Telophoroi Ascian.Types = Creature
+Bot1.Battlefield.Fandaniel, Telophoroi Ascian.Subtypes = Elder; Wizard
+Bot1.Battlefield.Fandaniel, Telophoroi Ascian.Supertypes = Legendary
+Bot1.Battlefield.Fandaniel, Telophoroi Ascian.Power = 4
+Bot1.Battlefield.Fandaniel, Telophoroi Ascian.Toughness = 5
+Bot1.Graveyard = Sign in Blood; Brazen Borrower; Lightning Bolt; Black Lotus
+Bot1.Hand = Swamp; Swamp
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot2.Battlefield.Memnite.Power = 1
+Bot3.Graveyard = Rat Out
+Bot3.Battlefield.Memnite.Power = 1
+Bot3.Battlefield.Rat Token.Power = 1
+Bot1.Life = 15
+Bot2.Life = 17
+Bot3.Life = 16
