@@ -448,6 +448,15 @@ pub fn an_opponent_draws_a_card(q: &dyn Query, me: &Asker, event: &Event) -> Opt
     }
 }
 
+/// "Whenever a player draws a card" (CR 121.2, 603.2c): once for each card any player draws (a draw a replacement effect
+/// replaced was not made, CR 614.6), that player the trigger's subject. Spiteful Visions and Phyrexian Tyranny print it.
+pub fn a_player_draws_a_card(_: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Drew { player, .. } => Fired::about(Target::Player(*player)),
+        _ => None,
+    }
+}
+
 /// "Whenever you gain life" (CR 119.3, 603.2): one trigger for each time the source's controller gains life, and none
 /// when none is gained (a gain of 0, or life that can't be gained, CR 119.7). Ajani Resolute (and its Pridemate token) and
 /// Amalia Benavides Aguirre print it, and Professor Dellian Fel's emblem and Sanguine Bond read the amount ("that
@@ -3376,6 +3385,7 @@ pub const CREATURE_YOU_CONTROL_EXPLORES_A_LAND_CARD: Trigger = when_asked(EventM
 pub const CREATURE_YOU_CONTROL_EXPLORES_A_NONLAND_CARD: Trigger = when_asked(EventMask::EXPLORED, creature_you_control_explores_a_nonland_card);
 pub const YOU_DRAW_A_CARD: Trigger = when_asked(EventMask::DREW, you_draw_a_card);
 pub const AN_OPPONENT_DRAWS_A_CARD: Trigger = when_asked(EventMask::DREW, an_opponent_draws_a_card);
+pub const A_PLAYER_DRAWS_A_CARD: Trigger = when_asked(EventMask::DREW, a_player_draws_a_card);
 pub const YOU_GAIN_LIFE: Trigger = when_asked(EventMask::LIFE_CHANGE, you_gain_life);
 pub const YOU_LOSE_LIFE: Trigger = when_asked(EventMask::LIFE_CHANGE, you_lose_life);
 pub const YOU_GAIN_OR_LOSE_LIFE: Trigger = when_asked(EventMask::LIFE_CHANGE, you_gain_or_lose_life);
