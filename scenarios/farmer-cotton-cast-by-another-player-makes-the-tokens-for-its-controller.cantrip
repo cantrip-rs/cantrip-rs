@@ -1,0 +1,51 @@
+# "You" in Farmer Cotton's enters trigger is its controller, not its owner (CR 603.3a, 109.5): Bot1 exiles Bot2's Farmer
+# Cotton with Outrageous Robbery (X = 1) and casts it with X = 1, black mana standing in for its {G}{W} (CR 609.4b). Bot1
+# controls it as it enters, so Bot1 creates the Halfling and the Food and Bot2 creates nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Outrageous Robbery
+Swamp x13
+
+[Bot2 Deck]
+Island x8
+Farmer Cotton
+Island x11
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Outrageous Robbery.Cast(Bot2; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 1
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Jet#6.Activate
+Bot1.Exile.Farmer Cotton.Cast(X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield = Farmer Cotton; Food Token; Halfling Token; Mox Jet; Mox Jet; Mox Jet; Mox Jet; Mox Jet; Mox Jet
+Bot2.Battlefield.Count = 0

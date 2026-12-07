@@ -1,0 +1,48 @@
+# Farmer Cotton's Halfling tokens are what its text says (CR 612.2a, 612.4, 111.4): Artificial Evolution changes Halfling
+# to Elf in the creature spell's text, which stays with the permanent it becomes (CR 400.7a), so its enters trigger (X = 1)
+# makes a 1/1 white Elf token, named Elf, beside the Food token.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Farmer Cotton
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Farmer Cotton.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Farmer Cotton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Halfling)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Elf Token; Farmer Cotton; Food Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Farmer Cotton.Subtypes = Elf; Peasant
+Bot1.Battlefield.Elf Token.Subtypes = Elf
+Bot1.Battlefield.Elf Token.Colors = White
+Bot1.Battlefield.Elf Token.Power = 1

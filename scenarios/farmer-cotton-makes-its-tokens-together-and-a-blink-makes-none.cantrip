@@ -1,0 +1,62 @@
+# Farmer Cotton cast with X = 1 makes its Halfling and its Food together, as one event (CR 701.7, 603.2c): Kambal,
+# Profiteering Mayor ("whenever one or more tokens you control enter") triggers once, so Bot2 loses exactly 1 life - two
+# events would be 18. Blinked by Ephemerate on turn 3, Cotton enters again as a new object no spell became: its X is 0
+# (CR 107.3m, 400.7), so it makes no more tokens and Kambal does not trigger again.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Mox Emerald
+Black Lotus
+Kambal, Profiteering Mayor
+Farmer Cotton
+Ephemerate
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kambal, Profiteering Mayor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Farmer Cotton.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Farmer Cotton; Food Token; Halfling Token; Kambal, Profiteering Mayor; Mox Emerald; Mox Jet; Mox Pearl; Plains
+? Bot2.Life = 19
+? Bot1.Life = 21
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ephemerate.Cast(Farmer Cotton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 1
+Bot1.Battlefield = Farmer Cotton; Food Token; Halfling Token; Kambal, Profiteering Mayor; Mox Emerald; Mox Jet; Mox Pearl; Plains
+Bot2.Life = 19
+Bot1.Life = 21

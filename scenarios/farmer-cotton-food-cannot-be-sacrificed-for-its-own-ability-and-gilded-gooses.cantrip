@@ -1,0 +1,69 @@
+# Farmer Cotton's Food is sacrificed once (the 2024-11-08 ruling: a Food can't pay multiple costs). On turn 3 Gilded
+# Goose's own Food pays for "{2}, {T}, Sacrifice this token: You gain 3 life" with Forest and Plains. Cotton (X = 1)
+# makes a Halfling and a Food; with Mox Sapphire the only other untapped source, that Food's {2} is paid with Sapphire
+# and with Gilded Goose sacrificing the Food itself ("{T}, Sacrifice a Food: Add one mana of any color", a mana ability
+# activated while paying, CR 601.2g-h): its own sacrifice can then not be paid, so the activation is undone (CR 733.1) -
+# nothing on the stack, no life, the Goose and the Food untapped. The Goose can still sacrifice that Food for mana.
+
+[Bot1 Deck]
+Forest
+Plains
+Gilded Goose
+Farmer Cotton
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Forest; Gilded Goose
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Battlefield = Forest; Gilded Goose; Plains
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Farmer Cotton.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Farmer Cotton; Food Token; Forest; Gilded Goose; Halfling Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+Bot1.Battlefield.Food Token.Activate
+Bot1.Battlefield.Gilded Goose.Activate(Ability: Sacrifice a Food; Sacrifice: Food Token; Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Stack.Count = 0
+? Bot1.Life = 23
+? Bot1.Mana =
+? Bot1.Battlefield.Gilded Goose.Tapped = false
+? Bot1.Battlefield.Food Token.Tapped = false
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Gilded Goose.Activate(Ability: Sacrifice a Food; Sacrifice: Food Token; Color: U)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield = Farmer Cotton; Forest; Gilded Goose; Halfling Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Plains

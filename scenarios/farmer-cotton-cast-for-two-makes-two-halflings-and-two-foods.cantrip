@@ -1,0 +1,54 @@
+# Farmer Cotton ({X}{G}{W}, Legendary Creature - Halfling Peasant 1/1): with no green source it cannot be cast (the {G} is
+# a coloured symbol, CR 202.1); cast with X = 2 off Mox Emerald, Mox Pearl, Mox Jet and Mox Ruby it costs exactly four
+# (CR 107.3m), and its enters trigger creates X = 2 1/1 white Halfling tokens and X = 2 Food tokens (CR 111.10b, 701.7).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Farmer Cotton
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Hand.Farmer Cotton.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Farmer Cotton.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Farmer Cotton; Food Token; Food Token; Halfling Token; Halfling Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Battlefield.Farmer Cotton.Types = Creature
+Bot1.Battlefield.Farmer Cotton.Subtypes = Halfling; Peasant
+Bot1.Battlefield.Farmer Cotton.Supertypes = Legendary
+Bot1.Battlefield.Farmer Cotton.Power = 1
+Bot1.Battlefield.Farmer Cotton.Toughness = 1
+Bot1.Battlefield.Halfling Token#1.Colors = White
+Bot1.Battlefield.Halfling Token#1.Power = 1
+Bot1.Battlefield.Halfling Token#1.Toughness = 1
+Bot1.Battlefield.Halfling Token#1.Types = Creature
+Bot1.Battlefield.Halfling Token#1.Tapped = false
+Bot1.Battlefield.Food Token#1.Tapped = false
+Bot1.Battlefield.Food Token#1.Types = Artifact
+Bot1.Battlefield.Food Token#1.Subtypes = Food

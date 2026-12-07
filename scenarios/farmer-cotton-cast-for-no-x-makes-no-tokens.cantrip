@@ -1,0 +1,37 @@
+# Farmer Cotton cast with X = 0 ({G}{W}) enters and creates X = 0 Halflings and Foods: only Cotton itself (CR 107.3m).
+# With no white source it cannot be cast: the {W} is a coloured symbol (CR 202.1).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Farmer Cotton
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Hand.Farmer Cotton.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Farmer Cotton.Cast(X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Farmer Cotton; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby
