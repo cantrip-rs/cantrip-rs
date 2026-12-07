@@ -1,0 +1,48 @@
+# Unwind may target a noncreature spell its own caster cast, and "up to three" takes fewer: Bot1 casts Brainstorm with
+# Island#1, counters it with Unwind (Island#2, Mox Sapphire, Mox Jet) and untaps only Island#1. Brainstorm goes to Bot1's
+# graveyard without drawing (hand 2: it never resolved), and the two Moxen, not lands, and Island#2 stay tapped.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Unwind
+Brainstorm
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Brainstorm.Cast
+? Stack = Brainstorm
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unwind.Cast(Stack.Brainstorm)
+Bot1.Choose(Bot1.Battlefield.Island#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Unwind; Brainstorm
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true

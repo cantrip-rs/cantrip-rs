@@ -1,0 +1,63 @@
+# Unwind whose target is no longer legal as it resolves does nothing at all, the lands included (CR 608.2b). Bot2 casts
+# Lightning Bolt at Bot1; Bot1 answers with Unwind (tapping both Islands and Mox Sapphire); Bot2 counters its own Bolt with
+# Counterspell, so Unwind's target is gone. Unwind goes to the graveyard, Bot1 is asked for no lands, and its three sources
+# stay tapped; Bot1 is not hurt.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Island
+Unwind
+Island x14
+
+[Bot2 Deck]
+Mountain
+Island
+Mox Sapphire
+Lightning Bolt
+Counterspell
+Mountain
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack = Lightning Bolt
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unwind.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard = Unwind
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Island#1.Tapped = true
+Bot1.Battlefield.Island#2.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true

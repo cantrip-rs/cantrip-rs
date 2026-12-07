@@ -1,0 +1,62 @@
+# Unwind: "Counter target noncreature spell. Untap up to three lands." Bot1 pays {2}{U} on turn 4 with two Islands and Mox
+# Sapphire, in response to Bot2's Lightning Bolt (an opponent's noncreature spell: countered, Bot1 stays at 20, the Bolt
+# goes to Bot2's graveyard). The three lands chosen as it resolves (not targeted) are Bot1's two Islands and Bot2's tapped
+# Mountain; the Mox is an artifact, not a land, so choosing it is refused and it stays tapped. The mana really is back: an
+# untapped Island pays Brainstorm's {U} and the pool is empty right after (CR 701.26b, 701.6a).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Island
+Unwind
+Brainstorm
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Mountain x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack = Lightning Bolt
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unwind.Cast(Lightning Bolt)
+! Bot1.Choose(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Choose(Bot1.Battlefield.Island#1; Bot1.Battlefield.Island#2; Bot2.Battlefield.Mountain#1; Bot2.Battlefield.Mountain#2)
+Bot1.Choose(Bot1.Battlefield.Island#1; Bot1.Battlefield.Island#2; Bot2.Battlefield.Mountain#1)
+? Bot1.Battlefield.Island#1.Tapped = false
+? Bot1.Battlefield.Island#2.Tapped = false
+? Bot2.Battlefield.Mountain#1.Tapped = false
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Brainstorm.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Island#1.Tapped = true
+Bot1.Battlefield.Island#2.Tapped = false
+Bot2.Battlefield.Mountain#1.Tapped = false

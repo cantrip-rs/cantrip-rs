@@ -1,0 +1,70 @@
+# Unwind costs {2}{U}. Turn 2: Bot1 holds Mox Jet, Mox Ruby and Mox Pearl - three mana, none blue - so Unwind at Bot2's Mox
+# Ruby is refused for want of blue. Turn 4: with Island and Mox Sapphire added, Unwind at Bot2's Abrupt Decay ("This spell
+# can't be countered.") is paid with exactly Island, Mox Sapphire and Mox Jet (pool empty right after; Mox Pearl stays
+# untapped). The target is still legal, so Unwind does the rest: Abrupt Decay is not countered and destroys Bot1's Mox Ruby,
+# and the "up to three" lands taken are two, Bot1's Island and Bot2's tapped Swamp (CR 701.6a, 608.2b, 701.26b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Unwind
+Island
+Island x14
+
+[Bot2 Deck]
+Swamp
+Mox Ruby
+Forest
+Abrupt Decay
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+? Stack = Mox Ruby
+! Bot1.Hand.Unwind.Cast(Mox Ruby; Mana: short)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Abrupt Decay.Cast(Bot1.Battlefield.Mox Ruby)
+? Stack = Abrupt Decay
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unwind.Cast(Abrupt Decay)
+? Bot1.Mana =
+Bot1.Choose(Bot1.Battlefield.Island; Bot2.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Mox Ruby = (absent)
+Bot2.Graveyard = Abrupt Decay
+Bot1.Battlefield.Island.Tapped = false
+Bot2.Battlefield.Swamp.Tapped = false
+Bot2.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = false
