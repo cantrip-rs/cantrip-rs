@@ -646,6 +646,12 @@ pub fn have_cant_be_blocked(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) 
     chars.keywords = chars.keywords.with(Keyword::CantBeBlocked);
 }
 
+/// "... has nonbasic landwalk" (CR 702.14, layer 6) as a static ability's `StaticDef::apply`: it can't be blocked as long as the
+/// defending player controls a nonbasic land (CR 702.14c). Trailblazer's Boots prints it.
+pub fn have_nonbasic_landwalk(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::NonbasicLandwalk);
+}
+
 /// "... has menace" (CR 702.111, layer 6) as a static ability's `StaticDef::apply`. Carnage Interpreter, Elenda, Saint of Dusk
 /// and Great Ugly-Looking Goblin's creatures with +1/+1 counters print it.
 pub fn have_menace(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
