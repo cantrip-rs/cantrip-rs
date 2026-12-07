@@ -1,0 +1,42 @@
+# Serra Ascendant at 29 life is a 1/1. Blocked by a 1/1 Dwarven Trader on turn 3, it is dealt 1 damage at the same time its lifelink
+# takes Bot1 to 30: the ruling says to apply its +5/+5 before considering whether the damage is lethal (CR 704.3, 613.4c), so
+# it survives as a 6/6 with 1 damage and the Trader dies.
+
+[Life]
+Bot1: 29
+
+[Bot1 Deck]
+Plains
+Plains
+Serra Ascendant
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Dwarven Trader
+Mountain x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Serra Ascendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dwarven Trader.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Serra Ascendant > Bot2)
+Bot2.Block(Dwarven Trader > Serra Ascendant)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 30
+Bot2.Life = 20
+Bot1.Battlefield.Serra Ascendant.Power = 6
+Bot1.Battlefield.Serra Ascendant.Toughness = 6
+Bot2.Battlefield.Dwarven Trader = (absent)

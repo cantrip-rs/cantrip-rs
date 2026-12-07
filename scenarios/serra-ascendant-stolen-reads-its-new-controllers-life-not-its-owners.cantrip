@@ -1,0 +1,64 @@
+# Serra Ascendant costs {W} (CR 202.1): with only Mox Ruby's red Bot2 cannot cast it, and with one Plains it can, the Mox left
+# untapped. It is a white 1/1 Human Monk creature. "You" is its controller (CR 109.5): under Bot2 at 20 life it is a 1/1 without
+# flying though Bot1 has 30. On turn 3 Bot1 gains control of it with Act of Treason and it is a 6/6 flier with lifelink, Bot1's
+# 30 life read and not its owner's 20; back under Bot2 on turn 4 it is a 1/1 again.
+
+[Life]
+Bot1: 30
+Bot2: 20
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Act of Treason
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Plains
+Serra Ascendant
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Serra Ascendant.Cast(Mana: short)
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Serra Ascendant.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mox Ruby.Tapped = false
+? Bot2.Battlefield.Serra Ascendant.ManaValue = 1
+? Bot2.Battlefield.Serra Ascendant.Colors = White
+? Bot2.Battlefield.Serra Ascendant.Types = Creature
+? Bot2.Battlefield.Serra Ascendant.Subtypes = Human; Monk
+? Bot2.Battlefield.Serra Ascendant.Power = 1
+? Bot2.Battlefield.Serra Ascendant.Toughness = 1
+? Bot2.Battlefield.Serra Ascendant.Keywords = Lifelink
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Serra Ascendant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 30
+? Bot2.Life = 20
+? Bot1.Battlefield.Serra Ascendant.Power = 6
+? Bot1.Battlefield.Serra Ascendant.Toughness = 6
+? Bot1.Battlefield.Serra Ascendant.Keywords = Flying; Haste; Lifelink
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Serra Ascendant.Power = 1
+Bot2.Battlefield.Serra Ascendant.Toughness = 1
+Bot2.Battlefield.Serra Ascendant.Keywords = Lifelink

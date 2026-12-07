@@ -1,0 +1,11 @@
+{
+  "name": "Serra Ascendant",
+  "manaCost": "{W}",
+  "type": "Creature — Human Monk",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Lifelink (Damage dealt by this creature also causes you to gain that much life.)\nAs long as you have 30 or more life, this creature gets +5/+5 and has flying.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
