@@ -1,0 +1,64 @@
+# Ms. Bumbleflower with three players: "target opponent" is any opponent, here Bot3 (not the next player, Bot2): the first
+# Memnite's trigger makes only Bot3 draw. For the second Memnite the target opponent, Bot3, concedes with the trigger on the
+# stack, so that target is illegal as it resolves (CR 608.2b, 800.4a): the rest of the ability is still done for what is
+# legal - Ms. Bumbleflower gets the counter and flying, and since this is the second time the ability has resolved this turn
+# (a resolution with a target gone still resolves) Bot1 draws two cards.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Ms. Bumbleflower
+Memnite
+Memnite
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ms. Bumbleflower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 4
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot3)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Hand.Count = 8
+? Bot2.Hand.Count = 7
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Ms. Bumbleflower.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot3)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot3.Concede
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 7
+? Bot1.Battlefield.Ms. Bumbleflower.Power = 3
+? Bot1.Battlefield.Ms. Bumbleflower.Keywords = Flying; Vigilance
+
+[Expect]
+Bot1.Battlefield.Ms. Bumbleflower.Counters.PlusOnePlusOne = 2

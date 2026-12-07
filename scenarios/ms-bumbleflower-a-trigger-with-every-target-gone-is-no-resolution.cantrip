@@ -1,0 +1,78 @@
+# Ms. Bumbleflower: a trigger whose every target is illegal as it would resolve does not resolve (CR 608.2b) and so is not
+# counted as a time the ability has resolved this turn (the ruling on Harvestrite Host's same words). With three players, the
+# first Memnite's trigger targets Bot3 and Bot3's Memnite and Bot3 concedes: both targets leave with it (CR 800.4a), so nothing
+# happens. The next trigger is the first resolution this turn (Bot2 draws, Bot1 nothing); the third is the second, and Bot1
+# draws two.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Ms. Bumbleflower
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ms. Bumbleflower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Memnite.Power = 1
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 7
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot3)
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot3.Concede
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 7
+? Bot1.Battlefield.Ms. Bumbleflower.Power = 1
+? Bot1.Battlefield.Ms. Bumbleflower.Keywords = Vigilance
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 9
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield.Ms. Bumbleflower.Counters.PlusOnePlusOne = 2

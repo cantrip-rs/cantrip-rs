@@ -1,0 +1,95 @@
+# Ms. Bumbleflower triggers on the spells her controller casts only: Bot2's Black Lotus, Ajani Resolute and Memnite on turn 2
+# trigger nothing. The creature target is any creature, including an opponent's, and never a noncreature (a Mox is refused);
+# the opponent target is an opponent, never Bot1 nor a planeswalker (Ajani Resolute) (CR 115.2, 115.3). On turn 3 the first Memnite's trigger targets Bot2's Memnite and Bot2 Lightning Bolts
+# that Memnite in response: the creature is an illegal target as it resolves, so Bot2 still draws but no counter and no flying
+# are given (CR 608.2b), and this is the first resolution of turn 3 - the resolution on turn 1 does not count (CR 603.2, "this
+# turn") - so Bot1 draws nothing. The next Memnite's trigger is the second resolution this turn: Bot1 draws two.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Ms. Bumbleflower
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Black Lotus
+Ajani Resolute
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ms. Bumbleflower.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Ms. Bumbleflower.Power = 2
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 2
+? Bot2.Hand.Count = 5
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+! Bot1.Target(Bot2.Battlefield.Ajani Resolute)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Hand.Count = 5
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Ms. Bumbleflower.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 6
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Ms. Bumbleflower.Power = 3
+? Bot1.Battlefield.Ms. Bumbleflower.Keywords = Flying; Vigilance
+
+[Expect]
+Bot1.Battlefield.Ms. Bumbleflower.Counters.PlusOnePlusOne = 2

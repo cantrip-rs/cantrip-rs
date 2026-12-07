@@ -1,0 +1,69 @@
+# Ms. Bumbleflower exiled and returned is a new object (CR 400.7), and "this ability" is the new object's: its resolutions this
+# turn start again from none. On turn 3 Bot1 casts Ephemerate on her: its trigger resolves first (the first time this turn,
+# Bot1 draws nothing), then she is blinked and loses her counter. The next Memnite's trigger is the new object's first
+# resolution - not the second time this turn, so Bot1 draws nothing - and the one after is its second: Bot1 draws two.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Ms. Bumbleflower
+Ephemerate
+Memnite
+Plains
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ms. Bumbleflower.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 3
+? Bot2.Hand.Count = 7
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Battlefield.Plains.Activate
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Ms. Bumbleflower.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ms. Bumbleflower.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 9
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 10
+? Bot1.Hand.Count = 2
+
+[Expect]
+Bot1.Battlefield.Ms. Bumbleflower.Counters.PlusOnePlusOne = 2

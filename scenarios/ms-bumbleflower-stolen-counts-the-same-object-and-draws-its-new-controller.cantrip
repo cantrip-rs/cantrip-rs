@@ -1,0 +1,75 @@
+# Ms. Bumbleflower under another controller. On Bot2's turn 2 Bot1 Lightning Bolts Bot2: her trigger is Bot1's and resolves
+# for the first time this turn (Bot2 draws, Bot1 draws nothing). Bot2 then takes her with Act of Treason - Bot2's own spell,
+# cast while Bot1 controls her, triggers nothing - and casts Memnite: the trigger is now Bot2's (CR 603.3a), "target opponent"
+# is Bot2's opponent (Bot2 itself is refused, CR 102.3), so Bot1 draws, and as she is the same object (CR 400.7: a change of
+# control is no zone change) this is the second time the ability has resolved this turn: "you", her controller Bot2, draws two.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Ms. Bumbleflower
+Mountain
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ms. Bumbleflower.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mountain.Play
+? Bot1.Hand.Count = 2
+[T2 Bot2.Main1]
+? Bot2.Hand.Count = 8
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 8
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield.Ms. Bumbleflower.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ms. Bumbleflower)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Memnite.Cast
+! Bot2.Target(Bot2)
+Bot2.Target(Bot1)
+Bot2.Target(Bot2.Battlefield.Ms. Bumbleflower)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+? Bot2.Hand.Count = 8
+? Bot2.Battlefield.Ms. Bumbleflower.Power = 3
+? Bot2.Battlefield.Ms. Bumbleflower.Keywords = Flying; Haste; Vigilance
+
+[Expect]
+Bot2.Battlefield.Ms. Bumbleflower.Counters.PlusOnePlusOne = 2

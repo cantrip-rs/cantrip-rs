@@ -1,0 +1,75 @@
+# Ms. Bumbleflower: each spell Bot1 casts makes Bot2 draw, puts a +1/+1 counter on a creature and gives it flying until end of
+# turn; only the second resolution this turn (CR 603.2, 608.2c) also draws Bot1 two cards. Three free Memnites are cast: the
+# first resolution draws nothing for Bot1, the second draws two, the third (not "the second time") nothing. Casting Ms.
+# Bumbleflower herself is before she is on the battlefield, so it triggers nothing. The flying and vigilance, and the counters, are
+# checked at the end of turn 1; on turn 2 the flying is gone ("until end of turn") and the counters stay.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Ms. Bumbleflower
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ms. Bumbleflower.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Hand.Count = 7
+? Bot1.Hand.Count = 3
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Hand.Count = 8
+? Bot1.Battlefield.Ms. Bumbleflower.Power = 2
+? Bot1.Battlefield.Ms. Bumbleflower.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ms. Bumbleflower.Keywords = Flying; Vigilance
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 9
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Memnite.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Ms. Bumbleflower)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 10
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Ms. Bumbleflower.Keywords = Vigilance
+? Bot1.Battlefield.Ms. Bumbleflower.Power = 3
+
+[Expect]
+Bot1.Battlefield.Ms. Bumbleflower.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#1.Power = 2
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Memnite#3.Power = 1
