@@ -1126,6 +1126,17 @@ pub static VILLAIN_2_1_BLACK_MENACE: CardDef = CardDef {
     ..token!(Villain)
 };
 
+/// The 3/3 black Wraith creature token with menace. In the Darkness Bind Them and Lord of the Nazgûl make it.
+pub static WRAITH_3_3_BLACK_MENACE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    keywords: Keywords::of(&[Keyword::Menace]),
+    text: "Menace",
+    ..token!(Wraith)
+};
+
 /// The 0/4 colorless Wall creature token with defender. Doctor Spectrum, Super-Skrull, The Fantastic Four, Wall Off and
 /// Invisible Woman, Sue Storm make it.
 pub static WALL_0_4_DEFENDER: CardDef = CardDef {
