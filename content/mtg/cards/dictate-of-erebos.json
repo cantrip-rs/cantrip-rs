@@ -1,0 +1,9 @@
+{
+  "name": "Dictate of Erebos",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Flash\nWhenever a creature you control dies, each opponent sacrifices a creature of their choice.",
+  "keywords": [
+    "Flash"
+  ]
+}
