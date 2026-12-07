@@ -1,0 +1,70 @@
+# Slaughter the Strong {1}{W}{W}, a sorcery: "Each player chooses any number of creatures they control with total power 4 or
+# less, then sacrifices all other creatures they control." (CR 101.4, 608.2d, 701.21a, 208.1). Bot2 casts Shivan Dragon
+# (5/5) on turn 2. On turn 3 Bot1's Black Lotus pays for Act of Treason on it: while that is on the stack Slaughter the
+# Strong is not offered (a sorcery, CR 307.1). Once Bot1 controls the Dragon, with Plains, Mox Jet and Mox Sapphire
+# untapped (three mana, one white short) Slaughter the Strong is not offered; with a second Plains it is, paid exactly by
+# {W}{W}{B} with nothing left in the pool. Bot1 chooses among the creatures it controls - the Dragon it does not own - and
+# a creature of power 5 alone is over the total, so it may not be chosen at all: Bot1 keeps nothing and the Dragon is
+# sacrificed to its owner's graveyard (CR 701.21a, 400.3). Bot2 controls no creature, so it is asked nothing.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Jet
+Mox Sapphire
+Act of Treason
+Slaughter the Strong
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Jet
+Shivan Dragon
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shivan Dragon.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Shivan Dragon)
+! Bot1.Hand.Slaughter the Strong.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shivan Dragon.Power = 5
+! Bot1.Hand.Slaughter the Strong.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slaughter the Strong.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shivan Dragon)
+Bot1.Choose()
+! Bot2.Choose
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Jet; Mox Sapphire; Plains
+Bot1.Graveyard = Slaughter the Strong; Act of Treason; Black Lotus
+Bot2.Battlefield = Mountain; Mox Ruby; Mox Jet
+Bot2.Graveyard = Shivan Dragon; Black Lotus

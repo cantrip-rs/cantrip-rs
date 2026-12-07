@@ -1,0 +1,58 @@
+# Slaughter the Strong: "Each player chooses any number of creatures they control with total power 4 or less, then sacrifices
+# all other creatures they control." (CR 101.4, 608.2d, 701.21a). Bot1 casts it on turn 3 (Plains, Mox Pearl, Mox Jet) with
+# three Memnites (power 1 each) against Bot2's five. Bot1, who chooses first, keeps one and loses two. Bot2's question refuses
+# all five Memnites (total power 5, one past the limit) and accepts four (total exactly 4): its fifth is sacrificed, with
+# Bot1's two, all together.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Memnite
+Memnite
+Memnite
+Plains
+Slaughter the Strong
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Slaughter the Strong.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+! Bot2.Choose(Memnite; Memnite; Memnite; Memnite; Memnite)
+Bot2.Choose(Memnite; Memnite; Memnite; Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Pearl; Mox Jet; Memnite
+Bot1.Graveyard = Slaughter the Strong; Memnite; Memnite
+Bot2.Battlefield = Memnite; Memnite; Memnite; Memnite
+Bot2.Graveyard = Memnite
