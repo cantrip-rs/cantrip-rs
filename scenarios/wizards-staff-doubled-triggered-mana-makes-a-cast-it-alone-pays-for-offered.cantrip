@@ -1,0 +1,61 @@
+# A triggered mana ability made to trigger an additional time adds its mana again (CR 603.2d, 605.1b), and the advice of
+# what a player can pay counts it again (CR 601.2g). Turn 1: Badgermole Cub earthbends Bot1's Forest into a creature land and
+# is equipped with Wizard's Staff ("If a triggered ability of equipped creature triggers, that ability triggers an additional
+# time"). Turn 3: the Forest, tapped for mana, is a creature tapped for mana - {G}, and {G}{G} from the Cub's ability
+# triggering twice - and three Moxen make three more: six, where the Cub's ability counted once would make five, and
+# Groundchuck & Dirtbag ({4}{G}{G}) is offered, then paid with all of it.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Badgermole Cub
+Wizard's Staff
+Groundchuck & Dirtbag
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {U}{B}{G}{G}{G}{G}{G}
+Bot1.Hand.Wizard's Staff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Badgermole Cub.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Types = Land; Creature
+Bot1.Battlefield.Wizard's Staff.Activate(Bot1.Battlefield.Badgermole Cub; Ability: Equip {3})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wizard's Staff.AttachedTo = Badgermole Cub
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Groundchuck & Dirtbag.Cast
+? Turn = 3
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Groundchuck & Dirtbag.Power = 8

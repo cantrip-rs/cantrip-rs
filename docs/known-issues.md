@@ -678,7 +678,9 @@ wrong. A mana ability whose yield is not stated (Sunken Ruins, X costs, Phyrexia
 every cost count as payable. Life and energy that several mana abilities would share are judged for each alone: three
 Mana Confluences at 1 or 2 life count as three mana, so Raffine is offered. So is a permanent sacrificed by a mana ability
 whose cost is more than that one sacrifice - {T}, mana, or more than one permanent ("{T}, Sacrifice a creature: Add ...",
-Phyrexian Tower): it is not shared with the permanent's own uses. One sacrificed by an ability whose cost is that sacrifice alone (Ashnod's Altar, Krark-Clan
+Phyrexian Tower): it is not shared with the permanent's own uses; and where such a cost sacrifices more than one, the
+triggered mana their sacrifice brings (Crime Novelist's) is counted for each as the most any one could bring
+(`actions::sacrificed_alternatives`). One sacrificed by an ability whose cost is that sacrifice alone (Ashnod's Altar, Krark-Clan
 Ironworks, Skirk Prospector) is: sacrificed once, for its own mana or to one of them, and tapped first if it may be
 (`actions::source_units`). And the search's time budget
 falls back to offering the cast where the mana is hard to judge (about 1 ms of search: several Caverns of Souls and

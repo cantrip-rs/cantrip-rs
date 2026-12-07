@@ -7951,13 +7951,13 @@ impl Available {
         for &(_, n) in &self.linked {
             most += n;
         }
-        let made = |a: &Alternative| sum(&a.fixed) + a.k + sum(&a.extra) + a.produced;
+        let made = |a: &Alternative| sum(&a.fixed) + a.k + a.triggered();
         for (alternatives, n) in &self.complex {
             let one = alternatives.iter().map(|a| made(a) + self.second(a).map_or(0, made)).max().unwrap_or(0);
             most += one * *n;
         }
         for (i, gang) in self.gangs().iter().enumerate() {
-            let one = gang.makes.iter().map(|a| sum(&a.fixed) + a.k + sum(&a.extra) + a.produced).max().unwrap_or(0);
+            let one = gang.makes.iter().map(made).max().unwrap_or(0);
             most += one * self.gang_most(i);
         }
         Some(most)
@@ -8078,13 +8078,16 @@ impl TapFor {
 
 /// One mana ability a source could be activated for, as the advice counts it: what it adds - fixed mana, and `k` mana of
 /// one type chosen from `types` (or of types chosen from them each apart, `combination`) - and what restricts it, the mana
-/// it costs (paid as activating an ability of `source`, CR 602.2b, 605.3a), and what the triggered mana abilities its tap
-/// would trigger add (`extra`, and `produced` mana of one of the types the activation produced, CR 106.12a).
+/// it costs (paid as activating an ability of `source`, CR 602.2b, 605.3a), and what the triggered mana abilities its tap or
+/// its cost's sacrifice would trigger add (`extra`, `produced` mana of one of the types the activation produced, CR 106.12a,
+/// and `any`, each unit of a color chosen apart, CR 106.1a) - each also `_snow`, where the triggered ability's source is snow.
 #[derive(Clone, Copy, PartialEq, Eq)]
 struct Alternative {
     snow: bool,
     extra_snow: [u32; 6],
     produced_snow: u32,
+    any: u32,
+    any_snow: u32,
     fixed: [u32; 6],
     k: u32,
     types: u8,
@@ -8214,7 +8217,7 @@ impl Alternative {
     /// The source tapped for the cost being judged (`TapFor::payer`) rather than making mana.
     fn tapping(colors: Tap) -> Alternative {
         Alternative {
-            snow: false, extra_snow: [0; 6], produced_snow: 0,
+            snow: false, extra_snow: [0; 6], produced_snow: 0, any: 0, any_snow: 0,
             fixed: [0; 6],
             k: 0,
             types: 0,
@@ -8263,6 +8266,24 @@ impl Alternative {
             types |= 1 << m;
         }
         types
+    }
+
+    /// How much the triggered mana abilities its activation triggers add, snow or not.
+    fn triggered(&self) -> u32 {
+        self.extra.iter().chain(&self.extra_snow).sum::<u32>() + self.produced + self.produced_snow + self.any + self.any_snow
+    }
+
+    /// It with `n` times the triggered mana `by` adds besides.
+    fn with_triggered(mut self, by: &Alternative, n: u32) -> Alternative {
+        for m in 0..6 {
+            self.extra[m] += by.extra[m] * n;
+            self.extra_snow[m] += by.extra_snow[m] * n;
+        }
+        self.produced += by.produced * n;
+        self.produced_snow += by.produced_snow * n;
+        self.any += by.any * n;
+        self.any_snow += by.any_snow * n;
+        self
     }
 }
 
@@ -8467,8 +8488,10 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
     // The mana abilities under way make no mana now: none can be activated again until it has resolved, nor a {T} ability of
     // a source whose {T} one of them is to pay (`UnderWay`, CR 605.3a, 605.3c). Empty, nearly always.
     let under_way = UnderWay::of(cx);
-    // The triggered mana abilities waiting on a tap (CR 605.1b): nearly always none, and then nothing more is asked.
+    // The triggered mana abilities waiting on a tap or a sacrifice (CR 605.1b): nearly always none, and then nothing more is
+    // asked. With the static abilities that stop them triggering or make them trigger again, found once one triggers.
     let waiting = waiting_mana_triggers(cx);
+    let statics = std::cell::RefCell::new(crate::settle::TriggerStatics::new(None));
     // A replacement effect that could change what a permanent tapped for mana produces (CR 106.12b): nearly always none.
     let replaceable = crate::replace::mana_may_be_replaced(cx);
     let mut linked: Vec<(u8, u32)> = Vec::new();
@@ -8602,7 +8625,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                 };
             }
             let mut alternative = Alternative {
-                snow: chars.supertypes.snow, extra_snow: [0; 6], produced_snow: 0,
+                snow: chars.supertypes.snow, extra_snow: [0; 6], produced_snow: 0, any: 0, any_snow: 0,
                 fixed: def.adds.0,
                 k: one_color,
                 types: if one_color > 0 { any_types(cx, id, player, def, by) } else { 0 },
@@ -8618,6 +8641,11 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                 joins: None,
                 then: None,
             };
+            // Its cost's sacrifice of its source triggers what waits on one (CR 605.1b: Crime Novelist's, with a Treasure),
+            // whatever it adds.
+            if def.cost.sacrifice_self && !waiting.is_empty() {
+                sacrifice_triggers(cx, &waiting, &statics, id, &mut alternative);
+            }
             spends_it |= def.cost.tap || def.cost.sacrifice_self;
             sacrifices_it |= def.cost.sacrifice_self && !def.cost.tap;
             // A cost that taps other permanents (`Gang`): what one activation makes is worked out as a source's alternatives
@@ -8627,9 +8655,19 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                 return available_judged(cx, player, skip, window, true, tap, work_out, claims);
             }
             let own_alternatives = gang.map(|_| (std::mem::take(&mut alternatives), keeps));
+            let from = alternatives.len();
             'yields: {
             if worked_out {
                 worked_out_alternatives(&mut alternatives, alternative, &worked, def.cost.tap);
+                // Its tap triggers what waits on one, as below: the effect worked out is the ability's alone.
+                if def.cost.tap && !waiting.is_empty() {
+                    for a in &mut alternatives[from..] {
+                        let types = a.produces(None);
+                        if types != 0 {
+                            tap_triggers(cx, &waiting, &statics, id, player, types, a);
+                        }
+                    }
+                }
                 keeps |= !def.cost.tap && !def.cost.sacrifice_self;
                 break 'yields;
             }
@@ -8647,7 +8685,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                             tapped: def.cost.tap, ..alternative };
                         let types = each.produces(None);
                         if !waiting.is_empty() && def.cost.tap && types != 0 {
-                            (each.extra, each.produced, each.extra_snow, each.produced_snow) = tap_triggers(cx, &waiting, id, player, types);
+                            tap_triggers(cx, &waiting, &statics, id, player, types, &mut each);
                         }
                         if let Some(repeat) = Repeat::of(&cost, def.colors_from_sacrifice) {
                             if !defer && matches!(repeat, Repeat::Tap(..) | Repeat::Sacrifice(..)) {
@@ -8691,7 +8729,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
                     };
                     let types = replaced.produces(None);
                     if !waiting.is_empty() && types != 0 {
-                        (replaced.extra, replaced.produced, replaced.extra_snow, replaced.produced_snow) = tap_triggers(cx, &waiting, id, player, types);
+                        tap_triggers(cx, &waiting, &statics, id, player, types, &mut replaced);
                     }
                     if !alternatives.contains(&replaced) {
                         alternatives.push(replaced);
@@ -8704,7 +8742,7 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
             if !waiting.is_empty() && def.cost.tap {
                 let types = alternative.produces(None) | alternative.types;
                 if types != 0 {
-                    (alternative.extra, alternative.produced, alternative.extra_snow, alternative.produced_snow) = tap_triggers(cx, &waiting, id, player, types);
+                    tap_triggers(cx, &waiting, &statics, id, player, types, &mut alternative);
                 }
             }
             if let Some(repeat) = Repeat::of(&cost, def.colors_from_sacrifice) {
@@ -8719,6 +8757,12 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
             keeps |= !def.cost.tap && !def.cost.sacrifice_self;
             alternatives.push(alternative);
             } // 'yields
+            if !waiting.is_empty()
+                && from < alternatives.len()
+                && let Some(p) = cost.permanents.filter(|p| p.action == PermanentAction::Sacrifice)
+            {
+                sacrificed_alternatives(cx, &waiting, &statics, player, id, &cost, &p, by, from, &mut alternatives);
+            }
             if let (Some((p, sourced)), Some((earlier, kept_before))) = (gang, own_alternatives) {
                 let makes = std::mem::replace(&mut alternatives, earlier);
                 keeps = kept_before;
@@ -8786,12 +8830,23 @@ fn available_judged(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: M
     };
     // A repeatable ability is activated once for each thing its cost spends: each permanent it could sacrifice (Ashnod's
     // Altar, Krark-Clan Ironworks) has the abilities that could sacrifice it among its alternatives - so one sacrificed to one
-    // is not to another, nor sacrificed for its own mana as well - and each counter it could remove one activation.
+    // is not to another, nor sacrificed for its own mana as well - and each counter it could remove one activation. Each with
+    // what that permanent's sacrifice triggers (`sacrifice_triggers`: an artifact's, with Crime Novelist).
     let sacrificing = |target: ObjectId| -> Vec<Alternative> {
+        let mut triggered = None;
         repeatable
             .iter()
             .filter_map(|&(a, source, repeat, by)| match repeat {
                 Repeat::Sacrifice(cost, p, from_it) if pays_permanents(cx, &cost, &p, &Asker { instance: None, source, controller: player, by, spell: false }, target, Some(CostFor::ManaAbility)) => {
+                    let a = if waiting.is_empty() {
+                        a
+                    } else {
+                        a.with_triggered(triggered.get_or_insert_with(|| {
+                            let mut y = Alternative::tapping(Tap::Bends);
+                            sacrifice_triggers(cx, &waiting, &statics, target, &mut y);
+                            y
+                        }), 1)
+                    };
                     if !from_it {
                         return Some(a);
                     }
@@ -9016,7 +9071,7 @@ fn source_units(
 /// other mana does and {S} besides, CR 107.4h), and neither adds mana by a trigger. Any choice that sacrifices the permanent
 /// for `s` pays no less sacrificing it for `by` instead: the same spent, more mana, the proof `source_units` gives.
 fn sacrifice_dominates(by: &Alternative, s: &Alternative) -> bool {
-    let plain = |a: &Alternative| a.k == 0 && a.extra == [0; 6] && a.extra_snow == [0; 6] && a.produced == 0 && a.produced_snow == 0 && a.then.is_none();
+    let plain = |a: &Alternative| a.k == 0 && a.triggered() == 0 && a.then.is_none();
     plain(by)
         && plain(s)
         && by.cost.is_zero()
@@ -9153,7 +9208,7 @@ fn account(
     }
     // Snow mana, a source that may be spent for a gang (`Join`), and one sacrificed after a tap (`Alternative::then`), are
     // chosen for in the search.
-    if alternatives.iter().any(|a| a.snow || a.extra_snow != [0; 6] || a.produced_snow > 0 || a.cost.snow > 0 || a.joins.is_some() || a.then.is_some()) {
+    if alternatives.iter().any(|a| a.snow || a.extra_snow != [0; 6] || a.produced_snow > 0 || a.any_snow > 0 || a.cost.snow > 0 || a.joins.is_some() || a.then.is_some()) {
         match complex.iter_mut().find(|(alike, _)| alike.as_slice() == alternatives) {
             Some((_, count)) => *count = count.saturating_add(n),
             None => complex.push((alternatives.to_vec(), n)),
@@ -9185,6 +9240,9 @@ fn account(
             for m in 0..6 {
                 fixed[m] = fixed[m].saturating_add(times(one.extra[m]));
             }
+            if one.any > 0 {
+                flex[ANY_COLOR as usize] = flex[ANY_COLOR as usize].saturating_add(times(one.any));
+            }
             if one.produced > 0 {
                 if one.k == 1 {
                     linked.extend(std::iter::repeat_n((one.types, 1 + one.produced), n as usize));
@@ -9204,11 +9262,15 @@ fn account(
                         && a.fixed.iter().sum::<u32>() + a.k == 1
                         && a.extra == several[0].extra
                         && a.produced == several[0].produced
+                        && a.any == several[0].any
                 }) =>
         {
             let types = several.iter().fold(0u8, |t, a| t | a.produces(None) | a.types);
             for m in 0..6 {
                 fixed[m] = fixed[m].saturating_add(times(several[0].extra[m]));
+            }
+            if several[0].any > 0 {
+                flex[ANY_COLOR as usize] = flex[ANY_COLOR as usize].saturating_add(times(several[0].any));
             }
             if several[0].produced > 0 {
                 linked.extend(std::iter::repeat_n((types, 1 + several[0].produced), n as usize));
@@ -9305,38 +9367,138 @@ fn replaced_yields(cx: &Cx, id: ObjectId, player: PlayerId, fixed: [u32; 6], k: 
     changed.then_some(out)
 }
 
-/// What the triggered mana abilities `waiting` would add to `player` as `id` is tapped for mana of one of `types` (CR 605.1b,
-/// 605.4a: they resolve at once, as part of the mana ability): advice, added to what the permanent itself adds, so a cast
-/// High Tide's extra {U} pays for is offered before the Islands are tapped. Each one that would trigger on the tap counts
-/// once, by what it says it adds (`TriggeredMana`): fixed mana, and how many add "one mana of any type that land produced",
-/// which is a type the activation produced (CR 106.12a) - the type it chose, where it chose one.
-fn tap_triggers(cx: &Cx, waiting: &[WaitingManaTrigger], id: ObjectId, player: PlayerId, types: u8) -> ([u32; 6], u32, [u32; 6], u32) {
-    let (mut snow_extra, mut snow_produced) = ([0u32; 6], 0u32);
-    let (mut extra, mut produced_count) = ([0u32; 6], 0u32);
+/// What the triggered mana abilities `waiting` would add as `id` is tapped for mana of one of `types` by `player`, added to
+/// `a` (`triggered_mana`): so a cast High Tide's extra {U} pays for is offered before the Islands are tapped.
+#[allow(clippy::too_many_arguments)]
+fn tap_triggers(cx: &Cx, waiting: &[WaitingManaTrigger], statics: &std::cell::RefCell<crate::settle::TriggerStatics<'_>>, id: ObjectId, player: PlayerId, types: u8, a: &mut Alternative) {
     let first = (0..6).find(|&m| types & (1 << m) != 0).unwrap_or(5);
     let mut produced = ManaTally([0; 6]);
     produced.0[first] = 1;
-    let event = Event::TappedForMana { permanent: id, player, produced };
+    triggered_mana(cx, waiting, statics, &Event::TappedForMana { permanent: id, player, produced }, a);
+}
+
+/// What the triggered mana abilities `waiting` would add as `id`, a permanent of `player`'s, is sacrificed to pay the cost of a
+/// mana ability `player` activates (CR 605.1b: "whenever you sacrifice an artifact", Crime Novelist's, is then a mana ability),
+/// added to `a` (`triggered_mana`). The sacrifice is asked of the board as it is, which is the board just before the event,
+/// as an ability that triggers on a sacrifice looks back on it (CR 603.10a).
+fn sacrifice_triggers(cx: &Cx, waiting: &[WaitingManaTrigger], statics: &std::cell::RefCell<crate::settle::TriggerStatics<'_>>, id: ObjectId, a: &mut Alternative) {
+    let to = Zone::graveyard(cx.s().obj(id).owner);
+    let event = Event::ZoneChange { old: id, new: ObjectId::NONE, from: Zone::BATTLEFIELD, to, reason: ZoneReason::Sacrifice, part: false,
+        put_by: None, enchanted_left: None, from_revealed_hand: false, to_revealed_hand: false, shuffled_in: false, arranged: false,
+        arranged_first: false, sent_by: ObjectId::NONE };
+    triggered_mana(cx, waiting, statics, &event, a);
+}
+
+/// The alternatives from `from` on of a mana ability of `source` whose cost sacrifices permanents chosen as it is paid
+/// (Phyrexian Tower's "{T}, Sacrifice a creature"), with what the sacrifice of those chosen triggers (`sacrifice_triggers`):
+/// one more for each different yield one of the permanents it could sacrifice would bring. Where it sacrifices more than one,
+/// each is counted as bringing the most any could of every type: more than the choice may make, never less, so that nothing
+/// it could pay for goes unoffered. One activated again for each permanent sacrificed (`Repeat::Sacrifice`) is not here: its
+/// permanents are judged each apart (`source_units`).
+#[cold]
+#[inline(never)]
+#[allow(clippy::too_many_arguments)]
+fn sacrificed_alternatives(
+    cx: &Cx,
+    waiting: &[WaitingManaTrigger],
+    statics: &std::cell::RefCell<crate::settle::TriggerStatics<'_>>,
+    player: PlayerId,
+    source: ObjectId,
+    cost: &Cost,
+    p: &PermanentCost,
+    by: Option<Linked>,
+    from: usize,
+    alternatives: &mut Vec<Alternative>,
+) {
+    let asker = Asker { instance: None, source, controller: player, by, spell: false };
+    // Only the triggered mana of these is read.
+    let mut yields: Vec<Alternative> = Vec::new();
+    for t in cx.permanents_of(player) {
+        if !pays_permanents(cx, cost, p, &asker, t, Some(CostFor::ManaAbility)) {
+            continue;
+        }
+        let mut y = Alternative::tapping(Tap::Bends);
+        sacrifice_triggers(cx, waiting, statics, t, &mut y);
+        if y.triggered() > 0 && !yields.contains(&y) {
+            yields.push(y);
+        }
+    }
+    if p.count > 1 && !yields.is_empty() {
+        let mut most = Alternative::tapping(Tap::Bends);
+        for y in &yields {
+            for m in 0..6 {
+                most.extra[m] = most.extra[m].max(y.extra[m]);
+                most.extra_snow[m] = most.extra_snow[m].max(y.extra_snow[m]);
+            }
+            most.produced = most.produced.max(y.produced);
+            most.produced_snow = most.produced_snow.max(y.produced_snow);
+            most.any = most.any.max(y.any);
+            most.any_snow = most.any_snow.max(y.any_snow);
+        }
+        yields = vec![Alternative::tapping(Tap::Bends).with_triggered(&most, p.count)];
+    }
+    for i in from..alternatives.len() {
+        for y in &yields {
+            let each = alternatives[i].with_triggered(y, 1);
+            if !alternatives.contains(&each) {
+                alternatives.push(each);
+            }
+        }
+    }
+}
+
+/// What the triggered mana abilities `waiting` would add as `event`, a thing a mana ability's activation does, happens (CR
+/// 605.1b, 605.4a: they resolve at once, as part of the mana ability): advice, added to `a`, what that activation adds itself.
+/// Each one `event` would trigger - its intervening "if" true (CR 603.4), no static ability stopping it (CR 603.2) - counts as
+/// many times as it would trigger, an ability of a permanent made to trigger an additional time (Wizard's Staff's, CR 603.2d)
+/// counted again, by what it says it adds (`TriggeredMana`): fixed mana; how many add "one mana of any type that land
+/// produced", which is a type the activation produced (CR 106.12a) - the type it chose, where it chose one; and how many add
+/// one mana of any color (CR 106.1a). Mana a snow source's ability adds is snow (CR 106.3, 107.4h), kept apart.
+fn triggered_mana(cx: &Cx, waiting: &[WaitingManaTrigger], statics: &std::cell::RefCell<crate::settle::TriggerStatics<'_>>, event: &Event, a: &mut Alternative) {
     for (asker, t, source, delayed) in waiting {
-        let fires = if let Some(d) = delayed { crate::settle::delayed_fires(cx, d, t, asker, &event).is_some() }
-            else { t.fires(cx, asker, &event).is_some() && t.condition.is_none_or(|c| c(cx, asker)) };
-        if !fires { continue; }
+        let times = match delayed {
+            Some(d) => {
+                if crate::settle::delayed_fires(cx, d, t, asker, event).is_none() {
+                    continue;
+                }
+                // A delayed one is no ability of a permanent: it is never made to trigger an additional time.
+                let condition = |e: &Event| crate::settle::delayed_fires(cx, d, t, asker, e).is_some();
+                let triggering = Triggering { source: d.source, controller: d.controller, def: t, permanent: false, looks_back: false, condition: Some(&condition) };
+                if statics.borrow_mut().stop(cx, event, &triggering) {
+                    continue;
+                }
+                1
+            }
+            None => {
+                if t.fires(cx, asker, event).is_none() || t.condition.is_some_and(|c| !c(cx, asker)) {
+                    continue;
+                }
+                // The board asked is the one just before the event: a look-back reads the same one (CR 603.10a).
+                let condition = |e: &Event| t.fires(cx, asker, e).is_some();
+                let triggering = Triggering { source: *source, controller: asker.controller, def: t, permanent: true, looks_back: false, condition: Some(&condition) };
+                let mut statics = statics.borrow_mut();
+                if statics.stop(cx, event, &triggering) {
+                    continue;
+                }
+                let mut again = crate::settle::Again::new();
+                statics.additional(cx, event, &triggering, &mut again);
+                t.occurrences(event) * (1 + again.len() as u32)
+            }
+        };
         let snow = *source != ObjectId::NONE && cx.chars(*source).supertypes.snow;
-        let extra = if snow { &mut snow_extra } else { &mut extra };
-        let produced_count = if snow { &mut snow_produced } else { &mut produced_count };
+        let (extra, produced, any) = if snow { (&mut a.extra_snow, &mut a.produced_snow, &mut a.any_snow) } else { (&mut a.extra, &mut a.produced, &mut a.any) };
         match t.mana_yield {
-            TriggeredMana::One(mana) => extra[mana as usize] = extra[mana as usize].saturating_add(1),
-            TriggeredMana::OneOfProduced => *produced_count += 1,
+            TriggeredMana::One(mana) => extra[mana as usize] += times,
+            TriggeredMana::OneOfProduced => *produced += times,
             TriggeredMana::ChosenColor => {
                 if let Some(color) = cx.s().chosen_color(cx.linked_to(asker)) {
-                    let mana = color.mana() as usize;
-                    extra[mana] = extra[mana].saturating_add(1);
+                    extra[color.mana() as usize] += times;
                 }
             }
+            TriggeredMana::OneOfAnyColor => *any += times,
             TriggeredMana::Unstated => {}
         }
     }
-    (extra, produced_count, snow_extra, snow_produced)
 }
 
 /// The spell a card or face is when cast, as far as the mana limited to some spells is concerned (CR 106.6): advice,
@@ -9578,11 +9740,10 @@ impl Available {
         }
         let pays = |r: Option<ManaRestriction>| r.is_none_or(|r| payment.is_some_and(|p| r.may_pay(p)));
         // What an alternative could pay of it, net of its own cost: nothing where its mana may not.
+        // What its activation triggers is mana of no restriction of its own (`Search::within`).
         let net = |a: &Alternative| {
-            if !pays(a.restriction) {
-                return 0;
-            }
-            let made = a.fixed.iter().sum::<u32>() + a.k + a.extra.iter().sum::<u32>() + a.extra_snow.iter().sum::<u32>() + a.produced + a.produced_snow;
+            let own = if pays(a.restriction) { a.fixed.iter().sum::<u32>() + a.k } else { 0 };
+            let made = own + a.triggered();
             made - a.cost.mana_value().min(made)
         };
         let one = |alternatives: &[Alternative]| alternatives.iter().map(|a| net(a) + self.second(a).map_or(0, net)).max().unwrap_or(0);
@@ -9973,7 +10134,8 @@ impl Search<'_> {
         };
         let extra = (0..6).filter(|&m| types & (1 << m) != 0).map(|m| a.extra[m] + a.extra_snow[m]).sum::<u32>();
         let produced = if a.produces(chosen) & types != 0 { a.produced + a.produced_snow } else { 0 };
-        let n = own.saturating_add(extra).saturating_add(produced);
+        let any = if types & ANY_COLOR != 0 { a.any + a.any_snow } else { 0 };
+        let n = own.saturating_add(extra).saturating_add(produced).saturating_add(any);
         if types == 63 { n.saturating_sub(a.cost.mana_value()) } else { n }
     }
 
@@ -10123,6 +10285,8 @@ impl Search<'_> {
             with.flex[types] = with.flex[types].saturating_add(a.produced.saturating_mul(n));
         }
         if a.produced_snow > 0 { with.snow.push(Supply { stage: 0, types: a.produces(chosen), restriction: None, n: a.produced_snow * n, snow: true }); }
+        if a.any > 0 { with.flex[ANY_COLOR as usize] = with.flex[ANY_COLOR as usize].saturating_add(a.any.saturating_mul(n)); }
+        if a.any_snow > 0 { with.snow.push(Supply { stage: 0, types: ANY_COLOR, restriction: None, n: a.any_snow * n, snow: true }); }
         next
     }
 
@@ -10225,6 +10389,10 @@ impl Search<'_> {
             }
             supply.push(Supply { snow: false, stage, types: a.produces(chosen), restriction: None, n: a.produced });
             supply.push(Supply { snow: true, stage, types: a.produces(chosen), restriction: None, n: a.produced_snow });
+            if a.any + a.any_snow > 0 {
+                supply.push(Supply { snow: false, stage, types: ANY_COLOR, restriction: None, n: a.any });
+                supply.push(Supply { snow: true, stage, types: ANY_COLOR, restriction: None, n: a.any_snow });
+            }
         }
         supply.retain(|s| s.n > 0 && s.types != 0);
         // A unit the player may spend as though it were another type pays as either, the activations' costs too (CR 609.4b).
@@ -18693,7 +18861,11 @@ fn activation_triggers(cx: &mut Cx, since: u32) -> R<()> {
                 let acquired = acquired_nth(cx, id, nth);
                 let by = layers::given_link(cx.cards(), cx.s(), id, ability, acquired);
                 let asker = Asker { instance: Some(AbilityInstance::triggered(ability)), source: id, controller, by, spell: false };
-                if let Some(fired) = t.fires(&*cx, &asker, &event) {
+                // An intervening "if" is asked as the event happens, and triggers it only if true (CR 603.4); it is asked
+                // again as it resolves, at once (`resolve_mana_trigger`).
+                if let Some(fired) = t.fires(&*cx, &asker, &event)
+                    && t.condition.is_none_or(|c| c(&*cx, &asker))
+                {
                     // Static abilities that stop it triggering or make it trigger again apply to it as to any triggered ability
                     // (CR 603.2, 603.2d): each triggering resolves at once. Its condition is asked again as it was here
                     // (`Triggering::on_sacrifice`).
@@ -18731,6 +18903,11 @@ fn resolve_mana_trigger(cx: &mut Cx, item: &StackItem, t: &'static TriggeredDef,
     let outer = cx.mana_source.replace(item.object);
     let mut added = Ok(());
     for _ in 0..=again {
+        // An intervening "if" no longer true as it resolves: it does nothing (CR 603.4), as one on the stack does. Asked as
+        // its effect reads the game, which nothing is resolving it from.
+        if !crate::settle::still_holds(cx, item) {
+            continue;
+        }
         added = cx.with_mana_interval(item.object, |cx| cx.acting_as(item.controller, |cx| crate::resolve::triggered_effect(cx, item, t, false)));
         if added.is_err() {
             break;
@@ -21340,10 +21517,11 @@ mod tests {
     /// What every judgment of what a player has to pay with copies, source by source and choice by choice: a mana source's
     /// alternative, the mana at hand and one choice of the search. What only some boards have is held apart (`More`, behind
     /// one pointer, allocated only where there is some) or packed (`Joined`, `Then`): box or pack what grows, rather than
-    /// raise these.
+    /// raise these. An alternative's triggered mana of any color (`Alternative::any`, snow and not) is the one exception: 8
+    /// bytes, measured with no slowdown beyond noise, where holding it apart would mean a table for it read by every judgment.
     #[test]
     fn an_alternative_the_mana_at_hand_and_a_choice_keep_their_size() {
-        assert_eq!(std::mem::size_of::<Alternative>(), 424);
+        assert_eq!(std::mem::size_of::<Alternative>(), 432);
         assert_eq!(std::mem::size_of::<Available>(), 632);
         assert_eq!(std::mem::size_of::<Leaf>(), 912);
     }
@@ -22157,7 +22335,7 @@ mod tests {
         }
     }
     fn adds(fixed: [u32; 6]) -> Alternative {
-        Alternative { snow: false, extra_snow: [0; 6], produced_snow: 0, fixed, k: 0, types: 0, combination: false, restriction: None, cost: ManaCost::ZERO, source: ManaPayment::OTHER, extra: [0; 6], produced: 0, tapped: false, sacrificed: false, taps: None, joins: None, then: None }
+        Alternative { snow: false, extra_snow: [0; 6], produced_snow: 0, any: 0, any_snow: 0, fixed, k: 0, types: 0, combination: false, restriction: None, cost: ManaCost::ZERO, source: ManaPayment::OTHER, extra: [0; 6], produced: 0, tapped: false, sacrificed: false, taps: None, joins: None, then: None }
     }
     fn one(mana: Mana, n: u32) -> [u32; 6] {
         let mut out = [0; 6];
@@ -22454,8 +22632,9 @@ mod delayed_watched_mana_tests {
         let mut c = Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: vec![], damage: None, asked_at: None, doer: None, producing: None, reached: None };
         let waiting = waiting_mana_triggers(&c);
         assert_eq!(waiting.iter().filter(|(_, _, _, d)| d.is_some()).count(), 1);
-        let (_, _, snow, _) = tap_triggers(&c, &waiting, source, you, 1 << Mana::G as usize);
-        assert_eq!(snow[Mana::G as usize], 1);
+        let mut a = Alternative::tapping(Tap::Bends);
+        tap_triggers(&c, &waiting, &std::cell::RefCell::new(crate::settle::TriggerStatics::new(None)), source, you, 1 << Mana::G as usize, &mut a);
+        assert_eq!(a.extra_snow[Mana::G as usize], 1);
         let event = Event::TappedForMana { permanent: source, player: you, produced: ManaTally([0, 0, 0, 0, 1, 0]) };
         let mut statics = crate::settle::TriggerStatics::new(None);
         delayed_mana_abilities(&mut c, &event, &mut statics).unwrap();
@@ -22463,8 +22642,9 @@ mod delayed_watched_mana_tests {
         assert_eq!(c.s().delayed.len(), 2);
         c.st().delayed_remove(1);
         let waiting = waiting_mana_triggers(&c);
-        let (_, _, snow, _) = tap_triggers(&c, &waiting, source, you, 1 << Mana::G as usize);
-        assert_eq!(snow[Mana::G as usize], 0);
+        let mut a = Alternative::tapping(Tap::Bends);
+        tap_triggers(&c, &waiting, &std::cell::RefCell::new(crate::settle::TriggerStatics::new(None)), source, you, 1 << Mana::G as usize, &mut a);
+        assert_eq!(a.extra_snow[Mana::G as usize], 0);
         let mut statics = crate::settle::TriggerStatics::new(None);
         delayed_mana_abilities(&mut c, &event, &mut statics).unwrap();
         assert_eq!(c.s().player(you).pool.get(Mana::G), 1);
@@ -22488,9 +22668,10 @@ mod delayed_watched_mana_tests {
         });
         let mut c = Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: vec![], damage: None, asked_at: None, doer: None, producing: None, reached: None };
         let waiting = waiting_mana_triggers(&c);
-        let (ordinary, _, snow, _) = tap_triggers(&c, &waiting, watched, you, 1 << Mana::G as usize);
-        assert_eq!(ordinary[Mana::G as usize], 0);
-        assert_eq!(snow[Mana::G as usize], 1);
+        let mut a = Alternative::tapping(Tap::Bends);
+        tap_triggers(&c, &waiting, &std::cell::RefCell::new(crate::settle::TriggerStatics::new(None)), watched, you, 1 << Mana::G as usize, &mut a);
+        assert_eq!(a.extra[Mana::G as usize], 0);
+        assert_eq!(a.extra_snow[Mana::G as usize], 1);
         let event = Event::TappedForMana { permanent: watched, player: you, produced: ManaTally([0, 0, 0, 0, 1, 0]) };
         let mut statics = crate::settle::TriggerStatics::new(None);
         delayed_mana_abilities(&mut c, &event, &mut statics).unwrap();

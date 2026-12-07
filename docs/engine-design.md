@@ -1143,7 +1143,7 @@ intervening "if" again as it resolves (CR 603.4), and counts against "triggers o
 once-each-turn ability under a doubler still triggers once. `Triggering::permanent` says the ability is a permanent's: a
 delayed triggered ability is no ability of the object (CR 603.2d, 603.7) and is never asked about, and an ability of a
 card in another zone or of an emblem (CR 114.4) is not "of a permanent". Triggered mana abilities (CR 605.1b) are asked too, each
-triggering resolving at once. One that an event of a mana ability under way triggers resolves as that mana ability ends
+triggering resolving at once, its intervening "if" asked as it triggers and again as it resolves (CR 603.4). One that an event of a mana ability under way triggers resolves as that mana ability ends
 (CR 605.4a, `actions::activation_triggers`): where it may look back on the event (CR 603.10a), `collect_batch` finds it
 among the permanents as they were just before the event, as it finds any look-back ability, and keeps it for that end
 (`ManaInterval::found`) instead of the stack - Crime Novelist, an artifact under Mycosynth Lattice, sees its own
@@ -3391,10 +3391,13 @@ each mana of its rider spent to cast that spell, when its own matcher accepts th
 gone; once none of its mana is left in a pool (spent, or lost as a step ends) it is dropped (`drop_spent_mana_riders`).
 
 Every triggered mana ability states what it adds (`TriggeredDef::mana_yield`, a `TriggeredMana`: one mana of a type, one
-of a type the permanent produced, one of its source's chosen color), since its effect is code. The advice of what a
+of a type the permanent produced, one of its source's chosen color, one of any color), since its effect is code. The advice of what a
 player can pay (`actions::available_without`) counts it: while some permanent's or delayed triggered mana ability waits
 (`waiting_mana_triggers`, empty and unallocated otherwise), each mana source the player could tap is asked whether its
-tap would trigger it (`tap_triggers`, the ability's own matcher on a `TappedForMana` of that source), and what it states
+tap would trigger it (`tap_triggers`, the ability's own matcher on a `TappedForMana` of that source), and each permanent a
+mana ability's cost could sacrifice whether that sacrifice would (`sacrifice_triggers`: Crime Novelist's, with a Treasure,
+Ashnod's Altar or Phyrexian Tower), each its intervening "if" true, as many times as it would trigger - none where a static
+ability stops it, again for each that makes it trigger an additional time (`triggered_mana`, CR 603.2d) - and what it states
 it adds is counted with the source's mana - so with High Tide resolved a {2}{U}{U} spell is offered from two untapped
 Islands before either is tapped (CR 601.2g-h). Every
 object leaves last-known information as it ceases to be that object (CR 400.7, 608.2h, 113.7a) - a move out of any

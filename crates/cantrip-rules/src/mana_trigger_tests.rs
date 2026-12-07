@@ -68,8 +68,24 @@ static BLOOM: CardDef = CardDef {
 };
 static BUD: CardDef = CardDef { name: "Mana Trigger Bud", back: Some(&BLOOM), ..GROVE };
 
+fn more_than_twenty_life(q: &dyn Query, asker: &Asker) -> bool {
+    q.state().player(asker.controller).life > 20
+}
+
+/// "{T}: Add {G}." and "Whenever this permanent is tapped for mana, if you have more than 20 life, add an additional {G}."
+static HOPEFUL: CardDef = CardDef {
+    name: "Mana Trigger Hopeful",
+    abilities: &[
+        mana_ability(TAP, add(Mana::G), "{T}: Add {G}."),
+        triggered(when(EventMask::TAPPED, this_tapped_for_mana), add_an_additional_g, "Whenever this permanent is tapped for mana, if you have more than 20 life, add an additional {G}.")
+            .mana_ability(TriggeredMana::One(Mana::G))
+            .condition(more_than_twenty_life),
+    ],
+    ..GROVE
+};
+
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &GROVE, &BLESSING, &GIFT, &BUD])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &GROVE, &BLESSING, &GIFT, &BUD, &HOPEFUL])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -150,4 +166,17 @@ fn a_triggered_mana_ability_a_back_face_prints_triggers() {
     g.state.update_obj(bud, |o| o.transformed = true);
     assert_eq!(cx(&mut g).chars(bud).name, "Mana Trigger Bloom");
     assert_eq!(tap_for_green(&mut g, bud), 2);
+}
+
+/// A triggered mana ability's intervening "if" (CR 603.4) is asked as the permanent is tapped: false, the ability doesn't
+/// trigger, and the advice of what can be paid counts nothing for it; true, it adds its {G}.
+#[test]
+fn a_triggered_mana_abilitys_intervening_if_is_asked_as_it_triggers() {
+    for (life, green) in [(20, 1), (21, 2)] {
+        let mut g = game();
+        let hopeful = put(&mut g, &HOPEFUL);
+        g.state.update_player(YOU, |p| p.life = life);
+        assert_eq!(crate::actions::available(&cx(&mut g), YOU).most_unrestricted(), green);
+        assert_eq!(tap_for_green(&mut g, hopeful), green);
+    }
 }
