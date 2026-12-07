@@ -1,0 +1,46 @@
+# The Wise Mothman's enters ability (CR 603.6a) triggers however it enters, not only when cast. Bot1's Thought Scour mills the
+# Mothman and an Island off the top of its library, then Reanimate puts it onto the battlefield (Bot1 loses 4 life, its mana value):
+# each player gets a rad counter, though it was never cast. The Mothman milled by Thought Scour itself has no ability yet, in the
+# library or in the graveyard, so it triggers nothing; the Island it was milled with is a land.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Thought Scour
+Reanimate
+Island
+Island
+Island
+The Wise Mothman
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Thought Scour; Island; The Wise Mothman
+? Bot1.Rad = (absent)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(The Wise Mothman)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Wise Mothman.Power = 3
+? Bot1.Life = 16
+? Bot1.Rad = 1
+? Bot2.Rad = 1
+
+[Expect]
+Bot1.Rad = 1
+Bot2.Rad = 1
+Bot1.Life = 16

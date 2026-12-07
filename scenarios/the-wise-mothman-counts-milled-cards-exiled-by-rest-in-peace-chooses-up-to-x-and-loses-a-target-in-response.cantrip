@@ -1,0 +1,113 @@
+# The Wise Mothman puts a +1/+1 counter on each of up to X target creatures, X the number of nonland cards milled this way
+# (CR 701.17c: a milled card is found where the mill put it, here exile, since Bot2's Rest in Peace replaces going to a graveyard).
+# T3: Bot1's own radiation mills Grizzly Bears, exiled, so X = 1 and the trigger still happens; Bot1 chooses no target ("up to"):
+# the ability does nothing. T4: Bot2's radiation (two counters: one from Mothman entering, one from it attacking) mills
+# Ornithopter and Grizzly Bears together, both exiled: one trigger with X = 2, Bot1 chooses both creatures, a Mothman and Bot2's
+# Memnite, and in response Bot2 bolts the Memnite: the one still on the battlefield, Mothman, gets its counter (CR 608.2b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+The Wise Mothman
+Island
+Island
+Island
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Rest in Peace
+Memnite
+Lightning Bolt
+Forest
+Forest
+Forest
+Forest
+Forest
+Ornithopter
+Grizzly Bears
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Wise Mothman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Stack = (rules)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Rest in Peace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Memnite; Mox Pearl; Mox Ruby; Rest in Peace
+[T3 Bot1.Main1]
+? Stack = (rules)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack.Count = 1
+? Exile = Forest; Grizzly Bears
+? Bot1.Life = 19
+? Bot1.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.The Wise Mothman.Power = 3
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Attackers]
+Bot1.Attack(The Wise Mothman > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Rad = 2
+[T4 Bot2.Main1]
+? Stack = (rules)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(The Wise Mothman; Memnite)
+? Stack.Count = 1
+? Exile = Forest; Grizzly Bears; Grizzly Bears; Ornithopter
+? Bot2.Rad = (absent)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Memnite = (absent)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The Wise Mothman.Power = 4
+? Bot1.Battlefield.The Wise Mothman.Toughness = 4
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.The Wise Mothman.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard.Count = 0
+Bot2.Life = 15

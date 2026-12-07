@@ -1,0 +1,72 @@
+# Ruling 2024-03-08: cards milled at once by more than one player are one event, so The Wise Mothman triggers once (CR 603.2c) and
+# X counts every nonland card of it. T3: Bot1's Riverchurn Monument has Bot1 and Bot2 each mill two cards at once - Bot1's Grizzly
+# Bears and Memnite, Bot2's Ornithopter and Grizzly Bears: four nonland cards, whose library they were from and who milled them make no
+# difference - and exactly one trigger waits, not one for each player or card. Its +1/+1 counter lands on the Mothman.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+The Wise Mothman
+Riverchurn Monument
+Island
+Island
+Grizzly Bears
+Memnite
+Island x10
+
+[Bot2 Deck]
+Forest x7
+Forest
+Forest
+Ornithopter
+Grizzly Bears
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Wise Mothman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Stack = (rules)
+[T3 Bot1.Main1]
+? Stack = (rules)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Riverchurn Monument.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Riverchurn Monument.Activate(Ability: {1}, {T})
+Bot1.Target(Bot1; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(The Wise Mothman)
+? Stack.Count = 1
+? Bot1.Graveyard = Memnite; Grizzly Bears; Island
+? Bot2.Graveyard = Grizzly Bears; Ornithopter; Forest; Forest
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.The Wise Mothman.Power = 4
+
+[Expect]
+Bot1.Battlefield.The Wise Mothman.Counters.PlusOnePlusOne = 1

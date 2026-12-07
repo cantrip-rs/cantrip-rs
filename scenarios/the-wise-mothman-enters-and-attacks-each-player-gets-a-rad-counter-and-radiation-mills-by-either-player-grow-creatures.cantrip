@@ -1,0 +1,118 @@
+# The Wise Mothman, {1}{B}{G}{U}, a 3/3 Legendary Creature - Insect Mutant with flying (CR 702.9). Bot1 casts it off four Moxen
+# (paying exactly its cost, CR 202.1). Whenever it enters (CR 603.6a) or attacks (CR 508.3a), each player gets a rad counter (CR 122.1i):
+# both players on T1 (it enters), and again on T3 (it attacks), so Bot1 ends T3 with the one counter its own radiation did not
+# remove and Bot2 with two (one from entering, one from attacking). It flies: Bot2's Memnite cannot block it.
+# The second ability: radiation (CR 728.1) mills a player's cards at their precombat main phase, a mill not caused by The Wise
+# Mothman's controller. T3: Bot1's own radiation mills Grizzly Bears (a nonland card): X = 1, Bot1 chooses The Wise Mothman among
+# two creatures and it gets one counter (4/4). T2: Bot2's radiation mills Bot2's Forest, a land: nothing triggers (Bot2 keeps its
+# one counter, so it has two after the attack). T4: Bot2's radiation mills two nonland cards at once (Ornithopter and Grizzly
+# Bears): one trigger, X = 2 (CR 603.2c), Bot1 (its controller) puts counters on two creatures, one of each player's, while Bot2
+# loses 1 life for each of the two and both of its counters leave.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+The Wise Mothman
+Island
+Island
+Island
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Memnite
+Forest x6
+Forest
+Forest
+Forest
+Ornithopter
+Grizzly Bears
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Wise Mothman.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.The Wise Mothman.Types = Creature
+? Bot1.Battlefield.The Wise Mothman.Supertypes = Legendary
+? Bot1.Battlefield.The Wise Mothman.Subtypes = Insect; Mutant
+? Bot1.Battlefield.The Wise Mothman.Power = 3
+? Bot1.Battlefield.The Wise Mothman.Toughness = 3
+? Bot1.Battlefield.The Wise Mothman.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = 1
+? Bot2.Rad = 1
+? Bot1.Battlefield.The Wise Mothman.Power = 3
+[T2 Bot2.Main1]
+? Stack = (rules)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Forest
+? Bot2.Rad = 1
+? Bot2.Life = 20
+? Bot1.Battlefield.The Wise Mothman.Power = 3
+[T3 Bot1.Main1]
+? Stack = (rules)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(The Wise Mothman; Memnite)
+Bot1.Target(The Wise Mothman)
+? Stack.Count = 1
+? Bot1.Graveyard = Grizzly Bears
+? Bot1.Life = 19
+? Bot1.Rad = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Wise Mothman.Power = 4
+? Bot1.Battlefield.The Wise Mothman.Toughness = 4
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Attackers]
+Bot1.Attack(The Wise Mothman > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = 1
+? Bot2.Rad = 2
+! Bot2.Block(Memnite > The Wise Mothman)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+? Stack = (rules)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target(Mox Jet; Mox Emerald)
+Bot1.Target(The Wise Mothman; Memnite)
+? Stack.Count = 1
+? Bot2.Graveyard = Grizzly Bears; Ornithopter; Forest
+? Bot2.Life = 14
+? Bot2.Rad = (absent)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The Wise Mothman.Power = 5
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 2
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.The Wise Mothman.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Rad = 1
+Bot2.Rad = (absent)

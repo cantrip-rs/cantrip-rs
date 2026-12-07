@@ -1,0 +1,79 @@
+# "Whenever one or more nonland cards are milled" triggers once for each mill, not once for a resolution (CR 603.2c, 701.17a):
+# T3 Bot1's Grindstone makes Bot2 mill two cards, two Grizzly Bears, which share a color, so the process repeats within the same
+# resolution and Bot2 mills Ornithopter and a Forest. Two mills, two events: The Wise Mothman triggers twice, X = 2 for the first
+# (Bot1 targets both its creatures) and X = 1 for the second (two targets are refused, one taken), never once with X = 3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Black Lotus
+The Wise Mothman
+Grindstone
+Memnite
+Island
+Island x10
+
+[Bot2 Deck]
+Forest x7
+Forest
+Forest
+Grizzly Bears
+Grizzly Bears
+Ornithopter
+Forest
+Forest x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Wise Mothman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grindstone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Stack = (rules)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Island; Black Lotus
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Grindstone.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(The Wise Mothman; Memnite)
+! Bot1.Target(The Wise Mothman; Memnite)
+Bot1.Target(The Wise Mothman)
+? Stack.Count = 2
+? Bot2.Graveyard = Forest; Ornithopter; Grizzly Bears; Grizzly Bears; Forest; Forest
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.The Wise Mothman.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1

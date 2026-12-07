@@ -1,0 +1,26 @@
+# The Wise Mothman costs {1}{B}{G}{U} (CR 202.1): with four Moxen out, black, green, white and red, there is the generic mana and the
+# black and green but no blue, so the cast is refused for the shortage alone (the main scenarios pay it with all four of its colours).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+The Wise Mothman
+Island x2
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.The Wise Mothman.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 3
