@@ -1,0 +1,25 @@
+# Dakmor Salvage: "This land enters tapped." and "{T}: Add {B}." Played on turn 1 it is tapped and gives nothing; on
+# turn 3 it taps for exactly {B} (the pool checked right after, one less or another colour fails), which pays Duress's {B}
+# exactly, refused beside the same cast the turn before (the land still tapped, so one short).
+
+[Bot1 Deck]
+Dakmor Salvage
+Duress
+Plains x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Dakmor Salvage.Play
+? Bot1.Battlefield.Dakmor Salvage.Tapped = true
+! Bot1.Battlefield.Dakmor Salvage.Activate
+! Bot1.Hand.Duress.Cast(Bot2; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Dakmor Salvage.Activate
+? Bot1.Mana = {B}
+Bot1.Hand.Duress.Cast(Bot2)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Dakmor Salvage.Tapped = true

@@ -1,0 +1,34 @@
+# Dakmor Salvage in the graveyard: "Dredge 2" (CR 702.52a) replaces Bot1's turn 3 draw, accepted with exactly two cards in
+# its library (CR 702.52b: enough cards is the number required, no more). Faithless Looting discards the land on turn 1;
+# the dredge mills the two cards left (Swamp, Mountain) and returns the land to hand instead of drawing, and replayed it
+# "enters tapped".
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Dakmor Salvage
+Plains x4
+Forest
+Island
+Swamp
+Mountain
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dakmor Salvage; Plains)
+? Bot1.Library.Count = 2
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 0
+Bot1.Hand.Dakmor Salvage.Play
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Forest; Island
+Bot1.Graveyard = Mountain; Swamp; Faithless Looting; Plains
+Bot1.Battlefield.Dakmor Salvage.Tapped = true

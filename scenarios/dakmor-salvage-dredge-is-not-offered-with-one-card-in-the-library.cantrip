@@ -1,0 +1,31 @@
+# Dakmor Salvage's "Dredge 2": "You can't attempt to use a dredge ability if you don't have enough cards in your library"
+# (its ruling; CR 702.52b). Bot1's library holds one card when its turn 3 draw comes: it is not asked, draws that card
+# as usual, and the land stays in its graveyard. (The scenario beside it, with two cards, asks.)
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Dakmor Salvage
+Plains x4
+Forest
+Island
+Swamp
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dakmor Salvage; Plains)
+? Bot1.Library.Count = 1
+[T3 Bot1.Upkeep]
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains; Plains; Plains; Forest; Island; Swamp
+Bot1.Graveyard = Faithless Looting; Plains; Dakmor Salvage
+Bot1.Library.Count = 0
