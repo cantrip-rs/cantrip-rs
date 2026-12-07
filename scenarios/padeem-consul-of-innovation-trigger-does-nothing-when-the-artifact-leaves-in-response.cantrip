@@ -1,0 +1,46 @@
+# Padeem, Consul of Innovation: Bot1's Sol Ring is the only artifact, so the turn 5 upkeep trigger goes on the stack
+# (CR 603.4). In response Bot1 returns the Sol Ring to its hand with Boomerang; as the trigger resolves there is no
+# artifact to control, the "if" is false again (CR 603.4, ruling 2016-09-20) and no card is drawn: Bot1's hand is 5 (3
+# after Boomerang, 4 with the Sol Ring, 5 with the draw step's own draw) at the draw step, not 6. An upkeep with no response draws in
+# padeem-consul-of-innovation-draws-when-tied-for-the-greatest-artifact.
+
+[Bot1 Deck]
+Padeem, Consul of Innovation
+Sol Ring
+Boomerang
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Padeem, Consul of Innovation.Cast(Spend: U, U, C, C)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Sol Ring; Spend: U, U)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = Draw
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Hand.Count = 5

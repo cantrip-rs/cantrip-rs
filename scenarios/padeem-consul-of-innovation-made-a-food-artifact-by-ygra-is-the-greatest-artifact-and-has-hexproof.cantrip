@@ -1,0 +1,84 @@
+# Padeem, Consul of Innovation reads "artifact" as the layers make it (CR 613.1d): Bot2's Ygra, Eater of All makes every
+# other creature a Food artifact in addition to its other types, so Padeem itself (mana value 4) becomes the greatest
+# artifact, above Bot2's Sol Ring (1). Before Ygra, on turn 3, Bot1's mana value 0 Moxen are below the Sol Ring and
+# nothing triggers (the stack is empty as the upkeep begins; 2 cards to 3 by the draw step's draw alone). Under Ygra
+# Padeem is an artifact Bot1 controls, so its own static gives it hexproof (CR 613.1f, applied after the type change):
+# Bot2's Unsummon cannot target it. On turn 5 the trigger is on the stack as the upkeep begins and Bot1 draws (3 to 4).
+
+[Bot1 Deck]
+Padeem, Consul of Innovation
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x2
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Mox Emerald
+Mox Pearl
+Ygra, Eater of All
+Unsummon
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Padeem, Consul of Innovation.Cast(Spend: U, B, R, W)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Step = Draw
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ygra, Eater of All.Cast(Spend: C, C, B, G, W)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Padeem, Consul of Innovation.Types = Creature; Artifact
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Padeem, Consul of Innovation)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield.Padeem, Consul of Innovation.Types = Creature; Artifact

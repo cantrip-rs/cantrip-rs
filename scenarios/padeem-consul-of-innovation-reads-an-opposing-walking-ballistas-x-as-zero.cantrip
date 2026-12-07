@@ -1,0 +1,56 @@
+# Padeem, Consul of Innovation: an {X} in an artifact's mana cost counts as 0 for "the artifact with the greatest mana value"
+# (ruling 2016-09-20, CR 202.3e). Bot2's Walking Ballista, cast with X 1 ({X}{X}: 2 as a spell), has mana value 0 on the
+# battlefield, so Bot1's Sol Ring (mana value 1) is the greatest artifact: the turn 3 upkeep trigger is on the stack as the
+# upkeep begins and Bot1 draws (2 cards to 3 while still in the upkeep). Had the X counted, the Ballista (2) would be the
+# greatest and nothing would trigger.
+
+[Bot1 Deck]
+Padeem, Consul of Innovation
+Sol Ring
+Mox Sapphire
+Mox Jet
+Island x3
+Island x20
+
+[Bot2 Deck]
+Walking Ballista
+Mox Emerald
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Padeem, Consul of Innovation.Cast(Spend: U, B, C, C)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Walking Ballista.Power = 1
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot2.Battlefield.Walking Ballista.Power = 1

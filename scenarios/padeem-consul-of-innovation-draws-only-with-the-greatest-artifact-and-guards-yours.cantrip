@@ -1,0 +1,90 @@
+# Padeem, Consul of Innovation {3}{U} (Legendary Creature - Vedalken Artificer 1/4): pays {3}{U} exactly (no blue among
+# four other mana: refused); artifacts you control have hexproof (Bot2's Shatter cannot target Bot1's Mox Jet, CR 702.11b,
+# and, once Bot1 takes Bot2's Sol Ring, cannot target that either - while Bot1's own Thieving Skydiver can target
+# Bot2's Sol Ring, so hexproof is only for Padeem's controller's artifacts; and Bot2 can Shatter its own Mox Ruby).
+# The upkeep trigger has an intervening "if" (CR 603.4): on turn 3 Bot2's Sol Ring (mana value 1) is the greatest, so
+# Bot1's mana value 0 Moxen do not draw; on turn 5 Bot1 controls Sol Ring (stolen, so owner is not controller) and draws.
+
+[Bot1 Deck]
+Padeem, Consul of Innovation
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Thieving Skydiver
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Shatter
+Mox Ruby
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Padeem, Consul of Innovation.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Padeem, Consul of Innovation.Cast(Spend: U, W, B, R)
+Bot1.Pass
+? Bot1.Mana = {G}
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Jet)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Step = Draw
+? Bot1.Hand.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thieving Skydiver.Cast(Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Sol Ring)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Shatter.Cast(Bot2.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Step = Upkeep
+? Bot1.Hand.Count = 1
+
+[Expect]
+Bot1.Battlefield.Padeem, Consul of Innovation.Types = Creature
+Bot1.Battlefield.Padeem, Consul of Innovation.Supertypes = Legendary
+Bot1.Battlefield.Padeem, Consul of Innovation.Subtypes = Artificer; Vedalken
+Bot1.Battlefield.Padeem, Consul of Innovation.Power = 1
+Bot1.Battlefield.Padeem, Consul of Innovation.Toughness = 4
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot2.Graveyard = Shatter; Mox Ruby

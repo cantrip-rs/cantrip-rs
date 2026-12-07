@@ -1,0 +1,39 @@
+# Padeem, Consul of Innovation with no artifact anywhere: there is no artifact with the greatest mana value for Bot1 to
+# control, so the intervening "if" (CR 603.4) is false as the upkeep begins and the trigger does not trigger at all (the stack is
+# empty as Bot1 first gets priority in the upkeep). Padeem is cast off four
+# Islands on turn 7 and the turn 9 upkeep is passed through: Bot1 holds 6 cards once its draw step is reached (7 if the
+# trigger had drawn a card as well).
+
+[Bot1 Deck]
+Padeem, Consul of Innovation
+Island x6
+Island x20
+
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Padeem, Consul of Innovation.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Step = Draw
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Battlefield.Padeem, Consul of Innovation.Toughness = 4
