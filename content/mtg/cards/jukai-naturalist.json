@@ -1,0 +1,11 @@
+{
+  "name": "Jukai Naturalist",
+  "manaCost": "{G}{W}",
+  "type": "Enchantment Creature — Human Monk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Lifelink\nEnchantment spells you cast cost {1} less to cast.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

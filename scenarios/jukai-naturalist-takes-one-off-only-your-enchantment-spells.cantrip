@@ -1,0 +1,60 @@
+# Jukai Naturalist: "Enchantment spells you cast cost {1} less" (CR 601.2f, 118.7a) and lifelink (CR 702.15). Turn 1 Bot1 pays {G}{W}
+# for it exactly. Turn 2 Bot2 has Mox Ruby alone, so its Goblin Oriflamme ({1}{R}) is not made {R}: the reduction is Bot1's only.
+# Turn 3 Bot1 has three mana. Steel Wall ({1}, an artifact creature but not an enchantment) is paid in full, then Golden-Tail Disciple ({2}{W}) costs exactly
+# {1}{W} (one less, not two, not none), so the pool ends empty. Then the Naturalist attacks and its lifelink gains 2.
+
+[Bot1 Deck]
+Jukai Naturalist
+Mox Emerald
+Mox Pearl
+Golden-Tail Disciple
+Steel Wall
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Goblin Oriflamme
+Mountain x5
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jukai Naturalist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Goblin Oriflamme.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Steel Wall.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Golden-Tail Disciple.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Jukai Naturalist > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Golden-Tail Disciple.ManaValue = 3
+Bot1.Battlefield.Steel Wall.ManaValue = 1
+Bot1.Life = 22
+Bot2.Life = 18

@@ -1,0 +1,77 @@
+# Jukai Naturalist's reduction takes only generic mana (CR 118.7a) and is its controller's (CR 109.5), and its own cost needs
+# both colored symbols. Turn 1, with the Naturalist on the battlefield, a second one is refused on {G} alone: its {W} stays.
+# Turn 2 Bot2 takes the Naturalist with Act of Treason ({2}{R}, paid in full: a sorcery) and its Goblin Oriflamme ({1}{R})
+# then costs Bot2 exactly {R}. Turn 3, the Naturalist back, the second one is refused on {W}{W}: its {G} stays. The
+# Naturalist is a 2/2 Enchantment Creature - Human Monk.
+
+[Bot1 Deck]
+Jukai Naturalist
+Jukai Naturalist
+Mox Emerald
+Mox Pearl
+Forest
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Act of Treason
+Goblin Oriflamme
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jukai Naturalist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Jukai Naturalist.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Jukai Naturalist)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Oriflamme.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+[T3 Bot1.Main2]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Jukai Naturalist.Cast(Mana: short)
+
+[Expect]
+Bot2.Battlefield.Goblin Oriflamme.ManaValue = 2
+Bot1.Battlefield.Jukai Naturalist.Types = Enchantment; Creature
+Bot1.Battlefield.Jukai Naturalist.Subtypes = Human; Monk
+Bot1.Battlefield.Jukai Naturalist.Power = 2
+Bot1.Battlefield.Jukai Naturalist.Toughness = 2
