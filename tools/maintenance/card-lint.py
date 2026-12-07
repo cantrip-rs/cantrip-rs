@@ -56,6 +56,9 @@ LINE_CHECKS = [
     (LOOK, r"\bask_may\(",
      "a \"you may search\" is `library::ask_may_search` (not offered when the search can't happen, CR 101.2)",
      r"\bsearch\b"),
+    (LOOK, r"\bbattlefield\(\)\.iter\(\)(?:\.copied\(\))?\.filter\(\|&?\w+\|\s*\w+\.chars\(\*?\w+\)\.is\(CardType::Creature\)",
+     "every creature on the battlefield, whoever controls it, is `effects::creatures_on_the_battlefield(g)`; the card"
+     " filters that list with its own condition"),
 ]
 
 # Calls that make a game change one object or player at a time: in a loop, they may be what the rules make one
