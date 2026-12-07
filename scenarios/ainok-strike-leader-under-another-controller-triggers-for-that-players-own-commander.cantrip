@@ -1,0 +1,76 @@
+# Ainok Strike Leader under another player's control: "you" and "your commander" are its controller's. Bot2 takes Bot1's
+# Ainok with Act of Treason on turn 2 and attacks Bot1 with its own commander Raging Goblin (haste) alone: Bot2 attacked
+# with its commander, so the stolen Ainok triggers and makes a Goblin for Bot2's opponent (CR 903.3). Bot2 then sacrifices
+# Ainok, and its Goblin gains indestructible; the two Goblins Dragon Fodder makes afterwards in the second main phase do
+# not, the set of objects that gained it having been fixed as the ability resolved (CR 611.2c).
+
+[Format]
+Commander
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Ainok Strike Leader
+Plains x40
+[Bot2 Commander]
+Raging Goblin
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Jet
+Act of Treason
+Dragon Fodder
+Island x40
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ainok Strike Leader.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ainok Strike Leader)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin > Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Combat.Attackers = Raging Goblin > Bot1; Goblin Token > Bot1
+? Bot1.Battlefield.Goblin Token = (absent)
+Bot2.Battlefield.Ainok Strike Leader.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token.Keywords = Indestructible
+[T2 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token#1.Keywords = Indestructible
+? Bot2.Battlefield.Goblin Token#2.Keywords = (absent)
+? Bot2.Battlefield.Goblin Token#3.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Ainok Strike Leader
+Bot1.Life = 38

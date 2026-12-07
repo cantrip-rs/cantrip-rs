@@ -1,0 +1,43 @@
+# Ainok Strike Leader: attacking with this creature and your commander together is one event, one trigger (CR 603.2c): on
+# turn 4 Ainok and Bot1's commander Raging Goblin attack Bot2 together, one ability goes on the stack and makes one Goblin
+# token for each of the two opponents - two tokens, not four.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ainok Strike Leader
+Plains x40
+[Bot2 Deck]
+Island x40
+[Bot3 Deck]
+Island x40
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ainok Strike Leader.Cast
+Bot1.Pass
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Ainok Strike Leader > Bot2; Raging Goblin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Combat.Attackers = Ainok Strike Leader > Bot2; Raging Goblin > Bot2; Goblin Token > Bot2; Goblin Token > Bot3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Goblin Token#2.Tapped = true

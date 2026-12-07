@@ -1,0 +1,54 @@
+# Ainok Strike Leader: "your commander" is the commander you own (CR 903.3), not any commander you happen to control. Bot2's
+# commander Raging Goblin (haste) is taken by Bot1's Act of Treason on turn 3 and attacks alone: Bot1 attacked with a
+# commander, but not its own, so nothing is on the stack after Bot1 passes priority. Two players, Ainok on the battlefield.
+
+[Format]
+Commander
+[Bot1 Commander]
+Memnite
+[Bot2 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Ainok Strike Leader
+Black Lotus
+Act of Treason
+Plains x40
+[Bot2 Deck]
+Mox Ruby
+Island x40
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ainok Strike Leader.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Tapped = false
+Bot1.Attack(Raging Goblin > Bot2)
+Bot1.Pass
+? Stack.Count = 0
+? Combat.Attackers = Raging Goblin > Bot2
+? Bot1.Battlefield.Goblin Token = (absent)
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Tapped = true

@@ -1,0 +1,59 @@
+# Ainok Strike Leader ({1}{W}, 2/2): "Whenever you attack with this creature and/or your commander, for each opponent, create a
+# 1/1 red Goblin creature token that's tapped and attacking that player." Three players. Bot1 casts it turn 1 with {W} from
+# Mox Pearl and {B} from Mox Jet (refused before with only {B}{R} in the pool: no white), and its commander Raging Goblin
+# (haste, {R}) with the {R} left. The Goblin attacks alone - Ainok at home - so the trigger is the commander's half (CR 603.2,
+# 903.3): one 1/1 red tapped Goblin token attacking each opponent, created together (CR 508.4); the tokens' type
+# and colour are checked. The Goblins are not "declared" attackers, so nothing triggers again.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ainok Strike Leader
+Plains x40
+[Bot2 Deck]
+Island x40
+[Bot3 Deck]
+Island x40
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Ainok Strike Leader.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ainok Strike Leader.Cast
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Attack(Raging Goblin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Combat.Attackers = Raging Goblin > Bot2; Goblin Token > Bot2; Goblin Token > Bot3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Tapped = true
+Bot1.Battlefield.Goblin Token#2.Tapped = true
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#1.Toughness = 1
+Bot1.Battlefield.Goblin Token#1.Colors = Red
+Bot1.Battlefield.Goblin Token#2.Colors = Red
+Bot1.Battlefield.Ainok Strike Leader.Tapped = false
+Bot1.Battlefield.Ainok Strike Leader.Power = 2
+Bot1.Battlefield.Ainok Strike Leader.Toughness = 2
+Bot1.Battlefield.Ainok Strike Leader.Types = Creature
+Bot1.Battlefield.Ainok Strike Leader.Subtypes = Dog; Warrior
+Bot1.Battlefield.Ainok Strike Leader.Colors = White

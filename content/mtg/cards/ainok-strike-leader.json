@@ -1,0 +1,8 @@
+{
+  "name": "Ainok Strike Leader",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dog Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you attack with this creature and/or your commander, for each opponent, create a 1/1 red Goblin creature token that's tapped and attacking that player.\nSacrifice this creature: Creature tokens you control gain indestructible until end of turn."
+}

@@ -1,0 +1,96 @@
+# Ainok Strike Leader: "Sacrifice this creature: Creature tokens you control gain indestructible until end of turn." (CR 611.2c,
+# 702.12). Bot1's commander Raging Goblin attacks alone on turn 1 and Ainok makes a Goblin token for Bot2. On turn 4 Bot2
+# makes two Goblin tokens (Dragon Fodder) and a Treasure token (Reckless Ransacking, which pumps its Memnite), takes Ainok
+# with Act of Treason and sacrifices it: Bot2 is the controller, so its two Goblin creature tokens - and none of Bot1's, nor
+# the Treasure (a token but no creature), the nontoken Memnite or Raging Goblin - gain indestructible for the turn, and on
+# turn 5 nothing has it.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Ainok Strike Leader
+Plains x40
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Emerald
+Dragon Fodder
+Act of Treason
+Memnite
+Reckless Ransacking
+Island x40
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ainok Strike Leader.Cast
+Bot1.Pass
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot1.Attack(Raging Goblin > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Reckless Ransacking.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ainok Strike Leader)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+Bot2.Battlefield.Ainok Strike Leader.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token#1.Keywords = Indestructible
+? Bot2.Battlefield.Goblin Token#2.Keywords = Indestructible
+? Bot2.Battlefield.Treasure Token.Keywords = (absent)
+? Bot1.Battlefield.Goblin Token.Keywords = (absent)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Goblin Token#1.Keywords = (absent)
+? Bot2.Battlefield.Goblin Token#2.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Ainok Strike Leader
+Bot2.Graveyard.Ainok Strike Leader = (absent)
