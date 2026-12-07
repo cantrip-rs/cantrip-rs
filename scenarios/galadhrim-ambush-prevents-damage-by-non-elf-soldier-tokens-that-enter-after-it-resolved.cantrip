@@ -1,0 +1,57 @@
+# Galadhrim Ambush cast on turn 3 in response to Hero of Bladehold's attack triggers (Hero attacks alone): it resolves first,
+# so X is 1 (Hero; the Soldier tokens are not yet on the battlefield) and Bot1 gets one Elf Warrior token. Then Hero's trigger
+# puts two Soldier tokens onto the battlefield attacking. They entered after the spell resolved, yet the prevention is of damage
+# by non-Elf creatures as it is dealt (CR 615.1, 611.2c: it changes no characteristics, so no set of sources is fixed): the
+# Soldiers' and Hero's combat damage is all prevented and Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Jet
+Hero of Bladehold
+Galadhrim Ambush
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hero of Bladehold.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hero of Bladehold)
+Bot1.Triggers(Soldier; battle cry)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Galadhrim Ambush.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Warrior Token.Colors = Green
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot2.Life = 20

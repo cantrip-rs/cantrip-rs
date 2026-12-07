@@ -1,0 +1,55 @@
+# Galadhrim Ambush resolves on turn 3 with Llanowar Elves attacking (X is 1, one Elf Warrior token), as printed in an Elf
+# spell. The Elves are an Elf then, but the prevention (CR 615.1, 611.2c) is judged as the damage would be dealt: Artificial
+# Evolution then changes Elf to Goblin on the Elves (CR 612), so the Goblin Druid's combat damage is by a non-Elf and is
+# prevented: Bot2 stays at 20. Were the sources fixed when the spell resolved, the Elves would still deal 1.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Llanowar Elves
+Galadhrim Ambush
+Artificial Evolution
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Llanowar Elves)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galadhrim Ambush.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Subtypes = Druid; Goblin
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elf Warrior Token.Colors = Green
+Bot1.Battlefield.Count = 7
+Bot2.Life = 20

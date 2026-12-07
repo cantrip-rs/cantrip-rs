@@ -1,0 +1,55 @@
+# Galadhrim Ambush resolves on turn 3 with Grizzly Bears attacking (X is 1): the Bears are not an Elf, so their damage would be
+# prevented. Artificial Evolution then changes Bear to Elf on the Bears (CR 612): as the damage would be dealt the Bears are an
+# Elf, which the prevention (CR 615.1, 611.2c: judged as dealt, no set of sources fixed on resolution) does not cover, so they deal
+# their 2 and Bot2 is at 18.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Grizzly Bears
+Galadhrim Ambush
+Artificial Evolution
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Grizzly Bears)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galadhrim Ambush.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Elf
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elf Warrior Token.Colors = Green
+Bot2.Life = 18

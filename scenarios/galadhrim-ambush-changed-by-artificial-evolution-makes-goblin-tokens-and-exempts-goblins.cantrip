@@ -1,0 +1,54 @@
+# Galadhrim Ambush's creature type is a word of its text (CR 612.2a, 612.4): Bot1 casts it with Llanowar Elves attacking, and
+# Artificial Evolution, cast in response, changes Elf to Goblin. As the spell resolves X is 1 and it makes one 1/1 green Goblin
+# Warrior token, no Elf Warrior; and it prevents combat damage by non-Goblin creatures, so the Elves (not a Goblin; an Elf
+# only as printed) deal no damage: Bot2 stays at 20. The effect keeps the words it resolved with.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Llanowar Elves
+Galadhrim Ambush
+Artificial Evolution
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Attack(Llanowar Elves)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galadhrim Ambush.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Galadhrim Ambush)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Goblin Warrior Token.Colors = Green
+Bot1.Battlefield.Goblin Warrior Token.Subtypes = Goblin; Warrior
+Bot1.Battlefield.Elf Warrior Token = (absent)
+Bot1.Battlefield.Count = 7
+Bot2.Life = 20

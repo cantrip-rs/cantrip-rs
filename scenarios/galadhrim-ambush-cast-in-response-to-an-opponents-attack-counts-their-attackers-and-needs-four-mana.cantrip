@@ -1,0 +1,69 @@
+# Galadhrim Ambush cast by Bot1 on Bot2's turn 4, after Bot2 attacks with Llanowar Elves and Grizzly Bears: X counts
+# attacking creatures whoever controls them (the ruling), so two, none of them Bot1's; the two Elf Warrior tokens are Bot1's
+# (the caster's). Bot2 gets no token. Bot1's Ornithopter is no attacker. The Bears' damage (non-Elf) is prevented, the unblocked
+# Elves' is dealt: Bot1 goes to 19. Cost {3}{G}: on turn 2 Bot1 has three mana sources (Mox Pearl still in hand), so the cast is
+# refused for mana; on turn 4 it pays exactly with Forest, Mox Emerald, Mox Ruby and Mox Pearl, and the pool is empty after.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Ornithopter
+Galadhrim Ambush
+Forest
+Forest x10
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Grizzly Bears
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+! Bot1.Hand.Galadhrim Ambush.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves; Grizzly Bears)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Galadhrim Ambush.Cast
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Elf Warrior Token > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Damage = 1
+Bot1.Battlefield.Elf Warrior Token#1.Damage = 0
+Bot1.Battlefield = Forest; Mox Emerald; Mox Ruby; Mox Pearl; Ornithopter; Elf Warrior Token; Elf Warrior Token
+Bot2.Battlefield = Forest; Mox Emerald; Mox Ruby; Llanowar Elves; Grizzly Bears
+Bot1.Life = 19
+Bot2.Life = 20
