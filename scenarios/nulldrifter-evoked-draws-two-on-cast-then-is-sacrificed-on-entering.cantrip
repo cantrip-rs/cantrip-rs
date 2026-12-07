@@ -1,0 +1,62 @@
+# Nulldrifter's evoke cost {2}{U} (CR 702.74a, 118.9): on turn 1 three Moxen with no blue cannot pay it (colour), and
+# on turn 3 an Island and Mox Jet (Mox Ruby and Mox Pearl tapped in the upkeep, their mana gone) are one short; with
+# Mox Sapphire added the three pay it exactly, leaving the pool empty. "When you cast this spell, draw two cards"
+# triggers on the evoke cast too (it is cast, CR 601.2i) and resolves above Nulldrifter, drawing exactly two (Mountain
+# and Forest). Then Nulldrifter resolves, enters, and the evoke trigger sacrifices it: it ends in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island
+Nulldrifter
+Mox Sapphire
+Swamp
+Plains
+Mountain
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Nulldrifter.Cast(Ability: Evoke; Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Nulldrifter.Cast(Ability: Evoke; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}{U}{B}
+Bot1.Hand.Nulldrifter.Cast(Ability: Evoke)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand = Forest; Mountain; Plains; Swamp
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Nulldrifter.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Nulldrifter
+Bot1.Battlefield.Nulldrifter = (absent)
+Bot1.Hand = Forest; Mountain; Plains; Swamp

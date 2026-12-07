@@ -1,0 +1,72 @@
+# Nulldrifter's "Annihilator 1" when it attacks a planeswalker (CR 702.86a, 508.5, 506.4; the ruling): the defending
+# player is the planeswalker's controller, Bot2, who may sacrifice that planeswalker itself. Nulldrifter, hard cast on
+# turn 1, attacks Bot2's Liliana of the Veil on turn 3; Bot2 sacrifices Liliana. Nulldrifter stays an attacking
+# creature (leaving the battlefield removes only Liliana from combat, CR 506.4), attacking nothing, is not blocked, and
+# deals no combat damage to anything: Bot2 stays at 20.
+
+[Bot1 Deck]
+Nulldrifter
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Jet
+Liliana of the Veil
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nulldrifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 3
+[T3 Bot1.Main1]
+Bot1.Attack(Nulldrifter > Liliana of the Veil)
+Bot2.Choose(Liliana of the Veil)
+? Bot2.Graveyard = Liliana of the Veil
+? Combat.Attackers = Nulldrifter > nothing
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Mox Jet; Mox Jet; Swamp
+Bot2.Graveyard = Liliana of the Veil
+Bot1.Battlefield.Nulldrifter.Power = 4

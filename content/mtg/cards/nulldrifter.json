@@ -1,0 +1,11 @@
+{
+  "name": "Nulldrifter",
+  "manaCost": "{7}",
+  "type": "Creature — Eldrazi Elemental",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When you cast this spell, draw two cards.\nFlying\nAnnihilator 1 (Whenever this creature attacks, defending player sacrifices a permanent of their choice.)\nEvoke {2}{U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+  "keywords": [
+    "Flying"
+  ]
+}

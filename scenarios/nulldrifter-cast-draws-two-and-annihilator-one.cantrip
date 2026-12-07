@@ -1,0 +1,96 @@
+# Nulldrifter {7}, a 4/4 Eldrazi Elemental flier. Hard cast on turn 1 with Black Lotus and four Moxen: six mana (the
+# fifth Mox still in hand) are one short of {7}; with it the seven pay exactly, leaving the pool empty. "When you cast
+# this spell, draw two cards" goes on the stack above the spell and resolves first, while Nulldrifter is still on the
+# stack (CR 603.2, 601.2i): exactly two cards, not three. "Annihilator 1" (CR 702.86a): on turn 3 it attacks and Bot2,
+# the defending player, sacrifices exactly one permanent of its choice (Mox Sapphire), and takes 4. On turn 4 Bot2
+# takes Nulldrifter with Act of Treason and attacks: "defending player" is Bot1, who sacrifices one permanent
+# (Mox Jet), so its annihilator is read from the controller, not the owner.
+
+[Bot1 Deck]
+Nulldrifter
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Act of Treason
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{W}{W}{W}{U}{B}
+! Bot1.Hand.Nulldrifter.Cast(Ability: #1; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{W}{W}{W}{U}{B}{R}
+Bot1.Hand.Nulldrifter.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+? Bot1.Hand = Island
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand = Island; Island; Island
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nulldrifter.Types = Creature
+? Bot1.Battlefield.Nulldrifter.Subtypes = Eldrazi; Elemental
+? Bot1.Battlefield.Nulldrifter.Power = 4
+? Bot1.Battlefield.Nulldrifter.Toughness = 4
+? Bot1.Battlefield.Nulldrifter.ManaValue = 7
+? Bot1.Battlefield.Nulldrifter.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Nulldrifter > Bot2)
+Bot2.Choose(Mox Sapphire)
+[T3 Bot1.Main2]
+? Bot2.Battlefield = Island; Mox Pearl; Mox Ruby
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Nulldrifter)
+Bot2.Pass
+Bot2.Attack(Nulldrifter > Bot1)
+Bot1.Choose(Mox Jet)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Graveyard = Mox Jet; Black Lotus
+Bot2.Battlefield.Nulldrifter.Power = 4
+Bot2.Life = 16

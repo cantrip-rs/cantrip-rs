@@ -1,0 +1,61 @@
+# Nulldrifter's "When you cast this spell, draw two cards" exists apart from the spell (CR 601.2i, 603.2, 113.7a; the
+# ruling: if Nulldrifter is countered in response to the trigger, the trigger still resolves). On turn 3 Bot1 evokes
+# Nulldrifter for {2}{U}; on the stack it has its printed mana value 7 whatever cost was paid (CR 202.3, 118.9c).
+# With the trigger above it, Bot2 Counterspells Nulldrifter: Counterspell resolves first and Nulldrifter goes to the
+# graveyard with the trigger still on the stack; the trigger then resolves and Bot1 draws two (Mountain and Forest).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Nulldrifter
+Island
+Island
+Island
+Island
+Mountain
+Forest
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nulldrifter.Cast(Ability: Evoke)
+? Bot1.Mana =
+? Stack.Count = 2
+? Stack.Nulldrifter#2.ManaValue = 7
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Bot1.Stack.Nulldrifter)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Nulldrifter
+? Bot1.Hand = Island; Island; Island; Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Forest; Island; Island; Island; Island; Mountain
+Bot1.Graveyard = Nulldrifter
+Bot2.Graveyard = Counterspell
