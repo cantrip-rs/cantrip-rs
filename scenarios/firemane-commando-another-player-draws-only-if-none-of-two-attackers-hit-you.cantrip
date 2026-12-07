@@ -1,0 +1,88 @@
+# Firemane Commando, "Whenever another player attacks with two or more creatures, they draw a card if none of those creatures
+# attacked you" (CR 508.1, 603.2, 608.2c), three players. Bot1 holds Firemane Commando with Mox Ruby and Lightning Bolt ready.
+# Turn 5: Bot2 attacks Bot3 with two creatures, exactly the limit: Bot2 draws. Turn 8: Bot2 attacks Bot3 with one creature
+# (below the limit): the stack stays empty, Bot2 draws nothing. Turn 11: Bot2 attacks Bot1 with Memnite and Bot3 with
+# Llanowar Elves; Bot1 kills Memnite in response (the ruling: what happens to the creatures after the trigger does not
+# matter), and Bot2 still draws nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Firemane Commando
+Mox Ruby
+Lightning Bolt
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Young Wolf
+Llanowar Elves
+Memnite
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firemane Commando.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Young Wolf.Cast
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+[T5 Bot2.Main1]
+? Bot2.Hand.Count = 5
+Bot2.Attack(Young Wolf > Bot3; Llanowar Elves > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 6
+[T8 Bot2.Main1]
+? Bot2.Hand.Count = 7
+Bot2.Attack(Memnite > Bot3)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 7
+[T11 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Llanowar Elves > Bot3)
+? Stack.Count = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 8
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot1.Battlefield.Firemane Commando.Types = Creature
+Bot1.Battlefield.Firemane Commando.Subtypes = Angel; Soldier
+Bot1.Battlefield.Firemane Commando.Power = 4
+Bot1.Battlefield.Firemane Commando.Toughness = 3
+Bot1.Battlefield.Firemane Commando.Keywords = Flying

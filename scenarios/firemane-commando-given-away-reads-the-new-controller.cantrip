@@ -1,0 +1,87 @@
+# Firemane Commando is Bot1's, given to Bot2 by Harmless Offering on turn 1: "you" and "another player" are read from its
+# controller (CR 108.4, 109.5), not its owner. Turn 5: Bot2, its controller, attacks Bot3 with two Memnites and draws from the
+# first ability (hand 7 to 8). Turn 10: Bot1, now another player, attacks Bot3 with two Memnites, none attacking Bot2, and draws
+# (the second ability, 2 to 3 cards; Bot1's own attack triggers nothing for Bot1). Turn 13: Bot1 attacks Bot2 with one Memnite
+# and Bot3 with the other, so it draws nothing; Bot2's new Firemane Commando is the one asked "attacked you".
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Firemane Commando
+Harmless Offering
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Memnite
+Memnite
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Swamp x25
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firemane Commando.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Firemane Commando)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield = Firemane Commando
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T5 Bot2.Main1]
+? Bot2.Hand.Count = 7
+Bot2.Attack(Memnite#1 > Bot3; Memnite#2 > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 8
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T10 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Memnite#1 > Bot3; Memnite#2 > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 3
+[T13 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Battlefield.Firemane Commando.Power = 4

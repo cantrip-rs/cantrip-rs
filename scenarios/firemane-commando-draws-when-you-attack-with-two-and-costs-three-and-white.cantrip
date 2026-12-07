@@ -1,0 +1,67 @@
+# Firemane Commando {3}{W}, "Whenever you attack with two or more creatures, draw a card" (CR 508.1, 603.2), two players. Turn 1:
+# with only Mox Jet, Mox Sapphire, Mox Ruby and Mox Emerald (four mana, none white) it cannot be cast; with Mox Pearl it is
+# cast for exactly {3}{W} (the pool is empty after it, Mox Emerald stays untapped). Turn 3: it attacks alone, one creature,
+# below the limit: nothing is drawn, and Bot2's Memnite cannot block its flying (CR 702.9b). Turn 5: it attacks with Memnite,
+# exactly two creatures: one card is drawn (hand 2, the turn's draw included, to 3).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Firemane Commando
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Firemane Commando.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Firemane Commando.Cast
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firemane Commando.Types = Creature
+? Bot1.Battlefield.Firemane Commando.Subtypes = Angel; Soldier
+? Bot1.Battlefield.Firemane Commando.Power = 4
+? Bot1.Battlefield.Firemane Commando.Toughness = 3
+? Bot1.Battlefield.Firemane Commando.Colors = White
+? Bot1.Battlefield.Firemane Commando.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Attack(Firemane Commando > Bot2)
+? Stack.Count = 0
+! Bot2.Block(Memnite > Firemane Commando)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Attack(Firemane Commando > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Hand.Count = 3

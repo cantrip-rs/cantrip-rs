@@ -1,0 +1,79 @@
+# Firemane Commando, "they draw a card if none of those creatures attacked you" (CR 508.1, 506.1, 500.8): "those creatures" are
+# the ones declared in the combat that triggered it, not every creature that attacked this turn. Three players; Bot1 controls
+# Firemane Commando. Turn 5: Bot2 attacks Bot1 with two Memnites in its first combat - the ability triggers, and Bot2 draws
+# nothing (hand 1). In its second main phase Bot2 activates Aggravated Assault (untapping both Memnites) and in the additional
+# combat attacks Bot3 with both: the ability triggers again and Bot2 draws (hand 1 to 2), the earlier attack on Bot1 not counted.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Firemane Commando
+Plains x25
+
+[Bot2 Deck]
+Black Lotus
+Aggravated Assault
+Memnite
+Memnite
+Mox Ruby
+Sol Ring
+Mountain
+Mountain x20
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Firemane Commando.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Firemane Commando.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Aggravated Assault.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Bot2.Hand.Count = 1
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 1
+[T5 Bot2.Main2]
+? Bot1.Life = 18
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Aggravated Assault.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite#1.Tapped = false
+[T5 Bot2.BeginCombat]
+Bot2.Attack(Memnite#1 > Bot3; Memnite#2 > Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 2
+
+[Expect]
+Bot2.Hand.Count = 2
+Bot1.Life = 18

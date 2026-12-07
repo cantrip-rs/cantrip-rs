@@ -1,0 +1,11 @@
+{
+  "name": "Firemane Commando",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Angel Soldier",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you attack with two or more creatures, draw a card.\nWhenever another player attacks with two or more creatures, they draw a card if none of those creatures attacked you.",
+  "keywords": [
+    "Flying"
+  ]
+}

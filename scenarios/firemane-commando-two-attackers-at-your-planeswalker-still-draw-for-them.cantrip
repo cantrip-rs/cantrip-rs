@@ -1,0 +1,61 @@
+# Firemane Commando, "they draw a card if none of those creatures attacked you" (the ruling: attacking a planeswalker you
+# control is not attacking you): Bot1 controls Firemane Commando and Wrenn and Six; Bot2 attacks Wrenn and Six with Young Wolf
+# and Llanowar Elves (CR 508.1b), neither attacking Bot1, so Bot2 draws a card (hand 6 after the turn's draw, 7 with the card).
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Firemane Commando
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Young Wolf
+Llanowar Elves
+Swamp x20
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firemane Commando.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Young Wolf.Cast
+Bot2.Hand.Llanowar Elves.Cast
+[T5 Bot2.Main1]
+? Bot2.Hand.Count = 6
+Bot2.Attack(Young Wolf > Bot1.Battlefield.Wrenn and Six; Llanowar Elves > Bot1.Battlefield.Wrenn and Six)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Hand.Count = 7
+[T5 Bot2.Main2]
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot1.Life = 20
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 1
