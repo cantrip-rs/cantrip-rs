@@ -1,0 +1,63 @@
+# Evolution Witness, the same position as returning an artifact, but the creature card is chosen: the trigger's target is
+# any permanent card of Bot1's graveyard (a creature as much as an artifact, CR 110.4), and the card not chosen (Mox Jet)
+# stays in the graveyard (CR 701.46a, 115.1).
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Llanowar Elves
+Lightning Bolt
+Evolution Witness
+Shatter
+Lightning Bolt
+Forest x10
+
+[Bot2 Deck]
+Forest x7
+Llanowar Elves
+Forest x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Evolution Witness.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Evolution Witness.Activate(Ability: Adapt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Evolution Witness.Counters.PlusOnePlusOne = 2
+Bot1.Hand = Llanowar Elves
+Bot1.Graveyard = Shatter; Mox Jet; Lightning Bolt

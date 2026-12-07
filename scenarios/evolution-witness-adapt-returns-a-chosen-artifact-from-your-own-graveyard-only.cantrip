@@ -1,0 +1,70 @@
+# Evolution Witness: adapting puts two +1/+1 counters on it and "whenever one or more +1/+1 counters are put on this
+# creature" it returns target permanent card from its controller's graveyard to hand. Bot1's graveyard holds a creature card
+# (Llanowar Elves, killed by its own Bolt), an artifact card (Mox Jet, Shattered), and two cards that are not permanent cards
+# (Lightning Bolt, Shatter); Bot2's holds a creature card (it discarded Llanowar Elves to hand size). Only the permanent cards
+# of Bot1's own graveyard may be chosen, of either kind (CR 115.1, 701.46a); Mox Jet comes back and the rest stay.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Llanowar Elves
+Lightning Bolt
+Evolution Witness
+Shatter
+Lightning Bolt
+Forest x10
+
+[Bot2 Deck]
+Forest x7
+Llanowar Elves
+Forest x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Evolution Witness.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Evolution Witness.Activate(Ability: Adapt)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Target(Bot1.Graveyard.Shatter)
+! Bot1.Target(Bot2.Graveyard.Llanowar Elves)
+Bot1.Target(Bot1.Graveyard.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Evolution Witness.Counters.PlusOnePlusOne = 2
+Bot1.Hand = Mox Jet
+Bot1.Graveyard = Shatter; Llanowar Elves; Lightning Bolt
+Bot2.Graveyard = Forest; Llanowar Elves
