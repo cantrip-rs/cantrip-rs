@@ -284,8 +284,11 @@ Because of that, a line happens **as soon as it can**. Use a wait (`[Bot1.Main2]
 `Bot1.Pass` to give up priority once. For example, to tap lands while Mana Leak resolves rather than in response to it.
 
 A `? Key = Value` check runs at the next prompt after the line before it. Right after a cast, the spell is still on
-the stack, so check the battlefield after a later line or a wait. A cast with `X:` or `Kicked:` stops at its pay
-prompt first, where the spell is still in hand and the stack empty, so check it after a wait.
+the stack, so check the battlefield after a later line or a wait. A cast with `X:` or `Kicked:` stops first where
+X or the kicks are announced (CR 601.2b), before anything is paid, even from a pool that covers the cost: the pool is
+untouched, and the card has left the hand for the stack (CR 601.2a) but is not yet among the spells `Stack` lists, so the
+dump shows it in no zone. A check written straight after such a cast reads that; write `BotN.Choose(Confirm X)` before it
+(the pool is then paid and the spell listed on the stack), or check after the mana abilities that pay it or a wait.
 
 Every answer a line gives must be taken by a question. A line under the cursor that is never asked fails once it has waited
 four turns, or when the game ends first. What a cast or activation line names for the questions it brings - `X:`, `Kicked:`,
