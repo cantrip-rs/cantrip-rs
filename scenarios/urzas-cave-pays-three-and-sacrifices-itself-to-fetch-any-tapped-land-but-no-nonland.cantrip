@@ -1,0 +1,51 @@
+# "{3}, {T}, Sacrifice this land: Search your library for a land card, put it onto the battlefield tapped, then shuffle." Bot1 controls the Cave and two
+# Moxen: {3} is one short (the Cave's own tap is part of the cost, so it cannot pay it) - the refusal; a third Mox makes it payable exactly. The search offers
+# the nonbasic Karakas (any land card, not only basic - Forest, the basic, is also in the library, untouched) and refuses Sol Ring (a nonland card). Karakas
+# arrives tapped, the Cave is sacrificed (in the graveyard), the pool is empty (exactly {3} paid), Bot1's library is shuffled once, and Bot2's library, which
+# holds Mountains, is untouched.
+
+[Bot1 Deck]
+Urza's Cave
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x3
+Karakas
+Sol Ring
+Forest
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Urza's Cave.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Urza's Cave.Activate(Ability: Search; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Urza's Cave.Activate(Ability: Search)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+! Bot1.Search(Sol Ring)
+Bot1.Search(Karakas)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Karakas; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Karakas.Tapped = true
+Bot1.Graveyard = Urza's Cave
+Bot1.Shuffles = 1
+Bot1.Library.Count = 12
+Bot2.Library.Count = 13
+Bot2.Shuffles = 0

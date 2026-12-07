@@ -1,0 +1,30 @@
+# "{T}: Add {C}." Bot1 plays Urza's Cave and taps it for the {C} that pays for a Sol Ring ({1}); the pool is empty right after, the Cave is tapped and still
+# on the battlefield (tapping for mana does not sacrifice it). Tapped, the Cave cannot activate its search, whose cost
+# includes {T} (CR 107.5): refused even with mana to spare. The Cave's type line is Land - Urza's Cave, both land
+# types (CR 205.3i).
+
+[Bot1 Deck]
+Urza's Cave
+Sol Ring
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Urza's Cave.Play
+Bot1.Battlefield.Urza's Cave.Activate(Ability: {T}: Add)
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Urza's Cave.Activate(Ability: Search)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Sol Ring; Urza's Cave
+Bot1.Battlefield.Urza's Cave.Tapped = true
+Bot1.Battlefield.Urza's Cave.Types = Land
+Bot1.Battlefield.Urza's Cave.Subtypes = Cave; Urza's

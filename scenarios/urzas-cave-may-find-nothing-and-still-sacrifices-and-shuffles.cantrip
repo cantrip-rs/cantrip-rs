@@ -1,0 +1,40 @@
+# The search is not mandatory to succeed (CR 701.23b): Bot1 pays {3} and sacrifices the Cave, a land card (a Forest, a basic) is in the library, and Bot1 finds
+# nothing (`Search()`). The Cave stays in the graveyard (the sacrifice is a cost), no land arrives, and the library is still shuffled.
+
+[Bot1 Deck]
+Urza's Cave
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x3
+Forest
+Island x12
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Urza's Cave.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Urza's Cave.Activate(Ability: Search)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Search()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Urza's Cave
+Bot1.Shuffles = 1
+Bot1.Library.Count = 13
