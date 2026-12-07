@@ -1,0 +1,76 @@
+# Tataru Taru ({1}{W}, 0/3): "When Tataru Taru enters, you draw a card and target opponent may draw a card." and "Whenever an
+# opponent draws a card, if it isn't that player's turn, create a tapped Treasure token. This ability triggers only once each turn."
+# Bot1 casts her on turn 1 (Plains and Mox Pearl pay it exactly); Bot1 draws, Bot2 accepts and draws on Bot1's turn: one tapped
+# Treasure (the first one untaps on Bot1 turn 3). Bot2's own draw on turn 2 and its Ancestral Recall that turn (its own turn) make
+# nothing, nor does Bot1's own Ancestral Recall on Bot2's turn (the controller drawing off turn is no opponent). On turn 3 Bot2's Brainstorm
+# draws three cards on Bot1's turn: the trigger is a new turn's, once, so one Treasure more, not three (CR 603.4; "This ability triggers only once each turn" has
+# no numbered rule).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Tataru Taru
+Mox Sapphire
+Ancestral Recall
+Plains x25
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Ancestral Recall
+Brainstorm
+Island x3
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tataru Taru.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = true
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 8
+[T2 Bot2.Draw]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 6
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Brainstorm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = true
+Bot1.Battlefield.Treasure Token#3 = (absent)

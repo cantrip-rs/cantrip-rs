@@ -1,0 +1,80 @@
+# Tataru Taru: "you draw a card and target opponent may draw a card." CR 121.2c: the active player draws first, then each other
+# player in turn order. Three players: Bot1 and Bot3 both control a Laboratory Maniac (a draw from an empty library wins the game
+# instead) and both libraries are empty by turn 5. Bot1 blinks Tataru with Ephemerate during Bot2's turn 5, targeting Bot3: from
+# the active Bot2, Bot3 comes before Bot1, so Bot3, who accepts, draws first and wins - though Bot1 controls her. (Her first entry,
+# on Bot1's turn 1, targeted Bot2, who declined; Bot1's draws on turns 1 and 4 and that one empty its library, Bot3's turn-3 draw
+# empties Bot3's.)
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Black Lotus
+Tataru Taru
+Laboratory Maniac
+Ephemerate
+Plains x3
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Black Lotus
+Laboratory Maniac
+Island x6
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Laboratory Maniac.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Tataru Taru.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+Bot2.Decline
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Hand.Laboratory Maniac.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot2.Main1]
+? Bot1.Library.Count = 0
+? Bot3.Library.Count = 0
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Tataru Taru)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot3.Accept
+
+[Expect]
+Result = Bot3 won

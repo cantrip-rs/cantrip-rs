@@ -1,0 +1,51 @@
+# Tataru Taru ({1}{W}, legendary 0/3 white Dwarf Advisor creature): Bot2 casts her on its turn 2. Two blue mana (Island and Mox Sapphire)
+# cannot pay {1}{W} (`Mana: short`); with Mox Pearl cast beside them the cast is offered and takes one blue and the Pearl's white,
+# leaving {U}. Her enters ability draws for Bot2 and Bot1 accepts the draw on Bot2's turn: the Treasure is Bot2's (the ability reads "an
+# opponent" from its controller), tapped. Bot1's own draw on turn 3 gives Bot2 nothing (CR 603.4).
+
+[Bot1 Deck]
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Tataru Taru
+Island x3
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Tataru Taru.Cast(Mana: short)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Tataru Taru.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+? Bot2.Mana = {U}
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Treasure Token.Tapped = true
+? Bot1.Hand.Count = 8
+[T3 Bot1.Draw]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Tataru Taru.Supertypes = Legendary
+Bot2.Battlefield.Tataru Taru.Types = Creature
+Bot2.Battlefield.Tataru Taru.Subtypes = Advisor; Dwarf
+Bot2.Battlefield.Tataru Taru.Colors = White
+Bot2.Battlefield.Tataru Taru.Power = 0
+Bot2.Battlefield.Tataru Taru.Toughness = 3
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield.Count = 5

@@ -1,0 +1,60 @@
+# Tataru Taru: "target opponent may draw a card" is not offered to a player who can't draw it (CR 121.3). With Spirit of the Labyrinth
+# ("Each player can't draw more than one card each turn"): on Bot1's turn 1 Bot2 has drawn nothing, so Tataru's ability asks Bot2,
+# who accepts and draws. Bot1 blinks her with Ephemerate on Bot2's turn 2, after Bot2's draw step: Bot2 is not asked (`! Bot2.Accept`)
+# and draws nothing, while Bot1, who has drawn nothing on that turn, draws.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Spirit of the Labyrinth
+Tataru Taru
+Ephemerate
+Plains x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Spirit of the Labyrinth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Tataru Taru.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 8
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Tataru Taru)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+? Bot1.Hand.Count = 1
+
+[Expect]
+Bot2.Hand.Count = 9

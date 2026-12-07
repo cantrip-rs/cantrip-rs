@@ -1,0 +1,41 @@
+# Tataru Taru: "When Tataru Taru enters, ..." is a trigger on entering the battlefield whatever way it enters. Bot2's Authority of the
+# Consuls makes her enter tapped under Bot1 on turn 3 (Bot2 gains 1 life for the creature), and her ability still draws Bot1 a card and
+# lets Bot2 draw one on Bot1's turn - so the Treasure comes, tapped (CR 603.6a, 603.2).
+
+[Bot1 Deck]
+Plains
+Plains
+Tataru Taru
+Plains x30
+
+[Bot2 Deck]
+Plains
+Authority of the Consuls
+Plains x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Authority of the Consuls.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Tataru Taru.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tataru Taru.Tapped = true
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot2.Life = 21
+Bot2.Hand.Count = 7

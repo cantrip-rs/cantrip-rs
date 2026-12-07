@@ -1,0 +1,64 @@
+# Tataru Taru: "you draw a card and target opponent may draw a card." CR 121.2c: with more than one player drawing, the active
+# player draws first. Both libraries are empty and both players control a Laboratory Maniac (a draw from an empty library wins the
+# game instead), so whoever draws first wins. Bot1 blinks her with Ephemerate during Bot2's turn 2, targeting Bot2, the active
+# player: Bot2 accepts, draws first and wins, though the controller is Bot1. (Her first entry, on Bot1's turn 1, took Bot1's last card
+# - Ephemerate - and Bot2 declined.)
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Tataru Taru
+Laboratory Maniac
+Ephemerate
+
+[Bot2 Deck]
+Black Lotus
+Laboratory Maniac
+Island x6
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Laboratory Maniac.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Tataru Taru.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Laboratory Maniac.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Tataru Taru)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+
+[Expect]
+Result = Bot2 won
