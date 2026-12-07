@@ -1,0 +1,83 @@
+# Tomb of the Spirit Dragon: "{T}: Add {C}." and "{2}, {T}: You gain 1 life for each colorless creature you control."
+# (CR 119.3, 105.2c, 602.2). Turn 1: with one Mox beside the Tomb the {2} is short (refused), then with Pearl and Jet it is
+# paid exactly and the one colorless creature Bot1 controls (Memnite; the green Trained Jackal is colored and does not
+# count) gains 1 life. Turn 2: Bot2 casts its own Memnite, which does not count for Bot1. Turn 3: Act of Treason (paid by
+# Black Lotus) takes it, so Bot1 controls two Memnites, one owned by Bot2, and gains 2 (controller, not owner). (The count
+# as it resolves is tomb-of-the-spirit-dragon-counts-as-it-resolves-in-any-turn-face-down-and-animated-creatures-included.) Turn 5: the Tomb taps for {C} (pool checked).
+
+[Bot1 Deck]
+Tomb of the Spirit Dragon
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Memnite
+Trained Jackal
+Act of Treason
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Tomb of the Spirit Dragon.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tomb of the Spirit Dragon.Activate(Ability: {2}; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Trained Jackal.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trained Jackal.Colors = Green
+? Bot1.Battlefield.Memnite.Colors = (absent)
+Bot1.Battlefield.Tomb of the Spirit Dragon.Activate(Ability: {2})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Tomb of the Spirit Dragon.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Tomb of the Spirit Dragon.Activate(Ability: {2})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tomb of the Spirit Dragon.Activate(Ability: {T}: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Tomb of the Spirit Dragon.Types = Land
+Bot1.Battlefield.Tomb of the Spirit Dragon.Tapped = true
+Bot2.Battlefield.Memnite.Power = 1

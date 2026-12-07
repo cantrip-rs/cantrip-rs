@@ -1,0 +1,110 @@
+# Tomb of the Spirit Dragon's "{2}, {T}: You gain 1 life for each colorless creature you control." is an activated ability
+# that uses the stack (CR 602.2, 605.1a: not a mana ability), at any time its controller has priority (CR 602.5d: no timing
+# restriction), and counts as it resolves (the ruling; CR 608.2h) by the characteristics the layers give (CR 613.1):
+# - Turn 1: with no creature at all it is still activated, and gains nothing (Bot1 stays at 20; CR 119.9 is the core's).
+# - Turn 6, in Bot2's turn: Bot1 controls Memnite (printed colorless), a face-down Scornful Egotist (printed blue, a
+#   colorless 2/2 face down: CR 708.2a, the ruling's face-down creatures) and Mox Emerald made a 5/5 artifact creature by
+#   Ensoul Artifact (CR 613.1d). Bot1 activates the Tomb; Bot2 answers by bolting Memnite, so as the ability resolves two
+#   colorless creatures remain: Bot1 gains 2, not 3. Bot2's own Memnite never counts for Bot1.
+# - Turn 7: Bot1 gives the Tomb to Bot2 (Harmless Offering); in turn 8 Bot2 activates it and gains 1 for the one colorless
+#   creature Bot2 controls (its Memnite), not 2 for Bot1's (CR 109.5: "you" is the ability's controller).
+# Life: Bot1 20 + 2 = 22 (the Bolt hit Memnite); Bot2 20 + 1 = 21.
+
+[Bot1 Deck]
+Tomb of the Spirit Dragon
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Memnite
+Scornful Egotist
+Ensoul Artifact
+Harmless Offering
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Mountain x14
+
+[Actions]
+Bot1.Hand.Tomb of the Spirit Dragon.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Tomb of the Spirit Dragon.Activate(Ability: {2})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tomb of the Spirit Dragon.Tapped = true
+? Bot1.Life = 20
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Scornful Egotist.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ensoul Artifact.Cast(Bot1.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald.Power = 5
+? Bot1.Battlefield.Mox Emerald.Colors = (absent)
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Battlefield.Tomb of the Spirit Dragon.Activate(Ability: {2})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? ActivePlayer = Bot2
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 22
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Tomb of the Spirit Dragon)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Tomb of the Spirit Dragon.Tapped = false
+[T8 Bot2.Main1]
+Bot2.Battlefield.Tomb of the Spirit Dragon.Activate(Ability: {2})
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 21
+Bot2.Battlefield.Tomb of the Spirit Dragon.Tapped = true
+Bot1.Battlefield..FaceDown = true
