@@ -28,6 +28,15 @@ pub fn for_each_noncreature_nonland_card_in_your_graveyard(q: &dyn Query, _: Obj
     CostDelta::less(crate::noncreature_nonland_cards_in_graveyard(q, player) as u32)
 }
 
+/// "Spells you cast from your graveyard cost {N} less to cast" (CR 601.2f, 118.7a, 404.1): a cost change of a permanent, for a
+/// spell its controller casts from their own graveyard - a card in a graveyard is in its owner's, so one cast from an opponent's
+/// graveyard (Tinybones, the Pickpocket) is not cast from yours. It never takes off a colored symbol (CR 118.7a), which the
+/// core leaves in place. Emet-Selch of the Third Seat ({2}) and Norman Osborn ({2}, transformed) print it.
+pub fn spells_you_cast_from_your_graveyard_cost_less<const N: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    let Costed::Spell(spell) = costed else { return CostDelta::NONE };
+    if player == q.controller(source) && crate::cast_from_your_graveyard(q, spell, player) { CostDelta::less(N as u32) } else { CostDelta::NONE }
+}
+
 /// "This spell costs {N} less to cast if you control a [subtype]" (CR 601.2f, 118.7a): judged once, as the total cost is
 /// determined, for the cost of casting it only (the core asks a card's own change only as it is cast), and counting only the
 /// caster's permanents. `TYPE` is `lands::sub(Subtype::Kithkin)` and so on; the type is a word of the spell's rules text, read
