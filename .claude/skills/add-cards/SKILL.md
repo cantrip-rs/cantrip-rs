@@ -58,7 +58,9 @@ Three layers, kept apart by the compiler (`cantrip-api` is all a card can see):
   `each_opponent_loses_life`, `each_opponent_sacrifices`, `destroy_all`, `exile_all`) - a model built for one object
   is not copied for several;
 - check whether a player has lost. "Each player" is `apnap()` (or `turn_order_from(p)` for "starting with you") and
-  "each opponent" is `opponents(p)` (all on the state: `g.state().opponents(p)`, never `g.opponents`); both leave out players who have left (CR 800.4a), targeting refuses them, and a
+  "each opponent" is `opponents(p)` (all on the state: `g.state().opponents(p)`, never `g.opponents`) - in seat order, so where the opponents choose or act one after another (CR 101.4) the list is
+  `apnap()` without `p`, turn order from the active player, and a scenario casts the card on another player's turn
+  to show it; both leave out players who have left (CR 800.4a), targeting refuses them, and a
   resolving ability's controller is always in the game. `seats()` is every seat, for walking zones by owner, never
   "each player". Only a player named another way (Fecundity's "that creature's controller") is asked `in_game(p)`;
 - loop over players by hand for "each player chooses ..., then [what they chose is done together]" (CR 101.4): that is
