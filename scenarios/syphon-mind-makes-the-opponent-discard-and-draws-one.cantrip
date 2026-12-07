@@ -1,0 +1,54 @@
+# Syphon Mind is a black sorcery {3}{B} (refused at instant timing with the mana there; paid exactly; its {B} refused when
+# missing in syphon-mind-in-a-three-player-game-draws-only-for-the-card-discarded), and "each other player discards a card. You draw a card for each card discarded this way"
+# (CR 701.9, 608.2c): Bot2 chooses Forest from seven cards and discards it, Bot1's own hand is untouched, and Bot1 draws one.
+# Bot1: 7-card hand Syphon Mind, four Moxen, two Swamps; after the casts it holds one Swamp and draws the top Swamp.
+[Bot1 Deck]
+Syphon Mind
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Swamp
+Swamp
+Swamp x13
+[Bot2 Deck]
+Island
+Plains
+Forest
+Mountain
+Swamp
+Island
+Plains
+Swamp x13
+[Actions]
+? Bot1.Hand.Syphon Mind.Colors = Black
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+! Bot1.Hand.Syphon Mind.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Syphon Mind.Cast
+? Bot1.Mana =
+? Stack.Syphon Mind.ManaValue = 4
+? Stack.Syphon Mind.Subtypes = (absent)
+Bot1.Pass
+Bot2.Choose(Forest)
+Bot2.Pass
+[Expect]
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Forest
+Bot2.Hand.Forest = (absent)
+Bot1.Graveyard = Syphon Mind
+Bot1.Hand.Count = 2
+Bot1.Hand = Swamp; Swamp
+Bot1.Library.Count = 12
+Bot1.Mana =

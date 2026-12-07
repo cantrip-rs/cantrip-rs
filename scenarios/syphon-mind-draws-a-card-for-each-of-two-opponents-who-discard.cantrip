@@ -1,0 +1,54 @@
+# In a three-player game both other players hold cards: Bot2 discards Forest and Bot3 discards Mountain together, and Bot1
+# draws a card for each of the two cards discarded this way, so two (CR 701.9, 101.4, 608.2c). Bot1 casts it on turn 1
+# off a Swamp and three Moxen. With three players Bot1 draws on turn 1 (CR 103.8): its three Swamps, one played, a turn-1
+# draw and two from Syphon Mind leave five Swamps in hand and ten in its library.
+[Bot1 Deck]
+Syphon Mind
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp
+Swamp x14
+[Bot2 Deck]
+Island
+Plains
+Forest
+Mountain
+Swamp
+Island
+Plains
+Swamp x13
+[Bot3 Deck]
+Island
+Island
+Plains
+Mountain
+Swamp
+Plains
+Plains
+Swamp x13
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Syphon Mind.Cast
+Bot1.Pass
+Bot2.Choose(Forest)
+Bot3.Choose(Mountain)
+[Expect]
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Forest
+Bot3.Hand.Count = 6
+Bot3.Graveyard = Mountain
+Bot1.Graveyard = Syphon Mind
+Bot1.Hand = Swamp; Swamp; Swamp; Swamp; Swamp
+Bot1.Library.Count = 10

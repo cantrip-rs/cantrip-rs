@@ -1,0 +1,80 @@
+# In a three-player game on Bot1's second turn (T4), "each other player discards a card" reaches both opponents and the
+# caster draws for each card actually discarded (CR 701.9, 608.2c): Bot2 holds seven cards and discards Forest, Bot3 has
+# played out its whole hand and discards nothing, so Bot1 draws exactly one card, and its own hand is not discarded from.
+# The {B} of {3}{B} is missing with four non-black Moxen untapped (refused `Mana: short`), then a Swamp is played and paid
+# with three Moxen, leaving the fourth untapped. Bot2's drawn eighth card is discarded at its cleanup, so its graveyard
+# holds that Swamp beneath the Forest.
+[Bot1 Deck]
+Syphon Mind
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Swamp
+Swamp
+Swamp x13
+[Bot2 Deck]
+Island
+Forest
+Plains
+Plains
+Mountain
+Mountain
+Mountain
+Swamp x13
+[Bot3 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Lotus Petal
+Black Lotus
+Plains x12
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Pass
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot3.Hand.Lotus Petal.Cast
+Bot3.Pass
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Syphon Mind.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Syphon Mind.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Choose(Forest)
+Bot2.Pass
+Bot3.Pass
+[Expect]
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Forest; Swamp
+Bot3.Hand.Count = 0
+Bot3.Graveyard.Count = 0
+Bot1.Graveyard = Syphon Mind
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Emerald.Tapped = false

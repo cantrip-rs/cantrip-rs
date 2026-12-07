@@ -1,0 +1,48 @@
+# A madness card is still discarded when its madness exiles it instead of putting it into the graveyard (CR 702.35a), so it
+# is a card "discarded this way" and Bot1 draws for it (CR 608.2c). Bot2 discards Basking Rootwalla to Syphon Mind: Bot1
+# has drawn its card when the madness trigger is on the stack, after the spell has finished resolving (CR 603.3), and Bot2
+# then casts the Rootwalla for its madness cost {0}. Bot1 (two players, no turn-1 draw) casts three Moxen, plays a Swamp
+# and pays with all four, holding two Swamps; the draw makes three.
+[Bot1 Deck]
+Syphon Mind
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp
+Swamp x14
+[Bot2 Deck]
+Basking Rootwalla
+Island
+Island
+Island
+Island
+Island
+Island
+Island x13
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Syphon Mind.Cast
+Bot1.Pass
+Bot2.Choose(Basking Rootwalla)
+? Stack.Basking Rootwalla.Controller = Bot2
+? Bot1.Hand.Count = 3
+? Bot1.Graveyard = Syphon Mind
+? Bot2.Graveyard.Count = 0
+Bot2.Accept
+[Expect]
+Bot2.Battlefield = Basking Rootwalla
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 0
+Bot1.Hand = Swamp; Swamp; Swamp
+Bot1.Library.Count = 12
