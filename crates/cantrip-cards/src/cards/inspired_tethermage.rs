@@ -3,11 +3,12 @@ use cantrip_mechanics::{effects, empower};
 use cantrip_oracle as oracle;
 
 /// "Whenever you put one or more loyalty counters on a planeswalker" (CR 122.6, 603.2): each time loyalty counters are put
-/// on a planeswalker by this ability's controller, whatever their number and whoever controls the planeswalker.
-fn you_put_loyalty_counters(q: &dyn Query, me: &Asker, e: &Event) -> Option<Fired> {
+/// on a planeswalker by this ability's controller, whatever their number and whoever controls the planeswalker. A planeswalker is a
+/// planeswalker permanent (CR 109.2, 122.6): the event's `types`, what it was as they were put, which a card in another zone has none
+/// of. The core announces only counters that were put, never none.
+fn you_put_loyalty_counters(_: &dyn Query, me: &Asker, e: &Event) -> Option<Fired> {
     match e {
-        Event::CountersPut { object, kind: CounterKind::Loyalty, amount, by, .. }
-            if *amount > 0 && *by == me.controller && q.chars(*object).is(CardType::Planeswalker) =>
+        Event::CountersPut { kind: CounterKind::Loyalty, by, types, .. } if *by == me.controller && types.has(CardType::Planeswalker) =>
         {
             Fired::PLAIN
         }

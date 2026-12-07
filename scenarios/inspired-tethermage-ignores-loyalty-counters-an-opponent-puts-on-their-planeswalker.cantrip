@@ -1,0 +1,33 @@
+# Inspired Tethermage: "Whenever you put one or more loyalty counters on a planeswalker, put a +1/+1 counter on this creature"
+# (CR 122.6a, 603.2). Bot2's Ajani Resolute enters with two loyalty counters Bot2 puts on it (CR 122.6a), and its 0 ability's life
+# gain has Bot2 put a third: counters an opponent puts, on a planeswalker on the battlefield, so Bot1's Tethermage gets none.
+
+[Bot1 Deck]
+Black Lotus
+Inspired Tethermage
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Ajani Resolute
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Inspired Tethermage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Battlefield.Ajani Resolute.Activate(Ability: gain 1 life)
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 3
+Bot2.Life = 21
+Bot1.Battlefield.Inspired Tethermage.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Inspired Tethermage.Power = 3
