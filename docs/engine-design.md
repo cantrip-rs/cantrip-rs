@@ -1048,6 +1048,10 @@ is `Command` for one of the command zone) and play rules - do nothing there (`Ca
 Its cost changes function there when `CardDef::cost_changes_function_in` names the command zone (The Ur-Dragon's "as long
 as [this] is in the command zone or on the battlefield, other Dragon spells you cast cost {1} less"), found beside the
 battlefield's by `cost_change_sources`; never for its own cast, by which time it is on the stack (CR 601.2a, 601.2f).
+Its activated abilities function there when their text names the command zone (commander ninjutsu, CR 702.49d: "from
+your hand or the command zone"): an activated ability names one zone in `ActivatedDef::from` and a second in `also_from`
+(`ActivatedDef::functions_from` asks both), and the offer walks the cards a player owns in the command zone after their
+hand, graveyard and exile, its owner activating (CR 602.2) - an activation, never a cast, so no commander tax (CR 903.8).
 `CardTable::functions_elsewhere` says per card which other zones to look in - and the rules' own abilities the layers give
 for a keyword are looked for where that keyword's object can trigger: suspend's two (CR 702.62a), which function in exile,
 on a card in exile that has a time counter or that the event took its last from, whether it prints suspend or gained it

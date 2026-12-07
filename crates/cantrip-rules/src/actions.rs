@@ -10435,7 +10435,9 @@ fn activation_source(cx: &Cx, id: ObjectId, player: PlayerId, given: bool) -> bo
 /// CR 602.2: an ability may name different activators. Permission is asked of the source's controller, while the
 /// condition, costs and resulting ability use the actual activator (CR 602.2a, 113.8).
 fn activation_permitted(cx: &Cx, id: ObjectId, player: PlayerId, ability: AbilityRef, index: usize, def: &ActivatedDef, by: Option<Linked>) -> bool {
-    let controller = cx.s().obj(id).controller;
+    // A card in the command zone has no controller (CR 109.4): its owner is asked instead (CR 602.2).
+    let obj = cx.s().obj(id);
+    let controller = if obj.zone.is(ZoneKind::Command) { obj.owner } else { obj.controller };
     def.activators.map_or(controller == player, |allows| allows(cx, &Asker {
         instance: Some(AbilityInstance { ability, acquisition: instance_nth(cx, id, &cx.chars(id), index) }),
         source: id, controller, by, spell: false,
@@ -10466,7 +10468,9 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
     // more than the life total covers: nearly never.
     let feed = std::cell::OnceCell::new();
     // Abilities of permanents, then abilities that function from the hand (cycling) and the graveyard (unearth), then the
-    // exile zone's granted ones.
+    // exile zone's granted ones, then those of the cards the player owns in the shared command zone (commander ninjutsu,
+    // CR 702.49d): an object there has no controller, so its owner activates (CR 602.2). A game with an empty command zone
+    // walks nothing more.
     let given = layers::acquisition_possible(cx.cards(), cx.s());
     let sources: Vec<ObjectId> = cx
         .s()
@@ -10477,6 +10481,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
         .chain(cx.s().zone(Zone::hand(player)).iter().copied())
         .chain(cx.s().zone(Zone::graveyard(player)).iter().copied())
         .chain(granted_in_exile)
+        .chain(cx.s().zone(Zone::COMMAND).iter().copied().filter(|&id| cx.s().obj(id).owner == player))
         .collect();
     let forbidders = static_rules::activation_forbidders(cx);
     // The permanents that let a player pay another cost for an ability (CR 118.9, 602.2b): none, nearly always.
@@ -10494,7 +10499,7 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
             if !activation_permitted(cx, id, player, ability, index, def, by) { continue; }
             if def.is_mana_ability()
                 || (split && !def.special_action)
-                || def.from != zone
+                || !def.functions_from(zone)
                 || limit_reached(cx, id, &chars, index, def)
                 || static_rules::activation_barred(cx, &forbidders, player, id, def)
             {

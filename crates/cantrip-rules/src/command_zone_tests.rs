@@ -84,7 +84,127 @@ static COMMAND_ANTHEM: CardDef = CardDef {
 static BEAR: CardDef = CardDef { name: "Command Zone Bear", abilities: &[], ..EMINENT };
 
 fn table() -> &'static CardTable {
-    Box::leak(Box::new(CardTable::new([&EMINENT, &COMMAND_ONLY, &WATCHER, &ANTHEM, &COMMAND_ANTHEM, &STATE_WATCHER, &UNBOUNDED, &BEAR])))
+    Box::leak(Box::new(CardTable::new([&EMINENT, &COMMAND_ONLY, &WATCHER, &ANTHEM, &COMMAND_ANTHEM, &STATE_WATCHER, &UNBOUNDED, &BEAR, &FROM_BOTH, &FROM_HAND, &FROM_BATTLEFIELD])))
+}
+
+fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> {
+    Ok(())
+}
+
+/// "{0}: Nothing happens. Activate only from your hand or the command zone": an activated ability whose text names both
+/// zones (CR 113.6b; commander ninjutsu's kind, CR 702.49d).
+static FROM_BOTH: CardDef = CardDef {
+    name: "Command Zone Activator",
+    abilities: &[ability(Cost::NONE, nothing, "{0}: Nothing happens.").from(ZoneKind::Hand).also_from(ZoneKind::Command)],
+    ..EMINENT
+};
+
+/// The same ability of the hand alone (ninjutsu's kind, CR 702.49a).
+static FROM_HAND: CardDef = CardDef {
+    name: "Command Zone Hand Activator",
+    abilities: &[ability(Cost::NONE, nothing, "{0}: Nothing happens.").from(ZoneKind::Hand)],
+    ..EMINENT
+};
+
+/// The same ability of the battlefield alone (CR 113.6).
+static FROM_BATTLEFIELD: CardDef = CardDef {
+    name: "Command Zone Battlefield Activator",
+    abilities: &[ability(Cost::NONE, nothing, "{0}: Nothing happens.")],
+    ..EMINENT
+};
+
+/// `player` has priority in their own precombat main phase.
+fn priority(game: &mut Game, player: PlayerId) {
+    while !game.state.agenda.is_empty() {
+        game.state.frame_remove(0);
+    }
+    game.state.update_turn(|t| {
+        t.number = 3;
+        t.active = player;
+        t.priority = player;
+        t.set_step(Step::PrecombatMain);
+    });
+    for p in [YOU, THEM] {
+        game.state.update_player(p, |s| {
+            s.drew_from_empty = false;
+            s.turn_began = 1;
+        });
+    }
+}
+
+/// The activations `player` is offered of `source`'s abilities.
+fn activations(game: &mut Game, player: PlayerId, source: ObjectId) -> usize {
+    crate::actions::priority_options(&mut cx(game), player).iter().filter(|o| o.source == Some(source) && o.kind == ActionKind::ActivateAbility).count()
+}
+
+/// An activated ability whose text names the command zone functions there (CR 113.6b): its owner is offered it, as the
+/// card has no controller there (CR 109.4, 602.2), and no one else is - even with the card's controller field set to them.
+#[test]
+fn an_activated_ability_that_functions_in_the_command_zone_is_offered_to_its_owner_there() {
+    let (mut game, commander) = setup(&FROM_BOTH, YOU);
+    priority(&mut game, YOU);
+    assert_eq!(activations(&mut game, YOU, commander), 1);
+    priority(&mut game, THEM);
+    assert_eq!(activations(&mut game, THEM, commander), 0, "not to the other player");
+    game.state.update_obj(commander, |o| o.controller = THEM);
+    assert_eq!(activations(&mut game, THEM, commander), 0, "not to the other player, whatever the field says");
+    priority(&mut game, YOU);
+    assert_eq!(activations(&mut game, YOU, commander), 1, "its owner still");
+    // And from its hand, the other zone it names; not from the battlefield or a graveyard, which it doesn't.
+    let in_hand = put(&mut game, &FROM_BOTH, YOU, Zone::hand(YOU));
+    let on_battlefield = put(&mut game, &FROM_BOTH, YOU, Zone::BATTLEFIELD);
+    let in_graveyard = put(&mut game, &FROM_BOTH, YOU, Zone::graveyard(YOU));
+    assert_eq!(activations(&mut game, YOU, in_hand), 1);
+    assert_eq!(activations(&mut game, YOU, on_battlefield), 0);
+    assert_eq!(activations(&mut game, YOU, in_graveyard), 0);
+}
+
+/// An activated ability that doesn't name the command zone doesn't function there (CR 113.6): of the hand alone, or of the
+/// battlefield.
+#[test]
+fn an_activated_ability_that_does_not_name_the_command_zone_is_not_offered_there() {
+    for def in [&FROM_HAND, &FROM_BATTLEFIELD] {
+        let (mut game, commander) = setup(def, YOU);
+        priority(&mut game, YOU);
+        assert_eq!(activations(&mut game, YOU, commander), 0, "{}", def.name);
+    }
+    let (mut game, _) = setup(&BEAR, YOU);
+    priority(&mut game, YOU);
+    let in_hand = put(&mut game, &FROM_HAND, YOU, Zone::hand(YOU));
+    assert_eq!(activations(&mut game, YOU, in_hand), 1, "the hand's ability from the hand");
+}
+
+/// A game whose command zone is empty is offered what it was before: the hand's ability from the hand.
+#[test]
+fn with_an_empty_command_zone_nothing_more_is_offered() {
+    let cards = table();
+    let mut game = Game::new(cards, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    assert!(game.state.zone(Zone::COMMAND).is_empty());
+    priority(&mut game, YOU);
+    let in_hand = put(&mut game, &FROM_BOTH, YOU, Zone::hand(YOU));
+    let options = crate::actions::priority_options(&mut cx(&mut game), YOU);
+    assert_eq!(options.iter().filter(|o| o.kind == ActionKind::ActivateAbility).map(|o| o.source).collect::<Vec<_>>(), vec![Some(in_hand)]);
+}
+
+/// Activating it from the command zone puts it on the stack controlled by its owner, the card staying where it is; it is
+/// no cast, and the commander tax stays untouched (CR 602.2, 903.8).
+#[test]
+fn an_activation_from_the_command_zone_is_no_cast_of_the_commander() {
+    let (mut game, commander) = setup(&FROM_BOTH, YOU);
+    priority(&mut game, YOU);
+    game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::Priority));
+    game.run();
+    let request = game.pending().cloned().expect("priority");
+    let RequestKind::Priority { options } = request.kind else { panic!("priority, got {:?}", request.kind) };
+    let option = options.iter().find(|o| o.source == Some(commander) && o.kind == ActionKind::ActivateAbility).expect("offered").clone();
+    game.answer(request.id, request.player, Answer::Act(Action::of(&option))).expect("answered");
+    game.run();
+    assert_eq!(game.state.stack.len(), 1);
+    assert_eq!(game.state.stack[0].object, commander);
+    assert_eq!(game.state.stack[0].controller, YOU);
+    assert!(game.state.obj(commander).zone.is(ZoneKind::Command), "the card stays in the command zone");
+    let identity = game.state.obj(commander).commander_id.expect("a commander");
+    assert_eq!(game.history().commander_casts_from_command_zone(&game.state, identity), 0);
 }
 
 /// A Commander game with `def` the commander of `owner`, in the command zone.

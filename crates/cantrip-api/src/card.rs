@@ -1859,6 +1859,10 @@ pub struct ActivatedDef {
     pub colors_from: Option<fn(&dyn Query, &Asker) -> ColorSet>,
     /// The zone it functions from: the battlefield, or the hand for cycling and the like (CR 113.6).
     pub from: ZoneKind,
+    /// A second zone it functions from, where its text names two (CR 113.6b): commander ninjutsu's command zone beside the
+    /// hand (CR 702.49d). The offer looks for a card's own abilities on the battlefield, in its owner's hand and graveyard and
+    /// in the command zone; `functions_from` asks both.
+    pub also_from: Option<ZoneKind>,
     /// What a mana ability adds, for whoever wants to know before activating it: fixed kinds, and how many of one
     /// chosen color.
     pub adds: ManaPool,
@@ -1958,6 +1962,12 @@ pub(crate) fn no_match(_: &dyn Query, _: ObjectId, _: &Event) -> Option<Fired> {
 }
 
 impl ActivatedDef {
+    /// Whether it functions from a card in `zone` (CR 113.6, 113.6b): its zone, or the second one its text names.
+    #[inline]
+    pub fn functions_from(&self, zone: ZoneKind) -> bool {
+        self.from == zone || self.also_from == Some(zone)
+    }
+
     /// A loyalty ability (CR 606.2): an activated ability with a loyalty symbol in its cost.
     pub const fn is_loyalty_ability(&self) -> bool {
         self.cost.loyalty.is_some()
@@ -1999,6 +2009,7 @@ impl ActivatedDef {
         colors_from_sacrifice: false,
         colors_from_sacrifice_component: None,
         from: ZoneKind::Battlefield,
+        also_from: None,
         adds: ManaPool([0; 6]),
         adds_any: 0,
         condition: None,

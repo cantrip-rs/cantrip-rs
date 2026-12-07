@@ -787,6 +787,17 @@ impl AbilityDef {
         AbilityDef::Activated(ActivatedDef { from, ..activated(self, "only an activated ability is given a zone this way") })
     }
 
+    /// A second zone it functions from, where its text names two (CR 113.6b): commander ninjutsu's command zone beside the
+    /// hand (CR 702.49d). Only a zone the offer looks in for a card's own abilities: a hand, a graveyard, the command zone.
+    pub const fn also_from(self, zone: ZoneKind) -> AbilityDef {
+        let def = activated(self, "only an activated ability is given a zone this way");
+        assert!(
+            matches!(zone, ZoneKind::Hand | ZoneKind::Graveyard | ZoneKind::Command) && !matches!((def.from, zone), (ZoneKind::Hand, ZoneKind::Hand) | (ZoneKind::Graveyard, ZoneKind::Graveyard) | (ZoneKind::Command, ZoneKind::Command)),
+            "a second zone an activated ability functions from is a hand, a graveyard or the command zone, other than its first"
+        );
+        AbilityDef::Activated(ActivatedDef { also_from: Some(zone), ..def })
+    }
+
     /// "Only [players] may activate this ability" (CR 602.2). Replaces the default controller/owner permission.
     /// The predicate reads the source's controller through its asker, and the proposed activator as its third argument.
     pub const fn activated_by(self, players: ActivationPlayers) -> AbilityDef {
