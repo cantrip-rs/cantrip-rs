@@ -217,14 +217,16 @@ impl StateDump {
         let stack: Vec<String> = s.stack.iter().rev().map(|item| game.known_name(item.object).to_string()).collect();
         d.list("Stack", stack.clone(), true);
         // Each spell's mana value on the stack (CR 202.3e: X counted as announced) and the X it was cast with, absent where
-        // there was none: `Stack.<Name>`, numbered top first as the names are.
+        // there was none: `Stack.<Name>`, numbered top first as the names are. Every spell's and ability's controller
+        // (CR 112.2, 113.8; a delayed triggered ability's, CR 603.7d-g).
         for (at, item) in s.stack.iter().rev().enumerate() {
-            if item.kind != StackKind::Spell {
-                continue;
-            }
             let name = &stack[at];
             let same = stack.iter().filter(|n| *n == name).count();
             let label = if same == 1 { name.clone() } else { format!("{name}#{}", stack[..=at].iter().filter(|n| *n == name).count()) };
+            d.set(format!("Stack.{label}.Controller"), bot(item.controller));
+            if item.kind != StackKind::Spell {
+                continue;
+            }
             d.set(format!("Stack.{label}.ManaValue"), game.mana_value(item.object));
             // A spell cast face down (CR 708.4) has no name, as a face-down permanent has none: the card it is (the dump sees
             // everything).
@@ -1295,7 +1297,7 @@ fn writable(key: &str) -> bool {
         return true;
     }
     if let Some(rest) = key.strip_prefix("Stack.") {
-        return rest.ends_with(".ManaValue") || rest.ends_with(".X") || rest.ends_with(".FaceDown") || rest.ends_with(".FaceDownName") || rest.ends_with(".Prototyped") || rest.ends_with(".Subtypes");
+        return rest.ends_with(".Controller") || rest.ends_with(".ManaValue") || rest.ends_with(".X") || rest.ends_with(".FaceDown") || rest.ends_with(".FaceDownName") || rest.ends_with(".Prototyped") || rest.ends_with(".Subtypes");
     }
     let Some(rest) = key.strip_prefix("Bot").and_then(|r| r.split_once('.')).filter(|(n, _)| n.parse::<u8>().is_ok()).map(|(_, r)| r) else {
         return false;
