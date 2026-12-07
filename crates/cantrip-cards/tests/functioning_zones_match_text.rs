@@ -221,16 +221,29 @@ fn without_reminders(text: &str) -> String {
     out.trim().to_string()
 }
 
-/// Whether an Oracle text has a keyword whose trigger is its cast, or gives one to spells, outside quotes (quoted, it is an
-/// ability of what the card makes, an emblem's): "Cascade", "Spells you cast have ripple 4" (Thrumming Stone).
+/// Whether an Oracle text has a keyword whose trigger is its cast, or gives one to spells: "Cascade", "Spells you cast have
+/// ripple 4" (Thrumming Stone), or quoted, "Colorless spells you cast ... have \"Cascade, cascade.\"" (Zhulodok, Void Gorger).
+/// Any other quoted ability is one of what the card makes or gives to something that is not a spell - a token's, an emblem's,
+/// a permanent's or a card's in a hand ("Creatures you control have \"Cascade\"") - and functions on no stack for this card.
 fn cast_keyword(text: &str) -> bool {
     let text = text.to_ascii_lowercase();
-    text.split(['"', '\u{201c}', '\u{201d}']).step_by(2).flat_map(|part| part.split('\n')).any(|line| {
+    let parts: Vec<&str> = text.split(['"', '\u{201c}', '\u{201d}']).collect();
+    let unquoted = parts.iter().step_by(2).flat_map(|part| part.split('\n')).any(|line| {
         let line = without_reminders(line);
         starts_with_cast_keyword(&line) || [" have ", " has "].iter().any(|joint| {
             line.match_indices(joint).any(|(at, _)| starts_with_cast_keyword(&line[at + joint.len()..]))
         })
-    })
+    });
+    unquoted || (1..parts.len()).step_by(2).any(|i| given_to_spells(parts[i - 1]) && starts_with_cast_keyword(without_reminders(parts[i]).trim()))
+}
+
+/// Whether the words before a quote give the quoted ability to spells: the sentence ends "... have" or "... has", and its
+/// subject names spells ("colorless spells you cast from your hand with mana value 7 or greater have").
+fn given_to_spells(before: &str) -> bool {
+    let sentence = before.rsplit('\n').next().unwrap_or_default();
+    let sentence = sentence.rsplit(". ").next().unwrap_or_default().trim_end();
+    let Some(subject) = sentence.strip_suffix(" have").or_else(|| sentence.strip_suffix(" has")) else { return false };
+    subject.split(|c: char| !c.is_ascii_alphanumeric()).any(|word| word == "spell" || word == "spells")
 }
 
 #[test]
@@ -241,7 +254,17 @@ fn a_card_name_is_not_a_cast_keyword() {
     for text in ["Storm", "Storm (When you cast this spell, copy it.)", "Replicate {U}", "Ripple 4", "Casualty X. The copy isn't legendary.", "Spells you cast have cascade."] {
         assert!(cast_keyword(text), "{text}");
     }
-    assert!(!cast_keyword("Create a token with \"Cascade\"."));
+    // Quoted and given to spells, it is a spell's, functioning on the stack (Zhulodok, Void Gorger).
+    assert!(cast_keyword("Colorless spells you cast from your hand with mana value 7 or greater have \"Cascade, cascade.\" (When you cast one, exile cards from the top of your library until you exile a nonland card that costs less. You may cast it without paying its mana cost. Put the exiled cards on the bottom in a random order. Then do it again.)"));
+    // Quoted in what the card makes, or given to permanents or cards that are not spells: not a spell's.
+    for text in [
+        "Create a token with \"Cascade\".",
+        "You get an emblem with \"Spells you cast have cascade.\"",
+        "Creatures you control have \"Cascade\".",
+        "Each nonland card in your hand has \"Cascade\".",
+    ] {
+        assert!(!cast_keyword(text), "{text}");
+    }
 }
 
 /// The triggered abilities of an Oracle text: each line and quoted ability, its reminder text left out, cut into sentences, a
