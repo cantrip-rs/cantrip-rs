@@ -374,7 +374,12 @@ def run_check(name, check):
     if check == "citations":
         files = [f for f in impl_files(name) if f.endswith(".rs")] + scenario_files(name)
         code, out = run_tool([sys.executable, os.path.join(HERE, "cr.py"), "check", *files])
-        return code == 0, out.strip()[-1500:] or "every cited rule exists"
+        said = out.strip()[-1500:] or "every cited rule exists"
+        if code == 0:
+            # A rule that exists is not a rule that says what the comment claims: three reviews in one night fixed a
+            # real rule cited for the wrong thing, each passed by this check.
+            said += " (that is all this checks: read each beside its rule with `cr.py check --show <files>`)"
+        return code == 0, said
     if check == "coverage":
         code, out = run_tool([sys.executable, os.path.join(HERE, "card-coverage.py"), name])
         return code == 0, "\n".join(out.strip().splitlines()[-4:])
