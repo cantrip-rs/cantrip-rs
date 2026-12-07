@@ -177,11 +177,51 @@ static GAINING_SWAMP: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "{T}: Add {G}." and, for as long as this creature is on the battlefield (CR 611.2b), "black" in the text of the spell
+/// being cast changed to "green" (CR 612.1): a text change that begins in the mana abilities' window (CR 601.2g) and ends
+/// as the creature is sacrificed - Swirl the Mists, made a creature by Opalescence, near enough, for the casts no
+/// implemented card can make yet (Swirl the Mists's own changes the text of spells from CR 601.2a on).
+fn add_g_and_change_the_spell(g: &mut dyn cantrip_api::Game, asker: &Asker, _: Option<Color>) -> Result<(), Suspend> {
+    g.add_mana(asker.controller, Mana::G, 1);
+    let spell = g.state().stack.iter().rev().find(|i| i.kind == StackKind::Spell).map(|i| i.object);
+    if let Some(spell) = spell {
+        g.add_effect(asker.source, spell, EffectKind::ChangeText { from: Word::Color(Color::Black), to: Word::Color(Color::Green) }, Duration::WhileSourceOnBattlefield);
+        g.end_sentence();
+    }
+    Ok(())
+}
+
+static CHANGER: CardDef = CardDef {
+    name: "X Mana Test Changer",
+    cost: mana("{G}"),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    abilities: &[mana_ability(TAP, add(Mana::G).by(add_g_and_change_the_spell), "{T}: Add {G}. The spell being cast has \"black\" changed to \"green\" for as long as this is on the battlefield.")],
+    ..CardDef::BLANK
+};
+
+fn a_creature(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature)
+}
+
+/// Drain with "As an additional cost to cast this spell, sacrifice a creature."
+static DRAIN_SACRIFICING: CardDef = CardDef { name: "X Mana Test Drain Sacrificing", additional_cost: Some(sacrifice(1, a_creature)), ..DRAIN };
+
+/// Drain with "As an additional cost to cast this spell, sacrifice a creature and tap untapped creatures with total power 1
+/// or greater": the two parts may take the same creature, so the payer is asked the order its parts are paid in (CR
+/// 601.2h, `order_matters`).
+static DRAIN_SACRIFICING_AND_TAPPING: CardDef = CardDef {
+    name: "X Mana Test Drain Sacrificing And Tapping",
+    additional_cost: Some(Cost { tap_creatures: Some(TapCreatures { power: 1, greater_with: None }), ..sacrifice(1, a_creature) }),
+    ..DRAIN
+};
+
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
         &SWAMP, &MOUNTAIN, &DRAIN, &RATS, &GOLEM, &REDUCER, &TAXER, &MARCH, &FODDER, &KICKED_RATS, &BEAR, &SAP, &WARDEN, &SOUL,
-        &LIFE_TAXER, &GAINING_SWAMP,
+        &LIFE_TAXER, &GAINING_SWAMP, &CHANGER, &DRAIN_SACRIFICING, &DRAIN_SACRIFICING_AND_TAPPING,
     ])));
     let deck = || vec![table.id_of(&SWAMP); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -708,10 +748,15 @@ fn spent_on_x(g: &Game) -> [u32; 6] {
         Event::Cast(c) => Some(c.spell),
         _ => None,
     });
+    spell.map_or([0; 6], |spell| spent_on_x_of(g, spell))
+}
+
+/// The mana of each type the casting of `spell` spent on its X so far (`Event::SpentOnX`).
+fn spent_on_x_of(g: &Game, spell: ObjectId) -> [u32; 6] {
     let mut out = [0; 6];
     for rec in g.history().all() {
         if let Event::SpentOnX { on, cast: true, mana, n, .. } = rec.event
-            && Some(on) == spell
+            && on == spell
         {
             out[mana as usize] += n;
         }
@@ -813,6 +858,117 @@ fn a_spells_restriction_is_read_through_the_spells_words() {
     let cost = mana("{1}{B}").with_x_mana(spell_x_mana(&c, drain, &DRAIN)).plus_x(2, spell_x_mana(&c, drain, &DRAIN));
     assert!(matches!(ways(&pool(&[Mana::B, Mana::B, Mana::B, Mana::B]), &cost), Ways::None), "black pays no X");
     assert!(matches!(ways(&pool(&[Mana::B, Mana::B, Mana::G, Mana::G]), &cost), Ways::One(_)), "green pays it");
+}
+
+/// Activates the mana ability of `source` the mana abilities' window `r` offers (CR 601.2g), and gives back what is asked
+/// next.
+fn activate_in_window(g: &mut Game, r: &Request, source: ObjectId) -> Request {
+    let RequestKind::PayCosts { options, mana_abilities: true, .. } = &r.kind else { panic!("expected the mana abilities' window, got {:?}", r.kind) };
+    let option = options.iter().find(|o| o.kind == ActionKind::ActivateAbility && o.source == Some(source)).expect("its mana ability is offered").clone();
+    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+    next(g)
+}
+
+/// Pays the part of the cost of `kind` next, where the payer is asked the order (CR 601.2h), and gives back what is asked
+/// next.
+fn pay_part(g: &mut Game, r: &Request, kind: CostPaymentKind) -> Request {
+    let RequestKind::ChooseCostPayment { choices, .. } = &r.kind else { panic!("expected the order of the cost's parts, got {:?}", r.kind) };
+    let at = choices.iter().position(|c| c.kind == kind).unwrap_or_else(|| panic!("{kind:?} is not offered: {choices:?}"));
+    g.answer(r.id, r.player, Answer::CostPayment(at)).expect("a legal answer");
+    next(g)
+}
+
+/// Answers a choice of permanents for a part of the cost with `chosen`, and gives back what is asked next.
+fn choose(g: &mut Game, r: &Request, chosen: ObjectId) -> Request {
+    g.answer(r.id, r.player, Answer::Cards(vec![chosen])).unwrap_or_else(|e| panic!("{chosen:?} for {:?}: {e:?}", r.kind));
+    next(g)
+}
+
+#[test]
+fn a_text_change_made_in_the_mana_window_changes_what_pays_x() {
+    // Drain cast with X 1, announced while its text says "black" (CR 601.2b); then, in the mana abilities' window, the
+    // Changer's mana ability changes "black" to "green" (CR 601.2g). The restriction applies as the text says it when the
+    // mana is paid (CR 611.3a; the owner's ruling of 2026-12-05, #3450), never as X was announced: the green pays X, the
+    // black {B}, the red {1}.
+    let mut g = game();
+    let changer = put(&mut g, &CHANGER, Zone::BATTLEFIELD);
+    let drain = put(&mut g, &DRAIN, Zone::hand(YOU));
+    add_mana(&mut g, &[Mana::B, Mana::R]);
+    let r = announce(&mut g, drain);
+    let r = announce_paid(&mut g, &r, 1);
+    let r = activate_in_window(&mut g, &r, changer);
+    assert!(matches!(r.kind, RequestKind::Priority { .. }), "paid its one way, green on X, got {:?}", r.kind);
+    assert_eq!(g.state.stack.len(), 1, "Drain is cast");
+    assert!(g.state.player(YOU).pool.is_empty());
+    assert_eq!(spent_on_x(&g), [0, 0, 0, 0, 1, 0], "the green paid X");
+}
+
+#[test]
+fn a_part_that_changes_the_text_back_is_paid_before_the_mana() {
+    // The Changer made Drain's X green in the window, and is the creature its additional cost sacrifices: once it is, the
+    // text says "black" again. Which comes first can't change what either part takes, but the mana is paid last (`mana_last`),
+    // so what pays X is what the text says as the cast is committed: the black, not the green.
+    let mut g = game();
+    let changer = put(&mut g, &CHANGER, Zone::BATTLEFIELD);
+    let drain = put(&mut g, &DRAIN_SACRIFICING, Zone::hand(YOU));
+    add_mana(&mut g, &[Mana::B, Mana::B]);
+    let r = announce(&mut g, drain);
+    let r = announce_paid(&mut g, &r, 1);
+    let mut r = activate_in_window(&mut g, &r, changer);
+    if !matches!(r.kind, RequestKind::Priority { .. }) {
+        r = choose(&mut g, &r, changer);
+    }
+    assert!(matches!(r.kind, RequestKind::Priority { .. }), "paid, got {:?}", r.kind);
+    assert_eq!(g.state.stack.len(), 1, "Drain is cast");
+    assert!(!g.state.battlefield().contains(&changer), "the Changer was sacrificed: {:?}", g.state.obj(changer).zone);
+    assert_eq!(spent_on_x(&g), [0, 0, 1, 0, 0, 0], "the black paid X, as the text says once the Changer is gone");
+}
+
+#[test]
+fn mana_spent_on_x_that_the_text_no_longer_allows_is_refused_at_the_commit() {
+    // As above, but the cost also taps creatures, which the sacrifice may take from, so the payer orders the parts (CR
+    // 601.2h) - and pays the mana first, the green on X as the changed text allows. Then the Changer is sacrificed and the
+    // text says "black" again: as the cast is committed the green on X is no longer allowed, so the payment is refused and
+    // taken back to where the paying began, the Changer's mana ability with it (CR 733.1; the owner's ruling of
+    // 2026-12-05, #3450). The payer is asked again from the mana abilities' window, and may give the cast up.
+    let mut g = game();
+    let changer = put(&mut g, &CHANGER, Zone::BATTLEFIELD);
+    let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    let drain = put(&mut g, &DRAIN_SACRIFICING_AND_TAPPING, Zone::hand(YOU));
+    add_mana(&mut g, &[Mana::B, Mana::R]);
+    let r = announce(&mut g, drain);
+    let r = announce_paid(&mut g, &r, 1);
+    let mut r = activate_in_window(&mut g, &r, changer);
+    let spell = g.state.stack.last().map(|i| i.object).expect("Drain is being cast");
+    // The mana first, unit by unit, the order asked again between them.
+    while matches!(&r.kind, RequestKind::ChooseCostPayment { choices, .. } if choices.iter().any(|c| c.kind == CostPaymentKind::Mana)) {
+        r = pay_part(&mut g, &r, CostPaymentKind::Mana);
+    }
+    assert!(g.state.player(YOU).pool.is_empty(), "the mana is spent: {:?}", g.state.player(YOU).pool);
+    assert_eq!(spent_on_x_of(&g, spell), [0, 0, 0, 0, 1, 0], "the green paid X while the text said \"green\"");
+    let r = pay_part(&mut g, &r, CostPaymentKind::Tap);
+    let r = choose(&mut g, &r, bear);
+    let r = if matches!(r.kind, RequestKind::ChooseCostPayment { .. }) { pay_part(&mut g, &r, CostPaymentKind::Sacrifice) } else { r };
+    let r = choose(&mut g, &r, changer);
+    // Refused at the commit: everything since the paying began is undone, and the window is open again.
+    assert!(matches!(r.kind, RequestKind::PayCosts { mana_abilities: true, .. }), "asked to pay again, got {:?}", r.kind);
+    assert_eq!(g.state.stack.last().map(|i| i.object), Some(spell), "Drain is still being cast");
+    assert!(g.state.obj(changer).zone.is(ZoneKind::Battlefield) && !g.state.obj(changer).tapped, "the Changer is back, untapped");
+    assert!(!g.state.obj(bear).tapped, "the Bear is untapped");
+    assert_eq!(g.state.player(YOU).pool, pool(&[Mana::B, Mana::R]), "the pool as the paying began");
+    assert_eq!(spent_on_x_of(&g, spell), [0; 6], "nothing was spent on X");
+    assert!(cantrip_api::words(g.cards, &g.state, spell).is_printed(), "the text says \"black\"");
+    // The payer gives the cast up.
+    let RequestKind::PayCosts { options, .. } = &r.kind else { unreachable!() };
+    let cancel = options.iter().find(|o| o.kind == ActionKind::CancelCasting).expect("the cast may be given up").clone();
+    g.answer(r.id, r.player, Answer::Act(Action::of(&cancel))).expect("a legal answer");
+    let r = next(&mut g);
+    assert!(matches!(r.kind, RequestKind::Priority { .. }), "back to priority, got {:?}", r.kind);
+    assert!(g.state.stack.is_empty(), "nothing was cast");
+    assert!(g.state.obj(drain).zone == Zone::hand(YOU), "Drain is back in the hand");
+    assert_eq!(g.state.player(YOU).pool, pool(&[Mana::B, Mana::R]), "the pool as it was before the cast");
+    assert!(g.state.obj(changer).zone.is(ZoneKind::Battlefield) && !g.state.obj(changer).tapped, "the Changer is where it was, untapped");
+    assert!(!g.state.obj(bear).tapped, "the Bear is untapped");
 }
 
 #[test]

@@ -3148,10 +3148,22 @@ declaration is the printed text; its color words are words of the text (CR 612.1
 it is (`actions::x_mana`, `XMana::through`): the spell's own words (`spell_x_mana`: Swirl the Mists changes a spell's text
 as it is cast), an activated ability's the words its stack item is put on the stack with (`activated_words`, the granting
 text's for a granted one; Sleight of Mind on Crypt Rats makes it "Spend only red mana on X"). "Black and/or red" with both
-words made red is red alone. It is read as X is announced (CR 601.2b), and the cost carries it to its payment (601.2f-h).
-No implemented card changes a spell's text before its costs are paid, so the cast under a changed text is shown only by
-Rust tests (`cantrip-rules/src/x_mana_tests.rs`): the card that first does (Swirl the Mists) owes the scenarios of Drain
-Life and Soul Burn cast under it, and Crypt Rats or Crimson Hellkite the one of its ability under Sleight of Mind.
+words made red is red alone. It is read as X is announced (CR 601.2b), for the announcement and its advice; what is locked
+in as the total cost is determined is the amount (CR 601.2f), not the restriction, which applies as the spell's text says
+it when the mana is paid (CR 611.3a; the owner's ruling of 2026-12-05, #3450). So a spell's restriction is read again
+through its words as each unit is spent (`Helpers::x_mana`, `x_mana_as_paid`: the mana abilities' window and the payment
+alike), and the mana spent on X (`Event::SpentOnX`) is checked against the text once more as the cast is committed
+(`x_spent_as_the_text_says`), since a part of the cost paid after the mana may change it - the permanent whose effect
+changed "black" sacrificed. A payment the text no longer allows is refused and taken back to where the paying began,
+what may not be undone kept (`takeback::take_back`, RX-9), and the player pays again or gives the cast up. Where the
+order of the parts is the engine's to choose, the mana of such a spell is paid last (`canonical_step`), which is never
+refused where mana paid first would be allowed. An ability keeps the words it was put on the stack with, so its
+restriction as X was announced still holds. No implemented card changes a spell's text before its costs are paid, so the
+cast under a changed text is shown only by Rust tests (`cantrip-rules/src/x_mana_tests.rs`, over a test creature whose
+mana ability changes the text of the spell being paid for while it is on the battlefield): the card that first does
+(Swirl the Mists) owes the scenarios of Drain Life and Soul Burn cast under it - one with Swirl the Mists sacrificed for
+mana during the payment, and one with a step that can't be undone (a die roll) before it - and Crypt Rats or Crimson
+Hellkite the one of its ability under Sleight of Mind.
 
 The cost carries it once X is announced (`ManaCost::with_x_mana`, then `plus_x`): `generic` is still all the generic mana,
 `not_x` how much of it is not X's, and `x_part` the rest. A cost increase is not X's (Atalya's ruling; `add_generic`, which

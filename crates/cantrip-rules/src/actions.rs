@@ -3302,9 +3302,14 @@ fn order_matters(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: PaymentS
 
 /// Which of the payable steps is paid next where their order cannot matter (`order_matters`): the mana, once the window to
 /// make it has closed (CR 601.2g-h); then what is done to the source itself; then what taps, which leaves every object
-/// where it is for the steps that take one; then the rest as they are listed.
-fn canonical_step(remaining: &[SpellPayment<'_>], eligible: &[usize]) -> usize {
+/// where it is for the steps that take one; then the rest as they are listed. But the mana last where what may pay X is
+/// named by words of the spell's text (`mana_last`, "Spend only black mana on X"): another step may change those words (a
+/// permanent whose effect changed them sacrificed), and the mana spent on X must be what the text allows as the cast is
+/// committed (`x_spent_as_the_text_says`), so mana spent after every other step is never refused where mana spent before
+/// one would be allowed.
+fn canonical_step(remaining: &[SpellPayment<'_>], eligible: &[usize], mana_last: bool) -> usize {
     let rank = |step: &SpellPayment<'_>| match step {
+        SpellPayment::Mana if mana_last => 4,
         SpellPayment::Mana => 0,
         step if step.self_first() => 1,
         SpellPayment::Permanent { cost, .. } if cost.tap_permanents => 2,
@@ -3815,7 +3820,7 @@ fn pay_scheduled_costs(cx: &mut Cx, player: PlayerId, spell: ObjectId, scope: Pa
         // to the engine as one that cannot matter.
         let mut asked = false;
         let position = if eligible.len() == 1 { 0 } else if !order_matters(cx, player, spell, scope, &taken, remaining, &eligible) {
-            canonical_step(remaining, &eligible)
+            canonical_step(remaining, &eligible, helpers.x_mana.color_words && owed.x_part() > 0)
         } else {
             asked = true;
             let choices = eligible.iter().map(|&i| { let (spell, scope) = remaining[i].context(spell, scope); let name = cx.chars(spell).name; let source_text = source_label(cx, scope, permission, name, remaining[i].source_text()); match &remaining[i] {
@@ -14422,21 +14427,46 @@ fn cast(
         assist: if assisted.is_some() { AssistStep::CasterPays } else { AssistStep::None },
         mana_ability: false,
         exiled_with_source: &[],
+        x_mana: def.x_mana,
     };
-    // Mana abilities precede payment (CR 601.2g-h); the reducer's tap is an operation after this window.
-    if !helpers.abilities_closed && !owed.is_zero() {
-        mana_activation_window(cx, player, spell, owed, &helpers, 0, false)?;
-        helpers.abilities_closed = true;
-    }
-    if late && cost.emerge {
-        chosen = choose_permanents(cx, player, spell, &cost, Some(CostFor::Spell), None)?;
-    }
     let extra_selected: Vec<Vec<ObjectId>> = vec![Vec::new(); extra_parts.len()];
     let option_chosen: Vec<Vec<ObjectId>> = vec![Vec::new(); option_costs.len()];
     let teamwork = item.paid > 0 && def.optional_cost.is_some_and(|o| o.cost.tap_creatures.is_some());
+    // "Spend only black mana on X" applies as the spell's text says it when the mana is paid (CR 611.3a, 601.2h; the
+    // owner's ruling of 2026-12-05, #3450): read as each unit is spent (`x_mana_as_paid`), and the mana spent on X checked
+    // against it again as the cast is committed (`x_spent_as_the_text_says`), since a part of the cost paid after the mana -
+    // a permanent whose effect changed the spell's color words sacrificed - may change it. A payment it no longer allows is
+    // refused and taken back to where the paying began, what may not be undone kept (CR 733.1, RX-9: `takeback::take_back`),
+    // and the player pays again or gives the cast up. Only a restriction named by color words can change so.
+    let mut begun = (helpers.x_mana.color_words && owed.x_part() > 0).then(|| (cx.s().mark(), cx.g.log.len(), crate::takeback::action_begins(cx.g), cx.cursor));
+    let closed = helpers.abilities_closed;
     // What the payment chose that would make hidden information known, carried out once nothing more may give the cast up.
-    let mut later = Deferred::default();
-    let (_way_paid, _exiled, way_attacking, mut spent, mut restrictions, taken, variable_paid, beheld_type, _) = pay_scheduled_costs(cx, player, spell, PaymentScope::Spell, &cost, &chosen, &extra_parts, &extra_selected, &option_costs, &option_chosen, &option_origins, &paid_options, by.by, life, u32::from(x_life), owed, &helpers, reducer, u32::from(item.x), sacrificed_any_number, teamwork, None, &[], &mut later)?;
+    let mut later;
+    let paid = loop {
+        helpers.abilities_closed = closed;
+        // Mana abilities precede payment (CR 601.2g-h); the reducer's tap is an operation after this window.
+        if !helpers.abilities_closed && !owed.is_zero() {
+            mana_activation_window(cx, player, spell, owed, &helpers, 0, false)?;
+            helpers.abilities_closed = true;
+        }
+        if late && cost.emerge {
+            chosen = choose_permanents(cx, player, spell, &cost, Some(CostFor::Spell), None)?;
+        }
+        later = Deferred::default();
+        let paid = pay_scheduled_costs(cx, player, spell, PaymentScope::Spell, &cost, &chosen, &extra_parts, &extra_selected, &option_costs, &option_chosen, &option_origins, &paid_options, by.by, life, u32::from(x_life), owed, &helpers, reducer, u32::from(item.x), sacrificed_any_number, teamwork, None, &[], &mut later)?;
+        let Some((mark, log_mark, since, asked)) = begun else { break paid };
+        if x_spent_as_the_text_says(cx, player, spell, &helpers, log_mark) {
+            crate::takeback::action_over(cx.g, since);
+            break paid;
+        }
+        // Nothing was asked of the player: the same payment would be made again, and refused again.
+        if cx.cursor == asked {
+            return Err(Stop::Cancel);
+        }
+        crate::takeback::take_back(cx, mark, log_mark, since);
+        begun = Some((cx.s().mark(), cx.g.log.len(), crate::takeback::action_begins(cx.g), cx.cursor));
+    };
+    let (_way_paid, _exiled, way_attacking, mut spent, mut restrictions, taken, variable_paid, beheld_type, _) = paid;
     if let Some(announced) = beheld_type { item.choice = StackItem::announce_type(announced); }
     // The mana the assisting player spent was spent to cast it too (CR 601.2h, 106.6).
     if let Some(a) = assisted {
@@ -16523,6 +16553,32 @@ fn x_mana(declared: XMana, words: impl FnOnce() -> Words) -> XMana {
 /// which a text change on it as it is cast changes (CR 612.1, 601.2a: Swirl the Mists's "the text of spells").
 pub(crate) fn spell_x_mana(cx: &Cx, spell: ObjectId, def: &CardDef) -> XMana {
     x_mana(def.x_mana, || cantrip_api::words(cx.cards(), cx.s(),spell))
+}
+
+/// `cost`, the cost of the spell `source` being paid, with what may pay its X as the spell's text says it now (`x_mana`,
+/// `Helpers::x_mana`): a static ability's effect applies at any given moment (CR 611.3a), so a text change that began or
+/// ended since X was announced - the permanent whose effect changed "black" to "green" sacrificed for mana during the payment
+/// (CR 601.2g) - changes which mana pays X (the owner's ruling of 2026-12-05, #3450). What is locked in as the total cost is
+/// determined is the amount (CR 601.2f), not this. Nothing for a cost with no X restriction, or one no word of the text names.
+fn x_mana_as_paid(cx: &Cx, source: ObjectId, helpers: &Helpers, cost: &mut ManaCost) {
+    if helpers.x_mana.color_words && !cost.x_mana.is_any() {
+        cost.x_mana = x_mana(helpers.x_mana, || cantrip_api::words(cx.cards(), cx.s(), source));
+    }
+}
+
+/// Whether the mana a cast's payment spent on X (`Event::SpentOnX`, recorded from `from` in the history) may pay it as the
+/// spell's text says now, as the cast is committed (CR 601.2h; the owner's ruling of 2026-12-05, #3450): each unit was spent
+/// as the text said then (`x_mana_as_paid`), but a part of the cost paid after it may have changed the text since. A unit
+/// spent as though it were another type (CR 609.4b) may pay X as that type where the rule letting it is still in force
+/// (`spend_any_now`, a rule for the spell's mana cost, `Helpers::mana_cost_any`), as the payment's view of the cost lets it.
+fn x_spent_as_the_text_says(cx: &Cx, player: PlayerId, spell: ObjectId, helpers: &Helpers, from: usize) -> bool {
+    let types = x_mana(helpers.x_mana, || cantrip_api::words(cx.cards(), cx.s(), spell)).types;
+    let (any, as_though) = spend_any_now(cx, player, spell, helpers);
+    let on_cost = if helpers.mana_cost.x > 0 { stands_for(helpers.mana_cost_any) } else { 0 };
+    cx.g.log[from.min(cx.g.log.len())..].iter().all(|r| match r.event {
+        Event::SpentOnX { on, cast: true, mana, .. } if on == spell => (1 << mana as u8 | stands_for(any) | on_cost | as_though[mana as usize]) & types != 0,
+        _ => true,
+    })
 }
 
 /// The words of the text the activated ability `index` of `source` (numbered as its options are) is (CR 612.1): the
@@ -19674,6 +19730,11 @@ pub(crate) struct Helpers<'a> {
     /// The other objects a resolution's "exile it" (`Cost::exile_self`) exiles with its source: every object a merged
     /// permanent became (CR 730.3c). They are exiled together with it, and none of them pays another part (CR 118.3).
     pub exiled_with_source: &'a [ObjectId],
+    /// What the text of the spell being cast says may pay its X (`CardDef::x_mana`, "Spend only black mana on X"), read
+    /// through the spell's words as the mana is paid (`x_mana_as_paid`, CR 611.3a), never as X was announced. `XMana::ANY`
+    /// for every other payment: an activated ability keeps the words it was put on the stack with (CR 113.7a), so what was
+    /// read as its X was announced still holds.
+    pub x_mana: XMana,
 }
 
 impl Helpers<'_> {
@@ -19686,7 +19747,7 @@ impl Helpers<'_> {
 
 impl Helpers<'static> {
     pub const NONE: Helpers<'static> =
-        Helpers { with: PayWith::NONE, waterbend: 0, waterbends: 0, creatures: false, no_mana: false, purpose: Paying::OTHER, attackers: &[], blockers: &[], life: 0, any: AnyMana::No, any_by: None, mana_cost: ManaCost::ZERO, mana_cost_any: AnyMana::No, abilities_closed: false, assist: AssistStep::None, mana_ability: false, exiled_with_source: &[] };
+        Helpers { with: PayWith::NONE, waterbend: 0, waterbends: 0, creatures: false, no_mana: false, purpose: Paying::OTHER, attackers: &[], blockers: &[], life: 0, any: AnyMana::No, any_by: None, mana_cost: ManaCost::ZERO, mana_cost_any: AnyMana::No, abilities_closed: false, assist: AssistStep::None, mana_ability: false, exiled_with_source: &[], x_mana: XMana::ANY };
 }
 
 /// What a mana payment is for, as far as restricted mana is concerned (CR 106.6): see `payment_for`. Each says whether the
@@ -20046,8 +20107,10 @@ fn spend_any_now(cx: &Cx, player: PlayerId, source: ObjectId, helpers: &Helpers)
 }
 
 /// The chance to activate mana abilities before any payment (CR 601.2g).
-fn mana_activation_window(cx: &mut Cx, player: PlayerId, source: ObjectId, total: ManaCost, helpers: &Helpers, life: u32, record: bool) -> R<()> {
+fn mana_activation_window(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: ManaCost, helpers: &Helpers, life: u32, record: bool) -> R<()> {
     loop {
+        // What pays X as the spell's text says it now: a mana ability activated in the window may have changed it.
+        x_mana_as_paid(cx, source, helpers, &mut total);
         // Advice for what more mana could help, as the mana would be spent now (`spend_any_now`). This does not spend the pool
         // or close the window.
         let (any, as_though) = spend_any_now(cx, player, source, helpers);
@@ -20236,6 +20299,10 @@ fn pay_mana_inner(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: Ma
         mana_activation_window(cx, player, source, total, helpers, life, record)?;
     }
     while scripted.is_none() {
+        // What may pay X is what the spell's text says as each unit is spent (CR 611.3a), not as X was announced: the mana
+        // abilities' window, a part of the cost paid between units or a permanent tapped to pay may have changed the text.
+        x_mana_as_paid(cx, source, helpers, &mut owed);
+        x_mana_as_paid(cx, source, helpers, &mut total);
         let mut cost = owed;
         cost.generic = cost.generic.saturating_sub(generic_paid);
         let left = convoked(&cost, &convoking);
