@@ -842,85 +842,130 @@ fn skip_draw_step(cx: &mut Cx, player: PlayerId) -> R<bool> {
     Ok(false)
 }
 
-/// What the effect that makes a player skip their next turn does, for the player who orders it with an optional skip of the
+/// What the effect that makes a player skip their next turn does, for the player who orders it with another skip of the
 /// same turn (CR 616.1).
 const SKIP_NEXT_TURN_HINT: &str = "you skip this turn";
 
-/// Whether the player skips the turn about to begin (CR 614.10, 500.11). Two kinds of replacement effect skip it:
+/// One replacement effect that would skip the turn about to begin (CR 614.10).
+#[derive(Clone, Copy)]
+enum TurnSkip {
+    /// The oldest "[that player] skips their next turn" waiting on the player, at its place among the effects: used up by
+    /// the turn it skips.
+    Next(usize),
+    /// A permanent's `CardDef::turn_begin` rule, of that card, asked by its source.
+    Rule(&'static TurnBeginRule, CardId, Asker),
+}
+
+/// Whether the player skips the turn about to begin (CR 614.10, 500.11). Three kinds of replacement effect skip it:
 ///
 /// - a resolved spell or ability's "[that player] skips their next N turns", one `EffectKind::SkipNextTurn` for each turn
-///   to skip, which must be applied: the oldest is used up by this turn, the rest wait for the turns after it
+///   to skip, which must be applied: the oldest is used up by the turn it skips, the rest wait for the turns after it
 ///   (CR 614.10a);
 /// - a permanent's "if you would begin your turn while ..., you may skip that turn instead. If you do, ..." (Time
-///   Vault, `CardDef::turn_begin`), which the player may decline. Each that applies is offered in turn, and the first
-///   accepted skips the turn and does what it says it does then.
+///   Vault, `CardDef::turn_begin` with a question), of a turn of its controller's own, which they may decline;
+/// - a permanent's "if [a player / an opponent] would begin an extra turn, that player skips that turn instead" (Trouble in
+///   Pairs, `CardDef::turn_begin` with no question), of any player's turn it applies to, which must be applied and is never
+///   used up. The turn is told whose it is and whether it is an extra turn (CR 500.7: `Turn::extra`, set as the turn was
+///   chosen, `next_turn_taker`; the turn of the rotation taken because an extra turn was skipped is not one).
 ///
-/// With both, the player chooses which applies (CR 616.1): an optional skip chosen first is taken (declining it would
-/// leave the turn to the effect that must skip it), and the effect that must skip a turn then still waits for the next
-/// turn, as it skipped none (CR 614.10a). Nothing is asked when nothing applies.
+/// With none that must be applied, the optional ones are offered in turn, and the first accepted skips the turn and does
+/// what it says it does then. With one that must, the turn is skipped whatever is chosen, and the player whose turn it is
+/// chooses which applies (CR 616.1), the optional ones among them (choosing one is taking it; declining it would leave the
+/// turn to one that must skip it). The others skip nothing: a "skips their next turn" not chosen waits on for the next turn
+/// (CR 614.10a). Each effect is its own choice, two Troubles in Pairs' too (CR 616.1, 616.1e): identical ones are not
+/// grouped here (RX-12 allows that, it does not require it), which would save no more than one question as a turn would
+/// begin. Nothing is asked when only one applies, or none.
+///
+/// What it costs a turn with no such permanent: one pass over the battlefield, a card-table lookup for each permanent's
+/// definitions (the scan this always made, now of every controller's permanents, without the list it built for each).
 fn skip_turn(cx: &mut Cx, player: PlayerId) -> R<bool> {
-    let pending = cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipNextTurn(player));
-    let mut optional: Vec<(ObjectId, &'static TurnBeginRule, CardId)> = Vec::new();
-    for id in cx.s().battlefield().to_vec() {
-        let obj = cx.s().obj(id);
-        if obj.controller != player {
+    let turn = TurnBeginning { player, extra: cx.s().turn.extra != 0 };
+    let mut skips: Vec<TurnSkip> = Vec::new();
+    if let Some(at) = cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipNextTurn(player)) {
+        skips.push(TurnSkip::Next(at));
+    }
+    let mut optional: Vec<TurnSkip> = Vec::new();
+    for &id in cx.s().battlefield() {
+        // Of every definition the permanent has, a merged permanent's other components' among them (CR 702.140e), each
+        // asked as its own card's; a permanent that lost all its abilities has none (CR 613.1f).
+        if !cx.cards().texts_linked(cx.s(), id).any(|(card, _)| !cx.card(card).turn_begin.is_empty()) || cx.lost_all_abilities(id) {
             continue;
         }
-        // A scan once a turn of what is on the battlefield, for a card that has such a rule: of every definition it has, a
-        // merged permanent's other components' among them (CR 702.140e), each asked as its own card's.
-        let texts: Vec<(CardId, Option<Linked>)> = cx.cards().texts_linked(cx.s(), id).collect();
-        if texts.iter().any(|&(card, _)| !cx.card(card).turn_begin.is_empty()) && cx.lost_all_abilities(id) {
-            continue;
-        }
-        for (card, by) in texts {
-            let asker = Asker { instance: None, source: id, controller: player, by, spell: false };
+        let controller = cx.s().obj(id).controller;
+        for (card, by) in cx.cards().texts_linked(cx.s(), id) {
+            let asker = Asker { instance: None, source: id, controller, by, spell: false };
             for rule in cx.card(card).turn_begin {
-                if (rule.applies)(&*cx, &asker, player) {
-                    optional.push((id, rule, card));
+                // "You may skip that turn": a turn of its controller's own.
+                if (rule.question.is_some() && controller != player) || !(rule.applies)(&*cx, &asker, turn) {
+                    continue;
                 }
+                let skip = TurnSkip::Rule(rule, card, asker);
+                if rule.question.is_some() { optional.push(skip) } else { skips.push(skip) }
             }
         }
     }
-    let Some(at) = pending else {
-        for (id, rule, _) in optional {
-            if cx.ask_rule(player, RequestKind::May { source: id, purpose: Purpose::Ask(rule.question) })? == Some(Answer::Yes) {
-                // A replacement effect's own doing, its controller's (CR 609.1, 614.10).
-                cx.acting_as(player, |cx| (rule.on_skip)(cx, &Asker { instance: None, source: id, controller: player, by: None, spell: false }))?;
+    if skips.is_empty() {
+        for skip in optional {
+            let TurnSkip::Rule(rule, _, asker) = skip else { continue };
+            let Some(question) = rule.question else { continue };
+            if cx.ask_rule(asker.controller, RequestKind::May { source: asker.source, purpose: Purpose::Ask(question) })? == Some(Answer::Yes) {
+                apply_turn_skip(cx, skip)?;
                 return Ok(true);
             }
         }
         return Ok(false);
-    };
-    if !optional.is_empty() {
-        let mut sources = vec![cx.s().effects[at].source];
-        let mut hints = vec![SKIP_NEXT_TURN_HINT.into()];
-        for &(id, rule, _) in &optional {
-            sources.push(id);
-            hints.push(rule.hint.into());
-        }
+    }
+    skips.extend(optional);
+    let mut chosen = skips[0];
+    if skips.len() > 1 {
+        let source = |skip: &TurnSkip| match *skip {
+            TurnSkip::Next(at) => cx.s().effects[at].source,
+            TurnSkip::Rule(_, _, asker) => asker.source,
+        };
+        let sources: Vec<ObjectId> = skips.iter().map(source).collect();
+        let hints = skips.iter().map(|skip| match *skip {
+            TurnSkip::Next(_) => SKIP_NEXT_TURN_HINT.into(),
+            TurnSkip::Rule(rule, _, _) => rule.hint.into(),
+        }).collect();
         // Each rule's hint in the words of its card's text (CR 612.1), looked up only once a text-changing effect has been
         // made in the game (`GameState::text_changed`); the skip's own is a rule's.
         let mut hint_words = Vec::new();
         if cx.s().text_changed {
-            let changed = |&(id, _, card): &(ObjectId, _, CardId)| Some((card, Query::words(&*cx, id))).filter(|(_, w)| !w.is_printed());
-            hint_words = std::iter::once(None).chain(optional.iter().map(changed)).collect();
+            let changed = |skip: &TurnSkip| match *skip {
+                TurnSkip::Next(_) => None,
+                TurnSkip::Rule(_, card, asker) => Some((card, Query::words(&*cx, asker.source))).filter(|(_, w)| !w.is_printed()),
+            };
+            hint_words = skips.iter().map(changed).collect();
             if hint_words.iter().all(Option::is_none) {
                 hint_words = Vec::new();
             }
         }
         let ask = RequestKind::ChooseReplacement { subject: None, life: None, sources, hints, hint_words, damage: None, turn: true, counters: Vec::new(), draw: false, mana: false };
         if let Some(Answer::Index(i)) = cx.ask_rule(player, ask)?
-            && i > 0
-            && let Some(&(id, rule, _)) = optional.get(i as usize - 1)
+            && let Some(&skip) = skips.get(i as usize)
         {
-            // A replacement effect's own doing, its controller's (CR 609.1, 614.10).
-            cx.acting_as(player, |cx| (rule.on_skip)(cx, &Asker { instance: None, source: id, controller: player, by: None, spell: false }))?;
-            return Ok(true);
+            chosen = skip;
         }
     }
-    let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
-    cx.st().effects_keep(&keep);
+    apply_turn_skip(cx, chosen)?;
     Ok(true)
+}
+
+/// The turn is skipped by `skip`: a "skips their next turn" is used up (CR 614.10a); a permanent's rule does what it says it
+/// does then, as its controller's own doing (CR 609.1, 614.10b).
+fn apply_turn_skip(cx: &mut Cx, skip: TurnSkip) -> R<()> {
+    match skip {
+        TurnSkip::Next(at) => {
+            let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
+            cx.st().effects_keep(&keep);
+        }
+        TurnSkip::Rule(rule, _, asker) => {
+            if let Some(on_skip) = rule.on_skip {
+                cx.acting_as(asker.controller, |cx| on_skip(cx, &asker))?;
+            }
+        }
+    }
+    Ok(())
 }
 
 /// CR 502.3: the active player's permanents untap, all at once. Except an exerted one, for the untap step it sits out

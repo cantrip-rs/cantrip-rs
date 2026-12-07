@@ -633,7 +633,9 @@ asked at sorcery speed (it may be paid anyway) and owed without asking when the 
   `ward_sacrifice::<N>` ("Sacrifice N permanents": refused with fewer, and under Tamiyo, Collector of Tales),
   `ward_sacrifice_nonland::<N>` ("Sacrifice N nonland permanents") and `ward_sacrifice_a_food`.
 - **Turns**: `DelayedWhen::UntilNextTurnOf(p)`; `DelayedWhen::EachStep` for "at the beginning of each [step] ... for the
-  rest of the game", never used up and on no object (paradigm, CR 702.192a); `CardDef.turn_begin` skips a turn (Time Vault, CR 614.10); "end the
+  rest of the game", never used up and on no object (paradigm, CR 702.192a); `CardDef.turn_begin` skips a turn as it would begin (CR 614.10): "you may skip" its controller's own (Time Vault,
+  `question: Some`), or "skips that turn instead" of any player's turn it applies to, told whether it is an extra turn
+  (Trouble in Pairs, `question: None`); "end the
   turn" is `g.end_the_turn()?` (CR 724.1, Time Stop), after which the rest of the effect still runs (Glorious End), and
   "the player whose turn it is may end the turn" asks with `Purpose::EndTurn` (Obeka). "Activate only during your turn"
   is `cantrip_mechanics::your_turn`.

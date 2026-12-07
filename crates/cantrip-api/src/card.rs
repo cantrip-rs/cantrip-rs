@@ -3728,18 +3728,43 @@ pub type TriggerRule = fn(&dyn Query, &Asker, &Event, &Triggering) -> bool;
 /// `TriggerRule` (one entering or dying with the event applies), and a delayed triggered ability is never asked about.
 pub type AdditionalTrigger = fn(&dyn Query, &Asker, &Event, &Triggering) -> bool;
 
-/// A replacement of a turn beginning (CR 614.10, 500.11): "if you would begin your turn while [condition], you may skip
-/// that turn instead. If you do, [on_skip]". Time Vault. A skipped turn is not taken: its steps, its untap and its
-/// number are not used, and the next player's turn begins in its place.
+/// The turn that would begin, as a [`TurnBeginRule`] is asked about it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TurnBeginning {
+    /// The player whose turn it is.
+    pub player: PlayerId,
+    /// Whether it is an extra turn (CR 500.7): one an effect created ("an 'extra turn' is any turn created by a spell or
+    /// ability", the rulings of the cards that skip them), whoever created it and during whatever turn. The turn of the
+    /// ordinary rotation a player takes because an extra turn was skipped is not one.
+    pub extra: bool,
+}
+
+/// A replacement of a turn beginning (CR 614.10, 500.11), a static ability of a permanent: the turn is skipped instead - it
+/// never begins, so it is not taken: its steps, its untap and its number are not used, nothing "at the beginning of" it
+/// triggers, nothing waiting for "your next turn" is used up by it (CR 614.10a), and the next turn begins in its place. Two
+/// kinds are printed:
+///
+/// - "If you would begin your turn while [condition], you may skip that turn instead. If you do, [on_skip]" (Time Vault):
+///   `question` is `Some`, asked of its controller, and only of a turn of its controller's own;
+/// - "If [a player / an opponent] would begin an extra turn, that player skips that turn instead" (Trouble in Pairs,
+///   Stranglehold, Ugin's Nexus, Gerrard's Hourglass Pendant): `question` is `None`, and it skips every turn it `applies`
+///   to, whoever's it is - its controller's or another player's - and is never used up.
+///
+/// The player whose turn it is chooses among those that apply with the effects that make them skip their next turn
+/// (CR 616.1, `skip_turn` in `cantrip-rules`). The source's abilities are read as the turn would begin: one that has left the
+/// battlefield, or lost its abilities, skips nothing (Trouble in Pairs's ruling: "if Trouble in Pairs leaves the battlefield
+/// before that happens, the extra turns will be unaffected").
 #[derive(Clone, Copy)]
 pub struct TurnBeginRule {
-    /// Whether it applies to `player`, whose turn would begin, judged on the board as it is.
-    pub applies: fn(&dyn Query, &Asker, PlayerId) -> bool,
-    /// What the effect does once its controller has chosen to skip the turn.
-    pub on_skip: fn(&mut dyn Game, &Asker) -> Result<(), Suspend>,
-    /// What its controller is asked, in the card's words.
-    pub question: &'static Question,
-    /// What it does, for the player who orders it with an effect that makes them skip the turn (CR 616.1): "you skip this
+    /// Whether it applies to the turn that would begin, judged on the board as it is. The asker's controller is the
+    /// permanent's controller now.
+    pub applies: fn(&dyn Query, &Asker, TurnBeginning) -> bool,
+    /// What the effect does once it has skipped the turn ("If you do, untap this artifact"); `None` for nothing more.
+    pub on_skip: Option<fn(&mut dyn Game, &Asker) -> Result<(), Suspend>>,
+    /// For "you may skip that turn instead", what its controller is asked, in the card's words; `None` for "skips that turn
+    /// instead", which must be applied.
+    pub question: Option<&'static Question>,
+    /// What it does, for the player who orders it with another effect that would skip the turn (CR 616.1): "you skip this
     /// turn and untap it".
     pub hint: &'static str,
 }
@@ -4912,7 +4937,7 @@ pub struct CardDef {
     pub activate_as_though_haste: &'static [ActivateAsThoughHasteRule],
     /// Its static abilities that forbid spells and abilities to cause discards or sacrifices (CR 101.2).
     pub cause_rules: &'static [CauseRule],
-    /// Its replacements of its controller's turn beginning (CR 614.10).
+    /// Its replacements of a turn beginning (CR 614.10): its controller's, or another player's.
     pub turn_begin: &'static [TurnBeginRule],
     /// Its replacements of its controller's draw step beginning (CR 614.10).
     pub step_begin: &'static [StepBeginRule],

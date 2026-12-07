@@ -2,8 +2,8 @@ use cantrip_api::*;
 use cantrip_oracle as oracle;
 
 /// "If you would begin your turn while this artifact is tapped" (CR 614.10).
-fn tapped_as_its_controllers_turn_would_begin(q: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
-    player == asker.controller && q.obj(asker.source).tapped
+fn tapped_as_its_controllers_turn_would_begin(q: &dyn Query, asker: &Asker, turn: TurnBeginning) -> bool {
+    turn.player == asker.controller && q.obj(asker.source).tapped
 }
 
 /// "If you do, untap this artifact."
@@ -24,7 +24,7 @@ fn extra_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::DoesNotUntap]),
     abilities: &[ability(TAP, extra_turn, "{T}: Take an extra turn after this one.")],
-    turn_begin: &[TurnBeginRule { applies: tapped_as_its_controllers_turn_would_begin, on_skip: untap_it, question: &SKIP_TURN, hint: "you skip this turn and untap this artifact" }],
+    turn_begin: &[TurnBeginRule { applies: tapped_as_its_controllers_turn_would_begin, on_skip: Some(untap_it), question: Some(&SKIP_TURN), hint: "you skip this turn and untap this artifact" }],
     enters: Some(cantrip_mechanics::mana::enters_tapped),
     ..oracle::TIME_VAULT
 };

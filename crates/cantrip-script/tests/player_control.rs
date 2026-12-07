@@ -155,8 +155,8 @@ fn extra_turn(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
 /// An instant for {0}: "Take an extra turn after this one."
 static EXTRA: CardDef = CardDef { name: "Probe Extra", types: TypeSet::of(&[CardType::Instant]), spell: spell(&[], extra_turn), ..CardDef::BLANK };
 
-fn its_controllers_turn(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
-    player == asker.controller
+fn its_controllers_turn(_: &dyn Query, asker: &Asker, turn: TurnBeginning) -> bool {
+    turn.player == asker.controller
 }
 
 fn nothing_more(_: &mut dyn Rules, _: &Asker) -> Result<(), Suspend> {
@@ -169,7 +169,7 @@ const SKIP_TURN: Question = Question::new("SkipTurn", "skip this turn?", "", "Sk
 static VAULT: CardDef = CardDef {
     name: "Probe Vault",
     types: TypeSet::of(&[CardType::Artifact]),
-    turn_begin: &[TurnBeginRule { applies: its_controllers_turn, on_skip: nothing_more, question: &SKIP_TURN, hint: "you skip this turn" }],
+    turn_begin: &[TurnBeginRule { applies: its_controllers_turn, on_skip: Some(nothing_more), question: Some(&SKIP_TURN), hint: "you skip this turn" }],
     ..CardDef::BLANK
 };
 

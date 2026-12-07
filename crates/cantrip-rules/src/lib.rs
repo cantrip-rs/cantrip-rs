@@ -154,6 +154,8 @@ mod assist_tests;
 #[cfg(test)]
 mod extra_turn_history_tests;
 #[cfg(test)]
+mod turn_skip_tests;
+#[cfg(test)]
 mod additional_phase_tests;
 #[cfg(test)]
 mod surge_freerunning_tests;
