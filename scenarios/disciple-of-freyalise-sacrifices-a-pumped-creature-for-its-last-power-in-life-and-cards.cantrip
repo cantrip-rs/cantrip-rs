@@ -1,0 +1,68 @@
+# Disciple of Freyalise: "When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X
+# cards, where X is that creature's power." Bot1 pays exactly {3}{G}{G}{G} (Lotus GGG, Mox Jet, Mox Ruby, Forest: the pool is
+# empty afterwards), then with the trigger on the stack gives its Alpine Grizzly (4/2) +3/+3 with Giant Growth and sacrifices it:
+# X is 7, the power it last had on the battlefield (CR 608.2h), not the printed 4: Bot1 gains 7 (20 to 27) and draws 7. The
+# Disciple itself is no choice ("another", refused) while the Alpine Grizzly is. The Disciple is a 3/3 Elf Druid creature, not legendary.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Alpine Grizzly
+Disciple of Freyalise
+Giant Growth
+Forest x14
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Disciple of Freyalise.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alpine Grizzly.Power = 7
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Disciple of Freyalise)
+Bot1.Choose(Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 27
+
+[Expect]
+Bot1.Life = 27
+Bot1.Hand.Count = 7
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Disciple of Freyalise.Types = Creature
+Bot1.Battlefield.Disciple of Freyalise.Supertypes = (absent)
+Bot1.Battlefield.Disciple of Freyalise.Subtypes = Druid; Elf
+Bot1.Battlefield.Disciple of Freyalise.Power = 3
+Bot1.Battlefield.Disciple of Freyalise.Toughness = 3
+Bot1.Battlefield.Alpine Grizzly = (absent)

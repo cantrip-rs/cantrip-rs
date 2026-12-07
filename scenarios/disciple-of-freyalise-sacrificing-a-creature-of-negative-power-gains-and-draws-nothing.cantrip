@@ -1,0 +1,55 @@
+# Disciple of Freyalise: X is the sacrificed creature's power as it last existed (CR 608.2h). Bot1's Phyrexian Walker (0/3) gets
+# -2/-2 from Stab with the trigger on the stack: power -2, toughness 1, still alive. Sacrificed, X is below zero, and a negative
+# amount gains no life and draws no card (CR 107.1b: a calculation that determines the result of an effect and yields a
+# negative number uses zero, for the life gained and for the cards drawn alike): life stays 20 (it does not fall to 18), the hand stays empty, the
+# Walker is in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Phyrexian Walker
+Disciple of Freyalise
+Stab
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Disciple of Freyalise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stab.Cast(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Phyrexian Walker = (absent)
+Bot1.Graveyard = Phyrexian Walker; Stab; Black Lotus

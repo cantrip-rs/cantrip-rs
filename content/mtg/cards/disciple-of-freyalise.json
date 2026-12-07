@@ -1,0 +1,14 @@
+{
+  "name": "Disciple of Freyalise",
+  "manaCost": "{3}{G}{G}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may sacrifice another creature. If you do, you gain X life and draw X cards, where X is that creature's power.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Garden of Freyalise",
+    "type": "Land",
+    "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {G}."
+  }
+}

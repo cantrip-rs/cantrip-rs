@@ -1,0 +1,38 @@
+# Disciple of Freyalise played as its back face, Garden of Freyalise: "As this land enters, you may pay 3 life. If you don't, it
+# enters tapped. {T}: Add {G}." (CR 614.12a, 712.12). Turn 1 the life is paid: 17 life, the land untapped, and tapping it adds
+# exactly {G}; it was the turn's land, so the second copy can't be played as one too (CR 305.2). On the battlefield it is only
+# the back face (CR 712.8f): a land with mana value 0 and no subtype or supertype, not a creature, and the front face's enters trigger
+# does not exist (the stack is empty after the land play, so the refused second land is refused for the land play alone).
+# Turn 3 the second copy is declined: still 17 life, it enters tapped and offers no mana.
+
+[Bot1 Deck]
+Disciple of Freyalise
+Disciple of Freyalise
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Disciple of Freyalise.Play(Ability: back face)
+Bot1.Accept
+? Bot1.Life = 17
+Bot1.Battlefield.Garden of Freyalise.Activate
+? Bot1.Mana = {G}
+? Stack.Count = 0
+! Bot1.Hand.Disciple of Freyalise.Play(Ability: back face)
+[T3 Bot1.Main1]
+Bot1.Hand.Disciple of Freyalise.Play(Ability: back face)
+Bot1.Decline
+? Bot1.Life = 17
+! Bot1.Battlefield.Garden of Freyalise#2.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Garden of Freyalise#1.Tapped = false
+Bot1.Battlefield.Garden of Freyalise#2.Tapped = true
+Bot1.Battlefield.Garden of Freyalise#1.Types = Land
+Bot1.Battlefield.Garden of Freyalise#1.Subtypes = (absent)
+Bot1.Battlefield.Garden of Freyalise#1.Supertypes = (absent)
+Bot1.Battlefield.Garden of Freyalise#1.ManaValue = 0

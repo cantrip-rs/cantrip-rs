@@ -1,0 +1,62 @@
+# "You" in "you may sacrifice another creature ... you gain X life and draw X cards" is the Disciple's controller (CR 603.3a), not its
+# owner, and the ability works when it enters without being cast. Bot2 Entombs its own Disciple; on turn 3 Bot1 puts it onto the
+# battlefield under its control with Necromancy (CR 110.2). Bot1 is asked, sacrifices its own Grizzly Bears (power 2) and gains 2
+# (20 to 22) and draws 2; Bot2 has no creature and stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Necromancy
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island x7
+Disciple of Freyalise
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Disciple of Freyalise)
+? Bot2.Graveyard = Entomb; Disciple of Freyalise
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Necromancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Disciple of Freyalise.Power = 3

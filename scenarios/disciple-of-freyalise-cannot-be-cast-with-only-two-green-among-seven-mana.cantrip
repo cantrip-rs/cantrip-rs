@@ -1,0 +1,39 @@
+# Disciple of Freyalise costs {3}{G}{G}{G}: with Lotus giving BBB, Mox Jet B, Mox Ruby R, Mox Emerald G and Forest G, Bot1 holds seven
+# mana but only two of it green, and every other source is tapped, so the Disciple is refused for want of the third {G}
+# (`Mana: short`; offered once there is mana to spare). The Disciple stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Disciple of Freyalise
+Forest
+Forest
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {B}{B}{B}{B}{R}{G}{G}
+! Bot1.Hand.Disciple of Freyalise.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand = Disciple of Freyalise; Forest; Forest
+Bot1.Battlefield.Disciple of Freyalise = (absent)
