@@ -1,0 +1,43 @@
+# Gruul Signet: "{1}, {T}: Add {R}{G}." (CR 605.1a, a mana ability with mana in its own cost, CR 602.2b).
+# On turn 5 three Wastes are tapped for {C}{C}{C} and the Signet is cast for its {2}, leaving {C}: a Signet costing {1}
+# would leave {C}{C}, and colorless mana pays no colored symbol, so the costs are generic only. Once it resolves it is
+# tapped at once (an artifact, no summoning sickness): the {1} is paid from the pooled {C} and the pool is exactly
+# {R}{G} (the dump writes a pool in WUBRG order), so a free ability would leave {C}{R}{G} and one costing {2} could not
+# be paid. Lightning Bolt ({R}) is then cast from that pool, leaving the {G}: both mana are the colors printed.
+# Blue is refused beside the red and green it does add, and a tapped Signet is not offered a second time.
+
+[Bot1 Deck]
+Wastes x3
+Gruul Signet
+Lightning Bolt
+Wastes x12
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Wastes.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes#1.Activate
+Bot1.Battlefield.Wastes#2.Activate
+Bot1.Battlefield.Wastes#3.Activate
+? Bot1.Mana = {C}{C}{C}
+Bot1.Hand.Gruul Signet.Cast
+Bot1.Pass
+? Bot1.Mana = {C}
+! Bot1.Battlefield.Gruul Signet.Activate(Color: Blue)
+Bot1.Battlefield.Gruul Signet.Activate
+? Bot1.Mana = {R}{G}
+! Bot1.Battlefield.Gruul Signet.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Gruul Signet.Tapped = true
+Bot1.Battlefield.Gruul Signet.Types = Artifact
+Bot1.Battlefield.Gruul Signet.Subtypes = (absent)
+Bot1.Battlefield.Gruul Signet.Supertypes = (absent)
