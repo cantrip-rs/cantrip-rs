@@ -8,12 +8,21 @@ use cantrip_oracle as oracle;
 /// nothing is copied once the Siegebreaker has left and the card has come back. The tokens were never declared as attackers
 /// (CR 508.4), each is created attacking its opponent, all together as the one instruction they are (CR 101.4, 603.2c), and the
 /// delayed ability names exactly those tokens (CR 603.7c). A further copy a replacement makes for an opponent attacks that
-/// opponent too; a token a replacement adds of its own attacks what its controller chooses (`EntersAttacking`).
+/// opponent too; a token a replacement adds of its own attacks what its controller chooses (`EntersAttacking`). Where the enters
+/// ability triggered more than once (Panharmonicon) and exiled more than one card, "the exiled card" is each of them, and a
+/// token is created for each (CR 607.3; Panharmonicon's rulings): a copy of every exiled card for each opponent, all together.
 fn copy_the_exiled_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(card) = g.exiled_with(g.linked(item)).into_iter().next() else { return Ok(()) };
-    let values = g.copiable_values(card);
-    let opponents: Vec<EntersAttacking> = g.state().opponents(item.controller).map(|p| EntersAttacking::exactly(Target::Player(p))).collect();
-    let tokens = g.create_token_copies_attacking_each(values, item.controller, true, &opponents)?;
+    let exiled = g.exiled_with(g.linked(item));
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    let mut copies: Vec<(Copiable, EntersAttacking)> = Vec::new();
+    for card in exiled {
+        let values = g.copiable_values(card);
+        copies.extend(opponents.iter().map(|&p| (values, EntersAttacking::exactly(Target::Player(p)))));
+    }
+    if copies.is_empty() {
+        return Ok(());
+    }
+    let tokens = g.create_token_copies_attacking_each(&copies, item.controller, true)?;
     delayed::at_your_next_end_step_about(g, item, 0, &tokens);
     Ok(())
 }

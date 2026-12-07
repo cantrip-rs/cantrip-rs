@@ -2975,20 +2975,32 @@ pub fn create_token_copies_together_tapped(cx: &mut Cx, copies: &[(Copiable, Pla
 /// what its own entry names (CR 508.4): "for each opponent, create a token ... attacking that player". They are one event,
 /// so what watches tokens entering sees them together (CR 603.2c), and each is attacking as its entry is matched
 /// (CR 603.6a); none was declared as an attacker (CR 506.3, 508.4), so nothing that triggers on attackers being declared
-/// sees it. A copy of `copy`'s values when there is one (CR 707.2: Mardu Siegebreaker; Shredder, Shadow Master; myriad),
-/// otherwise `card` with the words of the text making it (CR 612.4: Adeline, Resplendent Cathar; Hero of Bladehold;
-/// Stampede Surfer). A replacement changes the one event (CR 614.1a), and the tokens it makes are created with what the
-/// effect specifies, attacking included (the Chatterfang and Divine Visitation rulings): a further token made for an entry
-/// (Doubling Season's) attacks what that entry allows (`EntersAttacking::others`), and one the replacement adds of its own
-/// (Quina's Frog, Chatterfang's Squirrels) what its controller chooses (`enter_attacking_each`).
-pub fn create_tokens_attacking_each(cx: &mut Cx, card: CardId, copy: Option<Copiable>, controller: PlayerId, tapped: bool, entries: &[EntersAttacking]) -> R<Vec<ObjectId>> {
+/// sees it. Each is `card` with the words of the text making it (CR 612.4: Adeline, Resplendent Cathar; Hero of Bladehold;
+/// Stampede Surfer); `create_token_copies_attacking_each` makes copies. A replacement changes the one event (CR 614.1a), and
+/// the tokens it makes are created with what the effect specifies, attacking included (the Chatterfang and Divine Visitation
+/// rulings): a further token made for an entry (Doubling Season's) attacks what that entry allows
+/// (`EntersAttacking::others`), and one the replacement adds of its own (Quina's Frog, Chatterfang's Squirrels) what its
+/// controller chooses (`enter_attacking_each`).
+pub fn create_tokens_attacking_each(cx: &mut Cx, card: CardId, controller: PlayerId, tapped: bool, entries: &[EntersAttacking]) -> R<Vec<ObjectId>> {
     if entries.is_empty() {
         return Ok(Vec::new());
     }
-    let words = creating_words(cx, copy);
-    let card = copy.map_or(card, |values| values.card);
+    let words = creating_words(cx, None);
     let tokens = vec![(card, controller); entries.len()];
-    create_tokens_onto(cx, &tokens, tapped, Copies::All(copy), &[], words, None, &[], Some(AttackEntry::Each(entries)))
+    create_tokens_onto(cx, &tokens, tapped, Copies::All(None), &[], words, None, &[], Some(AttackEntry::Each(entries)))
+}
+
+/// `create_tokens_attacking_each` for token copies (CR 707.2), each of its own values: one token for each of `copies`, a copy
+/// of its values entering attacking what its entry names, all created together as one instruction (CR 101.4, 603.2c).
+/// Mardu Siegebreaker (a copy of each card it exiled for each opponent, CR 607.3), Shredder, Shadow Master and myriad.
+pub fn create_token_copies_attacking_each(cx: &mut Cx, copies: &[(Copiable, EntersAttacking)], controller: PlayerId, tapped: bool) -> R<Vec<ObjectId>> {
+    if copies.is_empty() {
+        return Ok(Vec::new());
+    }
+    let tokens: Vec<(CardId, PlayerId)> = copies.iter().map(|(values, _)| (values.card, controller)).collect();
+    let values: Vec<Copiable> = copies.iter().map(|&(values, _)| values).collect();
+    let entries: Vec<EntersAttacking> = copies.iter().map(|(_, entry)| entry.clone()).collect();
+    create_tokens_onto(cx, &tokens, tapped, Copies::Each(&values), &[], Words::NONE, None, &[], Some(AttackEntry::Each(&entries)))
 }
 
 /// The words of the text creating tokens (CR 612.4, 612.2a): a token is what the text that makes it says, so a changed text

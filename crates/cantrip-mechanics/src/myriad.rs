@@ -60,7 +60,8 @@ fn create_copies(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         return Ok(());
     }
     let values = g.copiable_values(me);
-    let copies = g.create_token_copies_attacking_each(values, you, true, &entries)?;
+    let asked: Vec<(Copiable, EntersAttacking)> = entries.into_iter().map(|entry| (values, entry)).collect();
+    let copies = g.create_token_copies_attacking_each(&asked, you, true)?;
     if !copies.is_empty() {
         g.delayed_trigger_about(
             DelayedWhen::Step { step: Step::EndOfCombat, on_turn_of: None },

@@ -1567,11 +1567,12 @@ pub trait Game: Query {
     /// Creates token copies entering attacking (CR 508.4, 707.2), tapped only when `tapped`. If `defender` is absent,
     /// each token's controller chooses what it attacks as it enters. Attacking state is visible to ETB abilities.
     fn create_token_copies_attacking(&mut self, values: Copiable, controller: PlayerId, count: u32, tapped: bool, defender: Option<Target>) -> Result<Vec<ObjectId>, Suspend>;
-    /// One token copy of these values for each of `entries`, all created together as one instruction (CR 101.4, 707.2,
+    /// One token for each of `copies`, a copy of its values, all created together as one instruction (CR 101.4, 707.2,
     /// 603.2c), each entering attacking what its own entry names (CR 508.4), tapped only when `tapped`: "for each
-    /// opponent, create a tapped token that's a copy of ... attacking that opponent" (Mardu Siegebreaker; Shredder, Shadow
-    /// Master; myriad). What the tokens a replacement makes attack is `EntersAttacking`'s.
-    fn create_token_copies_attacking_each(&mut self, values: Copiable, controller: PlayerId, tapped: bool, entries: &[EntersAttacking]) -> Result<Vec<ObjectId>, Suspend>;
+    /// opponent, create a tapped token that's a copy of ... attacking that opponent" (Mardu Siegebreaker, a copy of each
+    /// card it exiled for each opponent, CR 607.3; Shredder, Shadow Master; myriad). What the tokens a replacement makes
+    /// attack is `EntersAttacking`'s.
+    fn create_token_copies_attacking_each(&mut self, copies: &[(Copiable, EntersAttacking)], controller: PlayerId, tapped: bool) -> Result<Vec<ObjectId>, Suspend>;
     /// The player gets an emblem (CR 114.2): a new object in the command zone, owned by them, with the abilities
     /// of this definition. It never leaves.
     fn create_emblem(&mut self, def: CardId, player: PlayerId) -> ObjectId;
