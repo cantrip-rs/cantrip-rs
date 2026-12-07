@@ -628,6 +628,12 @@ pub fn have_hexproof(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Hexproof);
 }
 
+/// "... has shroud" (CR 702.18a, layer 6) as a static ability's `StaticDef::apply`. Spectral Cloak's and Whispersilk Cloak's
+/// creature and Sterling Grove's other enchantments print it.
+pub fn have_shroud(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Shroud);
+}
+
 /// "[These] have split second" (CR 702.61a, layer 6): `StaticDef::apply` for a static ability that grants it, with
 /// `your_spells_of_types` as its `affects`. Samut, Tyrant of Naktamun prints it.
 pub fn have_split_second(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
