@@ -565,17 +565,20 @@ public sealed partial class MainPage
         }
 
         // Commanders remain public while in the command zone, and the owner can open them like other piles to use the
-        // same action surface as cards in hand. Opponents can inspect them too.
+        // same action surface as cards in hand. Opponents can inspect them too. A commander is offered what it can be
+        // cast or activated for from there (a spell, or an ability that functions in the command zone, CR 113.6b: commander
+        // ninjutsu, CR 702.49d), so any action offered on one counts and lights the button, as in exile.
         IReadOnlyList<ObjectView> commanders = client.Zone(ZoneKindView.Command, seat).Where(card => card.Commander).ToArray();
         if (commanders.Count > 0)
         {
-            int castable = commanders.Count(card => _actions.For(card.Handle).Any(action => action.Kind == ActionKindView.CastSpell));
+            int playable = commanders.Count(card => _actions.For(card.Handle).Count > 0);
             buttons.Add(new PlayerRail.ZoneButtonSpec(
-                castable > 0 ? $"Command zone  {commanders.Count}  ·  {castable} castable" : $"Command zone  {commanders.Count}",
-                $"{(seat == client.Seat ? "Your" : $"{NameOf(client, seat)}'s")} commanders. Open to inspect or cast.",
+                playable > 0 ? $"Command zone  {commanders.Count}  ·  {playable} playable" : $"Command zone  {commanders.Count}",
+                $"{(seat == client.Seat ? "Your" : $"{NameOf(client, seat)}'s")} commanders. Open to inspect, cast or use an ability."
+                    + (playable > 0 ? $" {playable} can be cast or used from there now." : string.Empty),
                 _peek == (ZoneKindView.Command, seat),
                 () => { TogglePeek(ZoneKindView.Command, seat); RedrawNow(); },
-                Lit: castable > 0));
+                Lit: playable > 0));
         }
 
         // The actions the player has of their own (CR 116.2c: Guardian Angel's "pay {1}"), which no card offers - the card
