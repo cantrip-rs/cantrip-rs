@@ -1,0 +1,53 @@
+# Fell the Mighty targets Bot1's own Ornithopter after Fleeting Distraction gave it -1/-0: its power is -1, so Bot2's
+# Ornithopter (power 0) has greater power and is destroyed. Power is compared as the signed value it is (CR 107.1b), never
+# floored at 0 - at 0, Bot2's Ornithopter would survive. The target itself survives. CR 608.2h, 701.8a.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Sol Ring
+Ornithopter
+Fleeting Distraction
+Fell the Mighty
+Plains
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Plains x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fleeting Distraction.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = -1
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Fell the Mighty.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = -1
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Fell the Mighty; Fleeting Distraction

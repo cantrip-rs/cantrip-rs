@@ -1,0 +1,89 @@
+# Fell the Mighty targets Bot2's Runeclaw Bear (power 2) and destroys every creature with strictly greater power, whoever
+# controls it: both players' Blade of the Sixth Pride (3/1) die; Bot1's Grizzly Bears (power 2, equal) and the target
+# itself survive, and so do the Moxen (not creatures). The sorcery is refused with another spell on the stack and on the
+# opponent's turn (mana is spare in the check; the runner judges it again with mana to spare). The cost is {4}{W}: five
+# mana paid exactly, the pool empty right after. CR 608.2h, 701.8a, 101.4, 307.1, 117.1a.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Blade of the Sixth Pride
+Fell the Mighty
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Runeclaw Bear
+Blade of the Sixth Pride
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+! Bot1.Hand.Fell the Mighty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blade of the Sixth Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+! Bot1.Hand.Fell the Mighty.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Runeclaw Bear.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Blade of the Sixth Pride.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Fell the Mighty.Cast(Bot2.Battlefield.Runeclaw Bear; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Fell the Mighty.Cast(Bot2.Battlefield.Mox Pearl)
+! Bot1.Hand.Fell the Mighty.Cast(Bot1.Battlefield.Plains#1)
+Bot1.Hand.Fell the Mighty.Cast(Bot2.Battlefield.Runeclaw Bear)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blade of the Sixth Pride = (absent)
+? Bot2.Battlefield.Blade of the Sixth Pride = (absent)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Runeclaw Bear.Power = 2
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Graveyard = Fell the Mighty; Blade of the Sixth Pride
+Bot2.Graveyard = Blade of the Sixth Pride

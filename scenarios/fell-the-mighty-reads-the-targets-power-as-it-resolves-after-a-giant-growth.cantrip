@@ -1,0 +1,71 @@
+# Fell the Mighty targets Bot2's Savannah Lions (power 2) while Bot1's Blade of the Sixth Pride (3/1) is on the battlefield.
+# In response Bot2 casts Giant Growth on the Lions (power 5), so as Fell resolves the target's power is 5 and the Blade (3)
+# is not greater: it survives. Read when cast (2) it would die. CR 608.2h.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Blade of the Sixth Pride
+Mox Emerald
+Fell the Mighty
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Savannah Lions
+Giant Growth
+Plains
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blade of the Sixth Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fell the Mighty.Cast(Bot2.Battlefield.Savannah Lions)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 5
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 5
+Bot1.Battlefield.Blade of the Sixth Pride.Power = 3
+Bot1.Graveyard = Fell the Mighty

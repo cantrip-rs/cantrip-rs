@@ -1,0 +1,61 @@
+# Fell the Mighty targets Bot2's Memnite (power 1). Bot1's Captain Jean-Luc Picard (2) pumps Bot1's Memnite and Officer
+# token (1/1 each) to power 2: all three have greater power as the spell resolves, and all three are destroyed at once - the
+# set is read once (CR 608.2h), so Picard's leaving does not shrink the others back to 1 and spare them. The target survives.
+# CR 608.2h, 701.8a.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Captain Jean-Luc Picard
+Memnite
+Fell the Mighty
+Plains
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Plains x12
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Captain Jean-Luc Picard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Officer Token.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fell the Mighty.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Captain Jean-Luc Picard = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Officer Token = (absent)
+Bot2.Battlefield.Memnite.Power = 1

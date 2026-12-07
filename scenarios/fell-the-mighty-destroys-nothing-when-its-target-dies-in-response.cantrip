@@ -1,0 +1,76 @@
+# Fell the Mighty targets Bot1's own Grizzly Bears (power 2) while Bot1's Blade of the Sixth Pride (3) and Bot2's Blade are on
+# the battlefield. In response Bot2 Lightning Bolts the Bears: the target is gone, the spell does not resolve (CR 608.2b), and
+# the Blades survive (they would die if the Bears' last-known power were used). The target is one of the caster's own creatures.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Blade of the Sixth Pride
+Fell the Mighty
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Blade of the Sixth Pride
+Lightning Bolt
+Plains
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blade of the Sixth Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Blade of the Sixth Pride.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fell the Mighty.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears = (absent)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Blade of the Sixth Pride.Power = 3
+Bot2.Battlefield.Blade of the Sixth Pride.Power = 3
+Bot1.Graveyard = Fell the Mighty; Grizzly Bears
+Bot2.Graveyard = Lightning Bolt

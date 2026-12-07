@@ -1,0 +1,6 @@
+{
+  "name": "Fell the Mighty",
+  "manaCost": "{4}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures with power greater than target creature's power."
+}

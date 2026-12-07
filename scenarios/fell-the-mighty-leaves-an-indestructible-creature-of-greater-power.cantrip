@@ -1,0 +1,77 @@
+# Fell the Mighty targets Bot1's Grizzly Bears (power 2); Bot2's Blade of the Sixth Pride (3) is given indestructible by
+# Heroic Intervention in response and survives (destroy, not exile or sacrifice), while Bot1's own Blade (3) is destroyed.
+# CR 701.8a, 702.12b.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Blade of the Sixth Pride
+Fell the Mighty
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Blade of the Sixth Pride
+Heroic Intervention
+Plains
+Plains
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blade of the Sixth Pride.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Blade of the Sixth Pride.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fell the Mighty.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Heroic Intervention.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Blade of the Sixth Pride.Power = 3
+Bot1.Battlefield.Blade of the Sixth Pride = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2

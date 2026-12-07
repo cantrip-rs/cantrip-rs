@@ -1,0 +1,39 @@
+# Fell the Mighty costs {4}{W}: Bot1 has six mana on turn 3 (four Moxen of other colours and a Sol Ring) and a creature to
+# target, but none of it is white, so the cast is refused (Mana: short); a cost with red or generic mana in place of the {W}
+# would be payable. CR 202.1, 601.2f.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Sol Ring
+Grizzly Bears
+Fell the Mighty
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Fell the Mighty.Cast(Bot1.Battlefield.Grizzly Bears; Mana: short)
+
+[Expect]
+Bot1.Hand.Fell the Mighty.Colors = White
