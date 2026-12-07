@@ -5,7 +5,9 @@ use cantrip_oracle as oracle;
 /// "Whenever one or more +1/+1 counters are put on another permanent you control, if it's the first time +1/+1 counters have been
 /// put on that permanent this turn" (CR 603.2, 603.4): asked of the turn's history (`history::first_time_counters_put_on_this_turn`),
 /// whether or not this creature was on the battlefield then (its ruling). Being the first is a fact about the trigger event, so the
-/// ability resolves however many more are put on that permanent meanwhile.
+/// ability resolves however many more are put on that permanent meanwhile. A permanent is one on the battlefield (CR 109.2, 110.1): a
+/// counter put on a card in another zone is put on no permanent. Triggers are collected as the event is recorded, so the object is
+/// asked as the counters were put.
 fn when_one_more_1_1_counters(
     q: &dyn Query,
     asker: &Asker,
@@ -15,6 +17,7 @@ fn when_one_more_1_1_counters(
     let id = *object;
     if *kind == CounterKind::PlusOne
         && asker.source != id
+        && q.is_on_battlefield(id)
         && asker.controller == q.controller(id)
         && history::first_time_counters_put_on_this_turn(q.history(), id, Some(CounterKind::PlusOne))
     {
