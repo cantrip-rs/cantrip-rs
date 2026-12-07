@@ -1,0 +1,54 @@
+# Kinjalli's Sunwing: flying, and "Creatures your opponents control enter tapped" (CR 614.1d). Bot1's own Ornithopter
+# (cast after it) enters untapped and Bot2's Plains (not a creature) enters untapped: the positive controls. Bot2's
+# Savannah Lions (not an artifact, so only the creature rule taps it) on its own turn enters tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Kinjalli's Sunwing
+Ornithopter
+Plains x2
+Plains x13
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x5
+Plains x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kinjalli's Sunwing.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kinjalli's Sunwing.Keywords = Flying
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+? Bot2.Battlefield.Plains.Tapped = false
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+
+[Expect]
+Bot1.Battlefield = Kinjalli's Sunwing; Mox Jet; Mox Pearl; Mox Ruby; Ornithopter
+Bot2.Battlefield = Savannah Lions; Plains

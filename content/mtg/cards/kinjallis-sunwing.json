@@ -1,0 +1,11 @@
+{
+  "name": "Kinjalli's Sunwing",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Dinosaur",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nCreatures your opponents control enter tapped.",
+  "keywords": [
+    "Flying"
+  ]
+}
