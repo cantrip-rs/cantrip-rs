@@ -1,0 +1,91 @@
+# Staff of Domination: an Artifact and nothing more (its type line is read directly). "{1}: Untap this artifact." has no {T},
+# so it is activated while the Staff's own "{2}, {T}: You gain 1 life." is still on the stack, and the untapped Staff is
+# tapped again for a second activation the same turn: both gains resolve, the last activated first (CR 602.2, 405.5).
+# Made an artifact creature by Animate Artifact, the Staff is a legal "target creature" for its own abilities - not "other
+# creature": "{3}, {T}: Untap target creature." targets itself, is tapped to pay, and untaps itself as it resolves
+# (CR 601.2c then 601.2h: targets are chosen before costs are paid), and "{4}, {T}: Tap target creature." can target itself.
+# It has been Bot1's since turn 1, so as a creature its {T} abilities are not held back (CR 602.5a).
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Staff of Domination
+Animate Artifact
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Staff of Domination.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Staff of Domination.Types = Artifact
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Staff of Domination.Activate(Ability: gain 1 life)
+? Bot1.Mana =
+? Bot1.Battlefield.Staff of Domination.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Staff of Domination.Activate(Ability: Untap this)
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Staff of Domination.Tapped = false
+? Bot1.Life = 20
+Bot1.Battlefield.Staff of Domination.Activate(Ability: gain 1 life)
+? Bot1.Mana =
+? Bot1.Battlefield.Staff of Domination.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Animate Artifact.Cast(Bot1.Battlefield.Staff of Domination)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Staff of Domination.Types = Artifact; Creature
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Staff of Domination.Activate(Ability: Untap target creature; Bot1.Battlefield.Staff of Domination)
+? Bot1.Mana =
+? Bot1.Battlefield.Staff of Domination.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Staff of Domination.Tapped = false
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Staff of Domination.Activate(Ability: {4}; Bot1.Battlefield.Staff of Domination)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Staff of Domination.Tapped = true
+Bot1.Battlefield.Staff of Domination.Types = Artifact; Creature

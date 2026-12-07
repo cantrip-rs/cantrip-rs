@@ -1,0 +1,61 @@
+# Staff of Domination: "{2}, {T}: You gain 1 life." costs exactly {2} (one mana is refused), it has no summoning sickness
+# (an artifact, so it is used the turn it is cast), and "{1}: Untap this artifact." has no {T} in its cost, so it is paid
+# for with exactly {1} while the Staff is tapped and untaps it for a second use the same turn (CR 602.2; the summoning-sickness rule, 302.6, is for creatures only).
+# The fifth Mox and the Lotus stay in hand until the refusals, so no other source can pay early.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Staff of Domination
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Staff of Domination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Staff of Domination.Activate(Ability: gain 1 life; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Staff of Domination.Activate(Ability: gain 1 life)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot1.Battlefield.Staff of Domination.Tapped = true
+! Bot1.Battlefield.Staff of Domination.Activate(Ability: Untap this; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Staff of Domination.Activate(Ability: Untap this)
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Staff of Domination.Tapped = false
+? Bot1.Life = 21
+Bot1.Battlefield.Staff of Domination.Activate(Ability: gain 1 life)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Staff of Domination.Tapped = true

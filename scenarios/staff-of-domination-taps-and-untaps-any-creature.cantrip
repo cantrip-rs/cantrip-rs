@@ -1,0 +1,92 @@
+# Staff of Domination: "{4}, {T}: Tap target creature." and "{3}, {T}: Untap target creature." take any creature, Bot1's own
+# or the opponent's, and refuse a noncreature artifact (CR 115.1, 602.2b). {4} is refused with one mana short (two Moxen
+# stay in hand until then), and the {3} untap leaves a fourth Mox untapped, so a cost of {4} would show.
+# T3 taps Bot2's Memnite, T5 taps Bot1's own, T7 untaps Bot1's attacker, T10 untaps Bot2's attacker.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Staff of Domination
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Staff of Domination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Staff of Domination.Activate(Ability: {4}; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Staff of Domination.Activate(Ability: {4}; Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Staff of Domination.Activate(Ability: {4}; Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Staff of Domination.Tapped = true
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Staff of Domination.Activate(Ability: Untap this)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Staff of Domination.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Staff of Domination.Activate(Ability: {4}; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Staff of Domination.Activate(Ability: Untap target creature; Bot1.Battlefield.Mox Ruby)
+Bot1.Battlefield.Staff of Domination.Activate(Ability: Untap target creature; Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = false
+[T10 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Staff of Domination.Activate(Ability: Untap target creature; Bot2.Battlefield.Memnite)
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+[T10 Bot2.Main2]
+? Bot2.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Staff of Domination.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = false
