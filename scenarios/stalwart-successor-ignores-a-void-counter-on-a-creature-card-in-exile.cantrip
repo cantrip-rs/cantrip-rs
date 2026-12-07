@@ -1,0 +1,63 @@
+# Stalwart Successor: "Whenever one or more counters are put on a creature you control, if it's the first time counters have been put
+# on that creature this turn, put a +1/+1 counter on that creature." A creature is a creature permanent (CR 109.2): a counter put on a
+# creature card in exile is put on no creature (CR 122.6). Bot1's Lightning Bolt kills Bot2's Ornithopter; Bot1's Dauthi Voidwalker
+# exiles it with a void counter instead of letting it go to Bot2's graveyard, and Bot2's Stalwart Successor does not trigger. On turn 4
+# Bot2's Snakeskin Veil puts a +1/+1 counter on the Successor itself, a creature on the battlefield, and it triggers (2 counters).
+
+[Bot1 Deck]
+Black Lotus
+Dauthi Voidwalker
+Mox Ruby
+Lightning Bolt
+Swamp x12
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Lotus Petal
+Stalwart Successor
+Ornithopter
+Snakeskin Veil
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dauthi Voidwalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Stalwart Successor.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Ornithopter.Counters.Void = 1
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot2.Hand.Snakeskin Veil.Cast(Bot2.Battlefield.Stalwart Successor)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Stalwart Successor.Counters.PlusOnePlusOne = 2
+Bot2.Exile.Ornithopter.Counters.Void = 1
