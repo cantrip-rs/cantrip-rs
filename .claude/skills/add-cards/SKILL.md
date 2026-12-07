@@ -281,7 +281,10 @@ its own code decides. The report gives that `status` output in place of a retell
    `cargo run --profile cards -p cantrip-script --bin corpus -- --card "Card Name"`. `new-card.py`'s **test points**
    list what its Oracle text makes a scenario pin down (an amount, a limit, each player's side, a time, "instead", a
    value read as it last existed, things done at once); every one needs an expectation that fails if the card gets it
-   wrong. `python tools\maintenance\new-card.py "Card Name" --scenario <what-it-shows>` starts a scenario file: the
+   wrong. **Each official ruling is a test point too:** one that says more than the text (two things entering at once,
+   what is read when) gets a scenario - the corpus usually holds the pattern (`git grep` the ruling's situation) - or
+   a line in the report saying which shared mechanic or core rule decides it and which scenario already tests it
+   there. `python tools\maintenance\new-card.py "Card Name" --scenario <what-it-shows>` starts a scenario file: the
    decks, the card cast off free mana, the pool checked, a TODO expectation that fails until you write the real ones.
    Then **break the card**, once for each test point and each thing its own code decides (a number, a limit, a
    condition, whose objects, each narrowing - a card type, a zone, a time): change it, see a scenario go red, restore
@@ -312,7 +315,9 @@ its own code decides. The report gives that `status` output in place of a retell
    A break you reasoned about but did not run is not reported as caught; the report says which line went red.
 6. **Citations:** `python tools/maintenance/cr.py check --show <the card's file> <its scenarios>` prints every `CR`
    citation beside the rule it names. Read each pair: a rule that does not say what the comment claims is fixed or
-   the citation dropped - a number copied from another card's comment is the usual way a wrong one gets in.
+   the citation dropped - a number copied from another card's comment is the usual way a wrong one gets in. A shared
+   file you changed (a new matcher in `cantrip-mechanics`) goes in the same command: the `citations` check covers only
+   the card's own files, and a neighbour's wrong number is copied with its doc comment.
    **Lint:** `python tools/maintenance/card-lint.py "Card Name"` checks the "never" list's mechanical items over the
    card's file. A NEVER finding is fixed; a LOOK finding is read, and either fixed or answered in the report in a line.
 7. **Coverage:** `python tools/maintenance/card-coverage.py "Card Name"` reports every line of the card's file
