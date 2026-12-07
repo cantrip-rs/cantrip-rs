@@ -1,0 +1,87 @@
+# Brotherhood Regalia on a creature another player controls (CR 702.21a, 509.1b, 301.5): the ward it grants is the equipped
+# creature's own ability, so it is controlled by the creature's controller and "an opponent" is judged from that player, not
+# from the Equipment's controller. Bot1's Regalia is on Bot1's Isamaru; Bot2's Act of Treason at Isamaru triggers its ward and
+# Bot2 pays exactly {2}. Now Bot2 controls Isamaru: Bot1's own Lightning Bolt at it triggers the ward against Bot1, who
+# cannot pay, and is countered. Isamaru, still an Assassin, attacks Bot1, whose Memnite may not block it (the Equipment's
+# "can't be blocked" follows the creature, whoever controls it), and goes back to Bot1 as the turn ends, the Regalia still on it.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Isamaru, Hound of Konda
+Memnite
+Brotherhood Regalia
+Lightning Bolt
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Mox Jet
+Act of Treason
+Mountain
+Mountain
+Mountain x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brotherhood Regalia.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Brotherhood Regalia.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Equip legendary creature)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Subtypes = Assassin; Dog
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+? Bot1.Graveyard = Lightning Bolt
+? Bot2.Battlefield.Isamaru, Hound of Konda.Damage = 0
+Bot2.Attack(Isamaru, Hound of Konda > Bot1)
+! Bot1.Block(Memnite > Isamaru, Hound of Konda)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Life = 18
+Bot1.Battlefield = Brotherhood Regalia; Isamaru, Hound of Konda; Memnite; Mox Jet; Mox Pearl; Mox Ruby; Plains
+Bot1.Battlefield.Brotherhood Regalia.AttachedTo = Isamaru, Hound of Konda

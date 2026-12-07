@@ -1,0 +1,106 @@
+# Brotherhood Regalia (CR 702.6, 702.21, 613.1d, 509.1b): cast for exactly {2}, its "Equip legendary creature {1}" puts it on
+# Bot1's Isamaru for exactly {1}, making it an Assassin as well, with ward {2}: Bot2's Bolt with no mana left over is countered. On
+# turn 3 "Equip legendary creature {1}" refuses Bot1's nonlegendary Memnite and Bot2's legendary Rograkh, and "Equip {3}" is
+# refused with two sources up, then moves the Regalia to Memnite for exactly {3}: Isamaru is a plain Dog again, Memnite an
+# Assassin. Memnite attacks with Isamaru; Bot2's Rograkh may not block the equipped Memnite (can't be blocked) but may block the
+# unequipped Isamaru. On turn 4 a Bolt at the warded Memnite with one mana to spare is still countered (ward {2}, not {1}); on turn 6
+# a Bolt at the unequipped Isamaru kills it (the ward went with the Regalia); on turn 8 Bot2 pays exactly {2} for Memnite's ward and
+# the Bolt kills it.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Isamaru, Hound of Konda
+Memnite
+Brotherhood Regalia
+Plains x14
+
+[Bot2 Deck]
+Rograkh, Son of Rohgahh
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brotherhood Regalia.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Brotherhood Regalia.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Equip legendary creature)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brotherhood Regalia.AttachedTo = Isamaru, Hound of Konda
+? Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Assassin; Dog
+? Bot1.Battlefield.Memnite.Subtypes = Construct
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Rograkh, Son of Rohgahh.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Damage = 0
+? Bot2.Graveyard = Lightning Bolt
+! Bot1.Battlefield.Brotherhood Regalia.Activate(Bot1.Battlefield.Memnite; Ability: Equip legendary creature)
+! Bot1.Battlefield.Brotherhood Regalia.Activate(Bot2.Battlefield.Rograkh, Son of Rohgahh; Ability: Equip legendary creature)
+! Bot1.Battlefield.Brotherhood Regalia.Activate(Bot1.Battlefield.Memnite; Ability: Equip {3}; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Brotherhood Regalia.Activate(Bot1.Battlefield.Memnite; Ability: Equip {3})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brotherhood Regalia.AttachedTo = Memnite
+? Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog
+? Bot1.Battlefield.Memnite.Subtypes = Assassin; Construct
+Bot1.Attack(Memnite > Bot2; Isamaru, Hound of Konda > Bot2)
+! Bot2.Block(Rograkh, Son of Rohgahh > Memnite)
+Bot2.Block(Rograkh, Son of Rohgahh > Isamaru, Hound of Konda)
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot2.Life = 19
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt; Lightning Bolt; Rograkh, Son of Rohgahh; Lightning Bolt
+Bot1.Battlefield = Brotherhood Regalia; Mox Jet; Mox Pearl; Mox Ruby; Plains; Plains
+Bot1.Graveyard = Memnite; Isamaru, Hound of Konda
