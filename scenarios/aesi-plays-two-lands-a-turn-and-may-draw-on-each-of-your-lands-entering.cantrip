@@ -1,0 +1,73 @@
+# Aesi, Tyrant of Gyre Strait: "You may play an additional land on each of your turns" (CR 305.2) and "Landfall - Whenever a
+# land you control enters, you may draw a card" (CR 603.6a, 603.5). Bot1 casts Aesi on turn 1 off Black Lotus and three Moxen
+# (five mana with its {G} and {U} is one short, six pays it exactly), then Mox Pearl: a nonland permanent entering asks
+# nothing. On turn 3 Bot1 holds two Forests and plays both, accepting the draw for the first land and declining it for the
+# second; a third land play is then refused (CR 305.2a), with the Forest the first draw found still in hand. Bot2's own
+# land on turn 4 does not ask Bot1 (the trigger reads "a land you control"), and Bot2 gets no second land play from Bot1's
+# Aesi.
+
+[Bot1 Deck]
+Aesi, Tyrant of Gyre Strait
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Forest
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Aesi, Tyrant of Gyre Strait.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aesi, Tyrant of Gyre Strait.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 2
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.LandsPlayed = 2
+! Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+! Bot2.Hand.Island.Play
+[Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.LandsPlayed = 2
+Bot1.Hand.Count = 1
+Bot1.Hand = Forest
+Bot1.Library.Count = 11
+Bot1.Battlefield.Count = 7
+Bot2.Battlefield.Count = 1

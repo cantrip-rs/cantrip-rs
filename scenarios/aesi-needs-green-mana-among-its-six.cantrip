@@ -1,0 +1,43 @@
+# Aesi, Tyrant of Gyre Strait costs {4}{G}{U}: six mana that holds blue and no green (Black Lotus for blue, Mox Sapphire,
+# Mox Jet, Mox Ruby) does not cast it; once Mox Emerald adds a green mana it does.
+
+[Bot1 Deck]
+Aesi, Tyrant of Gyre Strait
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Forest
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Aesi, Tyrant of Gyre Strait.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aesi, Tyrant of Gyre Strait.Cast
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Aesi, Tyrant of Gyre Strait.Power = 5
+Bot1.Battlefield.Aesi, Tyrant of Gyre Strait.Toughness = 5
+Bot1.Battlefield.Aesi, Tyrant of Gyre Strait.Supertypes = Legendary
+Bot1.Battlefield.Aesi, Tyrant of Gyre Strait.Subtypes = Serpent

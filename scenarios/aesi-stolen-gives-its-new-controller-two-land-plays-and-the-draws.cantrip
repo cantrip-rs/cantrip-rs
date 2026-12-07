@@ -1,0 +1,68 @@
+# Aesi, Tyrant of Gyre Strait under another player's control. Bot1 first shows Aesi's {U} is a blue mana (six mana with no
+# blue does not cast it), then casts it on turn 1 with Mox Sapphire's. On turn 2 Bot2 casts Act of Treason on it (Black
+# Lotus pays) and, as its controller, may play two lands that turn (CR 305.2) and draws for both (landfall reads "a land
+# you control": Bot2's lands, Bot2's Aesi). A third land is refused; Bot1 draws nothing.
+
+[Bot1 Deck]
+Aesi, Tyrant of Gyre Strait
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Forest x15
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Mountain
+Mountain
+Mountain
+Mountain x3
+Mountain x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Aesi, Tyrant of Gyre Strait.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aesi, Tyrant of Gyre Strait.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Aesi, Tyrant of Gyre Strait)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Aesi, Tyrant of Gyre Strait.Power = 5
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+! Bot2.Hand.Mountain.Play
+[Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot2.LandsPlayed = 2
+Bot2.Battlefield.Count = 3
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 1
