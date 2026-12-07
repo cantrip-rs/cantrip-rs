@@ -1,0 +1,50 @@
+# Luminous Broodmoth and a token (ruling 2020-04-17): the 1/1 Rabbit token from Carrot Cake has no flying, so its death triggers Broodmoth (the
+# trigger is on the stack), but a token that has died has ceased to exist (CR 111.7, 400.7) and nothing is returned.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Gleemox
+Mox Ruby
+Luminous Broodmoth
+Carrot Cake
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Luminous Broodmoth.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Carrot Cake.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rabbit Token.Power = 1
+? Bot1.Battlefield.Rabbit Token.Keywords = (absent)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rabbit Token)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Carrot Cake; Gleemox; Luminous Broodmoth; Mox Pearl; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Lightning Bolt

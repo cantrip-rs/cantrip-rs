@@ -1,0 +1,52 @@
+# Luminous Broodmoth that lost flying (ruling 2020-04-17): on turn 3 Bot1 enchants its own Broodmoth with Earthbind (2 damage, and the Aura makes
+# it lose flying) and Lightning Bolts it (3 more damage, 5 in all on a 3/4). It dies without flying, still with its ability, so it triggers for
+# itself and returns undamaged (a new object, Earthbind gone) with a flying counter, which gives it flying again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Gleemox
+Mox Ruby
+Luminous Broodmoth
+Earthbind
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Luminous Broodmoth.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Earthbind.Cast(Bot1.Battlefield.Luminous Broodmoth)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Luminous Broodmoth.Damage = 2
+? Bot1.Battlefield.Luminous Broodmoth.Keywords = (absent)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Luminous Broodmoth)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Luminous Broodmoth.Counters.Flying = 1
+Bot1.Battlefield.Luminous Broodmoth.Keywords = Flying
+Bot1.Battlefield.Luminous Broodmoth.Damage = 0
+Bot1.Graveyard = Earthbind; Lightning Bolt

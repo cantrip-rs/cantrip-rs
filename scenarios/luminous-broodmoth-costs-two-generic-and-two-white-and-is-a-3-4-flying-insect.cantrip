@@ -1,0 +1,46 @@
+# Luminous Broodmoth ({2}{W}{W}, Creature - Insect 3/4, flying). With one white (Mox Pearl) and three red mana in the pool it is not offered:
+# two white are missing, not four mana. With the second Mox Pearl tapped the pool is {W}{W}{R}{R}{R}, it is cast, and exactly four are spent
+# ({R} is left over). Its type, creature type, power, toughness and flying are checked on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Luminous Broodmoth
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+? Bot1.Mana = {W}{R}{R}{R}
+! Bot1.Hand.Luminous Broodmoth.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+? Bot1.Mana = {W}{W}{R}{R}{R}
+Bot1.Hand.Luminous Broodmoth.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Luminous Broodmoth.Power = 3
+Bot1.Battlefield.Luminous Broodmoth.Toughness = 4
+Bot1.Battlefield.Luminous Broodmoth.Types = Creature
+Bot1.Battlefield.Luminous Broodmoth.Subtypes = Insect
+Bot1.Battlefield.Luminous Broodmoth.Keywords = Flying

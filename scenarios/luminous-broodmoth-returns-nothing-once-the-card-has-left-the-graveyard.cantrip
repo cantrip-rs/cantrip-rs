@@ -1,0 +1,56 @@
+# Luminous Broodmoth returns the card the creature became in the graveyard, and only from there (CR 400.7). On turn 3 Bot1 Lightning
+# Bolts its own Memnite; with Broodmoth's trigger on the stack Bot2 sacrifices Tormod's Crypt to exile Bot1's graveyard. The Memnite card is a
+# new object in exile, so the trigger returns nothing: Memnite stays in exile.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Gleemox
+Mox Ruby
+Luminous Broodmoth
+Memnite
+Lightning Bolt
+Island x13
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Luminous Broodmoth.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Memnite; Lightning Bolt
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Exile = Lightning Bolt; Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)
+Exile = Lightning Bolt; Memnite
+Bot1.Graveyard.Count = 0

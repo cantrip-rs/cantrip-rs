@@ -1,0 +1,53 @@
+# Luminous Broodmoth: "Whenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter
+# on it" (CR 700.4, 603.10a, 122.6). Bot1 casts Broodmoth on turn 1 and, on turn 3, Armored Warhorse (2/3, no flying) and Lightning Bolts it; the
+# trigger goes on the stack, and the Warhorse is back (a new object, undamaged) with a flying counter, which gives it flying.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Gleemox
+Mox Ruby
+Luminous Broodmoth
+Armored Warhorse
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Luminous Broodmoth.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Luminous Broodmoth.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Hand.Armored Warhorse.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Armored Warhorse.Keywords = (absent)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Armored Warhorse)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Armored Warhorse; Lightning Bolt
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield.Armored Warhorse.Counters.Flying = 1
+Bot1.Battlefield.Armored Warhorse.Keywords = Flying
+Bot1.Battlefield.Armored Warhorse.Damage = 0
+Bot1.Battlefield.Armored Warhorse.Tapped = false

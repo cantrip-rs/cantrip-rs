@@ -1,0 +1,62 @@
+# Luminous Broodmoth: "return it to the battlefield under its owner's control" (CR 110.2a). Bot2's Alpha Myr (2/1, no flying) is taken by Bot1's Act of
+# Treason on turn 3, so Bot1 controls it, and Bot1 Lightning Bolts it. It dies under Bot1's control, so Bot1's Broodmoth triggers, and the Myr
+# returns under its owner Bot2's control, with a flying counter (Bot2's graveyard and Bot1's battlefield hold no Myr).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Gleemox
+Mox Ruby
+Luminous Broodmoth
+Act of Treason
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Alpha Myr
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Luminous Broodmoth.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Alpha Myr.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Alpha Myr)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alpha Myr.Power = 2
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Alpha Myr)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Alpha Myr.Counters.Flying = 1
+Bot2.Battlefield.Alpha Myr.Keywords = Flying
+Bot1.Battlefield.Alpha Myr = (absent)
+Bot2.Graveyard.Count = 0

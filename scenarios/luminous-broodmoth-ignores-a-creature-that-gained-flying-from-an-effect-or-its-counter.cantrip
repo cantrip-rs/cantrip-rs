@@ -1,0 +1,85 @@
+# Luminous Broodmoth reads "without flying" on the creature as it last existed on the battlefield (CR 603.10a, 613.1f, 122.1b), not on the
+# card's printed characteristics. On turn 3 Bot1 casts Alpha Myr and Memnite (neither prints flying) and gives Memnite flying with Jump; Bot2
+# Lightning Bolts Memnite, which dies with flying, so nothing triggers and it stays in the graveyard. Bot2 then Bolts Alpha Myr, which dies
+# without flying and returns with a flying counter; Bot2 Bolts it again, and this time it dies with flying from that counter, so it stays dead.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Gleemox
+Mox Ruby
+Luminous Broodmoth
+Alpha Myr
+Memnite
+Jump
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Luminous Broodmoth.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Jump.Cast(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Alpha Myr.Keywords = (absent)
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Jump
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Alpha Myr)
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alpha Myr.Counters.Flying = 1
+? Bot1.Battlefield.Alpha Myr.Keywords = Flying
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Alpha Myr)
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Alpha Myr; Memnite; Jump
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Alpha Myr = (absent)

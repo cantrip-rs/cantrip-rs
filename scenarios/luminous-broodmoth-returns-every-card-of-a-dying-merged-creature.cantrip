@@ -1,0 +1,62 @@
+# Luminous Broodmoth and a merged creature (ruling 2020-04-17, CR 730.3c): Cubwarden is mutated onto Memnite on turn 3 (the mutate trigger makes two
+# Cat tokens), and on turn 5 Murder destroys the merged creature, which has no flying. Broodmoth returns each card that was part of it, Cubwarden
+# and Memnite, each with a flying counter. The Cat tokens did not die and stay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Gleemox
+Mox Ruby
+Mox Jet
+Luminous Broodmoth
+Memnite
+Cubwarden
+Murder
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Luminous Broodmoth.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cubwarden.Cast(Memnite; Ability: Mutate)
+Bot1.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cubwarden.Power = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Cubwarden)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Cubwarden.Counters.Flying = 1
+Bot1.Battlefield.Memnite.Counters.Flying = 1
+Bot1.Battlefield.Cubwarden.Keywords = Flying; Lifelink; Mutate
+Bot1.Battlefield.Cat Token#1.Keywords = Lifelink
+Bot1.Graveyard = Murder

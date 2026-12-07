@@ -1,0 +1,84 @@
+# Luminous Broodmoth stolen (Control Magic, CR 613.1b): "a creature you control" is read for its controller. Bot1 casts Broodmoth on turn 1, and
+# Bot2 takes it with Control Magic on turn 2. On turn 3 Bot1 Lightning Bolts its own Armored Warhorse: Bot1 no longer controls Broodmoth, and Bot2
+# does not control the Warhorse, so it stays in the graveyard. On turn 5 Bot1 Lightning Bolts Bot2's Alpha Myr: Bot2 controls both, so it returns
+# under Bot2's control with a flying counter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Gleemox
+Mox Ruby
+Luminous Broodmoth
+Armored Warhorse
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Gleemox
+Mox Ruby
+Control Magic
+Alpha Myr
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Luminous Broodmoth.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Luminous Broodmoth)
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Luminous Broodmoth.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Hand.Armored Warhorse.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Armored Warhorse)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Armored Warhorse; Lightning Bolt
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Alpha Myr.Cast
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Alpha Myr)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Lightning Bolt; Armored Warhorse; Lightning Bolt
+Bot2.Battlefield.Alpha Myr.Counters.Flying = 1
+Bot2.Battlefield.Alpha Myr.Keywords = Flying
+Bot1.Battlefield.Alpha Myr = (absent)
+Bot2.Graveyard.Count = 0

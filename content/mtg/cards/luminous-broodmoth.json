@@ -1,0 +1,11 @@
+{
+  "name": "Luminous Broodmoth",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Insect",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever a creature you control without flying dies, return it to the battlefield under its owner's control with a flying counter on it.",
+  "keywords": [
+    "Flying"
+  ]
+}

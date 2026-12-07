@@ -1,0 +1,65 @@
+# Luminous Broodmoth only triggers for "a creature you control without flying" (CR 700.4, 603.10a). Bot1 controls Broodmoth and Ornithopter
+# (0/2, flying); Bot2 controls Alpha Myr (2/1, no flying). On turn 3 Bot1 Lightning Bolts Ornithopter (it has flying) and then Alpha Myr (an
+# opponent's creature): after each resolves nothing is on the stack and both stay in their graveyards.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Gleemox
+Mox Ruby
+Luminous Broodmoth
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Alpha Myr
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Luminous Broodmoth.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Alpha Myr.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Ornithopter; Lightning Bolt
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Alpha Myr)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Alpha Myr
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Lightning Bolt; Ornithopter; Lightning Bolt
+Bot2.Graveyard = Alpha Myr
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Alpha Myr = (absent)
