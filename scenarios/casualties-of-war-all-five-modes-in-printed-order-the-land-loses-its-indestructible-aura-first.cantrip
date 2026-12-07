@@ -1,0 +1,80 @@
+# Casualties of War, {2}{B}{B}{G}{G} sorcery, "Choose one or more" (CR 700.2): all five modes, each with its own target (CR 700.2c), done in the
+# order printed, one after another (CR 608.2c; the ruling "each target permanent is destroyed in the order specified"). Bot2's Forest is
+# enchanted by Consecrate Land (indestructible): the enchantment mode comes before the land mode, so the Aura is destroyed first and the
+# Forest after it is no longer indestructible and is destroyed too - done at once the Forest would survive. Bot1 targets its own Devoted
+# Hero (one's own permanents can be targeted). Bot1 taps all six sources before the cast: the pool must be exactly empty after it
+# ({2}{B}{B}{G}{G} is six mana).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Casualties of War
+Devoted Hero
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Forest
+Consecrate Land
+Concordant Crossroads
+Wrenn and Six
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Devoted Hero.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Consecrate Land.Cast(Bot2.Battlefield.Forest)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(1; 2; 3; 4; 5)
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Target(Bot1.Battlefield.Devoted Hero)
+Bot1.Target(Bot2.Battlefield.Consecrate Land)
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Wrenn and Six)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Concordant Crossroads; Mox Emerald; Mox Ruby
+Bot2.Graveyard = Wrenn and Six; Forest; Consecrate Land; Mox Pearl
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Swamp
+Bot1.Graveyard = Casualties of War; Devoted Hero

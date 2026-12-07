@@ -1,0 +1,66 @@
+# Casualties of War, modes 1 and 2: Bot2's Chromatic Star (an artifact, "when put into a graveyard from the battlefield, draw a card") is
+# destroyed first and its Doomed Traveler ("when it dies, create a 1/1 Spirit") second. Abilities that trigger during the resolution wait
+# until the spell has finished resolving (the ruling; CR 603.3, 608.2n): both are put on the stack together, after Casualties of War is in
+# its owner's graveyard, and Bot2 orders them (CR 603.3b) - the Traveler's first, so the Star's, though it triggered first, is on top. Put on
+# the stack as they triggered, the Star's would be under the Traveler's and nobody would be asked.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Casualties of War
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Doomed Traveler
+Chromatic Star
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Doomed Traveler.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Chromatic Star.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2.Battlefield.Chromatic Star)
+Bot1.Target(Bot2.Battlefield.Doomed Traveler)
+Bot1.Pass
+Bot2.Pass
+Bot2.Triggers(Doomed Traveler; Chromatic Star)
+? Bot1.Graveyard = Casualties of War
+? Stack = Chromatic Star; Doomed Traveler
+? Bot2.Hand.Count = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Doomed Traveler; Chromatic Star
+Bot2.Hand.Count = 5
+Bot2.Battlefield = Mox Pearl; Plains; Spirit Token

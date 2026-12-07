@@ -1,0 +1,57 @@
+# Casualties of War, modes 1, 2 and 3 with one permanent as the target of two modes: Bot2's Memnite is an artifact creature, so it is a legal target for
+# the artifact mode and for the creature mode alike, and the same object may be chosen once for each instance of "target" (CR 115.3, 601.2c). The
+# modes are done in order, one after another (CR 608.2c): the first destroys Memnite, the second finds its target gone - the card in the graveyard
+# is a new object (CR 400.7) and destroy moves only a permanent (CR 701.8a), so that mode does nothing - and the third mode's enchantment is still
+# destroyed. (With a regeneration shield the second mode destroys it again: the regenerated-artifact-creature scenario.)
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Casualties of War
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Concordant Crossroads
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Concordant Crossroads)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Forest
+Bot2.Graveyard = Concordant Crossroads; Memnite
+Bot1.Graveyard = Casualties of War

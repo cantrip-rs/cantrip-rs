@@ -1,0 +1,54 @@
+# Casualties of War, modes 3 and 5 (enchantment, planeswalker): "target" is any permanent of the kind, whoever controls it, and nothing here is the
+# opponent's - Bot1 destroys its own Concordant Crossroads and its own Wrenn and Six (CR 115.1). Bot1 has played a Forest on turn 1 and a Swamp
+# on turn 5 (a land a turn), so on turn 5 its six sources, four Moxen and two lands, pay {2}{B}{B}{G}{G} exactly (the pool is empty after the cast).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Forest
+Wrenn and Six
+Casualties of War
+Concordant Crossroads
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Wrenn and Six.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(3; 5)
+Bot1.Target(Bot1.Battlefield.Concordant Crossroads)
+Bot1.Target(Bot1.Battlefield.Wrenn and Six)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Swamp
+Bot1.Graveyard = Casualties of War; Wrenn and Six; Concordant Crossroads

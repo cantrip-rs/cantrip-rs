@@ -1,0 +1,6 @@
+{
+  "name": "Casualties of War",
+  "manaCost": "{2}{B}{B}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose one or more —\n• Destroy target artifact.\n• Destroy target creature.\n• Destroy target enchantment.\n• Destroy target land.\n• Destroy target planeswalker."
+}

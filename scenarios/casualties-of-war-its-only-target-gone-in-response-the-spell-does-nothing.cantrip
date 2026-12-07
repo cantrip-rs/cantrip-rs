@@ -1,0 +1,73 @@
+# Casualties of War, mode 3 alone: its only target is illegal when the spell resolves (Bot2 destroys its own Concordant Crossroads with Disenchant in
+# response), so the spell does not resolve at all (CR 608.2b) and nothing happens - Bot2's Wrenn and Six, not chosen (CR 700.2c), is untouched.
+# Casualties of War is put into its owner's graveyard all the same (CR 608.2b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Casualties of War
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Forest
+Concordant Crossroads
+Wrenn and Six
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(3)
+Bot1.Target(Bot2.Battlefield.Concordant Crossroads)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Hand.Disenchant.Cast(Bot2.Battlefield.Concordant Crossroads)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Wrenn and Six
+Bot2.Graveyard = Disenchant; Concordant Crossroads
+Bot1.Graveyard = Casualties of War

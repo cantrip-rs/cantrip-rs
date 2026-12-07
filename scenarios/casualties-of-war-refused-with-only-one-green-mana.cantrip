@@ -1,0 +1,28 @@
+# Casualties of War, {2}{B}{B}{G}{G}: with six mana of which only one is green (Swamp and Mox Jet are the two black, Mox Emerald the one green, Mox Pearl,
+# Mox Ruby and Mox Sapphire the rest) the cast is refused, {G}{G} not paid (Mana: short), with an artifact of its own to target.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Casualties of War
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Casualties of War.Cast(Mana: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 1

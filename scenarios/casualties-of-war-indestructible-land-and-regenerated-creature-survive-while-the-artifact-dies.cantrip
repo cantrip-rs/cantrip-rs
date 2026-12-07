@@ -1,0 +1,75 @@
+# Casualties of War, modes 1, 2 and 4 (artifact, creature, land): "destroy" is the verb's (CR 701.8a), so what the destroying is stopped by is
+# left to it. Bot2's Forest is enchanted by Consecrate Land (indestructible: CR 702.12b, the Forest stays), Bot2 regenerates its Drudge
+# Skeletons in response with {B} (CR 701.19a: the Skeletons are tapped and stay), and its Memnite, an artifact, is destroyed. The spell is not
+# countered or fizzled by the two that were not destroyed: they were legal targets, so the Memnite is destroyed all the same.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Casualties of War
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Jet
+Forest
+Consecrate Land
+Drudge Skeletons
+Memnite
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Consecrate Land.Cast(Bot2.Battlefield.Forest)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(1; 2; 4)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Drudge Skeletons)
+Bot1.Target(Bot2.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Consecrate Land; Drudge Skeletons; Forest; Mox Jet; Mox Jet; Mox Pearl
+Bot2.Battlefield.Drudge Skeletons.Tapped = true
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Casualties of War

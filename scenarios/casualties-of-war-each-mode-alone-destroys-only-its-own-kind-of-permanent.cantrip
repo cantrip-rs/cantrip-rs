@@ -1,0 +1,147 @@
+# Casualties of War: one mode at a time, five casts, each of its own turn with Bot1's six sources tapped before it (exactly {2}{B}{B}{G}{G}: the
+# pool is checked empty right after each cast). Each time exactly one mode is chosen and its target is the only thing destroyed (CR 700.2c: a
+# mode not chosen has no target): mode 1 an artifact (a permanent of another kind - a creature that is no artifact - is refused as its target), mode 2 a
+# creature (a non-creature artifact refused), mode 3 an enchantment (a planeswalker refused), mode 4 a land (a non-land artifact refused), mode 5 a
+# planeswalker (a creature refused). Choosing no mode at all is refused (CR 700.2). Memnite, an artifact creature, is a legal target of both the artifact and the creature mode and
+# stays untouched by the others. Bot2 casts a second Wrenn and Six on turn 4 and the legend rule puts one in its graveyard: a planeswalker card there is
+# no target for mode 5 (CR 115.1: targets are permanents on the battlefield here).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Casualties of War
+Casualties of War
+Forest
+Casualties of War
+Casualties of War
+Casualties of War
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Forest
+Memnite
+Devoted Hero
+Concordant Crossroads
+Wrenn and Six
+Wrenn and Six
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Devoted Hero.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+! Bot1.Modes(Count: 0)
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Devoted Hero)
+Bot1.Target(Bot2.Battlefield.Mox Emerald)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Concordant Crossroads; Devoted Hero; Forest; Memnite; Mox Pearl; Mox Ruby; Wrenn and Six
+[T4 Bot2.Main1]
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Devoted Hero)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Concordant Crossroads; Forest; Memnite; Mox Pearl; Mox Ruby; Wrenn and Six
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(3)
+! Bot1.Target(Bot2.Battlefield.Wrenn and Six)
+Bot1.Target(Bot2.Battlefield.Concordant Crossroads)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Forest; Memnite; Mox Pearl; Mox Ruby; Wrenn and Six
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(4)
+! Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Memnite; Mox Pearl; Mox Ruby; Wrenn and Six
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(5)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Graveyard.Wrenn and Six)
+Bot1.Target(Bot2.Battlefield.Wrenn and Six)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite; Mox Pearl; Mox Ruby
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Swamp

@@ -1,0 +1,60 @@
+# Casualties of War, modes 1 and 2 with one permanent as the target of both: Bot2's Memnite is an artifact creature, a legal target for the
+# artifact mode and for the creature mode alike (CR 115.3, 601.2c: once for each instance of "target"). In response Bot2 sacrifices Welding Jar
+# to regenerate Memnite (CR 701.19a: one shield, used the next time it would be destroyed this turn). The modes are done one after another, in
+# the order printed (CR 608.2c): the artifact mode's destruction is replaced by the shield (Memnite is tapped and stays), and the creature mode
+# then destroys it again with no shield left, so it dies. A spell that destroyed each of its targets once would leave it on the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Swamp
+Casualties of War
+Swamp
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Welding Jar
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Welding Jar.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Casualties of War.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Welding Jar.Activate(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Memnite
+? Stack = Casualties of War
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Memnite; Welding Jar
+Bot1.Graveyard = Casualties of War

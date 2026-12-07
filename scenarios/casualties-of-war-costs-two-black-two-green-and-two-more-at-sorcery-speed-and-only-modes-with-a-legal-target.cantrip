@@ -1,0 +1,60 @@
+# Casualties of War, {2}{B}{B}{G}{G}: each coloured symbol needs its own mana, the cost is six mana, and the spell is a sorcery. Turn 1: Bot1 has Forest, Mox
+# Emerald, Mox Jet, Mox Pearl, Mox Ruby and Mox Sapphire, six mana with one black among it: refused (Mana: short, {B}{B} not paid). Turn 3 adds a second Mox
+# Jet: seven sources, and on turn 4, Bot2's, the cast is refused with the mana there: a sorcery (CR 307.1). Turn 5, tapped six before the cast,
+# the pool is exactly empty after it and the seventh source stays untapped (the cost is not seven). A mode with no legal target cannot be chosen
+# (CR 700.2a): no creature, enchantment or planeswalker is in the game, so modes 2, 3 and 5 are refused, and so is any choice that holds one,
+# and no mode, and the same mode twice (CR 700.2d); modes 1 and 4 are chosen, the target of each one of Bot1's own permanents (a Mox and a land).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Casualties of War
+Mox Jet
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Casualties of War.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+! Bot1.Hand.Casualties of War.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Casualties of War.Cast
+! Bot1.Modes(Count: 0)
+! Bot1.Modes(2)
+! Bot1.Modes(3)
+! Bot1.Modes(5)
+! Bot1.Modes(1; 5)
+! Bot1.Modes(1; 1)
+Bot1.Modes(1; 4)
+Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Casualties of War; Forest; Mox Pearl
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Jet; Mox Ruby; Mox Sapphire
