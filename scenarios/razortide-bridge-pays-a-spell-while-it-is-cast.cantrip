@@ -1,0 +1,27 @@
+# Razortide Bridge's mana ability is activated while a spell is being cast (CR 605.3a, 601.2g, 601.2h): Brainstorm, cast
+# with nothing in the pool, is paid by tapping the Bridge for its one {U} as part of the cast. The pool is empty right
+# after - the {T} cost was paid once and exactly one mana was added - and the Bridge is tapped. Bot1's other cards are
+# Plains, which cannot pay for it.
+
+[Bot1 Deck]
+Razortide Bridge
+Brainstorm
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Razortide Bridge.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Brainstorm.Cast
+Bot1.Battlefield.Razortide Bridge.Activate(Color: Blue)
+? Bot1.Mana =
+? Bot1.Battlefield.Razortide Bridge.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains#1; Plains#2)
+? Bot1.Graveyard.Count = 1
+
+[Expect]
+Bot1.Battlefield.Razortide Bridge.Tapped = true
