@@ -1,0 +1,6 @@
+{
+  "name": "Timeless Lotus",
+  "manaCost": "{5}",
+  "type": "Legendary Artifact",
+  "oracleText": "Timeless Lotus enters tapped.\n{T}: Add {W}{U}{B}{R}{G}."
+}

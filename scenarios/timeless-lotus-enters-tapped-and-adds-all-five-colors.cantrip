@@ -1,0 +1,51 @@
+# Timeless Lotus {5}, a legendary artifact that enters tapped (CR 614.1d, 110.5b) and whose {T} mana ability adds one of each
+# colour as it is activated (CR 605.3b): turn 1 it is cast with Black Lotus (3) and two Moxen (2) - with only Black Lotus and Mox
+# Pearl (4 mana) the cast is refused, so {5} is exact - the pool is empty right after, and the Lotus is on the battlefield
+# tapped and refuses to be activated; it is an artifact, not a land, so it cannot be played as one. On turn 3 it is untapped
+# and one activation adds {W}{U}{B}{R}{G}; Niv-Mizzet, Guildpact ({W}{U}{B}{R}{G}) is cast with exactly that pool, which
+# is empty afterwards, so each colour was really there, once. The Lotus is tapped again and refuses a second activation.
+
+[Bot1 Deck]
+Timeless Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Island x3
+Niv-Mizzet, Guildpact
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+! Bot1.Hand.Timeless Lotus.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Timeless Lotus.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Timeless Lotus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Timeless Lotus.Tapped = true
+? Bot1.Battlefield.Timeless Lotus.Types = Artifact
+! Bot1.Battlefield.Timeless Lotus.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Timeless Lotus.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Hand.Niv-Mizzet, Guildpact.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Timeless Lotus.Activate
+
+[Expect]
+Bot1.Battlefield.Niv-Mizzet, Guildpact.Power = 6
+Bot1.Battlefield.Timeless Lotus.Tapped = true
+Bot1.Battlefield.Timeless Lotus.Supertypes = Legendary

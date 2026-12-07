@@ -1,0 +1,43 @@
+# Timeless Lotus is legendary (CR 205.4d): on turn 3 the first, untapped, pays the whole {5} of a second one, which enters
+# tapped; the player now controls two legendary permanents of that name and the legend rule (CR 704.5j) puts one into the
+# graveyard (the Black Lotus that paid the first one is there too, sacrificed): one Lotus on the battlefield, one in the
+# graveyard, and the two Moxen stay.
+
+[Bot1 Deck]
+Timeless Lotus
+Timeless Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Island x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Timeless Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Timeless Lotus.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Timeless Lotus.Activate
+? Bot1.Mana = {W}{U}{B}{R}{G}
+Bot1.Hand.Timeless Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Timeless Lotus.Tapped = true
+Bot1.Graveyard = Timeless Lotus; Black Lotus
+Bot1.Battlefield.Count = 3
