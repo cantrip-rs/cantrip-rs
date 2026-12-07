@@ -120,6 +120,14 @@ sweeping seeds (CLAUDE.md).
     payment, by mana in the pool or by any untapped source the player controls. A refusal for want of mana is real
     only when every other source is tapped or still in hand: an untapped land or Mox the script forgot makes the
     engine offer the cast and the refusal fail for a reason that has nothing to do with the cost.
+  - *A `Mana: short` refusal the harness rejects as "not offered even with mana to spare".* The cast is being refused
+    for another reason, nearly always timing: the passes before it took the game out of the main phase or put
+    something on the stack. Never fall back to a bare `! ...Cast` there (it holds for any reason and proves nothing
+    of the cost): find the step the line is judged in, put the refusal where the same cast with the right mana is
+    offered, and follow it with that cast succeeding.
+  - *"Nothing triggers" checked before triggers reach the stack.* A `? Stack.Count = 0` or an unchanged value read
+    right after the event is read while a trigger would still be waiting to be put on the stack: it cannot fail. Read
+    it after the next priority (a pass, the next step), where a wrong trigger would be on the stack or resolved.
   - *A check that runs before the thing resolved.* After a spell or ability that must have resolved, both players
     pass (`Bot1.Pass`, `Bot2.Pass`) before a `?` line or a refusal about its result.
   - *A trigger that is not on the stack yet.* A spell or ability that resolves, or damage that is dealt, only makes a
