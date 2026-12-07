@@ -1,0 +1,50 @@
+# Awakening Zone's upkeep trigger keeps the words it was put on the stack with (CR 113.7a, 612.2a): Artificial Evolution
+# changes Eldrazi to Elf in the Zone's text in response to the turn-3 trigger, which still makes an Eldrazi Spawn; the
+# turn-5 trigger, put on the stack under the change, makes an Elf Spawn.
+
+[Bot1 Deck]
+Black Lotus
+Awakening Zone
+Mox Sapphire
+Artificial Evolution
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Awakening Zone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Awakening Zone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eldrazi)
+Bot1.Modes(Elf)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Eldrazi Spawn Token.Subtypes = Eldrazi; Spawn
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Elf Spawn Token.Subtypes = Elf; Spawn
+
+[Expect]
+Bot1.Battlefield = Awakening Zone; Eldrazi Spawn Token; Elf Spawn Token; Mox Sapphire

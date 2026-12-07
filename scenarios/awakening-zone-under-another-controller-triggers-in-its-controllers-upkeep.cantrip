@@ -1,0 +1,55 @@
+# Awakening Zone triggers in "your" upkeep, you being its controller now (CR 603.2, 109.5): Bot2 takes it with Rules of
+# Acquisition on turn 2. In Bot1's turn-3 upkeep (its owner's) nothing triggers; in Bot2's turn-4 upkeep the trigger is
+# Bot2's, asked of Bot2, and the Eldrazi Spawn token is Bot2's, who can sacrifice it for {C}.
+
+[Bot1 Deck]
+Black Lotus
+Awakening Zone
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Rules of Acquisition
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Awakening Zone.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Rules of Acquisition.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot1.Battlefield.Awakening Zone)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 0
+? Bot2.Battlefield.Count = 1
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+? Bot2.Battlefield.Count = 2
+? Bot1.Battlefield.Count = 0
+Bot2.Battlefield.Eldrazi Spawn Token.Activate
+? Bot2.Mana = {C}
+
+[Expect]
+Bot2.Battlefield = Awakening Zone

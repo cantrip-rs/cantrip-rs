@@ -1,0 +1,45 @@
+# Awakening Zone's token is what its text says (CR 612.2a, 612.4, 111.4): Artificial Evolution changes Eldrazi to Elf in the Zone's
+# text, so its turn-3 upkeep makes a 0/1 Elf Spawn - not an Eldrazi Spawn - which keeps its own text's {C} ability.
+
+[Bot1 Deck]
+Black Lotus
+Awakening Zone
+Mox Sapphire
+Artificial Evolution
+Forest
+Forest
+Forest
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Awakening Zone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Awakening Zone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eldrazi)
+Bot1.Modes(Elf)
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Elf Spawn Token.Subtypes = Elf; Spawn
+Bot1.Battlefield.Elf Spawn Token.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Awakening Zone; Mox Sapphire
+Bot1.Graveyard = Artificial Evolution; Black Lotus

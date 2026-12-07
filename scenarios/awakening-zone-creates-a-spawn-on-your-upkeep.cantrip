@@ -1,0 +1,59 @@
+# Awakening Zone: at the beginning of its controller's upkeep, and only that player's, an accepted trigger makes one 0/1
+# colorless Eldrazi Spawn creature token with "Sacrifice this token: Add {C}" (CR 603.2, 701.7a, 111.4). Bot1 casts the Zone
+# turn 1 with Black Lotus; Bot2's turn-2 upkeep makes nothing; Bot1's turn-3 upkeep puts the trigger on the stack and the
+# question is asked on resolution. The Spawn made this turn pays for Grizzly Bears with a Forest - its cost is a sacrifice, so
+# summoning sickness does not matter (CR 302.6 is about {T}) - and the pool is empty after the cast.
+
+[Bot1 Deck]
+Black Lotus
+Awakening Zone
+Forest
+Forest
+Forest
+Forest
+Forest
+Grizzly Bears
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Awakening Zone.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Eldrazi Spawn Token = (absent)
+? Bot2.Battlefield.Eldrazi Spawn Token = (absent)
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+? Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
+? Bot1.Battlefield.Eldrazi Spawn Token.Colors = (absent)
+? Bot1.Battlefield.Eldrazi Spawn Token.SummoningSick = true
+? Bot1.Battlefield.Eldrazi Spawn Token.Types = Creature
+? Bot1.Battlefield.Eldrazi Spawn Token.Subtypes = Eldrazi; Spawn
+? Bot1.Battlefield.Count = 2
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Eldrazi Spawn Token = (absent)
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 0

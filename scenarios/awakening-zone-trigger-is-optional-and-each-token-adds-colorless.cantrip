@@ -1,0 +1,46 @@
+# Awakening Zone's trigger is a "may" asked as it resolves (CR 603.5, 608.2d): accepted in Bot1's turn-3 and turn-5 upkeeps it
+# makes one Eldrazi Spawn each - two in all - and declined in the turn-7 upkeep (the trigger on the stack first) it makes none.
+# Sacrificing both Spawns, each a mana ability (CR 605.1a), adds {C} for each: {C}{C}, and the pool shows colorless only.
+
+[Bot1 Deck]
+Black Lotus
+Awakening Zone
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Awakening Zone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield = Awakening Zone; Eldrazi Spawn Token
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield = Awakening Zone; Eldrazi Spawn Token; Eldrazi Spawn Token
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Bot1.Battlefield = Awakening Zone
