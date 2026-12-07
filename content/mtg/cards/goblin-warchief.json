@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Warchief",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Goblin spells you cast cost {1} less to cast.\nGoblins you control have haste."
+}

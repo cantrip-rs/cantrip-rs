@@ -1,0 +1,61 @@
+# Goblin Warchief: "Goblin spells you cast cost {1} less to cast." Turn 1: Bot1 pays the full {1}{R}{R} for the Warchief (it is
+# not on the battlefield yet), then Goblin Hero ({2}{R}) with exactly two Moxes, so {1} less. Turn 2: Bot2's Goblin Hero is
+# not Bot1's spell: two Moxes cannot pay it (refused, every other source spent), and with a land it costs the full {2}{R}.
+# Turn 3: Bot1's Sure Strike is not a Goblin and costs its full {1}{R}.
+
+[Bot1 Deck]
+Mox Ruby x5
+Goblin Warchief
+Goblin Hero
+Sure Strike
+Mountain x14
+
+[Bot2 Deck]
+Mox Ruby x2
+Goblin Hero
+Mountain x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Goblin Warchief.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Mox Ruby#5.Activate
+Bot1.Hand.Goblin Hero.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Hero.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+! Bot2.Hand.Goblin Hero.Cast(Mana: short)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Hero.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Hero.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Sure Strike.Cast(Bot1.Battlefield.Goblin Warchief)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Warchief.Power = 5
+[Expect]
+Bot1.Battlefield.Goblin Hero.Toughness = 2
+Bot2.Battlefield.Goblin Hero.Toughness = 2
