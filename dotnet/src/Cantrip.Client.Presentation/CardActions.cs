@@ -720,6 +720,7 @@ public sealed class CardActions
         ManaSpendFilterView.FaceDownSpells => "face-down spells",
         ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp => "face-down spells and turning creatures face up",
         ManaSpendFilterView.ColorlessSpells => "colorless spells",
+        ManaSpendFilterView.Spells => "spells",
         ManaSpendFilterView.SubtypeCreatureSpellsOrAbilities =>
             $"{Subtypes(subtypes)} creature spells and abilities of {Subtypes(subtypes)} creature sources",
         ManaSpendFilterView.CreatureSpells => "creature spells",
@@ -805,6 +806,7 @@ public sealed class CardActions
             (ManaSpendFilterView.FaceDownSpells, _) => "face-down spells",
             (ManaSpendFilterView.FaceDownSpellsOrTurningCreaturesFaceUp, _) => "face-down spells & turning creatures face up",
             (ManaSpendFilterView.ColorlessSpells, _) => "colorless spells",
+            (ManaSpendFilterView.Spells, _) => "spells",
             (_, ManaSpendEffectView.GainsHaste) => "haste",
             (_, ManaSpendEffectView.CantBeCountered) => "uncounterable",
             _ => "restricted",

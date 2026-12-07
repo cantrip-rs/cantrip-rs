@@ -683,6 +683,14 @@ public sealed class PromptPresentationTests
     }
 
     [Fact]
+    public void Spells_mana_action_names_its_restriction()
+    {
+        GameClient client = Client("priority-sacrifice-for-mana");
+        var option = new ActionOptionMessage { Kind = ActionKindView.ActivateAbility, Produces = [ManaTypeView.Green], CostText = "{T}", Filter = ManaSpendFilterView.Spells };
+        Assert.Contains("only for spells", CardActions.Describe(client, option));
+    }
+
+    [Fact]
     public void Pool_chip_captions_say_exactly_what_restricted_mana_pays_for()
     {
         string Caption(ManaSpendFilterView filter, params string[] subtypes) => CardActions.PoolCaption(filter, ManaSpendEffectView.None, subtypes, 0);
@@ -694,6 +702,8 @@ public sealed class PromptPresentationTests
         Assert.Equal("elemental spells & battlefield elemental abilities", Caption(ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents, "Elemental"));
         Assert.Equal("creatures & battlefield creature abilities", Caption(ManaSpendFilterView.CreatureSpellsOrAbilitiesOfCreatures));
         Assert.Equal("colorless spells", Caption(ManaSpendFilterView.ColorlessSpells));
+        // Klauth, Unrivaled Ancient's mana: any spell, and nothing else.
+        Assert.Equal("spells", Caption(ManaSpendFilterView.Spells));
         Assert.Equal("costs with {X}", Caption(ManaSpendFilterView.XCosts));
         Assert.Equal("no type chosen", Caption(ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents));
         Assert.Equal("dragon spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.SubtypeSpells, ManaSpendEffectView.CantBeCountered, ["Dragon"], 0));
