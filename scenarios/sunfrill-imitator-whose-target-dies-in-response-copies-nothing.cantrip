@@ -1,0 +1,64 @@
+# Sunfrill Imitator's target is chosen as its trigger is put on the stack, and checked again as it resolves (CR 115.1, 608.2b):
+# on turn 3 it attacks with Bot1's Frenzied Raptor (4/2) its only legal target, and in response Bot2 Lightning Bolts the Raptor.
+# With its one target gone the ability does not resolve: nothing is asked, and the Imitator is still a 3/3, not a 4/2 copy of
+# the Raptor card in the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Sunfrill Imitator
+Frenzied Raptor
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sunfrill Imitator.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Sunfrill Imitator > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Frenzied Raptor)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Frenzied Raptor
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Sunfrill Imitator.Power = 3
+? Bot1.Battlefield.Sunfrill Imitator.Toughness = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Sunfrill Imitator
+Bot1.Battlefield.Sunfrill Imitator.Power = 3
+Bot1.Graveyard = Frenzied Raptor
+Bot2.Graveyard = Lightning Bolt

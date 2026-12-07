@@ -1,0 +1,63 @@
+# The creature type Sunfrill Imitator's text names is read through its changed text (CR 612.1, 612.2). On turn 5 Bot1 has a Grizzly Bears
+# and a Frenzied Raptor, and Artificial Evolution replaces Dinosaur with Bear in the Imitator's text: "another target Bear you control"
+# is now the Bears and no longer the Raptor, so the attacking Imitator becomes a copy of the Bears, 2/2 named Sunfrill Imitator, not a 4/2
+# copy of the Raptor (the Bears is the only legal target, so it is chosen without a question).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Sunfrill Imitator
+Grizzly Bears
+Frenzied Raptor
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sunfrill Imitator.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Artificial Evolution.Cast(Sunfrill Imitator)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Bear)
+Bot1.Attack(Sunfrill Imitator > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Battlefield = Frenzied Raptor; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sunfrill Imitator
+Bot1.Battlefield.Sunfrill Imitator.Power = 2
+Bot1.Battlefield.Sunfrill Imitator.Toughness = 2
+Bot1.Battlefield.Sunfrill Imitator.Subtypes = Bear

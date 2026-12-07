@@ -1,0 +1,119 @@
+# Sunfrill Imitator ({2}{G} Dinosaur 3/3): "Whenever this creature attacks, you may have it become a copy of another target Dinosaur
+# you control, except its name is Sunfrill Imitator and it has this ability." (CR 707.2, 707.9a-b, 611.2a). Turn 1: Bot1 casts it
+# (a green source is needed: refused with only Mox Jet, Pearl and Sapphire out, paid exactly by Emerald, Jet and Pearl). Turn 3
+# it attacks with a Frenzied Raptor (4/2) its only legal target (a Grizzly Bears, Bot2's Frenzied Raptor and itself are not
+# Dinosaurs of Bot1's, or not another): the "may" is declined and it stays a 3/3. Turn 5, with a Belligerent Yearling (3/2 trample) as
+# a second choice, it becomes a copy of the Raptor: a 4/2 with the name Sunfrill Imitator, that lasts (no duration). Turn 7 it
+# attacks again, so it has the ability still, once (one trigger, not two: the stack is empty once it resolves): it becomes a copy of the Yearling, 3/2 with trample, again named Sunfrill Imitator.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Sunfrill Imitator
+Frenzied Raptor
+Grizzly Bears
+Belligerent Yearling
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Frenzied Raptor
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Hand.Sunfrill Imitator.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sunfrill Imitator.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sunfrill Imitator.Power = 3
+? Bot1.Battlefield.Sunfrill Imitator.Toughness = 3
+? Bot1.Battlefield.Sunfrill Imitator.Subtypes = Dinosaur
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Frenzied Raptor.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Sunfrill Imitator > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Sunfrill Imitator.Power = 3
+? Bot1.Battlefield.Sunfrill Imitator.Subtypes = Dinosaur
+[T5 Bot1.Main1]
+Bot1.Hand.Belligerent Yearling.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Sunfrill Imitator > Bot2)
+! Bot1.Target(Sunfrill Imitator)
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Frenzied Raptor)
+Bot1.Target(Bot1.Battlefield.Frenzied Raptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Sunfrill Imitator.Power = 4
+? Bot1.Battlefield.Sunfrill Imitator.Toughness = 2
+? Bot1.Battlefield = Belligerent Yearling; Frenzied Raptor; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sunfrill Imitator
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Sunfrill Imitator.Power = 4
+Bot1.Attack(Sunfrill Imitator > Bot2)
+Bot1.Target(Bot1.Battlefield.Belligerent Yearling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+[T7 Bot1.Main2]
+[Expect]
+Bot1.Battlefield = Belligerent Yearling; Frenzied Raptor; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sunfrill Imitator
+Bot1.Battlefield.Sunfrill Imitator.Power = 3
+Bot1.Battlefield.Sunfrill Imitator.Toughness = 2
+Bot1.Battlefield.Sunfrill Imitator.Keywords = Trample
+Bot1.Battlefield.Sunfrill Imitator.Types = Creature
+Bot1.Battlefield.Sunfrill Imitator.Subtypes = Dinosaur
+Bot1.Battlefield.Sunfrill Imitator.Colors = Red

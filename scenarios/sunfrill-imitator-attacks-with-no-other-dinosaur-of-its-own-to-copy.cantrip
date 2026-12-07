@@ -1,0 +1,62 @@
+# Sunfrill Imitator attacks as the only Dinosaur Bot1 controls, with Bot2's Frenzied Raptor and a Grizzly Bears of Bot1's the only
+# near misses: "another target Dinosaur you control" has no legal target (CR 115.1, 109.5, 608.2b), so the trigger is removed from the
+# stack and nothing is asked: it stays a 3/3 named Sunfrill Imitator and the Raptor and the Bears are left as they were.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Sunfrill Imitator
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Frenzied Raptor
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sunfrill Imitator.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Frenzied Raptor.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Sunfrill Imitator > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Sunfrill Imitator
+Bot1.Battlefield.Sunfrill Imitator.Power = 3
+Bot1.Battlefield.Sunfrill Imitator.Toughness = 3
+Bot2.Battlefield = Frenzied Raptor; Mox Jet; Mox Ruby; Mox Sapphire

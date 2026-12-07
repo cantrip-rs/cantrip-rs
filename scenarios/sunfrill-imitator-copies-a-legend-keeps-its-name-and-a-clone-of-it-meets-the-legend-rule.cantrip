@@ -1,0 +1,77 @@
+# Sunfrill Imitator copying a legendary Dinosaur is legendary too, but its name stays Sunfrill Imitator, so the legend rule
+# (CR 704.5j) puts neither into the graveyard (the card's ruling). On turn 5 it attacks and becomes a copy of Bot1's
+# Itzquinth, Firstborn of Gishath: a legendary 2/3 with haste named Sunfrill Imitator, beside Itzquinth. The name and the
+# legendary supertype are part of its copiable values (CR 707.9b), so the Clone Bot1 casts after combat, copying it, is a
+# legendary Sunfrill Imitator as well: those two meet the legend rule (Bot1 keeps the Clone and the Imitator card goes to the
+# graveyard), and Itzquinth stays.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Itzquinth, Firstborn of Gishath
+Sunfrill Imitator
+Clone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Itzquinth, Firstborn of Gishath.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Sunfrill Imitator.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Sunfrill Imitator > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 0
+? Bot1.Battlefield = Itzquinth, Firstborn of Gishath; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sunfrill Imitator
+? Bot1.Battlefield.Sunfrill Imitator.Supertypes = Legendary
+? Bot1.Battlefield.Sunfrill Imitator.Power = 2
+? Bot1.Battlefield.Sunfrill Imitator.Toughness = 3
+? Bot1.Battlefield.Sunfrill Imitator.Keywords = Haste
+[T5 Bot1.Main2]
+Bot1.Hand.Clone.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Sunfrill Imitator)
+Bot1.Choose(Sunfrill Imitator#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.End]
+
+[Expect]
+Bot1.Battlefield = Itzquinth, Firstborn of Gishath; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Sunfrill Imitator
+Bot1.Battlefield.Sunfrill Imitator.Supertypes = Legendary
+Bot1.Battlefield.Sunfrill Imitator.Power = 2
+Bot1.Graveyard = Sunfrill Imitator

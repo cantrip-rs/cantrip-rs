@@ -1,0 +1,8 @@
+{
+  "name": "Sunfrill Imitator",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, you may have it become a copy of another target Dinosaur you control, except its name is Sunfrill Imitator and it has this ability."
+}

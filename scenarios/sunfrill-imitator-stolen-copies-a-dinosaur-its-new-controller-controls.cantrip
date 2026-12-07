@@ -1,0 +1,73 @@
+# Sunfrill Imitator stolen by Act of Treason: "another target Dinosaur you control" is read for its controller, Bot2, not its owner
+# (CR 109.5, 115.1). Bot1 owns the Imitator and a Belligerent Yearling (3/2 trample). On turn 2 Bot2 takes the Yearling and then the
+# Imitator with two Acts of Treason (both have haste) and attacks with the Imitator: the Yearling, owned by Bot1 but controlled by
+# Bot2, is its only legal target, so it becomes a 3/2 with trample, still named Sunfrill Imitator and under Bot2's control.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Sunfrill Imitator
+Belligerent Yearling
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Act of Treason
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sunfrill Imitator.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Belligerent Yearling.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Belligerent Yearling)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Sunfrill Imitator)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Sunfrill Imitator.Power = 3
+Bot2.Attack(Sunfrill Imitator > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T2 Bot2.Main2]
+[Expect]
+Bot2.Battlefield = Belligerent Yearling; Mox Jet; Mox Pearl; Mox Ruby; Sunfrill Imitator
+Bot2.Battlefield.Sunfrill Imitator.Power = 3
+Bot2.Battlefield.Sunfrill Imitator.Toughness = 2
+Bot2.Battlefield.Sunfrill Imitator.Keywords = Haste; Trample
+Bot2.Battlefield.Sunfrill Imitator.Colors = Red
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
