@@ -1,0 +1,78 @@
+# Prosperous Thief's ninjutsu {1}{U} (CR 702.49a) and its trigger (CR 510.2, 603.2c). Grizzly Bears (not a Ninja or a Rogue)
+# attacks unblocked on turns 3 and 5 and makes no Treasure (the battlefield count after each combat). On turn 3 the pool
+# holds {R}{G}{B} - three mana, no {U} - and neither casting the Thief for {2}{U} in the first main phase nor ninjutsu in
+# the declare blockers step is offered (the {U} of each is pinned); on turn 5 only Mox Sapphire's {U}
+# is available, one mana for a cost of two (the generic is pinned). On turn 7 ninjutsu is paid exactly with Mox Sapphire's
+# {U} and Mox Jet's {B}: the pool ends empty, Bears return to hand, and Prosperous Thief enters tapped and attacking, deals
+# 3 combat damage to Bot2 (20 - 2 - 2 - 3 = 13) and its own trigger makes one Treasure, since the Thief is a Ninja. The
+# card's stats are checked in hand and its types on the battlefield.
+
+[Bot1 Deck]
+Grizzly Bears
+Prosperous Thief
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+? Bot1.Hand.Prosperous Thief.Power = 3
+? Bot1.Hand.Prosperous Thief.Toughness = 2
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Prosperous Thief.Cast(Mana: short)
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Blockers]
+! Bot1.Hand.Prosperous Thief.Activate(Ability: Ninjutsu; Mana: short)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Count = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Attack(Grizzly Bears > Bot2)
+[T5 Bot1.Blockers]
+! Bot1.Hand.Prosperous Thief.Activate(Ability: Ninjutsu; Mana: short)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Count = 5
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Attack(Grizzly Bears > Bot2)
+[T7 Bot1.Blockers]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prosperous Thief.Activate(Ability: Ninjutsu)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Mana =
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Hand = Grizzly Bears; Island; Island; Island; Island
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Prosperous Thief; Treasure Token
+Bot1.Battlefield.Prosperous Thief.Tapped = true
+Bot1.Battlefield.Prosperous Thief.Types = Creature
+Bot1.Battlefield.Prosperous Thief.Subtypes = Human; Ninja
+Bot1.Battlefield.Prosperous Thief.Power = 3
+Bot1.Battlefield.Prosperous Thief.Toughness = 2

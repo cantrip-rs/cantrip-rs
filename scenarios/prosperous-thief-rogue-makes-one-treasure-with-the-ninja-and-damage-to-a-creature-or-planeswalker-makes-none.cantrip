@@ -1,0 +1,107 @@
+# Prosperous Thief's trigger (CR 510.2, 603.2c, 120.3): on turn 3 Common Crook (a Rogue) is blocked by Bot2's Yoked Ox
+# and Prosperous Thief attacks Bot2's Ajani Resolute - damage to a creature and to a planeswalker, so no Treasure
+# (the battlefield count is unchanged after the combat; the Treasure would resolve before then). Grizzly Bears, cast on
+# turn 5, attack alone and unblocked on turn 7 with the Thief on the battlefield: they are neither Ninja nor Rogue, so no
+# trigger (the stack is empty at the damage step). On turn 9 the Crook attacks alone and unblocked: a Rogue alone makes
+# one Treasure. On turn 11 the Crook, the Thief (a Ninja) and the Bears all hit Bot2 at once: one trigger on the stack and
+# one more Treasure, not two ("one or more", CR 603.2c). Bot2 ends at 20 - 2 - 2 - 7 = 9.
+
+[Bot1 Deck]
+Common Crook
+Prosperous Thief
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Yoked Ox
+Ajani Resolute
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Common Crook.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prosperous Thief.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Common Crook > Bot2; Prosperous Thief > Ajani Resolute)
+[T3 Bot1.Blockers]
+Bot2.Block(Yoked Ox > Common Crook)
+[T3 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield.Count = 4
+? Bot1.Battlefield.Count = 7
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Count = 8
+[T7 Bot1.Attackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T7 Bot1.Damage]
+Bot1.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Count = 8
+[T9 Bot1.Attackers]
+Bot1.Attack(Common Crook > Bot2)
+[T9 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Count = 9
+[T11 Bot1.Attackers]
+Bot1.Attack(Common Crook > Bot2; Prosperous Thief > Bot2; Grizzly Bears > Bot2)
+[T11 Bot1.Damage]
+Bot1.Pass
+? Stack.Count = 1
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 9
+Bot1.Battlefield = Common Crook; Grizzly Bears; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Prosperous Thief; Treasure Token; Treasure Token

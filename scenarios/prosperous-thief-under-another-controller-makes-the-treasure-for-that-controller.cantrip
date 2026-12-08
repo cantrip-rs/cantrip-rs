@@ -1,0 +1,57 @@
+# "You control" is the controller, not the owner (CR 109.4, 603.2): Bot2 takes Bot1's Prosperous Thief with Act of Treason on
+# turn 2 and attacks Bot1 with it. The Thief's trigger is now Bot2's ability: Bot2 gets the Treasure and Bot1, who owns the
+# Thief, gets none. Bot1 takes 3 (20 -> 17).
+
+[Bot1 Deck]
+Prosperous Thief
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x14
+
+[Bot2 Deck]
+Act of Treason
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prosperous Thief.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Prosperous Thief)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Attackers]
+Bot2.Attack(Prosperous Thief > Bot1)
+[T2 Bot2.Damage]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Prosperous Thief; Treasure Token
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire

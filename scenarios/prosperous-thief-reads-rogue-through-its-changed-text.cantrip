@@ -1,0 +1,57 @@
+# Prosperous Thief's "Rogue" is a word of its own text (CR 612.1, 612.2): Artificial Evolution replaces Rogue with Bear on
+# the Thief on turn 1, so on turn 5 Balduvian Bears (a Bear, cast on turn 3) attacking alone makes a Treasure, which it would
+# not as printed. The Thief itself stays a Human Ninja (its type line names no Rogue) and stays home on turn 5, so the Bears
+# are the only creature dealing damage.
+
+[Bot1 Deck]
+Prosperous Thief
+Artificial Evolution
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Balduvian Bears
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prosperous Thief.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Artificial Evolution.Cast(Prosperous Thief)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rogue)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Balduvian Bears > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Count = 8
+
+[Expect]
+Bot1.Battlefield.Prosperous Thief.Subtypes = Human; Ninja
+Bot1.Battlefield.Treasure Token.Types = Artifact

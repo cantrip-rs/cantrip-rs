@@ -1,0 +1,68 @@
+# Ninjutsu during the first-strike combat damage step (CR 702.49a, 510.4; ruling 2022-02-18), and one trigger for each combat
+# damage step (CR 510.2, 603.2c). Bot1 attacks on turn 3 with a Prosperous Thief cast on turn 1, Deft Duelist (a Rogue with
+# first strike) and Memnite, unblocked. In the first-strike damage step the Duelist alone deals its 2 (Bot2 at 18) and the
+# Thief's trigger is on the stack: one Treasure. There Bot1 activates the second Prosperous Thief's ninjutsu, returning Memnite
+# before it dealt any damage, and that Thief enters tapped and attacking. In the regular combat damage step both Thieves deal
+# their 3 (the Duelist deals none there): the first Thief's "one or more" triggers once for the two of them and the second's
+# once too, so two triggers and two more Treasures - three in all. Bot2 ends at 20 - 2 - 3 - 3 = 12, Memnite in Bot1's hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Deft Duelist
+Prosperous Thief
+Memnite
+Mox Sapphire
+Prosperous Thief
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prosperous Thief.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Deft Duelist.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Prosperous Thief > Bot2; Deft Duelist > Bot2; Memnite > Bot2)
+[T3 Bot1.Damage]
+? Bot2.Life = 18
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Prosperous Thief.Activate(Ability: Ninjutsu)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Count = 6
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Prosperous Thief; Prosperous Thief)
+? Bot2.Life = 12
+? Stack.Count = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Hand = Memnite
+Bot1.Battlefield = Deft Duelist; Mox Pearl; Mox Sapphire; Mox Sapphire; Prosperous Thief; Prosperous Thief; Treasure Token; Treasure Token; Treasure Token

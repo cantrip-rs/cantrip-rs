@@ -1,0 +1,58 @@
+# "Whenever one or more Ninja or Rogue creatures you control deal combat damage to a player" (CR 510.2, 603.2c) triggers once
+# for each player the batch damaged. In a three-player game Bot1 attacks on turn 4 with a Common Crook (a Rogue) and Prosperous
+# Thief (a Ninja) at Bot2 and the other Common Crook at Bot3, all unblocked and none with first strike, so all of it is one
+# combat damage step: two triggers on the stack (not one for the batch, not three for the creatures), two Treasures. Bot2 is
+# at 20 - 2 - 3 = 15 and Bot3 at 18. The Thief is cast for its mana cost {2}{U} with Mox Sapphire's {U}, Mox Pearl's {W} and
+# Mox Ruby's {R}, and the pool ends empty.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Common Crook
+Common Crook
+Prosperous Thief
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Bot3 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Common Crook.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Common Crook.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Prosperous Thief.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Common Crook#1 > Bot2; Prosperous Thief > Bot2; Common Crook#2 > Bot3)
+[T4 Bot1.Damage]
+Bot1.Triggers(Prosperous Thief; Prosperous Thief)
+? Stack.Count = 2
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot3.Life = 18
+Bot1.Battlefield = Common Crook; Common Crook; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Prosperous Thief; Treasure Token; Treasure Token
