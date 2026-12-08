@@ -1,0 +1,62 @@
+# Strike It Rich ({R} sorcery) cast from hand for {R} (Mox Ruby): a sorcery (not castable on Bot2's turn, with its Treasure
+# able to pay the {R}), one untapped Treasure token, the card in the graveyard (CR 111.10a, 307.1). On Bot2's turn the flashback
+# is refused at instant timing although Mox Jet, Treasure and Mountain could pay {2}{R} (CR 702.34a, 307.1; ruling 2021-06-18).
+# On turn 3 it is flashed back for {2}{R} paid with Mox Jet, Mountain and the Treasure sacrificed for red: the pool is empty
+# right after (exact), the spell is still a mana value 1 sorcery, it makes a second Treasure and the card is exiled
+# (CR 702.34a); from exile it cannot be cast again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Strike It Rich
+Strike It Rich
+Mountain
+Mountain
+Island
+Mountain x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+? Bot1.Mana =
+? Stack.Strike It Rich.ManaValue = 1
+? Bot1.Hand.Strike It Rich.Colors = Red
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Treasure Token.Types = Artifact
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+? Bot1.Battlefield.Treasure Token.Colors = (absent)
+? Bot1.Graveyard = Strike It Rich
+? Exile =
+[T2 Bot2.Main1]
+! Bot1.Hand.Strike It Rich.Cast
+! Bot1.Graveyard.Strike It Rich.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+? Bot1.Mana = {B}{R}{R}
+Bot1.Graveyard.Strike It Rich.Cast(Ability: Flashback)
+? Bot1.Mana =
+? Stack.Strike It Rich.ManaValue = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Count = 5
+[T3 Bot1.Main2]
+! Bot1.Exile.Strike It Rich.Cast
+
+[Expect]
+Exile = Strike It Rich
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Island; Mountain; Strike It Rich

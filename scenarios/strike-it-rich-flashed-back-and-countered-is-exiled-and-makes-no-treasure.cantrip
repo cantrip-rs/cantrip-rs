@@ -1,0 +1,57 @@
+# A spell cast with flashback is exiled whether it resolves or is countered (CR 702.34a, ruling 2021-06-18). Strike It Rich is
+# cast from hand on turn 1 (a Treasure), then flashed back on turn 3 for {2}{R} (Mox Jet, Mox Emerald, Mountain) and countered
+# by Bot2's Counterspell: it is exiled, not put in the graveyard, and the second Treasure is never made (Bot1 has the six
+# permanents Mox Ruby, Mox Jet, Mox Emerald, two Mountains and one Treasure).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Strike It Rich
+Mountain
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Counterspell
+Island
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Strike It Rich
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Graveyard.Strike It Rich.Cast(Ability: Flashback)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Strike It Rich)
+Bot1.Pass
+Bot2.Pass
+? Exile = Strike It Rich
+? Bot1.Graveyard.Count = 0
+
+[Expect]
+Exile = Strike It Rich
+Bot2.Graveyard = Counterspell
+Bot1.Battlefield.Count = 6

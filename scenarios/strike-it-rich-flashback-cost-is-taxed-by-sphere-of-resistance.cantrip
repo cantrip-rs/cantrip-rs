@@ -1,0 +1,57 @@
+# A cost increase applies to the flashback cost (CR 601.2f; ruling 2021-06-18: start with the alternative cost, add the
+# increases): with Bot1's Sphere of Resistance out, Strike It Rich's flashback {2}{R} costs {3}{R}. On turn 3 it is refused
+# with Mox Ruby, Mox Emerald and the Treasure (three mana with red, enough for an untaxed {2}{R}), then the Island played
+# makes four: the pool holds exactly {3}{R}'s worth and the flashback empties it.
+
+[Bot1 Deck]
+Mountain
+Strike It Rich
+Mox Ruby
+Mox Jet
+Mox Emerald
+Sphere of Resistance
+Island
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sphere of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Strike It Rich.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+? Bot1.Mana = {U}{B}{R}{G}
+Bot1.Graveyard.Strike It Rich.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Strike It Rich
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Treasure Token.Tapped = false

@@ -1,0 +1,42 @@
+# The colour and the amount of both costs. {R} is refused with only Mox Jet (black) to pay it, then paid with a Mountain.
+# Its Treasure is sacrificed for mana that is lost, so it cannot pay later. On turn 3 the flashback {2}{R} (CR 702.34a) is
+# refused with two sources (Mox Jet, Island: one short), and with three that make no red (Mox Jet, Mox Emerald, Island: only
+# the {R} missing). The Mountain is tapped in the upkeep so its red is gone.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Strike It Rich
+Mountain
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Strike It Rich.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Graveyard.Strike It Rich.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Graveyard.Strike It Rich.Cast(Ability: Flashback; Mana: short)
+
+[Expect]
+Bot1.Graveyard = Strike It Rich
+Bot1.Battlefield.Treasure Token = (absent)

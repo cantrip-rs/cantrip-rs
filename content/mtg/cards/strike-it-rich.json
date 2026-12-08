@@ -1,0 +1,6 @@
+{
+  "name": "Strike It Rich",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
