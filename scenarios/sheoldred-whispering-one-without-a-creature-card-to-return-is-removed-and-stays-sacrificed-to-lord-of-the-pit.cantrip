@@ -1,0 +1,78 @@
+# Sheoldred, Whispering One with no creature card in its controller's graveyard, and Lord of the Pit (CR 603.3d; the ruling
+# on Lord of the Pit). Bot1 casts Sheoldred on turn 1 and Lord of the Pit on turn 5; its graveyard holds only Dark Ritual and
+# Black Lotus. At each of Bot1's upkeeps Sheoldred's first ability has no legal target, so it is removed as it would be put
+# on the stack: on turn 3 the stack is empty, and on turn 7, though Bot1 orders Sheoldred's ability to be put on the stack
+# first and so to resolve after Lord of the Pit's, only Lord of the Pit's ability is there. It makes Bot1 sacrifice
+# Sheoldred, its only other creature, and Sheoldred stays in the graveyard: its own ability's target had to be chosen as it
+# was put on the stack, before Lord of the Pit's resolved, so it was never there to return it.
+
+[Bot1 Deck]
+Swamp
+Dark Ritual
+Black Lotus
+Mox Jet
+Sheoldred, Whispering One
+Mox Ruby
+Sol Ring
+Dark Ritual
+Lord of the Pit
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sheoldred, Whispering One.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Lord of the Pit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lord of the Pit.Power = 7
+[T7 Bot1.Upkeep]
+Bot1.Triggers(Sheoldred, Whispering One; Lord of the Pit)
+? Stack.Count = 1
+? Stack.Lord of the Pit.Controller = Bot1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard.Sheoldred, Whispering One.Power = 6
+Bot1.Battlefield.Sheoldred, Whispering One = (absent)
+Bot1.Battlefield.Lord of the Pit.Power = 7

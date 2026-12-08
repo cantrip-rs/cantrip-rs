@@ -1,0 +1,165 @@
+# Sheoldred, Whispering One in a three-player game (CR 603.2b, 701.21a, 702.14c). Bot1 casts it on turn 4 in its second main
+# phase for {5}{B}{B}: refused with Mox Jet the only black source (seven mana in all), refused during combat (a
+# noninstant spell, CR 117.1a), then paid exactly (Jet, Swamp, three Moxen, Sol Ring; Mox Ruby stays untapped). Bot2 and Bot3 each hold two
+# creatures. At Bot2's upkeep (turn 5) and at Bot3's (turn 6) only THAT player sacrifices a creature of their own choice
+# (Bot2 keeps Dwarven Trader, Bot3 keeps Dwarven Trader too: each chose another). It does nothing on Bot1's own upkeep
+# (turn 7: no creature card in Bot1's graveyard to target either), and Bot1 keeps Sheoldred. On turn 7 Sheoldred attacks
+# Bot3, who controls no Swamp, so Bot3's Dwarven Trader may block it (and dies); on turn 10 it attacks Bot2, who controls
+# a Swamp, so Bot2's Devoted Hero cannot block it, and Bot2 takes 6.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Jet
+Sol Ring
+Sheoldred, Whispering One
+Swamp
+Swamp x12
+
+[Bot2 Deck]
+Swamp
+Mox Ruby
+Mox Pearl
+Dwarven Trader
+Eager Cadet
+Devoted Hero
+Swamp
+Swamp x13
+
+[Bot3 Deck]
+Mountain
+Mox Pearl
+Dwarven Trader
+Elite Vanguard
+Mountain
+Mountain
+Mountain
+Mountain x13
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dwarven Trader.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Eager Cadet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Dwarven Trader.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Hand.Elite Vanguard.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+! Bot1.Hand.Sheoldred, Whispering One.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+[T4 Bot1.BeginCombat]
+! Bot1.Hand.Sheoldred, Whispering One.Cast
+[T4 Bot1.Main2]
+Bot1.Hand.Sheoldred, Whispering One.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Sheoldred, Whispering One.Power = 6
+[T5 Bot2.Upkeep]
+Bot2.Choose(Eager Cadet)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dwarven Trader.Power = 1
+? Bot2.Graveyard.Eager Cadet.Power = 1
+? Bot3.Battlefield.Count = 4
+[T6 Bot3.Upkeep]
+Bot3.Choose(Elite Vanguard)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Dwarven Trader.Power = 1
+? Bot3.Graveyard.Elite Vanguard.Power = 2
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Sheoldred, Whispering One.Power = 6
+[T7 Bot1.Main1]
+Bot1.Attack(Sheoldred, Whispering One > Bot3)
+Bot3.Block(Dwarven Trader > Sheoldred, Whispering One)
+[T8 Bot2.Upkeep]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Devoted Hero.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T10 Bot1.Main1]
+Bot1.Attack(Sheoldred, Whispering One > Bot2)
+! Bot2.Block(Devoted Hero > Sheoldred, Whispering One)
+[T10 Bot1.Main2]
+
+[Expect]
+Turn = 10
+Bot2.Life = 14
+Bot3.Life = 20
+Bot3.Graveyard.Dwarven Trader.Power = 1
+Bot1.Battlefield.Sheoldred, Whispering One.Types = Creature
+Bot1.Battlefield.Sheoldred, Whispering One.Subtypes = Phyrexian; Praetor
+Bot1.Battlefield.Sheoldred, Whispering One.Supertypes = Legendary
+Bot1.Battlefield.Sheoldred, Whispering One.Colors = Black
+Bot1.Battlefield.Sheoldred, Whispering One.Power = 6
+Bot1.Battlefield.Sheoldred, Whispering One.Toughness = 6
+Bot1.Battlefield.Sheoldred, Whispering One.Keywords = Swampwalk

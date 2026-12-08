@@ -1,0 +1,98 @@
+# Sheoldred, Whispering One (CR 603.2b, 701.21a, 110.2a). Bot1 casts it on turn 1 off Dark Ritual, Black Lotus and Mox Jet,
+# holding Dwarven Trader and Eager Cadet. Bot2's Wheel of Fortune puts both players' hands into their graveyards (Bot2's:
+# Elite Vanguard and Devoted Hero). On Bot2's upkeep Sheoldred does nothing: Bot2 has no creature to sacrifice. On Bot1's
+# upkeep (turn 3) it returns a creature card of Bot1's graveyard only - Eager Cadet and Dwarven Trader are the targets,
+# Bot2's Elite Vanguard is refused (the nearest a target can be) - and Bot1 picks Dwarven Trader. Bot1 then gives
+# Sheoldred to Bot2 with Harmless Offering. On Bot2's upkeep (turn 4) Bot2 is the controller: it returns a creature from
+# ITS graveyard (Elite Vanguard; Bot1's Eager Cadet is refused) and sacrifices nothing itself (not its own opponent). On
+# Bot1's upkeep (turn 5) Bot1 is now the opponent: it sacrifices its creature, the Trader, and returns nothing.
+
+[Bot1 Deck]
+Swamp
+Dark Ritual
+Black Lotus
+Mox Jet
+Sheoldred, Whispering One
+Dwarven Trader
+Eager Cadet
+Swamp
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Harmless Offering
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Wheel of Fortune
+Elite Vanguard
+Devoted Hero
+Swamp
+Swamp
+Swamp x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sheoldred, Whispering One.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Wheel of Fortune.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Target(Elite Vanguard; Black Lotus)
+Bot1.Target(Dwarven Trader)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dwarven Trader.Power = 1
+? Bot1.Battlefield.Dwarven Trader.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Sheoldred, Whispering One)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Sheoldred, Whispering One.Power = 6
+[T4 Bot2.Upkeep]
+! Bot2.Target(Eager Cadet)
+Bot2.Target(Elite Vanguard)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Elite Vanguard.Power = 2
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Sheoldred, Whispering One.Power = 6
+Bot2.Battlefield.Elite Vanguard.Power = 2
+Bot2.Graveyard.Devoted Hero.Power = 1
+Bot1.Graveyard.Dwarven Trader.Power = 1
+Bot1.Graveyard.Eager Cadet.Power = 1
+Bot1.Battlefield.Dwarven Trader = (absent)
