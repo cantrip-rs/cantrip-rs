@@ -1789,9 +1789,10 @@ nothing "at the beginning of" it triggers, nothing waiting for that player's "ne
 takes its place, under its number. What the skip does instead (Time Vault's "If you do, untap this artifact") happens in no
 step of the skipped turn - it had no untap step, so the untap is none "during your untap step" (The Millennium Calendar) -
 and is recorded under that number, before the next turn begins ("before anything else happens in the next turn", Time
-Vault's ruling), with the skipping player as the active player. So neither a record's turn number nor its active player says which turn a player
-took: "their last turn" is the last that began for them, from its `Event::TurnBegan` to its end
-(`cantrip_mechanics::history::last_turn_of`: Giant Turtle, Goblin Rock Sled, Halls of Mist, Tangle Kelp, Arboria).
+Vault's ruling), with the skipping player as the active player. So neither a record's turn number nor its active player says
+which turn a player took: "their last turn" is the last that began for them, from its `Event::TurnBegan` to its end
+(`cantrip_mechanics::history::last_turn_of`: Giant Turtle, Goblin Rock Sled, Halls of Mist, Tangle Kelp, Arboria, Weathered
+Sentinels).
 
 "On your next turn" is named the same way, by the turn's number: `DelayedWhen::NextTurnStep { step, player, after }`
 triggers at that step of the first turn of `player` numbered past `after`, the turn it was made in, and is dropped as that

@@ -1,0 +1,55 @@
+# Weathered Sentinels: "can attack players who attacked you during their last turn as though it didn't have defender." Bot1
+# skips its turn 4 with Time Vault (CR 614.10: a skipped turn is never taken), and Bot2's turn takes the number 4, in which
+# Bot2 attacks Bot3. On turn 5 Bot1's last turn is still turn 1, when it attacked nobody: the Sentinels can't attack Bot1,
+# and can attack Bot2.
+[Bot1 Deck]
+Island
+Mox Jet
+Time Vault
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Weathered Sentinels
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Time Vault.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Weathered Sentinels.Cast
+Bot1.Accept
+[T4 Bot2.DeclareAttackers]
+? ActivePlayer = Bot2
+? Bot1.Battlefield.Time Vault.Tapped = false
+Bot2.Attack(Raging Goblin > Bot3)
+[T5 Bot3.DeclareAttackers]
+! Bot3.Attack(Weathered Sentinels > Bot1)
+Bot3.Attack(Weathered Sentinels > Bot2)
+[T5 Bot3.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 15
+Bot3.Life = 19

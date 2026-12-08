@@ -1,0 +1,14 @@
+{
+  "name": "Weathered Sentinels",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Wall",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Defender, reach, vigilance, trample\nThis creature can attack players who attacked you during their last turn as though it didn't have defender.\nWhenever this creature attacks, it gets +3/+3 and gains indestructible until end of turn.",
+  "keywords": [
+    "Defender",
+    "Reach",
+    "Vigilance",
+    "Trample"
+  ]
+}

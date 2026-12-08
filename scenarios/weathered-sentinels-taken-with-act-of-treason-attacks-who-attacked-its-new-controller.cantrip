@@ -1,0 +1,64 @@
+# "You" is Weathered Sentinels' controller. Bot2 attacks Bot1 on turn 2 and Bot3 attacks Bot2 on turn 3; on turn 5 Bot2 takes
+# the Sentinels with Act of Treason. Now the players who attacked "you" are those who attacked Bot2: it may attack Bot3, not
+# Bot1, its owner, who didn't attack Bot2 (CR 702.3b, 609.4, 109.5). Attacking, it gets +3/+3 and deals 5 to Bot3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Weathered Sentinels
+Island x25
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Mox Jet
+Mox Emerald
+Act of Treason
+Island x25
+
+[Bot3 Deck]
+Mox Ruby
+Raging Goblin
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Weathered Sentinels.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Raging Goblin.Cast
+[T3 Bot3.DeclareAttackers]
+Bot3.Attack(Raging Goblin > Bot2)
+[T5 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Act of Treason.Cast(Weathered Sentinels)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Weathered Sentinels.Power = 2
+[T5 Bot2.DeclareAttackers]
+! Bot2.Attack(Weathered Sentinels > Bot1)
+Bot2.Attack(Weathered Sentinels > Bot3)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot3.Life = 15

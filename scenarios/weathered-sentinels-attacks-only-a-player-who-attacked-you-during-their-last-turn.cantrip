@@ -1,0 +1,109 @@
+# Weathered Sentinels in a game of three. Bot2 attacks Bot1 on turn 2 and Bot3 attacks Bot2 on turn 3, so on turn 4 the
+# Sentinels may attack Bot2 as though it didn't have defender (CR 702.3b, 609.4), but not Bot3, who attacked another player,
+# nor Bot2's planeswalker Ajani Resolute - a planeswalker is attacked apart from its controller, and the text permits
+# attacking players (CR 508.1b) - and Bot1's Steel Wall, another creature with defender, may attack nobody: the permission
+# is the Sentinels' own. Attacking, it gets +3/+3 and gains indestructible until end of turn: a 5/8 that stays untapped
+# (vigilance), tramples 4 over a 1/1 deathtouch blocker and survives its deathtouch damage; by Bot2's upkeep it is a 2/5
+# without indestructible again. On turn 7 Bot2's last turn was turn 5, when nobody attacked - their attack two of their
+# turns ago does not count - and Bot3 attacked nobody on turn 6, so it may attack no one, while Memnite still attacks.
+# Its {3} is refused with two mana and paid exactly with three.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Weathered Sentinels
+Memnite
+Steel Wall
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Raging Goblin
+Hired Poisoner
+Ajani Resolute
+Island x20
+
+[Bot3 Deck]
+Mox Ruby
+Raging Goblin
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Weathered Sentinels.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Weathered Sentinels.Cast
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+? Bot1.Battlefield.Weathered Sentinels.Types = Artifact; Creature
+? Bot1.Battlefield.Weathered Sentinels.Subtypes = Wall
+? Bot1.Battlefield.Weathered Sentinels.Supertypes = (absent)
+? Bot1.Battlefield.Weathered Sentinels.Power = 2
+? Bot1.Battlefield.Weathered Sentinels.Toughness = 5
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Steel Wall.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Hired Poisoner.Cast
+Bot2.Hand.Ajani Resolute.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Raging Goblin.Cast
+[T3 Bot3.DeclareAttackers]
+Bot3.Attack(Raging Goblin > Bot2)
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack(Weathered Sentinels > Bot3)
+! Bot1.Attack(Weathered Sentinels > Ajani Resolute)
+! Bot1.Attack(Steel Wall > Bot2)
+Bot1.Attack(Weathered Sentinels > Bot2)
+? Bot1.Battlefield.Weathered Sentinels.Tapped = false
+? Stack = Weathered Sentinels
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Weathered Sentinels.Power = 5
+? Bot1.Battlefield.Weathered Sentinels.Toughness = 8
+Bot2.Block(Hired Poisoner > Weathered Sentinels)
+Bot1.AssignDamage(Weathered Sentinels > Hired Poisoner: 1; Weathered Sentinels > Bot2: 4)
+[T4 Bot1.Main2]
+? Bot2.Life = 15
+? Bot2.Graveyard = Hired Poisoner
+? Bot1.Battlefield.Weathered Sentinels.Damage = 1
+? Bot1.Battlefield.Weathered Sentinels.Keywords = Defender; Indestructible; Reach; Trample; Vigilance
+[T5 Bot2.Upkeep]
+? Bot1.Battlefield.Weathered Sentinels.Power = 2
+? Bot1.Battlefield.Weathered Sentinels.Toughness = 5
+? Bot1.Battlefield.Weathered Sentinels.Keywords = Defender; Reach; Trample; Vigilance
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Weathered Sentinels > Bot2)
+! Bot1.Attack(Weathered Sentinels > Bot3)
+Bot1.Attack(Memnite > Bot3)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Life = 19
+Bot2.Life = 15
+Bot3.Life = 19
+Bot1.Battlefield.Weathered Sentinels.Tapped = false

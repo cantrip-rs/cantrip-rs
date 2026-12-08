@@ -1,0 +1,84 @@
+# Weathered Sentinels goaded, in a game of three. On turn 2 Bot2 attacks Bot1 and then casts Disrupt Decorum, goading the
+# Sentinels. On turn 4 the only attack it may make is on Bot2, the goading player (CR 702.3b, 609.4): a goaded creature
+# attacks each combat if able and attacks a player other than the goader if able (CR 701.15b), and the requirements count
+# only the attacks it is able to make (CR 508.1d) - Bot3, who did not attack Bot1, is no attack it is able to make. So
+# declaring no attackers is refused, and attacking Bot2 is the declaration that obeys the most requirements. On turn 5
+# Bot2 goads it again and attacks nobody, and Bot3 attacks nobody on turn 6: on turn 7 the Sentinels may attack no one,
+# so the goad requires nothing of it, and Memnite, goaded too, attacks Bot3 alone.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Weathered Sentinels
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Raging Goblin
+Disrupt Decorum
+Disrupt Decorum
+Mountain
+Mountain x20
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Weathered Sentinels.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+[T2 Bot2.Main2]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disrupt Decorum.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Weathered Sentinels.GoadedBy = Bot2
+[T4 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Weathered Sentinels > Bot2)
+[T4 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Hand.Memnite.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disrupt Decorum.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Weathered Sentinels.GoadedBy = Bot2
+? Bot1.Battlefield.Memnite.GoadedBy = Bot2
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack()
+[T7 Bot1.DeclareAttackers]
+! Bot1.Attack(Weathered Sentinels > Bot2)
+Bot1.Attack(Memnite > Bot3)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Life = 19
+Bot2.Life = 15
+Bot3.Life = 19

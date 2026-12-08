@@ -1,0 +1,62 @@
+# On turn 1 of a game of three, with Concordant Crossroads giving every creature haste, Bot1's Weathered Sentinels may attack
+# neither opponent: neither has had a turn, so neither attacked Bot1 during their last turn (CR 702.3b, 609.4). Memnite,
+# with haste too, is asked to attack Bot2 and does. On turn 2 Bot2's own Sentinels, hasty, may attack Bot1, who attacked
+# Bot2 on turn 1, and not Bot3, who has still had no turn: Bot1's attack on Bot2 is no attack of Bot3's.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Weathered Sentinels
+Concordant Crossroads
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Weathered Sentinels
+Island x26
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weathered Sentinels.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.DeclareAttackers]
+! Bot1.Attack(Weathered Sentinels > Bot2)
+! Bot1.Attack(Weathered Sentinels > Bot3)
+Bot1.Attack(Memnite > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Weathered Sentinels.Keywords = Defender; Haste; Reach; Trample; Vigilance
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Weathered Sentinels.Cast
+[T2 Bot2.DeclareAttackers]
+! Bot2.Attack(Weathered Sentinels > Bot3)
+Bot2.Attack(Weathered Sentinels > Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 15
+Bot2.Life = 19
+Bot3.Life = 20
