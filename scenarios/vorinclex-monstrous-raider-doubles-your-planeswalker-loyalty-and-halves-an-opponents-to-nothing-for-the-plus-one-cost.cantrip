@@ -1,0 +1,83 @@
+# Vorinclex, Monstrous Raider, Bot1's: "If you would put one or more counters on a permanent or player, put twice that many ...
+# instead", keyed to who puts them (CR 122.6a), and "if an opponent would put one or more counters ..., they put half that many ...,
+# rounded down". A planeswalker enters with its loyalty (CR 306.5b, 614.1c) and a loyalty ability's +1 is a cost that puts a counter
+# on it (CR 606.4, 118.3); Jace, Wielder of Mysteries has loyalty 4 and +1. Bot2's Jace (turn 2) enters with 2 (4 halved) and its +1
+# puts 1 halved to none: still 2 after the cost is paid and with the ability on the stack, so Bot2 gets no loyalty from it. Bot1's own
+# Jace (turn 5) enters with 8 (doubled) and its +1 cost puts two: 10, once the cost is paid. Bot1's own counters are doubled
+# whatever the player and permanent they go to.
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Jace, Wielder of Mysteries
+Island x10
+
+[Bot2 Deck]
+Jace, Wielder of Mysteries
+Black Lotus
+Mox Sapphire
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jace, Wielder of Mysteries.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Jace, Wielder of Mysteries.Counters.Loyalty = 2
+Bot2.Battlefield.Jace, Wielder of Mysteries.Activate(Bot2; Ability: +1)
+? Bot2.Battlefield.Jace, Wielder of Mysteries.Counters.Loyalty = 2
+? Stack = Jace, Wielder of Mysteries
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Jace, Wielder of Mysteries.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace, Wielder of Mysteries.Counters.Loyalty = 8
+Bot1.Battlefield.Jace, Wielder of Mysteries.Activate(Bot2; Ability: +1)
+? Bot1.Battlefield.Jace, Wielder of Mysteries.Counters.Loyalty = 10
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jace, Wielder of Mysteries.Counters.Loyalty = 10
+Bot2.Battlefield.Jace, Wielder of Mysteries.Counters.Loyalty = 2

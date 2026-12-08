@@ -1,0 +1,76 @@
+# Vorinclex, Monstrous Raider is keyed to the player who puts the counters (CR 122.6a), not to whose permanent gets them. Turn 3: Bot1's
+# Bristly Bill (landfall) puts a +1/+1 counter on Bot2's Ornithopter and Bot1 is the one putting it: doubled, two counters. Turn 4: Bot2's
+# Bristly Bill puts one on Bot1's Ornithopter and Bot2, an opponent, puts it: halved to none (the trigger resolved, the Ornithopter has no counter).
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Bristly Bill, Spine Sower
+Ornithopter
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Ornithopter
+Mox Emerald
+Bristly Bill, Spine Sower
+Forest
+Forest
+Forest x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bristly Bill, Spine Sower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Bristly Bill, Spine Sower.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Target(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0

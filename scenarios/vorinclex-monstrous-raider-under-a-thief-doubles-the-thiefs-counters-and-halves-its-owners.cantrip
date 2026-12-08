@@ -1,0 +1,87 @@
+# "You" and "an opponent" are read from Vorinclex, Monstrous Raider's controller, never its owner (CR 109.5, 122.6a). Bot2's Control Magic
+# takes it on turn 2. Turn 3: Bot1, its owner and now an opponent of its controller, plays a land under its Bristly Bill (landfall) and
+# the +1/+1 counter it puts on Bill is halved to none. Turn 4: Bot2 plays a land under its own Bristly Bill and the counter it puts is doubled: two.
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Bristly Bill, Spine Sower
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Control Magic
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Bristly Bill, Spine Sower
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Vorinclex, Monstrous Raider)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Vorinclex, Monstrous Raider.Power = 6
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bristly Bill, Spine Sower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot1.Battlefield.Bristly Bill, Spine Sower)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Bristly Bill, Spine Sower.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Bristly Bill, Spine Sower.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Target(Bot2.Battlefield.Bristly Bill, Spine Sower)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Vorinclex, Monstrous Raider.Power = 6
+Bot1.Battlefield.Bristly Bill, Spine Sower.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Bristly Bill, Spine Sower.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Bristly Bill, Spine Sower.Power = 4

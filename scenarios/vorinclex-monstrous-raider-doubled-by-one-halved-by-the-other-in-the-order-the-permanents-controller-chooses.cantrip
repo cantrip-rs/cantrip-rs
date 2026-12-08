@@ -1,0 +1,81 @@
+# Two Vorinclex, Monstrous Raider (legendary, so one under each player's control): one counter Bot1's Bristly Bill (landfall) would put meets
+# Bot1's Vorinclex, "twice that many", and Bot2's, "half that many, rounded down", both replacing the one event (CR 616.1): the controller
+# of the permanent the counters go on chooses the order (CR 616.1, the ruling), and each applies once (CR 614.5). Turn 3: Bill's counter goes on Bill,
+# Bot1 chooses doubling first: 1 doubled is 2, halved is 1 counter. Turn 5: it goes on Bot2's Vorinclex, so Bot2 chooses, halving first:
+# 1 halved is 0, doubled is 0 - none, where the other order leaves 1. (The trace shows each question.)
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Bristly Bill, Spine Sower
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Vorinclex, Monstrous Raider.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bristly Bill, Spine Sower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot1.Battlefield.Bristly Bill, Spine Sower)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+? Bot1.Battlefield.Bristly Bill, Spine Sower.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot2.Battlefield.Vorinclex, Monstrous Raider)
+Bot1.Pass
+Bot2.Pass
+Bot2.Replace(2)
+? Bot2.Battlefield.Vorinclex, Monstrous Raider.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Bristly Bill, Spine Sower.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Vorinclex, Monstrous Raider.Counters.PlusOnePlusOne = (absent)

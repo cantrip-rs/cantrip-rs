@@ -1,0 +1,90 @@
+# Vorinclex, Monstrous Raider, Bot1's, on counters moved: a moved counter is removed from one object and put onto another (CR 122.5,
+# the rulings of Explorer's Cache), put by the player whose effect moves it (CR 608.2c), so "if you would put" and "if an opponent would
+# put" both see it. Bot2's Explorer's Cache enters with two +1/+1 counters, halved to one (turn 2); its {T} moves that one onto Bot1's
+# Vorinclex: it comes off the Cache, and Bot2 puts half of one, none, on Vorinclex - whose permanent gets it does not matter. Bot2's
+# Walking Ballista for X = 1 enters with one counter halved to none, a 0/0 that dies (CR 704.5f). Bot1's own Cache (turn 3) enters
+# with four (doubled), and moving one onto Vorinclex takes one off and puts two on: 3 and 2.
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Explorer's Cache
+Forest
+Forest x12
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Explorer's Cache
+Walking Ballista
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Explorer's Cache.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Explorer's Cache.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Explorer's Cache.Activate(Bot1.Battlefield.Vorinclex, Monstrous Raider)
+? Stack = Explorer's Cache
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Explorer's Cache.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Vorinclex, Monstrous Raider.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Walking Ballista
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Explorer's Cache.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Explorer's Cache.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Explorer's Cache.Activate(Bot1.Battlefield.Vorinclex, Monstrous Raider)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Explorer's Cache.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Vorinclex, Monstrous Raider.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Vorinclex, Monstrous Raider.Power = 8
+Bot2.Battlefield.Explorer's Cache.Counters.PlusOnePlusOne = (absent)
+Bot2.Graveyard = Walking Ballista

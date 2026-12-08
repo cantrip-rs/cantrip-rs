@@ -1,0 +1,61 @@
+# One +1/+1 counter Bot1 puts on its Ornithopter (Ozolith's {1}{G}, {T} ability, sorcery speed) meets Ozolith's "that many plus one" and
+# Vorinclex, Monstrous Raider's "twice that many" (CR 616.1: Bot1 chooses, each applies once, CR 614.5). Turn 3, Ozolith first: 1
+# becomes 2 and doubled 4. Turn 5, Vorinclex first: 1 doubled is 2, plus one is 3, so 7 counters in all.
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Ozolith, the Shattered Spire
+Forest
+Ornithopter
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Ozolith, the Shattered Spire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Ozolith, the Shattered Spire.Activate(Ornithopter; Ability: Put a +1/+1)
+Bot1.Replace(Ozolith, the Shattered Spire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ozolith, the Shattered Spire.Activate(Ornithopter; Ability: Put a +1/+1)
+Bot1.Replace(Vorinclex, Monstrous Raider)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 7

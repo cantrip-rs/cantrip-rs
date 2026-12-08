@@ -1,0 +1,82 @@
+# Bot2's Vorinclex, Monstrous Raider halves the counters Bot1 puts; Bot1's Doubling Season doubles the counters an effect of Bot1's puts on
+# its permanents. One +1/+1 counter from Bot1's Bristly Bill (landfall) meets both (CR 616.1): Bot1, whose permanent it goes on, chooses.
+# Turn 3, Doubling Season first: 1 doubled is 2, halved is 1 counter on Bill. Turn 5, Vorinclex first: 1 halved is 0, doubled is 0: Bill stays at 1.
+
+[Bot1 Deck]
+Doubling Season
+Forest
+Sol Ring
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Bristly Bill, Spine Sower
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Vorinclex, Monstrous Raider.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bristly Bill, Spine Sower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot1.Battlefield.Bristly Bill, Spine Sower)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+? Bot1.Battlefield.Bristly Bill, Spine Sower.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot1.Battlefield.Bristly Bill, Spine Sower)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(2)
+? Bot1.Battlefield.Bristly Bill, Spine Sower.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Bristly Bill, Spine Sower.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,100 @@
+# Two Vorinclex, Monstrous Raider, one each side, on counters put on a player: Bot2's doubles what Bot2 puts, Bot1's halves it (rounded
+# down), and the player getting the counters chooses the order (CR 616.1; each applies once, CR 614.5). Turn 4, Bot2's Otharri attacks:
+# Bot2 gets an experience counter and chooses doubling first, 1 doubled is 2, halved is 1 - one Rebel attacking beside Otharri, Bot1 at
+# 15. Bot2's Glistener Elf (infect) hits Bot1 on turn 6, and Bot1 chooses halving first: 1 halved is none, which nothing doubles -
+# no poison. On turn 8 Bot1 chooses doubling first: 1 doubled is 2, halved is 1 poison counter.
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Forest x15
+
+[Bot2 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Otharri, Suns' Glory
+Glistener Elf
+Forest x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Vorinclex, Monstrous Raider.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Otharri, Suns' Glory.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Glistener Elf.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Otharri, Suns' Glory > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Replace(twice)
+? Bot2.Experience = 1
+[T4 Bot2.Main2]
+? Bot1.Life = 15
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Glistener Elf > Bot1)
+[T6 Bot2.CombatDamage]
+Bot1.Replace(half)
+[T6 Bot2.Main2]
+? Bot1.Poison = 0
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Glistener Elf > Bot1)
+[T8 Bot2.CombatDamage]
+Bot1.Replace(twice)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Poison = 1
+Bot2.Experience = 1

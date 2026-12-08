@@ -1,0 +1,115 @@
+# Vorinclex, Monstrous Raider, Bot1's, on poison counters, which are put on a player by the controller of the source whose infect damage
+# gives them (CR 120.3b, 122.6a) and by the player who proliferates (CR 701.34a): Bot1's Glistener Elf (infect, 1 power) hits Bot2 on turn
+# 5, two poison counters (doubled); Bot1's Evolution Sage then proliferates as a land enters (landfall), another two on top: 4. Bot2's
+# Scourge Servant (infect, 3 power) hits Bot1 on turn 4: 3 halved and rounded down is 1 poison counter, and Bot2's Evolution Sage proliferating
+# on turn 6 gives Bot1 one more counter put by Bot2: halved to none, so Bot1 stays at 1 (the recipient's controller does not matter, the
+# player putting them does). Then Servant and Contagious Nim (infect, 2 power: 2 halved is 1) hit Bot1 together: 1 each, 3 in all.
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Black Lotus
+Mox Emerald
+Glistener Elf
+Evolution Sage
+Forest
+Forest x12
+
+[Bot2 Deck]
+Scourge Servant
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Evolution Sage
+Island
+Contagious Nim
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Scourge Servant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Evolution Sage.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Contagious Nim.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Scourge Servant > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Poison = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Glistener Elf > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Poison = 2
+Bot1.Hand.Forest.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Poison = 4
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Evolution Sage.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Target(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Poison = 1
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Scourge Servant; Contagious Nim > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Poison = 3
+Bot2.Poison = 4

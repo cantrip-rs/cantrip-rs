@@ -1,0 +1,69 @@
+# Vorinclex, Monstrous Raider: {4}{G}{G} Legendary Creature - Phyrexian Praetor 6/6 with trample and haste. On turn 1 Bot1's pool
+# holds six mana with a single {G}, so the cast is refused for the colour alone (Mana: short, CR 601.2f-h). On turn 4 (Bot2's turn)
+# it is refused at instant timing with the full cost payable (CR 117.1a). On turn 5 it is paid exactly with {G}{G}: the pool
+# is empty after the cast. It attacks the turn it comes (haste, CR 702.10) into Bot2's Ornithopter, and tramples over it: 6 damage
+# less the blocker's toughness 2 is 4 to Bot2 (CR 702.19b).
+
+[Bot1 Deck]
+Vorinclex, Monstrous Raider
+Forest
+Sol Ring
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Forest
+Forest x10
+
+[Bot2 Deck]
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+! Bot1.Hand.Vorinclex, Monstrous Raider.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+! Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Vorinclex, Monstrous Raider > Bot2)
+Bot2.Block(Ornithopter > Vorinclex, Monstrous Raider)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Vorinclex, Monstrous Raider.Types = Creature
+Bot1.Battlefield.Vorinclex, Monstrous Raider.Subtypes = Phyrexian; Praetor
+Bot1.Battlefield.Vorinclex, Monstrous Raider.Supertypes = Legendary
+Bot1.Battlefield.Vorinclex, Monstrous Raider.Power = 6
+Bot1.Battlefield.Vorinclex, Monstrous Raider.Toughness = 6
+Bot1.Battlefield.Vorinclex, Monstrous Raider.Colors = Green
+Bot2.Life = 16
+Bot2.Battlefield.Ornithopter = (absent)
