@@ -2486,12 +2486,34 @@ pub fn may_pay_then_when_you_do(g: &mut dyn Game, item: &StackItem, card: &'stat
     Ok(())
 }
 
+/// "When this creature dies, you may exile it. If you do, ..." (CR 608.2d, 118.12, 400.7): the player is asked only while the
+/// card the creature became in the graveyard (CR 400.7; each card of a merged permanent, CR 730.3c) is still there - an option
+/// that cannot be carried out cannot be chosen (CR 608.2d) - and then it is exiled. Returns whether the player chose to, which is
+/// what "if you do" asks (CR 118.12); false when they could not be asked or declined. Greenwarden of Murasa and Cavalier of
+/// Thorns print it; `question` is the card's own wording of the choice, and the "if you do" effect stays with the card.
+pub fn may_exile_it(g: &mut dyn Game, item: &StackItem, question: &'static Question) -> Result<bool, Suspend> {
+    let chose = ask_to_exile_it(g, item, question)?;
+    if chose {
+        exile_what_it_became(g, item.object);
+    }
+    Ok(chose)
+}
+
+/// The asking half of `may_exile_it`: whether the player was asked, which is only while the card the creature became is still in
+/// the graveyard (CR 608.2d, 400.7), and chose to exile it.
+fn ask_to_exile_it(g: &mut dyn Game, item: &StackItem, question: &'static Question) -> Result<bool, Suspend> {
+    if g.found_all_after_move(item.object).is_empty() {
+        return Ok(false);
+    }
+    ask_may(g, item.controller, item.object, Purpose::Ask(question))
+}
+
 /// "When this creature dies, you may exile it. When you do, ..." (CR 603.12): the card it became in the graveyard (CR 400.7; each
-/// card of a merged permanent, CR 730.3c) is exiled, and only if one really was does the reflexive ability (the card's first
-/// `delayed` one) trigger. Its targets are chosen as it goes on the stack, so the exiled card is not among the cards in the
-/// graveyard then. Paramecia Coloniex and Sandbender Scavengers print it; `question` is the card's own wording of the choice.
+/// card of a merged permanent, CR 730.3c) is exiled (`may_exile_it`), and only if one really was does the reflexive ability (the
+/// card's first `delayed` one) trigger. Its targets are chosen as it goes on the stack, so the exiled card is not among the cards
+/// in the graveyard then. Paramecia Coloniex and Sandbender Scavengers print it; `question` is the card's own wording of the choice.
 pub fn may_exile_it_when_you_do(g: &mut dyn Game, item: &StackItem, card: &'static CardDef, question: &'static Question) -> Result<(), Suspend> {
-    if g.found_all_after_move(item.object).is_empty() || !ask_may(g, item.controller, item.object, Purpose::Ask(question))? {
+    if !ask_to_exile_it(g, item, question)? {
         return Ok(());
     }
     if !exile_what_it_became(g, item.object).is_empty() {
