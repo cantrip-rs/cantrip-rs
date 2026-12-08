@@ -1,0 +1,102 @@
+# Weaver of Harmony: "{G}, {T}: Copy target activated or triggered ability you control from an enchantment source. You may
+# choose new targets for the copy." (CR 707.10, 707.10c, 115.1). Turn 3, Bot1's Cenote Scout enters trigger (a creature
+# source) and Aether Spellbomb draw ability (an artifact source) are refused though Weaver could be paid (type-line
+# refusals; Weaver cannot be activated with nothing on the stack either) and then Goblin Bombardment's (an enchantment source,
+# accepted) with Bot2's own Goblin Bombardment ability above it (an opponent's: refused, in the same position as the
+# accepted one). Weaver is paid with the G of one tapped Mox Emerald and nothing is left in the pool. The copy is aimed at
+# Bot1 instead of Bot2: Bot2 19 (the original), Bot1 18 (the copy and Bot2's own ping).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Weaver of Harmony
+Goblin Bombardment
+Aether Spellbomb
+Cenote Scout
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Goblin Bombardment
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Weaver of Harmony.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Weaver of Harmony.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Goblin Bombardment.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Weaver of Harmony.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Cenote Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+! Bot1.Battlefield.Weaver of Harmony.Activate(Stack.Cenote Scout)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aether Spellbomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Aether Spellbomb.Activate(Ability: Draw)
+Bot1.Battlefield.Mox Emerald#3.Activate
+! Bot1.Battlefield.Weaver of Harmony.Activate(Stack.Aether Spellbomb)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2)
+Bot1.Choose(Cenote Scout)
+Bot1.Pass
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1)
+Bot2.Choose(Memnite)
+Bot2.Pass
+? Stack.Count = 2
+! Bot1.Battlefield.Weaver of Harmony.Activate(Stack.Goblin Bombardment)
+Bot1.Battlefield.Weaver of Harmony.Activate(Stack.Goblin Bombardment#2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 19
+Stack.Count = 0
+Bot1.Battlefield.Weaver of Harmony.Tapped = true

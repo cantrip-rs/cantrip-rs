@@ -1,0 +1,55 @@
+# Weaver of Harmony's "enchantment creatures" are read through the layers (CR 613.1d, 613.4c): Goblin Bombardment is a plain
+# enchantment until Opalescence (layer 4) makes it a 2/2 creature (its mana value, layer 7b), and then Weaver (layer 7c) makes it
+# 3/3. Weaver is "other": Opalescence sets Weaver itself to 2/2 and Weaver does not add to it, and Opalescence, which does not
+# animate itself, is no creature to be pumped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Weaver of Harmony
+Opalescence
+Mox Ruby
+Goblin Bombardment
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weaver of Harmony.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Opalescence.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Weaver of Harmony.Power = 2
+? Bot1.Battlefield.Weaver of Harmony.Toughness = 2
+? Bot1.Battlefield.Opalescence.Types = Enchantment
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Bombardment.Types = Enchantment; Creature
+? Bot1.Battlefield.Goblin Bombardment.Power = 3
+? Bot1.Battlefield.Goblin Bombardment.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Weaver of Harmony.Power = 2
+Bot1.Battlefield.Opalescence.Types = Enchantment

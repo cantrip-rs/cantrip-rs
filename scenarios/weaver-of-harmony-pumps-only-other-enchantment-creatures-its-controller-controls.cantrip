@@ -1,0 +1,91 @@
+# Weaver of Harmony: "Other enchantment creatures you control get +1/+1" (CR 613.4c). Turn 1: Bot1 has Weaver (2/2 itself: "other"),
+# Sythis, Harvest's Hand (an enchantment creature, 1/2 printed, so 2/3) and a Memnite (a creature, not an enchantment: 1/1).
+# Turn 2: Bot2's Fear of Surveillance (an enchantment creature Bot1 does not control) stays 2/2. Act of Treason then takes
+# the Weaver: "you" is its controller (CR 110.2, 613.1b), so Fear is 3/3 and Sythis, no longer Bot1's creature under it, is
+# 1/2. A Lightning Bolt kills the Weaver, and its bonus ends at once: Fear 2/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Jet
+Mox Pearl
+Weaver of Harmony
+Sythis, Harvest's Hand
+Memnite
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Fear of Surveillance
+Act of Treason
+Lightning Bolt
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weaver of Harmony.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sythis, Harvest's Hand.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Weaver of Harmony.Types = Enchantment; Creature
+? Bot1.Battlefield.Weaver of Harmony.Subtypes = Druid; Snake
+? Bot1.Battlefield.Weaver of Harmony.Supertypes = (absent)
+? Bot1.Battlefield.Weaver of Harmony.Power = 2
+? Bot1.Battlefield.Weaver of Harmony.Toughness = 2
+? Bot1.Battlefield.Sythis, Harvest's Hand.Power = 2
+? Bot1.Battlefield.Sythis, Harvest's Hand.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Fear of Surveillance.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Fear of Surveillance.Power = 2
+? Bot2.Battlefield.Fear of Surveillance.Toughness = 2
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Weaver of Harmony)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Weaver of Harmony.Power = 2
+? Bot2.Battlefield.Fear of Surveillance.Power = 3
+? Bot2.Battlefield.Fear of Surveillance.Toughness = 3
+? Bot1.Battlefield.Sythis, Harvest's Hand.Power = 1
+? Bot1.Battlefield.Sythis, Harvest's Hand.Toughness = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Weaver of Harmony)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Weaver of Harmony
+? Bot2.Battlefield.Fear of Surveillance.Power = 2
+? Bot2.Battlefield.Fear of Surveillance.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Sythis, Harvest's Hand.Power = 1
+Bot1.Battlefield.Memnite.Power = 1

@@ -1,0 +1,8 @@
+{
+  "name": "Weaver of Harmony",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment Creature — Snake Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other enchantment creatures you control get +1/+1.\n{G}, {T}: Copy target activated or triggered ability you control from an enchantment source. You may choose new targets for the copy. (Mana abilities can't be targeted.)"
+}

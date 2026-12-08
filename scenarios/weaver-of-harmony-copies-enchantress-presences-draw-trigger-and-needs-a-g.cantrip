@@ -1,0 +1,76 @@
+# Weaver of Harmony copies a triggered ability from an enchantment source (CR 707.10): Enchantress's Presence's "Whenever you
+# cast an enchantment spell, draw a card" on the stack above the Goblin Bombardment spell that caused it. On turn 3 Weaver
+# cannot be activated with only Mox Jet's mana beside it - its {G} needs a green source, the two Mox Emerald tapped in the
+# upkeep - the cost's coloured symbol, refused with a spare Mox Jet untapped. On turn 5 a Mox Emerald is tapped for the {G}
+# and the copy makes Bot1 draw twice (the original trigger and the copy): hand 1 (a land) before, 3 after (the land and
+# two draws; the Bombardment cast).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Jet
+Weaver of Harmony
+Enchantress's Presence
+Mox Jet
+Goblin Bombardment
+Island
+Goblin Bombardment
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Weaver of Harmony.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Enchantress's Presence.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+? Stack.Count = 2
+! Bot1.Battlefield.Weaver of Harmony.Activate(Stack.Enchantress's Presence; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Weaver of Harmony.Activate(Stack.Enchantress's Presence)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Stack.Count = 0

@@ -1,0 +1,74 @@
+# Weaver of Harmony's "you control" is its controller (CR 110.2). Bot2 takes Bot1's Weaver with Act of Treason (it
+# untaps and has haste, so its {T} is payable) and activates its own Goblin Bombardment at Bot1; the Weaver, paid for with
+# Bot2's Mox Emerald, copies that ability - the copy is Bot2's, the Weaver's controller, not its owner Bot1 (CR 707.10) - and Bot2 chooses no new target (CR 707.10c "may"): both pings go to Bot1,
+# 20 down to 18.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Weaver of Harmony
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Emerald
+Act of Treason
+Goblin Bombardment
+Memnite
+Mox Jet
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Weaver of Harmony.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Hand.Goblin Bombardment.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Weaver of Harmony)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Weaver of Harmony.Tapped = false
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1)
+Bot2.Choose(Memnite)
+Bot2.Battlefield.Weaver of Harmony.Activate(Stack.Goblin Bombardment)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Target()
+? Stack.Count = 2
+? Stack.Goblin Bombardment#1.Controller = Bot2
+? Stack.Goblin Bombardment#2.Controller = Bot2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Stack.Count = 0
+Bot2.Battlefield.Weaver of Harmony.Tapped = true

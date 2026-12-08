@@ -1,0 +1,79 @@
+# Weaver of Harmony's "enchantment creatures" is the type the layers made (CR 613.1d, 205.1a), not the printed one. Turn 1:
+# Sythis, Harvest's Hand (an enchantment creature) is 2/3 and Memnite (an artifact creature) 1/1. Turn 3: Kenrith's
+# Transformation makes Sythis a green Elk creature with base 3/3 that loses its other card types: no longer an enchantment,
+# it gets no bonus and is 3/3. Turn 5: Enchanted Evening, later in timestamp order (CR 613.7), makes every permanent an
+# enchantment: Memnite is an enchantment creature it never printed, 2/2, and the Elk Sythis an enchantment again, 4/4. The
+# Weaver itself stays 2/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Pearl
+Mox Jet
+Weaver of Harmony
+Sythis, Harvest's Hand
+Memnite
+Kenrith's Transformation
+Black Lotus
+Island
+Enchanted Evening
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weaver of Harmony.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sythis, Harvest's Hand.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sythis, Harvest's Hand.Power = 2
+? Bot1.Battlefield.Sythis, Harvest's Hand.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kenrith's Transformation.Cast(Bot1.Battlefield.Sythis, Harvest's Hand)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Sythis, Harvest's Hand.Types = Creature
+? Bot1.Battlefield.Sythis, Harvest's Hand.Power = 3
+? Bot1.Battlefield.Sythis, Harvest's Hand.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Enchanted Evening.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Types = Artifact; Creature; Enchantment
+? Bot1.Battlefield.Sythis, Harvest's Hand.Types = Enchantment; Creature
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Sythis, Harvest's Hand.Power = 4
+Bot1.Battlefield.Sythis, Harvest's Hand.Toughness = 4
+Bot1.Battlefield.Weaver of Harmony.Power = 2

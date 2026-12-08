@@ -1,0 +1,63 @@
+# Weaver of Harmony and the ruling "abilities from enchantment sources include abilities of enchantment cards that can be
+# activated or triggered from other zones": Shark Typhoon (an enchantment card) is cycled from the hand with X = 2, and its
+# "when you cycle this card" trigger, from the Typhoon now in the graveyard, is a legal target. The copy keeps the X of the
+# cycling cost paid for the original (CR 707.10): two 2/2 Sharks, the copy's first, then the cycling draw.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Weaver of Harmony
+Shark Typhoon
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weaver of Harmony.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Shark Typhoon.Activate(Ability: Cycling; X: 2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Stack.Count = 2
+? Bot1.Graveyard = Shark Typhoon
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Weaver of Harmony.Activate(Stack.Shark Typhoon)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shark Token.Power = 2
+? Bot1.Battlefield.Shark Token.Toughness = 2
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shark Token#1.Power = 2
+Bot1.Battlefield.Shark Token#1.Toughness = 2
+Bot1.Battlefield.Shark Token#2.Power = 2
+Bot1.Battlefield.Shark Token#2.Toughness = 2
+Stack.Count = 0
