@@ -1,0 +1,79 @@
+# "You" is the controller (CR 109.4, 602.2): Bot1 casts Siege-Gang Commander on turn 1 (three Goblin tokens), then gives it to
+# Bot2 with Harmless Offering on turn 3. On turn 4 Bot2 pays {1}{R} with its own Moxen and sacrifices a Goblin it controls
+# - the only one is the Commander itself, Bot1's three Goblin tokens are not Bot2's to sacrifice (CR 701.21a) - and it
+# deals 2 damage to Bot1 (20 -> 18) as it last existed (CR 113.7a). The card is owned by Bot1, so it goes to Bot1's
+# graveyard (CR 400.3).
+
+[Bot1 Deck]
+Siege-Gang Commander
+Harmless Offering
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siege-Gang Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Siege-Gang Commander)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mox Jet; Mox Ruby; Siege-Gang Commander
+? Bot1.Battlefield.Goblin Token#3.Power = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Siege-Gang Commander.Activate(Ability: deals 2 damage; Bot1)
+! Bot2.Choose(Goblin Token)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Siege-Gang Commander; Harmless Offering
+Bot2.Battlefield = Mox Jet; Mox Ruby
+Bot1.Battlefield.Goblin Token#3.Power = 1
+Bot1.Battlefield.Goblin Token#4 = (absent)

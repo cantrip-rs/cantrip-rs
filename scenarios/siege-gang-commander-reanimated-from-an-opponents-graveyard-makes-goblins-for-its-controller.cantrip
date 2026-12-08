@@ -1,0 +1,34 @@
+# Siege-Gang Commander enters without being cast: Bot1 reanimates Bot2's (discarded to hand size, the card in Bot2's
+# graveyard), losing 5 life. "When this creature enters" triggers however it entered (CR 603.6a), and its controller - Bot1,
+# who controlled it as it entered, not Bot2 who owns it (CR 603.3a) - creates the three 1/1 red Goblin creature tokens.
+
+[Bot1 Deck]
+Mox Jet
+Reanimate
+Island x15
+
+[Bot2 Deck]
+Island x7
+Siege-Gang Commander
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Siege-Gang Commander
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot2.Graveyard.Siege-Gang Commander)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; Siege-Gang Commander
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 15
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Goblin Token#3.Power = 1
+Bot1.Battlefield.Goblin Token#4 = (absent)
+Bot2.Battlefield.Goblin Token = (absent)

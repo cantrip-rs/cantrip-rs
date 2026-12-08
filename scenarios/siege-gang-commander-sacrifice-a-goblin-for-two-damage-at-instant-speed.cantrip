@@ -1,0 +1,88 @@
+# Siege-Gang Commander's "{1}{R}, Sacrifice a Goblin: This creature deals 2 damage to any target": on turn 3 only Mox Jet and
+# Mox Pearl are untapped (the other sources are tapped in the upkeep, their mana gone by the main phase), so there is no
+# {R} and the activation is refused (Mana: short, CR 602.2b); a Mox is no legal target (CR 115.4). On turn 5 Mox Ruby and
+# Mox Jet pay exactly {1}{R} (the pool is empty after), a Goblin token is sacrificed as a cost (CR 118.3, 701.21a) and 2
+# damage hits Bot2 (20 -> 18). On Bot2's turn 6, in its upkeep (no sorcery timing), the Mountain and Mox Pearl pay again and
+# 2 damage kills Bot2's Ornithopter (0/2): exactly 2, not 1.
+
+[Bot1 Deck]
+Siege-Gang Commander
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siege-Gang Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Siege-Gang Commander.Activate(Ability: deals 2 damage; Bot2; Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Siege-Gang Commander.Activate(Ability: deals 2 damage; Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Siege-Gang Commander.Activate(Ability: deals 2 damage; Bot2; Sacrifice: Goblin Token)
+? Stack.Count = 1
+? Bot1.Battlefield.Count = 9
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 18
+[T6 Bot2.Upkeep]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Siege-Gang Commander.Activate(Ability: deals 2 damage; Bot2.Battlefield.Ornithopter; Sacrifice: Goblin Token)
+? Turn = 6
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Siege-Gang Commander.Damage = 0

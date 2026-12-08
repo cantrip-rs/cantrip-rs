@@ -1,0 +1,60 @@
+# Artificial Evolution changes Goblin to Elf in Siege-Gang Commander's text (CR 612.1, 612.3): its type line is now Elf, so
+# the cost "Sacrifice a Goblin" sacrifices an Elf - its three Goblin tokens are refused as the sacrifice and the Commander
+# itself pays (CR 701.21a), dealing 2 damage to Bot2 (20 -> 18). The {1}{R} are mana symbols, not creature types.
+
+[Bot1 Deck]
+Siege-Gang Commander
+Artificial Evolution
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siege-Gang Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Siege-Gang Commander)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Siege-Gang Commander.Activate(Ability: deals 2 damage; Bot2)
+! Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Siege-Gang Commander; Artificial Evolution
+Bot1.Battlefield.Goblin Token#3.Power = 1

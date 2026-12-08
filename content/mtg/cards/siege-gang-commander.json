@@ -1,0 +1,8 @@
+{
+  "name": "Siege-Gang Commander",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Goblin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create three 1/1 red Goblin creature tokens.\n{1}{R}, Sacrifice a Goblin: This creature deals 2 damage to any target."
+}

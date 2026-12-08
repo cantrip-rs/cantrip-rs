@@ -1,0 +1,66 @@
+# Siege-Gang Commander {3}{R}{R}, a red 2/2 Goblin creature: with only one red source (Mox Ruby) the cast is refused
+# (Mana: short, the second {R} missing, CR 601.2f-h); once the Mountain is played it is cast with exactly five mana (the
+# pool is empty after, Mox Emerald stays untapped), and its enters trigger (CR 603.6a) creates three 1/1 red Goblin
+# creature tokens (CR 111.4, 701.7a) - three, no more.
+
+[Bot1 Deck]
+Siege-Gang Commander
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Siege-Gang Commander.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Siege-Gang Commander.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Siege-Gang Commander.Types = Creature
+Bot1.Battlefield.Siege-Gang Commander.Subtypes = Goblin
+Bot1.Battlefield.Siege-Gang Commander.Supertypes = (absent)
+Bot1.Battlefield.Siege-Gang Commander.Colors = Red
+Bot1.Battlefield.Siege-Gang Commander.Power = 2
+Bot1.Battlefield.Siege-Gang Commander.Toughness = 2
+Bot1.Battlefield.Goblin Token#1.Types = Creature
+Bot1.Battlefield.Goblin Token#1.Subtypes = Goblin
+Bot1.Battlefield.Goblin Token#1.Colors = Red
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#1.Toughness = 1
+Bot1.Battlefield.Goblin Token#3.Power = 1
+Bot1.Battlefield.Goblin Token#4 = (absent)
