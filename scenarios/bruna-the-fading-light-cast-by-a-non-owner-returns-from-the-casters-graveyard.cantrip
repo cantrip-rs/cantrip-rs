@@ -1,0 +1,83 @@
+# Bruna, the Fading Light: "your graveyard" is the graveyard of the player who controls the cast trigger (CR 109.5), who
+# is the player who cast Bruna (CR 603.3a), not Bruna's owner. Bot1 Entombs Serra Angel and Eager Cadet on turn 1, Bot2
+# Entombs its own Eager Cadet (a Human) on turn 2; the Entombs' shuffles keep the order, so Bruna is the top card of
+# Bot2's library. On turn 3 Bot1 casts Etali, Primal Conqueror (two Lotuses for red, Mox Jet): each player exiles until
+# a nonland card - Bot1 Memnite, Bot2 Bruna - and Bot1 casts Bruna (and Memnite) without paying its mana cost. Bot2's
+# Eager Cadet, in the graveyard of Bruna's owner, is refused as the trigger's target, which is Bot1's; Bot1's Serra Angel
+# is chosen and returns under Bot1's control, as Bruna does.
+
+[Bot1 Deck]
+Swamp
+Entomb
+Entomb
+Mox Jet
+Black Lotus
+Black Lotus
+Etali, Primal Conqueror
+Island
+Memnite
+Serra Angel
+Eager Cadet
+Island x10
+
+[Bot2 Deck]
+Swamp
+Entomb
+Island
+Island
+Island
+Island
+Island
+Island
+Bruna, the Fading Light
+Eager Cadet
+Island x10
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Serra Angel)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Eager Cadet)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Eager Cadet)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Etali, Primal Conqueror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bruna, the Fading Light)
+! Bot1.Target(Bot2.Graveyard.Eager Cadet)
+Bot1.Target(Bot1.Graveyard.Serra Angel)
+? Stack.Bruna, the Fading Light#1.Controller = Bot1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Battlefield.Bruna, the Fading Light.Power = 5
+Bot2.Graveyard = Entomb; Eager Cadet
+Bot2.Battlefield = Swamp

@@ -1,0 +1,80 @@
+# Bruna, the Fading Light: "When you cast this spell, you may return target Angel or Human creature card from your graveyard
+# to the battlefield." (CR 603.2, 601.2i). Bot1 Entombs Serra Angel and Eager Cadet on turn 1 and Memnite on turn 3, Bot2
+# Entombs its own Serra Angel on turn 2. On turn 3 Bot1 casts Bruna ({5}{W}{W}, paid exactly by two Lotuses for white and a
+# Swamp). Memnite (neither type), Entomb (not a creature card) and Bot2's Serra Angel (not "your graveyard") are refused as
+# targets; Serra Angel is chosen over Eager Cadet and returns when the trigger resolves, Bruna then resolves too and has
+# the printed Legendary Creature - Angel Horror 5/7 with flying and vigilance.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Entomb
+Entomb
+Entomb
+Black Lotus
+Black Lotus
+Bruna, the Fading Light
+Serra Angel
+Eager Cadet
+Memnite
+
+[Bot2 Deck]
+Swamp
+Entomb
+Island
+Island
+Island
+Island
+Island
+Island x10
+Serra Angel
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Serra Angel)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Eager Cadet)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Serra Angel)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bruna, the Fading Light.Cast
+! Bot1.Target(Memnite)
+! Bot1.Target(Bot1.Graveyard.Entomb)
+! Bot1.Target(Bot2.Graveyard.Serra Angel)
+Bot1.Target(Bot1.Graveyard.Serra Angel)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot1.Graveyard = Black Lotus; Black Lotus; Entomb; Memnite; Entomb; Eager Cadet; Entomb
+Bot2.Graveyard = Entomb; Serra Angel
+Bot1.Battlefield.Bruna, the Fading Light.Types = Creature
+Bot1.Battlefield.Bruna, the Fading Light.Supertypes = Legendary
+Bot1.Battlefield.Bruna, the Fading Light.Subtypes = Angel; Horror
+Bot1.Battlefield.Bruna, the Fading Light.Power = 5
+Bot1.Battlefield.Bruna, the Fading Light.Toughness = 7
+Bot1.Battlefield.Bruna, the Fading Light.Keywords = Flying; Vigilance

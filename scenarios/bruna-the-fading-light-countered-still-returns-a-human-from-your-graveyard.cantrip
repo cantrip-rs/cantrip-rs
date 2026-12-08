@@ -1,0 +1,81 @@
+# Bruna, the Fading Light: the cast trigger exists apart from the spell (CR 601.2i, 113.7a) and "Angel or Human" takes a
+# Human as well as an Angel, and a creature card only (CR 205.3m, 115.1). Bot1 Entombs Serra Angel and Eager Cadet on turn 1
+# and Crib Swap on turn 3 (a Kindred Instant with changeling, so it has the Angel and Human types but is no creature card)
+# and casts Bruna (two Lotuses for white, a Swamp). Crib Swap is refused as a target; Eager Cadet (a Human) is chosen over
+# Serra Angel (an Angel). With the trigger above Bruna on the stack, Bot2 Counterspells Bruna; Counterspell resolves
+# first, then the trigger resolves with Bruna countered and in the graveyard, and Bot1 accepts - Eager Cadet returns,
+# Serra Angel and Crib Swap stay in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Entomb
+Entomb
+Entomb
+Black Lotus
+Black Lotus
+Bruna, the Fading Light
+Serra Angel
+Eager Cadet
+Crib Swap
+
+[Bot2 Deck]
+Swamp
+Entomb
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island
+Island
+Island x10
+Serra Angel
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Serra Angel)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Eager Cadet)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Serra Angel)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Crib Swap)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bruna, the Fading Light.Cast
+! Bot1.Target(Bot1.Graveyard.Crib Swap)
+Bot1.Target(Bot1.Graveyard.Eager Cadet)
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Bot1.Stack.Bruna, the Fading Light)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Eager Cadet.Power = 1
+Bot1.Battlefield.Bruna, the Fading Light = (absent)
+Bot1.Graveyard = Bruna, the Fading Light; Black Lotus; Black Lotus; Entomb; Crib Swap; Entomb; Entomb; Serra Angel
+Bot2.Graveyard = Counterspell; Entomb; Serra Angel
