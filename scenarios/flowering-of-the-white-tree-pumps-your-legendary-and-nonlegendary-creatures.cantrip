@@ -1,0 +1,68 @@
+# Flowering of the White Tree: "Legendary creatures you control get +2/+1 and have ward {1}. Nonlegendary creatures you control get
+# +1/+1." Bot1's Happy Hogan (legendary 2/1) is 4/2 and its Elite Vanguard (nonlegendary 2/1) is 3/2; Bot2's own Hogan and Vanguard
+# (cast in Bot2's turn 2, with the Tree out) stay 2/1. The Tree is a legendary enchantment, not a creature, so it is not pumped
+# itself. The card's own cost {W}{W} is paid exactly (Plains and a Mox Pearl; the pool is empty after). CR 613.4c, 205.4a, 604.1.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Flowering of the White Tree
+Happy Hogan, Dauntless Driver
+Elite Vanguard
+Plains x14
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Happy Hogan, Dauntless Driver
+Elite Vanguard
+Plains x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Flowering of the White Tree.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+? Bot1.Mana =
+Bot1.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Flowering of the White Tree.Types = Enchantment
+Bot1.Battlefield.Flowering of the White Tree.Supertypes = Legendary
+Bot1.Battlefield.Happy Hogan, Dauntless Driver.Power = 4
+Bot1.Battlefield.Happy Hogan, Dauntless Driver.Toughness = 2
+Bot1.Battlefield.Elite Vanguard.Power = 3
+Bot1.Battlefield.Elite Vanguard.Toughness = 2
+Bot2.Battlefield.Happy Hogan, Dauntless Driver.Power = 2
+Bot2.Battlefield.Happy Hogan, Dauntless Driver.Toughness = 1
+Bot2.Battlefield.Elite Vanguard.Power = 2
+Bot2.Battlefield.Elite Vanguard.Toughness = 1

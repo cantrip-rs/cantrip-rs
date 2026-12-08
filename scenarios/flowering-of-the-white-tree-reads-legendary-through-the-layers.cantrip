@@ -1,0 +1,73 @@
+# Flowering of the White Tree reads "legendary" as the earlier layers made the creature (CR 613.1a, 205.4a). Bot1's Happy Hogan is
+# legendary 4/2 with ward under the Tree. Turn 3: Mirrorweave makes it a copy of Bot2's nonlegendary Elite Vanguard until end of
+# turn, so it is now a nonlegendary 3/2 (the +1/+1, not the +2/+1) and has no ward: Bot2's Lightning Bolt, cast with its one
+# Mountain and no mana to pay a ward {1}, resolves and kills it. CR 702.21a, 613.4c.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Flowering of the White Tree
+Happy Hogan, Dauntless Driver
+Mirrorweave
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Mox Pearl
+Elite Vanguard
+Lightning Bolt
+Mountain x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Flowering of the White Tree.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Happy Hogan, Dauntless Driver.Power = 4
+Bot1.Hand.Mirrorweave.Cast(Bot2.Battlefield.Elite Vanguard)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elite Vanguard.Power = 3
+? Bot1.Battlefield.Elite Vanguard.Toughness = 2
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elite Vanguard)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Pearl; Mox Ruby; Plains; Plains; Flowering of the White Tree
+Bot1.Graveyard = Happy Hogan, Dauntless Driver; Mirrorweave
+Bot2.Graveyard = Lightning Bolt

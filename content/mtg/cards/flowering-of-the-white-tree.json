@@ -1,0 +1,6 @@
+{
+  "name": "Flowering of the White Tree",
+  "manaCost": "{W}{W}",
+  "type": "Legendary Enchantment",
+  "oracleText": "Legendary creatures you control get +2/+1 and have ward {1}.\nNonlegendary creatures you control get +1/+1."
+}

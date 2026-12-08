@@ -1,0 +1,85 @@
+# Flowering of the White Tree: "Legendary creatures you control ... have ward {1}." Bot1 has Happy Hogan (legendary, 4/2 under the
+# Tree) and Elite Vanguard (nonlegendary, 3/2). Turn 2: Bot2's only mana is one Mountain, so its Lightning Bolt at the Hogan is
+# countered by the ward trigger (it cannot pay {1}) and the Hogan takes no damage. Turn 4: with two Mountains it bolts the Vanguard,
+# which has no ward: the Bolt resolves with a Mountain untapped and kills it. Turn 6: with three Mountains it bolts the Hogan and
+# pays the {1} (exactly one spare mana of the three), so the Bolt resolves and kills the 4/2. CR 702.21a, 613.1f.
+# Casting: with only a Plains and a Mox Ruby the {W}{W} Tree is refused (short a second white); a second Tree, held in hand, is
+# refused in Bot2's upkeep with all the mana there (an enchantment is cast in its controller's main phase with the stack empty, CR 303.1).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Flowering of the White Tree
+Happy Hogan, Dauntless Driver
+Elite Vanguard
+Flowering of the White Tree
+Plains x14
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Mountain x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Flowering of the White Tree.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Flowering of the White Tree.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Happy Hogan, Dauntless Driver)
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Happy Hogan, Dauntless Driver.Damage = 0
+? Bot2.Graveyard.Count = 1
+[T4 Bot2.Upkeep]
+! Bot1.Hand.Flowering of the White Tree.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elite Vanguard)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Elite Vanguard
+? Bot2.Graveyard.Count = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Happy Hogan, Dauntless Driver)
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Pearl; Mox Ruby; Plains; Flowering of the White Tree
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 3

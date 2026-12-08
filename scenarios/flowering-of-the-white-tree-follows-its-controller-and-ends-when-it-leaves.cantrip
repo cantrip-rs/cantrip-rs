@@ -1,0 +1,108 @@
+# Flowering of the White Tree pumps the legendary and nonlegendary creatures its controller controls, not those it owns or its
+# opponents', and only while it is on the battlefield (CR 604.1, 613.4c). Turn 3: Bot1 steals Bot2's legendary Isamaru with Act of
+# Treason: under Bot1 it is a 4/3 (2/2 +2/+1), while before that, and again after the turn (it is back under Bot2), it is a 2/2.
+# Turn 5: Bot1 steals Bot2's nonlegendary Elite Vanguard the same way: 3/2 under Bot1, 2/1 under Bot2. Turn 6: Bot2 destroys the
+# Tree with Break the Spell, so at once Bot1's Happy Hogan is a 2/1 with no ward: Bot2's Lightning Bolt, cast with its Mountain and
+# no mana to pay a ward {1}, resolves and kills it (it would be countered had the ward lasted). CR 702.21a.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Flowering of the White Tree
+Happy Hogan, Dauntless Driver
+Act of Treason
+Plains
+Act of Treason
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Elite Vanguard
+Break the Spell
+Lightning Bolt
+Mountain
+Mountain
+Mountain x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Flowering of the White Tree.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Happy Hogan, Dauntless Driver.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 3
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot2.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Elite Vanguard.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Elite Vanguard)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elite Vanguard.Power = 3
+? Bot1.Battlefield.Elite Vanguard.Toughness = 2
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Elite Vanguard.Power = 2
+? Bot2.Battlefield.Elite Vanguard.Toughness = 1
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Break the Spell.Cast(Bot1.Battlefield.Flowering of the White Tree)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Happy Hogan, Dauntless Driver.Power = 2
+? Bot1.Battlefield.Happy Hogan, Dauntless Driver.Toughness = 1
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Happy Hogan, Dauntless Driver)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Plains; Plains; Plains
+Bot1.Graveyard = Happy Hogan, Dauntless Driver; Flowering of the White Tree; Act of Treason; Act of Treason
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot2.Battlefield.Elite Vanguard.Power = 2

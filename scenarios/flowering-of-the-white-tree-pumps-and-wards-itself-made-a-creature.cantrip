@@ -1,0 +1,61 @@
+# Flowering of the White Tree is a legendary enchantment, so once Opalescence makes it a creature (layer 4, CR 613.1d) it is one
+# of the "legendary creatures you control" itself: base 2/2 (its mana value, layer 7b) and +2/+1 (layer 7c) make it a 4/3, and it
+# has ward {1} (layer 6, CR 613.1f). Turn 3: Bot2's Lightning Bolt at the animated Tree, cast with its one Mountain and no mana to
+# pay the {1}, is countered by the ward trigger (CR 702.21a), and the Tree takes no damage. Opalescence, not legendary and not
+# affected by its own "other", stays a noncreature enchantment.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Flowering of the White Tree
+Opalescence
+Plains x13
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Flowering of the White Tree.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Flowering of the White Tree.Types = Enchantment
+Bot1.Hand.Opalescence.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flowering of the White Tree.Types = Enchantment; Creature
+? Bot1.Battlefield.Flowering of the White Tree.Power = 4
+? Bot1.Battlefield.Flowering of the White Tree.Toughness = 3
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Flowering of the White Tree)
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Flowering of the White Tree.Damage = 0
+Bot1.Battlefield.Opalescence.Types = Enchantment
+Bot2.Graveyard = Lightning Bolt
