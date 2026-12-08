@@ -1,0 +1,6 @@
+{
+  "name": "Fiery Inscription",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, the Ring tempts you.\nWhenever you cast an instant or sorcery spell, this enchantment deals 2 damage to each opponent."
+}

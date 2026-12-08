@@ -1,0 +1,106 @@
+# Fiery Inscription {2}{R} Enchantment, three players. Entering (cast) tempts Bot1: Memnite becomes its Ring-bearer, and choosing no
+# creature is refused while Bot1 controls one (ruling 2023-06-16: you must choose a creature if you control one). Bot1's second
+# Memnite (a creature spell) and Bot2's own Ancestral Recall trigger nothing. Bot1's Lightning Bolt (aimed at Bot3) makes the
+# enchantment deal exactly 2 to EACH opponent (Bot2 and Bot3 18, Bot1 untouched), and that trigger resolves before the Bolt (ruling
+# 2023-06-16; Bot3 15 after it). The cost is {2}{R} exactly (one mana short is refused, one red is left over).
+
+[Bot1 Deck]
+Memnite
+Memnite
+Black Lotus
+Mox Ruby
+Fiery Inscription
+Lightning Bolt
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Fiery Inscription.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fiery Inscription.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Fiery Inscription.Types = Enchantment
+? Bot1.Battlefield.Fiery Inscription.Subtypes = (absent)
+? Bot1.Battlefield.Fiery Inscription.Supertypes = (absent)
+? Bot1.Battlefield.Fiery Inscription.Power = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose()
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+? Bot3.Life = 20
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack = Lightning Bolt
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 15
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot3.Life = 15
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 15
+Bot1.RingTempted = 1
+Bot1.Battlefield.Fiery Inscription.Types = Enchantment

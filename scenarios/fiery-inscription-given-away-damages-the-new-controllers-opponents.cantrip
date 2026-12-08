@@ -1,0 +1,98 @@
+# Fiery Inscription, three players. "You" is the controller, not the owner: Bot1 casts it, then Harmless Offering gives it to Bot2.
+# Casting the Offering (a sorcery) is still Bot1's: it deals 2 to Bot2 and Bot3 (18 each) before the Offering resolves and gives it
+# away. Bot2's Ancestral Recall then makes it deal 2 to each of Bot1 and Bot3 (Bot1 18, Bot3 16) and not to Bot2, and the change
+# of control is not an entering: Bot2's Ring is never tempted. Bot1's own Lightning Bolt (T4) triggers nothing (Stack.Count 1).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Fiery Inscription
+Harmless Offering
+Black Lotus
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fiery Inscription.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Fiery Inscription)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot1.Life = 20
+? Stack = Harmless Offering
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Fiery Inscription.Types = Enchantment
+? Bot1.Battlefield.Fiery Inscription = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 18
+? Bot3.Life = 16
+? Bot2.Life = 18
+? Bot2.RingTempted = (absent)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 13
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot3.Life = 13
+Bot1.RingTempted = 1

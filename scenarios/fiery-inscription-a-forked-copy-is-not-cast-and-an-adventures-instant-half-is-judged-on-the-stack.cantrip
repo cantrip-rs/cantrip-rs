@@ -1,0 +1,87 @@
+# Fiery Inscription, "whenever you cast an instant or sorcery spell", read of the spell as it stands on the stack and only of a spell
+# cast (CR 601.2i, 707.10). Bot1 casts Lightning Bolt at Bot2 (trigger: Bot2 18), then Fork on the Bolt - Fork is an instant cast, so
+# it triggers too (Bot2 16) - and Fork's copy of the Bolt is put on the stack, not cast: no trigger (Stack.Count 2, the Bolt and the
+# copy; Bot2 still 16), then the copy and the Bolt deal 3 each (Bot2 10). On turn 3 Bonecrusher Giant, a creature card, is cast as
+# Stomp, its instant Adventure: on the stack the spell has only the Adventure's characteristics (CR 715.3, 715.3b), an instant, so it
+# triggers (Bot2 8 before Stomp resolves, 6 after).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Fiery Inscription
+Black Lotus
+Lightning Bolt
+Fork
+Bonecrusher Giant
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Fiery Inscription.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.RingTempted = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Hand.Fork.Cast(Stack.Lightning Bolt)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 2
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 10
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Bonecrusher Giant.Cast(Bot2; Ability: Adventure)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 8
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 6
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 6
+Bot1.Graveyard = Lightning Bolt; Fork; Black Lotus
+Exile = Bonecrusher Giant

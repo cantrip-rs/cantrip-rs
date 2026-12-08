@@ -1,0 +1,84 @@
+# Fiery Inscription deals damage, not life loss: Bot1 casts Lightning Bolt at Bot3 on T4, and while the enchantment's trigger is on
+# the stack Bot2 pays {1} for Circle of Protection: Red and names Fiery Inscription (a red source). Its 2 damage to Bot2 is prevented
+# (Bot2 stays 20) while Bot3 still takes 2 (18) and then 3 from the Bolt (15): the shield is Bot2's alone and covers each source's
+# damage, so the enchantment's damage is damage (CR 120.3, 615.1).
+
+[Bot1 Deck]
+Black Lotus
+Fiery Inscription
+Mox Ruby
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Circle of Protection: Red
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fiery Inscription.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Circle of Protection: Red.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Circle of Protection: Red.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Choose(Fiery Inscription)
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 20
+? Bot3.Life = 18
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 15
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 15

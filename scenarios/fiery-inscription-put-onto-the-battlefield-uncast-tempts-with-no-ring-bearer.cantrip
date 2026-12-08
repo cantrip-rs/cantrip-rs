@@ -1,0 +1,37 @@
+# Fiery Inscription enters by Show and Tell without being cast: "When this enchantment enters, the Ring tempts you" still
+# triggers (RingTempted 1, the emblem exists) and, with no creature to choose, no Ring-bearer is chosen (ruling 2023-06-16:
+# the Ring tempts you even with no creature). The sorcery that put it there was cast before it was on the battlefield, so
+# its second ability does not trigger: Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Fiery Inscription
+Mountain x10
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Fiery Inscription)
+Bot2.Choose()
+? Bot1.Battlefield.Fiery Inscription.Types = Enchantment
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.RingTempted = 1
+? Bot1.Emblems = The Ring
+? Bot2.Life = 20
+
+[Expect]
+Bot1.RingTempted = 1
+Bot1.Emblems = The Ring
+Bot2.Life = 20
+Bot1.Battlefield.Fiery Inscription.Types = Enchantment
