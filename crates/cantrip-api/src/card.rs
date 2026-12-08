@@ -3987,6 +3987,23 @@ pub enum CostPayment {
 /// ("Players can't pay life to cast spells or to activate abilities that aren't mana abilities").
 pub type CostBan = fn(&dyn Query, &Asker, PlayerId, CostFor, CostPayment) -> bool;
 
+/// A static ability that lets a player pay life rather than pay the mana of a colored symbol in a cost (CR 601.2h, 118.3):
+/// K'rrik, Son of Yawgmoth's "For each {B} in a cost, you may pay 2 life rather than pay that mana". It reaches any cost the
+/// player pays - a spell's, an activated ability's (a mana ability's too), a special action's, one paid as a spell or ability
+/// resolves (K'rrik's rulings: "Any time you pay mana, that's a cost") - and changes only how a symbol is paid, never the
+/// cost or its mana value. It reaches each symbol of `color`, and a hybrid symbol with `color` for a half, chosen to be paid
+/// with that half (its ruling: "you choose how you'll pay it before you do so"); never generic mana, even one only mana of
+/// `color` may pay. `payer` says whom it is for: true for a player it lets pay so ("you": the source's controller, read as
+/// the life is paid, so a stolen source serves its new controller). Several such abilities give each symbol one choice,
+/// never two payments.
+#[derive(Clone, Copy)]
+pub struct LifeForSymbol {
+    pub color: Color,
+    /// The life paid for each symbol.
+    pub life: u8,
+    pub payer: fn(&dyn Query, &Asker, PlayerId) -> bool,
+}
+
 /// A static ability that says permanents can't be sacrificed (CR 101.2, 701.21a): true for a permanent on the battlefield that
 /// can't be, judged as it is now. It is the source's effect, no ability of the permanent, so one that loses its abilities is
 /// still under it: Assault Suit's "equipped creature ... can't be sacrificed", Garland, Royal Kidnapper's "creatures you
@@ -4868,6 +4885,10 @@ pub struct CardDef {
     /// 601.2h, 602.2b), while it is on the battlefield with its abilities: Yasharn, Implacable Earth's "players can't pay life
     /// or sacrifice nonland permanents to cast spells or activate abilities". See `CostBan`.
     pub cost_bans: &'static [CostBan],
+    /// Its static abilities that let a player pay life rather than the mana of a colored symbol in a cost (CR 601.2h), while
+    /// it is on the battlefield with its abilities: K'rrik, Son of Yawgmoth's "For each {B} in a cost, you may pay 2 life
+    /// rather than pay that mana". See `LifeForSymbol`.
+    pub life_for_symbols: &'static [LifeForSymbol],
     /// Its static abilities that say permanents can't be sacrificed (CR 101.2, 701.21a), while it is on the battlefield with
     /// its abilities: Assault Suit's "equipped creature ... can't be sacrificed". See `SacrificeBan`.
     pub sacrifice_bans: &'static [SacrificeBan],
@@ -5154,6 +5175,7 @@ impl CardDef {
         land_play_rules: &[],
         player_counter_bans: &[],
         cost_bans: &[],
+        life_for_symbols: &[],
         sacrifice_bans: &[],
         regeneration_bans: &[],
         face_up_bans: &[],

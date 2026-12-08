@@ -711,6 +711,33 @@ for a choice of colour pairs. The review of PR #564 saw it at its sharpest: Myst
 without {T} was offered with only a Swamp and the Gate on the battlefield, though nothing there could pay {W/U} - the
 unknown yield counted the filter as able to pay its own cost.
 
+A static ability that lets colored symbols be paid with life (K'rrik, Son of Yawgmoth's, `More::symbol_life`) is judged
+with the most life the player could pay for what the cost is for (a ban's included: none under Yasharn), unless a mana
+ability they could activate in the window may take a permanent off the battlefield or does more than its listing says
+(Phyrexian Altar, `SymbolBudget`'s `leaves`): then a ban or a life total that can't change (Platinum Emperion) is not
+counted, whether or not that permanent is what imposes it, and a cost payable only with that life is offered though the
+ban may stay (Yasharn with an Altar and nothing to sacrifice but other creatures). So is a cast or activation one of
+whose costs takes a permanent (`Available::covers_taking`), whichever permanent that is: the card's own additional, optional
+and kicker costs (Village Rites' sacrifice, `spell_takes_a_permanent`), the way it is cast by (Crabomination's emerge), an
+alternative cost or way another object gives or what a permission adds (web-slinging, Exploration Broodship; the cast's
+`taking`), an additional cost a static ability applies (Drought, `imposed_takes`), an ability's own cost and ways of paying
+it (`activation_takes_a_permanent`); and wherever some static ability applies an additional cost to mana abilities
+(`imposed_any`). And the choice of which symbols are paid
+with life is asked before every mana abilities' window with every symbol reached choosable, whatever life may be paid then
+(`announce_symbol_life`; its advice never counts more than may be paid then). Both are refused as the life is paid
+(`pay_mana_inner`'s `rest_payable`) and the action taken back whole, as
+`krrik-son-of-yawgmoth-pays-life-once-phyrexian-altar-sacrifices-its-own-platinum-emperion-in-the-mana-window` shows. The
+life is also judged beside, not
+after, the life the same cost's Phyrexian symbols and life parts take, so a cost whose life together exceeds the life
+total may be offered; and an activation's budget is the larger of a mana ability's and another ability's, so under Karn's
+Sylex an ability that isn't a mana ability may be offered with its {B} to be paid with life. Taking that life off first
+would under-offer instead: a Phyrexian symbol of another color paid with life may be the one better paid with mana. The
+payment itself is exact (`announce_symbol_life`). And a mana ability whose own mana cost has a symbol such an ability
+reaches (a {B}, a {W/B}) is not judged, as one with a Phyrexian or {2/W} symbol is not (`available_judged`): with it on the
+battlefield every cost counts as payable. Judging it exactly would mean the search spending life beside mana for each mana
+ability it activates, the life shared with the cost's own; today's filter lands that have such a cost (Fetid Heath, Graven
+Cairns, Twilight Mire, Sunken Ruins) already count every cost as payable for their unstated yield (above).
+
 **Scenarios.** None yet.
 
 ### KI-116: A resolution's "unless pays" question shows only the mana and life parts of its cost

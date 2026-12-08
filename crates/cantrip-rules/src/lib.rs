@@ -142,6 +142,8 @@ mod paid_alternative_tests;
 #[cfg(test)]
 mod phyrexian_life_tests;
 #[cfg(test)]
+mod symbol_life_tests;
+#[cfg(test)]
 mod compleated_tests;
 #[cfg(test)]
 mod hybrid_phyrexian_tests;

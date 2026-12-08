@@ -237,7 +237,10 @@ pub fn label_text_in(table: &'static CardTable, label: &Label) -> Cow<'static, s
         // An order of the cost reductions, by what it leaves to pay (CR 601.2f).
         Label::ReductionOrder(total, false) => Cow::Owned(format!("Apply the cost reductions so {total} is left to pay")),
         Label::ReductionOrder(total, true) => Cow::Owned(format!("Apply the cost reductions so {total} is left to pay before emerge's sacrifice")),
-        _ => Cow::Borrowed(printed_label_text_in(table, label)),
+        // A symbol paid with life rather than its mana, as a static ability lets its payer (CR 601.2h: K'rrik's).
+        Label::PayLifeFor(a, b, life) if a == b => Cow::Owned(format!("Pay {life} life for {{{}}}", a.symbol())),
+        Label::PayLifeFor(a, b, life) => Cow::Owned(format!("Pay {life} life for {{{}/{}}}", a.symbol(), b.symbol())),
+        _ =>Cow::Borrowed(printed_label_text_in(table, label)),
     }
 }
 
@@ -283,6 +286,8 @@ fn printed_label_text_in(table: &'static CardTable, label: &Label) -> &'static s
         Label::PayLifeHybrid(Color::Green, Color::White) => "Pay 2 life for {G/W/P}",
         Label::PayLifeHybrid(Color::Green, Color::Blue) => "Pay 2 life for {G/U/P}",
         Label::PayLifeHybrid(..) => "Pay 2 life for the hybrid Phyrexian symbol",
+        // Worded with its symbol and its life (`label_text_in`).
+        Label::PayLifeFor(..) => "Pay life for the symbol",
         Label::PayGeneric(Color::White) => "Pay {2} for {2/W}",
         Label::PayGeneric(Color::Blue) => "Pay {2} for {2/U}",
         Label::PayGeneric(Color::Black) => "Pay {2} for {2/B}",

@@ -810,6 +810,22 @@ fn modes_detail(game: &Game, modes: &[Label], faces: bool) -> (String, bool) {
             _ => ("Each one not chosen is paid with mana of its color, a hybrid one with mana of either of its colors".into(), false),
         };
     }
+    // The symbols paid with life rather than mana, as a static ability lets the payer (CR 601.2h: K'rrik's): what is not
+    // chosen is paid with mana - a hybrid one's with mana of either of its halves.
+    if let Some(first) = modes.first()
+        && modes.iter().all(|l| matches!(l, Label::PayLifeFor(..)))
+    {
+        return match *first {
+            Label::PayLifeFor(a, b, _) if modes.iter().all(|l| matches!(l, Label::PayLifeFor(x, y, _) if (*x, *y) == (a, b))) => {
+                if a == b {
+                    (format!("Each one not chosen is paid with {{{}}}", a.symbol()), false)
+                } else {
+                    (format!("Each one not chosen is paid with {{{}}} or {{{}}}", a.symbol(), b.symbol()), false)
+                }
+            }
+            _ => ("Each one not chosen is paid with mana".into(), false),
+        };
+    }
     match modal_of(game, modes) {
         Some(modal) => {
             if let Some(escalate) = modal.escalate {
@@ -2057,6 +2073,29 @@ mod tests {
         let owed = remaining_hybrid(&mana("{G/U/P}"));
         assert_eq!(owed.len(), 1);
         assert_eq!((owed[0].colors.len(), owed[0].life_cost), (2, 2));
+    }
+
+    /// The symbols a static ability lets be paid with life rather than mana (CR 601.2h: K'rrik, Son of Yawgmoth's) are no
+    /// Phyrexian symbols: the announcement is worded for the symbols and the life each asks, and what is not chosen is paid
+    /// with mana - a hybrid one's with either half.
+    #[test]
+    fn symbols_paid_with_life_by_a_static_ability_are_not_called_phyrexian() {
+        static SPELL: CardDef = CardDef { name: "Black spell", cost: mana("{1}{B}{B/R}"), has_cost: true, ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&SPELL])));
+        let mut game = Game::new(cards, &Setup { decks: vec![Vec::new(), Vec::new()], ..Setup::default() });
+        let source = game.state.push_obj(Obj::new(cards.id_of(&SPELL), PlayerId(0), Zone::hand(PlayerId(0))));
+        game.state.zone_push(Zone::hand(PlayerId(0)), source);
+        let b = Label::PayLifeFor(Mana::B, Mana::B, 2);
+        let br = Label::PayLifeFor(Mana::B, Mana::R, 2);
+        assert_eq!(phyrexian_heading(&game, source, &[b.clone(), b.clone()]).as_deref(), Some("Black spell: choose which {B} to pay with 2 life"));
+        assert_eq!(modes_detail(&game, &[b.clone(), b.clone()], false).0, "Each one not chosen is paid with {B}");
+        assert_eq!(phyrexian_heading(&game, source, &[br.clone()]).as_deref(), Some("Black spell: choose which {B/R} to pay with 2 life"));
+        assert_eq!(modes_detail(&game, &[br.clone()], false).0, "Each one not chosen is paid with {B} or {R}");
+        let mixed = [b.clone(), br.clone()];
+        assert_eq!(phyrexian_heading(&game, source, &mixed).as_deref(), Some("Black spell: choose which symbols to pay with 2 life each"));
+        assert_eq!(modes_detail(&game, &mixed, false).0, "Each one not chosen is paid with mana");
+        assert_eq!(label_text_in(game.cards, &b), "Pay 2 life for {B}");
+        assert_eq!(label_text_in(game.cards, &br), "Pay 2 life for {B/R}");
     }
 
     #[test]
@@ -3698,15 +3737,32 @@ mod tests {
     }
 }
 
+/// The announcement of which symbols a static ability lets be paid with life rather than mana are paid so (CR 601.2h:
+/// K'rrik, Son of Yawgmoth's "For each {B} in a cost"), worded for those symbols and the life each asks - no Phyrexian ones.
+/// Otherwise:
 /// The announcement of how Phyrexian symbols are paid (CR 107.4f, 601.2b, 118.13): which of them are paid with 2 life, the
 /// rest with mana. Worded for the symbols alone, since the cost may be a spell's, an ability's, one paid as either resolves or
 /// a cost to attack (Norn's Annex), where "an additional cost" of the source would not be true.
 fn phyrexian_heading(game: &Game, source: ObjectId, modes: &[Label]) -> Option<String> {
     let first = modes.first()?;
+    let name = game.name(source);
+    // Symbols a static ability lets be paid with life rather than mana (CR 601.2h: K'rrik's): no Phyrexian symbols, so worded
+    // for the symbols and the life they ask.
+    if let Label::PayLifeFor(a, b, life) = *first
+        && modes.iter().all(|l| matches!(l, Label::PayLifeFor(..)))
+    {
+        let alike = modes.iter().all(|l| *l == *first);
+        let symbol = if a == b { format!("{{{}}}", a.symbol()) } else { format!("{{{}/{}}}", a.symbol(), b.symbol()) };
+        let same_life = modes.iter().all(|l| matches!(l, Label::PayLifeFor(_, _, n) if *n == life));
+        return Some(match (alike, same_life) {
+            (true, _) => format!("{name}: choose which {symbol} to pay with {life} life"),
+            (false, true) => format!("{name}: choose which symbols to pay with {life} life each"),
+            (false, false) => format!("{name}: choose which symbols to pay with life"),
+        });
+    }
     if !modes.iter().all(|l| matches!(l, Label::PayLife(_) | Label::PayLifeHybrid(..))) {
         return None;
     }
-    let name = game.name(source);
     let symbols = match first {
         _ if modes.iter().any(|l| l != first) => "Phyrexian symbols".into(),
         Label::PayLife(color) => format!("{{{}/P}}", color.symbol()),

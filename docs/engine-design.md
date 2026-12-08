@@ -2788,6 +2788,32 @@ permanents a sacrifice may take (`pays_permanents`, `variable_candidates`), "sac
 can be paid only that way can't be paid, so the spell or ability isn't offered; one with another way (a land for "sacrifice a
 permanent", a Phyrexian symbol's color) is paid that way. 0 life can always be paid (CR 119.4b). What a resolving spell or ability
 has a player pay (CR 118.12: `may_pay`), and a special action's cost (CR 116.2), are paid for none of these, and pass `None`.
+
+A static ability may let a player pay life rather than the mana of a colored symbol in any cost they pay (CR 601.2h:
+`CardDef::life_for_symbols`, a `LifeForSymbol` of a color, the life per symbol and whom it serves; K'rrik, Son of Yawgmoth's "For
+each {B} in a cost, you may pay 2 life rather than pay that mana", gathered by `static_rules::symbol_life`). It changes how a
+symbol is paid, never the cost or its mana value: once a cast's, an activation's (a mana ability's too), a cost to attack's or a
+special action's total is locked in - after every increase and reduction - and before its mana abilities' window, or as a
+resolution's cost is paid (`pay_announced`), `announce_symbol_life` asks which of the symbols it reaches (each colored symbol of
+that color, and each hybrid symbol with such a half, paid so as that half; never generic mana) are paid with life, a choice of
+modes like the Phyrexian one (`Label::PayLifeFor`), takes them out of the mana owed and carries them in `Helpers::symbol_life`.
+`pay_mana_inner` pays their life with the mana, only while the abilities still let it (`SymbolLife::life_of`): a source
+sacrificed for mana in the window, or by another part of the cost paid first (the mana step's footprint holds the sources, so
+`order_matters` asks the order), leaves the payment refused and taken back. Before a window every symbol reached may be chosen,
+whatever life may be paid then: the window may change that (a life gain, Phyrexian Altar sacrificing the player's Platinum
+Emperion), and the payment judges it, so the choice is capped by the life that may be paid only where no window follows (a
+resolution's cost). Several such abilities give a symbol one choice. The
+advice counts it (`More::symbol_life`, kept off `Available`'s inline layout; `symbols_paid_with_life`; the resolution's offer to pay),
+on the cost's own symbols before mana spent as though it were mana of any color turns them generic (`Available::covers_viewed`,
+`can_afford_as`: every offer passes its view in, never a viewed cost), and not counting a ban on paying life where a mana ability
+may take a permanent off the battlefield first (`SymbolBudget`'s `leaves`) or the cost itself takes one, paid before the life in
+the order its payer chooses (`Available::covers_taking`; `life_footprint` makes the order theirs). What the cast or activation
+takes is read wherever its cost comes from - the card's own additional, optional and kicker costs (`spell_takes_a_permanent`),
+the way it is cast by and an alternative cost, way or permission another object gives (`taking`, passed by the offer that
+knows it), an additional cost a static ability applies (`imposed_takes`), an ability's own and its ways of paying
+(`activation_takes`) - and only where a symbol may be paid with life, so an ordinary offer asks none of it. It is not Phyrexian life:
+compleated's `Event::PaidPhyrexianLife` never counts it (Vraska, Betrayal's Sting's ruling).
+
 A permanent that "can't be sacrificed" (CR 101.2, 701.21a) can't be sacrificed by anything: it has the ability
 (`Keyword::CantBeSacrificed`, printed or granted, so "loses all abilities" ends it), a resolved effect says so
 (`EffectKind::CantBeSacrificed`, which outlasts its abilities), or another permanent's static ability does

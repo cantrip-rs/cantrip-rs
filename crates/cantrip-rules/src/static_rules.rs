@@ -1380,6 +1380,100 @@ pub fn player_counters_banned(q: &dyn Query, cards: &'static CardTable, player: 
     any_static(q, cards, |d| d.player_counter_bans, |rule, asker| rule(q, asker, player, kind))
 }
 
+/// The life a static ability lets a player pay rather than the mana of each colored symbol in a cost (CR 601.2h,
+/// `CardDef::life_for_symbols`: K'rrik, Son of Yawgmoth's 2 life for each {B}), by color in WUBRG order: 0 where no ability
+/// lets them. Several abilities for one color give a symbol one choice, the least life any of them asks, never two payments.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct SymbolLife(pub [u8; 5]);
+
+impl SymbolLife {
+    pub const NONE: SymbolLife = SymbolLife([0; 5]);
+
+    pub fn is_none(&self) -> bool {
+        self.0 == [0; 5]
+    }
+
+    /// The life a symbol of `mana` may be paid with: none for {C} (no color, CR 105.1) or a color no ability reaches.
+    pub fn of(&self, mana: Mana) -> Option<u8> {
+        mana.color().map(|c| self.0[c as usize]).filter(|&n| n > 0)
+    }
+
+    /// The life the symbol paid with either of `a` and `b` (the colored symbol {a} where they are alike, a hybrid one
+    /// otherwise) may be paid with: as the half a rule reaches, the least where both are (CR 601.2h).
+    pub fn of_symbol(&self, (a, b): (Mana, Mana)) -> Option<u8> {
+        match (self.of(a), self.of(b)) {
+            (Some(x), Some(y)) => Some(x.min(y)),
+            (x, y) => x.or(y),
+        }
+    }
+
+    /// Whether some symbol of `cost` may be paid with life: a colored one, a hybrid one with a half, or a monocolored hybrid one
+    /// still to be announced (a {2/B}, which may be announced as {B}), of a color reached. Generic mana never is (K'rrik's
+    /// ruling), nor {C}, {S} or {X}.
+    pub fn reaches(&self, cost: &ManaCost) -> bool {
+        !self.is_none()
+            && (Mana::ALL.iter().any(|&m| cost.symbols[m as usize] > 0 && self.of(m).is_some())
+                || cost.hybrid.iter().any(|pair| self.of_symbol(pair).is_some())
+                || (0..5).any(|c| cost.twobrid[c] > 0 && self.0[c] > 0))
+    }
+
+    /// The most life the symbols of `cost` could be paid with: every symbol a rule reaches paid so.
+    pub fn most(&self, cost: &ManaCost) -> u64 {
+        if self.is_none() {
+            return 0;
+        }
+        let colored: u64 = Mana::ALL.iter().filter_map(|&m| self.of(m).map(|life| u64::from(cost.symbols[m as usize]) * u64::from(life))).sum();
+        let twobrid: u64 = (0..5).map(|c| u64::from(cost.twobrid[c]) * u64::from(self.0[c])).sum();
+        colored + twobrid + cost.hybrid.kinds().filter_map(|(pair, n)| self.of_symbol(pair).map(|life| u64::from(n) * u64::from(life))).sum::<u64>()
+    }
+
+    /// The life `symbols` - the symbols chosen to be paid with life, as a cost - come to under these rules: `None` where one
+    /// of them may no longer be paid so.
+    pub fn life_of(&self, symbols: &ManaCost) -> Option<u32> {
+        let mut life = 0u32;
+        for m in Mana::ALL {
+            let n = symbols.symbols[m as usize];
+            if n > 0 {
+                life += n * u32::from(self.of(m)?);
+            }
+        }
+        for (pair, n) in symbols.hybrid.kinds() {
+            life += n * u32::from(self.of_symbol(pair)?);
+        }
+        Some(life)
+    }
+}
+
+/// What the static abilities on the battlefield let `player` pay with life rather than the mana of a colored symbol
+/// (`SymbolLife`, `CardDef::life_for_symbols`), asked as the symbols are announced and again as the life is paid: each
+/// ability whose `payer` says `player`, of a permanent that has not lost its abilities (CR 613.1f). One table lookup per
+/// permanent where none has such an ability.
+pub fn symbol_life(cx: &Cx, player: PlayerId) -> SymbolLife {
+    let mut out = SymbolLife::NONE;
+    for (id, controller, def, by) in sources(cx, |d| !d.life_for_symbols.is_empty()) {
+        let asker = Asker { instance: None, source: id, controller, by, spell: false };
+        for rule in def.life_for_symbols.iter().filter(|r| r.life > 0 && (r.payer)(cx, &asker, player)) {
+            let at = &mut out.0[rule.color as usize];
+            *at = if *at == 0 { rule.life } else { (*at).min(rule.life) };
+        }
+    }
+    out
+}
+
+/// The permanents whose static abilities let `player` pay life rather than the mana of a colored symbol (`symbol_life`): what
+/// a payment that pays some symbol so needs to stay where it is until that symbol is paid, for the order of a payment's steps
+/// (CR 601.2h, `actions::order_matters`).
+pub fn symbol_life_sources(cx: &Cx, player: PlayerId) -> Vec<ObjectId> {
+    let mut out: Vec<ObjectId> = Vec::new();
+    for (id, controller, def, by) in sources(cx, |d| !d.life_for_symbols.is_empty()) {
+        let asker = Asker { instance: None, source: id, controller, by, spell: false };
+        if def.life_for_symbols.iter().any(|r| r.life > 0 && (r.payer)(cx, &asker, player)) && !out.contains(&id) {
+            out.push(id);
+        }
+    }
+    out
+}
+
 /// Whether a static ability forbids `player` to make `payment` for a cost paid for `paid_for` (CR 101.2, 118.3, 601.2h,
 /// 602.2b, `CardDef::cost_bans`): Yasharn, Implacable Earth's "players can't pay life or sacrifice nonland permanents to cast
 /// spells or activate abilities". Asked of life, sacrifice and beam-up payments as a spell is cast or an ability activated.
