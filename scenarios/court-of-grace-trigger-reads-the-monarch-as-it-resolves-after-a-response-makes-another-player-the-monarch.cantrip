@@ -1,0 +1,66 @@
+# Court of Grace's "If you're the monarch" is read as the ability resolves, not as it triggers (CR 603.4: it is no intervening "if").
+# Bot1 casts Court on turn 1 and is the monarch. On turn 3 its upkeep trigger is on the stack when Bot2, whose Leyline of
+# Anticipation began on the battlefield (flash for its spells), casts Palace Jailer in response (Black Lotus for {2}{W}{W}) and becomes
+# the monarch. The Jailer's exile trigger has no creature of Bot1's to target and is removed (CR 603.3d). Bot1 is no longer the monarch
+# as the Court's trigger resolves, so it makes the 1/1 Spirit, not the 4/4 Angel.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Court of Grace
+Plains x4
+Plains x25
+
+[Bot2 Deck]
+Leyline of Anticipation
+Black Lotus
+Mox Pearl
+Palace Jailer
+Plains x4
+Plains x25
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Court of Grace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Palace Jailer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Triggers(exile target; become the monarch)
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Monarch = Bot2
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Angel Token = (absent)
+Bot2.Battlefield.Palace Jailer.Power = 2

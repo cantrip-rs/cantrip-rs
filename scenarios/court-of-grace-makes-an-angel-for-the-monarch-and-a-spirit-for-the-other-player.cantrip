@@ -1,0 +1,94 @@
+# Court of Grace {2}{W}{W}, an Enchantment with no other type. Bot1 casts it on turn 1 off Black Lotus (WWW) and Mox Pearl (W), paying
+# exactly {2}{W}{W} (mana value 4, CR 202.3) and, when it enters, becomes the monarch (CR 725.1). It cannot be cast on Bot2's turn 2
+# (an enchantment has no flash) though Bot1 then has the mana. Bot2 casts its own Court on turn 2 and becomes the monarch instead.
+# Turn 3: Bot1's upkeep trigger makes a 1/1 white Spirit with flying (Bot1 is not the monarch), and nothing else. Turn 4: Bot2's
+# upkeep makes a 4/4 white Angel with flying and no vigilance instead of the Spirit (CR 725.1, 603.4: "if you're the monarch" is
+# read as the ability resolves).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Pearl
+Court of Grace
+Court of Grace
+Plains
+Plains x25
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Court of Grace
+Plains x4
+Plains x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Court of Grace.Cast
+? Stack.Court of Grace.ManaValue = 4
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Court of Grace.Types = Enchantment
+? Bot1.Battlefield.Court of Grace.Subtypes = (absent)
+? Bot1.Battlefield.Court of Grace.Supertypes = (absent)
+? Bot1.Battlefield.Court of Grace.Colors = White
+? Bot1.Battlefield.Court of Grace.Power = (absent)
+Bot1.Pass
+Bot2.Pass
+? Monarch = Bot1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Court of Grace.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Monarch = Bot2
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Court of Grace.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Power = 1
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Angel Token.Power = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Monarch = Bot2
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Colors = White
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Battlefield.Angel Token = (absent)
+Bot2.Battlefield.Angel Token.Power = 4
+Bot2.Battlefield.Angel Token.Toughness = 4
+Bot2.Battlefield.Angel Token.Colors = White
+Bot2.Battlefield.Angel Token.Keywords = Flying
+Bot2.Battlefield.Spirit Token = (absent)
