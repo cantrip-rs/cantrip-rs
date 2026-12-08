@@ -1,0 +1,80 @@
+# Broodcaller Scourge (5/7 flier) hits Bot2 alone on turn 5 for 5. Its trigger offers permanent cards of the hand with mana
+# value at most that damage (CR 603.2c, 110.4a): Stone Golem (5, exactly the limit) is put onto the battlefield; Phyrexian
+# Hulk (6, one past) and Lightning Bolt (not a permanent card) are refused. Bot2's own hand holds a Stone Golem that stays
+# put ("from your hand"). Flying (CR 702.9b): Bot2's Grizzly Bears may not block it. On turn 7 it hits again (5 more) and Bot1 declines ("may"): Hulk and Bolt stay in hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Forest
+Broodcaller Scourge
+Phyrexian Hulk
+Stone Golem
+Forest
+Lightning Bolt
+Forest x12
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Grizzly Bears
+Stone Golem
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Broodcaller Scourge.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Broodcaller Scourge > Bot2)
+! Bot2.Block(Grizzly Bears > Broodcaller Scourge)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Phyrexian Hulk)
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Stone Golem)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Battlefield.Stone Golem.Types = Artifact; Creature
+? Bot1.Battlefield.Stone Golem.Tapped = false
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Broodcaller Scourge > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T7 Bot1.Main2]
+? Bot2.Life = 10
+
+[Expect]
+Bot1.Battlefield.Broodcaller Scourge.Types = Creature
+Bot1.Battlefield.Broodcaller Scourge.Subtypes = Dragon
+Bot1.Battlefield.Broodcaller Scourge.Supertypes = (absent)
+Bot1.Battlefield.Broodcaller Scourge.Power = 5
+Bot1.Battlefield.Broodcaller Scourge.Toughness = 7
+Bot1.Battlefield.Broodcaller Scourge.Keywords = Flying
+Bot1.Battlefield.Stone Golem.Power = 4
+Bot1.Hand = Forest; Lightning Bolt; Phyrexian Hulk
+Bot2.Life = 10
+Bot2.Battlefield = Grizzly Bears; Island; Mox Emerald
+Bot1.Battlefield = Broodcaller Scourge; Forest; Forest; Mox Jet; Mox Pearl; Stone Golem

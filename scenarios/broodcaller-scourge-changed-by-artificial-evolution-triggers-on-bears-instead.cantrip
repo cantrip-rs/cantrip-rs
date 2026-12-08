@@ -1,0 +1,55 @@
+# "One or more Dragons you control" is a word of Scourge's text (CR 612.2): Artificial Evolution replaces Dragon with Bear in it,
+# so Grizzly Bears (2 damage) hitting Bot2 triggers it, and Bot1 puts Bronze Sable (mana value 2, the damage) onto the
+# battlefield. Read as the printed Dragon, the Bears would trigger nothing and Bronze Sable would stay in hand.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Sapphire
+Black Lotus
+Broodcaller Scourge
+Grizzly Bears
+Artificial Evolution
+Forest
+Bronze Sable
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Broodcaller Scourge.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Broodcaller Scourge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Bear)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bronze Sable)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Battlefield = Bronze Sable; Broodcaller Scourge; Forest; Forest; Grizzly Bears; Mox Jet; Mox Sapphire

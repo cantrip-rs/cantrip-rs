@@ -1,0 +1,71 @@
+# Broodcaller Scourge in a three-player game. Turn 4: seven mana with one green source ({5} payable, one {G} short) can't
+# cast it. Turn 10: the Scourge (5) hits Bot2 and Dragon Engine (1) hits Bot3 in the same combat damage step: "one or more
+# Dragons you control deal combat damage to a player" is one trigger for each player damaged, each for "that damage", the
+# damage dealt to that player (CR 603.2c). Bot3's trigger (1) offers neither Stone Golem (5) nor Phyrexian Hulk (6), and is
+# asked all the same, nothing in the hand eligible (CR 400.2); Bot2's (5) refuses the Hulk (6, which the 6 of both players
+# would allow) and puts Stone Golem. (Bot1's turns are 1, 4, 7 and 10; the first player draws on turn 1, CR 103.8a.)
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Sol Ring
+Dragon Engine
+Broodcaller Scourge
+Island
+Forest
+Stone Golem
+Phyrexian Hulk
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Broodcaller Scourge.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Broodcaller Scourge.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T10 Bot1.DeclareAttackers]
+Bot1.Attack(Broodcaller Scourge > Bot2; Dragon Engine > Bot3)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Stone Golem)
+! Bot1.Choose(Phyrexian Hulk)
+Bot1.Choose()
+! Bot1.Choose(Phyrexian Hulk)
+Bot1.Choose(Stone Golem)
+[T10 Bot1.Main2]
+? Bot2.Life = 15
+? Bot3.Life = 19
+
+[Expect]
+Bot1.Hand = Phyrexian Hulk
+Bot1.Battlefield.Stone Golem.Power = 4

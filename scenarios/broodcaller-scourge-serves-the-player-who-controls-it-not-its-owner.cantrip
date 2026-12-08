@@ -1,0 +1,67 @@
+# Bot2 steals Broodcaller Scourge with Act of Treason on turn 4 (Bot1 cast it on turn 3) and attacks Bot1 with it and a Memnite:
+# "you" is its controller, Bot2, not its owner (CR 109.5). The trigger is for the Dragon's 5 damage alone (Memnite is no
+# Dragon): Bot2 puts Stone Golem from Bot2's hand (mana value 5, the limit) onto the battlefield and is refused Phyrexian Hulk
+# (6, which the 6 damage of both would allow). Bot1's own hand (Phyrexian Hulk) is not touched, and Bot1, who owns the Dragon,
+# gets nothing. Bot1: 20 - 6 = 14.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Black Lotus
+Broodcaller Scourge
+Phyrexian Hulk
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Act of Treason
+Stone Golem
+Phyrexian Hulk
+Memnite
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Broodcaller Scourge.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Act of Treason.Cast(Broodcaller Scourge)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Broodcaller Scourge > Bot1; Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Phyrexian Hulk)
+Bot2.Choose(Stone Golem)
+[T4 Bot2.Main2]
+? Bot1.Life = 14
+
+[Expect]
+Bot2.Battlefield.Stone Golem.Power = 4
+Bot1.Hand = Forest; Phyrexian Hulk
+Bot1.Battlefield.Count = 4

@@ -1,0 +1,89 @@
+# Two things that are not "Dragons you control deal combat damage to a player". Turn 4: Bot2's own Dragon Engine hits Bot1
+# for 1; Bot1's Scourge is on the battlefield but the Dragon is not Bot1's, so nothing triggers and Ornithopter (mana value
+# 0, which a trigger of 1 damage would offer) stays in hand. Turn 5: Scourge attacks Bot2's Kiora (5 damage to a planeswalker,
+# not to a player) while Dragon Engine attacks Bot2: the trigger is for the 1 damage to the player alone, so Phyrexian Hulk
+# (mana value 6, which 6 damage would allow) is refused and Ornithopter (0) is put. Kiora ends at 7 - 5 = 2 loyalty, Bot2 at 19.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Black Lotus
+Dragon Engine
+Broodcaller Scourge
+Ornithopter
+Forest
+Phyrexian Hulk
+Forest x12
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Dragon Engine
+Kiora, Behemoth Beckoner
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Engine.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Broodcaller Scourge.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kiora, Behemoth Beckoner.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dragon Engine > Bot1)
+[T4 Bot2.CombatDamage]
+? Bot1.Life = 19
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Stack.Count = 0
+? Bot1.Battlefield.Count = 6
+? Bot1.Hand.Ornithopter.Power = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Broodcaller Scourge > Kiora, Behemoth Beckoner; Dragon Engine > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Phyrexian Hulk)
+Bot1.Choose(Ornithopter)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+? Bot2.Battlefield.Kiora, Behemoth Beckoner.Counters.Loyalty = 2
+
+[Expect]
+Bot1.Hand = Phyrexian Hulk
+Bot1.Battlefield = Broodcaller Scourge; Dragon Engine; Forest; Forest; Mox Jet; Mox Pearl; Ornithopter

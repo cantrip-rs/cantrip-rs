@@ -1,0 +1,55 @@
+# Broodcaller Scourge (5 power) and Dragon Engine (a 1/3 artifact Dragon) attack Bot2 together on turn 5: "one or more
+# Dragons you control deal combat damage to a player" is one batch to that player, so one trigger for 5 + 1 = 6 damage
+# (CR 603.2c). Phyrexian Hulk (mana value 6, exactly the limit) is put onto the battlefield; Hexplate Golem (7, one past) is
+# refused. Bot2: 20 - 6 = 14.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Jet
+Black Lotus
+Dragon Engine
+Broodcaller Scourge
+Phyrexian Hulk
+Forest
+Hexplate Golem
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Engine.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Broodcaller Scourge.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Broodcaller Scourge > Bot2; Dragon Engine > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hexplate Golem)
+Bot1.Choose(Phyrexian Hulk)
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield.Phyrexian Hulk.Power = 5
+
+[Expect]
+Bot1.Hand = Hexplate Golem
+Bot1.Battlefield = Broodcaller Scourge; Dragon Engine; Forest; Forest; Mox Jet; Mox Pearl; Phyrexian Hulk
