@@ -1,0 +1,53 @@
+# Two Strength of Wills on one Grizzly Bears give it two instances of "Whenever this creature is dealt damage, put that many
+# +1/+1 counters on it." Each instance functions independently (CR 113.2c): Lightning Bolt's 3 damage triggers both, two
+# triggers on the stack at once, each putting three counters (the first to resolve leaves a 5/5), 6 in all. Damage an "is
+# dealt damage" ability's creature is dealt at once is added up into one triggering of that ability (CR 603.2c), never into
+# one triggering of the two abilities.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Strength of Will
+Strength of Will
+Lightning Bolt
+Forest x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Strength of Will.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Strength of Will.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Grizzly Bears; Grizzly Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Grizzly Bears.Power = 8
+Bot1.Battlefield.Grizzly Bears.Damage = 3

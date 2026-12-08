@@ -1,0 +1,86 @@
+# Lazav, the Multifarious becomes a copy of Morbid Opportunist ("This ability triggers only once each turn"), draws when a
+# creature dies, then becomes a copy of it again the same turn. Lazav's ruling: "If the copied card has an ability that can be
+# activated only once each turn, copying that card a second time will allow you to activate the new instance of that
+# ability." The triggered ability the second copy effect gives is a new instance too (CR 113.2c), and triggers again when
+# another creature dies.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Lazav, the Multifarious
+Black Lotus
+Memnite
+Morbid Opportunist
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Memnite
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lazav, the Multifarious.Cast
+Bot1.Pass
+Bot1.Arrange(| Morbid Opportunist)
+? Bot1.Graveyard = Morbid Opportunist
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lazav, the Multifarious.Activate(X: 3)
+Bot1.Target(Bot1.Graveyard.Morbid Opportunist)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lazav, the Multifarious.Subtypes = Human; Rogue
+Bot1.Pass
+# Bot1's Memnite dies: the first copy's ability triggers, and Lazav draws.
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+# Lazav becomes a copy of Morbid Opportunist again: a new instance of the ability.
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Lazav, the Multifarious.Activate(X: 3)
+Bot1.Target(Bot1.Graveyard.Morbid Opportunist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+# Bot2's Memnite dies: the new instance triggers, though the first triggered this turn.
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand.Count = 2

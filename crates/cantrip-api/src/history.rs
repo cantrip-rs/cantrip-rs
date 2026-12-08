@@ -648,18 +648,32 @@ impl<'a> History<'a> {
             .count()
     }
 
-    /// How many times this ability of this object has triggered this turn (CR 603.2h).
-    pub fn triggerings(&self, source: ObjectId, ability: AbilityRef) -> usize {
-        self.this_turn()
-            .iter()
-            .filter(|r| matches!(r.event, Event::Triggered { source: s, ability: a } if s == source && a == ability))
-            .count()
+    /// How many times this ability of this object has triggered this turn ("This ability triggers only N times each turn"):
+    /// the instance of it `instance` names (`PendingTrigger::instance`), each instance an ability of its own (CR 113.2c).
+    pub fn triggerings(&self, source: ObjectId, ability: AbilityRef, instance: Acquired) -> usize {
+        Self::triggered_in(self.this_turn(), source, ability, instance).count()
     }
 
-    /// Whether this ability of this object has triggered at any time since the object came to exist: a new object has a
-    /// history of its own (CR 400.7), so its id has no earlier triggerings. "This ability triggers only once."
-    pub fn has_triggered(&self, source: ObjectId, ability: AbilityRef) -> bool {
-        self.records.iter().any(|r| matches!(r.event, Event::Triggered { source: s, ability: a } if s == source && a == ability))
+    /// Whether this ability of this object, the instance `instance` names, has triggered at any time since the object came
+    /// to exist: a new object has a history of its own (CR 400.7), so its id has no earlier triggerings. "This ability
+    /// triggers only once."
+    pub fn has_triggered(&self, source: ObjectId, ability: AbilityRef, instance: Acquired) -> bool {
+        Self::triggered_in(self.records, source, ability, instance).next().is_some()
+    }
+
+    /// The `Triggered` records of `records` for this instance of this ability of this object: the `TriggeredAs` record after
+    /// one names its instance, and one with none is of the object's own printed text (`Acquired::OWN`).
+    fn triggered_in(records: &'a [Record], source: ObjectId, ability: AbilityRef, instance: Acquired) -> impl Iterator<Item = ()> + 'a {
+        records.iter().enumerate().filter_map(move |(at, r)| match r.event {
+            Event::Triggered { source: s, ability: a } if s == source && a == ability => {
+                let of = match records.get(at + 1).map(|n| n.event) {
+                    Some(Event::TriggeredAs { acquired }) => acquired,
+                    _ => Acquired::OWN,
+                };
+                (of == instance).then_some(())
+            }
+            _ => None,
+        })
     }
 
     /// Whether `player` has done this turn what this ability of this object says may be done only once each turn (CR
@@ -823,5 +837,58 @@ mod receipt_arena_tests {
         let history = History::with_receipts(&records, 1, &details);
         assert_eq!(history.spell_cost_objects(ObjectId(1), CostOrigin::AdditionalChoice(700), 900, CostPart::Discard(1000)).collect::<Vec<_>>(), vec![ObjectId(2)]);
         assert_eq!(history.spell_cost_objects(ObjectId(1), CostOrigin::AdditionalChoice(700), 900, CostPart::Discard(1001)).count(), 0);
+    }
+}
+
+#[cfg(test)]
+mod triggering_instance_tests {
+    use super::*;
+    use cantrip_state::{CardId, ObjectId, PlayerId, Step};
+
+    fn record(serial: u32, turn: u32, event: Event) -> Record {
+        Record { serial, turn, step: Step::PrecombatMain, active: PlayerId(0), cause: Cause::Rules, event }
+    }
+
+    fn grant(stamp: u32) -> Acquired {
+        Acquired { by: AcquiredBy::Grant, stamp, part: 0, lent: Lent::NONE }
+    }
+
+    fn copy(stamp: u32) -> Acquired {
+        Acquired { by: AcquiredBy::Copy, stamp, part: 0, lent: Lent::NONE }
+    }
+
+    /// Each instance of an ability on one object is counted on its own (CR 113.2c): its own printed text's, each copy
+    /// effect's (Lazav, the Multifarious's ruling: copying a card a second time gives a new instance), and each grant's by
+    /// the granting effect.
+    #[test]
+    fn triggerings_are_counted_for_each_instance_of_the_ability() {
+        let (source, ability) = (ObjectId(7), AbilityRef { card: CardId(3), index: 128 });
+        let triggered = Event::Triggered { source, ability };
+        let records = [
+            record(0, 1, triggered),
+            record(1, 2, triggered),
+            record(2, 2, Event::TriggeredAs { acquired: grant(40) }),
+            record(3, 2, triggered),
+            record(4, 2, Event::TriggeredAs { acquired: grant(40) }),
+            record(5, 2, triggered),
+            record(6, 2, triggered),
+            record(7, 2, Event::TriggeredAs { acquired: grant(41) }),
+            record(8, 2, triggered),
+            record(9, 2, Event::TriggeredAs { acquired: copy(9) }),
+        ];
+        let history = History::new(&records, 2);
+        // The turn-1 triggering is not this turn's.
+        assert_eq!(history.triggerings(source, ability, Acquired::OWN), 1);
+        assert_eq!(history.triggerings(source, ability, grant(40)), 2);
+        assert_eq!(history.triggerings(source, ability, grant(41)), 1);
+        assert_eq!(history.triggerings(source, ability, grant(42)), 0);
+        // A copy effect's instance is neither the printed one's nor the next copy effect's.
+        assert_eq!(history.triggerings(source, ability, copy(9)), 1);
+        assert_eq!(history.triggerings(source, ability, copy(12)), 0);
+        assert_eq!(history.triggerings(ObjectId(8), ability, grant(40)), 0);
+        // "Triggers only once": any turn, by instance.
+        assert!(History::new(&records[..1], 2).has_triggered(source, ability, Acquired::OWN));
+        assert!(!History::new(&records[..1], 2).has_triggered(source, ability, grant(40)));
+        assert!(history.has_triggered(source, ability, grant(41)));
     }
 }

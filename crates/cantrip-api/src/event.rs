@@ -534,7 +534,18 @@ pub enum Event {
     /// this serial (`History::ability_cost_objects`).
     Resolved { source: ObjectId, ability: AbilityRef, serial: u32 },
     /// A triggered ability of this object triggered and was put on the stack: what "triggers only N times each turn" counts.
+    /// Which instance of the ability it was (CR 113.2c), where it is not of the object's own printed text, is the record after
+    /// it (`TriggeredAs`, `History::triggerings`).
     Triggered { source: ObjectId, ability: AbilityRef },
+    /// The instance of the ability that triggered just before (`Triggered`), where it is not of the object's own printed text
+    /// (`PendingTrigger::instance`): the copy effect that gave the object the text it has (`AcquiredBy::Copy`), or the
+    /// effect that granted it the ability (`AcquiredBy::Grant`) - its source's timestamp, or where later the copy effect's
+    /// that gave the source the granting ability (CR 613.7a), and which of its static abilities, or the resolved effect's
+    /// timestamp. So two grants of one printed ability, a grant by a granter that has left and a new one (Nadu, Winged
+    /// Wisdom's and Dionus, Elvish Archdruid's rulings), and an ability an object has by one copy effect and the next (Lazav,
+    /// the Multifarious's and Likeness Looter's rulings) are each an ability with a limit of its own (CR 113.2c, 400.7). It is
+    /// no event of its own - nothing triggers on it and no kind files it - and, rare, kept out of every record's size.
+    TriggeredAs { acquired: Acquired },
     /// A triggered ability of this object that triggered was put on the stack (CR 603.3b): the stack object it is (`serial`,
     /// none where it was removed as it was put there, with no legal choice to make for it, CR 603.3c-d: it triggered all the
     /// same), and the kind of event that triggered it (none for an ability no event triggered, CR 603.8, 603.12). What "whenever
@@ -873,7 +884,7 @@ impl Event {
             Event::CombatFirstStrike { creature } | Event::CouldAttack { creature } => creature == object,
             Event::RingBearerChosen { creature, .. } => creature == object,
             Event::RingTempted { bearer, .. } => bearer == Some(object),
-            Event::EffectRevealScope { .. } | Event::TokenCreatedByAbility { .. } | Event::AbilityCopied { .. } | Event::ActivatedAs { .. } => false,
+            Event::EffectRevealScope { .. } | Event::TokenCreatedByAbility { .. } | Event::AbilityCopied { .. } | Event::ActivatedAs { .. } | Event::TriggeredAs { .. } => false,
             Event::CombatPaymentBegan { .. } => false,
             Event::CombatCostObjectPaid { source, attacker, object: paid, .. } => source == object || attacker == object || paid == object,
             Event::PaidAlternative { spell, .. } | Event::PaidRepeatedly { spell, .. } | Event::PaidPhyrexianLife { spell, .. } => spell == object,
@@ -1083,7 +1094,7 @@ impl EventMask {
             Event::Looked { .. } => EventMask::LOOKED,
             Event::Countered { .. } => EventMask::COUNTERED,
             Event::AbilityActivated { .. } => EventMask::ABILITY_ACTIVATED,
-            Event::EffectRevealScope { .. } | Event::TokenCreatedByAbility { .. } | Event::ActivatedAs { .. } => EventMask(0),
+            Event::EffectRevealScope { .. } | Event::TokenCreatedByAbility { .. } | Event::ActivatedAs { .. } | Event::TriggeredAs { .. } => EventMask(0),
             // The alternative cost a cast was paid with, and the Phyrexian symbols paid with life, are part of the cast's record.
             Event::Cast(_) | Event::PaidAlternative { .. } | Event::PaidRepeatedly { .. } | Event::PaidPhyrexianLife { .. } => EventMask::CAST,
             Event::LandPlayed { .. } => EventMask::LAND_PLAYED,

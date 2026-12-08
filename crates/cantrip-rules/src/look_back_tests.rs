@@ -602,6 +602,7 @@ fn a_card_revealed_for_miracle_is_looked_back_on_while_its_trigger_waits() {
         count: None,
         since: None,
         acquired: Acquired::OWN,
+        instance: Acquired::OWN,
         words: None,
     });
     let mut cx = cx(&mut game);

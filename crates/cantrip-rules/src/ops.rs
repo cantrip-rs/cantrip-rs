@@ -912,6 +912,7 @@ fn move_together_entering_moves(
                 count: None,
                 since: None,
                 acquired: Acquired::OWN,
+                instance: Acquired::OWN,
                 words: None,
             });
         }
@@ -4300,6 +4301,7 @@ fn draw_with_receipt(cx: &mut Cx, player: PlayerId) -> Option<ObjectId> {
                 count: None,
                 since: None,
                 acquired: Acquired::OWN,
+                instance: Acquired::OWN,
                 words: None,
             });
         }

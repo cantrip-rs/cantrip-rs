@@ -1,0 +1,78 @@
+# Nadu, Winged Wisdom's ruling: "If you somehow control more than one Nadu, each permanent you control will have that many
+# instances of the granted ability. These abilities are not redundant ... If that same Nadu becomes the target of a spell or
+# ability again later in the turn, each of its granted abilities will trigger again, as each of them have triggered only once so
+# far this turn." (CR 113.2c: each instance functions independently.) Spark Double enters as a copy of Nadu that isn't
+# legendary, so Nadu has two instances of the ability, its own and the copy's. Twiddle aimed at Nadu triggers both; a second
+# Twiddle triggers both again (each has triggered once); a third triggers neither, each having triggered twice this turn.
+# Each trigger reveals the top card: the Twiddles go to hand, the Islands onto the battlefield to cast the next Twiddle with.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Nadu, Winged Wisdom
+Spark Double
+Twiddle
+Twiddle
+Island
+Twiddle
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nadu, Winged Wisdom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Spark Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Nadu, Winged Wisdom#2.Supertypes = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Nadu, Winged Wisdom#1)
+Bot1.Triggers(Nadu, Winged Wisdom; Nadu, Winged Wisdom)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Stack.Count = 0
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Nadu, Winged Wisdom#1)
+Bot1.Triggers(Nadu, Winged Wisdom; Nadu, Winged Wisdom)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Stack.Count = 0
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Nadu, Winged Wisdom#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand =
+# Mox Sapphire, Mox Emerald, the two Nadus and the two Islands the four triggers revealed besides the two Twiddles.
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Twiddle; Twiddle; Twiddle; Black Lotus; Black Lotus

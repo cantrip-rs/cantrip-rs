@@ -2700,6 +2700,10 @@ pub struct PendingTrigger {
     pub since: Option<u32>,
     /// How its source acquired the ability (CR 607.5): its stack item's `acquired`.
     pub acquired: Acquired,
+    /// Which instance of the ability it is (CR 113.2c), as "this ability triggers only N times each turn" counts it
+    /// (`History::triggerings`): `acquired`, except where the granting static ability is one its source has by a copy
+    /// effect, whose timestamp makes it a new ability each time it is copied (`layers::acquired_instance`).
+    pub instance: Acquired,
     /// The words of the text it is an ability of, where that is not its source's as it is put on the stack: a reflexive
     /// ability's are those of the resolving ability that made it trigger (CR 603.12, 113.7a), a delayed ability's those of
     /// the text that created it (`Delayed::words`, CR 603.7). Its stack item's `words`; None for the source's then.

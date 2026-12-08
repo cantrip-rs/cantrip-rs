@@ -954,10 +954,11 @@ fn consider(
     // How it acquired each ability (CR 607.5), as it was then where it looks back (`Then`): worked out only for one that
     // triggers.
     let taken = then.and_then(|t| t.acquired(source));
-    let acquired_at = |nth: usize| match &taken {
-        Some((text, slots)) => slots.as_ref().map_or(*text, |a| a[slot_of(&chars, nth)]),
-        None => layers::acquired(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot_of(&chars, nth)),
+    let acquisition_at = |nth: usize| match &taken {
+        Some((text, slots)) => slots.as_ref().map_or((*text, *text), |a| a[slot_of(&chars, nth)]),
+        None => layers::acquired_instance(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot_of(&chars, nth)),
     };
+    let acquired_at = |nth: usize| acquisition_at(nth).0;
     // Each ability is asked as the ability it is (CR 607.5): one an effect gave the object reads only its own links. Whether
     // any could have been given is found out once, and only for an ability that is asked.
     let given = std::cell::OnceCell::new();
@@ -1021,7 +1022,7 @@ fn consider(
                 && state(own, &Asker { instance: Some(AbilityInstance::triggered(ability)), source, controller, by: by(), spell: false })
                 && !state_trigger_waiting(cx, source, ability, found, later.as_deref())
             {
-                found.push((state_trigger(source, ability, controller, acquired_at(nth)), t, Again::new()));
+                found.push((state_trigger(source, ability, controller, acquisition_at(nth)), t, Again::new()));
             }
             continue;
         }
@@ -1066,6 +1067,7 @@ fn consider(
                 Some(later) if !looks_back => later,
                 _ => &mut *found,
             };
+            let (acquired, instance) = acquisition_at(nth);
             push_occurrences(
                 into,
                 t.occurrences(event),
@@ -1079,7 +1081,8 @@ fn consider(
                         members: Span::default(),
                         count: None,
                         since: None,
-                        acquired: acquired_at(nth),
+                        acquired,
+                        instance,
                         words,
                     },
                     t,
@@ -1132,7 +1135,7 @@ fn inherent(cx: &mut Cx, index: u8, controller: PlayerId, subject: Target, event
     if index == cantrip_api::intrinsic::SPEED_UP {
         cx.record(Event::Triggered { source, ability });
     }
-    found.push((PendingTrigger { chosen: None, cause: None, event_amount: None, source, ability, controller, subject, data: [0; 2], members: Span::default(), count: None, since: None, acquired: Acquired::OWN, words: None }, t, again));
+    found.push((PendingTrigger { chosen: None, cause: None, event_amount: None, source, ability, controller, subject, data: [0; 2], members: Span::default(), count: None, since: None, acquired: Acquired::OWN, instance: Acquired::OWN, words: None }, t, again));
 }
 
 /// The slot of `chars`'s abilities that the `nth` of `Chars::abilities()` is in.
@@ -1147,8 +1150,8 @@ fn delayed_link(cx: &Cx, d: &cantrip_state::Delayed) -> Option<Linked> {
 }
 
 /// The triggering of a state trigger (CR 603.8): about no event, so nothing is its subject.
-fn state_trigger(source: ObjectId, ability: AbilityRef, controller: PlayerId, acquired: Acquired) -> PendingTrigger {
-    PendingTrigger { chosen: None, cause: None, event_amount: None, source, ability, controller, subject: Target::None, data: [0; 2], members: Span::default(), count: None, since: None, acquired, words: None }
+fn state_trigger(source: ObjectId, ability: AbilityRef, controller: PlayerId, (acquired, instance): (Acquired, Acquired)) -> PendingTrigger {
+    PendingTrigger { chosen: None, cause: None, event_amount: None, source, ability, controller, subject: Target::None, data: [0; 2], members: Span::default(), count: None, since: None, acquired, instance, words: None }
 }
 
 /// Whether a state trigger of `source` has triggered and not yet left the stack (CR 603.8): found for this batch, waiting
@@ -1180,7 +1183,7 @@ fn state_triggers(cx: &mut Cx) {
         let chars = layers::chars(cx.cards(), cx.s(), &cx.g.log, source);
         let command_card = command_card(cx, source);
         let controller = if command_card { cx.s().obj(source).owner } else { cx.s().obj(source).controller };
-        let acquired_at = |nth: usize| layers::acquired(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot_of(&chars, nth));
+        let acquired_at = |nth: usize| layers::acquired_instance(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot_of(&chars, nth));
         for (nth, ability) in chars.abilities().enumerate() {
             if let AbilityDef::Triggered(t) = cx.cards().ability(ability)
                 && (!command_card || t.functions.contains(ZoneKind::Command))
@@ -1237,7 +1240,7 @@ pub(crate) fn state_triggers_now(cx: &mut Cx) {
         let chars = layers::chars(cx.cards(), cx.s(), &cx.g.log, source);
         let command_card = command_card(cx, source);
         let controller = if command_card { cx.s().obj(source).owner } else { cx.s().obj(source).controller };
-        let acquired_at = |nth: usize| layers::acquired(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot_of(&chars, nth));
+        let acquired_at = |nth: usize| layers::acquired_instance(cx.cards(), cx.s(), &cx.g.log, source, &chars, slot_of(&chars, nth));
         for (nth, ability) in chars.abilities().enumerate() {
             if let AbilityDef::Triggered(t) = cx.cards().ability(ability)
                 && (!command_card || t.functions.contains(ZoneKind::Command))
@@ -1474,7 +1477,7 @@ pub struct Then {
 
 /// How an object had acquired its abilities as a `Then` was taken: by the text it had, and each slot's where an effect could
 /// have given one (`layers::acquisitions`).
-type Taken = (Acquired, Option<Box<[Acquired; cantrip_state::MAX_ABILITIES]>>);
+type Taken = (Acquired, Option<Box<[(Acquired, Acquired); cantrip_state::MAX_ABILITIES]>>);
 
 impl Then {
     /// Whether anything was taken (`now`), rather than `none`.
@@ -2055,6 +2058,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                                 // A delayed ability goes on the stack with the moment it was created (CR 701.27f).
                                 since: Some(d.since),
                                 acquired: d.acquired,
+                                instance: d.acquired,
                                 words: d.words,
                                 chosen: d.chosen,
                             },
@@ -2169,6 +2173,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                         }
                         let mut again = Again::new();
                         statics.additional(cx, event, &triggering, &mut again);
+                        let (acquired, instance) = layers::acquired_instance(cx.cards(), cx.s(), &cx.g.log, id, &chars, slot_of(&chars, nth));
                         push_occurrences(
                             &mut found,
                             t.occurrences(event),
@@ -2182,7 +2187,8 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                                     members: Span::default(),
                                     count: None,
                                     since: None,
-                                    acquired: layers::acquired(cx.cards(), cx.s(), &cx.g.log, id, &chars, slot_of(&chars, nth)),
+                                    acquired,
+                                    instance,
                                     words: None,
                                 },
                                 t,
@@ -2215,7 +2221,9 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
     }
 
     // One trigger per "one or more" ability and source for the batch, keeping the first; the rest add their subjects, and the
-    // static abilities that make it trigger again for their events (CR 603.2d).
+    // static abilities that make it trigger again for their events (CR 603.2d). An ability two effects grant one object is two
+    // abilities (CR 113.2c: each instance functions independently), each triggering for the batch: two Quintessential Katanas'
+    // "whenever this creature deals combat damage" on one creature trigger twice (`PendingTrigger::acquired`).
     let mut kept: Vec<(PendingTrigger, &'static TriggeredDef, Vec<ObjectId>, Again)> = Vec::with_capacity(found.len());
     // The delayed ability each kept triggering is, if a delayed ability made it (`delayed_found`): two delayed abilities with
     // the same source and the same card's ability are two abilities (CR 603.7), each triggering once for the batch -
@@ -2232,6 +2240,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                     d.once_per_batch
                         && k.source == trigger.source
                         && k.ability == trigger.ability
+                        && k.acquired == trigger.acquired
                         && **f == from
                         && (!d.batch_by_data || k.data[1] == trigger.data[1])
                 })
@@ -2249,7 +2258,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
         let kind = |t: &PendingTrigger| t.cause.map(|c| c.kind);
         if def.sums(kind(&trigger))
             && let Some((existing, _)) = kept.iter_mut().zip(&kept_from).find(|((k, d, _, _), f)| {
-                d.sums(kind(k)) && k.source == trigger.source && k.ability == trigger.ability && **f == from && k.subject == trigger.subject
+                d.sums(kind(k)) && k.source == trigger.source && k.ability == trigger.ability && k.acquired == trigger.acquired && **f == from && k.subject == trigger.subject
             })
         {
             if def.damage_amount {
@@ -2284,20 +2293,25 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
         }
         // It triggers once, and once more for each static ability that says so (CR 603.2d): each a triggering of its own,
         // counted against "this ability triggers only N times each turn" (no numbered rule; CR 603.2h is "do this only once each turn").
+        // The count is the instance's (CR 113.2c, `PendingTrigger::instance`): an ability two effects grant one object is two
+        // abilities, each with its own limit; one a granter that has left gave is not the one a new granter gives; and one a
+        // copy effect gave, or a granter has by one, is not the one the next copy effect gives (Lazav, the Multifarious's
+        // ruling).
+        let instance = trigger.instance;
         for n in 0..=again.len() {
             if def.triggers_each_turn > 0 {
                 let limit = def.triggers_each_turn as usize;
-                if crate::loops::settled_read(cx, |h| h.triggerings(trigger.source, trigger.ability) >= limit, |&reached| reached) {
+                if crate::loops::settled_read(cx, |h| h.triggerings(trigger.source, trigger.ability, instance) >= limit, |&reached| reached) {
                     break;
                 }
-                cx.record(Event::Triggered { source: trigger.source, ability: trigger.ability });
+                record_triggering(cx, &trigger, instance);
             } else if def.triggers_only_once {
                 // "This ability triggers only once": any earlier triggering of this object's ability ends it, however it
                 // resolved, and each of the static abilities that make it trigger again counts against the same one.
-                if crate::loops::settled_read(cx, |h| h.has_triggered(trigger.source, trigger.ability), |&triggered| triggered) {
+                if crate::loops::settled_read(cx, |h| h.has_triggered(trigger.source, trigger.ability, instance), |&triggered| triggered) {
                     break;
                 }
-                cx.record(Event::Triggered { source: trigger.source, ability: trigger.ability });
+                record_triggering(cx, &trigger, instance);
             }
             if n == 0 && !members.is_empty() {
                 trigger.members = cx.st().members_push(&members);
@@ -2315,6 +2329,15 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
             }
             cx.st().trigger_push(trigger);
         }
+    }
+}
+
+/// Records that `trigger`'s ability triggered (`Event::Triggered`), and, for an instance not of its source's own text, which
+/// it was (`Event::TriggeredAs`, CR 113.2c).
+fn record_triggering(cx: &mut Cx, trigger: &PendingTrigger, instance: Acquired) {
+    cx.record(Event::Triggered { source: trigger.source, ability: trigger.ability });
+    if instance != Acquired::OWN {
+        cx.record(Event::TriggeredAs { acquired: instance });
     }
 }
 
@@ -2423,7 +2446,7 @@ pub fn step_began(cx: &mut Cx, step: Step) {
             } else {
                 at += 1;
             }
-            cx.st().trigger_push(PendingTrigger { cause: None, event_amount: None, source: d.source, ability: d.ability, controller: d.controller, subject: d.subject, data: [0; 2], members: d.members, count: None, since: Some(d.since), acquired: d.acquired, words: d.words, chosen: d.chosen });
+            cx.st().trigger_push(PendingTrigger { cause: None, event_amount: None, source: d.source, ability: d.ability, controller: d.controller, subject: d.subject, data: [0; 2], members: d.members, count: None, since: Some(d.since), acquired: d.acquired, instance: d.acquired, words: d.words, chosen: d.chosen });
         } else {
             at += 1;
         }

@@ -1,0 +1,56 @@
+# Two Quintessential Katanas on one Memnite give it two instances of "Whenever this creature deals combat damage, untap it and
+# you gain 2 life." Each instance functions independently (CR 113.2c), so the one combat damage event triggers both: two triggers
+# go on the stack together, and Bot1 gains 2 + 2 = 4 life. Each Katana's ability is its own; one of them triggering for the
+# damage does not stand in for the other's (CR 603.2c: an ability triggers once for one event).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Memnite
+Quintessential Katana
+Quintessential Katana
+Plains x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quintessential Katana.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Quintessential Katana.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Quintessential Katana#1.Activate(Bot1.Battlefield.Memnite; Ability: Equip {2})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Quintessential Katana#2.Activate(Bot1.Battlefield.Memnite; Ability: Equip {2})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Triggers(Memnite; Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Tapped = false

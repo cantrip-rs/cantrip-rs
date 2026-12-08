@@ -2082,6 +2082,7 @@ impl<'a> Cx<'a> {
             return;
         }
         let members = self.g.state.members_push(objects);
+        let acquired = self.resolving_acquired(source);
         self.g.state.trigger_push(cantrip_state::PendingTrigger { chosen: None, cause: None, event_amount: None,
             source,
             ability,
@@ -2091,7 +2092,8 @@ impl<'a> Cx<'a> {
             members,
             count,
             since: None,
-            acquired: self.resolving_acquired(source),
+            acquired,
+            instance: acquired,
             // Made to trigger by the resolving ability, it is part of that ability's text, as it was put on the stack
             // (CR 603.12, 113.7a), whatever has changed its source's text since.
             words: Some(Query::words(&*self, source)),

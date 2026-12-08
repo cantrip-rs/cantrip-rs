@@ -161,15 +161,35 @@ pub(crate) fn surely_its_text(cards: &CardTable, chars: &Chars, slot: usize) -> 
 /// latest copy effect's, `GameState::copy_acquired`), or by the effect that granted it (`ability_givers`). Worked out only
 /// where an effect could have given it the ability; what a stack item, a pending trigger and an exile link remember.
 pub fn acquired(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, chars: &Chars, slot: usize) -> Acquired {
+    acquired_instance(cards, state, log, id, chars, slot).0
+}
+
+/// `acquired`, and which instance of the ability it is (CR 113.2c), as "this ability triggers only N times each turn" counts
+/// it (`PendingTrigger::instance`, `trigger_instance`).
+pub fn acquired_instance(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, chars: &Chars, slot: usize) -> (Acquired, Acquired) {
     if !acquisition_possible(cards, state) {
-        return Acquired::OWN;
+        return (Acquired::OWN, Acquired::OWN);
     }
     let text = state.copy_acquired(id);
     if surely_its_text(cards, chars, slot) {
-        return text;
+        return (text, text);
     }
     let giver = ability_givers(cards, state, log, id)[slot];
-    if giver.object == ObjectId::NONE { text } else { giver.acquired }
+    (if giver.object == ObjectId::NONE { text } else { giver.acquired }, trigger_instance(text, giver))
+}
+
+/// Which instance of an ability an object has (CR 113.2c) that `giver` put there, as a triggered ability's limit counts it,
+/// `text` being how it acquired the text it has (`GameState::copy_acquired`): the text's - its own, or each copy effect's
+/// anew (Lazav, the Multifarious's ruling: "copying that card a second time will allow you to activate the new instance of
+/// that ability") - for one of that text, else the effect that gave it. That effect is named by its timestamp, which for a
+/// static ability is its object's or, where later, that of the copy effect that gave the object the ability (CR 613.7a), as
+/// the activation identity has it (`Giver::activation`): an object that becomes a copy of a granter a second time grants a
+/// new ability.
+fn trigger_instance(text: Acquired, giver: Giver) -> Acquired {
+    if giver.from == ObjectId::NONE {
+        return text;
+    }
+    Acquired { stamp: giver.activation.stamp.max(giver.acquired.stamp), ..giver.activation }
 }
 
 /// Exact activation identity, without changing the group that links related abilities (CR 607).
@@ -226,15 +246,15 @@ pub fn given_link(cards: &CardTable, state: &GameState, id: ObjectId, ability: A
     (by != cards.linked_to(state, id)).then_some(by)
 }
 
-/// `acquired` for each of `chars`'s slots, of an object as it is now: none worked out (`None`) where every one is surely
-/// of its text, which is nearly always.
-pub fn acquisitions(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, chars: &Chars) -> Option<Box<[Acquired; cantrip_state::MAX_ABILITIES]>> {
+/// `acquired_instance` for each of `chars`'s slots, of an object as it is now: none worked out (`None`) where every one is
+/// surely of its text, which is nearly always.
+pub fn acquisitions(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, chars: &Chars) -> Option<Box<[(Acquired, Acquired); cantrip_state::MAX_ABILITIES]>> {
     if (0..cantrip_state::MAX_ABILITIES).all(|slot| surely_its_text(cards, chars, slot)) {
         return None;
     }
     let text = state.copy_acquired(id);
     let givers = ability_givers(cards, state, log, id);
-    Some(Box::new(givers.map(|g| if g.object == ObjectId::NONE { text } else { g.acquired })))
+    Some(Box::new(givers.map(|g| (if g.object == ObjectId::NONE { text } else { g.acquired }, trigger_instance(text, g)))))
 }
 
 /// `ability_givers` within a pass (`chars_in`).

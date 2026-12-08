@@ -1,0 +1,84 @@
+# Nadu, Winged Wisdom's ruling: "If Nadu leaves the battlefield and returns to the battlefield in the same turn ... the triggered
+# ability granted by the new one is different than the triggered ability granted by the old one. The one granted by the new
+# Nadu may trigger twice for each creature you control, even if the ability granted by the old Nadu already triggered twice for
+# those creatures that turn." (CR 400.7, 113.2c.) Two Twiddles aimed at Ornithopter on turn 3 use up the old Nadu's grant to it
+# (each trigger reveals the top card: a Twiddle to hand, an Island onto the battlefield); Ephemerate then flickers Nadu - which
+# triggers Nadu's own granted ability - and a third Twiddle aimed at Ornithopter triggers the new Nadu's grant.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Nadu, Winged Wisdom
+Ornithopter
+Twiddle
+Ephemerate
+Black Lotus
+Twiddle
+Island
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nadu, Winged Wisdom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Hand = Ephemerate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Nadu, Winged Wisdom)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Ephemerate
+? Bot1.Hand = Twiddle
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand =
+# Island, Mox Emerald, Mox Sapphire, Nadu, Ornithopter, and the two Islands the second and fourth triggers revealed.
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard = Twiddle; Black Lotus; Twiddle; Twiddle

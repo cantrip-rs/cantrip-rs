@@ -1,0 +1,91 @@
+# Lazav, the Multifarious becomes a copy of Nadu, Winged Wisdom, whose static ability gives Ornithopter "Whenever this
+# creature becomes the target of a spell or ability, reveal the top card of your library ... This ability triggers only twice
+# each turn." Two equips aimed at Ornithopter use up that ability this turn (each reveals an Island, put onto the battlefield).
+# Lazav then becomes a copy of Nadu again: a new static ability (Lazav's ruling: "copying that card a second time will allow
+# you to activate the new instance of that ability"), which grants a new ability (CR 113.2c, 613.7a), and a third equip aimed at
+# Ornithopter triggers it: Mox Pearl is revealed and put into Bot1's hand.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Lazav, the Multifarious
+Ornithopter
+Nadu, Winged Wisdom
+Paradise Mantle
+Island
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lazav, the Multifarious.Cast
+Bot1.Pass
+Bot1.Arrange(| Nadu, Winged Wisdom)
+? Bot1.Graveyard = Nadu, Winged Wisdom
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lazav, the Multifarious.Activate(X: 3)
+Bot1.Target(Bot1.Graveyard.Nadu, Winged Wisdom)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lazav, the Multifarious.Subtypes = Bird; Wizard
+[T3 Bot1.Main1]
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Pass
+Bot2.Pass
+# The first equip: Ornithopter's granted ability triggers and reveals an Island.
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+# The second, aimed at the creature the Mantle is attached to (CR 701.3b: its effect does nothing, its target is chosen).
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+# Island, the four Moxen, Lazav, Ornithopter, Paradise Mantle and the two Islands revealed.
+? Bot1.Battlefield.Count = 10
+# Lazav becomes a copy of Nadu again.
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Lazav, the Multifarious.Activate(X: 3)
+Bot1.Target(Bot1.Graveyard.Nadu, Winged Wisdom)
+Bot1.Pass
+Bot2.Pass
+# The third equip: the new grant's ability triggers.
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand = Mox Pearl
+Bot1.Battlefield.Paradise Mantle.AttachedTo = Ornithopter
+Bot1.Battlefield.Count = 10
