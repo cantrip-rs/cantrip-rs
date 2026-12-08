@@ -1,0 +1,62 @@
+# Thopter Spy Network {2}{U}{U}, Enchantment: "At the beginning of your upkeep, if you control an artifact, create a 1/1
+# colorless Thopter artifact creature token with flying" (CR 503.1a, 603.4, 111.4). Turn 1: Mox Sapphire, Mox Ruby, Mox Jet and
+# a Mountain make only one {U} (Mox Sapphire), so the cast is refused for want of mana; at turn 3's end step, with a second
+# {U} (Island) there, it is refused again, now for its timing (a noninstant spell is cast in a main phase with the stack empty, CR 117.1a).
+# Turn 5: Mox Sapphire and Island pay the {U}{U}, Mox Ruby and Mox Jet the generic mana, the pool empty after and the
+# Mountain untapped. Bot2's turn-6 upkeep makes nothing; Bot1's turn-7 upkeep makes one Thopter, 1/1 colorless artifact
+# creature with flying.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mountain
+Thopter Spy Network
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Thopter Spy Network.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.End]
+! Bot1.Hand.Thopter Spy Network.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thopter Spy Network.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mountain.Tapped = false
+? Bot1.Battlefield.Thopter Spy Network.Types = Enchantment
+? Bot1.Battlefield.Thopter Spy Network.Subtypes = (absent)
+? Bot1.Battlefield.Thopter Spy Network.Supertypes = (absent)
+? Bot1.Battlefield.Thopter Spy Network.Colors = Blue
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Thopter Token = (absent)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Thopter Token.Types = Artifact; Creature
+? Bot1.Battlefield.Thopter Token.Subtypes = Thopter
+? Bot1.Battlefield.Thopter Token.Colors = (absent)
+? Bot1.Battlefield.Thopter Token.Power = 1
+? Bot1.Battlefield.Thopter Token.Toughness = 1
+? Bot1.Battlefield.Thopter Token.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Count = 8
+Bot2.Battlefield.Count = 0

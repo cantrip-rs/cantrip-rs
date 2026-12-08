@@ -1,0 +1,80 @@
+# Thopter Spy Network read with "you" as its controller, not its owner (CR 108.4, 109.5). Bot1 casts it on turn 1, makes a
+# Thopter in its turn-3 upkeep, then gives it to Bot2 with Harmless Offering. Bot2 controls Memnite, an artifact: its turn-4
+# upkeep makes Bot2 a Thopter, and Memnite's hit on Bot1 draws Bot2 a card (Bot2's library 12 -> 10 with the turn-4 draw).
+# In Bot1's turn-5 upkeep Bot1, owner of the Network and still controlling artifacts, gets no Thopter, and its own Memnite's
+# hit on Bot2 draws it nothing (library 11 after its turn-5 draw).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Memnite
+Thopter Spy Network
+Island
+Harmless Offering
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thopter Spy Network.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Thopter Token.Types = Artifact; Creature
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Thopter Spy Network)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Thopter Spy Network.Types = Enchantment
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Thopter Token.Types = Artifact; Creature
+? Bot2.Library.Count = 11
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.CombatDamage]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Library.Count = 10
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Count = 7
+? Bot1.Library.Count = 11
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Library.Count = 11
+
+[Expect]
+Bot2.Battlefield.Thopter Spy Network.Types = Enchantment
+Bot2.Library.Count = 10

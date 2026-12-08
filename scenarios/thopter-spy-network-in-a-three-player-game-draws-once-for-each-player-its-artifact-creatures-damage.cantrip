@@ -1,0 +1,66 @@
+# Thopter Spy Network in a three-player game: "Whenever one or more artifact creatures you control deal combat damage to a
+# player, draw a card" triggers, at most, once per combat damage step for each player dealt damage (CR 603.2c, 510.2;
+# ruling 2015-06-22). Turn 4: one Memnite attacks Bot2 and the other Bot3; their damage is dealt at once, and two triggers
+# go on the stack (one for each player), not one for the batch: after the first resolves a card is drawn and the second is
+# still on the stack, and both draw (11 cards in the library after the turn-4 draw - no player skips their first draw in a
+# multiplayer game, CR 103.8c - 10 after the first trigger, 9 after both).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Memnite
+Memnite
+Thopter Spy Network
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite#1.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thopter Spy Network.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+?Bot1.Battlefield.Thopter Spy Network.Types = Enchantment
+[T4 Bot1.Main1]
+? Bot1.Library.Count = 11
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+[T4 Bot1.CombatDamage]
+? Bot2.Life = 19
+? Bot3.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Library.Count = 10
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+? Bot1.Library.Count = 9
+
+[Expect]
+Bot1.Library.Count = 9
+Bot2.Life = 19
+Bot3.Life = 19

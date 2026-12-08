@@ -1,0 +1,6 @@
+{
+  "name": "Thopter Spy Network",
+  "manaCost": "{2}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, if you control an artifact, create a 1/1 colorless Thopter artifact creature token with flying.\nWhenever one or more artifact creatures you control deal combat damage to a player, draw a card."
+}

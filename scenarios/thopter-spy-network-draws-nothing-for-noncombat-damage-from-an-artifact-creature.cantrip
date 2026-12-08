@@ -1,0 +1,59 @@
+# Thopter Spy Network counts only combat damage: "Whenever one or more artifact creatures you control deal combat damage to
+# a player, draw a card" (CR 510.2). Turn 3: Bot1's Walking Ballista, an artifact creature cast for X = 2, removes a
+# counter to deal 1 damage to Bot2 - noncombat damage - and nothing triggers: the stack is empty as the ping resolves and
+# Bot1's library keeps its 12 cards (13 after the opening hand, 12 after the turn-3 draw).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Thopter Spy Network
+Mox Pearl
+Mox Emerald
+Walking Ballista
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thopter Spy Network.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Types = Artifact; Creature
+? Bot1.Library.Count = 12
+Bot1.Battlefield.Walking Ballista.Activate(Bot2; Ability: Remove)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 0
+? Bot1.Library.Count = 12
+
+[Expect]
+Bot2.Life = 19
+Bot1.Library.Count = 12
+Bot1.Battlefield.Walking Ballista.Power = 1

@@ -1,0 +1,115 @@
+# Thopter Spy Network: "Whenever one or more artifact creatures you control deal combat damage to a player, draw a card"
+# (CR 510.2, 603.2c). The library count shows each draw (each of Bot1's turns draws one card first). Turn 3: Memnite alone
+# (an artifact creature) hits Bot2: one card. Turn 5: only Capital Guard, no artifact, hits: none. Turn 7: Memnite, two
+# Thopters and Capital Guard all hit together: one card, not three. Turn 9: Memnite is blocked by Bot2's Phyrexian Walker,
+# so no player is dealt damage: none. Turn 11: Memnite hits Bot2's Dack Fayden, a planeswalker: none.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Memnite
+Thopter Spy Network
+Island
+Capital Guard
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Phyrexian Walker
+Dack Fayden
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thopter Spy Network.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dack Fayden.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Capital Guard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 12
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Library.Count = 11
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Capital Guard > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Library.Count = 10
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite; Thopter Token#1; Thopter Token#2; Capital Guard > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Library.Count = 8
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T9 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Library.Count = 7
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2.Battlefield.Dack Fayden)
+[T11 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot2.Battlefield.Dack Fayden.Counters.Loyalty = 2
+Bot1.Library.Count = 6

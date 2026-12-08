@@ -1,0 +1,91 @@
+# Thopter Spy Network's draw trigger asks whether the damage dealer is an artifact creature as the game has it (CR 613.1d,
+# 510.2, 603.2c). Library count shows each draw. Turn 5: Coiled Tinviper (first strike) and Memnite attack together and
+# deal their damage in two different steps, one trigger and one draw for each (ruling 2015-06-22): 11 cards after the turn-5
+# draw, 9 after both. Turn 7: Capital Guard, no artifact, is made one until end of turn by Liquimetal Torque and hits
+# alone: one draw.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island
+Memnite
+Thopter Spy Network
+Island
+Coiled Tinviper
+Capital Guard
+Liquimetal Torque
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thopter Spy Network.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Coiled Tinviper.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Capital Guard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 11
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Coiled Tinviper; Memnite > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Library.Count = 10
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Library.Count = 9
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Liquimetal Torque.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot1.Battlefield.Capital Guard)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Capital Guard.Types = Creature; Artifact
+? Bot1.Library.Count = 8
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Capital Guard > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Library.Count = 7
+
+[Expect]
+Bot2.Life = 15
+Bot1.Library.Count = 7
