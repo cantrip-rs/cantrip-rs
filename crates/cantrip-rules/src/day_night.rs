@@ -94,7 +94,7 @@ pub fn night_and_double_faced(cx: &Cx, card: ObjectId) -> bool {
 /// of a daybound creature) neither enters transformed nor turns over.
 fn double_faced(cx: &Cx, id: ObjectId) -> bool {
     let obj = cx.s().obj(id);
-    obj.represented_double_faced(cx.cards().backs[obj.card.0 as usize].is_some())
+    obj.has_back_face(cx.cards().backs[obj.card.0 as usize].is_some())
 }
 
 /// Every permanent with daybound or nightbound on the battlefield.

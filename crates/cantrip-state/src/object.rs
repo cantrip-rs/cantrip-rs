@@ -2,6 +2,21 @@
 
 use crate::vocab::*;
 
+/// Whether a token is a double-faced token (CR 707.8a, 712.1), fixed as it is created, whatever copy effect later
+/// applies to it (`Obj::represented_double_faced`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum TokenFaces {
+    /// As its card says: double-faced if its card is a double-faced card (an Incubator; a copy of a transforming double-faced
+    /// permanent or of a meld card on the battlefield, whose card is that front face). Every card, every other token.
+    Card,
+    /// Single-faced, though its card is a double-faced card: made as a copy of one face alone, the values a Clone copied
+    /// from a double-faced permanent (CR 707.8a's example).
+    One,
+    /// Double-faced, though its card is none: made as a copy of a melded permanent (CR 707.8, 707.8a), whose card is the
+    /// face that was up.
+    Two,
+}
+
 /// One object (CR 109): a card or token in some zone, or a copy of a card on the stack.
 ///
 /// Characteristics are not stored here beyond the card it is: they are computed from the card, the copy effect it
@@ -85,9 +100,9 @@ pub struct Obj {
     /// A copy of a card (CR 707.12, 722.3): not a card; it ceases to exist anywhere but where it may be, and leaves
     /// the stack for nowhere.
     pub card_copy: bool,
-    /// A token made as a copy of one face of a card that has two - a copy of a Clone that copied a double-faced permanent
-    /// of any kind, a meld card included (CR 707.8a) - is single-faced, whatever copy effect later applies to it.
-    pub one_face: bool,
+    /// For a token, whether it is a double-faced token where its card alone does not say (CR 707.8a), whatever copy effect
+    /// later applies to it (`TokenFaces`).
+    pub token_faces: TokenFaces,
     /// For a prepare spell's copy in exile: the prepared permanent it belongs to, for as long as its exemption lasts
     /// (CR 722.3c). The link is severed for good when that permanent becomes unprepared or phases out (CR 702.26f), even
     /// if it prepares again or phases in before the next state-based check ends the copy (CR 704.5e).
@@ -751,7 +766,7 @@ impl Obj {
             class_level: _,
             prepared: _,
             card_copy: _,
-            one_face: _,
+            token_faces: _,
             prepared_from,
             on_adventure: _,
             cast_from: _,
@@ -836,7 +851,7 @@ impl Obj {
             class_level: 0,
             prepared: false,
             card_copy: false,
-            one_face: false,
+            token_faces: TokenFaces::Card,
             prepared_from: None,
             on_adventure: None,
             cast_from: None,
@@ -902,13 +917,25 @@ impl Obj {
         self.token && copy.is_own_faces()
     }
 
-    /// Whether it is represented by a double-faced card or a double-faced token (CR 701.27a, 707.8a, 712.9), given whether
-    /// its card is one of the kind asked about: any double-faced card for whether it is double-faced (CR 712.1,
-    /// `Query::double_faced`), one with a back face for whether it can be turned over (a meld card can't, CR 712.4c). A card
-    /// with a copy effect on it is still its card (Glasspool Mimic); a token made as a copy of one face alone (a copy of a
-    /// Clone that copied a double-faced permanent of any kind, CR 707.8a's example) is single-faced.
+    /// Whether it is represented by a double-faced card or a double-faced token (CR 707.8a, 712.1), given whether its card
+    /// is a double-faced card of any kind (`CardDef::double_faced`; `Query::double_faced`). A card with a copy effect on it
+    /// is still its card (Glasspool Mimic); a token made as a copy of one face alone (a copy of a Clone that copied a
+    /// double-faced permanent of any kind, CR 707.8a's example) is single-faced, and one made as a copy of a melded
+    /// permanent is double-faced, whatever its card (`TokenFaces`).
     pub fn represented_double_faced(&self, card_double_faced: bool) -> bool {
-        card_double_faced && !(self.token && self.one_face)
+        match (self.token, self.token_faces) {
+            (true, TokenFaces::One) => false,
+            (true, TokenFaces::Two) => true,
+            _ => card_double_faced,
+        }
+    }
+
+    /// Whether it is represented by a double-faced card or token with a back face to be turned over to (CR 701.27a,
+    /// 712.9), given whether its card has one: a meld card has none, and can't be transformed (CR 712.4c), nor can a token
+    /// made as a copy of one face alone (`TokenFaces::One`). A token made as a copy of a melded permanent is the face that
+    /// was up and nothing more (`TokenFaces::Two`): it has no back face to turn to.
+    pub fn has_back_face(&self, card_has_back: bool) -> bool {
+        card_has_back && !(self.token && self.token_faces == TokenFaces::One)
     }
 
     /// Whether it has any counter on it.

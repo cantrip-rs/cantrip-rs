@@ -2,7 +2,7 @@
 //! procedure, each writes through the journal, and each announces what it did.
 
 use cantrip_api::*;
-use cantrip_state::{ChoiceRecord, Choices, Entered, Kept, PendingTrigger};
+use cantrip_state::{ChoiceRecord, Choices, Entered, Kept, PendingTrigger, TokenFaces};
 
 use crate::layers::{self, live};
 use crate::{Cx, R, counters, replace, settle};
@@ -2863,7 +2863,7 @@ pub fn turn_over(cx: &mut Cx, id: ObjectId) -> R<bool> {
     } else {
         if !obj.zone.is(ZoneKind::Battlefield)
             || obj.marks.face_down_as.is_some()
-            || !obj.represented_double_faced(cx.cards().backs[obj.card.0 as usize].is_some())
+            || !obj.has_back_face(cx.cards().backs[obj.card.0 as usize].is_some())
             || instant_or_sorcery(cx.card(cx.cards().face(obj.card, !obj.transformed)))
         {
             return Ok(false);
@@ -3271,21 +3271,24 @@ fn create_tokens_as(
 /// permanent or card (`Copiable::faces`) is a double-faced token whose card is that front face, entering with the face up
 /// that was: copying one of its own faces, its copy values are kept only for their exceptions, which apply to either face
 /// (`Obj::own_faces`); copying what a copy effect over it made it (Glasspool Mimic as a copy of a creature), they are that
-/// copy effect, over both faces, as on the card. A copy of one face of a double-faced card of any kind - a copy of a Clone
-/// that copied one, a meld card included - is single-faced (`Obj::one_face`). Any other copy is kept only for its
-/// exceptions. The token's card, its copy
-/// values, whether it enters back face up, and whether it is single-faced.
-fn token_faces(cards: &CardTable, card: CardId, copy: Option<Copiable>) -> (CardId, Option<Copiable>, bool, bool) {
-    let Some(c) = copy else { return (card, None, false, false) };
+/// copy effect, over both faces, as on the card. A copy of a melded permanent, whose values name the face that was up as
+/// their front face, is a double-faced token whose card is that face (`TokenFaces::Two`, CR 707.8). A copy of one face of
+/// a double-faced card of any kind - a copy of a Clone that copied one, a meld card included - is single-faced
+/// (`TokenFaces::One`). Any other copy is kept only for its exceptions. The token's card, its copy values, whether it
+/// enters back face up, and whether it is double-faced where its card does not say.
+fn token_faces(cards: &CardTable, card: CardId, copy: Option<Copiable>) -> (CardId, Option<Copiable>, bool, TokenFaces) {
+    let Some(c) = copy else { return (card, None, false, TokenFaces::Card) };
+    let two = |front: CardId| if cards.get(front).double_faced() { TokenFaces::Card } else { TokenFaces::Two };
     match c.faces() {
         Some(front) if c.card == front || cards.backs[front.0 as usize] == Some(c.card) => {
             let own = Copiable { card: front, ..c }.own_faces_of(front);
-            (front, own.has_exceptions().then_some(own), c.card != front, false)
+            (front, own.has_exceptions().then_some(own), c.card != front, two(front))
         }
-        Some(front) => (front, Some(c.from_faces(None, false)), c.back_up(), false),
+        Some(front) => (front, Some(c.from_faces(None, false)), c.back_up(), two(front)),
         None => {
             let c = c.from_faces(None, false);
-            (c.card, c.has_exceptions().then_some(c), false, cards.get(c.card).double_faced())
+            let faces = if cards.get(c.card).double_faced() { TokenFaces::One } else { TokenFaces::Card };
+            (c.card, c.has_exceptions().then_some(c), false, faces)
         }
     }
 }
@@ -3433,13 +3436,13 @@ fn create_tokens_entering(
         if spell.is_none() && *room_left(cx.s(), &mut rooms, made_for) == 0 {
             continue;
         }
-        let (card, copy, back_up, one_face) = token_faces(cx.cards(), card, copy);
+        let (card, copy, back_up, faces) = token_faces(cx.cards(), card, copy);
         let turn = cx.s().turn.number;
         let timestamp = cx.st().timestamp();
         let mut token = Obj::new(card, controller, Zone::GONE);
         token.copy = copy;
         token.transformed = back_up;
-        token.one_face = one_face;
+        token.token_faces = faces;
         token.token = true;
         token.controlled_since = turn;
         token.timestamp = timestamp;

@@ -220,6 +220,36 @@ fn a_token_copy_of_a_clone_copying_a_meld_card_is_single_faced() {
     assert!(!ops::turn_over(&mut cx, token).expect("nothing is asked"));
 }
 
+/// A melded permanent is a double-faced permanent (CR 707.8): a token made as a copy of it is a double-faced token (CR
+/// 707.8a) whose card is the combined face that was up, with that face's characteristics alone, and no back face to turn
+/// to.
+#[test]
+fn a_token_copy_of_a_melded_permanent_is_a_double_faced_token_of_the_face_up() {
+    let (mut game, table) = game();
+    let exile = Zone::exile(YOU);
+    let mut put = |def: &'static CardDef| {
+        let id = game.state.push_obj(Obj::new(table.id_of(def), YOU, exile));
+        game.state.zone_push(exile, id);
+        id
+    };
+    let (angel, other) = (put(&ANGEL), put(&OTHER_ANGEL));
+    let mut cx = cx(&mut game);
+    let melded = ops::meld(&mut cx, angel, other, YOU).expect("nothing is asked").expect("the pair melds");
+    let values = cx.copiable_values(melded);
+    assert_eq!(values.faces(), Some(table.id_of(&COMBINED)));
+    let token = ops::create_token_copies(&mut cx, values, YOU, 1).expect("nothing is asked")[0];
+    assert!(cx.double_faced(token));
+    assert_eq!(cx.s().obj(token).card, table.id_of(&COMBINED));
+    assert_eq!(cx.chars(token).name, COMBINED.name);
+    assert_eq!(cx.chars(token).power, Some(9));
+    assert!(!ops::turn_over(&mut cx, token).expect("nothing is asked"));
+    // A copy of that token is double-faced too.
+    let again = cx.copiable_values(token);
+    let copy = ops::create_token_copies(&mut cx, again, YOU, 1).expect("nothing is asked")[0];
+    assert!(cx.double_faced(copy));
+    assert_eq!(cx.chars(copy).power, Some(9));
+}
+
 /// Made at night, a token copy of a transformed double-faced permanent whose front face has no daybound (Kiki-Jiki on
 /// Summon: Esper Maduin), with an exception, enters back face up (CR 707.8a): daybound only ever turns an entry over, never
 /// back. Its front face is a sorcery, so face up it could not be created at all (CR 111.5).
