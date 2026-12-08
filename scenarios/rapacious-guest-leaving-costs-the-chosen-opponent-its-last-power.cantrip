@@ -1,0 +1,81 @@
+# Rapacious Guest: "When this creature leaves the battlefield, target opponent loses life equal to its power" (CR 603.10a,
+# 113.7a, 119.3). Three players. Turn 1 Bot1 casts the Guest; turn 4 it casts Gilded Goose and sacrifices the Goose's Food, so the
+# Guest is 3/3 (Bot1 gains 3 from the Food: 23). Sacrificing Black Lotus for mana, a non-Food, first leaves the Guest 2/2. Bot2 then exiles the Guest with Swords to Plowshares (it leaves, it does not die):
+# Bot1 chooses Bot3, never itself, and Bot3 loses 3, the power it last had (not the 2 printed, and not the nothing an exiled card
+# has), while Bot2 the caster loses nothing. The Guest's controller gains that same 3 from Swords (26).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Rapacious Guest
+Gilded Goose
+Island
+Island
+Black Lotus
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Plains
+Plains x15
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rapacious Guest.Cast(Spend: B, R, G)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+? Bot1.Battlefield.Rapacious Guest.Power = 2
+? Bot1.Battlefield.Black Lotus = (absent)
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Rapacious Guest.Power = 3
+? Stack = Food Token
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 23
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Rapacious Guest)
+Bot1.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 20
+Bot3.Life = 17
+Exile = Rapacious Guest

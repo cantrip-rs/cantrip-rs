@@ -1,0 +1,11 @@
+{
+  "name": "Rapacious Guest",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Halfling Citizen",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace\nWhenever one or more creatures you control deal combat damage to a player, create a Food token.\nWhenever you sacrifice a Food, put a +1/+1 counter on this creature.\nWhen this creature leaves the battlefield, target opponent loses life equal to its power.",
+  "keywords": [
+    "Menace"
+  ]
+}

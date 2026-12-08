@@ -1,0 +1,64 @@
+# Rapacious Guest: "target opponent loses life equal to its power" (CR 107.1b, 119.3): on turn 2 Bot2 casts two Burrog
+# Befuddlers, each giving the 2/2 Guest -1/-0 until end of turn, so it is 0/2, and then Depressurize gives it -3/-0 and destroys
+# it at -3/2. The trigger resolves with the power it last had, -3, read as 0 (CR 107.1b): Bot2 loses no life, and gains none
+# (a loss of -3 life would be a gain of 3).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Rapacious Guest
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Burrog Befuddler
+Burrog Befuddler
+Island
+Island
+Depressurize
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rapacious Guest.Cast(Spend: B, R, G)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Burrog Befuddler.Cast(Spend: U, U)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Rapacious Guest.Power = 1
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Burrog Befuddler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Rapacious Guest.Power = 0
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Depressurize.Cast(Bot1.Battlefield.Rapacious Guest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Rapacious Guest
+Bot2.Life = 20

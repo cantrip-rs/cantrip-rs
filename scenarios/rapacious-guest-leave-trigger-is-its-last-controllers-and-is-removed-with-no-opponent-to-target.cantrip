@@ -1,0 +1,86 @@
+# Rapacious Guest: "When this creature leaves the battlefield, target opponent loses life equal to its power." A leaves-the-
+# battlefield ability is controlled by the player who controlled the Guest as it left (CR 603.3a, 603.10a): on turn 2 Bot2 takes
+# the Guest with Act of Treason and Lightning Bolts it, so the trigger is Bot2's and Bot2's opponent Bot1 loses 2 (the owner's
+# trigger would have had to target Bot2). On turn 4 Bot2 has hexproof from Leyline of Sanctity and Bolts Bot1's second Guest:
+# Bot1's only opponent can't be targeted, so the trigger is removed from the stack (CR 603.3d) and nobody loses life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Rapacious Guest
+Rapacious Guest
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Act of Treason
+Lightning Bolt
+Mountain
+Leyline of Sanctity
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rapacious Guest.Cast(Spend: B, R, G)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Rapacious Guest)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Rapacious Guest.Power = 2
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Rapacious Guest)
+Bot2.Pass
+Bot1.Pass
+? Stack.Rapacious Guest.Controller = Bot2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Life = 18
+? Bot2.Life = 20
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rapacious Guest.Cast(Spend: B, R, G)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Leyline of Sanctity.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rapacious Guest)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Rapacious Guest; Rapacious Guest
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

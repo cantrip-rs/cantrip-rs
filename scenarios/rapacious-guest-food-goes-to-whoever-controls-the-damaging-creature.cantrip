@@ -1,0 +1,54 @@
+# Rapacious Guest: "Whenever one or more creatures you control deal combat damage to a player, create a Food token" (CR 603.2,
+# 111.2). "You" is the controller, not the owner: Bot2 takes the Guest with Act of Treason on turn 2 and attacks Bot1 with it
+# (haste); Bot1 loses 2 (18) and Bot2 gets the Food, Bot1 none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Rapacious Guest
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Act of Treason
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rapacious Guest.Cast(Spend: B, R, G)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Rapacious Guest)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.BeginCombat]
+Bot2.Attack(Rapacious Guest > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+? Bot2.Battlefield.Food Token.Token = true
+? Bot1.Battlefield.Food Token = (absent)
+
+[Expect]
+Bot2.Battlefield.Food Token.Token = true
+Bot2.Battlefield.Rapacious Guest.Power = 2
