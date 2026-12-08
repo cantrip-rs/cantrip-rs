@@ -4,11 +4,12 @@ use cantrip_mechanics::triggers::THIS_ENTERS_OR_ATTACKS;
 use cantrip_mechanics::{craft, library};
 use cantrip_oracle as oracle;
 
-/// Whether a permanent is a double-faced artifact: an artifact represented by a double-faced card, or a token copy of one
-/// (CR 712.1, 111.13), which is the card it copies with a back face of its own. A permanent that is only a copy of a
-/// double-faced permanent is not double-faced itself (the Golden-Gear Colossus ruling).
+/// Whether a permanent is a double-faced artifact: an artifact that is double-faced (`Query::double_faced`, CR 712.1) -
+/// represented by a double-faced card of any kind, a meld card included, or a double-faced token copy of one (CR 707.8a),
+/// or a melded permanent. A permanent that is only a copy of a double-faced permanent is not double-faced itself (the
+/// Golden-Gear Colossus ruling).
 fn double_faced_artifact(q: &dyn Query, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Artifact) && q.card(q.obj(id).card).back.is_some()
+    q.chars(id).is(CardType::Artifact) && q.double_faced(id)
 }
 
 /// "Whenever Tetzin or another double-faced artifact you control enters" (CR 603.6a): Tetzin itself, or another such artifact

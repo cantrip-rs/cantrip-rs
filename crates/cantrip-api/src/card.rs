@@ -5203,6 +5203,13 @@ impl CardDef {
         self.inset_faces().find(|&(w, _)| w == way).map(|(_, f)| f)
     }
 
+    /// Whether it is a double-faced card (CR 712.1): a nonmodal or a modal double-faced card, which has a back face
+    /// (`back`, CR 712.2-712.3), or a meld card, whose other side is half of its pair's combined back face (`meld`, CR
+    /// 712.4). Only the first kind can transform or convert (CR 712.4c, 712.9): that is a question of its back face.
+    pub fn double_faced(&self) -> bool {
+        self.back.is_some() || self.meld.is_some()
+    }
+
     /// A Room (CR 709.5): a split card whose halves share a type line, each half a door.
     pub fn is_room(&self) -> bool {
         self.split.is_some() && self.subtypes.has(Subtype::Room)

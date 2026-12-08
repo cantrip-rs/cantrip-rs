@@ -3271,8 +3271,9 @@ fn create_tokens_as(
 /// permanent or card (`Copiable::faces`) is a double-faced token whose card is that front face, entering with the face up
 /// that was: copying one of its own faces, its copy values are kept only for their exceptions, which apply to either face
 /// (`Obj::own_faces`); copying what a copy effect over it made it (Glasspool Mimic as a copy of a creature), they are that
-/// copy effect, over both faces, as on the card. A copy of one face of a card that has two - a copy of a Clone that copied
-/// one - is single-faced (`Obj::one_face`). Any other copy is kept only for its exceptions. The token's card, its copy
+/// copy effect, over both faces, as on the card. A copy of one face of a double-faced card of any kind - a copy of a Clone
+/// that copied one, a meld card included - is single-faced (`Obj::one_face`). Any other copy is kept only for its
+/// exceptions. The token's card, its copy
 /// values, whether it enters back face up, and whether it is single-faced.
 fn token_faces(cards: &CardTable, card: CardId, copy: Option<Copiable>) -> (CardId, Option<Copiable>, bool, bool) {
     let Some(c) = copy else { return (card, None, false, false) };
@@ -3284,7 +3285,7 @@ fn token_faces(cards: &CardTable, card: CardId, copy: Option<Copiable>) -> (Card
         Some(front) => (front, Some(c.from_faces(None, false)), c.back_up(), false),
         None => {
             let c = c.from_faces(None, false);
-            (c.card, c.has_exceptions().then_some(c), false, cards.backs[c.card.0 as usize].is_some())
+            (c.card, c.has_exceptions().then_some(c), false, cards.get(c.card).double_faced())
         }
     }
 }

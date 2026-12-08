@@ -39,8 +39,9 @@ fn power_up_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         |g, arrived| {
             g.end_sentence();
             for &permanent in arrived {
-                let double_faced = g.obj(permanent).represented_double_faced(g.card(g.obj(permanent).card).back.is_some());
-                if double_faced && ask_may(g, item.controller, item.object, Purpose::Ask(&TRANSFORM))? {
+                // A meld card is a double-faced card too (CR 712.1): asked, it can't transform, and the instruction is
+                // ignored (CR 712.4c).
+                if g.double_faced(permanent) && ask_may(g, item.controller, item.object, Purpose::Ask(&TRANSFORM))? {
                     g.transform(permanent)?;
                 }
             }

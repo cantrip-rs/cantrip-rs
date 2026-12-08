@@ -89,7 +89,9 @@ pub fn night_and_double_faced(cx: &Cx, card: ObjectId) -> bool {
     cx.s().turn.day_night == DayNight::Night && double_faced(cx, card)
 }
 
-/// Whether `id` is represented by a double-faced card or token (CR 701.27a, 707.8a), which alone can be turned over.
+/// Whether `id` is represented by a double-faced card or token (CR 701.27a, 707.8a) with a back face, which alone can be
+/// turned over: a meld card is double-faced too, but can't be transformed (CR 712.4c, 712.9), so one with daybound (a copy
+/// of a daybound creature) neither enters transformed nor turns over.
 fn double_faced(cx: &Cx, id: ObjectId) -> bool {
     let obj = cx.s().obj(id);
     obj.represented_double_faced(cx.cards().backs[obj.card.0 as usize].is_some())

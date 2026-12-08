@@ -637,6 +637,21 @@ pub trait Query {
         self.mana_cost(id).symbols_of(color)
     }
 
+    /// Whether an object is double-faced (CR 712.1): represented by a double-faced card of any kind - a nonmodal or a modal
+    /// double-faced card, or a meld card (`CardDef::double_faced`) - or by a double-faced token (CR 707.8a), and a melded
+    /// permanent, which two meld cards represent (CR 707.8, 712.16). A card with a copy effect on it is still its card; a
+    /// Clone copying one is not (its card is the Clone's), nor a token made as a copy of one face alone
+    /// (`Obj::represented_double_faced`), nor any other merged permanent, whatever its components are (CR 730.2i). What "a
+    /// double-faced card" and "a double-faced artifact" ask (Nick Fury, The Golden-Gear Colossus). Whether it can transform
+    /// is narrower - a meld card can't (CR 712.4c, 712.9) - and the transform verbs decide it.
+    fn double_faced(&self, id: ObjectId) -> bool {
+        let obj = self.obj(id);
+        match self.state().merge_of(id) {
+            Some(merge) => !merge.parts.is_empty() && merge.parts.iter().all(|p| p.melded),
+            None => obj.represented_double_faced(self.card(obj.card).double_faced()),
+        }
+    }
+
     /// An object's copiable values (CR 707.2): what a copy of it copies, the exceptions of its own copy effect
     /// included, and the face that is up for a double-faced permanent (CR 707.8). Those of a permanent or card represented
     /// by a double-faced card or token name its front face and whether its back face is up (`Copiable::faces`): a token copy
@@ -647,8 +662,9 @@ pub trait Query {
         if obj.marks.face_down_as.is_some() {
             return obj.copiable().unwrap_or_else(|| Copiable::of(self.chars(id).card));
         }
-        // A merged permanent is no double-faced permanent, whatever its components are (CR 730.2i).
-        let front = (self.state().merge_of(id).is_none() && obj.represented_double_faced(self.card(obj.card).back.is_some())).then_some(obj.card);
+        // A merged permanent is no double-faced permanent, whatever its components are (CR 730.2i). A meld card on the
+        // battlefield is one (CR 712.1), and a token copy of it a double-faced token, as of any other (CR 707.8a).
+        let front = (self.state().merge_of(id).is_none() && obj.represented_double_faced(self.card(obj.card).double_faced())).then_some(obj.card);
         let values = match obj.copiable() {
             // A double-faced token's own faces: the face up, under its exceptions.
             Some(c) if obj.own_faces(&c) => Copiable { card: self.chars(id).card, ..c },

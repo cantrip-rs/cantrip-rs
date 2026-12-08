@@ -86,7 +86,7 @@ pub struct Obj {
     /// the stack for nowhere.
     pub card_copy: bool,
     /// A token made as a copy of one face of a card that has two - a copy of a Clone that copied a double-faced permanent
-    /// (CR 707.8a) - is single-faced, whatever copy effect later applies to it.
+    /// of any kind, a meld card included (CR 707.8a) - is single-faced, whatever copy effect later applies to it.
     pub one_face: bool,
     /// For a prepare spell's copy in exile: the prepared permanent it belongs to, for as long as its exemption lasts
     /// (CR 722.3c). The link is severed for good when that permanent becomes unprepared or phases out (CR 702.26f), even
@@ -903,10 +903,12 @@ impl Obj {
     }
 
     /// Whether it is represented by a double-faced card or a double-faced token (CR 701.27a, 707.8a, 712.9), given whether
-    /// its card has a back face: a card with a copy effect on it is still its card (Glasspool Mimic); a token made as a copy
-    /// of one face alone (a copy of a Clone that copied a double-faced permanent, CR 707.8a's example) is single-faced.
-    pub fn represented_double_faced(&self, card_has_back: bool) -> bool {
-        card_has_back && !(self.token && self.one_face)
+    /// its card is one of the kind asked about: any double-faced card for whether it is double-faced (CR 712.1,
+    /// `Query::double_faced`), one with a back face for whether it can be turned over (a meld card can't, CR 712.4c). A card
+    /// with a copy effect on it is still its card (Glasspool Mimic); a token made as a copy of one face alone (a copy of a
+    /// Clone that copied a double-faced permanent of any kind, CR 707.8a's example) is single-faced.
+    pub fn represented_double_faced(&self, card_double_faced: bool) -> bool {
+        card_double_faced && !(self.token && self.one_face)
     }
 
     /// Whether it has any counter on it.
