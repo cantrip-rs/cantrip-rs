@@ -1,0 +1,79 @@
+# Aragorn, the Uniter changed by Sleight of Mind, white to blue (CR 612.1, 612.2): his first ability now reads "Whenever you cast a
+# blue spell, create a 1/1 blue Human Soldier creature token" - both its color words are replaced (all instances), and Aragorn himself
+# stays white (his color is his mana cost's, CR 105.2). Sleight itself, blue and cast before the change, triggers only the scry 2. Once
+# it resolves, Opt (blue) triggers both the token and the scry (Stack.Count 3), and the token is blue, not white. Savannah Lions (white)
+# then triggers nothing (Stack.Count 1).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Aragorn, the Uniter
+Sleight of Mind
+Island
+Opt
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aragorn, the Uniter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Aragorn, the Uniter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Savannah Lions; Island |)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+? Stack.Count = 0
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Triggers(Human Soldier; scry 2)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Savannah Lions; Island |)
+? Bot1.Battlefield.Human Soldier Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Human Soldier Token.Colors = Blue
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Savannah Lions |)
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token.Colors = Blue
+Bot1.Battlefield.Human Soldier Token.Subtypes = Human; Soldier
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Aragorn, the Uniter.Colors = Blue; Green; Red; White
+Stack.Count = 0

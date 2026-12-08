@@ -1,0 +1,8 @@
+{
+  "name": "Aragorn, the Uniter",
+  "manaCost": "{R}{G}{W}{U}",
+  "type": "Legendary Creature — Human Noble",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Whenever you cast a white spell, create a 1/1 white Human Soldier creature token.\nWhenever you cast a blue spell, scry 2.\nWhenever you cast a red spell, Aragorn deals 3 damage to target opponent.\nWhenever you cast a green spell, target creature gets +4/+4 until end of turn."
+}

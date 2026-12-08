@@ -1,0 +1,60 @@
+# Aragorn, the Uniter, red ability: "deals 3 damage to target opponent". Bot2's Crystal Barricade gives Bot2 hexproof, so when Bot1 casts
+# Lightning Bolt (red) at the Barricade on turn 3 the ability has no legal target and is removed from the stack at once (CR 603.3d,
+# 702.11c): Stack.Count 1 right after the cast (only the Bolt; with a targetable Bot2 the ability would be above it, 2). The same ability
+# is put on the stack and aimed in the other scenarios, where the opponent can be targeted.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Aragorn, the Uniter
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Crystal Barricade
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aragorn, the Uniter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Crystal Barricade.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Crystal Barricade)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Crystal Barricade.Damage = 3

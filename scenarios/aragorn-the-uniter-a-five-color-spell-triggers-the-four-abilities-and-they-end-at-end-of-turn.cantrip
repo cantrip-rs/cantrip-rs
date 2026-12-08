@@ -1,0 +1,96 @@
+# Aragorn, the Uniter. Bot1 casts Call the Spirit Dragons (white, blue, black, red and green) on turn 3 with all five Moxen: Aragorn has four
+# abilities and the spell has four of the colors, so four triggers (CR 603.2c, 105.2), none for the black. Bot1 orders them with
+# Triggers(green; red; blue; white), so they resolve white, blue, red, green (CR 603.3b): the token first (the stack is then 3 high), then
+# scry 2 - the Bolt goes on top, the Lotus to the bottom - then 3 damage to Bot2 (the only opponent), then +4/+4 on the creature Bot2
+# controls, Grizzly Bears, which is a legal target as well as Bot1's own (CR 115.1: "target creature"). The +4/+4 lasts until end of turn,
+# not past it (CR 611.2a, 514.2): the Bears are 2/2 again on turn 4. Mox Jet, a colorless spell, triggers nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Aragorn, the Uniter
+Call the Spirit Dragons
+Mox Jet
+Island
+Black Lotus
+Lightning Bolt
+Island x3
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aragorn, the Uniter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Call the Spirit Dragons.Cast
+Bot1.Triggers(green spell; red spell; blue spell; white spell)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Soldier Token.Power = 1
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Black Lotus)
+? Bot1.Library = Lightning Bolt; Island; Island; Island; Black Lotus
+? Bot2.Life = 20
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 6
+? Bot2.Battlefield.Grizzly Bears.Toughness = 6
+? Bot1.Battlefield.Aragorn, the Uniter.Power = 5
+? Stack.Count = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Human Soldier Token.Power = 1

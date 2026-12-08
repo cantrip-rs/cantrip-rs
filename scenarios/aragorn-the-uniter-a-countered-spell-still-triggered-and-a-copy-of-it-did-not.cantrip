@@ -1,0 +1,123 @@
+# Aragorn, the Uniter. "Whenever you cast" is about the cast (CR 601.2i, 603.2): Bot1's Lightning Bolt on turn 3 is countered by Bot2's
+# Counterspell, and its trigger still resolves, dealing Aragorn's 3 to Bot2 (20 to 17) - the Bolt itself does nothing. Bot2's own Lightning
+# Bolt on turn 4 is a red spell cast by an opponent: no trigger (Stack.Count 1, not 2), nor is his white Savannah Lions or green Giant
+# Growth, and the Counterspell he cast on turn 3 was blue (nothing scried: Stack.Count 3, not 4). On turn 5 Bot1's second Bolt is cast (one trigger)
+# and then Fork, itself red (a second trigger, Stack.Count 4), copies the Bolt; the copy is put on the stack, not cast (CR 707.10), so
+# nothing triggers for it (Stack.Count 3 after the Fork resolves). Bot2 ends at 20 - 3 (countered Bolt's trigger) - 3 (Fork's trigger)
+# - 3 (the copy) - 3 (Bolt's trigger) - 3 (Bolt) = 5, with the one copy counted once.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Aragorn, the Uniter
+Lightning Bolt
+Black Lotus
+Lightning Bolt
+Fork
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Counterspell
+Lightning Bolt
+Mox Pearl
+Mox Emerald
+Savannah Lions
+Giant Growth
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aragorn, the Uniter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+? Bot2.Life = 17
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Savannah Lions)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 5
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Hand.Fork.Cast(Stack.Lightning Bolt)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+? Stack.Count = 2
+
+[Expect]
+Bot2.Life = 5
+Stack.Count = 0

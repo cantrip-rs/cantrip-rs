@@ -1,0 +1,74 @@
+# Aragorn, the Uniter reads the spell's colors as it stands on the stack (CR 105.2, 601.2i, 613.1e). Painter's Servant (colorless) is
+# cast on turn 3 and nothing triggers for it (Stack.Count 1): it was not on the battlefield when it was cast. With Blue chosen, Black
+# Lotus - colorless as printed - is cast as a blue spell: the blue ability scries 2 (Mox Jet goes to the bottom). Lightning Bolt is then
+# cast red and blue, so the red and the blue abilities both trigger (Stack.Count 3). Triggers(red spell; blue spell) puts the scry
+# on top, so it resolves first (Bot2 still at 20), then 3 damage from Aragorn (17), then the Bolt (14).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Aragorn, the Uniter
+Black Lotus
+Painter's Servant
+Lightning Bolt
+Mox Jet
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aragorn, the Uniter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Painter's Servant.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Mox Jet)
+? Bot1.Library = Island; Island; Island; Island; Island; Island; Mox Jet
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Triggers(red spell; blue spell)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Island |)
+? Bot2.Life = 20
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Stack.Count = 0

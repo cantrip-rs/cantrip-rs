@@ -1,0 +1,80 @@
+# Aragorn, the Uniter, turn 3 after he was cast on turn 1. Each of Bot1's three one-color spells puts exactly one trigger above it
+# (Stack.Count = 2 at each cast): the blue Opt scries 2 (CR 701.22: the Bolt and Lotus on top are arranged Lotus first, Bolt second); the
+# green Giant Growth makes the only creature, Bot1's own Aragorn, +4/+4 on top of its own +3/+3 (5/5 to 9/9 to 12/12), so "target creature"
+# takes one's own creature; the white Savannah Lions makes one 1/1 white Human Soldier token. Mox casts are colorless and trigger
+# nothing. Aragorn is red, green, white and blue and 5/5 (CR 105.2, 208).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Aragorn, the Uniter
+Opt
+Giant Growth
+Savannah Lions
+Lightning Bolt
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aragorn, the Uniter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aragorn, the Uniter.Types = Creature
+? Bot1.Battlefield.Aragorn, the Uniter.Supertypes = Legendary
+? Bot1.Battlefield.Aragorn, the Uniter.Subtypes = Human; Noble
+? Bot1.Battlefield.Aragorn, the Uniter.Colors = Blue; Green; Red; White
+? Bot1.Battlefield.Aragorn, the Uniter.Toughness = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Black Lotus; Lightning Bolt |)
+? Bot1.Library = Black Lotus; Lightning Bolt; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Aragorn, the Uniter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aragorn, the Uniter.Power = 9
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aragorn, the Uniter.Power = 12
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Human Soldier Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Human Soldier Token.Colors = White
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Aragorn, the Uniter.Power = 12
+Bot1.Battlefield.Aragorn, the Uniter.Toughness = 12

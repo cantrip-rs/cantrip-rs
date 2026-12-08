@@ -1,0 +1,82 @@
+# Aragorn, the Uniter, three players. Bot1 casts Aragorn on turn 1, then Lightning Helix (red and white, CR 105.2) on turn 4 aimed at Bot2:
+# it triggers the white ability (a 1/1 white Human Soldier token) and the red one ("Aragorn deals 3 damage to target opponent"), and Bot1
+# orders them (CR 603.3b, the 2023-06-16 ruling): Triggers(white; red) puts red on top, so it resolves first, before Helix and before the
+# token. The red trigger's target is any opponent - Bot3 here, not Bot2 the Helix's target - and never Bot1 itself (CR 102.3). A colorless
+# spell (Mox Emerald, cast during turn 4) triggers neither ability. A Lightning Bolt (red alone) would not make a token: that is the
+# other scenario.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Aragorn, the Uniter
+Lightning Helix
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aragorn, the Uniter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Aragorn, the Uniter.Power = 5
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Triggers(white spell; red spell)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 17
+? Bot2.Life = 20
+? Bot1.Battlefield.Human Soldier Token = (absent)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Human Soldier Token.Power = 1
+? Bot2.Life = 20
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+? Bot1.Life = 23
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot3.Life = 17
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Battlefield.Human Soldier Token.Colors = White
+Bot1.Battlefield.Human Soldier Token.Subtypes = Human; Soldier
+Bot1.Battlefield.Aragorn, the Uniter.Damage = 0

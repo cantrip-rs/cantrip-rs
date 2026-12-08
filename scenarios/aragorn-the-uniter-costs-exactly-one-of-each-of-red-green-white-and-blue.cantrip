@@ -1,0 +1,71 @@
+# Aragorn, the Uniter costs {R}{G}{W}{U}: each Mox pays one symbol, so the cast is refused four times, each time with the other three
+# colors in the pool and only that symbol missing (Mana: short, CR 601.2f): red on turn 1 (Mox Ruby still in hand), then white,
+# blue and green on turns 3, 5 and 7, where the one Mox is tapped in the upkeep so its mana is gone before the main phase. On turn 9 all
+# four are available and the cast leaves the pool empty. He is a legendary 5/5 Human Noble creature of all four of those colors (CR 105.2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Aragorn, the Uniter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Aragorn, the Uniter.Cast(Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Aragorn, the Uniter.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Aragorn, the Uniter.Cast(Mana: short)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Aragorn, the Uniter.Cast(Mana: short)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Aragorn, the Uniter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aragorn, the Uniter.Types = Creature
+? Bot1.Battlefield.Aragorn, the Uniter.Supertypes = Legendary
+? Bot1.Battlefield.Aragorn, the Uniter.Subtypes = Human; Noble
+? Bot1.Battlefield.Aragorn, the Uniter.Colors = Blue; Green; Red; White
+? Bot1.Battlefield.Aragorn, the Uniter.Power = 5
+
+[Expect]
+Bot1.Battlefield.Aragorn, the Uniter.Toughness = 5
+Bot1.Battlefield.Aragorn, the Uniter.Keywords = (absent)
