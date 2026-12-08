@@ -1,0 +1,101 @@
+# Legion Warboss: "At the beginning of combat on your turn, create a 1/1 red Goblin creature token. That token gains haste until
+# end of turn and attacks this combat if able." On turn 1 the Warboss can't be cast in the beginning of combat step though Bot1
+# has the mana (a creature spell, CR 302.1); it is cast in the second main phase. On turn 3 Full Throttle gives Bot1 three combats
+# and untaps the creatures that attacked at the beginning of each: the Warboss triggers at the beginning of each of them (CR 500.8,
+# 506.1), three tokens. Combat 1: the token must attack - an empty attack is refused, and so is the Warboss attacking alone; the
+# token alone is accepted. Combat 2: Bot2 taps the new token with Twiddle before attackers are declared, so it can't attack and is
+# not forced (CR 508.1d, the ruling), and the first token, untapped and still hasty, was required only in the combat it was made
+# for: Bot1 declares no attackers. Combat 3: the third token must attack (the first alone is refused), and the first, made two
+# combats ago, attacks beside it: its haste lasts until end of turn, not end of its combat. Bot2 takes 1 + 0 + 2: 17.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Sol Ring
+Black Lotus
+Legion Warboss
+Full Throttle
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Twiddle
+Island x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+[T1 Bot1.BeginCombat]
+! Bot1.Hand.Legion Warboss.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Legion Warboss.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Full Throttle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token.Keywords = Haste
+! Bot1.Attack()
+! Bot1.Attack(Legion Warboss > Bot2; Alone: yes)
+Bot1.Attack(Goblin Token > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Tapped = false
+? Bot1.Battlefield.Goblin Token#2.Keywords = Haste
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Goblin Token#2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Tap)
+? Bot1.Battlefield.Goblin Token#2.Tapped = true
+Bot1.Attack()
+[T3 Bot1.EndCombat]
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Attack()
+! Bot1.Attack(Goblin Token#1 > Bot2; Alone: yes)
+Bot1.Attack(Goblin Token#1 > Bot2; Goblin Token#3 > Bot2)
+[T3 Bot1.EndCombat]
+Bot1.Pass
+Bot2.Pass
+? Step = Main2
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Goblin Token; Goblin Token; Goblin Token; Legion Warboss; Mountain; Mox Ruby; Sol Ring
+Bot1.Battlefield.Goblin Token#1.Tapped = true
+Bot1.Battlefield.Goblin Token#2.Tapped = true
+Bot1.Battlefield.Goblin Token#3.Tapped = true
+Bot1.Battlefield.Legion Warboss.Tapped = false

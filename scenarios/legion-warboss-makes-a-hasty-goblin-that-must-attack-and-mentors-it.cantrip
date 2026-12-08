@@ -1,0 +1,82 @@
+# Legion Warboss (Creature - Goblin Soldier 2/2, {2}{R}): "At the beginning of combat on your turn, create a 1/1 red Goblin
+# creature token. That token gains haste until end of turn and attacks this combat if able." and Mentor (CR 702.134a).
+# T1: Bot1 has Mox Jet, Mox Pearl and Mox Sapphire, no red: the Warboss is refused (Mana: short). T3: Mox Ruby, Jet and Pearl pay it
+# exactly. In the combat of T3 the Warboss is summoning sick but the token has haste (until end of turn only: gone by T5) and must
+# attack: an empty attack is refused and the token alone attacks. T5: a second token is made; the first is no longer required to
+# attack (the requirement lasted only the combat it was made for): an attack without the new token is refused, one without the
+# old token is allowed. Mentor puts a counter on the attacking token (power 1 < 2).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Legion Warboss
+Mountain x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Legion Warboss.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Legion Warboss.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Legion Warboss.Types = Creature
+? Bot1.Battlefield.Legion Warboss.Subtypes = Goblin; Soldier
+? Bot1.Battlefield.Legion Warboss.Supertypes = (absent)
+? Bot1.Battlefield.Legion Warboss.Power = 2
+? Bot1.Battlefield.Legion Warboss.Toughness = 2
+? Bot1.Battlefield.Legion Warboss.Colors = Red
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token.Colors = Red
+? Bot1.Battlefield.Goblin Token.Power = 1
+? Bot1.Battlefield.Goblin Token.Toughness = 1
+? Bot1.Battlefield.Goblin Token.Keywords = Haste
+! Bot1.Attack()
+Bot1.Attack(Goblin Token > Bot2)
+[T3 Bot1.EndCombat]
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Goblin Token.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+? Step = BeginCombat
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+! Bot1.Attack()
+! Bot1.Attack(Legion Warboss > Bot2; Goblin Token#1 > Bot2)
+Bot1.Attack(Legion Warboss > Bot2; Goblin Token#2 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Goblin Token#2.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goblin Token#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Legion Warboss.Counters.PlusOnePlusOne = (absent)
