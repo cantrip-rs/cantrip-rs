@@ -1,0 +1,94 @@
+# K'rrik, Son of Yawgmoth's "For each {B} in a cost, you may pay 2 life rather than pay that mana" meets a cost of a way
+# another object gives (CR 601.2f-h): Scotty, Miracle Worker gives each card in Bot1's graveyard beam me up ("You may cast a
+# card from your graveyard for its beam me up cost if you also return another creature you control to its owner's hand"),
+# its cost the spell's mana cost. Bot1 (at 14 after casting K'rrik with 6 life) controls its own Platinum Emperion ("Your
+# life total can't change", so no life may be paid while it stays, CR 119.8) and has no black mana left. Duress, beamed up,
+# is offered only with its {B} paid with life: the {B} announced for life, the return paid first takes the Emperion back
+# to the hand, and the 2 life is then paid (12), with K'rrik's trigger above Duress.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+K'rrik, Son of Yawgmoth
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island
+Island
+Island
+Platinum Emperion
+Duress
+Scotty, Miracle Worker
+Island x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Graveyard.Duress.Colors = Black
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Scotty, Miracle Worker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Duress.Cast(Bot2; Ability: Beam me up)
+Bot1.Modes(1)
+Bot1.Choose(Return)
+Bot1.Choose(Platinum Emperion)
+? Turn = 13
+? Bot1.Life = 12
+? Bot1.Hand.Platinum Emperion.Power = 8
+? Stack = K'rrik, Son of Yawgmoth; Duress
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Life = 12
+Stack.Count = 0
+Bot1.Battlefield.K'rrik, Son of Yawgmoth.Power = 4

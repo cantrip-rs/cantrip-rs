@@ -1,0 +1,65 @@
+# K'rrik, Son of Yawgmoth's "For each {B} in a cost, you may pay 2 life rather than pay that mana" reaches a cost paid as an
+# ability resolves (its ruling: "Any time you pay mana, that's a cost"; CR 118.12): Breeding Pit's "sacrifice this
+# enchantment unless you pay {B}{B}". Bot1 starts at 12, casts K'rrik with 6 life (at 6) and Breeding Pit ({3}{B}) with Mox
+# Jet and two Islands for the {3} and 2 life for the {B} (at 4). At its next upkeep the Pit asks {B}{B} while the pool is
+# empty: paying is offered, Mox Jet's {B} pays one and 2 life the other (at 2), the Pit stays. At the upkeep after, the same
+# payment takes exactly the 2 life Bot1 has (CR 119.4: a life total equal to the payment pays it) and Bot1, at 0, loses
+# the game (CR 704.5a).
+
+[Life]
+Bot1: 12
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+K'rrik, Son of Yawgmoth
+Island
+Island
+Breeding Pit
+Island x10
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 6
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Breeding Pit.Cast
+Bot1.Modes(1)
+? Bot1.Life = 4
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Modes(1)
+? Bot1.Life = 2
+? Bot1.Mana =
+? Bot1.Battlefield.Breeding Pit.Types = Enchantment
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Modes(1)
+
+[Expect]
+Bot1.Life = 0
+Bot1.LostTo = Life
+Bot1.Battlefield.Breeding Pit.Types = Enchantment

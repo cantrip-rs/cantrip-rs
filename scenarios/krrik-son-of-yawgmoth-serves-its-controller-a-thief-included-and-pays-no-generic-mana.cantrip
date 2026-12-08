@@ -1,0 +1,76 @@
+# K'rrik, Son of Yawgmoth's "you may pay 2 life rather than pay that mana" is its controller's. Bot1 casts K'rrik off Black
+# Lotus and Dark Ritual, two {B/P} paid with 4 life (Bot1 at 16). With no mana, Bot2 can't cast Sign in Blood ({B}{B}) off
+# Bot1's K'rrik. Bot2 then takes K'rrik with Act of Treason (off Black Lotus's red) and casts Sign in Blood paying 4 life for
+# both {B} (Bot2 at 16; its trigger, a black spell its controller cast, puts a counter on K'rrik). Bot1, with no mana source
+# and 16 life, can't cast Dark Ritual ({B}) while Bot2 controls K'rrik. Back with Bot1 next turn, Night's Whisper ({1}{B}) is
+# refused with no mana - its generic {1} can't be paid with life (its ruling) - and the second Dark Ritual is cast with 2 life
+# (Bot1 at 14), whose {B}{B}{B} then pay for Night's Whisper with no life paid; Night's Whisper's own 2 life leaves Bot1 at
+# 12.
+
+[Bot1 Deck]
+Black Lotus
+Dark Ritual
+K'rrik, Son of Yawgmoth
+Dark Ritual
+Night's Whisper
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Sign in Blood
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}{B}{B}{B}
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2)
+? Bot1.Life = 16
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot2.Hand.Sign in Blood.Cast(Bot2; Mana: short)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.K'rrik, Son of Yawgmoth)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.K'rrik, Son of Yawgmoth.Power = 2
+Bot2.Hand.Sign in Blood.Cast(Bot2)
+Bot2.Modes(1; 2)
+? Bot2.Life = 16
+? Stack.Count = 2
+Bot2.Pass
+! Bot1.Hand.Dark Ritual.Cast(Mana: short)
+Bot1.Pass
+? Bot2.Battlefield.K'rrik, Son of Yawgmoth.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Counters.PlusOnePlusOne = 1
+! Bot1.Hand.Night's Whisper.Cast(Mana: short)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Modes(1)
+? Bot1.Life = 14
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}{B}
+Bot1.Hand.Night's Whisper.Cast
+Bot1.Modes()
+? Bot1.Life = 14
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 12

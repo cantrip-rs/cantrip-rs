@@ -1,0 +1,81 @@
+# K'rrik, Son of Yawgmoth's "For each {B} in a cost, you may pay 2 life rather than pay that mana" meets the cost of the way a
+# spell is cast by (CR 118.9, 601.2f): Crabomination's "Emerge from artifact {5}{B}{B}" sacrificing Bot1's own Platinum Emperion
+# (mana value 8) leaves {B}{B}. Its parts are paid in any order (CR 601.2h), so the emerge sacrifice may first take away the
+# Emperion's "Your life total can't change", which stops any life being paid while it stays (CR 119.8). Bot1 (at 14 after casting
+# K'rrik with 6 life) has Mox Jet's one black mana, so Crabomination cast for its emerge cost is offered only with a {B} paid with
+# life. Both {B} announced for life, the order of the payments is asked: the mana (and its life) first, with the Emperion still
+# there, is refused and the cast taken back (CR 733.1) - Crabomination in the hand, Bot1 at 14, the Emperion on the battlefield;
+# the sacrifice first, the 4 life is then paid (10), on turn 11 (`? Turn = 11`, so no later turn's mana can stand in).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+K'rrik, Son of Yawgmoth
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island
+Island
+Island
+Platinum Emperion
+Crabomination
+Island x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+[T11 Bot1.Main1]
+Bot1.Hand.Crabomination.Cast(Ability: Emerge)
+Bot1.Choose(Platinum Emperion)
+Bot1.Modes(1; 2)
+Bot1.Choose(Pay mana)
+? Turn = 11
+? Bot1.Life = 14
+? Stack.Count = 0
+? Bot1.Hand.Crabomination.Colors = Black
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+Bot1.Hand.Crabomination.Cast(Ability: Emerge)
+Bot1.Choose(Platinum Emperion)
+Bot1.Modes(1; 2)
+Bot1.Choose(Sacrifice)
+? Turn = 11
+? Bot1.Life = 10
+? Stack = K'rrik, Son of Yawgmoth; Crabomination
+
+[Expect]
+Bot1.Life = 10
+Bot1.Graveyard.Platinum Emperion.Colors =

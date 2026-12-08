@@ -1,0 +1,90 @@
+# K'rrik, Son of Yawgmoth under Bot2's Mycosynth Lattice ("Players may spend mana as though it were mana of any color", CR
+# 609.4b): a {B} is still a {B} in the cost, whatever mana may pay it, so K'rrik still lets 2 life pay it. Bot1 casts K'rrik
+# (two {B/P} with 4 life, Bot1 at 16). Under the Lattice, Drudge Skeletons ({1}{B}) is cast with Island's {U} for the {1} and
+# 2 life for the {B} (Bot1 at 14); Duress ({B}) is offered and cast with no mana at all, its {B} paid with 2 life (12); and
+# the Skeletons' "{B}: Regenerate" is activated with no mana, its {B} paid with 2 life (10), the ability on the stack - all on
+# turn 3, with no mana left after the Skeletons (`? Turn = 3`, so no later untapped Island can stand in). The
+# Lattice makes every spell colorless: neither spell gives K'rrik a counter. On turn 5, with none chosen, the Island's {U}
+# pays that {B} as any color may, and Bot1 stays at 10.
+
+[Bot1 Deck]
+Black Lotus
+Dark Ritual
+K'rrik, Son of Yawgmoth
+Duress
+Drudge Skeletons
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mycosynth Lattice
+Island x11
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mycosynth Lattice.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mycosynth Lattice.Types = Artifact
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drudge Skeletons.Cast
+Bot1.Modes(1)
+? Turn = 3
+? Bot1.Life = 14
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Modes(1)
+? Turn = 3
+? Bot1.Life = 12
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Drudge Skeletons.Activate
+Bot1.Modes(1)
+? Turn = 3
+? Bot1.Life = 10
+? Stack = Drudge Skeletons
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Drudge Skeletons.Activate
+Bot1.Modes()
+? Bot1.Life = 10
+? Bot1.Mana =
+? Stack = Drudge Skeletons
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 10
+Bot1.Battlefield.K'rrik, Son of Yawgmoth.Counters.PlusOnePlusOne = (absent)

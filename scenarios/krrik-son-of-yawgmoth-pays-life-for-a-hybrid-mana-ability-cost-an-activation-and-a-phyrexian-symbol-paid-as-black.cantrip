@@ -1,0 +1,70 @@
+# K'rrik, Son of Yawgmoth's "For each {B} in a cost, you may pay 2 life rather than pay that mana" reaches any cost (its
+# ruling: spells, activation costs). Bot1 (at 14 after casting K'rrik with 6 life) activates Fetid Heath's mana ability, its
+# hybrid {W/B} paid with 2 life as its black half (the ruling on {B/R}-like symbols): Bot1 is at 12 with {B}{B} from the Heath
+# alone. Drudge Skeletons ({1}{B}) is cast from that {B}{B} with no life paid (none chosen): Bot1 stays at 12 and the pool is
+# empty. Drudge Skeletons's "{B}: Regenerate" is activated with 2 life for its {B}: the ability is on the stack and Bot1 is at
+# 10. Dismember's {B/P}{B/P} are announced as {B} (Phyrexian, CR 107.4f, 601.2b), and K'rrik then lets each be paid with 2
+# life (its ruling on {B/P}): Bot1 pays 4 life and Mox Jet's mana for the {1}, and is at 6. Dismember kills K'rrik itself;
+# with K'rrik gone, the Skeletons' {B} can't be paid with life any more, though Bot1 has 6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+K'rrik, Son of Yawgmoth
+Fetid Heath
+Drudge Skeletons
+Dismember
+Island
+Island x10
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Fetid Heath.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fetid Heath.Activate(Ability: {W/B}, {T})
+Bot1.Modes(Pay 2 life for {W/B})
+Bot1.Colors(Black; Black)
+? Bot1.Life = 12
+? Bot1.Mana = {B}{B}
+Bot1.Hand.Drudge Skeletons.Cast
+Bot1.Modes()
+? Bot1.Life = 12
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drudge Skeletons.Power = 1
+Bot1.Battlefield.Drudge Skeletons.Activate
+Bot1.Modes(1)
+? Bot1.Life = 10
+? Stack = Drudge Skeletons
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dismember.Cast(Bot1.Battlefield.K'rrik, Son of Yawgmoth)
+Bot1.Modes()
+Bot1.Modes(1; 2)
+? Bot1.Life = 6
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.K'rrik, Son of Yawgmoth.Colors = Black
+! Bot1.Battlefield.Drudge Skeletons.Activate(Mana: short)
+
+[Expect]
+Bot1.Life = 6
+Stack.Count = 0

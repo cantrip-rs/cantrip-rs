@@ -1,0 +1,86 @@
+# K'rrik, Son of Yawgmoth's "For each {B} in a cost, you may pay 2 life rather than pay that mana" is paid after the mana
+# abilities' window (CR 601.2g-h), so a cast is offered that only the window makes payable: Bot1 (at 14 after casting K'rrik
+# with 6 life) controls its own Platinum Emperion ("Your life total can't change", so no life may be paid now, CR 119.8),
+# Phyrexian Altar and no black mana. Necropotence ({B}{B}{B}) can't be paid with mana alone - the Altar makes at most two
+# {B}, sacrificing K'rrik and the Emperion - nor with life while the Emperion stays; it is offered all the same, two {B}
+# announced for life, the Altar sacrificing the Emperion for the third in the window, and the two paid with 4 life (10), on
+# turn 13 (`? Turn = 13`, so no later turn's mana can stand in).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+K'rrik, Son of Yawgmoth
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island
+Island
+Island
+Platinum Emperion
+Necropotence
+Phyrexian Altar
+Island x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Necropotence.Cast
+Bot1.Modes(1; 2)
+Bot1.Battlefield.Phyrexian Altar.Activate(Sacrifice: Platinum Emperion; Color: Black)
+? Turn = 13
+? Bot1.Life = 10
+? Stack.Count = 2
+? Bot1.Mana =
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 10
+Stack.Count = 0
+Bot1.Battlefield.Necropotence.Colors = Black
+Bot1.Battlefield.K'rrik, Son of Yawgmoth.Power = 3
+Bot1.Graveyard = Platinum Emperion; Black Lotus

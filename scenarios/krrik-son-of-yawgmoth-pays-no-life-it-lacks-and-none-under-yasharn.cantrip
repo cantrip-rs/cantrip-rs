@@ -1,0 +1,58 @@
+# K'rrik, Son of Yawgmoth's "you may pay 2 life rather than pay that mana" needs the life (CR 119.4) and a player allowed to
+# pay it. Bot1 starts at 5: with Black Lotus's {B}{B}{B} alone K'rrik ({4}{B/P}{B/P}{B/P}) is refused - two of its {B/P} paid
+# with 4 life leave {4}{B} to pay. Then it casts K'rrik off Lotus and Dark Ritual, two {B/P} paid with 4 life: Bot1 is at 1, with
+# no mana source left. Duress ({B}) is then refused for its cost alone: 1 life can't pay 2. Bot2 casts Yasharn, Implacable
+# Earth ("Players can't pay life ... to cast spells or activate abilities"). K'rrik attacks and its lifelink brings Bot1 to 3,
+# enough for the {B} - but under Yasharn Duress is still refused, and Bot1 stays at 3.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Black Lotus
+Dark Ritual
+K'rrik, Son of Yawgmoth
+Duress
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Yasharn, Implacable Earth
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.K'rrik, Son of Yawgmoth.Cast(Mana: short)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2)
+? Bot1.Life = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Duress.Cast(Bot2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yasharn, Implacable Earth.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(K'rrik, Son of Yawgmoth > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 3
+? Bot2.Life = 18
+! Bot1.Hand.Duress.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot1.Life = 3
+Bot1.Hand.Duress.Colors = Black
+Bot2.Life = 18

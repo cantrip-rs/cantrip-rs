@@ -1,0 +1,86 @@
+# K'rrik, Son of Yawgmoth: "For each {B} in a cost, you may pay 2 life rather than pay that mana" (CR 601.2h), "Whenever you
+# cast a black spell, put a +1/+1 counter on K'rrik", lifelink. Bot1 casts K'rrik off Black Lotus and Mox Jet, its three
+# {B/P} paid with 6 life and its {4} with the four black mana: Bot1 is at 14 and the pool is empty (its own cost, paid
+# exactly). On the battlefield it is a legendary 2/2 Phyrexian Horror Minion creature with lifelink and mana value 7 (its
+# ruling: each {B/P} counts one). Next turn Bot1 casts Hymn to Tourach ({B}{B}) with Mox Jet's {B} and 2 life for the other
+# {B}: Bot1 is at 12, the pool is empty, and the Hymn's mana value is still 2 (its ruling: the cost is not changed, only how it
+# is paid). Bot2's own black spell, Dark Ritual, gives K'rrik nothing (no trigger on the stack). K'rrik's trigger is above
+# the Hymn and resolves first: K'rrik has its counter while the Hymn is still on the stack. Bot1's Mox Ruby (colorless) and
+# Lightning Bolt (red) give it no counter. K'rrik, a 3/3, attacks: lifelink gains Bot1 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+K'rrik, Son of Yawgmoth
+Hymn to Tourach
+Mox Ruby
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Dark Ritual
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2; 3)
+? Bot1.Life = 14
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Types = Creature
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Subtypes = Horror; Minion; Phyrexian
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Supertypes = Legendary
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Power = 2
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Toughness = 2
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Keywords = Lifelink
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.ManaValue = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dark Ritual.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hymn to Tourach.Cast(Bot2)
+Bot1.Modes(1)
+? Bot1.Life = 12
+? Bot1.Mana =
+? Stack.Count = 2
+? Stack.Hymn to Tourach.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Counters.PlusOnePlusOne = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(K'rrik, Son of Yawgmoth > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 15
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 14
+Bot1.Battlefield.K'rrik, Son of Yawgmoth.Power = 3

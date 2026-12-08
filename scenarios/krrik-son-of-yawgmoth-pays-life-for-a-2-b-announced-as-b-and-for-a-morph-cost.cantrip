@@ -1,0 +1,95 @@
+# K'rrik, Son of Yawgmoth's "For each {B} in a cost, you may pay 2 life rather than pay that mana" meets a monocolored hybrid
+# {2/B} only once it is announced as {B} (its ruling: "you choose how you'll pay it before you do so. If you choose to pay {B}
+# this way, K'rrik's ability allows you to pay life rather than pay that mana"; CR 601.2b), and any cost, a special action's
+# included (its ruling: "even costs for special actions (such as morph)"). Bot1 (at 14 after casting K'rrik with 6 life) casts Reigning Victor ({2/R}{2/W}{2/B}), announcing
+# none of the three as {2}: Mox Ruby and Mox Pearl pay {R}{W} and 2 life the {B} - Bot1 at 12, the pool empty, the Victor's
+# mana value still 6 (CR 202.3f). The Victor is black too: K'rrik gets its counter, then the Victor's +1/+0 (a 4/3). Sootfeather
+# Flock is cast face down for {3} (a colorless spell with no {B} in its cost: no life, no counter) and later turned face up
+# for its morph cost {3}{B}: three Islands and 2 life, Bot1 at 10. A second Victor, its {2/B} announced as {2} (CR 107.4e),
+# has no {B} left for K'rrik to reach: no life is asked, the {2} is paid with two Islands' mana, and Bot1 stays at 10.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+K'rrik, Son of Yawgmoth
+Mox Ruby
+Mox Pearl
+Reigning Victor
+Sootfeather Flock
+Island
+Island
+Island
+Reigning Victor
+Island x10
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reigning Victor.Cast
+Bot1.Modes()
+Bot1.Modes(Pay 2 life for {B})
+? Bot1.Life = 12
+? Bot1.Mana =
+? Stack.Reigning Victor.ManaValue = 6
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(K'rrik, Son of Yawgmoth)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Power = 4
+? Bot1.Battlefield.K'rrik, Son of Yawgmoth.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sootfeather Flock.Cast(Ability: Morph)
+? Bot1.Life = 12
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Modes(1)
+? Bot1.Life = 10
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Reigning Victor.Cast
+Bot1.Modes(Pay {2} for {2/B})
+! Bot1.Modes
+? Bot1.Life = 10
+? Bot1.Mana =
+? Stack.Count = 2
+
+[Expect]
+Bot1.Life = 10
+Bot1.Battlefield.Sootfeather Flock.Power = 3

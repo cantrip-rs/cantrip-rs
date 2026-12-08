@@ -1,0 +1,69 @@
+# K'rrik, Son of Yawgmoth under Bot2's Thalia, Guardian of Thraben ("Noncreature spells cost {1} more to cast"): Bot1's
+# Duress costs {1}{B}. The {1} of the tax is generic mana, paid with Mox Jet's mana; the {B} is paid with 2 life (Bot1 from 14
+# to 12, the pool empty), and Duress's mana value is still 1 (its ruling: the cost is not changed). K'rrik's trigger is above
+# Duress; Bot2 counters Duress with Counterspell, and the trigger still resolves and puts its counter on K'rrik (its ruling:
+# "It resolves even if that spell is countered"). Counterspell is Bot2's own noncreature spell under Thalia: {1}{U}{U}, three
+# Islands.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+K'rrik, Son of Yawgmoth
+Duress
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Thalia, Guardian of Thraben
+Counterspell
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Thalia, Guardian of Thraben.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Modes(1)
+? Bot1.Life = 12
+? Bot1.Mana =
+? Stack.Duress.ManaValue = 1
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Duress)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Duress; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 12
+Bot1.Battlefield.K'rrik, Son of Yawgmoth.Counters.PlusOnePlusOne = 1

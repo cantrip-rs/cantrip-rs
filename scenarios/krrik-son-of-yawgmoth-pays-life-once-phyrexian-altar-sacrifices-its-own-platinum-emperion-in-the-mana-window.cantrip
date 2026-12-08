@@ -1,0 +1,96 @@
+# K'rrik, Son of Yawgmoth's "For each {B} in a cost, you may pay 2 life rather than pay that mana" is chosen before the
+# mana abilities' window (CR 601.2g) and paid after it (601.2h), so what the window changes counts: Bot1 (at 14 after casting
+# K'rrik with 6 life) controls its own Platinum Emperion ("Your life total can't change", so no life may be paid, CR 119.8)
+# and Phyrexian Altar. Hero's Downfall ({1}{B}{B}) targeting the Emperion is offered and both {B} may be announced for life
+# though none could be paid now. Both chosen, the window paying only the {1} (Mox Sapphire) with the Emperion still there,
+# the life is refused as it is paid and the cast taken back (CR 733.1): Downfall in the hand, Bot1 at 14, no mana, Mox
+# Sapphire untapped again. Cast again with one {B} announced for life and the {1} paid ahead, the Altar sacrifices the
+# Emperion for the other {B} in the window, and the {B} is then paid with 2 life (12): the Downfall on the stack with
+# K'rrik's trigger, on turn 13 (`? Turn = 13`, so no later turn's mana can stand in).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+K'rrik, Son of Yawgmoth
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island
+Island
+Island
+Platinum Emperion
+Hero's Downfall
+Phyrexian Altar
+Island x6
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.K'rrik, Son of Yawgmoth.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hero's Downfall.Cast(Bot1.Battlefield.Platinum Emperion)
+Bot1.Modes(1; 2)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Turn = 13
+? Bot1.Life = 14
+? Stack.Count = 0
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot1.Hand.Hero's Downfall.Colors = Black
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hero's Downfall.Cast(Bot1.Battlefield.Platinum Emperion)
+Bot1.Modes(1)
+Bot1.Battlefield.Phyrexian Altar.Activate(Sacrifice: Platinum Emperion; Color: Black)
+? Turn = 13
+? Bot1.Life = 12
+? Stack.Count = 2
+? Bot1.Graveyard.Platinum Emperion.Colors =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 12
+Stack.Count = 0
+Bot1.Graveyard = Hero's Downfall; Platinum Emperion; Black Lotus
