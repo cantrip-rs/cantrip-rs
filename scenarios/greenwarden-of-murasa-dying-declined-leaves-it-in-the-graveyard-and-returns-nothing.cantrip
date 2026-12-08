@@ -1,0 +1,56 @@
+# Same position as the accepting scenario, but Bot1 declines the "you may exile it": the Greenwarden stays in the graveyard and,
+# the exile not having been chosen, the target Lotus is not returned (the "if you do", CR 118.12). The earlier declined enters
+# trigger left the Lotus in the graveyard too.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Greenwarden of Murasa
+Forest
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Black Lotus
+Ghost Vacuum
+Infernal Grasp
+Island x3
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Greenwarden of Murasa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard = Black Lotus
+? Bot1.Hand = Forest; Mountain
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Ghost Vacuum.Cast
+Bot1.Pass
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Greenwarden of Murasa)
+Bot1.Pass
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Decline
+[Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Hand = Forest; Mountain
+Bot1.Graveyard = Greenwarden of Murasa; Black Lotus

@@ -1,0 +1,51 @@
+# Monster Manual puts Greenwarden of Murasa onto the battlefield without casting it on turn 3. Bot1's graveyard is empty (nothing
+# of Bot1's was ever cast from it: Monster Manual and the Moxen are permanents), and the only card in any graveyard is Bot2's
+# Lightning Bolt, which is not "your graveyard" (CR 115.1): the enters trigger has no legal target and is not put on the stack
+# (CR 603.3d). The Greenwarden's own enters wording applies however it enters (CR 603.6a).
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Monster Manual
+Greenwarden of Murasa
+Forest
+Forest x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Monster Manual.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Monster Manual.Activate
+Bot1.Choose(Greenwarden of Murasa)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Greenwarden of Murasa.Power = 5
+Bot1.Hand = Forest
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Lightning Bolt

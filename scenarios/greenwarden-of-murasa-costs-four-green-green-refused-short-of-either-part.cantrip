@@ -1,0 +1,38 @@
+# Greenwarden of Murasa costs {4}{G}{G}. On turn 3 Black Lotus (BBB), Mox Jet, Mox Pearl and Mox Ruby make six mana with no
+# green: refused (Mana: short). Mox Emerald is then cast and tapped: seven mana with one green is still refused (the second {G}).
+# The exactly-paid cast is shown in the enters scenario.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Greenwarden of Murasa
+Forest
+Forest
+Black Lotus
+Forest x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Greenwarden of Murasa.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {W}{B}{B}{B}{B}{R}{G}
+! Bot1.Hand.Greenwarden of Murasa.Cast(Mana: short)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Greenwarden of Murasa = (absent)

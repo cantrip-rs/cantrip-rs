@@ -1,0 +1,60 @@
+# In response to the dies trigger (targeting the Lotus) Bot2 taps Ghost Vacuum to exile the Greenwarden from the graveyard. The
+# card is then a new object (CR 400.7), so the "you may exile it" cannot be done and cannot be chosen (CR 608.2d): Bot1 is not
+# offered it as the trigger resolves (the refusal after both passes), the "if you do" has nothing to follow (CR 118.12), and the
+# Lotus stays in the graveyard. Official ruling 2015-08-25 (you decide whether to exile it as the ability resolves).
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Greenwarden of Murasa
+Forest
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Black Lotus
+Ghost Vacuum
+Infernal Grasp
+Island x3
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Greenwarden of Murasa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Ghost Vacuum.Cast
+Bot1.Pass
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Greenwarden of Murasa)
+Bot1.Pass
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot2.Battlefield.Ghost Vacuum.Activate(Bot1.Graveyard.Greenwarden of Murasa)
+Bot1.Pass
+? Exile = Greenwarden of Murasa
+? Stack.Count = 1
+Bot1.Pass
+! Bot1.Accept
+[Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Exile = Greenwarden of Murasa
+Bot1.Hand = Forest; Mountain
+Bot1.Graveyard = Black Lotus

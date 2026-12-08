@@ -1,0 +1,61 @@
+# Bot2 steals Bot1's Greenwarden with Act of Treason and kills it with Infernal Grasp. "You" is the controller (Bot2), not the
+# owner: Bot2 controls the dies trigger and targets only cards in Bot2's own graveyard (Black Lotus, Act of Treason, Infernal
+# Grasp) - never Bot1's Lotus or the Greenwarden, which went to its owner's graveyard (CR 400.3, 115.1). Bot2 may still exile
+# "it" from Bot1's graveyard (CR 608.2c), and the target returns to Bot2's hand.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Greenwarden of Murasa
+Forest
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Black Lotus
+Act of Treason
+Infernal Grasp
+Island x3
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Greenwarden of Murasa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Greenwarden of Murasa)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot2.Battlefield.Greenwarden of Murasa)
+Bot1.Pass
+! Bot2.Target(Bot1.Graveyard.Black Lotus)
+! Bot2.Target(Bot1.Graveyard.Greenwarden of Murasa)
+Bot2.Target(Bot2.Graveyard.Black Lotus)
+Bot2.Accept
+[Bot2.Main2]
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Exile = Greenwarden of Murasa
+Bot2.Hand = Black Lotus; Island; Island; Island
+Bot2.Graveyard = Infernal Grasp; Act of Treason
+Bot1.Graveyard = Black Lotus

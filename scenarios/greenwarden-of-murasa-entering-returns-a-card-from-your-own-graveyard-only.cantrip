@@ -1,0 +1,75 @@
+# Greenwarden of Murasa, cast for exactly {4}{G}{G} on turn 3 (Black Lotus for GGG, Mox Emerald, Mox Jet, Mox Ruby; before the
+# Lotus it is refused as short). It has the type line, colour and 5/4 body of its card. Its enters trigger targets any card in the controller's own graveyard - the instant Lightning Bolt
+# (cast on turn 1) and the artifact Black Lotus (sacrificed for mana) both qualify, a card of any type - and never Bot2's Bolt
+# (CR 115.1, "your graveyard"). Accepting returns the chosen card to Bot1's hand (CR 608.2b); Bot2's graveyard card stays.
+# On turn 4 Swords to Plowshares exiles it: leaving the battlefield without dying triggers nothing (CR 700.4).
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Greenwarden of Murasa
+Forest
+Forest
+Black Lotus
+Forest x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains
+Swords to Plowshares
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Greenwarden of Murasa.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Greenwarden of Murasa.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Accept
+? Bot1.Hand = Black Lotus; Forest
+? Bot1.Battlefield.Greenwarden of Murasa.Types = Creature
+? Bot1.Battlefield.Greenwarden of Murasa.Subtypes = Elemental
+? Bot1.Battlefield.Greenwarden of Murasa.Supertypes = (absent)
+? Bot1.Battlefield.Greenwarden of Murasa.Colors = Green
+? Bot1.Battlefield.Greenwarden of Murasa.Power = 5
+? Bot1.Battlefield.Greenwarden of Murasa.Toughness = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Greenwarden of Murasa)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[Bot2.Main2]
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Exile = Greenwarden of Murasa
+Bot1.Battlefield.Greenwarden of Murasa = (absent)
+Bot1.Hand = Black Lotus; Forest
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard = Swords to Plowshares; Lightning Bolt
+Bot1.Life = 22

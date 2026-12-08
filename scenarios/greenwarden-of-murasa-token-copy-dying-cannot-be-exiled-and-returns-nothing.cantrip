@@ -1,0 +1,59 @@
+# Electroduplicate makes a token copy of Greenwarden of Murasa on turn 3 (its enters trigger is the copy's own: it targets a card
+# in Bot1's graveyard and is declined), and the token is sacrificed at the end step. The copy's dies trigger still triggers and
+# targets a card, but a token that has died ceased to exist in the graveyard (CR 111.7, 704.5d), so it cannot be exiled:
+# Bot1 is never offered the "you may exile it", the "if you do" cannot follow (CR 118.12), and the Lotus is not returned.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Greenwarden of Murasa
+Mox Ruby
+Forest
+Electroduplicate
+Forest x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Greenwarden of Murasa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Electroduplicate.Cast(Bot1.Battlefield.Greenwarden of Murasa)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Decline
+? Bot1.Battlefield.Count = 6
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[Bot1.End]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Hand = Forest
+Bot1.Graveyard = Electroduplicate; Black Lotus
