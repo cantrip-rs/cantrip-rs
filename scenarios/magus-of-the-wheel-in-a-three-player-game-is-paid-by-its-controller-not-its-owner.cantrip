@@ -1,0 +1,56 @@
+# Magus of the Wheel in a game of three (CR 101.4: "each player"). Bot1 owns and casts it on turn 1 with Black Lotus. On turn 2 Bot2 takes it
+# with Act of Treason (untapped, with haste) and pays its "{1}{R}" itself with two Mox Rubies - "you" is the controller (CR 109.5), and Bot1,
+# the owner, has nothing left to pay with. All three players discard their hands and draw seven; the sacrificed Magus goes to its owner's
+# graveyard (CR 400.3), Bot1's, with Bot1's Black Lotus; Bot2's holds its Lotus, Act of Treason and its discarded hand.
+
+[Bot1 Deck]
+Black Lotus
+Magus of the Wheel
+Mountain x18
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Mox Ruby
+Mox Ruby
+Mountain x16
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magus of the Wheel.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Magus of the Wheel)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Magus of the Wheel.Power = 3
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Magus of the Wheel.Activate
+? Bot2.Mana =
+? Bot2.Battlefield.Magus of the Wheel = (absent)
+? Bot1.Graveyard = Magus of the Wheel; Black Lotus
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7
+Bot1.Graveyard.Count = 8
+Bot2.Graveyard.Count = 6
+Bot3.Graveyard.Count = 7

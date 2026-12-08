@@ -1,0 +1,76 @@
+# Magus of the Wheel: "{1}{R}, {T}, Sacrifice this creature: Each player discards their hand, then draws seven cards." (CR 602.2, 701.9, 701.21).
+# Turn 1: three Mox Sapphires cannot pay the Magus's {2}{R} (no red), so Bot1 casts the 3/3 Human Wizard off Black Lotus (RRR), paid exactly;
+# it cannot be activated yet (its {T} cost, summoning sick) although a Mountain with two Sapphires could pay. Turn 3 (after its Mountain was
+# tapped away in the upkeep): three Sapphires cannot pay the {R} of the activation, then a Mox Ruby is cast. On Bot2's turn 4 upkeep (instant
+# speed) Bot1 pays {1}{R} with the Ruby and one Sapphire, the others staying untapped (the pool is empty, so the cost is exactly two mana).
+# The Magus goes to Bot1's graveyard as a cost; both hands are discarded and each player draws seven, so the discard happens first: Bot1's
+# discarded Dakmor Salvage is in its graveyard when the first draw happens, where Dredge 2 (CR 702.52a) replaces it (accepted: two cards
+# milled, the Salvage back in hand, six more drawn), which a draw before the discard could not do.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Magus of the Wheel
+Mountain
+Mox Ruby
+Dakmor Salvage
+Mountain x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+! Bot1.Hand.Magus of the Wheel.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magus of the Wheel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Magus of the Wheel.Types = Creature
+? Bot1.Battlefield.Magus of the Wheel.Subtypes = Human; Wizard
+? Bot1.Battlefield.Magus of the Wheel.Supertypes = (absent)
+? Bot1.Battlefield.Magus of the Wheel.Power = 3
+? Bot1.Battlefield.Magus of the Wheel.Toughness = 3
+? Bot1.Mana =
+! Bot1.Battlefield.Magus of the Wheel.Activate
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Magus of the Wheel.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Magus of the Wheel.Activate
+? Stack.Count = 1
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Sapphire#2.Tapped = false
+? Bot1.Battlefield.Magus of the Wheel = (absent)
+? Bot1.Graveyard = Magus of the Wheel; Black Lotus
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 7
+? Bot2.Hand.Count = 7
+? Bot1.Graveyard.Count = 4
+? Bot2.Graveyard.Count = 8
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Count = 8
+Bot1.Battlefield.Magus of the Wheel = (absent)

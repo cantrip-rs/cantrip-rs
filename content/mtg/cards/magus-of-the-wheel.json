@@ -1,0 +1,8 @@
+{
+  "name": "Magus of the Wheel",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}{R}, {T}, Sacrifice this creature: Each player discards their hand, then draws seven cards."
+}

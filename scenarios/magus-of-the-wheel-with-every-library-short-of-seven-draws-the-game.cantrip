@@ -1,0 +1,39 @@
+# Magus of the Wheel's ruling: if each player has fewer than seven cards in their library as the ability resolves, the game is a
+# draw. Bot1 casts the Magus on turn 1 off Black Lotus and wheels on turn 3 with two Mountains; both libraries hold three cards. Each
+# player discards their hand and draws, the active player first (CR 121.2c), both drawing from an empty library before anyone gets
+# priority, so both lose at the same state-based check (CR 121.4, 704.5b) and the game is a draw (CR 104.4a).
+
+[Bot1 Deck]
+Black Lotus
+Magus of the Wheel
+Mountain x9
+
+[Bot2 Deck]
+Island x11
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Magus of the Wheel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Bot1.Library.Count = 3
+? Bot2.Library.Count = 3
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Magus of the Wheel.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Draw
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 3
+Bot1.Library.Count = 0
+Bot2.Library.Count = 0
+Bot1.Graveyard.Count = 6
+Bot2.Graveyard.Count = 8
