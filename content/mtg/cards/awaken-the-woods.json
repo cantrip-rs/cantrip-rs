@@ -1,0 +1,6 @@
+{
+  "name": "Awaken the Woods",
+  "manaCost": "{X}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Create X 1/1 green Forest Dryad land creature tokens. (They're affected by summoning sickness.)"
+}

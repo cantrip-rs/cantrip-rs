@@ -1,0 +1,64 @@
+# Awaken the Woods {X}{G}{G}, a sorcery: "Create X 1/1 green Forest Dryad land creature tokens." Bot1 holds Mox Emerald (G),
+# Mox Ruby, Mox Pearl and a Forest: three untapped Moxen cannot pay {G}{G} (one green source), then with the Forest X = 3 is
+# one mana short and X = 2 is paid exactly ({X}{G}{G} = 4 mana, CR 107.3a), refused at instant timing on Bot2's turn with
+# the mana there (CR 307.1), and makes exactly two tokens at once, each a green 1/1 Land Creature with the Forest Dryad
+# subtypes (CR 111.4, 205.3c), summoning sick (CR 302.6: its {T} mana ability is refused the turn it enters). Two turns on,
+# a Dryad taps for {G} (its Forest type, CR 305.6) and pays for a second copy with X = 0, which makes no token.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Forest
+Awaken the Woods
+Awaken the Woods
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Awaken the Woods.Cast(X: 0; Mana: short)
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+! Bot1.Hand.Awaken the Woods.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Awaken the Woods.Cast(X: 3)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Awaken the Woods.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest Dryad Token#1.Types = Land; Creature
+? Bot1.Battlefield.Forest Dryad Token#1.Subtypes = Dryad; Forest
+? Bot1.Battlefield.Forest Dryad Token#1.Colors = Green
+? Bot1.Battlefield.Forest Dryad Token#1.Power = 1
+? Bot1.Battlefield.Forest Dryad Token#1.Toughness = 1
+? Bot1.Battlefield.Forest Dryad Token#2.Colors = Green
+? Bot1.Battlefield.Forest Dryad Token#2.Types = Land; Creature
+! Bot1.Battlefield.Forest Dryad Token#1.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest Dryad Token#1.Activate
+? Bot1.Mana = {G}
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Awaken the Woods.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Forest Dryad Token; Forest Dryad Token; Mox Emerald; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Awaken the Woods; Awaken the Woods
