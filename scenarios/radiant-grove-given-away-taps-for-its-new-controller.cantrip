@@ -1,0 +1,47 @@
+# Radiant Grove given to an opponent with Harmless Offering: its mana ability is the new controller's, so Bot2 (not Bot1) taps it
+# for {W} on turn 4 (its {U} is refused: the Grove is a Forest Plains whoever controls it). The Grove had untapped on Bot1's
+# turn 3, so it is the control change, not a turn-4 untap, that lets Bot2 use it.
+
+[Bot1 Deck]
+Radiant Grove
+Mox Jet
+Mox Ruby
+Mox Pearl
+Harmless Offering
+Swamp
+Swamp
+10 Swamp
+
+[Bot2 Deck]
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Island
+10 Island
+
+[Actions]
+Bot1.Hand.Radiant Grove.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Radiant Grove.Tapped = false
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Radiant Grove)
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Radiant Grove.Activate(Ability: {U})
+Bot2.Battlefield.Radiant Grove.Activate(Ability: {W})
+? Bot2.Mana = {W}
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Radiant Grove.Tapped = true
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 1

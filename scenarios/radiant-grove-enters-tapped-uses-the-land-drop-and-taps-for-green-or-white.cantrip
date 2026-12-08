@@ -1,0 +1,34 @@
+# Radiant Grove, a Forest Plains: it enters tapped (CR 614.1d) and its mana abilities come from its land types (CR 305.6), so on
+# turn 3 it taps for {G} and on turn 5 for {W}, never {U} or {R}, each the single mana its {T} buys. Playing it uses the land
+# drop (CR 305.2): the Island in hand is refused the same turn. It is a colorless Land with no power or toughness.
+
+[Bot1 Deck]
+Radiant Grove
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Radiant Grove.Play
+? Bot1.Battlefield.Radiant Grove.Tapped = true
+! Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Radiant Grove.Activate(Ability: {U})
+! Bot1.Battlefield.Radiant Grove.Activate(Ability: {R})
+Bot1.Battlefield.Radiant Grove.Activate(Ability: {G})
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Radiant Grove.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Radiant Grove.Activate(Ability: {W})
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Radiant Grove.Tapped = true
+Bot1.Battlefield.Radiant Grove.Types = Land
+Bot1.Battlefield.Radiant Grove.Subtypes = Forest; Plains
+Bot1.Battlefield.Radiant Grove.Supertypes = (absent)
+Bot1.Battlefield.Radiant Grove.Colors = (absent)
+Bot1.Battlefield.Radiant Grove.Power = (absent)
+Bot1.Battlefield.Radiant Grove.Toughness = (absent)

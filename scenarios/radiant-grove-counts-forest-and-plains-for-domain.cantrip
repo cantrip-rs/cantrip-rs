@@ -1,0 +1,41 @@
+# Domain counts basic land types among lands you control (CR 205.3i), and Radiant Grove is the only Forest and the only
+# Plains: with it, a Volcanic Island (Island Mountain) and an Underground Sea (Island Swamp) Bot1 has five types
+# (Forest, Plains, Island, Mountain, Swamp), so Leyline Binding costs {W}, paid by tapping the Grove alone. Were Forest missing
+# the cost would be {1}{W} and a second land would be tapped: both other lands stay untapped. It has flash, so Bot1 casts it on
+# Bot2's turn 6, once Bot2's Ornithopter has resolved, and exiles that.
+
+[Bot1 Deck]
+Radiant Grove
+Volcanic Island
+Underground Sea
+Leyline Binding
+Swamp x4
+Swamp x12
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Radiant Grove.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Volcanic Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Underground Sea.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Radiant Grove.Activate(Ability: {W})
+Bot1.Hand.Leyline Binding.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Exile = Ornithopter
+Bot1.Battlefield = Radiant Grove; Volcanic Island; Underground Sea; Leyline Binding
+Bot1.Battlefield.Radiant Grove.Tapped = true
+Bot1.Battlefield.Volcanic Island.Tapped = false
+Bot1.Battlefield.Underground Sea.Tapped = false

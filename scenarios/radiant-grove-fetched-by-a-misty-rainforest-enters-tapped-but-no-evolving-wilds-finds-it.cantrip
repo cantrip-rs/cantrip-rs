@@ -1,0 +1,35 @@
+# Radiant Grove, a Forest Plains, is a "Forest or Island card" (CR 305.6, 205.3i) but not a basic land card: Bot1 cracks a
+# Misty Rainforest (a life paid) and finds it, and it enters tapped when put onto the battlefield by an effect (CR 614.1d). On
+# turn 3 an Evolving Wilds refuses it ("a basic land card") and fetches a Forest instead.
+
+[Bot1 Deck]
+Misty Rainforest
+Evolving Wilds
+Island x6
+Radiant Grove
+Island x4
+Forest
+Radiant Grove
+Island x6
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Misty Rainforest.Play
+Bot1.Battlefield.Misty Rainforest.Activate
+Bot1.Search(Radiant Grove)
+? Bot1.Battlefield.Radiant Grove.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Evolving Wilds.Play
+Bot1.Battlefield.Evolving Wilds.Activate
+! Bot1.Search(Radiant Grove)
+Bot1.Search(Forest)
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot1.Battlefield = Forest; Radiant Grove
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Radiant Grove.Tapped = false
+Bot1.Graveyard = Evolving Wilds; Misty Rainforest
