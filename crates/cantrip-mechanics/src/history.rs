@@ -59,13 +59,28 @@ pub fn cast_two_or_more_spells_this_turn(history: History<'_>, player: PlayerId)
     history.casts_by(player).nth(1).is_some()
 }
 
-/// "[It] attacked during your last turn" (CR 508.1, 500.1): `object` was declared as an attacker in the most recent turn before
-/// this one that `player` was the active player of (turns they had no events in do not count, so a skipped turn is not
-/// their last). The object is the one that attacked, so a permanent that left and came back has not (CR 400.7). Giant Turtle
-/// and Goblin Rock Sled print it.
+/// "[It] attacked during your last turn" (CR 508.1, 500.1): `object` was declared as an attacker during `player`'s last turn
+/// (`last_turn_of`). The object is the one that attacked, so a permanent that left and came back has not (CR 400.7). Giant
+/// Turtle, Goblin Rock Sled, Halls of Mist and Tangle Kelp print it.
 pub fn attacked_during_last_turn_of(q: &dyn Query, player: PlayerId, object: ObjectId) -> bool {
-    let turn = q.history().all().iter().rev().find(|r| r.active == player && r.turn < q.state().turn.number).map(|r| r.turn);
-    q.history().all().iter().filter(|r| Some(r.turn) == turn).any(|r| matches!(r.event, Event::Attacks { attacker, .. } if attacker == object))
+    last_turn_of(q, player).iter().any(|r| matches!(r.event, Event::Attacks { attacker, .. } if attacker == object))
+}
+
+/// "`player`'s last turn": the records of the most recent turn before this one that `player` took, whether or not it was the
+/// turn before this one (an extra turn is a turn taken, CR 500.7), from its beginning (`Event::TurnBegan`) to its end; none
+/// for a player who has taken no turn yet. A skipped turn was never taken (CR 614.10) and has no beginning: what its skip
+/// did is recorded under the number of the turn taken next, before that turn's `Event::TurnBegan`, so it is in no player's
+/// last turn as read here. By CR 614.10b it is the first thing of that next turn; no caller asks about it (the only skip
+/// that does something is Time Vault's untap, and these ask about attacks, spells and permanents put onto the battlefield).
+pub fn last_turn_of<'a>(q: &'a dyn Query, player: PlayerId) -> &'a [Record] {
+    let records = q.history().all();
+    let now = q.state().turn.number;
+    let Some(began) = records.iter().rposition(|r| r.turn < now && matches!(r.event, Event::TurnBegan { player: p, .. } if p == player)) else {
+        return &[];
+    };
+    let turn = records[began].turn;
+    let end = records[began..].iter().position(|r| r.turn != turn).map_or(records.len(), |n| began + n);
+    &records[began..end]
 }
 
 /// The `Cast` record of the spell `id`, or of the spell the permanent `id` became (CR 400.7, 608.3): the latest one. A copy of a

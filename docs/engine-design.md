@@ -1786,7 +1786,11 @@ one), and is never used up. The permanent's abilities are read as the turn would
 turn was created skips nothing. With two or more that apply, the player whose turn it is chooses which (CR 616.1), and
 one not chosen skips nothing: a "skips their next turn" waits on (614.10a). A skipped turn never began: it is not counted,
 nothing "at the beginning of" it triggers, nothing waiting for that player's "next turn" is used up, and the next turn
-takes its place.
+takes its place, under its number. What the skip does instead (Time Vault's "If you do, untap this artifact") is recorded
+under that number, before the next turn begins ("before anything else happens in the next turn", Time Vault's ruling), with
+the skipping player as the active player. So neither a record's turn number nor its active player says which turn a player
+took: "their last turn" is the last that began for them, from its `Event::TurnBegan` to its end
+(`cantrip_mechanics::history::last_turn_of`: Giant Turtle, Goblin Rock Sled, Halls of Mist, Tangle Kelp, Arboria).
 
 "On your next turn" is named the same way, by the turn's number: `DelayedWhen::NextTurnStep { step, player, after }`
 triggers at that step of the first turn of `player` numbered past `after`, the turn it was made in, and is dropped as that

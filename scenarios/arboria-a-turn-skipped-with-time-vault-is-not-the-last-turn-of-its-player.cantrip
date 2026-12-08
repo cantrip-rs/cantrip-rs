@@ -1,0 +1,55 @@
+# Arboria: "Creatures can't attack a player unless that player cast a spell or put a nontoken permanent onto the battlefield
+# during their last turn." Bot1 takes turn 4 doing nothing, then skips turn 7 with Time Vault (CR 614.10: a skipped turn is
+# never taken). Bot2's turn takes the number 7, and Bot1 casts Opt during it. On turn 8 Bot1's last turn is still turn 4, in
+# which it did nothing: Bot3's Memnite can't attack Bot1, and can attack Bot2, who played a land on turn 7.
+[Bot1 Deck]
+Island
+Mox Jet
+Time Vault
+Opt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Mox Emerald
+Arboria
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Time Vault.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Arboria.Cast
+Bot3.Hand.Memnite.Cast
+Bot1.Decline
+[T4 Bot1.Main1]
+? ActivePlayer = Bot1
+Bot1.Accept
+[T7 Bot2.Main1]
+? ActivePlayer = Bot2
+? Bot1.Battlefield.Time Vault.Tapped = false
+Bot2.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+[T7 Bot2.Main2]
+? Bot1.Graveyard = Opt
+[T8 Bot3.DeclareAttackers]
+! Bot3.Attack(Memnite > Bot1)
+Bot3.Attack(Memnite > Bot2)
+[T8 Bot3.Main2]
+
+[Expect]
+Turn = 8
+Bot1.Life = 20
+Bot2.Life = 19
