@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Electromancer",
+  "manaCost": "{U}{R}",
+  "type": "Creature — Goblin Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Instant and sorcery spells you cast cost {1} less to cast."
+}

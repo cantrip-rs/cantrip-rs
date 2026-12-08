@@ -1,0 +1,69 @@
+# Goblin Electromancer ({U}{R}, Creature - Goblin Wizard 2/2): "Instant and sorcery spells you cast cost {1} less to cast" (CR 601.2f,
+# 118.7a). Turn 1: with only Mox Ruby's {R} the Electromancer is refused (no {U}); once Mox Sapphire is tapped too it is paid exactly.
+# Turn 3: Lightning Bolt ({R}) keeps its coloured mana (the reduction takes only generic mana); with only Sapphire untapped a creature
+# spell (Burrog Befuddler {1}{U}, not reduced) and Quick Study ({2}{U}, reduced to {1}{U}, not to {U}) are both refused; Black Lotus's
+# {U}{U}{U} pays Quick Study as {1}{U} so {U} stays (its mana value on the stack still 3, CR 202.3), and that {U} alone pays the
+# sorcery Energize ({1}{U}, reduced to {U}).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Goblin Electromancer
+Black Lotus
+Lightning Bolt
+Quick Study
+Energize
+Burrog Befuddler
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Goblin Electromancer.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goblin Electromancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Burrog Befuddler.Cast(Mana: short)
+! Bot1.Hand.Quick Study.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Quick Study.Cast
+? Bot1.Mana = {U}
+? Stack.Quick Study.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Energize.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Energize; Quick Study; Black Lotus; Lightning Bolt
+Bot1.Battlefield.Goblin Electromancer.Types = Creature
+Bot1.Battlefield.Goblin Electromancer.Subtypes = Goblin; Wizard
+Bot1.Battlefield.Goblin Electromancer.Supertypes = (absent)
+Bot1.Battlefield.Goblin Electromancer.Colors = Blue; Red
+Bot1.Battlefield.Goblin Electromancer.Power = 2
+Bot1.Battlefield.Goblin Electromancer.Toughness = 2

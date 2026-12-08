@@ -1,0 +1,40 @@
+# Goblin Electromancer's reduction comes after cost increases (CR 601.2f, 118.7a). Fireball ({X}{R}) with X = 0 and two targets costs
+# {1} more: {R}{1}, which the Electromancer then makes {R}. With Mox Ruby's {R} and Mox Sapphire's {U} in the pool, Fireball is paid by
+# the {R} alone and the {U} is left; reducing before the increase would leave {R}{1} to pay and nothing left.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Goblin Electromancer
+Fireball
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goblin Electromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fireball.Cast(X: 0)
+Bot1.Target(Bot2; Bot2.Battlefield.Ornithopter)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Fireball
+Bot1.Battlefield.Goblin Electromancer.Power = 2
