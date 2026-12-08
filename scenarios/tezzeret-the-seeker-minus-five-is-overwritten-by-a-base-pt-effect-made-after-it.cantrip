@@ -1,0 +1,57 @@
+# Tezzeret the Seeker's -5 sets base power and toughness 5/5 in layer 7b (CR 613.4b, 613.7): an effect that sets them made after
+# it resolved wins by timestamp, per the ruling that it "will not overwrite effects ... that set power and toughness which come
+# into existence after the ability resolves". Turn 1: Tezzeret, +1 (loyalty 5), Ornithopter and Mox Jet. Turn 3: -5 makes
+# Ornithopter, Mox Sapphire, Mox Pearl and Mox Jet 5/5; then Multiply by Zero (base 0/0 until end of turn) on the Mox Pearl kills
+# it (a creature with toughness 0, CR 704.5f) while the Ornithopter, not targeted, is still 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Tezzeret the Seeker
+Ornithopter
+Mox Jet
+Island
+Multiply by Zero
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: become)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Power = 5
+? Bot1.Battlefield.Mox Pearl.Toughness = 5
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Multiply by Zero.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Mox Pearl; Multiply by Zero; Tezzeret the Seeker; Black Lotus
+? Bot1.Battlefield.Ornithopter.Power = 5
+? Bot1.Battlefield.Ornithopter.Toughness = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mox Jet.Power = 5
+Bot1.Battlefield.Ornithopter.Toughness = 5

@@ -1,0 +1,85 @@
+# Tezzeret the Seeker's "-5: Artifacts you control become artifact creatures with base power and toughness 5/5 until end of
+# turn" (CR 205.1b, 613.1d, 613.4b, 611.2c). Turn 1: Tezzeret (cast off Black Lotus, Mox Sapphire, Mox Emerald), then +1
+# to 5 loyalty. Bot2 puts a Mox Ruby and a Sol Ring onto the battlefield on turn 2; they are not "artifacts you control" and
+# stay plain artifacts. Turn 3: Bot1 plays an Island (not an artifact, stays a land), pumps its Ornithopter (an artifact
+# creature already) with Giant Growth to 3/3, then pays the whole 5 loyalty (Tezzeret, at none, is put into the graveyard,
+# CR 704.5i; the effect does not need it). The Ornithopter's base is set to 5/5 and the +3/+3 still applies on top (8/8);
+# the Mox Sapphire is a 5/5 artifact creature and the Seat of the Synod, an artifact land, is a 5/5 creature and keeps
+# being a land: they attack with the Ornithopter for 8 + 5 + 5, 18 of Bot2's 20 life. Turn 5: the effect ended with turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Tezzeret the Seeker
+Ornithopter
+Seat of the Synod
+Island
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Seat of the Synod.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 5
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: become)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Tezzeret the Seeker; Giant Growth; Black Lotus
+? Bot1.Battlefield.Ornithopter.Power = 8
+? Bot1.Battlefield.Ornithopter.Toughness = 8
+? Bot1.Battlefield.Ornithopter.Types = Artifact; Creature
+? Bot1.Battlefield.Mox Sapphire.Power = 5
+? Bot1.Battlefield.Mox Sapphire.Toughness = 5
+? Bot1.Battlefield.Mox Sapphire.Types = Artifact; Creature
+? Bot1.Battlefield.Seat of the Synod.Power = 5
+? Bot1.Battlefield.Seat of the Synod.Types = Artifact; Land; Creature
+? Bot1.Battlefield.Island.Types = Land
+? Bot2.Battlefield.Sol Ring.Types = Artifact
+? Bot2.Battlefield.Mox Ruby.Types = Artifact
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter; Mox Sapphire; Seat of the Synod > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Mox Sapphire.Types = Artifact
+? Bot1.Battlefield.Seat of the Synod.Types = Artifact; Land
+
+[Expect]
+Bot2.Life = 2

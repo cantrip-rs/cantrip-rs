@@ -1,0 +1,51 @@
+# Tezzeret the Seeker's -X at its whole loyalty (CR 606.4, 704.5i, 701.23b). Cast on turn 1 off Black Lotus, Mox Sapphire
+# and Mox Pearl, then +1 with no target (loyalty 5). Turn 3: X of 5 is allowed and X of 6 is not (the refusal is judged at the
+# activation's own announcement, raising X from 0; scenarios/README.md, Refusals). Mind Stone (mana value 2) is in the library
+# but the player finds nothing, which a search of a hidden zone allows; the library is shuffled anyway, and Tezzeret, at no
+# loyalty, is put into the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Tezzeret the Seeker
+Island
+Island
+Island
+Island
+Island
+Island
+Mind Stone
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 5
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Search; X: 5)
+! Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Search; X: 6)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+? Bot1.Shuffles = 1
+
+[Expect]
+Bot1.Graveyard = Tezzeret the Seeker; Black Lotus
+Bot1.Battlefield = Mox Pearl; Mox Sapphire

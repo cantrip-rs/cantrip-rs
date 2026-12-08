@@ -1,0 +1,92 @@
+# Tezzeret the Seeker's -5 makes the artifacts Bot1 controls "artifact creatures", so the artifact type is part of what it
+# sets, not just the creature type (CR 205.1b, 613.1d, 611.2c). Turn 2: Bot2 pays all six mana of its five Moxen and an Island
+# for Mycosynth Lattice, so every permanent is an artifact. Turn 3: Bot1 plays an Island, which is an artifact only through
+# the Lattice, and pays Tezzeret's -5 (loyalty 5 after the turn 1 +1): all of Bot1's permanents are 5/5 artifact creatures
+# (a land too), and Bot2's, artifacts too through the Lattice, are not changed at all. Then Bot1 destroys the Lattice with
+# Shatter: the Island, no longer an artifact by itself, stays an artifact land creature until end of turn (the effect gave it
+# the type), while Bot2's Island is a plain land again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Tezzeret the Seeker
+Mox Ruby
+Mox Jet
+Island
+Shatter
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island
+Mycosynth Lattice
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mycosynth Lattice.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mox Jet.Types = Artifact
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Island.Types = Land; Artifact
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: become)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Types = Land; Artifact; Creature
+? Bot1.Battlefield.Island.Power = 5
+? Bot1.Battlefield.Mox Jet.Types = Artifact; Creature
+? Bot2.Battlefield.Island.Types = Land; Artifact
+? Bot2.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Mycosynth Lattice)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island.Types = Land
+? Bot1.Battlefield.Island.Types = Land; Artifact; Creature
+? Bot1.Battlefield.Island.Power = 5
+? Bot1.Battlefield.Mox Jet.Types = Artifact; Creature
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Island.Types = Land
+Bot1.Battlefield.Island.Types = Land; Artifact; Creature
+Bot1.Battlefield.Island.Power = 5

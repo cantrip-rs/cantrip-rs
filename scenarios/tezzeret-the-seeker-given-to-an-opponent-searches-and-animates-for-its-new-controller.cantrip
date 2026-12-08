@@ -1,0 +1,80 @@
+# Tezzeret the Seeker under another player's control: "your library" and "artifacts you control" are the controller's, not the
+# owner's (CR 109.5, 110.2, 701.23). Bot1 casts Tezzeret on turn 1 (Black Lotus and two Moxen), +1s it on turns 1 and 3 (loyalty 6) and
+# gives it to Bot2 with Harmless Offering. Turn 4: Bot2 uses -X with X = 1 and finds the Sol Ring in Bot2's own library; the Sol
+# Ring in Bot1's library stays there and Bot1's library is not shuffled (Bot1 owns Tezzeret). Turn 6: Bot2's -5 (loyalty 5 to 0;
+# Tezzeret goes to Bot1's graveyard, its owner's) makes Bot2's Sol Ring a 5/5 creature that attacks Bot1 (life 15), while Bot1's
+# Mox Jet, an artifact its owner controls, stays a plain artifact.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Tezzeret the Seeker
+Mox Ruby
+Mox Jet
+Harmless Offering
+Island x6
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Island x10
+Sol Ring
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 6
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Tezzeret the Seeker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Tezzeret the Seeker
+[T4 Bot2.Main1]
+Bot2.Battlefield.Tezzeret the Seeker.Activate(Ability: Search; X: 1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Sol Ring)
+? Bot2.Battlefield = Sol Ring; Tezzeret the Seeker
+? Bot1.Shuffles = 0
+? Bot2.Shuffles = 1
+? Bot1.Battlefield.Mox Jet.Types = Artifact
+[T6 Bot2.Main1]
+Bot2.Battlefield.Tezzeret the Seeker.Activate(Ability: become)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Sol Ring.Types = Artifact; Creature
+? Bot1.Battlefield.Mox Jet.Types = Artifact
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Sol Ring > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot1.Graveyard = Tezzeret the Seeker; Harmless Offering; Black Lotus
+Bot1.Battlefield.Mox Jet.Types = Artifact

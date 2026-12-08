@@ -1,0 +1,54 @@
+# Tezzeret the Seeker's +1 with two targets (CR 608.2b): in response Bot2 destroys one of them with Shatter, and the ability, with one
+# target still legal, does not do nothing - it untaps the other. Tezzeret is cast on turn 1 (Black Lotus, Mox Sapphire, Mox Pearl).
+# Turn 2: Bot2 casts Mox Ruby and Mox Jet and leaves them untapped. Turn 3: Bot1 taps Sapphire and Pearl for mana, then targets
+# both with the +1; Bot2 taps Ruby and Jet for Shatter on the Sapphire. The Pearl untaps, the Sapphire is in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Tezzeret the Seeker
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+Bot1.Target(Mox Sapphire; Mox Pearl)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Mox Sapphire; Black Lotus
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 5

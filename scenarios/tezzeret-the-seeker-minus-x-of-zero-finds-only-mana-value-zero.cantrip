@@ -1,0 +1,46 @@
+# Tezzeret the Seeker's -X with X of 0 (CR 107.3a, 606.4): legal, costs no loyalty (4 before and after), and finds only a
+# card of mana value 0 or less. The library holds Sol Ring (mana value 1, refused) and Ornithopter (mana value 0, found).
+# Cast on turn 1 off Black Lotus, Mox Sapphire and Mox Pearl; the search is on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Tezzeret the Seeker
+Island
+Island
+Island
+Island
+Island
+Island
+Sol Ring
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 4
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Search; X: 0)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Sol Ring)
+Bot1.Search(Ornithopter)
+? Bot1.Shuffles = 1
+
+[Expect]
+Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 4
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Ornithopter; Tezzeret the Seeker

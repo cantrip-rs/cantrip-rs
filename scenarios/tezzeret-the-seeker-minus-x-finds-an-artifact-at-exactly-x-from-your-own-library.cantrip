@@ -1,0 +1,59 @@
+# Tezzeret the Seeker's "-X: Search your library for an artifact card with mana value X or less, put it onto the battlefield,
+# then shuffle" (CR 606.4, 107.3a, 701.23, 701.24). Cast on turn 1 off Black Lotus, Mox Sapphire and Mox Pearl; on turn 3,
+# at 4 loyalty, X is 1: the cost removes one counter (loyalty 3). The library holds Mind Stone (mana value 2, one past X, so
+# refused), an Island (not an artifact, refused) and Sol Ring and Ornithopter (exactly 1 and 0, but only one card may be found,
+# so both together are refused; Sol Ring alone is found); Bot2's library holds a Sol Ring too, which
+# stays where it is. The library is shuffled once, by the search. The Sol Ring enters untapped under Bot1's control.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Tezzeret the Seeker
+Island
+Island
+Island
+Island
+Island
+Island
+Sol Ring
+Mind Stone
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x7
+Sol Ring
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 4
+? Bot1.Shuffles = 0
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Search; X: 1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mind Stone)
+! Bot1.Search(Island)
+! Bot1.Search(Sol Ring; Ornithopter)
+Bot1.Search(Sol Ring)
+? Bot1.Shuffles = 1
+? Bot1.Battlefield.Sol Ring.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 3
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Sol Ring; Tezzeret the Seeker
+Bot2.Battlefield.Count = 0
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

@@ -1,0 +1,100 @@
+# Tezzeret the Seeker's "+1: Untap up to two target artifacts" (CR 701.26, 606.3 one loyalty ability a turn at sorcery
+# speed). Turn 1: {3}{U}{U} is refused with Island, Mox Sapphire, Mox Pearl and Mox Ruby tapped (four mana, both blue
+# there: one short of the generic part), then paid exactly once Mox Jet is cast and tapped (the pool is empty after).
+# The type line, loyalty 4 and the loyalty cost are checked: -5 is refused at 4 loyalty. The +1 then targets two tapped
+# Moxen (an Island, not an artifact, is refused as a target; the Moxen Ruby and Jet it did not target stay tapped) and
+# goes to 5. Turn 2 (Bot2's main phase) it is not offered. Turn 3: +1 with no target at all goes to 6, and a second
+# activation that turn is refused (once a turn). Turn 5: Bot2's Muck Rats (a creature that is not an artifact) and an Island are
+# refused as targets; Bot2's tapped Mox Jet and its tapped Ornithopter (an artifact creature, tapped by attacking on turn 4) are
+# both untapped; loyalty 7.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Tezzeret the Seeker
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Muck Rats
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Tezzeret the Seeker.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Tezzeret the Seeker.Types = Planeswalker
+? Bot1.Battlefield.Tezzeret the Seeker.Subtypes = Tezzeret
+? Bot1.Battlefield.Tezzeret the Seeker.Supertypes = Legendary
+? Bot1.Battlefield.Tezzeret the Seeker.Colors = Blue
+? Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 4
+! Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: become)
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+! Bot1.Target(Island)
+! Bot1.Target(Mox Sapphire; Mox Pearl; Mox Ruby)
+Bot1.Target(Mox Sapphire; Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 5
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Tapped = true
+? Bot1.Battlefield.Mox Jet.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Muck Rats.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 6
+! Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+? Bot2.Battlefield.Mox Jet.Tapped = true
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+! Bot1.Target(Bot2.Battlefield.Muck Rats; Bot1.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Mox Jet; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Tezzeret the Seeker.Counters.Loyalty = 7
+Bot2.Battlefield.Mox Jet.Tapped = false
+Bot2.Battlefield.Ornithopter.Tapped = false

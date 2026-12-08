@@ -1,0 +1,63 @@
+# Tezzeret the Seeker's -5 again (CR 611.2c, 302.6): Smuggler's Copter, a Vehicle cast on turn 3 before the ability, becomes
+# a 5/5 artifact creature that is still a Vehicle, but it has not been under Bot1's control since the turn began, so it may
+# not attack; a Mox Jet cast on turn 1 may (5 damage, Bot2 at 15). A Mox Ruby cast after the ability resolved is not among
+# "the artifacts you control" as it resolved, and stays a plain artifact. Tezzeret was cast on turn 1 off Black Lotus and two
+# Moxen and brought to 5 loyalty by the +1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Tezzeret the Seeker
+Mox Jet
+Smuggler's Copter
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tezzeret the Seeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: Untap)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tezzeret the Seeker.Activate(Ability: become)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+? Bot1.Battlefield.Smuggler's Copter.Subtypes = Vehicle
+? Bot1.Battlefield.Smuggler's Copter.Power = 5
+? Bot1.Battlefield.Smuggler's Copter.SummoningSick = true
+? Bot1.Battlefield.Mox Jet.Types = Artifact; Creature
+? Bot1.Battlefield.Mox Jet.SummoningSick = false
+? Bot1.Battlefield.Mox Ruby.Types = Artifact
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Smuggler's Copter > Bot2)
+Bot1.Attack(Mox Jet > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Mox Ruby.Types = Artifact
