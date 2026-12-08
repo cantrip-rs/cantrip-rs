@@ -1,0 +1,51 @@
+# Decimate can't be cast without a legal target for each of its four targets (CR 601.2c, 115.1): with an artifact, a creature and a land on the battlefield, the cost payable and sorcery timing, no enchantment refuses it. Once its caster has an enchantment of its own, it takes the caster's own artifact creature (Ornithopter) for the artifact and creature targets and own enchantment - "target" has no controller - and a land creature (Dryad Arbor) for the land target.
+[Bot1 Deck]
+Decimate
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Ornithopter
+Forest
+Concordant Crossroads
+Island x25
+[Bot2 Deck]
+Dryad Arbor
+Island x25
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+[T3 Bot1.Main1]
+? Bot1.Hand = Concordant Crossroads; Decimate; Forest
+! Bot1.Hand.Decimate.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Concordant Crossroads.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Concordant Crossroads.Types = Enchantment
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Decimate.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Concordant Crossroads)
+Bot1.Target(Bot2.Battlefield.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard = Decimate; Concordant Crossroads; Ornithopter
+Bot2.Graveyard = Dryad Arbor
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby

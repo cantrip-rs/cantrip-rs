@@ -1,0 +1,6 @@
+{
+  "name": "Decimate",
+  "manaCost": "{2}{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact, target creature, target enchantment, and target land. (You can't cast this spell unless you have legal choices for all its targets.)"
+}

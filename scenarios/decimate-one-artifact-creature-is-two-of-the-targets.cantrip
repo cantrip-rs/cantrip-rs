@@ -1,0 +1,71 @@
+# Decimate's red symbol is needed: green and generic mana from four Moxen cannot cast it (CR 202.1), and with Mox Ruby it can. An artifact creature (Ornithopter) is chosen for both the artifact and the creature target while the other artifact (Mox Emerald) lives (official ruling 2022-12-08, CR 115.3). Tarmogoyf counts the card types in the graveyards afterwards (sorcery, artifact, creature, enchantment, land: 5), which shows Decimate is a sorcery and no other type.
+[Bot1 Deck]
+Decimate
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Island x25
+[Bot2 Deck]
+Forest
+Ornithopter
+Mox Emerald
+Concordant Crossroads
+Tarmogoyf
+Island x25
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Decimate.Cast(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tarmogoyf.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Decimate.Cast
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Concordant Crossroads)
+Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[Expect]
+Bot2.Battlefield = Mox Emerald; Tarmogoyf
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard.Count = 1
+Bot2.Battlefield.Tarmogoyf.Power = 5
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire

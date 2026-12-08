@@ -1,0 +1,44 @@
+# Decimate's green symbol is needed: red and other mana from four Moxen cannot cast it while Mox Emerald is still in hand (CR 202.1), and nothing is destroyed. The opponent has a legal target of each kind (Ornithopter is artifact and creature), so only the cost refuses it.
+[Bot1 Deck]
+Decimate
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Island x25
+[Bot2 Deck]
+Forest
+Ornithopter
+Mox Emerald
+Concordant Crossroads
+Island x25
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Decimate.Cast(Mana: short)
+[Expect]
+Bot2.Battlefield = Concordant Crossroads; Forest; Mox Emerald; Ornithopter
