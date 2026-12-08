@@ -1,0 +1,61 @@
+# Agate Instigator cast with offspring {1}{R} ({2}{R}{R} in all, Black Lotus for RRR and Mox Ruby for the last R, the pool empty
+# after; offspring is paid once, not twice - the ruling) enters without pinging for itself (Bot2 20, "another"), then the offspring token copy (1/1 Lizard Rogue, CR 702.175a)
+# enters: the original pings once (Bot2 19). The token has the ability too: an Ornithopter of Bot1's makes both ping (17).
+# Bot2's own Ornithopter on turn 2 pings nobody ("you control"): Bot2 stays 17.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Agate Instigator
+Ornithopter
+Mountain x14
+
+[Bot2 Deck]
+Ornithopter
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Agate Instigator.Cast(Kicked: 1)
+! Bot1.Hand.Agate Instigator.Cast(Kicked: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot1.Battlefield.Agate Instigator#1.Types = Creature
+? Bot1.Battlefield.Agate Instigator#1.Subtypes = Lizard; Rogue
+? Bot1.Battlefield.Agate Instigator#1.Supertypes = (absent)
+? Bot1.Battlefield.Agate Instigator#1.Power = 1
+? Bot1.Battlefield.Agate Instigator#1.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Agate Instigator#2.Power = 1
+? Bot1.Battlefield.Agate Instigator#2.Toughness = 1
+? Bot1.Battlefield.Agate Instigator#2.Subtypes = Lizard; Rogue
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Agate Instigator; Agate Instigator)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature

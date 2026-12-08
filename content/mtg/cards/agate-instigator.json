@@ -1,0 +1,8 @@
+{
+  "name": "Agate Instigator",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Lizard Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Offspring {1}{R} (You may pay an additional {1}{R} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)\nWhenever another creature you control enters, this creature deals 1 damage to each opponent."
+}
