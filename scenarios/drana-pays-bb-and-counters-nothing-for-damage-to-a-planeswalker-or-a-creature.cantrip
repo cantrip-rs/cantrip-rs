@@ -1,0 +1,87 @@
+# Drana, Liberator of Malakir (CR 202.1, 120.1, 603.2): costs {1}{B}{B}, a 2/3 Legendary Vampire Ally creature. T1: with only one black
+# source (Swamp; Mox Ruby, Pearl and Emerald add none) Drana is refused for want of the second {B}; Mox Jet is cast, and Swamp + Jet + Ruby
+# pay it exactly (the pool is empty after). T3: Drana attacks Bot2's planeswalker Ajani with Memnite attacking Bot2: damage to a
+# planeswalker is not combat damage to a player, so no trigger (checked while the first-strike damage step's priority is read, where a wrong
+# trigger would be on the stack) and Memnite stays 1/1. T5: Drana, attacking Bot2 with Memnite, is blocked by the flying Aven Skirmisher
+# (flying creature can block Drana) and kills it: damage to a creature is not combat damage to a player either, so Memnite stays 1/1.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Drana, Liberator of Malakir
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Ajani Resolute
+Aven Skirmisher
+Plains x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+! Bot1.Hand.Drana, Liberator of Malakir.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Drana, Liberator of Malakir.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drana, Liberator of Malakir.Types = Creature
+? Bot1.Battlefield.Drana, Liberator of Malakir.Supertypes = Legendary
+? Bot1.Battlefield.Drana, Liberator of Malakir.Subtypes = Ally; Vampire
+? Bot1.Battlefield.Drana, Liberator of Malakir.Power = 2
+? Bot1.Battlefield.Drana, Liberator of Malakir.Toughness = 3
+? Bot1.Battlefield.Drana, Liberator of Malakir.Colors = Black
+? Bot1.Battlefield.Drana, Liberator of Malakir.Keywords = FirstStrike; Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Aven Skirmisher.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Drana, Liberator of Malakir > Bot2.Battlefield.Ajani Resolute; Memnite > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ajani Resolute = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Drana, Liberator of Malakir > Bot2; Memnite > Bot2)
+[T5 Bot1.DeclareBlockers]
+Bot2.Block(Aven Skirmisher > Drana, Liberator of Malakir)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Aven Skirmisher = (absent)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Drana, Liberator of Malakir.Counters.PlusOnePlusOne = (absent)

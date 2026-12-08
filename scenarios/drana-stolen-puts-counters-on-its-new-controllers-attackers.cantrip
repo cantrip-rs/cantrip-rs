@@ -1,0 +1,62 @@
+# Drana, Liberator of Malakir (CR 108.4, 110.2, 613.1b): "you" is the ability's controller, not Drana's owner. Bot2 casts Drana and a
+# Memnite on T2; on T3 Bot1 takes Drana with Act of Treason (it is untapped and has haste) and attacks Bot2 with Drana and its own Memnite.
+# Drana hits Bot2 in the first-strike step (20 > 18), its trigger is Bot1's, so it puts a counter on Bot1's Drana (owned by Bot2) and
+# Bot1's Memnite, which deals 2 in the regular step (18 > 16). Bot2's Memnite, home and not attacking, gets none.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Memnite
+Act of Treason
+Swamp x15
+
+[Bot2 Deck]
+Black Lotus
+Drana, Liberator of Malakir
+Memnite
+Swamp x17
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Drana, Liberator of Malakir.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Drana, Liberator of Malakir)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Drana, Liberator of Malakir > Bot2; Memnite > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Drana, Liberator of Malakir.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,68 @@
+# Drana, Liberator of Malakir (CR 510.2, 603.2, 614.9, 508.1a): Drana's trigger can resolve on an opponent's turn, where only that
+# opponent's creatures are attacking. On T4 Bot2 attacks Bot1 with Memnite and Bot1's Drana blocks it. Bot2 activates its Jade
+# Monolith targeting its Memnite and chooses Drana as the source: Drana's first-strike combat damage to Memnite is dealt to Bot2
+# instead, the same damage, so still combat damage dealt by Drana to a player (20 > 18, Memnite undamaged) and the trigger is Bot1's
+# (on the stack in the first-strike damage step). "Each attacking creature you control" is then none: Bot2's attacking Memnite gets
+# no counter (a trigger reading every attacking creature would give it one), and nor does Drana, which is blocking, not attacking.
+# Memnite deals its 1 to Drana in the regular step.
+
+[Bot1 Deck]
+Black Lotus
+Drana, Liberator of Malakir
+Swamp x18
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Jade Monolith
+Plains x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Drana, Liberator of Malakir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Jade Monolith.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Drana, Liberator of Malakir > Memnite)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Jade Monolith.Activate(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Drana, Liberator of Malakir)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Life = 18
+? Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Power = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Drana, Liberator of Malakir.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Drana, Liberator of Malakir.Damage = 1

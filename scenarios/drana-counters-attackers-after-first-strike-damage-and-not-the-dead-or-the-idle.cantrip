@@ -1,0 +1,71 @@
+# Drana, Liberator of Malakir (CR 510.4, 603.2, 122.1, 508.1): on T3 Bot1 attacks Bot2 with Drana (2/3 flying, first strike) and two
+# Memnites (1/1), keeping Ornithopter home. Bot2's Halberdier (3/1 first strike) blocks Memnite#1 and cannot block flying Drana.
+# In the first-strike damage step Drana hits Bot2 (20 > 18) and Halberdier kills Memnite#1 at the same moment; Drana's trigger then
+# resolves, so it puts a +1/+1 counter on Drana and the surviving, unblocked Memnite#2 only - not the dead Memnite#1, not the
+# home Ornithopter. Memnite#2 is a 2/2 for the regular damage step and deals 2 (18 > 16): Drana's own damage was 2, not 3.
+# Memnite#2 is a 1/1 until the trigger resolves, which the Stack check shows.
+
+[Bot1 Deck]
+Black Lotus
+Drana, Liberator of Malakir
+Memnite
+Memnite
+Ornithopter
+Swamp
+Swamp
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Halberdier
+Mountain x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Drana, Liberator of Malakir.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Halberdier.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Drana, Liberator of Malakir > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Halberdier > Drana, Liberator of Malakir)
+Bot2.Block(Halberdier > Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Life = 18
+? Bot1.Graveyard.Count = 2
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Drana, Liberator of Malakir.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Drana, Liberator of Malakir.Power = 3
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Graveyard = Memnite; Black Lotus
+Bot2.Battlefield.Halberdier.Counters.PlusOnePlusOne = (absent)

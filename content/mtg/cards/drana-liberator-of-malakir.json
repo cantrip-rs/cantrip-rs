@@ -1,0 +1,12 @@
+{
+  "name": "Drana, Liberator of Malakir",
+  "manaCost": "{1}{B}{B}",
+  "type": "Legendary Creature — Vampire Ally",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying, first strike\nWhenever Drana deals combat damage to a player, put a +1/+1 counter on each attacking creature you control.",
+  "keywords": [
+    "Flying",
+    "FirstStrike"
+  ]
+}
