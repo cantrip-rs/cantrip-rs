@@ -1,0 +1,86 @@
+# Korlessa, Scale Singer {G}{U}: "You may look at the top card of your library any time. You may cast Dragon spells from the
+# top of your library" (CR 401.2, 601.3). Turn 1 casts both Moxen; on turn 2 the Moxen are untapped and still Korlessa
+# cannot be cast, for it is no instant. Turn 3: with the Sapphire's mana spent in the upkeep, Mox Emerald alone (G)
+# cannot pay the {G}{U}; turn 5 the same for Mox Sapphire alone (U). Turn 7: both Moxen pay it exactly, then Black Lotus
+# pays the Firespitter Whelp (a Dragon) on top of the library; the Ornithopter now on top is no Dragon, so it may not be
+# cast from there although it costs nothing. Before Korlessa nothing lets Bot1 look at the top card; after, Bot1 sees it
+# and Bot2 does not (a look, no reveal). Korlessa doesn't change when Dragon spells may be cast (its ruling, CR 302.1): in
+# the beginning of combat, with the Lotus to pay for it, the Whelp may not be cast; in the second main phase it is. While
+# it is being paid for, the new top card is not yet Bot1's to see (its ruling); the cast taken back, the Whelp is seen again.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Korlessa, Scale Singer
+Black Lotus
+Island
+Island
+Island
+Island
+Island
+Island
+Firespitter Whelp
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+? Bot1.MayLookAtLibraryTop = (absent)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Hand.Korlessa, Scale Singer.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Korlessa, Scale Singer.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Korlessa, Scale Singer.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Korlessa, Scale Singer.Cast
+? Bot1.Mana =
+? Stack.Korlessa, Scale Singer.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.MayLookAtLibraryTop = true
+? Bot2.MayLookAtLibraryTop = (absent)
+? Bot1.Sees.Bot1.LibraryTop = Firespitter Whelp
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+? Bot1.Library.Top = Firespitter Whelp
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+! Bot1.Library.Firespitter Whelp.Cast
+[T7 Bot1.Main2]
+Bot1.Library.Firespitter Whelp.Cast
+? Bot1.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Cancel
+? Bot1.Sees.Bot1.LibraryTop = Firespitter Whelp
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Library.Firespitter Whelp.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Ornithopter
+? Bot1.Sees.Bot1.LibraryTop = Ornithopter
+! Bot1.Library.Ornithopter.Cast
+
+[Expect]
+Bot1.Battlefield = Firespitter Whelp; Korlessa, Scale Singer; Mox Emerald; Mox Sapphire
+Bot1.Battlefield.Korlessa, Scale Singer.Types = Creature
+Bot1.Battlefield.Korlessa, Scale Singer.Subtypes = Bard; Dragon
+Bot1.Battlefield.Korlessa, Scale Singer.Supertypes = Legendary
+Bot1.Battlefield.Korlessa, Scale Singer.Colors = Blue; Green
+Bot1.Battlefield.Korlessa, Scale Singer.Power = 1
+Bot1.Battlefield.Korlessa, Scale Singer.Toughness = 4

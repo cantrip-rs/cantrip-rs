@@ -1,0 +1,69 @@
+# Korlessa, Scale Singer: "You may cast Dragon spells from the top of your library" - Dragon spells, not Dragon creature
+# spells. Crib Swap is a kindred instant with changeling, every creature type (CR 702.73a, 205.3m), so a Dragon spell:
+# on turn 1 Bot1 casts it off the top for Mox Pearl, Mox Jet and Mox Ruby, exiling its own Ornithopter. On turn 3 the
+# top card is Decadent Dragon: its Adventure, Expensive Taste, is judged as the spell it would be (CR 601.3e, 715.3a), an
+# instant with no Dragon in it, so with {2}{B} there to pay for it it may not be cast; the Dragon is, for Black Lotus's
+# red and Mox Ruby. The top card is not in Bot1's hand (the card's ruling): with four Moxen untapped the Timeless Dragon
+# now on top may not be plainscycled from there.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Korlessa, Scale Singer
+Mox Pearl
+Mox Jet
+Mox Ruby
+Ornithopter
+Crib Swap
+Black Lotus
+Decadent Dragon
+Timeless Dragon
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Korlessa, Scale Singer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Crib Swap
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Crib Swap.Cast(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Decadent Dragon
+! Bot1.Library.Decadent Dragon.Cast(Bot2; Ability: Adventure)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Decadent Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Sees.Bot1.LibraryTop = Timeless Dragon
+! Bot1.Library.Timeless Dragon.Activate(Ability: Plainscycling)
+
+[Expect]
+Exile = Ornithopter
+Bot1.Battlefield.Decadent Dragon.Power = 4
+Bot1.Library.Top = Timeless Dragon
+Bot1.Hand.Count = 0

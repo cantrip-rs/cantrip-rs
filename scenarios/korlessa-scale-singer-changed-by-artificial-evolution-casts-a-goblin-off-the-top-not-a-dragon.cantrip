@@ -1,0 +1,50 @@
+# Korlessa, Scale Singer: the creature type its permission names is a word of its text (CR 612.1, 205.3m), so Artificial
+# Evolution replacing Dragon with Goblin changes which spells it lets Bot1 cast off the top of the library. Turn 1: with
+# Korlessa unchanged the Whelp on top would be castable; after the change it is not, with the Ruby and two blue mana
+# there to pay it ({2}{R}). Turn 3: the Whelp is drawn, and the Mons's Goblin Raiders now on top is cast from there.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Korlessa, Scale Singer
+Artificial Evolution
+Island
+Firespitter Whelp
+Mons's Goblin Raiders
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Korlessa, Scale Singer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Korlessa, Scale Singer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Korlessa, Scale Singer.Subtypes = Bard; Goblin
+? Bot1.Mana = {U}{U}
+! Bot1.Library.Firespitter Whelp.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Korlessa, Scale Singer; Mons's Goblin Raiders; Mox Emerald; Mox Ruby; Mox Sapphire
+Bot1.Hand = Firespitter Whelp; Island

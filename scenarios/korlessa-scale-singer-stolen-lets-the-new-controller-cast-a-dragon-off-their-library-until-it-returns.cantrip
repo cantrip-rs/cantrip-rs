@@ -1,0 +1,65 @@
+# Korlessa, Scale Singer: "you" is its controller, not its owner (CR 109.5), and the permission lasts only while it
+# is theirs (CR 611.3a). Bot1 casts Korlessa on turn 1 from the Moxen. On turn 2 Bot2 steals it with Act of Treason
+# (until end of turn): Bot2 may now look at its own top card and casts the Firespitter Whelp on top of ITS library, while
+# Bot1 may not look. The Island now on top is no Dragon. On turn 4 Korlessa is Bot1's again, so with its Moxen untapped
+# Bot2 may no longer cast the second Whelp now on top of its library.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Korlessa, Scale Singer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mountain
+Mountain
+Mountain
+Firespitter Whelp
+Island
+Firespitter Whelp
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Korlessa, Scale Singer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Korlessa, Scale Singer)
+Bot2.Pass
+Bot1.Pass
+? Bot2.MayLookAtLibraryTop = true
+? Bot1.MayLookAtLibraryTop = (absent)
+? Bot2.Library.Top = Firespitter Whelp
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Library.Firespitter Whelp.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Library.Top = Island
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Korlessa, Scale Singer.Power = 1
+? Bot2.Library.Top = Firespitter Whelp
+! Bot2.Library.Firespitter Whelp.Cast
+
+[Expect]
+Bot2.Battlefield.Firespitter Whelp.Subtypes = Dragon
+Bot1.Battlefield.Korlessa, Scale Singer.Power = 1

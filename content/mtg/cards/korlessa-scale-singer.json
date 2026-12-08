@@ -1,0 +1,8 @@
+{
+  "name": "Korlessa, Scale Singer",
+  "manaCost": "{G}{U}",
+  "type": "Legendary Creature — Dragon Bard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "You may look at the top card of your library any time.\nYou may cast Dragon spells from the top of your library."
+}
