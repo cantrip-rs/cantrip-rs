@@ -1,0 +1,32 @@
+# Pyretic Ritual {1}{R}, instant. Turn 2, Bot2's upkeep: both Moxen (cast on turn 1, untapped) pay and it is cast at
+# instant speed on the opponent's turn (CR 304.1, 117.1a), a spell that uses the stack (CR 608.2), not a mana ability
+# (CR 605.1a): its controller is Bot1 and {R}{R}{R} is in the pool only after it resolves.
+
+[Bot1 Deck]
+Pyretic Ritual
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+? Turn = 2
+? Step = Upkeep
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyretic Ritual.Cast
+? Bot1.Mana =
+? Stack.Pyretic Ritual.Controller = Bot1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+
+[Expect]
+Bot1.Mana = {R}{R}{R}

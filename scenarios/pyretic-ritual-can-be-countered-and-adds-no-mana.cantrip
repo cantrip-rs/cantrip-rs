@@ -1,0 +1,45 @@
+# Pyretic Ritual is a spell that uses the stack and can be responded to and countered (ruling 2010-08-15; CR 608.2,
+# 701.6a): Bot1 casts it on turn 3 paying with Mox Ruby and Mox Pearl, Bot2 (Mox Sapphire and an Island, played turn 2)
+# counters it with Counterspell, and Bot1's pool stays empty while the Ritual is in the graveyard. Turn 1: with only
+# Mox Ruby tapped ({R} in the pool, Mox Pearl still in hand) the cast is refused for the missing {1} (CR 601.2h).
+
+[Bot1 Deck]
+Pyretic Ritual
+Mox Ruby
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Counterspell
+Mox Sapphire
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Pyretic Ritual.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyretic Ritual.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Pyretic Ritual)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Graveyard = Pyretic Ritual
+? Stack.Count = 0
+
+[Expect]
+Bot1.Mana =
+Bot2.Graveyard = Counterspell

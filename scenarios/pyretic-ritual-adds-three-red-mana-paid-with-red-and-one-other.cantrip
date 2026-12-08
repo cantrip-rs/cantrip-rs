@@ -1,0 +1,37 @@
+# Pyretic Ritual {1}{R}, instant: "Add {R}{R}{R}." Turn 1: two Mox Pearls give only {W}{W}, so the cast is refused for the
+# missing {R} (the generic part is covered); Mox Ruby then pays {R} and one {W} pays {1} (pool {W} left, CR 601.2h).
+# On the stack it has mana value 2 and the pool is not yet raised (a spell, CR 608.2); once it resolves
+# the controller holds {W}{R}{R}{R} (CR 106.4) and the red card is in the graveyard.
+
+[Bot1 Deck]
+Pyretic Ritual
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Pyretic Ritual.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyretic Ritual.Cast
+? Bot1.Mana = {W}
+? Stack.Pyretic Ritual.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}{R}{R}{R}
+? Bot1.Graveyard = Pyretic Ritual
+? Bot1.Graveyard.Pyretic Ritual.Colors = Red
+
+[Expect]
+Bot1.Mana = {W}{R}{R}{R}

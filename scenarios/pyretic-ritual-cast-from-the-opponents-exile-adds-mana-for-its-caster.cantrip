@@ -1,0 +1,50 @@
+# Pyretic Ritual owned by Bot2 but cast by Bot1: Bot2 discards it and a Mountain to Faithless Looting under Bot1's Dauthi
+# Voidwalker, so they are exiled with void counters (CR 614.1). Bot1 sacrifices the Voidwalker, chooses the Ritual among
+# the three exiled cards and casts it free (Bot1's only mana sources, Swamp and Mox Jet, make no {R}, so a cost would
+# refuse the cast). "Add {R}{R}{R}" goes to its controller, the player who cast it (CR 112.2, 106.4), Bot1, never its
+# owner Bot2.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Dauthi Voidwalker
+Swamp x17
+
+[Bot2 Deck]
+Mountain
+Mountain
+Pyretic Ritual
+Faithless Looting
+Mountain x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dauthi Voidwalker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Pyretic Ritual; Mountain)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Dauthi Voidwalker.Activate
+Bot1.Choose(Pyretic Ritual)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Pyretic Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}
+? Bot2.Mana =
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Graveyard = Pyretic Ritual
+Exile = Faithless Looting; Mountain
