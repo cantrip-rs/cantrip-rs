@@ -1,0 +1,38 @@
+# The Millennium Calendar: "Whenever you untap one or more permanents during your untap step, put that many time counters on
+# The Millennium Calendar." Bot1 skips its turn 3 with Time Vault, which untaps the Vault instead (CR 614.10). The skipped turn
+# never began, so it had no untap step: no trigger, and the Island and Moxen tapped on turn 1 stay tapped through Bot2's turn,
+# which takes the number 3. Bot1's untap step on turn 4 untaps those three: three time counters, not four.
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Ruby
+Time Vault
+The Millennium Calendar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Time Vault.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Millennium Calendar.Cast
+[T2 Bot2.Main1]
+Bot1.Accept
+[T3 Bot2.Main1]
+? ActivePlayer = Bot2
+? Bot1.Battlefield.Time Vault.Tapped = false
+? Bot1.Battlefield.Mox Jet.Tapped = true
+? Stack.Count = 0
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.The Millennium Calendar.Counters.Time = 3
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.The Millennium Calendar.Counters.Time = 3

@@ -152,3 +152,50 @@ fn two_standing_skips_ask_which_applies() {
     let mut g = game(7, &[ME, ME]);
     assert_eq!(begin(&mut g, &[Answer::Index(1)]), (false, 1));
 }
+
+fn tapped_as_its_controllers_turn_would_begin(q: &dyn Query, asker: &Asker, turn: TurnBeginning) -> bool {
+    turn.player == asker.controller && q.obj(asker.source).tapped
+}
+
+fn untap_it(g: &mut dyn cantrip_api::Game, asker: &Asker) -> Result<(), Suspend> {
+    g.untap(asker.source);
+    Ok(())
+}
+
+const SKIP_TURN: Question = Question::new("SkipTurn", "skip this turn?", "If you do, untap it", "Skip the turn", "Take the turn");
+
+/// "If you would begin your turn while this artifact is tapped, you may skip that turn instead. If you do, untap this
+/// artifact." (Time Vault.)
+static VAULT: CardDef = CardDef {
+    name: "Turn Skip Vault",
+    types: TypeSet::of(&[CardType::Artifact]),
+    turn_begin: &[TurnBeginRule { applies: tapped_as_its_controllers_turn_would_begin, on_skip: Some(untap_it), question: Some(&SKIP_TURN), hint: "you skip this turn and untap it" }],
+    ..CardDef::BLANK
+};
+
+/// CR 614.10, 500.11: the skipped turn never began, so what the skip does instead happens in no step of it - Time Vault's
+/// untap is not an untap during its controller's untap step - and is recorded under the number of the turn taken next,
+/// which reuses it (Time Vault's ruling: it untaps "before anything else happens in the next turn"), with no beginning of a
+/// turn: the turn a player last took is the last they began.
+#[test]
+fn what_a_skip_does_happens_in_no_untap_step_of_the_skipped_turn() {
+    let cards: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &VAULT])));
+    let filler = cards.id_of(&FILLER);
+    let mut g = Game::new(cards, &Setup { decks: vec![vec![filler; 20], vec![filler; 20]], ..Setup::default() });
+    let vault = g.state.push_obj(Obj::new(cards.id_of(&VAULT), THEM, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, vault);
+    g.state.update_obj(vault, |o| o.tapped = true);
+    g.state.see_statics();
+    g.state.update_turn(|turn| {
+        turn.number = 2;
+        turn.active = THEM;
+        turn.set_step(Step::Untap);
+    });
+
+    assert_eq!(begin(&mut g, &[Answer::Yes]), (false, 1));
+    assert!(!g.state.obj(vault).tapped);
+    let untap = g.history().select(EventQuery::kind(EventMask::UNTAPPED).object(vault)).next().copied().expect("the Vault untapped");
+    assert_ne!(untap.step, Step::Untap, "no untap step of the skipped turn");
+    assert_eq!(untap.turn, 2, "under the number of the turn taken next");
+    assert_eq!(g.history().count(EventQuery::kind(EventMask::TURN_BEGAN)), 0);
+}

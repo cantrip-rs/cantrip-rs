@@ -663,12 +663,15 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             }
             // CR 614.10, 500.11: a turn that would begin may be skipped instead, and then never begins. The control of a
             // player is still in force while that is decided: it ends only as the next turn begins (CR 723.1).
-            if skip_turn(cx, active)? {
+            if let Some(skip) = turn_skip(cx, active)? {
+                // The turn never began, so it has no untap step: what the skip does instead ("If you do, untap this
+                // artifact") happens outside any step of it - Time Vault's untap is no untap "during your untap step"
+                // (The Millennium Calendar). Its records keep this number, that of the next turn taken, before anything
+                // else of it happens (Time Vault's 2008-10-01 ruling); the turn taken is the one with an `Event::TurnBegan`.
+                cx.st().update_turn(|t| t.set_step(Step::Cleanup));
+                apply_turn_skip(cx, skip)?;
                 // The next player's turn takes its place, under this one's number: as if cleanup had just ended it.
-                cx.st().update_turn(|t| {
-                    t.number -= 1;
-                    t.set_step(Step::Cleanup);
-                });
+                cx.st().update_turn(|t| t.number -= 1);
                 return Ok(Flow::Done);
             }
             // The turn begins: the control of a player for the turn before ends (CR 723.1), lasting through its cleanup and
@@ -856,7 +859,8 @@ enum TurnSkip {
     Rule(&'static TurnBeginRule, CardId, Asker),
 }
 
-/// Whether the player skips the turn about to begin (CR 614.10, 500.11). Three kinds of replacement effect skip it:
+/// Whether the player skips the turn about to begin (CR 614.10, 500.11), and by which effect: the caller applies it
+/// (`apply_turn_skip`). Three kinds of replacement effect skip it:
 ///
 /// - a resolved spell or ability's "[that player] skips their next N turns", one `EffectKind::SkipNextTurn` for each turn
 ///   to skip, which must be applied: the oldest is used up by the turn it skips, the rest wait for the turns after it
@@ -878,7 +882,7 @@ enum TurnSkip {
 ///
 /// What it costs a turn with no such permanent: one pass over the battlefield, a card-table lookup for each permanent's
 /// definitions (the scan this always made, now of every controller's permanents, without the list it built for each).
-fn skip_turn(cx: &mut Cx, player: PlayerId) -> R<bool> {
+fn turn_skip(cx: &mut Cx, player: PlayerId) -> R<Option<TurnSkip>> {
     let turn = TurnBeginning { player, extra: cx.s().turn.extra != 0 };
     let mut skips: Vec<TurnSkip> = Vec::new();
     if let Some(at) = cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipNextTurn(player)) {
@@ -909,11 +913,10 @@ fn skip_turn(cx: &mut Cx, player: PlayerId) -> R<bool> {
             let TurnSkip::Rule(rule, _, asker) = skip else { continue };
             let Some(question) = rule.question else { continue };
             if cx.ask_rule(asker.controller, RequestKind::May { source: asker.source, purpose: Purpose::Ask(question) })? == Some(Answer::Yes) {
-                apply_turn_skip(cx, skip)?;
-                return Ok(true);
+                return Ok(Some(skip));
             }
         }
-        return Ok(false);
+        return Ok(None);
     }
     skips.extend(optional);
     let mut chosen = skips[0];
@@ -947,8 +950,7 @@ fn skip_turn(cx: &mut Cx, player: PlayerId) -> R<bool> {
             chosen = skip;
         }
     }
-    apply_turn_skip(cx, chosen)?;
-    Ok(true)
+    Ok(Some(chosen))
 }
 
 /// The turn is skipped by `skip`: a "skips their next turn" is used up (CR 614.10a); a permanent's rule does what it says it

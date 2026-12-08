@@ -1776,7 +1776,7 @@ Fortune and Last Chance's "at the beginning of that turn's end step, you lose th
 `cantrip_mechanics::delayed::extra_turn_then_lose`.
 
 A turn that would begin may be skipped instead (CR 614.10, 500.11), decided as its untap step would begin
-(`turn::skip_turn`) by three kinds of replacement effect: a resolved "[that player] skips their next N turns", one
+(`turn::turn_skip`) by three kinds of replacement effect: a resolved "[that player] skips their next N turns", one
 `EffectKind::SkipNextTurn` per turn, used up by the turn it skips; a permanent's "you may skip that turn instead" of its
 controller's own turn (Time Vault, `CardDef::turn_begin` with a question); and a permanent's standing "if [a player / an
 opponent] would begin an extra turn, that player skips that turn instead" (Trouble in Pairs, Stranglehold, Ugin's Nexus:
@@ -1786,9 +1786,10 @@ one), and is never used up. The permanent's abilities are read as the turn would
 turn was created skips nothing. With two or more that apply, the player whose turn it is chooses which (CR 616.1), and
 one not chosen skips nothing: a "skips their next turn" waits on (614.10a). A skipped turn never began: it is not counted,
 nothing "at the beginning of" it triggers, nothing waiting for that player's "next turn" is used up, and the next turn
-takes its place, under its number. What the skip does instead (Time Vault's "If you do, untap this artifact") is recorded
-under that number, before the next turn begins ("before anything else happens in the next turn", Time Vault's ruling), with
-the skipping player as the active player. So neither a record's turn number nor its active player says which turn a player
+takes its place, under its number. What the skip does instead (Time Vault's "If you do, untap this artifact") happens in no
+step of the skipped turn - it had no untap step, so the untap is none "during your untap step" (The Millennium Calendar) -
+and is recorded under that number, before the next turn begins ("before anything else happens in the next turn", Time
+Vault's ruling), with the skipping player as the active player. So neither a record's turn number nor its active player says which turn a player
 took: "their last turn" is the last that began for them, from its `Event::TurnBegan` to its end
 (`cantrip_mechanics::history::last_turn_of`: Giant Turtle, Goblin Rock Sled, Halls of Mist, Tangle Kelp, Arboria).
 

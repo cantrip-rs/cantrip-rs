@@ -3765,7 +3765,7 @@ pub struct TurnBeginning {
 ///   to, whoever's it is - its controller's or another player's - and is never used up.
 ///
 /// The player whose turn it is chooses among those that apply with the effects that make them skip their next turn
-/// (CR 616.1, `skip_turn` in `cantrip-rules`). The source's abilities are read as the turn would begin: one that has left the
+/// (CR 616.1, `turn_skip` in `cantrip-rules`). The source's abilities are read as the turn would begin: one that has left the
 /// battlefield, or lost its abilities, skips nothing (Trouble in Pairs's ruling: "if Trouble in Pairs leaves the battlefield
 /// before that happens, the extra turns will be unaffected").
 #[derive(Clone, Copy)]
