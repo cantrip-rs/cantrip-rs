@@ -1,0 +1,55 @@
+# All Will Be One counts the lore counters its controller puts on a Saga: the one Kumano Faces Kakkazan enters with (CR 714.3a,
+# 122.6a: its controller puts it) and the one added as Bot1's precombat main phase begins, a turn-based action in which "that player
+# puts a lore counter" (CR 714.3c). Turn 1: chapter I and All Will Be One trigger together (Bot2, with no creature, the only target),
+# 1 damage each. Turn 3: chapter II and All Will Be One trigger together, 1 more damage to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+All Will Be One
+Kumano Faces Kakkazan
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.All Will Be One.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kumano Faces Kakkazan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Kumano Faces Kakkazan; All Will Be One)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main1]
+Bot1.Triggers(Kumano Faces Kakkazan; All Will Be One)
+? Bot1.Battlefield.Kumano Faces Kakkazan.Counters.Lore = 2
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Stack.Count = 0

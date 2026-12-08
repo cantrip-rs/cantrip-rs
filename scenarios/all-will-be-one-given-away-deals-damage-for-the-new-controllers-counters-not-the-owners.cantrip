@@ -1,0 +1,91 @@
+# All Will Be One: "you" is its controller (CR 109.5), not its owner. Turn 3: Bot1 gives it to Bot2 with Harmless Offering. Turn 4:
+# Bot2's Duskwatch Hunter puts a +1/+1 counter on itself, a counter its new controller Bot2 put, so it triggers for Bot2 and
+# deals 1 damage to an opponent of Bot2's: Bot1 (Bot2 itself, and its own Hunter, are refused as targets). Turn 2 is the control:
+# while Bot1 still controlled it, Bot2's own counter on its Hunter triggered nothing.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Mox Pearl
+Mox Sapphire
+All Will Be One
+Harmless Offering
+Ornithopter
+Island x12
+
+[Bot2 Deck]
+Gleemox
+Mox Jet
+Mox Emerald
+Duskwatch Hunter
+Duskwatch Hunter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.All Will Be One.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Duskwatch Hunter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Duskwatch Hunter)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target
+? Stack.Count = 0
+? Bot2.Battlefield.Duskwatch Hunter.Counters.PlusOnePlusOne = 1
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(All Will Be One)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.All Will Be One = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Duskwatch Hunter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Duskwatch Hunter#1)
+! Bot2.Target(Bot2)
+! Bot2.Target(Bot2.Battlefield.Duskwatch Hunter#1)
+Bot2.Target(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Battlefield.Duskwatch Hunter#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Damage = 0
+Stack.Count = 0

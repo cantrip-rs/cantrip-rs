@@ -1,0 +1,68 @@
+# All Will Be One counts counters put by combat damage from a source with toxic, infect or wither (ruling 2023-02-04; CR
+# 120.3b, 120.3d, 120.3g: that source's or creature's controller gives or puts them). Turn 3: Bot1's Skrelv, Defector Mite (toxic 1)
+# and Glistener Elf (infect) hit Bot2 at the same time, its poison counters one event (ruling 2023-02-04, CR 603.2c): one trigger for
+# the 2 (1 from toxic, 1 from infect); Bot2's Ornithopter blocks Scuzzback Scrapper (wither), whose 1 damage is a -1/-1 counter
+# Bot1 puts on it: a second trigger, for 1, its own subject. Both target Bot2: 1 from Skrelv's damage, 2 and 1 from the triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Gleemox
+Skrelv, Defector Mite
+Glistener Elf
+Scuzzback Scrapper
+All Will Be One
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skrelv, Defector Mite.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scuzzback Scrapper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.All Will Be One.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Skrelv, Defector Mite > Bot2; Glistener Elf > Bot2; Scuzzback Scrapper > Bot2)
+Bot2.Block(Ornithopter > Scuzzback Scrapper)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+? Bot2.Poison = 2
+? Bot2.Life = 19
+? Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Poison = 2
+Bot2.Life = 16
+Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Stack.Count = 0

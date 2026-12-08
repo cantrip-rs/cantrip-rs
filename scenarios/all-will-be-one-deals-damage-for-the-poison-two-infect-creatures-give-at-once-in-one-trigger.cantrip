@@ -1,0 +1,85 @@
+# All Will Be One counts counters put on a player by combat damage from a source with infect (ruling 2023-02-04, CR 120.3b, 122.6):
+# Bot1's Glistener Elf (infect, 1) and Lost Leonin (infect, 2) are unblocked and give Bot2 poison counters at the same time,
+# 3 in all, a single event that triggers it once (CR 603.2c; one trigger on the stack, not two) for the 3 counters, "that much".
+# The three damage goes to Bot2's Ornithopter (0/2), which dies; Bot2 itself (poison, no life lost) keeps its 20 life. Turn 6:
+# Bot2's own Glistener Elf gives Bot1 a poison counter, counters Bot2 put on a player, and nothing triggers for Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Glistener Elf
+Lost Leonin
+Mox Ruby
+Gleemox
+Mox Jet
+All Will Be One
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Mox Emerald
+Glistener Elf
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot1.Hand.Lost Leonin.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Glistener Elf.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.All Will Be One.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Glistener Elf > Bot2; Lost Leonin > Bot2)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Glistener Elf > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target
+? Stack.Count = 0
+? Bot1.Poison = 1
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Poison = 1
+Bot2.Poison = 3
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
+Stack.Count = 0

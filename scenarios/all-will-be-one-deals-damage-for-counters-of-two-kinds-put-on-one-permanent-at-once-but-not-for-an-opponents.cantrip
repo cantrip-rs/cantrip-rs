@@ -1,0 +1,95 @@
+# All Will Be One counts counters of any kind, and puts those put on one permanent at once in one trigger (CR 122.6, 603.2c). Turn 3:
+# Bot1's Captain America enters with a shield counter (a permanent entering with counters, and not a +1/+1 counter): 1 damage to
+# Bot2, the only target. Turn 4: Bot2's Duskwatch Hunter puts a +1/+1 counter on Captain America, a counter put by an opponent
+# ("you put"): nothing triggers. Turn 5: proliferating with Evolution Sage gives Captain America a shield and a +1/+1 counter at
+# once, one trigger that deals 2 to Bot2's Duskwatch Hunter (3/1, which dies; Bot2 keeps its life).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Mox Pearl
+Mox Sapphire
+All Will Be One
+Captain America, Super-Soldier
+Evolution Sage
+Island x12
+
+[Bot2 Deck]
+Gleemox
+Mox Jet
+Mox Emerald
+Duskwatch Hunter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.All Will Be One.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Captain America, Super-Soldier.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Captain America, Super-Soldier.Counters.Shield = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Duskwatch Hunter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Captain America, Super-Soldier)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Target
+? Stack.Count = 0
+? Bot1.Battlefield.Captain America, Super-Soldier.Counters.PlusOnePlusOne = 1
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Evolution Sage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Captain America, Super-Soldier)
+! Bot1.Target(Bot1)
+! Bot1.Target(Bot1.Battlefield.Evolution Sage)
+Bot1.Target(Bot2.Battlefield.Duskwatch Hunter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Captain America, Super-Soldier.Counters.Shield = 2
+Bot1.Battlefield.Captain America, Super-Soldier.Counters.PlusOnePlusOne = 2
+Bot2.Life = 19
+Bot2.Battlefield.Duskwatch Hunter = (absent)
+Stack.Count = 0

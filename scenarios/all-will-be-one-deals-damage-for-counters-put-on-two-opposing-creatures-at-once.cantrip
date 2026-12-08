@@ -1,0 +1,90 @@
+# All Will Be One: "Whenever you put one or more counters on a permanent or player, this enchantment deals that much damage to
+# target opponent, creature an opponent controls, or planeswalker an opponent controls." Turn 1: Bot1 casts it (type, mana cost).
+# Turn 3: Bot1's Requisition Raid puts a +1/+1 counter on each creature Bot2 controls, an Ornithopter and a Memnite at once
+# (counters Bot1 puts on an opponent's permanents trigger it, CR 122.6): two permanents are two events, so two triggers (CR 603.2c). The
+# targets are Bot2 or a creature of Bot2's: Bot1 itself, Bot1's own Ornithopter and Bot2's Mox Jet (an artifact that is no
+# creature) are refused. One trigger hits Bot2 for the one counter it put, the other Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+All Will Be One
+Ornithopter
+Requisition Raid
+Island x12
+
+[Bot2 Deck]
+Mox Jet
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.All Will Be One.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.All Will Be One.Cast(Spend: U, U, U)
+Bot1.Pass
+? Bot1.Mana = {W}{U}
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Requisition Raid.Cast
+Bot1.Modes(3)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot2.Battlefield.Mox Jet)
+Bot1.Target(Bot2)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.All Will Be One.Types = Enchantment
+Bot1.Battlefield.All Will Be One.Subtypes = (absent)
+Bot1.Battlefield.All Will Be One.Supertypes = (absent)
+Bot1.Battlefield.All Will Be One.Power = (absent)
+Bot1.Battlefield.All Will Be One.Toughness = (absent)
+Bot1.Battlefield.All Will Be One.Colors = Red
+Bot1.Battlefield.All Will Be One.ManaValue = 5
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Damage = 1
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Ornithopter.Damage = 0
+Stack.Count = 0

@@ -1,0 +1,72 @@
+# All Will Be One's trigger has a target (CR 603.3d): Bot2 has Leyline of Sanctity ("you have hexproof", begun on the battlefield)
+# and no creature or planeswalker. Turn 3: Bot1's Duskwatch Hunter puts a +1/+1 counter on itself, and the trigger has no legal
+# target (Bot2 can't be targeted; Bot1's own Hunter is no opponent's creature), so it is removed: no question, nothing on the
+# stack, no damage. Turn 5, the control: with Bot2's Ornithopter there, Bot1's second Hunter's counter triggers it with that
+# creature the only legal target, and it takes 1 damage while hexproof Bot2 takes none.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Mox Pearl
+Mox Sapphire
+All Will Be One
+Duskwatch Hunter
+Duskwatch Hunter
+Island x12
+
+[Bot2 Deck]
+Leyline of Sanctity
+Island x6
+Island
+Ornithopter
+Island x12
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.All Will Be One.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Duskwatch Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Stack.Count = 0
+? Bot1.Battlefield.Duskwatch Hunter.Counters.PlusOnePlusOne = 1
+? Bot2.Life = 20
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Duskwatch Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Duskwatch Hunter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1
+Stack.Count = 0
