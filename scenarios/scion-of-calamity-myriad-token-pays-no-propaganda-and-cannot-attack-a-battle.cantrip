@@ -1,0 +1,92 @@
+# Scion of Calamity's myriad (CR 702.116a) in a three-player game: Bot3 controls Propaganda and protects Bot1's Invasion of
+# Ixalan (chosen as it entered, CR 310.9a). On turn 4 Bot1 taps its last mana for the Siege and attacks Bot2 with the Scion.
+# For Bot3 the token may attack Bot3 or a planeswalker Bot3 controls, never a battle (the ruling): the Siege Bot3 protects is
+# refused. The token was never declared as an attacker, so Propaganda's cost does not apply to it (the ruling): with no mana
+# left Bot1 still has it attacking Bot3, who takes 5 (20 to 15), as Bot2 does; its destroy trigger takes Bot3's Mox Jet.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Scion of Calamity
+Invasion of Ixalan
+Forest x15
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Propaganda
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scion of Calamity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Island.Activate
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Propaganda.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Invasion of Ixalan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Scion of Calamity > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1.Battlefield.Invasion of Ixalan)
+Bot1.Target(Bot3)
+? Combat.Attackers = Scion of Calamity > Bot2; Scion of Calamity > Bot3
+[T4 Bot1.CombatDamage]
+Bot1.Target(Bot3.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+? Bot2.Life = 15
+? Bot3.Life = 15
+
+[Expect]
+Bot3.Battlefield = Island; Mox Sapphire; Propaganda

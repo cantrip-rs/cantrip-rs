@@ -1,0 +1,64 @@
+# Scion of Calamity: the cost {3}{G}{G} needs two green: five Moxen (one of each colour) make five mana with one {G}, so the
+# cast is refused until Black Lotus (GGG) is added. With no artifact or enchantment under the damaged player's control the
+# ability has no legal target and is removed from the stack (CR 603.3d): Bot1's five Moxen are artifacts but not the damaged
+# player's, so no target is asked and nothing is put on the stack when it connects on turn 3 with Bot2, who controls only a
+# Forest (20 to 15).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Scion of Calamity
+Island x14
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Scion of Calamity.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scion of Calamity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Scion of Calamity > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Bot2.Life = 15
+? Stack.Count = 0
+! Bot1.Target
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Scion of Calamity
+Bot2.Battlefield = Forest

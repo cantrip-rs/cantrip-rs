@@ -1,0 +1,99 @@
+# Scion of Calamity (5/5): "Whenever this creature deals combat damage to a player, destroy target artifact or enchantment
+# that player controls" (CR 510.1, 603.2). Bot1 casts it on turn 1 (Black Lotus, Mox Emerald, Mox Pearl). Bot2 controls a
+# Swamp, Mox Jet, Mox Ruby, Liliana of the Veil and an Ornithopter. Turn 3 it attacks Liliana (loyalty 3): she dies and nothing
+# triggers (checked after both pass, with Bot2's Moxen there to be targeted). Turn 5 the Ornithopter blocks it and nothing
+# triggers either. Turn 7 it connects with Bot2 (the blocker is gone): the Swamp, Bot1's own Mox Emerald and Bot2's Forest
+# (a land) are refused and Fastbond (an enchantment) is chosen over Mox Jet and Mox Ruby; the ability is not optional, so Fastbond is
+# destroyed with no question asked and Bot2 takes 5 (20 to 15) only that once.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Scion of Calamity
+Island x17
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Liliana of the Veil
+Ornithopter
+Forest
+Fastbond
+Forest x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scion of Calamity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Liliana of the Veil.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Scion of Calamity > Bot2.Battlefield.Liliana of the Veil)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield = Mox Jet; Mox Ruby; Ornithopter; Swamp
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Scion of Calamity > Bot2)
+Bot2.Block(Ornithopter > Scion of Calamity)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Stack.Count = 0
+? Bot2.Life = 20
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Scion of Calamity > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Battlefield.Swamp)
+! Bot1.Target(Bot2.Battlefield.Forest)
+! Bot1.Target(Bot1.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Fastbond)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 15
+Bot2.Battlefield = Forest; Mox Jet; Mox Ruby; Swamp
+Bot2.Graveyard = Fastbond; Ornithopter; Liliana of the Veil
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Scion of Calamity
