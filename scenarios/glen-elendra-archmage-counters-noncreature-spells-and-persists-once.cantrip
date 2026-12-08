@@ -1,0 +1,71 @@
+# "{U}, Sacrifice this creature: Counter target noncreature spell." and Persist (CR 702.79a). Turn 1 Bot1 casts its own Mox Jet
+# (a noncreature spell of its controller's is a legal target) and sacrifices the Archmage with the Island to counter it: the
+# pool is empty after the {U} (the cost is exactly {U}), Mox Jet is in the graveyard, and persist returns the Archmage with one
+# -1/-1 counter as a 1/1. On turn 2 Bot2 casts Ornithopter, a creature spell the ability cannot target (refused), then a
+# Lightning Bolt, which the returned Archmage counters with the Mox Sapphire at instant speed on the opponent's turn. It dies
+# with a -1/-1 counter, so persist does not return it a second time: Bot1 keeps its 20 life, the Archmage stays in the graveyard.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Glen Elendra Archmage
+Mox Jet
+Island x14
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Mountain x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Glen Elendra Archmage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Glen Elendra Archmage.Activate(Stack.Mox Jet)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Mox Jet; Black Lotus
+? Bot1.Battlefield.Glen Elendra Archmage.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Glen Elendra Archmage.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+! Bot1.Battlefield.Glen Elendra Archmage.Activate(Stack.Ornithopter)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Glen Elendra Archmage.Activate(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Glen Elendra Archmage = (absent)
+Bot1.Graveyard = Glen Elendra Archmage; Mox Jet; Black Lotus
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,62 @@
+# The Archmage's characteristics and costs. Turn 1 Bot1 has four Moxen of the other colours and no blue source: the {3}{U}
+# cast is refused (Mana: short, the {U} symbol missing with four mana there), then an Island is played and it is cast exactly
+# (Island for the {U}, three Moxen for the generic; the pool is empty right after). The Mox Emerald left untapped cannot pay the
+# ability's {U}: with Black Lotus on the stack (a noncreature spell, so a legal target) the activation is refused (Mana: short).
+# It is a 2/2 Faerie Wizard creature with flying: on turn 3 it attacks and Bot2's Memnite, a creature without flying or
+# reach, cannot block it (CR 702.9b), so Bot2 takes 2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Glen Elendra Archmage
+Black Lotus
+Island x14
+
+[Bot2 Deck]
+Memnite
+Mountain x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Hand.Glen Elendra Archmage.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Glen Elendra Archmage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+! Bot1.Battlefield.Glen Elendra Archmage.Activate(Stack.Black Lotus; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Glen Elendra Archmage > Bot2)
+! Bot2.Block(Memnite > Glen Elendra Archmage)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Glen Elendra Archmage.Types = Creature
+Bot1.Battlefield.Glen Elendra Archmage.Subtypes = Faerie; Wizard
+Bot1.Battlefield.Glen Elendra Archmage.Supertypes = (absent)
+Bot1.Battlefield.Glen Elendra Archmage.Power = 2
+Bot1.Battlefield.Glen Elendra Archmage.Toughness = 2
+Bot1.Battlefield.Glen Elendra Archmage.Colors = Blue
+Bot1.Battlefield.Glen Elendra Archmage.Keywords = Flying

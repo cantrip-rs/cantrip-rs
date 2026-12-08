@@ -1,0 +1,64 @@
+# "You" is the controller, and persist returns the card "under its owner's control" (CR 702.79a). Bot1 casts the Archmage; on
+# turn 2 Bot2 steals it with Act of Treason and, as its controller, pays {U} (Mox Sapphire) and sacrifices it to counter its own
+# Black Lotus spell, a noncreature spell: the Lotus is countered. The Archmage dies with no -1/-1 counter and persist returns
+# it to the battlefield under its owner Bot1's control, not Bot2's, with a -1/-1 counter as a 1/1.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Glen Elendra Archmage
+Island x14
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Act of Treason
+Black Lotus
+Mountain x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Glen Elendra Archmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Glen Elendra Archmage)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Glen Elendra Archmage.Counters.MinusOneMinusOne = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Glen Elendra Archmage.Activate(Stack.Black Lotus)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Glen Elendra Archmage = (absent)
+Bot1.Battlefield.Glen Elendra Archmage.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Glen Elendra Archmage.Power = 1
+Bot2.Graveyard = Black Lotus; Act of Treason

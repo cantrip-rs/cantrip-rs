@@ -1,0 +1,58 @@
+# Persist works on a permanent that has stopped being a creature (CR 702.79a: "When this permanent is put into a graveyard
+# from the battlefield", the persist ruling of 2013-06-07). Bot1 casts the Archmage, then Swift Reconfiguration on it: a Vehicle
+# artifact with no other card type, not a creature, that keeps its abilities. Bot1 casts Mox Ruby and, with the Island's {U},
+# sacrifices the Archmage to counter it: the sacrifice is a cost, paid as the ability is activated (CR 602.2b, 601.2h), so
+# right away the Archmage is in the graveyard (the Aura after it, CR 704.5m) while Mox Ruby is still on the stack, and persist
+# has triggered for the noncreature permanent - three objects on the stack. Persist returns the Archmage, a creature again with
+# a -1/-1 counter (a 1/1), and the ability counters Mox Ruby.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Mox Jet
+Glen Elendra Archmage
+Swift Reconfiguration
+Mox Ruby
+Island x13
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glen Elendra Archmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Glen Elendra Archmage)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glen Elendra Archmage.Types = Artifact
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Glen Elendra Archmage.Activate(Stack.Mox Ruby)
+? Stack.Count = 3
+? Bot1.Graveyard = Swift Reconfiguration; Glen Elendra Archmage; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glen Elendra Archmage.Counters.MinusOneMinusOne = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Glen Elendra Archmage.Types = Creature
+Bot1.Battlefield.Glen Elendra Archmage.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Glen Elendra Archmage.Power = 1
+Bot1.Battlefield.Glen Elendra Archmage.Toughness = 1
+Bot1.Graveyard = Mox Ruby; Swift Reconfiguration; Black Lotus
