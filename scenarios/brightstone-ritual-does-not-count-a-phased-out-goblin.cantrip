@@ -1,0 +1,53 @@
+# A phased-out permanent is treated as though it does not exist (CR 702.26b), so Brightstone Ritual does not count it.
+# Bot1's Skirk Prospector is phased out by U.S.S. Defiant, Mirror Migrant's enters ability (cast in Bot2's turn for {2} with
+# flash) while Bot2's own Skirk Prospector stays: the Ritual, paid with the Black Lotus's third {R}, adds {R}, one for the
+# Goblin that is there, not {R}{R}.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Skirk Prospector
+U.S.S. Defiant, Mirror Migrant
+Brightstone Ritual
+Mountain x14
+
+[Bot2 Deck]
+Mountain
+Skirk Prospector
+Mountain x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Skirk Prospector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.U.S.S. Defiant, Mirror Migrant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Skirk Prospector)
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut.Skirk Prospector.Power = 1
+? Bot1.Battlefield.Skirk Prospector = (absent)
+? Bot2.Battlefield.Skirk Prospector.Power = 1
+? Bot1.Mana = {R}
+Bot1.Hand.Brightstone Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Graveyard = Brightstone Ritual; Black Lotus

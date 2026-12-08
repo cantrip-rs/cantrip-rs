@@ -1,0 +1,58 @@
+# "Add {R} for each Goblin on the battlefield": the spell's controller gets the mana (CR 106.4), the copy's own. Bot2 casts
+# Brightstone Ritual with its two Skirk Prospectors on the battlefield and Bot1 Forks it (CR 707.10): Fork's copy, controlled
+# by Bot1, resolves first and puts {R}{R} in Bot1's pool, none in Bot2's; then the Ritual itself puts {R}{R} in Bot2's.
+# Bot2's Black Lotus pays for the Prospectors and the Ritual with nothing left over, Bot1's Mountain and Mox Ruby pay Fork.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Fork
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Skirk Prospector
+Skirk Prospector
+Brightstone Ritual
+Mountain x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Skirk Prospector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Skirk Prospector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Brightstone Ritual.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fork.Cast(Stack.Brightstone Ritual)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Mana = {R}{R}
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}
+? Bot2.Mana = {R}{R}
+
+[Expect]
+Bot1.Graveyard = Fork
+Bot2.Graveyard = Brightstone Ritual; Black Lotus

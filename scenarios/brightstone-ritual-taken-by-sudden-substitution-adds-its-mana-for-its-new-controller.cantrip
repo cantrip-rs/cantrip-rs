@@ -1,0 +1,64 @@
+# Brightstone Ritual's mana goes to the spell's controller, not its owner (CR 106.4, 112.2): Bot1 casts it in Bot2's turn
+# with its Skirk Prospector on the battlefield, and Bot2's Sudden Substitution exchanges control of it and Bot2's Llanowar
+# Elves (CR 701.12a). The Ritual, still Bot1's card, resolves under Bot2's control and puts {R} in Bot2's pool, none in
+# Bot1's, and goes to its owner's graveyard. Bot2's Black Lotus and Mox Sapphire pay Sudden Substitution with nothing left.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Skirk Prospector
+Brightstone Ritual
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Black Lotus
+Llanowar Elves
+Sudden Substitution
+Forest x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brightstone Ritual.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sudden Substitution.Cast
+Bot2.Target(Stack.Brightstone Ritual)
+Bot2.Target(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Stack.Brightstone Ritual.Controller = Bot2
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Mana = {R}
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Brightstone Ritual
+Bot1.Battlefield = Llanowar Elves; Mountain; Mox Ruby; Skirk Prospector

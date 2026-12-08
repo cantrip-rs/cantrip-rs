@@ -1,0 +1,83 @@
+# Brightstone Ritual: "Add {R} for each Goblin on the battlefield." (CR 106.4, 109.2) - every player's Goblins, not only the
+# caster's: Bot1's Skirk Prospector, Bot2's Firdoch Core (a Kindred Artifact that is no creature and a Goblin only by
+# changeling, CR 702.73a, CR 308.2) and Bot3's Skirk Prospector make three; Bot2's Memnite is no Goblin. Bot1 casts it in
+# Bot3's turn (an instant, CR 117.1a) with a Mox Ruby paying the one {R} (refused earlier with only a Mox Pearl: the cost is
+# exactly {R}), the three {R} reach Bot1's pool, and Bot1 spends them on a Lightning Bolt.
+
+[Bot1 Deck]
+Mox Pearl
+Mountain
+Skirk Prospector
+Mox Ruby
+Brightstone Ritual
+Lightning Bolt
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Firdoch Core
+Memnite
+Mountain x17
+
+[Bot3 Deck]
+Mountain
+Skirk Prospector
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Brightstone Ritual.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Firdoch Core.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Skirk Prospector.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brightstone Ritual.Cast
+? Bot1.Mana =
+? Stack.Brightstone Ritual.ManaValue = 1
+? Stack.Brightstone Ritual.Controller = Bot1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Turn = 3
+? Bot1.Mana = {R}{R}{R}
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Life = 17
+Bot1.Graveyard = Lightning Bolt; Brightstone Ritual
+Bot2.Battlefield.Firdoch Core.Types = Kindred; Artifact

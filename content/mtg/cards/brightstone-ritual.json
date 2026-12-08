@@ -1,0 +1,6 @@
+{
+  "name": "Brightstone Ritual",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Add {R} for each Goblin on the battlefield."
+}

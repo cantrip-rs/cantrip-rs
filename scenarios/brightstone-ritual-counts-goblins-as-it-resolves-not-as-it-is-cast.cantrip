@@ -1,0 +1,68 @@
+# Brightstone Ritual counts the Goblins as it resolves (CR 608.2h: information it needs is taken as the spell resolves), in
+# Bot2's turn, both ways. First cast: Bot2's one Goblin, Skirk Prospector, is there when it is cast, but Bot2 sacrifices it
+# in response (its mana ability, CR 605.1a), so no Goblin is left when it resolves: it adds nothing - Bot1's pool is empty
+# though a count taken at the cast would give {R}. Second cast: no Goblin on the battlefield when it is cast, then Bot2
+# responds with Frontline Rush making two Goblin tokens: it adds {R}{R}.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Brightstone Ritual
+Brightstone Ritual
+Mountain x14
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Skirk Prospector
+Frontline Rush
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Skirk Prospector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brightstone Ritual.Cast
+Bot1.Pass
+Bot2.Battlefield.Skirk Prospector.Activate(Sacrifice: Skirk Prospector)
+? Bot2.Battlefield.Skirk Prospector = (absent)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+? Bot1.Graveyard = Brightstone Ritual
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brightstone Ritual.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Frontline Rush.Cast
+Bot2.Modes(Create two 1/1 red Goblin creature tokens.)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Goblin Token#1.Colors = Red
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Graveyard = Brightstone Ritual; Brightstone Ritual
+Bot2.Battlefield = Goblin Token; Goblin Token; Mox Pearl; Mox Ruby; Mountain

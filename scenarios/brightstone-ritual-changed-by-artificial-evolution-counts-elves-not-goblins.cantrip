@@ -1,0 +1,64 @@
+# "Goblin" is a creature type word in Brightstone Ritual's text (CR 612.2), so Artificial Evolution, cast on it while it is
+# on the stack, changes it to "Add {R} for each Elf on the battlefield": Bot1's Skirk Prospector (the only Goblin) is no
+# longer counted, and Bot2's two Llanowar Elves are: {R}{R}, not the {R} the printed text would give.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Skirk Prospector
+Brightstone Ritual
+Mountain x14
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Llanowar Elves
+Llanowar Elves
+Artificial Evolution
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brightstone Ritual.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Artificial Evolution.Cast(Stack.Brightstone Ritual)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Goblin)
+Bot2.Modes(Elf)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}
+
+[Expect]
+Bot1.Battlefield.Skirk Prospector.Subtypes = Goblin
+Bot1.Graveyard = Brightstone Ritual
