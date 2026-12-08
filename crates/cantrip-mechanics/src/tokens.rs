@@ -1489,6 +1489,17 @@ pub static HUMAN_SOLDIER: CardDef = CardDef {
     ..token!(Human Soldier)
 };
 
+/// The 1/1 green Forest Dryad land creature token (CR 111, 305.6: its Forest subtype gives it "{T}: Add {G}"). Autumn Willow,
+/// Harmony, Awaken the Woods, Jyoti, Moag Ancient and Staff of Titania create this exact token.
+pub static FOREST_DRYAD: CardDef = CardDef {
+    text: "(This creature is affected by summoning sickness, and it has \"{T}: Add {G}.\")",
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Land, CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Forest Dryad)
+};
+
 /// The 2/2 red Rebel creature token. Glimmer Lens and Otharri, Suns' Glory make it.
 pub static REBEL: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
