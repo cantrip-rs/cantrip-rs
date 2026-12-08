@@ -1,0 +1,44 @@
+# Tainted Pact: each exile is its own step and is offered before the next. Plains is declined, Forest is declined, then the
+# third card is a second Plains: it has the same name as another card exiled this way (CR 201.2a), so it is not offered
+# (no third question) and the process ends with nothing in hand - two cards with the same name. Mountain, below it, stays
+# in the library, and all three exiled cards stay in exile, public. Plains in the first scenario, taken, were no "another".
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Ruby
+Tainted Pact
+Island
+Island
+Island
+Plains
+Forest
+Plains
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tainted Pact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+! Bot1.Accept
+? Stack.Count = 0
+? Bot1.Library.Count = 11
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island
+Exile = Forest; Plains; Plains
+Bot1.Library.Count = 11

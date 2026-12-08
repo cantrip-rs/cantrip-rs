@@ -1,0 +1,38 @@
+# Tainted Pact: with only two differently named cards in the library, both are declined; the library is then empty, so
+# there is no card to exile and the process ends (no loss from it, CR 704.5b needs a draw). Both cards stay in exile.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Ruby
+Tainted Pact
+Island
+Island
+Island
+Plains
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tainted Pact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island
+Exile = Forest; Plains
+Bot1.Library.Count = 0

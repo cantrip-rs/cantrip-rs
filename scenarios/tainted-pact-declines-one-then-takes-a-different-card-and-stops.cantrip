@@ -1,0 +1,41 @@
+# Tainted Pact: Plains is declined and stays in exile, Forest (a different name) is offered and taken into the hand, and
+# that ends the process: the next card, a second Plains that would have shared a name with the exiled one, is not touched.
+# Declining is a real answer (each exiled card is offered its own "may"), and taking ends it (no further question).
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Ruby
+Tainted Pact
+Island
+Island
+Island
+Plains
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tainted Pact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Accept
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Hand = Forest; Island; Island; Island
+Exile = Plains
+Bot1.Library.Count = 11

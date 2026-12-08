@@ -1,0 +1,49 @@
+# Tainted Pact {1}{B}, an instant: cast in the opponent's upkeep (instant timing, CR 304.1), it exiles the top card of the
+# caster's own library (Bot2's is untouched) and, accepted, puts that card into the caster's hand - the exiled card is not
+# "another" card exiled this way, so it is offered (CR 201.2a compares two or more objects). It costs exactly {1}{B}: with no black
+# source (two Mox Rubies) the cast is refused, then Swamp and one Ruby pay it and the other Ruby is left untapped.
+# Hand: Mox Ruby x2, Swamp, Tainted Pact, Island x3. Library, top first: Plains, Forest, Mountain, then Islands.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Swamp
+Tainted Pact
+Island
+Island
+Island
+Plains
+Forest
+Mountain
+Island x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Hand.Tainted Pact.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tainted Pact.Cast
+? Stack.Tainted Pact.ManaValue = 2
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby#2.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 2
+Step = Upkeep
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Plains
+Exile =
+Bot1.Library.Count = 12
+Bot2.Library.Count = 13
+Bot1.Graveyard = Tainted Pact

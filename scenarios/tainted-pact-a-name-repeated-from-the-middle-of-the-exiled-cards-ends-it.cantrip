@@ -1,0 +1,45 @@
+# Tainted Pact: the repeated name is checked against every card exiled this way, not only the first or the latest.
+# Plains, Forest and Mountain are each declined (a declined card is still one "exiled this way"); the fourth card is a
+# second Forest, the name of the second card exiled - neither the first nor the last - so it is not offered (no fourth
+# question) and the process ends with nothing taken (CR 201.2a). The Islands below it stay in the library.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Ruby
+Tainted Pact
+Island
+Island
+Island
+Plains
+Forest
+Mountain
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Tainted Pact.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Decline
+Bot1.Decline
+! Bot1.Accept
+? Stack.Count = 0
+? Bot1.Library.Count = 10
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island
+Exile = Forest; Forest; Mountain; Plains
+Bot1.Library.Count = 10
