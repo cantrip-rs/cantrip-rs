@@ -1,0 +1,43 @@
+# "Create two 1/1 red Goblin creature tokens": the spell's controller follows it (CR 608.2c) and so creates and controls the
+# tokens (CR 111.2), not its owner. Bot2 casts Krenko's
+# Command with a Black Lotus; Bot1 answers with Sudden Substitution (split second), trading its Llanowar Elves for the spell
+# (CR 701.12). Bot1 controls it as it resolves and gets the two Goblins; Bot2, who owns it, gets none and its card goes to
+# its graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Sudden Substitution
+Island
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Krenko's Command
+Mountain x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Krenko's Command.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sudden Substitution.Cast
+Bot1.Target(Stack.Krenko's Command)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Colors = Red
+Bot1.Battlefield.Goblin Token#2.Colors = Red
+Bot2.Battlefield = Llanowar Elves
+Bot2.Graveyard = Krenko's Command; Black Lotus

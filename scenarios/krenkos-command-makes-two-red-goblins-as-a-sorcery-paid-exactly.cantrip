@@ -1,0 +1,56 @@
+# Krenko's Command ({1}{R} sorcery): create two 1/1 red Goblin creature tokens, no target asked (CR 115.1). Bot1 cannot pay
+# its {R} with two Mox Pearls (refused Mana: short), then pays exactly {1}{R} with a Mox Ruby and a Mox Pearl (pool empty after).
+# The tokens arrived this turn, so they are summoning sick (CR 302.6) and are not on the next turn. A second Command, with
+# {1}{R} payable from the untapped Mox Ruby and Mox Pearl, is refused in Bot2's upkeep: it is a sorcery (CR 307.1, 117.1a).
+# Bot2 gets none.
+
+[Bot1 Deck]
+Mox Pearl x2
+Mox Ruby x2
+Krenko's Command x2
+Mountain x14
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Krenko's Command.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Krenko's Command.Cast
+? Stack.Krenko's Command.Controller = Bot1
+? Bot1.Mana =
+! Bot1.Target
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.SummoningSick = true
+? Bot1.Battlefield.Goblin Token#2.SummoningSick = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Turn = 2
+? Step = Upkeep
+! Bot1.Hand.Krenko's Command.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Goblin Token#1.SummoningSick = false
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#1.Toughness = 1
+Bot1.Battlefield.Goblin Token#1.Token = true
+Bot1.Battlefield.Goblin Token#1.Types = Creature
+Bot1.Battlefield.Goblin Token#1.Colors = Red
+Bot1.Battlefield.Goblin Token#1.Subtypes = Goblin
+Bot1.Battlefield.Goblin Token#2.Token = true
+Bot1.Battlefield.Goblin Token#2.Colors = Red
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Krenko's Command

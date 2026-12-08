@@ -1,0 +1,51 @@
+# "Create two 1/1 red Goblin creature tokens": the spell's controller follows it (CR 608.2c) and so creates and controls the
+# tokens (CR 111.2), and a copy's controller its own. Bot2 casts Krenko's
+# Command with a Black Lotus; Bot1 Forks it (CR 707.10), so the copy, Bot1's, resolves first and makes two Goblins for Bot1,
+# none for Bot2. Then Bot2's Command resolves and makes Bot2's two.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Fork
+Mountain x16
+
+[Bot2 Deck]
+Black Lotus
+Krenko's Command
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Krenko's Command.Cast
+? Bot2.Mana = {R}
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fork.Cast(Stack.Krenko's Command)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Goblin Token#2.Power = 1
+? Bot2.Battlefield.Goblin Token = (absent)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Colors = Red
+Bot1.Battlefield.Goblin Token#2.Colors = Red
+Bot2.Battlefield.Goblin Token#1.Colors = Red
+Bot2.Battlefield.Goblin Token#2.Colors = Red
+Bot1.Graveyard = Fork
+Bot2.Graveyard = Krenko's Command; Black Lotus
