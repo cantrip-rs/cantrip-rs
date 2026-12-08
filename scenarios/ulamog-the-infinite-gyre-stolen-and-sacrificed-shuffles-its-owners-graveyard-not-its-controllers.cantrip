@@ -1,0 +1,76 @@
+# "When Ulamog is put into a graveyard from anywhere, its owner shuffles their graveyard into their library": the owner,
+# not the controller (the trigger functions from the graveyard, CR 113.6k, where the card's controller is its owner,
+# CR 108.4a). Bot1 puts Ulamog, its own card, onto the battlefield with Show and Tell (Black Lotus pays {2}{U}), so it is
+# not cast and its cast trigger does not happen: Bot2 keeps its Mountains (Show and Tell lets it put one in) and both Moxen. On turn 4 Bot2 takes it with Act of
+# Treason and Bot1 makes Bot2 sacrifice a creature with Diabolic Edict, Ulamog its only one: indestructible does not stop a
+# sacrifice (CR 701.21a), so Bot2 controls it as it dies. A "from anywhere" trigger is never a leaves-the-battlefield
+# ability (CR 603.6c), so it does not look back to Bot2's control: its source is the card in Bot1's graveyard, and Bot1
+# controls the trigger (CR 603.3a, 108.4a). Bot1, the owner, shuffles its graveyard (Show and Tell, Black Lotus, Diabolic
+# Edict, Ulamog) into the library; Bot2's graveyard, Act of Treason, is left alone.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Show and Tell
+Ulamog, the Infinite Gyre
+Diabolic Edict
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Act of Treason
+Mountain x3
+Mountain x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot1.Choose(Ulamog, the Infinite Gyre)
+Bot1.Pass
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Power = 10
+? Bot2.Battlefield = Mountain; Mountain; Mox Jet; Mox Ruby
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ulamog, the Infinite Gyre)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ulamog, the Infinite Gyre.Power = 10
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diabolic Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Stack.Ulamog, the Infinite Gyre.Controller = Bot1
+? Bot1.Graveyard.Count = 4
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot1.Graveyard.Count = 0
+? Bot2.Graveyard = Act of Treason
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Act of Treason
+Bot2.Battlefield.Ulamog, the Infinite Gyre = (absent)
+Bot1.Library.Count = 18

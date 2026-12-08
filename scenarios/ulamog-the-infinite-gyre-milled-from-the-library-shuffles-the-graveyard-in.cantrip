@@ -1,0 +1,34 @@
+# "When Ulamog is put into a graveyard from anywhere": from a library too. Ulamog is the top card of Bot1's library (the
+# card drawn on turn 3, Bot1 skips its first draw), and Bot2's Thought Scour on turn 2 mills Bot1 two cards, Ulamog and an
+# Island (CR 701.17a). With the trigger on the stack Bot1's graveyard holds both; it resolves and Bot1, the owner,
+# shuffles that graveyard into the library (CR 701.24a), leaving it empty. Bot2's graveyard keeps its Thought Scour.
+
+[Bot1 Deck]
+Island x7
+Ulamog, the Infinite Gyre
+Island x20
+
+[Bot2 Deck]
+Island
+Thought Scour
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Thought Scour.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Island; Ulamog, the Infinite Gyre
+? Bot1.Library.Count = 19
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Graveyard.Count = 0
+? Bot1.Library.Count = 21
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard = Thought Scour

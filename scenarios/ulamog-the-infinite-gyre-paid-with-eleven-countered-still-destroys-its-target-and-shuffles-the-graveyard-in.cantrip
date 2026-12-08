@@ -1,0 +1,85 @@
+# Ulamog, the Infinite Gyre costs {11} (CR 202.1), a legendary colorless 10/10 Eldrazi creature. Bot1's sources are Sol Ring
+# (two), five Moxen and Black Lotus (three) plus an Island: with the Island still in hand there are only ten, so the cast
+# is refused short; with it, all eleven pay it exactly and the pool is empty afterwards. "When you cast this spell, destroy
+# target permanent" targets any permanent, the caster's own included (Mox Pearl; a card in a graveyard is no candidate).
+# Bot2 counters Ulamog with Counterspell while that trigger is still on the stack above it (the stack holds all three):
+# Ulamog goes from the stack to the graveyard and its graveyard trigger, put on the stack above the cast trigger, shuffles
+# Bot1's graveyard, Black Lotus and Ulamog, into the library (CR 701.24a). The cast trigger, independent of the countered
+# spell (CR 113.7a; the ruling), then resolves and destroys Mox Pearl, which stays in the graveyard (it went there after the
+# shuffle), Bot2's Mox Jet untouched. Bot2's graveyard keeps its Counterspell (the owner of Ulamog is Bot1).
+
+[Bot1 Deck]
+Sol Ring
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Ulamog, the Infinite Gyre
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Counterspell
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+! Bot1.Hand.Ulamog, the Infinite Gyre.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Ulamog, the Infinite Gyre.Cast
+? Bot1.Mana =
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Bot1.Stack.Ulamog, the Infinite Gyre)
+? Stack = Counterspell; Ulamog, the Infinite Gyre; Ulamog, the Infinite Gyre
+? Bot1.Graveyard = Black Lotus
+[T5 Bot1.Main2]
+? Bot1.Hand.Count = 0
+? Bot2.Graveyard = Counterspell
+? Bot2.Battlefield.Mox Jet.Tapped = false
+? Bot1.Graveyard = Mox Pearl
+? Bot1.Library.Count = 22
+
+[Expect]
+Bot1.Battlefield.Ulamog, the Infinite Gyre = (absent)
+Bot1.Battlefield.Mox Pearl = (absent)
+Bot1.Graveyard = Mox Pearl
+Bot2.Graveyard = Counterspell
+Bot2.Battlefield = Island; Island; Mox Jet

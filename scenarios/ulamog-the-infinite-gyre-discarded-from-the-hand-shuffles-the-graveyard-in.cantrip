@@ -1,0 +1,27 @@
+# "When Ulamog is put into a graveyard from anywhere": from a hand too. Bot1 discards an Island to the hand size on turn 3
+# and Ulamog on turn 5 (CR 514.1); no Ulamog cast trigger is involved. The trigger resolves (nothing else is in the way)
+# and Bot1, the owner, shuffles its graveyard (Island, Ulamog) into the library (CR 701.24a): the graveyard is empty and the
+# library two cards larger than before the shuffle (18 before, 20 after).
+
+[Bot1 Deck]
+Ulamog, the Infinite Gyre
+Island x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T3 Bot1.End]
+Bot1.Discard(Island)
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Island
+? Bot1.Library.Count = 18
+[T5 Bot1.End]
+Bot1.Discard(Ulamog, the Infinite Gyre)
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 20
+Bot1.Hand.Count = 7

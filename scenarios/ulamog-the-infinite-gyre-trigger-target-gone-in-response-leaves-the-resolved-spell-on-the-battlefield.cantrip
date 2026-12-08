@@ -1,0 +1,83 @@
+# Ulamog's cast trigger targets one of Bot2's Islands (an opponent's permanent, a land: any permanent is a legal target).
+# Bot2 answers by returning that Island to its hand with Boomerang, so the target is illegal as the trigger resolves (CR 608.2b) and it does nothing; the
+# spell is not affected (the trigger is independent of it) and resolves: a legendary colorless 10/10 Eldrazi creature with
+# indestructible, now on the battlefield. Nothing was put into a graveyard by Ulamog's own entry (it was not countered), so
+# its graveyard trigger does not happen and Bot1's graveyard keeps Black Lotus.
+
+[Bot1 Deck]
+Sol Ring
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Ulamog, the Infinite Gyre
+Black Lotus
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Boomerang
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Ulamog, the Infinite Gyre.Cast
+Bot1.Target(Bot2.Battlefield.Island#1)
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Boomerang.Cast(Bot2.Battlefield.Island#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+? Bot2.Battlefield = Island; Mox Jet
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Types = Creature
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Subtypes = Eldrazi
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Supertypes = Legendary
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Power = 10
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Toughness = 10
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Colors = (absent)
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Keywords = Indestructible
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot2.Graveyard = Boomerang
+Bot2.Battlefield = Island; Mox Jet

@@ -1,0 +1,74 @@
+# A token copy of Ulamog is still Ulamog: Bot1 puts Ulamog onto the battlefield with Show and Tell, and on turn 4 Bot2
+# copies it with Rite of Replication (CR 707.2), so Bot2 controls a token copy that it also owns (CR 111.2). Bot1
+# makes Bot2 sacrifice a creature with Diabolic Edict, the token its only one: "when Ulamog is put into a graveyard from
+# anywhere" still triggers for the token (it is in the graveyard until state-based actions remove it, CR 111.7, 704.5d),
+# and the token's owner, Bot2, shuffles its graveyard (Rite of Replication) into its library, which is one card larger.
+# Bot1's graveyard (Show and Tell, Black Lotus, Diabolic Edict) is not touched, and Bot1's own Ulamog stays on the
+# battlefield (CR 704.5j, the legend rule, does not apply across two controllers).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Show and Tell
+Ulamog, the Infinite Gyre
+Diabolic Edict
+Island
+Island x15
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Rite of Replication
+Island x2
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot1.Choose(Ulamog, the Infinite Gyre)
+Bot1.Pass
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Power = 10
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Rite of Replication.Cast(Bot1.Battlefield.Ulamog, the Infinite Gyre)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ulamog, the Infinite Gyre.Token = true
+? Bot2.Battlefield.Ulamog, the Infinite Gyre.Power = 10
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Power = 10
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diabolic Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Ulamog, the Infinite Gyre = (absent)
+? Bot2.Graveyard.Count = 0
+? Bot2.Library.Count = 13
+
+[Expect]
+Bot1.Battlefield.Ulamog, the Infinite Gyre.Power = 10
+Bot1.Graveyard = Diabolic Edict; Show and Tell; Black Lotus
+Bot2.Graveyard.Count = 0

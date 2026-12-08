@@ -1,0 +1,37 @@
+# "When Ulamog is put into a graveyard from anywhere, its owner shuffles their graveyard into their library": the
+# graveyard as the trigger resolves, whatever is in it then. Bot1 discards an Island to the hand size on turn 3 and
+# Ulamog on turn 5 (CR 514.1); Bot2 answers the trigger with Ghost Vacuum, exiling Ulamog from the graveyard. The trigger
+# still resolves (it is independent of its source, CR 113.7a) and Bot1 shuffles what is left, the Island, into the
+# library (CR 701.24c): Ulamog stays in exile, the graveyard is empty and the library one card larger.
+
+[Bot1 Deck]
+Ulamog, the Infinite Gyre
+Island x6
+Island x20
+
+[Bot2 Deck]
+Island
+Ghost Vacuum
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ghost Vacuum.Cast
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Discard(Island)
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Island
+? Bot1.Library.Count = 18
+[T5 Bot1.End]
+Bot1.Discard(Ulamog, the Infinite Gyre)
+Bot2.Battlefield.Ghost Vacuum.Activate(Bot1.Graveyard.Ulamog, the Infinite Gyre)
+[T6 Bot2.Upkeep]
+
+[Expect]
+Exile = Ulamog, the Infinite Gyre
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 19
+Bot1.Hand.Count = 7

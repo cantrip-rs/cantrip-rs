@@ -1,0 +1,81 @@
+# Ulamog, the Infinite Gyre is put onto the battlefield by Sneak Attack, not cast, so its "when you cast this spell"
+# trigger never happens: nothing of Bot2's is destroyed there (Bot2 keeps all six permanents). Bot2 casts Pongify on it
+# (destroy target creature): Ulamog is indestructible (CR 702.12b), so it stays, while the Ape token still goes to its
+# controller, Bot1. Hasty from Sneak Attack, it attacks and "Annihilator 4" (CR 702.86a) makes Bot2, the defending player,
+# sacrifice four of its six permanents before blockers (Bot2 chooses; it keeps Sol Ring and Black Lotus). Unblocked, Ulamog deals 10
+# (Bot2 at 10). At the end step Sneak Attack sacrifices Ulamog (indestructible does not stop a sacrifice, as the 2013 ruling
+# says) and as it goes to the graveyard its trigger shuffles Bot1's graveyard (Black Lotus, Ulamog) into the library.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Sneak Attack
+Ulamog, the Infinite Gyre
+Mountain
+Mountain x15
+
+[Bot2 Deck]
+Island
+Sol Ring
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Pongify
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Choose(Ulamog, the Infinite Gyre)
+Bot1.Pass
+? Bot1.Hand.Count = 2
+? Bot2.Battlefield.Count = 6
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Types = Creature
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Subtypes = Eldrazi
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Supertypes = Legendary
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Power = 10
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Toughness = 10
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Colors = (absent)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Pongify.Cast(Bot1.Battlefield.Ulamog, the Infinite Gyre)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ulamog, the Infinite Gyre.Power = 10
+? Bot1.Battlefield.Ape Token.Power = 3
+Bot1.Attack(Ulamog, the Infinite Gyre > Bot2)
+Bot2.Choose(Island; Mox Pearl; Mox Jet; Mox Sapphire)
+[T3 Bot1.Main2]
+? Bot2.Life = 10
+? Bot2.Battlefield = Black Lotus; Sol Ring
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot2.Battlefield = Black Lotus; Sol Ring
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 15
