@@ -1,0 +1,71 @@
+# Browser
+# Resourceful Defense in the browser: "{4}{W}: Move any number of counters from target permanent you control onto a second target
+# permanent you control" asks which of the first target's counters, as many as the player chooses or none, as a move onto the
+# second target, not a removal (CR 122.5): the caption names Abigale, the permanent they move onto, and the button says "Move".
+# Abigale puts a flying, a first strike and a lifelink counter on Bot1's Ornithopter (T1); Bot1 moves the flying and the lifelink
+# counter onto Abigale and leaves the first strike counter (T5).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Abigale, Eloquent First-Year
+Ornithopter
+Resourceful Defense
+Mox Sapphire
+Plains x11
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.Flying = 1
+? Bot1.Battlefield.Ornithopter.Counters.FirstStrike = 1
+? Bot1.Battlefield.Ornithopter.Counters.Lifelink = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Resourceful Defense.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Resourceful Defense.Activate
+Bot1.Target(Ornithopter)
+Bot1.Target(Abigale, Eloquent First-Year)
+Bot1.Pass
+Bot2.Pass
+? Client.Bot1.Prompt.Title = Resourceful Defense: move up to 3 counters onto Abigale, Eloquent First-Year
+? Client.Bot1.Prompt.Detail = Any kinds, as many as you choose, or none  ·  0 of up to 3 chosen  ·  click a permanent to take one of its counters, or a button below
+? Client.Bot1.Button.Move no counters.Enabled = true
+Bot1.RemoveCounters(Ornithopter: Flying 1; Ornithopter: Lifelink 1)
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.Flying = (absent)
+Bot1.Battlefield.Ornithopter.Counters.Lifelink = (absent)
+Bot1.Battlefield.Ornithopter.Counters.FirstStrike = 1
+Bot1.Battlefield.Abigale, Eloquent First-Year.Counters.Flying = 1
+Bot1.Battlefield.Abigale, Eloquent First-Year.Counters.Lifelink = 1
+Bot1.Battlefield.Abigale, Eloquent First-Year.Counters.FirstStrike = (absent)
+Stack.Count = 0

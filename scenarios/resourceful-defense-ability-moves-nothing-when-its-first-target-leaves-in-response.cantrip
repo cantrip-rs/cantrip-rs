@@ -1,0 +1,66 @@
+# The Defense's ability on Flitterwing Nuisance (a -1/-1 counter) and Mox Emerald (T3). In response Bot2 returns the Nuisance
+# to Bot1's hand: the Defense's trigger, about the Nuisance as it last was, goes on the stack above the ability and puts
+# the -1/-1 counter on Mox Pearl. The ability then resolves with its first target gone (CR 608.2b, 122.5): no counter is
+# moved and nothing is asked, so Mox Emerald gets none and Mox Pearl has just the one the trigger put.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Resourceful Defense
+Flitterwing Nuisance
+Plains x10
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Resourceful Defense.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flitterwing Nuisance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Resourceful Defense.Activate
+Bot1.Target(Flitterwing Nuisance)
+Bot1.Target(Mox Emerald)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Flitterwing Nuisance)
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Mox Pearl)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Mox Emerald.Counters.MinusOneMinusOne = (absent)
+Bot1.Hand = Flitterwing Nuisance; Plains
+Stack.Count = 0

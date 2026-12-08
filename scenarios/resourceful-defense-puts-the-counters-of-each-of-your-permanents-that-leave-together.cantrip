@@ -1,0 +1,76 @@
+# Resourceful Defense: "Whenever a permanent you control leaves the battlefield, if it had counters on it, put those counters on
+# target permanent you control." Wrath of God (T5) destroys, together, Bot1's Ornithopter (a flying, a first strike and a
+# lifelink counter from Abigale), Bot1's Flitterwing Nuisance (a -1/-1 counter), Bot1's Abigale (no counters) and Bot2's
+# Nuisance (a -1/-1 counter, an opponent's). Two triggers, one for each of Bot1's permanents that had counters, each
+# putting every kind it had (the -1/-1 counter too) onto Mox Pearl, as it last existed (CR 603.10a, 122.8); none for Abigale
+# or for Bot2's creature. Bot2's Island survives and is refused as a target (CR 115.1).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Resourceful Defense
+Flitterwing Nuisance
+Ornithopter
+Abigale, Eloquent First-Year
+Wrath of God
+Plains x10
+
+[Bot2 Deck]
+Flitterwing Nuisance
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Resourceful Defense.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flitterwing Nuisance.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flitterwing Nuisance.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.Flying = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Resourceful Defense; Resourceful Defense)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Mox Pearl)
+Bot1.Target(Mox Pearl)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Counters.Flying = 1
+Bot1.Battlefield.Mox Pearl.Counters.FirstStrike = 1
+Bot1.Battlefield.Mox Pearl.Counters.Lifelink = 1
+Bot1.Battlefield.Mox Pearl.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Resourceful Defense.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Island.Counters.MinusOneMinusOne = (absent)
+Stack.Count = 0

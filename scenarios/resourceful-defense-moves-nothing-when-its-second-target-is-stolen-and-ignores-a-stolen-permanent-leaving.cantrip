@@ -1,0 +1,100 @@
+# Resourceful Defense's ability targets Walking Ballista (a +1/+1 counter) and Flitterwing Nuisance (a -1/-1 counter), both
+# Bot1's (T5). In response Bot2 gains control of the Nuisance with Caught Red-Handed: the second target is no longer a
+# permanent Bot1 controls, so it is illegal as the ability resolves, and moving needs both objects (CR 608.2b, 122.5;
+# Daghatar the Adamant's ruling for the same wording: moved only if both targets are still legal) - nothing moves (an
+# answer would be the harness's default, every counter). Then Bot2 returns the Nuisance, still Bot2's, to its owner's hand: it is Bot1's card but not a permanent
+# Bot1 controls as it leaves (CR 603.10a, 108.4), so Bot1's Defense does not trigger.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Resourceful Defense
+Flitterwing Nuisance
+Walking Ballista
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Caught Red-Handed
+Unsummon
+Island x21
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Resourceful Defense.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flitterwing Nuisance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Resourceful Defense.Activate
+Bot1.Target(Walking Ballista)
+Bot1.Target(Flitterwing Nuisance)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Caught Red-Handed.Cast(Bot1.Battlefield.Flitterwing Nuisance)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Flitterwing Nuisance.Counters.MinusOneMinusOne = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Flitterwing Nuisance.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Flitterwing Nuisance.Counters.MinusOneMinusOne = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Flitterwing Nuisance)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+! Bot1.Target
+
+[Expect]
+Bot1.Hand = Flitterwing Nuisance; Plains
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Walking Ballista.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Mox Pearl.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Plains.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Resourceful Defense.Counters.MinusOneMinusOne = (absent)
+Stack.Count = 0

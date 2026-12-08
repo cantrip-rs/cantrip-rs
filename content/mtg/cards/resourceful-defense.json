@@ -1,0 +1,6 @@
+{
+  "name": "Resourceful Defense",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a permanent you control leaves the battlefield, if it had counters on it, put those counters on target permanent you control.\n{4}{W}: Move any number of counters from target permanent you control onto a second target permanent you control."
+}

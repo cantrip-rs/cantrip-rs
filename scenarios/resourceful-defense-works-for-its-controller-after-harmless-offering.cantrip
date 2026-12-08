@@ -1,0 +1,103 @@
+# "You" is the Defense's controller, not its owner. Bot1 casts it (T1), then Harmless Offering gives it to Bot2 (T1). Bot2's
+# Flitterwing Nuisance has a -1/-1 counter. T4: Bot2 pays {4}{W} with five Moxen, and the ability's targets are Bot2's own
+# permanents, Bot1's Nuisance refused; Bot2 moves the counter onto Bot2's Ornithopter. T5: Bot1's own Nuisance (a -1/-1
+# counter) is returned to hand: the Defense is Bot2's now, so nothing triggers for Bot1's permanent. T6: Bot2 returns its
+# Ornithopter to hand and the trigger is Bot2's: its target is one of Bot2's permanents (Bot1's Mox Pearl refused), and
+# Bot2's Mox Pearl gets the counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Resourceful Defense
+Harmless Offering
+Flitterwing Nuisance
+Unsummon
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Flitterwing Nuisance
+Ornithopter
+Unsummon
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Resourceful Defense.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Resourceful Defense)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Resourceful Defense.ManaValue = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flitterwing Nuisance.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flitterwing Nuisance.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Resourceful Defense.Activate
+! Bot2.Target(Bot1.Battlefield.Flitterwing Nuisance)
+Bot2.Target(Bot2.Battlefield.Flitterwing Nuisance)
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.RemoveCounters(Flitterwing Nuisance: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Flitterwing Nuisance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot2.Target
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target(Bot1.Battlefield.Mox Pearl)
+Bot2.Target(Bot2.Battlefield.Mox Pearl)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Mox Pearl.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Mox Pearl.Counters.MinusOneMinusOne = (absent)
+Bot2.Battlefield.Flitterwing Nuisance.Counters.MinusOneMinusOne = (absent)
+Bot1.Hand = Flitterwing Nuisance
+Stack.Count = 0
