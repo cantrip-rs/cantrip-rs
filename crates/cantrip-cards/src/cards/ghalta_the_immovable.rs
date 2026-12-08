@@ -11,9 +11,15 @@ fn less_by_greatest_toughness(q: &dyn Query, _: ObjectId, player: PlayerId, _: C
     CostDelta::less(u32::try_from(greatest).unwrap_or(0))
 }
 
+/// "Creatures you control can attack as though they didn't have defender" (CR 702.3b, 609.4): each creature its controller
+/// controls, whatever it attacks.
+fn your_creatures_attack_despite_defender(q: &dyn Query, asker: &Asker, creature: ObjectId, _: Target) -> bool {
+    statics::creature_you_control(q, asker, creature)
+}
+
 pub static CARD: CardDef = CardDef {
     own_cost_changes: &[less_by_greatest_toughness],
-    attacks_despite_defender: &[statics::creature_you_control],
+    attacks_despite_defender: &[your_creatures_attack_despite_defender],
     damage_by_toughness: &[combat::your_creature_with_toughness_greater_than_power],
     ..oracle::GHALTA_THE_IMMOVABLE
 };

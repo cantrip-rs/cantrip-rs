@@ -1546,10 +1546,12 @@ impl Game {
         static_rules::player_counters_banned(self, self.cards, player, kind)
     }
 
-    /// Whether `creature` may attack as though it didn't have defender right now (CR 702.3b, 609.4): an effect or a static
-    /// ability on the battlefield says so. Whether it has defender at all is asked of its characteristics.
-    pub fn may_attack_despite_defender(&self, creature: ObjectId) -> bool {
-        static_rules::may_attack_despite_defender(self, self.cards, creature)
+    /// What `creature` may attack as though it didn't have defender right now (CR 702.3b, 609.4), among the players,
+    /// planeswalkers and battles its controller could attack (CR 508.1b) - an effect or a static ability on the battlefield
+    /// says so of each - and whether that is every one of them. Whether it has defender at all is asked of its
+    /// characteristics.
+    pub fn attackable_despite_defender(&self, creature: ObjectId) -> (Vec<Target>, bool) {
+        turn::attackable_despite_defender(self, self.cards, creature)
     }
 
     /// Whether the static abilities on the battlefield leave `creature` something to attack were its controller attacking
@@ -4657,6 +4659,9 @@ mod nonmana_mana_tap_tests;
 
 #[cfg(test)]
 mod attack_haste_tests;
+
+#[cfg(test)]
+mod attack_despite_defender_tests;
 
 #[cfg(test)]
 mod skip_step_tests;

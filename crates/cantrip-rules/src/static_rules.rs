@@ -557,14 +557,16 @@ pub fn cant_lose_life(q: &dyn Query, cards: &'static CardTable, player: PlayerId
     any_static(q, cards, |d| d.cant_lose_life, |rule, asker| rule(q, asker, player))
 }
 
-/// Whether `creature` may attack as though it didn't have defender (CR 702.3b, 609.4): a resolved effect says so this turn
+/// Whether `creature` may attack `defender` - a player, planeswalker or battle (CR 508.1b) - as though it didn't have
+/// defender (CR 702.3b, 609.4): a resolved effect says it can attack this turn so, whatever it attacks
 /// (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability), or a static ability of a permanent on the
-/// battlefield does (`CardDef::attacks_despite_defender`: Demon Wall's "as long as this creature has a counter on it",
-/// which stops when the permanent leaves or loses its abilities, CR 611.3a, 613.1f). It is a permission about attacking
-/// alone: the creature keeps defender, which everything else still sees (CR 609.4), and nothing here lifts any other
-/// restriction on attacking (CR 508.1a, 508.1c). Asked only of a creature with defender, so the battlefield is searched
-/// then.
-pub fn may_attack_despite_defender(q: &dyn Query, cards: &'static CardTable, creature: ObjectId) -> bool {
+/// battlefield says so of that attack (`CardDef::attacks_despite_defender`: Demon Wall's "as long as this creature has a
+/// counter on it", of every attack; Weathered Sentinels' "players who attacked you during their last turn", of those players
+/// alone), which stops when the permanent leaves or loses its abilities (CR 611.3a, 613.1f). It is a permission about
+/// attacking alone: the creature keeps defender, which everything else still sees (CR 609.4), it may make only the attacks
+/// some permission names, and nothing here lifts any other restriction on attacking (CR 508.1a, 508.1c). Asked only of a
+/// creature with defender, so the battlefield is searched then.
+pub fn may_attack_despite_defender(q: &dyn Query, cards: &'static CardTable, creature: ObjectId, defender: Target) -> bool {
     let s = q.state();
     if s.effects.iter().any(|e| e.affected == creature && e.kind == EffectKind::CanAttackDespiteDefender) {
         return true;
@@ -574,7 +576,7 @@ pub fn may_attack_despite_defender(q: &dyn Query, cards: &'static CardTable, cre
         cards.texts_linked(s, id).map(|(c, by)| (cards.get(c), by)).any(|(def, by)| {
             !def.attacks_despite_defender.is_empty() && !q.lost_all_abilities(id) && {
                 let asker = Asker { instance: None, source: id, controller: obj.controller, by, spell: false };
-                def.attacks_despite_defender.iter().any(|rule| rule(q, &asker, creature))
+                def.attacks_despite_defender.iter().any(|rule| rule(q, &asker, creature, defender))
             }
         })
     })

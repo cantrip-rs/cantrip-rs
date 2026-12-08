@@ -1281,7 +1281,7 @@ pub fn subtype_spell<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, card: Obj
 }
 
 /// "Each creature you control" of a static rule asked of one creature (an `Asker` rule: `CardDef::activate_as_though_haste`,
-/// `damage_by_toughness`, `attacks_despite_defender`, `stations_by_toughness`): a creature its source's controller controls,
+/// `damage_by_toughness`, `stations_by_toughness`, and `attacks_despite_defender` asked of every attack): a creature its source's controller controls,
 /// the source included, read as it last existed if it has left. Shang-Chi, Master of Kung Fu and Tyvar, Jubilant Brawler
 /// ("You may activate abilities of creatures you control as though those creatures had haste", CR 302.6), Assault Formation
 /// (CR 510.1a) and Ghalta the Immovable (CR 702.3b) print it.
@@ -1290,10 +1290,10 @@ pub fn creature_you_control(q: &dyn Query, asker: &Asker, creature: ObjectId) ->
 }
 
 /// "As long as an artifact entered the battlefield under your control this turn, this creature can attack as though it didn't have
-/// defender" (CR 702.3b, 609.4, 603.6a) as an `attacks_despite_defender` rule: only the source itself, and only for an artifact that
-/// entered under its controller's control this turn - the history keeps each permanent as it entered, so one that has since died or
-/// been stolen still counts and one an opponent controlled as it entered does not. It keeps defender for everything else. Mechan
-/// Shieldmate and Shipwreck Sentry print it.
-pub fn itself_attacks_despite_defender_after_an_artifact_entered(q: &dyn Query, asker: &Asker, creature: ObjectId) -> bool {
+/// defender" (CR 702.3b, 609.4, 603.6a) as an `attacks_despite_defender` rule: only the source itself, whatever it attacks, and only
+/// for an artifact that entered under its controller's control this turn - the history keeps each permanent as it entered, so one that
+/// has since died or been stolen still counts and one an opponent controlled as it entered does not. It keeps defender for everything
+/// else. Mechan Shieldmate and Shipwreck Sentry print it.
+pub fn itself_attacks_despite_defender_after_an_artifact_entered(q: &dyn Query, asker: &Asker, creature: ObjectId, _: Target) -> bool {
     creature == asker.source && crate::history::artifact_entered_under_control_this_turn(q.history(), asker.controller)
 }

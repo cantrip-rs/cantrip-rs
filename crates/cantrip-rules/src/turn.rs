@@ -1132,6 +1132,16 @@ pub(crate) fn attack_rules_allow(q: &dyn Query, cards: &CardTable, creature: Obj
     crate::static_rules::attack_rules_allow_any(q, cards, creature, || attack_targets(q, q.state().obj(creature).controller).3)
 }
 
+/// What `creature` may attack as though it didn't have defender were its controller attacking now (CR 702.3b, 609.4), among
+/// the players, planeswalkers and battles its controller could attack (CR 508.1b), and whether that is every one of them.
+pub(crate) fn attackable_despite_defender(q: &dyn Query, cards: &'static CardTable, creature: ObjectId) -> (Vec<Target>, bool) {
+    let targets = attack_targets(q, q.state().obj(creature).controller).3;
+    let permitted: Vec<Target> =
+        targets.iter().copied().filter(|&at| crate::static_rules::may_attack_despite_defender(q, cards, creature, at)).collect();
+    let every = permitted.len() == targets.len();
+    (permitted, every)
+}
+
 fn defending_player(cx: &Cx, attack: Target) -> Option<PlayerId> {
     defending_player_of(cx.s(), attack)
 }
@@ -1193,6 +1203,8 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
     spend_next_turn_effects(cx);
     let active = cx.s().turn.active;
     let attack_haste = std::cell::OnceCell::new();
+    // What may be attacked (CR 508.1b), worked out first for a creature with defender, else once some creature could attack.
+    let attackable = std::cell::OnceCell::new();
     let eligible: Vec<ObjectId> = cx
         .s()
         .battlefield()
@@ -1215,15 +1227,19 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
                     .any(|e| !matches!(e.duration, Duration::DuringCombatPhase(phase) if phase != cx.s().turn.phase_id))
                 && (!summoning_sick(cx.cards(), cx.s(), &cx.g.log, id)
                     || !attack_haste.get_or_init(|| crate::static_rules::attack_haste_sources(cx)).is_empty())
-                // CR 702.3b: defender, unless an effect or a static ability lets it attack as though it didn't have it
-                // (CR 609.4), which lifts no other restriction: asked last, of a creature that could otherwise attack.
-                && (!chars.has(Keyword::Defender) || crate::static_rules::may_attack_despite_defender(&*cx, cx.cards(), id))
+                // CR 702.3b: defender, unless an effect or a static ability lets it attack something as though it didn't
+                // have it (CR 609.4), which lifts no other restriction: asked last, of a creature that could otherwise
+                // attack. Which attacks it may make is read below.
+                && (!chars.has(Keyword::Defender) || {
+                    let (_, _, _, targets) = attackable.get_or_init(|| attack_targets(&*cx, active));
+                    targets.iter().any(|&at| crate::static_rules::may_attack_despite_defender(&*cx, cx.cards(), id, at))
+                })
         })
         .collect();
     if eligible.is_empty() {
         return Ok(());
     }
-    let (players, planeswalkers, battles, targets) = attack_targets(&*cx, active);
+    let (players, planeswalkers, battles, targets) = attackable.into_inner().unwrap_or_else(|| attack_targets(&*cx, active));
     // CR 508.1c: the attacks a static ability forbids ("this creature can't attack unless ...", "creatures with flying
     // can't attack you"). A creature forbidden every attack open to it can't attack at all.
     let mut barred = crate::static_rules::attacks_barred(&*cx, cx.cards(), &eligible, &targets);
@@ -1237,6 +1253,18 @@ fn declare_attackers(cx: &mut Cx) -> R<()> {
                         && !barred.contains(&(creature, defender)) {
                         barred.push((creature, defender));
                     }
+                }
+            }
+        }
+    }
+    // CR 702.3b, 609.4: a creature with defender makes only the attacks a permission names - Weathered Sentinels' "players who
+    // attacked you during their last turn" - so the others are barred, and a requirement counts only those it may make as
+    // ones it is able to (CR 508.1d).
+    for &creature in &eligible {
+        if cx.chars(creature).has(Keyword::Defender) {
+            for &defender in &targets {
+                if !barred.contains(&(creature, defender)) && !crate::static_rules::may_attack_despite_defender(&*cx, cx.cards(), creature, defender) {
+                    barred.push((creature, defender));
                 }
             }
         }

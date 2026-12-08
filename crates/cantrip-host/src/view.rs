@@ -2096,13 +2096,33 @@ impl<'a> Projector<'a> {
             }
             // A creature with defender that may attack as though it didn't have it right now (CR 702.3b, 609.4): by a resolved
             // effect, with how long it lasts (Assault Formation), or while a static ability's condition holds (Demon Wall with a
-            // counter on it). It still has defender, so its face says both.
+            // counter on it). It still has defender, so its face says both. A permission that names only some of what its
+            // controller could attack (Weathered Sentinels' "players who attacked you during their last turn") names them.
             if c.has(Keyword::Defender) && c.is(CardType::Creature) {
-                const TEXT: &str = "Can attack as though it didn't have defender";
+                const TEXT: &str = "as though it didn't have defender";
                 if let Some(e) = s.effects.iter().find(|e| e.affected == id && e.kind == EffectKind::CanAttackDespiteDefender) {
-                    view.granted_abilities.push(AbilityTextView { text: format!("{TEXT}{}.", self.effect_until_text(e)), spent: false });
-                } else if game.may_attack_despite_defender(id) {
-                    view.granted_abilities.push(AbilityTextView { text: format!("{TEXT}."), spent: false });
+                    view.granted_abilities.push(AbilityTextView { text: format!("Can attack {TEXT}{}.", self.effect_until_text(e)), spent: false });
+                } else {
+                    let (whom, every) = game.attackable_despite_defender(id);
+                    if every && !whom.is_empty() {
+                        view.granted_abilities.push(AbilityTextView { text: format!("Can attack {TEXT}."), spent: false });
+                    } else if !whom.is_empty() {
+                        let names: Vec<String> = whom
+                            .iter()
+                            .map(|&at| match at {
+                                Target::Player(p) if p == self.viewer => "you".to_string(),
+                                Target::Player(p) => self.names.get(p.index()).cloned().unwrap_or_else(|| format!("Player {}", p.0 + 1)),
+                                Target::Object(o) => game.name(o).to_string(),
+                                _ => String::new(),
+                            })
+                            .collect();
+                        let whom = match names.split_last() {
+                            Some((last, [])) => last.clone(),
+                            Some((last, rest)) => format!("{} and {last}", rest.join(", ")),
+                            None => String::new(),
+                        };
+                        view.granted_abilities.push(AbilityTextView { text: format!("Can attack {whom} {TEXT}."), spent: false });
+                    }
                 }
             }
         }

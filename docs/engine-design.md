@@ -4015,18 +4015,23 @@ attacking.
 A creature with defender can't attack (CR 702.3b). "Can attack as though it didn't have defender" is a permission about
 that one rule (CR 609.4): the creature keeps defender for every other purpose (a "target creature with defender" may still
 choose it), and nothing else that stops an attack is lifted - tapped, summoning sick (CR 508.1a), an effect saying it can't
-attack (CR 508.1c). `static_rules::may_attack_despite_defender` is the one place it is asked, by the declaration of
-attackers (`turn::declare_attackers`, last among the checks, so only of a creature that could otherwise attack) and by the
-host (`Game::may_attack_despite_defender`): a resolved effect about the creature (`EffectKind::CanAttackDespiteDefender`,
-Assault Formation's {G} ability), or a static ability of a permanent on the battlefield with its abilities
-(`CardDef::attacks_despite_defender`, an `AttackDespiteDefenderRule` asked of the creature: Demon Wall's "as long as this
-creature has a counter on it"; Rolling Stones' "Wall creatures", High Alert's and Ghalta's "creatures you control", Animate
-Wall's "enchanted Wall" and Skyclave Sentinel's "as long as it has a +1/+1 counter" are the same rule, none in content yet).
-It is judged as attackers are declared: a creature whose permission ends after it attacks stays attacking (CR 506.4). The
-host lists "Can attack as though it didn't have defender" with the creature's granted abilities while it applies (with the
-effect's duration), which the tactical bot reads where it guesses who can attack. The benchmark is unchanged within the
-noise (2026-10-16, alternating with the build before: 6.61, 7.81, 7.52, 6.38 us before and 7.05, 6.52, 7.79, 6.29 us
-after).
+attack (CR 508.1c). `static_rules::may_attack_despite_defender` is the one place it is asked, of a creature and one thing it
+could attack (a player, planeswalker or battle, CR 508.1b), by the declaration of attackers (`turn::declare_attackers`, last
+among the checks, so only of a creature that could otherwise attack) and by the host (`Game::attackable_despite_defender`):
+a resolved effect about the creature (`EffectKind::CanAttackDespiteDefender`, Assault Formation's {G} ability), which permits
+every attack, or a static ability of a permanent on the battlefield with its abilities (`CardDef::attacks_despite_defender`,
+an `AttackDespiteDefenderRule` asked of the creature and the attack: Demon Wall's "as long as this creature has a counter on
+it", of every attack; Rolling Stones' "Wall creatures", High Alert's and Ghalta's "creatures you control", Animate Wall's
+"enchanted Wall" and Skyclave Sentinel's "as long as it has a +1/+1 counter" are the same rule; Weathered Sentinels' "players
+who attacked you during their last turn" names those players alone, not their planeswalkers or battles). A creature with
+defender is offered as an attacker when some attack is permitted, and every attack no permission names is barred
+(`AttackRules::barred`), so a requirement ("attacks each combat if able", goad) counts only the permitted attacks as ones
+it is able to make (CR 508.1d). It is judged as attackers are declared: a creature whose permission ends after it attacks
+stays attacking (CR 506.4). The host lists "Can attack as though it didn't have defender" with the creature's granted
+abilities while it applies to everything its controller could attack (with the effect's duration), and "Can attack Bot2 as
+though it didn't have defender" naming them where it applies to only some; the tactical bot reads the first where it
+guesses who can attack. The benchmark is unchanged within the noise (2026-12-07, the permission asked per defender, on a
+loaded machine: 26.52 us before and 26.97 us after per decision).
 
 ### Rad counters
 

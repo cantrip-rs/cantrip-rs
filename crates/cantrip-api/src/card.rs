@@ -4101,12 +4101,15 @@ pub type ZeroLoyaltyRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// action is changed.
 pub type LegendRuleExemption = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
-/// Whether a static ability lets this creature attack as though it didn't have defender (CR 702.3b, 609.4): given the
-/// rule's own asker and the creature. Demon Wall's "as long as this creature has a counter on it, it can attack as
-/// though it didn't have defender"; Rolling Stones' "Wall creatures can attack as though they didn't have defender" and
-/// High Alert's "creatures you control" are the same kind. It changes only whether the creature may attack: the creature
-/// keeps defender for every other purpose (CR 609.4).
-pub type AttackDespiteDefenderRule = fn(&dyn Query, &Asker, ObjectId) -> bool;
+/// Whether a static ability lets this creature attack this player, planeswalker or battle as though it didn't have defender
+/// (CR 702.3b, 609.4): given the rule's own asker, the creature and what it would attack (CR 508.1b). Demon Wall's "as long
+/// as this creature has a counter on it, it can attack as though it didn't have defender"; Rolling Stones' "Wall creatures
+/// can attack as though they didn't have defender" and High Alert's "creatures you control" are the same kind, true of every
+/// defender. Weathered Sentinels' "can attack players who attacked you during their last turn as though it didn't have
+/// defender" is true of those players alone - not of their planeswalkers or battles, which are attacked apart from the
+/// player (CR 508.1b). It changes only whether the creature may make that attack: the creature keeps defender for every
+/// other purpose (CR 609.4), and attacks nothing a rule does not permit.
+pub type AttackDespiteDefenderRule = fn(&dyn Query, &Asker, ObjectId, Target) -> bool;
 
 /// A payment a "spend mana as though it were mana of any color" rule is asked about (CR 609.4b): the player paying, what the
 /// cost is for - the permanent whose ability is activated, the spell, the source of an "unless pays" - and what kind of
@@ -4773,7 +4776,8 @@ pub struct CardDef {
     /// Lawmage's granted "No more than one creature can attack this planeswalker each combat" (`AttackLimitRule`).
     pub attack_limits: &'static [AttackLimitRule],
     /// Its static abilities that let creatures attack as though they didn't have defender (CR 702.3b, 609.4), while it is
-    /// on the battlefield with its abilities. Asked only of a creature with defender as attackers are declared.
+    /// on the battlefield with its abilities: each asked of a creature with defender and one thing it could attack, as
+    /// attackers are declared (`AttackDespiteDefenderRule`).
     pub attacks_despite_defender: &'static [AttackDespiteDefenderRule],
     /// Its static abilities that goad creatures (CR 701.15a), while it is on the battlefield with its abilities: "All
     /// Tribbles ... are goaded". The goader is the source's controller (CR 701.15b).
