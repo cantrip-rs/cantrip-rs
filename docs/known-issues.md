@@ -738,6 +738,31 @@ battlefield every cost counts as payable. Judging it exactly would mean the sear
 ability it activates, the life shared with the cost's own; today's filter lands that have such a cost (Fetid Heath, Graven
 Cairns, Twilight Mire, Sunken Ruins) already count every cost as payable for their unstated yield (above).
 
+Life a cost pays - a Phyrexian symbol's 2, a printed "Pay N life" - is judged as it is paid, after the mana abilities'
+window and the cost's other parts (CR 601.2g-h), and the offer judges it as an upper bound, so these are offered and then
+refused as the life is paid, the action taken back whole (display only):
+- Where the life that may be paid now falls short, a Phyrexian symbol is counted payable with the life it could have by
+  then (`life_by_payment`), and a printed life cost likewise (`life_payable_fed`): unbounded where a mana ability the payer
+  could activate does more than its listing says (`ManaFeed::opaque`, The Great Henge's life), and the life total alone,
+  no ban or life total that can't change counted, where one of those mana abilities' costs or the cost's own takes a
+  permanent off the battlefield (`ManaFeed::leaves`, `takes_a_permanent`) - whether or not that permanent is what imposes
+  it (Yasharn with Phyrexian Altar and only other creatures to sacrifice; Flooded Strand's own sacrifice under Platinum
+  Emperion). A life total a resolved effect keeps from changing for a time (`life_fixed`: Teferi's Protection), which
+  nothing in the window ends, counts as no life at all, exactly. Where one part of a cost is judged alone
+  (`can_pay_other_judged`: a spell's additional cost, an ability's cost totalled with a way of paying it, whose total keeps
+  no permanents), what the rest may take is counted as it might be: for a spell, every way it could be cast by and every
+  alternative cost, way or permission another object gives (`granted_takes`); for an ability, every activated ability of
+  its source; and any additional cost a static ability applies (`imposed_any`). The X a spell may announce is judged with
+  the way it is cast by (`StackItem::way`) and, as the spell records no other, every one another object gives.
+- Every Phyrexian symbol may be announced for life before a mana abilities' window, whatever life may be paid then
+  (`announce_life_for`; its advice never counts more than may be paid then), so at 1 life, or under Yasharn, the choice is
+  still asked (not under `life_fixed`). A cost paid as a spell resolves, whose window is over, is announced within the life left.
+The lines are `dismember-under-its-casters-own-platinum-emperion-pays-its-life-once-phyrexian-altar-sacrifices-it`,
+`dismember-at-3-life-pays-4-once-the-great-henge-gains-2-in-the-mana-window`,
+`mondrak-under-its-own-platinum-emperion-pays-its-life-once-the-emperion-is-sacrificed-for-the-ability-first` and
+`greed-under-its-controllers-own-platinum-emperion-pays-its-life-once-phyrexian-altar-sacrifices-it`, each with a line
+refused and taken back.
+
 **Scenarios.** None yet.
 
 ### KI-116: A resolution's "unless pays" question shows only the mana and life parts of its cost

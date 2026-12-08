@@ -1,0 +1,78 @@
+# Mondrak, Glory Dominus's "{1}{W/P}{W/P}, Sacrifice two other artifacts and/or creatures" announces its {W/P} as 2 life
+# each (CR 601.2b, 602.2b) and pays its costs in any order (601.2h), so its own sacrifice may first take away what stops the
+# life being paid: Bot1 controls its own Platinum Emperion ("Your life total can't change", CR 119.8) and no white mana. The
+# ability is offered and both {W/P} announced for life; the sacrifice is chosen before the life is paid. Sacrificing Mox Ruby
+# and Mox Sapphire, the Emperion kept, the life is refused and the activation taken back (CR 733.1): Bot1 at 20, both Moxen
+# back untapped, no counter. Sacrificing the Emperion and Mox Ruby, the 4 life is then paid (16), on turn 9 (`? Turn = 9`).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mondrak, Glory Dominus
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Sol Ring
+Island
+Island
+Platinum Emperion
+Island x8
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mondrak, Glory Dominus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mondrak, Glory Dominus.Activate
+Bot1.Modes(1; 2)
+Bot1.Choose(Mox Ruby; Mox Sapphire)
+? Turn = 9
+? Bot1.Life = 20
+? Stack.Count = 0
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mondrak, Glory Dominus.Activate
+Bot1.Modes(1; 2)
+Bot1.Choose(Platinum Emperion; Mox Ruby)
+? Turn = 9
+? Bot1.Life = 16
+? Stack = Mondrak, Glory Dominus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Mondrak, Glory Dominus.Counters.Indestructible = 1
+Bot1.Graveyard = Mox Ruby; Platinum Emperion; Black Lotus

@@ -4508,6 +4508,19 @@ as any hybrid symbol's is - as the mana pays it, or announced where a reduction 
 `Event::PaidPhyrexianLife` with the rest. The advice pays as many Phyrexian symbols of either kind with life as the life
 total covers, trying each choice of which where it covers some but not all (`phyrexian_with_life`).
 
+Life a cost pays is judged as it is paid, after the mana abilities' window and the cost's other parts (CR 601.2g-h): a
+Phyrexian symbol's is only announced (601.2b), so before a window every symbol may be announced for life whatever may be
+paid then (`announce_life_for`, its advice within the life payable now), and the payment refuses what is then not allowed
+and takes the action back (`rest_payable`, the `SpellPayment::Life` step). The offer counts, where the life payable now
+falls short, what could be paid by then (`life_by_payment` for Phyrexian symbols, `life_payable_fed` for printed life): a
+mana ability that may gain life (`ManaFeed::opaque`), or one whose cost or the cost's own that takes a permanent off the
+battlefield (`ManaFeed::leaves`, `takes_a_permanent`), which may take away a ban on paying life or a life total that can't
+change (Platinum Emperion sacrificed to Phyrexian Altar) - but not a life total a resolved effect keeps from changing for
+a time (`life_fixed`: Teferi's Protection), which nothing in the window ends, so no life is announced or offered then. A
+step that pays life while something stops it now rests on
+every permanent (`life_footprint`), so a sacrifice in the same cost is ordered by the payer. A cost paid as a spell
+resolves, its window over, is announced within the life left.
+
 A total cost is the mana cost plus every additional cost and increase (CR 601.2f), and every such sum is one function,
 `ManaCost::plus` (a kicker's, a splice's, an additional cost's, a mode's, `Cost::and`, `Cost::total_mana`), every
 multiple one, `ManaCost::times` (a multikicker kicked `n` times, escalate, squad, replicate, cumulative upkeep). Both

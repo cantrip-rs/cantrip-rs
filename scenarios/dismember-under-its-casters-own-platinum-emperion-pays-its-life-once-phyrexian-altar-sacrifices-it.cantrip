@@ -1,0 +1,72 @@
+# Dismember's {B/P}{B/P} are announced as 2 life each as it is cast (CR 601.2b, 107.4f) - only announced, whatever life
+# may be paid then - and the life is paid with the rest of the cost, after the mana abilities' window (601.2g-h, 119.4).
+# Bot1 controls its own Platinum Emperion ("Your life total can't change", so no life may be paid while it stays, CR 119.8),
+# Phyrexian Altar and no black mana. Dismember targeting the Emperion is offered, both symbols announced for life; with the
+# {1} paid by Mox Ruby and the Emperion kept, the life is refused as it is paid and the cast taken back (CR 733.1) -
+# Dismember in the hand, Bot1 at 20, no mana, Mox Ruby untapped again. Cast again, the Altar sacrificing the Emperion for
+# the {1} in the window, the 4 life is then paid (16), on turn 5 (`? Turn = 5`, so no later turn's mana can stand in).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Sol Ring
+Platinum Emperion
+Phyrexian Altar
+Dismember
+Island x8
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Altar.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Dismember.Cast(Bot1.Battlefield.Platinum Emperion)
+Bot1.Modes(1; 2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Turn = 5
+? Bot1.Life = 20
+? Stack.Count = 0
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+? Bot1.Hand.Dismember.Colors = Black
+? Bot1.Battlefield.Platinum Emperion.Power = 8
+Bot1.Hand.Dismember.Cast(Bot1.Battlefield.Platinum Emperion)
+Bot1.Modes(1; 2)
+Bot1.Battlefield.Phyrexian Altar.Activate(Sacrifice: Platinum Emperion; Color: Red)
+? Turn = 5
+? Bot1.Life = 16
+? Stack = Dismember
+? Bot1.Graveyard.Platinum Emperion.Colors =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Stack.Count = 0
+Bot1.Graveyard = Dismember; Platinum Emperion; Black Lotus

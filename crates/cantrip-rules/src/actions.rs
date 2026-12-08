@@ -1083,8 +1083,20 @@ fn payable_after_life(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &Co
 /// its listing says (`fed` gives `ManaFeed::opaque`: The Great Henge gains life as it adds mana), which is left to the
 /// payment. Asked alike of the life a cost prints (`can_pay_other_judged`) and of the life cost changes add to a total
 /// (CR 118.8, 601.2f: War Room's own, Terror of the Peaks's), so neither is refused where the other would be offered.
-fn life_payable_fed(cx: &Cx, player: PlayerId, life: u32, paid: Option<CostFor>, fed: impl FnOnce() -> ManaFeed) -> bool {
-    can_pay_life_for(cx, player, life, paid) || fed().opaque
+///
+/// Nor is it refused for a ban on paying life or a life total that can't change (CR 119.8) that may be gone by then: where
+/// one of those mana abilities may take a permanent off the battlefield (`ManaFeed::leaves`: Phyrexian Altar sacrificing
+/// Platinum Emperion), or the cost itself takes one (`takes`), paid first in the order its payer chooses (CR 601.2h), the
+/// life total alone is judged - an upper bound, which the payment judges again (`rest_payable`).
+fn life_payable_fed(cx: &Cx, player: PlayerId, life: u32, paid: Option<CostFor>, takes: impl FnOnce() -> bool, fed: impl FnOnce() -> ManaFeed) -> bool {
+    if can_pay_life_for(cx, player, life, paid) {
+        return true;
+    }
+    if life_fixed(cx, player) {
+        return false;
+    }
+    let feed = fed();
+    feed.opaque || i64::from(cx.s().player(player).life) >= i64::from(life) && (feed.leaves || takes())
 }
 
 /// `can_pay_other_fed` as the cost stands, its life and energy already paid where `life_paid` (`payable_after_life`).
@@ -1163,7 +1175,21 @@ fn can_pay_other_judged(cx: &Cx, source: ObjectId, controller: PlayerId, cost: &
     }
     // Energy is paid from the payer's counters (CR 107.14, 118.3): payable only with at least that many. Both are judged
     // again once the mana is paid (`rest_payable`).
-    if !life_paid && (cx.s().player(controller).energy() < cost.energy && !fed().opaque || !life_payable_fed(cx, controller, cost.life, paid, &fed)) {
+    // A cost that takes a permanent - this one, or another part of the same total - may take away what bans its life. Judged
+    // here a part at a time, the others are counted as they might be: for a spell, its own costs, those of each way it could be
+    // cast by and those another object or a permission gives (`granted_takes`); and any additional cost a static ability
+    // applies (`imposed_takes`).
+    let takes = || {
+        takes_a_permanent(cost)
+            || judged == Judged::Cast && {
+                let def = cx.card(obj.card);
+                spell_takes(cx, controller, source, def) || def.ways.iter().any(|way| takes_a_permanent(&way.cost)) || granted_takes(cx, source, controller)
+            }
+            // For an ability, `cost` may be the total of its cost and a way of paying it chosen beside it, which keeps no
+            // permanents (`add_extra_totals`): each activated ability of the source is read, an upper bound.
+            || judged != Judged::Cast && (imposed_any(cx) || cx.chars(source).abilities().filter_map(|a| activated(cx, a)).any(activation_takes_a_permanent))
+    };
+    if !life_paid && (cx.s().player(controller).energy() < cost.energy && !fed().opaque || cost.life > 0 && !life_payable_fed(cx, controller, cost.life, paid, takes, &fed)) {
         return false;
     }
     // CR 101.2, 701.21a: a permanent a static ability says can't be sacrificed for this cost can't pay "sacrifice this".
@@ -2140,12 +2166,15 @@ struct ManaFeed {
     /// `u32::MAX` where one of them could be activated again and again.
     life: u32,
     opaque: bool,
+    /// Whether one of them has a cost that takes a permanent off the battlefield (Phyrexian Altar's sacrifice,
+    /// `takes_a_permanent`), which may take away what stops life being paid (Platinum Emperion).
+    leaves: bool,
 }
 
 impl ManaFeed {
     /// Nothing a mana ability could do changes a cost: what a cost with no mana payment before it (CR 601.2g) - a mana
     /// ability's that includes no mana - is judged with.
-    const NONE: ManaFeed = ManaFeed { graveyard: 0, evidence: 0, hand: 0, life: 0, opaque: false };
+    const NONE: ManaFeed = ManaFeed { graveyard: 0, evidence: 0, hand: 0, life: 0, opaque: false, leaves: false };
 
     fn graveyard_may_grow(&self) -> bool {
         self.opaque || self.graveyard > 0
@@ -2180,7 +2209,9 @@ fn mana_feed(cx: &Cx, player: PlayerId) -> ManaFeed {
     if options.is_empty() {
         return ManaFeed::NONE;
     }
-    let mut feed = ManaFeed::NONE;
+    // An additional cost a static ability applies to mana abilities (CR 118.8, 605.3a: Brutal Suppression's "Sacrifice a
+    // land") takes a permanent too: counted wherever one is applied to anything (`imposed_any`).
+    let mut feed = ManaFeed { leaves: imposed_any(cx), ..ManaFeed::NONE };
     let (mut graveyard, mut hand): (Vec<ObjectId>, Vec<ObjectId>) = (Vec::new(), Vec::new());
     let owned_permanents = || cx.permanents_of(player).into_iter();
     for o in &options {
@@ -2205,6 +2236,7 @@ fn mana_feed(cx: &Cx, player: PlayerId) -> ManaFeed {
         };
         let cost = &def.cost;
         feed.opaque |= def.mana.is_some() || cost.variable.is_some() || cost.discard_at_random > 0;
+        feed.leaves |= activation_takes_a_permanent(def);
         if cost.life > 0 {
             // One limited by nothing but life can be activated as often as its controller can pay it (CR 605.3a).
             let repeatable = !cost.tap && !cost.sacrifice_self && cost.permanents.is_none() && cost.remove_counters.is_none();
@@ -2296,6 +2328,19 @@ fn imposed_takes(cx: &Cx, sources: &[ObjectId], q: &dyn Query, player: PlayerId,
     !sources.is_empty() && cost_additions_as(cx, sources, q, player, costed).into_iter().any(|(_, p)| takes_a_permanent(&Cost { permanents: Some(p), ..Cost::NONE }))
 }
 
+/// Whether a way of casting `card` that another object gives, or a permission does, may take a permanent with its cost: an
+/// alternative cost (web-slinging's tapped creature returned), a way (Scotty, Miracle Worker's permanents returned), what a
+/// permission adds (Exploration Broodship's land; a card's own permission from exile or a graveyard). For a part of a spell's
+/// cost judged where the way it is cast by is not known: an upper bound. Asked only where it decides something.
+fn granted_takes(cx: &Cx, card: ObjectId, player: PlayerId) -> bool {
+    let (cards, s, log) = (cx.cards(), cx.s(), &cx.g.log[..]);
+    spell_alternatives_of(cards, s, log).iter().any(|a| takes_a_permanent(&a.what.cost.cost()))
+        || granted_ways_of(cards, s, log)
+            .iter()
+            .any(|w| takes_a_permanent(&w.what.additional) || (w.what.cost)(cx, &w.asker(), card, player).is_some_and(|c| takes_a_permanent(&c)))
+        || exile_casts_of(cards, s, log).iter().chain(&own_zone_casts(cards, s, log, card, player)).any(|c| takes_a_permanent(&c.what.additional))
+}
+
 /// Whether some static ability applies an additional cost of permanents to anything (`cost_addition_sources`): where what
 /// is paid for is not known, an upper bound on `imposed_takes`.
 fn imposed_any(cx: &Cx) -> bool {
@@ -2313,6 +2358,24 @@ fn activation_takes_a_permanent(def: &ActivatedDef) -> bool {
 /// (`imposed_takes`). Asked only where it decides something.
 fn activation_takes(cx: &Cx, sources: &[ObjectId], player: PlayerId, costed: Costed, def: &ActivatedDef) -> bool {
     activation_takes_a_permanent(def) || imposed_takes(cx, sources, cx, player, costed)
+}
+
+/// The most life `player` could pay for a cost paid for `paid` once the mana abilities' window before it has passed and its
+/// other parts are paid (CR 601.2g-h, advice): the life total and the bans as they stand, unless a mana ability they could
+/// activate in the window may take a permanent off the battlefield or does more than its listing says (`ManaFeed::leaves`,
+/// `opaque`), or the cost itself takes one (`takes`) - which may take away what bans paying life or stops their life total
+/// changing (Phyrexian Altar or Mondrak's own sacrifice taking Platinum Emperion), so neither is counted - and unbounded
+/// where a mana ability may gain them life (`opaque`: The Great Henge). An upper bound: the payment judges the life. Asked
+/// only where what may be paid now falls short, for the mana abilities it reads.
+fn life_by_payment(cx: &Cx, player: PlayerId, paid: Option<CostFor>, takes: &dyn Fn() -> bool) -> i64 {
+    if life_fixed(cx, player) {
+        return 0;
+    }
+    let feed = mana_feed(cx, player);
+    if life_restricted(cx, player, paid) && !feed.leaves && !feed.opaque && !takes() {
+        return 0;
+    }
+    if feed.opaque { i64::from(u32::MAX) } else { i64::from(cx.s().player(player).life.max(0)) }
 }
 
 /// How many cards an object of `player`'s would put into their graveyard or hand as it leaves, and the most mana value they
@@ -3368,7 +3431,9 @@ fn footprint(cx: &Cx, player: PlayerId, spell: ObjectId, scope: PaymentScope, ta
     let hand = || -> Vec<ObjectId> { cx.s().zone(Zone::hand(player)).iter().copied().filter(|&id| id != spell && !taken.contains(&id)).collect() };
     let graveyard = || -> Vec<ObjectId> { cx.s().zone(Zone::graveyard(player)).iter().copied().filter(|&id| id != spell && !taken.contains(&id)).collect() };
     match step {
-        SpellPayment::Life { .. } | SpellPayment::Energy { .. } | SpellPayment::Mana { by_life: false } => Footprint::NONE,
+        SpellPayment::Energy { .. } | SpellPayment::Mana { by_life: false } => Footprint::NONE,
+        // Life - a Phyrexian symbol's, a printed cost's - is paid only where nothing stops it then (`life_footprint`).
+        SpellPayment::Life { .. } => life_footprint(cx, player, scope.paid_for(), Vec::new()),
         // The symbols paid with life are paid so only while the static abilities that let it are there (CR 601.2h): a step
         // that takes their source away first (K'rrik sacrificed for a spell's additional cost) leaves them to be paid with
         // mana, so the order is the payer's. So is it where something stops the life being paid now (`life_footprint`).
@@ -5843,14 +5908,16 @@ fn offer_costed(
 /// Whether the life the cost changes add to casting `card` as `def` with these targets (CR 118.8, 601.2f: "cost an
 /// additional 3 life") could be paid, with the life its own additional cost asks, from its caster's life total (CR 119.4,
 /// 118.3) by the time it is paid, after the mana abilities (CR 601.2g-h): judged as printed life is (`life_payable_fed`).
-/// Advice, as `least_cost` is.
-fn added_life_payable(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, targets: &[Target], earlier: &Earlier) -> bool {
+/// Advice, as `least_cost` is. `taking`: the cast's costs beside the card's own (`spell_takes`) may take a permanent - the way
+/// it is cast by, an alternative cost another object gives, what a permission adds.
+#[allow(clippy::too_many_arguments)]
+fn added_life_payable(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &CardDef, targets: &[Target], earlier: &Earlier, taking: &dyn Fn() -> bool) -> bool {
     if a.changers.is_empty() && def.own_cost_changes.is_empty() && !lasting_changes(cx) {
         return true;
     }
     let added = deltas_as(cx, &a.changers, player, Costed::Spell(card), face_of(cx, card, def), targets, earlier.spell.as_ref()).life;
     added == 0
-        || life_payable_fed(cx, player, added + def.additional_cost.map_or(0, |c| c.life), Some(CostFor::Spell), || mana_feed(cx, player))
+        || life_payable_fed(cx, player, added + def.additional_cost.map_or(0, |c| c.life), Some(CostFor::Spell), || taking() || spell_takes(cx, player, card, def), || mana_feed(cx, player))
 }
 
 /// The face `def` is of the card `card`, where it is one of its faces rather than the card itself (an Adventure, an Omen, a
@@ -6885,7 +6952,20 @@ fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, paid: &
         if changes {
             let added = deltas_as(cx, &a.changers, player, costed, None, targets, earlier).life;
             // Paid after the mana abilities, which may gain life first (CR 601.2g-h): judged as printed life is.
-            if added > 0 && !life_payable_fed(cx, player, added + own_life, pays_for, || mana_feed(cx, player)) {
+            // What may take a permanent first: the spell's own costs and those of the way it is being cast by (CR 601.2b: chosen
+            // before X is announced, `StackItem::way`), and what another object or a permission gives, which the spell does not
+            // record (`granted_takes`, an upper bound); the ability's own; an additional cost a static ability applies.
+            let takes = || match (card, ability) {
+                (Some(def), _) => {
+                    let way = cx.s().stack.iter().rev().find(|i| i.object == source).map_or(0, |i| i.way);
+                    spell_takes(cx, player, source, def)
+                        || def.ways.get(usize::from(way).wrapping_sub(1)).is_some_and(|w| takes_a_permanent(&w.cost))
+                        || granted_takes(cx, source, player)
+                }
+                (None, Some(def)) => activation_takes(cx, &a.changers, player, costed, def),
+                (None, None) => imposed_takes(cx, &a.changers, cx, player, costed),
+            };
+            if added > 0 && !life_payable_fed(cx, player, added + own_life, pays_for, takes, || mana_feed(cx, player)) {
                 return false;
             }
         }
@@ -7932,7 +8012,7 @@ fn least_cost_parts(
         // a second blue.
         if modal.min <= 1
             && let Some(i) = costs.iter().position(|&c| {
-                finish(cx, available, player, card, def, cost.plus(&c), targets, earlier.spell.as_ref(), &mut |total, least| spell_covers(cx, available, player, card, def, &at_least(total, least), share, taking))
+                finish(cx, available, player, card, def, cost.plus(&c), targets, earlier.spell.as_ref(), taking, &mut |total, least| spell_covers(cx, available, player, card, def, &at_least(total, least), share, taking))
             })
         {
             costs.swap(0, i);
@@ -7953,7 +8033,7 @@ fn least_cost_parts(
         Some(e) => off + hand_exiles_for_less(cx, card, player, e, None).len() as u32 * u32::from(e.less_each),
         None => off,
     };
-    finish(cx, available, player, card, def, cost, targets, earlier.spell.as_ref(), &mut |mut cost, least| {
+    finish(cx, available, player, card, def, cost, targets, earlier.spell.as_ref(), taking, &mut |mut cost, least| {
         cost.generic = cost.generic.saturating_sub(off);
         covered(cost, least)
     })
@@ -7971,9 +8051,10 @@ fn finish(
     cost: ManaCost,
     targets: &[Target],
     announced: Option<&Obj>,
+    taking: &dyn Fn() -> bool,
     covered: &mut dyn FnMut(ManaCost, u8) -> bool,
 ) -> bool {
-    phyrexian_with_life(cx, player, cost, 0, Some(CostFor::Spell), &mut |cost, _| {
+    phyrexian_with_life(cx, player, cost, 0, Some(CostFor::Spell), &|| taking() || spell_takes(cx, player, card, def), &mut |cost, _| {
         // A face cast from the hand (an Adventure, an Omen, a half, a back face) is judged as that face (CR 715.4, 720.3a,
         // 709.3, 712.8a).
         change_any(cx, &available.changers, player, Costed::Spell(card), cost, face_of(cx, card, def), targets, announced, &mut *covered)
@@ -7987,12 +8068,18 @@ fn finish(
 /// with the life its symbols take. Paying more of them with life never asks more mana, so only which are paid with life is
 /// open: where the life covers some but not all and they are not all alike, each choice of how many of each kind is tried,
 /// and `f` holds if it holds for one. `paid` is what the cost is paid for (`payable_life_for`).
-fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u32, paid: Option<CostFor>, f: &mut dyn FnMut(ManaCost, u32) -> bool) -> bool {
+///
+/// The life is only announced as the cost is (CR 601.2b) and paid with the rest of it (601.2h), after the mana abilities'
+/// window (601.2g) and, in the order the payer chooses, the cost's other parts: where what may be paid now falls short, the
+/// life they could pay by then is counted (`life_by_payment`: a life gain, a ban or a life total that can't change taken
+/// away, by a mana ability or by the cost's own taking of a permanent, `takes`).
+fn phyrexian_with_life(cx: &Cx, player: PlayerId, cost: ManaCost, other_life: u32, paid: Option<CostFor>, takes: &dyn Fn() -> bool, f: &mut dyn FnMut(ManaCost, u32) -> bool) -> bool {
     if !cost.has_phyrexian() {
         return f(cost, 0);
     }
-    let life = i64::from(payable_life_for(cx, player, paid)) - i64::from(other_life);
     let total = cost.phyrexian_symbols();
+    let now = i64::from(payable_life_for(cx, player, paid)) - i64::from(other_life);
+    let life = if now >= 2 * i64::from(total) { now } else { life_by_payment(cx, player, paid, takes) - i64::from(other_life) };
     let with_life = (life.max(0) / 2).min(i64::from(total)) as u32;
     // How many symbols of each kind: the five colors' Phyrexian symbols, then the ten pairs' hybrid ones.
     let counts: [u32; 15] = std::array::from_fn(|k| if k < 5 { cost.phyrexian[k] } else { u32::from(cost.hybrid_phyrexian[k - 5]) });
@@ -8044,7 +8131,7 @@ pub(crate) fn attack_total_payable(cx: &Cx, a: &Available, player: PlayerId, tot
         return None;
     }
     a.guessed.set(false);
-    let paid = phyrexian_with_life(cx, player, *total, 0, None, &mut |cost, _| a.covers_for(&cost, &ManaPayment::Other { x_cost }));
+    let paid = phyrexian_with_life(cx, player, *total, 0, None, &|| false, &mut |cost, _| a.covers_for(&cost, &ManaPayment::Other { x_cost }));
     // A guess only ever answers yes, and ends the search there.
     (!(paid && a.guessed.get())).then_some(paid)
 }
@@ -8197,7 +8284,8 @@ struct SymbolBudget {
 
 impl SymbolBudget {
     fn of(cx: &Cx, player: PlayerId, gains: bool, leaves: bool) -> SymbolBudget {
-        let unbanned = if gains { u64::MAX } else { cx.s().player(player).life.max(0) as u64 };
+        // A life total that can't change all the while (`life_fixed`) pays nothing, whatever the window does.
+        let unbanned = if life_fixed(cx, player) { 0 } else if gains { u64::MAX } else { cx.s().player(player).life.max(0) as u64 };
         let budget = |paid: Option<CostFor>| match payable_life_for(cx, player, paid) {
             // Banned, or no life to lose (CR 119.8), and nothing activated in the window could take that away.
             0 if !leaves && life_restricted(cx, player, paid) => 0,
@@ -11156,10 +11244,10 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                 // Its Phyrexian symbols paid with life where the life total allows, beside the life the cost pays
                 // (CR 107.4f, 601.2b by way of 602.2b, 116.2b), as the activation announces them (`announce_life`).
                 // A cost that takes a permanent may take away what stops its life being paid (`covers_taking`).
-                // Asked only where a symbol may be paid with life.
+                // Asked only where life falls short or a symbol may be paid with it.
                 let takes = || activation_takes(cx, &a.changers, player, costed, def);
                 let judge = |cost: ManaCost, life: u32| {
-                    phyrexian_with_life(cx, player, cost, life, activating(def), &mut |cost, _| a.covers_taking(&cost, &payment, &|cost| any.view(cost), &takes))
+                    phyrexian_with_life(cx, player, cost, life, activating(def), &takes, &mut |cost, _| a.covers_taking(&cost, &payment, &|cost| any.view(cost), &takes))
                 };
                 if def.special_action {
                     // Its own cost changes, each way a reduction by hybrid mana could be split (CR 118.7e) and the hybrid
@@ -11177,13 +11265,13 @@ fn activated_options(cx: &Cx, player: PlayerId, available: &std::cell::OnceCell<
                     // abilities, which may gain life first (CR 601.2g-h, 119.4), and the payment refuses it if it still can't
                     // be. Its Phyrexian symbols are paid with what is left.
                     let d = deltas(cx, &a.changers, player, costed, None, targets);
-                    if d.life > 0 && !life_payable_fed(cx, player, life + d.life, activating(def), || *feed.get_or_init(|| mana_feed(cx, player))) {
+                    if d.life > 0 && !life_payable_fed(cx, player, life + d.life, activating(def), &takes, || *feed.get_or_init(|| mana_feed(cx, player))) {
                         return false;
                     }
                     let life = life + d.life;
                     let own = own_ways_of_paying(cx, player, id, ability, by, def, targets);
                     let proposed = owed.plus(&own);
-                    phyrexian_with_life(cx, player, proposed, life, activating(def), &mut |announced, paid| {
+                    phyrexian_with_life(cx, player, proposed, life, activating(def), &takes, &mut |announced, paid| {
                         let life = life + paid;
                         change_any_announced(cx, &d, &a.changers, player, costed, announced, None, targets, None, &own, &mut |c, least| judge(at_least(c, least), life))
                     })
@@ -12872,7 +12960,7 @@ impl<'a> Offer<'a> {
                 least_cost(cx, a, player, card, face, base, share, targets, earlier, &taking, &mut |least| {
                     covers_total(cx, a, player, card, face, least, route.additional.exile_from_graveyard, route.any_mana(), share, route.terms.x_is_mana_value && !route.life(), &taking)
                 })
-            }) && added_life_payable(cx, a, player, card, face, targets, earlier)
+            }) && added_life_payable(cx, a, player, card, face, targets, earlier, &taking)
         };
         let mut option = ActionOption { granted_by: route.by, paid_by: paid_by.map(|alt| alt.grant), ..ActionOption::on(ActionKind::CastSpell, card, way) };
         // The cost of the card's own "you may cast this spell as though it had flash if you pay {2} more" (CR 601.2b), owed where
@@ -13269,7 +13357,7 @@ impl<'a> Offer<'a> {
                     let taking = || takes_a_permanent(&cost);
                     let covered = |targets: &[Target], earlier: &Earlier| {
                         least_cost(cx, a, player, card, face, cost.mana, NO_SHARE, targets, earlier, &taking, &mut |least| covers_total(cx, a, player, card, face, least, cost.exile_from_graveyard, AnyMana::No, NO_SHARE, false, &taking))
-                            && added_life_payable(cx, a, player, card, face, targets, earlier)
+                            && added_life_payable(cx, a, player, card, face, targets, earlier, &taking)
                     };
                     let mut option = ActionOption { granted_by: Some(way.grant), ..ActionOption::on(ActionKind::CastSpell, card, way_number) };
                     // The card's own "as though it had flash if you pay {2} more" owes its cost here as by the card's own ways
@@ -14888,7 +14976,10 @@ fn cast(
     // of them could make the whole of it payable (CR 119.4, 118.3) - the offer's question (`life_payable_fed`) - and
     // otherwise the payment refuses it where the life total then can't cover it.
     cost.life += added_life;
-    if added_life > 0 && !life_payable_fed(cx, player, cost.life + extra.life + life + x_life, Some(CostFor::Spell), || mana_feed(cx, player)) {
+    // What may take a permanent first is what this cast pays: the way's or alternative cost (emerge's), the additional and
+    // optional costs chosen and what the permission adds (`extra`), the parts the targets and the static abilities add.
+    let takes = || takes_a_permanent(&cost) || takes_a_permanent(&extra) || extra_parts.iter().any(|(_, c)| takes_a_permanent(c));
+    if added_life > 0 && !life_payable_fed(cx, player, cost.life + extra.life + life + x_life, Some(CostFor::Spell), takes, || mana_feed(cx, player)) {
         return Err(Stop::Cancel);
     }
     // CR 702.180a, 601.2f: the total cost comes down by generic mana equal to the tapped creature's power, read as the total
@@ -15679,7 +15770,7 @@ fn could_pay_cast(cx: &Cx, card: ObjectId, player: PlayerId, face: &'static Card
     let mut option = ActionOption::on(ActionKind::CastSpell, card, 0);
     let covered = |targets: &[Target], earlier: &Earlier| {
         least_cost(cx, &a, player, card, face, base, share, targets, earlier, &|| taking, &mut |least| covers_total(cx, &a, player, card, face, least, 0, any, share, terms.instead_x && terms.instead.is_some(), &|| taking))
-            && added_life_payable(cx, &a, player, card, face, targets, earlier)
+            && added_life_payable(cx, &a, player, card, face, targets, earlier, &|| taking)
     };
     offer_costed(cx, &a, &asker, face, base.x, false, &mut option, covered)
 }
@@ -16651,12 +16742,21 @@ fn on_announced(on: &mut ManaCost, before: &ManaCost, after: &ManaCost, halves: 
 /// A choice of modes holds at most `PAGE` of them (its indices are a byte), and a cost can hold more Phyrexian symbols
 /// than that (a cost to attack, Norn's Annex beside other colors' taxes). Then the symbols are
 /// asked about a page at a time, in order, each page up to as many as the life left over from the pages before covers:
-/// every symbol is still the player's choice, and the life asked never passes what they can pay.
+/// every symbol is still the player's choice.
+///
+/// The life is only announced here (CR 601.2b: "announces whether they intend to pay 2 life"), and paid with the rest of the
+/// cost (601.2h, 119.4), after the mana abilities' window (601.2g) and, in the order the payer chooses, the cost's other
+/// parts - either of which may change what may be paid (The Great Henge's life; Phyrexian Altar or the cost's own sacrifice
+/// taking Platinum Emperion). So where a window is to come (`window_to_come`) every symbol may be announced for life, and the
+/// payment judges it, refusing what is then not allowed and taking the action back; where none is (a cost paid as a spell
+/// resolves, with the mana already made) each page offers up to as many as the life left covers. The advice never counts
+/// more than that either way.
 fn announce_life(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut ManaCost, any: AnyMana, paid: Option<CostFor>) -> R<u32> {
-    announce_life_for(cx, player, source, cost, any, paid, None)
+    announce_life_for(cx, player, source, cost, any, paid, None, true)
 }
 
-fn announce_life_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut ManaCost, any: AnyMana, paid: Option<CostFor>, purpose: Option<Paying>) -> R<u32> {
+#[allow(clippy::too_many_arguments)]
+fn announce_life_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut ManaCost, any: AnyMana, paid: Option<CostFor>, purpose: Option<Paying>, window_to_come: bool) -> R<u32> {
     const PAGE: usize = u8::MAX as usize;
     // Each symbol, as the label that pays it with life: the Phyrexian symbols of one color in WUBRG order, then the hybrid
     // ones in the order the rules list them (`HYBRID_PHYREXIAN`).
@@ -16691,13 +16791,16 @@ fn announce_life_for(cx: &mut Cx, player: PlayerId, source: ObjectId, cost: &mut
     let mut life = 0u32;
     for start in (0..symbols.len()).step_by(PAGE) {
         let page = start..symbols.len().min(start + PAGE);
+        // As many as the life left covers now: what the advice counts, and the most announced where nothing can change it.
+        let advised = page.len().min((have.saturating_sub(life) / 2) as usize) as u8;
+        // Before a window every symbol may be announced, but not while the life total can't change all the while (`life_fixed`).
+        let most = if window_to_come && !life_fixed(cx, player) { page.len() as u8 } else { advised };
         // Without the life for any, every symbol left is paid with its color.
-        let most = page.len().min(((have - life) / 2) as usize) as u8;
         if most == 0 {
             break;
         }
         // Advice: the fewest symbols of the page that, paid with life, leave a cost the player could pay.
-        let affordable = (0..=most)
+        let affordable = (0..=advised)
             .find(|&k| {
                 let mut trial = with_life.clone();
                 trial[page.start..page.start + k as usize].fill(true);
@@ -17606,7 +17709,10 @@ fn activate(
         let (cost, life, least) = change_parts_announced(cx, &changers, player, Costed::Ability(source, ability, by), mana, None, &targets, &split, &own_ways, 0);
         (at_least(cost, least), life)
     };
-    if added_life > 0 && !life_payable_fed(cx, player, life + added_life + whole.life, paid, || mana_feed(cx, player)) {
+    // What may take a permanent first: its cost and the way chosen with it, each read on its own (their total keeps no
+    // permanents, `add_extra_totals`), and the additional costs static abilities apply.
+    let takes = || takes_a_permanent(&base) || chosen_cost.as_ref().is_some_and(takes_a_permanent) || imposed_takes(cx, &changers, cx, player, Costed::Ability(source, ability, by));
+    if added_life > 0 && !life_payable_fed(cx, player, life + added_life + whole.life, paid, takes, || mana_feed(cx, player)) {
         return Err(Stop::Cancel);
     }
     let life = life + added_life;
@@ -18267,7 +18373,10 @@ fn activate_mana_as(
     // to pay its mana, which may gain life first (CR 601.2g: The Great Henge's for Standing Stones's {1}): taken back now
     // only where none of them could make it payable (CR 119.4, 118.3) - the offer's question (`life_payable_fed`) - and
     // otherwise left to the payment, which refuses it where the life total then can't cover it.
-    if !life_payable_fed(cx, player, life + whole.life, paid, || if mana.is_zero() { ManaFeed::NONE } else { mana_feed(cx, player) }) {
+    // Its cost and the way chosen with it, each read on its own (`add_extra_totals` keeps no permanents), and the additional
+    // costs static abilities apply.
+    let takes = || takes_a_permanent(&def.cost) || chosen_cost.as_ref().is_some_and(takes_a_permanent) || imposed_takes(cx, &changers, cx, player, costed);
+    if !life_payable_fed(cx, player, life + whole.life, paid, takes, || if mana.is_zero() { ManaFeed::NONE } else { mana_feed(cx, player) }) {
         return Err(Stop::Cancel);
     }
     // CR 118.8, 605.3a: the additional costs static abilities apply to it, part of the total (CR 601.2f, 602.2b).
@@ -20948,7 +21057,7 @@ fn pay_mana_inner(cx: &mut Cx, player: PlayerId, source: ObjectId, mut total: Ma
     // ability's symbols are announced as it is proposed (CR 118.13a, 601.2b), and a cost paid as one resolves announces its
     // own (`pay_announced`, CR 118.13b). A payment that is neither for a cast nor for an activation is what reaches here
     // with one, so no ban on paying life to cast or activate (`payable_life_for`) applies to it.
-    let life = if total.has_phyrexian() { announce_life_for(cx, player, source, &mut total, helpers.any, None, Some(helpers.purpose))? } else { 0 };
+    let life = if total.has_phyrexian() { announce_life_for(cx, player, source, &mut total, helpers.any, None, Some(helpers.purpose), !helpers.abilities_closed)? } else { 0 };
     // A monocolored hybrid symbol not yet announced (a cost changed after the announcement) is announced now, as the cost
     // is paid (CR 118.13b).
     if total.twobrid != [0; 5] {
@@ -21411,6 +21520,15 @@ pub fn payable_life_for(cx: &Cx, player: PlayerId, paid: Option<CostFor>) -> i32
 /// it for that (`payable_life_for`), or their life total unable to go down (CR 119.8, `payable_life`).
 fn life_restricted(cx: &Cx, player: PlayerId, paid: Option<CostFor>) -> bool {
     paid.is_some_and(|f| static_rules::cost_banned(cx, cx.cards(), player, f, CostPayment::Life)) || !cantrip_api::Game::can_lose_life(cx, player)
+}
+
+/// Whether `player`'s life total can't change for the whole of a payment, whatever is activated or paid first (CR 119.8): a
+/// resolved effect says so for a time (Teferi's Protection's "until your next turn", CR 611.2a-b), which no permanent leaving
+/// the battlefield and no life gained ends. Not one that lasts only while its source stays (`Duration::WhileSourceOnBattlefield`),
+/// nor a static ability's (Platinum Emperion's), which end as the permanent leaves (CR 611.2b, 611.3a).
+fn life_fixed(cx: &Cx, player: PlayerId) -> bool {
+    let s = cx.s();
+    !s.effects.is_empty() && s.effects.iter().any(|e| e.kind == EffectKind::LifeTotalCantChange(player) && e.duration != Duration::WhileSourceOnBattlefield)
 }
 
 /// Whether `player` may sacrifice `id` to pay a cost paid for `paid` (CR 701.21a, 118.3): only a permanent they control ("a
@@ -21954,7 +22072,7 @@ fn pool_announcements_pay(owed: &ManaCost, life_room: i32, any: AnyMana, pays: &
 /// with the rest. A choice of more life than the payer can pay gives the payment up, to be asked again.
 fn pay_announced(cx: &mut Cx, payer: PlayerId, source: ObjectId, with: &[ObjectId], cost: &Cost, mut total: ManaCost, mut life: u32, x: u32, purpose: Paying) -> R<u32> {
     if total.has_phyrexian() {
-        life += announce_life_for(cx, payer, source, &mut total, AnyMana::No, None, Some(purpose))?;
+        life += announce_life_for(cx, payer, source, &mut total, AnyMana::No, None, Some(purpose), false)?;
         if !rest_payable(cx, payer, 0, life, None) {
             return Err(Stop::Cancel);
         }

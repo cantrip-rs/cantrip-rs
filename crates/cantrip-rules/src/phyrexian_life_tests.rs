@@ -5,7 +5,7 @@
 
 use crate::{Cx, Game, Setup, ops};
 use cantrip_api::*;
-use cantrip_state::{Frame, FrameKind};
+use cantrip_state::{ContinuousEffect, Duration, EffectKind, Frame, FrameKind, Words};
 
 const YOU: PlayerId = PlayerId(0);
 
@@ -33,13 +33,16 @@ static TAXED: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// A planeswalker for {B/P} alone.
+static ONE: CardDef = CardDef { name: "Phyrexian Test One", cost: mana("{B/P}"), loyalty: Some(1), ..WALKER };
+
 fn cx(game: &mut Game) -> Cx<'_> {
     Cx { g: game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
 }
 
 /// Your main phase with priority, an empty stack, and `black` black mana in your pool.
 fn game(black: u32) -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &WALKER, &TAXED])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &WALKER, &TAXED, &ONE])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -160,6 +163,94 @@ fn life_paid_for_another_part_of_the_cost_is_not_counted() {
     let spell = cast(&mut g, card, &[0]);
     assert_eq!(recorded(&mut g, spell), Some(1));
     assert_eq!(life(&g), 16);
+}
+
+/// Paying 2 life for a Phyrexian symbol is only announced as the spell is (CR 601.2b), before the mana abilities' window that
+/// may change what may be paid (601.2g): at 3 life both symbols may be announced for life, and the 4 life, which can't be
+/// paid then (CR 119.4), is refused as it is paid (601.2h) and the cast taken back (CR 733.1) - the card in the hand, the
+/// life and the pool as they were. Announcing one, the cast goes ahead (1 life left).
+#[test]
+fn life_announced_beyond_what_can_be_paid_is_refused_at_payment_and_the_cast_taken_back() {
+    let mut g = game(3);
+    g.state.update_player(YOU, |p| p.life = 3);
+    let card = put(&mut g, &WALKER, Zone::hand(YOU));
+    let r = next(&mut g);
+    let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+    let option = options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)).expect("the cast is offered").clone();
+    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+    let mut asked = None;
+    loop {
+        let r = next(&mut g);
+        match &r.kind {
+            RequestKind::ChooseModes { modes, at_most, affordable, .. } if modes.iter().all(|m| matches!(m, Label::PayLife(_))) => {
+                asked = Some((*at_most, affordable.clone()));
+                g.answer(r.id, r.player, Answer::Modes(vec![0, 1])).expect("both may be announced");
+            }
+            RequestKind::PayCosts { options, .. } => {
+                let Some(pay) = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).cloned() else { break };
+                g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+            }
+            _ => break,
+        }
+    }
+    assert_eq!(asked, Some((2, Vec::new())), "both may be announced; none is advised, the mana covering them all");
+    assert!(g.state.stack.is_empty(), "refused as it is paid");
+    assert!(g.state.zone(Zone::hand(YOU)).contains(&card), "taken back to the hand");
+    assert_eq!((life(&g), g.state.player(YOU).pool.total()), (3, 3));
+    let spell = cast(&mut g, card, &[0]);
+    assert_eq!(recorded(&mut g, spell), Some(1));
+    assert_eq!(life(&g), 1);
+}
+
+/// Where nothing could change it before the payment - no mana ability that gains life or takes a permanent away - a cost
+/// payable only with life the life total can't cover is not offered (CR 119.4).
+#[test]
+fn a_cost_payable_only_with_life_too_little_for_it_is_not_offered() {
+    for (life, offered) in [(1, false), (2, true)] {
+        let mut g = game(0);
+        g.state.update_player(YOU, |p| p.life = life);
+        let card = put(&mut g, &ONE, Zone::hand(YOU));
+        let r = next(&mut g);
+        let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+        assert_eq!(options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)), offered, "at {life} life");
+    }
+}
+
+/// A life total that can't change for a time (Teferi's Protection's "until your next turn", CR 119.8, 611.2a) stays so through
+/// the window, whatever is activated in it: the life is not asked, and the pool pays. One that lasts only while its source
+/// stays on the battlefield (CR 611.2b) may end as that source leaves in the window, so the life may still be announced.
+#[test]
+fn life_that_cant_change_all_the_while_is_not_announced() {
+    for (duration, asked) in [(Duration::UntilNextTurnOf(YOU), false), (Duration::WhileSourceOnBattlefield, true)] {
+        let mut g = game(3);
+        let source = g.state.zone(Zone::library(YOU))[1];
+        g.state.effect_push(ContinuousEffect {
+            source, affected: source, controller: YOU, timestamp: 1, words: Words::NONE,
+            kind: EffectKind::LifeTotalCantChange(YOU), duration,
+        });
+        let card = put(&mut g, &WALKER, Zone::hand(YOU));
+        let r = next(&mut g);
+        let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+        let option = options.iter().find(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)).expect("the cast is offered").clone();
+        g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+        let mut life_asked = false;
+        loop {
+            let r = next(&mut g);
+            match &r.kind {
+                RequestKind::ChooseModes { modes, .. } if modes.iter().all(|m| matches!(m, Label::PayLife(_))) => {
+                    life_asked = true;
+                    g.answer(r.id, r.player, Answer::Modes(Vec::new())).expect("a legal answer");
+                }
+                RequestKind::PayCosts { options, .. } => {
+                    let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("the pool pays").clone();
+                    g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+                }
+                _ => break,
+            }
+        }
+        assert_eq!(life_asked, asked, "{duration:?}");
+        assert_eq!((life(&g), g.state.stack.len()), (20, 1), "{duration:?}");
+    }
 }
 
 /// A copy of a spell is not cast (CR 707.10): it has no record, whatever the original's.

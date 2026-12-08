@@ -253,7 +253,7 @@ fn it_is_refused_when_neither_way_can_pay_and_offered_at_exactly_enough() {
     let card = put(&mut g, &ONE, Zone::hand(YOU));
     pool(&mut g, &[Mana::U]);
     let (_, asked) = cast(&mut g, card, &[]);
-    assert!(asked.is_empty(), "1 life covers no symbol: it is not asked");
+    assert_eq!(asked.len(), 1, "asked though 1 life covers no symbol now: only announced, before the window that could change it (CR 601.2b, 601.2g)");
     assert_eq!((pool_left(&g), life(&g)), (0, 1));
 
     let mut g = game(3);
@@ -268,7 +268,8 @@ fn it_is_refused_when_neither_way_can_pay_and_offered_at_exactly_enough() {
     assert!(!offered(&mut g, card), "{{1}} paid, the {{G/U/P}} not");
 }
 
-/// "Players can't pay life ... to cast spells" (Yasharn's, CR 101.2): only mana pays it then, and its life is not asked.
+/// "Players can't pay life ... to cast spells" (Yasharn's, CR 101.2): only mana pays it then. Its life may still be
+/// announced (CR 601.2b), before the window that could take the ban away; announced with none, the mana pays it.
 #[test]
 fn a_ban_on_paying_life_leaves_only_its_colors() {
     let mut g = game(20);
@@ -281,7 +282,7 @@ fn a_ban_on_paying_life_leaves_only_its_colors() {
     let card = put(&mut g, &ONE, Zone::hand(YOU));
     pool(&mut g, &[Mana::G]);
     let (_, asked) = cast(&mut g, card, &[]);
-    assert!(asked.is_empty());
+    assert_eq!(asked.len(), 1);
     assert_eq!((pool_left(&g), life(&g)), (0, 20));
 }
 

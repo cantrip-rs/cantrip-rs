@@ -490,10 +490,12 @@ fn more_phyrexian_symbols_than_a_choice_holds_are_asked_a_page_at_a_time() {
     assert_eq!(g.state.attackers.len(), 64);
 }
 
-/// The second page of Phyrexian symbols is offered only as many as the life the first left covers (CR 119.4): at 520 life,
-/// 255 paid with life on the first page leave 10, so 5 of the second page's 65 at most.
+/// The second page of Phyrexian symbols may be announced in full: the life is only announced (CR 601.2b by way of 508.1h)
+/// and paid after the mana abilities' window (508.1i-j), which may change what may be paid, so the payment judges it (CR
+/// 119.4). The advice counts no more than the life the first page left covers: at 520 life, 255 paid with life on the first
+/// page leave 10, so 5 of the second page's 65 at most.
 #[test]
-fn a_later_page_of_phyrexian_symbols_offers_only_what_the_life_left_covers() {
+fn a_later_page_of_phyrexian_symbols_is_announced_in_full_and_advised_within_the_life_left() {
     let mut g = game();
     for _ in 0..3 {
         put(&mut g, &ANNEX, THEM);
@@ -507,8 +509,9 @@ fn a_later_page_of_phyrexian_symbols_offers_only_what_the_life_left_covers() {
     let r = next(&mut g);
     answer(&mut g, &r, Answer::Modes((0..255).collect()));
     let r = next(&mut g);
-    let RequestKind::ChooseModes { modes, at_most, .. } = &r.kind else { panic!("the rest, not {:?}", r.kind) };
-    assert_eq!((modes.len(), *at_most), (65, 5));
+    let RequestKind::ChooseModes { modes, at_most, affordable, .. } = &r.kind else { panic!("the rest, not {:?}", r.kind) };
+    assert_eq!((modes.len(), *at_most), (65, 65));
+    assert!(affordable.len() <= 5, "advised within the life left: {affordable:?}");
 }
 
 #[test]

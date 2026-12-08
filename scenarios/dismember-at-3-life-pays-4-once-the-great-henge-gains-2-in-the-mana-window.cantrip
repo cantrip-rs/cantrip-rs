@@ -1,0 +1,62 @@
+# Dismember's {B/P}{B/P} are announced as 2 life each as it is cast (CR 601.2b, 107.4f), and the life is paid after the
+# mana abilities' window (601.2g-h, 119.4), which may gain life first: Bot1 at 3 life, with The Great Henge ("{T}: Add
+# {G}{G}. You gain 2 life.") and no black mana, is offered Dismember on Bot2's Memnite, announces both symbols for 4 life,
+# taps the Henge in the window for the {1} and 2 life (5), and pays the 4 (1), on turn 5 (`? Turn = 5`).
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Sol Ring
+The Great Henge
+Dismember
+Island x8
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.The Great Henge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Dismember.Cast(Bot2.Battlefield.Memnite)
+Bot1.Modes(1; 2)
+Bot1.Battlefield.The Great Henge.Activate
+? Turn = 5
+? Bot1.Life = 1
+? Stack = Dismember
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 1
+Stack.Count = 0
+Bot2.Graveyard.Memnite.Colors =
