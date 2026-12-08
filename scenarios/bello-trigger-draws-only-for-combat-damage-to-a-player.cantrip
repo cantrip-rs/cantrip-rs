@@ -1,0 +1,80 @@
+# The trigger Bello grants says "combat damage to a player" (CR 603.2). T3: the Thran Dynamo, a creature on Bot1's turn, deals combat
+# damage to Bot2's Ajani Resolute (a planeswalker): no card is drawn. T5: Chandra's Ignition makes the Dynamo deal 4 damage to Bot2
+# (a player, but not combat damage; it also kills Bello, 3 toughness): no card is drawn either (Bot1's hand is empty after
+# each, the cards it had in hand all having been cast).
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mountain
+Bello, Bard of the Brambles
+Thran Dynamo
+Island
+Chandra's Ignition
+Island x14
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Ajani Resolute
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thran Dynamo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Thran Dynamo > Bot2.Battlefield.Ajani Resolute)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand =
+? Bot2.Graveyard = Ajani Resolute
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chandra's Ignition.Cast(Bot1.Battlefield.Thran Dynamo)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand =
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Bello, Bard of the Brambles; Chandra's Ignition; Black Lotus

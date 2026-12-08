@@ -1,0 +1,59 @@
+# Bello, Bard of the Brambles ruling (2024-07-26): if Bello loses all abilities during its controller's turn, its effect still applies
+# to the artifacts and enchantments (CR 613.6: the later parts of the effect that began in layer 4 go on applying). Eaten by Piranhas
+# (cast on T3, Bot1's turn) makes Bello a 1/1 Skeleton with no abilities, yet the Thran Dynamo is still a 4/4 Elemental creature with
+# haste and indestructible and the trigger, so attacking with it draws a card.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mountain
+Bello, Bard of the Brambles
+Thran Dynamo
+Eaten by Piranhas
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thran Dynamo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eaten by Piranhas.Cast(Bello, Bard of the Brambles)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bello, Bard of the Brambles.Subtypes = Skeleton
+? Bot1.Battlefield.Bello, Bard of the Brambles.Power = 1
+? Bot1.Battlefield.Thran Dynamo.Types = Artifact; Creature
+? Bot1.Battlefield.Thran Dynamo.Power = 4
+? Bot1.Battlefield.Thran Dynamo.Keywords = Haste; Indestructible
+Bot1.Attack(Thran Dynamo > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand = Island

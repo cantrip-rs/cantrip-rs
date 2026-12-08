@@ -1,0 +1,85 @@
+# Bello, Bard of the Brambles rulings (2024-07-26): an Equipment attached to an artifact that is a creature because of Bello (T5) becomes
+# unattached once it stops being one, on Bot2's turn (CR 704.5n); an Aura that can only enchant a creature (Curious Inquiry,
+# T7) is put into its owner's graveyard (CR 704.5m); a +1/+1 counter put on the Dynamo while it was a creature (Steel
+# Overseer, T5) stays on it as an artifact (CR 122.1) and counts again, after the base 4/4 is set, when it is a creature
+# again (CR 613.4c: 4/4 plus the counter plus the Aura's +1/+1 is 6/6 on T7).
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mountain
+Bello, Bard of the Brambles
+Thran Dynamo
+Steel Overseer
+Lightning Greaves
+Curious Inquiry
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thran Dynamo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Steel Overseer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lightning Greaves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Greaves.Activate(Ability: Equip; Thran Dynamo)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Steel Overseer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Greaves.AttachedTo = Thran Dynamo
+? Bot1.Battlefield.Thran Dynamo.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Thran Dynamo.Power = 5
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Thran Dynamo.Types = Artifact
+? Bot1.Battlefield.Thran Dynamo.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Thran Dynamo.Power = (absent)
+? Bot1.Battlefield.Lightning Greaves.AttachedTo = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Curious Inquiry.Cast(Bot1.Battlefield.Thran Dynamo)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Curious Inquiry.AttachedTo = Thran Dynamo
+? Bot1.Battlefield.Thran Dynamo.Power = 6
+? Bot1.Battlefield.Thran Dynamo.Toughness = 6
+? Bot1.Battlefield.Lightning Greaves.AttachedTo = (absent)
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Thran Dynamo.Types = Artifact
+? Bot1.Battlefield.Thran Dynamo.Counters.PlusOnePlusOne = 1
+? Bot1.Graveyard = Curious Inquiry; Black Lotus
+
+[Expect]
+Bot1.Battlefield.Curious Inquiry = (absent)

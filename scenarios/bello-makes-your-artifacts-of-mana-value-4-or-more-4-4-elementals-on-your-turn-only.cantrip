@@ -1,0 +1,83 @@
+# Bello, Bard of the Brambles: on its controller's turn each non-Equipment artifact with mana value 4 or greater they control is
+# a 4/4 Elemental creature in addition to its other types with indestructible, haste and a draw trigger (CR 613.1d, 613.1f,
+# 613.4b); an artifact of mana value 3 is not (T3 Magnifying Glass). Thran Dynamo, cast the turn Bello comes, has haste and
+# attacks at once (CR 302.6): it hits for 4 and its controller draws one card (CR 603.2). On Bot2's turn Bello's effect is
+# off and the Dynamo is only an artifact again (CR 604.1). Bello itself is a plain 3/3.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mountain
+Bello, Bard of the Brambles
+Thran Dynamo
+Magnifying Glass
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thran Dynamo.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thran Dynamo.Types = Artifact; Creature
+? Bot1.Battlefield.Thran Dynamo.Subtypes = Elemental
+? Bot1.Battlefield.Thran Dynamo.Power = 4
+? Bot1.Battlefield.Thran Dynamo.Toughness = 4
+? Bot1.Battlefield.Thran Dynamo.Keywords = Haste; Indestructible
+? Bot1.Battlefield.Bello, Bard of the Brambles.Types = Creature
+? Bot1.Battlefield.Bello, Bard of the Brambles.Power = 3
+? Bot1.Battlefield.Bello, Bard of the Brambles.Toughness = 3
+Bot1.Attack(Thran Dynamo > Bot2)
+[T1 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Hand = Magnifying Glass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Thran Dynamo.Types = Artifact
+? Bot1.Battlefield.Thran Dynamo.Power = (absent)
+? Bot1.Battlefield.Thran Dynamo.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magnifying Glass.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Magnifying Glass.Types = Artifact
+? Bot1.Battlefield.Magnifying Glass.Power = (absent)
+! Bot1.Attack(Magnifying Glass > Bot2)
+Bot1.Attack(Thran Dynamo > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Hand = Island

@@ -1,0 +1,82 @@
+# Bello, Bard of the Brambles leaves out only Equipment and Auras, and no creature: Esika's Chariot (a Vehicle of mana value 4) is
+# a 4/4 Elemental creature with haste and indestructible on T1, keeping its Vehicle subtype (CR 205.1b), and attacks uncrewed,
+# drawing a card; Juggernaut (an artifact creature of mana value 4, printed 5/3) is a 4/4 Elemental Juggernaut on Bot1's turn (T3,
+# CR 613.4b) and 5/3 on Bot2's (T6). Chalice of the Void cast with X 2 has mana value 0 on the battlefield (CR 202.3e) and stays
+# only an artifact (T7).
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mountain
+Bello, Bard of the Brambles
+Esika's Chariot
+Island
+Juggernaut
+Chalice of the Void
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Esika's Chariot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Esika's Chariot.Types = Artifact; Creature
+? Bot1.Battlefield.Esika's Chariot.Subtypes = Elemental; Vehicle
+? Bot1.Battlefield.Esika's Chariot.Keywords = Haste; Indestructible
+Bot1.Attack(Esika's Chariot > Bot2)
+[T1 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Juggernaut.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Juggernaut.Types = Artifact; Creature
+? Bot1.Battlefield.Juggernaut.Subtypes = Elemental; Juggernaut
+? Bot1.Battlefield.Juggernaut.Power = 4
+? Bot1.Battlefield.Juggernaut.Toughness = 4
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Juggernaut.Power = 5
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chalice of the Void.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chalice of the Void.ManaValue = 0
+? Bot1.Battlefield.Chalice of the Void.Types = Artifact
+? Bot1.Battlefield.Chalice of the Void.Power = (absent)
+
+[Expect]
+Bot1.Battlefield.Chalice of the Void.Types = Artifact

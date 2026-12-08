@@ -1,0 +1,77 @@
+# Bello, Bard of the Brambles: the Dynamo it makes a creature is indestructible (Murder, cast on it while it attacks on Bot1's
+# turn, does not destroy it, CR 702.12b). Then Lightning Bolt kills Bello (3/3, CR 704.5g): the static ability stops at once
+# (CR 611.3a, 113.6), so the attacking Dynamo is only an artifact again, is removed from combat (CR 506.4) and deals no damage, and
+# its controller draws nothing.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mountain
+Bello, Bard of the Brambles
+Thran Dynamo
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Murder
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thran Dynamo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Thran Dynamo > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Thran Dynamo)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Thran Dynamo.Types = Artifact; Creature
+? Bot1.Battlefield.Thran Dynamo.Damage = 0
+? Bot1.Graveyard = Black Lotus
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bello, Bard of the Brambles)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Bello, Bard of the Brambles; Black Lotus
+? Bot1.Battlefield.Thran Dynamo.Types = Artifact
+? Bot1.Battlefield.Thran Dynamo.Power = (absent)
+? Bot1.Battlefield.Thran Dynamo.Keywords = (absent)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand = Island
+Bot1.Battlefield.Thran Dynamo.Types = Artifact

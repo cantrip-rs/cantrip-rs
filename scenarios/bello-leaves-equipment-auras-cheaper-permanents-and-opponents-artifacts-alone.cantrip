@@ -1,0 +1,111 @@
+# Bello, Bard of the Brambles: the set it affects, word by word (CR 613.1d). Affected on Bot1's turn: Melting, a non-Aura
+# enchantment of mana value 4 (an enchantment as well as the creature it becomes). Not affected: Mirrormind Crown (an
+# Equipment of mana value 4), Reach for the Sky (an Aura of mana value 4) and Bot2's Thran Dynamo (an artifact of mana value
+# 4 that Bot1 does not control, on either player's turn). A Memnite that blocks the Melting is dealt combat damage by a creature
+# and no card is drawn (a creature is not a player); Melting, indestructible, is not destroyed by it (CR 702.12b).
+# Unblocked, it draws (T5).
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mountain
+Bello, Bard of the Brambles
+Melting
+Mirrormind Crown
+Reach for the Sky
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Thran Dynamo
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Melting.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Melting.Types = Enchantment; Creature
+? Bot1.Battlefield.Melting.Subtypes = Elemental
+? Bot1.Battlefield.Melting.Power = 4
+? Bot1.Battlefield.Melting.Toughness = 4
+? Bot1.Battlefield.Melting.Keywords = Haste; Indestructible
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Thran Dynamo.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Thran Dynamo.Types = Artifact
+? Bot2.Battlefield.Thran Dynamo.Power = (absent)
+? Bot1.Battlefield.Melting.Types = Enchantment
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mirrormind Crown.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirrormind Crown.Types = Artifact
+? Bot1.Battlefield.Mirrormind Crown.Power = (absent)
+? Bot2.Battlefield.Thran Dynamo.Types = Artifact
+? Bot2.Battlefield.Thran Dynamo.Power = (absent)
+Bot1.Attack(Melting > Bot2)
+Bot2.Block(Memnite > Melting)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Hand =
+? Bot2.Graveyard = Memnite; Black Lotus
+? Bot1.Battlefield.Melting.Damage = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reach for the Sky.Cast(Bello, Bard of the Brambles)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Reach for the Sky.Types = Enchantment
+? Bot1.Battlefield.Reach for the Sky.Power = (absent)
+Bot1.Attack(Melting > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 1

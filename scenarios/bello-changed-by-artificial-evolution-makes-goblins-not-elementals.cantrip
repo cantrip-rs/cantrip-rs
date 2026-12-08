@@ -1,0 +1,55 @@
+# Bello, Bard of the Brambles names a creature type, Elemental, that a text-changing effect changes (CR 612.1): Artificial Evolution
+# replaces Elemental with Goblin in Bello's text, so the Thran Dynamo it makes a creature is a Goblin, not an Elemental, creature
+# (CR 205.1b: it keeps its other types). On T1, the turn it came under Bot1's control, the Dynamo as a creature taps for mana only
+# because Bello gives it haste (CR 302.6).
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mountain
+Bello, Bard of the Brambles
+Thran Dynamo
+Artificial Evolution
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thran Dynamo.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thran Dynamo.Subtypes = Elemental
+Bot1.Battlefield.Thran Dynamo.Activate
+? Turn = 1
+? Bot1.Mana = {C}{C}{C}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bello, Bard of the Brambles)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Thran Dynamo.Types = Artifact; Creature
+? Bot1.Battlefield.Thran Dynamo.Subtypes = Goblin
+? Bot1.Battlefield.Thran Dynamo.Power = 4
+
+[Expect]
+Bot1.Battlefield.Thran Dynamo.Subtypes = Goblin

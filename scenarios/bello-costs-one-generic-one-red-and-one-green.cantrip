@@ -1,0 +1,72 @@
+# Bello, Bard of the Brambles costs {1}{R}{G}, each part owed on its own (CR 202.1, 601.2h). Bot1 on T1 holds blue, black and green
+# mana but no red (Mox Ruby is still in its library): refused. On T3 it has red and green but no third mana (the other Moxen
+# were tapped in the upkeep, their mana gone): refused. On T5 red, green and one blue pay it exactly. Bot2 on T2 holds red, blue
+# and black but no green (Mox Emerald is in its hand): refused (its own Bello, a different player's).
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Bello, Bard of the Brambles
+Island x3
+Mox Ruby
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Bello, Bard of the Brambles
+Mox Emerald
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {U}{B}{G}
+! Bot1.Hand.Bello, Bard of the Brambles.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+? Bot2.Mana = {U}{B}{R}
+! Bot2.Hand.Bello, Bard of the Brambles.Cast(Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {R}{G}
+! Bot1.Hand.Bello, Bard of the Brambles.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bello, Bard of the Brambles.ManaValue = 3
+? Bot1.Battlefield.Bello, Bard of the Brambles.Colors = Green; Red
+? Bot1.Battlefield.Bello, Bard of the Brambles.Supertypes = Legendary
+? Bot1.Battlefield.Bello, Bard of the Brambles.Types = Creature
+? Bot1.Battlefield.Bello, Bard of the Brambles.Subtypes = Bard; Raccoon
+? Bot1.Battlefield.Bello, Bard of the Brambles.Power = 3
+? Bot1.Battlefield.Bello, Bard of the Brambles.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Bello, Bard of the Brambles.Keywords = (absent)

@@ -1,0 +1,66 @@
+# Bello, Bard of the Brambles reads the types the layers give (CR 613.1d): Mycosynth Lattice, later than Bello, makes every
+# permanent an artifact in layer 4, which changes what Bello's layer-4 effect applies to, so Bello's depends on it and applies
+# after it whatever the timestamps (CR 613.8a-b). The Lattice (an artifact of mana value 6) is a 4/4 creature at once; Hill Giant,
+# a creature of mana value 4 printed with no artifact type, is an artifact and so a 4/4 Elemental with haste and indestructible
+# on Bot1's turn (T5), and a plain 3/3 again on Bot2's (T6).
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Mountain
+Bello, Bard of the Brambles
+Mycosynth Lattice
+Mox Sapphire
+Hill Giant
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bello, Bard of the Brambles.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mycosynth Lattice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mycosynth Lattice.Types = Artifact; Creature
+? Bot1.Battlefield.Mycosynth Lattice.Power = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Types = Creature; Artifact
+? Bot1.Battlefield.Hill Giant.Subtypes = Elemental; Giant
+? Bot1.Battlefield.Hill Giant.Power = 4
+? Bot1.Battlefield.Hill Giant.Toughness = 4
+? Bot1.Battlefield.Hill Giant.Keywords = Haste; Indestructible
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Hill Giant.Power = 3
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
