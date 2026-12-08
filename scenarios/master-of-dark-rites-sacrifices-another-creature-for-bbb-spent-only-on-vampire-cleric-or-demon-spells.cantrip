@@ -1,0 +1,83 @@
+# Master of Dark Rites: "{T}, Sacrifice another creature: Add {B}{B}{B}. Spend this mana only to cast Vampire, Cleric, and/or Demon spells."
+# Turn 1 a Mox Ruby's red alone cannot pay its {B}; a Swamp does, leaving the red (CR 202.1a). Turn 3 it is the only creature, so the
+# ability is not offered (its cost names another creature, and an unpayable cost can't be paid, CR 601.2h); with a Memnite it is, the pool is exactly {B}{B}{B}
+# (CR 106.6) and Dark Ritual, which is none of the three, cannot be paid with it while Child of Night, a Vampire, is, leaving {B}.
+# Turn 5 Cabal Evangel (a Cleric) and turn 7 Demon Wall (an artifact Demon) are cast the same way.
+
+[Bot1 Deck]
+Master of Dark Rites
+Swamp
+Mox Ruby
+Memnite
+Memnite
+Memnite
+Dark Ritual
+Child of Night
+Cabal Evangel
+Demon Wall
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Master of Dark Rites.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Master of Dark Rites.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Master of Dark Rites.Types = Creature
+? Bot1.Battlefield.Master of Dark Rites.Subtypes = Cleric; Vampire
+? Bot1.Battlefield.Master of Dark Rites.Supertypes = (absent)
+? Bot1.Battlefield.Master of Dark Rites.Power = 1
+? Bot1.Battlefield.Master of Dark Rites.Toughness = 1
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Master of Dark Rites.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Master of Dark Rites.Activate
+? Bot1.Mana = {B}{B}{B} (ClericOrDemonOrVampireSpells)
+? Bot1.Battlefield.Master of Dark Rites.Tapped = true
+? Bot1.Graveyard = Memnite
+! Bot1.Hand.Dark Ritual.Cast(Mana: short)
+Bot1.Hand.Child of Night.Cast
+? Bot1.Mana = {B} (ClericOrDemonOrVampireSpells)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Child of Night.Subtypes = Vampire
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Master of Dark Rites.Activate(Sacrifice: Memnite)
+? Bot1.Mana = {B}{B}{B} (ClericOrDemonOrVampireSpells)
+Bot1.Hand.Cabal Evangel.Cast
+? Bot1.Mana = {B} (ClericOrDemonOrVampireSpells)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cabal Evangel.Subtypes = Cleric; Human
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Master of Dark Rites.Activate(Sacrifice: Memnite)
+? Bot1.Mana = {B}{B}{B} (ClericOrDemonOrVampireSpells)
+Bot1.Hand.Demon Wall.Cast
+? Bot1.Mana = {B} (ClericOrDemonOrVampireSpells)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Demon Wall.Subtypes = Demon; Wall
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Memnite; Memnite; Memnite
+Bot1.Battlefield = Cabal Evangel; Child of Night; Demon Wall; Master of Dark Rites; Mox Ruby; Swamp

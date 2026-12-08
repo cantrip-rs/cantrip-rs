@@ -1,0 +1,72 @@
+# Master of Dark Rites' "Vampire" is a word of its text (CR 612.2), read as its mana is added (CR 106.6): Artificial Evolution
+# changes Vampire to Zombie on it, and its {B}{B}{B} is then for Cleric, Demon or Zombie spells - Child of Night, a Vampire,
+# can't be cast with it, Walking Corpse, a Zombie, is. Turn 1 its tap ability is not offered the turn it came under its
+# controller's control, though a Memnite is there to sacrifice (CR 302.6). Turn 5 the mana casts Order of the Ebon Hand, a
+# Cleric, but cannot pay for that Cleric's ability: the mana is for casting spells, never for activating abilities (CR 106.6).
+
+[Bot1 Deck]
+Master of Dark Rites
+Swamp
+Mox Sapphire
+Memnite
+Memnite
+Artificial Evolution
+Child of Night
+Walking Corpse
+Order of the Ebon Hand
+Swamp x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Master of Dark Rites.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Master of Dark Rites.Activate
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Master of Dark Rites)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Zombie)
+? Bot1.Battlefield.Master of Dark Rites.Subtypes = Cleric; Zombie
+Bot1.Battlefield.Master of Dark Rites.Activate(Sacrifice: Memnite)
+? Bot1.Mana = {B}{B}{B} (ClericOrDemonOrZombieSpells)
+! Bot1.Hand.Child of Night.Cast(Mana: short)
+Bot1.Hand.Walking Corpse.Cast
+? Bot1.Mana = {B} (ClericOrDemonOrZombieSpells)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Subtypes = Zombie
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Swamp.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Master of Dark Rites.Activate(Sacrifice: Memnite)
+? Bot1.Mana = {B}{B}{B} (ClericOrDemonOrZombieSpells)
+Bot1.Hand.Order of the Ebon Hand.Cast
+? Bot1.Mana = {B} (ClericOrDemonOrZombieSpells)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Order of the Ebon Hand.Subtypes = Cleric; Knight
+! Bot1.Battlefield.Order of the Ebon Hand.Activate(Ability: gains first strike; Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Hand = Child of Night
+Bot1.Graveyard = Memnite; Memnite; Artificial Evolution
+Bot1.Battlefield = Master of Dark Rites; Mox Sapphire; Order of the Ebon Hand; Swamp; Walking Corpse

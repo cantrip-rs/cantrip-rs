@@ -1,0 +1,60 @@
+# Master of Dark Rites under another player's control: "you" is its controller. Bot2 takes it with Act of Treason on turn 6 (it has haste)
+# and sacrifices its own Memnite, not Bot1's (CR 701.21a: a player sacrifices only permanents they control); the {B}{B}{B} is Bot2's and
+# pays for its Child of Night, a Vampire (CR 106.6).
+
+[Bot1 Deck]
+Master of Dark Rites
+Swamp
+Memnite
+Swamp x17
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Act of Treason
+Memnite
+Child of Night
+Mountain
+Mountain x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Master of Dark Rites.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Master of Dark Rites)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Master of Dark Rites.Activate
+? Bot2.Mana = {B}{B}{B} (ClericOrDemonOrVampireSpells)
+? Bot2.Graveyard = Memnite; Act of Treason
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Hand.Child of Night.Cast
+? Bot2.Mana = {B} (ClericOrDemonOrVampireSpells)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Child of Night.Subtypes = Vampire
+
+[Expect]
+Turn = 6
+Bot1.Graveyard =
+Bot1.Battlefield = Memnite; Swamp
+Bot2.Battlefield = Child of Night; Master of Dark Rites; Mountain; Mountain; Mountain
+Bot2.Graveyard = Memnite; Act of Treason

@@ -1,0 +1,8 @@
+{
+  "name": "Master of Dark Rites",
+  "manaCost": "{B}",
+  "type": "Creature — Vampire Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Sacrifice another creature: Add {B}{B}{B}. Spend this mana only to cast Vampire, Cleric, and/or Demon spells."
+}
