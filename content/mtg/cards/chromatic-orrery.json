@@ -1,0 +1,6 @@
+{
+  "name": "Chromatic Orrery",
+  "manaCost": "{7}",
+  "type": "Legendary Artifact",
+  "oracleText": "You may spend mana as though it were mana of any color.\n{T}: Add {C}{C}{C}{C}{C}.\n{5}, {T}: Draw a card for each color among permanents you control."
+}

@@ -1,0 +1,83 @@
+# Chromatic Orrery: spending mana as though it were mana of any color (CR 609.4b) does not change what mana was spent, and the
+# colors it counts are those the layers give (CR 105.2, 613.1e).
+# - Turn 3: Orrery's {C}{C}{C}{C}{C} pays Painful Truths ({2}{B}): the black is paid with colorless mana, so no color of mana was spent
+#   (X = 0): it draws nothing and loses no life (Bot1's hand and life are unchanged).
+# - Turn 5: with {C}{C} Painter's Servant ({2}) is cast, naming blue: every permanent, Orrery included, is blue.
+# - Turn 7: the ability, paid with four Moxen and a Plains, draws exactly one card: blue is the only color among Bot1's permanents.
+
+[Bot1 Deck]
+Chromatic Orrery
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Painter's Servant
+Painful Truths
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chromatic Orrery.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chromatic Orrery.Activate(Ability: Add)
+Bot1.Hand.Painful Truths.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}{C}
+? Bot1.Life = 20
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Chromatic Orrery.Activate(Ability: Add)
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Colors(Blue)
+? Bot1.Mana = {C}{C}{C}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chromatic Orrery.Colors = Blue
+? Bot1.Battlefield.Mox Pearl.Colors = Blue
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Chromatic Orrery.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+
+[Expect]
+Turn = 7
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Painter's Servant.Colors = Blue

@@ -1,0 +1,99 @@
+# Chromatic Orrery {7}, Legendary Artifact: "You may spend mana as though it were mana of any color. {T}: Add {C}{C}{C}{C}{C}." (CR 609.4b).
+# - Turn 1: Black Lotus (WWW) and Mox Pearl, Sapphire, Jet, Ruby pay exactly its {7}: the pool is empty after the cast, the type line is checked.
+# - Turn 2: Bot2 has white mana from its Mox Pearl and still cannot cast Lightning Bolt ({R}): the permission is its controller's alone.
+# - Turn 3: Orrery taps for exactly {C}x5. Figure of Destiny ({R/W}) is cast with one, its {R/W} and {R/W}{R/W}{R/W} abilities are paid with
+#   four more (a spell's and an activation's colored symbols), so the pool is empty. The four Moxen's coloured mana then cannot cast Glaring
+#   Fleshraker ({2}{C}): it makes colorless mana pay colors, never colored mana pay {C}. Orrery, tapped, is no source of {C} then.
+# - Turn 5: Mox Sapphire's {U} casts Llanowar Elves ({G}): the permission covers mana from any source, not only Orrery's. Then the
+#   untapped Orrery's {C}{C}{C}{C}{C} casts Fleshraker (the positive control of the refusal) and leaves {C}{C}.
+
+[Bot1 Deck]
+Chromatic Orrery
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Glaring Fleshraker
+Figure of Destiny
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chromatic Orrery.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Chromatic Orrery.Types = Artifact
+? Bot1.Battlefield.Chromatic Orrery.Supertypes = Legendary
+? Bot1.Battlefield.Chromatic Orrery.Subtypes = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+? Bot2.Mana = {W}
+! Bot2.Hand.Lightning Bolt.Cast(Bot1; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chromatic Orrery.Activate
+? Bot1.Mana = {C}{C}{C}{C}{C}
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Figure of Destiny.Activate(Ability: Kithkin Spirit with)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Figure of Destiny.Activate(Ability: Warrior with)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Figure of Destiny.Power = 4
+? Bot1.Mana =
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{U}{B}{R}
+! Bot1.Hand.Glaring Fleshraker.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {U}
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Colors = Green
+Bot1.Battlefield.Chromatic Orrery.Activate
+Bot1.Hand.Glaring Fleshraker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Glaring Fleshraker.Types = Creature
+Bot1.Life = 20

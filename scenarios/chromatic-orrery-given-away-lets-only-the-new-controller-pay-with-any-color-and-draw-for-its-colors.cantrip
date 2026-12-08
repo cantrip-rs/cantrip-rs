@@ -1,0 +1,113 @@
+# Chromatic Orrery under another player's control: "You may spend mana as though it were mana of any color" and "permanents you
+# control" are the controller's, not the owner's (CR 109.5).
+# - Turn 3: Bot1 taps Orrery, casts Figure of Destiny ({R/W}) and Harmless Offering ({2}{R}) with its {C}{C}{C}{C}{C}, giving Orrery to Bot2.
+# - Turn 4: Bot2 taps the Orrery it now controls and casts Llanowar Elves ({G}) with its colorless mana.
+# - Turn 5: Bot1's four Moxen leave it with {W}{U}{B}{R} and no Orrery: it cannot cast its own Llanowar Elves ({G}), the grant gone at once.
+# - Turn 6: Bot2's Orrery ability, paid with its five Moxen, draws one card: its green Elves (one color), not the owner Bot1's red and white Figure (two).
+
+[Bot1 Deck]
+Chromatic Orrery
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Figure of Destiny
+Harmless Offering
+Llanowar Elves
+Plains x12
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chromatic Orrery.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Chromatic Orrery.Activate
+? Bot1.Mana = {C}{C}{C}{C}{C}
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Chromatic Orrery)
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Chromatic Orrery.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Battlefield.Chromatic Orrery.Activate(Ability: Add)
+? Bot2.Mana = {C}{C}{C}{C}{C}
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {C}{C}{C}{C}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{U}{B}{R}
+! Bot1.Hand.Llanowar Elves.Cast(Mana: short)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+? Bot2.Hand.Count = 4
+Bot2.Battlefield.Chromatic Orrery.Activate(Ability: Draw)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 5
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Figure of Destiny.Colors = Red; White
+Bot2.Battlefield.Chromatic Orrery.Tapped = true
+Bot2.Hand.Count = 5

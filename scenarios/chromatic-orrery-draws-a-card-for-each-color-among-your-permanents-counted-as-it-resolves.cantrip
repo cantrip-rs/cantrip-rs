@@ -1,0 +1,118 @@
+# Chromatic Orrery: "{5}, {T}: Draw a card for each color among permanents you control." (CR 105.2). Colorless artifacts count for
+# nothing, a hybrid permanent counts both its colors, an opponent's permanents do not count, and the count is taken as the ability
+# resolves (CR 608.2h).
+# - Turn 1: Orrery is cast from Black Lotus (WWW) and four Moxen.
+# - Turn 3: Bot2 controls Llanowar Elves (green), Bot1 only colorless permanents. With four of the {5} in the pool the ability is
+#   refused; with the fifth it is paid exactly (the pool empty) and draws nothing: Bot1's hand is the same, the Elves being Bot2's.
+# - Turn 5: Figure of Destiny ({R/W}, red and white) is cast and the ability draws two cards - its two colors, not one card for the
+#   one permanent and not three with Bot2's green.
+# - Turn 7: the ability is activated with Figure on the battlefield, and Bot2 destroys Figure in response with Lightning Bolt: it
+#   resolves with no colored permanent and draws nothing.
+
+[Bot1 Deck]
+Chromatic Orrery
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Figure of Destiny
+Plains x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Llanowar Elves
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Chromatic Orrery.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{U}{B}{R}
+! Bot1.Battlefield.Chromatic Orrery.Activate(Ability: Draw; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Chromatic Orrery.Activate(Ability: Draw)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Chromatic Orrery.Activate(Ability: Draw)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Chromatic Orrery.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Figure of Destiny)
+? Stack = Lightning Bolt; Chromatic Orrery
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Figure of Destiny = (absent)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 7
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Chromatic Orrery.Tapped = true
+Bot2.Battlefield.Llanowar Elves.Colors = Green
