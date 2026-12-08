@@ -1,0 +1,31 @@
+# Cleansing Nova's first mode with no creature on the battlefield still resolves and goes to the graveyard (CR 608.2n): the
+# artifacts on the table (Bot1's Moxen) are not creatures and stay. Cast on turn 1 with Lotus, Pearl and Sapphire.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Cleansing Nova
+Plains x14
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cleansing Nova.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Cleansing Nova; Black Lotus
+Bot1.Battlefield = Mox Pearl; Mox Sapphire

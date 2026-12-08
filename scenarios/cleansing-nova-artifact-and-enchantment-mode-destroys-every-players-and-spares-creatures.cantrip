@@ -1,0 +1,70 @@
+# Cleansing Nova's second mode, "Destroy all artifacts and enchantments", is one simultaneous destruction of every player's
+# artifacts, enchantments and permanents that are one and another type too (CR 701.8a): Bot1's Flood (enchantment), Mox Pearl
+# and Mox Sapphire (artifacts) and Ornithopter (an artifact creature); Bot2's Concordant Crossroads (enchantment), Mox Emerald
+# and Mox Ruby (artifacts) and Ancient Den (an artifact land). Permanents that are neither stay: Bot1's Isamaru (a creature)
+# and Plains (a land). Bot2's Darksteel Myr, an artifact creature, survives for being indestructible (CR 702.12b), and Bot2's
+# Fang of Shigeki, an enchantment creature, for the regeneration shield Death Ward gave it in response (CR 701.19a): the spell
+# says nothing against regeneration, so it is tapped and still on the battlefield.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Cleansing Nova
+Isamaru, Hound of Konda
+Ornithopter
+Flood
+Plains x12
+
+[Bot2 Deck]
+Ancient Den
+Mox Emerald
+Mox Ruby
+Black Lotus
+Fang of Shigeki
+Darksteel Myr
+Concordant Crossroads
+Death Ward
+Forest x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ancient Den.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Fang of Shigeki.Cast
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cleansing Nova.Cast
+Bot1.Modes(2)
+? Bot1.Mana =
+Bot2.Battlefield.Ancient Den.Activate
+Bot2.Hand.Death Ward.Cast(Bot2.Battlefield.Fang of Shigeki)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield = Isamaru, Hound of Konda; Plains
+Bot2.Graveyard.Count = 6
+Bot2.Battlefield = Darksteel Myr; Fang of Shigeki
+Bot2.Battlefield.Fang of Shigeki.Tapped = true

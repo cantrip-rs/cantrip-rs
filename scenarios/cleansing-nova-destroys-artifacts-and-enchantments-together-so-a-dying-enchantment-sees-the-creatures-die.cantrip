@@ -1,0 +1,49 @@
+# Cleansing Nova's second mode destroys every artifact and enchantment in one event (CR 701.8a), so Bot1's Ashes of the
+# Abhorrent, an enchantment destroyed with them, still sees Bot1's Ornithopter and Bot2's Memnite (artifact creatures) die:
+# a leaves-the-battlefield ability looks back in time (CR 603.10a), and it triggers once for each, Bot1 gaining 2 life. Had
+# the permanents been destroyed one at a time, Ashes (before Ornithopter on the battlefield) would have left first and seen
+# neither.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Ashes of the Abhorrent
+Ornithopter
+Cleansing Nova
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ashes of the Abhorrent.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cleansing Nova.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Ashes of the Abhorrent; Ashes of the Abhorrent)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot1.Battlefield.Count = 0
+Bot2.Graveyard = Memnite

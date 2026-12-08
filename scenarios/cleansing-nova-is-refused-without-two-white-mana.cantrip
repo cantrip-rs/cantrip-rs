@@ -1,0 +1,24 @@
+# Cleansing Nova costs {3}{W}{W}: with five mana in the pool but only one of it white (Black Lotus for blue, Mox Sapphire
+# for blue, Mox Pearl for white), the cast is refused for want of the second white mana (CR 601.2h).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Cleansing Nova
+Plains x14
+
+[Bot2 Deck]
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = {W}{U}{U}{U}{U}
+! Bot1.Hand.Cleansing Nova.Cast(Mana: short)

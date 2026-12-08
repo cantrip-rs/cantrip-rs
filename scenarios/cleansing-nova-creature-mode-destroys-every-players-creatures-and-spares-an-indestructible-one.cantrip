@@ -1,0 +1,76 @@
+# Cleansing Nova's first mode, "Destroy all creatures", is one simultaneous destruction of every player's creatures (CR 701.8a):
+# Bot1's Isamaru (a creature) and Ornithopter (an artifact creature) and Bot2's Norwood Ranger (a creature) and Fang of Shigeki
+# (an enchantment creature) are destroyed, while Bot2's Darksteel Myr (an artifact creature) is indestructible and survives
+# (CR 702.12b). Noncreature permanents of every type it could confuse with a creature stay: Bot1's Flood (enchantment) and Mox
+# Pearl (artifact), Bot2's Concordant Crossroads (enchantment), Mox Emerald (artifact) and Ancient Den (an artifact land).
+# Cost: {3}{W}{W}, paid exactly by Black Lotus (WWW), Mox Pearl and Mox Sapphire (the pool is empty after); refused with only
+# the Lotus untapped, and refused at instant timing (a Memnite on the stack) with the full cost payable.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Cleansing Nova
+Isamaru, Hound of Konda
+Ornithopter
+Flood
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Ancient Den
+Mox Emerald
+Mox Ruby
+Black Lotus
+Fang of Shigeki
+Norwood Ranger
+Darksteel Myr
+Concordant Crossroads
+Forest x12
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flood.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cleansing Nova.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ancient Den.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Ancient Den.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Fang of Shigeki.Cast
+Bot2.Hand.Norwood Ranger.Cast
+Bot2.Hand.Concordant Crossroads.Cast
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+! Bot1.Hand.Cleansing Nova.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cleansing Nova.Cast
+Bot1.Modes(1)
+? Bot1.Mana =
+? Stack.Cleansing Nova.ManaValue = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Cleansing Nova; Memnite; Isamaru, Hound of Konda; Ornithopter; Black Lotus
+Bot1.Battlefield = Flood; Mox Pearl; Mox Sapphire
+Bot2.Graveyard = Norwood Ranger; Fang of Shigeki; Black Lotus
+Bot2.Battlefield = Ancient Den; Concordant Crossroads; Darksteel Myr; Mox Emerald; Mox Ruby

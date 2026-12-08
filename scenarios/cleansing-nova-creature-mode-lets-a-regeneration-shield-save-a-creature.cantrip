@@ -1,0 +1,49 @@
+# Cleansing Nova destroys, it does not say "can't be regenerated": Bot2's Death Ward, cast in response, gives Isamaru a
+# regeneration shield (CR 701.19), so Isamaru is tapped and removed from combat but stays on the battlefield (CR 701.19a), while
+# Bot2's Memnite, with no shield, and Bot1's Ornithopter are destroyed in the same resolution.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Cleansing Nova
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Ancient Den
+Mox Pearl
+Isamaru, Hound of Konda
+Death Ward
+Memnite
+Plains x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ancient Den.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cleansing Nova.Cast
+Bot1.Modes(1)
+Bot2.Battlefield.Ancient Den.Activate
+Bot2.Hand.Death Ward.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Cleansing Nova; Ornithopter; Black Lotus
+Bot2.Graveyard = Memnite; Death Ward
+Bot2.Battlefield = Ancient Den; Isamaru, Hound of Konda; Mox Pearl
+Bot2.Battlefield.Isamaru, Hound of Konda.Tapped = true
