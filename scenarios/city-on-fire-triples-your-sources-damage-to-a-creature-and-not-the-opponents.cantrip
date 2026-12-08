@@ -1,0 +1,93 @@
+# City on Fire ({5}{R}{R}{R} enchantment, convoke CR 702.51): Bot1 casts it on turn 3 with Black Lotus for UUU, two Mox Rubies for
+# RR and all three Ornithopters tapped by convoke: refused for the third {R} (the Ornithopters are colourless and pay only
+# generic); with the third Mox Ruby and two Ornithopters it is paid exactly (pool empty after, the third Ornithopter untapped).
+# On turn 4 Bot2's Lightning Bolt deals Bot1 only 3 (20 to 17): not a source Bot1 controls (CR 614.1a). On turn 5 Bot1's
+# Lightning Bolt (a spell, not a creature) at Bot2's 0/4 Kraken Hatchling deals 9 and destroys it, though the printed 3 would
+# not (CR 614.1a, 120.3). On turn 7 hasty Fanatical Firebrand's 1 combat damage to Bot2 is tripled to 3 (20 to 17).
+
+[Bot1 Deck]
+City on Fire
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Ornithopter
+Ornithopter
+Ornithopter
+Lightning Bolt
+Fanatical Firebrand
+Island x12
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Kraken Hatchling
+Lightning Bolt
+Island x3
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Hand.City on Fire.Cast(Convoke: Ornithopter#1, Ornithopter#2, Ornithopter#3; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.City on Fire.Cast(Convoke: Ornithopter#1, Ornithopter#2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.City on Fire.Types = Enchantment
+? Bot1.Battlefield.City on Fire.Subtypes = (absent)
+? Bot1.Battlefield.City on Fire.Supertypes = (absent)
+? Bot1.Battlefield.City on Fire.Power = (absent)
+? Bot1.Battlefield.Ornithopter#3.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Fanatical Firebrand > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 17
+Bot2.Battlefield.Kraken Hatchling = (absent)
+Bot2.Graveyard = Kraken Hatchling; Lightning Bolt
+Bot1.Graveyard = Lightning Bolt; Black Lotus

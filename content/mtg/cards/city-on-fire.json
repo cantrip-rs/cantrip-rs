@@ -1,0 +1,7 @@
+{
+  "name": "City on Fire",
+  "manaCost": "{5}{R}{R}{R}",
+  "type": "Enchantment",
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nIf a source you control would deal damage to a permanent or player, it deals triple that damage instead.",
+  "convoke": true
+}
