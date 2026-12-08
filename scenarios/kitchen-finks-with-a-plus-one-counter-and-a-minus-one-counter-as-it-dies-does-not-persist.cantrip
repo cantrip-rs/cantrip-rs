@@ -1,0 +1,70 @@
+# Persist with both kinds of counters on the creature as it dies (CR 702.79a, 704.5q, 603.10a): "if it had no -1/-1 counters
+# on it" is asked of the creature as it last existed on the battlefield. Bot1's Kitchen Finks (3/2) has a +1/+1 counter from
+# Snakeskin Veil and attacks; Bot2 blocks with Scuzzback Scrapper (1/1 wither) and Warship Scout (2/1). In the one combat
+# damage event the Finks is dealt 1 as a -1/-1 counter (CR 702.80a) and 2 as damage, so with a +1/+1 and a -1/-1 counter on
+# it, toughness 2 and 2 damage marked, it is lethal damage (CR 704.5g) and the +1/+1 and -1/-1 pair is removed (CR 704.5q) in
+# the same state-based action check (CR 704.3). It dies with a -1/-1 counter on it, so persist does not trigger and it stays
+# in the graveyard. Were the pair removed first, the Finks would die with none and come back.
+# Bot1 gains 2 life once, from entering. Bot1: Plains, Sol Ring, Mox Pearl on turn 1, the Finks on turn 3, the Veil on turn 5.
+
+[Bot1 Deck]
+Plains
+Plains
+Sol Ring
+Mox Pearl
+Kitchen Finks
+Snakeskin Veil
+Forest
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Scuzzback Scrapper
+Warship Scout
+Island x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Scuzzback Scrapper.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Kitchen Finks.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Warship Scout.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Kitchen Finks)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kitchen Finks.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Kitchen Finks.Counters.MinusOneMinusOne = (absent)
+? Bot1.Battlefield.Kitchen Finks.Power = 4
+? Bot1.Battlefield.Kitchen Finks.Toughness = 3
+Bot1.Attack(Kitchen Finks > Bot2)
+Bot2.Block(Scuzzback Scrapper > Kitchen Finks; Warship Scout > Kitchen Finks)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Kitchen Finks = (absent)
+? Bot1.Graveyard = Kitchen Finks; Snakeskin Veil
+? Bot2.Graveyard = Warship Scout; Scuzzback Scrapper
+? Bot1.Life = 22
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Kitchen Finks = (absent)
+Bot1.Graveyard = Kitchen Finks; Snakeskin Veil
+LeftBattlefield.Count = 3
