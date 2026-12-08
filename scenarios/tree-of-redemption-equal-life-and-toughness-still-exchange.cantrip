@@ -1,0 +1,44 @@
+# Life 16 and toughness 16 (13, +3 from Giant Growth) are equal: each becomes the other's previous value, so the life
+# total does not change, but the exchange still happens (CR 701.12g: no exception for equal values, as CR 701.12b makes
+# one for control): the continuous effect setting the toughness to 16 is created (CR 613.4b) and Giant Growth's +3
+# applies after it (CR 613.4c), 19 this turn - not 16, as skipping an exchange of equal values would leave it - and 16
+# once Giant Growth wears off on turn 4.
+
+[Life]
+Bot1: 16
+
+[Bot1 Deck]
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Tree of Redemption)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tree of Redemption.Toughness = 16
+Bot1.Battlefield.Tree of Redemption.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Tree of Redemption.Tapped = true
+? Bot1.Life = 16
+? Bot1.Battlefield.Tree of Redemption.Toughness = 19
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Tree of Redemption.Toughness = 16

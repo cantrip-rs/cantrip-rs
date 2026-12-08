@@ -1,0 +1,35 @@
+# Bot1 begins with Leyline of Punishment ("players can't gain life", CR 119.7). Life 5 against toughness 13: Bot1 would
+# have to gain 8, so the entire exchange can't be completed and no part of it occurs (CR 701.12a, 701.12c, 701.12g):
+# the toughness stays 13 instead of becoming 5.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Leyline of Punishment
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tree of Redemption.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Tree of Redemption.Tapped = true
+
+[Expect]
+Bot1.Life = 5
+Bot1.Battlefield.Tree of Redemption.Toughness = 13

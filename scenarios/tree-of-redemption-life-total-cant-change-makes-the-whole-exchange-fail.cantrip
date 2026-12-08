@@ -1,0 +1,50 @@
+# Life 20 against toughness 13: Bot1 would have to lose 7. Bot1 casts Platinum Emperion on turn 3 ("your life total can't
+# change", CR 119.7-8), then activates Tree: the entire exchange can't be completed and no part of it occurs (CR 701.12a,
+# 701.12c): the life stays 20 and the toughness stays 13 instead of becoming 20.
+
+[Bot1 Deck]
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Platinum Emperion
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Platinum Emperion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tree of Redemption.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Tree of Redemption.Tapped = true
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Tree of Redemption.Toughness = 13

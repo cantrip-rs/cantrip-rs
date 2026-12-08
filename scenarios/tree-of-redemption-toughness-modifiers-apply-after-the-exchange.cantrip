@@ -1,0 +1,42 @@
+# Ruling 2018-03-16: the toughness read is the one it has as the ability resolves, Giant Growth's +3 included (16), and
+# the new toughness (the former life total, 7) is set first and modified after (CR 613.4b-c): 7 + 3 = 10 until end of
+# turn, 7 when Giant Growth wears off on turn 4. Bot1 gains 9 to 16 life.
+
+[Life]
+Bot1: 7
+
+[Bot1 Deck]
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Tree of Redemption)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tree of Redemption.Toughness = 16
+Bot1.Battlefield.Tree of Redemption.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+? Bot1.Battlefield.Tree of Redemption.Toughness = 10
+? Bot1.Battlefield.Tree of Redemption.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Tree of Redemption.Toughness = 7
+Bot1.Battlefield.Tree of Redemption.Power = 0

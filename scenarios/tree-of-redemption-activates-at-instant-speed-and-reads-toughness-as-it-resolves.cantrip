@@ -1,0 +1,42 @@
+# Bot1 activates in Bot2's upkeep (instant speed; Tree has been Bot1's since turn 1, so it is no longer summoning sick) at
+# toughness 13, life 7. Bot2 responds with Stab (-2/-2 until end of turn): the toughness is read as the ability resolves,
+# 11 (CR 701.12g, 608.2h), so Bot1 gains 4 to 11 life, and the toughness is set to 7 with Stab's -2 applied after: 5.
+
+[Life]
+Bot1: 7
+
+[Bot1 Deck]
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Stab
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Tree of Redemption.Activate
+? Stack.Count = 1
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Stab.Cast(Bot1.Battlefield.Tree of Redemption)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Tree of Redemption.Toughness = 11
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 11
+
+[Expect]
+Bot1.Life = 11
+Bot1.Battlefield.Tree of Redemption.Toughness = 5

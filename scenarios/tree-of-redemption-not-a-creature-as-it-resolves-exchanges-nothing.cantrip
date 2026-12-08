@@ -1,0 +1,53 @@
+# Bot1 activates Tree of Redemption ({T}, paid); Bot2 (Leyline of Anticipation gives its Aura flash) casts Imprisoned in
+# the Moon on it in response, so it is a land and no creature as the ability resolves. A noncreature permanent has no
+# toughness (CR 208.3), so there is no value to exchange and the exchange can't be completed (CR 701.12a): Bot1's life stays
+# 5 (not 0), the ability's cost is still paid (Tree stays tapped), and it is a land with no toughness at all.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Leyline of Anticipation
+Imprisoned in the Moon
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x24
+
+[Actions]
+Bot2.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tree of Redemption.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Imprisoned in the Moon.Cast(Bot1.Battlefield.Tree of Redemption)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Tree of Redemption.Tapped = true
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 5
+Bot1.Battlefield.Tree of Redemption.Tapped = true
+Bot1.Battlefield.Tree of Redemption.Types = Land
+Bot1.Battlefield.Tree of Redemption.Toughness = (absent)

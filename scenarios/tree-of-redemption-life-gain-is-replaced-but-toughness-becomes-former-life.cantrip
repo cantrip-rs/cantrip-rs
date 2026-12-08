@@ -1,0 +1,47 @@
+# Boon Reflection doubles the life gain (CR 701.12g, 614.1a): life 5 gains 8 doubled to 16, so Bot1 ends at 21, while the
+# toughness becomes the former life total, 5 (not 21): the exchange sets it from the previous values.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Boon Reflection
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Boon Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tree of Redemption.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Tree of Redemption.Toughness = 5

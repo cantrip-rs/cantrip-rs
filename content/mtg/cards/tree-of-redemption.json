@@ -1,0 +1,11 @@
+{
+  "name": "Tree of Redemption",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Plant",
+  "power": 0,
+  "toughness": 13,
+  "oracleText": "Defender\n{T}: Exchange your life total with this creature's toughness.",
+  "keywords": [
+    "Defender"
+  ]
+}

@@ -1,0 +1,42 @@
+# Ruling 2018-03-16: if Tree isn't on the battlefield when the ability resolves, the exchange can't happen (CR 701.12a).
+# Bot1 (life 5) activates on turn 3 and Bot2 destroys Tree with Terror in response: Bot1's life stays 5, not 13.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Terror
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tree of Redemption.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Tree of Redemption)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 5
+Bot1.Graveyard = Tree of Redemption; Black Lotus
+Stack.Count = 0

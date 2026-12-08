@@ -1,0 +1,51 @@
+# Bot1 activates Tree of Redemption ({T}, paid) and phases it out with Clever Concealment in response. A phased-out
+# permanent is treated as though it does not exist (CR 702.26b): its toughness can't be set, so the exchange can't be
+# completed (CR 701.12a). Bot1's life stays 5 as the ability resolves, and after Tree phases back in on Bot1's next turn
+# its toughness is still the printed 13 (no exchange happened) and it is untapped again.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Black Lotus
+Clever Concealment
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tree of Redemption.Activate
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Clever Concealment.Cast
+Bot1.Target(Bot1.Battlefield.Tree of Redemption)
+? Stack = Clever Concealment; Tree of Redemption
+Bot1.Pass
+Bot2.Pass
+? Bot1.PhasedOut = Tree of Redemption
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 5
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 5
+Bot1.Battlefield.Tree of Redemption.Toughness = 13
+Bot1.Battlefield.Tree of Redemption.Tapped = false

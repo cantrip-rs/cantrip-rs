@@ -1,0 +1,43 @@
+# "Your life total" is the controller's: Bot2 steals Tree with Act of Treason on turn 4 (it untaps and gains haste, so it
+# can tap) and activates it with life 20 against toughness 13: Bot2 loses 7 to 13 and the toughness becomes 20, while
+# Bot1 (the owner) stays at 20.
+
+[Bot1 Deck]
+Tree of Redemption
+Black Lotus
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Act of Treason
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tree of Redemption.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Tree of Redemption)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Tree of Redemption.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot1.Life = 20
+Bot2.Battlefield.Tree of Redemption.Toughness = 20
