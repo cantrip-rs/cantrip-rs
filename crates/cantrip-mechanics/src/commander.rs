@@ -19,6 +19,17 @@ pub fn you_control_your_commander(q: &dyn Query, asker: &Asker) -> bool {
     q.permanents_of(asker.controller).into_iter().any(|id| q.obj(id).commander && q.obj(id).owner == asker.controller)
 }
 
+/// "If you control a commander" (CR 903.3d): a permanent on the battlefield that is a commander, under your control -
+/// whoever owns it (the Fierce Guardianship and Will of the Mardu rulings). A commander in the command zone is no
+/// permanent, one phased out is treated as though it doesn't exist (CR 702.26b), a copy of one is no
+/// commander (CR 903.3's example), and a merged permanent with a commander among its components is one (CR 903.3c), as
+/// `Obj::commander` keeps it. Deflecting Swat, Fierce Guardianship, Deadly Rollick and Flawless Maneuver ask it for
+/// their free cast; Akroma's Will, Jeska's Will, Collective Override and Will of the Mardu as their modes are chosen
+/// (`ModalDef::up_to_if`, CR 601.2b, 700.2a).
+pub fn you_control_a_commander(q: &dyn Query, asker: &Asker) -> bool {
+    q.permanents_of(asker.controller).into_iter().any(|id| q.obj(id).commander)
+}
+
 pub const MANA: AbilityDef = mana_ability(
     TAP,
     add_any_color(1),

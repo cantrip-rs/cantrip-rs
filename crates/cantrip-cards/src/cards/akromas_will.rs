@@ -1,13 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{commander, effects};
 use cantrip_oracle as oracle;
-
-/// "If you control a commander as you cast this spell" (CR 903.3d, 601.2b, 700.2a): a permanent on the battlefield that is a
-/// commander, under the caster's control - whoever owns it. A commander in the command zone is not controlled, and a copy
-/// of one is no commander (CR 707.2); `permanents_of` is the battlefield alone. Read once, as the modes are chosen.
-fn controls_a_commander(q: &dyn Query, asker: &Asker) -> bool {
-    q.permanents_of(asker.controller).into_iter().any(|id| q.obj(id).commander)
-}
 
 /// "Creatures you control gain lifelink, indestructible, and protection from each color until end of turn." (CR 611.2c,
 /// 702.15, 702.12, 702.16): one instruction on the creatures the caster controls as the mode resolves, no creature that
@@ -34,7 +27,7 @@ static MODAL: ModalDef = modes(&[
     ),
     mode(lifelink_indestructible_protection, "Creatures you control gain lifelink, indestructible, and protection from each color until end of turn."),
 ])
-.up_to_if(controls_a_commander, 2);
+.up_to_if(commander::you_control_a_commander, 2);
 
 pub static CARD: CardDef = CardDef {
     spell: Some(SpellDef::MODAL),
