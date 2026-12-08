@@ -1,0 +1,8 @@
+{
+  "name": "Soul's Attendant",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another creature enters, you may gain 1 life."
+}

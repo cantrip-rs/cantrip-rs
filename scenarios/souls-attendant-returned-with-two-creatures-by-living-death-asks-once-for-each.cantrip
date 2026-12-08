@@ -1,0 +1,76 @@
+# Soul's Attendant entering at the same time as other creatures: the ruling says its ability triggers for them (CR 603.6a), once per
+# creature (CR 603.2c), never for itself ("another"). Bot1 Entombs Soul's Attendant and Grizzly Bears on turn 1, Bot2 Entombs Llanowar
+# Elves on turn 2. On turn 3 Living Death returns all three in one event: two triggers go on the stack (not three), each asks "may":
+# the first resolved is Accepted (+1) and the second Declined (+0), so Bot1 ends at 21, not 20 or 22.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Entomb
+Entomb
+Living Death
+Black Lotus
+Ornithopter
+Soul's Attendant
+Grizzly Bears
+Swamp x10
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island
+Island
+Island
+Island
+Island
+Island
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Soul's Attendant)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Llanowar Elves)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Soul's Attendant; Soul's Attendant)
+? Stack.Count = 2
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Life = 21
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
+Bot1.Battlefield.Soul's Attendant.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Graveyard = Living Death; Ornithopter; Black Lotus; Entomb; Entomb

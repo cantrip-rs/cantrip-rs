@@ -1,0 +1,52 @@
+# Soul's Attendant: a triggered ability is controlled by the player who controlled its source when it triggered (CR 603.3a),
+# so "you" is that player even if the source changes hands before it resolves. Bot1's Ornithopter enters on turn 3 and triggers
+# Bot1's Attendant; in response Bot2's Ray of Command takes the Attendant. The trigger still asks Bot1, not the Attendant's
+# new controller Bot2: Bot1 accepts and gains 1, Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains
+Soul's Attendant
+Plains
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Ray of Command
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soul's Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Soul's Attendant)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Soul's Attendant.Types = Creature
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 20
+Bot2.Battlefield.Soul's Attendant.Tapped = false

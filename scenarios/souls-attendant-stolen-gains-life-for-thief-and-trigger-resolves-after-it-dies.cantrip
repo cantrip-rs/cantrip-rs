@@ -1,0 +1,55 @@
+# Soul's Attendant: the life is gained by the trigger's controller as it resolves (CR 119.3, 603.2). Bot2's Act of Treason takes Bot1's
+# Attendant on turn 2; Bot2's Ornithopter entering then triggers it for Bot2, and in response Bot2 Lightning Bolts the Attendant (it
+# dies, to Bot1's graveyard). The trigger on the stack still resolves (CR 113.7a) and asks Bot2, never Bot1: Bot2 accepts and gains
+# 1, Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Soul's Attendant
+Plains x25
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Act of Treason
+Ornithopter
+Lightning Bolt
+Island
+Island
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soul's Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Soul's Attendant)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Soul's Attendant.Types = Creature
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Life = 20
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Soul's Attendant)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Soul's Attendant
+? Stack.Count = 1
+Bot2.Accept
+
+[Expect]
+Bot2.Life = 21
+Bot1.Life = 20
+Stack.Count = 0

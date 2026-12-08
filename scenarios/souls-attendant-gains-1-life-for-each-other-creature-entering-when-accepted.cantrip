@@ -1,0 +1,96 @@
+# Soul's Attendant: "Whenever another creature enters, you may gain 1 life." Turn 1: Mox Ruby's {R} cannot pay {W} (refused), then
+# Plains pays it exactly and Attendant's own entering asks nothing ("another"). Turn 2: Bot2's Llanowar Elves (any player's creature,
+# CR 603.2c) asks Bot1 and Decline gains nothing. Turn 3: Mutavault entering as a land and then becoming a creature (CR 603.6a:
+# it entered as a noncreature), and Mox Pearl entering, trigger nothing; Ornithopter and a Doomed Traveler, both Accepted, gain 1 each;
+# Lightning Bolt kills Traveler and its Spirit token entering triggers it too (a token creature): Accept gains 1 more. Bot2 gains nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Plains
+Soul's Attendant
+Mutavault
+Mox Pearl
+Ornithopter
+Doomed Traveler
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Soul's Attendant.Cast(Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Soul's Attendant.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soul's Attendant.Types = Creature
+? Bot1.Battlefield.Soul's Attendant.Subtypes = Cleric; Human
+? Bot1.Battlefield.Soul's Attendant.Supertypes = (absent)
+? Bot1.Battlefield.Soul's Attendant.Power = 1
+? Bot1.Battlefield.Soul's Attendant.Toughness = 1
+? Stack.Count = 0
+! Bot1.Accept
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+[T3 Bot1.Main1]
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mutavault.Activate(Ability: {T})
+Bot1.Battlefield.Mutavault.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mutavault.Types = Land; Creature
+? Stack.Count = 0
+? Bot1.Life = 20
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 21
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doomed Traveler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Life = 22
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Doomed Traveler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 20
+Bot1.Battlefield.Spirit Token.Tapped = false
