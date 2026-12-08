@@ -531,7 +531,9 @@ impl Query for WithWords<'_> {
 /// the rule of the game does (CR 205.4e: a legendary instant or sorcery, while its caster controls no legendary creature or
 /// planeswalker), judged on that spell on the stack under its caster, the face it is cast as alone (CR 601.2a, 601.3e, 709.3a, 715.3a,
 /// 712.8a, `ops::as_cast`): what an effect makes it there as their spell (Arcane Adaptation's "creature spells you control")
-/// is what the ban reads. Judged only where such a ban exists, each face once.
+/// is what the ban reads. A cast whose way announces an X (`cast_announces_x`) is begun where some X lifts the ban (CR
+/// 601.3a); suspend casts the card without paying its mana cost, X 0 (CR 702.62a, 107.3b). Judged only where such a ban
+/// exists, each face once for each.
 fn casts_forbidden_on_the_stack(cx: &mut Cx, player: PlayerId, options: &mut Vec<ActionOption>) {
     // Nothing to judge where nothing is cast and no card's ability is activated from outside the battlefield (suspend).
     let away = |o: &ActionOption| o.source.is_some_and(|card| !cx.s().obj(card).zone.is(ZoneKind::Battlefield));
@@ -542,21 +544,23 @@ fn casts_forbidden_on_the_stack(cx: &mut Cx, player: PlayerId, options: &mut Vec
     if forbidders.is_empty() {
         return;
     }
-    let mut judged: Vec<(SpellFace, bool)> = Vec::new();
+    let mut judged: Vec<((SpellFace, bool), bool)> = Vec::new();
     let mut kept = Vec::with_capacity(options.len());
     for o in std::mem::take(options) {
         let cast = match (o.kind, o.source) {
-            (ActionKind::CastSpell, Some(card)) => {
-                Some((card, cast_face_id(cx, card, o.index), way_with_spell_effects(cx.s(), cx.cards(), o.granted_by, player)))
-            }
-            (ActionKind::ActivateAbility, Some(card)) if suspends(cx, card, o.index) => Some((card, None, None)),
+            (ActionKind::CastSpell, Some(card)) => Some((
+                (card, cast_face_id(cx, card, o.index), way_with_spell_effects(cx.s(), cx.cards(), o.granted_by, player)),
+                cast_announces_x(cx, player, &o, card),
+            )),
+            (ActionKind::ActivateAbility, Some(card)) if suspends(cx, card, o.index) => Some(((card, None, None), false)),
             _ => None,
         };
         if let Some(key) = cast {
             let forbidden = match judged.iter().find(|(k, _)| *k == key) {
                 Some(&(_, forbidden)) => forbidden,
                 None => {
-                    let forbidden = forbidden_as_cast(cx, &forbidders, key.0, key.1, key.2, player);
+                    let ((card, face, by), x) = key;
+                    let forbidden = forbidden_as_cast(cx, &forbidders, card, face, by, player, x);
                     judged.push((key, forbidden));
                     forbidden
                 }
@@ -583,7 +587,13 @@ fn suspends(cx: &Cx, card: ObjectId, index: u8) -> bool {
 /// ability that functions outside the battlefield, no characteristic-defining ability of its own, no effect on the card
 /// where it is that the spell would not have, CR 400.7, and no way it is cast by that gives it effects, `by`), it is read
 /// there, with nothing put on the stack.
-fn forbidden_as_cast(cx: &mut Cx, bans: &static_rules::SpellBans, card: ObjectId, face: Option<CardId>, by: Option<Grant>, player: PlayerId) -> bool {
+///
+/// `x`: the cast announces an X (`cast_announces_x`, `terms_announce_x`), which may give the spell a mana value the bans
+/// allow (CR 601.3a, 202.3e: Brisela, Voice of Nightmares' "mana value 3 or less" lets Walking Ballista be begun, an X of 2
+/// making it 4), so it is forbidden only where no X it could be announced with lifts them (`allowed_with_some_x_as_cast`).
+/// With no X to announce it is judged with X 0 (CR 107.3b). Either way the spell is judged again with its X announced once
+/// its proposal is complete, and the cast taken back where a ban forbids it then (CR 601.6, `cast`).
+fn forbidden_as_cast(cx: &mut Cx, bans: &static_rules::SpellBans, card: ObjectId, face: Option<CardId>, by: Option<Grant>, player: PlayerId, x: bool) -> bool {
     if bans.is_empty() {
         return false;
     }
@@ -600,7 +610,61 @@ fn forbidden_as_cast(cx: &mut Cx, bans: &static_rules::SpellBans, card: ObjectId
         };
         return static_rules::legendary_instant_or_sorcery(&chars);
     }
-    ops::as_cast(cx, card, face, by, player, |cx| static_rules::spell_forbidden(&*cx, bans, player, card))
+    if !x {
+        return ops::as_cast(cx, card, face, by, player, |cx| static_rules::spell_forbidden(&*cx, bans, player, card));
+    }
+    let def = cx.card(face.unwrap_or(cx.s().obj(card).card));
+    ops::as_cast(cx, card, face, by, player, |cx| {
+        !allowed_with_some_x_as_cast(cx, player, card, def, |q| !static_rules::spell_forbidden(q, bans, player, card))
+    })
+}
+
+/// Whether `allowed` holds of `card`, a spell `player` begins to cast as `def` (on the stack for the question,
+/// `ops::as_cast`), with some X its proposal could announce (CR 601.3a, 202.3e): first with X 0; then, where that answer read
+/// the spell's mana value (`WithX`) and its mana cost has {X}, with each X it could be announced as (`x_rules::values`: 1 or
+/// more where X can't be 0, CR 107.3a; no more than its text allows; a player's value where its text defines X, CR 107.3c),
+/// none past what any payment could reach (`x_bound`: an X no payment reaches can't complete the cast, CR 601.2h) nor past a
+/// mana value of `MOST_MANA_VALUE_TRIED` (where some mana ability's yield can't be told, the only bound; KI-170).
+fn allowed_with_some_x_as_cast(cx: &Cx, player: PlayerId, card: ObjectId, def: &CardDef, allowed: impl Fn(&dyn Query) -> bool) -> bool {
+    let as_zero = WithX { q: cx, spell: card, more: 0, read: std::cell::Cell::new(false) };
+    let at_zero = allowed(&as_zero);
+    let cost = cx.mana_cost(card);
+    let per = u32::from(cost.x);
+    if !as_zero.read.get() || per == 0 {
+        return at_zero;
+    }
+    let least_mana_value = cx.mana_value(card);
+    let most = MOST_MANA_VALUE_TRIED.saturating_sub(least_mana_value) / per;
+    let most = x_bound(cx, player, card, cost, per, &[], 0).map_or(most, |payable| most.min(payable));
+    let asker = Asker { instance: None, source: card, controller: player, by: None, spell: true };
+    crate::x_rules::values(cx, &asker, def.x_rule, &[], least_x(def.x_cant_be_zero), most)
+        .take_while(|&n| n <= most)
+        .any(|n| if n == 0 { at_zero } else { allowed(&WithX { q: cx, spell: card, more: per * n, read: std::cell::Cell::new(false) }) })
+}
+
+/// Whether the cast `o` of `card` by `player` announces an X its mana value reads (CR 107.3a, 202.3e): the face it casts has
+/// {X} in its mana cost, and the cost its way pays has an {X} to announce (`cast_parts`) - none where it is cast without
+/// paying its mana cost or for an alternative cost with no {X}, its X 0 (CR 107.3b) - or its text defines X (CR 107.3c).
+fn cast_announces_x(cx: &Cx, player: PlayerId, o: &ActionOption, card: ObjectId) -> bool {
+    let def = cast_face(cx.card(cx.s().obj(card).card), o.index);
+    if def.cost.x == 0 {
+        return false;
+    }
+    if crate::x_rules::defines(def.x_rule) {
+        return true;
+    }
+    let granted = |way: &Given<GrantedWay>, face: CardId| {
+        let _face_up = layers::judged_face_up(cx.s(), card);
+        granted_way_cost(cx, way, card, face, o.index, player)
+    };
+    cast_parts_by(cx, cx.cards(), player, o, card, granted).is_some_and(|parts| parts.base.x > 0)
+}
+
+/// Whether a cast as an effect resolves by `terms` pays a cost with an X to announce (CR 107.3a-b): its mana cost - nothing
+/// paid instead, no life or card rather than it - or a cost paid instead that has an {X} of its own, not one the permission
+/// defines (`CastTerms::instead_x`).
+pub(crate) fn terms_announce_x(terms: &CastTerms) -> bool {
+    terms.instead.map_or(terms.life == 0 && terms.discard == 0, |instead| instead.x > 0 && !terms.instead_x)
 }
 
 /// The casts among `options` judged as the spells they would be (CR 601.2a-c): a spell is put on the stack before its modes
@@ -6232,20 +6296,31 @@ struct CastParts {
 }
 
 fn cast_parts(advice: &Advice, player: PlayerId, option: &ActionOption, card: ObjectId) -> Option<CastParts> {
-    let game = advice.game;
-    let (terms, by) = cast_made_by(game, game.cards, player, card, option.index, option.granted_by, option.paid_by)?;
-    let printed = game.state.obj(card).card;
-    let whole = game.cards.get(printed);
-    let def = cast_face(whole, option.index);
-    // The card's own id where it is cast as itself; a face's is looked up.
-    let id = if std::ptr::eq(def, whole) { printed } else { game.cards.id_of(def) };
-    let granted = |way: &Given<GrantedWay>| {
+    let granted = |way: &Given<GrantedWay>, face: CardId| {
         advice.with(|cx| {
             let _face_up = layers::judged_face_up(cx.s(), card);
-            granted_way_cost(cx, way, card, id, option.index, player)
+            granted_way_cost(cx, way, card, face, option.index, player)
         })
     };
-    let WayCosts { life, cost, extra, .. } = cast_way_costs(option.index, whole, def, terms.instead, terms.life, &by, granted)?;
+    cast_parts_by(advice.game, advice.game.cards, player, option, card, granted)
+}
+
+/// `cast_parts`, read through `q`, with `granted` the cost of a way a permanent gives for the face cast (`granted_way_cost`).
+fn cast_parts_by(
+    q: &dyn Query,
+    cards: &CardTable,
+    player: PlayerId,
+    option: &ActionOption,
+    card: ObjectId,
+    granted: impl FnOnce(&Given<GrantedWay>, CardId) -> Option<Cost>,
+) -> Option<CastParts> {
+    let (terms, by) = cast_made_by(q, cards, player, card, option.index, option.granted_by, option.paid_by)?;
+    let printed = q.state().obj(card).card;
+    let whole = cards.get(printed);
+    let def = cast_face(whole, option.index);
+    // The card's own id where it is cast as itself; a face's is looked up.
+    let id = if std::ptr::eq(def, whole) { printed } else { cards.id_of(def) };
+    let WayCosts { life, cost, extra, .. } = cast_way_costs(option.index, whole, def, terms.instead, terms.life, &by, |way| granted(way, id))?;
     let mut base = cost.mana;
     base.generic += terms.more;
     let base = base.plus(&extra.total_mana());
@@ -14979,9 +15054,9 @@ fn assist_window(cx: &mut Cx, player: PlayerId, spell: ObjectId, owed: ManaCost,
 
 /// Whether `player` could cast `card` now as the resolving effect has them (CR 608.2g): it is not a land and every target
 /// it needs has a legal choice for them. `player` is the effect's controller, or the player it names
-/// (`CastTerms::caster`).
-pub fn could_cast_during_resolution(cx: &mut Cx, card: ObjectId, player: PlayerId) -> bool {
-    !cast_ways_during_resolution(cx, card, player).is_empty()
+/// (`CastTerms::caster`). `x`: the cast announces an X (`terms_announce_x`), as `cast_ways_during_resolution` judges it.
+pub fn could_cast_during_resolution(cx: &mut Cx, card: ObjectId, player: PlayerId, x: bool) -> bool {
+    !cast_ways_during_resolution(cx, card, player, x).is_empty()
 }
 
 /// Each way `player` (the resolving effect's controller, or the player it names: `CastTerms::caster`) could cast `card` now (CR 608.2g), each face judged alone (CR 709.3a, 715.3a,
@@ -14994,8 +15069,10 @@ pub fn could_cast_during_resolution(cx: &mut Cx, card: ObjectId, player: PlayerI
 ///
 /// A static ability that forbids casting spells with some qualities (CR 101.2, 601.3), the legendary spell restriction (CR
 /// 205.4e) and what may be targeted are judged on
-/// the spell each would be on the stack (CR 601.3e, `ops::as_cast`).
-pub fn cast_ways_during_resolution(cx: &mut Cx, card: ObjectId, player: PlayerId) -> Vec<CastWay> {
+/// the spell each would be on the stack (CR 601.3e, `ops::as_cast`). `x`: the cast pays a cost with an X to announce
+/// (`terms_announce_x`), so a ban some X lifts does not keep it from being begun (CR 601.3a, `forbidden_as_cast`); one
+/// without paying its mana cost has X 0 (CR 107.3b).
+pub fn cast_ways_during_resolution(cx: &mut Cx, card: ObjectId, player: PlayerId, x: bool) -> Vec<CastWay> {
     let ways = cast_ways_where_it_is(cx, card, player);
     if ways.is_empty() {
         return ways;
@@ -15004,7 +15081,7 @@ pub fn cast_ways_during_resolution(cx: &mut Cx, card: ObjectId, player: PlayerId
     let mut kept = Vec::with_capacity(ways.len());
     for way in ways {
         let face = cast_face_id(cx, card, way.way);
-        let allowed = (forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, face, None, player)) && targets_as_cast(cx, card, way.way, player);
+        let allowed = (forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, face, None, player, x)) && targets_as_cast(cx, card, way.way, player);
         // The card cast face down by one of its own ways is the face-down spell (CR 708.4), judged as that: a ban the card
         // itself falls under may leave it (Void Winnower's even mana value, a face-down spell's 0, the other way about).
         if allowed || (way.way == 0 && !face_down_ways_allowed(cx, card, player, &forbidders).is_empty()) {
@@ -15020,7 +15097,8 @@ fn face_down_ways_allowed(cx: &mut Cx, card: ObjectId, player: PlayerId, forbidd
     let whole = cx.card(cx.s().obj(card).card);
     let mut allowed = Vec::new();
     for n in 1..=whole.ways.len() as u8 {
-        if face_down_values_of(whole, n).is_some() && (forbidders.is_empty() || !forbidden_as_cast(cx, forbidders, card, cast_face_id(cx, card, n), None, player)) {
+        // The face-down spell has no mana cost, so no X (CR 708.2, 702.37c).
+        if face_down_values_of(whole, n).is_some() && (forbidders.is_empty() || !forbidden_as_cast(cx, forbidders, card, cast_face_id(cx, card, n), None, player, false)) {
             allowed.push(n);
         }
     }
@@ -15251,7 +15329,8 @@ fn cost_choices(cx: &mut Cx, card: ObjectId, player: PlayerId, way: u8, terms: C
     // on the one need not be on the other.
     let (whole_forbidden, face_down_allowed) = if way == 0 && whole.ways.iter().any(|w| w.kind.face_down()) {
         let forbidders = static_rules::spell_bans(cx, player);
-        let whole_forbidden = (!forbidders.is_empty() && forbidden_as_cast(cx, &forbidders, card, None, None, player)) || !targets_as_cast(cx, card, 0, player);
+        let whole_forbidden = (!forbidders.is_empty() && forbidden_as_cast(cx, &forbidders, card, None, None, player, terms_announce_x(&terms)))
+            || !targets_as_cast(cx, card, 0, player);
         (whole_forbidden, face_down_ways_allowed(cx, card, player, &forbidders))
     } else {
         (false, Vec::new())
@@ -15357,7 +15436,7 @@ fn could_pay_cast(cx: &Cx, card: ObjectId, player: PlayerId, face: &'static Card
 /// The ways `player` could cast `card` by `terms` as an effect resolves (`cast_ways_during_resolution`); where the effect
 /// requires the cast (`CastTerms::if_able`), only those some cost could be paid for (CR 608.2g, 601.2f-h).
 fn payable_ways(cx: &mut Cx, card: ObjectId, player: PlayerId, terms: CastTerms) -> Vec<CastWay> {
-    let mut ways = cast_ways_during_resolution(cx, card, player);
+    let mut ways = cast_ways_during_resolution(cx, card, player, terms_announce_x(&terms));
     if terms.if_able {
         let pays_mana_cost = terms.instead.is_none() && terms.life == 0 && terms.discard == 0;
         let whole = cx.card(cx.s().obj(card).card);
@@ -15503,7 +15582,8 @@ pub fn could_cast_transformed_during_resolution(cx: &mut Cx, card: ObjectId) -> 
     }
     // A ban on spells like it is judged on the back face as the spell it would be (CR 601.3e, 712.8a, `ops::as_cast`).
     let forbidders = static_rules::spell_bans(cx, player);
-    if !forbidders.is_empty() && forbidden_as_cast(cx, &forbidders, card, cast_face_id(cx, card, WAY_TRANSFORMED), None, player) {
+    // Cast transformed, it has only its back face's characteristics, no mana cost among them: no {X} to announce (CR 712.8c).
+    if !forbidders.is_empty() && forbidden_as_cast(cx, &forbidders, card, cast_face_id(cx, card, WAY_TRANSFORMED), None, player, false) {
         return false;
     }
     targets_as_cast(cx, card, WAY_TRANSFORMED, player)
@@ -15577,7 +15657,8 @@ pub fn could_cast_face_down_during_resolution(cx: &mut Cx, card: ObjectId) -> bo
         return false;
     }
     let forbidders = static_rules::spell_bans(cx, player);
-    forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, cast_face_id(cx, card, WAY_FACE_DOWN), None, player)
+    // The face-down spell has no mana cost, so no X (CR 708.2, 702.37c).
+    forbidders.is_empty() || !forbidden_as_cast(cx, &forbidders, card, cast_face_id(cx, card, WAY_FACE_DOWN), None, player, false)
 }
 
 /// Casts `card` face down as a 2/2 creature spell without paying its mana cost as an effect resolves (CR 608.2g, 708.4,

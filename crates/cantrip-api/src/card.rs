@@ -3124,8 +3124,11 @@ pub type CastRule = fn(&dyn Query, &Asker, PlayerId, Zone) -> bool;
 /// spells with {X} in their mana costs can't be cast" (Gaddock Teeg). It reads the spell's characteristics through the
 /// query: a card that is to be cast is seen as the face it would be cast as (CR 601.3e, 709.3a, 715.3a, 712.8a), with X
 /// as 0 (CR 202.3e), and asked again of the spell on the stack once its proposal is complete (CR 601.6), with X as
-/// announced; a cast no longer allowed then is illegal and taken back (CR 733). Judged before the proposal with X as 0, a
-/// quality that announcing X could lift (CR 601.3a) would be refused too early: no card forbids by such a quality.
+/// announced; a cast no longer allowed then is illegal and taken back (CR 733). Where the cast announces an X and the rule
+/// reads the spell's mana value (`Query::mana_value`), the card may be begun to be cast if some X it could be announced
+/// with gives it a mana value the rule allows (CR 601.3a: "Your opponents can't cast spells with mana value 3 or less",
+/// Brisela, Voice of Nightmares, lets Walking Ballista be cast with an X of 2): the core asks the rule again of each such
+/// X. A rule that reads X another way than through the mana value is asked with X 0 alone.
 pub type SpellRule = fn(&dyn Query, &Asker, PlayerId, ObjectId) -> bool;
 
 /// A static ability that limits who may block whom (CR 509.1b): asked, while the object that has it is on the battlefield,

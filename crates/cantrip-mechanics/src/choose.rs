@@ -545,8 +545,9 @@ pub fn cast_up_to_among(
     terms: CastTerms,
     fits: impl Fn(&mut dyn Game, ObjectId, &CastWay) -> bool,
 ) -> Result<(), Suspend> {
+    // Judged by its terms: with its costs paid, X announced, a ban some X lifts lets it be begun (CR 601.3a).
     let ways_of = |g: &mut dyn Game, card: ObjectId| -> Vec<CastWay> {
-        let ways = g.cast_ways_during_resolution_by(card, player);
+        let ways = g.cast_ways_during_resolution_as(card, CastTerms { caster: Some(player), ..terms });
         ways.into_iter().filter(|w| fits(&mut *g, card, w)).collect()
     };
     let mut cast = 0;

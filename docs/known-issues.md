@@ -319,11 +319,11 @@ to. The engine is right; the caption should name every card the exile takes.
 - [`scenarios/lamplight-phoenix-mutated-with-cubwarden-exiles-and-returns-both-cards.cantrip`](../scenarios/lamplight-phoenix-mutated-with-cubwarden-exiles-and-returns-both-cards.cantrip)
   - the engine side; the caption is not checked.
 
-### KI-170: A top-of-library permission tries an X only up to a mana value of 64
+### KI-170: A top-of-library permission, and a ban on casting spells, try an X only up to a mana value of 64
 
 | Priority | Status | Area | Found |
 | --- | --- | --- | --- |
-| Pri-3 | Won't fix: beyond practical scale | engine (`crates/cantrip-rules/src/actions.rs`, `allowed_with_some_x`, `MOST_MANA_VALUE_TRIED`) | 2026-11-18, review of PR #3155 (Glarb, Calamity's Augur) |
+| Pri-3 | Won't fix: beyond practical scale | engine (`crates/cantrip-rules/src/actions.rs`, `allowed_with_some_x`, `allowed_with_some_x_as_cast`, `MOST_MANA_VALUE_TRIED`) | 2026-11-18, review of PR #3155 (Glarb, Calamity's Augur); the bans 2026-12-07 (Gisela, the Broken Blade, #4049) |
 
 **Notes.** A `PlayRule::LibraryTopSpells` filter that reads mana value lets an {X} card on top be begun to be cast where some
 X would give it what the filter asks (Glarb's ruling, CR 601.3a by analogy). The X values tried stop once the mana value
@@ -332,6 +332,13 @@ spell that is offered is still judged exactly, with its X announced (CR 601.6). 
 would have to ask for a mana value above 64, and no printed card can do that. The only printed top-of-library permission
 keyed on mana value is Glarb's "mana value 4 or greater", which an X of a few already meets. Numbers in rules text are not
 words a text-changing effect can change (CR 612.2).
+
+A ban on casting spells with some qualities (`SpellRule`) that reads mana value is lifted the same way for a cast that
+announces an X (CR 601.3a: Brisela, Voice of Nightmares' "mana value 3 or less" lets Walking Ballista be begun). The X values
+tried stop at the most any payment could reach (`x_bound`) and at a mana value of 64, whichever comes first. Past 64, a card
+whose only X the ban allows makes its mana value greater than 64 is not offered; an offered cast is still judged exactly with
+its X announced (CR 601.6). Play cannot reach it: the ban would have to forbid every mana value up to 64, and the printed bans
+on low mana values name small numbers in their text (Brisela's 3), which no text-changing effect changes (CR 612.2).
 
 **Scenarios.** None: no game played by hand reaches it.
 

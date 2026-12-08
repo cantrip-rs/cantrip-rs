@@ -1249,7 +1249,11 @@ pub fn each_opponent_exiles_top(g: &mut dyn Game, controller: PlayerId, count: u
 pub fn exile_top_may_cast(g: &mut dyn Game, from: PlayerId, caster: PlayerId, source: ObjectId) -> Result<bool, Suspend> {
     let Some(&top) = g.state().zone(Zone::library(from)).first() else { return Ok(false) };
     let exiled = g.exile(top);
-    if g.obj(exiled).zone.is(ZoneKind::Exile) && g.could_cast_during_resolution(exiled) && crate::effects::ask_may(g, caster, source, Purpose::Cast)? {
+    // Its costs paid, X announced: a ban some X lifts lets it be begun (CR 601.3a).
+    if g.obj(exiled).zone.is(ZoneKind::Exile)
+        && !g.cast_ways_during_resolution_as(exiled, CastTerms::default()).is_empty()
+        && crate::effects::ask_may(g, caster, source, Purpose::Cast)?
+    {
         return g.cast_during_resolution(exiled, None);
     }
     Ok(false)

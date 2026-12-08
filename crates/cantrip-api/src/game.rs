@@ -2489,7 +2489,9 @@ pub trait Game: Query {
     fn may_pay_times(&mut self, payer: PlayerId, source: ObjectId, subject: ObjectId, mana: ManaCost, most: u32, question: &'static Question) -> Result<u32, Suspend>;
     /// Whether `card` could be cast now by the ability's controller as an effect resolves (CR 608.2g), from where it
     /// is: it is not a land and has a legal target for every target it needs. The mana is not asked: a player who
-    /// finds they cannot pay gives the cast up (CR 733.1).
+    /// finds they cannot pay gives the cast up (CR 733.1). Judged for a cast without paying its mana cost, X 0 (CR
+    /// 107.3b): a ban on spells some X would lift (CR 601.3a, Brisela's "mana value 3 or less") still forbids it. A cast
+    /// that pays its costs, X announced, asks `cast_ways_during_resolution_as` with its terms.
     fn could_cast_during_resolution(&mut self, card: ObjectId) -> bool;
     /// `could_cast_during_resolution` for `player`, who the effect has cast it (`CastTerms::caster`; CR 608.2g): judged for
     /// them - their targets, what keeps them from casting spells - rather than for the effect's controller.
@@ -2526,14 +2528,15 @@ pub trait Game: Query {
     /// (CR 709.3a, 715.3a): a split card's halves, an aftermath half only from a graveyard (CR 702.127a); an Adventurer or omen card as itself
     /// and as its Adventure or Omen; a modal double-faced card's two faces. A fused cast of a fuse card in a hand (CR 702.102a,
     /// mana value the sum of both halves, CR 702.102c) is a way too: a limit on mana value is judged against that sum. Empty
-    /// when `could_cast_during_resolution` is false.
+    /// when `could_cast_during_resolution` is false: judged, as that is, for a cast without paying its mana cost.
     fn cast_ways_during_resolution(&mut self, card: ObjectId) -> Vec<CastWay>;
     /// `cast_ways_during_resolution` for `player`, who the effect has cast it (`CastTerms::caster`; CR 608.2g).
     fn cast_ways_during_resolution_by(&mut self, card: ObjectId, player: PlayerId) -> Vec<CastWay>;
     /// The ways `card` could be cast by `terms` now (CR 608.2g): `cast_ways_during_resolution_by` for the caster they name, and for
     /// a cast the effect requires (`CastTerms::if_able`) only the ways some cost of which the caster could pay (CR 601.2f-h),
     /// with the mana of their lands alone where the terms say so (`CastTerms::land_mana_only`). Each is one the cast may be
-    /// made by (`CastTerms::way`).
+    /// made by (`CastTerms::way`). A cast whose terms pay a cost with {X} may be begun where some X it could announce lifts
+    /// a ban on casting it (CR 601.3a); the X announced is judged again once its proposal is complete (CR 601.6).
     fn cast_ways_during_resolution_as(&mut self, card: ObjectId, terms: CastTerms) -> Vec<CastWay>;
     /// The characteristics `card` cast by `player` its way `way` (`CastWay::way`) would have as the spell on the stack (CR
     /// 601.3e): the face it would be cast as - face-down values for a way that casts it face down (CR 708.4) - with the

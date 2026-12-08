@@ -715,7 +715,7 @@ fn a_ban_judges_the_face_down_spell_apart_during_resolution() {
         g.state.frame_push(Frame::new(FrameKind::Resolve { serial }));
         let frame = g.state.agenda.len() - 1;
         let mut resolving = Cx { frame, ..cx(&mut g) };
-        let ways = crate::actions::cast_ways_during_resolution(&mut resolving, card, YOU);
+        let ways = crate::actions::cast_ways_during_resolution(&mut resolving, card, YOU, false);
         assert_eq!(!ways.is_empty(), castable, "{:?}", bans.iter().map(|b| b.name).collect::<Vec<_>>());
     }
 }

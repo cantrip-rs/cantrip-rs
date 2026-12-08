@@ -3981,12 +3981,14 @@ pub fn may_cast_first_target_exiling_it_paying_costs(g: &mut dyn Game, item: &St
 /// Pickpocket (`any_type`) and Quistis Trepe (`any_type`, exiling) print it, besides the two wrappers above.
 pub fn may_cast_first_target(g: &mut dyn Game, item: &StackItem, instead: Option<ManaCost>, any_type: bool, exile_instead: ExileInstead) -> Result<(), Suspend> {
     let Some(card) = crate::targets::object(g, item, 0) else { return Ok(()) };
-    if !g.could_cast_during_resolution(card) || !ask_may(g, item.controller, item.object, Purpose::Cast)? {
+    // Judged by its terms: with its costs paid, X announced, a ban some X lifts lets it be begun (CR 601.3a).
+    let terms = CastTerms { instead, any_type, exile_instead, ..CastTerms::default() };
+    if g.cast_ways_during_resolution_as(card, terms).is_empty() || !ask_may(g, item.controller, item.object, Purpose::Cast)? {
         return Ok(());
     }
-    let ways = g.cast_ways_during_resolution(card);
+    let ways = g.cast_ways_during_resolution_as(card, terms);
     let way = crate::choose::cast_way(g, item.controller, card, ways)?.map(|w| w.way);
-    g.cast_during_resolution_as(card, CastTerms { instead, any_type, exile_instead, way, ..CastTerms::default() })?;
+    g.cast_during_resolution_as(card, CastTerms { way, ..terms })?;
     Ok(())
 }
 

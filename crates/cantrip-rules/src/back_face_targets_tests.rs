@@ -82,7 +82,7 @@ fn during_resolution(artifact: bool) -> Vec<u8> {
     game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::Resolve { serial }));
     let frame = game.state.agenda.len() - 1;
     let mut resolving = Cx { g: &mut game, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
-    let mut ways: Vec<u8> = cast_ways_during_resolution(&mut resolving, card, controller).iter().map(|w| w.way).collect();
+    let mut ways: Vec<u8> = cast_ways_during_resolution(&mut resolving, card, controller, false).iter().map(|w| w.way).collect();
     ways.sort_unstable();
     ways
 }

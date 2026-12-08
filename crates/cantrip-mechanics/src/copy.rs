@@ -279,10 +279,12 @@ pub fn exile_first_target_and_may_cast_a_copy_without_paying(g: &mut dyn Game, i
 /// Stacking the Deck and Kaervek, the Punisher print it.
 pub fn may_cast_a_copy_paying_costs(g: &mut dyn Game, player: PlayerId, of: ObjectId) -> Result<bool, Suspend> {
     let copy = g.create_copy_in_exile(of, player);
-    if g.could_cast_during_resolution_by(copy, player) && g.ask(player, RequestKind::May { source: copy, purpose: Purpose::Cast })? == Answer::Yes {
-        let ways = g.cast_ways_during_resolution_by(copy, player);
+    // Its costs paid, X announced: a ban some X lifts lets it be begun (CR 601.3a).
+    let terms = CastTerms { instead: None, caster: Some(player), ..CastTerms::default() };
+    if !g.cast_ways_during_resolution_as(copy, terms).is_empty() && g.ask(player, RequestKind::May { source: copy, purpose: Purpose::Cast })? == Answer::Yes {
+        let ways = g.cast_ways_during_resolution_as(copy, terms);
         let way = crate::choose::cast_way(g, player, copy, ways)?.map(|w| w.way);
-        return g.cast_during_resolution_as(copy, CastTerms { instead: None, way, caster: Some(player), ..CastTerms::default() });
+        return g.cast_during_resolution_as(copy, CastTerms { way, ..terms });
     }
     Ok(false)
 }

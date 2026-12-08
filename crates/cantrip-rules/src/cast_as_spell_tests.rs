@@ -93,6 +93,43 @@ static HORN: CardDef =
 
 static CASTER: CardDef = CardDef { name: "Cast As Spell Test Caster", types: TypeSet::of(&[CardType::Sorcery]), ..CardDef::BLANK };
 
+/// "Spells with mana value 3 or less can't be cast" (Brisela, Voice of Nightmares', for every player).
+fn mana_value_over_three(q: &dyn Query, _: &Asker, _: PlayerId, spell: ObjectId) -> bool {
+    q.mana_value(spell) > 3
+}
+
+static LOW_WARDEN: CardDef =
+    CardDef { name: "Cast As Spell Test Low Warden", types: TypeSet::of(&[CardType::Enchantment]), spell_rules: &[mana_value_over_three], ..CardDef::BLANK };
+
+/// A sorcery that costs {X}: mana value 0 off the stack, X on it (CR 202.3e).
+static ROLLER: CardDef = CardDef {
+    name: "Cast As Spell Test Roller",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    cost: mana("{X}"),
+    spell: spell(&[], nothing),
+    ..CardDef::BLANK
+};
+
+static MOUNTAIN: CardDef = CardDef {
+    name: "Cast As Spell Test Mountain",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Land]),
+    abilities: &[mana_ability(TAP, add(Mana::R), "{T}: Add {R}.")],
+    ..CardDef::BLANK
+};
+
+fn you_cast(_: &dyn Query, asker: &Asker, _: ObjectId, player: PlayerId) -> bool {
+    player == asker.controller
+}
+
+/// "You may cast spells without paying their mana costs" (Omniscience's, from anywhere).
+static GENEROSITY: CardDef = CardDef {
+    name: "Cast As Spell Test Generosity",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    spell_alternatives: &[SpellAlternative { text: "Without paying its mana cost", applies: you_cast, cost: InsteadOfManaCost::WithoutPaying, flash: false, kind: WayKind::Other }],
+    ..CardDef::BLANK
+};
+
 /// A game with the bear in your hand and `permanents` of yours on the battlefield, in a main phase of `active`'s with you
 /// holding priority.
 fn game(permanents: &[&'static CardDef], active: PlayerId) -> (Game, ObjectId) {
@@ -101,7 +138,9 @@ fn game(permanents: &[&'static CardDef], active: PlayerId) -> (Game, ObjectId) {
 
 /// `game` with `hand` in your hand for the bear.
 fn game_with(hand: &'static CardDef, permanents: &[&'static CardDef], active: PlayerId) -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&BANNER, &FLASHER, &WARDEN, &BEAR, &CUB, &FREEDOM, &HORN, &CASTER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
+        &BANNER, &FLASHER, &WARDEN, &BEAR, &CUB, &FREEDOM, &HORN, &CASTER, &LOW_WARDEN, &ROLLER, &MOUNTAIN, &GENEROSITY,
+    ])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let put = |game: &mut Game, def: &'static CardDef, zone: Zone| {
         let id = game.state.push_obj(Obj::new(table.id_of(def), YOU, zone));
@@ -131,9 +170,14 @@ fn offered(permanents: &[&'static CardDef], active: PlayerId) -> bool {
     priority_options(&mut cx(&mut game), YOU).iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(bear))
 }
 
-/// Whether an effect of yours resolving could cast the bear (CR 608.2g).
+/// Whether an effect of yours resolving could cast the bear (CR 608.2g) without paying its mana cost.
 fn castable_during_resolution(permanents: &[&'static CardDef]) -> bool {
-    let (mut game, bear) = game(permanents, YOU);
+    castable_during_resolution_with(&BEAR, permanents, false)
+}
+
+/// Whether an effect of yours resolving could cast `hand` (CR 608.2g), `x` whether its cost announces an X.
+fn castable_during_resolution_with(hand: &'static CardDef, permanents: &[&'static CardDef], x: bool) -> bool {
+    let (mut game, bear) = game_with(hand, permanents, YOU);
     let caster = game.cards.find("Cast As Spell Test Caster").unwrap();
     let id = game.state.push_obj(Obj::new(caster, YOU, Zone::STACK));
     game.state.zone_push(Zone::STACK, id);
@@ -142,7 +186,7 @@ fn castable_during_resolution(permanents: &[&'static CardDef]) -> bool {
     game.state.frame_push(cantrip_state::Frame::new(cantrip_state::FrameKind::Resolve { serial }));
     let frame = game.state.agenda.len() - 1;
     let mut resolving = Cx { g: &mut game, frame, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
-    !cast_ways_during_resolution(&mut resolving, bear, YOU).is_empty()
+    !cast_ways_during_resolution(&mut resolving, bear, YOU, x).is_empty()
 }
 
 /// CR 601.3b, 601.3e, 702.8: "You may cast Spirit spells as though they had flash" lets the bear be cast on the opponent's
@@ -184,4 +228,35 @@ fn an_alternative_cost_reads_the_spell_the_card_would_be() {
 fn a_cost_change_reads_the_spell_the_card_would_be() {
     assert!(!cub_offered(&[&HORN]), "no Spirit spell, no reduction, and no mana for {{1}}");
     assert!(cub_offered(&[&HORN, &BANNER]), "a Spirit as your spell, so it costs nothing");
+}
+
+/// The ways you are offered to cast the roller by with priority: whether for its mana cost, and whether for nothing.
+fn roller_offered(permanents: &[&'static CardDef]) -> (bool, bool) {
+    let (mut game, roller) = game_with(&ROLLER, permanents, YOU);
+    let options = priority_options(&mut cx(&mut game), YOU);
+    let cast = |free: bool| options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(roller) && o.paid_by.is_some() == free);
+    (cast(false), cast(true))
+}
+
+/// CR 601.3a, 202.3e: "spells with mana value 3 or less can't be cast" lets the roller, mana value 0 off the stack, be begun
+/// for its mana cost, the X announced able to make its mana value 4 - where some payment could reach an X of 4. Cast without
+/// paying its mana cost, its X is 0 (CR 107.3b), so that cast is not offered.
+#[test]
+fn an_x_that_could_lift_a_ban_lets_the_spell_be_begun() {
+    assert_eq!(roller_offered(&[]), (true, false), "nothing banned");
+    assert_eq!(roller_offered(&[&LOW_WARDEN]), (false, false), "no X of 4 payable, so it can't be cast");
+    let four = [&LOW_WARDEN, &MOUNTAIN, &MOUNTAIN, &MOUNTAIN, &MOUNTAIN];
+    assert_eq!(roller_offered(&four), (true, false), "four Mountains pay an X of 4");
+    let free = [&LOW_WARDEN, &GENEROSITY, &MOUNTAIN, &MOUNTAIN, &MOUNTAIN, &MOUNTAIN];
+    assert_eq!(roller_offered(&free), (true, false), "for nothing its X is 0, and banned");
+    assert_eq!(roller_offered(&[&GENEROSITY]), (true, true), "for nothing where nothing bans it");
+}
+
+/// CR 601.3a, 608.2g, 107.3b: as an effect resolves, the roller may be cast where its cost announces an X, and not where it is
+/// cast without paying its mana cost.
+#[test]
+fn an_x_that_could_lift_a_ban_lets_an_effect_cast_the_spell() {
+    let four = [&LOW_WARDEN, &MOUNTAIN, &MOUNTAIN, &MOUNTAIN, &MOUNTAIN];
+    assert!(castable_during_resolution_with(&ROLLER, &four, true));
+    assert!(!castable_during_resolution_with(&ROLLER, &four, false));
 }

@@ -113,8 +113,8 @@ fn a_card_that_cant_be_played_is_neither_cast_nor_played_as_a_land() {
     assert!(offered(&mut game, ActionKind::CastSpell, other_bear), "another bear can");
     assert!(offered(&mut game, ActionKind::PlayLand, other_land), "another land can");
     let mut cx = resolving(&mut game);
-    assert!(cast_ways_during_resolution(&mut cx, bear, YOU).is_empty(), "nor cast by an effect");
-    assert!(!cast_ways_during_resolution(&mut cx, other_bear, YOU).is_empty());
+    assert!(cast_ways_during_resolution(&mut cx, bear, YOU, false).is_empty(), "nor cast by an effect");
+    assert!(!cast_ways_during_resolution(&mut cx, other_bear, YOU, false).is_empty());
     assert!(!could_play_land_during_resolution(&cx, land), "nor played by an effect");
     assert!(could_play_land_during_resolution(&cx, other_land));
 }
@@ -131,7 +131,7 @@ fn a_card_that_cant_be_played_by_another_player_is_still_yours_to_play() {
     assert!(offered(&mut game, ActionKind::PlayLand, land));
     {
         let mut cx = resolving(&mut game);
-        assert!(!cast_ways_during_resolution(&mut cx, bear, YOU).is_empty());
+        assert!(!cast_ways_during_resolution(&mut cx, bear, YOU, false).is_empty());
         assert!(could_play_land_during_resolution(&cx, land));
     }
     rule(&mut game, CANT_BE_PLAYED, bear, Target::None);
