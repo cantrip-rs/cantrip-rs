@@ -113,19 +113,33 @@ pub fn first_spell_you_cast_each_turn(q: &dyn Query, source: ObjectId, player: P
 /// the subtype read through the words of the source's text (CR 612); generic mana only. `TYPE` is `lands::sub(Subtype::Villain)` and so on.
 /// Baron Strucker, Hydra Overlord and Tombstone, Career Criminal (Villain, {1}) print it.
 pub fn subtype_spells_you_cast<const N: u8, const TYPE: u16>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    subtype_spells_you_cast_by(q, source, player, costed, TYPE, N as u32)
+}
+
+/// "[Subtype] spells you cast cost {`amount`} less to cast" (CR 601.2f, 118.7a): the subtype spells of `subtype_spells_you_cast`
+/// with an amount of their own. `subtype` is `lands::sub(Subtype::Villain)` and so on, read through the words of the source's text
+/// (CR 612); an `amount` of 0 reduces nothing.
+pub fn subtype_spells_you_cast_by(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, subtype: u16, amount: u32) -> CostDelta {
     let Costed::Spell(spell) = costed else { return CostDelta::NONE };
-    if player == q.controller(source) && q.chars(spell).has_subtype(crate::lands::word(q, source, TYPE)) { CostDelta::less(N as u32) } else { CostDelta::NONE }
+    if player == q.controller(source) && q.chars(spell).has_subtype(crate::lands::word(q, source, subtype)) { CostDelta::less(amount) } else { CostDelta::NONE }
 }
 
 /// "[Subtype] spells and [subtype] spells you cast cost {`N`} less to cast" (CR 601.2f, 118.7a): a spell of the source's controller that is
 /// either subtype, or both, costs {`N`} less once (the Banneret ruling of 2024-11-08); the subtypes are read through the words of the
 /// source's text (CR 612). Gagh Slinger (Klingon and Warrior) and Ballyrush Banneret (Kithkin and Soldier) print it.
-pub fn either_subtype_spells_you_cast<const N: u8, const A: u16, const B: u16>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, targets: &[Target]) -> CostDelta {
-    let first = subtype_spells_you_cast::<N, A>(q, source, player, costed, targets);
+pub fn either_subtype_spells_you_cast<const N: u8, const A: u16, const B: u16>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    either_subtype_spells_you_cast_by(q, source, player, costed, A, B, N as u32)
+}
+
+/// "[Subtype] spells and [subtype] spells you cast cost {`amount`} less to cast" (CR 601.2f, 118.7a): the either-subtype spells of
+/// `either_subtype_spells_you_cast` with an amount of their own, once for a spell that is both. Herald of War ({1} for each +1/+1
+/// counter on it, Angel and Human) prints it.
+pub fn either_subtype_spells_you_cast_by(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, a: u16, b: u16, amount: u32) -> CostDelta {
+    let first = subtype_spells_you_cast_by(q, source, player, costed, a, amount);
     if first != CostDelta::NONE {
         return first;
     }
-    subtype_spells_you_cast::<N, B>(q, source, player, costed, targets)
+    subtype_spells_you_cast_by(q, source, player, costed, b, amount)
 }
 
 /// "[Color] spells you cast cost {1} less to cast" (CR 601.2f, 118.7a): a spell of the source's controller that is that color as it is
