@@ -1,0 +1,153 @@
+# Herald of War: "Whenever this creature attacks, put a +1/+1 counter on it. Angel spells and Human spells you cast cost {1} less to
+# cast for each +1/+1 counter on this creature." (CR 508.1m, 601.2f, 118.7a.) Bot1 casts Herald T1 for exactly {3}{W}{W} (Lotus
+# W-W-W, Plains, Mox Sapphire). Bot2's Grizzly Bears cannot block the flier. T3, no counter yet: Youthful Valkyrie (Angel) pays in
+# full; Herald attacks and gets its first counter (4/4, before blockers); Glory Seeker (Human, {1}{W} -> {W}) is refused with only blue
+# mana left, the reduction never touching the colored symbol. T4 Bot2 casts its own Valkyrie at full price (the reduction is for
+# its controller's spells only) and then Sphere of Resistance ({1} more for every spell, applied before the reductions). T5 (1 counter)
+# the changeling Avian Changeling (Angel and Human) costs {1} less once, not twice: {2}{W}+{1}-{1} = three mana; Herald attacks
+# alongside Valkyrie and still gets one counter (not one for the Valkyrie). T7 (2 counters) Glory Seeker costs {W}
+# ({1}{W}+{1}-{2}: the reduction takes the whole generic part, never the {W}) and Firdoch Core (a Kindred artifact changeling, a
+# noncreature Angel and Human spell, mana value still 3) costs {2}. T9 (3 counters) Grizzly Bears (neither Angel nor Human) pays full
+# {2}{G}, and Herald with Glory Seeker attacking gets a fourth counter only.
+
+[Bot1 Deck]
+Herald of War
+Black Lotus
+Plains
+Mox Sapphire
+Glory Seeker
+Youthful Valkyrie
+Grizzly Bears
+Mox Pearl
+Avian Changeling
+Firdoch Core
+Mox Emerald
+Plains x12
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Youthful Valkyrie
+Sphere of Resistance
+Plains x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Herald of War.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of War.Types = Creature
+? Bot1.Battlefield.Herald of War.Subtypes = Angel
+? Bot1.Battlefield.Herald of War.Power = 3
+? Bot1.Battlefield.Herald of War.Toughness = 3
+? Bot1.Battlefield.Herald of War.Keywords = Flying
+? Bot1.Battlefield.Herald of War.Colors = White
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Youthful Valkyrie.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Herald of War > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Herald of War.Power = 4
+? Bot1.Battlefield.Herald of War.Toughness = 4
+! Bot2.Block(Grizzly Bears > Herald of War)
+[T3 Bot1.Main2]
+! Bot1.Hand.Glory Seeker.Cast(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Youthful Valkyrie.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sphere of Resistance.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Avian Changeling.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Herald of War; Youthful Valkyrie > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Youthful Valkyrie.Counters.PlusOnePlusOne = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Glory Seeker.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Firdoch Core.Cast
+? Stack.Firdoch Core.ManaValue = 3
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Herald of War > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = 3
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Herald of War; Glory Seeker > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Herald of War.Power = 7
+Bot1.Battlefield.Youthful Valkyrie.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Glory Seeker.Subtypes = Human; Soldier
+Bot1.Battlefield.Avian Changeling.Keywords = Changeling; Flying
+Bot2.Battlefield.Youthful Valkyrie.Counters.PlusOnePlusOne = (absent)

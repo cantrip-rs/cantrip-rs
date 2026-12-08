@@ -1,0 +1,11 @@
+{
+  "name": "Herald of War",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever this creature attacks, put a +1/+1 counter on it.\nAngel spells and Human spells you cast cost {1} less to cast for each +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}

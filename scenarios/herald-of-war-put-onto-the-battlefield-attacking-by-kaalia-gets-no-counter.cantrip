@@ -1,0 +1,56 @@
+# Herald of War put onto the battlefield tapped and attacking by Kaalia of the Vast was never declared as an attacker (CR 508.4,
+# 508.1m), so "whenever this creature attacks" does not trigger: once Kaalia's trigger has resolved the stack is empty, Herald
+# has no counter, and deals 3 combat damage. With no counter on it, Bot1's Youthful Valkyrie ({1}{W}, an Angel) costs its full
+# {1}{W} in the second main phase.
+
+[Bot1 Deck]
+Kaalia of the Vast
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Herald of War
+Youthful Valkyrie
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kaalia of the Vast.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kaalia of the Vast > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Herald of War)
+? Combat.Attackers = Kaalia of the Vast > Bot2; Herald of War > Bot2
+? Stack.Count = 0
+? Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Youthful Valkyrie.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Herald of War.Tapped = true
+Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Herald of War.Power = 3
+Bot1.Battlefield.Youthful Valkyrie.Subtypes = Angel

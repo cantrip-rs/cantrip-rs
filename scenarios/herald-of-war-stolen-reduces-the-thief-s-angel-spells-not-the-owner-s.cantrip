@@ -1,0 +1,80 @@
+# Herald of War's "you" is its controller, not its owner (CR 109.4, 601.2f). Bot2 owns it. T2 Bot2 casts it: the pool of
+# {W}{U}{U}{U}{U} (Black Lotus blue, one Plains, a Mox Sapphire) is five mana with a single white, so {3}{W}{W} is refused for the
+# missing second {W} alone; a Mox Pearl makes it payable (one mana left over: the cost is five, no more). T3 Bot1 steals it with
+# Act of Treason (untapped, with haste): its attack trigger puts a counter on it, and Bot1's Youthful Valkyrie ({1}{W}) costs {W}
+# - the owner is not the player, so the reduction is Bot1's. At cleanup it returns to Bot2, counter and all, and on T4 Bot2's own
+# Valkyrie costs {W} again.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Mox Jet
+Mox Emerald
+Act of Treason
+Youthful Valkyrie
+Plains x14
+
+[Bot2 Deck]
+Herald of War
+Black Lotus
+Plains
+Mox Sapphire
+Mox Pearl
+Youthful Valkyrie
+Plains x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Herald of War.Cast(Mana: short)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Herald of War.Cast
+? Bot2.Mana = {U}
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Herald of War)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Herald of War > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Youthful Valkyrie.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Herald of War.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Hand.Youthful Valkyrie.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Youthful Valkyrie.Colors = White
+Bot2.Battlefield.Youthful Valkyrie.Colors = White
+Bot2.Battlefield.Herald of War.Power = 4

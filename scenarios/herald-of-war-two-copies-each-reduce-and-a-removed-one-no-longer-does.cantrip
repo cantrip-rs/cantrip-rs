@@ -1,0 +1,117 @@
+# Two Heralds of War each reduce Angel and Human spells by their own counters, and only while on the battlefield (CR 601.2f, 611.3a).
+# Bot1 casts one T1 (Black Lotus, Plains, Mox Pearl) and one T3 (full price: no counter yet), and the first attacks T3 (counter).
+# T4 Bot2's Grizzly Bears attacks and the untapped second Herald blocks and kills it: a creature that blocks gets no counter (its
+# trigger is "attacks"). T5 both attack (counters 2 and 1) and Firdoch Core, a Kindred artifact changeling ({3}), is cast with all
+# five sources tapped for mana first: the three counters make it free, so the whole pool is still there. T6 Bot2 exiles the first
+# Herald with Swords to Plowshares; T7 Archway Angel ({5}{W}) costs {4}{W}, the one remaining counter alone, five mana exactly.
+
+[Bot1 Deck]
+Herald of War
+Herald of War
+Black Lotus
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Firdoch Core
+Archway Angel
+Plains x12
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Swords to Plowshares
+Plains x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Herald of War.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Herald of War.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Herald of War#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Herald of War > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of War#1.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Herald of War#2.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Grizzly Bears = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Herald of War#1; Herald of War#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of War#1.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Herald of War#2.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main2]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firdoch Core.Cast
+? Bot1.Mana = {W}{W}{W}{U}{B}
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Herald of War#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Archway Angel.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Archway Angel.Subtypes = Angel
+Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = 1

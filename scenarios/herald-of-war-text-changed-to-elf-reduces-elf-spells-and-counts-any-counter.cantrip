@@ -1,0 +1,76 @@
+# Herald of War: the Angel in its reduction is a word of its text (CR 612.2), and the reduction counts every +1/+1 counter on it, not
+# only the ones its own trigger put there (ruling 2012-05-01). T1 the pool {W}{U}{U}{U}{U} (Black Lotus blue, Plains, Mox
+# Sapphire) is five mana with one white: {3}{W}{W} is refused for the second {W}; Mox Pearl pays it exactly (one mana left over).
+# T3 Artificial Evolution turns Angel into Elf in its text and type line (it is an Elf now) and Honor puts a counter on it - none from
+# its own attack yet - so Dwynen's Elite (an Elf, {1}{G}) costs {G}. Herald attacks (second counter). T5 Youthful Valkyrie, an
+# Angel, is full price again: {1}{W}, the pool empty after.
+
+[Bot1 Deck]
+Herald of War
+Black Lotus
+Plains
+Mox Sapphire
+Mox Pearl
+Artificial Evolution
+Mox Emerald
+Honor
+Dwynen's Elite
+Youthful Valkyrie
+Plains x12
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Herald of War.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Herald of War.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Herald of War)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Herald of War.Subtypes = Elf
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honor.Cast(Bot1.Battlefield.Herald of War)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dwynen's Elite.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Herald of War > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Herald of War.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Youthful Valkyrie.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dwynen's Elite.Subtypes = Elf; Warrior
+Bot1.Battlefield.Herald of War.Subtypes = Elf
+Bot1.Battlefield.Youthful Valkyrie.Subtypes = Angel
