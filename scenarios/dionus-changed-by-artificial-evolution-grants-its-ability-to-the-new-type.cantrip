@@ -1,0 +1,60 @@
+# "Elves you control have ..." names a creature type in Dionus, Elvish Archdruid's text, so Artificial Evolution may replace it
+# (CR 612.1, 612.2): Elf becomes Goblin in its text and its type line (Artificial Evolution's ruling). Dionus is then a Goblin
+# Druid whose ability reads "Goblins you control have ...": Llanowar Elves, an Elf, no longer has the ability and stays tapped
+# after it is tapped for mana on Bot1's turn, while Dionus, a Goblin, attacks and untaps with a +1/+1 counter.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Dionus, Elvish Archdruid
+Llanowar Elves
+Artificial Evolution
+Forest x12
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dionus, Elvish Archdruid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Dionus, Elvish Archdruid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Dionus, Elvish Archdruid.Subtypes = Druid; Goblin
+Bot1.Battlefield.Llanowar Elves.Activate
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dionus, Elvish Archdruid > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Dionus, Elvish Archdruid.Tapped = false
+Bot1.Battlefield.Dionus, Elvish Archdruid.Power = 4

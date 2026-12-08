@@ -1,0 +1,106 @@
+# Dionus gives every Elf Bot1 controls (itself included) "Whenever this creature becomes tapped during your turn, untap it and
+# put a +1/+1 counter on it. This ability triggers only once each turn." (CR 613.1f). Turn 3: Dionus and Llanowar Elves
+# attack together, so two triggers go on the stack at once. Turn 4, Bot2's turn: Bot1's Elves tapped for mana is not "during
+# your turn" and stays tapped; Bot2's own Elf has no ability from Bot1's Dionus. Turn 5: tapping the Elves for mana twice
+# triggers only the first time (once each turn, the limit having reset); the non-Elf Memnite that attacks stays tapped, 1/1.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Dionus, Elvish Archdruid
+Llanowar Elves
+Memnite
+Forest x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dionus, Elvish Archdruid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dionus, Elvish Archdruid > Bot2; Llanowar Elves > Bot2)
+Bot1.Triggers(Dionus, Elvish Archdruid; Llanowar Elves)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Dionus, Elvish Archdruid.Tapped = false
+? Bot1.Battlefield.Dionus, Elvish Archdruid.Power = 4
+? Bot1.Battlefield.Dionus, Elvish Archdruid.Toughness = 4
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 3
+Bot1.Battlefield.Dionus, Elvish Archdruid.Types = Creature
+Bot1.Battlefield.Dionus, Elvish Archdruid.Subtypes = Druid; Elf
+Bot1.Battlefield.Dionus, Elvish Archdruid.Supertypes = Legendary
+Bot1.Battlefield.Dionus, Elvish Archdruid.Power = 4
+Bot1.Battlefield.Dionus, Elvish Archdruid.Toughness = 4
+Bot1.Battlefield.Memnite.Power = 1

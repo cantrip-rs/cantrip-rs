@@ -1,0 +1,73 @@
+# "Elves you control" is read for the controller of Dionus, not its owner (CR 109.5, 613.1f), and the ability each Elf has is its
+# own, tied to that Elf's controller (CR 109.5, 603.3a): on turn 4 Bot2 takes Dionus with Act of Treason. Bot2's own Llanowar Elves,
+# tapped for mana on Bot2's turn, untaps with a +1/+1 counter, and Dionus, untapped and hasty, attacks and does the same (4/4);
+# Bot1, the owner, has no Elf of its own to show it with, so a break reading the owner gives Bot2's Elves nothing and fails there.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Dionus, Elvish Archdruid
+Forest x15
+
+[Bot2 Deck]
+Mox Ruby
+Forest
+Forest
+Llanowar Elves
+Act of Treason
+Forest x15
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dionus, Elvish Archdruid.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Act of Treason.Cast(Dionus, Elvish Archdruid)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Dionus, Elvish Archdruid.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dionus, Elvish Archdruid > Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Dionus, Elvish Archdruid.Tapped = false
+Bot2.Battlefield.Dionus, Elvish Archdruid.Power = 4
+Bot2.Battlefield.Llanowar Elves.Power = 2

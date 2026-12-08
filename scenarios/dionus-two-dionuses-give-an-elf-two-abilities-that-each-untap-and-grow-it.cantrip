@@ -1,0 +1,56 @@
+# Dionus, Elvish Archdruid's ruling: "If you somehow control multiple copies of Dionus, each permanent you control will have that
+# many instances of the granted ability. These abilities are not redundant. For example, if you control two copies of Dionus and
+# one becomes tapped during your turn, each of its granted abilities will trigger. When those abilities resolve, each one will
+# untap that Dionus (if it's tapped at the time) and will put a +1/+1 counter on it regardless of whether it's tapped or
+# untapped." (CR 113.2c.) Spark Double enters as a copy of Dionus that isn't legendary; on turn 3 the original Dionus attacks:
+# both its abilities trigger, the first to resolve untaps it, and it gets two counters (5/5).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Dionus, Elvish Archdruid
+Spark Double
+Forest
+Forest x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dionus, Elvish Archdruid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spark Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Dionus, Elvish Archdruid#1.Supertypes = Legendary
+? Bot1.Battlefield.Dionus, Elvish Archdruid#2.Supertypes = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dionus, Elvish Archdruid#1 > Bot2)
+Bot1.Triggers(Dionus, Elvish Archdruid; Dionus, Elvish Archdruid)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dionus, Elvish Archdruid#1.Tapped = false
+? Bot1.Battlefield.Dionus, Elvish Archdruid#1.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Dionus, Elvish Archdruid#1.Tapped = false
+Bot1.Battlefield.Dionus, Elvish Archdruid#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Dionus, Elvish Archdruid#1.Power = 5
+Bot1.Battlefield.Dionus, Elvish Archdruid#2.Counters.PlusOnePlusOne = 1
