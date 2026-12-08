@@ -1,0 +1,5 @@
+{
+  "name": "Barad-dûr",
+  "type": "Legendary Land",
+  "oracleText": "Barad-dûr enters tapped unless you control a legendary creature.\n{T}: Add {B}.\n{X}{X}{B}, {T}: Amass Orcs X. Activate only if a creature died this turn."
+}

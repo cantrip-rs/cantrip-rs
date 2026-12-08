@@ -1,0 +1,34 @@
+# Barad-dûr: "enters tapped unless you control a legendary creature" (CR 614.1d). Bot1 controls Rograkh, Son of Rohgahh (legendary),
+# so its Barad-dûr enters untapped on turn 1 and taps for {B} (a mana ability, CR 605.1a). Bot2 on turn 2 controls no legendary creature
+# of its own - Bot1's does not count, and its own Mox Amber is legendary but not a creature - so its Barad-dûr (a different player's legendary permanent, no legend-rule conflict) enters tapped.
+
+[Bot1 Deck]
+Rograkh, Son of Rohgahh
+Barad-dûr
+Island x15
+
+[Bot2 Deck]
+Barad-dûr
+Mox Amber
+Island x16
+
+[Actions]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Barad-dûr.Play
+? Bot1.Battlefield.Barad-dûr.Tapped = false
+Bot1.Battlefield.Barad-dûr.Activate(Ability: Add)
+? Bot1.Mana = {B}
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Amber.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Barad-dûr.Play
+? Bot2.Battlefield.Barad-dûr.Tapped = true
+! Bot2.Battlefield.Barad-dûr.Activate(Ability: Add)
+
+[Expect]
+Bot1.Battlefield.Barad-dûr.Tapped = true
+Bot2.Battlefield.Barad-dûr.Tapped = true
+Bot2.Battlefield.Barad-dûr.Types = Land

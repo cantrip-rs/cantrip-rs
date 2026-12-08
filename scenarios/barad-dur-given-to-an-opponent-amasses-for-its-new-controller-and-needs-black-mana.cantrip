@@ -1,0 +1,85 @@
+# Barad-dûr given away: Bot1's Harmless Offering (turn 3) hands it to Bot2, so "you" in "{X}{X}{B}, {T}: Amass Orcs X" is Bot2, its
+# controller, not its owner Bot1 (CR 109.4). On turn 4 Bot1's Lightning Bolt kills Bot2's Memnite in its upkeep. Bot2 holds Mox
+# Sapphire, Mox Pearl and Mox Ruby - three mana but none of it {B} - so with X = 1 (cost {2}{B}) the ability is refused (CR 601.2f).
+# After Mox Jet is cast it is paid exactly by Jet, Sapphire and Pearl (Mox Ruby stays untapped): the pool is empty after, Bot2 gets a
+# 1/1 Orc Army and Bot1, its owner, gets nothing: at its priority with Mox Jet on the stack it is refused the ability even with mana
+# to spare (the harness judges the refusal again with a pool of every type), since Barad-dûr is not its permanent (CR 602.2).
+
+[Bot1 Deck]
+Barad-dûr
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Harmless Offering
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Barad-dûr.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Barad-dûr)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Barad-dûr.Tapped = false
+? Bot1.Battlefield.Barad-dûr = (absent)
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+[T4 Bot2.Main1]
+! Bot1.Battlefield.Barad-dûr.Activate(Ability: Amass)
+! Bot2.Battlefield.Barad-dûr.Activate(Ability: Amass; Mana: short)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Barad-dûr.Activate(Ability: Amass; X: 1)
+Bot2.Choose(Confirm X)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Orc Army Token.Power = 1
+Bot1.Battlefield.Orc Army Token = (absent)
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot2.Battlefield.Barad-dûr.Tapped = true

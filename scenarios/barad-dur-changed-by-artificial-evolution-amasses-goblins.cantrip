@@ -1,0 +1,57 @@
+# Artificial Evolution replaces the creature type Orc with Goblin in Barad-dûr's text (CR 612.1, indefinitely): "Amass Orcs X" now
+# amasses Goblins, so with X = 1 the ability creates a Goblin Army token (not an Orc Army) with one +1/+1 counter (CR 701.47a). Bot2's
+# Memnite is killed by Lightning Bolt first, so the "a creature died this turn" condition holds.
+
+[Bot1 Deck]
+Barad-dûr
+Artificial Evolution
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Barad-dûr.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Barad-dûr)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Orc)
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Barad-dûr.Activate(Ability: Amass; X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Army Token.Subtypes = Army; Goblin
+Bot1.Battlefield.Goblin Army Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Orc Army Token = (absent)

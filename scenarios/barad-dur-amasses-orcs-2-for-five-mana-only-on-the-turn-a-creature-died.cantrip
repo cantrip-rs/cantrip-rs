@@ -1,0 +1,73 @@
+# Barad-dûr: "{X}{X}{B}, {T}: Amass Orcs X. Activate only if a creature died this turn." (CR 602.1b, 701.47a, 107.3a). It enters tapped
+# on turn 1 (Bot1 controls no legendary creature, CR 614.1d) and Bot1 casts the five Moxen. Turn 3: after Mountain is played it is
+# refused with all six sources untapped, nothing having died yet; then Bot1's Lightning Bolt (Mox Ruby) kills Bot2's Memnite and with X = 2
+# it costs {4}{B}, paid exactly by Mox Jet (the {B}), Mox Sapphire, Mox Pearl, Mox Emerald and Mountain - the pool is empty after.
+# No Army, so a 0/0 black Orc Army token is created and gets two +1/+1 counters (CR 701.47a). Turn 5: Barad-dûr and the Moxen are
+# untapped again and nothing died this turn (the Memnite died on turn 3), so it is refused again.
+
+[Bot1 Deck]
+Barad-dûr
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mountain
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Barad-dûr.Play
+? Bot1.Battlefield.Barad-dûr.Tapped = true
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Barad-dûr.Activate(Ability: Amass)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Barad-dûr.Activate(Ability: Amass; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Barad-dûr.Tapped = true
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Barad-dûr.Activate(Ability: Amass)
+
+[Expect]
+Bot1.Battlefield.Orc Army Token.Power = 2
+Bot1.Battlefield.Orc Army Token.Toughness = 2
+Bot1.Battlefield.Orc Army Token.Types = Creature
+Bot1.Battlefield.Orc Army Token.Subtypes = Army; Orc
+Bot1.Battlefield.Orc Army Token.Colors = Black
+Bot1.Battlefield.Barad-dûr.Types = Land
+Bot1.Battlefield.Barad-dûr.Subtypes = (absent)
+Bot1.Battlefield.Barad-dûr.Supertypes = Legendary
+Bot1.Battlefield.Barad-dûr.Power = (absent)
