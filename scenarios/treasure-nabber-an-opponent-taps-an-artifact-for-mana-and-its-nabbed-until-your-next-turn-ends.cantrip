@@ -1,0 +1,86 @@
+# Treasure Nabber {2}{R}: Creature - Goblin Rogue 3/2. "Whenever an opponent taps an artifact for mana, gain control of that
+# artifact until the end of your next turn." Bot1 casts it on turn 1 off three Moxen. Turn 2: Bot2 taps an Island (not an artifact:
+# nothing triggers, CR 603.2), then a Mox Emerald in its second main phase: Bot1 gains control of the Mox, still tapped (ruling), and
+# keeps it through Bot1's turn 3 (until the end of Bot1's NEXT turn, CR 611.2a); Bot1 taps it itself on turn 3 (not an opponent's tap, so
+# the control is not extended) and Bot2 has it back on turn 4. During Bot1's turn 3 Bot2 taps Mox Jet: that one is kept until the end of
+# turn 5 (ruling: an opponent's tap during your turn), so it is still Bot1's on Bot2's turn 4 and back with Bot2 on turn 6.
+
+[Bot1 Deck]
+Treasure Nabber
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Treasure Nabber.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Treasure Nabber.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Nabber.Types = Creature
+? Bot1.Battlefield.Treasure Nabber.Subtypes = Goblin; Rogue
+? Bot1.Battlefield.Treasure Nabber.Supertypes = (absent)
+? Bot1.Battlefield.Treasure Nabber.Power = 3
+? Bot1.Battlefield.Treasure Nabber.Toughness = 2
+? Bot1.Battlefield.Treasure Nabber.Colors = Red
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+? Bot2.Battlefield.Mox Emerald = (absent)
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = true
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 0
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Mox Emerald.Tapped = false
+? Bot1.Battlefield.Mox Emerald = (absent)
+? Bot1.Battlefield.Mox Jet.Tapped = true
+? Bot2.Battlefield.Mox Jet = (absent)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Mox Jet.Tapped = false
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Mox Jet = (absent)
+
+[Expect]
+Bot1.Battlefield.Treasure Nabber.Power = 3
+Bot2.Battlefield.Mox Jet.Tapped = false
+Bot2.Battlefield.Mox Emerald.Tapped = false

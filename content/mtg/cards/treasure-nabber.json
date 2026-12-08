@@ -1,0 +1,8 @@
+{
+  "name": "Treasure Nabber",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever an opponent taps an artifact for mana, gain control of that artifact until the end of your next turn."
+}
