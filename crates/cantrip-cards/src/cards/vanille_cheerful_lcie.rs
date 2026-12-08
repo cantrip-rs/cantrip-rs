@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, select, targets, triggers};
+use cantrip_mechanics::{choose, meld, select, targets, triggers};
 use cantrip_oracle as oracle;
 
 const FANG: &str = "Fang, Fearless l'Cie";
@@ -18,40 +18,22 @@ fn mill_then_return(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// The creatures named Fang, Fearless l'Cie that `player` both owns and controls (CR 201.2, 108.3).
-fn fangs(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
-    q.permanents_of(player).into_iter().filter(|&id| q.obj(id).owner == player && q.chars(id).is(CardType::Creature) && q.chars(id).name == FANG).collect()
-}
-
 /// "If you both own and control Vanille and a creature named Fang, Fearless l'Cie" (CR 603.4): asked as the ability
 /// triggers and again as it resolves.
 fn own_and_control_both(q: &dyn Query, asker: &Asker) -> bool {
-    let you = asker.controller;
-    triggers::this_is_on_the_battlefield(q, asker) && q.obj(asker.source).owner == you && q.controller(asker.source) == you && !fangs(q, you).is_empty()
+    meld::own_and_control_both(q, asker, FANG)
 }
 
 const MELD: Question = Question::new("Meld", "pay {cost} to exile {subject} and Fang and meld them into Ragnarok, Divine Deliverance?", "", "Pay {cost}", "Don't pay");
 
 /// "You may pay {3}{B}{G}. If you do, exile them, then meld them into Ragnarok, Divine Deliverance." (CR 701.42a, 712.4a,
-/// 608.2c): with more than one Fang, the one exiled is chosen (the rulings); with one, it is that one. The two are
-/// exiled together (CR 101.4) and melded as two cards in exile; a token or a card that left exile some other way is no
-/// pair and stays where it is (CR 701.42c). Paying is what "if you do" asks, so with Fang gone by then Vanille is still
-/// exiled (CR 609.3).
+/// 608.2c): paying is what "if you do" asks, so with Fang gone by then (sacrificed for mana) Vanille is still exiled
+/// (CR 609.3), and only the meld fails (`meld::exile_then_meld`).
 fn may_meld(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    if !g.may_pay(you, item.object, item.object, cost("{3}{B}{G}"), &MELD)? {
+    if !g.may_pay(item.controller, item.object, item.object, cost("{3}{B}{G}"), &MELD)? {
         return Ok(());
     }
-    let named = fangs(g, you);
-    let chosen = if named.len() == 1 { named } else { choose::select(g, you, item.object, Purpose::Exile, named, select::CARD)? };
-    // A Fang that left while the cost was paid (sacrificed for mana) leaves Vanille alone to exile: "exile them" still
-    // exiles what it can, and only the meld fails (CR 608.2c, 609.3, 701.42c).
-    let them: Vec<ObjectId> = std::iter::once(item.object).chain(chosen.first().copied()).collect();
-    let exiled = g.exile_all(&them);
-    g.end_sentence();
-    let [vanille, fang] = exiled[..] else { return Ok(()) };
-    g.meld(vanille, fang, you)?;
-    Ok(())
+    meld::exile_then_meld(g, item, FANG)
 }
 
 /// "Target nonlegendary permanent card from your graveyard" (CR 115.1, 110.4a, 205.4a).

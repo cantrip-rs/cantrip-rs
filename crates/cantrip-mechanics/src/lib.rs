@@ -61,6 +61,7 @@ pub mod play_during_resolution;
 pub mod cleave;
 pub mod clockwork;
 pub mod craft;
+pub mod meld;
 pub mod crew;
 pub mod collect_evidence;
 pub mod coven;
