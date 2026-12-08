@@ -1,0 +1,90 @@
+# Ezuri, Renegade Leader's "{G}: Regenerate another target Elf." (CR 701.19a, 115.1, 205.3m). Turn 1 Bot1 casts Dwynen's Elite (before
+# Ezuri, so its enters trigger finds no other Elf) and Ezuri; the {G} is refused for want of any green source (Mana: short). Bot2 casts
+# Priest of Titania (an opponent's Elf) and an Ornithopter (not an Elf). Turn 3 Ezuri is refused as its own target and so is the
+# Ornithopter (the Elite and Priest remain legal); Lightning Bolt on the Elite is answered by regenerating it, paying exactly {G}; turn 5
+# the same for Bot2's Priest, the opponent's Elf. Both survive tapped, undamaged.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Dwynen's Elite
+Ezuri, Renegade Leader
+Mox Ruby
+Lightning Bolt
+Forest
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Priest of Titania
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ezuri, Renegade Leader.Cast(Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dwynen's Elite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ezuri, Renegade Leader.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Ezuri, Renegade Leader.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezuri, Renegade Leader.Types = Creature
+? Bot1.Battlefield.Ezuri, Renegade Leader.Supertypes = Legendary
+? Bot1.Battlefield.Ezuri, Renegade Leader.Subtypes = Elf; Warrior
+? Bot1.Battlefield.Ezuri, Renegade Leader.Power = 2
+? Bot1.Battlefield.Ezuri, Renegade Leader.Toughness = 2
+? Bot1.Battlefield.Ezuri, Renegade Leader.Colors = Green
+! Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Bot1.Battlefield.Dwynen's Elite; Ability: Regenerate; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Priest of Titania.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Bot1.Battlefield.Ezuri, Renegade Leader; Ability: Regenerate)
+! Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Bot2.Battlefield.Ornithopter; Ability: Regenerate)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dwynen's Elite)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Bot1.Battlefield.Dwynen's Elite; Ability: Regenerate)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dwynen's Elite.Tapped = true
+? Bot1.Battlefield.Dwynen's Elite.Damage = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Priest of Titania)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Bot2.Battlefield.Priest of Titania; Ability: Regenerate)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dwynen's Elite.Damage = 0
+Bot2.Battlefield.Priest of Titania.Tapped = true
+Bot2.Battlefield.Priest of Titania.Damage = 0
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt; Black Lotus

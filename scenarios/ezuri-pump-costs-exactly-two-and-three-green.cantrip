@@ -1,0 +1,66 @@
+# Ezuri, Renegade Leader's costs and type line. {1}{G}{G}: refused with only two mana (Forest and Mox Emerald), then paid exactly by
+# Black Lotus's GGG (pool empty after the cast). "{2}{G}{G}{G}: Elf creatures you control get +3/+3 and gain trample until end of turn":
+# turn 1 it is refused with five mana of which only two are green (Forest, Emerald; Pearl, Jet and Ruby are not), so each {G} is
+# needed; turn 3, with a third green source, five of the six sources are tapped for it, leaving the pool empty (a cost of {1} would
+# leave a mana, a cost of {3} would be unpaid) and Ezuri is a 5/5 with trample (CR 611.2); on turn 4 the effect has ended (CR 514.2).
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Ezuri, Renegade Leader
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ezuri, Renegade Leader.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Ezuri, Renegade Leader.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezuri, Renegade Leader.Types = Creature
+? Bot1.Battlefield.Ezuri, Renegade Leader.Supertypes = Legendary
+? Bot1.Battlefield.Ezuri, Renegade Leader.Subtypes = Elf; Warrior
+? Bot1.Battlefield.Ezuri, Renegade Leader.Power = 2
+? Bot1.Battlefield.Ezuri, Renegade Leader.Toughness = 2
+? Bot1.Battlefield.Ezuri, Renegade Leader.Colors = Green
+! Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Ability: Elf creatures you control; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Ability: Elf creatures you control)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezuri, Renegade Leader.Power = 5
+? Bot1.Battlefield.Ezuri, Renegade Leader.Toughness = 5
+? Bot1.Battlefield.Ezuri, Renegade Leader.Keywords = Trample
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ezuri, Renegade Leader.Power = 2
+? Bot1.Battlefield.Ezuri, Renegade Leader.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Ezuri, Renegade Leader.Toughness = 2

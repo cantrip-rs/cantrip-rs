@@ -1,0 +1,85 @@
+# Artificial Evolution changes Ezuri's text from Elf to Thopter (CR 612.2): its first ability then refuses Bot2's Priest of Titania (an
+# Elf) and regenerates Bot1's Ornithopter (a Thopter) against Bot2's Lightning Bolt, and its second pumps the Thopter creatures Bot1
+# controls: the Ornithopter becomes 3/5 with flying and trample, and so does Ezuri himself, whose type line now reads Thopter Warrior
+# (the effect changes it too), while Bot2's Priest of Titania, an Elf, is no longer what the text names.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Ezuri, Renegade Leader
+Ornithopter
+Artificial Evolution
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Priest of Titania
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Ezuri, Renegade Leader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Priest of Titania.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ezuri, Renegade Leader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Thopter)
+! Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Bot2.Battlefield.Priest of Titania; Ability: Regenerate)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Bot1.Battlefield.Ornithopter; Ability: Regenerate)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Damage = 0
+? Bot1.Battlefield.Ornithopter.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Ability: Elf creatures you control)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 5
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+? Bot1.Battlefield.Ezuri, Renegade Leader.Subtypes = Thopter; Warrior
+? Bot1.Battlefield.Ezuri, Renegade Leader.Power = 5
+? Bot1.Battlefield.Ezuri, Renegade Leader.Keywords = Trample
+
+[Expect]
+Bot2.Battlefield.Priest of Titania.Power = 1

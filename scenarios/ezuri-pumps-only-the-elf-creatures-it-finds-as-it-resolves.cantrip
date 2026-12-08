@@ -1,0 +1,118 @@
+# Ezuri, Renegade Leader's "{2}{G}{G}{G}: Elf creatures you control get +3/+3 and gain trample until end of turn" (CR 611.2c, 205.3m).
+# Bot1 controls Ezuri, Dwynen's Elite, Universal Automaton (an artifact creature that is every creature type) and an Ornithopter (not
+# an Elf) and Morcant's Eyes (a Kindred Enchantment Elf, not a creature, so no "Elf creature"); Bot2 controls Priest of Titania (an
+# Elf, but Bot2's). Morcant's Eyes is still an Elf, a permanent "another target Elf" may name (CR 109.2): turn 11 Ezuri's {G} regenerates
+# it. Bot2 kills the Elite in response (it was not there as the ability
+# resolved, so it is not among the Elves it finds, CR 611.2c); a second Universal Automaton cast after resolution gets nothing (CR 611.2c). Ezuri and the first Automaton
+# become 5/5 and 4/4 with trample, the Ornithopter and the Priest are unchanged.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Black Lotus
+Ezuri, Renegade Leader
+Universal Automaton
+Dwynen's Elite
+Ornithopter
+Forest
+Mox Jet
+Forest
+Morcant's Eyes
+Universal Automaton
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Priest of Titania
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dwynen's Elite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Ezuri, Renegade Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Priest of Titania.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Morcant's Eyes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Bot1.Battlefield.Morcant's Eyes; Ability: Regenerate)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Ability: Elf creatures you control)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dwynen's Elite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dwynen's Elite = (absent)
+? Bot1.Battlefield.Ezuri, Renegade Leader.Power = 5
+? Bot1.Battlefield.Ezuri, Renegade Leader.Toughness = 5
+? Bot1.Battlefield.Ezuri, Renegade Leader.Keywords = Trample
+? Bot1.Battlefield.Universal Automaton.Power = 4
+? Bot1.Battlefield.Universal Automaton.Toughness = 4
+? Bot1.Battlefield.Universal Automaton.Keywords = Changeling; Trample
+? Bot1.Battlefield.Morcant's Eyes.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Priest of Titania.Power = 1
+? Bot2.Battlefield.Priest of Titania.Keywords = (absent)
+[T13 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Universal Automaton#2.Power = 1
+? Bot1.Battlefield.Universal Automaton#2.Keywords = Changeling
+? Bot1.Battlefield.Universal Automaton#1.Power = 4
+
+[Expect]
+Bot1.Battlefield.Ezuri, Renegade Leader.Power = 5

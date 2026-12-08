@@ -1,0 +1,103 @@
+# Ezuri, Renegade Leader's "Elf creatures you control get +3/+3 and gain trample until end of turn" fixes its set as it resolves
+# (CR 611.2c), both ways. After it resolves: Mutavault becomes a 2/2 creature with all creature types (an Elf creature Bot1 controls
+# now) and gets nothing; Bot2's Artificial Evolution turns Bot1's Ornithopter from a Thopter into an Elf, and it gets nothing either;
+# a second Artificial Evolution turns Ezuri's Elf into Thopter, so Ezuri stops being an Elf and keeps +3/+3 and trample; Bot2 then
+# takes Ezuri with Caught Red-Handed, and under its new controller Ezuri still keeps both.
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Pearl
+Ornithopter
+Black Lotus
+Ezuri, Renegade Leader
+Mutavault
+Forest x20
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Mox Jet
+Black Lotus
+Caught Red-Handed
+Artificial Evolution
+Artificial Evolution
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ezuri, Renegade Leader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mutavault.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ezuri, Renegade Leader.Activate(Ability: Elf creatures you control)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ezuri, Renegade Leader.Power = 5
+? Bot1.Battlefield.Ezuri, Renegade Leader.Keywords = Trample
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: {1})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mutavault.Types = Land; Creature
+? Bot1.Battlefield.Mutavault.Subtypes = (every creature type)
+? Bot1.Battlefield.Mutavault.Power = 2
+? Bot1.Battlefield.Mutavault.Toughness = 2
+? Bot1.Battlefield.Mutavault.Keywords = (absent)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Thopter)
+Bot2.Modes(Elf)
+? Bot1.Battlefield.Ornithopter.Subtypes = Elf
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ezuri, Renegade Leader)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Elf)
+Bot2.Modes(Thopter)
+? Bot1.Battlefield.Ezuri, Renegade Leader.Subtypes = Thopter; Warrior
+? Bot1.Battlefield.Ezuri, Renegade Leader.Power = 5
+? Bot1.Battlefield.Ezuri, Renegade Leader.Toughness = 5
+? Bot1.Battlefield.Ezuri, Renegade Leader.Keywords = Trample
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Caught Red-Handed.Cast(Bot1.Battlefield.Ezuri, Renegade Leader)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ezuri, Renegade Leader.Power = 5
+? Bot2.Battlefield.Ezuri, Renegade Leader.Toughness = 5
+? Bot2.Battlefield.Ezuri, Renegade Leader.Keywords = CantBlock; Haste; Menace; Trample
+
+[Expect]
+Bot2.Battlefield.Ezuri, Renegade Leader.Power = 5
+Bot1.Battlefield.Mutavault.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 0

@@ -1,0 +1,67 @@
+# Ezuri, Renegade Leader's second ability reads "you" as its controller (CR 109.5): Bot2 takes Ezuri with Act of Treason and pays
+# {2}{G}{G}{G}; Ezuri (an Elf Bot2 controls) becomes 5/5 with trample while Bot1's own Dwynen's Elite, an Elf Ezuri's owner
+# controls, stays 2/2 without trample.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Dwynen's Elite
+Ezuri, Renegade Leader
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Act of Treason
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dwynen's Elite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Ezuri, Renegade Leader.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Ezuri, Renegade Leader)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ezuri, Renegade Leader.Power = 2
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Ezuri, Renegade Leader.Activate(Ability: Elf creatures you control)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ezuri, Renegade Leader.Power = 5
+? Bot2.Battlefield.Ezuri, Renegade Leader.Keywords = Haste; Trample
+? Bot1.Battlefield.Dwynen's Elite.Power = 2
+? Bot1.Battlefield.Dwynen's Elite.Keywords = (absent)
+
+[Expect]
+Bot2.Battlefield.Ezuri, Renegade Leader.Toughness = 5
+Bot1.Battlefield.Dwynen's Elite.Toughness = 2
