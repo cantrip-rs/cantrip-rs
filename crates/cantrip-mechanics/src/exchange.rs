@@ -20,6 +20,45 @@ pub fn life_totals(g: &mut dyn Game, a: PlayerId, b: PlayerId) -> u32 {
     (before_a - g.state().player(a).life).max(0).unsigned_abs()
 }
 
+/// The characteristic of a creature an exchange with a life total reads and sets (CR 701.12g).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Stat {
+    Power,
+    Toughness,
+}
+
+/// `player`'s life total and `object`'s power or toughness `stat` are exchanged (CR 701.12g): the player gains or loses the
+/// amount of life necessary to equal the value, replacement effects may modify that gain or loss, and the object's value
+/// becomes the life total the player had, a continuous effect that sets it (CR 613.4b) with no end. The value is read as
+/// the exchange happens: if `object` is not on the battlefield, or is phased out (treated as though it does not exist,
+/// CR 702.26b), or has no such characteristic (a noncreature permanent has no power or toughness, CR 208.3 - not 0), there is
+/// no value, the exchange can't be completed and no part of it occurs (CR 701.12a). Likewise if the player can't gain life to
+/// reach a higher value or can't lose life to reach a lower one (CR 119.7, 119.8). Returns whether the exchange happened.
+/// Evra, Halcyon Witness (power) and Tree of Redemption (toughness) print it.
+pub fn life_total_with_value(g: &mut dyn Game, player: PlayerId, object: ObjectId, stat: Stat) -> bool {
+    if !is_live(g, object) || !g.obj(object).zone.is(ZoneKind::Battlefield) {
+        return false;
+    }
+    let chars = g.chars(object);
+    let Some(value) = (match stat {
+        Stat::Power => chars.power,
+        Stat::Toughness => chars.toughness,
+    }) else {
+        return false;
+    };
+    let before = g.state().player(player).life;
+    if (value > before && !g.can_gain_life(player)) || (value < before && !g.can_lose_life(player)) {
+        return false;
+    }
+    g.set_life_total(player, value);
+    let kind = match stat {
+        Stat::Power => EffectKind::SetPower(before),
+        Stat::Toughness => EffectKind::SetToughness(before),
+    };
+    g.add_effect(object, object, kind, Duration::Indefinite);
+    true
+}
+
 /// "Exchange control of [target A] and [target B]" (CR 701.12a-b) for a spell or ability whose targets 0 and 1 are the two
 /// permanents: both must still be legal targets as it resolves, or the exchange can't be completed and none of it happens; two
 /// permanents one player controls exchange nothing. Auras and Equipment attached to them stay with their controllers.
