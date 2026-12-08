@@ -1,0 +1,6 @@
+{
+  "name": "Rewind",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Untap up to four lands."
+}

@@ -1,0 +1,81 @@
+# Rewind costs {2}{U}{U} and "Counter target spell" takes a creature spell. Turn 2: Bot1 holds four Moxen (Jet, Ruby, Pearl,
+# Sapphire) - four mana but one blue - so Rewind at Bot2's Llanowar Elves is refused for want of the second {U} (and
+# resolves nothing; the Elves resolve). Turn 6: with two Islands as well, Rewind is paid with exactly Island, Island, Mox
+# Sapphire and Mox Jet (pool empty right after; Ruby and Pearl stay untapped) and counters Bot2's Centaur Courser, a creature
+# spell. Five lands are tapped (Bot1's two Islands, Bot2's three Forests): choosing all five is refused (one past "up to
+# four"), four are untapped - the opponent's Forests among them - and the fifth stays tapped (CR 701.6a, 701.26b, 115.10).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Rewind
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Centaur Courser
+Forest
+Forest x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+? Stack = Llanowar Elves
+! Bot1.Hand.Rewind.Cast(Mana: short)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Centaur Courser.Cast
+? Stack = Centaur Courser
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rewind.Cast(Centaur Courser)
+? Bot1.Mana =
+! Bot1.Choose(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Choose(Bot1.Battlefield.Island#1; Bot1.Battlefield.Island#2; Bot2.Battlefield.Forest#1; Bot2.Battlefield.Forest#2; Bot2.Battlefield.Forest#3)
+Bot1.Choose(Bot1.Battlefield.Island#1; Bot1.Battlefield.Island#2; Bot2.Battlefield.Forest#1; Bot2.Battlefield.Forest#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot1.Graveyard = Rewind
+Bot2.Graveyard = Centaur Courser
+Bot2.Battlefield.Centaur Courser = (absent)
+Bot2.Battlefield.Llanowar Elves.Types = Creature
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = false
+Bot2.Battlefield.Forest#1.Tapped = false
+Bot2.Battlefield.Forest#2.Tapped = false
+Bot2.Battlefield.Forest#3.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false

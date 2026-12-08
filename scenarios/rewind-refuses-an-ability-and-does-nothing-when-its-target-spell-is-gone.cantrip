@@ -1,0 +1,79 @@
+# Rewind's target is a SPELL: turn 4, Bot2 activates Prodigal Sorcerer (an ability on the stack, no spell) and Rewind is
+# refused although Bot1 has Island, Island, Mox Sapphire and Mox Jet untapped to pay {2}{U}{U} (CR 115.1). Bot2 then casts
+# Lightning Bolt at Bot1, Bot1 answers with Rewind, and Bot2 counters its own Bolt with Counterspell, so Rewind's target is
+# gone: Rewind does nothing at all (CR 608.2b) - Bot1 is asked for no land and its four sources stay tapped. The Bolt never
+# resolves, so only the ping hurts Bot1 (19).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Island
+Rewind
+Island x15
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Prodigal Sorcerer
+Mountain
+Lightning Bolt
+Counterspell
+Island x13
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+? Stack.Count = 1
+! Bot1.Hand.Rewind.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack = Lightning Bolt
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rewind.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 19
+Bot1.Graveyard = Rewind
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Island#1.Tapped = true
+Bot1.Battlefield.Island#2.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Mox Jet.Tapped = true

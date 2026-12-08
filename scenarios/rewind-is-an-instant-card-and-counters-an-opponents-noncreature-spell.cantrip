@@ -1,0 +1,64 @@
+# Rewind counters an opponent's noncreature spell (Lightning Bolt, at Bot1) as an instant at instant timing, and the card it
+# leaves in Bot1's graveyard is an Instant and nothing else: Bot2's Tarmogoyf (power = card types among cards in all
+# graveyards, toughness one more) is 0/1 with the graveyards empty, and 1/2 once Rewind and the countered Bolt are there, so an
+# extra card type on Rewind would show. Bot1 untaps one land of the opponent's, Forest ("up to four" takes fewer; CR 701.6a,
+# 701.26b).
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Rewind
+Island x15
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Tarmogoyf
+Lightning Bolt
+Forest x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Tarmogoyf.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Tarmogoyf.Power = 0
+? Bot2.Battlefield.Tarmogoyf.Toughness = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack = Lightning Bolt
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rewind.Cast(Lightning Bolt)
+? Bot1.Mana =
+Bot1.Choose(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard = Rewind
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Tarmogoyf.Power = 1
+Bot2.Battlefield.Tarmogoyf.Toughness = 2
+Bot1.Battlefield.Island.Tapped = true
