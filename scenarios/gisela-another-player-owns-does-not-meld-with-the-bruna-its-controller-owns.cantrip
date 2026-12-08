@@ -1,0 +1,71 @@
+# Gisela, the Broken Blade: "At the beginning of your end step, if you both own and control Gisela and a creature named Bruna,
+# the Fading Light, ...". Bot1 owns and controls Bruna, and on turn 3 controls Bot2's Gisela (Act of Treason): the ability
+# is Bot1's at Bot1's end step (CR 113.8), but Bot1 does not own Gisela, so it does not trigger (CR 603.4). On turn 4 Gisela is
+# Bot2's again, and Bot2, who owns and controls it, controls no Bruna: nothing triggers at Bot2's end step either.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Bruna, the Fading Light
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Gisela, the Broken Blade
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruna, the Fading Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gisela, the Broken Blade.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Gisela, the Broken Blade)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Bruna, the Fading Light; Gisela, the Broken Blade; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plains
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.End]
+? Bot2.Battlefield = Gisela, the Broken Blade; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield = Bruna, the Fading Light; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plains

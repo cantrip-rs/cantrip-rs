@@ -8,5 +8,21 @@
   "keywords": [
     "Flying",
     "Vigilance"
-  ]
+  ],
+  "meld": {
+    "with": "Gisela, the Broken Blade",
+    "into": {
+      "name": "Brisela, Voice of Nightmares",
+      "type": "Legendary Creature — Eldrazi Angel",
+      "power": 9,
+      "toughness": 10,
+      "oracleText": "Flying, first strike, vigilance, lifelink\nYour opponents can't cast spells with mana value 3 or less.",
+      "keywords": [
+        "Flying",
+        "FirstStrike",
+        "Vigilance",
+        "Lifelink"
+      ]
+    }
+  }
 }

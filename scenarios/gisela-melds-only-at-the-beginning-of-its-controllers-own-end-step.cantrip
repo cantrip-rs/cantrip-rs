@@ -1,0 +1,58 @@
+# Gisela, the Broken Blade: "At the beginning of your end step, if you both own and control Gisela and a creature named Bruna,
+# the Fading Light, exile them, then meld them" - only its controller's end step (CR 513.1, 603.2). Bot1 begins with Leyline of
+# Anticipation on the battlefield and casts Gisela on turn 1; at Bot1's end step on turn 3 Gisela is alone, and nothing
+# triggers. In Bot2's upkeep on turn 4 Bot1 casts Bruna as though it had flash: at Bot2's end step Bot1 owns and controls both,
+# but it is not Bot1's end step, and nothing triggers. At Bot1's own end step on turn 5 the ability triggers and they meld into
+# Brisela, Voice of Nightmares.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Gisela, the Broken Blade
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Bruna, the Fading Light
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gisela, the Broken Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruna, the Fading Light.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Bruna, the Fading Light; Gisela, the Broken Blade; Leyline of Anticipation; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+[T4 Bot2.End]
+? Stack.Count = 0
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Brisela, Voice of Nightmares; Leyline of Anticipation; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+
+[Expect]
+Exile =
+Bot1.Battlefield.Brisela, Voice of Nightmares.Power = 9

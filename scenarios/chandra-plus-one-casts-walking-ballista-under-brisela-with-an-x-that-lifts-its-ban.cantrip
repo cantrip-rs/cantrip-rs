@@ -1,0 +1,85 @@
+# Chandra, Torch of Defiance's +1 has its controller cast the exiled card as it resolves, paying its costs (CR 608.2g): an X
+# to be announced may lift Brisela, Voice of Nightmares' "Your opponents can't cast spells with mana value 3 or less", so the
+# card may be begun to be cast (CR 601.3a, 202.3e). Bot1 melds Gisela, the Broken Blade and Bruna, the Fading Light into
+# Brisela on turn 3; on turn 4 Bot2's Chandra exiles Walking Ballista ({X}{X}, mana value 0 in exile), and Bot2 casts it for
+# X = 2, mana value 4, out of the moxes' mana: it enters with two +1/+1 counters, and Chandra deals Bot1 no damage.
+
+[Bot1 Deck]
+Gisela, the Broken Blade
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Bruna, the Fading Light
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Chandra, Torch of Defiance
+Island
+Island
+Walking Ballista
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gisela, the Broken Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruna, the Fading Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Brisela, Voice of Nightmares; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Chandra, Torch of Defiance.Activate(Ability: Exile the top)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept(X: 2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot2.Mana =
+Bot1.Life = 20
+Exile.Count = 0

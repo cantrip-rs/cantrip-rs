@@ -1,0 +1,100 @@
+# Gisela, the Broken Blade: "At the beginning of your end step, if you both own and control Gisela and a creature named Bruna,
+# the Fading Light, exile them, then meld them into Brisela, Voice of Nightmares." On turn 1 Gisela is alone and nothing
+# triggers at Bot1's end step (CR 603.4); on turn 3 Bruna is cast, and at Bot1's end step the two are exiled and melded
+# into Brisela (CR 701.42a, 712.4a): one permanent, a 9/10 legendary Eldrazi Angel with flying, first strike, vigilance and
+# lifelink, colorless (no mana cost, no color indicator), with mana value 11, its cards' 7 and 4 (CR 712.8g, 202.3c), and
+# nothing left in exile. "Your opponents can't cast spells with mana value 3 or less" (CR 101.2, 601.3): on turn 4 Bot2
+# may not cast Centaur Courser (exactly 3), and casts Hill Giant (4). Bot1, its controller, still casts Swords to Plowshares
+# (1) on turn 5, exiling its own Brisela: one permanent leaves and both its cards are exiled (CR 712.21), and Bot1 gains 9.
+
+[Bot1 Deck]
+Gisela, the Broken Blade
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Bruna, the Fading Light
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Centaur Courser
+Hill Giant
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gisela, the Broken Blade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruna, the Fading Light.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bruna, the Fading Light.Tapped = false
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Brisela, Voice of Nightmares; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+? Exile =
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Power = 9
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Toughness = 10
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Toughness = 10
+? Bot1.Battlefield.Brisela, Voice of Nightmares.ManaValue = 11
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Types = Creature
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Subtypes = Angel; Eldrazi
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Supertypes = Legendary
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Colors = (absent)
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Keywords = FirstStrike; Flying; Lifelink; Vigilance
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Centaur Courser.Cast
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Brisela, Voice of Nightmares)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Hill Giant; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire; Plains
+Exile = Bruna, the Fading Light; Gisela, the Broken Blade
+Bot1.Life = 29
+Bot1.Graveyard = Swords to Plowshares; Black Lotus

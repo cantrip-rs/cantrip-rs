@@ -1,0 +1,93 @@
+# Gisela, the Broken Blade: "At the beginning of your end step, if you both own and control Gisela and a creature named Bruna,
+# the Fading Light, exile them, then meld them into Brisela, Voice of Nightmares." On turn 3 Bot1 controls Bot2's Bruna (Act
+# of Treason) beside its own Gisela: Bot1 does not own that Bruna, so nothing triggers at its end step (CR 603.4). On turn 5
+# Bot1 casts its own Bruna and the ability triggers; Bot2 destroys that Bruna in response (Go for the Throat), and as the
+# ability resolves the condition is false (CR 603.4): nothing is exiled, Gisela stays on the battlefield, and nothing melds.
+
+[Bot1 Deck]
+Gisela, the Broken Blade
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Act of Treason
+Black Lotus
+Bruna, the Fading Light
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Bruna, the Fading Light
+Go for the Throat
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gisela, the Broken Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Bruna, the Fading Light.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Bruna, the Fading Light)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Bruna, the Fading Light; Gisela, the Broken Blade; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plains
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruna, the Fading Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Bruna, the Fading Light)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Bruna, the Fading Light; Black Lotus; Act of Treason
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile =
+Bot1.Battlefield = Gisela, the Broken Blade; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plains
+Bot2.Battlefield.Bruna, the Fading Light.Tapped = false

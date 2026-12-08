@@ -1,0 +1,80 @@
+# Brisela, Voice of Nightmares (9/10 flying, first strike, vigilance, lifelink), the melded Gisela, the Broken Blade and
+# Bruna, the Fading Light, plays its keywords. Bot1 melds them on turn 3; on turn 5 Brisela attacks and stays untapped
+# (vigilance, CR 702.20b). Bot2's Grizzly Bears may not block it (flying, CR 702.9b); Vampire Nighthawk (2/3 flying,
+# deathtouch) blocks, and Brisela's first-strike damage destroys it in the first combat damage step (CR 702.7b), before the
+# Nighthawk could deal its deathtouch damage, so Brisela survives; Bot1 gains 9 life from that damage (lifelink, CR
+# 702.15b), and Bot2 gains none.
+
+[Bot1 Deck]
+Gisela, the Broken Blade
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Bruna, the Fading Light
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Vampire Nighthawk
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gisela, the Broken Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruna, the Fading Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Brisela, Voice of Nightmares; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Brisela, Voice of Nightmares > Bot2)
+! Bot2.Block(Grizzly Bears > Brisela, Voice of Nightmares)
+Bot2.Block(Vampire Nighthawk > Brisela, Voice of Nightmares)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Tapped = false
+
+[Expect]
+Bot1.Battlefield = Brisela, Voice of Nightmares; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+Bot2.Graveyard = Vampire Nighthawk; Black Lotus
+Bot2.Battlefield = Grizzly Bears; Mox Emerald; Mox Ruby
+Bot1.Life = 29
+Bot2.Life = 20

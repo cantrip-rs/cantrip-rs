@@ -1,0 +1,29 @@
+{
+  "name": "Gisela, the Broken Blade",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — Angel Horror",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying, first strike, lifelink\nAt the beginning of your end step, if you both own and control Gisela and a creature named Bruna, the Fading Light, exile them, then meld them into Brisela, Voice of Nightmares.",
+  "keywords": [
+    "Flying",
+    "FirstStrike",
+    "Lifelink"
+  ],
+  "meld": {
+    "with": "Bruna, the Fading Light",
+    "into": {
+      "name": "Brisela, Voice of Nightmares",
+      "type": "Legendary Creature — Eldrazi Angel",
+      "power": 9,
+      "toughness": 10,
+      "oracleText": "Flying, first strike, vigilance, lifelink\nYour opponents can't cast spells with mana value 3 or less.",
+      "keywords": [
+        "Flying",
+        "FirstStrike",
+        "Vigilance",
+        "Lifelink"
+      ]
+    }
+  }
+}

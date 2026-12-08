@@ -1,0 +1,61 @@
+# Nick Fury, Agent of S.H.I.E.L.D.: "You may put a Hero, Equipment, or Vehicle card from among them onto the battlefield. If it's
+# a double-faced card, you may transform it." Artificial Evolution replaces Hero with Angel in Nick Fury's text (CR 612.1), so
+# Bruna, the Fading Light (an Angel Horror) is one he may put onto the battlefield. Bruna melds with Gisela, the Broken Blade:
+# a meld card, and so a double-faced card (CR 712.1). Bot1 is asked whether to transform it; a meld card can't be
+# transformed, and the instruction is ignored (CR 712.4c, 712.9): Bruna stays front face up, a 5/7, not transformed.
+
+[Bot1 Deck]
+Nick Fury, Agent of S.H.I.E.L.D.
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Artificial Evolution
+Island
+Bruna, the Fading Light
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nick Fury, Agent of S.H.I.E.L.D..Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Nick Fury, Agent of S.H.I.E.L.D.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Hero)
+Bot1.Modes(Angel)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Nick Fury, Agent of S.H.I.E.L.D..Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bruna, the Fading Light)
+Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Bruna, the Fading Light.Transformed = (absent)
+Bot1.Battlefield.Bruna, the Fading Light.Power = 5
+Bot1.Battlefield.Bruna, the Fading Light.Toughness = 7

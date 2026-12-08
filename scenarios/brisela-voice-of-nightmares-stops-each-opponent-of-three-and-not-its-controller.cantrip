@@ -1,0 +1,72 @@
+# Brisela, Voice of Nightmares: "Your opponents can't cast spells with mana value 3 or less" (CR 101.2, 601.3), with three
+# players: each of its controller's opponents (CR 102.3). Bot1 melds Gisela, the Broken Blade and Bruna, the Fading Light into
+# Brisela at its end step on turn 4; in that end step Bot1, its controller, casts Mutagenic Growth (mana value 1, paid with 2
+# life) on Brisela, and while it is on the stack Bot2 may not cast Lightning Bolt (mana value 1) nor Bot3 Kolaghan's Command
+# (mana value 3, the most the ban reaches).
+
+[Bot1 Deck]
+Gisela, the Broken Blade
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Mutagenic Growth
+Bruna, the Fading Light
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Bot3 Deck]
+Kolaghan's Command
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gisela, the Broken Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruna, the Fading Light.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Brisela, Voice of Nightmares; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+Bot1.Hand.Mutagenic Growth.Cast(Brisela, Voice of Nightmares)
+Bot1.Modes(1)
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast
+Bot2.Pass
+! Bot3.Hand.Kolaghan's Command.Cast
+Bot3.Pass
+? Bot1.Battlefield.Brisela, Voice of Nightmares.Power = 11
+[T5 Bot2.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Mutagenic Growth; Black Lotus
+Bot1.Life = 18
+Bot2.Graveyard = Mountain
+Bot3.Graveyard = Mountain
+Bot2.Life = 20
+Bot3.Life = 20

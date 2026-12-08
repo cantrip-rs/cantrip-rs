@@ -1,0 +1,81 @@
+# Brisela, Voice of Nightmares, the melded Bruna, the Fading Light and Gisela, the Broken Blade, is one permanent represented
+# by two cards (CR 712.4a). Bot2's Wrath of God - mana value 4, so Brisela does not stop it - destroys it on turn 4: one
+# permanent leaves the battlefield and both cards are put into their owner's graveyard (CR 712.21), and nothing is left on
+# the battlefield or in exile. Bot2's Lightning Bolt (mana value 1), refused while Brisela is there, is cast once it is
+# gone: its "can't" is a static ability, which applies only while Brisela is on the battlefield (CR 611.3a, 604.1).
+
+[Bot1 Deck]
+Gisela, the Broken Blade
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Bruna, the Fading Light
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Mox Jet
+Mox Sapphire
+Wrath of God
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gisela, the Broken Blade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bruna, the Fading Light.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Brisela, Voice of Nightmares; Mox Jet; Mox Pearl; Mox Sapphire; Plains
+[T4 Bot2.Main1]
+! Bot2.Hand.Lightning Bolt.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire; Plains
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt; Wrath of God
+Bot1.Graveyard.Count = 3
+Bot1.Graveyard.Bruna, the Fading Light.Power = 5
+Bot1.Graveyard.Gisela, the Broken Blade.Power = 4
+Exile =

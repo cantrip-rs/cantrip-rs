@@ -1,0 +1,77 @@
+# Gisela, the Broken Blade: {2}{W}{W}, a 4/3 legendary Angel Horror with flying, first strike and lifelink. On turn 1 Bot1
+# holds {W}{U}{B}{R} - four mana, one white - and Gisela is refused (its second {W}); with Mox Pearl's {W} too it is cast, and
+# is white with its printed type line. On turn 3 it attacks: Bot2's Grizzly Bears may not block a creature with flying (CR
+# 702.9b), and Serra Angel (4/4 flying) blocks; Gisela deals its 4 first-strike damage in the first combat damage step (CR
+# 702.7b), so Serra Angel dies before it deals any and Gisela survives, and Bot1 gains 4 life from that damage (CR 702.15b).
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Gisela, the Broken Blade
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Serra Angel
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Gisela, the Broken Blade.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gisela, the Broken Blade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gisela, the Broken Blade.Types = Creature
+? Bot1.Battlefield.Gisela, the Broken Blade.Subtypes = Angel; Horror
+? Bot1.Battlefield.Gisela, the Broken Blade.Supertypes = Legendary
+? Bot1.Battlefield.Gisela, the Broken Blade.Power = 4
+? Bot1.Battlefield.Gisela, the Broken Blade.Toughness = 3
+? Bot1.Battlefield.Gisela, the Broken Blade.Colors = White
+? Bot1.Battlefield.Gisela, the Broken Blade.Keywords = FirstStrike; Flying; Lifelink
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gisela, the Broken Blade > Bot2)
+! Bot2.Block(Grizzly Bears > Gisela, the Broken Blade)
+Bot2.Block(Serra Angel > Gisela, the Broken Blade)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Gisela, the Broken Blade; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plains
+Bot2.Graveyard = Serra Angel; Black Lotus
+Bot2.Battlefield = Grizzly Bears; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Life = 24
+Bot2.Life = 20

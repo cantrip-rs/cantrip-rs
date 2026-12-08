@@ -11,7 +11,8 @@ fn angel_or_human_creature_card_in_your_graveyard(q: &dyn Query, asker: &Asker, 
 }
 
 /// "When you cast this spell, you may return target Angel or Human creature card from your graveyard to the battlefield"
-/// (CR 603.2, 601.2i): the trigger exists apart from the spell on the stack.
+/// (CR 603.2, 601.2i): the trigger exists apart from the spell on the stack. Melds with Gisela, the Broken Blade into
+/// Brisela, Voice of Nightmares (CR 712.4a): the content's `meld`, which Gisela's ability carries out.
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         CAST_THIS_SPELL,
@@ -19,5 +20,6 @@ pub static CARD: CardDef = CardDef {
         "When you cast this spell, you may return target Angel or Human creature card from your graveyard to the battlefield.",
     )
     .targets(&[target(angel_or_human_creature_card_in_your_graveyard)])],
+    meld: Some(Meld { with: "Gisela, the Broken Blade", into: &super::gisela_the_broken_blade::BRISELA }),
     ..oracle::BRUNA_THE_FADING_LIGHT
 };
