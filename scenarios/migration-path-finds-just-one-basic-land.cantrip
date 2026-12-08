@@ -1,0 +1,32 @@
+# Migration Path's "up to two" (CR 701.23b): Bot1 finds only the Forest, though an Island could have been taken too; it enters tapped, and the library is still shuffled.
+# Paid with Black Lotus and Mox Emerald.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Migration Path
+Plains x4
+Forest
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Migration Path.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Mox Emerald
+Bot1.Graveyard = Migration Path; Black Lotus
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1

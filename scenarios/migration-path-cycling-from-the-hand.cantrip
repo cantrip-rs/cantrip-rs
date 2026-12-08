@@ -1,0 +1,49 @@
+# Migration Path's cycling {2} (CR 702.29a): paying it and discarding the card from the hand draws a card, the Forest on top, and
+# searches nothing (the library is not shuffled). The cost {2} is paid exactly with Mana Crypt's {C}{C}, so the pool ends empty; with
+# only Blasted Landscape's {C} the ability is not offered. It is played at instant speed, in Bot2's main phase, and the card is in the
+# graveyard as the ability's cost (CR 602.2b, 601.2h) while the ability waits on the stack. Bot2's Tarmogoyf counts the card types in the
+# graveyards: one, Sorcery, the card's only type (CR 205.2a).
+
+[Bot1 Deck]
+Blasted Landscape
+Mana Crypt
+Migration Path
+Plains x4
+Forest
+Plains x12
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Tarmogoyf
+Island x21
+
+[Actions]
+Bot1.Hand.Blasted Landscape.Play
+! Bot1.Hand.Migration Path.Activate(Mana: short)
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Tarmogoyf.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Tarmogoyf.Power = 0
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Migration Path.Activate
+? Turn = 2
+? Stack.Count = 1
+? Bot1.Graveyard = Migration Path
+? Bot1.Hand = Plains; Plains; Plains; Plains
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard.Migration Path.Colors = Green
+Bot1.Hand = Forest; Plains; Plains; Plains; Plains
+Bot1.Battlefield.Count = 2
+Bot1.Shuffles = 0
+Bot2.Battlefield.Tarmogoyf.Power = 1

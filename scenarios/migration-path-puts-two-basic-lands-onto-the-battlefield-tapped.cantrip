@@ -1,0 +1,62 @@
+# Migration Path, {3}{G} sorcery: "Search your library for up to two basic land cards, put them onto the battlefield tapped, then shuffle." (CR 701.23)
+# Bot1 first holds {B}{B}{B}{B} (Black Lotus and Mox Jet): the cast is refused for the missing {G} though four mana is there. With
+# Mox Emerald's {G} added it could pay, but is not cast while Mox Pearl is on the stack (sorcery timing, CR 117.1a, 307.1). Once the
+# stack is empty it is cast, leaving the fifth mana ({B}): the cost is exactly {3}{G}. Only basic land cards can be found (not Tropical Island, not Llanowar Elves), no more than two, and
+# the Forest and Island found enter tapped. Bot2's library holds a Forest too, which stays where it is. Bot1's library is
+# shuffled once, as the spell resolves (CR 701.24a), and Bot2's not at all.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Emerald
+Migration Path
+Mox Pearl
+Plains x2
+Forest
+Island
+Tropical Island
+Llanowar Elves
+Plains x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Migration Path.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{B}{B}{B}{G}
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Migration Path.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Migration Path.Cast
+? Stack.Migration Path.ManaValue = 4
+? Stack.Migration Path.Subtypes = (absent)
+Bot1.Pass
+? Bot1.Mana = {B}
+? Bot1.Shuffles = 0
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+! Bot1.Search(Llanowar Elves)
+! Bot1.Search(Forest; Island; Plains)
+Bot1.Search(Forest; Island)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Island; Mox Emerald; Mox Jet; Mox Pearl
+Bot1.Graveyard = Migration Path; Black Lotus
+Bot1.Library.Count = 12
+Bot2.Battlefield.Count = 0
+Bot2.Library.Count = 13
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
