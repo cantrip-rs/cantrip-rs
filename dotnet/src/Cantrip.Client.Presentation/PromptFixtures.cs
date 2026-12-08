@@ -298,6 +298,7 @@ public static class PromptFixtures
         "choose-option",
         "choose-option-word",
         "remove-counters-up-to",
+        "move-counters-up-to",
         "choose-option-long",
         "modes-many",
         "modes-range",
@@ -2083,6 +2084,31 @@ public static class PromptFixtures
                     [
                         new CounterPoolMessage { Object = new ViewHandle(TheirSentinel), Counter = CounterNames.PlusOnePlusOne, Count = 2 },
                         new CounterPoolMessage { Object = new ViewHandle(TheirSentinel), Counter = CounterNames.MinusOneMinusOne, Count = 2 },
+                    ],
+                };
+
+            case "move-counters-up-to":
+                // Resourceful Defense's "move any number of counters from target permanent you control onto a second target
+                // permanent you control" as it resolves (CR 122.5, 608.2d): the same choice as a removal, of any of the counters
+                // on the first target, none to all, captioned as a move onto the second target (Onto).
+                Announce(view, "Resourceful Defense", "{2}{W}", "Whenever a permanent you control leaves the battlefield, if it had counters on it, put those counters on target permanent you control.\n{4}{W}: Move any number of counters from target permanent you control onto a second target permanent you control.", Viewer, CardTypeView.Enchantment);
+                Object(view, OnStack).Colors = [ColorView.White];
+                Object(view, MyBrute).Counters =
+                [
+                    new CounterView { Name = CounterNames.PlusOnePlusOne, Count = 2 },
+                    new CounterView { Name = CounterNames.MinusOneMinusOne, Count = 1 },
+                ];
+                return new RemoveCountersPromptMessage
+                {
+                    Player = Viewer,
+                    Source = new ViewHandle(OnStack),
+                    Total = 3,
+                    UpTo = true,
+                    Onto = new ViewHandle(MyLurker),
+                    Pools =
+                    [
+                        new CounterPoolMessage { Object = new ViewHandle(MyBrute), Counter = CounterNames.PlusOnePlusOne, Count = 2 },
+                        new CounterPoolMessage { Object = new ViewHandle(MyBrute), Counter = CounterNames.MinusOneMinusOne, Count = 1 },
                     ],
                 };
 

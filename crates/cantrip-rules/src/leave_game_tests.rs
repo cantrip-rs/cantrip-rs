@@ -652,7 +652,7 @@ fn every_kind_of_question_listed_before_a_concession_loses_what_left() {
     let Ok(RequestKind::DistributeCards { cards, .. }) = filter(RequestKind::DistributeCards { source, cards: both.clone(), destinations: Vec::new(), may_shuffle: false }) else { panic!() };
     assert_eq!(cards, vec![mine]);
     let pool = |object| CounterPool { object, kind: CounterKind::PlusOne, count: 1 };
-    let Ok(RequestKind::RemoveCounters { pools, .. }) = filter(RequestKind::RemoveCounters { source, pools: vec![pool(mine), pool(theirs)], total: 1, up_to: false }) else { panic!() };
+    let Ok(RequestKind::RemoveCounters { pools, .. }) = filter(RequestKind::RemoveCounters { source, pools: vec![pool(mine), pool(theirs)], total: 1, up_to: false, onto: None }) else { panic!() };
     assert_eq!(pools, vec![pool(mine)]);
     let cost = |attacker, target| AttackCost { attacker, target, cost: ManaCost::ZERO, source, contains_x: false };
     let attack = RequestKind::DeclareAttackers { eligible: both.clone(), players: vec![P2, P3], planeswalkers: both.clone(), battles: both.clone(),

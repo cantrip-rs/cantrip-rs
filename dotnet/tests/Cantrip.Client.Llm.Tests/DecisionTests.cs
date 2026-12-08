@@ -560,6 +560,35 @@ public sealed class DecisionTests
     }
 
     [Fact]
+    public void Moves_up_to_the_most_counters_onto_a_permanent_saying_so()
+    {
+        // "Move any number of counters from target permanent you control onto a second target permanent you control" (CR 122.5):
+        // the same choice as a removal, asked as a move onto the second permanent, named.
+        var chooser = new ScriptedChooser([0], [1]);
+
+        AnswerPayload answer = new Decisions(chooser).Answer(
+            Seated(Creature(5, "Walking Ballista", 2, 2), Creature(6, "Memnite", 1, 1)),
+            new RemoveCountersPromptMessage
+            {
+                Player = Me,
+                Source = Handle(9),
+                Total = 2,
+                UpTo = true,
+                Onto = Handle(6),
+                Pools = [new CounterPoolMessage { Object = Handle(5), Counter = "+1/+1", Count = 2 }],
+            });
+
+        var moved = Assert.IsType<CountersRemovedAnswer>(answer);
+        Assert.Equal(["5 +1/+1 1"], moved.Removals.Select(r => $"{r.Object.Value} {r.Counter} {r.Count}"));
+        Assert.Contains("move up to 2 counters of any kinds onto", chooser.Asked[0].Heading, StringComparison.Ordinal);
+        Assert.Contains("Memnite", chooser.Asked[0].Heading, StringComparison.Ordinal);
+        Assert.DoesNotContain("remove", chooser.Asked[0].Heading, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("Move no counters", chooser.Asked[0].Choices[^1]);
+        Assert.Equal("Move no more counters", chooser.Asked[1].Choices[^1]);
+        Assert.True(chooser.Spent);
+    }
+
+    [Fact]
     public void Chooses_as_many_modes_as_the_spell_asks_for_and_no_repeats()
     {
         var chooser = new ScriptedChooser([1], [0]);

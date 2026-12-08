@@ -394,7 +394,7 @@ pub fn remove_up_to(cx: &mut Cx, player: PlayerId, source: ObjectId, id: ObjectI
     if pools.is_empty() {
         return Ok(0);
     }
-    let Answer::Counters(taken) = cx.ask_core(player, RequestKind::RemoveCounters { source, pools, total: maximum, up_to: true }, false)? else {
+    let Answer::Counters(taken) = cx.ask_core(player, RequestKind::RemoveCounters { source, pools, total: maximum, up_to: true, onto: None }, false)? else {
         return Ok(0);
     };
     let mut removed = 0u32;
@@ -424,7 +424,7 @@ pub fn remove_one_from_among(cx: &mut Cx, player: PlayerId, source: ObjectId, pe
     if pools.is_empty() {
         return Ok(false);
     }
-    let Answer::Counters(taken) = cx.ask_core(player, RequestKind::RemoveCounters { source, pools, total: 1, up_to: false }, false)? else {
+    let Answer::Counters(taken) = cx.ask_core(player, RequestKind::RemoveCounters { source, pools, total: 1, up_to: false, onto: None }, false)? else {
         return Ok(false);
     };
     let mut removed = false;

@@ -1224,12 +1224,19 @@ public sealed partial class MainPage
     /// An effect's "remove up to three counters from target creature" (<see cref="RemoveCountersPromptMessage.UpTo"/>: Heartless
     /// Act, CR 608.2d) is captioned "remove up to 3 counters", and its button removes however many are chosen, none included,
     /// saying how many: "Remove 2 counters", "Remove no counters".
+    /// Counters chosen to be moved rather than removed (<see cref="RemoveCountersPromptMessage.Onto"/>: Resourceful Defense's
+    /// "move any number of counters ... onto a second target permanent", CR 122.5) are asked in the same words with "move" for
+    /// "remove", naming the permanent they move onto: "move up to 3 counters onto Memnite", "Move 2 counters".
     /// </summary>
     private void FillRemoveCounters(GameClient client, RemoveCountersPromptMessage prompt)
     {
         string source = client.Object(prompt.Source)?.Name ?? "A spell";
         int taken = _selection.CounterRemovals.Values.Sum();
         string counters = prompt.Total == 1 ? "a counter" : $"{prompt.Total} counters";
+        bool moving = !prompt.Onto.IsNone;
+        string verb = moving ? "move" : "remove";
+        string capitalVerb = moving ? "Move" : "Remove";
+        string onto = moving ? $" onto {client.Object(prompt.Onto)?.Name ?? "a permanent"}" : string.Empty;
 
         // One counter on each of different permanents (Dyadrine): a counter from each of that many permanents, not any kinds.
         bool oneEach = prompt.Pools.All(pool => pool.Count == 1) && prompt.Pools.Select(pool => pool.Object).Distinct().Count() == prompt.Pools.Count;
@@ -1244,7 +1251,7 @@ public sealed partial class MainPage
         }
 
         Prompt(
-            prompt.UpTo ? $"{source}: remove up to {(prompt.Total == 1 ? "one counter" : counters)}" : $"{source}: remove {counters}",
+            prompt.UpTo ? $"{source}: {verb} up to {(prompt.Total == 1 ? "one counter" : counters)}{onto}" : $"{source}: {verb} {counters}{onto}",
             $"{which}  ·  {taken} of {(prompt.UpTo ? "up to " : string.Empty)}{prompt.Total} chosen  ·  click a permanent to take one of its counters, or a button below");
 
         string picked = taken switch
@@ -1254,7 +1261,7 @@ public sealed partial class MainPage
             _ => $"{taken} counters",
         };
         AddButton(
-            prompt.UpTo ? $"Remove {picked}" : $"Remove {counters}",
+            prompt.UpTo ? $"{capitalVerb} {picked}" : $"{capitalVerb} {counters}",
             () => Send(client, new CountersRemovedAnswer
             {
                 Removals =
@@ -1266,7 +1273,7 @@ public sealed partial class MainPage
                 ],
             }),
             enabled: prompt.UpTo || taken == prompt.Total,
-            primary: true).Tooltip = (prompt.UpTo && taken == 0 ? "Remove none of the counters" : $"Remove the {(prompt.UpTo ? picked : counters)} chosen") + Suffix(PassKey);
+            primary: true).Tooltip = (prompt.UpTo && taken == 0 ? $"{capitalVerb} none of the counters" : $"{capitalVerb} the {(prompt.UpTo ? picked : counters)} chosen{onto}") + Suffix(PassKey);
 
         if (taken > 0)
         {

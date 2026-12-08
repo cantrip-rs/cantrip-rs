@@ -416,6 +416,12 @@ several objects in turn names the one it is asking about as `Subject` (no handle
 each of those permanents, choose a different opponent", verb `GainControlOf`, the permanent the chosen opponent gains
 control of. A client captions it with the subject's name, "The player you choose gains control of [Subject]". Version 216.
 
+**Counters moved, not removed.** A `RemoveCountersPromptMessage` whose counters are moved onto a permanent rather than
+removed names that permanent as `Onto` (no handle, and left out of the JSON, for a removal): Resourceful Defense's "move any
+number of counters from target permanent you control onto a second target permanent you control" (CR 122.5). The choice and
+its answer are the same either way. A client captions it as a move onto `Onto`, "Resourceful Defense: move up to 3 counters
+onto Memnite", its button "Move 2 counters". Version 261.
+
 **Face down, prototyped, assisted.** A cast by morph or disguise (CR 702.37c, 702.168b) is a `CastSpell` option with
 `CastFaceDown`: a 2/2 face-down spell with no name or text (ward {2} for disguise) for `CostText`, {3}, its `Description` the
 keyword line ("Morph {3}{W}"), whether the card is in a hand or a permission lets it be cast from elsewhere. The face-down spell

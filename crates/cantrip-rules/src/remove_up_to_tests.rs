@@ -36,7 +36,7 @@ fn question(object: ObjectId, up_to: bool) -> Request {
         CounterPool { object, kind: CounterKind::PlusOne, count: 2 },
         CounterPool { object, kind: CounterKind::MinusOne, count: 2 },
     ];
-    Request { id: 1, player: YOU, kind: RequestKind::RemoveCounters { source: object, pools, total: 3, up_to }, may_cancel: false, words: None }
+    Request { id: 1, player: YOU, kind: RequestKind::RemoveCounters { source: object, pools, total: 3, up_to, onto: None }, may_cancel: false, words: None }
 }
 
 fn allowed(game: &Game, request: &Request, taken: &[(ObjectId, CounterKind, u32)]) -> bool {

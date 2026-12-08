@@ -621,7 +621,9 @@ public sealed class ScenarioPlayer
                     }
                 }
 
-                await ClickButtonStartingAsync("Remove ");
+                // Counters moved onto a permanent rather than removed (Resourceful Defense, CR 122.5) are the same choice, its
+                // caption and button saying "move": "Move 2 counters".
+                await ClickButtonStartingAsync(state.Title.Contains(": move ", StringComparison.Ordinal) ? "Move " : "Remove ");
                 return;
             }
 

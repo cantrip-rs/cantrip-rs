@@ -1286,7 +1286,9 @@ public sealed class Decisions
     /// Removes counters from among this seat's permanents as a cost (CR 118.3): one question per counter, which kind from which
     /// permanent, among those with some left, so a -1/-1 counter taken off is told apart from a +1/+1 counter lost. An effect's
     /// "remove up to three counters" (<see cref="RemoveCountersPromptMessage.UpTo"/>, CR 608.2d) is asked the same way, with
-    /// stopping as the last choice each time, and the counters may be on anyone's permanent.
+    /// stopping as the last choice each time, and the counters may be on anyone's permanent. Counters chosen to be moved
+    /// rather than removed (<see cref="RemoveCountersPromptMessage.Onto"/>: Resourceful Defense, CR 122.5) are asked in the
+    /// same way, saying they move and onto what.
     /// </summary>
     private AnswerPayload RemoveCounters(GameClient client, RemoveCountersPromptMessage prompt)
     {
@@ -1295,6 +1297,7 @@ public sealed class Decisions
             return RemoveCountersUpTo(client, prompt);
         }
 
+        bool moving = !prompt.Onto.IsNone;
         int[] taken = new int[prompt.Pools.Count];
         for (int i = 0; i < prompt.Total; i++)
         {
@@ -1306,8 +1309,11 @@ public sealed class Decisions
 
             int pick = open.Count == 1 ? 0 : One(new Question
             {
-                Heading = $"To pay {GameText.Named(client, prompt.Source)}'s cost you remove {prompt.Total} counters from among your permanents "
-                    + $"({i} removed so far). Which counter do you remove next?",
+                Heading = moving
+                    ? $"{GameText.Named(client, prompt.Source)} moves {prompt.Total} counters onto {GameText.Named(client, prompt.Onto)} "
+                        + $"({i} moved so far). Which counter do you move next?"
+                    : $"To pay {GameText.Named(client, prompt.Source)}'s cost you remove {prompt.Total} counters from among your permanents "
+                        + $"({i} removed so far). Which counter do you remove next?",
                 Choices = [.. open.Select(p =>
                     $"A {prompt.Pools[p].Counter} counter from {GameText.Named(client, prompt.Pools[p].Object)} ({prompt.Pools[p].Count - taken[p]} left on it)")],
             });
@@ -1323,6 +1329,7 @@ public sealed class Decisions
     /// </summary>
     private AnswerPayload RemoveCountersUpTo(GameClient client, RemoveCountersPromptMessage prompt)
     {
+        bool moving = !prompt.Onto.IsNone;
         int[] taken = new int[prompt.Pools.Count];
         for (int i = 0; i < prompt.Total; i++)
         {
@@ -1335,15 +1342,25 @@ public sealed class Decisions
             string Whose(ViewHandle handle) => client.Object(handle)?.Controller == client.Seat ? "yours" : "an opponent's";
             int pick = One(new Question
             {
-                Heading = $"{GameText.Named(client, prompt.Source)} lets you remove up to {prompt.Total} counters of any kinds "
-                    + $"({i} removed so far). Removing a +1/+1 counter shrinks a creature; removing a -1/-1 counter grows it. "
-                    + "Which counter do you remove next, if any?",
+                Heading = moving
+                    ? $"{GameText.Named(client, prompt.Source)} lets you move up to {prompt.Total} counters of any kinds onto "
+                        + $"{GameText.Named(client, prompt.Onto)} ({i} moved so far). A +1/+1 counter moved off a creature shrinks it, and one "
+                        + "moved onto a creature grows it; a -1/-1 counter does the opposite. Which counter do you move next, if any?"
+                    : $"{GameText.Named(client, prompt.Source)} lets you remove up to {prompt.Total} counters of any kinds "
+                        + $"({i} removed so far). Removing a +1/+1 counter shrinks a creature; removing a -1/-1 counter grows it. "
+                        + "Which counter do you remove next, if any?",
                 Choices =
                 [
                     .. open.Select(p =>
                         $"A {prompt.Pools[p].Counter} counter from {GameText.Named(client, prompt.Pools[p].Object)} ({Whose(prompt.Pools[p].Object)}; "
                         + $"{prompt.Pools[p].Count - taken[p]} left on it)"),
-                    i == 0 ? "Remove no counters" : "Remove no more counters",
+                    (moving, i == 0) switch
+                    {
+                        (true, true) => "Move no counters",
+                        (true, false) => "Move no more counters",
+                        (false, true) => "Remove no counters",
+                        (false, false) => "Remove no more counters",
+                    },
                 ],
             });
             if (pick >= open.Count)

@@ -1540,7 +1540,7 @@ fn choose_counters_among_by(cx: &mut Cx, player: PlayerId, source: ObjectId, cos
     if pools.iter().map(|p| p.count as u32).sum::<u32>() < total {
         return Err(Stop::Cancel);
     }
-    match cx.ask_core(player, RequestKind::RemoveCounters { source, pools, total, up_to: false }, true)? {
+    match cx.ask_core(player, RequestKind::RemoveCounters { source, pools, total, up_to: false, onto: None }, true)? {
         Answer::Counters(taken) => Ok(taken),
         _ => Err(Stop::Cancel),
     }

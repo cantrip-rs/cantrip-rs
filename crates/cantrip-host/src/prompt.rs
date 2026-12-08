@@ -1663,8 +1663,9 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
         }),
         // Counters removed from among permanents (CR 118.3, 122.1) - as a cost (Dawnhand Dissident's casts) or as an effect
         // resolves (Dyadrine's "a +1/+1 counter from each of two creatures", a pool of one each; Heartless Act's "up to three
-        // counters", `up_to`, CR 608.2d): each kind on each permanent, named as the counters on the table are.
-        RequestKind::RemoveCounters { source, pools, total, up_to } => PromptPayload::RemoveCountersPromptMessage(RemoveCountersPrompt {
+        // counters", `up_to`, CR 608.2d): each kind on each permanent, named as the counters on the table are. Counters chosen to
+        // be moved rather than removed (Resourceful Defense, CR 122.5) carry the permanent they are moved onto.
+        RequestKind::RemoveCounters { source, pools, total, up_to, onto } => PromptPayload::RemoveCountersPromptMessage(RemoveCountersPrompt {
             player,
             source: source_handle(game, handles, *source),
             total: wire(*total),
@@ -1673,6 +1674,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 .iter()
                 .map(|p| CounterPoolMessage { object: handles.handle(p.object), counter: p.kind.name().to_string(), count: p.count as i32 })
                 .collect(),
+            onto: onto.map_or(ViewHandle::NONE, |o| handles.handle(o)),
         }),
         RequestKind::ChooseDividedTargets { source, candidates, total, max_targets, optional, trigger } => {
             let source_handle = source_handle(game, handles, *source);
@@ -3167,6 +3169,30 @@ mod tests {
             ]
         );
         assert!(!p.detail.is_empty());
+    }
+
+    #[test]
+    fn a_counters_choice_says_whether_the_counters_are_removed_or_moved_and_onto_what() {
+        let (game, hand) = game_with(&["Heartless Act", "Ornithopter", "Memnite"]);
+        let seat = game.state.seats().next().expect("a seat");
+        let mut handles = HandleSpace::new();
+        let ask = |onto| Request {
+            id: 1, player: seat, may_cancel: false, words: None,
+            kind: RequestKind::RemoveCounters {
+                source: hand[0],
+                pools: vec![CounterPool { object: hand[1], kind: CounterKind::Flying, count: 1 }],
+                total: 3,
+                up_to: true,
+                onto,
+            },
+        };
+        let PromptPayload::RemoveCountersPromptMessage(removal) = prompt(&game, &ask(None), &mut handles).expect("a prompt").0 else { panic!("counters") };
+        assert_eq!(removal.onto, ViewHandle::NONE, "counters taken off are removed, onto nothing");
+        assert!(!serde_json::to_string(&removal).expect("json").contains("Onto"), "a removal reads on the wire as it always has");
+        let PromptPayload::RemoveCountersPromptMessage(moving) = prompt(&game, &ask(Some(hand[2])), &mut handles).expect("a prompt").0 else { panic!("counters") };
+        assert_eq!(moving.onto, handles.handle(hand[2]), "counters moved say the permanent they are moved onto");
+        assert_eq!(moving.pools, removal.pools);
+        assert!(serde_json::to_string(&moving).expect("json").contains("\"Onto\""));
     }
 
     #[test]

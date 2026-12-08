@@ -704,7 +704,11 @@ pub enum RequestKind {
     /// With `up_to`, an effect's "remove up to `total` counters from target creature" (Heartless Act, Hex Parasite) as it
     /// resolves (CR 608.2d, 122.1): any number of them from none to `total`, of whichever kinds the player chooses. Without
     /// it, exactly `total` (a cost, CR 118.3, or an effect that removes a fixed number).
-    RemoveCounters { source: ObjectId, pools: Vec<CounterPool>, total: u32, up_to: bool },
+    ///
+    /// `onto` says what the chosen counters are for, which a player or a client choosing them reads: None, they are removed;
+    /// a permanent, they are moved onto it (CR 122.5: Resourceful Defense's "move any number of counters from target permanent
+    /// you control onto a second target permanent you control"). The choice is the same either way.
+    RemoveCounters { source: ObjectId, pools: Vec<CounterPool>, total: u32, up_to: bool, onto: Option<ObjectId> },
     /// The targets of a slot that divides a total among them, and each one's share (CR 601.2d): "distribute two +1/+1
     /// counters among up to two target creatures". At most `max_targets` of `candidates` (any number when 0), each with a
     /// share of at least 1, adding up to `total`; none at all when the slot is `optional`.
@@ -948,9 +952,10 @@ impl RequestKind {
                 add(&[*source]);
                 add(cards);
             }
-            RequestKind::RemoveCounters { source, pools, .. } => {
+            RequestKind::RemoveCounters { source, pools, onto, .. } => {
                 add(&[*source]);
                 add(&pools.iter().map(|p| p.object).collect::<Vec<_>>());
+                add(onto.as_slice());
             }
             RequestKind::DeclareAttackers { eligible, battles, planeswalkers, .. } => {
                 add(battles);

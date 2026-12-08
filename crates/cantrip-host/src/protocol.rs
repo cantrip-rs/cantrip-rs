@@ -1775,6 +1775,10 @@ pub struct RemoveCountersPrompt {
     pub total: i32,
     pub pools: Vec<CounterPoolMessage>,
     pub up_to: bool,
+    /// The permanent the chosen counters are moved onto (CR 122.5: Resourceful Defense's "move any number of counters from
+    /// target permanent you control onto a second target permanent you control"); no handle when they are removed.
+    #[serde(default, skip_serializing_if = "no_handle")]
+    pub onto: ViewHandle,
 }
 
 /// Counters of one kind on one permanent: `Counter` names the kind as `CounterView` does (`+1/+1`, `stun`).

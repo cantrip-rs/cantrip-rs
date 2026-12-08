@@ -2079,7 +2079,8 @@ public sealed class MulliganPromptMessage : PromptPayload
 /// (CR 118.3), "by removing three counters from among creatures you control" (Dawnhand Dissident), or as an effect resolves.
 /// Each of <see cref="Pools"/> is the counters of one kind on one permanent, with how many there are; any of them may be
 /// taken, adding up to the total - or, with <see cref="UpTo"/>, an effect's "remove up to three counters from target
-/// creature" (Heartless Act, CR 608.2d), to any number from none to the total. Answered with a
+/// creature" (Heartless Act, CR 608.2d), to any number from none to the total. With <see cref="Onto"/>, the counters chosen
+/// are moved onto that permanent rather than removed (Resourceful Defense, CR 122.5). Answered with a
 /// <see cref="CountersRemovedAnswer"/>.
 /// </summary>
 [MessagePackObject]
@@ -2102,6 +2103,13 @@ public sealed class RemoveCountersPromptMessage : PromptPayload
     /// <summary>"Up to" <see cref="Total"/> (CR 608.2d): any number of counters from none to the total may come off.</summary>
     [Key(4)]
     public bool UpTo { get; set; }
+
+    /// <summary>
+    /// The permanent the chosen counters are moved onto (CR 122.5: Resourceful Defense's "move any number of counters from
+    /// target permanent you control onto a second target permanent you control"). No handle when they are removed.
+    /// </summary>
+    [Key(5)]
+    public ViewHandle Onto { get; set; }
 
     /// <summary>As many as there are from each pool in turn, the first offered first, until the total is reached.</summary>
     public override AnswerPayload Default()
