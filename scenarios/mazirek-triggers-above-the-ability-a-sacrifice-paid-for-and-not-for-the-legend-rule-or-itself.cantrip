@@ -1,0 +1,75 @@
+# Three things that are or are not "a player sacrifices another permanent". The legend rule is not a sacrifice (ruling; CR 704.5j):
+# Bot1's Phantasmal Image copies Mazirek, Bot1 keeps the original, and the Image goes to the graveyard with nothing triggered. A
+# sacrifice paid as a cost triggers Mazirek, whose ability goes on the stack above the ability it paid for and resolves first (ruling;
+# CR 602.2, 603.3): Goblin Bombardment's sacrifice of Llanowar Elves puts Mazirek's trigger on top, Mazirek is 3/3 while Bot2 is still
+# at 20. Mazirek sacrificed alone sees no other permanent ("another"): its own sacrifice to Bombardment triggers nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Mazirek, Kraul Death Priest
+Mox Sapphire
+Phantasmal Image
+Goblin Bombardment
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mazirek, Kraul Death Priest.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Phantasmal Image.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Mazirek, Kraul Death Priest)
+Bot1.Choose(Mazirek, Kraul Death Priest#1)
+? Bot1.Graveyard = Phantasmal Image; Black Lotus
+? Stack.Count = 0
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Llanowar Elves)
+? Stack = Mazirek, Kraul Death Priest; Goblin Bombardment
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Power = 3
+? Bot2.Life = 20
+? Stack = Goblin Bombardment
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Mazirek, Kraul Death Priest)
+? Stack = Goblin Bombardment
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Graveyard = Mazirek, Kraul Death Priest; Llanowar Elves; Phantasmal Image; Black Lotus

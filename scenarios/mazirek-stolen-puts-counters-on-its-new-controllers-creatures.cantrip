@@ -1,0 +1,64 @@
+# "Each creature you control" is the controller as the ability resolves, not the owner: Bot2 takes Mazirek with Act of Treason and
+# sacrifices its own Black Lotus. The counters go on Bot2's Llanowar Elves and on Mazirek (3/3) - Bot1's Elves, whose creature
+# Mazirek is no longer, gets none and stays 1/1 (CR 109.5, 608.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Mazirek, Kraul Death Priest
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Llanowar Elves
+Black Lotus
+Act of Treason
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mazirek, Kraul Death Priest.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Mazirek, Kraul Death Priest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Mazirek, Kraul Death Priest.Power = 3
+Bot2.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1

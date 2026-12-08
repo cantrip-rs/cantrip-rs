@@ -1,0 +1,86 @@
+# Mazirek (Bot1) is paid for exactly (Black Lotus for GGG, Mox Jet for B, Mox Ruby for 1) and has the printed characteristics. Then
+# Bot2 sacrifices its own Black Lotus (CR 701.21a): the trigger puts a +1/+1 counter on each creature Bot1 controls - Mazirek and
+# Bot1's Llanowar Elves, not Bot2's Elves (CR 608.2). On Bot1's turn Bot1 sacrifices its own Lotus Petal: Mazirek triggers for
+# its controller's sacrifice too (a player, any player). Counters on Mazirek stay 1 each time: one per sacrificed permanent.
+# Bot1's Vandalblast destroys Bot2's Mox Emerald first: destroying is not sacrificing, so Mazirek stays 3/3. Mazirek then attacks as a 4/4 flier: Bot2's untapped Elves cannot block it (CR 702.9b) and Bot2 takes 4.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Black Lotus
+Lotus Petal
+Llanowar Elves
+Mazirek, Kraul Death Priest
+Vandalblast
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Black Lotus
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mazirek, Kraul Death Priest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Types = Creature
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Supertypes = Legendary
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Subtypes = Insect; Shaman
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Power = 2
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Toughness = 2
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Mox Jet.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vandalblast.Cast(Bot2.Battlefield.Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Mox Emerald; Black Lotus
+? Stack.Count = 0
+? Bot1.Battlefield.Mazirek, Kraul Death Priest.Power = 3
+Bot1.Battlefield.Lotus Petal.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Mazirek, Kraul Death Priest > Bot2)
+! Bot2.Block(Llanowar Elves > Mazirek, Kraul Death Priest)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Battlefield.Mazirek, Kraul Death Priest.Power = 4
+Bot1.Battlefield.Mazirek, Kraul Death Priest.Toughness = 4
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Lotus Petal; Vandalblast; Black Lotus

@@ -1,0 +1,73 @@
+# Innocent Blood makes each of three players sacrifice a creature at once (CR 701.21a, 101.4): Bot1 chooses Mazirek over its Llanowar
+# Elves, and Bot2 and Bot3 each sacrifice their only creature, an Elves. Mazirek looks back (CR 603.10a) and triggers once for each
+# other permanent sacrificed (CR 603.2c; the ruling), whichever player sacrificed it - two triggers, one for Bot2's Elves and one for
+# Bot3's - and not for itself ("another"): Bot1's Elves ends with exactly two +1/+1 counters, 3/3.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Mazirek, Kraul Death Priest
+Innocent Blood
+Swamp
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x18
+
+[Bot3 Deck]
+Mox Emerald
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mazirek, Kraul Death Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Pass
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Llanowar Elves.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Mazirek, Kraul Death Priest)
+Bot1.Triggers(Mazirek, Kraul Death Priest; Mazirek, Kraul Death Priest)
+? Stack = Mazirek, Kraul Death Priest; Mazirek, Kraul Death Priest
+? Bot1.Graveyard = Innocent Blood; Mazirek, Kraul Death Priest; Black Lotus
+[T4 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Graveyard = Innocent Blood; Mazirek, Kraul Death Priest; Black Lotus
+Bot2.Graveyard = Llanowar Elves
+Bot3.Graveyard = Llanowar Elves

@@ -1,0 +1,11 @@
+{
+  "name": "Mazirek, Kraul Death Priest",
+  "manaCost": "{3}{B}{G}",
+  "type": "Legendary Creature — Insect Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever a player sacrifices another permanent, put a +1/+1 counter on each creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}

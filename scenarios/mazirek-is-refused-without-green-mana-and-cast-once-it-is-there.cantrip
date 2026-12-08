@@ -1,0 +1,33 @@
+# Mazirek's {3}{B}{G} needs its green symbol: Black Lotus for BBB plus Mox Ruby and Mox Pearl is five mana with no green, and the
+# cast is refused (Mox Emerald is still in hand, so nothing else could pay it). With Mox Emerald in play the same pool casts it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mazirek, Kraul Death Priest
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{B}{B}{B}{R}
+! Bot1.Hand.Mazirek, Kraul Death Priest.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mazirek, Kraul Death Priest.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mazirek, Kraul Death Priest.Power = 2
