@@ -1,0 +1,49 @@
+# Bronzebeak Foragers: "When this creature enters, for each opponent, exile up to one target nonland permanent that player controls ..."
+# Bot1 puts the Foragers onto the battlefield with Show and Tell (it is never cast) while Bot2 controls only Plains (it puts a second
+# one onto the battlefield with Show and Tell, as the default answer does), lands: there is no legal target, and none is asked. "Up
+# to one" is a variable number of targets, and zero is a legal choice (CR 601.2c by way of 603.3d), so the trigger is still put on
+# the stack, with no target, and resolves exiling nothing: the Plains stay with Bot2.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Show and Tell
+Bronzebeak Foragers
+Plains
+Plains x14
+
+[Bot2 Deck]
+Plains x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bronzebeak Foragers)
+Bot1.Pass
+? Stack = Bronzebeak Foragers
+Bot2.Pass
+? Bot1.Battlefield.Bronzebeak Foragers.Power = 3
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Plains; Plains
+Bot1.Battlefield.Bronzebeak Foragers.Toughness = 4

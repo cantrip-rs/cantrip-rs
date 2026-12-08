@@ -1,0 +1,63 @@
+# Bronzebeak Foragers: "... exile up to one target nonland permanent that player controls until this creature leaves the battlefield."
+# The Foragers is cast on turn 3 and its trigger targets Bot2's Sol Ring (Bot2 also has a Mox Jet to choose from). In response Bot2 kills
+# it with Terror, paid with the Mox Jet and the Sol Ring. The Foragers has left the battlefield before the trigger resolves, so the Sol
+# Ring is not exiled at all (CR 610.3b, the ruling), and stays on the battlefield with Bot2.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Bronzebeak Foragers
+Plains
+Plains x14
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Terror
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bronzebeak Foragers.Cast(Spend: W, U, B, R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Bronzebeak Foragers)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Bronzebeak Foragers
+? Stack.Count = 0
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield = Mox Jet; Plains; Sol Ring
+Bot1.Battlefield.Bronzebeak Foragers = (absent)

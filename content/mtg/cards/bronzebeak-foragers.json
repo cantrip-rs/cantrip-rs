@@ -1,0 +1,8 @@
+{
+  "name": "Bronzebeak Foragers",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Dinosaur",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, for each opponent, exile up to one target nonland permanent that player controls until this creature leaves the battlefield.\n{X}{W}: Put target card with mana value X exiled with this creature into its owner's graveyard. You gain X life."
+}

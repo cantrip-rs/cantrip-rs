@@ -1,0 +1,115 @@
+# Bronzebeak Foragers: "When this creature enters, for each opponent, exile up to one target nonland permanent that player controls
+# until this creature leaves the battlefield" and "{X}{W}: Put target card with mana value X exiled with this creature into its owner's
+# graveyard. You gain X life." (CR 115.1, 610.3, 607.2a, 107.3a, 202.3.) Three players: Bot2 controls a Sol Ring (mana value 1) and a
+# Plains, Bot3 an Ornithopter (mana value 0) and a Plains. The Foragers ({3}{W}) is refused with four Moxen of other colours and cast with
+# a Mox Pearl on turn 4; its trigger takes one nonland permanent of each opponent - Bot1's own Mox Jet, a Plains and a player are refused -
+# and exiles the Sol Ring and the Ornithopter. X = 1 on turn 4 (paid exactly: the leftover {G} and a Plains) puts the Sol Ring into Bot2's
+# graveyard, its owner's, for 1 life (20 to 21), and the Ornithopter (one off the X) is not a target. X = 0 on turn 7 (paid with {W})
+# puts the Ornithopter into Bot3's graveyard and gains 0 life.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Bronzebeak Foragers
+Plains
+Plains x14
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Plains x17
+
+[Bot3 Deck]
+Ornithopter
+Plains x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Bronzebeak Foragers.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bronzebeak Foragers.Cast(Spend: W, U, B, R)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {G}
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Plains)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+! Bot1.Target(Bot3.Battlefield.Plains)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Ornithopter; Sol Ring
+? Bot2.Battlefield = Mox Jet; Plains
+? Bot3.Battlefield = Plains
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Bronzebeak Foragers.Activate(X: 1)
+! Bot1.Target(Ornithopter)
+Bot1.Target(Sol Ring)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Sol Ring
+? Exile = Ornithopter
+? Bot1.Life = 21
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Bronzebeak Foragers.Activate(X: 0)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile.Count = 0
+Bot2.Graveyard = Sol Ring
+Bot3.Graveyard = Ornithopter
+Bot2.Battlefield = Mox Jet; Plains
+Bot3.Battlefield = Plains
+Bot1.Life = 21
+Bot1.Battlefield.Bronzebeak Foragers.Types = Creature
+Bot1.Battlefield.Bronzebeak Foragers.Subtypes = Dinosaur
+Bot1.Battlefield.Bronzebeak Foragers.Supertypes = (absent)
+Bot1.Battlefield.Bronzebeak Foragers.Power = 3
+Bot1.Battlefield.Bronzebeak Foragers.Toughness = 4
+Bot1.Battlefield.Bronzebeak Foragers.Colors = White

@@ -1,0 +1,95 @@
+# Bronzebeak Foragers: "... exile up to one target nonland permanent that player controls until this creature leaves the battlefield"
+# and "{X}{W}: Put target card with mana value X exiled with this creature into its owner's graveyard." (CR 610.3, 610.3c, 607.2a.) On
+# turn 4 Bot1's Foragers exiles Bot2's Sol Ring (mana value 1) and Bot3's Ornithopter (mana value 0), and X = 0 puts only the
+# Ornithopter - the Sol Ring is one past X - into Bot3's graveyard. On turn 6 Bot3 kills the Foragers with Terror: the Sol Ring returns
+# to the battlefield under its owner's control at once, and the Ornithopter - a card that left exile - stays in the graveyard (the
+# ruling: it won't return).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Pearl
+Bronzebeak Foragers
+Plains
+Plains x14
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Plains x17
+
+[Bot3 Deck]
+Ornithopter
+Mox Jet
+Terror
+Plains x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bronzebeak Foragers.Cast(Spend: W, U, B, R)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Bronzebeak Foragers.Activate(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Graveyard = Ornithopter
+? Exile = Sol Ring
+? Bot1.Life = 20
+[T6 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Plains#1.Activate
+Bot3.Hand.Terror.Cast(Bot1.Battlefield.Bronzebeak Foragers)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Bronzebeak Foragers = (absent)
+Bot1.Graveyard = Bronzebeak Foragers
+Bot3.Graveyard = Terror; Ornithopter
+Bot2.Battlefield = Mox Jet; Plains; Sol Ring
+Bot3.Battlefield = Mox Jet; Plains; Plains
