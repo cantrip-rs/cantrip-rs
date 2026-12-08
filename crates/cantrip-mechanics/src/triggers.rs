@@ -2242,11 +2242,12 @@ pub fn your_draw_step(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired>
     your_step(q, me, event, Step::Draw)
 }
 
-/// "At the beginning of each opponent's upkeep" (CR 503.1a, 603.2): the upkeep began on another player's turn. Abhorrent
-/// Oculus, White Plume Adventurer and Lorehold, the Historian print it.
+/// "At the beginning of each opponent's upkeep" (CR 503.1a, 603.2): the upkeep began on another player's turn. The ability
+/// is about that player (`StackItem::subject`, "that player"), fixed as it triggers. Abhorrent Oculus, White Plume Adventurer,
+/// Lorehold, the Historian, Psychic Allergy, Bandit's Talent (at level 2) and Sheoldred, Whispering One print it.
 pub fn each_opponents_upkeep(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::StepBegan { step: Step::Upkeep } if q.state().turn.active != me.controller => Fired::PLAIN,
+        Event::StepBegan { step: Step::Upkeep } if q.state().turn.active != me.controller => Fired::about(Target::Player(q.state().turn.active)),
         _ => None,
     }
 }
