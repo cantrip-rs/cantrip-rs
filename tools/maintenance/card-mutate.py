@@ -361,6 +361,10 @@ def mutate(args, check, path, rel, original_bytes, lines, newline, found):
           f" ({minutes:.1f} min); {rel} restored")
     for n, what, new in survived:
         print(f"SURVIVED {rel}:{n}: {what}\n    was: {lines[n - 1].strip()}\n    now: {new.strip()}")
+        if "end_sentence" in lines[n - 1] or "one_instruction" in lines[n - 1]:
+            print("    KEEP THIS LINE. Where an instruction ends is the card's statement of its text (two sentences are\n"
+                  "    never one: Game::one_instruction's contract), and no scenario has to observe it. Never delete it to\n"
+                  "    kill this survivor: propose it with `card-check.py settle ... --by author`; the reviewer settles it.")
     if survived:
         print("\nEach survivor is an expectation missing - or a change that means the same thing (say so in the report).")
     return 1 if survived else 0
