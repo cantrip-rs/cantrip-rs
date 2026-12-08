@@ -1,0 +1,47 @@
+# Brash Taunter attacks (CR 510.2) and two Memnites block it: their 1 + 1 combat damage is dealt at once, so it triggers once (one item
+# on the stack) and deals that much, 2, not 1 (its toughness) and not two triggers of 1 (CR 120.3, 603.2). 2 damage is lethal to a
+# 1/1, but it is indestructible and survives (CR 702.12b, 704.5g); the Taunter's own 1 combat damage kills one Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Brash Taunter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brash Taunter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Brash Taunter > Bot2)
+Bot2.Block(Memnite#1 > Brash Taunter; Memnite#2 > Brash Taunter)
+[T3 Bot1.CombatDamage]
+Bot1.AssignDamage(Brash Taunter > Memnite#1: 1)
+? Bot1.Battlefield.Brash Taunter.Damage = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Brash Taunter.Damage = 2
+Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Graveyard = Memnite
+Stack.Count = 0

@@ -1,0 +1,65 @@
+# Ruling 2020-06-23 (CR 608.2b, 701.14b): Bot1 pays {2}{R} and taps Brash Taunter to have it fight Bot2's Memnite; in response Bot2's
+# Blossoming Defense gives the Memnite hexproof, so as the ability resolves its only target is illegal and it doesn't resolve. The cost
+# stays paid (the pool is empty, the Taunter stays tapped), neither creature is dealt damage (the Memnite, still on the battlefield, is
+# not fought) and, the Taunter being dealt none, nothing triggers: Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Brash Taunter
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Memnite
+Blossoming Defense
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brash Taunter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Brash Taunter.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Brash Taunter.Tapped = true
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Blossoming Defense.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 3
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Damage = 0
+? Bot1.Battlefield.Brash Taunter.Damage = 0
+
+[Expect]
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Brash Taunter.Damage = 0
+Bot1.Battlefield.Brash Taunter.Tapped = true
+Bot2.Life = 20
+Bot1.Life = 20
+Stack.Count = 0

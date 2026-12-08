@@ -1,0 +1,95 @@
+# Brash Taunter's "that much" is the damage actually dealt, after prevention (CR 615.7, 120.3): Bot2 shields the Taunter with
+# Healing Salve (prevent the next 3) and Flame Slashes it for 4, so 1 is dealt and its trigger deals 1, not 4 and not 0 - Bot2 20 to
+# 19. The damage the trigger deals is dealt by the Taunter itself, a red source, and is damage, not life loss (CR 120.3, 609.7a): on
+# Bot1's turn Bot1 Bolts its own Taunter (3 dealt, a trigger for 3 at Bot2) and Bot2 pays {1} for Circle of Protection: Red, choosing
+# Brash Taunter as the red source - its damage is prevented and Bot2 stays at 19.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Brash Taunter
+Mox Ruby
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Healing Salve
+Flame Slash
+Circle of Protection: Red
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brash Taunter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Bot1.Battlefield.Brash Taunter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Flame Slash.Cast(Bot1.Battlefield.Brash Taunter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Brash Taunter.Damage = 1
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Stack.Count = 0
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Circle of Protection: Red.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brash Taunter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brash Taunter.Damage = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Circle of Protection: Red.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Brash Taunter)
+? Stack.Count = 1
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Brash Taunter.Damage = 3
+Stack.Count = 0

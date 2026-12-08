@@ -1,0 +1,68 @@
+# Indestructible stops destruction, not every way of dying (CR 702.12b, 704.5f). Bolt deals 3 to the Taunter and its trigger goes on the
+# stack; in response Bot2 casts Stab (-2/-2), the Taunter's toughness is -1 and it is put into the graveyard though indestructible.
+# The trigger still resolves and the Taunter deals "that much" - 3 - as it last existed (CR 113.7a, 608.2h): Bot2 20 - 3 = 17.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Brash Taunter
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Stab
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Brash Taunter.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brash Taunter.Cast
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brash Taunter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Brash Taunter.Damage = 3
+? Stack.Count = 1
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Stab.Cast(Bot1.Battlefield.Brash Taunter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Brash Taunter
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield.Brash Taunter = (absent)
+Stack.Count = 0

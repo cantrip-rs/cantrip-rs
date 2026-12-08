@@ -1,0 +1,60 @@
+# Brash Taunter's fight with the Taunter gone (CR 701.14b, 608.2b): Bot1 activates it against Bot2's Memnite; in response Bot2 casts
+# Stab (-2/-2) and the Taunter dies (toughness -1, CR 704.5f). As the ability resolves the Taunter is no longer on the battlefield, so
+# nothing fights: the Memnite is dealt no damage, and with the Taunter dealt none nothing triggers (no damage to Bot2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Brash Taunter
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Stab
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brash Taunter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Brash Taunter.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Stab.Cast(Bot1.Battlefield.Brash Taunter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Brash Taunter; Black Lotus
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Life = 20
+Bot1.Life = 20
+Stack.Count = 0

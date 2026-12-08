@@ -1,0 +1,101 @@
+# Brash Taunter (1/1, indestructible) in a three-player game. Bot2 prevents all damage to it with Indestructible Aura and Bolts it:
+# prevented damage is not dealt (CR 615.1, 120.2), so nothing triggers (no target question, no damage to either opponent). On Bot3's
+# turn Bolt (3) then Shock (2) are each dealt to the Taunter, a 1/1: lethal damage does not destroy an indestructible creature (CR 702.12b)
+# and "that much" is the amount dealt, 3 and 2, not its toughness (CR 120.3, 603.2). Each damage event is its own trigger. "Target
+# opponent" is either of Bot1's opponents (Bot2 for the first, Bot3 for the second) and never Bot1 (CR 115.1, 102.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Brash Taunter
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Indestructible Aura
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brash Taunter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Indestructible Aura.Cast(Bot1.Battlefield.Brash Taunter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brash Taunter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Brash Taunter.Damage = 0
+? Stack.Count = 0
+! Bot1.Target
+? Bot2.Life = 20
+? Bot3.Life = 20
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot3.Battlefield.Mountain.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brash Taunter)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brash Taunter.Damage = 3
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+? Bot3.Life = 20
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Shock.Cast(Bot1.Battlefield.Brash Taunter)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brash Taunter.Damage = 5
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 18
+Bot1.Battlefield.Brash Taunter.Damage = 5
+Bot1.Battlefield.Brash Taunter.Keywords = Indestructible
+Bot1.Battlefield.Brash Taunter.Colors = Red
+Bot1.Battlefield.Brash Taunter.Types = Creature
+Bot1.Battlefield.Brash Taunter.Subtypes = Goblin
+Bot1.Battlefield.Brash Taunter.Supertypes = (absent)
+Bot1.Battlefield.Brash Taunter.Power = 1
+Bot1.Battlefield.Brash Taunter.Toughness = 1
+Stack.Count = 0

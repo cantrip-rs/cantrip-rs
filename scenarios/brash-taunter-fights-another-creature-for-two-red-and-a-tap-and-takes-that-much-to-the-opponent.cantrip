@@ -1,0 +1,77 @@
+# Brash Taunter's {2}{R}, {T} ability (CR 602.2, 701.14): it fights another target creature. Bot1 holds Mox Jet, Pearl and Emerald
+# untapped with Mox Ruby still in hand: no red, so the ability is refused for the missing {R} alone (Mana: short); with Ruby cast
+# it is paid exactly by Ruby, Jet and Emerald (pool empty after) and the Taunter taps. It cannot target itself or a player; it targets
+# Bot2's Sundial, Dawn Tyrant (3/3), and Bot1's Memnite, not chosen, is dealt nothing (a creature of the activating player's own is
+# targeted in the stolen scenario): the fight is damage equal to power each way, 1 to
+# Sundial and 3 to the Taunter (not combat damage, CR 701.14d), which survives (indestructible) and triggers once: 3 to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Brash Taunter
+Mox Ruby
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Sundial, Dawn Tyrant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brash Taunter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Sundial, Dawn Tyrant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Brash Taunter.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Brash Taunter.Activate(Brash Taunter)
+! Bot1.Battlefield.Brash Taunter.Activate(Bot2)
+Bot1.Battlefield.Brash Taunter.Activate(Bot2.Battlefield.Sundial, Dawn Tyrant)
+? Bot1.Mana =
+? Bot1.Battlefield.Brash Taunter.Tapped = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Sundial, Dawn Tyrant.Damage = 1
+? Bot1.Battlefield.Brash Taunter.Damage = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Brash Taunter.Damage = 3
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Stack.Count = 0

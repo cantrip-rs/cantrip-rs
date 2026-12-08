@@ -1,0 +1,54 @@
+# Brash Taunter's trigger targets an opponent (CR 115.1, 603.3d). Bot2 controls Crystal Barricade ("You have hexproof"), so Bot2, the
+# only opponent, is no legal target: Bolt's 3 damage to the Taunter (it survives, indestructible) puts no ability on the stack and
+# Bot2 loses no life, where a trigger that did not need its target would have dealt 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Brash Taunter
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Mountain
+Crystal Barricade
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brash Taunter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Crystal Barricade.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Brash Taunter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Brash Taunter.Damage = 3
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.Brash Taunter.Damage = 3
+Stack.Count = 0
