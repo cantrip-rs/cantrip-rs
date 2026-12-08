@@ -145,3 +145,22 @@ fn during_their_own_turn_their_last_turn_is_the_one_before_and_an_empty_turn_cou
     assert_eq!(began(g, A), Some(3));
     assert!(!history::attacked_during_last_turn_of(g, A, A_CREATURE), "turn 3 began and ended with nothing in it");
 }
+
+/// "Attacked you during their last turn" (Weathered Sentinels) asks the same last turn: on C's turn 5, A, whose turn 4 was
+/// skipped and taken by B, attacked C during A's last turn (turn 1) only if A attacked C then; B's attack on C in turn 4 is
+/// B's.
+#[test]
+fn attacked_you_during_their_last_turn_skips_a_skipped_turn() {
+    let mut log = Log::new();
+    log.turn(1, A, false).attack(A_CREATURE, B);
+    log.turn(2, B, false);
+    log.turn(3, C, false);
+    log.skip(4, A);
+    log.turn(4, B, false).attack(B_CREATURE, C);
+    let g = log.now(5, C);
+
+    assert!(!history::attacked_you_during_their_last_turn(g, A, C), "B attacked C in the turn after A's skip");
+    assert!(history::attacked_you_during_their_last_turn(g, A, B));
+    assert!(history::attacked_you_during_their_last_turn(g, B, C));
+    assert!(!history::attacked_you_during_their_last_turn(g, C, A));
+}

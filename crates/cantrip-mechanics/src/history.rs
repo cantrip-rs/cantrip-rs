@@ -83,6 +83,16 @@ pub fn last_turn_of<'a>(q: &'a dyn Query, player: PlayerId) -> &'a [Record] {
     &records[began..end]
 }
 
+/// "`player` attacked `you` during their last turn" (CR 508.1a-b): in the most recent turn before this one that `player` took
+/// (`last_turn_of`), they declared a creature as an attacker attacking `you` - the player, so an attack on only your
+/// planeswalkers or battles is none (CR 508.1b), and a creature put onto the battlefield attacking you, or made to attack you
+/// some other way than being declared, never attacked (CR 508.4). Only the active player declares attackers (CR 508.1a), so
+/// the declarations of their turn are theirs. A player who has had no turn has not. Weathered Sentinels, O-Kagachi, Vengeful
+/// Kami and Avenge print it.
+pub fn attacked_you_during_their_last_turn(q: &dyn Query, player: PlayerId, you: PlayerId) -> bool {
+    last_turn_of(q, player).iter().any(|r| matches!(r.event, Event::Attacks { defender: Target::Player(p), .. } if p == you))
+}
+
 /// The `Cast` record of the spell `id`, or of the spell the permanent `id` became (CR 400.7, 608.3): the latest one. A copy of a
 /// spell was not cast (CR 707.10) and has none, and a permanent put onto the battlefield was never a spell.
 pub fn cast_of(q: &dyn Query, id: ObjectId) -> Option<Cast> {

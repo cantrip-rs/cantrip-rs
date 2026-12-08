@@ -962,6 +962,13 @@ pub fn this_gets_and_gains_flying<const P: i32, const T: i32>(g: &mut dyn Game, 
     this_gets_and_gains(g, item, P, T, Keyword::Flying)
 }
 
+/// "[This creature] gets +`P`/+`T` and gains indestructible until end of turn" (CR 611.2a, 613.4c, 702.12): one instruction of
+/// two continuous effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7).
+/// Weathered Sentinels (+3/+3, when it attacks) and Icehide Troll (+2/+0) print it.
+pub fn this_gets_and_gains_indestructible<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_gets_and_gains(g, item, P, T, Keyword::Indestructible)
+}
+
 /// "[This creature] gets +`P`/+`T` and gains vigilance until end of turn" (CR 611.2a, 613.4c, 702.20): one instruction of two
 /// continuous effects from the ability's source, both of which do nothing once it has left the battlefield (CR 400.7).
 /// Kulrath Mystic (+2/+0) and Loxodon Eavesdropper (+1/+1) print it.
