@@ -1,0 +1,66 @@
+# The same trigger taking a creature card from the controller's own graveyard (CR 110.2a, 115.1): on turn 3 Bot1's Faithless Looting
+# discards Memnite and Grizzly Bears; on turn 4 Bot2's Terminate kills Junji, the Midnight Sky (a Dragon, so not itself a legal
+# target, CR 115.1), and Bot1 chooses "Put target non-Dragon creature card from a graveyard onto the battlefield under your
+# control. You lose 2 life." and takes the Memnite from its own graveyard: the Bears stay there and Bot1 loses 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Junji, the Midnight Sky
+Mox Ruby
+Faithless Looting
+Memnite
+Grizzly Bears
+Swamp x12
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Terminate
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Junji, the Midnight Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Grizzly Bears)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Junji, the Midnight Sky)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Graveyard = Junji, the Midnight Sky; Faithless Looting; Grizzly Bears; Black Lotus
+Bot1.Life = 18
+Bot2.Life = 20
+Stack.Count = 0

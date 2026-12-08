@@ -1,0 +1,59 @@
+# Junji, the Midnight Sky costs {3}{B}{B} (CR 202.1): with one Mox Jet and four Mox Pearls (five mana, one black) it is refused
+# for the missing second {B}; with Black Lotus too it is cast and its colorless part paid by Pearls. Then it has flying and menace
+# (CR 702.9b, 702.111b): on turn 3 Bot1 attacks with it and two Memnites (no flying) cannot block it, a single flying Ornithopter
+# cannot block it (menace), and two Ornithopters can.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Black Lotus
+Junji, the Midnight Sky
+Swamp x13
+
+[Bot2 Deck]
+Memnite
+Memnite
+Ornithopter
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Junji, the Midnight Sky.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Junji, the Midnight Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Junji, the Midnight Sky > Bot2)
+! Bot2.Block(Memnite#1 > Junji, the Midnight Sky; Memnite#2 > Junji, the Midnight Sky)
+! Bot2.Block(Ornithopter#1 > Junji, the Midnight Sky)
+Bot2.Block(Ornithopter#1 > Junji, the Midnight Sky; Ornithopter#2 > Junji, the Midnight Sky)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite#1.Power = 1

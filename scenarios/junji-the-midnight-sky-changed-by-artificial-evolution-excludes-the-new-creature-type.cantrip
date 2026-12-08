@@ -1,0 +1,70 @@
+# Artificial Evolution replaces the creature type Dragon with Kobold in Junji's text (CR 612.1, 612.2): its trigger now reads "target
+# non-Kobold creature card". When Bot2's Terminate kills it, Bot2's discarded Crimson Kobolds is refused, and Junji itself (a
+# Dragon card, but no Kobold) and the Memnite are legal; Bot1 takes Junji back onto the battlefield (CR 110.2a), losing 2 life.
+# As printed, Junji would be refused (a Dragon) and only the Memnite legal.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Junji, the Midnight Sky
+Mox Sapphire
+Artificial Evolution
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Ruby
+Faithless Looting
+Terminate
+Memnite
+Crimson Kobolds
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Junji, the Midnight Sky.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Junji, the Midnight Sky)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Kobold)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Crimson Kobolds)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Junji, the Midnight Sky)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Graveyard.Crimson Kobolds)
+Bot1.Target(Bot1.Graveyard.Junji, the Midnight Sky)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Junji, the Midnight Sky.Power = 5
+Bot1.Life = 18
+Bot2.Graveyard.Crimson Kobolds.Power = 0
+Stack.Count = 0

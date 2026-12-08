@@ -1,0 +1,67 @@
+# As in the scenario where Bot1 takes Bot2's Grizzly Bears, Junji, the Midnight Sky dies (Bot2's Terminate) and Bot1 chooses the
+# second mode targeting the Bears in Bot2's graveyard; in response Bot2 exiles its own graveyard with Tormod's Crypt. The only target
+# is no longer legal as the ability resolves, so it does not resolve (CR 608.2b): nothing enters and Bot1 does not lose 2 life
+# (20) and the Bears are in exile, on no battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Junji, the Midnight Sky
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Ruby
+Faithless Looting
+Terminate
+Memnite
+Grizzly Bears
+Tormod's Crypt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Junji, the Midnight Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Grizzly Bears)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Junji, the Midnight Sky)
+Bot2.Pass
+Bot1.Pass
+Bot1.Modes(2)
+Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard =
+Exile = Faithless Looting; Grizzly Bears; Memnite; Terminate; Tormod's Crypt
+Stack.Count = 0

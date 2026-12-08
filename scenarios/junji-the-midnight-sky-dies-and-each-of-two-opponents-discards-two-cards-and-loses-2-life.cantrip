@@ -1,0 +1,74 @@
+# Junji, the Midnight Sky (a 5/5 legendary Dragon Spirit, {3}{B}{B}) is cast with Black Lotus and two Mox Jets, the pool empty right
+# after (CR 202.1). Bot2 kills it with Terminate on its turn, and Bot1 chooses "Each opponent discards two cards and loses 2 life"
+# (CR 700.2): the only mode it can choose, so no choice of modes is asked - the other can't be chosen with no non-Dragon
+# creature card in a graveyard to target (CR 603.3c), Junji itself being a Dragon. Both opponents, Bot2 and Bot3, discard two cards and lose 2 life (CR 701.9, 119.3); Bot1's own hand and
+# life are untouched. Each opponent's life is 20 -> 18 and the hands drop by exactly two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Junji, the Midnight Sky
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Terminate
+Island x17
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Junji, the Midnight Sky.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Junji, the Midnight Sky.Types = Creature
+? Bot1.Battlefield.Junji, the Midnight Sky.Subtypes = Dragon; Spirit
+? Bot1.Battlefield.Junji, the Midnight Sky.Supertypes = Legendary
+? Bot1.Battlefield.Junji, the Midnight Sky.Power = 5
+? Bot1.Battlefield.Junji, the Midnight Sky.Toughness = 5
+? Bot1.Battlefield.Junji, the Midnight Sky.Colors = Black
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Junji, the Midnight Sky)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot1.Modes
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 3
+Bot3.Hand.Count = 5
+Bot2.Graveyard.Count = 3
+Bot3.Graveyard.Count = 2
+Bot1.Graveyard = Junji, the Midnight Sky; Black Lotus
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Stack.Count = 0

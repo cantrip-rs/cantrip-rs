@@ -1,0 +1,69 @@
+# Junji, the Midnight Sky dies (Bot2's Terminate) and Bot1 chooses "Put target non-Dragon creature card from a graveyard onto the
+# battlefield under your control. You lose 2 life." (CR 700.2, 110.2a, 119.3). Three creature cards are in graveyards: Junji itself
+# (a Dragon Spirit, in Bot1's graveyard when the trigger is put on the stack, refused: CR 115.1) and Bot2's discarded Memnite and
+# Grizzly Bears, which are legal; Bot1 takes the Bears: it enters under Bot1's control, the Memnite stays, and Bot1 loses 2 life.
+# Bot2's Faithless Looting discards them, with Bot2's three Moxen paying for it and Terminate.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Junji, the Midnight Sky
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Ruby
+Faithless Looting
+Terminate
+Memnite
+Grizzly Bears
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Junji, the Midnight Sky.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Grizzly Bears)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Junji, the Midnight Sky)
+Bot2.Pass
+Bot1.Pass
+! Bot1.Modes(1; 2)
+Bot1.Modes(2)
+! Bot1.Target(Bot1.Graveyard.Junji, the Midnight Sky)
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Terminate)
+Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Graveyard = Junji, the Midnight Sky; Black Lotus
+Bot2.Graveyard = Terminate; Faithless Looting; Memnite
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Life = 18
+Bot2.Life = 20
+Stack.Count = 0
