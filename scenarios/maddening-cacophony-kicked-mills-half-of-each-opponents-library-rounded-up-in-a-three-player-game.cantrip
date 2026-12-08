@@ -1,0 +1,57 @@
+# Maddening Cacophony ({1}{U}, kicker {3}{U}): "If this spell was kicked, instead each opponent mills half their library, rounded up"
+# (CR 701.17a, 702.33a). A game of three, Bot1 casts it kicked on turn 1. Bot2's library holds 13 cards and Bot3's 11 (a deck of 18 less its
+# seven): each mills its own half rounded UP, 7 and 6 (not 6 and 5), and not eight on top (instead); Bot1, who is no opponent, mills nothing
+# (its library is 20 - 7 - 1 draw = 12). The cost is exactly {1}{U}+{3}{U} = 6 (CR 702.33a): Black Lotus (red) with two Mox Sapphires leaves
+# five mana and the kicked cast cannot be paid (! PayCost short); with Mox Jet as well it is paid and the pool is empty. The kicker does
+# not change the mana value, 2 (CR 202.3), and the spell can be kicked once only (CR 702.33d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Maddening Cacophony
+Island x2
+Island x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Maddening Cacophony.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Maddening Cacophony.Cast(Kicked: 1)
+! Bot1.Hand.Maddening Cacophony.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Maddening Cacophony.ManaValue = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard.Count = 7
+? Bot3.Graveyard.Count = 6
+
+[Expect]
+Bot2.Graveyard.Count = 7
+Bot2.Library.Count = 6
+Bot3.Graveyard.Count = 6
+Bot3.Library.Count = 5
+Bot1.Graveyard = Maddening Cacophony; Black Lotus
+Bot1.Library.Count = 12

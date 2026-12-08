@@ -1,0 +1,60 @@
+# Maddening Cacophony kicked by Bot1 on turn 3 and copied by Bot2 with Fork (two Mox Rubies, cast on turn 2). The copy is Bot2's (CR 707.10) and
+# is kicked, so "each opponent" is Bot1: its library of 13 (a deck of 21 less seven and the turn-3 draw) loses half rounded up, 7, and 6 are
+# left. The original is Bot1's: Bot2's library of 12 loses half, 6, and 6 are left. Each is milled exactly once: a copy read as Bot1's
+# would leave Bot1's library alone and mill Bot2 twice.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Maddening Cacophony
+Island x2
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Fork
+Swamp x4
+Swamp x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Maddening Cacophony.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Fork.Cast(Stack.Maddening Cacophony)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 6
+? Bot2.Library.Count = 12
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 6
+Bot2.Library.Count = 6
+Bot1.Graveyard.Count = 9
+Bot2.Graveyard.Count = 7

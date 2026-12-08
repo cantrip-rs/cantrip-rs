@@ -1,0 +1,6 @@
+{
+  "name": "Maddening Cacophony",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {3}{U}\nEach opponent mills eight cards. If this spell was kicked, instead each opponent mills half their library, rounded up."
+}

@@ -1,0 +1,54 @@
+# Maddening Cacophony ({1}{U}) not kicked: "Each opponent mills eight cards" (CR 701.17a). Bot1 casts it on turn 1 with Mox Sapphire and Mox Ruby, exactly two
+# mana (one Sapphire alone is refused short; the pool is empty after): Bot2's library of 13 goes to 5 (8 milled). A sorcery (CR 307.1), it is refused
+# at Bot1's end step with the second pair of Moxen untapped and the cost payable. On turn 3 Bot2's library holds 4 (5 less its draw):
+# milling "eight" takes the 4 there are, no more and no loss for it (a player loses for drawing from an empty library, CR 704.5b,
+# not for milling), and Bot2 is left with none. Bot2's turn-2 hand of eight is discarded down to seven: one more card in its graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Maddening Cacophony
+Maddening Cacophony
+Island
+Island x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+! Bot1.Hand.Maddening Cacophony.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Maddening Cacophony.Cast
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Maddening Cacophony.Subtypes = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Maddening Cacophony.Colors = Blue
+? Bot2.Graveyard.Count = 8
+? Bot2.Library.Count = 5
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T1 Bot1.End]
+! Bot1.Hand.Maddening Cacophony.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Maddening Cacophony.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 0
+Bot2.Graveyard.Count = 13
+Bot1.Graveyard = Maddening Cacophony; Maddening Cacophony
+Bot1.Library.Count = 12

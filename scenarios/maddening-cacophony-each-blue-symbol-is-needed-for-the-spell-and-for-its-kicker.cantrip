@@ -1,0 +1,43 @@
+# Maddening Cacophony ({1}{U}, kicker {3}{U}): each blue symbol is its own requirement (CR 702.33a, 601.2f). With Black Lotus (red) and Mox Jet
+# and Mox Pearl tapped the pool holds {R}{R}{R}{B}{W}: no blue, so the spell is refused even unkicked (! Cast Mana: short). With Mox
+# Sapphire as well there are six mana but only one {U}: the kicked cast cannot be paid (! PayCost short) and is taken back, while the
+# unkicked cast is paid from that pool and Bot2 mills eight (13 to 5), not half.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Maddening Cacophony
+Island x2
+Island x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Maddening Cacophony.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Maddening Cacophony.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Maddening Cacophony.Cast
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 8
+Bot2.Library.Count = 5

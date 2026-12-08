@@ -1,0 +1,65 @@
+# Maddening Cacophony not kicked, in a game of three with The Wise Mothman ("Whenever one or more nonland cards are milled"): both
+# opponents mill their eight together, one event (CR 701.17a, 101.4, 603.2c), so exactly one trigger waits, not one for each player. The
+# Mothman is cast first with four Moxen, then the spell with Black Lotus (blue); Bot2's top eight hold two Grizzly Bears, Bot3's a Memnite and
+# an Ornithopter. The one trigger's counter lands on the Mothman, the only creature Bot1 has; the library of Bot1, no opponent, is untouched.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Black Lotus
+The Wise Mothman
+Maddening Cacophony
+Island x13
+
+[Bot2 Deck]
+Forest x7
+Grizzly Bears
+Grizzly Bears
+Forest x11
+
+[Bot3 Deck]
+Forest x7
+Memnite
+Ornithopter
+Forest x11
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Wise Mothman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Maddening Cacophony.Cast
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(The Wise Mothman)
+? Stack.Count = 1
+? Bot2.Graveyard.Count = 8
+? Bot3.Graveyard.Count = 8
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.The Wise Mothman.Counters.PlusOnePlusOne = 1
+Bot2.Library.Count = 5
+Bot3.Library.Count = 5
+Bot1.Library.Count = 12

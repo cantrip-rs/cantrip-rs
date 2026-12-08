@@ -1,0 +1,49 @@
+# Maddening Cacophony cast kicked, then copied with Fork (CR 707.10: "If you copy a kicked spell on the stack, the copy is also kicked"):
+# Bot1 pays the kicked cost with two Black Lotuses (blue and red), then Fork with two Mox Rubies. Bot2's library holds 13. The copy resolves
+# first: kicked it mills half rounded up, 7 (not eight), leaving 6; then the original mills half of 6, 3, leaving 3 (an unkicked copy
+# would mill 8 and leave 5, then 3 and leave 2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Maddening Cacophony
+Fork
+Island
+Island x13
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Maddening Cacophony.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Fork.Cast(Stack.Maddening Cacophony)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 6
+? Bot2.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 3
+Bot2.Graveyard.Count = 10
+Bot1.Graveyard = Maddening Cacophony; Fork; Black Lotus; Black Lotus
