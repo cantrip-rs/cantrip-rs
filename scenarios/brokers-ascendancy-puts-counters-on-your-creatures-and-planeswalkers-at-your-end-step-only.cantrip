@@ -1,0 +1,75 @@
+# Brokers Ascendancy: at the beginning of ITS CONTROLLER's end step it puts a +1/+1 counter on each creature and a loyalty counter
+# on each planeswalker that player controls (CR 603.2, 122.1). Turn 1: Bot1 has Ornithopter and Wrenn and Six (3 loyalty); at its end
+# step they become a 1/3 and 4 loyalty. Turn 2: Bot2 has its own Ornithopter and Wrenn and Six; at ITS end step nothing triggers
+# (the trigger is "your end step", Brokers is Bot1's), so Bot2's permanents and Bot1's both stay as they are.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Brokers Ascendancy
+Wrenn and Six
+Ornithopter
+Plains x12
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brokers Ascendancy.Cast
+? Bot1.Mana = {G}{G}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wrenn and Six.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 3
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Counters.Loyalty = (absent)
+? Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 4
+? Bot1.Battlefield.Wrenn and Six.Counters.PlusOnePlusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 4
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Wrenn and Six.Counters.Loyalty = 3

@@ -1,0 +1,75 @@
+# Brokers Ascendancy's "put a +1/+1 counter on each creature you control and a loyalty counter on each planeswalker you control" is
+# one instruction (CR 608.2c): both kinds go on at once, so a permanent that is both a creature and a planeswalker gets them in one
+# event (CR 122.6, 603.2c), never a +1/+1 event and then a loyalty one. Bot1 has All Will Be One ("Whenever you put one or more
+# counters on a permanent or player, ... deals that much damage"). Turn 3: its end step trigger finds no creature or planeswalker,
+# puts nothing, and nothing triggers. Turn 5: Gideon of the Trials enters with his three loyalty counters (3 damage to Bot2: 17),
+# then becomes a 4/4 creature that is still a planeswalker; at the end step he gets both counters together, so All Will Be One
+# triggers once (the stack holds one trigger, not two) for 2 damage to Bot2 (15).
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Brokers Ascendancy
+All Will Be One
+Gideon of the Trials
+Plains x12
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brokers Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.All Will Be One.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gideon of the Trials.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Gideon of the Trials.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon of the Trials.Types = Planeswalker; Creature
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon of the Trials.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Gideon of the Trials.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 4

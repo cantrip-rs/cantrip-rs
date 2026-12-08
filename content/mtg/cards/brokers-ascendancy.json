@@ -1,0 +1,6 @@
+{
+  "name": "Brokers Ascendancy",
+  "manaCost": "{G}{W}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, put a +1/+1 counter on each creature you control and a loyalty counter on each planeswalker you control."
+}

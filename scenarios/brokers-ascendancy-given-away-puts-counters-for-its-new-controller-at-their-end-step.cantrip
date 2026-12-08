@@ -1,0 +1,66 @@
+# Brokers Ascendancy: "you" is its controller (CR 109.5), not its owner. Turn 1: Bot1 casts it with an Ornithopter out, then gives
+# it to Bot2 with Harmless Offering; at Bot1's own end step nothing triggers (Bot1 no longer controls it), so its Ornithopter
+# stays as it is. Turn 2: Bot2 has its own Ornithopter and Wrenn and Six, and at Bot2's end step
+# THEY get the counters (a 1/3, 4 loyalty) while Bot1's Ornithopter stays unchanged.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Brokers Ascendancy
+Harmless Offering
+Ornithopter
+Plains x12
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Wrenn and Six
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Brokers Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Mana = {R}{R}{R}
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Brokers Ascendancy)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brokers Ascendancy = (absent)
+? Bot2.Battlefield.Brokers Ascendancy.Types = Enchantment
+[T1 Bot1.End]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wrenn and Six.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Wrenn and Six.Counters.Loyalty = 4
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)

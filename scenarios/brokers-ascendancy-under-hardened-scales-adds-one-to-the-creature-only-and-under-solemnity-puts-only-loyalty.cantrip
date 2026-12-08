@@ -1,0 +1,73 @@
+# Brokers Ascendancy's counters are each put as their own placement in the one event, so the replacement and prohibition effects
+# on counters apply to each permanent and kind (CR 614.1a, 122.6, 101.2). Turn 1: Hardened Scales is out ("If one or more +1/+1
+# counters would be put on a creature you control, that many plus one"); at the end step Wrenn and Six gets one loyalty counter
+# (3 to 4), Scales adding nothing to it. Turn 3: Ornithopter gets two +1/+1 counters and Wrenn one loyalty counter (5) in the
+# same event. Turn 5: under Solemnity ("Counters can't be put on artifacts, creatures, enchantments, or lands") the Ornithopter
+# gets none and keeps its two, while Wrenn, a planeswalker, still gets its loyalty counter (6).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Brokers Ascendancy
+Wrenn and Six
+Hardened Scales
+Ornithopter
+Solemnity
+Plains x12
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brokers Ascendancy.Cast
+? Bot1.Mana = {G}{G}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wrenn and Six.Cast
+? Bot1.Mana = {G}
+Bot1.Hand.Hardened Scales.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Bot1.Battlefield.Hardened Scales.Types = Enchantment
+? Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 5
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Solemnity.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Bot1.Battlefield.Solemnity.Types = Enchantment
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Wrenn and Six.Counters.Loyalty = 6

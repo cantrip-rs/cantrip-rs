@@ -1,0 +1,66 @@
+# Brokers Ascendancy: a permanent that is both a creature and a planeswalker gets both counters (ruling 2022-04-29), each kind read
+# through the layers as the ability resolves (CR 613, 608.2). Turn 1: Gideon of the Trials becomes a 4/4 creature that is still a
+# planeswalker; at Bot1's end step he gets a +1/+1 counter (5/5) and a loyalty counter (3 to 4). Turn 3: at Bot1's end step, with the
+# trigger on the stack, Bot1 flashes in Ashcoat Bear: it is on the battlefield as the ability resolves, so it gets a +1/+1 counter
+# too (3/3), while Gideon, no longer a creature, gets only a loyalty counter (5) and keeps his one +1/+1 counter.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Brokers Ascendancy
+Gideon of the Trials
+Ashcoat Bear
+Plains x12
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brokers Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gideon of the Trials.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gideon of the Trials.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon of the Trials.Types = Planeswalker; Creature
+? Bot1.Battlefield.Gideon of the Trials.Power = 4
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Gideon of the Trials.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 4
+? Bot1.Battlefield.Gideon of the Trials.Power = 5
+? Bot1.Battlefield.Gideon of the Trials.Toughness = 5
+[T3 Bot1.End]
+? Bot1.Battlefield.Gideon of the Trials.Types = Planeswalker
+? Stack.Count = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashcoat Bear.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Ashcoat Bear.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ashcoat Bear.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ashcoat Bear.Power = 3
+Bot1.Battlefield.Ashcoat Bear.Toughness = 3
+Bot1.Battlefield.Gideon of the Trials.Counters.Loyalty = 5
+Bot1.Battlefield.Gideon of the Trials.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gideon of the Trials.Types = Planeswalker

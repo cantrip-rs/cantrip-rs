@@ -1,0 +1,80 @@
+# Brokers Ascendancy puts its +1/+1 counters on each creature you control as ONE event (CR 122.6, 101.4, 603.2c). Bot1 has
+# Invisible Woman, Sue Storm and, from turn 5, two Masked Meowers (Heroes). At the turn-3 end step the counters go on Woman and one
+# Meower: one other Hero, so her trigger ("Whenever you put one or more +1/+1 counters on one or more other Heroes you control")
+# makes one Wall. At the turn-5 end step they go on Woman and BOTH Meowers together: her trigger fires once (one Wall, the stack
+# holds one trigger), never once for each Meower.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Invisible Woman, Sue Storm
+Brokers Ascendancy
+Masked Meower
+Masked Meower
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Invisible Woman, Sue Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Brokers Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Masked Meower.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Wall Token.Toughness = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Masked Meower.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Brokers Ascendancy; Invisible Woman, Sue Storm; Masked Meower; Masked Meower; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Wall Token; Wall Token
+Bot1.Battlefield.Invisible Woman, Sue Storm.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Masked Meower#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Masked Meower#2.Counters.PlusOnePlusOne = 1

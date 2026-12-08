@@ -1,0 +1,70 @@
+# Brokers Ascendancy ({G}{W}{U}, an Enchantment with no subtype, supertype or P/T): refused at instant speed on turn 2 with all
+# three Moxen untapped (CR 117.1a); refused for want of each coloured symbol in turn - the Mox that makes it is tapped earlier
+# in the upkeep so its mana is gone, the other two and Mox Jet's {B} are in the pool (turn 3 no {W}, turn 5 no {U}, turn 7 no {G});
+# paid exactly on turn 9 with Mox Jet left untapped (CR 601.2h). Its own end step trigger with nothing to put counters on resolves
+# to nothing.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Brokers Ascendancy
+Plains x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+! Bot1.Hand.Brokers Ascendancy.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {U}{B}{G}
+! Bot1.Hand.Brokers Ascendancy.Cast(Mana: short)
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{B}{G}
+! Bot1.Hand.Brokers Ascendancy.Cast(Mana: short)
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana = {W}{U}{B}
+! Bot1.Hand.Brokers Ascendancy.Cast(Mana: short)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brokers Ascendancy.Cast
+? Bot1.Mana =
+? Stack.Brokers Ascendancy.ManaValue = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = false
+[T9 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Brokers Ascendancy.Types = Enchantment
+Bot1.Battlefield.Brokers Ascendancy.Subtypes = (absent)
+Bot1.Battlefield.Brokers Ascendancy.Supertypes = (absent)
+Bot1.Battlefield.Brokers Ascendancy.Power = (absent)
+Bot1.Battlefield.Brokers Ascendancy.Toughness = (absent)
+Bot1.Battlefield.Brokers Ascendancy.Colors = Blue; Green; White
